@@ -159,6 +159,12 @@ pushed out in 1974, and has never seen a cent from either Laguna. That's her gru
   plaid shirt, denim cutoffs and cowboy boots. She waits tables at the Gator Bait Bar & Grill and brings the
   cheesecake. She gets flirt and gratitude routes and mature pin-ups like the monster stars, adults only and
   opt-in.
+- **Coral Pike** (adult, about 30; canonical since Silas approved her on 2026-11-28 PT): the human
+  nightclub singer who has toured as the licensed look-alike "Laguna" since 2017. Shimmering green body paint
+  that stops at her wrists and hairline, pink latex gill frills glued to her neck with one corner peeling, gold
+  contacts, a sleek platinum-green bob wig, a gold sequin fishtail gown, long green satin gloves and a chrome
+  microphone. A big practised stage smile with nervous eyes: polished, kind and trapped by Odette's contract.
+  Delivered krea2 figure: ArtImage 281542 (retouched in kind_robots#6113 to keep the green paint and gold eyes).
 - **Tone guard:** affectionate Southern-redneck tropes (mudding, cutoffs, crawdads, porch music). It never
   punches at poverty, weight or species, and has no hate symbols. The punchline is the agent who got rich off
   the family.
