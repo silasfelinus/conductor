@@ -661,11 +661,11 @@ tasks:
       Related: PR #4080, issue #4062, conductor/save-the-plumber t-025.
   - id: t-027
     title: "Save the Plumber Maker: playable level editor, saves, sharing, ratings, Mario Maker and Geometry Dash parity"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: plumber-maker-mirror-20261128-5f2b9c
     claimed_at: '2026-11-28T20:51:50.981Z'
-    updated: '2026-11-28T20:51:50.981Z'
+    updated: '2026-11-28T20:53:03.513Z'
     stakes: reversible
     passes: 0
     source_issue: "silasfelinus/kind_robots#4347"
@@ -728,6 +728,8 @@ tasks:
       Continuous Maker brush interpolation fills grid cells between mouse/touch samples, redraws once per event, retains one undo stroke and preserves unique start/finish brush behavior. Added contiguous direction and painted terrain regression assertions. App branch worker/save-the-plumber-t-027-stroke-3c9b at 55121e741968f5d5a595966e5145a3c0d4b506b9. Runtime CI pending. Partial t-027; no publication or community changes.
 
       PR kind_robots#5963 merged at f48d17a1; eleven implementation workflows succeeded on f30f048f; janitor cancelled. Continuous brush interpolation and regressions shipped; remaining editor/community acceptance stays open.
+
+      App branch worker/save-the-plumber-t-027-mirror-5f2b9c at 45db92d9c767439b0e22059dfcf54d064951445c adds horizontal clipboard stamp mirroring, with reversed ramp and conveyor glyphs, an accessible Flip button in the existing edit toolbar, and existing validated one-step undoable paste. Adds regression cases for involution, source immutability, bounds, share-link roundtrip and component wiring; independent glyph mapping probe and exact five-file diff verified. Runtime CI pending. Partial advanced Maker scope; no publication or community mutation.
   - id: t-030
     milestone: m2
     title: "Add one water-traversal fixture that runs every heroine and the speed-route pilot through Tidecoat swimming"
