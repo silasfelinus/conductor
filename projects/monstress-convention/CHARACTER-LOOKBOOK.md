@@ -87,36 +87,36 @@ Players play as Iris; there is no character customization.
   `curious` (leaning in, eyes bright, delighted grin), `brave` (chin up, camera raised like a weapon),
   `flirt`, `disgust`, `focus`.
 
-### Norbert "Norb" Vale · Quasimodo × Igor × Peter Lorre, drawn like a 1990s TV cartoon
-- **Read at 64 px:** a **little person barely waist-high to Iris**: a hump, a stoop, a huge lumpy head,
-  two mismatched eyes, a hot-pink MONSTRIQUE T-shirt and two raised yellow gloves.
-- **Body:** adult man with dwarfism, about four feet tall: a huge head, short bowed legs, stubby arms
-  ending in oversized gloved hands. A big Quasimodo hump on one shoulder, Igor stoop, head thrust forward
-  on no neck. About 2.6 heads tall.
-- **The eyes are the character:** huge, wide-open, bulging eyes; the **left one much larger and set
-  higher** than the right; **heavy, drooping lids** half-lowered over both, with bags underneath. The
-  lids droop when he's smug and fly open when he's horrified. The big eye swivels on its own.
-- **Glasses:** small round wire spectacles that *show* the eyes. The left lens is thick and magnifies the
-  big eye even bigger. (No opaque coke-bottle lenses: they hid the face. The spare pair still exists
-  for Vespa's favour.)
-- **Face:** lumpy, misshapen, lopsided skull; sallow skin and stubble; almost no chin; enormous bulbous
-  doorknob nose; wide froggy mouth with crooked buck teeth; a nervous, wheedling grin; a few greasy strands
-  combed over a bald scalp.
-- **Drawing style:** a rubbery 1990s TV-cartoon caricature: squash-and-stretch, exaggerated takes,
-  grotesque comic distortion. He should be the ugliest face in any room and still have the most acting.
-  He's never handsome, cute, symmetrical, tall, upright, young, bearded or a fantasy dwarf.
-- **Wardrobe:** oversized hot-pink MONSTRIQUE convention T-shirt tucked into high-waisted rumpled grey
-  trousers, a grey jacket too small for the hump, crooked bow tie over the T-shirt, galoshes.
-- **Dignity rule:** the comedy is his neuroses, his priorities and those eyes, never his height alone. He is
+### Norbert "Norb" Vale · fussy 1990s TV-cartoon boss
+_2026-11-28 PT, Silas: "I'm ok working with the latest designs and running with them as the expected look."
+The delivered krea2 Norb (portrait ArtImage 280897, rig A-pose 280969, r2 head sheet 281192) is canonical.
+It replaces the earlier Quasimodo/Igor brief: no hump, no buck teeth, no bald comb-over, no mismatched
+eye sockets._
+- **Read at 64 px:** a short, stocky little man barely waist-high to Iris, with a big round head, a thick
+  magnifying lens flashing over one eye, a hot-pink T-shirt and bright yellow rubber gloves.
+- **Body:** adult man with dwarfism, about forty-five: a big round head, short stocky build, short legs,
+  gloved hands.
+- **Face:** untidy brown hair greying at the temples, a heavy wrinkled brow, a round bulbous pink nose,
+  ruddy cheeks, grey stubble, a small polite closed-mouth smile.
+- **Glasses:** small round wire spectacles; the thick magnifying lens sits over his **right** eye (the eye
+  farther from his nose tip in three-quarter view) and makes it look huge; a small clear lens over the left.
+  Every new Norb prompt states the right eye.
+- **Drawing style:** bold ink outlines and flat cel shading, drawn like a 1990s TV cartoon: rubbery takes
+  and big reactions. Never handsome, tall, young, bearded or a fantasy dwarf.
+- **Wardrobe:** hot-pink T-shirt under a rumpled charcoal-grey suit jacket, a grey bow tie, baggy grey
+  trousers, scuffed brown shoes and bright yellow rubber gloves pulled up to the wrist.
+- **Alive:** Norb is the living boss with contact aversion. He never takes, uses, photographs or combines
+  anything; he is not a ghost (the ghosts are Odette and Violet).
+- **Dignity rule:** the comedy is his neuroses, his priorities and that magnified eye, never his height alone. He is
   the boss and the smartest person in every room.
-- **Expression sheet:** `unblinking` (signature: mismatched eyes bulging under heavy lids, nervous
-  wheedling grin), `recoil` (eyes popping, gloves up), `deduce` (one gloved finger raised, the big eye
+- **Expression sheet:** `unblinking` (signature: the magnified right eye staring, unblinking, small
+  nervous smile), `recoil` (eyes popping, gloves up), `deduce` (one gloved finger raised, the big eye
   glinting through its lens, heavy-lidded and smug).
 
 ### Next art step
-Re-request both portraits from `/admin/monstrique-bible` (Arthemy and Krea 2 first), then the 10-shot
-LoRA datasets once Silas picks a face. Iris and Norb are general-edition characters, so the dataset renders
-stay non-mature.
+Both faces are picked (krea2: Iris 280896, Norb 280897; latest delivered designs are the expected look).
+The ten-shot LoRA dataset renders are queued in `art/LEADS-LORA-DATASET-R1.yaml` with the spec in
+`lora/LEADS-LORA-SETS.yaml`; Silas approves each image before training. They stay non-mature.
 
 The monster stars all have model sheets in Kind Robots `utils/monstrique/characterModels.ts`, editable from
 the `/admin/monstrique-bible` series bible.
