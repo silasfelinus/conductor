@@ -754,7 +754,7 @@ wiped.
 
 ## 7. Implementation order
 
-World 1 is the template Silas plays before Worlds 2–8 are rebuilt (t-021).
+World 1 is the agent-verified integration template (t-021); human playtesting follows the finite roadmap, not individual world upgrades.
 
 1. **t-002 (this doc).**
    - Commit `GEN2-WORLDS.md` and `gen2Worlds.json` to `projects/save-the-plumber/`.
@@ -791,6 +791,5 @@ World 1 is the template Silas plays before Worlds 2–8 are rebuilt (t-021).
    - **Interiors:** a Hush House, a fortress and a chapel interior per world, starting from the generic
      `gen2-type-*` plates.
    - **Heroine:** power pose sets for Pip first (swim, heavy, glide).
-7. **t-022:** Worlds 2, 3 and 4, one PR each.
-8. **t-023:** Worlds 5 to 8, then Upstream Sky last, because its spouts sit in Worlds 2, 3, 5, 6 and 7.
-   Downstream mode ships with sky-6.
+7. **Worlds 2–8:** each authored course (including chapels) has its own finite roadmap task; each world has a separate integration/acceptance task. Course work can advance independently after the shared engine is ready; World 1 remains the integration template, not a human approval gate. Partial PRs return the course to ready until all its beats and QA are delivered.
+8. **Upstream Sky:** six individual course tasks depend on their relevant source spouts; Headwater follows the preceding five and unlocks Downstream. The special zone has its own integration task. t-022 and t-023 retain the original segment acceptance checkpoints; t-013 still owns whole-campaign QA.

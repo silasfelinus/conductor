@@ -571,29 +571,26 @@ tasks:
       App branch worker/save-the-plumber-t-021-cellar-8b72ce at 607f57d4f857aeb2df0d2d111a8262e5577e854e adds the music-room floor grate, sealed cellar, two wallpaper shades that approach only while the heroine stands still, and a persistent optional Golden Gear. Uses existing siphon-sprite animation as interim shade art. Actual-input regression covers entering, movement-sensitive enemies, defeating them, collecting the Gear and returning; map and save expectations updated. Four-file diff verified; runtime CI pending. Final hallway changing drips and original art/timing acceptance remain.
   - id: t-022
     milestone: m6
-    title: "Gen-2 Worlds 2-4: Tideglass Marina, Lantern Orchard, Clockwork Fair"
+    title: "Gen-2 Worlds 2–4: campaign segment acceptance"
     status: waiting
-    depends_on: [t-021]
+    depends_on: [t-038, t-047, t-056]
     owner: null
     passes: 0
     stakes: reversible
     updated: '2026-10-22T10:30:00Z'
     note: >-
-      One world per PR, same bar as t-021; each world introduces one new level type or power.
-      Finite checkpoints: World 2 Tideglass Marina (water, Gurgle, shop, spout); World 3 Lantern Orchard (dark, carry, cart); World 4 Clockwork Fair (Ballast, rides, mirror). Record each world's merged PR, route/secret/boss replay and first-clear timing in this task; close only when all three meet the World 1 template.
+      Former umbrella delivery scope is delegated to individual course and world acceptance tasks below; retain this stable checkpoint for campaign-level progression and verify the connected three-world route and receipts. Original directive is preserved in Git history. Do not duplicate course authoring.
   - id: t-023
     milestone: m6
-    title: "Gen-2 Worlds 5-8 and the Upstream Sky special zone"
+    title: "Gen-2 Worlds 5–8 and Upstream Sky: campaign segment acceptance"
     status: waiting
-    depends_on: [t-022]
+    depends_on: [t-064, t-073, t-081, t-088, t-095, t-022]
     owner: null
     passes: 0
     stakes: reversible
     updated: '2026-10-22T10:30:00Z'
     note: >-
-      One world per PR. Upstream Sky is reached only through secret exits and rewards completion
-      (GEN2-STANDARD.md section 1). World 8 remixes every learned mechanic.
-      Finite checkpoints: Worlds 5 Cloudrail, 6 Crystal, 7 Night Market, 8 Stardrain, and all six Upstream Sky courses. Record each world's merged PR, route/secret/boss replay and first-clear timing; include Downstream unlock and bidirectional spout/warp verification.
+      Former umbrella delivery scope is delegated to individual course and world acceptance tasks below; retain this stable checkpoint for the connected late campaign, special-zone and Downstream verification. Original directive is preserved in Git history. Do not duplicate course authoring.
   - id: t-024
     milestone: m6
     title: "Gen-2 art round 1: overworld maps, far skies, arrival vistas, level types, Pip key poses"
@@ -758,3 +755,840 @@ tasks:
       Kaizen from the t-005 Tidecoat review (kind_robots#5899, merged baa1b62c).
 
       Full history: projects/save-the-plumber/HISTORY.md#t-030
+  - id: t-031
+    milestone: m6
+    title: "Gen-2 2-1: Floating Wharves"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 2-1; extend Gen-1 spine 2-1 without confusing it with node ID 2-1.
+      2-1 Floating Wharves (level, Gen-1 2-1, 4 min). Introduce currents and bobbing piers in a first half without a companion. Mid: the fish market, where Gurgle hatches from a rain barrel. The second half teaches slurp, spit and spout hop over open water. Sub: an under-pier tunnel. Secret: the Gear is on a buoy chain that only a spout hop reaches. Wildwater, "High Tide": the sea rises and the wharves become a swim course, with crane tops as islands. Test: a run of sinking piers in a cross-current, with clockwork minnows leaping.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-032
+    milestone: m6
+    title: "Gen-2 2-2: Kelpglass Shallows"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 2-2; new authored course, not a reused placeholder.
+      2-2 Kelpglass Shallows (level, new, underwater, 4 min). Introduce the Tidecoat: glass-kelp forests, with currents as rivers. Mid: an air-bell pocket. Sub: a wreck's hold. Secret: the Gear is behind a current only the Tidecoat can swim against. Cobalt blocks later add a resting floor. Wildwater, "Low Tide": the water drains in two seconds and every fish flops as a bouncy platform, so she runs where she swam. Test: a current slalom past cork crabs that unplug vents in bursts.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-033
+    milestone: m6
+    title: "Gen-2 2-3: Glassboat Boneyard"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 2-3; extend Gen-1 spine 2-2 without confusing it with node ID 2-3.
+      2-3 Glassboat Boneyard (level, Gen-1 2-2, 4.5 min). Combine throwing and riding driftwood with Gurgle. Glass gulls steal tokens and drop all of them when caught. Mid: inside a beached hull. Sub: hull rooms through doors, and a mast climb. Secret: the Gear is in the crow's nest, reached by riding a thrown driftwood log up a waterspout. Wildwater, "Ghost Fleet Sails": the wrecks refloat and sail across the screen in a ship-to-ship auto-scroll. Test: a raft ride under gull dive-bombs.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-034
+    milestone: m6
+    title: "Gen-2 2-h: The Lighthouse Hush"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 2-h; new authored course, not a reused placeholder.
+      2-h The Lighthouse Hush (Hush House, new, 4 min). Exit logic: rooms exist only while the beam lights them. Hitting the lens with Bottled Storm turns the beam and changes which rooms exist. Mid: the keeper's study. Sub: the spiral stair and the oil cellar. Secret (⇢ sky-1): on the beam's third turn, climb past the lamp onto the outside gallery. The Bypass Valve in the lens housing turns the beam into the first updraft spout. Wildwater, "Lamp Out": the house goes dark, only her scarf glows, and wallpaper shades show only as outlines. Test: a lens-timed staircase that exists for two seconds per turn.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-035
+    milestone: m6
+    title: "Gen-2 2-4: Moonpool Locks"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 2-4; extend Gen-1 spine 2-3 without confusing it with node ID 2-4.
+      2-4 Moonpool Locks (level, Gen-1 2-3, 5 min). Subvert the canal gates: filling a lock lowers the water above her, and she climbs by draining. Mid: the lock-keeper's hut. Sub: three lock chambers, each a room with its own water level. Secret: the Gear is in a flooded lock that only the right order of valves drains. Wildwater, "Moonpool Inversion": water and air swap places, so the water hangs as a ceiling band and she swims in the "sky". Test: the three-lock sequence against a tide timer, with minnows.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-036
+    milestone: m6
+    title: "Gen-2 2-f: Barnacle Bulwark"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 2-f; new authored course, not a reused placeholder.
+      2-f Barnacle Bulwark (fortress, new, 5 min). Water levels rise and fall inside a sea fort. The Tidecoat helps but is optional. Mid: the powder room. Sub: a flooded magazine. Secret: the Gear is in a cell that opens only at low water. Wildwater, "Barnacle Bloom": barnacles sprout across the walls as handholds, giving a wall-climb section. Mid-boss Bosun Brine: plugs the arena drains so the water rises. His claws clack twice before he lunges. A thrown crate pops him out of a drain and the water rushes out with him. Test: a rising-water shaft escape.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-037
+    milestone: m6
+    title: "Gen-2 2-castle: Tidal Drydock"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 2-castle; extend Gen-1 spine 2-4 without confusing it with node ID 2-castle.
+      2-castle Tidal Drydock (castle, Gen-1 2-4, 6 min). Board the dry-docked ship. Mid: the gangway. Secret: the Gear is under the keel. Wildwater, "Hull Roll": the ship rolls over, and she runs along the keel while the deck becomes the ceiling. Boss Captain Barnaclejack: his anchor glows before it swings, and the tide always pulls the same way. In phase two the tide tilts the whole arena. In phase three the dock floods. Gurgle waits outside, but the Tidecoat shines here. Test: the boss.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-038
+    milestone: m6
+    title: "Gen-2 Tideglass Marina: world integration and acceptance"
+    status: waiting
+    depends_on: [t-031, t-032, t-033, t-034, t-035, t-036, t-037, t-021]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Verify every Tideglass Marina course task and the full connected map; finish hub nodes 2-s Chandler's Shop, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
+      Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
+      Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
+  - id: t-039
+    milestone: m6
+    title: "Gen-2 3-1: Apricot Slope"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 3-1; extend Gen-1 spine 3-1 without confusing it with node ID 3-1.
+      3-1 Apricot Slope (level, Gen-1 3-1, 3.5 min). Introduce springfruit: bounce on it, carry it and throw it to make bounce pads. Mid: the picker's ladder. Sub: a climb up the inside of a hollow trunk. Secret: the Gear is on the canopy, reached by a chain of three thrown springfruit. Wildwater, "Harvest Wind": every fruit drops at once and rolls downhill as a bouncing avalanche she rides down. Test: a spring-hare bounce chain up a cliff.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-040
+    milestone: m6
+    title: "Gen-2 3-2: Rootcellar"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 3-2; extend Gen-1 spine 3-2 without confusing it with node ID 3-2.
+      3-2 Rootcellar (level, Gen-1 3-2, dark, 4.5 min). Combine carrying with light: a moss lantern lights a short radius, and scale plates need fruit or Gurgle's weight. Mid: the cider-barrel room. Sub: three root tunnels. Secret (⇢ 3-c): carry a lantern into the sealed tunnel, where the light shows a Bypass Valve no unlit view reveals. Gear: in a pitch-black alcove, found by the sound of a hare. Wildwater, "Roots Wake": roots grow and retract like bridges that follow her light. Test: carrying a flickering lantern across crumbling roots before it dims.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-041
+    milestone: m6
+    title: "Gen-2 3-c: Brass Chapel"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 3-c; new authored course, not a reused placeholder.
+      3-c Brass (gold) | 3-2 ⇢ sealed root tunnel | High-road stairs to upper routes | Upper routes in 4-1, 5-1, 7-1, 8-2; cache in 3-3 | | 4-c Cobalt (blue) | 4-h ⇢ inside the mirror | Dams, underwater floors, current breaks | 2-2, 2-4, 6-3, 8-1, sky-1 | | 6-c Rose (pink) | 6-2 ⇢ the dead glowpipe | Crystal bridges that stay solid unlit; chase rails | 6-2, 6-4, 7-2, 7-4, 8-3, sky-4 |
+      Verify switch and permanent saved effect, cache revisit and chapel-free routes; target 60–90 seconds.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-042
+    milestone: m6
+    title: "Gen-2 3-h: Hollow Cider House"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 3-h; new authored course, not a reused placeholder.
+      3-h Hollow Cider House (Hush House, new, 4 min). Exit logic: doors "ferment". A door changes its destination whenever a teacup haunt passes through it. Follow one particular haunt, the chipped one, through the house to the exit. Mid: the vat room. Sub: the attic still. Gear: the chipped haunt detours past it once. Normal exit only. Wildwater, "Bubbling Over": cider rises as a buoyant liquid she can launch out of for very high jumps. Test: a six-door chase in which a second haunt tries to scramble the doors.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-043
+    milestone: m6
+    title: "Gen-2 3-3: Firefly Canopies"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 3-3; extend Gen-1 spine 3-3 without confusing it with node ID 3-3.
+      3-3 Firefly Canopies (level, Gen-1 3-3, dark, 5 min). Subvert: firefly swarms showed the path in 3-2, but here one swarm leads to a pit. The true path is lit by swarms of exactly three. Mid: the lantern bridge. Sub: treehouses linked by ziplines. Secret (⇢ sky-2): follow the single blue firefly off-screen up through a gap in the canopy to the Bypass Valve in the treetop. Gear: a dark canopy drop with a moss-lantern tell. Wildwater, "Lights On": every firefly ignites at once, the course is fully lit and its hidden platforms appear, but so do the sleeping spring hares. Test: the false-swarm crossing.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-044
+    milestone: m6
+    title: "Gen-2 3-f: Pressroom Keep"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 3-f; new authored course, not a reused placeholder.
+      3-f Pressroom Keep (fortress, new, 5 min). Combine presses, a conveyor of springfruit and key doors. Mid: the bottling line. Sub: a pulp drain. Secret: the Gear is in a press bed, reached by riding a pressed fruit's rebound. Wildwater, "Juice Flood": the keep fills with sticky juice that slows her walk but lets her cling to walls. Mid-boss Old Pulpjaw: drips gather under his plate before each slam. Lure him to press springfruit, and the rebound launches her to his release valve. Test: a crusher corridor where only a carried fruit is safe to stand on.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-045
+    milestone: m6
+    title: "Gen-2 3-4: Windfall Ridge"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 3-4; new authored course, not a reused placeholder.
+      3-4 Windfall Ridge (level, new, on-rails cart, 4 min). Combine the world on a fruit cart that runs downhill through a storm. Lantern tunnels go dark and moss lanterns on the walls light the next jump. Mid: the cart depot. Sub: a switch to the lower track. Secret: the Gear is on a high track, reached by jumping off the cart at the broken trestle. Wildwater, "Orchard Takes Flight": the cart sprouts seed sails and floats, becoming a gentle flying auto-scroll. Test: a dark-tunnel jump sequence.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-046
+    milestone: m6
+    title: "Gen-2 3-castle: Hanging Conservatory"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 3-castle; extend Gen-1 spine 3-4 without confusing it with node ID 3-castle.
+      3-castle Hanging Conservatory (castle, Gen-1 3-4, 6 min). A climb through swinging planters. Mid: the palm house. Secret: the Gear is on the roof lantern. Wildwater, "Greenhouse Spin": the conservatory rotates 90°, so the swinging planters hang as stairs. Boss The Overripe Baron: he wobbles and drips before every belly-slam. In phase two he spits seeds that sprout as platforms. In phase three he goes soft and bouncy, and she must bounce on him to reach the stem. Test: the boss.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-047
+    milestone: m6
+    title: "Gen-2 Lantern Orchard: world integration and acceptance"
+    status: waiting
+    depends_on: [t-039, t-040, t-041, t-042, t-043, t-044, t-045, t-046, t-021]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Verify every Lantern Orchard course task and the full connected map; finish hub nodes 3-b Beekeeper's Cottage, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
+      Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
+      Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
+  - id: t-048
+    milestone: m6
+    title: "Gen-2 4-1: Parade Street"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 4-1; extend Gen-1 spine 4-1 without confusing it with node ID 4-1.
+      4-1 Parade Street (level, Gen-1 4-1, auto-scroll, 4 min). Introduce auto-scroll on conveyor floats. Mid: the bandstand float. Sub: float interiors, rooms that ride along with the scroll. Secret: the Gear is on a balloon float, reached by a brass-block upper route or a well-timed hop off a stilt-walker. Wildwater, "Parade Reversal": the floats turn round and the scroll reverses. Test: float-hopping past gasket golems.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-049
+    milestone: m6
+    title: "Gen-2 4-2: Strongman Alley"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 4-2; new authored course, not a reused placeholder.
+      4-2 Strongman Alley (level, new, 4 min). Introduce Ballast Boots: high-striker bells she rings by landing, seesaws, cracked floors and belts that cannot push her. Mid: the weigh-in tent. Sub: an under-stage basement through a cracked floor. Secret: the Gear tops the tallest high-striker. Pour Springstep from the Thermos to make the jump after ringing it, which teaches power swapping. Wildwater, "Big Top Gravity": gravity triples and every jump is tiny, but the boots smash through anything. Test: a seesaw launch chain using a gasket golem as the counterweight.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-050
+    milestone: m6
+    title: "Gen-2 4-3: Cottongear Coaster"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 4-3; extend Gen-1 spine 4-2 without confusing it with node ID 4-3.
+      4-3 Cottongear Coaster (level, Gen-1 4-2, auto-scroll, 4.5 min). Combine: the boots weigh a car down so it takes the lower track at forks, and it rides light without them. Mid: the station. Sub: a maintenance tunnel. Secret: the Gear is at the broken loop's apex. Wildwater, "Spun Sugar": the tracks dissolve into candy-floss clouds she bounces between. Test: a five-fork switch sequence at speed.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-051
+    milestone: m6
+    title: "Gen-2 4-h: Mirror Ticket Hall"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 4-h; extend Gen-1 spine 4-3 without confusing it with node ID 4-h.
+      4-h Mirror Ticket Hall (Hush House, Gen-1 4-3, 4.5 min). Exit logic: every time she turns around, the room mirrors left to right. The true exit appears only in reflections. Mid: the ticket window. Sub: a hall-of-mirrors loop. Secret (⇢ 4-c): a cracked floor-mirror, broken with Ballast Boots, drops her into the mirror side, where the Bypass Valve stands. Wildwater, "Hall of Two": a mirror twin copies her moves on the other side, and both must stand on plates at once. Test: a corridor that must be crossed with exactly six turns.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-052
+    milestone: m6
+    title: "Gen-2 4-c: Cobalt Chapel"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 4-c; new authored course, not a reused placeholder.
+      4-c Cobalt (blue) | 4-h ⇢ inside the mirror | Dams, underwater floors, current breaks | 2-2, 2-4, 6-3, 8-1, sky-1 | | 6-c Rose (pink) | 6-2 ⇢ the dead glowpipe | Crystal bridges that stay solid unlit; chase rails | 6-2, 6-4, 7-2, 7-4, 8-3, sky-4 |
+      Verify switch and permanent saved effect, cache revisit and chapel-free routes; target 60–90 seconds.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-053
+    milestone: m6
+    title: "Gen-2 4-f: Calliope Keep"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 4-f; new authored course, not a reused placeholder.
+      4-f Calliope Keep (fortress, new, 5 min). Platforms move only on the beat. Mid: the organ loft. Sub: the bellows room. Secret: the Gear is behind an off-beat door. Wildwater, "Music Box": the keep winds down like a music box, and platforms move only while she moves. Mid-boss The Calliope: its pipes light in sequence before each volley of note-shaped steam puffs. Stomp its keys to play the volley back at it. Test: a beat corridor at double tempo.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-054
+    milestone: m6
+    title: "Gen-2 4-4: Big Top Rigging"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 4-4; new authored course, not a reused placeholder.
+      4-4 Big Top Rigging (level, new, vertical, 4.5 min). Subvert trampolines: Ballast Boots kill a bounce, so she switches between heavy and light while climbing the tent. Mid: the trapeze platform. Sub: inside a tent pole. Secret: the Gear is on the high wire. Wildwater, "Tent Collapse": the canvas drops into one huge trampoline sheet. Test: trapeze swings timed to a chime.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-055
+    milestone: m6
+    title: "Gen-2 4-castle: Clocktop Big Wheel"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 4-castle; extend Gen-1 spine 4-4 without confusing it with node ID 4-castle.
+      4-castle Clocktop Big Wheel (castle, Gen-1 4-4, 6 min). Ride the wheel's gondolas up to the clock. Mid: the top gondola. Secret: the Gear is on the hub. Wildwater, "Clock Stops": everything freezes except her, and frozen enemies become platforms until the clock restarts. Boss Tick-Tock Duchess: her chimes count down, and the fourth chime is always the swing. In phase two she rewinds the enemies. In phase three the wheel spins free. Test: the boss.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-056
+    milestone: m6
+    title: "Gen-2 Clockwork Fair: world integration and acceptance"
+    status: waiting
+    depends_on: [t-048, t-049, t-050, t-051, t-052, t-053, t-054, t-055, t-021]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Verify every Clockwork Fair course task and the full connected map; finish hub nodes 4-s Prize Booth, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
+      Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
+      Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
+  - id: t-057
+    milestone: m6
+    title: "Gen-2 5-1: Ropeway Home"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 5-1; extend Gen-1 spine 5-1 without confusing it with node ID 5-1.
+      5-1 Ropeway Home (level, Gen-1 5-1, vertical, 4 min). Introduce cable-car lifts up a cliff of hanging homes. Mid: the cable station. Sub: cliffside homes through their front doors. Secret: the Gear is reached by running along the cable itself. Wildwater, "Cables Snap Loose": the cables whip like skipping ropes, giving a rhythm climb. Test: lift timing while umbrella mites rain on her.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-058
+    milestone: m6
+    title: "Gen-2 5-2: Windmill Platform"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 5-2; extend Gen-1 spine 5-2 without confusing it with node ID 5-2.
+      5-2 Windmill Platform (level, Gen-1 5-2, 4.5 min). Introduce the Bellows Glider in wind corridors. Mid: the miller's deck. Sub: windmill interiors whose gear rooms rotate. Secret (⇢ sky-3): ride the updraft above the top sail into the cloud bank, where the Bypass Valve sits on a cloud island. Gear: inside the sail hub. Wildwater, "Tailwind": every corridor reverses into a tailwind and the course becomes a high-speed glide race. Test: a crosswind glide over a gap, with paper kites.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-059
+    milestone: m6
+    title: "Gen-2 5-h: The Becalmed Inn"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 5-h; new authored course, not a reused placeholder.
+      5-h The Becalmed Inn (Hush House, new, 4.5 min). Exit logic: no wind blows indoors, so the glider is dead weight except at open windows. Weathervanes over the doors point to the true route, but only while a window is open. Mid: the dining room. Sub: the bell tower. Gear: the far side of a window draught. Normal exit only. Wildwater, "Storm Indoors": the windows burst and the furniture flies as platforms. Test: a window relay crossing four rooms on one breath of the glider.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-060
+    milestone: m6
+    title: "Gen-2 5-3: Airship Sorting Yard"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 5-3; extend Gen-1 spine 5-3 without confusing it with node ID 5-3.
+      5-3 Airship Sorting Yard (level, Gen-1 5-3, auto-scroll, 5 min). Subvert falling cargo: crates are the only floor on an airship deck, and they rest a moment before falling. Mid: the sorting crane. Sub: the cargo hold. Secret: the Gear is in a crate she must carry off the ship onto the next one. Wildwater, "Cargo Rains Up": crates fall upward. Test: the final sorting chute.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-061
+    milestone: m6
+    title: "Gen-2 5-f: Gondola Keep"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 5-f; new authored course, not a reused placeholder.
+      5-f Gondola Keep (fortress, new, 5 min). Wind direction changes room by room. Mid: the winch room. Sub: an outside walkway. Secret: the Gear is upwind, reachable only with Ballast Boots. Wildwater, "Dead Calm": all wind stops, the glider routes fail, and the keep becomes a precise jump course. Mid-boss The Weathercock: its tail rattles before it spins and changes the wind. The boots hold her in place, and Bottled Storm jams its pivot. Test: crossing the windmill blades.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-062
+    milestone: m6
+    title: "Gen-2 5-4: Lightning Rod Run"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 5-4; new authored course, not a reused placeholder.
+      5-4 Lightning Rod Run (level, new, vertical, 4.5 min). Combine a storm-tower climb with lightning strikes, each telegraphed by a humming rod. The boots attract strikes, so wearing them is a risk. Mid: the transformer landing. Sub: the tower's coil room. Secret: the Gear is on the top rod, reached in the gap between two strikes. Wildwater, "Charged": she is magnetized to every metal surface and walks walls and ceilings. Test: a climb of four rods in a strike sequence.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-063
+    milestone: m6
+    title: "Gen-2 5-castle: Thunder Station"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 5-castle; extend Gen-1 spine 5-4 without confusing it with node ID 5-castle.
+      5-castle Thunder Station (castle, Gen-1 5-4, 6 min). Mid: the signal house. Secret: the Gear is on the storm mast. Wildwater, "Eye of the Storm": dead calm with zero gravity, and everything floats. Boss Admiral Gust: his sails fill and creak before each gale. In phase two the station rotates. In phase three the fight moves inside the eye. Test: the boss.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-064
+    milestone: m6
+    title: "Gen-2 Cloudrail Commons: world integration and acceptance"
+    status: waiting
+    depends_on: [t-057, t-058, t-059, t-060, t-061, t-062, t-063, t-021]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Verify every Cloudrail Commons course task and the full connected map; finish hub nodes 5-b Kitemaker's Loft, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
+      Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
+      Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
+  - id: t-065
+    milestone: m6
+    title: "Gen-2 6-1: Silica Steps"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 6-1; extend Gen-1 spine 6-1 without confusing it with node ID 6-1.
+      6-1 Silica Steps (level, Gen-1 6-1, 4 min). Introduce reflection guidance: some platforms show only in the pool's reflection, and Bottled Storm ricochets off crystal faces. Mid: the quartz arch. Sub: the drip cave. Secret: the Gear is visible only in reflection, so she jumps "blind" by reading the pool. Wildwater, "Through the Pool": she steps into the reflection and plays the course upside down. Test: a ricochet puzzle under a time limit.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-066
+    milestone: m6
+    title: "Gen-2 6-2: Glowpipe Caverns"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 6-2; extend Gen-1 spine 6-2 without confusing it with node ID 6-2.
+      6-2 Glowpipe Caverns (level, Gen-1 6-2, 4.5 min). Combine crystal bridges that stay solid only while the glowpipes pulse with reflections. Mid: the miners' lamp room. Sub: a lower mine. Secret (⇢ 6-c): carry a glowstone (Pocket Lift) to the dead glowpipe at a dead end. Lit, it reveals the Bypass Valve. Gear: a bridge run of three pulses. Wildwater, "Blackout Beat": the light pulses to the music, so she plays by rhythm. Test: a pulse bridge with a puddle mimic at its far end.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-067
+    milestone: m6
+    title: "Gen-2 6-c: Rose Chapel"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 6-c; new authored course, not a reused placeholder.
+      6-c Rose (pink) | 6-2 ⇢ the dead glowpipe | Crystal bridges that stay solid unlit; chase rails | 6-2, 6-4, 7-2, 7-4, 8-3, sky-4 |
+      Verify switch and permanent saved effect, cache revisit and chapel-free routes; target 60–90 seconds.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-068
+    milestone: m6
+    title: "Gen-2 6-h: Hall of Hums"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 6-h; new authored course, not a reused placeholder.
+      6-h Hall of Hums (Hush House, new, 4.5 min). Exit logic: each door hums a pitch, and the exit is the door that answers the note the chipped haunt sings. Crouch-walk on quiet floors to keep the wallpaper shades asleep. Mid: the organ alcove. Sub: the whispering gallery. Secret (⇢ sky-4): one wall gives no echo. Hit it with Bottled Storm to find the Bypass Valve. Wildwater, "Hush Breaks": every haunt sings at once and the house becomes a chase. Test: a three-note door sequence while a shade stalks her.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-069
+    milestone: m6
+    title: "Gen-2 6-3: Echo Sluice"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 6-3; extend Gen-1 spine 6-3 without confusing it with node ID 6-3.
+      6-3 Echo Sluice (level, Gen-1 6-3, water, 5 min). Subvert noise: gates open to sound (pound, Ballast landing, Bottled Storm), but noise wakes puddle mimics. Mid: the sluice control. Sub: a flooded gallery for the Tidecoat. Secret: the Gear is behind the quietest gate, opened by a single dropped crate. Wildwater, "Sound Made Solid": her footsteps leave solid ring-waves she can stand on. Test: a noise-gate sequence over open water.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-070
+    milestone: m6
+    title: "Gen-2 6-f: Quartz Keep"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 6-f; new authored course, not a reused placeholder.
+      6-f Quartz Keep (fortress, new, 5 min). Ricochet halls. Mid: the cutting room. Sub: a geode vault. Secret: the Gear is behind a three-bounce ricochet. Wildwater, "Crystal Growth": crystals grow where she lands, leaving ledges for the rest of that section. Mid-boss The Echo Warden: it tilts before ringing and repeats her last three actions back at her as shockwaves. Vary your moves and it hits itself. Test: the echo corridor.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-071
+    milestone: m6
+    title: "Gen-2 6-4: The Long Drop"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 6-4; new authored course, not a reused placeholder.
+      6-4 The Long Drop (level, new, descent, 4 min). Introduce a course that goes down. The camera frames below her. The Bellows Glider slows the fall, and Ballast Boots break through crystal floors. Mid: a mid-shaft ledge. Sub: a side cave entered mid-fall. Secret: the Gear is in that cave, entered by gliding against the shaft wind. Wildwater, "Falling Up": gravity reverses and she falls back up the shaft through routes she passed. Test: a choice between gliding and dropping through a field of mimic puddles.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-072
+    milestone: m6
+    title: "Gen-2 6-castle: The Geode Filter"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 6-castle; extend Gen-1 spine 6-4 without confusing it with node ID 6-castle.
+      6-castle The Geode Filter (castle, Gen-1 6-4, 6 min). Mid: the filter bed. Secret: the Gear is in a prism alcove. Wildwater, "Prism Split": she splits into three coloured copies under one control, each lighting a different bridge. Boss Prism Mole: light bends toward the spot it will burrow up through. It digs faster in each phase, and in the last phase it splits the light four ways. Test: the boss.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-073
+    milestone: m6
+    title: "Gen-2 Crystal Underworks: world integration and acceptance"
+    status: waiting
+    depends_on: [t-065, t-066, t-067, t-068, t-069, t-070, t-071, t-072, t-021]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Verify every Crystal Underworks course task and the full connected map; finish hub nodes 6-b Prospector's Cabin, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
+      Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
+      Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
+  - id: t-074
+    milestone: m6
+    title: "Gen-2 7-1: Neon Tiles"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 7-1; extend Gen-1 spine 7-1 without confusing it with node ID 7-1.
+      7-1 Neon Tiles (level, Gen-1 7-1, 4 min). Introduce rooftop speed: momentum on tiles, with sign letters as blinking platforms. Mid: the noodle-stand roof. Sub: attic laundries. Secret: the Gear is up a brass-block high road, or reached with a full-speed long jump. Wildwater, "Neon Rush": the signs come alive and slide, giving a forced-speed rhythm sprint. Test: a blink-timed sign run at full speed.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-075
+    milestone: m6
+    title: "Gen-2 7-2: Chimney Lantern Chase"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 7-2; extend Gen-1 spine 7-2 without confusing it with node ID 7-2.
+      7-2 Chimney Lantern Chase (level, Gen-1 7-2, chase, 4.5 min). Introduce the pursuer: a soot tide rises from the chimneys while chimney spirits arc soot across the climb. Mid: the bell roof, where the tide pauses. Sub: a flue climb. Secret: the Gear is a short detour that costs exactly the slack the tide allows. Wildwater, "Lanterns Fly": every paper lantern lifts off, and she rides the swarm upward ahead of the soot. Test: the last climb, where the tide speeds up.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-076
+    milestone: m6
+    title: "Gen-2 7-3: Midnight Plumbing Bazaar"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 7-3; extend Gen-1 spine 7-3 without confusing it with node ID 7-3.
+      7-3 Midnight Plumbing Bazaar (level, Gen-1 7-3, 5 min). Three-way trade: at the pennant, three vendors each sell a route. The high road costs her current power, the middle road costs Gurgle (he waits at the node), and the low road costs a heart. Secret (⇢ sky-5): refuse all three. A fourth route through the drain grate under the stalls leads to the Bypass Valve on the water tower. Sub: each route is its own room chain. Gear: on the middle route. Wildwater, "Market Folds Up": the stalls fold into one tall tower. Test: whichever route she chose, each ends in its own beat.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-077
+    milestone: m6
+    title: "Gen-2 7-h: The Paper Lantern Teahouse"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 7-h; new authored course, not a reused placeholder.
+      7-h The Paper Lantern Teahouse (Hush House, new, 4.5 min). Exit logic: shadows on the paper screens show the true layout, and sliding a screen redraws the rooms. Tea-kettle knights patrol. Mid: the tea room. Sub: the garden pavilion. Gear: in a room seen only in shadow. Normal exit only. Wildwater, "Shadow Play": she becomes a shadow walking along the screens. Test: a screen-sliding puzzle under a kettle's whistle timer.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-078
+    milestone: m6
+    title: "Gen-2 7-f: Pagoda Keep"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 7-f; new authored course, not a reused placeholder.
+      7-f Pagoda Keep (fortress, new, 5 min). Tiered floors with kettle steam vents. Mid: the third tier. Sub: a bell loft. Secret: the Gear is on the eaves outside. Wildwater, "Steeping": the keep fills with rising tea and floating cups become boats. Mid-boss Sir Steepwell: he whistles before he lunges, and she strikes when the steam stops. In phase two he boils over the floor. Test: steam-timed tiers.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-079
+    milestone: m6
+    title: "Gen-2 7-4: Laundry Line Leap"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 7-4; new authored course, not a reused placeholder.
+      7-4 Laundry Line Leap (level, new, chase plus auto-scroll, 4.5 min). Combine: the Umbrella Dragon's shadow chases her across laundry lines, and it snaps its canopy shut before each dive. Mid: a water-tower roof. Sub: a drying loft. Secret: the Gear hangs from a dive-cut line. Wildwater, "Washday Wind": the laundry inflates into floating sails. Test: three dive dodges on a single line.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-080
+    milestone: m6
+    title: "Gen-2 7-castle: Market Clock Spire"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 7-castle; extend Gen-1 spine 7-4 without confusing it with node ID 7-castle.
+      7-castle Market Clock Spire (castle, Gen-1 7-4, 6 min). Mid: the clock face. Secret: the Gear is on a pendulum. Wildwater, "Hands Move": the clock hands become platforms that turn in real time. Boss The Umbrella Dragon: it snaps its canopy shut right before it dives. In phase two it rains from above. In phase three it fights in the bell cage. Test: the boss.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-081
+    milestone: m6
+    title: "Gen-2 Night Market Rooftops: world integration and acceptance"
+    status: waiting
+    depends_on: [t-074, t-075, t-076, t-077, t-078, t-079, t-080, t-021]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Verify every Night Market Rooftops course task and the full connected map; finish hub nodes 7-s Lantern Stall, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
+      Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
+      Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
+  - id: t-082
+    milestone: m6
+    title: "Gen-2 8-1: Reservoir Assault"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 8-1; extend Gen-1 spine 8-1 without confusing it with node ID 8-1.
+      8-1 Reservoir Assault (level, Gen-1 8-1, 5 min). Test currents: Gurgle, the Tidecoat and Cobalt dams, a W2 remix. Mid: the intake grille. Sub: a pump gallery. Secret: the Gear is in the current of a turbine intake. Wildwater, "Reservoir Empties": the basin drains, leaving a canyon of beached machinery. Test: a crossing of three currents.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-083
+    milestone: m6
+    title: "Gen-2 8-2: The Pump Archives"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 8-2; extend Gen-1 spine 8-2 without confusing it with node ID 8-2.
+      8-2 The Pump Archives (level, Gen-1 8-2, 5.5 min). Every power: each section needs a different power, from power booths. Mid: the reading room. Sub: three framed exhibits she steps into, remixes of 1-1, 3-2 and 5-2. Secret: the Gear needs a Thermos swap mid-jump. Wildwater, "Archives Open": filing drawers slide out as staircases. Test: a six-booth section with one booth broken.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-084
+    milestone: m6
+    title: "Gen-2 8-h: The Curator's Gallery"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 8-h; new authored course, not a reused placeholder.
+      8-h The Curator's Gallery (Hush House, new, 5 min). Exit logic, built on memory: paintings of the seven worlds are doors, and the exit is the painting that matches her current save. A world whose river she has freed is painted with its water running downhill. Mid: the sculpture hall. Sub: the restoration studio. Secret (⇢ 8-castle): the painting of Valveheart's service lift is a back gate past 8-f and 8-3, a deliberate replay shortcut that still leads to the full boss. Wildwater, "Paint Runs": the paintings drip and flood the gallery with paint currents. Test: a sequence of four paintings.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-085
+    milestone: m6
+    title: "Gen-2 8-f: Spillway Bastion"
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-036, t-044, t-053, t-061, t-070, t-078]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 8-f; new authored course, not a reused placeholder.
+      8-f Spillway Bastion (fortress, new, 5.5 min). A reversing spillway. Mid: the gatehouse. Sub: the overflow tunnels. Secret: the Gear is behind the spillway curtain. Wildwater, "Backflow": the spillway runs uphill as a moving staircase. Mid-boss Undercurator Ewer: bows before each pour. In phase two Ewer does the seven earlier mid-bosses' tricks in miniature, in order. Test: the medley.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-086
+    milestone: m6
+    title: "Gen-2 8-3: The Sky Siphon"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 8-3; extend Gen-1 spine 8-3 without confusing it with node ID 8-3.
+      8-3 The Sky Siphon (level, Gen-1 8-3, vertical gauntlet, 6 min). A climb up the inside of the siphon using updrafts, pistons, boots and Rose rails. Mid: the halfway valve. Sub: three side chambers. Secret: the Gear is outside the siphon on a window ledge. Wildwater, "Siphon Stalls": the water hangs in a column she swims up. Test: a full-stack climb with no power booths.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-087
+    milestone: m6
+    title: "Gen-2 8-castle: Valveheart"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 8-castle; extend Gen-1 spine 8-4 without confusing it with node ID 8-castle.
+      8-castle Valveheart (castle, Gen-1 8-4, 6 min plus the escape). Mid: the heart gate (a back-gate entry starts here). Secret: the Gear is in Teo's cell. Boss Lady Spigot: whichever valve hisses is the one she opens. Her three phases echo the worlds. In phase three Teo signals from inside and opens a valve on her cue. Wildwater, "Teo's Tap": Teo turns the Wild Tap from inside, and the citadel goes Downstream for the escape. The Pearl is waiting at the outflow. Test: the escape run, then the reunion.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-088
+    milestone: m6
+    title: "Gen-2 Stardrain Citadel: world integration and acceptance"
+    status: waiting
+    depends_on: [t-082, t-083, t-084, t-085, t-086, t-087, t-021]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Verify every Stardrain Citadel course task and the full connected map; finish hub nodes 8-s The Last Tap Room, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
+      Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
+      Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
+  - id: t-089
+    milestone: m6
+    title: "Gen-2 sky-1: Lamplight Rapids"
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-034]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md sky-1; new authored course, not a reused placeholder.
+      sky-1 Lamplight Rapids (spout from 2-h). Rising rapids ridden on driftwood and Gurgle, using 2-1's pier rooms. Cobalt blocks add rests. Wildwater, "Rapids Freeze": the rapids freeze into ice slides. Test: a current-switch slalom.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-090
+    milestone: m6
+    title: "Gen-2 sky-2: Orchard Updraft"
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-043]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md sky-2; new authored course, not a reused placeholder.
+      sky-2 Orchard Updraft (spout from 3-3). Springfruit in wind, opening on 3-1's slope. Secret (⇢ w6-start downspout): the Bypass Valve is under the lowest cloud. Wildwater, "Fruit Becomes Moons": fruit orbits her in low gravity. Test: a springfruit chain in a crosswind.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-091
+    milestone: m6
+    title: "Gen-2 sky-3: Cloudwell"
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-058]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md sky-3; new authored course, not a reused placeholder.
+      sky-3 Cloudwell (spout from 5-2). Glider endurance through 5-2's corridors turned vertical. Wildwater, "Well Fills": a well of cloud water to swim through. Test: one glide with three gauge refills.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-092
+    milestone: m6
+    title: "Gen-2 sky-4: Prism Rain"
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-068]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md sky-4; new authored course, not a reused placeholder.
+      sky-4 Prism Rain (spout from 6-h). 6-2's lit bridges in falling rain, with Rose rails. Secret (⇢ w8-start downspout): a ricochet-revealed valve. Wildwater, "Rain Splits Light": each raindrop becomes a coloured platform. Test: a pulse-bridge run in rain.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-093
+    milestone: m6
+    title: "Gen-2 sky-5: Lantern Comet"
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-076]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md sky-5; new authored course, not a reused placeholder.
+      sky-5 Lantern Comet (spout from 7-3). A night chase of 7-1's sign run along a comet tail. Wildwater, "Tail Catches": she rides the comet. Test: a forced-speed run.
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-094
+    milestone: m6
+    title: "Gen-2 sky-6: The Headwater"
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-089, t-090, t-091, t-092, t-093]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md sky-6; new authored course, not a reused placeholder.
+      sky-6 The Headwater opens from sky-5's normal exit. Clearing it switches on Downstream mode (§6).
+      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
+      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+  - id: t-095
+    milestone: m6
+    title: "Gen-2 Upstream Sky: world integration and acceptance"
+    status: waiting
+    depends_on: [t-089, t-090, t-091, t-092, t-093, t-094, t-021]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Verify every Upstream Sky course task and the full connected map; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
+      Verify all five upspouts and both bidirectional downspouts, expert chain, Headwater unlock, Downstream persistence and hidden coda.
+      Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
