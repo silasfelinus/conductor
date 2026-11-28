@@ -1,0 +1,69 @@
+name: Tactics Origin Arena Media Proof
+
+# Only the 45 dedicated origin paintings. Reuse the private byte, gameplay
+# URL and visibility checks; never submit a render or upload private media.
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/tactics-origin-arena-media-proof.yml"
+      - "projects/every-villain-tactics/art/ORIGIN-ARENAS-*-ROUND-1.yaml"
+      - "scripts/export_verified_tactics_arenas.py"
+  workflow_dispatch:
+
+concurrency:
+  group: tactics-origin-arena-media-proof
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  verify-origin-arenas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KR_BASE_URL: https://kindrobots.org
+      KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install verification dependencies
+        run: pip install pyyaml pillow pytest
+      - name: Verify receipt and media contracts
+        run: |
+          python -m pytest -q tests/test_prom_tactics_media_verification.py tests/test_tactics_runtime_media.py tests/test_prove_private_media_ledgers.py tests/test_export_verified_tactics_arenas.py
+      - name: Check production credential without revealing it
+        run: |
+          if [ -z "$KR_API_TOKEN" ]; then
+            echo "::error::Production media token is unavailable."
+            exit 1
+          fi
+      - name: Verify 45 original arena source images, runtime URLs and private access
+        run: |
+          python scripts/prove_private_media_ledgers.py \
+            --ledger projects/every-villain-tactics/art/ORIGIN-ARENAS-ACCIDENT-ROUND-1.yaml:5 \
+            --ledger projects/every-villain-tactics/art/ORIGIN-ARENAS-MAGIC-ROUND-1.yaml:8 \
+            --ledger projects/every-villain-tactics/art/ORIGIN-ARENAS-MUTANT-ROUND-1.yaml:8 \
+            --ledger projects/every-villain-tactics/art/ORIGIN-ARENAS-TECH-ROUND-1.yaml:8 \
+            --ledger projects/every-villain-tactics/art/ORIGIN-ARENAS-ALIEN-ROUND-1.yaml:8 \
+            --ledger projects/every-villain-tactics/art/ORIGIN-ARENAS-PSYCHIC-ROUND-1.yaml:8 \
+            --write-evidence --require-private \
+            --checkpoint-message "chore: checkpoint Tactics origin arena private media proof [skip ci]"
+      - name: Generate the complete 48-stage runtime receipt registry
+        run: |
+          python scripts/export_verified_tactics_arenas.py --out "$RUNNER_TEMP/verifiedArenaReceipts.generated.ts"
+          python -c 'from scripts.export_verified_tactics_arenas import PROJECT, STAGES_BY_ASSET, receipts_from_ledgers; receipts = receipts_from_ledgers(PROJECT); assert len(receipts) == 48 and set(receipts) == set(STAGES_BY_ASSET.values()), "Missing verified origin arena receipts"; assert len({r["imageId"] for r in receipts.values()}) == 48, "Duplicate image IDs"; print("VERIFIED_ORIGIN_ARENAS=48")'
+      - name: Attach receipt registry only (no private image bytes)
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-tactics-origin-arena-receipts
+          path: ${{ runner.temp }}/verifiedArenaReceipts.generated.ts
+          if-no-files-found: error
+          retention-days: 7
