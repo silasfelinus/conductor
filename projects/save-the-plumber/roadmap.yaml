@@ -483,14 +483,11 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: review
-    owner: worker
-    claimed_by: plumber-attic-20261128-7a4d2f
-    claimed_at: '2026-11-28T22:21:33.547Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-11-28T22:23:00.638Z'
+    updated: '2026-11-28T22:45:14.365Z'
     note: |-
       Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
 
@@ -565,6 +562,8 @@ tasks:
       Verified kind_robots#6094 merged at 3db1874f after thirteen exact-head implementation workflows and branch janitor succeeded on 9f0de015. Rustbolt timed Gear, collection and map persistence delivered. Remaining authored beats, art and timing acceptance remain. Deployment unverified.
 
       App branch worker/save-the-plumber-t-021-attic-7a4d2f at 106a155f2860044210f260ffeed521bf3e314be6 adds climbable attic ladder, Bottled Storm pickup, physical wallpaper panel opened only by a storm gust, and gated hidden exit to Tinker's Cottage. Existing map/save regression now exercises ladder, power pickup, gust, opened collision and walking into the secret exit using input instead of teleporting directly to it. Scoped three-file diff verified; runtime CI pending. Cellar, wallpaper shades, final hallway drip changes and original art/timing acceptance remain.
+
+      Verified kind_robots#6112 merged at 361b3503 after thirteen exact-head implementation workflows succeeded on 56eb37ac. Attic ladder, storm pickup, gust-opened secret wallpaper and actual-input map regression delivered. Remaining cellar, shades, final hallway and full art/timing acceptance. Deployment unverified.
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2-4: Tideglass Marina, Lantern Orchard, Clockwork Fair"
