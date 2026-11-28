@@ -1336,3 +1336,21 @@ Branch worker/kr-arcade-t076-campaign-qa-61da9f, head a747e482. Scripted campaig
 
 #6084 merged eb644ca4, final head 05369910 with TypeScript, all four contract shards, actual Chromium cabinet checks and branch prune green. Scripted campaign covers 37 events, 12 Marshal encounters, all four bows, both endings, Encore, checkpoint persistence; existing geometry and hazard suites pass. Scripted actor staging is intentional, not an unassisted pilot. Saturated glowbug respawn, mirrored spiral and phase-specific conveyor fixes shipped. Slice 4 social modes remain t-077; no human gate.
 <!-- note:end t-076 -->
+
+## t-081 — Brick Bloom depth slice 4: Night Bloom House, the Conservatory and the endings
+
+<!-- note:begin t-081 -->
+CABINETS.md section 11, Brick Bloom (Breakout / Arkanoid riff), slice 4 of 5: Night Bloom House, the Conservatory and the endings. The upgrade is "The Glasshouse Grand Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug brick-bloom). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Added nine authored Night Bloom walls with branching vents, fifth golden seed vault, lantern and glow lighting, three-phase Gloom Bloom with four guards, timed shutters and bed-smothering cloud attacks, updated existing route tests and new regression suite. Branch worker/kr-arcade-t081-night-7e4b19. Switch crates, moth, secret Conservatory/Thorn, endings and Second Bloom remain; requeue after CI and merge.
+
+PR kind_robots#5698 merged at 5a43a5faa6d5f658b830120555b8053177303afd; nine final-head workflows passed. Night Bloom House and Gloom Bloom shipped. Switch crates, moth, secret Conservatory/Thorn, endings and Second Bloom remain.
+
+#6072: nine branching Moonflower Conservatory walls, five-seed unlock, Thorn opponent paddle and root guard, normal and true credits/trophies, Second Bloom mirrors and faster ball, validated legacy and secret saves. Focused contracts added. CI pending. Remaining switch crates, moth, further mechanic remix and actual ball play QA; no human gate.
+
+#6072 merged 8c4e2143 on green checks, including Brick Bloom campaign job 140958634222. Secret route, Thorn, credits and Second Bloom verified. Remaining switch crates, moth and campaign QA.
+
+Branch worker/kr-arcade-t081-night-switch-moth-22b7e1, head 4cde5b2a. Authored red/blue switch crates with colour-specific pass-through bolts, moth hover/lock/dive attraction and capture, returning pests across Night Bloom and Conservatory walls, mirrored ring placement, richer secret-house seed drops, focused engine contracts. CI pending; check actual campaign QA before closing.
+
+Full slice delivered in kind_robots#5698, #6072, #6089 and #6095. The final repair #6095 merged at 8d5fa3ca; all substantive checks green, including dedicated Brick Bloom campaign job 140991036311. Night Bloom switches/moth, Gloom Bloom, Conservatory/Thorn, both endings and Second Bloom covered. Human playtesting follows the roadmap.
+<!-- note:end t-081 -->
