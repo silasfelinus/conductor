@@ -14,12 +14,13 @@ Files in this folder:
 
 | File | What it is |
 |---|---|
-| `ecosystem.config.js` | pm2 process definitions for `comfyui` (plus opt-in `kr-relay` and `kr-download`) |
+| `ecosystem.config.js` | pm2 process definitions for `comfyui` (plus opt-in `kr-relay`, `kr-download` and `kr-lora-train`) |
 | `healthcheck.ps1` | optional watchdog — probes the HTTP health endpoints and `pm2 restart`s a hung process |
 | `restore-shares.ps1` | logon-time repair for **this box's** SMB drive letters after *it* reboots (healthcheck covers the NAS going away while this box stays up) |
 | `preflight.ps1` | read-only "if I reboot now, does it all come back?" check — verifies the **saved** state (persistent mappings, `dump.pm2` and its env), not just the running state |
 | `relay_agent.py` | pull-based bridge: claims ArtJobs from kind_robots and drives local ComfyUI (enable after art-generator-connect/t-010 deploys) |
 | `relay_download_agent.py` | pull-based model downloader: claims queued LoRA/checkpoint downloads, fetches them onto the engine dirs, and catalogs them as Resources (the `kr-download` app) |
+| `lora_train_agent.py` | pull-based LoRA trainer for Admin > LoRA Studio: claims queued trainings, pauses the art queue while it holds the card, trains with kohya sd-scripts, registers the LoRA and resumes the queue (the opt-in `kr-lora-train` app) |
 | `watch-comfy-spawn.ps1` | diagnostic: records which process launches a second ComfyUI, captured while the spawner is still alive |
 | `watch-window-spawn.ps1` | diagnostic: records which process opens each new console window on the desktop (the "cmd popups" triage), with parent chain and redacted command lines |
 | `start-engines.bat` | double-click launcher: starts both engines (no-op if running) and attaches the live log stream — the old bats' echo, without owning the processes |
