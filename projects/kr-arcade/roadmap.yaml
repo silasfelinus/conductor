@@ -1293,7 +1293,7 @@ tasks:
   - id: t-077
     milestone: m8
     title: "Ribbon Riders depth slice 4: The people slice"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-076
@@ -1305,10 +1305,9 @@ tasks:
       kind_robots#6096 squash-merged b42ab019 after updating branch from main (base-only Brick Bloom failure fixed by #6095). All latest-head checks green including Chromium cabinet suites. Partial: four seats and co-op Festival play; Versus, rule toggles, Midnight Marathon, Time Trial ghost and medals remain.
 
       Partial slice: versus best of five, unlocked arena selector, bot fill, four rule toggles, unranked match results and regression contracts on worker/kr-arcade-t077-versus-b6e9f4. Midnight Marathon, Time Trial ghost and medals remain; requeue after verified merge.
-    updated: '2026-11-28T20:53:00Z'
-    owner: worker
-    claimed_by: krarcade-t077-20261128-2049-b6e9f4
-    claimed_at: '2026-11-28T20:49:00Z'
+
+      kind_robots#6106 merged at a5bfa1e8; final head checks green including Chromium job 141129890713. Versus delivered; Midnight Marathon, Time Trial ghost and medals remain.
+    updated: '2026-11-28T22:28:00Z'
 
   - id: t-078
     milestone: m8
@@ -1377,7 +1376,7 @@ tasks:
   - id: t-082
     milestone: m8
     title: "Brick Bloom depth slice 5: Two paddles and the modes"
-    status: review
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: t-081
@@ -1385,10 +1384,12 @@ tasks:
       CABINETS.md section 11, Brick Bloom (Breakout / Arkanoid riff), slice 5 of 5: Two paddles and the modes. The upgrade is "The Glasshouse Grand Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug brick-bloom). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
 
       Partial slice: shared-lane two-seat co-op, independent controls and sticky ownership, alternating pollen-chain passes, shared seed and boss interactions, distinct paddle render and contracts on worker/kr-arcade-t082-coop-73af9c. Pollen Duel, Endless Greenhouse, Daily Wall, Time Attack and medals remain; requeue after verified merge.
+
+      kind_robots#6110 merged at 43160a2a; final head checks green including Chromium job 141130920611. Co-op delivered; Pollen Duel, Endless Greenhouse, Daily Wall, Time Attack and medals remain.
+    updated: '2026-11-28T22:29:00Z'
     owner: worker
-    claimed_by: krarcade-t082-20261128-73af9c
-    claimed_at: '2026-11-28T21:44:10Z'
-    updated: '2026-11-28T21:46:29Z'
+    claimed_by: krarcade-t082-duel-20261128-1fa93d
+    claimed_at: '2026-11-28T22:29:00Z'
 
   - id: t-083
     milestone: m8
