@@ -331,6 +331,54 @@ module.exports = {
       // twice per line, and pm2's own stamp carries no offset -- strictly worse
       // than ours. One stamp, ours, leading the line so `cut -d' ' -f1` gets it.
       time: false
+    },
+
+    // kr-lora-train — LoRA Studio training agent (Admin > LoRA Studio). Claims
+    // queued trainings via /api/lora/training/claim, pulls the chosen images,
+    // pauses the ArtJob queue while it holds the card, trains with kohya
+    // sd-scripts (KR_SD_SCRIPTS, the same venv train_all.ps1 set up), registers
+    // the file through lora_import_agent's scanner/importer, reports the
+    // Resource id, and resumes the queue. See lora_train_agent.py's docstring.
+    //
+    // Opt-in, like the relay:
+    //   pm2 start ecosystem.config.js --only kr-lora-train
+    //   pm2 save
+    // Optional: setx KR_LORA_TRAIN_HOURS "22-7" to start trainings only overnight.
+    // FLUX trainings also need KR_FLUX_CLIP_L, KR_FLUX_T5XXL and KR_FLUX_AE.
+    {
+      name: 'kr-lora-train',
+      cwd: __dirname,
+      script: 'C:/Python312/python.exe',
+      args: 'lora_train_agent.py',
+      interpreter: 'none',
+      windowsHide: true,
+      autorestart: true,
+      restart_delay: 30000,
+      kill_timeout: 10000,
+      env: {
+        KR_RELAY_TOKEN: process.env.KR_RELAY_TOKEN || '',
+        KR_BASE_URL: 'https://kindrobots.org',
+        KR_ENGINE_MODEL_ROOT: KR_ENGINE_MODEL_ROOT,
+        KR_MODEL_ROOT: process.env.KR_MODEL_ROOT || KR_ENGINE_MODEL_ROOT,
+        KR_LORA_DIR: process.env.KR_LORA_DIR || `${KR_ENGINE_MODEL_ROOT}/Lora`,
+        KR_SD_SCRIPTS: process.env.KR_SD_SCRIPTS || 'D:/ai/sd-scripts',
+        KR_LORA_TRAIN_WORK: process.env.KR_LORA_TRAIN_WORK || 'D:/ai/lora-train',
+        KR_LORA_TRAIN_POLL_SECONDS:
+          process.env.KR_LORA_TRAIN_POLL_SECONDS || '60',
+        KR_LORA_TRAIN_HOURS: process.env.KR_LORA_TRAIN_HOURS || '',
+        KR_LORA_TRAIN_STOP_RELAY: process.env.KR_LORA_TRAIN_STOP_RELAY || '',
+        KR_FLUX_CLIP_L: process.env.KR_FLUX_CLIP_L || '',
+        KR_FLUX_T5XXL: process.env.KR_FLUX_T5XXL || '',
+        KR_FLUX_AE: process.env.KR_FLUX_AE || '',
+        CACHE_DB: process.env.CACHE_DB || `${LOG_DIR}/.lora-cache.sqlite`,
+        KR_CIVITAI_TOKEN:
+          process.env.CIVITAI_TOKEN || process.env.KR_CIVITAI_TOKEN || '',
+        PYTHONIOENCODING: 'utf-8'
+      },
+      out_file: `${LOG_DIR}/kr-lora-train.out.log`,
+      error_file: `${LOG_DIR}/kr-lora-train.err.log`,
+      merge_logs: true,
+      time: false
     }
   ]
 }

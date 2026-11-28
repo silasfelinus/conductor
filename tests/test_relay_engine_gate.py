@@ -429,13 +429,14 @@ class EcosystemConfigTests(unittest.TestCase):
 
     def test_every_python_app_forces_utf8_stdout(self):
         config = (HOME_SERVER / "ecosystem.config.js").read_text(encoding="utf-8")
-        # Crude but honest: one env block per app, and all three are Python.
+        # Crude but honest: one env block per app, and every app is Python.
         # kr-relay and kr-download carried this since 2026-08-13; comfyui,
         # which loads the third-party custom nodes whose banners we do not
-        # control, did not -- and it is the one that died of it.
+        # control, did not -- and it is the one that died of it. kr-lora-train
+        # (2026-11-28) made it four, so count the apps rather than a constant.
         self.assertEqual(
             config.count("PYTHONIOENCODING: 'utf-8'"),
-            3,
+            config.count("      name: '"),
             "every pm2 Python app needs PYTHONIOENCODING; comfyui is the one "
             "that crash-looped without it (2026-09-02)",
         )

@@ -4,6 +4,38 @@ Silas, 2026-10-07: *"go ahead with the LoRA sets"*. The trainer is **kohya sd-sc
 12 GB card). Neither Conductor nor Kind Robots trains LoRAs. `lora-ingestion` only registers finished `.safetensors`
 files, and `model-builder` is a record builder. So agents build the datasets and Silas runs the training.
 
+## The automated path: LoRA Studio (2026-11-28)
+
+Silas, 2026-11-28: *"I would like Claude to be able to create LoRAs for me, and for me to have a front end LoRA
+manager in admin."* Training no longer needs a paste on the box. The hand-run steps below stay as the fallback.
+
+- **Kind Robots, Admin > LoRA Studio** (`/admin/lora-studio`). Every `images/lora/<folder>/` on the media share shows
+  up as a folder waiting to become a LoRA. Make LoRA picks images (and uploads more), captions each one, sets the
+  trigger word, base model and kohya settings, and queues a `LoraTraining` row. Existing LoRAs such as the five Zuzu
+  cast LoRAs can be adopted so they get samples and a retrain path. Training sets are admin-only on `/images`.
+- **The render box, `kr-lora-train`** (`ops/home-server/lora_train_agent.py`, opt-in pm2 app). It claims the request,
+  writes the dataset with an absolute `image_dir`, pauses the ArtJob queue through `/api/art/queue/control` (the site
+  shows why), waits for ComfyUI to go idle and frees its VRAM, runs the same sd-scripts venv `train_all.ps1` set up,
+  registers `<trigger>_v<version>.safetensors` through `lora_import_agent`'s scanner/importer, and resumes the queue
+  (only when it paused it, and on startup after a crash). Progress, loss and the log tail stream to the page; Cancel
+  stops the trainer.
+- **Samples.** When training completes, Kind Robots marks the Resource private with its trigger and category and
+  queues example renders in a spread of styles (photo, watercolor, anime, oil, comic ink, 3D, sketch, pixel art,
+  neon noir, stained glass, claymation, woodblock) on the base checkpoint, and on extra checkpoints if asked, through
+  `/api/art/enqueue`, at priority 100 like project ledgers.
+
+To turn it on, once, in PowerShell on the box:
+
+```powershell
+cd <conductor checkout>\ops\home-server
+git pull
+pm2 start ecosystem.config.js --only kr-lora-train
+pm2 save
+```
+
+Optional: `setx KR_LORA_TRAIN_HOURS "22-7"` (then restart the app from a new shell) starts trainings only overnight.
+An agent can queue a training the same way the page does: `POST /api/lora/training` with `submit: true`.
+
 ## What an agent builds
 
 ```
