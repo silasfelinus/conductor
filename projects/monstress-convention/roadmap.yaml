@@ -271,41 +271,15 @@ tasks:
   - id: t-014
     milestone: m3
     title: "Produce first motel/cast art batch with verified ArtJob and ArtImage ledger"
-    status: claimed
+    status: ready
     depends_on: t-001
-    owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Art production may start before story-engine completion. Use ART-PIPELINE.md,
-      CHARACTER-LOOKBOOK.md and shipped Series Bible prompt lanes to queue a scoped
-      first batch of character model sheets, ghost/victim expressions and essential
-      Chapter 1 motel scene paintings, with 2D/3D cutscene plans. Record request,
-      model, checkpoint, edition, ArtJob, ArtImage and verified final URL in the art
-      ledger; queued is not delivered. Reuse the painted title/Play hero, approved
-      mature splash and Studio art already shipped in kind_robots#4992/#5010/#5012;
-      no duplicate generation. Separate mature private images from general-safe
-      assets in every request. A completed first batch unblocks t-009 for scene
-      integration, not a claim that all later chapter art is finished.
-      2026-11-22 PT: Iris and Norb redesigned (CHARACTER-LOOKBOOK "The two leads");
-      series-bible portraits now send identity tags to Illustrious lanes and use each
-      lead's signature expression. Re-request both lead portraits before their LoRA
-      datasets.
-      2026-11-27 PT: QUEUED, not delivered. art/CH1-CAST-AND-MOTEL-R1.yaml (general
-      edition, private, priority 60, auto_submit) asks for 18 cells: redesigned Iris and
-      Norb dialogue portraits (krea2) and plain-grey turnarounds (flux2) for the face
-      pick, Odette/Violet ghost expression sheets and stage figures, Marta/Dolores/Gavin
-      stage figures, and seven unpeopled Chapter 1 room backgrounds (exterior, office,
-      ice alcove, balcony, Room 205 with covered victims, 207, 204). Remaining: record
-      ArtJob/ArtImage ids and verified final URLs, Silas's face pick, then LoRA datasets.
-      2026-11-28 PT: all 18 cells DONE (ArtImages 280896-280913) and in the game via t-017
-      (kind_robots#6027). Face pick made by Silas: "As usual, krea2 gives us the best designs for
-      both" — canonical faces are the krea2 portraits, Iris 280896 and Norb 280897; the flux2
-      turnarounds 280912/280913 are not used. Remaining: the ten-shot lead LoRA datasets, built
-      from those two krea2 designs.
-    updated: '2026-11-28T20:46:56Z'
-    claimed_by: 20261128T2030Z-t014-lora-n3d
-    claimed_at: '2026-11-28T20:46:56Z'
+    note: |-
+      Art production may start before story-engine completion. Use ART-PIPELINE.md, CHARACTER-LOOKBOOK.md and shipped Series Bible prompt lanes to queue a scoped first batch of character model sheets, ghost/victim expressions and essential Chapter 1 motel scene paintings, with 2D/3D cutscene plans. Record request, model, checkpoint, edition, ArtJob, ArtImage and verified final URL in the art ledger; queued is not delivered. Reuse the painted title/Play hero, approved mature splash and Studio art already shipped in kind_robots#4992/#5010/#5012; no duplicate generation. Separate mature private images from general-safe assets in every request. A completed first batch unblocks t-009 for scene integration, not a claim that all later chapter art is finished. 2026-11-22 PT: Iris and Norb redesigned (CHARACTER-LOOKBOOK "The two leads"); series-bible portraits now send identity tags to Illustrious lanes and use each lead's signature expression. Re-request both lead portraits before their LoRA datasets. 2026-11-27 PT: QUEUED, not delivered. art/CH1-CAST-AND-MOTEL-R1.yaml (general edition, private, priority 60, auto_submit) asks for 18 cells: redesigned Iris and Norb dialogue portraits (krea2) and plain-grey turnarounds (flux2) for the face pick, Odette/Violet ghost expression sheets and stage figures, Marta/Dolores/Gavin stage figures, and seven unpeopled Chapter 1 room backgrounds (exterior, office, ice alcove, balcony, Room 205 with covered victims, 207, 204). Remaining: record ArtJob/ArtImage ids and verified final URLs, Silas's face pick, then LoRA datasets. 2026-11-28 PT: all 18 cells DONE (ArtImages 280896-280913) and in the game via t-017 (kind_robots#6027). Face pick made by Silas: "As usual, krea2 gives us the best designs for both" — canonical faces are the krea2 portraits, Iris 280896 and Norb 280897; the flux2 turnarounds 280912/280913 are not used. Remaining: the ten-shot lead LoRA datasets, built from those two krea2 designs.
+
+      Lead LoRA datasets QUEUED, not delivered: conductor#8187 (squash f1e63ef0) adds art/LEADS-LORA-DATASET-R1.yaml (round monstrique-leads-lora-dataset-1, krea2, general, private, priority 60, auto_submit; 20 cells mc-lora-iris-*/mc-lora-norb-*, seeds 1149001-1149020: front/three-quarter/profile/back turnarounds, front bust, signature bust, walk, point, sit, signature prop, all on plain grey, described from canonical krea2 portraits 280896/280897 in the shipped-rig wording) and lora/LEADS-LORA-SETS.yaml (build_lora_dataset.py spec, triggers mnstq_iris/mnstq_norb, ledger+ledger_key images, dry-run parses with 20 renders pending). Remaining: ArtJob receipts and DONE ArtImages, Silas approves every dataset image (human gate), build + train.ps1 on the render box, register via lora_import_agent.py and mark trained. Doubt for Silas: Norb lens side (right per rig, lookbook says left); train.ps1 is SDXL so the LoRAs stack on Illustrious lanes, not krea2.
+    updated: '2026-11-28T21:20:51Z'
   - id: t-017
     milestone: m3
     title: "Chapter 1 delivered art in the game: painted rooms, cast figures, walk areas refit"
