@@ -47,3 +47,15 @@ Silas, 2026-11-27 PT: one front-end page in Projects with an admin-visible link 
 2026-11-27 PT: merged in kind_robots#6003 (merge 311c4816; all 22 checks green on its head). Merged is not deployed. Remaining after deploy: load /play/tarot on kindrobots.org at 390/768/1440, confirm the Projects tab entry and liveUrl, and that visitors see only approved art.
 2026-11-28 PT verified on production: https://kindrobots.org/play/tarot returns 200 at 390/768/1440, all six tabs (Readings, Horoscope, Chart, Deck, Collection, Circle) render with no page errors or horizontal overflow, settings persist across reload, the reader serves no unapproved art (public reader API returns only APPROVED art; none approved yet), and the Project row has liveUrl /play/tarot, channel projects, tab tarot. The slug-as-title presentation fix is in kind_robots#6062.
 <!-- note:end t-011 -->
+
+## t-002 — Optional owner direction on stylistic themes and release plan
+
+<!-- note:begin t-002 -->
+FOR SILAS: Development continues. Confirm or adjust design as desired; printing, checkout and product publication are separately gated.
+
+Gate re-triage 2026-11-20 PT (reviewer session 2026-11-20T1800Z-reviewer-q72wqt): still a genuine soft creative-approval gate. It asks for Silas's optional stylistic/release direction. No CONTROL.md note or notes_from_silas answers it, no task depends on it, and t-004/t-010 stay claimable. There is no written agent recommendation, so the 7-day adoption rule doesn't apply. Stamped gate_rechecked.
+
+2026-11-28 PT: answered (notes_from_silas). Styles: Kind Robots in Storybook Watercolor (approved), SuperKate and
+Zuzu in Gilded Art Nouveau with SuperKate's shape and Zuzu's in-world cast LoRA fixed. Release plan: a playable
+digital experience ready for human playtests; print and the giftshop are off this roadmap.
+<!-- note:end t-002 -->
