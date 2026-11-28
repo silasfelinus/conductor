@@ -1,0 +1,394 @@
+# MONSTRIQUE lead identity LoRA datasets (monstress-convention t-014 remainder; ART-PIPELINE.md "LoRA plan").
+# Build with: python scripts/build_lora_dataset.py projects/monstress-convention/lora/LEADS-LORA-SETS.yaml --out DIR
+# (--dry-run prints the captions and reports renders that have not landed yet).
+#
+# Source renders: ../art/LEADS-LORA-DATASET-R1.yaml, ten krea2 model-sheet renders per lead on plain grey, drawn
+# from the canonical krea2 portraits Silas picked 2026-11-28 PT ("As usual, krea2 gives us the best designs for
+# both"): Iris ArtImage 280896, Norb ArtImage 280897. Each image is taken by `ledger` + `ledger_key` once
+# enqueue_art_requests.py --status has filled the cell's art_image_id.
+# Triggers: mnstq_iris, mnstq_norb. Captions are the trigger, the identity tags, then each image's own tags for
+# what the LoRA must not absorb (view, framing, pose, expression, background, drawing style).
+#
+# Status per character: dataset-needed -> dataset-ready -> training -> trained. It stays dataset-needed until the
+# twenty renders are delivered and approved.
+# HUMAN GATE: Silas approves every dataset image before training. Generated is not approved; a rejected image is
+#   re-rendered (new seed, same ledger) and swapped here before the build.
+# Training: no trainer runs in Conductor or Kind Robots. Silas runs the built train.ps1 (or train_all.ps1) on the
+#   render box with kohya sd-scripts; see projects/comic-creator/docs/lora-training.md. train.ps1 trains an SDXL
+#   LoRA on base_model below, so the result stacks on the SDXL (Illustrious) lanes, not on the krea2 lane the
+#   dataset is painted on; a krea2-lane LoRA would need a different trainer, which this builder does not write.
+# Registration: finished .safetensors land in output_dir, the LoRA import inbox, where
+#   ops/home-server/lora_import_agent.py registers them as Kind Robots LoRA resources. Only then does a character
+#   move to `trained` and the composer stack it through the enqueue `loras` field.
+base_model: D:\comfy\comfy-fast\models\checkpoints\Illustrious\arthemyWesternArt_v30.safetensors
+output_dir: D:\comfy\comfy-fast\models\Lora\import
+characters:
+- key: iris
+  name: Iris Quill
+  trigger: mnstq_iris
+  class: woman
+  repeats: 10
+  status: dataset-needed
+  identity:
+  - 1girl
+  - adult woman
+  - curvy
+  - wide hips
+  - pale skin
+  - blush
+  - black hair
+  - white streak
+  - streaked hair
+  - shoulder-length hair
+  - messy hair
+  - swept bangs
+  - winged eyeliner
+  - berry lipstick
+  - gold hoop earrings
+  - bandaid on neck
+  - pink trench coat
+  - belted coat
+  - black crop top
+  - high-waist skirt
+  - black pencil skirt
+  - fishnet pantyhose
+  - black ankle boots
+  - press pass
+  images:
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-iris-front
+    tags:
+    - front view
+    - facing viewer
+    - full body
+    - standing
+    - a-pose
+    - closed mouth
+    - smile
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-iris-three-quarter
+    tags:
+    - three-quarter view
+    - facing right
+    - full body
+    - standing
+    - closed mouth
+    - smile
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-iris-profile
+    tags:
+    - from side
+    - profile
+    - facing right
+    - full body
+    - standing
+    - closed mouth
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-iris-back
+    tags:
+    - from behind
+    - back view
+    - full body
+    - standing
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-iris-bust-front
+    tags:
+    - front view
+    - facing viewer
+    - portrait
+    - upper body
+    - head and shoulders
+    - closed mouth
+    - smile
+    - looking at viewer
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-iris-bust-sass
+    tags:
+    - three-quarter view
+    - facing right
+    - portrait
+    - upper body
+    - head and shoulders
+    - raised eyebrow
+    - crooked grin
+    - smirk
+    - teeth
+    - head tilt
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-iris-walk
+    tags:
+    - three-quarter view
+    - facing right
+    - full body
+    - walking
+    - mid-stride
+    - grin
+    - arms swinging
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-iris-point
+    tags:
+    - three-quarter view
+    - facing right
+    - full body
+    - standing
+    - pointing
+    - hand on hip
+    - grin
+    - leaning forward
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-iris-sit
+    tags:
+    - three-quarter view
+    - full body
+    - sitting
+    - on cube
+    - crossed legs
+    - chin rest
+    - grin
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-iris-prop
+    tags:
+    - three-quarter view
+    - facing right
+    - full body
+    - standing
+    - legs apart
+    - holding camera
+    - vintage camera
+    - flash bulb
+    - camera to eye
+    - one eye closed
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+- key: norb
+  name: Norb Vale
+  trigger: mnstq_norb
+  class: man
+  repeats: 10
+  status: dataset-needed
+  identity:
+  - 1boy
+  - adult man
+  - middle-aged
+  - dwarfism
+  - short stature
+  - stocky
+  - big head
+  - brown hair
+  - grey temples
+  - messy hair
+  - wrinkled brow
+  - big nose
+  - pink nose
+  - ruddy cheeks
+  - stubble
+  - round glasses
+  - wire glasses
+  - magnifying lens over right eye
+  - magnified eye
+  - pink t-shirt
+  - charcoal suit jacket
+  - grey bow tie
+  - grey trousers
+  - brown shoes
+  - yellow rubber gloves
+  images:
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-norb-front
+    tags:
+    - front view
+    - facing viewer
+    - full body
+    - standing
+    - a-pose
+    - closed mouth
+    - smile
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-norb-three-quarter
+    tags:
+    - three-quarter view
+    - facing right
+    - full body
+    - standing
+    - closed mouth
+    - smile
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-norb-profile
+    tags:
+    - from side
+    - profile
+    - facing right
+    - full body
+    - standing
+    - closed mouth
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-norb-back
+    tags:
+    - from behind
+    - back view
+    - full body
+    - standing
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-norb-bust-front
+    tags:
+    - front view
+    - facing viewer
+    - portrait
+    - upper body
+    - head and shoulders
+    - closed mouth
+    - smile
+    - looking at viewer
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-norb-bust-unblinking
+    tags:
+    - three-quarter view
+    - facing right
+    - portrait
+    - upper body
+    - head and shoulders
+    - wide eyes
+    - staring
+    - nervous grin
+    - teeth
+    - furrowed brow
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-norb-walk
+    tags:
+    - three-quarter view
+    - facing right
+    - full body
+    - walking
+    - mid-stride
+    - frown
+    - arms swinging
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-norb-point
+    tags:
+    - three-quarter view
+    - facing right
+    - full body
+    - standing
+    - pointing
+    - surprised
+    - raised eyebrows
+    - hand on lapel
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-norb-sit
+    tags:
+    - three-quarter view
+    - full body
+    - sitting
+    - on cube
+    - hands on knees
+    - legs dangling
+    - closed mouth
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
+  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
+    ledger_key: mc-lora-norb-prop
+    tags:
+    - three-quarter view
+    - facing right
+    - full body
+    - standing
+    - adjusting glasses
+    - index finger raised
+    - half-closed eyes
+    - smug
+    - simple background
+    - grey background
+    - cartoon
+    - flat color
+    - lineart
