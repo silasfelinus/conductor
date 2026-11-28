@@ -1,8 +1,14 @@
-# Tarot Studio — user-directed extension of Kind Oracle, 2026-11-20 PT
+# Kind Tarot (Conductor slug: tarot-studio) — user-directed extension of Kind Oracle, 2026-11-20 PT;
+# redesigned 2026-11-28 PT around a playable digital tarot experience ready for human playtests.
 project: tarot-studio
 kind: software
 goal: >-
-  Build a private admin tarot production studio for SuperKate, Kind Robots and Zuzu: 78 cards and deck backs, editable prompts and model settings, verified ArtJob provenance, review, filtering and printer-ready exports. Finish the private decks and accessible workflow; printing, commerce, paid fulfillment and publication require separate human authorization.
+  Kind Tarot: a fully playable digital tarot experience at /play/tarot, ready for human playtests. Automatic daily
+  and spread readings in a choice of reader personalities (each reading in three tones), horoscope tracking and an
+  in-depth birth chart for everyone you love, a full art interface with finished 78-card decks and backs, settings,
+  sound and music, 12 achievements, the Tarot Circle group chat, daily rewards, a 100-card collectible set with
+  unlockable backs and a scrapbook, and account-backed saves. The admin Tarot Studio produces and reviews the deck
+  art. Printing, the giftshop and paid fulfillment are not part of this roadmap (Silas, 2026-11-28 PT).
 notes_from_silas: |
   Recover and reuse Kind Oracle, don't replace it. The first product is a private SuperKate deck.
   Other decks include Kind Robots and Zuzu, with space for more. Every card's prompt,
@@ -10,19 +16,31 @@ notes_from_silas: |
   Filter by deck, checkpoint, rank, suit and major/minor arcana.
   Future Kind Robots deck: sell in the accessible giftshop, first by paid order +
   admin fulfillment email, later by printer API auto fulfillment.
+  2026-11-28 PT: "the print to giftshop pipeline in not necessary to clear the github issue
+  roadmap (which should be renamed and redesigned to fit our other roadmaps). We just want a fully
+  playable tarot experience with all the digital features we discussed, full art interface, ready
+  for human playtests."
+  2026-11-28 PT: "the user should be able to select from different tarot readers and personalities.
+  So they could get a brezney style reading, a comic reading, etc." ... "which means we'll need three
+  different "tone" versions of each reading, at least for that portion".
+  2026-11-28 PT art: "Gilded art nouveau is the strongest, agreed. Kind robots design is approved.
+  Zuzu and Kate both need adjustments. Kate's probably needs a Lora, you are catching her energy,
+  but not her shape, she's short and zaftig. Zuzu also should Lora if using actual in world
+  characters, we actually have those made." Then: "I actually like watercolor, but just for the
+  kind robots deck".
 # Playtest-readiness requirements: docs/agents/main-game-standard.md (project acceptance ownership).
 milestones:
   - id: m1
-    title: 'SHAPE — recovered engine, art bible, print-provider design'
-    weight: 20
-    status: in-progress
+    title: 'SHAPE — recovered Kind Oracle engine, design brief, deck art bible'
+    weight: 15
+    status: done
   - id: m2
-    title: 'BUILD — persisted admin editor, ArtJobs, deck coverage'
+    title: 'BUILD — reader, studio, reader personalities, deck art'
     weight: 55
     status: in-progress
   - id: m3
-    title: 'POLISH — print proofs, accessibility and gated commerce'
-    weight: 25
+    title: 'POLISH & PLAYTEST — main-game standard, full art interface, playtest handoff'
+    weight: 30
     status: not-started
 tasks:
   - id: t-001
@@ -43,7 +61,7 @@ tasks:
   - id: t-002
     milestone: m1
     title: 'Optional owner direction on stylistic themes and release plan'
-    status: needs-human
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -53,7 +71,12 @@ tasks:
       FOR SILAS: Development continues. Confirm or adjust design as desired; printing, checkout and product publication are separately gated.
 
       Gate re-triage 2026-11-20 PT (reviewer session 2026-11-20T1800Z-reviewer-q72wqt): still a genuine soft creative-approval gate. It asks for Silas's optional stylistic/release direction. No CONTROL.md note or notes_from_silas answers it, no task depends on it, and t-004/t-010 stay claimable. There is no written agent recommendation, so the 7-day adoption rule doesn't apply. Stamped gate_rechecked.
+
+      2026-11-28 PT: answered (notes_from_silas). Styles: Kind Robots in Storybook Watercolor (approved), SuperKate and
+      Zuzu in Gilded Art Nouveau with SuperKate's shape and Zuzu's in-world cast LoRA fixed. Release plan: a playable
+      digital experience ready for human playtests; print and the giftshop are off this roadmap.
     gate_rechecked: '2026-11-20'
+    updated: '2026-11-28T23:00:00Z'
   - id: t-003
     milestone: m2
     title: 'Ship private admin Tarot Studio with durable multi-deck/card editing and filters'
@@ -91,46 +114,68 @@ tasks:
       2026-11-28 09:35 UTC: 75 of 95 samples rendered, 0 failed; all 15 krea2 designs (5 styles x 3 decks) are done and the checkpoint tests (designs 16-19) are still queued. Gilded Art Nouveau reads strongest in all three decks. One recurring flaw: Kind Robots and Zuzu backgrounds fill with crowds, traced to the seed recipe ending on each deck's plural style lead; kind_robots#6069 stages one named cast per face, makes SuperKate's figure explicitly adult, and upgrades untouched stored prompts via the admin bootstrap (edited prompts kept). After it deploys, run the bootstrap and re-sample one design to compare. Remaining: Silas approves a design per deck, then the full set.
 
       2026-11-28 13:40 UTC: kind_robots#6069 deployed; the admin bootstrap moved all 234 untouched card prompts (78 per deck) to the one-cast recipe, none edited. Gilded Art Nouveau re-sampled for kind-robots and zuzu (SAMPLE art 96-105, so nothing auto-selects): the background crowds are gone on all 8 faces, and each card now shows one named character in open space. 86 of 105 sample rows rendered; checkpoint tests still mostly queued (1 of 20, a Z-Image back). Remaining: Silas approves a design per deck, then the full set.
+
+      2026-11-28 PT (Silas): Kind Robots approved in Storybook Watercolor (design 2); the Gilded set's 73 queued jobs were cancelled and the
+      full watercolor set (78 faces + back, art 180-261) queued. SuperKate and Zuzu stay Gilded Art Nouveau with fixes (kind_robots#6111):
+      SuperKate drawn short and zaftig (no SuperKate LoRA exists yet; one needs reference photos and an external training run), Zuzu
+      as the koala ronin with his cast LoRA (#4593) on the Arthemy house lane. Remaining: approve a design per deck after the fixed
+      samples, render each full set, select per-card defaults, review and approve cards.
   - id: t-005
     milestone: m2
     title: 'Finish bespoke deck bibles and printable content for SuperKate, Kind Robots and Zuzu'
-    status: waiting
+    status: cancelled
     owner: null
     passes: 0
     stakes: reversible
     depends_on: t-004
-    note: 'Review consistent art, upright/reversed meanings and card back, full 78-card coverage, preserve Kind Oracle engine mapping; physical proof readiness.'
+    note: >-
+      Review consistent art, upright/reversed meanings and card back, full 78-card coverage, preserve Kind Oracle engine mapping; physical proof readiness.
+
+      Cancelled 2026-11-28 PT (Silas: "the print to giftshop pipeline in not necessary to clear the github issue roadmap"). Its printable deck bibles and physical-proof content are print work. Readings for every deck come from the finished Kind Oracle content (kind-oracle t-005) plus t-019's reader tones; deck art review is t-004.
+    updated: '2026-11-28T23:00:00Z'
   - id: t-006
     milestone: m3
     title: 'Export vendor-neutral printer-ready files with automated bleed/DPI checks'
-    status: waiting
+    status: cancelled
     owner: null
     passes: 0
     stakes: reversible
     depends_on: t-005
-    note: 'Use calibrated safe zones and bleed, 78 faces + back, order, packaging, booklet and licensed source; no external order yet.'
+    note: >-
+      Use calibrated safe zones and bleed, 78 faces + back, order, packaging, booklet and licensed source; no external order yet.
+
+      Cancelled 2026-11-28 PT (Silas: "the print to giftshop pipeline in not necessary to clear the github issue roadmap"). Printer-ready exports are print work.
+    updated: '2026-11-28T23:00:00Z'
   - id: t-007
     milestone: m3
     title: 'Prepare accessible Kind Robots giftshop listing and paid order notification workflow'
-    status: waiting
+    status: cancelled
     owner: null
     passes: 0
     stakes: outward-facing
     gate_human: true
     gate_reason: publish
     depends_on: t-006
-    note: 'FOR SILAS: require physical proof, product price/fulfillment terms and explicit publication approval before enabling storefront, checkout or emails to customers.'
+    note: >-
+      FOR SILAS: require physical proof, product price/fulfillment terms and explicit publication approval before enabling storefront, checkout or emails to customers.
+
+      Cancelled 2026-11-28 PT (Silas: "the print to giftshop pipeline in not necessary to clear the github issue roadmap"). The giftshop listing and paid orders are commerce work.
+    updated: '2026-11-28T23:00:00Z'
   - id: t-008
     milestone: m3
     title: 'Optional automated vendor API fulfillment, shipment status and cost caps'
-    status: waiting
+    status: cancelled
     owner: null
     passes: 0
     stakes: outward-facing
     gate_human: true
     gate_reason: money
     depends_on: t-007
-    note: 'FOR SILAS: vendor enrollment, credentials, actual costs and fulfillment are gated. Build provider adapter in dry run first, then request approval.'
+    note: >-
+      FOR SILAS: vendor enrollment, credentials, actual costs and fulfillment are gated. Build provider adapter in dry run first, then request approval.
+
+      Cancelled 2026-11-28 PT (Silas: "the print to giftshop pipeline in not necessary to clear the github issue roadmap"). Vendor API fulfillment is commerce work.
+    updated: '2026-11-28T23:00:00Z'
   - id: t-009
     milestone: m3
     title: 'Run keyboard/screen-reader/mobile accessibility and full deck quality acceptance'
@@ -138,8 +183,14 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: t-006
-    note: 'Admin tab reachable at 390/768/1440, cards filter and save across devices, print export validated; no claim of live deploy without evidence.'
+    depends_on: [t-004, t-012, t-013, t-014, t-015, t-016, t-017, t-018, t-019]
+    note: >-
+      Admin tab reachable at 390/768/1440, cards filter and save across devices, print export validated; no claim of live deploy without evidence.
+
+      2026-11-28 PT redesign: print export is off this roadmap (t-006 cancelled). This is now the reader's playtest-readiness acceptance:
+      keyboard, screen-reader, phone/tablet/desktop/short-wide passes of every tab with each deck and reader personality, plus the admin
+      studio. The automated axe pass is done for the reader (kind_robots#6071) and the shared header (#6076); rerun it after t-018/t-019
+      land. Unavailable live-account or physical-device observations transfer to the human playtest (docs/agents/main-game-standard.md).
   - id: t-010
     milestone: m2
     title: 'Add a contract test that every Kind Robots tarot card oracleId resolves to a canonical Kind Oracle spec identity'
@@ -236,4 +287,66 @@ tasks:
       projects/tarot-studio/art/COLLECTIBLES-1.yaml (auto_submit) holds 100 card and 12 back cells generated from kind_robots utils/collectibles/sets/tarot.ts. After t-015 deploys, the art sweep submits them; then an admin runs Link rendered collectible art (POST /api/collectibles/tarot/art-sync) and verifies final images in the scrapbook. Queued is not rendered; rendered is not linked.
 
       2026-11-28 13:40 UTC: all 112 cells rendered; POST /api/collectibles/tarot/art-sync linked 112 images from 112 rendered jobs, and GET /api/collectibles/tarot maps all 112 slugs to /api/collectibles/tarot/art/<slug>, which serves image/webp to an anonymous request. On production the signed-out Scrapbook shows the 100 uncollected cards as "?" placeholders, by design. Remaining: on a signed-in account open a pack and see the collected card's art in the Scrapbook and Backs (shared with t-015's signed-in check).
-
+  - id: t-017
+    milestone: m3
+    title: 'Audit Kind Tarot against the main-game standard and record Met/Partial/Missing with owners'
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    updated: '2026-11-28T23:00:00Z'
+    note: >-
+      One acceptance table (projects/tarot-studio/docs/ACCEPTANCE.md) auditing each docs/agents/main-game-standard.md row against main and
+      production evidence: title/landing, settings, account-backed saves, 12 achievements, scrapbook, endings (adapt: completed readings and
+      chart milestones), customizable characters (birth profiles), replay hooks (daily reading, packs, streaks), art-first single-screen
+      console, original generated art AND icons (replace emoji/glyph stand-ins such as the ✦ and ☽ marks), sound and music, complete testing.
+      Each Partial/Missing row names its owning task (t-004, t-012..t-016, t-018, t-019) or adds one finite task. Not a second task ledger.
+  - id: t-018
+    milestone: m3
+    title: 'Full art interface: finished deck faces and backs in the reader, generated title/hero and UI art'
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-017]
+    updated: '2026-11-28T23:00:00Z'
+    note: >-
+      Every player-facing surface uses original generated art: the public decks' 78 faces and backs from their approved design in readings,
+      the deck browser and chart cards; a painted landing/hero and per-view header art; generated thematic icons in place of glyphs; the 12
+      achievement badges attached once rendered; collectible art (done, t-016). Decide with evidence whether the reader shows the approved
+      design's selected art or only per-card APPROVED art, so a whole approved deck is visible to playtesters without 78 separate clicks.
+      Verify render receipts and runtime bindings at 390/768/1440 and short-wide.
+  - id: t-019
+    milestone: m2
+    title: 'Reader personalities: choose a tarot reader, with every reading written in three tones'
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    updated: '2026-11-28T23:00:00Z'
+    note: >-
+      Silas 2026-11-28 PT: "the user should be able to select from different tarot readers and personalities. So they could get a brezney
+      style reading, a comic reading, etc." and "we'll need three different "tone" versions of each reading, at least for that portion".
+      Free-to-play, no LLM at runtime: every tone is pre-authored. Three readers to start: the current Kind Oracle voice (warm, plain);
+      a lyrical cosmic-optimist voice in the spirit of Rob Brezsny's Free Will Astrology (mythic, playful, pronoia-flavored, original text,
+      never imitating his columns); and a comic voice (warm jokes, never mocking the querent). Each reader gets a name, portrait (generated
+      art), short intro, openings and closings per spread, and its own version of every card passage the reading engine shows (the 396 major
+      position passages at minimum, then the 78 card meanings), validated by validateOracle's budgets and banned-word checks per tone.
+      The reader choice lives in settings, syncs with the account save and shows on the reading. Grow it in slices: engine + picker + one
+      new reader's majors first, then the third reader, then minors.
+  - id: t-020
+    milestone: m3
+    title: 'Playtest handoff: Kind Tarot ready for human playtests'
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: outward-facing
+    gate_human: true
+    gate_reason: subjective-acceptance
+    depends_on: [t-009, t-017, t-018, t-019]
+    updated: '2026-11-28T23:00:00Z'
+    note: >-
+      Once every finite build, art and QA task is verified (no queued-only art, no critical/high defects), move this to needs-human with an
+      evidence package, set the project to playtest, prefix the master issue (kind_robots#5431) with [FLAGGED FOR HUMAN TESTING] and close it
+      as completed. Silas's verdict stays open here; signed-in device checks that agents could not collect transfer to the playtest. Public
+      promotion and any print/commerce work are separate future decisions.
