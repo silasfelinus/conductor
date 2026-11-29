@@ -468,12 +468,12 @@ tasks:
   - id: t-004
     milestone: m3
     title: "Author at least 36 good/evil/rogue patrol cases with meaningful results"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261129T2035Z-comet-t004-d6r9x2
     claimed_at: '2026-11-29T20:34:58.831Z'
     depends_on: t-003
-    updated: '2026-11-29T20:34:58.831Z'
+    updated: '2026-11-29T20:35:49.949Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -502,6 +502,8 @@ tasks:
       Conductor commit f23db745a0e3194dc9e3f4914b53a8ac715d8990 adds a dedicated authenticated patrol-outcome media proof workflow. Verified both private ledgers contain all 180 DONE ArtJob/ArtImage pairs with unique asset paths, job IDs and image IDs. Existing source decoding, runtime URL, private metadata policy and checkpoint scripts reused; no public images or token exposure. Workflow CI and actual authenticated media verification pending. Partial t-004; return ready after merge to attach proven receipts.
 
       Conductor #8211 merged fb15d4dfe5dd289b7035e0c578fce57b642e228c after all 27 recorded checks successful or appropriately skipped. Main-only private media proof run 46258410341 succeeded. Both outcome ledgers now have 180/180 VERIFIED receipts. Attach these existing images via shipped selector; then complete this finite patrol milestone and unblock t-006, leaving broader visual QA to t-008/t-010.
+
+      Kind Robots commit cf74ca7ae841b826d87622e43932f2115f653b62 connects all 180 DONE and VERIFIED outcome images to the existing actual-grade private runtime selector. Verified exact matching proof and receipt job/image IDs, 180 unique assets, images, jobs and pixel hashes; regression asserts every 36 x 5 slot resolves. CI pending. This is the final finite t-004 implementation slice; on green merge complete t-004 and unblock t-006, with broader visual acceptance explicitly owned by t-008/t-010.
   - id: t-005
     milestone: m3
     title: "Author 30 daily anchors, 60 location cards and relationship scenes"

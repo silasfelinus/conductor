@@ -1380,3 +1380,30 @@ Per-arena Gift Wrapper, Close Shave and No Brakes medals; cumulative validated s
 
 Final slice verified: kind_robots#6139 (per-arena medals) merged 2026-11-29 with latest-head green including Ribbon Riders authored campaign test and Chromium job 141208531622; Conductor catalog refresh #8213 squash-merged at 0b9bd06 after all 24 checks passed. Co-op, Versus, Midnight Marathon, Tag Lap ghost and medals all delivered; slice 4 complete.
 <!-- note:end t-077 -->
+
+## t-085 — Pixel Hop depth slice 3: Glacier Moon and Clockwork Planet
+
+<!-- note:begin t-085 -->
+CABINETS.md section 12, Pixel Hop (Q*bert riff), slice 3 of 5: Glacier Moon and Clockwork Planet. The upgrade is "The Painted Planets". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug pixel-hop). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Partial slice 3: Glacier Moon authored with six stages, ice-slide mechanics, twin-peak topology, snowy foes, snowflake picture, 4-crack Snow Globe boss, new score and HUD cues, and regression probes. Clockwork Planet remains. Code branch worker/kr-arcade-t-085-glacier-clockwork-n6q4, PR to follow. Keep this finite task ready after partial merge.
+
+Reviewer (scheduled, 2026-11-23 PT): kind_robots#5659 (Glacier Moon, six stages, Snow
+Globe boss) merged on all-green CI (8582ac25). Clockwork Planet remains, so t-085 goes
+back to ready.
+
+Partial Clockwork Planet implementation on worker branch: six conveyor and gear stages, two colour schemes, planet map entry. Boss and picture finale remain to be authored; keep task ready after merge.
+
+2026-11-26 PT, Silas-directed finite-roadmap clearing: verified
+https://github.com/silasfelinus/kind_robots/pull/5674 merged as partial scope. Clockwork
+enemies, picture board, Grandfather Cog and complete planets 3-4 QA remain. Returned to
+ready; no human approval or deployment inferred.
+
+Partial slice: Brass Clock Face picture board, Grandfather Cog ordered twelve-hour boss with telegraphed row sweeps, gear rotation after four-hour phases, pilot target and four-planet progression regression contracts. Branch worker/kr-arcade-t085-clockwork-f197c3. Clockwork-specific enemies and full QA remain; requeue after green merge.
+
+kind_robots#6122 merged at 205a1dc6, latest-head all substantive checks green including aggregate contracts 141165541480 and Chromium 141161554819. Brass Clock Face and Grandfather Cog delivered; Clockwork-specific enemies and full QA remain.
+
+Clockwork Tick-Tock beat movement, paint scuffing and off-beat rear catch; Boing and Doing pincer and single-disc lure; accessible rainbow discs and row painting from Glacier. Branch worker/kr-arcade-t085-clockfoes-f6bca4. Final campaign QA required before done.
+
+Glacier and Clockwork slice complete. kind_robots#5659, #5674, #6122, #6133 implemented both planets, picture and bosses, beat foes, twins, rainbow discs. #6154 merged ccbebd73; final-head job 141332785056 explicitly ran the four-planet campaign suite and passed, including Clockwork mechanics; all substantive checks green. Human playtest is downstream.
+<!-- note:end t-085 -->
