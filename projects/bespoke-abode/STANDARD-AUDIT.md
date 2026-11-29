@@ -1,0 +1,22 @@
+# Bespoke Abode: main-game standard audit (t-016)
+
+Audit of `docs/agents/main-game-standard.md` against kind_robots `main`, 2026-11-29 PT. Route: `/admin/bespoke-abode` (admin-only until the t-017 release gate). Superkate reaches the Request Desk through the projects tab at `/abode-desk`.
+
+The standard lists Bespoke Abode as a decorating sandbox. Themed contests, the collection book and the photo album stand in for story endings and branching (row 6). Characters are out of scope (row 7) because Silas asked for decorating, "not characters".
+
+| # | Row | Status | Evidence | Owner / next action |
+| --- | --- | --- | --- | --- |
+| 1 | Title screen | Met | `abode-title-screen.vue`: Continue, New home, Load, Settings, plus tiles for Quests, Badges, Collection, Boutique, Gallery, Contest, Album and Lounge. The Request Desk tile shows for desk users. The backdrop is a live showcase room that cycles styles. | none |
+| 2 | Settings | Met | Abode sheet `settings` has:<br>• master, music and effects volume, plus mute<br>• reduced motion (follows `prefers-reduced-motion`)<br>• text size: Standard, Large, Larger<br>• high contrast (follows `prefers-contrast`)<br>• colour-blind-safe placement markers and floor grid<br>• reset progress with a tap-again confirmation<br>Settings persist in local storage. Reading speed does not apply because there is no timed text. | none |
+| 3 | Save and load | Met | Save v2: up to 3 home slots, autosave, and Continue. Signed-in players get an account save through `ArcadeCabinetSave` (`bespoke-abode`), revisioned with 409 conflicts, a 256 KB cap and server-side `parseAbodeSave`. v1 saves migrate. Progress is account-wide. | Cross-device restore on a deployed build goes to playtest notes. |
+| 4 | Achievements (12+) | Met | 30 defs in `utils/achievements/catalog/main/bespoke-abode.ts`, with codes `bespoke-abode-<key>`. They are awarded through `rewardAchievementByCode` and deduplicated against `progress.awarded`. Badge art comes from the shared generated-badge pipeline (`artPrompt`). | Live award evidence goes to playtest notes. |
+| 5 | Scrapbook | Met | Collection book: per-style X of N, with locked silhouettes. Photo album: photo mode, kept locally, capped. Achievements wall: locked silhouettes and an earned count. | none |
+| 6 | Multiple endings | Met (sandbox substitute) | Weekly themed contests: 12 briefs, pairwise Elo voting, podium, a last-week winners hall. Podium finishes unlock placeable trophies. | Trophy renders are in `art/UI-ICONS-AND-TROPHIES.yaml`. |
+| 7 | Customizable characters | Not applicable | Decorating game with no characters (owner direction). Homes, rooms and dyes are the customization. | none |
+| 8 | Replay hooks (3+) | Met | Earn-only Boutique unlocks (dye packs, room sizes, extra rooms), seeded daily and weekly quests, a daily streak, weekly contests, the collection book, favourites, and several homes of up to 4 rooms. | none |
+| 9 | Art-first single screen | Met | Console-fixed layout. Playwright at 390x844, 768x1024 and 1440x900, including Larger text with high contrast, shows no document overflow and no page errors. Panes inside sheets scroll. | none |
+| 10 | Generated art and icons | Partial | Live and committed:<br>• 12 pilot pieces with dye masks<br>• 6 textures<br>• badge art pipeline<br>Queued with ArtJob IDs, PENDING:<br>• launch catalog: 191 items, 30 wall, 18 rugs, 12 textures<br>• 14 UI icons and 3 trophies<br>Thematic emoji are gone. `abode-icon.vue` shows a plain glyph until each icon ships. | t-008: export with `--manifest` once renders land, then Kontext back views for directional pieces. |
+| 11 | Sound and music | Met | Procedural WebAudio loop per theme and a UI sound set (`utils/bespokeAbode/sound.ts`). Includes volume and mute, gesture unlock and persistent mix. | Audible check goes to playtest notes. |
+| 12 | Complete gameplay and adversarial testing | Met for the built scope | `verifyBespokeAbode.test.ts` (26 checks) covers:<br>• depth sort, collision, layers and stretch<br>• facings, flip, dye and saves<br>• quests and streak, contests and trophies<br>• the no-emoji guard<br>Playwright covers placement, drag, save and reload, quests, Boutique, rooms, photos, gallery, visits, likes, contest entry and voting, the desk, and settings. | Rerun once catalog art ships. |
+
+Remaining before the playtest handoff: catalog, icon and trophy renders (row 10), exported and wired through `export_bespoke_abode_art.py --manifest`. Public route and external sharing stay behind t-017.
