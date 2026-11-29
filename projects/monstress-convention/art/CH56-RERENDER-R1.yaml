@@ -1,0 +1,108 @@
+# MONSTRIQUE Chapters 5 and 6 re-renders, general edition, round 1 (2026-11-29 PT).
+# Task monstress-convention/t-009 (art wiring umbrella). Four delivered cells were held back or flagged while
+# CH5-SIX-DECADES-R1 and CH6-LAST-CALL-AGAIN-R1 went into the game, and each gets one krea2 re-render:
+#   mc-ch5-siobhan-stage-r2, mc-rig-siobhan-apose-r2  ArtImages 282010 and 282016 came back with a human face and
+#       wolf ears only, which Siobhan's model sheet forbids ("never: human face with ears only"), so neither is in the
+#       game: she keeps her vector figure and has no rig. Her head sheet (282017) is right, a furry wolf face with a
+#       black nose, and these prompts describe that head in its words so the new A-pose matches it for the cutter.
+#   mc-cut-ch6-confrontation-r2, mc-ending-last-call-r2  ArtImages 282027 and 282028 are in the game, but both
+#       paint Norb's thick magnifying lens over his left eye. Canon (Norb ArtImage 280897) puts it over his right eye,
+#       so these ask for Norb facing the viewer with the lens on the left side of the picture. The delivered panel
+#       and plate stay wired until a reviewed re-render replaces them.
+# Same scenes and the canonical krea2 leads (Iris 280896; Norb 280897). Spoiler rule unchanged: the confrontation is
+# the in-game crypt shot played only once the Countess is unmasked, and shows no weapon, wound or victim. Identity
+# LoRAs are not trained, so cast_loras is false. General edition: is_mature false, comedy, adults only, fully
+# clothed. Private. priority 60 (game art). auto_submit: true. Seeds 1155001-1155004.
+round: monstrique-ch56-rerender-1
+series: monstrique-ch56-rerender
+project_slug: monstress-convention
+designer: Monstrique Studio
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 60
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2, painted 2D point-and-click adventure art
+  engine: krea2
+  prompt: prose
+subjects:
+- key: mc-ch5-siobhan-stage-r2
+  lane: krea2
+  entity: monstrique-cast
+  title: Siobhan MacRae, full-body stage figure, re-render with her wolf head
+  asset: monstress-convention/cast/siobhan/stage
+  size: 832x1216
+  seed: 1155001
+  prompt_prose: Hand-painted 2D point-and-click adventure game stage figure, full body head to toe, standing alone
+    on a plain light grey background, bold ink outlines and flat cel shading. Siobhan MacRae, an adult Scottish
+    werewolf pop singer in her mid twenties, a lively scruffy wolf woman whose whole head is a furry wolf's head,
+    a long snout covered in short dark brown fur ending in a shiny black nose, bright amber eyes, a big grin showing
+    her fangs, tall pointed furry wolf ears and a wild shaggy mane of russet brown hair that merges into the fur
+    down her neck and arms, furry hands with short claws. She wears a big spiked black leather collar, a ripped
+    faded band T-shirt, a red tartan mini kilt, torn black tights and chunky black platform boots, a green tartan
+    scarf knotted at her wrist. She stands with her weight on one hip, a dented microphone in one clawed hand and
+    the other hand raised in a cheeky wave. Loud, bouncy and loyal.
+- key: mc-rig-siobhan-apose-r2
+  lane: krea2
+  entity: monstrique-cast
+  title: Siobhan MacRae rig source, neutral A-pose full body, re-render with her wolf head (matches mc-rig-siobhan-heads)
+  asset: monstress-convention/rig/siobhan/apose
+  size: 832x1216
+  seed: 1155002
+  prompt_prose: Hand-painted 2D point-and-click adventure game character figure for a cut-out animation rig, full
+    body head to toe, standing alone on a plain light grey background, bold ink outlines and flat cel shading, even
+    flat lighting. Siobhan MacRae, an adult Scottish werewolf pop singer in her mid twenties whose whole head is a
+    furry wolf's head, a long snout covered in short dark brown fur ending in a shiny black nose, bright amber eyes,
+    a small closed-mouth grin, tall pointed furry wolf ears and a wild shaggy mane of russet brown hair merging into
+    the fur down her neck and arms. She wears a big spiked black leather collar, a ripped faded band T-shirt, a red
+    tartan mini kilt, torn black tights and chunky black platform boots. She stands in a relaxed neutral A-pose
+    in three-quarter view turned toward the right, feet planted a little apart, both arms hanging slightly away
+    from her sides with open empty furry clawed hands, every limb clearly separated from her body. Cheerful and
+    ready.
+- key: mc-cut-ch6-confrontation-r2
+  lane: krea2
+  entity: monstrique-cutscene
+  title: 'Chapter 6 cutscene panel: last call in the crypt (confrontation), re-render with Norb''s lens on his right eye'
+  asset: monstress-convention/cutscenes/last-call-again/confrontation-1
+  size: 1344x768
+  seed: 1155003
+  prompt_prose: Hand-painted cinematic cutscene illustration for a 2D comedy mystery adventure game, 1990s cartoon
+    meets modern HD animation, bold ink outlines, painted detail, candle gold and crimson against cold stone. A
+    candlelit vaulted crypt at dusk with an open black coffin on a stone plinth and an empty gilt mirror frame on
+    the wall. At the right a poised vampire film star who looks like a slim adult woman of about twenty, porcelain-pale
+    skin, a glossy razor-sharp black bob, red lipstick, a high-collared black 1960s starlet coat over a black dress,
+    black opera gloves and a single blood-red brooch, stands with her back to the coffin, one gloved hand at her
+    brooch and her sugar-sweet smile frozen for the first time. In the centre Iris Quill, a sassy curvy adult woman
+    about thirty with a big messy shoulder-length mane of jet-black hair with one thick bold white streak, winged
+    eyeliner, berry lipstick, big gold hoop earrings and a belted rose-and-plum trench coat over a black crop top,
+    holds out a fan of five instant photographs like a winning poker hand, a chunky vintage press camera on a strap
+    across her body. At the far left on the bottom step Norb Vale faces the viewer, a short stocky adult man about
+    forty-five with a big round head, untidy brown hair greying at the temples, a round bulbous pink nose, grey stubble
+    and small round wire spectacles whose thick magnifying lens sits over his right eye, on the left side of his
+    face as we look at him, that eye huge behind it, in a hot-pink T-shirt under a rumpled charcoal-grey suit jacket,
+    a grey bow tie and bright yellow rubber gloves, holding a long wooden pointer out toward the empty mirror frame
+    at arm's length. A curl of pale mist hangs near the floor. Tense, funny and triumphant.
+- key: mc-ending-last-call-r2
+  lane: krea2
+  entity: monstrique-ending
+  title: 'Ending: Last Call (general), re-render with Norb''s lens on his right eye'
+  asset: monstress-convention/endings/last-call
+  size: 1344x768
+  seed: 1155004
+  prompt_prose: Hand-painted 2D point-and-click adventure game ending illustration, bold ink outlines and flat cel
+    shading, pink and gold dawn light pouring through a motel window. A shabby 1960s motel room with flamingo wallpaper
+    and a mirrored wall, the bed made and the room tidy at last. Two glowing ghost women rise together toward the
+    ceiling in a shaft of dawn light, arm in arm, Odette, a glamorous ghost who looks about thirty-five, translucent
+    silver-blue, sleek platinum chignon, pearls and a shoulder-padded silver power suit, blowing a kiss; and Violet,
+    a curvy ghost about thirty glowing soft lavender, a black costume wig in a sharp bob slightly askew, plastic
+    vampire fangs and a rented red-and-black satin vampire cape over a little black dress, waving goodbye with her
+    one shoe in her hand. Below them Iris Quill, a sassy curvy adult woman about thirty with a big messy shoulder-length
+    mane of jet-black hair with one thick bold white streak, winged eyeliner, berry lipstick, big gold hoop earrings
+    and a belted rose-and-plum trench coat over a black crop top, bumps elbows with Norb Vale, who faces the viewer,
+    a short stocky adult man about forty-five with a big round head, untidy brown hair greying at the temples, a
+    round bulbous pink nose, grey stubble and small round wire spectacles whose thick magnifying lens sits over
+    his right eye, on the left side of his face as we look at him, that eye huge behind it, in a hot-pink T-shirt
+    under a rumpled charcoal-grey suit jacket, a grey bow tie and bright yellow rubber gloves, Iris grinning and
+    Norb very pleased with himself. Warm, bittersweet case-closed comedy.
