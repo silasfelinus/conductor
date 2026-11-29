@@ -664,7 +664,7 @@ tasks:
   - id: t-031
     milestone: m6
     title: "Gen-2 2-1: Floating Wharves"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -682,10 +682,20 @@ tasks:
       kind_robots#6167 merged at 733be6c9 after all 18 applicable exact-head checks passed on 69556a98 (Prettier autofix skipped). Delivered the 2-1 fish-market Gurgle hatch: the rain barrel moved from the start (col 5) to the midpoint market plateau (col 168 row 13, just before the col-176 checkpoint), so the first half is crossed without a companion. A canvas rain barrel brims with Gurgle peeking out and stays empty after the hatch (extra cue). Respawn fix: a death before the market keeps Gurgle in his barrel instead of parking him at the start checkpoint. Real-input Gurgle regression covers no companion at start, death-before-market, walk-and-hatch, and death-after-checkpoint remount. BuoyGear mountedAt now starts on the plateau. Locally Gurgle, BuoyGear, UnderPier, Wildwater, ScalePlates, WorldOneRooms, Levels, Gears, Preview, MovementReplay, Overworld and Maker passed, and a headless canvas render showed 0 errors. Partial scope, back to ready. Remaining: sinking-pier cross-current test run with leaping clockwork minnows, painted market art, first-clear timing and device evidence. Production deployment unverified.
 
       kind_robots#6168 merged at ce1199d0 after all 18 applicable exact-head checks passed on efefb1ac (Prettier autofix skipped). Delivered the 2-1 Test: the last channel before the goal (cols 307-324) is open water crossed on four sinking piers (cols 309/313/317/321) that settle under her and bob back up, a westward cross-current pushes pier riders and swimmers, and four clockwork minnows leap through the gaps on staggered beats; gap tokens reward short hops. New StageDef.sinkingPiers and pier platform with plank, bubble and current-foam rendering; autopilot/demo ride fixed decks. Real-input regression verifyCabinetSavePlumberSinkingPiers covers open channel, idle drown, current push, render, a timed crossing riding every pier with no hits, resurfacing and goal clear; a naive full-speed run crosses from 34/170 start phases. All Save the Plumber cabinet and verify suites passed locally. Partial scope, back to ready. Remaining: painted market art, measured first-clear timing and device evidence. Production deployment unverified.
-    updated: '2026-11-29T19:45:46Z'
+
+      kind_robots#6171 merged at d1ee5e79 after all 15 applicable exact-head checks passed on
+      71ba9a4e (Prettier autofix skipped). Added reproducible measured clear times: npm run
+      report:plumber-clear-times (utils/scripts/reportSavePlumberClearTimes.ts) plays each
+      stage with the autopilot at the fixed 60 Hz tick. Measured 2-1 Floating Wharves expert
+      route: 35.4 s (2126 ticks), 355 cols, 0 deaths. That is a floor, not a human first
+      clear: it skips the under-pier tunnel, buoy Gear and High Tide, and rides fixed piers.
+      It is still far below the 4 min beat-sheet target. Every campaign stage routes in 34-99
+      s, so the 3-6 min level length is unmet campaign-wide (also relevant to t-021 World 1).
+      Partial scope, back to ready. Remaining: level length or route expansion toward the 4
+      min target, painted market art and device evidence. Production deployment unverified.
+    updated: '2026-11-29T20:05:00Z'
     owner: worker
-    claimed_by: 2026-11-29T18-10-00Z-t031-time-q7
-    claimed_at: '2026-11-29T19:45:46Z'
+    implementation_pr: 'silasfelinus/kind_robots#6171'
   - id: t-032
     milestone: m6
     title: "Gen-2 2-2: Kelpglass Shallows"
