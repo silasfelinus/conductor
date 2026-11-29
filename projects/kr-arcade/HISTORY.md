@@ -1354,3 +1354,29 @@ Branch worker/kr-arcade-t081-night-switch-moth-22b7e1, head 4cde5b2a. Authored r
 
 Full slice delivered in kind_robots#5698, #6072, #6089 and #6095. The final repair #6095 merged at 8d5fa3ca; all substantive checks green, including dedicated Brick Bloom campaign job 140991036311. Night Bloom switches/moth, Gloom Bloom, Conservatory/Thorn, both endings and Second Bloom covered. Human playtesting follows the roadmap.
 <!-- note:end t-081 -->
+
+## t-077 — Ribbon Riders depth slice 4: The people slice
+
+<!-- note:begin t-077 -->
+CABINETS.md section 10, Ribbon Riders (Tron light cycles riff), slice 4 of 4: The people slice. The upgrade is "The Lantern Festival Circuit". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug ribbon-riders). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Partial scope: four independent local rider seats, allied trail crossing and wrap sides, shared lives and cooperative objective scoring, registry and engine contracts on worker/kr-arcade-t077-coop-7d49c3. Versus, Midnight Marathon, Time Trial and medal board remain; requeue after merge. CI not yet verified.
+
+kind_robots#6096 squash-merged b42ab019 after updating branch from main (base-only Brick Bloom failure fixed by #6095). All latest-head checks green including Chromium cabinet suites. Partial: four seats and co-op Festival play; Versus, rule toggles, Midnight Marathon, Time Trial ghost and medals remain.
+
+Partial slice: versus best of five, unlocked arena selector, bot fill, four rule toggles, unranked match results and regression contracts on worker/kr-arcade-t077-versus-b6e9f4. Midnight Marathon, Time Trial ghost and medals remain; requeue after verified merge.
+
+kind_robots#6106 merged at a5bfa1e8; final head checks green including Chromium job 141129890713. Versus delivered; Midnight Marathon, Time Trial ghost and medals remain.
+
+Partial slice: ranked Midnight Marathon with deterministic shuffled eight-arena bags, growing crews, stable arena retries, independent Festival saves and leaderboard eligibility respecting null. Branch worker/kr-arcade-t077-marathon-8e5d6a. Time Trial ghost and medal board remain; requeue after green merge.
+
+kind_robots#6118 merged at 765ec8ce; all final-head checks passed including Chromium 141148771495 and aggregate contracts 141154797094. Midnight Marathon delivered. Time Trial ghost and per-arena medal board remain.
+
+Partial slice: solo Tag Lap time trials on authored arenas, persisted faster-only personal best ghosts, validated bounded save data, no campaign score or rival interference, retry and arena menus. Branch worker/kr-arcade-t077-taglap-72fb6a. Medal board and final mastery/registry QA remain; requeue after verified merge.
+
+kind_robots#6131 merged at 303a1c29; all final-head checks green including Chromium 141181694484 and contracts 141184343804. Tag Lap Time Trial delivered; medal board and final mastery/registry QA remain.
+
+Per-arena Gift Wrapper, Close Shave and No Brakes medals; cumulative validated saves, medal board across fairgrounds, compact title menu and registry help. Branch worker/kr-arcade-t077-medals-36bc91. Final campaign QA and Conductor catalog refresh before done.
+
+Final slice verified: kind_robots#6139 (per-arena medals) merged 2026-11-29 with latest-head green including Ribbon Riders authored campaign test and Chromium job 141208531622; Conductor catalog refresh #8213 squash-merged at 0b9bd06 after all 24 checks passed. Co-op, Versus, Midnight Marathon, Tag Lap ghost and medals all delivered; slice 4 complete.
+<!-- note:end t-077 -->
