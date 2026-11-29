@@ -497,8 +497,8 @@ tasks:
   - id: t-021
     milestone: m3
     title: "Ship 48 power-specific playable origin opening battles"
-    status: claimed
-    updated: '2026-11-28T23:59:45Z'
+    status: review
+    updated: '2026-11-29T00:07:00Z'
     depends_on: [t-005, t-017]
     passes: 0
     stakes: reversible
@@ -542,6 +542,8 @@ tasks:
       All 45 new origin ArtJobs 78442-78486 have DONE receipts, zero new source proofs. Conductor a3701e95bb3d1243e508de57eaa1094ce9cb3bf3 adds a narrowly scoped authenticated origin-media proof workflow reusing source/runtime/private visibility checks, per-ledger checkpoints and a receipt-only 48-stage registry artifact. No local API credential; no proof or delivery claim until workflow succeeds. Partial; return ready for registry attachment and earned playthrough acceptance.
 
       Conductor #8191 merged 2a0ab3e43aaef5e147f0fd4ebe7c3dadc8ecbb5b; four exact-head checks green. Authenticated production run 46198104100 job 141143837221 completed successfully; all 45 new source/runtime/private checks and generated 48-stage registry passed. All six ledgers show verified receipts. Runtime attachment and earned origin acceptance remain; partial return ready.
+
+      KR f9990784d108b15f46dbd692bfa52ad973503f61 regenerates the existing receipt registry with all 48 verified arena paintings. Validated 45 new unique stages, jobs and images against six private ledgers, proof dimensions, hashes and canonical exporter mapping. Existing map resolver consumes registry automatically. CI and earned origin acceptance remain; partial return ready.
     owner: worker
     claimed_by: 20261128T235945Z-evt-t021-8b37d2
     claimed_at: '2026-11-28T23:59:45Z'
