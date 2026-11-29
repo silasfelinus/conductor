@@ -206,7 +206,9 @@ tasks:
       Now also carries Chapter 4 art wiring, moved from t-024 while its renders wait in the queue: once CH4-SILVER-BITE-R1 (19 cells, jobs 78911-78929) and CH4-HOT-TUB-MATURE-R1 (job 78910) have art_image_id in their ledgers, wire them as kind_robots#6113 did for Chapter 3 (6 backdrops, Cleo/Draculina/Vespa/Blobzo figures on marks, Draculina and Cleo portraits, hotspot refit in CHAPTER_FOUR_ROOMS, walk depth, on-camera plate) and rig Draculina, Vespa and Blobzo; the mature hot-tub panel goes only into the mature-only tub-dip beat and never loads in the general edition. Check the ledgers before starting: an earlier hand-off assumed delivery.
 
       Now also carries Chapter 5 art wiring from t-025: once CH5-SIX-DECADES-R1 (17 cells, jobs 78939-78955) shows art_image_id in its ledger, wire it as kind_robots#6113 did for Chapter 3 (5 backdrops, Siobhan/Nyx/Albina and proposed Vixie figures on marks, Albina expression sheet as portraits, hotspot refit in CHAPTER_FIVE_ROOMS, walk depth, little-miss-nobody plate kept off the kit's endings while its cap holds) and rig Siobhan, Nyx and Albina from their A-pose and 3-head sheets (painted blinks); Vixie stays a static cut-out unless Silas approves her. Do not start before the ledger shows delivery.
-    updated: '2026-11-29T02:00:53Z'
+
+      Now also carries Chapter 6 art wiring from t-026: once CH6-LAST-CALL-AGAIN-R1 (11 cells, jobs 78956-78966) shows art_image_id in its ledger, wire it as kind_robots#6113 did for Chapter 3 (3 backdrops hex-giggles, hex-giggles-back and mansion-crypt with hotspot refit in CHAPTER_SIX_ROOMS and walk depth, proposed Hettie Hex and invisible-Marta figures on marks, the crypt confrontation cutscene panel, and the five ending plates last-call, little-miss-somebody, miss-scapegoat, headline-too-early and ten-percent, dropping each from PLATES_QUEUED as it lands). The Countess's figure and rig come from CH4-SILVER-BITE-R1. Do not start before the ledger shows delivery.
+    updated: '2026-11-29T03:56:56Z'
 
   - id: t-010
     milestone: m3
@@ -403,15 +405,18 @@ tasks:
   - id: t-026
     milestone: m2
     title: "Chapter 6, Last Call Again: clear Marta, break the alibi, unmask Draculina"
-    status: ready
+    status: needs-human
     passes: 0
     stakes: reversible
     depends_on: [t-025]
-    updated: '2026-11-29T03:50:18Z'
-    note: >-
-      Chapter plan row 6 and STORY-BIBLE "The case": mist photo, alibi tape, Marta's
-      testimony, the costume order, Violet re-asked; the confrontation and the five endings'
-      scenes (consequences and plates in t-010). Fair-play validation in t-007.
+    updated: '2026-11-29T03:56:56Z'
+    note: |-
+      Chapter plan row 6 and STORY-BIBLE "The case": mist photo, alibi tape, Marta's testimony, the costume order, Violet re-asked; the confrontation and the five endings' scenes (consequences and plates in t-010). Fair-play validation in t-007.
+
+      Chapter 6 Last Call Again landed on kind_robots#6137 (squash e5dd13c1): chapterSix.ts with 3 rooms (hex-giggles, hex-giggles-back, mansion-crypt) plus Chapter 6 answers on the motel and Room 205, proposed NPC Hettie Hex; 5 proofs with 2+ routes each (Gavin's mist frames, the alibi tape dubbed from Monstrique Manor 1999, Marta's testimony once cleared by the slit glove or Pip's log, the Hex & Giggles costume order and call note, Violet re-asked or shown the spare wig); the Countess unmasked in her crypt only with all five, early or wrong accusations (Marta to anyone) refused with a hint; all 5 STORY-BIBLE endings as player-chosen solved cases after the unmasking (Last Call, Little Miss Somebody via Harker File #6 plus Marta's say-so, Little Miss Scapegoat as the paper's own correction, Headline Too Early posted before the lawyers, Ten Percent Forever), ghosts freed in all; Chapter 6 114 in both editions (Ch1 205, Ch2 64/60, Ch3 74/70, Ch4 94/90, Ch5 104/100 unchanged); per Silas 2026-11-29 7 badges (37, per-game allowance), 2 scrapbook moments and 5 scrapbook endings on kit allowances; Chapter 4 projector renamed screening-projector plus a unique-hotspot-id test; saves v3; verifyMonstriqueChapter6 (fair play by script and graph search) in shard 1, NoFail sweeps six chapters in shard 3; Playwright reached all five endings across both editions at 390x844 and 1440x900 with no errors or overflow. Art round CH6-LAST-CALL-AGAIN-R1 (conductor#8199, 11 krea2 cells, jobs 78956-78966, PENDING) wiring is carried by t-009, the endings' longer consequences and plates by t-010, fair-play sign-off by t-007 and playtest by t-012/t-013. Chapter 5 held-back badges, Gone for Ice and the Little Miss Nobody scrapbook ending follow in kind_robots#6140.
+
+      AUTO-PARKED by process_task_events.py (conductor/t-112): this event's operation was 'done' and named silasfelinus/kind_robots#6140 as merged, but the GitHub API reports it is not merged yet. Re-queue a fresh 'done' event once the PR actually merges.
+    soft_gate: true
   - id: t-027
     milestone: m2
     title: "No fail states: retire the reckless ending and refuse premature actions with hints"
