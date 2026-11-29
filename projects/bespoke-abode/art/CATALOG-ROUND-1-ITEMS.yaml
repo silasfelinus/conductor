@@ -1,0 +1,4136 @@
+# Bespoke Abode launch catalog (t-008), 2026-11-29 PT. Silas: "an impressive number of items to decorate with";
+# "keep moving on roadmaps. It's not done until we're ready for human playtests." House lanes from the pilot verdict
+# (ASSET-PIPELINE.md): Z-Image for isometric pieces, krea2 for flat art. Each subject names keep_lane and asset so
+# scripts/export_bespoke_abode_art.py can cut it out and ship it; `abode:` carries the game metadata (category,
+# mount, footprint, symmetry, glow, surface height). Prompts name a plain dyeable main colour where it fits. Private.
+round: bespoke-abode-catalog-1-items
+project_slug: bespoke-abode
+designer: bespoke-abode-catalog-2026-11-29
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 100
+auto_submit: true
+lanes:
+- key: zimage
+  label: Z-Image Turbo (isometric piece)
+  engine: zimage
+  prompt: prose
+  prefix: Isometric video game furniture asset, three-quarter view from above at a 30 degree tilt, the object faces front-left,
+    a single object centred with wide empty margins on a flat plain light grey background,
+  suffix: soft key light from the upper left, a small soft contact shadow directly beneath it, crisp clean painted edges,
+    polished cozy decorating game art, rich stylised materials
+- key: zimage-small
+  label: Z-Image Turbo (isometric tabletop prop)
+  engine: zimage
+  prompt: prose
+  prefix: Isometric video game decor prop, a small tabletop object seen three-quarter from above at a 30 degree tilt, centred
+    with wide empty margins on a flat plain light grey background,
+  suffix: soft key light from the upper left, a small soft contact shadow directly beneath it, crisp clean painted edges,
+    polished cozy decorating game art, rich stylised materials
+subjects:
+- key: goth-gothic-wing-chair
+  keep_lane: zimage
+  asset: items/goth-gothic-wing-chair
+  lane: zimage
+  entity: haunted
+  title: Gothic Wing Chair (haunted)
+  size: 1024x1024
+  seed: 620001
+  task: t-008
+  prompt_prose: a tall wing-back armchair upholstered in plain deep violet velvet with a carved black wooden frame, pointed
+    arch crest and clawed feet
+  abode:
+    title: Gothic Wing Chair
+    theme: haunted
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-bat-wing-loveseat
+  keep_lane: zimage
+  asset: items/goth-bat-wing-loveseat
+  lane: zimage
+  entity: haunted
+  title: Bat-Wing Loveseat (haunted)
+  size: 1024x1024
+  seed: 620002
+  task: t-008
+  prompt_prose: a two-seat loveseat in plain black velvet whose high back curves into two scalloped bat wings, silver nailhead
+    trim
+  abode:
+    title: Bat-Wing Loveseat
+    theme: haunted
+    category: seating
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-skull-stool
+  keep_lane: zimage
+  asset: items/goth-skull-stool
+  lane: zimage
+  entity: haunted
+  title: Skull Stool (haunted)
+  size: 1024x1024
+  seed: 620003
+  task: t-008
+  prompt_prose: a low round footstool carved like a smiling ivory skull with a plain plum cushion on top
+  abode:
+    title: Skull Stool
+    theme: haunted
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: goth-church-pew
+  keep_lane: zimage
+  asset: items/goth-church-pew
+  lane: zimage
+  entity: haunted
+  title: Chapel Pew (haunted)
+  size: 1024x1024
+  seed: 620004
+  task: t-008
+  prompt_prose: a long dark oak chapel pew with a tall slatted back, carved trefoil ends and a plain crimson seat pad
+  abode:
+    title: Chapel Pew
+    theme: haunted
+    category: seating
+    mount: floor
+    footprint:
+    - 3
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-haunted-rocking-chair
+  keep_lane: zimage
+  asset: items/goth-haunted-rocking-chair
+  lane: zimage
+  entity: haunted
+  title: Creaky Rocking Chair (haunted)
+  size: 1024x1024
+  seed: 620005
+  task: t-008
+  prompt_prose: a spindly black rocking chair with a ragged grey shawl draped over the back and a cobweb under the seat
+  abode:
+    title: Creaky Rocking Chair
+    theme: haunted
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-claw-side-table
+  keep_lane: zimage
+  asset: items/goth-claw-side-table
+  lane: zimage
+  entity: haunted
+  title: Claw-Foot Side Table (haunted)
+  size: 1024x1024
+  seed: 620006
+  task: t-008
+  prompt_prose: a small round side table of plain black lacquer standing on three iron bird claws gripping glass orbs
+  abode:
+    title: Claw-Foot Side Table
+    theme: haunted
+    category: tables
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0.55
+- key: goth-seance-table
+  keep_lane: zimage
+  asset: items/goth-seance-table
+  lane: zimage
+  entity: haunted
+  title: Séance Table (haunted)
+  size: 1024x1024
+  seed: 620007
+  task: t-008
+  prompt_prose: a round dark walnut table with a plain purple tablecloth, a glowing crystal ball on a brass stand and four
+    melted candles
+  abode:
+    title: Séance Table
+    theme: haunted
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0.5
+- key: goth-coffin-coffee-table
+  keep_lane: zimage
+  asset: items/goth-coffin-coffee-table
+  lane: zimage
+  entity: haunted
+  title: Coffin Coffee Table (haunted)
+  size: 1024x1024
+  seed: 620008
+  task: t-008
+  prompt_prose: a low coffee table shaped like a six-sided coffin in plain matte black wood with a silver cross-shaped handle
+    on the lid
+  abode:
+    title: Coffin Coffee Table
+    theme: haunted
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.35
+- key: goth-spirit-writing-desk
+  keep_lane: zimage
+  asset: items/goth-spirit-writing-desk
+  lane: zimage
+  entity: haunted
+  title: Spirit Writing Desk (haunted)
+  size: 1024x1024
+  seed: 620009
+  task: t-008
+  prompt_prose: an antique slanted writing desk in plain ebony wood with a quill in an inkpot, scattered old letters and
+    a tarnished brass lamp
+  abode:
+    title: Spirit Writing Desk
+    theme: haunted
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.6
+- key: goth-apothecary-counter
+  keep_lane: zimage
+  asset: items/goth-apothecary-counter
+  lane: zimage
+  entity: haunted
+  title: Apothecary Counter (haunted)
+  size: 1024x1024
+  seed: 620010
+  task: t-008
+  prompt_prose: a long apothecary counter in plain dark green painted wood with dozens of tiny labelled drawers and brass
+    pulls
+  abode:
+    title: Apothecary Counter
+    theme: haunted
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.6
+- key: goth-gothic-wardrobe
+  keep_lane: zimage
+  asset: items/goth-gothic-wardrobe
+  lane: zimage
+  entity: haunted
+  title: Gothic Wardrobe (haunted)
+  size: 1024x1024
+  seed: 620011
+  task: t-008
+  prompt_prose: a towering two-door wardrobe in plain black wood with pointed cathedral arches carved on each door and iron
+    ring handles
+  abode:
+    title: Gothic Wardrobe
+    theme: haunted
+    category: storage
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-curio-cabinet
+  keep_lane: zimage
+  asset: items/goth-curio-cabinet
+  lane: zimage
+  entity: haunted
+  title: Curio Cabinet (haunted)
+  size: 1024x1024
+  seed: 620012
+  task: t-008
+  prompt_prose: a tall glass-fronted curio cabinet in plain dark mahogany filled with jars of eyeballs, feathers and dried
+    roses
+  abode:
+    title: Curio Cabinet
+    theme: haunted
+    category: storage
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-iron-bound-trunk
+  keep_lane: zimage
+  asset: items/goth-iron-bound-trunk
+  lane: zimage
+  entity: haunted
+  title: Iron-Bound Trunk (haunted)
+  size: 1024x1024
+  seed: 620013
+  task: t-008
+  prompt_prose: a heavy domed travel trunk in plain oxblood leather bound with black iron straps and a big skull-shaped
+    padlock
+  abode:
+    title: Iron-Bound Trunk
+    theme: haunted
+    category: storage
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.35
+- key: goth-grandfather-clock
+  keep_lane: zimage
+  asset: items/goth-grandfather-clock
+  lane: zimage
+  entity: haunted
+  title: Midnight Grandfather Clock (haunted)
+  size: 1024x1024
+  seed: 620014
+  task: t-008
+  prompt_prose: a tall narrow grandfather clock in plain black walnut, its pendulum a silver bat and its hands stopped at
+    midnight
+  abode:
+    title: Midnight Grandfather Clock
+    theme: haunted
+    category: storage
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-pipe-organ
+  keep_lane: zimage
+  asset: items/goth-pipe-organ
+  lane: zimage
+  entity: haunted
+  title: Pipe Organ (haunted)
+  size: 1024x1024
+  seed: 620015
+  task: t-008
+  prompt_prose: a grand pipe organ in plain dark rosewood with tall silver pipes, three keyboards and candles flickering
+    on the music stand
+  abode:
+    title: Pipe Organ
+    theme: haunted
+    category: decor
+    mount: floor
+    footprint:
+    - 3
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-gothic-four-poster
+  keep_lane: zimage
+  asset: items/goth-gothic-four-poster
+  lane: zimage
+  entity: haunted
+  title: Gothic Four-Poster Bed (haunted)
+  size: 1024x1024
+  seed: 620016
+  task: t-008
+  prompt_prose: a gothic four-poster bed with twisted black posts, plain blood-red velvet curtains tied back and a lace
+    pillow
+  abode:
+    title: Gothic Four-Poster Bed
+    theme: haunted
+    category: beds
+    mount: floor
+    footprint:
+    - 2
+    - 3
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-lantern-post
+  keep_lane: zimage
+  asset: items/goth-lantern-post
+  lane: zimage
+  entity: haunted
+  title: Iron Lantern Post (haunted)
+  size: 1024x1024
+  seed: 620017
+  task: t-008
+  prompt_prose: a tall black iron street-lantern post with a glowing amber glass lantern and a little crow perched on top
+  abode:
+    title: Iron Lantern Post
+    theme: haunted
+    category: lighting
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: goth-jack-o-lantern-lamp
+  keep_lane: zimage
+  asset: items/goth-jack-o-lantern-lamp
+  lane: zimage
+  entity: haunted
+  title: Jack-o-Lantern Lamp (haunted)
+  size: 1024x1024
+  seed: 620018
+  task: t-008
+  prompt_prose: a large carved pumpkin lamp glowing warm orange from inside, with a crooked grin and a curling green stem
+  abode:
+    title: Jack-o-Lantern Lamp
+    theme: haunted
+    category: lighting
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: goth-raven-perch
+  keep_lane: zimage
+  asset: items/goth-raven-perch
+  lane: zimage
+  entity: haunted
+  title: Raven Perch (haunted)
+  size: 1024x1024
+  seed: 620019
+  task: t-008
+  prompt_prose: a tall wrought iron bird perch stand with a glossy black raven perched on it and a few dark feathers below
+  abode:
+    title: Raven Perch
+    theme: haunted
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-suit-of-armor
+  keep_lane: zimage
+  asset: items/goth-suit-of-armor
+  lane: zimage
+  entity: haunted
+  title: Suit of Armor (haunted)
+  size: 1024x1024
+  seed: 620020
+  task: t-008
+  prompt_prose: a standing suit of knight armour in plain dull steel holding a long halberd, a faint green glow inside the
+    visor
+  abode:
+    title: Suit of Armor
+    theme: haunted
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-gargoyle-statue
+  keep_lane: zimage
+  asset: items/goth-gargoyle-statue
+  lane: zimage
+  entity: haunted
+  title: Gargoyle Statue (haunted)
+  size: 1024x1024
+  seed: 620021
+  task: t-008
+  prompt_prose: a crouching grey stone gargoyle statue with folded bat wings and a mischievous grin on a square plinth
+  abode:
+    title: Gargoyle Statue
+    theme: haunted
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-tombstone-planter
+  keep_lane: zimage
+  asset: items/goth-tombstone-planter
+  lane: zimage
+  entity: haunted
+  title: Tombstone Planter (haunted)
+  size: 1024x1024
+  seed: 620022
+  task: t-008
+  prompt_prose: a mossy grey stone tombstone planter overflowing with black roses and trailing ivy, a crooked carved epitaph
+    worn smooth and a tiny wooden bird sitting on its rounded top
+  abode:
+    title: Tombstone Planter
+    theme: haunted
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-bubbling-cauldron
+  keep_lane: zimage
+  asset: items/goth-bubbling-cauldron
+  lane: zimage
+  entity: haunted
+  title: Bubbling Cauldron (haunted)
+  size: 1024x1024
+  seed: 620023
+  task: t-008
+  prompt_prose: a fat black iron cauldron on three stubby legs bubbling with glowing green brew and a wooden ladle
+  abode:
+    title: Bubbling Cauldron
+    theme: haunted
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: goth-crystal-ball-pedestal
+  keep_lane: zimage
+  asset: items/goth-crystal-ball-pedestal
+  lane: zimage
+  entity: haunted
+  title: Crystal Ball Pedestal (haunted)
+  size: 1024x1024
+  seed: 620024
+  task: t-008
+  prompt_prose: a slender twisted black pedestal holding a large swirling violet crystal ball, misty swirls and a faint
+    ghostly face inside the glass, tarnished silver claw cradle
+  abode:
+    title: Crystal Ball Pedestal
+    theme: haunted
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: goth-spiderweb-screen
+  keep_lane: zimage
+  asset: items/goth-spiderweb-screen
+  lane: zimage
+  entity: haunted
+  title: Spiderweb Folding Screen (haunted)
+  size: 1024x1024
+  seed: 620025
+  task: t-008
+  prompt_prose: a three-panel folding screen of plain black lacquer painted with silver spiderwebs and a dangling spider
+  abode:
+    title: Spiderweb Folding Screen
+    theme: haunted
+    category: decor
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-haunted-harp
+  keep_lane: zimage
+  asset: items/goth-haunted-harp
+  lane: zimage
+  entity: haunted
+  title: Ghostly Harp (haunted)
+  size: 1024x1024
+  seed: 620026
+  task: t-008
+  prompt_prose: a tall golden harp with a few broken strings and a faint pale ghostly glow around its frame
+  abode:
+    title: Ghostly Harp
+    theme: haunted
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-skull-candle
+  keep_lane: zimage-small
+  asset: items/goth-skull-candle
+  lane: zimage-small
+  entity: haunted
+  title: Skull Candle (haunted)
+  size: 1024x1024
+  seed: 620027
+  task: t-008
+  prompt_prose: a small ivory skull with a dripping white candle burning on top of its head
+  abode:
+    title: Skull Candle
+    theme: haunted
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: goth-potion-bottles
+  keep_lane: zimage-small
+  asset: items/goth-potion-bottles
+  lane: zimage-small
+  entity: haunted
+  title: Potion Bottles (haunted)
+  size: 1024x1024
+  seed: 620028
+  task: t-008
+  prompt_prose: a cluster of five small corked potion bottles in purple, green and red glass with handwritten tags
+  abode:
+    title: Potion Bottles
+    theme: haunted
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-raven-figurine
+  keep_lane: zimage-small
+  asset: items/goth-raven-figurine
+  lane: zimage-small
+  entity: haunted
+  title: Raven Figurine (haunted)
+  size: 1024x1024
+  seed: 620029
+  task: t-008
+  prompt_prose: a small glossy black ceramic raven figurine standing on an open old book, its head tilted curiously, a silver
+    key held in its beak, gilt-edged pages fanned open
+  abode:
+    title: Raven Figurine
+    theme: haunted
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-brass-hourglass
+  keep_lane: zimage-small
+  asset: items/goth-brass-hourglass
+  lane: zimage-small
+  entity: haunted
+  title: Brass Hourglass (haunted)
+  size: 1024x1024
+  seed: 620030
+  task: t-008
+  prompt_prose: an ornate brass hourglass with black sand running and bat-wing side supports, engraved stars on the round
+    end caps and a small spider resting on the top cap
+  abode:
+    title: Brass Hourglass
+    theme: haunted
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: goth-spellbook-stack
+  keep_lane: zimage-small
+  asset: items/goth-spellbook-stack
+  lane: zimage-small
+  entity: haunted
+  title: Spellbook Stack (haunted)
+  size: 1024x1024
+  seed: 620031
+  task: t-008
+  prompt_prose: a crooked stack of three thick leather spellbooks with a melting candle on top, cracked spines with brass
+    corner guards, a ribbon bookmark and a feather sticking out
+  abode:
+    title: Spellbook Stack
+    theme: haunted
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-black-cat-sculpture
+  keep_lane: zimage-small
+  asset: items/goth-black-cat-sculpture
+  lane: zimage-small
+  entity: haunted
+  title: Black Cat Sculpture (haunted)
+  size: 1024x1024
+  seed: 620032
+  task: t-008
+  prompt_prose: a small sleek black cat sculpture sitting upright with glowing yellow eyes, its tail curled neatly around
+    its paws and a tiny silver bell on a velvet collar
+  abode:
+    title: Black Cat Sculpture
+    theme: haunted
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: villain-command-sofa
+  keep_lane: zimage
+  asset: items/villain-command-sofa
+  lane: zimage
+  entity: villain
+  title: Command Sofa (villain)
+  size: 1024x1024
+  seed: 620043
+  task: t-008
+  prompt_prose: a long angular sofa in plain black leather with red piping and built-in glowing control pads on both arms
+  abode:
+    title: Command Sofa
+    theme: villain
+    category: seating
+    mount: floor
+    footprint:
+    - 3
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: villain-egg-chair
+  keep_lane: zimage
+  asset: items/villain-egg-chair
+  lane: zimage
+  entity: villain
+  title: Hanging Egg Chair (villain)
+  size: 1024x1024
+  seed: 620044
+  task: t-008
+  prompt_prose: a futuristic white hanging egg chair on a chrome arc stand with a plain red cushion inside
+  abode:
+    title: Hanging Egg Chair
+    theme: villain
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: villain-interrogation-chair
+  keep_lane: zimage
+  asset: items/villain-interrogation-chair
+  lane: zimage
+  entity: villain
+  title: Interrogation Chair (villain)
+  size: 1024x1024
+  seed: 620045
+  task: t-008
+  prompt_prose: a severe metal swivel chair in plain gunmetal grey with a single harsh lamp arm curving over it
+  abode:
+    title: Interrogation Chair
+    theme: villain
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: villain-lava-lounge
+  keep_lane: zimage
+  asset: items/villain-lava-lounge
+  lane: zimage
+  entity: villain
+  title: Lava Lounger (villain)
+  size: 1024x1024
+  seed: 620046
+  task: t-008
+  prompt_prose: a sleek low chaise lounge in plain charcoal suede with a glowing orange lava stripe along the base
+  abode:
+    title: Lava Lounger
+    theme: villain
+    category: seating
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: villain-henchman-bench
+  keep_lane: zimage
+  asset: items/villain-henchman-bench
+  lane: zimage
+  entity: villain
+  title: Henchman Bench (villain)
+  size: 1024x1024
+  seed: 620047
+  task: t-008
+  prompt_prose: a plain steel locker-room bench with two yellow hard hats and a clipboard left on it
+  abode:
+    title: Henchman Bench
+    theme: villain
+    category: seating
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: villain-war-table
+  keep_lane: zimage
+  asset: items/villain-war-table
+  lane: zimage
+  entity: villain
+  title: Holo War Table (villain)
+  size: 1024x1024
+  seed: 620048
+  task: t-008
+  prompt_prose: a round black war table projecting a glowing red hologram of a tiny city map above its surface
+  abode:
+    title: Holo War Table
+    theme: villain
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 2
+    symmetric: true
+    glows: true
+    surface: 0.5
+- key: villain-glass-desk
+  keep_lane: zimage
+  asset: items/villain-glass-desk
+  lane: zimage
+  entity: villain
+  title: Mastermind Desk (villain)
+  size: 1024x1024
+  seed: 620049
+  task: t-008
+  prompt_prose: a sleek desk of plain smoked black glass on chrome legs with a red telephone and a stack of blueprints
+  abode:
+    title: Mastermind Desk
+    theme: villain
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.55
+- key: villain-lab-bench
+  keep_lane: zimage
+  asset: items/villain-lab-bench
+  lane: zimage
+  entity: villain
+  title: Lab Bench (villain)
+  size: 1024x1024
+  seed: 620050
+  task: t-008
+  prompt_prose: a steel laboratory bench with bubbling flasks, coiled tubes and a small glowing green reactor
+  abode:
+    title: Lab Bench
+    theme: villain
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.55
+- key: villain-cocktail-cart
+  keep_lane: zimage
+  asset: items/villain-cocktail-cart
+  lane: zimage
+  entity: villain
+  title: Cocktail Cart (villain)
+  size: 1024x1024
+  seed: 620051
+  task: t-008
+  prompt_prose: a chrome two-tier bar cart with a crystal decanter, martini glasses and a bowl of cherries
+  abode:
+    title: Cocktail Cart
+    theme: villain
+    category: tables
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.45
+- key: villain-server-rack
+  keep_lane: zimage
+  asset: items/villain-server-rack
+  lane: zimage
+  entity: villain
+  title: Server Rack (villain)
+  size: 1024x1024
+  seed: 620052
+  task: t-008
+  prompt_prose: a tall black server rack with blinking red and green lights and bundled cables, a glass front door, a skull
+    sticker on the side panel and a coiled cable on top
+  abode:
+    title: Server Rack
+    theme: villain
+    category: storage
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: true
+    surface: 0
+- key: villain-weapon-vault
+  keep_lane: zimage
+  asset: items/villain-weapon-vault
+  lane: zimage
+  entity: villain
+  title: Gadget Vault (villain)
+  size: 1024x1024
+  seed: 620053
+  task: t-008
+  prompt_prose: a tall round steel vault door cabinet with a big combination wheel, slightly ajar showing gadgets inside
+  abode:
+    title: Gadget Vault
+    theme: villain
+    category: storage
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: villain-trophy-case
+  keep_lane: zimage
+  asset: items/villain-trophy-case
+  lane: zimage
+  entity: villain
+  title: Trophy Case (villain)
+  size: 1024x1024
+  seed: 620054
+  task: t-008
+  prompt_prose: a lit glass display case in plain black steel holding a stolen jewelled crown, a golden statue and a giant
+    diamond
+  abode:
+    title: Trophy Case
+    theme: villain
+    category: storage
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: true
+    surface: 0
+- key: villain-missile-bookcase
+  keep_lane: zimage
+  asset: items/villain-missile-bookcase
+  lane: zimage
+  entity: villain
+  title: Missile Bookcase (villain)
+  size: 1024x1024
+  seed: 620055
+  task: t-008
+  prompt_prose: a tall bookcase shaped like a standing red rocket with round porthole shelves full of books
+  abode:
+    title: Missile Bookcase
+    theme: villain
+    category: storage
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: villain-bed
+  keep_lane: zimage
+  asset: items/villain-bed
+  lane: zimage
+  entity: villain
+  title: Round Villain Bed (villain)
+  size: 1024x1024
+  seed: 620056
+  task: t-008
+  prompt_prose: a round bed with plain black satin sheets, a red quilted headboard ring and a tiny cat bed at its foot
+  abode:
+    title: Round Villain Bed
+    theme: villain
+    category: beds
+    mount: floor
+    footprint:
+    - 2
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: villain-tesla-coil
+  keep_lane: zimage
+  asset: items/villain-tesla-coil
+  lane: zimage
+  entity: villain
+  title: Tesla Coil (villain)
+  size: 1024x1024
+  seed: 620057
+  task: t-008
+  prompt_prose: a tall copper tesla coil on a black base crackling with small blue lightning arcs
+  abode:
+    title: Tesla Coil
+    theme: villain
+    category: lighting
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: villain-lava-lamp-tower
+  keep_lane: zimage
+  asset: items/villain-lava-lamp-tower
+  lane: zimage
+  entity: villain
+  title: Lava Lamp Tower (villain)
+  size: 1024x1024
+  seed: 620058
+  task: t-008
+  prompt_prose: a tall floor lava lamp with glowing red blobs rising in a chrome rocket-shaped base
+  abode:
+    title: Lava Lamp Tower
+    theme: villain
+    category: lighting
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: villain-doom-laser
+  keep_lane: zimage
+  asset: items/villain-doom-laser
+  lane: zimage
+  entity: villain
+  title: Doom Laser (villain)
+  size: 1024x1024
+  seed: 620059
+  task: t-008
+  prompt_prose: a giant chrome laser cannon on a rotating tripod pointed upward with a glowing red lens
+  abode:
+    title: Doom Laser
+    theme: villain
+    category: decor
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: true
+    surface: 0
+- key: villain-big-red-button
+  keep_lane: zimage
+  asset: items/villain-big-red-button
+  lane: zimage
+  entity: villain
+  title: Big Red Button (villain)
+  size: 1024x1024
+  seed: 620060
+  task: t-008
+  prompt_prose: a waist-high black pedestal topped with one huge shiny red button under a flip-up glass cover
+  abode:
+    title: Big Red Button
+    theme: villain
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: villain-henchman-locker
+  keep_lane: zimage
+  asset: items/villain-henchman-locker
+  lane: zimage
+  entity: villain
+  title: Henchman Lockers (villain)
+  size: 1024x1024
+  seed: 620061
+  task: t-008
+  prompt_prose: a row of three plain olive-green metal lockers with numbered doors and a dented one
+  abode:
+    title: Henchman Lockers
+    theme: villain
+    category: storage
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: villain-control-console
+  keep_lane: zimage
+  asset: items/villain-control-console
+  lane: zimage
+  entity: villain
+  title: Control Console (villain)
+  size: 1024x1024
+  seed: 620062
+  task: t-008
+  prompt_prose: a long curved control console covered in switches, dials and three glowing monitor screens, a big lever
+    on one end, a coffee mug ring and a flashing self-destruct switch
+  abode:
+    title: Control Console
+    theme: villain
+    category: decor
+    mount: floor
+    footprint:
+    - 3
+    - 1
+    symmetric: false
+    glows: true
+    surface: 0
+- key: villain-piranha-tank
+  keep_lane: zimage
+  asset: items/villain-piranha-tank
+  lane: zimage
+  entity: villain
+  title: Piranha Tank (villain)
+  size: 1024x1024
+  seed: 620063
+  task: t-008
+  prompt_prose: a tall cylindrical glass aquarium with a swarm of toothy red-bellied fish on a chrome base
+  abode:
+    title: Piranha Tank
+    theme: villain
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: true
+    surface: 0
+- key: villain-golden-cat-throne
+  keep_lane: zimage
+  asset: items/villain-golden-cat-throne
+  lane: zimage
+  entity: villain
+  title: Cat Throne (villain)
+  size: 1024x1024
+  seed: 620064
+  task: t-008
+  prompt_prose: a small velvet throne in plain gold sized for a pet, with a fluffy white cat curled on the cushion
+  abode:
+    title: Cat Throne
+    theme: villain
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: villain-globe-bar
+  keep_lane: zimage
+  asset: items/villain-globe-bar
+  lane: zimage
+  entity: villain
+  title: Globe Bar (villain)
+  size: 1024x1024
+  seed: 620065
+  task: t-008
+  prompt_prose: a large antique world globe on a brass stand split open to reveal bottles and glasses inside
+  abode:
+    title: Globe Bar
+    theme: villain
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: villain-robot-minion
+  keep_lane: zimage
+  asset: items/villain-robot-minion
+  lane: zimage
+  entity: villain
+  title: Robot Minion (villain)
+  size: 1024x1024
+  seed: 620066
+  task: t-008
+  prompt_prose: a short round helper robot in plain matte grey with one red glowing eye and a tray in its claws
+  abode:
+    title: Robot Minion
+    theme: villain
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: true
+    surface: 0
+- key: villain-vault-safe
+  keep_lane: zimage
+  asset: items/villain-vault-safe
+  lane: zimage
+  entity: villain
+  title: Money Safe (villain)
+  size: 1024x1024
+  seed: 620067
+  task: t-008
+  prompt_prose: a squat black iron safe with gold trim, its door open and stacks of cash spilling out
+  abode:
+    title: Money Safe
+    theme: villain
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: villain-volcano-model
+  keep_lane: zimage
+  asset: items/villain-volcano-model
+  lane: zimage
+  entity: villain
+  title: Volcano Model (villain)
+  size: 1024x1024
+  seed: 620068
+  task: t-008
+  prompt_prose: a tabletop-sized model volcano island with glowing lava, a tiny lair door and palm trees
+  abode:
+    title: Volcano Model
+    theme: villain
+    category: decor
+    mount: floor
+    footprint:
+    - 2
+    - 2
+    symmetric: true
+    glows: true
+    surface: 0
+- key: villain-evil-mug
+  keep_lane: zimage-small
+  asset: items/villain-evil-mug
+  lane: zimage-small
+  entity: villain
+  title: World Domination Mug (villain)
+  size: 1024x1024
+  seed: 620069
+  task: t-008
+  prompt_prose: a black coffee mug with a small red globe painted on it and steam rising
+  abode:
+    title: World Domination Mug
+    theme: villain
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: villain-desk-globe
+  keep_lane: zimage-small
+  asset: items/villain-desk-globe
+  lane: zimage-small
+  entity: villain
+  title: Desk Globe (villain)
+  size: 1024x1024
+  seed: 620070
+  task: t-008
+  prompt_prose: a small chrome desk globe with tiny red pins stuck into several continents, a curved brass meridian ring
+    and a little red flag stuck on the north pole
+  abode:
+    title: Desk Globe
+    theme: villain
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: villain-remote-detonator
+  keep_lane: zimage-small
+  asset: items/villain-remote-detonator
+  lane: zimage-small
+  entity: villain
+  title: Detonator Box (villain)
+  size: 1024x1024
+  seed: 620071
+  task: t-008
+  prompt_prose: an old-fashioned wooden detonator box with a T-shaped plunger and a coiled red wire, peeling paint, a brass
+    dial on the front and a hand-written label reading boom
+  abode:
+    title: Detonator Box
+    theme: villain
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: villain-fluffy-cat
+  keep_lane: zimage-small
+  asset: items/villain-fluffy-cat
+  lane: zimage-small
+  entity: villain
+  title: Fluffy White Cat (villain)
+  size: 1024x1024
+  seed: 620072
+  task: t-008
+  prompt_prose: a fluffy white long-haired cat with a diamond collar lounging smugly, half-closed eyes, a fluffy plume of
+    a tail and a tiny velvet cushion beneath it
+  abode:
+    title: Fluffy White Cat
+    theme: villain
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: villain-blueprint-scroll
+  keep_lane: zimage-small
+  asset: items/villain-blueprint-scroll
+  lane: zimage-small
+  entity: villain
+  title: Blueprint Rolls (villain)
+  size: 1024x1024
+  seed: 620073
+  task: t-008
+  prompt_prose: three rolled blue blueprints tied with red ribbon beside a small brass compass, one unrolled partly to show
+    a white rocket diagram and a red pencil beside it
+  abode:
+    title: Blueprint Rolls
+    theme: villain
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: villain-mini-monitor
+  keep_lane: zimage-small
+  asset: items/villain-mini-monitor
+  lane: zimage-small
+  entity: villain
+  title: Surveillance Monitor (villain)
+  size: 1024x1024
+  seed: 620074
+  task: t-008
+  prompt_prose: a chunky retro surveillance monitor showing a grainy green security camera view, chunky dials below the
+    screen, a stubby antenna and a sticky note on the casing
+  abode:
+    title: Surveillance Monitor
+    theme: villain
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: true
+    surface: 0
+- key: opulent-tufted-sofa
+  keep_lane: zimage
+  asset: items/opulent-tufted-sofa
+  lane: zimage
+  entity: opulent
+  title: Tufted Chesterfield (opulent)
+  size: 1024x1024
+  seed: 620085
+  task: t-008
+  prompt_prose: a grand chesterfield sofa in plain cream silk with deep diamond tufting, rolled arms and gilded bun feet
+  abode:
+    title: Tufted Chesterfield
+    theme: opulent
+    category: seating
+    mount: floor
+    footprint:
+    - 3
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-louis-armchair
+  keep_lane: zimage
+  asset: items/opulent-louis-armchair
+  lane: zimage
+  entity: opulent
+  title: Gilded Armchair (opulent)
+  size: 1024x1024
+  seed: 620086
+  task: t-008
+  prompt_prose: an ornate gilded armchair with an oval back, carved roses and plain powder-blue upholstery, ribbon-carved
+    crest rail, curved cabriole legs and a small tasselled bolster pillow
+  abode:
+    title: Gilded Armchair
+    theme: opulent
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-velvet-ottoman
+  keep_lane: zimage
+  asset: items/opulent-velvet-ottoman
+  lane: zimage
+  entity: opulent
+  title: Velvet Ottoman (opulent)
+  size: 1024x1024
+  seed: 620087
+  task: t-008
+  prompt_prose: a round tufted ottoman in plain blush pink velvet with gold tassels and gold feet
+  abode:
+    title: Velvet Ottoman
+    theme: opulent
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: opulent-peacock-chair
+  keep_lane: zimage
+  asset: items/opulent-peacock-chair
+  lane: zimage
+  entity: opulent
+  title: Peacock Chair (opulent)
+  size: 1024x1024
+  seed: 620088
+  task: t-008
+  prompt_prose: a dramatic wicker peacock chair painted gold with a huge fan back and a plain teal cushion
+  abode:
+    title: Peacock Chair
+    theme: opulent
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-settee-bench
+  keep_lane: zimage
+  asset: items/opulent-settee-bench
+  lane: zimage
+  entity: opulent
+  title: Piano Bench (opulent)
+  size: 1024x1024
+  seed: 620089
+  task: t-008
+  prompt_prose: a long padded bench in plain ivory velvet with curved gold legs, deep button tufting along the seat, carved
+    acanthus knees and a silk fringe skirt
+  abode:
+    title: Piano Bench
+    theme: opulent
+    category: seating
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-marble-coffee-table
+  keep_lane: zimage
+  asset: items/opulent-marble-coffee-table
+  lane: zimage
+  entity: opulent
+  title: Marble Coffee Table (opulent)
+  size: 1024x1024
+  seed: 620090
+  task: t-008
+  prompt_prose: a low oval coffee table with a white marble top on a sculpted gold leaf base
+  abode:
+    title: Marble Coffee Table
+    theme: opulent
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.35
+- key: opulent-dining-table-grand
+  keep_lane: zimage
+  asset: items/opulent-dining-table-grand
+  lane: zimage
+  entity: opulent
+  title: Banquet Table (opulent)
+  size: 1024x1024
+  seed: 620091
+  task: t-008
+  prompt_prose: a long banquet table in plain polished walnut with a lace runner, candelabras and fine china
+  abode:
+    title: Banquet Table
+    theme: opulent
+    category: tables
+    mount: floor
+    footprint:
+    - 3
+    - 2
+    symmetric: false
+    glows: false
+    surface: 0.5
+- key: opulent-gilt-console
+  keep_lane: zimage
+  asset: items/opulent-gilt-console
+  lane: zimage
+  entity: opulent
+  title: Gilt Console Table (opulent)
+  size: 1024x1024
+  seed: 620092
+  task: t-008
+  prompt_prose: a narrow gilded console table with swagged garlands carved on the apron and a marble top
+  abode:
+    title: Gilt Console Table
+    theme: opulent
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.6
+- key: opulent-vanity-table
+  keep_lane: zimage
+  asset: items/opulent-vanity-table
+  lane: zimage
+  entity: opulent
+  title: Vanity Table (opulent)
+  size: 1024x1024
+  seed: 620093
+  task: t-008
+  prompt_prose: a dressing vanity table in plain white lacquer with gold trim, a triple mirror and perfume bottles
+  abode:
+    title: Vanity Table
+    theme: opulent
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.55
+- key: opulent-round-pedestal-table
+  keep_lane: zimage
+  asset: items/opulent-round-pedestal-table
+  lane: zimage
+  entity: opulent
+  title: Pedestal Table (opulent)
+  size: 1024x1024
+  seed: 620094
+  task: t-008
+  prompt_prose: a small round table with a green malachite top on a single fluted gold column
+  abode:
+    title: Pedestal Table
+    theme: opulent
+    category: tables
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0.55
+- key: opulent-armoire
+  keep_lane: zimage
+  asset: items/opulent-armoire
+  lane: zimage
+  entity: opulent
+  title: Grand Armoire (opulent)
+  size: 1024x1024
+  seed: 620095
+  task: t-008
+  prompt_prose: a tall double armoire in plain cream lacquer painted with gold scrolls and rose bouquets
+  abode:
+    title: Grand Armoire
+    theme: opulent
+    category: storage
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-display-cabinet
+  keep_lane: zimage
+  asset: items/opulent-display-cabinet
+  lane: zimage
+  entity: opulent
+  title: Porcelain Cabinet (opulent)
+  size: 1024x1024
+  seed: 620096
+  task: t-008
+  prompt_prose: a tall glass display cabinet in plain walnut showing blue and white porcelain plates and vases
+  abode:
+    title: Porcelain Cabinet
+    theme: opulent
+    category: storage
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-grand-piano
+  keep_lane: zimage
+  asset: items/opulent-grand-piano
+  lane: zimage
+  entity: opulent
+  title: Grand Piano (opulent)
+  size: 1024x1024
+  seed: 620097
+  task: t-008
+  prompt_prose: a glossy grand piano in plain jet black with its lid propped open and gold detail
+  abode:
+    title: Grand Piano
+    theme: opulent
+    category: decor
+    mount: floor
+    footprint:
+    - 3
+    - 2
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-canopy-bed
+  keep_lane: zimage
+  asset: items/opulent-canopy-bed
+  lane: zimage
+  entity: opulent
+  title: Canopy Bed (opulent)
+  size: 1024x1024
+  seed: 620098
+  task: t-008
+  prompt_prose: a palatial canopy bed with a gilded crown canopy, flowing plain champagne silk drapes and many pillows
+  abode:
+    title: Canopy Bed
+    theme: opulent
+    category: beds
+    mount: floor
+    footprint:
+    - 2
+    - 3
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-crystal-candelabra
+  keep_lane: zimage
+  asset: items/opulent-crystal-candelabra
+  lane: zimage
+  entity: opulent
+  title: Crystal Candelabra (opulent)
+  size: 1024x1024
+  seed: 620099
+  task: t-008
+  prompt_prose: a tall floor candelabra of polished gold with crystal drops and seven lit tapers, a scrolling acanthus base
+    and teardrop prisms catching sparkles of candlelight
+  abode:
+    title: Crystal Candelabra
+    theme: opulent
+    category: lighting
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: opulent-torch-sconce-lamp
+  keep_lane: zimage
+  asset: items/opulent-torch-sconce-lamp
+  lane: zimage
+  entity: opulent
+  title: Torchiere Lamp (opulent)
+  size: 1024x1024
+  seed: 620100
+  task: t-008
+  prompt_prose: a slender gold torchiere floor lamp with a fluted alabaster bowl glowing at the top
+  abode:
+    title: Torchiere Lamp
+    theme: opulent
+    category: lighting
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: opulent-marble-column
+  keep_lane: zimage
+  asset: items/opulent-marble-column
+  lane: zimage
+  entity: opulent
+  title: Marble Column (opulent)
+  size: 1024x1024
+  seed: 620101
+  task: t-008
+  prompt_prose: a fluted white marble corinthian column on a square base with a golden fern on top
+  abode:
+    title: Marble Column
+    theme: opulent
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: opulent-fountain
+  keep_lane: zimage
+  asset: items/opulent-fountain
+  lane: zimage
+  entity: opulent
+  title: Indoor Fountain (opulent)
+  size: 1024x1024
+  seed: 620102
+  task: t-008
+  prompt_prose: a tiered white marble indoor fountain with water spilling between three scalloped basins, a gilded swan
+    finial spouting water at the top and lily pads in the lowest basin
+  abode:
+    title: Indoor Fountain
+    theme: opulent
+    category: decor
+    mount: floor
+    footprint:
+    - 2
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: opulent-harp-gold
+  keep_lane: zimage
+  asset: items/opulent-harp-gold
+  lane: zimage
+  entity: opulent
+  title: Golden Harp (opulent)
+  size: 1024x1024
+  seed: 620103
+  task: t-008
+  prompt_prose: a tall concert harp in polished gold with carved roses on the column, a curved soundboard painted with tiny
+    songbirds and a silk tassel on the crown
+  abode:
+    title: Golden Harp
+    theme: opulent
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-venus-statue
+  keep_lane: zimage
+  asset: items/opulent-venus-statue
+  lane: zimage
+  entity: opulent
+  title: Marble Statue (opulent)
+  size: 1024x1024
+  seed: 620104
+  task: t-008
+  prompt_prose: a classical white marble statue of a draped dancer on a round pedestal, one arm raised holding a laurel
+    wreath and a gold plaque on the pedestal
+  abode:
+    title: Marble Statue
+    theme: opulent
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-potted-palm
+  keep_lane: zimage
+  asset: items/opulent-potted-palm
+  lane: zimage
+  entity: opulent
+  title: Potted Palm (opulent)
+  size: 1024x1024
+  seed: 620105
+  task: t-008
+  prompt_prose: a lush kentia palm in a big blue and white porcelain jardiniere, arching feathery fronds, a gold rim on
+    the pot and a carved wooden stand below
+  abode:
+    title: Potted Palm
+    theme: opulent
+    category: plants
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: opulent-orchid-stand
+  keep_lane: zimage
+  asset: items/opulent-orchid-stand
+  lane: zimage
+  entity: opulent
+  title: Orchid Stand (opulent)
+  size: 1024x1024
+  seed: 620106
+  task: t-008
+  prompt_prose: a tall gold plant stand holding a cascade of white and pink orchids, three tiers of curled gold scrolls
+    and moss tucked around each orchid pot
+  abode:
+    title: Orchid Stand
+    theme: opulent
+    category: plants
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: opulent-gilded-screen
+  keep_lane: zimage
+  asset: items/opulent-gilded-screen
+  lane: zimage
+  entity: opulent
+  title: Gilded Screen (opulent)
+  size: 1024x1024
+  seed: 620107
+  task: t-008
+  prompt_prose: a four-panel folding screen of gold leaf painted with cranes and cherry blossoms, black lacquer edges framing
+    each panel and small brass hinges between them
+  abode:
+    title: Gilded Screen
+    theme: opulent
+    category: decor
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-champagne-tower
+  keep_lane: zimage
+  asset: items/opulent-champagne-tower
+  lane: zimage
+  entity: opulent
+  title: Champagne Tower (opulent)
+  size: 1024x1024
+  seed: 620108
+  task: t-008
+  prompt_prose: a pyramid of crystal coupe glasses on a round gold cart with champagne pouring from the top
+  abode:
+    title: Champagne Tower
+    theme: opulent
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: opulent-gold-birdcage
+  keep_lane: zimage
+  asset: items/opulent-gold-birdcage
+  lane: zimage
+  entity: opulent
+  title: Gold Birdcage (opulent)
+  size: 1024x1024
+  seed: 620109
+  task: t-008
+  prompt_prose: a domed gold birdcage on a tall stand with a little yellow canary on a swing
+  abode:
+    title: Gold Birdcage
+    theme: opulent
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: opulent-jewel-box
+  keep_lane: zimage-small
+  asset: items/opulent-jewel-box
+  lane: zimage-small
+  entity: opulent
+  title: Jewel Box (opulent)
+  size: 1024x1024
+  seed: 620110
+  task: t-008
+  prompt_prose: a small velvet-lined jewellery box in plain pink enamel, lid open, pearls spilling out, a tiny gold key
+    in the lock and a ruby ring resting on the velvet tray
+  abode:
+    title: Jewel Box
+    theme: opulent
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-perfume-set
+  keep_lane: zimage-small
+  asset: items/opulent-perfume-set
+  lane: zimage-small
+  entity: opulent
+  title: Perfume Set (opulent)
+  size: 1024x1024
+  seed: 620111
+  task: t-008
+  prompt_prose: three cut-crystal perfume bottles with gold atomiser bulbs on a mirrored tray, faceted stoppers shaped like
+    hearts, a silk powder puff and a tiny gold comb
+  abode:
+    title: Perfume Set
+    theme: opulent
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-flower-vase-grand
+  keep_lane: zimage-small
+  asset: items/opulent-flower-vase-grand
+  lane: zimage-small
+  entity: opulent
+  title: Peony Vase (opulent)
+  size: 1024x1024
+  seed: 620112
+  task: t-008
+  prompt_prose: a tall blue and white porcelain vase overflowing with pink peonies, painted cranes on the porcelain, trailing
+    ivy and a few fallen petals at its foot
+  abode:
+    title: Peony Vase
+    theme: opulent
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: opulent-tea-service
+  keep_lane: zimage-small
+  asset: items/opulent-tea-service
+  lane: zimage-small
+  entity: opulent
+  title: Tea Service (opulent)
+  size: 1024x1024
+  seed: 620113
+  task: t-008
+  prompt_prose: a gold-rimmed porcelain tea set with a teapot, two cups and a plate of macarons
+  abode:
+    title: Tea Service
+    theme: opulent
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-gold-clock-mantel
+  keep_lane: zimage-small
+  asset: items/opulent-gold-clock-mantel
+  lane: zimage-small
+  entity: opulent
+  title: Mantel Clock (opulent)
+  size: 1024x1024
+  seed: 620114
+  task: t-008
+  prompt_prose: an ornate gilded mantel clock with a cherub sitting on top, a white enamel dial with roman numerals, swag
+    garlands and four little bun feet
+  abode:
+    title: Mantel Clock
+    theme: opulent
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-fruit-epergne
+  keep_lane: zimage-small
+  asset: items/opulent-fruit-epergne
+  lane: zimage-small
+  entity: opulent
+  title: Fruit Centrepiece (opulent)
+  size: 1024x1024
+  seed: 620115
+  task: t-008
+  prompt_prose: a tall gold tiered centrepiece piled with grapes, pears and pomegranates, trailing grapevines down each
+    tier and a gilded pineapple crowning the top
+  abode:
+    title: Fruit Centrepiece
+    theme: opulent
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-cloud-sofa
+  keep_lane: zimage
+  asset: items/kawaii-cloud-sofa
+  lane: zimage
+  entity: kawaii
+  title: Cloud Sofa (kawaii)
+  size: 1024x1024
+  seed: 620126
+  task: t-008
+  prompt_prose: a puffy sofa shaped like a white cloud with a sleepy smiling face and plain pastel blue cushions
+  abode:
+    title: Cloud Sofa
+    theme: kawaii
+    category: seating
+    mount: floor
+    footprint:
+    - 3
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: kawaii-strawberry-chair
+  keep_lane: zimage
+  asset: items/kawaii-strawberry-chair
+  lane: zimage
+  entity: kawaii
+  title: Strawberry Chair (kawaii)
+  size: 1024x1024
+  seed: 620127
+  task: t-008
+  prompt_prose: a round armchair shaped like a plain pink strawberry with white seed dots and a green leafy collar
+  abode:
+    title: Strawberry Chair
+    theme: kawaii
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: kawaii-cat-beanbag
+  keep_lane: zimage
+  asset: items/kawaii-cat-beanbag
+  lane: zimage
+  entity: kawaii
+  title: Kitty Beanbag (kawaii)
+  size: 1024x1024
+  seed: 620128
+  task: t-008
+  prompt_prose: a big squishy beanbag shaped like a lilac cat with ears, whiskers and a happy face
+  abode:
+    title: Kitty Beanbag
+    theme: kawaii
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: kawaii-mochi-stool
+  keep_lane: zimage
+  asset: items/kawaii-mochi-stool
+  lane: zimage
+  entity: kawaii
+  title: Mochi Stool (kawaii)
+  size: 1024x1024
+  seed: 620129
+  task: t-008
+  prompt_prose: a squat round stool like a soft white mochi with rosy cheeks and a tiny smile
+  abode:
+    title: Mochi Stool
+    theme: kawaii
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-heart-loveseat
+  keep_lane: zimage
+  asset: items/kawaii-heart-loveseat
+  lane: zimage
+  entity: kawaii
+  title: Heart Loveseat (kawaii)
+  size: 1024x1024
+  seed: 620130
+  task: t-008
+  prompt_prose: a two-seat loveseat whose back is a big puffy heart in plain bubblegum pink with white piping
+  abode:
+    title: Heart Loveseat
+    theme: kawaii
+    category: seating
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: kawaii-cupcake-table
+  keep_lane: zimage
+  asset: items/kawaii-cupcake-table
+  lane: zimage
+  entity: kawaii
+  title: Cupcake Table (kawaii)
+  size: 1024x1024
+  seed: 620131
+  task: t-008
+  prompt_prose: a round side table shaped like a cupcake with a plain mint frosting top and a cherry
+  abode:
+    title: Cupcake Table
+    theme: kawaii
+    category: tables
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0.5
+- key: kawaii-donut-coffee-table
+  keep_lane: zimage
+  asset: items/kawaii-donut-coffee-table
+  lane: zimage
+  entity: kawaii
+  title: Donut Coffee Table (kawaii)
+  size: 1024x1024
+  seed: 620132
+  task: t-008
+  prompt_prose: a low round coffee table shaped like a donut with plain pink icing and rainbow sprinkles
+  abode:
+    title: Donut Coffee Table
+    theme: kawaii
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0.3
+- key: kawaii-bear-desk
+  keep_lane: zimage
+  asset: items/kawaii-bear-desk
+  lane: zimage
+  entity: kawaii
+  title: Bear Desk (kawaii)
+  size: 1024x1024
+  seed: 620133
+  task: t-008
+  prompt_prose: a small study desk in plain cream wood with teddy bear ear shapes on top and a pastel lamp
+  abode:
+    title: Bear Desk
+    theme: kawaii
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.55
+- key: kawaii-tea-party-table
+  keep_lane: zimage
+  asset: items/kawaii-tea-party-table
+  lane: zimage
+  entity: kawaii
+  title: Tea Party Table (kawaii)
+  size: 1024x1024
+  seed: 620134
+  task: t-008
+  prompt_prose: a round table with a plain lavender tablecloth, a bunny teapot and macaron tower, four scalloped napkins,
+    star sugar cubes in a dish and frilly lace edging
+  abode:
+    title: Tea Party Table
+    theme: kawaii
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0.45
+- key: kawaii-vanity-kawaii
+  keep_lane: zimage
+  asset: items/kawaii-vanity-kawaii
+  lane: zimage
+  entity: kawaii
+  title: Star Vanity (kawaii)
+  size: 1024x1024
+  seed: 620135
+  task: t-008
+  prompt_prose: a dressing table in plain white with a star-shaped mirror, hearts and sparkly hair clips
+  abode:
+    title: Star Vanity
+    theme: kawaii
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.55
+- key: kawaii-house-bookcase
+  keep_lane: zimage
+  asset: items/kawaii-house-bookcase
+  lane: zimage
+  entity: kawaii
+  title: Tiny House Bookcase (kawaii)
+  size: 1024x1024
+  seed: 620136
+  task: t-008
+  prompt_prose: a tall bookcase shaped like a little house with a pointed roof in plain sky blue with storybooks
+  abode:
+    title: Tiny House Bookcase
+    theme: kawaii
+    category: storage
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: kawaii-plushie-shelf
+  keep_lane: zimage
+  asset: items/kawaii-plushie-shelf
+  lane: zimage
+  entity: kawaii
+  title: Plushie Shelf (kawaii)
+  size: 1024x1024
+  seed: 620137
+  task: t-008
+  prompt_prose: a wide cubby shelf in plain white crammed with cute plush toys, a dino, a bunny and a frog
+  abode:
+    title: Plushie Shelf
+    theme: kawaii
+    category: storage
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: kawaii-milk-carton-fridge
+  keep_lane: zimage
+  asset: items/kawaii-milk-carton-fridge
+  lane: zimage
+  entity: kawaii
+  title: Milk Carton Fridge (kawaii)
+  size: 1024x1024
+  seed: 620138
+  task: t-008
+  prompt_prose: a mini fridge shaped like a strawberry milk carton with a smiling face, rosy cheeks, a folded paper roof
+    top with a straw and pastel heart magnets
+  abode:
+    title: Milk Carton Fridge
+    theme: kawaii
+    category: storage
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: kawaii-toy-chest
+  keep_lane: zimage
+  asset: items/kawaii-toy-chest
+  lane: zimage
+  entity: kawaii
+  title: Bunny Toy Chest (kawaii)
+  size: 1024x1024
+  seed: 620139
+  task: t-008
+  prompt_prose: a toy chest in plain pastel yellow with bunny ears on the lid and toys peeking out
+  abode:
+    title: Bunny Toy Chest
+    theme: kawaii
+    category: storage
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.35
+- key: kawaii-cloud-bed
+  keep_lane: zimage
+  asset: items/kawaii-cloud-bed
+  lane: zimage
+  entity: kawaii
+  title: Cloud Bed (kawaii)
+  size: 1024x1024
+  seed: 620140
+  task: t-008
+  prompt_prose: a fluffy cloud-shaped bed with a rainbow headboard and plain pastel pink sheets, a smiling sun pillow, a
+    star-patterned blanket draped over the side and fluffy edges
+  abode:
+    title: Cloud Bed
+    theme: kawaii
+    category: beds
+    mount: floor
+    footprint:
+    - 2
+    - 3
+    symmetric: false
+    glows: false
+    surface: 0
+- key: kawaii-star-lamp
+  keep_lane: zimage
+  asset: items/kawaii-star-lamp
+  lane: zimage
+  entity: kawaii
+  title: Shooting Star Lamp (kawaii)
+  size: 1024x1024
+  seed: 620141
+  task: t-008
+  prompt_prose: a floor lamp topped with a big glowing yellow star with a cute face and a sparkly trail
+  abode:
+    title: Shooting Star Lamp
+    theme: kawaii
+    category: lighting
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: kawaii-mushroom-lamp
+  keep_lane: zimage
+  asset: items/kawaii-mushroom-lamp
+  lane: zimage
+  entity: kawaii
+  title: Mushroom Lamp (kawaii)
+  size: 1024x1024
+  seed: 620142
+  task: t-008
+  prompt_prose: a tall glowing mushroom lamp with a plain peach cap with white dots, a short chubby white stem, a sleepy
+    face and a soft warm glow under the cap
+  abode:
+    title: Mushroom Lamp
+    theme: kawaii
+    category: lighting
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: kawaii-claw-machine
+  keep_lane: zimage
+  asset: items/kawaii-claw-machine
+  lane: zimage
+  entity: kawaii
+  title: Claw Machine (kawaii)
+  size: 1024x1024
+  seed: 620143
+  task: t-008
+  prompt_prose: a pastel pink arcade claw machine full of tiny plush toys with glowing lights, a big round joystick, a heart-shaped
+    coin slot and a glittery marquee on top
+  abode:
+    title: Claw Machine
+    theme: kawaii
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: true
+    surface: 0
+- key: kawaii-gumball-machine
+  keep_lane: zimage
+  asset: items/kawaii-gumball-machine
+  lane: zimage
+  entity: kawaii
+  title: Gumball Machine (kawaii)
+  size: 1024x1024
+  seed: 620144
+  task: t-008
+  prompt_prose: a giant gumball machine on a stand filled with rainbow gumballs and a heart-shaped dial
+  abode:
+    title: Gumball Machine
+    theme: kawaii
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-rainbow-slide
+  keep_lane: zimage
+  asset: items/kawaii-rainbow-slide
+  lane: zimage
+  entity: kawaii
+  title: Rainbow Slide (kawaii)
+  size: 1024x1024
+  seed: 620145
+  task: t-008
+  prompt_prose: a small indoor playground slide striped like a rainbow with a cloud platform, little steps up the back,
+    a smiling sun at the top and a squishy mat at the bottom
+  abode:
+    title: Rainbow Slide
+    theme: kawaii
+    category: decor
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: kawaii-bunny-plush-giant
+  keep_lane: zimage
+  asset: items/kawaii-bunny-plush-giant
+  lane: zimage
+  entity: kawaii
+  title: Giant Bunny Plush (kawaii)
+  size: 1024x1024
+  seed: 620146
+  task: t-008
+  prompt_prose: a huge floppy-eared bunny plush in plain pastel lilac sitting with a bow, a pink satin ribbon around its
+    neck, button eyes and big soft feet
+  abode:
+    title: Giant Bunny Plush
+    theme: kawaii
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: kawaii-cactus-friend
+  keep_lane: zimage
+  asset: items/kawaii-cactus-friend
+  lane: zimage
+  entity: kawaii
+  title: Cactus Friend (kawaii)
+  size: 1024x1024
+  seed: 620147
+  task: t-008
+  prompt_prose: a round smiling cactus in a pink pot with a little flower on its head
+  abode:
+    title: Cactus Friend
+    theme: kawaii
+    category: plants
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-bubble-tea-chair
+  keep_lane: zimage
+  asset: items/kawaii-bubble-tea-chair
+  lane: zimage
+  entity: kawaii
+  title: Bubble Tea Pouf (kawaii)
+  size: 1024x1024
+  seed: 620148
+  task: t-008
+  prompt_prose: a tall pouf shaped like a bubble tea cup with a plain taupe body and black pearls
+  abode:
+    title: Bubble Tea Pouf
+    theme: kawaii
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-sakura-tree
+  keep_lane: zimage
+  asset: items/kawaii-sakura-tree
+  lane: zimage
+  entity: kawaii
+  title: Sakura Tree (kawaii)
+  size: 1024x1024
+  seed: 620149
+  task: t-008
+  prompt_prose: a small cherry blossom tree in a white pot bursting with pink petals, a few petals drifting down, a gently
+    curved trunk and a tiny bird on a twig
+  abode:
+    title: Sakura Tree
+    theme: kawaii
+    category: plants
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-tv
+  keep_lane: zimage
+  asset: items/kawaii-tv
+  lane: zimage
+  entity: kawaii
+  title: Retro TV Buddy (kawaii)
+  size: 1024x1024
+  seed: 620150
+  task: t-008
+  prompt_prose: a chunky pastel retro television set with a smiley face on the screen and bunny-ear antennae
+  abode:
+    title: Retro TV Buddy
+    theme: kawaii
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: true
+    surface: 0
+- key: kawaii-balloon-bunch
+  keep_lane: zimage
+  asset: items/kawaii-balloon-bunch
+  lane: zimage
+  entity: kawaii
+  title: Balloon Bunch (kawaii)
+  size: 1024x1024
+  seed: 620151
+  task: t-008
+  prompt_prose: a bunch of heart and star shaped pastel balloons tied to a little weight, curly ribbon strings, a shiny
+    highlight on each balloon and a star-shaped weight
+  abode:
+    title: Balloon Bunch
+    theme: kawaii
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-macaron-tower
+  keep_lane: zimage-small
+  asset: items/kawaii-macaron-tower
+  lane: zimage-small
+  entity: kawaii
+  title: Macaron Tower (kawaii)
+  size: 1024x1024
+  seed: 620152
+  task: t-008
+  prompt_prose: a little tower of pastel macarons in pink, mint and lemon, a tiny gold crown on top, ruffled paper cups
+    and a lace doily beneath
+  abode:
+    title: Macaron Tower
+    theme: kawaii
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-bunny-mug
+  keep_lane: zimage-small
+  asset: items/kawaii-bunny-mug
+  lane: zimage-small
+  entity: kawaii
+  title: Bunny Mug (kawaii)
+  size: 1024x1024
+  seed: 620153
+  task: t-008
+  prompt_prose: a pink mug with bunny ears and a whipped cream swirl on top, pink sprinkles on the whipped cream, a carrot-shaped
+    handle and a blush on the side
+  abode:
+    title: Bunny Mug
+    theme: kawaii
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: kawaii-frog-plushie
+  keep_lane: zimage-small
+  asset: items/kawaii-frog-plushie
+  lane: zimage-small
+  entity: kawaii
+  title: Frog Plushie (kawaii)
+  size: 1024x1024
+  seed: 620154
+  task: t-008
+  prompt_prose: a small round green frog plush with blushing cheeks and a tiny crown, stubby legs, a big friendly smile
+    and a soft felt lily pad underneath
+  abode:
+    title: Frog Plushie
+    theme: kawaii
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: kawaii-pencil-cup
+  keep_lane: zimage-small
+  asset: items/kawaii-pencil-cup
+  lane: zimage-small
+  entity: kawaii
+  title: Rainbow Pencil Cup (kawaii)
+  size: 1024x1024
+  seed: 620155
+  task: t-008
+  prompt_prose: a cat-face pencil cup holding rainbow coloured pencils and a heart wand, whiskers painted on the front,
+    a pink nose and a sparkly star sticker
+  abode:
+    title: Rainbow Pencil Cup
+    theme: kawaii
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-snow-globe
+  keep_lane: zimage-small
+  asset: items/kawaii-snow-globe
+  lane: zimage-small
+  entity: kawaii
+  title: Snow Globe (kawaii)
+  size: 1024x1024
+  seed: 620156
+  task: t-008
+  prompt_prose: a small snow globe with a smiling penguin and pink glitter inside, a pastel wooden base with tiny hearts
+    and a little scarf on the penguin
+  abode:
+    title: Snow Globe
+    theme: kawaii
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-night-light-bear
+  keep_lane: zimage-small
+  asset: items/kawaii-night-light-bear
+  lane: zimage-small
+  entity: kawaii
+  title: Bear Night Light (kawaii)
+  size: 1024x1024
+  seed: 620157
+  task: t-008
+  prompt_prose: a small glowing bear-shaped night light in soft honey colour, a sleepy smile, a tiny nightcap on its head
+    and paws holding a crescent moon
+  abode:
+    title: Bear Night Light
+    theme: kawaii
+    category: lighting
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: true
+    surface: 0
+- key: home-armchair-classic
+  keep_lane: zimage
+  asset: items/home-armchair-classic
+  lane: zimage
+  entity: conventional
+  title: Reading Armchair (conventional)
+  size: 1024x1024
+  seed: 620168
+  task: t-008
+  prompt_prose: a comfortable armchair in plain sage green fabric with a matching footstool, wooden tapered legs, a folded
+    plaid blanket over the arm and a cushion
+  abode:
+    title: Reading Armchair
+    theme: conventional
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-sectional-sofa
+  keep_lane: zimage
+  asset: items/home-sectional-sofa
+  lane: zimage
+  entity: conventional
+  title: Corner Sectional (conventional)
+  size: 1024x1024
+  seed: 620169
+  task: t-008
+  prompt_prose: an L-shaped sectional sofa in plain charcoal grey fabric with throw pillows and a knit blanket
+  abode:
+    title: Corner Sectional
+    theme: conventional
+    category: seating
+    mount: floor
+    footprint:
+    - 3
+    - 2
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-dining-chair
+  keep_lane: zimage
+  asset: items/home-dining-chair
+  lane: zimage
+  entity: conventional
+  title: Dining Chair (conventional)
+  size: 1024x1024
+  seed: 620170
+  task: t-008
+  prompt_prose: a mid-century dining chair in plain walnut wood with a curved back and a mustard seat cushion
+  abode:
+    title: Dining Chair
+    theme: conventional
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-office-chair
+  keep_lane: zimage
+  asset: items/home-office-chair
+  lane: zimage
+  entity: conventional
+  title: Office Chair (conventional)
+  size: 1024x1024
+  seed: 620171
+  task: t-008
+  prompt_prose: an ergonomic swivel office chair in plain black mesh on five wheels, adjustable armrests, a padded headrest
+    and a cardigan hanging on the back
+  abode:
+    title: Office Chair
+    theme: conventional
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-bar-stool
+  keep_lane: zimage
+  asset: items/home-bar-stool
+  lane: zimage
+  entity: conventional
+  title: Bar Stool (conventional)
+  size: 1024x1024
+  seed: 620172
+  task: t-008
+  prompt_prose: a tall bar stool with a round plain teal seat and black metal legs, a curved footrest ring, a low back rail
+    and a soft padded seat
+  abode:
+    title: Bar Stool
+    theme: conventional
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: home-rect-dining-table
+  keep_lane: zimage
+  asset: items/home-rect-dining-table
+  lane: zimage
+  entity: conventional
+  title: Farmhouse Table (conventional)
+  size: 1024x1024
+  seed: 620173
+  task: t-008
+  prompt_prose: a long farmhouse dining table in plain natural pine with turned legs, a linen runner down the middle, a
+    vase of tulips and two candlesticks
+  abode:
+    title: Farmhouse Table
+    theme: conventional
+    category: tables
+    mount: floor
+    footprint:
+    - 3
+    - 2
+    symmetric: false
+    glows: false
+    surface: 0.5
+- key: home-coffee-table-modern
+  keep_lane: zimage
+  asset: items/home-coffee-table-modern
+  lane: zimage
+  entity: conventional
+  title: Coffee Table (conventional)
+  size: 1024x1024
+  seed: 620174
+  task: t-008
+  prompt_prose: a low rectangular coffee table in plain light oak with a lower shelf holding magazines
+  abode:
+    title: Coffee Table
+    theme: conventional
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.35
+- key: home-work-desk
+  keep_lane: zimage
+  asset: items/home-work-desk
+  lane: zimage
+  entity: conventional
+  title: Work Desk (conventional)
+  size: 1024x1024
+  seed: 620175
+  task: t-008
+  prompt_prose: a simple home office desk in plain white with a laptop, a desk plant and a notebook
+  abode:
+    title: Work Desk
+    theme: conventional
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.55
+- key: home-kitchen-island
+  keep_lane: zimage
+  asset: items/home-kitchen-island
+  lane: zimage
+  entity: conventional
+  title: Kitchen Island (conventional)
+  size: 1024x1024
+  seed: 620176
+  task: t-008
+  prompt_prose: a kitchen island in plain navy blue cabinetry with a white quartz countertop and a fruit bowl
+  abode:
+    title: Kitchen Island
+    theme: conventional
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.6
+- key: home-nightstand
+  keep_lane: zimage
+  asset: items/home-nightstand
+  lane: zimage
+  entity: conventional
+  title: Nightstand (conventional)
+  size: 1024x1024
+  seed: 620177
+  task: t-008
+  prompt_prose: a small two-drawer nightstand in plain white oak with round brass knobs, a small reading lamp, an alarm
+    clock and a paperback novel on top
+  abode:
+    title: Nightstand
+    theme: conventional
+    category: tables
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.5
+- key: home-bookcase-tall
+  keep_lane: zimage
+  asset: items/home-bookcase-tall
+  lane: zimage
+  entity: conventional
+  title: Bookcase (conventional)
+  size: 1024x1024
+  seed: 620178
+  task: t-008
+  prompt_prose: a tall open bookcase in plain white painted wood filled with books and small plants
+  abode:
+    title: Bookcase
+    theme: conventional
+    category: storage
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-dresser
+  keep_lane: zimage
+  asset: items/home-dresser
+  lane: zimage
+  entity: conventional
+  title: Dresser (conventional)
+  size: 1024x1024
+  seed: 620179
+  task: t-008
+  prompt_prose: a six-drawer dresser in plain mid-century walnut with tapered legs, a round mirror propped on top, a jewellery
+    dish and a trailing pothos plant
+  abode:
+    title: Dresser
+    theme: conventional
+    category: storage
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.6
+- key: home-tv-console
+  keep_lane: zimage
+  asset: items/home-tv-console
+  lane: zimage
+  entity: conventional
+  title: TV Console (conventional)
+  size: 1024x1024
+  seed: 620180
+  task: t-008
+  prompt_prose: a low media console in plain oak with a flat screen television and speakers, woven cane cabinet doors, a
+    games controller and a small plant beside the screen
+  abode:
+    title: TV Console
+    theme: conventional
+    category: storage
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-fridge
+  keep_lane: zimage
+  asset: items/home-fridge
+  lane: zimage
+  entity: conventional
+  title: Refrigerator (conventional)
+  size: 1024x1024
+  seed: 620181
+  task: t-008
+  prompt_prose: a tall double-door refrigerator in plain brushed stainless steel, photos and a shopping list held with colourful
+    magnets and a fruit bowl on top
+  abode:
+    title: Refrigerator
+    theme: conventional
+    category: storage
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-stove
+  keep_lane: zimage
+  asset: items/home-stove
+  lane: zimage
+  entity: conventional
+  title: Cooking Range (conventional)
+  size: 1024x1024
+  seed: 620182
+  task: t-008
+  prompt_prose: a kitchen range in plain cream enamel with four burners and a copper kettle, a shiny oven door window, chunky
+    dials and a tea towel hanging on the handle
+  abode:
+    title: Cooking Range
+    theme: conventional
+    category: storage
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-kitchen-counter
+  keep_lane: zimage
+  asset: items/home-kitchen-counter
+  lane: zimage
+  entity: conventional
+  title: Kitchen Counter (conventional)
+  size: 1024x1024
+  seed: 620183
+  task: t-008
+  prompt_prose: a run of kitchen base cabinets in plain sage green with a sink, a tap and a butcher block top
+  abode:
+    title: Kitchen Counter
+    theme: conventional
+    category: storage
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.6
+- key: home-double-bed
+  keep_lane: zimage
+  asset: items/home-double-bed
+  lane: zimage
+  entity: conventional
+  title: Double Bed (conventional)
+  size: 1024x1024
+  seed: 620184
+  task: t-008
+  prompt_prose: a double bed with an upholstered headboard in plain oatmeal fabric, white duvet and two pillows
+  abode:
+    title: Double Bed
+    theme: conventional
+    category: beds
+    mount: floor
+    footprint:
+    - 2
+    - 3
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-bunk-bed
+  keep_lane: zimage
+  asset: items/home-bunk-bed
+  lane: zimage
+  entity: conventional
+  title: Bunk Bed (conventional)
+  size: 1024x1024
+  seed: 620185
+  task: t-008
+  prompt_prose: a wooden bunk bed in plain white with a ladder and two striped duvets, a safety rail on the top bunk, a
+    teddy bear and a little reading lamp clipped on
+  abode:
+    title: Bunk Bed
+    theme: conventional
+    category: beds
+    mount: floor
+    footprint:
+    - 1
+    - 2
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-bathtub
+  keep_lane: zimage
+  asset: items/home-bathtub
+  lane: zimage
+  entity: conventional
+  title: Clawfoot Bathtub (conventional)
+  size: 1024x1024
+  seed: 620186
+  task: t-008
+  prompt_prose: a freestanding clawfoot bathtub in plain white enamel with chrome taps, a bath caddy across the rim holding
+    a book and a candle, fluffy towel draped over
+  abode:
+    title: Clawfoot Bathtub
+    theme: conventional
+    category: storage
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-toilet
+  keep_lane: zimage
+  asset: items/home-toilet
+  lane: zimage
+  entity: conventional
+  title: Toilet (conventional)
+  size: 1024x1024
+  seed: 620187
+  task: t-008
+  prompt_prose: a white porcelain toilet with the lid down and a small potted plant on the tank
+  abode:
+    title: Toilet
+    theme: conventional
+    category: storage
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-arc-floor-lamp
+  keep_lane: zimage
+  asset: items/home-arc-floor-lamp
+  lane: zimage
+  entity: conventional
+  title: Arc Floor Lamp (conventional)
+  size: 1024x1024
+  seed: 620188
+  task: t-008
+  prompt_prose: an arched floor lamp in brushed brass with a plain white dome shade, a round white marble base and the shade
+    glowing softly warm
+  abode:
+    title: Arc Floor Lamp
+    theme: conventional
+    category: lighting
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: true
+    surface: 0
+- key: home-fiddle-leaf-fig
+  keep_lane: zimage
+  asset: items/home-fiddle-leaf-fig
+  lane: zimage
+  entity: conventional
+  title: Fiddle Leaf Fig (conventional)
+  size: 1024x1024
+  seed: 620189
+  task: t-008
+  prompt_prose: a tall fiddle leaf fig tree in a woven seagrass basket, big glossy violin-shaped leaves on a slender trunk
+    and a few pebbles in the basket
+  abode:
+    title: Fiddle Leaf Fig
+    theme: conventional
+    category: plants
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: home-monstera
+  keep_lane: zimage
+  asset: items/home-monstera
+  lane: zimage
+  entity: conventional
+  title: Monstera Plant (conventional)
+  size: 1024x1024
+  seed: 620190
+  task: t-008
+  prompt_prose: a lush monstera plant with big split leaves in a terracotta pot, a mossy support pole, glossy leaves and
+    a small saucer under the pot
+  abode:
+    title: Monstera Plant
+    theme: conventional
+    category: plants
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: home-washing-machine
+  keep_lane: zimage
+  asset: items/home-washing-machine
+  lane: zimage
+  entity: conventional
+  title: Washing Machine (conventional)
+  size: 1024x1024
+  seed: 620191
+  task: t-008
+  prompt_prose: a front-loading washing machine in plain white with a round glass door, a few chunky buttons, a laundry
+    basket of folded towels on top
+  abode:
+    title: Washing Machine
+    theme: conventional
+    category: storage
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-dog-bed
+  keep_lane: zimage
+  asset: items/home-dog-bed
+  lane: zimage
+  entity: conventional
+  title: Dog Bed (conventional)
+  size: 1024x1024
+  seed: 620192
+  task: t-008
+  prompt_prose: a round plush dog bed in plain grey with a sleepy corgi curled up inside
+  abode:
+    title: Dog Bed
+    theme: conventional
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: home-fireplace
+  keep_lane: zimage
+  asset: items/home-fireplace
+  lane: zimage
+  entity: conventional
+  title: Fireplace (conventional)
+  size: 1024x1024
+  seed: 620193
+  task: t-008
+  prompt_prose: a brick fireplace with a white painted mantel and a cosy crackling fire, two stockings hanging from the
+    mantel, a mirror above and a stack of logs beside it
+  abode:
+    title: Fireplace
+    theme: conventional
+    category: decor
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: true
+    surface: 0
+- key: home-table-lamp
+  keep_lane: zimage-small
+  asset: items/home-table-lamp
+  lane: zimage-small
+  entity: conventional
+  title: Table Lamp (conventional)
+  size: 1024x1024
+  seed: 620194
+  task: t-008
+  prompt_prose: a ceramic table lamp with a plain cream linen shade, switched on, a round speckled blue ceramic base, brass
+    neck and warm light through the shade
+  abode:
+    title: Table Lamp
+    theme: conventional
+    category: lighting
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: home-fruit-bowl
+  keep_lane: zimage-small
+  asset: items/home-fruit-bowl
+  lane: zimage-small
+  entity: conventional
+  title: Fruit Bowl (conventional)
+  size: 1024x1024
+  seed: 620195
+  task: t-008
+  prompt_prose: a wooden bowl of apples, oranges and bananas, a shallow turned olive wood bowl piled with green apples,
+    oranges, a bunch of bananas and a lemon
+  abode:
+    title: Fruit Bowl
+    theme: conventional
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: home-coffee-maker
+  keep_lane: zimage-small
+  asset: items/home-coffee-maker
+  lane: zimage-small
+  entity: conventional
+  title: Coffee Maker (conventional)
+  size: 1024x1024
+  seed: 620196
+  task: t-008
+  prompt_prose: a small espresso machine in plain red with a little cup, chrome steam wand, a tiny cup of espresso with
+    crema and a bag of beans
+  abode:
+    title: Coffee Maker
+    theme: conventional
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-stack-books
+  keep_lane: zimage-small
+  asset: items/home-stack-books
+  lane: zimage-small
+  entity: conventional
+  title: Book Stack (conventional)
+  size: 1024x1024
+  seed: 620197
+  task: t-008
+  prompt_prose: a neat stack of three hardback books with a pair of reading glasses on top
+  abode:
+    title: Book Stack
+    theme: conventional
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-succulent-pot
+  keep_lane: zimage-small
+  asset: items/home-succulent-pot
+  lane: zimage-small
+  entity: conventional
+  title: Succulent Pot (conventional)
+  size: 1024x1024
+  seed: 620198
+  task: t-008
+  prompt_prose: a small white ceramic pot of mixed succulents, echeveria rosettes, a trailing string of pearls plant and
+    white pebbles on the soil
+  abode:
+    title: Succulent Pot
+    theme: conventional
+    category: plants
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: home-laptop
+  keep_lane: zimage-small
+  asset: items/home-laptop
+  lane: zimage-small
+  entity: conventional
+  title: Laptop (conventional)
+  size: 1024x1024
+  seed: 620199
+  task: t-008
+  prompt_prose: an open silver laptop with a cheerful glowing screen, thin bezels, a sticker on the lid, a wireless mouse
+    and a mug beside it
+  abode:
+    title: Laptop
+    theme: conventional
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: true
+    surface: 0
+- key: tree-log-sofa
+  keep_lane: zimage
+  asset: items/tree-log-sofa
+  lane: zimage
+  entity: treehouse
+  title: Log Sofa (treehouse)
+  size: 1024x1024
+  seed: 620210
+  task: t-008
+  prompt_prose: a rustic sofa built from split logs with plain moss green cushions and a patchwork pillow
+  abode:
+    title: Log Sofa
+    theme: treehouse
+    category: seating
+    mount: floor
+    footprint:
+    - 3
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-stump-chair
+  keep_lane: zimage
+  asset: items/tree-stump-chair
+  lane: zimage
+  entity: treehouse
+  title: Stump Chair (treehouse)
+  size: 1024x1024
+  seed: 620211
+  task: t-008
+  prompt_prose: a chair carved from a tree stump with a backrest, ring patterns and a little mushroom growing on the side
+  abode:
+    title: Stump Chair
+    theme: treehouse
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: tree-swing-chair
+  keep_lane: zimage
+  asset: items/tree-swing-chair
+  lane: zimage
+  entity: treehouse
+  title: Rope Swing Seat (treehouse)
+  size: 1024x1024
+  seed: 620212
+  task: t-008
+  prompt_prose: a wooden plank swing hanging from a sturdy branch frame with a plain knitted cushion
+  abode:
+    title: Rope Swing Seat
+    theme: treehouse
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: tree-leaf-beanbag
+  keep_lane: zimage
+  asset: items/tree-leaf-beanbag
+  lane: zimage
+  entity: treehouse
+  title: Leaf Beanbag (treehouse)
+  size: 1024x1024
+  seed: 620213
+  task: t-008
+  prompt_prose: a big squashy beanbag shaped like a curled green leaf with a stem, leaf veins stitched on top, a curled
+    tip and a small ladybird sitting on it
+  abode:
+    title: Leaf Beanbag
+    theme: treehouse
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-acorn-stool
+  keep_lane: zimage
+  asset: items/tree-acorn-stool
+  lane: zimage
+  entity: treehouse
+  title: Acorn Stool (treehouse)
+  size: 1024x1024
+  seed: 620214
+  task: t-008
+  prompt_prose: a short stool shaped like a big acorn with a plain tan seat and a textured cap base
+  abode:
+    title: Acorn Stool
+    theme: treehouse
+    category: seating
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: tree-slab-table
+  keep_lane: zimage
+  asset: items/tree-slab-table
+  lane: zimage
+  entity: treehouse
+  title: Live-Edge Table (treehouse)
+  size: 1024x1024
+  seed: 620215
+  task: t-008
+  prompt_prose: a dining table made from a thick live-edge wood slab on branch legs with a jar of wildflowers
+  abode:
+    title: Live-Edge Table
+    theme: treehouse
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 2
+    symmetric: false
+    glows: false
+    surface: 0.45
+- key: tree-barrel-table
+  keep_lane: zimage
+  asset: items/tree-barrel-table
+  lane: zimage
+  entity: treehouse
+  title: Barrel Table (treehouse)
+  size: 1024x1024
+  seed: 620216
+  task: t-008
+  prompt_prose: an old wooden barrel used as a table with a lantern and a deck of cards on top
+  abode:
+    title: Barrel Table
+    theme: treehouse
+    category: tables
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0.5
+- key: tree-crate-desk
+  keep_lane: zimage
+  asset: items/tree-crate-desk
+  lane: zimage
+  entity: treehouse
+  title: Crate Desk (treehouse)
+  size: 1024x1024
+  seed: 620217
+  task: t-008
+  prompt_prose: a desk built from stacked fruit crates and a plank, with a map, a compass and a spyglass
+  abode:
+    title: Crate Desk
+    theme: treehouse
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.55
+- key: tree-pinecone-side-table
+  keep_lane: zimage
+  asset: items/tree-pinecone-side-table
+  lane: zimage
+  entity: treehouse
+  title: Pinecone Side Table (treehouse)
+  size: 1024x1024
+  seed: 620218
+  task: t-008
+  prompt_prose: a little side table with a round wooden top resting on a giant carved pinecone
+  abode:
+    title: Pinecone Side Table
+    theme: treehouse
+    category: tables
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0.5
+- key: tree-mushroom-table
+  keep_lane: zimage
+  asset: items/tree-mushroom-table
+  lane: zimage
+  entity: treehouse
+  title: Toadstool Table (treehouse)
+  size: 1024x1024
+  seed: 620219
+  task: t-008
+  prompt_prose: a wide toadstool table with a plain orange spotted cap and a teapot set for woodland friends
+  abode:
+    title: Toadstool Table
+    theme: treehouse
+    category: tables
+    mount: floor
+    footprint:
+    - 2
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0.4
+- key: tree-ladder-shelf
+  keep_lane: zimage
+  asset: items/tree-ladder-shelf
+  lane: zimage
+  entity: treehouse
+  title: Ladder Shelf (treehouse)
+  size: 1024x1024
+  seed: 620220
+  task: t-008
+  prompt_prose: a leaning ladder shelf made of branches holding jars, pinecones and a bird nest, rough bark on the rails,
+    twine-wrapped joints and a trailing ivy vine
+  abode:
+    title: Ladder Shelf
+    theme: treehouse
+    category: storage
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-hollow-cupboard
+  keep_lane: zimage
+  asset: items/tree-hollow-cupboard
+  lane: zimage
+  entity: treehouse
+  title: Hollow Trunk Cupboard (treehouse)
+  size: 1024x1024
+  seed: 620221
+  task: t-008
+  prompt_prose: a tall cupboard carved inside a hollow tree trunk with a round door and a tiny window
+  abode:
+    title: Hollow Trunk Cupboard
+    theme: treehouse
+    category: storage
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-wooden-chest
+  keep_lane: zimage
+  asset: items/tree-wooden-chest
+  lane: zimage
+  entity: treehouse
+  title: Explorer Chest (treehouse)
+  size: 1024x1024
+  seed: 620222
+  task: t-008
+  prompt_prose: a sturdy pine chest with rope handles and stickers of faraway places, brass corner guards, an old buckle
+    strap and a rolled sleeping bag on top
+  abode:
+    title: Explorer Chest
+    theme: treehouse
+    category: storage
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0.35
+- key: tree-hammock-bed
+  keep_lane: zimage
+  asset: items/tree-hammock-bed
+  lane: zimage
+  entity: treehouse
+  title: Nest Bed (treehouse)
+  size: 1024x1024
+  seed: 620223
+  task: t-008
+  prompt_prose: a round woven bed like a giant bird nest lined with plain cream blankets and feather pillows
+  abode:
+    title: Nest Bed
+    theme: treehouse
+    category: beds
+    mount: floor
+    footprint:
+    - 2
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: tree-bunk-tree-bed
+  keep_lane: zimage
+  asset: items/tree-bunk-tree-bed
+  lane: zimage
+  entity: treehouse
+  title: Branch Bunk (treehouse)
+  size: 1024x1024
+  seed: 620224
+  task: t-008
+  prompt_prose: a bunk bed built from rough branches with patchwork quilts and a rope ladder, leafy twigs sprouting from
+    the posts and a jar lantern hanging off the frame
+  abode:
+    title: Branch Bunk
+    theme: treehouse
+    category: beds
+    mount: floor
+    footprint:
+    - 1
+    - 2
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-jar-lantern
+  keep_lane: zimage
+  asset: items/tree-jar-lantern
+  lane: zimage
+  entity: treehouse
+  title: Firefly Jar Lantern (treehouse)
+  size: 1024x1024
+  seed: 620225
+  task: t-008
+  prompt_prose: a tall shepherd hook holding a big glass jar full of glowing fireflies, a twine-wrapped jar lid, little
+    green leaves on the hook and a soft golden glow
+  abode:
+    title: Firefly Jar Lantern
+    theme: treehouse
+    category: lighting
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: tree-mushroom-glow-lamp
+  keep_lane: zimage
+  asset: items/tree-mushroom-glow-lamp
+  lane: zimage
+  entity: treehouse
+  title: Glowcap Lamp (treehouse)
+  size: 1024x1024
+  seed: 620226
+  task: t-008
+  prompt_prose: a cluster of three glowing blue mushrooms growing from a mossy log as a lamp
+  abode:
+    title: Glowcap Lamp
+    theme: treehouse
+    category: lighting
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: tree-telescope
+  keep_lane: zimage
+  asset: items/tree-telescope
+  lane: zimage
+  entity: treehouse
+  title: Brass Telescope (treehouse)
+  size: 1024x1024
+  seed: 620227
+  task: t-008
+  prompt_prose: a brass telescope on a wooden tripod pointed up at the sky, fold-out leather lens caps, a little star chart
+    pinned to one tripod leg
+  abode:
+    title: Brass Telescope
+    theme: treehouse
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-owl-perch
+  keep_lane: zimage
+  asset: items/tree-owl-perch
+  lane: zimage
+  entity: treehouse
+  title: Owl Perch (treehouse)
+  size: 1024x1024
+  seed: 620228
+  task: t-008
+  prompt_prose: a branch perch with a fluffy brown owl blinking sleepily, round amber eyes, ear tufts and a little pine
+    cone in its talons on a rough mossy branch
+  abode:
+    title: Owl Perch
+    theme: treehouse
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-potted-fern
+  keep_lane: zimage
+  asset: items/tree-potted-fern
+  lane: zimage
+  entity: treehouse
+  title: Potted Fern (treehouse)
+  size: 1024x1024
+  seed: 620229
+  task: t-008
+  prompt_prose: a big lush boston fern in a woven basket, long arching fronds spilling over the edges and a small snail
+    on the rim of the woven basket
+  abode:
+    title: Potted Fern
+    theme: treehouse
+    category: plants
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: tree-bonsai-tree
+  keep_lane: zimage
+  asset: items/tree-bonsai-tree
+  lane: zimage
+  entity: treehouse
+  title: Bonsai Tree (treehouse)
+  size: 1024x1024
+  seed: 620230
+  task: t-008
+  prompt_prose: a twisty bonsai pine on a low wooden stand, a twisted silver trunk, tiny clouds of needles, a moss carpet
+    and a small stone lantern on the dish
+  abode:
+    title: Bonsai Tree
+    theme: treehouse
+    category: plants
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: tree-climbing-wall
+  keep_lane: zimage
+  asset: items/tree-climbing-wall
+  lane: zimage
+  entity: treehouse
+  title: Climbing Wall (treehouse)
+  size: 1024x1024
+  seed: 620231
+  task: t-008
+  prompt_prose: a short wooden climbing wall panel with colourful handholds and a rope, a rope knotted at the top, a chalk
+    bag hanging on a peg and a soft crash mat
+  abode:
+    title: Climbing Wall
+    theme: treehouse
+    category: decor
+    mount: floor
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-rope-ladder-decor
+  keep_lane: zimage
+  asset: items/tree-rope-ladder-decor
+  lane: zimage
+  entity: treehouse
+  title: Rope Ladder (treehouse)
+  size: 1024x1024
+  seed: 620232
+  task: t-008
+  prompt_prose: a freestanding wooden frame with a dangling rope ladder and a little bell, rough wooden rungs, a lantern
+    hanging beside it and a little flag at the top
+  abode:
+    title: Rope Ladder
+    theme: treehouse
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-woodstove
+  keep_lane: zimage
+  asset: items/tree-woodstove
+  lane: zimage
+  entity: treehouse
+  title: Pot-Belly Stove (treehouse)
+  size: 1024x1024
+  seed: 620233
+  task: t-008
+  prompt_prose: a black pot-belly wood stove with a glowing fire window and a kettle on top
+  abode:
+    title: Pot-Belly Stove
+    theme: treehouse
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: tree-birdhouse-post
+  keep_lane: zimage
+  asset: items/tree-birdhouse-post
+  lane: zimage
+  entity: treehouse
+  title: Birdhouse Post (treehouse)
+  size: 1024x1024
+  seed: 620234
+  task: t-008
+  prompt_prose: a tall post with a painted birdhouse in plain sky blue and a robin at the door
+  abode:
+    title: Birdhouse Post
+    theme: treehouse
+    category: decor
+    mount: floor
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: tree-canoe-shelf
+  keep_lane: zimage
+  asset: items/tree-canoe-shelf
+  lane: zimage
+  entity: treehouse
+  title: Canoe Shelf (treehouse)
+  size: 1024x1024
+  seed: 620235
+  task: t-008
+  prompt_prose: a half canoe stood on end as a bookshelf in plain red with books and oars
+  abode:
+    title: Canoe Shelf
+    theme: treehouse
+    category: storage
+    mount: floor
+    footprint:
+    - 3
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-honey-jars
+  keep_lane: zimage-small
+  asset: items/tree-honey-jars
+  lane: zimage-small
+  entity: treehouse
+  title: Honey Jars (treehouse)
+  size: 1024x1024
+  seed: 620236
+  task: t-008
+  prompt_prose: three jars of golden honey with a wooden dipper and a little bee, cloth tops tied with string, a dripping
+    honeycomb piece and a bee on the lid
+  abode:
+    title: Honey Jars
+    theme: treehouse
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-acorn-cups
+  keep_lane: zimage-small
+  asset: items/tree-acorn-cups
+  lane: zimage-small
+  entity: treehouse
+  title: Acorn Tea Set (treehouse)
+  size: 1024x1024
+  seed: 620237
+  task: t-008
+  prompt_prose: a tiny tea set made of acorn cups on a leaf saucer, tiny wooden saucers, a leaf-shaped spoon and a little
+    sugar jar shaped like a pinecone
+  abode:
+    title: Acorn Tea Set
+    theme: treehouse
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-compass-map
+  keep_lane: zimage-small
+  asset: items/tree-compass-map
+  lane: zimage-small
+  entity: treehouse
+  title: Compass and Map (treehouse)
+  size: 1024x1024
+  seed: 620238
+  task: t-008
+  prompt_prose: a rolled treasure map tied with twine and a brass compass, a red dotted trail drawn on the map, a pencil
+    and a small magnifying glass
+  abode:
+    title: Compass and Map
+    theme: treehouse
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-terrarium
+  keep_lane: zimage-small
+  asset: items/tree-terrarium
+  lane: zimage-small
+  entity: treehouse
+  title: Terrarium (treehouse)
+  size: 1024x1024
+  seed: 620239
+  task: t-008
+  prompt_prose: a small glass terrarium with moss, a tiny mushroom and a pebble path, a domed glass lid with a wooden knob
+    and a tiny toy fox among the ferns
+  abode:
+    title: Terrarium
+    theme: treehouse
+    category: plants
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: tree-candle-jar
+  keep_lane: zimage-small
+  asset: items/tree-candle-jar
+  lane: zimage-small
+  entity: treehouse
+  title: Pine Candle (treehouse)
+  size: 1024x1024
+  seed: 620240
+  task: t-008
+  prompt_prose: a lit candle in a jar wrapped in twine with a sprig of pine, amber glass, a small pinecone tied to the twine
+    and a soft flickering flame
+  abode:
+    title: Pine Candle
+    theme: treehouse
+    category: lighting
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: tree-squirrel-figure
+  keep_lane: zimage-small
+  asset: items/tree-squirrel-figure
+  lane: zimage-small
+  entity: treehouse
+  title: Squirrel Friend (treehouse)
+  size: 1024x1024
+  seed: 620241
+  task: t-008
+  prompt_prose: a little red squirrel holding an acorn sitting upright, a big bushy tail curled up its back, bright black
+    eyes and tufted ears, sitting on a mossy log
+  abode:
+    title: Squirrel Friend
+    theme: treehouse
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0

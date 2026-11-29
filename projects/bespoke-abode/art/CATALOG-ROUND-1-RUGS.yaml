@@ -1,0 +1,413 @@
+# Bespoke Abode launch catalog (t-008), 2026-11-29 PT. Silas: "an impressive number of items to decorate with";
+# "keep moving on roadmaps. It's not done until we're ready for human playtests." House lanes from the pilot verdict
+# (ASSET-PIPELINE.md): Z-Image for isometric pieces, krea2 for flat art. Each subject names keep_lane and asset so
+# scripts/export_bespoke_abode_art.py can cut it out and ship it; `abode:` carries the game metadata (category,
+# mount, footprint, symmetry, glow, surface height). Prompts name a plain dyeable main colour where it fits. Private.
+round: bespoke-abode-catalog-1-rugs
+project_slug: bespoke-abode
+designer: bespoke-abode-catalog-2026-11-29
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 100
+auto_submit: true
+lanes:
+- key: krea2-rug
+  label: Krea 2 (top-down rug)
+  engine: krea2
+  prompt: prose
+  prefix: Rug for a cozy decorating game seen straight down from directly above, flat top-down view, the whole rug centred
+    with even margins on a flat plain light grey background,
+  suffix: soft even lighting, crisp woven texture, rich stylised colours
+subjects:
+- key: goth-moon-phase-rug
+  keep_lane: krea2-rug
+  asset: items/goth-moon-phase-rug
+  lane: krea2-rug
+  entity: haunted
+  title: Moon Phase Rug (haunted)
+  size: 1024x1024
+  seed: 620038
+  task: t-008
+  prompt_prose: a dark plum rectangular rug woven with a row of silver moon phases and a fringed black border
+  abode:
+    title: Moon Phase Rug
+    theme: haunted
+    category: decor
+    mount: rug
+    footprint:
+    - 3
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: goth-black-lace-rug
+  keep_lane: krea2-rug
+  asset: items/goth-black-lace-rug
+  lane: krea2-rug
+  entity: haunted
+  title: Black Lace Rug (haunted)
+  size: 1024x1024
+  seed: 620039
+  task: t-008
+  prompt_prose: a round black lace doily rug with intricate spiderweb and rose patterns, scalloped edges and a large rose
+    in the centre surrounded by fine thread work
+  abode:
+    title: Black Lace Rug
+    theme: haunted
+    category: decor
+    mount: rug
+    footprint:
+    - 2
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: goth-bat-runner
+  keep_lane: krea2-rug
+  asset: items/goth-bat-runner
+  lane: krea2-rug
+  entity: haunted
+  title: Bat Runner (haunted)
+  size: 1344x768
+  seed: 620040
+  task: t-008
+  prompt_prose: a long narrow wine-red runner rug patterned with small black bats and a gold edge
+  abode:
+    title: Bat Runner
+    theme: haunted
+    category: decor
+    mount: rug
+    footprint:
+    - 4
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: villain-hazard-rug
+  keep_lane: krea2-rug
+  asset: items/villain-hazard-rug
+  lane: krea2-rug
+  entity: villain
+  title: Hazard Stripe Rug (villain)
+  size: 1024x1024
+  seed: 620080
+  task: t-008
+  prompt_prose: a black rectangular rug with bold yellow hazard stripes around its border, a small red skull logo in one
+    corner and worn spots from heavy boots
+  abode:
+    title: Hazard Stripe Rug
+    theme: villain
+    category: decor
+    mount: rug
+    footprint:
+    - 3
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: villain-target-rug
+  keep_lane: krea2-rug
+  asset: items/villain-target-rug
+  lane: krea2-rug
+  entity: villain
+  title: Target Rug (villain)
+  size: 1024x1024
+  seed: 620081
+  task: t-008
+  prompt_prose: a round rug printed like a red and black targeting reticle with crosshairs, red concentric rings, a black
+    centre dot and tiny distance markings along the crosshairs
+  abode:
+    title: Target Rug
+    theme: villain
+    category: decor
+    mount: rug
+    footprint:
+    - 2
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: villain-red-carpet-runner
+  keep_lane: krea2-rug
+  asset: items/villain-red-carpet-runner
+  lane: krea2-rug
+  entity: villain
+  title: Red Carpet Runner (villain)
+  size: 1344x768
+  seed: 620082
+  task: t-008
+  prompt_prose: a long plain scarlet carpet runner with gold rope edging, velvety pile with a soft sheen and small gold
+    tassels at each end
+  abode:
+    title: Red Carpet Runner
+    theme: villain
+    category: decor
+    mount: rug
+    footprint:
+    - 4
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: opulent-persian-rug
+  keep_lane: krea2-rug
+  asset: items/opulent-persian-rug
+  lane: krea2-rug
+  entity: opulent
+  title: Medallion Rug (opulent)
+  size: 1024x1024
+  seed: 620121
+  task: t-008
+  prompt_prose: a rectangular rug in deep crimson and navy with an ornate central medallion and fringed ends
+  abode:
+    title: Medallion Rug
+    theme: opulent
+    category: decor
+    mount: rug
+    footprint:
+    - 3
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: opulent-round-aubusson
+  keep_lane: krea2-rug
+  asset: items/opulent-round-aubusson
+  lane: krea2-rug
+  entity: opulent
+  title: Rose Rug (opulent)
+  size: 1024x1024
+  seed: 620122
+  task: t-008
+  prompt_prose: a round cream rug with a wreath of soft pink roses and gold scrollwork, a soft sage green outer border and
+    a delicate gold scroll ring around the centre
+  abode:
+    title: Rose Rug
+    theme: opulent
+    category: decor
+    mount: rug
+    footprint:
+    - 2
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: opulent-leopard-rug
+  keep_lane: krea2-rug
+  asset: items/opulent-leopard-rug
+  lane: krea2-rug
+  entity: opulent
+  title: Leopard Print Rug (opulent)
+  size: 1024x1024
+  seed: 620123
+  task: t-008
+  prompt_prose: a rectangular rug with a bold golden leopard print and a black border, a thin gold piped edge and a soft
+    plush pile catching the light
+  abode:
+    title: Leopard Print Rug
+    theme: opulent
+    category: decor
+    mount: rug
+    footprint:
+    - 3
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-cloud-rug
+  keep_lane: krea2-rug
+  asset: items/kawaii-cloud-rug
+  lane: krea2-rug
+  entity: kawaii
+  title: Cloud Rug (kawaii)
+  size: 1024x1024
+  seed: 620163
+  task: t-008
+  prompt_prose: a fluffy white cloud-shaped rug with a pastel rainbow along one edge, a sleepy smiling face stitched in
+    the middle and tiny pastel stars around it
+  abode:
+    title: Cloud Rug
+    theme: kawaii
+    category: decor
+    mount: rug
+    footprint:
+    - 3
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-strawberry-rug
+  keep_lane: krea2-rug
+  asset: items/kawaii-strawberry-rug
+  lane: krea2-rug
+  entity: kawaii
+  title: Strawberry Rug (kawaii)
+  size: 1024x1024
+  seed: 620164
+  task: t-008
+  prompt_prose: a round rug like a strawberry slice in pink and red with white seed dots
+  abode:
+    title: Strawberry Rug
+    theme: kawaii
+    category: decor
+    mount: rug
+    footprint:
+    - 2
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-checker-pastel-rug
+  keep_lane: krea2-rug
+  asset: items/kawaii-checker-pastel-rug
+  lane: krea2-rug
+  entity: kawaii
+  title: Pastel Checker Rug (kawaii)
+  size: 1024x1024
+  seed: 620165
+  task: t-008
+  prompt_prose: a rectangular rug in a soft lilac and mint checkerboard with wavy edges, tiny embroidered hearts in some
+    squares and a soft fluffy texture
+  abode:
+    title: Pastel Checker Rug
+    theme: kawaii
+    category: decor
+    mount: rug
+    footprint:
+    - 3
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: home-jute-rug
+  keep_lane: krea2-rug
+  asset: items/home-jute-rug
+  lane: krea2-rug
+  entity: conventional
+  title: Jute Rug (conventional)
+  size: 1024x1024
+  seed: 620205
+  task: t-008
+  prompt_prose: a rectangular natural jute rug with a simple woven texture and a cream border, a herringbone weave pattern
+    and slightly frayed natural fibres at the corners
+  abode:
+    title: Jute Rug
+    theme: conventional
+    category: decor
+    mount: rug
+    footprint:
+    - 3
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: home-striped-runner
+  keep_lane: krea2-rug
+  asset: items/home-striped-runner
+  lane: krea2-rug
+  entity: conventional
+  title: Kitchen Runner (conventional)
+  size: 1344x768
+  seed: 620206
+  task: t-008
+  prompt_prose: a long striped cotton kitchen runner in blue and white, narrow and wide stripes alternating, cotton tassels
+    at both ends and a small woven label
+  abode:
+    title: Kitchen Runner
+    theme: conventional
+    category: decor
+    mount: rug
+    footprint:
+    - 4
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: home-round-shag-rug
+  keep_lane: krea2-rug
+  asset: items/home-round-shag-rug
+  lane: krea2-rug
+  entity: conventional
+  title: Round Shag Rug (conventional)
+  size: 1024x1024
+  seed: 620207
+  task: t-008
+  prompt_prose: a round fluffy shag rug in plain cream, long soft fluffy fibres in a creamy oatmeal tone, gently swirled
+    into a circle with a subtle round edge
+  abode:
+    title: Round Shag Rug
+    theme: conventional
+    category: decor
+    mount: rug
+    footprint:
+    - 2
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: tree-moss-rug
+  keep_lane: krea2-rug
+  asset: items/tree-moss-rug
+  lane: krea2-rug
+  entity: treehouse
+  title: Moss Rug (treehouse)
+  size: 1024x1024
+  seed: 620247
+  task: t-008
+  prompt_prose: a soft rectangular rug like a bed of green moss dotted with tiny white flowers
+  abode:
+    title: Moss Rug
+    theme: treehouse
+    category: decor
+    mount: rug
+    footprint:
+    - 3
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: tree-log-slice-rug
+  keep_lane: krea2-rug
+  asset: items/tree-log-slice-rug
+  lane: krea2-rug
+  entity: treehouse
+  title: Log Slice Rug (treehouse)
+  size: 1024x1024
+  seed: 620248
+  task: t-008
+  prompt_prose: a round rug printed like a giant tree slice with growth rings, warm tan and brown rings, a darker bark edge
+    and a small knot near the middle
+  abode:
+    title: Log Slice Rug
+    theme: treehouse
+    category: decor
+    mount: rug
+    footprint:
+    - 2
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
+- key: tree-patchwork-rug
+  keep_lane: krea2-rug
+  asset: items/tree-patchwork-rug
+  lane: krea2-rug
+  entity: treehouse
+  title: Patchwork Rug (treehouse)
+  size: 1024x1024
+  seed: 620249
+  task: t-008
+  prompt_prose: a rectangular patchwork rug of autumn coloured quilt squares, rust, mustard, olive and plum squares joined
+    with visible running stitches and a blanket edge
+  abode:
+    title: Patchwork Rug
+    theme: treehouse
+    category: decor
+    mount: rug
+    footprint:
+    - 3
+    - 2
+    symmetric: true
+    glows: false
+    surface: 0
