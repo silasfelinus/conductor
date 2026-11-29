@@ -216,10 +216,7 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Author 48 bespoke six-level fixed-cast personal routes"
-    status: review
-    owner: worker
-    claimed_by: 20261129T113500Z-evt-t009-5fd2
-    claimed_at: '2026-11-29T11:35:00Z'
+    status: ready
     depends_on: t-008
     passes: 0
     stakes: reversible
@@ -291,7 +288,9 @@ tasks:
       KR #6135 merged 2806acbf857ddc05f0873d286aaf91521e56c25d; exact-head 99309d2 checks green. Job 141245105257 reports 75/96 full wins, 85/96 Science Wing, five triage wins, four identities without full wins. Partial return ready.
 
       KR 87b1b7c227459618c0e2dbd488ab237cd3a01d6f adds objective-first final retry across later campaign missions, with rescue adjacency, reserved extraction AP, guarded hold zones, and aggressive firing positions for clearance. Prior verified 75/96 full wins; additional earned wins pending CI. No production combat rules altered; partial scope.
-    updated: '2026-11-29T11:37:00Z'
+
+      KR #6157 merged 2e8d9baa46163e623e862a83df4ba929ee31031a; exact head 3aace56 all checks including janitor green. Job 141334209820 reports 84/96 earned full wins, 47/48 identities, 86/96 Science Wing. One identity remains without earned win (accident-earth). Partial; move further test work to final acceptance rather than repeated bot-only tuning.
+    updated: '2026-11-29T20:34:00Z'
 
   - id: t-010
     milestone: m3
@@ -505,11 +504,8 @@ tasks:
   - id: t-021
     milestone: m3
     title: "Ship 48 power-specific playable origin opening battles"
-    status: review
-    owner: worker
-    claimed_by: 20261129T112400Z-evt-t021-e82a
-    claimed_at: '2026-11-29T11:24:00Z'
-    updated: '2026-11-29T11:25:00Z'
+    status: ready
+    updated: '2026-11-29T20:34:00Z'
     depends_on: [t-005, t-017]
     passes: 0
     stakes: reversible
@@ -563,6 +559,8 @@ tasks:
       KR #6138 merged e901e1b12c9e8899694c29540be9f514742c3a9d; exact-head 5bf5c61 checks green. Job 141205747164 reports 74/78 earned origin wins, Bell and Door and Probability of Panic failed both allegiances. Nine additional origins remain. Partial return ready.
 
       KR ecc396638a126d5888124c3ec04036e8ad4722ce extracts the existing earned origin playthrough driver and adds the nine bespoke early origins, including dynamic legal ally targeting for Valcourt and the clocktower timing mechanic. Asserts the 96 attempts exactly match the canonical 48-stage by two-allegiance matrix and the 48 unique verified arena images. Prior verified baseline 74/78 wins. Full runtime CI pending; no new wins claimed; failures and rendered acceptance remain open.
+
+      KR #6153 merged 28319edf8aeba59b6522ac29eb782f0ef3148efb; exact head b3b6a38 all substantive checks green. Job 141329850330 reports 88/96 wins from real spawns, 44/48 stages won in both roles. Ferris Wheel, Bell and Door, Probability of Panic, Equation That Escaped fail in both roles. Partial; origin remediation remains.
   - id: t-022
     milestone: m3
     title: "Build 48 villain-owned lairs with changing tactical environments"

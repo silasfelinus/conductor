@@ -468,12 +468,9 @@ tasks:
   - id: t-004
     milestone: m3
     title: "Author at least 36 good/evil/rogue patrol cases with meaningful results"
-    status: review
-    owner: worker
-    claimed_by: 20261129T1120Z-comet-t004-h7v3k9
-    claimed_at: '2026-11-29T11:19:51.672Z'
+    status: ready
     depends_on: t-003
-    updated: '2026-11-29T11:20:37.974Z'
+    updated: '2026-11-29T20:34:10.359Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -500,6 +497,8 @@ tasks:
       Conductor #8190 merged e9df962c33570018c232fa4608e0f7fe69e6a0a4 with all 27 recorded latest-head check runs successful or appropriately skipped. All 180 authored outcome request slots canonical. Partial: generation, receipt-backed runtime selection and final acceptance remain.
 
       Conductor commit f23db745a0e3194dc9e3f4914b53a8ac715d8990 adds a dedicated authenticated patrol-outcome media proof workflow. Verified both private ledgers contain all 180 DONE ArtJob/ArtImage pairs with unique asset paths, job IDs and image IDs. Existing source decoding, runtime URL, private metadata policy and checkpoint scripts reused; no public images or token exposure. Workflow CI and actual authenticated media verification pending. Partial t-004; return ready after merge to attach proven receipts.
+
+      Conductor #8211 merged fb15d4dfe5dd289b7035e0c578fce57b642e228c after all 27 recorded checks successful or appropriately skipped. Main-only private media proof run 46258410341 succeeded. Both outcome ledgers now have 180/180 VERIFIED receipts. Attach these existing images via shipped selector; then complete this finite patrol milestone and unblock t-006, leaving broader visual QA to t-008/t-010.
   - id: t-005
     milestone: m3
     title: "Author 30 daily anchors, 60 location cards and relationship scenes"
@@ -720,14 +719,11 @@ tasks:
       Kind Robots #6121 merged 49276e0ab591943422080fb2979bffe108f603e0; 17 checks successful or appropriately skipped including branch prune; all 48 canonical visual contracts shipped. Partial; art and guest integration/QA remain.
   - id: t-022
     title: "Prom of Doom: rewrite nighttime patrol as player-led missions with authored secrets and roster growth"
-    status: review
-    owner: worker
-    claimed_by: 20261129T0752Z-comet-t022-s6k9w3
-    claimed_at: '2026-11-29T07:52:39.961Z'
+    status: ready
     stakes: reversible
     passes: 0
     source_issue: "silasfelinus/kind_robots#4402"
-    updated: '2026-11-29T07:54:40.251Z'
+    updated: '2026-11-29T20:34:07.805Z'
     note: |-
       FROM GITHUB ISSUE silasfelinus/kind_robots#4402 (https://github.com/silasfelinus/kind_robots/issues/4402), opened by @silasfelinus on 2026-10-28. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#4402`) so it closes on merge; the bridge closes it otherwise once this task is done.
 
@@ -801,6 +797,8 @@ tasks:
       Kind Robots #6126 merged 4980a9d820d55b28a96219a00e01b89ffff4652d; 16 recorded checks successful or appropriately skipped; all sixteen recruit introductions and availability guards shipped. Partial; broader choices and visual QA remain.
 
       Kind Robots commit 48c677e7f3f1145ae3b18983d0272c119d0912e1 introduces a third player-led approach, coordinated backup, for expanded incidents from day four. Supported response +2, solo -1, versus rescue +1 and investigation -1; visual-novel mode reserves the first available teammate for the chosen call, potentially leaving others unstaffed. Added selection, outcome narration, save validation and 48-seed regression fixtures. Existing rescue/investigate and day-three crisis rules preserved. Full CI pending. Partial t-022; return ready after green merge.
+
+      Kind Robots #6146 merged 2f36759485e7d7bdfc867801d7f14632465e34c0, all 17 exact-head checks successful or appropriately skipped. Coordinated backup approach shipped. Final original issue acceptance audit remains; do not add unrelated scope.
   - id: t-023
     title: "Prom of Doom: ingest Oct 29 larger-than-life NPCs and SPECIES henchmen with real art"
     status: ready
