@@ -1,0 +1,264 @@
+# MONSTRIQUE Chapter 6 "Last Call Again" art, general edition, round 1 (2026-11-29 PT).
+# Task monstress-convention/t-026: queue the chapter's art round first (rooms, the speaking cast who have no figure,
+# the confrontation panel and the five ending plates), then build the chapter in Kind Robots without waiting for
+# delivery. Silas gave standing permission to submit art requests. Queued is not delivered: each cell needs a DONE
+# ArtJob, an ArtImage id and a verified final URL before a later worker puts it into the game (wiring is carried by
+# t-009), and Silas reviews before anything ships publicly (t-013 gate unchanged).
+# Source: STORY-BIBLE.md "The case" and chapter plan row 6 (motel, Hex & Giggles, the mansion, Room 205: the mist on
+# the stairs, the alibi tape broken, Marta cleared and heard, the costume order, Violet re-asked; the confrontation;
+# the five endings), the act spine (row 6) and CHARACTER-LOOKBOOK.md. The motel rooms and Room 205 are already
+# painted (CH1-CAST-AND-MOTEL-R1) and get no new cell.
+# Rooms (three, 1344x768, unpeopled, lower third open floor for cut-out figures): Hex & Giggles' shop floor on Novelty
+# Row (the licensed-costume wall with an empty wig stand tagged SOLD, the counter with the open order book and a
+# brass till, a demo TV with a built-in VCR, a wire bargain bin of old video tapes, a little fog machine whose fog
+# rolls along the floor and sinks, a bead curtain to the back), the shop's back workroom (a wall telephone with a
+# notepad of call notes, a costume wig on a foam head under a desk lamp, a spike of order slips, a stack of auction
+# catalogues) and a crypt under the hilltop mansion (an open coffin lined with dark earth, a tape wall and an editing
+# desk with two video recorders wired together, a framed old note on motel stationery, a candlestick telephone, an
+# empty gilt mirror frame). Puzzle props are placed where hotspots can sit on them; Kind Robots keeps every hotspot
+# coordinate in chapterSix.ts (CHAPTER_SIX_ROOMS) so the art pass can re-place them.
+# Cast (832x1216 full body on plain light grey): one NEW supporting NPC is PROPOSED, not canonical: Hettie Hex, the
+# adult witch who runs Hex & Giggles and gossips (STORY-BIBLE: "the costume shop, Hex & Giggles, which gossips"; the
+# shop has had no keeper until now). She gets a stage figure only and no rig, like Coral Pike and Vixie Rae. Marta
+# spends the chapter invisible after the Chapter 5 ending (empty gloves on the counter), so one figure of her as
+# floating gloves, headscarf and sunglasses with nobody inside; her visible figure and rig are delivered
+# (CH1-CAST-AND-MOTEL-R1, CH1-CAST-RIG-R1). Every other speaking cast member already has delivered or queued figures,
+# expression sheets and rigs (Iris, Norb, Odette, Violet, Marta, Dolores and Gavin delivered; the Countess queued in
+# CH4-SILVER-BITE-R1), so no expression sheet and no rig source is queued here; Hettie, like the other proposed NPCs,
+# is not rigged until Silas approves her.
+# Confrontation: one cutscene panel of the crypt at dusk. Ending plates: t-010 owns the five endings' consequences
+# and plates and had queued none (ENDINGS-STANDARD-ROUND-1 and ENDINGS-R2 hold only Chapter One plates), so the five
+# STORY-BIBLE endings get one general plate each here: Last Call, Little Miss Somebody, Little Miss Scapegoat,
+# Headline Too Early and Ten Percent Forever, painted as the no-fail versions the game files (every one a solved case
+# the player chooses; see kind_robots chapterSix.ts). The leads are in the canonical krea2 words (Norb's thick
+# magnifying lens over his RIGHT eye; no hump, buck teeth or comb-over).
+# Spoiler rule: the ledger is private, and nothing here meant for a public or front surface names or frames a culprit.
+# No title or prompt names the killer; the five ending plates do not show the Countess at all, and Marta is drawn
+# only as a cleared, smiling witness. The confrontation panel is an in-game Chapter 6 shot that shows a young-looking
+# vampire countess cornered by a photograph, never a knife, a weapon, a wound or a victim. General edition:
+# is_mature false, comedy, adults only, fully clothed. Identity LoRAs are not trained, so cast_loras is false and
+# every prompt carries full identity prose. Private. priority 60 (game art). auto_submit: true. Same krea2 lane and
+# style as CH5-SIX-DECADES-R1 (Silas 2026-11-28 PT: krea2 gives the best designs). Seeds 1152001-1152011.
+round: monstrique-ch6-last-call-again-1
+series: monstrique-ch6-last-call-again
+project_slug: monstress-convention
+designer: Monstrique Studio
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 60
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2, painted 2D point-and-click adventure art
+  engine: krea2
+  prompt: prose
+subjects:
+- key: mc-ch6-bg-hex-giggles
+  lane: krea2
+  entity: monstrique-room
+  title: 'Background: Hex & Giggles, the supernatural joke shop on Novelty Row (hex-giggles)'
+  asset: monstress-convention/rooms/hex-giggles
+  size: 1344x768
+  seed: 1152001
+  prompt_prose: Hand-painted 2D point-and-click adventure game background painting, 1990s comedy adventure meets
+    modern HD cartoon, bold ink outlines, painted detail, toxic green, pumpkin orange and purple under buzzing
+    fluorescent tubes. The inside of a cramped old supernatural joke and costume shop at night, every shelf crammed
+    with rubber bats, plastic fangs, whoopee cushions, rubber chickens and wind-up chattering teeth. At the left
+    a tall wall of bagged monster costumes, and in pride of place a headless dressmaker's dummy wearing a high-collared
+    black vampire countess coat with a cape and black opera gloves, beside it an empty white foam wig head on a
+    stand with a little paper tag hanging from it. In the centre a long glass counter full of joke rings and fake
+    eyeballs, an old brass cash register on it and a fat leather order book lying open by the till. Right of centre
+    a small boxy demo television with a built-in video recorder sits on the end of the counter, and below it a
+    wire bargain bin full of old video tapes in faded cardboard sleeves. At the right a pyramid of spray cans and
+    a little fog machine puffing a low white fog that rolls along the floor and sinks. A bead curtain at the back
+    right leads to a back room. Worn checkerboard floor in the lower third, open and unpeopled. Tacky, cosy and
+    full of gossip.
+- key: mc-ch6-bg-hex-giggles-back
+  lane: krea2
+  entity: monstrique-room
+  title: 'Background: the back workroom behind the bead curtain at Hex & Giggles (hex-giggles-back)'
+  asset: monstress-convention/rooms/hex-giggles-back
+  size: 1344x768
+  seed: 1152002
+  prompt_prose: Hand-painted 2D point-and-click adventure game background painting, bold ink outlines, painted detail,
+    warm desk-lamp yellow, dusty purple and green. The cramped back workroom of an old costume and joke shop,
+    seen from the bead curtain. At the left a beige wall-mounted rotary telephone with a long tangled cord, and
+    pinned beside it a little notepad covered in scribbled call notes, one line circled twice in red. In the centre
+    a cluttered workbench with an old sewing machine, pincushions and a glossy black costume wig cut in a sharp
+    bob on a white foam head under a bendy desk lamp. Right of centre a nail spike stacked high with paper order
+    slips and a wall of cardboard costume boxes with handwritten labels. At the right a sagging stack of glossy
+    auction-house catalogues on a stool, the top one open at a page with a jewelled dagger. Bare boards in the
+    lower third, open and unpeopled. Busy, private and nosy.
+- key: mc-ch6-bg-mansion-crypt
+  lane: krea2
+  entity: monstrique-room
+  title: 'Background: the crypt under the hilltop mansion in Fang Heights (mansion-crypt)'
+  asset: monstress-convention/rooms/mansion-crypt
+  size: 1344x768
+  seed: 1152003
+  prompt_prose: Hand-painted 2D point-and-click adventure game background painting, bold ink outlines, painted detail,
+    candle gold, blood crimson and cold blue-grey stone at dusk. A vaulted stone crypt beneath a gothic hilltop
+    mansion, cobwebs and tall iron candelabra, and not a single mirror anywhere. In the centre an open black lacquered
+    coffin on a stone plinth, lined with crimson satin and a thin layer of dark crumbly earth. At the left a wall
+    of shelves of old video tapes with silver-labelled spines and a small editing desk with two old video recorders
+    wired together, a pair of headphones and a little monitor showing an empty armchair in candlelight. At the
+    right a stone niche lit by a small spotlight, holding an old framed handwritten note on cheap motel stationery,
+    and beside it a black candlestick telephone on a lectern. Against the back wall an ornate empty gilt mirror
+    frame with no glass in it. Worn stone steps rise at the back to a door. Flagstone floor in the lower third,
+    open and unpeopled. Elegant, cold and secretive.
+- key: mc-ch6-hettie-stage
+  lane: krea2
+  entity: monstrique-cast
+  title: Hettie Hex, PROPOSED new NPC, keeper of Hex & Giggles, full-body stage figure
+  asset: monstress-convention/cast/hettie/stage
+  size: 832x1216
+  seed: 1152004
+  prompt_prose: Hand-painted 2D point-and-click adventure game stage figure, full body head to toe, standing alone
+    on a plain light grey background, bold ink outlines and flat cel shading. Hettie Hex, a plump cheerful adult
+    witch shopkeeper who looks about fifty-five, rosy cheeks, a frizzy purple beehive with a tiny crooked black
+    witch hat pinned on top, cat-eye glasses on a beaded chain and a wide gossipy grin. She wears a hand-knitted
+    orange cardigan covered in novelty pins over a black dress, a black shop apron with a little embroidered bat,
+    striped stockings and pointed black boots. She leans forward conspiratorially with one hand cupped beside her
+    mouth as if sharing a secret, the other holding a beige telephone receiver on a curly cord. Nosy, warm and delighted.
+- key: mc-ch6-marta-invisible-stage
+  lane: krea2
+  entity: monstrique-cast
+  title: Marta, night manager, invisible, full-body stage figure (gloves, headscarf and sunglasses, nobody inside)
+  asset: monstress-convention/cast/marta/invisible
+  size: 832x1216
+  seed: 1152005
+  prompt_prose: Hand-painted 2D point-and-click adventure game stage figure, full body, alone on a plain light grey
+    background, bold ink outlines and flat cel shading. A comic invisible woman, shown only by her clothes standing
+    upright around empty air, the stout shape of an adult night manager who looks about sixty. A deep wine-red silk
+    headscarf tied around a hollow oval of empty air, oversized dark sunglasses hovering where her eyes would be,
+    a cardigan over a 1960s shift dress hanging on an unseen body, a key ring on a lanyard and two long white elbow-length
+    gloves, one raised in a little wave and the other cradling a frosty silver motel ice bucket. The light grey background
+    shows straight through the open collar, the cuffs of the gloves and the inside of the headscarf. Dry, shy and
+    a little uncanny.
+- key: mc-cut-ch6-confrontation
+  lane: krea2
+  entity: monstrique-cutscene
+  title: 'Chapter 6 cutscene panel: last call in the crypt (confrontation)'
+  asset: monstress-convention/cutscenes/last-call-again/confrontation-1
+  size: 1344x768
+  seed: 1152006
+  prompt_prose: Hand-painted cinematic cutscene illustration for a 2D comedy mystery adventure game, 1990s cartoon
+    meets modern HD animation, bold ink outlines, painted detail, candle gold and crimson against cold stone. A
+    candlelit vaulted crypt at dusk with an open black coffin on a stone plinth and an empty gilt mirror frame on
+    the wall. At the right a poised vampire film star who looks like a slim adult woman of about twenty, porcelain-pale
+    skin, a glossy razor-sharp black bob, red lipstick, a high-collared black 1960s starlet coat over a black dress,
+    black opera gloves and a single blood-red brooch, stands with her back to the coffin, one gloved hand at her
+    brooch and her sugar-sweet smile frozen for the first time. At the left Iris Quill, a sassy curvy adult woman
+    about thirty with a big messy shoulder-length mane of jet-black hair with one thick bold white streak, winged
+    eyeliner, berry lipstick, big gold hoop earrings and a belted rose-and-plum trench coat over a black crop top,
+    holds out a fan of five instant photographs like a winning poker hand, a chunky vintage press camera on a strap
+    across her body. Behind her on the bottom step Norb Vale, a short stocky adult man about forty-five with a big
+    round head, untidy brown hair greying at the temples, a round bulbous pink nose, grey stubble and small round
+    wire spectacles with a thick magnifying lens over his right eye, in a hot-pink T-shirt under a rumpled charcoal-grey
+    suit jacket, a grey bow tie and bright yellow rubber gloves, points a long wooden pointer at the empty mirror
+    frame from as far away as possible. A curl of pale mist hangs near the floor. Tense, funny and triumphant.
+- key: mc-ending-last-call
+  lane: krea2
+  entity: monstrique-ending
+  title: 'Ending: Last Call (general)'
+  asset: monstress-convention/endings/last-call
+  size: 1344x768
+  seed: 1152007
+  prompt_prose: Hand-painted 2D point-and-click adventure game ending illustration, bold ink outlines and flat cel
+    shading, pink and gold dawn light pouring through a motel window. A shabby 1960s motel room with flamingo wallpaper
+    and a mirrored wall, the bed made and the room tidy at last. Two glowing ghost women rise together toward the
+    ceiling in a shaft of dawn light, arm in arm, Odette, a glamorous ghost who looks about thirty-five, translucent
+    silver-blue, sleek platinum chignon, pearls and a shoulder-padded silver power suit, blowing a kiss; and Violet,
+    a curvy ghost about thirty glowing soft lavender, a black costume wig in a sharp bob slightly askew, plastic
+    vampire fangs and a rented red-and-black satin vampire cape over a little black dress, waving goodbye with
+    her one shoe in her hand. Below them Iris Quill, a sassy curvy adult woman about thirty with a big messy shoulder-length
+    mane of jet-black hair with one thick bold white streak, winged eyeliner, berry lipstick, big gold hoop earrings
+    and a belted rose-and-plum trench coat over a black crop top, and Norb Vale, a short stocky adult man about
+    forty-five with a big round head, untidy brown hair greying at the temples, a round bulbous pink nose, grey
+    stubble and small round wire spectacles with a thick magnifying lens over his right eye, in a hot-pink T-shirt
+    under a rumpled charcoal-grey suit jacket, a grey bow tie and bright yellow rubber gloves, bump elbows, Iris
+    grinning and Norb looking away, very pleased with himself. Warm, bittersweet case-closed comedy.
+- key: mc-ending-little-miss-somebody
+  lane: krea2
+  entity: monstrique-ending
+  title: 'Ending: Little Miss Somebody (general)'
+  asset: monstress-convention/endings/little-miss-somebody
+  size: 1344x768
+  seed: 1152008
+  prompt_prose: Hand-painted 2D point-and-click adventure game ending illustration, bold ink outlines and flat cel
+    shading, soft morning light and old neon. The front office of a seedy 1960s roadside motel at dawn, a sticky
+    wooden counter, a key rack and a glass lobby case. On the counter a brand-new record sleeve stands propped
+    up, a surf-era group portrait of seven glamorous adult monster starlets and a drum kit, with a long list of
+    names in gold along the bottom. Behind the counter Marta, a stout adult night manager who looks about sixty,
+    in a deep wine-red silk headscarf, oversized dark sunglasses, heavy matte foundation, long white gloves and
+    a cardigan over a 1960s shift dress, holds a pair of old drumsticks crossed over her heart and smiles for the
+    first time in sixty years. At the left Iris Quill, a sassy curvy adult woman about thirty with a big messy shoulder-length
+    mane of jet-black hair with one thick bold white streak, winged eyeliner, berry lipstick, big gold hoop earrings
+    and a belted rose-and-plum trench coat over a black crop top, takes her picture with a chunky vintage press
+    camera. On the doormat Norb Vale, a short stocky adult man about forty-five with a big round head, untidy brown
+    hair greying at the temples, a round bulbous pink nose, grey stubble and small round wire spectacles with a
+    thick magnifying lens over his right eye, in a hot-pink T-shirt under a rumpled charcoal-grey suit jacket, a
+    grey bow tie and bright yellow rubber gloves, applauds with his elbows. Tender, bittersweet and proud.
+- key: mc-ending-miss-scapegoat
+  lane: krea2
+  entity: monstrique-ending
+  title: 'Ending: Little Miss Scapegoat (general)'
+  asset: monstress-convention/endings/miss-scapegoat
+  size: 1344x768
+  seed: 1152009
+  prompt_prose: Hand-painted 2D point-and-click adventure game ending illustration, bold ink outlines and flat cel
+    shading, neon pink and motel green with morning rain on the glass. Outside the front office window of a seedy
+    1960s roadside motel, a crowd of reporters with old flash cameras and notepads presses against the glass, and
+    taped to the inside of the window is a big printed front page with one huge bold word across the top and a
+    photograph of a pair of long white gloves. Inside, behind the counter, Marta, a stout adult night manager who
+    looks about sixty, in a deep wine-red silk headscarf, oversized dark sunglasses and long white gloves, holds
+    up a frosty silver ice bucket like a trophy, deadpan and enjoying it. In the foreground Iris Quill, a sassy
+    curvy adult woman about thirty with a big messy shoulder-length mane of jet-black hair with one thick bold
+    white streak, winged eyeliner, berry lipstick, big gold hoop earrings and a belted rose-and-plum trench coat
+    over a black crop top, rubs the back of her neck with a sheepish grin, and Norb Vale, a short stocky adult man
+    about forty-five with a big round head, untidy brown hair greying at the temples, a round bulbous pink nose,
+    grey stubble and small round wire spectacles with a thick magnifying lens over his right eye, in a hot-pink
+    T-shirt under a rumpled charcoal-grey suit jacket, a grey bow tie and bright yellow rubber gloves, holds a
+    rolled-up newspaper at arm's length like an apology. Sheepish, funny and vindicated.
+- key: mc-ending-headline-too-early
+  lane: krea2
+  entity: monstrique-ending
+  title: 'Ending: Headline Too Early (general)'
+  asset: monstress-convention/endings/headline-too-early
+  size: 1344x768
+  seed: 1152010
+  prompt_prose: Hand-painted 2D point-and-click adventure game ending illustration, bold ink outlines and flat cel
+    shading, buzzing fluorescent light and teal neon. The cramped ice-machine alcove of a seedy 1960s roadside motel
+    turned into a makeshift newsroom, a rattling old ice machine with a laptop balanced on top of it, a desk lamp
+    clamped to a pipe and a hand-painted cardboard sign taped to the wall. Thick piles of legal envelopes, stamped
+    letters and court papers are stacked to the ceiling and spill across the floor, and a hand in a suit sleeve
+    pokes yet another envelope in from the edge of the frame. Norb Vale, a short stocky adult man about forty-five
+    with a big round head, untidy brown hair greying at the temples, a round bulbous pink nose, grey stubble and
+    small round wire spectacles with a thick magnifying lens over his right eye, in a hot-pink T-shirt under a rumpled
+    charcoal-grey suit jacket, a grey bow tie and bright yellow rubber gloves, types furiously on the laptop with
+    two gloved fingers, beaming. Beside him Iris Quill, a sassy curvy adult woman about thirty with a big messy
+    shoulder-length mane of jet-black hair with one thick bold white streak, winged eyeliner, berry lipstick, big
+    gold hoop earrings and a belted rose-and-plum trench coat over a black crop top, sits on a stack of court papers
+    with a chunky vintage press camera, laughing. Scrappy, broke and unbeaten.
+- key: mc-ending-ten-percent
+  lane: krea2
+  entity: monstrique-ending
+  title: 'Ending: Ten Percent Forever (general)'
+  asset: monstress-convention/endings/ten-percent
+  size: 1344x768
+  seed: 1152011
+  prompt_prose: Hand-painted 2D point-and-click adventure game ending illustration, bold ink outlines and flat cel
+    shading, hot pink neon and gold under night rain. Outside a seedy two-storey 1960s roadside motel with a fizzing
+    pink and teal neon sign, a long pink vintage convertible idles at the kerb. Lounging in the back seat Iris Quill,
+    a sassy curvy adult woman about thirty with a big messy shoulder-length mane of jet-black hair with one thick
+    bold white streak, winged eyeliner, berry lipstick and big gold hoop earrings, now in a white faux-fur coat over
+    her belted rose-and-plum trench coat and big round sunglasses, fans herself with a thick stack of banknotes.
+    Beside her floats Odette, a glamorous ghost who looks about thirty-five, translucent silver-blue, sleek platinum
+    chignon, pearls and a shoulder-padded silver power suit, raising a champagne coupe in a toast. Up on the second-floor
+    balcony Violet, a curvy ghost about thirty glowing soft lavender, a black costume wig in a sharp bob and a rented
+    red-and-black satin vampire cape, turns her back on them with her arms folded. On the kerb Norb Vale, a short
+    stocky adult man about forty-five with a big round head, untidy brown hair greying at the temples, a round bulbous
+    pink nose, grey stubble and small round wire spectacles with a thick magnifying lens over his right eye, in a
+    hot-pink T-shirt under a rumpled charcoal-grey suit jacket, a grey bow tie and bright yellow rubber gloves,
+    stands in the rain holding a tiny umbrella, appalled. Glamorous, guilty and funny.
