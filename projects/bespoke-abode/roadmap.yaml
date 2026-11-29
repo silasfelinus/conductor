@@ -87,7 +87,9 @@ tasks:
     stakes: reversible
     lane: build
     note: >-
-      2026-11-29 PT done across kind_robots #6164, #6179 and #6185. Delivered: Canvas 2D isometric engine with textured shell, footprint depth sort, floor/surface/wall/rug layers (wall pieces on both back walls at 3 heights, tabletop pieces carried with their table), four facings for pieces with a back render (two mirrored facings otherwise), S/M/L sizes, 3-slice stretch up to 4 tiles, Flip view mirroring the room across its back diagonal (stands in for rotation; only the two back walls are drawn, so no cut-away is needed), day/dusk/night grading with lamp pools, place/move/dye animation, undo/redo, autosave. Unit tests in utils/scripts/verifyBespokeAbode.test.ts.
+      2026-11-29 PT done across kind_robots #6164, #6179 and #6185.
+
+      Full history: projects/bespoke-abode/HISTORY.md#t-005
   - id: t-006
     milestone: m2
     title: "Asset post-process: cut-out, anchor, dye masks and item manifest"
@@ -98,7 +100,9 @@ tasks:
     lane: build
     depends_on: [t-003]
     note: >-
-      2026-11-29 PT done in conductor #8216 and #8230. scripts/export_bespoke_abode_art.py: rembg isnet-general-use cut-out, alpha trim, 512 px cap, RGB dye masks by hue family (R main, G trim, B accent; k-means split materials by lightness and was replaced), icons/ assets at 256 px, and --manifest writing kind_robots utils/bespokeAbode/catalogManifest.ts from ledger abode metadata (fit by mount, mask, back view via abode.back_of, reward gate). The game anchors sprites bottom-centre on the footprint. Tests: tests/test_export_bespoke_abode_art.py (10).
+      2026-11-29 PT done in conductor #8216 and #8230.
+
+      Full history: projects/bespoke-abode/HISTORY.md#t-006
   - id: t-007
     milestone: m2
     title: "Dye system: luminance-preserving shader, palettes, gradients and the item inspector"
@@ -109,7 +113,9 @@ tasks:
     lane: build
     depends_on: [t-005, t-006]
     note: >-
-      2026-11-29 PT done in kind_robots #6179 and #6185. Luminance-preserving per-pixel recolour per mask channel (main, trim, accent) with solid, metal, neon, ombre and rainbow modes; dyes are data with packs unlocked in the Boutique (metal, neon, gradient). Inspector: channel tabs, dye, size, turn, stretch length, copy, remove, Flip view. Layering is automatic by mount; a per-piece lock was not built (not needed by any current flow).
+      2026-11-29 PT done in kind_robots #6179 and #6185.
+
+      Full history: projects/bespoke-abode/HISTORY.md#t-007
   - id: t-008
     milestone: m2
     title: "Launch catalog: six themed item sets, room-shell textures and screen art"
@@ -139,7 +145,9 @@ tasks:
     lane: build
     depends_on: [t-005]
     note: >-
-      2026-11-29 PT done in kind_robots #6164 and #6179. Catalog drawer with style tabs, search and favourites; homes of up to 4 rooms (add, rename, remove, switch) with a home panel; 3 local slots plus account-backed ArcadeCabinetSave (bespoke-abode) with revisioned PUT and 409 conflict handling, 256 KB cap and server-side parseAbodeSave; v1 saves migrate. A deployed cross-device round trip is a playtest observation.
+      2026-11-29 PT done in kind_robots #6164 and #6179.
+
+      Full history: projects/bespoke-abode/HISTORY.md#t-009
   - id: t-010
     milestone: m2
     title: "Gallery, home visits, reactions and photo mode"
@@ -161,7 +169,9 @@ tasks:
     lane: build
     depends_on: [t-010]
     note: >-
-      2026-11-29 PT done in kind_robots #6185. Weekly themed contest with 12 briefs and brief rules, room entry, blind pairwise voting with Elo (K 24, 300 votes a day), last-week winners hall, podium count for achievements, and gold/silver/bronze trophies unlocked as placeable pieces (art queued in art/UI-ICONS-AND-TROPHIES.yaml). Star categories and the optional Kind Robots AI judge critiques were not built; they stay optional backlog, not playtest blockers.
+      2026-11-29 PT done in kind_robots #6185.
+
+      Full history: projects/bespoke-abode/HISTORY.md#t-011
   - id: t-012
     milestone: m2
     title: "Daily and weekly quests, earn-only coins and unlocks"
@@ -205,7 +215,9 @@ tasks:
     lane: build
     depends_on: [t-004]
     note: >-
-      2026-11-29 PT done in kind_robots #6179 and conductor #8230. Request Desk gated server-side (admin role, superkate user id, username or email) filing AGENT Todos with kind prefixes; status shows on roadmap once a Roadmap: or Ledger: line is appended. Superkate reaches it from the projects tab (/abode-desk). Worker protocol: projects/bespoke-abode/REQUEST-DESK.md; item asks go to art/ITEM-REQUESTS.yaml.
+      2026-11-29 PT done in kind_robots #6179 and conductor #8230.
+
+      Full history: projects/bespoke-abode/HISTORY.md#t-015
   - id: t-016
     milestone: m3
     title: "Main-game standard audit, accessibility and device QA"
