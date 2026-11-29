@@ -18,6 +18,12 @@ The characters are all adults. **Apparent age does not equal chronological age.*
 - **Art beats:** an early Pack single, 2017 Blood Moon coordinated costume, 2024 erased photocard, reunion in a sweaty underground venue.
 - **Game/scrapbook:** original duet/demo, fractured song rights, stage photographs and a hard-won independent comeback.
 
+## Vixie Rae · the 2024 were-fox replacement (canonical 2026-11-29 PT)
+- **Status:** adult, about 22, the freshly groomed younger Pack recruit who replaced Siobhan in the 2024 line-up and mimes to Siobhan's vocals. Silas, 2026-11-29 PT: *"I like Vixie, keep her."*
+- **Look:** slim fox woman with a red fox muzzle, little black nose, big nervous amber eyes, tall black-tipped ears, a fluffy white-tipped tail and glossy copper hair in two neat buns; over-styled candy-pink idol outfit (cropped sequinned jacket with big shoulders, high-necked top, pleated pink skirt, white knee boots) and a headset microphone.
+- **Personality:** sweet, overmanaged and secretly a Siobhan fan; stiff rehearsed idol poses and a laminated cue card.
+- **Game:** a Chapter 5 witness (one route to Siobhan's alibi); stage figure in CH5-SIX-DECADES-R1, no rig yet.
+
 ## Nyx Sable · the were-panther frenemy
 - **Status:** adult female were-panther, formerly Siobhan's Pack bandmate and songwriting partner. She is not a 1960s Monstrique founder or a secret replacement for Roxie.
 - **Look:** unmistakable sleek panther head and ears, dark spotted fur that catches light, feline posture and tail, angular avant-pop clothing. No human face with painted-on spots.
