@@ -142,7 +142,7 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Expand motel then unlock the separate convention, joke shop, mansion and sewers"
-    status: waiting
+    status: ready
     depends_on: [t-022, t-023, t-024, t-025, t-026]
     owner: null
     passes: 0
@@ -160,7 +160,7 @@ tasks:
   - id: t-007
     milestone: m2
     title: "Two-ghost testimony, agent-deals clue graph and exoneration of the stalker"
-    status: waiting
+    status: ready
     depends_on: [t-004, t-026]
     owner: null
     passes: 0
@@ -405,18 +405,15 @@ tasks:
   - id: t-026
     milestone: m2
     title: "Chapter 6, Last Call Again: clear Marta, break the alibi, unmask Draculina"
-    status: needs-human
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-025]
-    updated: '2026-11-29T03:56:56Z'
-    note: |-
-      Chapter plan row 6 and STORY-BIBLE "The case": mist photo, alibi tape, Marta's testimony, the costume order, Violet re-asked; the confrontation and the five endings' scenes (consequences and plates in t-010). Fair-play validation in t-007.
+    updated: '2026-11-29T04:08:44Z'
+    note: >-
+      Chapter plan row 6 and STORY-BIBLE "The case": mist photo, alibi tape, Marta's testimony, the costume order, Violet re-asked; the confrontation and the five endings' scenes (consequences and plates in t-010).
 
-      Chapter 6 Last Call Again landed on kind_robots#6137 (squash e5dd13c1): chapterSix.ts with 3 rooms (hex-giggles, hex-giggles-back, mansion-crypt) plus Chapter 6 answers on the motel and Room 205, proposed NPC Hettie Hex; 5 proofs with 2+ routes each (Gavin's mist frames, the alibi tape dubbed from Monstrique Manor 1999, Marta's testimony once cleared by the slit glove or Pip's log, the Hex & Giggles costume order and call note, Violet re-asked or shown the spare wig); the Countess unmasked in her crypt only with all five, early or wrong accusations (Marta to anyone) refused with a hint; all 5 STORY-BIBLE endings as player-chosen solved cases after the unmasking (Last Call, Little Miss Somebody via Harker File #6 plus Marta's say-so, Little Miss Scapegoat as the paper's own correction, Headline Too Early posted before the lawyers, Ten Percent Forever), ghosts freed in all; Chapter 6 114 in both editions (Ch1 205, Ch2 64/60, Ch3 74/70, Ch4 94/90, Ch5 104/100 unchanged); per Silas 2026-11-29 7 badges (37, per-game allowance), 2 scrapbook moments and 5 scrapbook endings on kit allowances; Chapter 4 projector renamed screening-projector plus a unique-hotspot-id test; saves v3; verifyMonstriqueChapter6 (fair play by script and graph search) in shard 1, NoFail sweeps six chapters in shard 3; Playwright reached all five endings across both editions at 390x844 and 1440x900 with no errors or overflow. Art round CH6-LAST-CALL-AGAIN-R1 (conductor#8199, 11 krea2 cells, jobs 78956-78966, PENDING) wiring is carried by t-009, the endings' longer consequences and plates by t-010, fair-play sign-off by t-007 and playtest by t-012/t-013. Chapter 5 held-back badges, Gone for Ice and the Little Miss Nobody scrapbook ending follow in kind_robots#6140.
-
-      AUTO-PARKED by process_task_events.py (conductor/t-112): this event's operation was 'done' and named silasfelinus/kind_robots#6140 as merged, but the GitHub API reports it is not merged yet. Re-queue a fresh 'done' event once the PR actually merges.
-    soft_gate: true
+      Full history: projects/monstress-convention/HISTORY.md#t-026
   - id: t-027
     milestone: m2
     title: "No fail states: retire the reckless ending and refuse premature actions with hints"
