@@ -1,0 +1,28 @@
+# Bespoke Abode item requests from the in-game Request Desk (REQUEST-DESK.md). Workers append one subject
+# per [item] Todo in the catalog ledger shape (keep_lane, asset, abode metadata) and record `Ledger: <key>` on the
+# Todo. auto_submit: merging queues the render; export_bespoke_abode_art.py --manifest ships it. Private.
+round: bespoke-abode-item-requests
+project_slug: bespoke-abode
+designer: bespoke-abode-request-desk
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 100
+auto_submit: true
+lanes:
+- key: zimage
+  label: Z-Image Turbo (isometric piece)
+  engine: zimage
+  prompt: prose
+  prefix: Isometric video game furniture asset, three-quarter view from above at a 30 degree tilt, the object faces front-left,
+    a single object centred with wide empty margins on a flat plain light grey background,
+  suffix: soft key light from the upper left, a small soft contact shadow directly beneath it, crisp clean painted edges,
+    polished cozy decorating game art, rich stylised materials
+- key: krea2-wall
+  label: Krea 2 (flat wall decoration)
+  engine: krea2
+  prompt: prose
+  prefix: Flat wall decoration for a cozy decorating game, seen perfectly straight on with flat orthographic framing, a
+    single object centred with wide empty margins on a flat plain light grey background,
+  suffix: soft even lighting, crisp clean painted edges, rich stylised materials
+subjects: []

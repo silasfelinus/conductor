@@ -1,0 +1,245 @@
+# Bespoke Abode UI icons and contest trophies (t-008 / t-011 / t-016), 2026-11-29 PT. The main-game standard (docs/agents/
+# main-game-standard.md item 10) needs generated thematic icons, not emoji stand-ins: these replace the coin, heart, medal,
+# lock and request-kind glyphs in the game UI. Trophies are placeable tabletop pieces unlocked by contest podium finishes.
+# icons/ assets are cut out at 256 px by scripts/export_bespoke_abode_art.py and stay out of the item manifest. Private.
+round: bespoke-abode-ui-icons-trophies
+project_slug: bespoke-abode
+designer: bespoke-abode-ui-2026-11-29
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 100
+auto_submit: true
+lanes:
+- key: zimage-icon
+  label: Z-Image Turbo (game UI icon)
+  engine: zimage
+  prompt: prose
+  prefix: Video game UI icon, a single small object rendered as a chunky readable emblem, front three-quarter view, centred
+    with wide empty margins on a flat plain light grey background,
+  suffix: bold simple silhouette that reads at small sizes, soft key light from the upper left, crisp clean painted edges,
+    polished cozy decorating game art, no text, no lettering
+- key: zimage-small
+  label: Z-Image Turbo (isometric tabletop prop)
+  engine: zimage
+  prompt: prose
+  prefix: Isometric video game decor prop, a small tabletop object seen three-quarter from above at a 30 degree tilt, centred
+    with wide empty margins on a flat plain light grey background,
+  suffix: soft key light from the upper left, a small soft contact shadow directly beneath it, crisp clean painted edges,
+    polished cozy decorating game art, rich stylised materials, no text, no lettering
+subjects:
+- key: ui-coin
+  keep_lane: zimage-icon
+  asset: icons/coin
+  lane: zimage-icon
+  entity: ui
+  title: Abode coin (icon)
+  size: 1024x1024
+  seed: 620300
+  task: t-016
+  prompt_prose: a single thick round gold coin stamped with a tiny house emblem, slightly tilted, glossy rim
+- key: ui-heart
+  keep_lane: zimage-icon
+  asset: icons/heart
+  lane: zimage-icon
+  entity: ui
+  title: Like heart (icon)
+  size: 1024x1024
+  seed: 620301
+  task: t-016
+  prompt_prose: a plump glossy rose-pink heart with a soft white highlight on its upper left curve, a thin cream outline and
+    a tiny stitched seam down the middle like a velvet cushion
+- key: ui-medal-gold
+  keep_lane: zimage-icon
+  asset: icons/medal-gold
+  lane: zimage-icon
+  entity: ui
+  title: Gold medal (icon)
+  size: 1024x1024
+  seed: 620302
+  task: t-016
+  prompt_prose: a round gold medal with a tiny house relief hanging from a short red ribbon
+- key: ui-medal-silver
+  keep_lane: zimage-icon
+  asset: icons/medal-silver
+  lane: zimage-icon
+  entity: ui
+  title: Silver medal (icon)
+  size: 1024x1024
+  seed: 620303
+  task: t-016
+  prompt_prose: a round polished silver medal with a tiny house relief hanging from a short blue ribbon
+- key: ui-medal-bronze
+  keep_lane: zimage-icon
+  asset: icons/medal-bronze
+  lane: zimage-icon
+  entity: ui
+  title: Bronze medal (icon)
+  size: 1024x1024
+  seed: 620304
+  task: t-016
+  prompt_prose: a round warm bronze medal with a tiny house relief hanging from a short green ribbon
+- key: ui-lock
+  keep_lane: zimage-icon
+  asset: icons/lock
+  lane: zimage-icon
+  entity: ui
+  title: Locked (icon)
+  size: 1024x1024
+  seed: 620305
+  task: t-016
+  prompt_prose: a small chunky brass padlock with a rounded steel shackle snapped closed, a dark keyhole in its face and a
+    few scuffs on its warm polished body
+- key: ui-visit
+  keep_lane: zimage-icon
+  asset: icons/visit
+  lane: zimage-icon
+  entity: ui
+  title: Visit a home (icon)
+  size: 1024x1024
+  seed: 620306
+  task: t-016
+  prompt_prose: a small arched teal front door set in a stone frame, standing slightly ajar with warm golden lamplight spilling
+    out across a welcome mat
+- key: ui-item
+  keep_lane: zimage-icon
+  asset: icons/item
+  lane: zimage-icon
+  entity: ui
+  title: Item request (icon)
+  size: 1024x1024
+  seed: 620307
+  task: t-016
+  prompt_prose: a tiny plump armchair upholstered in mint green velvet with deep button tufting, a rolled back, a fat seat
+    cushion and round honey wooden feet
+- key: ui-feature
+  keep_lane: zimage-icon
+  asset: icons/feature
+  lane: zimage-icon
+  entity: ui
+  title: Feature request (icon)
+  size: 1024x1024
+  seed: 620308
+  task: t-016
+  prompt_prose: a slim dark wooden magic wand wrapped with a gold band, a bright five-point gold star on its tip and a curling
+    trail of soft pastel sparkles
+- key: ui-theme
+  keep_lane: zimage-icon
+  asset: icons/theme
+  lane: zimage-icon
+  entity: ui
+  title: Theme request (icon)
+  size: 1024x1024
+  seed: 620309
+  task: t-016
+  prompt_prose: a kidney-shaped wooden artist palette with a thumb hole, dotted with six bright paint blobs in red, yellow,
+    teal, violet, pink and white, a small brush resting across it
+- key: ui-bug
+  keep_lane: zimage-icon
+  asset: icons/bug
+  lane: zimage-icon
+  entity: ui
+  title: Bug report (icon)
+  size: 1024x1024
+  seed: 620310
+  task: t-016
+  prompt_prose: a round friendly red ladybird beetle with six black spots, a black head with two tiny white eye dots and short
+    antennae, seen from above
+- key: ui-streak
+  keep_lane: zimage-icon
+  asset: icons/streak
+  lane: zimage-icon
+  entity: ui
+  title: Daily streak (icon)
+  size: 1024x1024
+  seed: 620311
+  task: t-016
+  prompt_prose: a small black iron oil lantern with a ring handle on top, a warm golden flame glowing inside four clear glass
+    panes and a soft halo of light around it
+- key: ui-photo
+  keep_lane: zimage-icon
+  asset: icons/photo
+  lane: zimage-icon
+  entity: ui
+  title: Photo (icon)
+  size: 1024x1024
+  seed: 620312
+  task: t-016
+  prompt_prose: a small boxy vintage instant camera in cream and teal with a big round lens
+- key: ui-quest
+  keep_lane: zimage-icon
+  asset: icons/quest
+  lane: zimage-icon
+  entity: ui
+  title: Quest (icon)
+  size: 1024x1024
+  seed: 620313
+  task: t-016
+  prompt_prose: a rolled cream parchment scroll with curled ends, tied around the middle with a red satin ribbon bow and stamped
+    with a small round crimson wax seal
+- key: trophy-gold
+  keep_lane: zimage-small
+  asset: items/trophy-gold
+  lane: zimage-small
+  entity: trophy
+  title: Gold Contest Trophy
+  size: 1024x1024
+  seed: 620314
+  task: t-011
+  prompt_prose: a gleaming gold two-handled trophy cup on a square dark wood base with a small blank plaque
+  abode:
+    title: Gold Contest Trophy
+    theme: conventional
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+    reward: contest-gold
+- key: trophy-silver
+  keep_lane: zimage-small
+  asset: items/trophy-silver
+  lane: zimage-small
+  entity: trophy
+  title: Silver Contest Trophy
+  size: 1024x1024
+  seed: 620315
+  task: t-011
+  prompt_prose: a polished silver trophy cup with slim handles on a round dark wood base with a small blank plaque
+  abode:
+    title: Silver Contest Trophy
+    theme: conventional
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+    reward: contest-silver
+- key: trophy-bronze
+  keep_lane: zimage-small
+  asset: items/trophy-bronze
+  lane: zimage-small
+  entity: trophy
+  title: Bronze Contest Trophy
+  size: 1024x1024
+  seed: 620316
+  task: t-011
+  prompt_prose: a warm bronze trophy cup with curled handles on a stepped dark wood base with a small blank plaque
+  abode:
+    title: Bronze Contest Trophy
+    theme: conventional
+    category: decor
+    mount: surface
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+    reward: contest-bronze
