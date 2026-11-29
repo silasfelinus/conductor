@@ -46,7 +46,7 @@ The characters are all adults. **Apparent age does not equal chronological age.*
 
 ## Albina / 'Allie Gator' · the star they buried alive
 - **Status:** giant adult albino alligator, **paid, billed 1963 founding Monstrique member**. Cut before the seven-record history begins. Her *existence* was later retconned out of the studio's story.
-- **Look:** oversized truly alligator anatomy: long pale snout, heavy jaw, scaled chest, powerful hind legs, big tail, claws, pink eyes and bright lipstick. **No human face, dainty nose, or conventionally gorgeous pin-up body.** Huge aging satin dressing gown, moth-eaten stole, rhinestone crown, pearls and tired stage makeup. Unapologetically monstrous.
+- **Look:** milk-white albino scales from snout to tail and pink eyes, said first in every prompt (krea2 painted her olive-green with yellow eyes when the colour came late in the prompt; art/ART-FIXES-R1.yaml). Oversized truly alligator anatomy: long pale snout, heavy jaw, scaled chest, powerful hind legs, big tail, claws, pink eyes and bright lipstick. **No human face, dainty nose, or conventionally gorgeous pin-up body.** Huge aging satin dressing gown, moth-eaten stole, rhinestone crown, pearls and tired stage makeup. Unapologetically monstrous.
 - **Personality:** melodramatic old-Hollywood recluse, larger than life and desperately attached to a lost premiere. Haughty one moment, heartbreaking the next. Her performance technique and memories prove she was once good at her work.
 - **Sewer stage:** an eerie hidden backstage apartment beneath the Last Call Motor Lodge: spotlight aimed at a cracked mirror, looping applause record, discolored publicity stills, abandoned fan letters, stack of signed roadshow contracts and an old projector pointing at an empty chair. The humor comes from the decaying spectacle of celebrity self-worship; never from ridiculing deformity or her legitimate exclusion.
 - **Puzzle:** restore electricity to the film projector, recover the contemporaneous **1963 signed original roadshow program**, compare with doctored 1964 sleeve/contract; give Albina the opportunity to reclaim her billing or choose a quieter release. Both resolutions preserve critical evidence. She is a founder who wants recognition, **not an aspirant looking for a first audition**.
@@ -112,7 +112,10 @@ eye sockets._
   ruddy cheeks, grey stubble, a small polite closed-mouth smile.
 - **Glasses:** small round wire spectacles; the thick magnifying lens sits over his **right** eye (the eye
   farther from his nose tip in three-quarter view) and makes it look huge; a small clear lens over the left.
-  Every new Norb prompt states the right eye.
+  Every new Norb prompt states the right eye. Facing the viewer, say where it lands in the picture too: "his
+  right eye, on the left side of his face as we look at him" (krea2 drifts to the left eye in three-quarter
+  view). Kind Robots `characterModels.ts` says the same and a contract test pins it (kind_robots#6184).
+  Ledgers submitted before 2026-11-28 say "left lens"; they record what was sent and are never a prompt source.
 - **Drawing style:** bold ink outlines and flat cel shading, drawn like a 1990s TV cartoon: rubbery takes
   and big reactions. Never handsome, tall, young, bearded or a fantasy dwarf.
 - **Wardrobe:** hot-pink T-shirt under a rumpled charcoal-grey suit jacket, a grey bow tie, baggy grey
