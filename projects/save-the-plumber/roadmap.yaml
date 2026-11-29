@@ -761,19 +761,15 @@ tasks:
   - id: t-031
     milestone: m6
     title: "Gen-2 2-1: Floating Wharves"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 2-1; extend Gen-1 spine 2-1 without confusing it with node ID 2-1.
-      2-1 Floating Wharves (level, Gen-1 2-1, 4 min). Introduce currents and bobbing piers in a first half without a companion. Mid: the fish market, where Gurgle hatches from a rain barrel. The second half teaches slurp, spit and spout hop over open water. Sub: an under-pier tunnel. Secret: the Gear is on a buoy chain that only a spout hop reaches. Wildwater, "High Tide": the sea rises and the wharves become a swim course, with crane tops as islands. Test: a run of sinking piers in a cross-current, with clockwork minnows leaping.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
-    claimed_by: 2026-11-29T-hightide-7c3e1a
-    claimed_at: '2026-11-29T07:46:49Z'
-    updated: '2026-11-29T07:46:49Z'
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 2-1; extend Gen-1 spine 2-1 without confusing it with node ID 2-1. 2-1 Floating Wharves (level, Gen-1 2-1, 4 min). Introduce currents and bobbing piers in a first half without a companion. Mid: the fish market, where Gurgle hatches from a rain barrel. The second half teaches slurp, spit and spout hop over open water. Sub: an under-pier tunnel. Secret: the Gear is on a buoy chain that only a spout hop reaches. Wildwater, "High Tide": the sea rises and the wharves become a swim course, with crane tops as islands. Test: a run of sinking piers in a cross-current, with clockwork minnows leaping. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      kind_robots#6147 merged at 995c508e after all 19 exact-head checks passed on f911f73d (Prettier autofix skipped). Delivered the 2-1 Wildwater "High Tide": the pierhead Wild Tap floods cols 47-124 from row 19 into a swim course, old blocks stand as crane tops, Pearl on a crane-top ledge above high water; only a Tidecoat/Gurgle swimmer may turn the tap; drains on Pearl or death. Real-input regression covers guard, flood, swim-and-leap to Pearl, drain, spent tap and drowning reset. Partial scope: fish-market Gurgle hatch (barrel still at col 5), under-pier tunnel, buoy-chain spout-hop Gear, sinking-pier test run, first-clear timing and device evidence remain. Production deployment unverified.
+    updated: '2026-11-29T08:20:00+00:00'
   - id: t-032
     milestone: m6
     title: "Gen-2 2-2: Kelpglass Shallows"
