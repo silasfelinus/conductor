@@ -193,7 +193,8 @@ on the ice bucket, and she *was* in the room. She carried the ice up, spotted he
 Odette's luggage, wiped off her makeup and stayed invisible to take it back. Then she watched the
 murder from the corner, panicked and fled with the bucket she had touched. Invisible, she also
 explains "the door never opened" and "the knife floated". By the end of Chapter 5 every clue points
-at her. Accusing her is a real, playable ending (*Little Miss Scapegoat*).
+at her. Accusing her is refused with a hint (no fail states, 2026-11-28 PT); the player can still
+choose to let the paper print the scapegoat story *after* the full proof (*Little Miss Scapegoat*).
 
 **Chapter 6 turns it** with evidence the player has carried since earlier chapters:
 
@@ -214,12 +215,18 @@ Fair-play rules: every one of these has a second route, and none needs a romance
 Gratitude may only open a shortcut. Iris can flirt with Draculina all game, and the reveal lands
 harder if the player liked her.
 
-**Endings (target 5):**
+**Endings (target 5):** All five are solved cases the player chooses after Draculina is unmasked
+in her mansion crypt; the ghosts go free in every one. Accusing early or accusing Marta is refused
+with a hint.
 - *Last Call*: full proof. Draculina is unmasked, and the ghosts are freed together.
-- *Little Miss Somebody*: full proof plus every erased star's favour done. A corrected reissue credits
+- *Little Miss Somebody*: full proof plus every erased star's favour done (in the game: Harker File #6 plus Marta's
+  say-so, always reachable within Chapter 6; approved 2026-11-29 PT). A corrected reissue credits
   everyone, Marta included. Bittersweet.
-- *Little Miss Scapegoat*: accuse Marta. She's arrested, the Countess walks, and the ghosts stay stuck.
-- *Headline Too Early*: thin proof. Norb's blog is sued into dust.
+- *Little Miss Scapegoat*: after the full proof, the story Iris already filed about Marta runs anyway,
+  and the paper prints its own correction. (Reworked from "accuse Marta, the Countess walks" under no
+  fail states; approved 2026-11-29 PT.)
+- *Headline Too Early*: after the full proof, Norb posts the scoop before the lawyers have read it.
+  (Reworked from "thin proof" under no fail states; approved 2026-11-29 PT.)
 - *Ten Percent Forever*: take Odette's bribe to bury it. Rich, damned, and Violet never forgives you.
 
 ## The gratitude system ("a monster woman can be very grateful")
@@ -251,7 +258,7 @@ harder if the player liked her.
 | 3 | **Brine Bottoms** | Brine Bottoms bayou trailer park, Delta's bait shop and airboat, the Gator Bait Bar & Grill, the Velvet Crypt | the 1974 reversed songwriting credit; the Lagoon Lass fish-stick licensing statement; the 2017 look-alike contract (Cherie's gossip or Delta's boat route); Laguna's Hexblade pawned in the bait shop | the Laguna on stage isn't Laguna, her contract was countersigned at Fang Heights, and one Hexblade is accounted for |
 | 4 | **Silver Bite** | Cleo's couture house, Draculina's mansion, the losers' lounge hot tub | the 1986 credit erasure; identify the makeup; Draculina's "on camera all night" alibi; Vespa and Blobzo's grievances; flirt with the Countess | the shade for people with no shade, and yet the vampire seems cleared |
 | 5 | **Six Decades of Screams** | convention, NEXT stage, the Pack's dive bar, sewers | Siobhan's alibi; Allie and the hatch; the five Hexblades | everything points at Marta |
-| 6 | **Last Call Again** | motel, Hex & Giggles, Draculina's mansion, Room 205 | clear Marta, break the alibi tape, find the mist photo; confront the Countess | Draculina revealed; endings |
+| 6 | **Last Call Again** | motel, Hex & Giggles (keeper Hettie Hex), Draculina's mansion crypt, Room 205 | clear Marta, break the alibi tape, find the mist photo; confront the Countess in her crypt | Draculina revealed; endings |
 
 Every chapter returns to Room 205. The ghosts react to new evidence, contradict each other, and
 release the next Harker File.
