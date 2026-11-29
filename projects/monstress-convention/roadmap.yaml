@@ -201,7 +201,9 @@ tasks:
       2026-11-27 PT replan: UMBRELLA. Chapter 1 art integration is t-017, cut-out rig t-018, object states t-019, cast rigs t-020, cutscene rendering t-021; later chapters integrate their own art in t-022..t-026.
 
       kind_robots#6108 merged (a360a71a): Norb's startled oh now cut from his blink sheet ArtImage 281513 via the rig cutter's new --oh-sheet (all other rig outputs byte-identical); Chapter Two's beach-1 drive panel (281514) wired at cutscenes/beach-hex-drive/beach-1.webp so every general cutscene shot has painted art; phone tray fixed (verb/topic chips in sideways-scrolling rows at <=36rem, focus reveals chips, long dialogue scrolls; verified 390x844/390x664 Ch1-3 and 1440x900). Still open: both blink cells of LEADS-BLINK-AND-BEACH-R1 (Iris 281512, Norb 281513 middle) came back open-eyed again, so the leads keep painted-lid blinks and need a masked lid inpaint/edit pass rather than another prompt round; beach-1 has garbled sign lettering and Norb in the driver-side seat (kept as delivered, re-render is Silas's call); Chapter 3 art wiring lives in t-023; t-009 stays the umbrella for later scene-by-scene integration.
-    updated: '2026-11-28T21:27:13Z'
+
+      Now also carries Chapter 4 art wiring, moved from t-024 while its renders wait in the queue: once CH4-SILVER-BITE-R1 (19 cells, jobs 78911-78929) and CH4-HOT-TUB-MATURE-R1 (job 78910) have art_image_id in their ledgers, wire them as kind_robots#6113 did for Chapter 3 (6 backdrops, Cleo/Draculina/Vespa/Blobzo figures on marks, Draculina and Cleo portraits, hotspot refit in CHAPTER_FOUR_ROOMS, walk depth, on-camera plate) and rig Draculina, Vespa and Blobzo; the mature hot-tub panel goes only into the mature-only tub-dip beat and never loads in the general edition. Check the ledgers before starting: an earlier hand-off assumed delivery.
+    updated: '2026-11-29T00:44:22Z'
 
   - id: t-010
     milestone: m3
@@ -372,19 +374,19 @@ tasks:
   - id: t-024
     milestone: m2
     title: "Chapter 4, Silver Bite: Cleo's couture house, Draculina's mansion, the hot tub"
-    status: ready
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-023]
-    updated: '2026-11-29T00:41:20Z'
-    note: |-
-      Chapter plan row 4: 1986 credit erasure, the makeup "shade for people with no shade", Draculina's on-camera alibi that seems to clear her, Vespa and Blobzo. Never reveal Draculina as culprit. Mature hot-tub content stays opt-in; general edition keeps every clue.
+    updated: '2026-11-29T00:44:22Z'
+    note: >-
+      Chapter plan row 4: 1986 credit erasure, the makeup "shade for people with no shade", Draculina's on-camera alibi that seems to clear her, Vespa and Blobzo.
 
-      Chapter 4 Silver Bite built: art round CH4-SILVER-BITE-R1 queued (conductor#8193, squash ebc16af; 19 krea2 cells, seeds 1150001-1150019: 6 rooms, Cleo/Draculina/Vespa/Blobzo figures, Draculina and Cleo expression sheets, on-camera plate, Draculina/Vespa/Blobzo A-pose + 3-head talk sheets) plus opt-in CH4-HOT-TUB-MATURE-R1 (1 cell, seed 1150020); kind_robots#6125 (squash 1a51eb60) adds chapterFour.ts with 6 rooms (couture-house, couture-atelier, mansion-parlour, mansion-screening, mansion-vanity, hot-tub), no new NPC, four required clues each with 2+ routes (1986 billing under a reissue decal, Pappatra No. 0 the shade for people with no shade, the mansion tape that seems to clear the Countess, the hot tub's statement), two routes per door, Room 205 reactions and Harker File #4, ending On Camera All Night (the vampire only seems cleared; Marta seeded, nobody named), scores 94 mature/90 general (Ch1 205, Ch2 64/60, Ch3 74/70 unchanged), 2 achievements (MONSTRIQUE now at the 30 main-game cap), opt-in mature tub-dip and countess-matinee romance beats via MATURE_ONLY flags with friendship alternates, both editions, no fail states, saves v3; verifyMonstriqueChapter4 in contract shard 1 and NoFail covers Ch4; Playwright Ch4 start-to-ending in both editions at 390x844 and 1440x900 clean. Remaining: art wiring once delivered (backdrops, figures/marks, portraits, hotspot refit, walk depth, on-camera plate) and Draculina/Vespa/Blobzo rigs.
+      Full history: projects/monstress-convention/HISTORY.md#t-024
   - id: t-025
     milestone: m2
     title: "Chapter 5, Six Decades of Screams: convention, NEXT stage, dive bar, sewers"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
