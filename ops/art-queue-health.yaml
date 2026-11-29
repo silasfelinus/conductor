@@ -1,4 +1,20 @@
 # art-queue-health.yaml -- written by scripts/art_queue_health.py record at the
 # end of every Auto Art Generate run. Do not hand-edit: fix the cause (see
 # docs/agents/roles/art-medic.md) and the next run drops the entry.
-failures: []
+failures:
+- source: ledgers
+  target: projects/bespoke-abode/art/CATALOG-ROUND-1-ITEMS.yaml
+  kind: contract-rejected
+  rules:
+  - format-vocabulary
+  - frame-noun
+  detail: 4 cell(s) skipped, e.g. goth-gothic-four-poster [zimage], goth-haunted-harp [zimage], tree-swing-chair
+    [zimage]
+  first_seen: '2026-11-29'
+- source: ledgers
+  target: projects/bespoke-abode/art/CATALOG-ROUND-1-WALL.yaml
+  kind: contract-rejected
+  rules:
+  - frame-noun
+  detail: 1 cell(s) skipped, e.g. villain-world-map-screen [krea2-wall]
+  first_seen: '2026-11-29'
