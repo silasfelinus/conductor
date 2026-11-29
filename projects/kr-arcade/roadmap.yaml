@@ -2724,11 +2724,11 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-11-29T11:30:00Z'
+    updated: '2026-11-29T11:35:00Z'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2765,6 +2765,8 @@ tasks:
       https://github.com/silasfelinus/kind_robots/pull/5672 merged as partial scope. Cross-
       game readability, viewport, input and measured performance acceptance remain. Returned
       to ready; no human approval or deployment inferred.
+
+      Partial t-164 slice: Spectrum's clear-stage area cutoff reproduces a floating control overlay at 810x1016 with safe-area insets. Implemented strict clear-stage opt-in, packed portrait system chips, a themed control deck, and planner/browser resize regression coverage in kind_robots commit 7ab5225b827c61c14a584d52010de8ea33a3bdc1. Requeue t-164 after green merge; no deployment or full cross-game acceptance inferred.
     owner: worker
     implementation_pr: 'silasfelinus/kind_robots#5672'
     claimed_by: 20261129T113000Z-spectrum-layout-8f4c2a61
