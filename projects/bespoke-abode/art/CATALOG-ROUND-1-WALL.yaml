@@ -1,0 +1,671 @@
+# Bespoke Abode launch catalog (t-008), 2026-11-29 PT. Silas: "an impressive number of items to decorate with";
+# "keep moving on roadmaps. It's not done until we're ready for human playtests." House lanes from the pilot verdict
+# (ASSET-PIPELINE.md): Z-Image for isometric pieces, krea2 for flat art. Each subject names keep_lane and asset so
+# scripts/export_bespoke_abode_art.py can cut it out and ship it; `abode:` carries the game metadata (category,
+# mount, footprint, symmetry, glow, surface height). Prompts name a plain dyeable main colour where it fits. Private.
+round: bespoke-abode-catalog-1-wall
+project_slug: bespoke-abode
+designer: bespoke-abode-catalog-2026-11-29
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 100
+auto_submit: true
+lanes:
+- key: krea2-wall
+  label: Krea 2 (flat wall decoration)
+  engine: krea2
+  prompt: prose
+  prefix: Flat wall decoration for a cozy decorating game, seen perfectly straight on with flat orthographic framing, a
+    single object centred with wide empty margins on a flat plain light grey background,
+  suffix: soft even lighting, crisp clean painted edges, rich stylised materials
+subjects:
+- key: goth-haunted-portrait
+  keep_lane: krea2-wall
+  asset: items/goth-haunted-portrait
+  lane: krea2-wall
+  entity: haunted
+  title: Haunted Portrait (haunted)
+  size: 1024x1024
+  seed: 620033
+  task: t-008
+  prompt_prose: an oval oil portrait of a stern pale noblewoman in a high lace collar inside an ornate tarnished gold frame
+  abode:
+    title: Haunted Portrait
+    theme: haunted
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: goth-gothic-mirror
+  keep_lane: krea2-wall
+  asset: items/goth-gothic-mirror
+  lane: krea2-wall
+  entity: haunted
+  title: Gothic Mirror (haunted)
+  size: 1024x1024
+  seed: 620034
+  task: t-008
+  prompt_prose: a tall pointed-arch mirror in a black carved wooden frame with silvery misty glass, tiny carved bats along
+    the arch and a candle reflected in the misty glass
+  abode:
+    title: Gothic Mirror
+    theme: haunted
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: goth-bat-wall-clock
+  keep_lane: krea2-wall
+  asset: items/goth-bat-wall-clock
+  lane: krea2-wall
+  entity: haunted
+  title: Bat Wall Clock (haunted)
+  size: 1024x1024
+  seed: 620035
+  task: t-008
+  prompt_prose: a round wall clock with black bat wings spreading from each side and silver roman numerals
+  abode:
+    title: Bat Wall Clock
+    theme: haunted
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: goth-stained-glass-window
+  keep_lane: krea2-wall
+  asset: items/goth-stained-glass-window
+  lane: krea2-wall
+  entity: haunted
+  title: Stained Glass Window (haunted)
+  size: 1024x1024
+  seed: 620036
+  task: t-008
+  prompt_prose: a tall arched stained glass window in deep purple, crimson and gold with a full moon design in the centre
+  abode:
+    title: Stained Glass Window
+    theme: haunted
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: goth-candle-sconce
+  keep_lane: krea2-wall
+  asset: items/goth-candle-sconce
+  lane: krea2-wall
+  entity: haunted
+  title: Candle Sconce (haunted)
+  size: 1024x1024
+  seed: 620037
+  task: t-008
+  prompt_prose: a black iron wall sconce shaped like a reaching hand holding three lit white candles
+  abode:
+    title: Candle Sconce
+    theme: haunted
+    category: lighting
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: villain-world-map-screen
+  keep_lane: krea2-wall
+  asset: items/villain-world-map-screen
+  lane: krea2-wall
+  entity: villain
+  title: World Map Screen (villain)
+  size: 1344x768
+  seed: 620075
+  task: t-008
+  prompt_prose: a wide glowing red digital world map screen with blinking target markers and a black frame
+  abode:
+    title: World Map Screen
+    theme: villain
+    category: decor
+    mount: wall
+    footprint:
+    - 2
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: villain-portrait
+  keep_lane: krea2-wall
+  asset: items/villain-portrait
+  lane: krea2-wall
+  entity: villain
+  title: Self Portrait (villain)
+  size: 1024x1024
+  seed: 620076
+  task: t-008
+  prompt_prose: a grand oil portrait of a smug bald villain stroking a white cat in a heavy gold frame
+  abode:
+    title: Self Portrait
+    theme: villain
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: villain-warning-sign
+  keep_lane: krea2-wall
+  asset: items/villain-warning-sign
+  lane: krea2-wall
+  entity: villain
+  title: Danger Sign (villain)
+  size: 1024x1024
+  seed: 620077
+  task: t-008
+  prompt_prose: a yellow and black striped hazard warning sign with a lightning bolt symbol, bold black border, bolts in
+    each corner and a scratched worn paint surface
+  abode:
+    title: Danger Sign
+    theme: villain
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: villain-round-porthole
+  keep_lane: krea2-wall
+  asset: items/villain-round-porthole
+  lane: krea2-wall
+  entity: villain
+  title: Porthole Window (villain)
+  size: 1024x1024
+  seed: 620078
+  task: t-008
+  prompt_prose: a round steel porthole window with chunky rivets looking out at glowing red lava, thick glass with a faint
+    reflection, a locking wheel and lava bubbles beyond
+  abode:
+    title: Porthole Window
+    theme: villain
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: villain-red-alarm-light
+  keep_lane: krea2-wall
+  asset: items/villain-red-alarm-light
+  lane: krea2-wall
+  entity: villain
+  title: Alarm Beacon (villain)
+  size: 1024x1024
+  seed: 620079
+  task: t-008
+  prompt_prose: a caged red rotating alarm beacon light on a steel wall bracket, glowing, a black steel cage around the
+    dome and rays of red light fanning outward
+  abode:
+    title: Alarm Beacon
+    theme: villain
+    category: lighting
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: opulent-gilt-mirror
+  keep_lane: krea2-wall
+  asset: items/opulent-gilt-mirror
+  lane: krea2-wall
+  entity: opulent
+  title: Gilt Mirror (opulent)
+  size: 1024x1024
+  seed: 620116
+  task: t-008
+  prompt_prose: a tall rectangular mirror in an elaborately carved gold rococo frame, a carved shell crest at the top, garlands
+    down the sides and slightly aged glass
+  abode:
+    title: Gilt Mirror
+    theme: opulent
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: opulent-oil-landscape
+  keep_lane: krea2-wall
+  asset: items/opulent-oil-landscape
+  lane: krea2-wall
+  entity: opulent
+  title: Landscape Painting (opulent)
+  size: 1344x768
+  seed: 620117
+  task: t-008
+  prompt_prose: a wide oil painting of a sunset over a palace garden in a heavy gold frame
+  abode:
+    title: Landscape Painting
+    theme: opulent
+    category: decor
+    mount: wall
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: opulent-crystal-sconce
+  keep_lane: krea2-wall
+  asset: items/opulent-crystal-sconce
+  lane: krea2-wall
+  entity: opulent
+  title: Crystal Sconce (opulent)
+  size: 1024x1024
+  seed: 620118
+  task: t-008
+  prompt_prose: a gold wall sconce with two glowing candle bulbs and dangling crystal drops, a scrolling gold backplate,
+    two curved arms and fringe of sparkling prisms
+  abode:
+    title: Crystal Sconce
+    theme: opulent
+    category: lighting
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: opulent-arched-window-gold
+  keep_lane: krea2-wall
+  asset: items/opulent-arched-window-gold
+  lane: krea2-wall
+  entity: opulent
+  title: Palace Window (opulent)
+  size: 1024x1024
+  seed: 620119
+  task: t-008
+  prompt_prose: a tall arched palace window with gold mullions and swagged champagne curtains, glowing daylight, a tasselled
+    tie-back on each curtain and a glimpse of a fountain outside
+  abode:
+    title: Palace Window
+    theme: opulent
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: opulent-cameo-portrait
+  keep_lane: krea2-wall
+  asset: items/opulent-cameo-portrait
+  lane: krea2-wall
+  entity: opulent
+  title: Cameo Portrait (opulent)
+  size: 1024x1024
+  seed: 620120
+  task: t-008
+  prompt_prose: an oval cameo silhouette of a lady on pale blue inside a gold beaded frame
+  abode:
+    title: Cameo Portrait
+    theme: opulent
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-heart-mirror
+  keep_lane: krea2-wall
+  asset: items/kawaii-heart-mirror
+  lane: krea2-wall
+  entity: kawaii
+  title: Heart Mirror (kawaii)
+  size: 1024x1024
+  seed: 620158
+  task: t-008
+  prompt_prose: a heart-shaped mirror with a puffy pink frame and tiny bows, a scalloped frilly edge, little pink bows on
+    each side and sparkles on the glass
+  abode:
+    title: Heart Mirror
+    theme: kawaii
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-rainbow-wall-art
+  keep_lane: krea2-wall
+  asset: items/kawaii-rainbow-wall-art
+  lane: krea2-wall
+  entity: kawaii
+  title: Rainbow Wall Art (kawaii)
+  size: 1344x768
+  seed: 620159
+  task: t-008
+  prompt_prose: a felt rainbow wall hanging with fluffy clouds at each end and tassels, chunky felt arches in pastel stripes,
+    smiling clouds and wooden bead tassels
+  abode:
+    title: Rainbow Wall Art
+    theme: kawaii
+    category: decor
+    mount: wall
+    footprint:
+    - 2
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-cat-clock
+  keep_lane: krea2-wall
+  asset: items/kawaii-cat-clock
+  lane: krea2-wall
+  entity: kawaii
+  title: Cat Clock (kawaii)
+  size: 1024x1024
+  seed: 620160
+  task: t-008
+  prompt_prose: a round lilac wall clock with cat ears and paw-shaped hands, a cute cat face, whiskers, a pink nose and
+    a tail swinging below as the pendulum
+  abode:
+    title: Cat Clock
+    theme: kawaii
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: kawaii-cloud-window
+  keep_lane: krea2-wall
+  asset: items/kawaii-cloud-window
+  lane: krea2-wall
+  entity: kawaii
+  title: Cloud Window (kawaii)
+  size: 1024x1024
+  seed: 620161
+  task: t-008
+  prompt_prose: a round window with pastel curtains looking out at a pink sky and smiling clouds
+  abode:
+    title: Cloud Window
+    theme: kawaii
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: kawaii-fairy-light-garland
+  keep_lane: krea2-wall
+  asset: items/kawaii-fairy-light-garland
+  lane: krea2-wall
+  entity: kawaii
+  title: Star Garland (kawaii)
+  size: 1344x768
+  seed: 620162
+  task: t-008
+  prompt_prose: a looping garland of glowing star fairy lights and paper hearts, tiny paper hearts in pink and mint strung
+    between warm glowing star bulbs
+  abode:
+    title: Star Garland
+    theme: kawaii
+    category: lighting
+    mount: wall
+    footprint:
+    - 2
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: home-family-photo-wall
+  keep_lane: krea2-wall
+  asset: items/home-family-photo-wall
+  lane: krea2-wall
+  entity: conventional
+  title: Photo Gallery (conventional)
+  size: 1344x768
+  seed: 620200
+  task: t-008
+  prompt_prose: a gallery wall of five framed family photos and prints in mixed black and wood frames
+  abode:
+    title: Photo Gallery
+    theme: conventional
+    category: decor
+    mount: wall
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: home-round-mirror
+  keep_lane: krea2-wall
+  asset: items/home-round-mirror
+  lane: krea2-wall
+  entity: conventional
+  title: Round Mirror (conventional)
+  size: 1024x1024
+  seed: 620201
+  task: t-008
+  prompt_prose: a simple round mirror with a thin brass frame, a slim leather hanging strap and the reflection of a leafy
+    plant
+  abode:
+    title: Round Mirror
+    theme: conventional
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: home-kitchen-clock
+  keep_lane: krea2-wall
+  asset: items/home-kitchen-clock
+  lane: krea2-wall
+  entity: conventional
+  title: Kitchen Clock (conventional)
+  size: 1024x1024
+  seed: 620202
+  task: t-008
+  prompt_prose: a round white wall clock with clean black numbers, a thin red second hand, a pale wooden rim and clear modern
+    numerals
+  abode:
+    title: Kitchen Clock
+    theme: conventional
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: home-double-window
+  keep_lane: krea2-wall
+  asset: items/home-double-window
+  lane: krea2-wall
+  entity: conventional
+  title: Sash Window (conventional)
+  size: 1024x1024
+  seed: 620203
+  task: t-008
+  prompt_prose: a white sash window with soft linen curtains and a sunny garden outside, a potted herb on the sill, a striped
+    café curtain and blue sky outside
+  abode:
+    title: Sash Window
+    theme: conventional
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: home-floating-shelf
+  keep_lane: krea2-wall
+  asset: items/home-floating-shelf
+  lane: krea2-wall
+  entity: conventional
+  title: Floating Shelf (conventional)
+  size: 1024x1024
+  seed: 620204
+  task: t-008
+  prompt_prose: a floating wooden shelf with trailing pothos, a candle and two small books, a small framed photo, a ceramic
+    vase with dried flowers and a little brass bookend
+  abode:
+    title: Floating Shelf
+    theme: conventional
+    category: storage
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-branch-window
+  keep_lane: krea2-wall
+  asset: items/tree-branch-window
+  lane: krea2-wall
+  entity: treehouse
+  title: Branch Window (treehouse)
+  size: 1024x1024
+  seed: 620242
+  task: t-008
+  prompt_prose: a round window framed by twisting branches with leafy treetops and sunlight outside, a little sill with
+    a pinecone and a sparrow perched on the frame
+  abode:
+    title: Branch Window
+    theme: treehouse
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0
+- key: tree-antler-free-coat-hooks
+  keep_lane: krea2-wall
+  asset: items/tree-antler-free-coat-hooks
+  lane: krea2-wall
+  entity: treehouse
+  title: Twig Coat Hooks (treehouse)
+  size: 1344x768
+  seed: 620243
+  task: t-008
+  prompt_prose: a plank of twig coat hooks holding a scarf, a lantern and a straw hat
+  abode:
+    title: Twig Coat Hooks
+    theme: treehouse
+    category: storage
+    mount: wall
+    footprint:
+    - 2
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-leaf-clock
+  keep_lane: krea2-wall
+  asset: items/tree-leaf-clock
+  lane: krea2-wall
+  entity: treehouse
+  title: Leaf Clock (treehouse)
+  size: 1024x1024
+  seed: 620244
+  task: t-008
+  prompt_prose: a round wall clock carved from a tree slice with leaf-shaped hands, tiny carved birds at the numerals, bark
+    around the rim and acorn pendulum
+  abode:
+    title: Leaf Clock
+    theme: treehouse
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: true
+    glows: false
+    surface: 0
+- key: tree-pressed-flower-frame
+  keep_lane: krea2-wall
+  asset: items/tree-pressed-flower-frame
+  lane: krea2-wall
+  entity: treehouse
+  title: Pressed Flowers (treehouse)
+  size: 1024x1024
+  seed: 620245
+  task: t-008
+  prompt_prose: a wooden frame of pressed wildflowers and ferns on cream paper, poppies, daisies and a fern leaf arranged
+    with small handwritten labels
+  abode:
+    title: Pressed Flowers
+    theme: treehouse
+    category: decor
+    mount: wall
+    footprint:
+    - 1
+    - 1
+    symmetric: false
+    glows: false
+    surface: 0
+- key: tree-lantern-string
+  keep_lane: krea2-wall
+  asset: items/tree-lantern-string
+  lane: krea2-wall
+  entity: treehouse
+  title: Lantern String (treehouse)
+  size: 1344x768
+  seed: 620246
+  task: t-008
+  prompt_prose: a swag of small glowing paper lanterns on twine, little round lanterns in cream, rust and moss with leaves
+    tucked between them
+  abode:
+    title: Lantern String
+    theme: treehouse
+    category: lighting
+    mount: wall
+    footprint:
+    - 2
+    - 1
+    symmetric: true
+    glows: true
+    surface: 0

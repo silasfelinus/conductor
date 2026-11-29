@@ -1,0 +1,187 @@
+# Bespoke Abode launch catalog (t-008), 2026-11-29 PT. Silas: "an impressive number of items to decorate with";
+# "keep moving on roadmaps. It's not done until we're ready for human playtests." House lanes from the pilot verdict
+# (ASSET-PIPELINE.md): Z-Image for isometric pieces, krea2 for flat art. Each subject names keep_lane and asset so
+# scripts/export_bespoke_abode_art.py can cut it out and ship it; `abode:` carries the game metadata (category,
+# mount, footprint, symmetry, glow, surface height). Prompts name a plain dyeable main colour where it fits. Private.
+round: bespoke-abode-catalog-1-textures
+project_slug: bespoke-abode
+designer: bespoke-abode-catalog-2026-11-29
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 100
+auto_submit: true
+lanes:
+- key: krea2-texture
+  label: Krea 2 (flat seamless texture)
+  engine: krea2
+  prompt: prose
+  prefix: Flat seamless tileable surface texture seen straight on, edge to edge pattern filling the whole square,
+  suffix: even soft lighting, painted cozy game texture, consistent repeating scale
+subjects:
+- key: texture-goth-stone-floor
+  keep_lane: krea2-texture
+  asset: surfaces/goth-stone-floor
+  entity: haunted
+  title: goth-stone-floor (floor)
+  size: 1024x1024
+  seed: 620041
+  task: t-008
+  prompt_prose: dark grey flagstone floor with irregular slabs, faint moss in the cracks and a few candle wax drips
+  abode:
+    title: Goth Stone Floor
+    theme: haunted
+    part: floor
+- key: texture-goth-striped-wallpaper
+  keep_lane: krea2-texture
+  asset: surfaces/goth-striped-wallpaper
+  entity: haunted
+  title: goth-striped-wallpaper (wall)
+  size: 1024x1024
+  seed: 620042
+  task: t-008
+  prompt_prose: black and deep plum vertical striped wallpaper with tiny silver skulls in the narrow stripes
+  abode:
+    title: Goth Striped Wallpaper
+    theme: haunted
+    part: wall
+- key: texture-villain-hex-floor
+  keep_lane: krea2-texture
+  asset: surfaces/villain-hex-floor
+  entity: villain
+  title: villain-hex-floor (floor)
+  size: 1024x1024
+  seed: 620083
+  task: t-008
+  prompt_prose: glossy black hexagon floor tiles with thin glowing red lines between them, tiny scratches on the glossy
+    surface and faint reflections of red light
+  abode:
+    title: Villain Hex Floor
+    theme: villain
+    part: floor
+- key: texture-villain-panel-wall
+  keep_lane: krea2-texture
+  asset: surfaces/villain-panel-wall
+  entity: villain
+  title: villain-panel-wall (wall)
+  size: 1024x1024
+  seed: 620084
+  task: t-008
+  prompt_prose: dark brushed metal wall panels with rivets and a thin red light strip, square panels with bevelled seams,
+    small vents and warning stencil marks
+  abode:
+    title: Villain Panel Wall
+    theme: villain
+    part: wall
+- key: texture-opulent-parquet
+  keep_lane: krea2-texture
+  asset: surfaces/opulent-parquet
+  entity: opulent
+  title: opulent-parquet (floor)
+  size: 1024x1024
+  seed: 620124
+  task: t-008
+  prompt_prose: polished herringbone parquet in rich honey and walnut tones, a glossy varnish finish, fine wood grain and
+    thin dark borders between the blocks
+  abode:
+    title: Opulent Parquet
+    theme: opulent
+    part: floor
+- key: texture-opulent-silk-wallpaper
+  keep_lane: krea2-texture
+  asset: surfaces/opulent-silk-wallpaper
+  entity: opulent
+  title: opulent-silk-wallpaper (wall)
+  size: 1024x1024
+  seed: 620125
+  task: t-008
+  prompt_prose: pale gold silk wallpaper with an embossed fleur-de-lis damask pattern, a soft sheen of silk threads and
+    delicate scrolling vines linking the motifs
+  abode:
+    title: Opulent Silk Wallpaper
+    theme: opulent
+    part: wall
+- key: texture-kawaii-checker-floor
+  keep_lane: krea2-texture
+  asset: surfaces/kawaii-checker-floor
+  entity: kawaii
+  title: kawaii-checker-floor (floor)
+  size: 1024x1024
+  seed: 620166
+  task: t-008
+  prompt_prose: soft pastel pink and cream checkerboard floor tiles with a slight gloss, tiny star sparkles reflected on
+    the tiles and soft rounded grout lines
+  abode:
+    title: Kawaii Checker Floor
+    theme: kawaii
+    part: floor
+- key: texture-kawaii-cloud-wallpaper
+  keep_lane: krea2-texture
+  asset: surfaces/kawaii-cloud-wallpaper
+  entity: kawaii
+  title: kawaii-cloud-wallpaper (wall)
+  size: 1024x1024
+  seed: 620167
+  task: t-008
+  prompt_prose: sky blue wallpaper scattered with smiling white clouds and tiny rainbows, small yellow stars and pink hearts
+    drifting between the clouds
+  abode:
+    title: Kawaii Cloud Wallpaper
+    theme: kawaii
+    part: wall
+- key: texture-home-grey-tile
+  keep_lane: krea2-texture
+  asset: surfaces/home-grey-tile
+  entity: conventional
+  title: home-grey-tile (floor)
+  size: 1024x1024
+  seed: 620208
+  task: t-008
+  prompt_prose: light grey large-format stone tiles with subtle variation, thin pale grout lines, gentle veining like limestone
+    and soft matte finish
+  abode:
+    title: Home Grey Tile
+    theme: conventional
+    part: floor
+- key: texture-home-sage-panelling
+  keep_lane: krea2-texture
+  asset: surfaces/home-sage-panelling
+  entity: conventional
+  title: home-sage-panelling (wall)
+  size: 1024x1024
+  seed: 620209
+  task: t-008
+  prompt_prose: sage green painted wood panelling with simple vertical boards, narrow shadow gaps between boards, a soft
+    eggshell finish and slight brush marks
+  abode:
+    title: Home Sage Panelling
+    theme: conventional
+    part: wall
+- key: texture-tree-plank-floor
+  keep_lane: krea2-texture
+  asset: surfaces/tree-plank-floor
+  entity: treehouse
+  title: tree-plank-floor (floor)
+  size: 1024x1024
+  seed: 620250
+  task: t-008
+  prompt_prose: rough wide wooden floor planks with knots, nail heads and worn edges, warm honey and chestnut tones with
+    sawn ends where planks meet
+  abode:
+    title: Tree Plank Floor
+    theme: treehouse
+    part: floor
+- key: texture-tree-leaf-wallpaper
+  keep_lane: krea2-texture
+  asset: surfaces/tree-leaf-wallpaper
+  entity: treehouse
+  title: tree-leaf-wallpaper (wall)
+  size: 1024x1024
+  seed: 620251
+  task: t-008
+  prompt_prose: leafy green wallpaper with hand-painted ferns and small birds, a cream background, trailing vines, little
+    wrens perched and tiny berries
+  abode:
+    title: Tree Leaf Wallpaper
+    theme: treehouse
+    part: wall

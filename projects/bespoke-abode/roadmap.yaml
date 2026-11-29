@@ -14,6 +14,7 @@ goal: >-
 notes_from_silas: |
   2026-11-29 PT NEW PROJECT (verbatim): "New kind robots/conductor project: bespoke designer app. Users can build and decorate homes, share them, and submit them for themed judging. We need a styling front end. Settings; achievements, the designer itself, and assets that can be changed in color and size and moved in space with different size and orientation settings. This will be a fake 3D isometric perspective, I would like ideas for how this can be generated so we aren't spending forever generating 3D assets. Room styles should include goth/haunted house, evil villain, opulent, kawaii, conventional, treehouse….we're looking for a 2d sims or animal crossing or dressmaker, but focusing on decorating, not characters. Game should have a aaa feel. Video game, not a webapp, image first design. Single screen displays. Achievements, music, art, animations, front page, settings, chat, daily and weekly quests, and an impressive number of items to decorate with. Admin and superkate should get a special screen option that lets us request more features and items, they will get auto added to roadmap."
   Working title "Bespoke Abode" and slug bespoke-abode were chosen by the scaffolding agent; Silas may rename the display title (the slug stays).
+  2026-11-29 PT NAME AND PACE: "Name is fine. You should keep moving on roadmaps. It's not done until we're ready for human playtests." Bespoke Abode is the confirmed title; agents keep building through t-016 (playtest handoff) without waiting for further direction.
 milestones:
   - id: m1
     title: "SHAPE — brief, asset pipeline, house art style"
@@ -43,18 +44,16 @@ tasks:
   - id: t-002
     milestone: m1
     title: "Confirm scope and working title with Silas"
-    status: needs-human
+    status: done
+    approved_by_human: true
     owner: null
     passes: 0
     stakes: reversible
     soft_gate: true
     gate_reason: creative-approval
     note: >-
-      FOR SILAS: soft checkpoint, nothing is blocked on it. Read DESIGN-BRIEF.md and
-      ASSET-PIPELINE.md; confirm or rename the working title "Bespoke Abode" and redirect scope if
-      wanted. Development proceeds in parallel. Gate re-checked 2026-11-29: project opened 2026-11-28, so the
-      7-day default-recommendation window has not elapsed; keep the soft gate.
-    gate_rechecked: '2026-11-29'
+      2026-11-29 PT approved by Silas in session: "Name is fine. You should keep moving on roadmaps. It's
+      not done until we're ready for human playtests." Title Bespoke Abode confirmed; scope as in DESIGN-BRIEF.md.
   - id: t-003
     milestone: m1
     title: "Asset pilot: choose the house isometric lane and lock the item prompt block"
@@ -149,6 +148,8 @@ tasks:
       textures each, screen backgrounds, contest/quest/achievement art. Conventional set first,
       then Kontext re-skins per ASSET-PIPELINE.md section 7. Target 240 base items and 1,200+
       placeable variants. Wire delivered items through t-006.
+
+      2026-11-29 PT queued: art/CATALOG-ROUND-1-ITEMS.yaml (191 isometric floor and tabletop pieces, Z-Image), -WALL.yaml (30 flat wall pieces, krea2), -RUGS.yaml (18 top-down rugs, krea2) and -TEXTURES.yaml (12 more wall and floor textures, krea2), auto_submit at priority 100. Each subject carries keep_lane, asset and abode game metadata (mount floor/surface/wall/rug, footprint, category, symmetry, glow, surface height) so the export script and game manifest come from the ledger. With the 12 pilot pieces and 6 textures that makes 216 pieces and 18 textures. Remaining: export and wire the delivered renders; back views for directional pieces via Kontext once fronts land.
   - id: t-009
     milestone: m2
     title: "Catalog drawer, homes with multiple rooms and account-backed saves"
