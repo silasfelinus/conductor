@@ -243,3 +243,11 @@ All 84 retakes and 66 arc scenes DONE; 374 arc outcomes DONE; last ten Barnaby o
 
 MERGED kind_robots#6173 (2a0a9e0), all latest pre-merge checks passed or skipped. All 84 scene retakes and 66 companion arc scenes have DONE ArtImage receipts and exact runtime links; 286 original recovered scenes preserved; 129 static scenes retained. Full 4221 authored-path coverage contract passed. Existing authenticated preview art access retained, public release separate. No duplicate renders.
 <!-- note:end t-004 -->
+
+## t-005 — Art round 3: success and failure outcome plates, endings and items
+
+<!-- note:begin t-005 -->
+Every choice outcome has its own prompt (Silas: all outcomes "are given art"). Paths: /crystal-street/outcomes/<encounter-id>--<choice-id>-<success|failure>.webp, endings at /crystal-street/endings/<villain>-<tier>.webp, items at /crystal-street/items/<id>.webp. Split into batches the render box can absorb; prioritize finales and signature scenes.
+
+MERGED kind_robots#6173 (2a0a9e0), latest pre-merge checks passed/skipped. All 384 companion arc outcomes DONE, including final ten jobs 78366-78375 / ArtImages 282291-282300 now confirmed in committed ledger. All success/failure, ending and item paths covered by static artwork, concrete ArtImage links or authenticated DONE-only job resolution. Exact catalog reconciliation 4221 authored paths, no missing bindings; existing 2728 round-three outcomes, 17 item receipts and nine ending retakes preserved. Owner confirms art generated. No public release or extra render requests.
+<!-- note:end t-005 -->

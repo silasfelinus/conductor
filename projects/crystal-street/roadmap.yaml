@@ -101,7 +101,7 @@ milestones:
   - id: m2
     title: "BUILD — engine, content, playable admin slice, art rounds"
     weight: 55
-    status: in-progress
+    status: done
 
   - id: m3
     title: "POLISH & SHIP — balance, narrative audit, visual acceptance, release"
@@ -206,17 +206,15 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Art round 3: success and failure outcome plates, endings and items"
-    status: claimed
+    status: done
     depends_on: t-004
-    owner: worker
     passes: 0
     stakes: reversible
     note: >-
-      Every choice outcome has its own prompt (Silas: all outcomes "are given art"). Paths:
-      /crystal-street/outcomes/<encounter-id>--<choice-id>-<success|failure>.webp, endings at
-      /crystal-street/endings/<villain>-<tier>.webp, items at /crystal-street/items/<id>.webp.
-      Split into batches the render box can absorb; prioritize finales and signature scenes.
-    updated: '2026-11-29T21:06:00Z'
+      Every choice outcome has its own prompt (Silas: all outcomes "are given art").
+
+      Full history: projects/crystal-street/HISTORY.md#t-005
+    updated: '2026-11-29T21:06:01Z'
     claimed_by: 20261129T210600Z-crystal-street-t005-close-93c1
     claimed_at: '2026-11-29T21:06:00Z'
 
@@ -295,7 +293,7 @@ tasks:
   - id: t-011
     milestone: m3
     title: "Verified Crystal Street production playtest handoff"
-    status: waiting
+    status: ready
     depends_on: [t-003, t-005, t-006, t-007, t-008, t-009, t-010, t-016]
     owner: null
     passes: 0

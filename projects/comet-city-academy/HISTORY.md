@@ -363,3 +363,37 @@ ArtJob delivery work in review: six canon-specific private replacement candidate
 
 Six private corrective jobs 76593–76598 are DONE with ArtImages 278587–278592. CANON-OUTCOME-CORRECTIONS-2026-11-22.yaml records VERIFIED media proof for every original job/image pair, decoded 1344x768 dimensions, aspect match, nonblank checks and pixel digests. The scoped corrective queue and candidate media-verification acceptance is complete; separate artistic curation and canonical gameplay attachment remain with existing t-007/t-031/t-032. No new requests or artistic approval. Conductor #7808 merged 1cf6a540; follow-up media proof #7855 and #7894 merged.
 <!-- note:end t-046 -->
+
+## t-004 — Author at least 36 good/evil/rogue patrol cases with meaningful results
+
+<!-- note:begin t-004 -->
+36 distinct training, hero, villain and rogue/shared patrol cases across five calendar bands are authored; preserve success/mixed/failure/decline, roster conflicts, injury/recovery, unique-power approaches and delayed faction callbacks. Distinguish training simulation from real danger. #5385 merged fee5f93 with 4-district × 5-grade responses; #5370 superseded. #5820 merged 5d79dbbd after eight green workflows plus janitor, injury/recovery notices shipped (27 calendar cases and 120-seed regression recorded). Remaining patrol art, additional identity-specific consequences and full from-new-game acceptance QA. Do not redo delivered cases; verify full remaining branch coverage. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-004.
+
+Kind Robots commit 782e392c4ec733fbf54262fce11dba38170b4280 adds full-term canonical patrol regression: 48 identities, 1392 intended legal nightly traces, all district zones, at least 36 resolved case IDs, four grades, save round trips and finale arrival. Full runtime CI required; no acceptance or art delivery asserted. Partial t-004.
+
+Kind Robots #5953 squash-merged ebbfd8779d66cfc704520bdee13ab161d77b1a4e after seven completed green workflows on a0ac6c5. Seeded gameplay contract passed 48 canonical runs, 1392 nights, at least 36 resolved cases and all four grades. Partial: identity-specific consequences and verified patrol art remain.
+
+Kind Robots commit cf082a3952a425b9f4235ef15a497261057a835a authors 240 distinct next-school-day patrol consequences (48 signatures by five actual saved outcome grades), preserving the authored case callback, injury logic, existing balance, unsigned legacy behavior and save format. 1250 isolated assertions passed against the exact committed catalog and selector; full 48-character 1392-night regression now checks the actual morning callback and save round trip when a personal patrol story is resolved. Full CI pending. Partial t-004: verified patrol art and final acceptance remain.
+
+Kind Robots #6012 merged 6cdaae29091a87fefa4695c41fefcc5c3d7071bd; nine successful workflows including janitor on 5d4465e. All 240 identity-specific aftermath lines and full-term regression shipped. Remaining verified patrol art and final acceptance.
+
+Kind Robots commit ccedeb8750fb9f7601103e625ee17f828fdf529b attaches thirty existing DONE/VERIFIED Krea 2 patrol plates via admin-gated current-night art loader; receipt validation confirmed 30 unique job/image pairs and source aspect/blank checks. Six shipped plates retained; no regeneration, public export or publication. Added receipt regressions; full CI and authenticated runtime visual QA remain. Partial; distinct outcome art and acceptance remain, return ready after merge.
+
+kind_robots#6092 squash-merged 3e84ff0b after pr-medic fix: merged main (#6095 Brick Bloom moth assertion) and made the console-screens stage-art gate assertion whitespace-tolerant. All 16 latest-head checks green. Partial: thirty verified private patrol plates attached; public export, outcome plates and playtest acceptance remain.
+
+Conductor commit 249549ccd3d7ab4aca1ee3f2914a1d0025cc9488 authors sixty unique private Krea 2 outcome requests across twelve original night cases and all five mission results. Existing incident, identity and campus art ledgers checked for overlapping slots; no existing case-specific outcome requests found. Prompt count, distinct asset paths and positive literal descriptions structurally verified. Requests only; CI, generation, verified render receipts and runtime attachment remain. Return ready after merge.
+
+Conductor #8186 merged 943252e49ea26a16e1930826a72548b31cd968f1; all 24 original PR checks completed successfully or appropriately skipped, with subsequent process checks also green. Sixty early patrol outcome requests canonical. Partial; remaining 120 requests, render receipts and attachment, acceptance.
+
+Conductor commit b47cfe5589cc85c4f821e5058a1757a1f8c37b6c adds 120 unique private Krea 2 outcome requests, covering every one of the 24 expanded and final patrol cases across five actual grades. Catalog IDs compared directly to expandedNightCases.ts and finalNightCases.ts; no overlap with 60 early result assets. Complete authored request coverage 180/180; generation, verified receipts, runtime attachment and acceptance remain. Partial; return ready after green merge.
+
+Conductor #8190 merged e9df962c33570018c232fa4608e0f7fe69e6a0a4 with all 27 recorded latest-head check runs successful or appropriately skipped. All 180 authored outcome request slots canonical. Partial: generation, receipt-backed runtime selection and final acceptance remain.
+
+Conductor commit f23db745a0e3194dc9e3f4914b53a8ac715d8990 adds a dedicated authenticated patrol-outcome media proof workflow. Verified both private ledgers contain all 180 DONE ArtJob/ArtImage pairs with unique asset paths, job IDs and image IDs. Existing source decoding, runtime URL, private metadata policy and checkpoint scripts reused; no public images or token exposure. Workflow CI and actual authenticated media verification pending. Partial t-004; return ready after merge to attach proven receipts.
+
+Conductor #8211 merged fb15d4dfe5dd289b7035e0c578fce57b642e228c after all 27 recorded checks successful or appropriately skipped. Main-only private media proof run 46258410341 succeeded. Both outcome ledgers now have 180/180 VERIFIED receipts. Attach these existing images via shipped selector; then complete this finite patrol milestone and unblock t-006, leaving broader visual QA to t-008/t-010.
+
+Kind Robots commit cf74ca7ae841b826d87622e43932f2115f653b62 connects all 180 DONE and VERIFIED outcome images to the existing actual-grade private runtime selector. Verified exact matching proof and receipt job/image IDs, 180 unique assets, images, jobs and pixel hashes; regression asserts every 36 x 5 slot resolves. CI pending. This is the final finite t-004 implementation slice; on green merge complete t-004 and unblock t-006, with broader visual acceptance explicitly owned by t-008/t-010.
+
+Kind Robots #6172 merged 2dfc21312199403c0ab95c7a6af6e394c6f53bbb. All 17 exact-head checks on cf74ca7ae841b826d87622e43932f2115f653b62 completed successfully or appropriately skipped, including branch prune, TypeScript, seeded gameplay and contract shards. Finite patrol scope complete: 36 playable case families, five authored outcomes each, 240 identity-specific aftermath lines, 48 full-term seeded runs/1392 nights, injury and district memory, 180 unique authenticated DONE/VERIFIED outcome receipts attached by saved result. Conductor proof run 46258410341 succeeded. Private runtime access preserved; wider rendered device acceptance and publication remain in t-008/t-010/t-011. Unblock t-006.
+<!-- note:end t-004 -->
