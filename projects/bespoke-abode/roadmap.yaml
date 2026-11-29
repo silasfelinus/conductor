@@ -58,7 +58,7 @@ tasks:
   - id: t-003
     milestone: m1
     title: "Asset pilot: choose the house isometric lane and lock the item prompt block"
-    status: ready
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -70,10 +70,12 @@ tasks:
       theme readability at thumbnail size; record ArtImage ids and the chosen lane and prompt
       block in ASSET-PIPELINE.md section 1. Queue a Kontext back-view check on the two
       directional winners. Done when one lane and prompt block are fixed with evidence.
+
+      2026-11-29 PT done. All 36 pilot cells rendered (ArtImages 281945-281980). House lanes: Z-Image for items (larger, crisper, more consistent iso angle), krea2 for flat textures (Z-Image's steel floor failed). One exception: the cloud lamp keeps krea2 because of a glow halo. Verdict and prompt notes are in ASSET-PIPELINE.md, "Pilot verdict"; each subject records keep_lane and asset. rembg isnet-general-use cut out all 12 kept items cleanly; scripts/export_bespoke_abode_art.py reproduces the shipped files exactly.
   - id: t-004
     milestone: m2
     title: "Console shell: animated front page, settings and screen router at /admin/bespoke-abode"
-    status: ready
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -85,6 +87,8 @@ tasks:
       colour-blind-safe UI, grid snap, double-confirmed reset), admin-gated preview route. Use
       pilot art when delivered, otherwise ArtImage placeholders, never SVG game art. Verify
       390x844, 768x1024 and 1440x900 with no overflow.
+
+      2026-11-29 PT done in kind_robots#6164. /admin/bespoke-abode admin tab and console-fixed page. The animated front page cycles a live showcase room per style behind Continue / New Home / Load Home / Settings. Art-led style picker. Settings sheet: master/music/effects, mute, reduced motion, grid, colour-blind-safe placement markers, double-confirmed erase. Procedural per-style music and effects. All art is generated: pilot items and textures, no SVG. Verified in real Chromium at 1440x900, 768x1024 and 390x844: title -> new home -> place -> dye/turn -> save -> reload -> continue, no page errors or overflow. Full vue-tsc, ESLint, layout contract and nav/route contract tests pass. Achievements, Contests, Gallery and Quests entries on the front page come with their own tasks (t-010 to t-013).
   - id: t-005
     milestone: m2
     title: "Isometric designer engine: room shell, grid, placement, facings, sizes, lighting, undo"
@@ -99,10 +103,20 @@ tasks:
       floor/wall/surface sockets, footprint depth sorting, four facings with mirroring, S/M/L
       tiers, 3-slice stretch, day/dusk/night grading with lamp pools, undo/redo, autosave.
       Unit tests for depth sort, footprint collision and facing/mirror mapping.
+
+      2026-11-29 PT partial in kind_robots#6164 (status kept ready). Delivered:
+      - Canvas 2D iso renderer (utils/bespokeAbode/render.ts) with textured wall and floor planes, trim, AO, footprint depth sort, ghost placement with fit check and drag to move
+      - two facings by mirroring, S/M/L, day/dusk/night grading with lamp glows, undo/redo, autosave to the active slot, keyboard controls
+      - unit tests in verifyBespokeAbode.test.ts
+      Remaining:
+      - four facings (back views)
+      - room rotation with wall cut-away
+      - wall and surface sockets
+      - 3-slice stretch
   - id: t-006
     milestone: m2
     title: "Asset post-process: cut-out, anchor, dye masks and item manifest"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -113,6 +127,8 @@ tasks:
       anchor, k-means dye-channel RGB mask, manifest rows from ledger metadata (archetype,
       footprint, mount, channels, facing strategy), output under
       kind_robots public/bespoke-abode/items/. Idempotent; tests on fixture images.
+
+      2026-11-29 PT partial: scripts/export_bespoke_abode_art.py does cut-out, alpha trim and the 512 px cap for items, and resizes surfaces, driven by ledger keep_lane and asset (tests/test_export_bespoke_abode_art.py). Remaining: bottom-centre anchor and k-means dye-mask extraction, plus manifest rows. The game currently hand-lists items in kind_robots utils/bespokeAbode/catalog.ts.
   - id: t-007
     milestone: m2
     title: "Dye system: luminance-preserving shader, palettes, gradients and the item inspector"
@@ -126,10 +142,12 @@ tasks:
       WebGL recolour within mask channels keeping luminance; solid, metallic, ombre and rainbow
       gradient dyes; palettes as data with unlock flags; right-hand inspector (dye, size,
       rotation, flip, layer, lock, duplicate, delete).
+
+      2026-11-29 PT partial in kind_robots#6164: whole-item luminance-preserving dye with 10 palette dyes, a custom hue slider and brightness, plus the item inspector (dye, size, turn, copy, remove). Remaining: per-channel masks from t-006, metallic/ombre/rainbow gradients, palette unlocks.
   - id: t-008
     milestone: m2
     title: "Launch catalog: six themed item sets, room-shell textures and screen art"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -154,6 +172,11 @@ tasks:
       Category/theme drawer with search, filters and favourites; home overview cutaway; room
       add/rename/remove; account-backed revisioned saves with local fallback (follow the shared
       arcade save pattern used by MONSTRIQUE), size caps, conflict handling.
+
+      2026-11-29 PT partial in kind_robots#6164.
+      - Catalog drawer with style tabs.
+      - Three save slots in local storage, with account sync through GET/PUT /api/bespoke-abode/save: ArcadeCabinetSave slug bespoke-abode, revisioned with 409 on conflict, 256 KB cap, server-side parseAbodeSave.
+      Remaining: search and favourites, homes with several rooms and the home overview cutaway, and a deployed cross-device round trip.
   - id: t-010
     milestone: m2
     title: "Gallery, home visits, reactions and photo mode"
@@ -209,7 +232,7 @@ tasks:
   - id: t-014
     milestone: m2
     title: "Music, sound, animation polish and the shared chat room"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -222,7 +245,7 @@ tasks:
   - id: t-015
     milestone: m2
     title: "Request Desk for admin and superkate, auto-feeding the roadmap"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible

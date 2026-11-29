@@ -29,6 +29,22 @@ under the object only, centred on a flat neutral background with generous margin
 - After the pilot, train a small style LoRA from the best 40–60 renders through LoRA Studio so the
   angle, lighting and finish stay consistent across hundreds of items.
 
+**Pilot verdict (t-003, 2026-11-29 PT).** Rounds `art/PILOT-ROUND-1.yaml` and
+`art/PILOT-ROUND-1-TEXTURES.yaml` rendered all 36 cells within an hour.
+
+- **Items: Z-Image is the house lane.** Across the 12 items it gave larger, crisper objects at a
+  more consistent iso angle than krea2 (krea2 rendered several items small, and its hammock tiny).
+  One exception: the Sleepy Cloud Lamp keeps its krea2 render, because Z-Image painted a glow
+  halo into the background that cut-out cannot separate. Lamp prompts should say
+  "lamp switched off".
+- **Textures: krea2 is the house lane.** Its six textures tile evenly. Z-Image's steel floor came
+  back as a featureless dark plate.
+- **Cut-out:** rembg `isnet-general-use` separated all 12 kept items cleanly from the flat grey
+  background. `scripts/export_bespoke_abode_art.py` reproduces the shipped files exactly from
+  each subject's `keep_lane` and `asset` fields.
+- Each subject's kept lane is recorded as `keep_lane` in the ledgers. Shipped files live in
+  kind_robots under `public/bespoke-abode/items/` and `public/bespoke-abode/surfaces/`.
+
 ## 2. Cut-out, anchor, footprint: automatic
 
 A post-render script, run once per delivered ArtImage:
