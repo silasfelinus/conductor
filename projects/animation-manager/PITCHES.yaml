@@ -3004,3 +3004,18 @@ pitches:
         verification:
           - headless Chromium render at 1280x800 over a full 90 s print cycle with pointer comb and click, 390x844 with click, reduced-motion 800x500 and unmount, no page errors, ~51-61 fps
           - eslint, prettier, audit:icons, verifyAnimationCatalog and vue-tsc clean; registered in stores/animationCatalog.ts; all PR checks green
+  - id: sand-mandala
+    title: Sand Mandala
+    status: shipped
+    priority: 99
+    surprise: A sand mandala on a low table where chalk construction lines appear, then brass funnels pour coloured sand from a lotus heart outward through a petal ring, a four-gated square palace with differently coloured courtyards, an offering ground, a ring of fire, a vajra ring and five-colour bands, every grain stamped at each rotational copy so the funnels work in unison; the finished mandala shimmers, then a brush arm sweeps once around and every grain spirals inward into a dun heap that is poured away before a new symmetry and palette begin; click scatters symmetric blessing dots or starts the sweep, the pointer carries lamplight.
+    builds:
+      - version: 1
+        status: shipped
+        component: components/screenfx/sand-mandala.vue
+        pull_request: silasfelinus/kind_robots#6148
+        merge_sha: 84a1c05
+        released_at: '2026-11-29T14:00:00Z'
+        verification:
+          - headless Chromium render at 1280x800 over a full build/sweep/pour cycle with clicks and click-to-sweep, 390x844 with click, reduced-motion 800x500 and unmount, no page errors, ~37-60 fps (software raster)
+          - eslint, prettier, audit:icons and verifyAnimationCatalog clean; vue-tsc clean for changed files; registered in stores/animationCatalog.ts; all PR checks green
