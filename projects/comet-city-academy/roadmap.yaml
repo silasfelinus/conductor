@@ -468,12 +468,12 @@ tasks:
   - id: t-004
     milestone: m3
     title: "Author at least 36 good/evil/rogue patrol cases with meaningful results"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261129T1120Z-comet-t004-h7v3k9
     claimed_at: '2026-11-29T11:19:51.672Z'
     depends_on: t-003
-    updated: '2026-11-29T11:19:51.672Z'
+    updated: '2026-11-29T11:20:37.974Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -498,6 +498,8 @@ tasks:
       Conductor commit b47cfe5589cc85c4f821e5058a1757a1f8c37b6c adds 120 unique private Krea 2 outcome requests, covering every one of the 24 expanded and final patrol cases across five actual grades. Catalog IDs compared directly to expandedNightCases.ts and finalNightCases.ts; no overlap with 60 early result assets. Complete authored request coverage 180/180; generation, verified receipts, runtime attachment and acceptance remain. Partial; return ready after green merge.
 
       Conductor #8190 merged e9df962c33570018c232fa4608e0f7fe69e6a0a4 with all 27 recorded latest-head check runs successful or appropriately skipped. All 180 authored outcome request slots canonical. Partial: generation, receipt-backed runtime selection and final acceptance remain.
+
+      Conductor commit f23db745a0e3194dc9e3f4914b53a8ac715d8990 adds a dedicated authenticated patrol-outcome media proof workflow. Verified both private ledgers contain all 180 DONE ArtJob/ArtImage pairs with unique asset paths, job IDs and image IDs. Existing source decoding, runtime URL, private metadata policy and checkpoint scripts reused; no public images or token exposure. Workflow CI and actual authenticated media verification pending. Partial t-004; return ready after merge to attach proven receipts.
   - id: t-005
     milestone: m3
     title: "Author 30 daily anchors, 60 location cards and relationship scenes"
