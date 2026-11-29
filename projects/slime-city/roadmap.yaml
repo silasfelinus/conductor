@@ -16,6 +16,12 @@ goal: >-
   deck building, persistent challenges, multiplayer, artwork and
   replay-verified combat, retaining separate human creative and release gates.
 notes_from_silas: |
+  2026-11-29 PT (latest): "remove journey mode from the game, including
+  references in quests or achievements and nav, it's just not fun and it's
+  confusing. It may return under a different look later, go ahead and keep
+  the infrastructure, but we don't want the users to access it."
+  JOURNEY is closed to players (kind_robots#6165); see CONTROL.md.
+
   2026-11-06 PT (latest direction; overrides the initial three-format competition):
   CLASH is the canonical/default Slime City format. BLACKOUT, BLOODRUSH,
   MEATBALL and other modes are legacy and must be presented only in a
@@ -289,7 +295,7 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Write and implement six genuinely different crew campaigns"
-    status: needs-human
+    status: cancelled
     depends_on: [t-004, t-007]
     passes: 0
     stakes: reversible
@@ -342,6 +348,10 @@ tasks:
       six campaigns, which no unattended worker can accept, so ready -> needs-human to stop
       pickers claiming it. Silas: play each crew's campaign once, then mark done or file
       specific fun/balance notes as new reversible tasks.
+
+      CANCELLED 2026-11-29 PT: Silas closed JOURNEY ("it's just not fun and it's
+      confusing"); kind_robots#6165 hides it from players and keeps the campaign code
+      shelved. Nothing left to playtest here; a return under a new look is new work.
     updated: '2026-11-11T10:48:36Z'
     owner: worker
     claimed_by: 2026-11-11T-slime-city-t009-exchange-k7q2
