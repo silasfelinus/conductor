@@ -1,0 +1,136 @@
+# Bespoke Abode asset pilot (t-003), 2026-11-29 PT. Silas: "fake 3D isometric perspective ... ideas for how
+# this can be generated so we aren't spending forever generating 3D assets" (projects/bespoke-abode/ASSET-PIPELINE.md).
+# Same 12 items (two per launch theme) and 6 flat room-shell textures in two prose lanes, to pick the house lane:
+# consistent isometric angle, clean flat background for cut-out, large flat dyeable colour regions, theme
+# readability at thumbnail size. Shared camera/background wording lives in the lane prefix/suffix; each prompt
+# describes only its own object. Prompts name a plain, dyeable main colour on purpose (runtime dye masks).
+# Candidates only; t-006 post-processes keepers. Private. Project ledger priority 100.
+round: bespoke-abode-pilot-1
+project_slug: bespoke-abode
+designer: bespoke-abode-pilot-2026-11-29
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 100
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2 (isometric painted game asset)
+  engine: krea2
+  prompt: prose
+  prefix: Isometric video game furniture asset, three-quarter view from above at a 30 degree tilt, the object faces
+    front-left, a single object centred with wide empty margins on a flat plain light grey background,
+  suffix: soft key light from the upper left, a small soft contact shadow directly beneath it, crisp clean painted
+    edges, polished cozy decorating game art, rich stylised materials
+- key: zimage
+  label: Z-Image Turbo (isometric painted game asset)
+  engine: zimage
+  prompt: prose
+  prefix: Isometric video game furniture asset, three-quarter view from above at a 30 degree tilt, the object faces
+    front-left, a single object centred with wide empty margins on a flat plain light grey background,
+  suffix: soft key light from the upper left, a small soft contact shadow directly beneath it, crisp clean painted
+    edges, polished cozy decorating game art, rich stylised materials
+subjects:
+# --- Haunted / goth ---
+- key: goth-coffin-bookcase
+  entity: haunted-goth
+  title: Coffin bookcase (haunted/goth, directional)
+  size: 1024x1024
+  seed: 610101
+  task: t-003
+  prompt_prose: a tall six-sided coffin-shaped bookcase in plain matte black lacquered wood with tarnished silver hinges,
+    four shelves of crumbling leather books, a small skull bookend and a dripping white candle on the top shelf
+- key: goth-candelabra
+  entity: haunted-goth
+  title: Standing candelabra (haunted/goth, symmetric)
+  size: 1024x1024
+  seed: 610102
+  task: t-003
+  prompt_prose: a tall wrought iron standing candelabra with five curling arms, five long ivory candles with melted wax
+    drips and small warm flames, a round clawed base, thin cobwebs strung between two arms
+# --- Evil villain lair ---
+- key: villain-swivel-throne
+  entity: villain-lair
+  title: Swivel throne chair (evil villain, directional)
+  size: 1024x1024
+  seed: 610201
+  task: t-003
+  prompt_prose: a high-backed swivel command chair upholstered in plain deep red leather on a chrome pedestal, wide
+    padded armrests with a small control panel of glowing buttons set into the right armrest, a sharp angular
+    headrest fin
+- key: villain-shark-tank
+  entity: villain-lair
+  title: Shark aquarium (evil villain, signature)
+  size: 1024x1024
+  seed: 610202
+  task: t-003
+  prompt_prose: a long rectangular glass aquarium on a plain gunmetal steel cabinet base, blue water with a small
+    cartoonish grinning shark, bubbles, and a little sunken treasure chest on the sand
+# --- Opulent ---
+- key: opulent-velvet-chaise
+  entity: opulent
+  title: Velvet chaise longue (opulent, directional)
+  size: 1024x1024
+  seed: 610301
+  task: t-003
+  prompt_prose: an elegant chaise longue upholstered in plain emerald green velvet with deep button tufting, a curved
+    scrolled backrest, carved gilded legs and gold piping, one silk tassel cushion
+- key: opulent-crystal-chandelier-lamp
+  entity: opulent
+  title: Crystal floor lamp (opulent, symmetric)
+  size: 1024x1024
+  seed: 610302
+  task: t-003
+  prompt_prose: a tall polished gold floor lamp with a pleated plain ivory silk shade, strings of sparkling cut crystal
+    drops hanging around the shade, a fluted column stem and a round marble base
+# --- Kawaii ---
+- key: kawaii-bunny-armchair
+  entity: kawaii
+  title: Bunny armchair (kawaii, directional)
+  size: 1024x1024
+  seed: 610401
+  task: t-003
+  prompt_prose: a round plush armchair shaped like a smiling bunny, soft plain pastel pink fabric, two long floppy ears
+    rising from the backrest, a tiny embroidered face and a little white pompom tail at the back
+- key: kawaii-cloud-lamp
+  entity: kawaii
+  title: Cloud lamp (kawaii, symmetric)
+  size: 1024x1024
+  seed: 610402
+  task: t-003
+  prompt_prose: a puffy cloud-shaped table lamp glowing soft white, a sleepy smiling face, a small rainbow arching from its
+    side and three tiny star charms hanging below it on thin strings
+# --- Conventional ---
+- key: conventional-three-seat-sofa
+  entity: conventional
+  title: Three-seat sofa (conventional, directional, 3-slice candidate)
+  size: 1024x1024
+  seed: 610501
+  task: t-003
+  prompt_prose: a modern three-seat sofa in plain oatmeal beige linen with square cushions, slim walnut wood legs and two
+    throw pillows, clean simple lines like a furniture catalogue piece
+- key: conventional-round-dining-table
+  entity: conventional
+  title: Round dining table (conventional, symmetric)
+  size: 1024x1024
+  seed: 610502
+  task: t-003
+  prompt_prose: a round pedestal dining table with a plain light oak top, a single turned column and a four-footed base,
+    a small ceramic vase of yellow tulips in the centre
+# --- Treehouse ---
+- key: treehouse-rope-hammock
+  entity: treehouse
+  title: Rope hammock on log stand (treehouse, directional)
+  size: 1024x1024
+  seed: 610601
+  task: t-003
+  prompt_prose: a woven rope hammock in plain cream cotton slung between two short rough bark log posts, a patchwork
+    quilt draped over it, a small lantern hanging from one post and moss on the log ends
+- key: treehouse-mushroom-stool
+  entity: treehouse
+  title: Mushroom stool (treehouse, symmetric)
+  size: 1024x1024
+  seed: 610602
+  task: t-003
+  prompt_prose: a chunky carved wooden stool shaped like a toadstool, a plain red domed cap with white spots as the seat,
+    a pale thick stem and little curled ferns around its foot

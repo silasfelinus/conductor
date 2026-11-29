@@ -1,0 +1,69 @@
+# Bespoke Abode asset pilot (t-003), 2026-11-29 PT. Silas: "fake 3D isometric perspective ... ideas for how
+# this can be generated so we aren't spending forever generating 3D assets" (projects/bespoke-abode/ASSET-PIPELINE.md).
+# Companion to PILOT-ROUND-1.yaml: 6 flat seamless room-shell textures (one per launch theme) in two prose lanes.
+# The runtime projects these onto isometric wall/floor planes (ASSET-PIPELINE.md section 6); judge tiling and scale.
+# Candidates only; t-006 post-processes keepers. Private. Project ledger priority 100.
+round: bespoke-abode-pilot-1-textures
+project_slug: bespoke-abode
+designer: bespoke-abode-pilot-2026-11-29
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 100
+auto_submit: true
+lanes:
+- key: krea2-texture
+  label: Krea 2 (flat seamless room-shell texture)
+  engine: krea2
+  prompt: prose
+  prefix: Flat seamless tileable surface texture seen straight on, edge to edge pattern filling the whole square,
+  suffix: even soft lighting, painted cozy game texture, consistent repeating scale
+- key: zimage-texture
+  label: Z-Image Turbo (flat seamless room-shell texture)
+  engine: zimage
+  prompt: prose
+  prefix: Flat seamless tileable surface texture seen straight on, edge to edge pattern filling the whole square,
+  suffix: even soft lighting, painted cozy game texture, consistent repeating scale
+subjects:
+- key: texture-goth-damask-wallpaper
+  entity: haunted-goth
+  title: Goth damask wallpaper texture
+  size: 1024x1024
+  seed: 610701
+  task: t-003
+  prompt_prose: gothic damask wallpaper with ornate black bat-wing flourishes over deep plum purple, a faint aged sheen
+- key: texture-villain-steel-floor
+  entity: villain-lair
+  title: Villain riveted steel floor texture
+  size: 1024x1024
+  seed: 610702
+  task: t-003
+  prompt_prose: dark gunmetal riveted steel floor plates with diamond tread and thin glowing red seams between the plates
+- key: texture-opulent-marble-floor
+  entity: opulent
+  title: Opulent marble floor texture
+  size: 1024x1024
+  seed: 610703
+  task: t-003
+  prompt_prose: polished white and black marble checkerboard floor with fine grey veining and thin gold inlay lines
+- key: texture-kawaii-star-wallpaper
+  entity: kawaii
+  title: Kawaii star wallpaper texture
+  size: 1024x1024
+  seed: 610704
+  task: t-003
+  prompt_prose: pastel mint wallpaper scattered with small smiling yellow stars, pink hearts and tiny white clouds
+- key: texture-conventional-oak-floor
+  entity: conventional
+  title: Conventional oak plank floor texture
+  size: 1024x1024
+  seed: 610705
+  task: t-003
+  prompt_prose: warm honey oak hardwood floor planks laid in staggered rows with natural grain and soft knots
+- key: texture-treehouse-bark-wall
+  entity: treehouse
+  title: Treehouse bark wall texture
+  size: 1024x1024
+  seed: 610706
+  task: t-003
+  prompt_prose: rough vertical tree bark wall with deep brown furrows, patches of green moss and tiny pale lichen
