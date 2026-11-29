@@ -1,189 +1,170 @@
 {
-  "generated_at": "2026-11-28T15:00:01.653367+00:00",
+  "generated_at": "2026-11-29T15:00:01.502257+00:00",
   "host": "alexandria",
   "new": [
     {
       "baseline": null,
       "container": "komga",
       "count": 1,
-      "fingerprint": "d7c06061d26a",
-      "sample": "2026-11-28T04:52:31.233-08:00  WARN 1 --- [taskProcessor-1] o.g.komga.domain.service.BookAnalyzer    : Book media is not ready, cannot get files",
-      "severity": "warn",
-      "skeleton": "<ts> warn <num> --- [taskprocessor-<num>] o.g.komga.domain.service.bookanalyzer : book media is not ready, cannot get files"
+      "fingerprint": "2e15a59e130a",
+      "sample": "2026-11-29T04:53:44.468-08:00 ERROR 1 --- [taskProcessor-2] o.g.k.i.m.mylar.MylarSeriesProvider      : Error while retrieving metadata from series.json",
+      "severity": "error",
+      "skeleton": "<ts> error <num> --- [taskprocessor-<num>] o.g.k.i.m.mylar.mylarseriesprovider : error while retrieving metadata from series.json"
     },
     {
       "baseline": null,
       "container": "komga",
       "count": 1,
-      "fingerprint": "c7c504657d5c",
-      "sample": "2026-11-28T04:52:31.234-08:00 ERROR 1 --- [taskProcessor-1] o.g.k.i.m.comicrack.ComicInfoProvider    : Error while retrieving metadata from ComicInfo.xml",
+      "fingerprint": "52b713cbc1fa",
+      "sample": "com.fasterxml.jackson.module.kotlin.KotlinInvalidNullException: Instantiation of [simple type, class org.gotson.komga.infrastructure.metadata.mylar.dto.MylarMetadata] value failed for JSON property bo",
       "severity": "error",
-      "skeleton": "<ts> error <num> --- [taskprocessor-<num>] o.g.k.i.m.comicrack.comicinfoprovider : error while retrieving metadata from comicinfo.xml"
+      "skeleton": "com.fasterxml.jackson.module.kotlin.kotlininvalidnullexception: instantiation of [simple type, class org.gotson.komga.infrastructure.metadata.mylar.dto.mylarmetadata] value failed for json property booktype due to missing (therefore null) value for creator parameter booktype which is a non-nullable "
     },
     {
       "baseline": null,
-      "container": "netdata",
+      "container": "sonarr",
       "count": 1,
-      "fingerprint": "c7fe0da18874",
-      "sample": "time=2026-11-27T21:11:11.578-08:00 level=error msg=\"check failed: error on HTTP request to 'http://172.21.0.42:8989/maxscale': Get \\\"http://172.21.0.42:8989/maxscale\\\": dial tcp 172.21.0.42:8989: conn",
+      "fingerprint": "97ff58080ac6",
+      "sample": "[Error] RefreshSeriesService: Couldn't refresh info for [251789][Men With No Shadows]",
       "severity": "error",
-      "skeleton": "time=<ts> level=error msg=<str><url> dial tcp <ip>: connect: connection refused\" plugin=go.d collector=maxscale job=docker_sonarr config_source=discovered/sd:docker"
+      "skeleton": "[error] refreshseriesservice: couldn't refresh info for [<num>][men with no shadows]"
     },
     {
       "baseline": null,
-      "container": "subtitles",
+      "container": "kapowarr",
       "count": 1,
-      "fingerprint": "2cd48e9f23a9",
-      "sample": "2026-11-28 02:50:24,417 - root                             (149d0250eb30) :  ERROR (jobs_queue:582) - Exception raised while running function: 'NoneType' object has no attribute 'sonarrEpisodeId'",
-      "severity": "error",
-      "skeleton": "<ts> - root (<hex>) : error (jobs_queue:<num>) - exception raised while running function: <str> object has no attribute <str>"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "b02cde80926e",
-      "sample": "[2026-11-27 08:07:27.994] INFO: [SocketAuthority] Socket 42v-VxHWdsDI1t8RAABh disconnected from client \"superkate\" after 120091ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket 42v-vxhwdsdi1t8raabh disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "e030d540fffb",
-      "sample": "[2026-11-27 09:49:33.789] INFO: [SocketAuthority] Socket McOdXRddxE7H_S_4AABj disconnected from client \"superkate\" after 70148ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket mcodxrddxe7h_s_4aabj disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "3c800e1a794e",
-      "sample": "[2026-11-27 09:50:12.376] INFO: [SocketAuthority] Socket edApYxDAjH-US0aTAABl disconnected from client \"superkate\" after 44847ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket edapyxdajh-us0ataabl disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "bbe046fa9079",
-      "sample": "[2026-11-27 09:58:04.299] INFO: [SocketAuthority] Socket jvk2CDRYBwLS2bMtAABn disconnected from client \"superkate\" after 95065ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket jvk2cdrybwls2bmtaabn disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "ef50f0811e75",
-      "sample": "[2026-11-27 18:26:16.196] INFO: [SocketAuthority] Socket MN2GdeDGTUxYy5nqAABp disconnected from client \"superkate\" after 44897ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket mn2gdedgtuxyy5nqaabp disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "640db7bef9c2",
-      "sample": "[2026-11-27 18:28:06.562] INFO: [SocketAuthority] Socket N2OlVopXEqByg1tJAABt disconnected from client \"superkate\" after 95275ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket n2olvopxeqbyg1tjaabt disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "39a5ec68c510",
-      "sample": "[2026-11-27 18:33:53.068] INFO: [SocketAuthority] Socket OOXEe-HQSpB61aK8AABx disconnected from client \"superkate\" after 44984ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket ooxee-hqspb61ak8aabx disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "760d7317001b",
-      "sample": "[2026-11-27 23:49:08.554] INFO: [SocketAuthority] Socket VkEwG3-W9cLgK95mAABz disconnected from client \"poopyloopy\" after 146754ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket vkewg3-w9clgk95maabz disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "radarr",
-      "count": 1,
-      "fingerprint": "1f53233f6975",
-      "sample": "[v7.0.3.10918] System.IO.FileNotFoundException: Could not find file '/pc/movies/comedy/anger management (2003)/movie.nfo'.",
-      "severity": "other",
-      "skeleton": "[v7.<num>.<num>] system.io.filenotfoundexception: could not find file '<path>"
-    }
-  ],
-  "quiet": [
-    {
-      "baseline": 30.0,
-      "container": "proxysql",
-      "count": 0,
-      "fingerprint": "9caf510b320a",
-      "sample": "2026-11-26 10:12:33 MySQL_Session.cpp:6731:<REDACTED-BLOB>(): [WARNING] Error during query on (10,mariadb-kindrobots2,3306,88290): 1062, Duplicate entry 'compartmented-mourner' for key 'Facet_slug_key",
+      "fingerprint": "2bfa1cd985f7",
+      "sample": "\u001b[1;31:40m[03:54:07][WARNING] GET request to https://prowlarr.acrocatranch.com/38/download?apikey=<REDACTED> failed after 5 attempts (NonHttpUrlRedirectClientError: magnet:?xt=urn:btih:<REDACTED-BLOB>",
       "severity": "warn",
-      "skeleton": "<ts> mysql_session.cpp:<num>:<redacted-blob>(): [warning] error during query on (<num>,mariadb-kindrobots2,<num>,<num>): <num>, duplicate entry <str> for key <str>"
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request to <url> failed after <num> attempts (nonhttpurlredirectclienterror: magnet:?xt=urn:btih:<redacted-blob>&dn=&tr=udp%3a%2f%2ftracker.torrent.eu.org%3a451%2fannounce&tr=http%3a%2f%2ftracker.ipv6tracker.ru%3a80%2fannounce&tr=udp%3a%2f%2fretracker.hotplug.r"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "a2c764b65ada",
+      "sample": "[2026-11-28 09:05:27.794] INFO: [SocketAuthority] Socket FPVuQNEjSbFYNfy7AAB3 disconnected from client \"superkate\" after 206750ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket fpvuqnejsbfynfy7aab3 disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "0376ec09420d",
+      "sample": "[2026-11-28 09:22:41.792] INFO: [SocketAuthority] Socket xKz081Gl_Wc9miM8AAB5 disconnected from client \"superkate\" after 170296ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket xkz081gl_wc9mim8aab5 disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "07c41affbf41",
+      "sample": "[2026-11-28 18:49:34.159] INFO: [SocketAuthority] Socket tsapXsArPm0EBKRBAACB disconnected from client \"superkate\" after 170423ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket tsapxsarpm0ebkrbaacb disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "96fd3a594bd2",
+      "sample": "[2026-11-28 20:03:00.056] INFO: [SocketAuthority] Socket -BdLMkBW2g6lCw-WAACD disconnected from client \"superkate\" after 145498ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket -bdlmkbw2g6lcw-waacd disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "27c489dccb8d",
+      "sample": "[2026-11-28 20:38:38.409] INFO: [SocketAuthority] Socket HtgB_cqLFsWF6GiHAACH disconnected from client \"poopyloopy\" after 171061ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket htgb_cqlfswf6gihaach disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "0d8ad0d4194c",
+      "sample": "[2026-11-29 00:20:30.529] INFO: [SocketAuthority] Socket SHDuiLjrPkXc2ZXYAACJ disconnected from client \"superkate\" after 120755ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket shduiljrpkxc2zxyaacj disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "120ccbd54625",
+      "sample": "[2026-11-29 00:28:20.561] INFO: [SocketAuthority] Socket KqddFTFjzF4Z_jpOAACL disconnected from client \"superkate\" after 120592ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket kqddftfjzf4z_jpoaacl disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "71047565dc32",
+      "sample": "[2026-11-29 01:05:53.872] INFO: [SocketAuthority] Socket Tye_spBR41rgAM9WAACN disconnected from client \"superkate\" after 201998ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket tye_spbr41rgam9waacn disconnected from client <str> after <num> (reason: ping timeout)"
     }
   ],
+  "quiet": [],
   "scan": {
     "containers_failed": [],
     "containers_scanned": 44,
     "containers_total": 44,
     "high_cardinality": [],
-    "lines_matched": 18955,
-    "lines_read": 164641,
-    "signatures_total": 191,
+    "lines_matched": 16559,
+    "lines_read": 169637,
+    "signatures_total": 195,
     "truncated": []
   },
   "spiking": [
     {
       "baseline": 0.0,
       "container": "kapowarr",
-      "count": 7895,
+      "count": 5712,
       "fingerprint": "512bc9539252",
-      "sample": "\u001b[1;31:40m[19:26:41][WARNING] GET request failed for url https://comicvine.gamespot.<REDACTED-BLOB>.jpg (ConnectionTimeoutError: Connection timeout to host https://comicvine.gamespot.<REDACTED-BLOB>.j",
+      "sample": "\u001b[1;31:40m[19:24:18][WARNING] GET request failed for url https://comicvine.gamespot.<REDACTED-BLOB>.jpg (ConnectionTimeoutError: Connection timeout to host https://comicvine.gamespot.<REDACTED-BLOB>.j",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request failed for url <url> (connectiontimeouterror: connection timeout to host <url> retrying for round <num>..."
     },
     {
       "baseline": 0.0,
       "container": "kapowarr",
-      "count": 322,
+      "count": 324,
       "fingerprint": "5f87adda8786",
-      "sample": "\u001b[1;31:40m[03:27:07][WARNING] Unable to add indexer download; fail_reason=\"This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.\"",
+      "sample": "\u001b[1;31:40m[03:22:55][WARNING] Unable to add indexer download; fail_reason=\"This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.\"",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] unable to add indexer download; fail_reason=<str>"
     },
     {
       "baseline": 0.0,
       "container": "kapowarr",
-      "count": 319,
+      "count": 316,
       "fingerprint": "16185a7aa503",
-      "sample": "\u001b[1;31:40m[03:27:07][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
+      "sample": "\u001b[1;31:40m[03:22:55][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] failed to enqueue download: this release does not match the issue you asked for. use download anyway (next to download) to add it regardless."
     },
     {
       "baseline": 0.0,
       "container": "kapowarr",
-      "count": 188,
+      "count": 207,
       "fingerprint": "2cdf70273bde",
-      "sample": "\u001b[1;31:40m[19:27:43][WARNING] GET request to https://files1.comics.<REDACTED-BLOB>.jpg returned with code 403",
+      "sample": "\u001b[1;31:40m[18:28:53][WARNING] GET request to https://files1.comics.<REDACTED-BLOB>.jpg returned with code 403",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request to <url> returned with code <num>"
     },
     {
       "baseline": 0.0,
       "container": "kapowarr",
-      "count": 187,
+      "count": 205,
       "fingerprint": "bdf55f360fff",
-      "sample": "\u001b[1;31:40m[19:27:43][WARNING] Refused by Cloudflare without a cf-mitigated: challenge header, so FlareSolverr was not asked. If this is a challenge, that header is what Kapowarr looks for.",
+      "sample": "\u001b[1;31:40m[18:28:57][WARNING] Refused by Cloudflare without a cf-mitigated: challenge header, so FlareSolverr was not asked. If this is a challenge, that header is what Kapowarr looks for.",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] refused by cloudflare without a cf-mitigated: challenge header, so flaresolverr was not asked. if this is a challenge, that header is what kapowarr looks for."
     },
@@ -192,7 +173,7 @@
       "container": "kapowarr",
       "count": 72,
       "fingerprint": "aa4df17ab706",
-      "sample": "\u001b[1;31:40m[19:27:40][WARNING] Orphaned downloads:     e.g. /app/temp_downloads/Adam.Strange.01.21/Adam Strange #01.cbr",
+      "sample": "\u001b[1;31:40m[19:27:59][WARNING] Orphaned downloads:     e.g. /app/temp_downloads/Adam.Strange.01.21/Adam Strange #01.cbr",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: e.g. <path>"
     },
@@ -201,68 +182,14 @@
       "container": "komga",
       "count": 66,
       "fingerprint": "c4a56760173f",
-      "sample": "2026-11-28T04:52:55.662-08:00  WARN 1 --- [taskProcessor-1] org.apache.pdfbox.pdfparser.COSParser    : found wrong object number. expected [2] found [1]",
+      "sample": "2026-11-29T04:53:35.487-08:00  WARN 1 --- [taskProcessor-2] org.apache.pdfbox.pdfparser.COSParser    : found wrong object number. expected [2] found [1]",
       "severity": "warn",
       "skeleton": "<ts> warn <num> --- [taskprocessor-<num>] org.apache.pdfbox.pdfparser.cosparser : found wrong object number. expected [<num>] found [<num>]"
     },
     {
-      "baseline": 6.0,
-      "container": "jellyfin",
-      "count": 55,
-      "fingerprint": "88ae24b890c7",
-      "sample": "[03:02:03] [ERR] [135] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
-      "severity": "error",
-      "skeleton": "[<ts>] [err] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: error creating trickplay images."
-    },
-    {
-      "baseline": 6.0,
-      "container": "jellyfin",
-      "count": 55,
-      "fingerprint": "c1a1d19b3cee",
-      "sample": "MediaBrowser.Common.FfmpegException: ffmpeg image extraction failed for /usr/lib/jellyfin-ffmpeg/ffmpeg -loglevel error -threads 1 -i file:\"/personal/silas/video/vids/badfamilypov.25.06.28.the.best.st",
-      "severity": "error",
-      "skeleton": "mediabrowser.common.ffmpegexception: ffmpeg image extraction failed for <path>"
-    },
-    {
-      "baseline": 6.0,
-      "container": "jellyfin",
-      "count": 55,
-      "fingerprint": "1216e7532b7e",
-      "sample": "[03:02:03] [WRN] [135] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Pruning trickplay files for /personal/silas/video/vids/badfamilypov.25.06.28.the.best.stepdaughters.have.an.oral.fixa",
-      "severity": "warn",
-      "skeleton": "[<ts>] [wrn] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: pruning trickplay files for <path>"
-    },
-    {
-      "baseline": 5.0,
-      "container": "jellyfin",
-      "count": 54,
-      "fingerprint": "aa2b230dac1a",
-      "sample": "[vost#0:0/mjpeg @ 0x1536956b8100] [enc:mjpeg @ 0x153695609480] Error submitting video frame to the encoder",
-      "severity": "error",
-      "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error submitting video frame to the encoder"
-    },
-    {
-      "baseline": 5.0,
-      "container": "jellyfin",
-      "count": 54,
-      "fingerprint": "62765883ae17",
-      "sample": "[vost#0:0/mjpeg @ 0x1536956b8100] [enc:mjpeg @ 0x153695609480] Error encoding a frame: Invalid argument",
-      "severity": "error",
-      "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error encoding a frame: invalid argument"
-    },
-    {
-      "baseline": 5.0,
-      "container": "jellyfin",
-      "count": 54,
-      "fingerprint": "baa3f4eb44ca",
-      "sample": "[vost#0:0/mjpeg @ 0x1536956b8100] Task finished with error code: -22 (Invalid argument)",
-      "severity": "error",
-      "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] task finished with error code: -<num> (invalid argument)"
-    },
-    {
       "baseline": 2.0,
       "container": "kapowarr",
-      "count": 53,
+      "count": 54,
       "fingerprint": "9dfcdf588b86",
       "sample": "Traceback (most recent call last):",
       "severity": "error",
@@ -271,27 +198,36 @@
     {
       "baseline": 0.0,
       "container": "radarr",
-      "count": 47,
+      "count": 41,
       "fingerprint": "aa426eb83d56",
       "sample": "--- End of inner exception stack trace ---",
       "severity": "error",
       "skeleton": "--- end of inner exception stack trace ---"
     },
     {
-      "baseline": 1.0,
+      "baseline": 2.0,
+      "container": "kapowarr",
+      "count": 34,
+      "fingerprint": "6de099e9b4f5",
+      "sample": "\u001b[1;31:40m[18:29:05][WARNING] GET to https://metron.cloud/api/series/16907/ is rate limited; not asking again for 53s. Retrying would only spend more of the quota that is exhausted.",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get to <url> is rate limited; not asking again for <num>. retrying would only spend more of the quota that is exhausted."
+    },
+    {
+      "baseline": 1.5,
       "container": "jellyfin",
       "count": 26,
       "fingerprint": "bfb1668042a1",
-      "sample": "[03:02:20] [WRN] [55] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Video width 240 is smaller than trickplay setting 320, using video width for thumbnails",
+      "sample": "[03:03:01] [WRN] [143] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Video width 240 is smaller than trickplay setting 320, using video width for thumbnails",
       "severity": "warn",
       "skeleton": "[<ts>] [wrn] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: video width <num> is smaller than trickplay setting <num>, using video width for thumbnails"
     },
     {
       "baseline": 0.0,
       "container": "kapowarr",
-      "count": 20,
+      "count": 23,
       "fingerprint": "6c8b3d58f4a7",
-      "sample": "\u001b[1;31:40m[03:25:37][WARNING] The file/folder /content/Final Boss Black, White, and Blood (2026)/Final Boss - Black, White, and Blood (2026) (One Shot) (Image) (Digital) (LeDuch-DCP).cbz already exist",
+      "sample": "\u001b[1;31:40m[03:22:57][WARNING] The file/folder /content/Final Boss Black, White, and Blood (2026)/Final Boss - Black, White, and Blood (2026) (One Shot) (Image) (Digital) (LeDuch-DCP).cbz already exist",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] the file/folder <path>"
     }
@@ -300,117 +236,99 @@
     {
       "baseline": null,
       "container": "kapowarr",
-      "count": 7895,
+      "count": 5712,
       "fingerprint": "512bc9539252",
-      "sample": "\u001b[1;31:40m[19:26:41][WARNING] GET request failed for url https://comicvine.gamespot.<REDACTED-BLOB>.jpg (ConnectionTimeoutError: Connection timeout to host https://comicvine.gamespot.<REDACTED-BLOB>.j",
+      "sample": "\u001b[1;31:40m[19:24:18][WARNING] GET request failed for url https://comicvine.gamespot.<REDACTED-BLOB>.jpg (ConnectionTimeoutError: Connection timeout to host https://comicvine.gamespot.<REDACTED-BLOB>.j",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request failed for url <url> (connectiontimeouterror: connection timeout to host <url> retrying for round <num>..."
     },
     {
       "baseline": null,
       "container": "jellyfin",
-      "count": 3848,
-      "fingerprint": "0adacf397c67",
-      "sample": "[h264 @ 0x148c24ccf500] Error splitting the input into NAL units.",
-      "severity": "error",
-      "skeleton": "[h264 @ <hex>] error splitting the input into nal units."
-    },
-    {
-      "baseline": null,
-      "container": "jellyfin",
-      "count": 3848,
+      "count": 3851,
       "fingerprint": "7f642122dd3d",
-      "sample": "[vist#0:0/h264 @ 0x148c24cb9480] [dec:h264 @ 0x148c24c9d640] Error submitting packet to decoder: Invalid data found when processing input",
+      "sample": "[vist#0:0/h264 @ 0x149fbaab9480] [dec:h264 @ 0x149fbaa9d640] Error submitting packet to decoder: Invalid data found when processing input",
       "severity": "error",
       "skeleton": "[vist#<num>:<num>/h264 @ <hex>] [dec:h264 @ <hex>] error submitting packet to decoder: invalid data found when processing input"
     },
     {
       "baseline": null,
-      "container": "scoopspress",
-      "count": 398,
-      "fingerprint": "6497ddc377f6",
-      "sample": "[Fri Nov 27 09:56:01.435668 2026] [php:warn] [pid 2454:tid 2454] [client 1.14.43.237:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90",
-      "severity": "warn",
-      "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>"
+      "container": "jellyfin",
+      "count": 3850,
+      "fingerprint": "0adacf397c67",
+      "sample": "[h264 @ 0x149fbaacf500] Error splitting the input into NAL units.",
+      "severity": "error",
+      "skeleton": "[h264 @ <hex>] error splitting the input into nal units."
     },
     {
       "baseline": null,
       "container": "kapowarr",
-      "count": 322,
+      "count": 324,
       "fingerprint": "5f87adda8786",
-      "sample": "\u001b[1;31:40m[03:27:07][WARNING] Unable to add indexer download; fail_reason=\"This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.\"",
+      "sample": "\u001b[1;31:40m[03:22:55][WARNING] Unable to add indexer download; fail_reason=\"This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.\"",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] unable to add indexer download; fail_reason=<str>"
     },
     {
       "baseline": null,
       "container": "kapowarr",
-      "count": 319,
+      "count": 316,
       "fingerprint": "16185a7aa503",
-      "sample": "\u001b[1;31:40m[03:27:07][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
+      "sample": "\u001b[1;31:40m[03:22:55][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] failed to enqueue download: this release does not match the issue you asked for. use download anyway (next to download) to add it regardless."
     },
     {
       "baseline": null,
       "container": "proxysql",
-      "count": 202,
+      "count": 315,
       "fingerprint": "a9cfc33818b3",
-      "sample": "2026-11-28 01:50:52 MySQL_Thread.cpp:5190:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:39492 , user 'kindrobot_migrate' , hostgroup 30 , connection 163412",
+      "sample": "2026-11-28 07:15:54 MySQL_Thread.cpp:5190:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:49048 , user 'kindrobot_migrate' , hostgroup 30 , connection 173609",
       "severity": "warn",
       "skeleton": "<ts> mysql_thread.cpp<ip>processallsessions_healthy0(): [warning] closing unhealthy client connection <ip> , user <str> , hostgroup <num> , connection <num>"
     },
     {
       "baseline": null,
       "container": "kapowarr",
-      "count": 188,
+      "count": 207,
       "fingerprint": "2cdf70273bde",
-      "sample": "\u001b[1;31:40m[19:27:43][WARNING] GET request to https://files1.comics.<REDACTED-BLOB>.jpg returned with code 403",
+      "sample": "\u001b[1;31:40m[18:28:53][WARNING] GET request to https://files1.comics.<REDACTED-BLOB>.jpg returned with code 403",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request to <url> returned with code <num>"
     },
     {
       "baseline": null,
       "container": "kapowarr",
-      "count": 187,
+      "count": 205,
       "fingerprint": "bdf55f360fff",
-      "sample": "\u001b[1;31:40m[19:27:43][WARNING] Refused by Cloudflare without a cf-mitigated: challenge header, so FlareSolverr was not asked. If this is a challenge, that header is what Kapowarr looks for.",
+      "sample": "\u001b[1;31:40m[18:28:57][WARNING] Refused by Cloudflare without a cf-mitigated: challenge header, so FlareSolverr was not asked. If this is a challenge, that header is what Kapowarr looks for.",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] refused by cloudflare without a cf-mitigated: challenge header, so flaresolverr was not asked. if this is a challenge, that header is what kapowarr looks for."
     },
     {
       "baseline": null,
       "container": "netdata",
-      "count": 117,
+      "count": 130,
       "fingerprint": "2107195e439a",
-      "sample": "2026-11-28T01:31:10.122481Z  WARN ThreadId(09) journal_registry::registry::monitor: 23: Failed to send file system event: receiver dropped (channel closed)",
+      "sample": "2026-11-29T01:31:09.035843Z  WARN ThreadId(09) journal_registry::registry::monitor: 23: Failed to send file system event: receiver dropped (channel closed)",
       "severity": "error",
       "skeleton": "<ts> warn threadid(<num>) journal_registry<ip>registry<ip>monitor: <num>: failed to send file system event: receiver dropped (channel closed)"
-    },
-    {
-      "baseline": null,
-      "container": "netdata",
-      "count": 111,
-      "fingerprint": "24756dae8afd",
-      "sample": "time=2026-11-27T17:31:19.222-08:00 comm=spawn-unnamed source=collector level=warning tid=3517919  msg=\"SPAWN SERVER: child with pid 3517921 (request 1) exited with exit code 1: /usr/libexec/netdata/pl",
-      "severity": "warn",
-      "skeleton": "time=<ts> comm=spawn-unnamed source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
     },
     {
       "baseline": null,
       "container": "requests",
       "count": 110,
       "fingerprint": "b0b22d3dd961",
-      "sample": "2026-11-28T12:34:08.841Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to get TV show using the external TVDB ID: No show returned from API for ID 351587\",\"title\"",
+      "sample": "2026-11-29T12:34:29.886Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to get TV show using the external TVDB ID: No show returned from API for ID 83631\",\"title\":",
       "severity": "error",
       "skeleton": "<ts> [error][sonarr scan]: failed to process sonarr media {<str>:<str>,<str>:<str>}"
     },
     {
       "baseline": null,
       "container": "netdata",
-      "count": 83,
+      "count": 76,
       "fingerprint": "8ef3774a1987",
-      "sample": "time=2026-11-27T17:35:25.426-08:00 comm=apps.plugin source=collector level=error errno=\"3, No such process\" tid=3515092  msg=\"Cannot process /host/proc/3573081/cgroup (command 'dirname')\"",
+      "sample": "time=2026-11-28T17:38:55.396-08:00 comm=apps.plugin source=collector level=error errno=\"3, No such process\" tid=2053468  msg=\"Cannot process /host/proc/2158572/status (command 'mariadbd-safe')\"",
       "severity": "error",
       "skeleton": "time=<ts> comm=apps.plugin source=collector level=error errno=<str> tid=<num> msg=\"cannot process <path>"
     },
@@ -419,7 +337,7 @@
       "container": "kapowarr",
       "count": 72,
       "fingerprint": "aa4df17ab706",
-      "sample": "\u001b[1;31:40m[19:27:40][WARNING] Orphaned downloads:     e.g. /app/temp_downloads/Adam.Strange.01.21/Adam Strange #01.cbr",
+      "sample": "\u001b[1;31:40m[19:27:59][WARNING] Orphaned downloads:     e.g. /app/temp_downloads/Adam.Strange.01.21/Adam Strange #01.cbr",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: e.g. <path>"
     },
@@ -428,16 +346,25 @@
       "container": "komga",
       "count": 66,
       "fingerprint": "c4a56760173f",
-      "sample": "2026-11-28T04:52:55.662-08:00  WARN 1 --- [taskProcessor-1] org.apache.pdfbox.pdfparser.COSParser    : found wrong object number. expected [2] found [1]",
+      "sample": "2026-11-29T04:53:35.487-08:00  WARN 1 --- [taskProcessor-2] org.apache.pdfbox.pdfparser.COSParser    : found wrong object number. expected [2] found [1]",
       "severity": "warn",
       "skeleton": "<ts> warn <num> --- [taskprocessor-<num>] org.apache.pdfbox.pdfparser.cosparser : found wrong object number. expected [<num>] found [<num>]"
+    },
+    {
+      "baseline": null,
+      "container": "netdata",
+      "count": 64,
+      "fingerprint": "24756dae8afd",
+      "sample": "time=2026-11-28T17:31:16.332-08:00 comm=spawn-unnamed source=collector level=warning tid=2056316  msg=\"SPAWN SERVER: child with pid 2056317 (request 1) exited with exit code 1: /usr/libexec/netdata/pl",
+      "severity": "warn",
+      "skeleton": "time=<ts> comm=spawn-unnamed source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
     },
     {
       "baseline": null,
       "container": "jellyfin",
       "count": 55,
       "fingerprint": "88ae24b890c7",
-      "sample": "[03:02:03] [ERR] [135] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
+      "sample": "[03:02:40] [ERR] [114] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
       "severity": "error",
       "skeleton": "[<ts>] [err] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: error creating trickplay images."
     },
@@ -455,16 +382,25 @@
       "container": "jellyfin",
       "count": 55,
       "fingerprint": "1216e7532b7e",
-      "sample": "[03:02:03] [WRN] [135] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Pruning trickplay files for /personal/silas/video/vids/badfamilypov.25.06.28.the.best.stepdaughters.have.an.oral.fixa",
+      "sample": "[03:02:40] [WRN] [114] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Pruning trickplay files for /personal/silas/video/vids/badfamilypov.25.06.28.the.best.stepdaughters.have.an.oral.fixa",
       "severity": "warn",
       "skeleton": "[<ts>] [wrn] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: pruning trickplay files for <path>"
+    },
+    {
+      "baseline": null,
+      "container": "kapowarr",
+      "count": 54,
+      "fingerprint": "9dfcdf588b86",
+      "sample": "Traceback (most recent call last):",
+      "severity": "error",
+      "skeleton": "traceback (most recent call last):"
     },
     {
       "baseline": null,
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "aa2b230dac1a",
-      "sample": "[vost#0:0/mjpeg @ 0x1536956b8100] [enc:mjpeg @ 0x153695609480] Error submitting video frame to the encoder",
+      "sample": "[vost#0:0/mjpeg @ 0x14cd5dab8100] [enc:mjpeg @ 0x14cd5da09480] Error submitting video frame to the encoder",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error submitting video frame to the encoder"
     },
@@ -473,7 +409,7 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "62765883ae17",
-      "sample": "[vost#0:0/mjpeg @ 0x1536956b8100] [enc:mjpeg @ 0x153695609480] Error encoding a frame: Invalid argument",
+      "sample": "[vost#0:0/mjpeg @ 0x14cd5dab8100] [enc:mjpeg @ 0x14cd5da09480] Error encoding a frame: Invalid argument",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error encoding a frame: invalid argument"
     },
@@ -482,23 +418,23 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "baa3f4eb44ca",
-      "sample": "[vost#0:0/mjpeg @ 0x1536956b8100] Task finished with error code: -22 (Invalid argument)",
+      "sample": "[vost#0:0/mjpeg @ 0x14cd5dab8100] Task finished with error code: -22 (Invalid argument)",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] task finished with error code: -<num> (invalid argument)"
     },
     {
       "baseline": null,
-      "container": "kapowarr",
-      "count": 53,
-      "fingerprint": "9dfcdf588b86",
-      "sample": "Traceback (most recent call last):",
-      "severity": "error",
-      "skeleton": "traceback (most recent call last):"
+      "container": "netdata",
+      "count": 42,
+      "fingerprint": "29a758d0ae5d",
+      "sample": "time=2026-11-28T17:31:05.970-08:00 comm=tc-qos-helper.sh source=collector level=warning tid=2053550 thread=tc-qos-helper request=\"'/usr/libexec/netdata/plugins.d/tc-qos-helper.sh' '1' \" msg=\"FireQOS i",
+      "severity": "warn",
+      "skeleton": "time=<ts> comm=tc-qos-helper.sh source=collector level=warning tid=<num> thread=tc-qos-helper request=\"'<path>"
     },
     {
       "baseline": null,
       "container": "radarr",
-      "count": 47,
+      "count": 41,
       "fingerprint": "aa426eb83d56",
       "sample": "--- End of inner exception stack trace ---",
       "severity": "error",
@@ -506,19 +442,19 @@
     },
     {
       "baseline": null,
-      "container": "netdata",
-      "count": 42,
-      "fingerprint": "29a758d0ae5d",
-      "sample": "time=2026-11-27T17:31:07.238-08:00 comm=tc-qos-helper.sh source=collector level=warning tid=3515180 thread=tc-qos-helper request=\"'/usr/libexec/netdata/plugins.d/tc-qos-helper.sh' '1' \" msg=\"FireQOS i",
+      "container": "kapowarr",
+      "count": 34,
+      "fingerprint": "6de099e9b4f5",
+      "sample": "\u001b[1;31:40m[18:29:05][WARNING] GET to https://metron.cloud/api/series/16907/ is rate limited; not asking again for 53s. Retrying would only spend more of the quota that is exhausted.",
       "severity": "warn",
-      "skeleton": "time=<ts> comm=tc-qos-helper.sh source=collector level=warning tid=<num> thread=tc-qos-helper request=\"'<path>"
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get to <url> is rate limited; not asking again for <num>. retrying would only spend more of the quota that is exhausted."
     },
     {
       "baseline": null,
       "container": "netdata",
       "count": 33,
       "fingerprint": "b4a4f3c0319b",
-      "sample": "time=2026-11-27T17:31:07.197-08:00 comm=spawn-plugins source=collector level=warning tid=3513793  msg=\"SPAWN SERVER: child with pid 3515126 (request 8) exited with exit code 1: /bin/sh -c \\\"exec /usr/",
+      "sample": "time=2026-11-28T17:31:05.933-08:00 comm=spawn-plugins source=collector level=warning tid=2052149  msg=\"SPAWN SERVER: child with pid 2053502 (request 8) exited with exit code 1: /bin/sh -c \\\"exec /usr/",
       "severity": "warn",
       "skeleton": "time=<ts> comm=spawn-plugins source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
     }
