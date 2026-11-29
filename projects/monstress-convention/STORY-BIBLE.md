@@ -208,8 +208,9 @@ choose to let the paper print the scapegoat story *after* the full proof (*Littl
    soil, and heard the accent.
 4. **The costume order.** Hex & Giggles' order book shows the Draculina costume and a phone call
    asking who it was for, from the mansion's line.
-5. **Violet, re-asked.** In costume, Violet was the only person in the room facing the *door*, not the
-   mirror. With the right evidence she remembers the cold and the voice: *"She said, 'Nice wig.'"*
+5. **Violet, re-asked.** In costume, Violet watched the *door* in the mirror while Odette watched her.
+   The door never opened and nobody showed in the glass. With the right evidence she remembers the
+   cold under the door and the voice: *"She said, 'Nice wig.'"* (Silas 2026-11-29 PT: "Door in mirror.")
 
 Fair-play rules: every one of these has a second route, and none needs a romance or favour.
 Gratitude may only open a shortcut. Iris can flirt with Draculina all game, and the reveal lands
