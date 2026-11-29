@@ -1,0 +1,334 @@
+# MONSTRIQUE Chapter 5 "Six Decades of Screams" art, general edition, round 1 (2026-11-29 PT).
+# Task monstress-convention/t-025: queue the chapter's art round first (rooms, cast figures, the lead witness's
+# expression sheet, the ending plate and rig sources), then build the chapter in Kind Robots without waiting for
+# delivery. Silas gave standing permission to submit art requests. Queued is not delivered: each cell needs a DONE
+# ArtJob, an ArtImage id and a verified final URL before a later worker puts it into the game (wiring is carried by
+# t-009), and Silas reviews before anything ships publicly (t-013 gate unchanged).
+# Source: STORY-BIBLE.md chapter plan row 5 and act spine (featured ex-members Siobhan MacRae, dropped from the 2024
+# line-up after an engineered feud, and Albina / 'Allie Gator', the 1963 roadshow founder erased before Beach Hex),
+# the Midnight City districts Downtown (the Monstrique Convention Center and its NEXT idol stage), The Underground
+# (the Pack's dive-bar stage) and Motel Row (the sewers beneath the Last Call Motor Lodge), and CHARACTER-LOOKBOOK.md /
+# FRANCHISE-HISTORY.md for Siobhan, Nyx Sable and Albina. Four evidence threads: Siobhan's alibi (on stage at the
+# Pack's dive bar all night), Albina's signed 1963 roadshow program (her founding billing, and on drums "Little Miss
+# Nobody"), the five Hexblades (four accounted for, the fifth signed out to the drummer) and the hatch (Room 205's
+# missing ice bucket at the foot of the sewer ladder under the motel's ice-alcove hatch). Ends "Little Miss Nobody":
+# every clue points at Marta, the night manager, and the chapter convicts and clears nobody.
+# Rooms (five, 1344x768, unpeopled, lower third open floor for cut-out figures): the convention's Six Decades
+# exhibition hall (the Hexblade vitrine with three daggers, two empty dents, small cards and a yellowed sign-out
+# sheet; the timeline banner whose first panel is painted over; seven framed sleeves on easels; the deluxe vinyl
+# merch table; a trading-card dealer's table; the black stage door), the NEXT idol stage backstage (the little stage
+# and mic, the mixing desk with a turning reel-to-reel, the photocard wall with faces cut out and glued over, the
+# rehearsal whiteboard), the Pack's dive bar (the corner stage with a tartan amp, the chalkboard set list, the bar,
+# the tip jar, a torn two-sided record sleeve stapled behind the bar, the jukebox), the sewer tunnel under the motel
+# (the iron ladder up to the square hatch, a dented ice bucket on its side at its foot, the junction box with a
+# knife-switch lever, a trail of peeling publicity stills, a dressing-room door with a tarnished star) and Albina's
+# sewer dressing room (the spotlight on a cracked bulb-ringed mirror, the projector aimed at an empty gilt chair, a
+# gramophone, film cans, a steamer trunk of contracts). Puzzle props are placed where hotspots can sit on them; Kind
+# Robots keeps every hotspot coordinate in chapterFive.ts (CHAPTER_FIVE_ROOMS) so the art pass can re-place them.
+# Cast (832x1216 full body on plain light grey): Siobhan MacRae, Nyx Sable and Albina in the words of Kind Robots
+# characterModels.ts and the lookbook, none of whom has a delivered stage figure yet. Marta and Dolores already have
+# delivered figures and rigs (CH1-CAST-AND-MOTEL-R1, CH1-CAST-RIG-R1) and get no new cell. One NEW supporting NPC is
+# PROPOSED, not canonical: Vixie Rae, the adult were-fox Pack recruit who replaced Siobhan in the 2024 line-up and
+# mimes to Siobhan's vocals (FRANCHISE-HISTORY's "freshly groomed younger Pack recruit", unnamed until now). She gets
+# a stage figure only and no rig, like Coral Pike before Silas approved her. Expression sheet for the chapter's lead
+# witness, Albina, who heard the hatch on the night. Rig sources for the speaking cast who have none (Siobhan, Nyx,
+# Albina): an A-pose with both hands open and clear, and a head sheet of three heads, closed mouth, ah and oh. krea2
+# returns an eyes-shut cell open-eyed every time (LEADS-BLINK-AND-BEACH-R1), so no cell is spent on a blink; blinks
+# are painted from lid colours in the cutter.
+# Ending plate: the motel front office with an empty spinning stool, a pair of long white gloves and a silk headscarf
+# on the counter and a pen upright on the register, Iris and Norb at the counter, the leads in the canonical krea2
+# words (Norb's thick magnifying lens over his RIGHT eye; no hump, buck teeth or comb-over). Spoiler rule: nothing on
+# the art names, frames or reveals a culprit. Draculina is not in this round at all; Marta is not drawn, and the plate
+# shows only what she left on the counter, never a knife, a weapon or anything that reads as guilt; the mist and
+# every Chapter 6 proof stay off the art. General edition: is_mature false, comedy, adults only, fully clothed.
+# Identity LoRAs are not trained, so cast_loras is false and every prompt carries full identity prose. Private.
+# priority 60 (game art). auto_submit: true. Same krea2 lane and style as CH4-SILVER-BITE-R1 (Silas 2026-11-28 PT:
+# krea2 gives the best designs). Seeds 1151001-1151017.
+round: monstrique-ch5-six-decades-1
+series: monstrique-ch5-six-decades
+project_slug: monstress-convention
+designer: Monstrique Studio
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 60
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2, painted 2D point-and-click adventure art
+  engine: krea2
+  prompt: prose
+subjects:
+- key: mc-ch5-bg-exhibit-hall
+  lane: krea2
+  entity: monstrique-room
+  title: 'Background: the Six Decades of Screams exhibition hall, the Hexblade vitrine and the timeline (exhibit-hall)'
+  asset: monstress-convention/rooms/exhibit-hall
+  size: 1344x768
+  seed: 1151001
+  prompt_prose: Hand-painted 2D point-and-click adventure game background painting, 1990s comedy adventure meets
+    modern HD cartoon, bold ink outlines, painted detail, glossy black, hot pink and gold palette under bright
+    convention spotlights. A retrospective exhibition hall inside a big city convention center at night, carpet tiles,
+    velvet ropes on brass posts and hanging pink banners. At the left a tall glass vitrine on a black plinth lined with
+    red velvet holds three jewelled stage daggers with crescent hilts laid in a row, two empty dagger-shaped dents in
+    the velvet, small typed cards and one yellowed handwritten sheet of paper pinned at the back. Along the back wall a
+    long painted timeline banner of record sleeves and dates runs left to right, its first panel at the far left
+    freshly rolled over in flat grey paint with a roller still leaning under it. In the centre seven framed record
+    sleeves from seven decades stand on easels in a row, surf, psychedelic, neon, grunge, goth, idol and deluxe gold.
+    Right of centre a merch table holds an open deluxe vinyl box set with a glossy collector card propped in it. At
+    the right a folding dealer's table piled with trading-card binders and a hand-lettered cardboard sign, and in the
+    far right corner a black stage door with a little red light above it beside a costume rack. Open carpeted floor
+    in the lower third, unpeopled. Glossy, crowded and a little desperate.
+- key: mc-ch5-bg-next-stage
+  lane: krea2
+  entity: monstrique-room
+  title: 'Background: the Monstrique NEXT idol stage, backstage at the convention (next-stage)'
+  asset: monstress-convention/rooms/next-stage
+  size: 1344x768
+  seed: 1151002
+  prompt_prose: Hand-painted 2D point-and-click adventure game background painting, bold ink outlines, painted detail,
+    candy pink and electric teal stage light against black. The rehearsal stage of a modern pop idol group seen from
+    the wings, a low glossy stage with a chrome microphone on a stand in the centre under a big neon star, coloured
+    floor tape marks and a fog machine. At the left a backstage mixing desk crowded with sliders and blinking meters,
+    a big old reel-to-reel tape recorder on it with both reels turning and a pair of headphones hung over the edge.
+    On the right back wall rows of small glossy idol photocards are pinned up in a grid, several with the face neatly
+    cut out with scissors and a different face glued over the hole, a pair of scissors and a glue stick on a shelf
+    below. At the far right a rehearsal whiteboard on wheels covered in marker scribbles, arrows and crossed-out
+    names. Cables snake across the boards. Open stage floor in the lower third, unpeopled. Bright, manufactured and
+    slightly sad.
+- key: mc-ch5-bg-pack-dive-bar
+  lane: krea2
+  entity: monstrique-room
+  title: 'Background: the Kennel, the Pack''s dive-bar stage in the Underground (pack-dive-bar)'
+  asset: monstress-convention/rooms/pack-dive-bar
+  size: 1344x768
+  seed: 1151003
+  prompt_prose: Hand-painted 2D point-and-click adventure game background painting, bold ink outlines, painted detail,
+    sticky amber, beer-sign red and tartan green palette. A cramped basement rock-and-roll dive bar under the city,
+    low brick ceiling, band stickers on every surface and a disco ball with half its mirrors missing. At the left a
+    tiny corner stage barely a foot high, a battered tartan-covered guitar amp, a dented microphone stand and an
+    electric guitar leaning against the amp. Beside the stage a big chalkboard on the brick wall covered in a chalked
+    set list with times down the side and a row of tally marks. In the centre a long scarred wooden bar with a tall
+    glass tip jar full of crumpled bills, and stapled to the wall behind the bar a record sleeve torn clean in half
+    and stapled back together crooked, one half a wolf girl and the other half a panther girl. At the right end of the
+    bar an empty high stool, and in the far right corner a glowing old jukebox with bubbling coloured tubes. Sticky
+    floorboards in the lower third, open and unpeopled. Loud, loyal and grubby.
+- key: mc-ch5-bg-sewer-tunnel
+  lane: krea2
+  entity: monstrique-room
+  title: 'Background: the sewer tunnel under the Last Call Motor Lodge, the ladder and the hatch (sewer-tunnel)'
+  asset: monstress-convention/rooms/sewer-tunnel
+  size: 1344x768
+  seed: 1151004
+  prompt_prose: Hand-painted 2D point-and-click adventure game background painting, bold ink outlines, painted detail,
+    damp green brick, rust and faded theatre-pink palette with a cold shaft of light. An old arched brick storm sewer
+    beneath a seedy motel, a slow channel of murky water running along the back and a raised brick walkway in front.
+    At the left an iron rung ladder bolted to the wall rises to a square steel hatch in the ceiling, thin lines of
+    light glowing around its edges, and at the foot of the ladder a dented steel motel ice bucket lies on its side
+    on the bricks. In the centre a rusty junction box on the wall with a big old knife-switch lever and a tangle of
+    cables running off along the ceiling. Along the right wall a trail of peeling black-and-white publicity photos of
+    a glamorous showgirl in a feather stole, pasted up one after another. At the far right a painted wooden
+    dressing-room door set into the brick with a tarnished gold star on it and a string of dead light bulbs around
+    the frame. Brick walkway in the lower third, open and unpeopled. Eerie, theatrical and damp.
+- key: mc-ch5-bg-sewer-dressing-room
+  lane: krea2
+  entity: monstrique-room
+  title: 'Background: Albina''s sewer dressing room, the projector and the empty chair (sewer-dressing-room)'
+  asset: monstress-convention/rooms/sewer-dressing-room
+  size: 1344x768
+  seed: 1151005
+  prompt_prose: Hand-painted 2D point-and-click adventure game background painting, bold ink outlines, painted detail,
+    faded rose satin, tarnished gold and sewer green, a single hot white spotlight. A forgotten old-Hollywood star's
+    dressing room built into a brick sewer vault, threadbare velvet drapes hung over the curved brick and a worn
+    Persian rug. In the centre a big theatre mirror ringed with round bulbs, a long crack across the glass, lit by a
+    tall spotlight on a stand. At the left an old film projector on a wheeled stand points across the room at an
+    empty gilt armchair with a velvet cushion. Right of centre a wind-up gramophone with a big brass horn, and
+    stacked tin film cans and moth-eaten posters of a glamorous showgirl around it. At the right a battered steamer
+    trunk stands open, spilling bundles of old contracts tied with ribbon and a little printed theatre programme on
+    top. Rug in the lower third, open and unpeopled. Grand, decaying and heartbreaking.
+- key: mc-ch5-siobhan-stage
+  lane: krea2
+  entity: monstrique-cast
+  title: Siobhan MacRae, full-body stage figure
+  asset: monstress-convention/cast/siobhan/stage
+  size: 832x1216
+  seed: 1151006
+  prompt_prose: Hand-painted 2D point-and-click adventure game stage figure, full body head to toe, standing alone
+    on a plain light grey background, bold ink outlines and flat cel shading. Siobhan MacRae, an adult Scottish
+    werewolf pop singer in her mid twenties, a lively scruffy wolf woman with an unmistakable wolf muzzle, a black
+    nose, bright amber eyes, a big grin showing her fangs, tall furry wolf ears and a wild shaggy mane of russet
+    brown hair that merges into the fur down her neck and arms. She wears a big studded black leather collar, a ripped
+    faded band T-shirt, a red tartan mini kilt, torn black tights and chunky black platform boots, a green tartan
+    scarf knotted at her wrist. She stands with her weight on one hip, a dented microphone in one clawed hand and
+    the other hand raised in a cheeky wave. Loud, bouncy and loyal.
+- key: mc-ch5-nyx-stage
+  lane: krea2
+  entity: monstrique-cast
+  title: Nyx Sable, full-body stage figure
+  asset: monstress-convention/cast/nyx/stage
+  size: 832x1216
+  seed: 1151007
+  prompt_prose: Hand-painted 2D point-and-click adventure game stage figure, full body head to toe, standing alone
+    on a plain light grey background, bold ink outlines and flat cel shading. Nyx Sable, an adult were-panther
+    choreographer in her mid twenties, a tall sleek cat woman with an unmistakable black panther head, short rounded
+    ears, a velvety black muzzle, narrow golden-green eyes and dark fur with faint rosette spots that catch the light,
+    a long black feline tail curling behind her. She wears sharp asymmetric black avant-pop tailoring, one
+    shoulder high and angular, slim trousers, chrome buttons and a single chrome cuff, and pointed black ankle boots.
+    She stands perfectly poised with one hand on her hip and the other holding a slim black phone, chin raised, one
+    eyebrow lifted. Precise, cool and quietly generous.
+- key: mc-ch5-albina-stage
+  lane: krea2
+  entity: monstrique-cast
+  title: Albina 'Allie Gator', full-body stage figure
+  asset: monstress-convention/cast/albina/stage
+  size: 832x1216
+  seed: 1151008
+  prompt_prose: Hand-painted 2D point-and-click adventure game stage figure, full body head to toe, standing alone
+    on a plain light grey background, bold ink outlines and flat cel shading. Albina, known as Allie Gator, a giant
+    upright adult albino alligator woman over six feet tall, a faded old-Hollywood star, with true alligator anatomy,
+    a long pale snout and heavy jaw, creamy white scaled hide, pink eyes with heavy blue eyeshadow, bright red
+    lipstick, clawed hands and a huge thick tail. She wears an aging pink satin dressing gown with a train, a
+    moth-eaten white feather stole, a long string of pearls and a rhinestone crown tilted on her head. She stands tall
+    in a grand theatrical pose, one clawed hand pressed to her chest and the other flung out toward an imaginary
+    audience, her snout raised. Operatic, haughty and a little heartbreaking.
+- key: mc-ch5-vixie-stage
+  lane: krea2
+  entity: monstrique-cast
+  title: Vixie Rae, PROPOSED new NPC, the 2024 were-fox Pack recruit, full-body stage figure
+  asset: monstress-convention/cast/vixie/stage
+  size: 832x1216
+  seed: 1151009
+  prompt_prose: Hand-painted 2D point-and-click adventure game stage figure, full body head to toe, standing alone
+    on a plain light grey background, bold ink outlines and flat cel shading. Vixie Rae, an adult were-fox pop idol
+    of about twenty-two, a slim fox woman with an unmistakable red fox muzzle, a little black nose, big nervous amber
+    eyes, tall black-tipped fox ears, a fluffy red fox tail with a white tip and glossy copper hair in two neat buns.
+    She wears an over-styled candy-pink idol stage outfit, a cropped sequinned jacket with big shoulders over a
+    high-necked top, a pleated pink skirt, white knee boots and a headset microphone curving to her mouth. She stands
+    in a stiff rehearsed idol pose, one hand making a peace sign by her cheek and the other clutching a laminated
+    cue card, smiling too wide. Sweet, overmanaged and secretly a fan.
+- key: mc-ch5-albina-expressions
+  lane: krea2
+  entity: monstrique-cast
+  title: Albina 'Allie Gator' expression sheet (dialogue portraits)
+  asset: monstress-convention/cast/albina/expressions
+  size: 1344x768
+  seed: 1151010
+  prompt_prose: Hand-painted 2D cartoon character expression sheet on a plain light grey background, bold ink outlines
+    and flat cel shading, four head-and-shoulders studies of the same giant albino alligator woman side by side. First
+    a grand haughty pose with her long snout lifted and her eyes half closed, second a heartbroken face with a single
+    tear cutting through her blue eyeshadow and her jaw trembling, third a delighted toothy beam with her eyes wide
+    and sparkling, fourth a theatrical gasp with one clawed hand at her jaw. Albina, a faded old-Hollywood star with
+    a long pale snout, creamy white scaled hide, pink eyes, heavy blue eyeshadow and bright red lipstick, a
+    moth-eaten white feather stole, pearls and a tilted rhinestone crown in every study. Operatic and tender.
+- key: mc-ending-little-miss-nobody
+  lane: krea2
+  entity: monstrique-ending
+  title: 'Ending: Little Miss Nobody (general)'
+  asset: monstress-convention/endings/little-miss-nobody
+  size: 1344x768
+  seed: 1151011
+  prompt_prose: Hand-painted 2D point-and-click adventure game ending illustration, bold ink outlines and flat cel
+    shading, neon pink and sickly motel green with rain on the windows. The front office of a seedy 1960s roadside
+    motel at night, a sticky wooden counter, a key rack, an open guest register and a lobby glass case of old
+    memorabilia behind. Behind the counter an empty swivel stool is still spinning, motion lines around it, and on
+    the counter lie a pair of long white cotton gloves, a limp silk headscarf and a small open gold-capped makeup jar,
+    a fountain pen standing upright on the register as if someone has just let go of it, and the bell over the door
+    still swinging. At the left Iris Quill, a sassy curvy adult woman about thirty with a big messy shoulder-length
+    mane of jet-black hair with one thick bold white streak, winged eyeliner, berry lipstick, big gold hoop earrings
+    and a belted rose-and-plum trench coat over a black crop top, leans over the counter with a chunky vintage press
+    camera raised, both eyebrows up. Beside her Norb Vale, a short stocky adult man about forty-five with a big round
+    head, untidy brown hair greying at the temples, a round bulbous pink nose, grey stubble and small round wire
+    spectacles with a thick magnifying lens over his right eye, in a hot-pink T-shirt under a rumpled charcoal-grey
+    suit jacket, a grey bow tie and bright yellow rubber gloves, stands well back on the doormat with one gloved
+    finger raised, his magnified eye huge. Cliffhanger detective comedy.
+- key: mc-rig-siobhan-apose
+  lane: krea2
+  entity: monstrique-cast
+  title: Siobhan MacRae rig source, neutral A-pose full body (matches mc-ch5-siobhan-stage)
+  asset: monstress-convention/rig/siobhan/apose
+  size: 832x1216
+  seed: 1151012
+  prompt_prose: Hand-painted 2D point-and-click adventure game character figure for a cut-out animation rig, full
+    body head to toe, standing alone on a plain light grey background, bold ink outlines and flat cel shading, even
+    flat lighting. Siobhan MacRae, an adult Scottish werewolf pop singer in her mid twenties with an unmistakable
+    wolf muzzle, a black nose, bright amber eyes, a small closed-mouth grin, tall furry wolf ears and a wild shaggy
+    mane of russet brown hair merging into the fur down her neck and arms. She wears a big studded black leather
+    collar, a ripped faded band T-shirt, a red tartan mini kilt, torn black tights and chunky black platform boots.
+    She stands in a relaxed neutral A-pose in three-quarter view turned toward the right, feet planted a little apart,
+    both arms hanging slightly away from her sides with open empty clawed hands, every limb clearly separated from her
+    body. Cheerful and ready.
+- key: mc-rig-siobhan-heads
+  lane: krea2
+  entity: monstrique-cast
+  title: Siobhan MacRae rig source, talk head sheet, three heads (matches mc-rig-siobhan-apose)
+  asset: monstress-convention/rig/siobhan/heads
+  size: 1344x768
+  seed: 1151013
+  prompt_prose: Hand-painted 2D cartoon character head sheet for lip-sync animation on a plain light grey background,
+    bold ink outlines and flat cel shading, three head-and-shoulders studies of the same scruffy werewolf woman side
+    by side, all at the same size and angle in three-quarter view turned toward the right, her amber eyes open in all
+    three. On the left a cheeky face with her muzzle closed in a small grin. In the middle the same face mid-word with
+    her jaws open wide on an ah sound, her fangs and pink tongue showing. On the right the same face with her lips
+    pushed into a small round oh. Siobhan MacRae, an adult Scottish werewolf singer with a wolf muzzle, a black nose,
+    tall furry ears, a wild russet brown mane and a big studded black leather collar in every study. Bouncy and loud.
+- key: mc-rig-nyx-apose
+  lane: krea2
+  entity: monstrique-cast
+  title: Nyx Sable rig source, neutral A-pose full body (matches mc-ch5-nyx-stage)
+  asset: monstress-convention/rig/nyx/apose
+  size: 832x1216
+  seed: 1151014
+  prompt_prose: Hand-painted 2D point-and-click adventure game character figure for a cut-out animation rig, full
+    body head to toe, standing alone on a plain light grey background, bold ink outlines and flat cel shading, even
+    flat lighting. Nyx Sable, an adult were-panther choreographer in her mid twenties with an unmistakable sleek black
+    panther head, short rounded ears, a velvety black muzzle with her mouth closed, narrow golden-green eyes and dark
+    fur with faint rosette spots, a long black feline tail hanging behind her. She wears sharp asymmetric black
+    avant-pop tailoring with one angular high shoulder, slim trousers, chrome buttons and pointed black ankle boots.
+    She stands in a relaxed neutral A-pose in three-quarter view turned toward the right, feet planted a little apart,
+    both arms hanging slightly away from her sides with open empty hands, the tail clear of her legs, every limb
+    clearly separated from her body. Poised and composed.
+- key: mc-rig-nyx-heads
+  lane: krea2
+  entity: monstrique-cast
+  title: Nyx Sable rig source, talk head sheet, three heads (matches mc-rig-nyx-apose)
+  asset: monstress-convention/rig/nyx/heads
+  size: 1344x768
+  seed: 1151015
+  prompt_prose: Hand-painted 2D cartoon character head sheet for lip-sync animation on a plain light grey background,
+    bold ink outlines and flat cel shading, three head-and-shoulders studies of the same sleek panther woman side by
+    side, all at the same size and angle in three-quarter view turned toward the right, her golden-green eyes open in
+    all three. On the left a cool face with her black muzzle closed. In the middle the same face mid-word with her
+    jaws open wide on an ah sound, neat white fangs showing. On the right the same face with her lips pursed into a
+    small round oh. Nyx Sable, an adult were-panther with a black panther head, short rounded ears, dark fur with
+    faint rosette spots and the high angular black collar of her tailored jacket in every study. Precise and dry.
+- key: mc-rig-albina-apose
+  lane: krea2
+  entity: monstrique-cast
+  title: Albina 'Allie Gator' rig source, neutral A-pose full body (matches mc-ch5-albina-stage)
+  asset: monstress-convention/rig/albina/apose
+  size: 832x1216
+  seed: 1151016
+  prompt_prose: Hand-painted 2D point-and-click adventure game character figure for a cut-out animation rig, full
+    body head to toe, standing alone on a plain light grey background, bold ink outlines and flat cel shading, even
+    flat lighting. Albina, known as Allie Gator, a giant upright adult albino alligator woman over six feet tall with
+    true alligator anatomy, a long pale snout with her jaw closed, creamy white scaled hide, pink eyes with heavy blue
+    eyeshadow, bright red lipstick, clawed hands and a huge thick tail resting on the ground behind her. She wears an
+    aging pink satin dressing gown, a moth-eaten white feather stole, a long string of pearls and a rhinestone crown.
+    She stands in a relaxed neutral A-pose in three-quarter view turned toward the right, feet planted a little apart,
+    both arms hanging slightly away from her sides with open empty clawed hands, the gown sleeves loose, every limb
+    clearly separated from her body. Dignified and calm.
+- key: mc-rig-albina-heads
+  lane: krea2
+  entity: monstrique-cast
+  title: Albina 'Allie Gator' rig source, talk head sheet, three heads (matches mc-rig-albina-apose)
+  asset: monstress-convention/rig/albina/heads
+  size: 1344x768
+  seed: 1151017
+  prompt_prose: Hand-painted 2D cartoon character head sheet for lip-sync animation on a plain light grey background,
+    bold ink outlines and flat cel shading, three head-and-shoulders studies of the same giant albino alligator woman
+    side by side, all at the same size and angle in three-quarter view turned toward the right, her pink eyes open in
+    all three. On the left a grand face with her long jaws closed in a red-lipsticked smile. In the middle the same
+    face mid-word with her long jaws open wide on an ah sound, rows of blunt teeth and a pink tongue showing. On the
+    right the same face with her red lips pushed forward into a small round oh at the tip of her snout. Albina, a
+    faded old-Hollywood star with creamy white scaled hide, heavy blue eyeshadow, a moth-eaten white feather stole,
+    pearls and a tilted rhinestone crown in every study. Operatic and expressive.
