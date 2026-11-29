@@ -229,6 +229,9 @@ with a hint.
   (Reworked from "thin proof" under no fail states; approved 2026-11-29 PT.)
 - *Ten Percent Forever*: take Odette's bribe to bury it. Rich, damned, and Violet never forgives you.
 
+Each ending's consequences play as an epilogue on its ending card (t-010, Kind Robots
+`utils/monstressConvention/epilogues.ts`): who pays for the choice differs, and nobody loses the case.
+
 ## The gratitude system ("a monster woman can be very grateful")
 
 - **Flirt** is a verb. Anyone may be flirted with. Responses scale with that character's
@@ -344,3 +347,4 @@ how the Larry-style staging works between cutscenes: **ART-PIPELINE.md** (2026-1
 Chapter 1 ships at **Vignette** tier. The full six-chapter game is a **Saga** and grows tier by tier
 through `projects/playbook-kit/DESIGN-BRIEF.md` after playtests. Romance and moment counts go into
 the kit spec only when their scenes exist.
+Measured play length per chapter and the growth ceilings are in **SAGA-GROWTH-BUDGET.md** (t-010).

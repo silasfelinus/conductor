@@ -92,3 +92,9 @@
 - FRANCHISE-HISTORY continuity: from 2017 the billed "Laguna" is a licensed look-alike.
 - Kind Robots: Laguna's gameplay sheet is her pregnant bayou present, and her pin-ups keep the 1974 glamour. Delta and Cherie Brine have sheets with opt-in mature pin-ups. The children are never model sheets.
 
+
+## 2026-11-29 PT — Finale consequences, scrapbook ledger, title trailer, Saga budget (t-010)
+- Kind Robots: each of the five Chapter Six front pages now plays an epilogue on its ending card (Odette and Violet, the Countess, Marta, the erased stars, The Unwashed Truth, Norb, Iris, then Gavin and, mature edition with romance shown, the relationships kept). Last Call is the sourced truth and the elbow; Little Miss Somebody puts every name back sixty years late; Little Miss Scapegoat clears Marta in print and costs her her privacy; Headline Too Early is sued, frozen and survives on forty thousand subscribers; Ten Percent Forever leaves the Countess uncharged, Marta suspected, the stars still erased with Iris paid for it, and Violet never forgiving. Cards react to Violet's fee, favours done, Gavin reported, the Countess's portrait and Marta's say-so; nothing gates.
+- A scrapbook **Ledger** tab fills in from evidence across all six chapters: eight eras (the 1963 roadshow and the seven albums, which now also unlock the Albums tab's hidden history), 24 cast pages, 11 secrets (six Harker Files) and 12 of Odette's deals, plus an Aftermath page per printed finale. Locked pages show spoiler-free hints; only the unmasking's page names the killer.
+- A nine-shot spoiler-free title trailer on the front (delivered room paintings and two vector cards; skippable, pausable, reduced-motion aware) honours the existing Title trailer setting; the kit trailer gets four beats.
+- SAGA-GROWTH-BUDGET.md: measured completionist play per chapter (≈6.6 h general, ≈7.9 h mature) and the ceilings for future growth. Human playtest timings come in t-012/t-013.
