@@ -2,11 +2,11 @@
 
 Task t-002; complements DESIGN-BRIEF.md, IDENTITY-SYSTEM.md and RECRUIT-AND-ROMANCE-BIBLE.md. Refs silasfelinus/kind_robots#4181. This is private development canon for the remaining authored routes, not a claim of runtime or art delivery.
 
-## Runtime baseline, 2026-11-28
+## Runtime baseline, 2026-11-29
 
-Kind Robots main has 16 STUDENTS in rules.ts, including Vesna, Bram, Femi and Cyrus, with LATE_RECRUIT_INTROS and SOCIAL_CAST profiles; verifyCometCityAcademy.test.ts exercises their recruitment, field assignment and saves. Do not re-create those people. The recruit bible's authored-only labels predate this implementation. Eight romanceable adults, two negotiated triads and six original night-three friends remain canonical; faculty is never romanceable. The existing 48 signature IDs and legacy migration table in specialPowers.json are authoritative; the six field families below are capabilities, not new character identities.
+Kind Robots main has 16 STUDENTS in rules.ts, including Vesna, Bram, Femi and Cyrus, with LATE_RECRUIT_INTROS and SOCIAL_CAST profiles; verifyCometCityAcademy.test.ts exercises their recruitment, field assignment and saves. Do not re-create those people. The recruit bible now records all sixteen as runtime recruits; see merged #6126 and #6134 for individualized recruitment and social scenes. Eight romanceable adults, two negotiated triads and six original night-three friends remain canonical; faculty is never romanceable. The existing 48 signature IDs and legacy migration table in specialPowers.json are authoritative; the six field families below are capabilities, not new character identities.
 
-campaign.ts contains 30 daily anchors, eight mastermind plans and three named accomplices per plan. cityMap.ts contains 12 campus and 12 city sites in a reciprocal connected graph. The industrial-foundry/media-spire edge occurs twice in both adjacency lists; remove the duplicate, not the connection. Keep all landmark IDs and map projections. Existing tests cover reciprocity and reachability; add unique adjacency and projected edge IDs.
+campaign.ts contains 30 daily anchors, eight mastermind plans and three named accomplices per plan. cityMap.ts contains 12 campus and 12 city sites in a reciprocal connected graph. Merged #6087 removed the duplicate Industrial Foundry/Media Spire edge without removing the connection. The graph retains 24 connected nodes and 40 distinct undirected roads, with reciprocal adjacency and unique projected-road IDs covered by tests.
 
 finishAcademy in rules.ts presently has eight full-term titles and four separate simulation titles. The latter cannot satisfy the twelve full-term target.
 
@@ -51,6 +51,19 @@ Band windows: 1 = days 1–7; 2 = 8–14; 3 = 15–21; 4 = 22–28; 5 = 29–30.
 
 ## Twelve full-term endings
 
+The eight implemented full-term outcomes below are the retained baseline. The four authored additions in the following table bring the design total to twelve; implementation and reachability belong to t-006 and t-009.
+
+| Existing title | Current saved-state prerequisite | Civic resolution |
+| --- | --- | --- |
+| THE SHIELD CHANGES HANDS | Unearned support, zero exposed accomplice operations, non-share choice | Mastermind gains the shield towers. |
+| A CITY WITH A THOUSAND KEYS | Share; earned support | Districts take independent shield keys; coordination suffers. |
+| THE BROKEN GRID | Share; unearned support | Fragmented allies cannot coordinate the grid. |
+| THE TRANSMITTER GOES DARK | Evacuate; earned support | The transmitter and towers go dark; residents rebuild their defenses. |
+| THE LAST DANCE LEAVES BY BOAT | Protect; earned support | Guests escape while the ballroom and streets sustain damage. |
+| THE MUSIC AFTER GLASS | Protect or evacuate; unearned support, with exposed evidence | Rescue proceeds without enough coordinated support. |
+| MASTER OF THE SHIELD | Command; earned support | Centralized control survives at the cost of independent safety. |
+| THE PRICE OF A SINGLE SWITCH | Command; unearned support, with exposed evidence | The centralized solution fails to deliver the promised safety. |
+
 Retain the eight existing titles and save keys. Existing branches distinguish success/failure for share, rescue and command, successful transmitter destruction and total mastermind takeover. The four additions below are narrower, earned outcomes, not renames or mere romance epilogues. Implementation must preserve the old eight's reachability, the actual day-30 ballroom disaster and the existing legacy simulation. Exact threshold tuning belongs to t-006 and must be validated from untouched seeds, not fabricated state.
 
 | New ending | Required history and choice | Civic result and tradeoff | Original painting subject |
@@ -62,6 +75,18 @@ Retain the eight existing titles and save keys. Existing branches distinguish su
 
 Evaluate these only on their corresponding final choice and only after the earned-support test; preserve total mastermind takeover for weak, evidence-free non-share choices. Derive prerequisites from existing saved guestPlan, plotEvidence, betrayal, districtSecrets and tacticalHistory rather than adding invented save flags. Inspect the exact runtime types when implementing. Add four independent ending art slots and provenance requests; temporary stand-ins are not delivered plates. Maintain yearbook/archive validation and achievement counts, explicitly separate simulation and full-term collections, and verify every old and new title through real 30-day traces.
 
-## Remaining evidence
+## Design acceptance and downstream ownership
 
-This document supplies the missing five-band route and four-ending authoring specifications. It does not implement those choices or queue/render their art. Update the existing recruit bible's status when consolidating t-002; complete relationship/follower art and verify all required source and runtime evidence before closing t-002. Do not relabel authored rows as playable. t-005 owns location/relationship integration, t-006 owns the complete campaign endings, t-007/008 own delivered art, t-009/010 own complete seeded and independent QA. Human playtesting follows the completed agent-owned roadmap.
+The finite t-002 deliverable is the authored design, not another whole-game release gate. The canonical design is distributed across this file, [DESIGN-BRIEF.md](DESIGN-BRIEF.md), [IDENTITY-SYSTEM.md](IDENTITY-SYSTEM.md), [RECRUIT-AND-ROMANCE-BIBLE.md](RECRUIT-AND-ROMANCE-BIBLE.md), and the typed campaign and map catalogs in Kind Robots. These sources are complementary, not alternate requirements.
+
+| Design requirement | Evidence |
+| --- | --- |
+| Thirty-day, five-band story | Thirty distinct daily anchors in `campaign.ts`; days 29 and 30 are the actual guest-list crisis and prom. Band windows defined above. |
+| Six power families | 30 field/band rows, each with two materially different interventions and costs, plus the ordinary-tool alternative requirement. |
+| Six original prototype IDs | Mina, Sol, Imani, Ash, Nix, Kit retain their original IDs in `STUDENTS`; the first friend uses those six, and legacy saves retain the original twelve contacts. |
+| Sixteen recruits and adult relationships | Cast bible lists all sixteen; eight romanceable adults, two separately negotiated triads, fifteen social profiles. #6126 and #6134 merged. |
+| Twenty-four coherent locations | `cityMap.ts` defines twelve campus and twelve city sites; #6087 preserves forty unique reciprocal roads and shared coordinates. |
+| Eight mastermind schemes | `CAMPAIGN_VILLAINS` contains eight plans, each with a physical method, clue, countermeasure, fall and coup, and three independently motivated accomplices. |
+| Twelve causally distinct full-term endings | Eight implemented baseline designs plus four new conditional authored designs above. The four simulation endings are excluded. |
+
+The work is not twelve shipped endings or sixty shipped power routes. t-005 retains the actual sixty location-card and relationship scene implementation, including the sixty power interventions and non-power alternatives; t-006 owns the complete thirty-day runtime and twelve full-term endings; t-007/t-008 own delivered relationship, location, patrol and ending art; t-009/t-010 own seeded reachability and independent visual/consent QA. No requirement is waived, and the final t-011 agent-owned playtest handoff remains separate from subsequent human feedback.
