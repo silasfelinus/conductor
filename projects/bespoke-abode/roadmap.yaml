@@ -52,7 +52,9 @@ tasks:
     note: >-
       FOR SILAS: soft checkpoint, nothing is blocked on it. Read DESIGN-BRIEF.md and
       ASSET-PIPELINE.md; confirm or rename the working title "Bespoke Abode" and redirect scope if
-      wanted. Development proceeds in parallel.
+      wanted. Development proceeds in parallel. Gate re-checked 2026-11-29: project opened 2026-11-28, so the
+      7-day default-recommendation window has not elapsed; keep the soft gate.
+    gate_rechecked: '2026-11-29'
   - id: t-003
     milestone: m1
     title: "Asset pilot: choose the house isometric lane and lock the item prompt block"
@@ -250,7 +252,7 @@ tasks:
   - id: t-017
     milestone: m3
     title: "Public route and external sharing release"
-    status: needs-human
+    status: waiting
     owner: null
     passes: 0
     stakes: irreversible
@@ -258,4 +260,6 @@ tasks:
     depends_on: [t-016]
     note: >-
       FOR SILAS: public Play route, nav/highlights and public gallery/contest exposure need
-      explicit release approval.
+      explicit release approval. Gate re-checked 2026-11-29: set waiting because t-016 is not done;
+      the publish approval still applies once it is released.
+    gate_rechecked: '2026-11-29'
