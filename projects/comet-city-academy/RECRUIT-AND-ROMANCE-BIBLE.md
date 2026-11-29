@@ -4,13 +4,13 @@
 
 **Everyone here is an adult.** The graduating class is 18 or older. City recruits are older adults with their own jobs and lives. **Faculty and staff are never romanceable.** Professor Veda Cross can be a field ally, but the academy's power over students rules out romance (DESIGN-BRIEF: "consent cannot be … coerced by teacher/student power"). Romance stays PG-13 and non-sexual. It is never required to save the city, and rewards can never buy it.
 
-**Runtime status.** The twelve people marked **runtime** exist in Kind Robots `utils/cometAcademy/rules.ts` (`STUDENTS`). Eleven of them are in `relationships.ts` (`SOCIAL_CAST`), each with:
+**Runtime status.** All sixteen people marked **runtime** exist in Kind Robots `utils/cometAcademy/rules.ts` (`STUDENTS`). Fifteen of them are in `relationships.ts` (`SOCIAL_CAST`), each with:
 - a voice;
 - a dilemma, a help scene and field terms;
 - a private moment, an infirmary bedside scene and a boundary;
 - machine-checked compatibility rules.
 
-The four marked **authored** are designs only. They are not yet recruitable, they have no art, and they must not be counted as playable until a runtime PR and seeded tests land.
+Vesna, Bram, Femi and Cyrus are now recruitable; #6126 delivered distinct introductions for all sixteen and guards for unavailable recruits. #6134 delivered 83 individualized relationship scenes and finale callbacks for all fifteen social profiles. Both merged with green gameplay contracts. Professor Cross remains a night ally, not a social or romantic route. These runtime counts do not establish art delivery or every five-band narrative variant.
 
 ## Compatibility rules (runtime contract)
 
@@ -21,7 +21,7 @@ Each romanceable person reads the player through declarative rules on **form** (
 - **kindred**: changes what they say when invited. It never skips a step.
 - **curious**: the default when nothing in the player's record draws or worries them.
 
-The Followers screen shows mutual affinity as the player's trust (0–5) next to this read. A date always needs at least two separate days after the first invitation, and either person can step away at any time without a mechanical penalty.
+The Followers screen shows mutual affinity as the player's trust (0–5) next to this read. An invitation and date always require separate eligible social days, and either person can step away at any time without a mechanical penalty.
 
 ## The sixteen
 
@@ -39,10 +39,10 @@ The Followers screen shows mutual affinity as the player's trust (0–5) next to
 | 10 | **Tessel Mire** (he/him) | runtime | anomaly · elemental | Skyport | Tall, willowy, dusky blue alien skin, luminous freckles | Yes | Partner once on the roster | Must stay free to go home; kindred with elemental; wary above danger 8 | Translates only the kind cloud shapes |
 | 11 | **Jo Mercer** (they/them) | runtime | city · technopathy | Media Spire | Warm ochre skin, short neon-magenta hair, patched navy leather jacket | Yes | Partner, sidekick once on the roster | Never buries a story about power; kindred with Unmask; wary of Shelter | Broadcasts "Live From Bed Four" |
 | 12 | **Lark Sato** (he/him) | runtime | city · empathy | Civic Hospital | Light brown skin, short messy dark hair, teal flight suit, rust scarf | Yes | Partner once on the roster | Closed above danger 18; wary of famous heroes; kindred with villains | Reads his own chart upside down, shares his pudding |
-| 13 | **Vesna Duarte** (she/her) | authored | academy · empathy | Ethics Hall | Tall, angular, deep olive skin, silver-streaked undercut, immaculate council blazer | Not planned | Partner | The glamorous student-council fixer. She trades favours with both the dean and the mastermind's accomplices and will defect if the player shames her in public | Runs council business from the bed and resents every minute |
-| 14 | **Bram Kowalczyk** (he/him) | authored | academy · kinetic | Theater Wing | Big, soft-bodied, ruddy pale skin, red beard, sequinned prom-committee sash | Not planned | Partner, sidekick | The prom organizer whose decoration budget unknowingly paid for a transmitter part. He can expose it on day 29 or be blamed for it | Keeps asking whether the chandelier was delivered |
-| 15 | **Femi Ilunga** (they/them) | authored | academy · elemental | Student Dormitory | Short, wiry, dark brown skin, shaved sides with copper beads, oversized hand-me-down cape | Not planned | Sidekick | Wants to be a sidekick but dreads becoming a symbol. They leave if the player puts their face on a poster without asking | Refuses visitors until the bruises fade, then wants all the gossip |
-| 16 | **Cyrus Adeyemi** (he/him) | authored | city · kinetic | Waterfront Market | Thirties, broad, heavyset, brown skin, shaved head, flour-dusted apron over an old hero vest | Not planned | Partner | A trans man and retired independent hero ("Short Order") who cooks nights at the market diner. He recruits only after the player shows up for a non-emergency shift | Brings you soup, which is worse than being injured himself |
+| 13 | **Vesna Duarte** (she/her) | runtime | academy · empathy | Ethics Hall | Tall, angular, deep olive skin, silver-streaked undercut, immaculate council blazer | Not planned | Partner | The glamorous student-council fixer. She trades favours with both the dean and the mastermind's accomplices and will defect if the player shames her in public | Runs council business from the bed and resents every minute |
+| 14 | **Bram Kowalczyk** (he/him) | runtime | academy · kinetic | Theater Wing | Big, soft-bodied, ruddy pale skin, red beard, sequinned prom-committee sash | Not planned | Partner, sidekick | The prom organizer whose decoration budget unknowingly paid for a transmitter part. He can expose it on day 29 or be blamed for it | Keeps asking whether the chandelier was delivered |
+| 15 | **Femi Ilunga** (they/them) | runtime | academy · elemental | Student Dormitory | Short, wiry, dark brown skin, shaved sides with copper beads, oversized hand-me-down cape | Not planned | Sidekick | Wants to be a sidekick but dreads becoming a symbol. They leave if the player puts their face on a poster without asking | Refuses visitors until the bruises fade, then wants all the gossip |
+| 16 | **Cyrus Adeyemi** (he/him) | runtime | city · kinetic | Waterfront Market | Thirties, broad, heavyset, brown skin, shaved head, flour-dusted apron over an old hero vest | Not planned | Partner | A trans man and retired independent hero ("Short Order") who cooks nights at the market diner. He recruits only after the player shows up for a non-emergency shift | Brings you soup, which is worse than being injured himself |
 
 **Diversity check (romanceable eight):** three she/her (Mina, Imani, Mara), three they/them (Nix, DRIFT-9, Jo) and two he/him (Tessel, Lark). Bodies include plus-size, sturdy, broad-shouldered, slender, lab-grown and alien. All eight are open to the player whatever the player's gender. Body descriptions repeat `TEAM_LOOKS` so art stays consistent.
 
@@ -72,8 +72,10 @@ Saves are validated by replaying the recorded choices, so a beat cannot be skipp
 
 **Consequences in play:** a committed triad on one dispatch team adds +1 coordination, beside the existing field-partner and sidekick bonuses. Prom epilogues name all three people and the terms they chose. Declines and pauses change nothing else.
 
-## Still open for t-002 and t-005
+## Downstream delivery and acceptance
 
-- Bring the four authored recruits (#13–16) into runtime, with intro sites, recruitment events, defection conditions and art.
-- Give the eight romances date and breakup variants across the five narrative bands. The t-005 "eight romance routes" target is relationship *scene* coverage across the month. The underlying eight routes and two throuples now exist.
-- Add relationship-art states (neutral, joyous, angry, afraid, hurt, injured) for all sixteen through the project's ArtJob ledger.
+- t-005: integrate the five-band relationship variants and individualized follower arcs, including the four newer recruits' authored conflicts and conditions. The underlying eight romance routes and two triads exist; do not conflate this with complete monthly scene coverage.
+- t-007 and t-008: deliver and attach the neutral, joyous, angry, afraid, hurt and injured artwork where applicable, with real ArtJob provenance.
+- t-009 and t-010: exercise full seeded runs and independently review the relationship, consent and viewport behavior. The final playtest handoff remains t-011.
+
+The canonical cast design is complete; these downstream tasks retain the actual remaining implementation, art and acceptance requirements.
