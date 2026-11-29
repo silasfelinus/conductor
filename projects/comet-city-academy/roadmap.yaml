@@ -63,7 +63,7 @@ milestones:
   - id: m1
     title: "FOUNDATION - cast, lore, choice systems"
     weight: 20
-    status: in-progress
+    status: done
   - id: m2
     title: "PLAYABLE - console experience and deterministic engine"
     weight: 35
@@ -439,25 +439,16 @@ tasks:
   - id: t-002
     milestone: m1
     title: "Write 30-day cast/power/romance villain and connected-map bible"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261129T2108Z-comet-t002-f8q4n6
     claimed_at: '2026-11-29T21:07:07.581Z'
-    updated: '2026-11-29T21:08:23.935Z'
+    updated: '2026-11-29T21:56:33.858Z'
     passes: 0
     stakes: reversible
-    note: |-
-      Thirty-day five-band bible: six power families with week-specific unique approaches, 16 recruits, eight romanceable adults, two mutually negotiated triad arcs, 24 geographically coherent sites, eight villain plans and twelve endings; reconcile six prototype IDs. 16/16 recruits authored, four (Vesna Duarte, Bram Kowalczyk, Femi Ilunga, Cyrus Adeyemi) received a runtime onboarding slice at e2b40c8d, but verify merge/runtime before claiming all 16 playable. Preserve six night-three friends and twelve legacy contacts. Remaining full story bible, week-specific powers, villain plans, endings and relationship/follower art. Read actual authored bibles and linked source history instead of starting over. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-002.
+    note: >-
+      Thirty-day five-band bible: six power families with week-specific unique approaches, 16 recruits, eight romanceable adults, two mutually negotiated triad arcs, 24 geographically coherent sites, eight villain plans and twelve endings; reconcile six prototype IDs.
 
-      Scoped authoring increment at conductor commit 628468faa9d2ef2956e3fdde89c6fb808399abc4: 60 distinct power interventions with costs across six fields and five bands, four additional full-term ending designs with existing-save prerequisites and original painting subjects, verified runtime baseline. Structural matrix checks passed. Runtime implementation, art and complete QA remain; return ready after merge.
-
-      Conductor #8172 squash-merged 4b6f0d8bc19662410658e986060e3ac0d5f9e3c4 after all 24 latest checks completed successfully or appropriately skipped. Five-band route and four additional full-campaign finale bible is now canonical; remaining runtime integration, map correction and verified art are not completed. Partial scope; return ready.
-
-      Kind Robots commit a3c77139e9669d4a319dd8dc41a05d3132834149 removes two duplicate directed adjacency entries for the Foundry–Media Spire road. Source graph validation confirms 24 connected sites, 40 unique undirected edges unchanged, reciprocal unique adjacency, campus 13 nodes/20 roads and town 14 nodes/21 roads. Permanent tests guard projected IDs, unique neighbors and no self-roads. Full CI pending. Partial t-002; return ready after merge.
-
-      Kind Robots #6087 merged 42aece61a323750d84c45cade708a94e784af4d7. All 17 latest-head checks completed successfully or appropriately skipped, including branch prune and gameplay contracts. Graph correction delivered; 24 connected sites and 40 unique reciprocal edges preserved. Partial t-002; remaining content and art scope.
-
-      Conductor commit 4c4ec57d6edc72297027a0dbbf88631e191954ad consolidates the finite design acceptance matrix: thirty anchors, 60 authored power interventions, 16 runtime recruits, eight romance routes, two triads, 24 connected sites, eight mastermind plans, twelve full-term ending designs and six original prototype IDs. Updates obsolete cast and map status, explicitly retains all runtime, art and QA deliverables under t-005/006/007/008/009/010/011. On green merge complete the authored t-002 milestone and unblock t-005; do not imply the game is finished.
+      Full history: projects/comet-city-academy/HISTORY.md#t-002
   - id: t-003
     milestone: m2
     title: "Build 30-day day/night map, dispatch, relationship and save engine"
@@ -487,7 +478,7 @@ tasks:
   - id: t-005
     milestone: m3
     title: "Author 30 daily anchors, 60 location cards and relationship scenes"
-    status: waiting
+    status: ready
     depends_on: t-002
     owner: null
     passes: 0
@@ -500,18 +491,18 @@ tasks:
   - id: t-006
     milestone: m3
     title: "Deliver days 1-30, eight villain plans, prom and twelve earned endings"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261129T2158Z-comet-t006-y8m4q2
     claimed_at: '2026-11-29T21:56:58.850Z'
     depends_on: t-004
     passes: 0
     stakes: reversible
-    note: >-
-      Complete thirty-day escalating story, days twenty-nine and thirty prom/graduation climax,
-      eight villain-specific destroy-city schemes with differentiated resolution and at least twelve
-      full end states spanning hero/villain/rogue, relationship and sidekick variants; trace every
-      ending prerequisite.
+    note: |-
+      Complete thirty-day escalating story, days twenty-nine and thirty prom/graduation climax, eight villain-specific destroy-city schemes with differentiated resolution and at least twelve full end states spanning hero/villain/rogue, relationship and sidekick variants; trace every ending prerequisite.
+
+      Kind Robots commit d91b60460254863edec5a6784ebad57a6b552ab8 implements four authored coalition finales using existing earned support, exposed operations, district secrets, guest plan, reconciled betrayer and lieutenant settlement history. Retains eight original and four simulation endings and existing thresholds. Yearbook routes, achievement/archive catalog and four art prompt slots extended. Boundary fixtures authored; full CI pending. Return ready after merge for untouched-seed reachability of all twelve real endings; art delivery belongs to t-008.
+    updated: '2026-11-29T21:58:29.620Z'
   - id: t-007
     milestone: m3
     title: "Deliver academy key, map, follower emotion and injury art"

@@ -699,7 +699,7 @@ tasks:
   - id: t-032
     milestone: m6
     title: "Gen-2 2-2: Kelpglass Shallows"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -707,7 +707,9 @@ tasks:
       Canonical beat sheet: GEN2-WORLDS.md 2-2; new authored course, not a reused placeholder. 2-2 Kelpglass Shallows (level, new, underwater, 4 min). Introduce the Tidecoat: glass-kelp forests, with currents as rivers. Mid: an air-bell pocket. Sub: a wreck's hold. Secret: the Gear is behind a current only the Tidecoat can swim against. Cobalt blocks later add a resting floor. Wildwater, "Low Tide": the water drains in two seconds and every fish flops as a bouncy platform, so she runs where she swam. Test: a current slalom past cork crabs that unplug vents in bursts. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
       kind_robots#6169 merged at 3c77339d after all 18 applicable exact-head checks passed on dee88526 (Prettier autofix skipped). Delivered the first authored Kelpglass Shallows course (code 2-kelp) at map node 2-2, which was previously coming soon: Tidecoat on the dry harbour shelf, a glass-kelp slalom (stalks rising from the seabed and trailing from the surface), a seabed river current carrying her east, a dry air-bell mid checkpoint entered through its floor with tokens and a spare oilskin for respawns, the Golden Gear at the dead end of a sealed channel whose outflowing current she must swim against, and a shore goal. New StageDef.flooded, glassKelp and currents (with silt-streak rendering); node-bound Gen-2 courses share one NODE_COURSES map. Real-input regression verifyCabinetSavePlumberKelpglass (in the Save Plumber contract workflow) covers wiring, layout, slalom, river drift, bell checkpoint, current push-back, the Gear behind the current, shore clear and air-bell respawn. Measured real-input clear with Gear: 1521 ticks (25.4 s), well short of the 4-minute target. Partial scope, back to ready. Remaining: wreck's-hold sub-area, Low Tide Wildwater and Pearl, cork-crab vent current slalom test, Cobalt resting floor, Tidecoat-only gating against Gurgle, course length toward 4 min, painted kelp/bell art and cues, device evidence. Production deployment unverified.
-    updated: '2026-11-29T21:45:59Z'
+
+      Wreck's-hold sub-area for Kelpglass Shallows on kind_robots branch worker/save-the-plumber-t-032-wreck-q7r2 head ed5cbb3a; PR opening, CI pending.
+    updated: '2026-11-29T21:56:04Z'
     owner: worker
     claimed_by: kelp-20261129T2145-q7r2
     claimed_at: '2026-11-29T21:45:59Z'
