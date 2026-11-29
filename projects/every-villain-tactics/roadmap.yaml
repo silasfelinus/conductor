@@ -500,11 +500,11 @@ tasks:
   - id: t-021
     milestone: m3
     title: "Ship 48 power-specific playable origin opening battles"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261129T112400Z-evt-t021-e82a
     claimed_at: '2026-11-29T11:24:00Z'
-    updated: '2026-11-29T11:24:00Z'
+    updated: '2026-11-29T11:25:00Z'
     depends_on: [t-005, t-017]
     passes: 0
     stakes: reversible
@@ -556,6 +556,8 @@ tasks:
       KR f4b855b4b483036451ebf1bfda95a20583c94bb6 adds 78 actual-spawn playthroughs for 39 environmental origins in both allegiances, using legal movement, power, rescue, enemy turns and scripted scenes. Logs intervention, evacuations, earned outcomes and action counts; successful outcomes require intervention, full evacuation and valid save. CI pending; no win count claimed. Remaining nine origins and failed-route remediation stay open.
 
       KR #6138 merged e901e1b12c9e8899694c29540be9f514742c3a9d; exact-head 5bf5c61 checks green. Job 141205747164 reports 74/78 earned origin wins, Bell and Door and Probability of Panic failed both allegiances. Nine additional origins remain. Partial return ready.
+
+      KR ecc396638a126d5888124c3ec04036e8ad4722ce extracts the existing earned origin playthrough driver and adds the nine bespoke early origins, including dynamic legal ally targeting for Valcourt and the clocktower timing mechanic. Asserts the 96 attempts exactly match the canonical 48-stage by two-allegiance matrix and the 48 unique verified arena images. Prior verified baseline 74/78 wins. Full runtime CI pending; no new wins claimed; failures and rendered acceptance remain open.
   - id: t-022
     milestone: m3
     title: "Build 48 villain-owned lairs with changing tactical environments"
