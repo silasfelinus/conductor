@@ -1,13 +1,13 @@
 # Roadmap Audit
 
-Generated: `2026-11-29T21:13:06.041103+00:00`
+Generated: `2026-11-29T18:44:21.336201+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
-- **100** roadmaps, **11** active + **14** playtest + **15** continuous projects, **3318** tasks
-- **266 ready**, **181 waiting**, **34 needs-human**, **16 claimed/review**, **2728 done**
+- **100** roadmaps, **11** active + **14** playtest + **15** continuous projects, **3293** tasks
+- **252 ready**, **178 waiting**, **34 needs-human**, **19 claimed/review**, **2717 done**
 - Findings: **0 errors**, **31 warnings**, **129 informational**
 
 ## Project inventory
@@ -17,17 +17,17 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 1 | `save-the-plumber` | active | software | 55 | 19 | 0 | 1 | 20 / 95 |
 | 2 | `kind-pinball` | finished | software | 0 | 0 | 0 | 0 | 35 / 35 |
 | 3 | `zuzu-lair` | paused | software | 1 | 4 | 2 | 0 | 8 / 15 |
-| 4 | `kr-arcade` | active | software | 20 | 30 | 0 | 1 | 140 / 191 |
+| 4 | `kr-arcade` | active | software | 18 | 31 | 0 | 3 | 139 / 191 |
 | 5 | `zuzu-showdown` | paused | software | 3 | 0 | 0 | 0 | 29 / 32 |
 | 6 | `memory-dungeon` | active | software | 29 | 16 | 0 | 0 | 35 / 80 |
 | 7 | `cthulhuquarium` | playtest | software | 0 | 0 | 1 | 0 | 107 / 110 |
 | 8 | `kind-economy` | paused | software | 1 | 4 | 1 | 0 | 22 / 28 |
-| 9 | `comet-city-academy` | active | software | 12 | 10 | 0 | 1 | 28 / 51 |
+| 9 | `comet-city-academy` | active | software | 11 | 11 | 0 | 2 | 27 / 51 |
 | 10 | `butterfly-gallery` | finished | software | 1 | 0 | 0 | 0 | 34 / 35 |
 | 11 | `art-archive` | finished | software | 2 | 2 | 0 | 0 | 40 / 44 |
-| 12 | `crystal-street` | active | software | 0 | 0 | 0 | 1 | 25 / 26 |
+| 12 | `crystal-street` | active | software | 0 | 2 | 0 | 1 | 23 / 26 |
 | 13 | `hybridizer` | playtest | software | 0 | 0 | 2 | 0 | 9 / 11 |
-| 14 | `every-villain-tactics` | active | software | 15 | 14 | 0 | 2 | 22 / 54 |
+| 14 | `every-villain-tactics` | active | software | 4 | 7 | 0 | 2 | 15 / 29 |
 | 15 | `monstress-convention` | active | software | 4 | 2 | 0 | 0 | 21 / 27 |
 | 16 | `mandarin-tutor` | paused | software | 1 | 0 | 0 | 0 | 30 / 31 |
 | 17 | `bespoke-abode` | active | software | 5 | 8 | 1 | 0 | 3 / 17 |
