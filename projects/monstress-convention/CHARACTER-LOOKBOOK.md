@@ -24,6 +24,12 @@ The characters are all adults. **Apparent age does not equal chronological age.*
 - **Personality:** sweet, overmanaged and secretly a Siobhan fan; stiff rehearsed idol poses and a laminated cue card.
 - **Game:** a Chapter 5 witness (one route to Siobhan's alibi); stage figure in CH5-SIX-DECADES-R1, no rig yet.
 
+## Hettie Hex · keeper of Hex & Giggles (canonical 2026-11-29 PT)
+- **Status:** adult, about 55, the witch who runs Hex & Giggles, the occult novelty and costume shop "which gossips". Introduced in Chapter 6 (kind_robots#6137); Silas approved her with the rest of the finale on 2026-11-29 PT: *"All things approved."*
+- **Look:** plump and cheerful, rosy cheeks, a frizzy purple beehive with a tiny crooked black witch hat pinned on top, cat-eye glasses on a beaded chain; hand-knitted orange cardigan covered in novelty pins over a black dress, black shop apron with a little embroidered bat, striped stockings, pointed black boots; often holding a beige telephone receiver on a curly cord.
+- **Personality:** nosy, warm and delighted to share a secret; she remembers every costume order and every phone call.
+- **Game:** a Chapter 6 witness (one route to the costume-order proof); stage figure `mc-ch6-hettie-stage` in CH6-LAST-CALL-AGAIN-R1 (krea2, job 78959), no rig yet.
+
 ## Nyx Sable · the were-panther frenemy
 - **Status:** adult female were-panther, formerly Siobhan's Pack bandmate and songwriting partner. She is not a 1960s Monstrique founder or a secret replacement for Roxie.
 - **Look:** unmistakable sleek panther head and ears, dark spotted fur that catches light, feline posture and tail, angular avant-pop clothing. No human face with painted-on spots.
