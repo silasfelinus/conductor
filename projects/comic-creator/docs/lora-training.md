@@ -36,6 +36,12 @@ pm2 save
 Optional: `setx KR_LORA_TRAIN_HOURS "22-7"` (then restart the app from a new shell) starts trainings only overnight.
 An agent can queue a training the same way the page does: `POST /api/lora/training` with `submit: true`.
 
+The five Zuzu cast LoRAs are adopted into LoRA Studio (kind_robots migration `20261128130000`). Their training
+sets go back into `images/lora/<trigger>/` through `scripts/export_lora_sets_to_studio.py`, the *LoRA Studio
+dataset export* workflow (dry run first, then `write`), which renders each spec image the way
+`build_lora_dataset.py` did and attaches it to the LoRA, so Retrain works. A spec trigger with no LoRA yet (the
+MONSTRIQUE leads) arrives as a draft.
+
 ## What an agent builds
 
 ```
