@@ -1,0 +1,264 @@
+# Bespoke Abode (working title): isometric home-decorating game, user-directed 2026-11-29 PT.
+# Design: DESIGN-BRIEF.md. Asset production plan: ASSET-PIPELINE.md.
+# Playtest-readiness requirements: docs/agents/main-game-standard.md (sandbox: contests,
+# collection and photo album stand in for story endings).
+project: bespoke-abode
+kind: software
+autonomous: true
+goal: >-
+  Ship Bespoke Abode, an image-first single-screen isometric decorating game where players build,
+  dye, resize and arrange 1,200+ themed item variants across goth, villain, opulent, kawaii,
+  conventional and treehouse rooms, share homes, enter themed contests, and return for quests and
+  achievements, with an admin/superkate Request Desk that feeds the roadmap; verified on phone,
+  tablet and desktop, with public release separately gated.
+notes_from_silas: |
+  2026-11-29 PT NEW PROJECT (verbatim): "New kind robots/conductor project: bespoke designer app. Users can build and decorate homes, share them, and submit them for themed judging. We need a styling front end. Settings; achievements, the designer itself, and assets that can be changed in color and size and moved in space with different size and orientation settings. This will be a fake 3D isometric perspective, I would like ideas for how this can be generated so we aren't spending forever generating 3D assets. Room styles should include goth/haunted house, evil villain, opulent, kawaii, conventional, treehouse….we're looking for a 2d sims or animal crossing or dressmaker, but focusing on decorating, not characters. Game should have a aaa feel. Video game, not a webapp, image first design. Single screen displays. Achievements, music, art, animations, front page, settings, chat, daily and weekly quests, and an impressive number of items to decorate with. Admin and superkate should get a special screen option that lets us request more features and items, they will get auto added to roadmap."
+  Working title "Bespoke Abode" and slug bespoke-abode were chosen by the scaffolding agent; Silas may rename the display title (the slug stays).
+milestones:
+  - id: m1
+    title: "SHAPE — brief, asset pipeline, house art style"
+    weight: 15
+    status: in-progress
+  - id: m2
+    title: "BUILD — designer, catalog, sharing, contests, quests, Request Desk"
+    weight: 65
+    status: not-started
+  - id: m3
+    title: "POLISH — main-game standard, device QA, playtest handoff"
+    weight: 20
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Write the design brief and the asset pipeline plan"
+    status: done
+    owner: null
+    passes: 0
+    stakes: reversible
+    updated: '2026-11-29T20:00:00Z'
+    note: >-
+      DESIGN-BRIEF.md (screens, six launch themes, decorating model, sharing and judging, Request
+      Desk, quests, achievements, AAA presentation) and ASSET-PIPELINE.md (fixed iso camera, auto
+      cut-out/anchor/dye-mask, two-render facings with mirroring, runtime dye shader, S/M/L and
+      3-slice stretch, textured room shell, Kontext theme re-skins, code-driven animation, optional
+      image-to-3D escalation). Pilot art ledgers art/PILOT-ROUND-1.yaml (items) and
+      art/PILOT-ROUND-1-TEXTURES.yaml (room-shell textures) queued with auto_submit.
+  - id: t-002
+    milestone: m1
+    title: "Confirm scope and working title with Silas"
+    status: needs-human
+    owner: null
+    passes: 0
+    stakes: reversible
+    soft_gate: true
+    gate_reason: creative-approval
+    note: >-
+      FOR SILAS: soft checkpoint, nothing is blocked on it. Read DESIGN-BRIEF.md and
+      ASSET-PIPELINE.md; confirm or rename the working title "Bespoke Abode" and redirect scope if
+      wanted. Development proceeds in parallel.
+  - id: t-003
+    milestone: m1
+    title: "Asset pilot: choose the house isometric lane and lock the item prompt block"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    lane: art
+    note: >-
+      art/PILOT-ROUND-1.yaml renders the same 12 items, two per launch theme, and
+      art/PILOT-ROUND-1-TEXTURES.yaml six wallpaper/floor textures, each in krea2 and Z-Image. When renders land: compare iso angle
+      consistency, clean neutral background (cut-out quality), dyeable flat colour regions and
+      theme readability at thumbnail size; record ArtImage ids and the chosen lane and prompt
+      block in ASSET-PIPELINE.md section 1. Queue a Kontext back-view check on the two
+      directional winners. Done when one lane and prompt block are fixed with evidence.
+  - id: t-004
+    milestone: m2
+    title: "Console shell: animated front page, settings and screen router at /admin/bespoke-abode"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    lane: build
+    note: >-
+      Impressive designed front end first (AGENTS.md): one-screen console shell with an animated
+      isometric diorama front page (Continue, New Home, Contests, Gallery, Quests, Achievements,
+      Settings), slide/flip transitions, settings sheet (volumes, mute, reduced motion,
+      colour-blind-safe UI, grid snap, double-confirmed reset), admin-gated preview route. Use
+      pilot art when delivered, otherwise ArtImage placeholders, never SVG game art. Verify
+      390x844, 768x1024 and 1440x900 with no overflow.
+  - id: t-005
+    milestone: m2
+    title: "Isometric designer engine: room shell, grid, placement, facings, sizes, lighting, undo"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    lane: build
+    note: >-
+      Three.js orthographic iso camera (existing dependency) or Canvas 2D, per ASSET-PIPELINE.md
+      sections 3, 5 and 6: textured wall/floor planes, room size and rotation with wall cut-away,
+      floor/wall/surface sockets, footprint depth sorting, four facings with mirroring, S/M/L
+      tiers, 3-slice stretch, day/dusk/night grading with lamp pools, undo/redo, autosave.
+      Unit tests for depth sort, footprint collision and facing/mirror mapping.
+  - id: t-006
+    milestone: m2
+    title: "Asset post-process: cut-out, anchor, dye masks and item manifest"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    lane: build
+    depends_on: [t-003]
+    note: >-
+      Script per ASSET-PIPELINE.md section 2 and 4: background removal, alpha trim, bottom-centre
+      anchor, k-means dye-channel RGB mask, manifest rows from ledger metadata (archetype,
+      footprint, mount, channels, facing strategy), output under
+      kind_robots public/bespoke-abode/items/. Idempotent; tests on fixture images.
+  - id: t-007
+    milestone: m2
+    title: "Dye system: luminance-preserving shader, palettes, gradients and the item inspector"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    lane: build
+    depends_on: [t-005, t-006]
+    note: >-
+      WebGL recolour within mask channels keeping luminance; solid, metallic, ombre and rainbow
+      gradient dyes; palettes as data with unlock flags; right-hand inspector (dye, size,
+      rotation, flip, layer, lock, duplicate, delete).
+  - id: t-008
+    milestone: m2
+    title: "Launch catalog: six themed item sets, room-shell textures and screen art"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    lane: art
+    depends_on: [t-003]
+    note: >-
+      Ledgers per theme (haunted/goth, evil villain, opulent, kawaii, conventional, treehouse):
+      about 40 archetype items each with directional back views via Kontext, 6-10 seamless
+      textures each, screen backgrounds, contest/quest/achievement art. Conventional set first,
+      then Kontext re-skins per ASSET-PIPELINE.md section 7. Target 240 base items and 1,200+
+      placeable variants. Wire delivered items through t-006.
+  - id: t-009
+    milestone: m2
+    title: "Catalog drawer, homes with multiple rooms and account-backed saves"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    lane: build
+    depends_on: [t-005]
+    note: >-
+      Category/theme drawer with search, filters and favourites; home overview cutaway; room
+      add/rename/remove; account-backed revisioned saves with local fallback (follow the shared
+      arcade save pattern used by MONSTRIQUE), size caps, conflict handling.
+  - id: t-010
+    milestone: m2
+    title: "Gallery, home visits, reactions and photo mode"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    lane: build
+    depends_on: [t-009]
+    note: >-
+      Opt-in publishing (private by default), read-only iso visits, react/favourite/follow,
+      photo-mode image export and share link. CHILD accounts only in moderated safe-listed
+      spaces; user text through the existing moderation path. External publication stays gated.
+  - id: t-011
+    milestone: m2
+    title: "Themed contests and judging"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    lane: build
+    depends_on: [t-010]
+    note: >-
+      Weekly theme briefs with room caps and required tags; submit a room; blind pairwise voting
+      rounds plus star categories (theme fit, colour harmony, originality); optional kind AI
+      judge critiques from Kind Robots bots; trophies placeable in homes and a winners hall.
+      Reuse Challenge/ChallengeSubmission where they fit. No paid entry or real prizes.
+  - id: t-012
+    milestone: m2
+    title: "Daily and weekly quests, earn-only coins and unlocks"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    lane: build
+    depends_on: [t-009]
+    note: >-
+      Three daily and three weekly server-seeded quests per Pacific day/week, streak track,
+      earn-only coins, unlockable themes, palettes, room sizes and extra rooms. Server-validated
+      progress; no fail states.
+  - id: t-013
+    milestone: m2
+    title: "Achievements (24+), collection book and photo album"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    lane: build
+    depends_on: [t-009]
+    note: >-
+      Live achievement catalog records with generated badge art, badge wall with locked
+      silhouettes, per-theme collection completion, album of photo-mode shots.
+  - id: t-014
+    milestone: m2
+    title: "Music, sound, animation polish and the shared chat room"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    lane: build
+    depends_on: [t-004]
+    note: >-
+      Per-theme music loops (procedural WebAudio first), UI sound set, place/drop/dye/rotate
+      animations, ambient particles per theme, emissive item layers; register an Abode room in
+      the shared kr-group-chat (utils/community/rooms.ts), do not fork it.
+  - id: t-015
+    milestone: m2
+    title: "Request Desk for admin and superkate, auto-feeding the roadmap"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    lane: build
+    depends_on: [t-004]
+    note: >-
+      Screen visible only to admins and the superkate account, enforced server-side (admin role or
+      the superkate user id; client username checks only hide the button). Feature/item/theme/bug
+      requests with optional reference image create a Todo (category AGENT, linked to the
+      bespoke-abode Project, tagged abode-request). Conductor side: document in this project that
+      a worker actioning an abode-request Todo appends a roadmap task (features) or a row in
+      art/ITEM-REQUESTS.yaml (items), then records the task id on the Todo. Status list on the
+      screen. Server tests for the access check.
+  - id: t-016
+    milestone: m3
+    title: "Main-game standard audit, accessibility and device QA"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    lane: qa
+    depends_on: [t-007, t-008, t-010, t-011, t-012, t-013, t-014, t-015]
+    note: >-
+      Audit against docs/agents/main-game-standard.md, Playwright at 390x844, 768x1024 and
+      1440x900, no overflow or page errors, keyboard and touch placement, reduced motion,
+      colour-blind-safe UI, save round trip. Then playtest handoff.
+  - id: t-017
+    milestone: m3
+    title: "Public route and external sharing release"
+    status: needs-human
+    owner: null
+    passes: 0
+    stakes: irreversible
+    gate_reason: publish
+    depends_on: [t-016]
+    note: >-
+      FOR SILAS: public Play route, nav/highlights and public gallery/contest exposure need
+      explicit release approval.

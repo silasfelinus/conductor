@@ -37,6 +37,7 @@ Silas, 2026-11-11 PT, in session:
 - Every Villain Tactics
 - MONSTRIQUE (`monstress-convention`)
 - Deepheart (`deepheart`)
+- Bespoke Abode (`bespoke-abode`; a decorating sandbox, so themed contests, the collection book and photo album stand in for story endings and branching)
 - Kind Tarot (the public `tarot-studio` reader at `/play/tarot`; Silas, 2026-11-27 PT. The admin studio stays a non-game tool.)
 
 A new full-length game joins this list when it's created. Paused or finished main games
