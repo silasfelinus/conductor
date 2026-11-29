@@ -73,3 +73,104 @@ def test_pilot_ledgers_name_a_kept_lane_for_every_shipped_asset():
             assert subject.get("asset", "").startswith(("items/", "surfaces/"))
         jobs.extend(exporter.export_jobs(data["subjects"], Path("/nonexistent")))
     assert len(jobs) == 18
+
+
+def test_manifest_lists_only_shipped_subjects_with_metadata(tmp_path):
+    shipped = tmp_path / "public/bespoke-abode/items"
+    shipped.mkdir(parents=True)
+    (shipped / "goth-skull-stool.webp").write_bytes(b"x")
+    surfaces = tmp_path / "public/bespoke-abode/surfaces"
+    surfaces.mkdir(parents=True)
+    (surfaces / "goth-stone-floor.webp").write_bytes(b"x")
+    subjects = [
+        {
+            "key": "goth-skull-stool",
+            "keep_lane": "zimage",
+            "asset": "items/goth-skull-stool",
+            "art": {"zimage": {"art_image_id": 7}},
+            "abode": {
+                "title": "Skull's Stool",
+                "theme": "haunted",
+                "category": "seating",
+                "mount": "floor",
+                "footprint": [1, 1],
+                "symmetric": True,
+                "glows": False,
+                "surface": 0,
+            },
+        },
+        {
+            "key": "goth-unshipped",
+            "keep_lane": "zimage",
+            "asset": "items/goth-unshipped",
+            "art": {"zimage": {"art_image_id": 8}},
+            "abode": {"title": "x", "theme": "haunted", "mount": "wall"},
+        },
+        {
+            "key": "texture-goth-stone-floor",
+            "keep_lane": "krea2-texture",
+            "asset": "surfaces/goth-stone-floor",
+            "art": {"krea2-texture": {"art_image_id": 9}},
+            "abode": {"title": "Goth Stone Floor", "theme": "haunted", "part": "floor"},
+        },
+    ]
+    items, surfaces_rows = exporter.manifest_rows(subjects, tmp_path)
+    assert [row["key"] for row in items] == ["goth-skull-stool"]
+    assert items[0]["fit"] == 0.92 and items[0]["artImageId"] == 7
+    assert surfaces_rows[0]["key"] == "goth-stone-floor"
+    text = exporter.render_manifest(items, surfaces_rows)
+    assert "title: 'Skull\\'s Stool'" in text
+    assert "export const CATALOG_MANIFEST_ITEMS: AbodeItem[] = [" in text
+    assert "part: 'floor'" in text
+    empty = exporter.render_manifest([], [])
+    assert "CATALOG_MANIFEST_ITEMS: AbodeItem[] = []" in empty
+
+
+def test_catalog_ledgers_carry_game_metadata():
+    for name in ("ITEMS", "WALL", "RUGS"):
+        data = yaml.safe_load(
+            (ROOT / f"projects/bespoke-abode/art/CATALOG-ROUND-1-{name}.yaml").read_text()
+        )
+        for subject in data["subjects"]:
+            meta = subject["abode"]
+            assert meta["theme"] in {"haunted", "villain", "opulent", "kawaii", "conventional", "treehouse"}
+            assert meta["mount"] in {"floor", "surface", "wall", "rug"}
+            assert len(meta["footprint"]) == 2
+
+
+def test_dye_mask_separates_fabric_from_trim_regardless_of_shading():
+    image = Image.new("RGBA", (60, 40), (0, 0, 0, 0))
+    for x in range(40):
+        for y in range(30):
+            shade = 120 + (y * 3)
+            image.putpixel((x, y), (20, shade, 40, 255))
+    for x in range(40, 60):
+        for y in range(30):
+            image.putpixel((x, y), (200, 160, 40, 255))
+    mask = exporter.dye_mask(image)
+    assert mask.getpixel((5, 2))[:3] == (255, 0, 0)
+    assert mask.getpixel((5, 28))[:3] == (255, 0, 0), "shadowed fabric stays main"
+    assert mask.getpixel((50, 10))[:3] == (0, 255, 0), "gold trim is its own channel"
+    assert mask.getpixel((5, 35))[3] == 0
+
+
+def test_manifest_attaches_back_views_to_their_front(tmp_path):
+    items_dir = tmp_path / "public/bespoke-abode/items"
+    items_dir.mkdir(parents=True)
+    for name in ("home-desk", "home-desk-back"):
+        (items_dir / f"{name}.webp").write_bytes(b"x")
+    meta = {"title": "Desk", "theme": "conventional", "mount": "floor", "footprint": [2, 1]}
+    subjects = [
+        {"key": "home-desk", "keep_lane": "z", "asset": "items/home-desk", "art": {"z": {"art_image_id": 1}}, "abode": meta},
+        {
+            "key": "home-desk-back",
+            "keep_lane": "k",
+            "asset": "items/home-desk-back",
+            "art": {"k": {"art_image_id": 2}},
+            "abode": {**meta, "back_of": "home-desk"},
+        },
+    ]
+    items, _ = exporter.manifest_rows(subjects, tmp_path)
+    assert [row["key"] for row in items] == ["home-desk"]
+    assert items[0]["back"] == "/bespoke-abode/items/home-desk-back.webp"
+    assert "back: '/bespoke-abode/items/home-desk-back.webp'" in exporter.render_manifest(items, [])
