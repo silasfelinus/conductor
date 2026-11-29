@@ -1,0 +1,61 @@
+name: LoRA Studio dataset export
+
+# Puts a LORA-SETS.yaml training set into Kind Robots LoRA Studio
+# (scripts/export_lora_sets_to_studio.py): images/lora/<trigger>/ plus captions,
+# attached to that trigger's site LoRA. Dry run lists what would be uploaded.
+
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: 'LoRA set spec'
+        required: true
+        default: projects/comic-creator/issues/zuzu-koala-assassin-01/LORA-SETS.yaml
+        type: string
+      only:
+        description: 'Character keys, space-separated (empty = all)'
+        required: false
+        default: ''
+        type: string
+      mode:
+        description: 'Run mode'
+        required: true
+        default: dry-run
+        type: choice
+        options:
+          - dry-run
+          - write
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lora-studio-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KR_BASE_URL: https://kindrobots.org
+      KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+      SPEC: ${{ inputs.spec }}
+      ONLY: ${{ inputs.only }}
+      MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml "Pillow>=10,<13"
+      - name: Export
+        run: |
+          case "$SPEC" in
+            projects/*.yaml) ;;
+            *) echo "spec must be a projects/**.yaml path"; exit 1 ;;
+          esac
+          args=("$SPEC")
+          for key in $ONLY; do args+=(--only "$key"); done
+          if [[ "$MODE" != "write" ]]; then args+=(--dry-run); fi
+          python3 scripts/export_lora_sets_to_studio.py "${args[@]}"
