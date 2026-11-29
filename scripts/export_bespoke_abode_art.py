@@ -39,6 +39,7 @@ from PIL import Image
 PUBLIC_DIR = Path("public/bespoke-abode")
 ITEM_EDGE = 512
 SURFACE_EDGE = 512
+ICON_EDGE = 256
 ALPHA_FLOOR = 12
 
 
@@ -55,8 +56,8 @@ def export_jobs(subjects, kind_robots: Path, force: bool = False):
         if not image_id:
             continue
         kind = asset.split("/", 1)[0]
-        if kind not in ("items", "surfaces"):
-            raise ValueError(f"{subject.get('key')}: asset must start items/ or surfaces/")
+        if kind not in ("items", "surfaces", "icons"):
+            raise ValueError(f"{subject.get('key')}: asset must start items/, surfaces/ or icons/")
         target = kind_robots / PUBLIC_DIR / f"{asset}.webp"
         if target.exists() and not force:
             continue
@@ -226,6 +227,7 @@ def manifest_rows(subjects, kind_robots: Path):
                 "mask": f"/bespoke-abode/{asset}.mask.webp" if mask_file.exists() else None,
                 "back": backs.get(subject["key"], (None, None))[0],
                 "backMask": backs.get(subject["key"], (None, None))[1],
+                "reward": meta.get("reward"),
             }
         )
     return items, surfaces
@@ -250,6 +252,7 @@ def render_manifest(items, surfaces) -> str:
             + (f"    mask: {ts_string(row['mask'])},\n" if row.get("mask") else "")
             + (f"    back: {ts_string(row['back'])},\n" if row.get("back") else "")
             + (f"    backMask: {ts_string(row['backMask'])},\n" if row.get("backMask") else "")
+            + (f"    reward: {ts_string(row['reward'])},\n" if row.get("reward") else "")
             + "  },\n"
         )
 
@@ -333,7 +336,7 @@ def main(argv=None) -> int:
     from export_shifting_lands_cards import load_image
 
     session = None
-    if any(kind == "items" for _, _, kind, _ in jobs):
+    if any(kind in ("items", "icons") for _, _, kind, _ in jobs):
         from rembg import new_session
 
         session = new_session("isnet-general-use")
@@ -344,6 +347,9 @@ def main(argv=None) -> int:
             quality = 86
             target.parent.mkdir(parents=True, exist_ok=True)
             dye_mask(out).save(mask_target(target), "WEBP", lossless=True)
+        elif kind == "icons":
+            out = fit(trim_alpha(cut_out(image, session)), ICON_EDGE)
+            quality = 88
         else:
             out = image.convert("RGB").resize((SURFACE_EDGE, SURFACE_EDGE), Image.LANCZOS)
             quality = 84

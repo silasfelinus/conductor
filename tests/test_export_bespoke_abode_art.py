@@ -174,3 +174,32 @@ def test_manifest_attaches_back_views_to_their_front(tmp_path):
     assert [row["key"] for row in items] == ["home-desk"]
     assert items[0]["back"] == "/bespoke-abode/items/home-desk-back.webp"
     assert "back: '/bespoke-abode/items/home-desk-back.webp'" in exporter.render_manifest(items, [])
+
+
+def test_icons_export_without_entering_the_manifest(tmp_path):
+    subject = {
+        "key": "ui-coin",
+        "keep_lane": "z",
+        "asset": "icons/coin",
+        "art": {"z": {"art_image_id": 7}},
+    }
+    jobs = exporter.export_jobs([subject], tmp_path)
+    assert [(key, kind) for key, _, kind, _ in jobs] == [("ui-coin", "icons")]
+    assert jobs[0][3] == tmp_path / "public/bespoke-abode/icons/coin.webp"
+    assert exporter.manifest_rows([subject], tmp_path) == ([], [])
+
+
+def test_manifest_carries_trophy_reward_gate(tmp_path):
+    items_dir = tmp_path / "public/bespoke-abode/items"
+    items_dir.mkdir(parents=True)
+    (items_dir / "trophy-gold.webp").write_bytes(b"x")
+    subject = {
+        "key": "trophy-gold",
+        "keep_lane": "z",
+        "asset": "items/trophy-gold",
+        "art": {"z": {"art_image_id": 3}},
+        "abode": {"title": "Gold", "theme": "conventional", "mount": "surface", "reward": "contest-gold"},
+    }
+    items, _ = exporter.manifest_rows([subject], tmp_path)
+    assert items[0]["reward"] == "contest-gold"
+    assert "reward: 'contest-gold'" in exporter.render_manifest(items, [])
