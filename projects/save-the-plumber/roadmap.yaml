@@ -960,19 +960,18 @@ tasks:
   - id: t-052
     milestone: m6
     title: "Gen-2 4-c: Cobalt Chapel"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 4-c; new authored course, not a reused placeholder.
-      4-c Cobalt (blue) | 4-h ⇢ inside the mirror | Dams, underwater floors, current breaks | 2-2, 2-4, 6-3, 8-1, sky-1 | | 6-c Rose (pink) | 6-2 ⇢ the dead glowpipe | Crystal bridges that stay solid unlit; chase rails | 6-2, 6-4, 7-2, 7-4, 8-3, sky-4 |
-      Verify switch and permanent saved effect, cache revisit and chapel-free routes; target 60–90 seconds.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 4-c; new authored course, not a reused placeholder. 4-c Cobalt (blue) | 4-h ⇢ inside the mirror | Dams, underwater floors, current breaks | 2-2, 2-4, 6-3, 8-1, sky-1 | | 6-c Rose (pink) | 6-2 ⇢ the dead glowpipe | Crystal bridges that stay solid unlit; chase rails | 6-2, 6-4, 7-2, 7-4, 8-3, sky-4 | Verify switch and permanent saved effect, cache revisit and chapel-free routes; target 60–90 seconds. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      App branch worker/save-the-plumber-t-052-cobalt-d83a6f at 2d858f7d adds the 568-column Cobalt Chapel with four opposing-current basins, Tidecoat checkpoints and water-sealing valve, persistent floors in Kelpglass, Moonpool, Echo Sluice and Reservoir Assault, and a saved current break in Kelpglass. Real-input swim and saved effects regressions added; geometry and scoped diff inspected. Runtime CI pending. Partial t-052; remaining cache revisit, Sky-1 integration, original art and device/route acceptance remain.
     claimed_by: 20261129-cobalt-t052-d83a6f
     claimed_at: '2026-11-29T23:29:15+00:00'
-    updated: '2026-11-29T23:29:15+00:00'
+    updated: '2026-11-29T23:33:05+00:00'
   - id: t-053
     milestone: m6
     title: "Gen-2 4-f: Calliope Keep"
