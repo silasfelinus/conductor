@@ -59,3 +59,10 @@ Gate re-triage 2026-11-20 PT (reviewer session 2026-11-20T1800Z-reviewer-q72wqt)
 Zuzu in Gilded Art Nouveau with SuperKate's shape and Zuzu's in-world cast LoRA fixed. Release plan: a playable
 digital experience ready for human playtests; print and the giftshop are off this roadmap.
 <!-- note:end t-002 -->
+
+## t-017 — Audit Kind Tarot against the main-game standard and record Met/Partial/Missing with owners
+
+<!-- note:begin t-017 -->
+One acceptance table (projects/tarot-studio/docs/ACCEPTANCE.md) auditing each docs/agents/main-game-standard.md row against main and production evidence: title/landing, settings, account-backed saves, 12 achievements, scrapbook, endings (adapt: completed readings and chart milestones), customizable characters (birth profiles), replay hooks (daily reading, packs, streaks), art-first single-screen console, original generated art AND icons (replace emoji/glyph stand-ins such as the ✦ and ☽ marks), sound and music, complete testing. Each Partial/Missing row names its owning task (t-004, t-012..t-016, t-018, t-019) or adds one finite task. Not a second task ledger.
+2026-11-29 UTC: audit written at projects/tarot-studio/docs/ACCEPTANCE.md. Met: settings, characters (birth profiles + reader choice), replay hooks, sound. Adapted: endings (spreads x readers x cards; reader portraits). Partial: landing art, saves (account push blocked by a writeLocal recursion until kind_robots#6124), achievement badge receipts, scrapbook (no reading journal), console art, testing. Missing: original art and icons (placeholder faces; glyph/emoji stand-ins listed). Owners: t-004, t-018, t-019, new t-021, t-009; signed-in/device observations transfer to the t-020 playtest.
+<!-- note:end t-017 -->
