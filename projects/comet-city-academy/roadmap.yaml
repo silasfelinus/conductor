@@ -570,10 +570,7 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Illustrate all patrol, location, relationship and ending branches"
-    status: review
-    owner: worker
-    claimed_by: 20261130T1032Z-comet-t008-e71a9f
-    claimed_at: '2026-11-30T10:32:00Z'
+    status: ready
     depends_on: t-006
     passes: 0
     stakes: reversible
@@ -593,7 +590,9 @@ tasks:
       Kind Robots #6207 merged 167ef02d91e104765419e6f89c394ddd7ce25967; exact head 30d5f2a3bf787aeb3ed56ff8cd03b3949d60e4fb has 16 successful checks and expected autofix skip including prune. All 24 verified return images wired through private loader. Sixteen new jobs 79477-79492 are DONE with images 282692-282707; media proof and attachment remain.
 
       Conductor commit 261352f75a88d115fbdf3827838b0a999c821827 extends the existing private canonical media proof workflow for all sixteen DONE late-location/finale ArtImages 282692-282707, reusing the authenticated source/runtime/visibility helper with count guard and receipt-only checkpoint. No new jobs or publication. Post-merge proof and game attachment remain; return ready after green merge.
-    updated: '2026-11-30T10:33:58+00:00'
+
+      Conductor #8253 merged at 0a31e15981f59b4691b8ab9f830e68560186c21a after green CI. Authenticated private media proof run 46407982923 started; the 16 images are DONE but no VERIFIED receipt yet. Return ready for actual proof and runtime attachment, without new generation.
+    updated: '2026-11-30T11:20:10+00:00'
   - id: t-009
     milestone: m4
     title: "Graph and simulate every ending, power, villain, romance and injury branch"
