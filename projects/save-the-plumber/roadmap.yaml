@@ -245,8 +245,8 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Produce illustrated world art, enemy animation, sound and cinematics"
-    status: claimed
-    updated: '2026-11-29T23:48:03Z'
+    status: ready
+    updated: '2026-11-30 00:25:00+00:00'
     depends_on: [t-002, t-006]
     passes: 0
     stakes: reversible
@@ -264,9 +264,8 @@ tasks:
       Added real Pinia cabinet browser coverage for cold audio unlock, actual mixer mute and volume, and preference reload. App branch worker/save-the-plumber-t-012-audio-browser-e7k3, commit 9eb607c. CI pending; remaining art and device audio acceptance stay open.
 
       PR kind_robots#5711 merged; real cabinet audio unlock and persistent settings browser coverage added. Remaining cinematics and asset verification stay open.
-    owner: worker
-    claimed_by: 2026-11-29T23-58-00Z-stp-calm-motion-q7x2
-    claimed_at: '2026-11-29T23:48:03Z'
+
+      Partial t-012: kind_robots#6190 merged at 3979b2a3 after all latest-head checks completed successfully. Calm motion (still camera, defaulted from prefers-reduced-motion) now holds story cinematic panels still and stops the boss tell shake; cabinet Motion switch and Settings "Calm motion" toggle added, with assertions in verifySavePlumberReading. Rendered asset delivery verification and device audio acceptance remain open.
   - id: t-013
     milestone: m5
     title: "Whole-campaign playtests, fairness and device verification"
