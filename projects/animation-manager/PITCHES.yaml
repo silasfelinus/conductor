@@ -3019,3 +3019,16 @@ pitches:
         verification:
           - headless Chromium render at 1280x800 over a full build/sweep/pour cycle with clicks and click-to-sweep, 390x844 with click, reduced-motion 800x500 and unmount, no page errors, ~37-60 fps (software raster)
           - eslint, prettier, audit:icons and verifyAnimationCatalog clean; vue-tsc clean for changed files; registered in stores/animationCatalog.ts; all PR checks green
+  - id: cafe-window-rain
+    title: Café Window Rain
+    status: in-review
+    priority: 99
+    surprise: A rainy night through a fogged café window where condensation beads and raindrops merge by area, heavy drops break loose, wander down, swallow beads, shed bead trails and wipe clear channels through fog that slowly re-mists over a blurred street of sodium lamps, a stuttering neon sign and passing headlights; a breath sometimes fogs a patch for a finger doodle; the pointer wipes the glass, click taps drops loose.
+    builds:
+      - version: 1
+        status: in-review
+        component: components/screenfx/cafe-window-rain.vue
+        pull_request: silasfelinus/kind_robots#6218
+        verification:
+          - headless Chromium render at 1280x800 for 22 s with pointer wipe and click, 390x844 with click, reduced-motion 800x500 and unmount, no page errors, ~60 fps
+          - eslint, prettier, audit:icons and verifyAnimationCatalog clean; all 12 PR checks green incl. TypeScript; registered in stores/animationCatalog.ts
