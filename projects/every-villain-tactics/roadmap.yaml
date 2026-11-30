@@ -784,11 +784,8 @@ tasks:
   - id: t-041
     milestone: m3
     title: "Alien: build eight distinct playable villain lairs"
-    status: review
-    owner: worker
-    claimed_by: 20261130T025100Z-evt-t041-5a91
-    claimed_at: '2026-11-30T02:51:00Z'
-    updated: '2026-11-30T02:53:00Z'
+    status: ready
+    owner: null
     depends_on: [t-004, t-005, t-017]
     passes: 0
     stakes: reversible
@@ -796,6 +793,9 @@ tasks:
       Use the canonical alien signatures in identityCampaignStages.json. Deliver eight actual authored maps and objectives with changing terrain/cover, secrets, cinematic consequences, reusable editor/runtime routing, and distinct verified original art (queue only genuine gaps). Each must have legal playable combat and save validation; test representative cross-matchings. No metadata-only close. Existing t-022 owns final all-family integration and cross-match acceptance.
 
       KR a19165a058193fc42f5aa529d564cf4eb76be6a5 adds eight Alien lair studio maps with four hold-zone, three rescue and one survival objective, authored terrain and timed hazards, secrets, choices, distinct evidence endings, temporary painted plates and both-perspective save/load assertions. Static coordinates checked against walls, spawns and collapse/prop overlap. CI pending; original art, specialized mechanics, owner/crew placement, launcher and earned acceptance remain. Partial return ready.
+
+      2026-11-29 PT: kind_robots#6200 merged at ebb2847c after all 14 applicable exact-head checks on 679e73ad completed successfully (Prettier autofix skipped), including Contract verifiers and seeded tactics. Eight Alien lair maps with objectives, hazards, secrets and save/load assertions delivered; conductor #8239 queued their eight original paintings (requests only). Remaining: art delivery, specialized mechanics, owner/crew placement, launcher and earned acceptance. Partial; returned to ready.
+    updated: '2026-11-30T04:16:28Z'
   - id: t-042
     milestone: m3
     title: "Psychic: build eight distinct playable villain lairs"
