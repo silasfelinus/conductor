@@ -264,3 +264,22 @@ def test_textures_are_made_seamless():
     assert wrap_gap(image) > 2
     assert wrap_gap(out) < 1.6
     assert abs(falloff(out)) < abs(falloff(image)) / 3
+
+
+def test_skipped_subjects_never_export_or_attach(tmp_path):
+    items_dir = tmp_path / "public/bespoke-abode/items"
+    items_dir.mkdir(parents=True)
+    for name in ("desk", "desk-back"):
+        (items_dir / f"{name}.webp").write_bytes(b"x")
+    meta = {"title": "Desk", "theme": "haunted", "mount": "floor", "footprint": [2, 1]}
+    front = {"key": "desk", "keep_lane": "z", "asset": "items/desk", "art": {"z": {"art_image_id": 1}}, "abode": meta}
+    back = {
+        "key": "desk-back",
+        "keep_lane": "k",
+        "asset": "items/desk-back",
+        "art": {"k": {"art_image_id": 2}},
+        "abode": {"back_of": "desk", "skip": "repainted"},
+    }
+    assert exporter.export_jobs([back], tmp_path, force=True) == []
+    items, _ = exporter.manifest_rows([front, back], tmp_path)
+    assert items[0]["back"] is None
