@@ -567,9 +567,9 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Illustrate all patrol, location, relationship and ending branches"
-    status: review
+    status: ready
     depends_on: t-006
-    owner: worker
+    owner: null
     passes: 0
     stakes: reversible
     note: |-
@@ -578,9 +578,9 @@ tasks:
       Inventory existing receipts and submit only missing late-location and ending art slots.
 
       Conductor commit e6038dbccfa02ee3d71e1e9efd8f59ed6c20e33f adds exactly sixteen private Krea 2 requests for the twelve newly merged late-location cards and four new real finale titles. Stable keys and literal prompts copied from main runtime sources. Existing 24 regular return paintings have DONE and VERIFIED receipts (ArtJobs 50826-50849 / ArtImages 258233-258256); do not regenerate them. They still require runtime attachment or export. New ledger is requests only; return ready after merge for receipts, media proof, attachment, and remaining branch coverage.
-    claimed_by: 20261130T0253Z-comet-t008-c2e8f1
-    claimed_at: '2026-11-30T02:53:45+00:00'
-    updated: '2026-11-30T03:00:20+00:00'
+
+      2026-11-29 PT: PR #8240 merged at 63016762 after all latest-head checks completed successfully. Sixteen late-location/finale requests are queued, not delivered. Partial; returned to ready for receipts, media proof, runtime attachment and remaining branch coverage.
+    updated: '2026-11-30T03:55:00+00:00'
   - id: t-009
     milestone: m4
     title: "Graph and simulate every ending, power, villain, romance and injury branch"
