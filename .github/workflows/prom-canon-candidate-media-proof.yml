@@ -12,6 +12,7 @@ on:
       - "tests/test_prom_canon_candidate_media.py"
       - "projects/comet-city-academy/art/CANON-ASHA-FOUR-ARM-REPAINT-2026-11-21.yaml"
       - "projects/comet-city-academy/art/CANON-OUTCOME-CORRECTIONS-2026-11-22.yaml"
+      - "projects/comet-city-academy/art/LATE-LOCATIONS-AND-FINALES-2026-11-29.yaml"
   workflow_dispatch:
 
 concurrency:
@@ -59,3 +60,9 @@ jobs:
             --ledger projects/comet-city-academy/art/CANON-OUTCOME-CORRECTIONS-2026-11-22.yaml:6 \
             --write-evidence --require-private \
             --checkpoint-message "chore: checkpoint six canon-outcome candidate media receipts [skip ci]"
+      - name: Verify sixteen completed late-location and finale paintings
+        run: |
+          python scripts/prove_private_media_ledgers.py \
+            --ledger projects/comet-city-academy/art/LATE-LOCATIONS-AND-FINALES-2026-11-29.yaml:16 \
+            --write-evidence --require-private \
+            --checkpoint-message "chore: checkpoint sixteen Prom campaign painting media receipts [skip ci]"
