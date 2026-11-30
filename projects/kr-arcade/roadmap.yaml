@@ -1604,17 +1604,18 @@ tasks:
   - id: t-097
     milestone: m8
     title: "Lantern Swarm depth slice 5: Lantern Duet and the extra modes"
-    status: ready
+    status: review
+    owner: worker
+    claimed_by: krarcade-t097-20261130-c24e9a
+    claimed_at: '2026-11-30T20:27:47.586Z'
+    updated: '2026-11-30T20:31:49.220Z'
     passes: 0
     stakes: reversible
     depends_on: t-096
-    note: >-
-      CABINETS.md section 14, Lantern Swarm (Galaga riff), slice 5 of 5: Lantern Duet and the extra modes. The
-      upgrade is "The Long Night Festival". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's
-      section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the
-      top applies. Code: kind_robots utils/arcade/games/ (registry slug lantern-swarm). Silas, 2026-10-11: "I
-      need an assessment done of the other arcade games. I want the same level of quality improvements, they
-      should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: |-
+      CABINETS.md section 14, Lantern Swarm (Galaga riff), slice 5 of 5: Lantern Duet and the extra modes. The upgrade is "The Long Night Festival". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug lantern-swarm). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+      Final modes staged at 3295ef9817d30e77bbc0c522cb2bbe1ba1461c81. Two independent seated lanterns, combined link beam, link break on hit, two-way capture and rescue, all-eight-zone Endless Night rotation with solo-only leaderboard, and cleared/seen Glow Gallery practice with saved best hits. Solo Watch checkpoint is not replaced by replay modes. Deterministic mode and save contracts authored. Verify final-head checks, actual cabinet controls and remaining scope; requeue concrete gaps, not human approval.
 
   - id: t-098
     milestone: m8
@@ -1811,46 +1812,22 @@ tasks:
   - id: t-110
     milestone: m8
     title: "Repair Rampage depth slice 1: A city with something in it"
-    status: review
-    owner: worker
+    status: done
     claimed_by: krarcade-t-110-20261130-6fb8c2
     claimed_at: '2026-11-30T12:22:35.060Z'
-    updated: '2026-11-30T12:24:50.447Z'
+    updated: '2026-11-30T20:27:44.525Z'
     passes: 0
     stakes: reversible
-    note: |-
-      CABINETS.md section 18, Repair Rampage (Rampage riff), slice 1 of 4: A city with something in it. The upgrade is "The Big Fix Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 1 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug repair-rampage). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: >-
+      CABINETS.md section 18, Repair Rampage (Rampage riff), slice 1 of 4: A city with something in it.
 
-      Partial slice 1 implementation: 25 authored towns in five regions and skyline parameters wired to game; remaining window, threat, chain and power-up systems still required.
-
-      PR silasfelinus/kind_robots#5582 merged as e6e9b366da1fc3cca75fe2b491c9414a1c996afc; 25 authored towns, regions, weather, skyline parameters and validation landed. All 14 applicable latest-head checks succeeded (Prettier autofix skipped). Partial scope only: window interactions, fix chains, rooftops, power-ups, threats, reserve robots, music and gameplay verification remain. Return to ready for the next implementation slice.
-
-      Added chain multipliers, floor completion bonuses and tower restoration rewards to Repair Rampage; partial slice, pending CI and further mechanics.
-
-      Partial Repair Rampage depth pass: fix-chain multipliers, floor and tower completion rewards merged in kind_robots PR #5583 (173d818). Remaining campaign mechanics are still unimplemented; keep task ready.
-
-      Partial window surprise slice: deterministic snack, toolbox and birthday cake pickups wired into broken windows with visible markers, charge and score rewards, and a 25-town contract test. Implementation PR pending CI; remaining t-110 mechanics still open.
-
-      2026-11-22 PT: Repair Rampage deterministic window pickups merged in kind_robots#5586 (b050ac1); 14 checks passed and optional autofix skipped. Continue t-110 with rooftop systems, threats, reserves and music.
-
-      Partial slice 1: activated five rooftop systems and four telegraphed environmental threats for Repair Rampage, with deterministic town checks. Code commit 0d0610ccadfcdd5dd821886aa366be050e9dd950; verify CI before merge.
-
-      Merged powered rooftops, four telegraphed hazards and seeded attract pilot in kind_robots#5591 (33fd1ab0a9ad75335a2d495cdc9a2c8a9476ab6f); all nine latest-head GitHub Actions checks passed. Partial slice 1; toolbox abilities, reserves, missing window surprises and music remain.
-
-      Partial Repair Rampage slice 1: six usable toolbox powers, three backup robots with oil-break recovery, electricity windows, elevator column bonus, original chiptune loop and deterministic gameplay tests. Implementation PR opening; CI and browser verification required before merge. Remaining window scenarios and full campaign work remain open.
-
-      2026-11-26 PT, Silas-directed finite-roadmap clearing: verified
-      https://github.com/silasfelinus/kind_robots/pull/5594 merged as partial scope. Complete
-      slice-one window interactions and verify tools, threats and recovery before advancing.
-      Returned to ready; no human approval or deployment inferred.
-
-      Repair Rampage remaining slice-one window surprises and rascal threat staged at d49e1e85cb6b8eb398057c7ed7e6feaf6d0c4212. Grandpa toolbox revisit, pipe push, bees and honey, balloon roof catch, radio drone repulsion, rascal toolkit, floor feedback and pigeon wiggle counterplay. Eleven encounters including existing timed kitten rescue; grumpy neighbour deferred to slice 2 as specified. Added deterministic tests. Verify CI and exact slice scope, including prior toolbox, rooftop, reserve and music implementations; no human playtest gate.
+      Full history: projects/kr-arcade/HISTORY.md#t-110
     implementation_pr: 'silasfelinus/kind_robots#5594'
 
   - id: t-111
     milestone: m8
     title: "Repair Rampage depth slice 2: The first two regions"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-110

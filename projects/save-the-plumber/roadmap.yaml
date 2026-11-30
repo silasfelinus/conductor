@@ -799,33 +799,31 @@ tasks:
   - id: t-039
     milestone: m6
     title: "Gen-2 3-1: Apricot Slope"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
-    claimed_by: 20261130T122200Z-plumber-apricot-8f6d2c
-    claimed_at: '2026-11-30T12:22:00Z'
-    updated: '2026-11-30T12:25:00Z'
+    updated: '2026-11-30T20:27:00Z'
     passes: 0
     stakes: reversible
     note: |-
       Canonical beat sheet: GEN2-WORLDS.md 3-1; extend Gen-1 spine 3-1 without confusing it with node ID 3-1. 3-1 Apricot Slope (level, Gen-1 3-1, 3.5 min). Introduce springfruit: bounce on it, carry it and throw it to make bounce pads. Mid: the picker's ladder. Sub: a climb up the inside of a hollow trunk. Secret: the Gear is on the canopy, reached by a chain of three thrown springfruit. Wildwater, "Harvest Wind": every fruit drops at once and rolls downhill as a bouncing avalanche she rides down. Test: a spring-hare bounce chain up a cliff. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
       App branch worker/save-the-plumber-t-039-trunk-8f6d2c at 51f7bc62 adds a sealed hollow trunk with a paired ground pipe, interior ladder, three canopy tokens and input-driven climb/return/revisit assertions in the existing springfruit contract. Geometry and scoped diff inspected; runtime CI pending. Partial t-039: remaining picker's ladder, canopy Gear springfruit chain, Harvest Wind, length, painted art and device acceptance.
+
+      Verified merged kind_robots#6238 at 4d6354e4; exact head 3c04985c has 18 successful checks and skipped autofix, including maker-contract and branch prune. Hollow trunk delivered; remaining picker's ladder, canopy Gear chain, Harvest Wind, length, art and device acceptance. Partial, return to ready.
   - id: t-040
     milestone: m6
     title: "Gen-2 3-2: Rootcellar"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
       Canonical beat sheet: GEN2-WORLDS.md 3-2; extend Gen-1 spine 3-2 without confusing it with node ID 3-2. 3-2 Rootcellar (level, Gen-1 3-2, dark, 4.5 min). Combine carrying with light: a moss lantern lights a short radius, and scale plates need fruit or Gurgle's weight. Mid: the cider-barrel room. Sub: three root tunnels. Secret (⇢ 3-c): carry a lantern into the sealed tunnel, where the light shows a Bypass Valve no unlit view reveals. Gear: in a pitch-black alcove, found by the sound of a hare. Wildwater, "Roots Wake": roots grow and retract like bridges that follow her light. Test: carrying a flickering lantern across crumbling roots before it dims. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
       App branch worker/save-the-plumber-t-040-root-tunnels-d4be73 at b259d7ae adds two enclosed root tunnels, low arches and a two-tier root-ledge ascent, six optional tokens and real-input paired entry, traversal, return and revisit regressions. Preserves existing weight-gated tunnel. Geometry and scoped diff inspected; runtime CI pending. Partial t-040: carryable lantern, cider-barrel checkpoint, light-revealed Bypass Valve and Gear, Wildwater, duration, art and device acceptance remain.
-    claimed_by: 20261130T122900Z-plumber-rootcellar-d4be73
-    claimed_at: '2026-11-30T12:29:00Z'
-    updated: '2026-11-30T12:33:00Z'
+
+      Verified merged kind_robots#6239 at 2f5903c8; exact head 755d51cc has 18 successful checks and skipped autofix, including maker-contract and branch prune. Two root tunnels delivered; carryable lantern, checkpoint, secret/Gear, Wildwater, art and duration remain. Partial, return to ready.
+    updated: '2026-11-30T20:27:00Z'
   - id: t-041
     milestone: m6
     title: "Gen-2 3-c: Brass Chapel"
@@ -854,22 +852,24 @@ tasks:
   - id: t-043
     milestone: m6
     title: "Gen-2 3-3: Firefly Canopies"
-    status: ready
+    status: review
     depends_on: [t-002, t-011, t-020]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 3-3; extend Gen-1 spine 3-3 without confusing it with node ID 3-3.
-      3-3 Firefly Canopies (level, Gen-1 3-3, dark, 5 min). Subvert: firefly swarms showed the path in 3-2, but here one swarm leads to a pit. The true path is lit by swarms of exactly three. Mid: the lantern bridge. Sub: treehouses linked by ziplines. Secret (⇢ sky-2): follow the single blue firefly off-screen up through a gap in the canopy to the Bypass Valve in the treetop. Gear: a dark canopy drop with a moss-lantern tell. Wildwater, "Lights On": every firefly ignites at once, the course is fully lit and its hidden platforms appear, but so do the sleeping spring hares. Test: the false-swarm crossing.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 3-3; extend Gen-1 spine 3-3 without confusing it with node ID 3-3. 3-3 Firefly Canopies (level, Gen-1 3-3, dark, 5 min). Subvert: firefly swarms showed the path in 3-2, but here one swarm leads to a pit. The true path is lit by swarms of exactly three. Mid: the lantern bridge. Sub: treehouses linked by ziplines. Secret (⇢ sky-2): follow the single blue firefly off-screen up through a gap in the canopy to the Bypass Valve in the treetop. Gear: a dark canopy drop with a moss-lantern tell. Wildwater, "Lights On": every firefly ignites at once, the course is fully lit and its hidden platforms appear, but so do the sleeping spring hares. Test: the false-swarm crossing. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      App branch worker/save-the-plumber-t-043-fireflies-7bd92e at 342eef6b adds distinct three-firefly guidance, a four-firefly false pit cue and single blue secret cue, a sealed treehouse, Lights On Wildwater lighting and temporary climb to a persistent Pearl. Real-input regression covers tap, climb, Pearl, restored darkness, return and save filtering. Geometry and scoped diff inspected; runtime CI pending. Partial t-043: sleeping-hare activation, linked treehouses/ziplines, false-swarm traversal, treetop secret and Gear authoring, length, art and device acceptance remain.
+    claimed_by: 20261130T202700Z-plumber-canopies-7bd92e
+    claimed_at: '2026-11-30T20:27:00Z'
+    updated: '2026-11-30T20:30:00Z'
   - id: t-044
     milestone: m6
     title: "Gen-2 3-f: Pressroom Keep"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -877,6 +877,9 @@ tasks:
       3-f Pressroom Keep (fortress, new, 5 min). Combine presses, a conveyor of springfruit and key doors. Mid: the bottling line. Sub: a pulp drain. Secret: the Gear is in a press bed, reached by riding a pressed fruit's rebound. Wildwater, "Juice Flood": the keep fills with sticky juice that slows her walk but lets her cling to walls. Mid-boss Old Pulpjaw: drips gather under his plate before each slam. Lure him to press springfruit, and the rebound launches her to his release valve. Test: a crusher corridor where only a carried fruit is safe to stand on.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    claimed_by: 20261130T203200Z-plumber-pressroom-3fa71c
+    claimed_at: '2026-11-30T20:32:00Z'
+    updated: '2026-11-30T20:32:00Z'
   - id: t-045
     milestone: m6
     title: "Gen-2 3-4: Windfall Ridge"
