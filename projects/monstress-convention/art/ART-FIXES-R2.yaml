@@ -12,6 +12,13 @@
 # CAST_FIGURES.siobhan in kind_robots utils/monstrique/stageArt.ts), which is also her rig's fallback. Identity LoRAs
 # are not trained, so cast_loras is false. General edition: is_mature false, comedy, adults only, fully clothed.
 # Private. priority 60 (game art). auto_submit: true. Seeds 1158001-1158002.
+# Reviewed and wired 2026-11-30 PT (t-009) in kind_robots#6242 (squash a525c92b): both cells verified (ArtImage
+# isMature false, prompts and seeds match, final URLs resolve). Cells used: mc-ch5-albina-stage-r3 (282992) is
+# milk-white and fully reptilian, so it is Albina's cut-out (CAST_FIGURES.albina, her rig's fallback), replacing the
+# white A-pose stand-in 282535, with its yellow iris recoloured pink (RETOUCHED_ART). Fallback chosen:
+# mc-ch5-siobhan-stage-r4 (282993) is a human face with wolf ears for the fourth time, so it is not wired and
+# Siobhan's cut-out is her wolf-headed A-pose 282288 (CH56-RERENDER-R1, the painting her rig is cut from), recorded in
+# RETOUCHED_ART. No further re-render is queued for either figure. See each cell's linked_to.
 round: monstrique-art-fixes-2
 series: monstrique-art-fixes
 project_slug: monstress-convention
@@ -51,6 +58,9 @@ subjects:
     krea2:
       status: DONE
       art_image_id: 282992
+  linked_to: 'wired in kind_robots#6242 (squash a525c92b): Albina stage cut-out on her sewer-dressing-room mark
+    (CAST_FIGURES.albina, her rig''s fallback), public/monstress-convention/cast/albina.webp, yellow iris recoloured
+    pink and recorded in RETOUCHED_ART (replaces the A-pose stand-in 282535 as the cut-out)'
 - key: mc-ch5-siobhan-stage-r4
   lane: krea2
   entity: monstrique-cast
@@ -73,3 +83,6 @@ subjects:
     krea2:
       status: DONE
       art_image_id: 282993
+  linked_to: 'not wired (kind_robots#6242 (squash a525c92b)): human face with wolf ears only for the fourth time,
+    which Siobhan''s model sheet forbids; decided fallback: her cut-out is her wolf-headed A-pose 282288; not
+    re-queued'
