@@ -215,3 +215,23 @@ def test_trim_drops_detached_specks_but_keeps_real_parts():
     draw.rectangle((185, 5, 188, 8), fill=(0, 0, 200, 255))  # a stray speck
     out = exporter.trim_alpha(image)
     assert out.size == (131, 81)
+
+
+def test_island_labels_follow_four_connectivity():
+    import numpy as np
+
+    solid = np.array(
+        [
+            [1, 1, 0, 0, 1],
+            [0, 1, 0, 1, 1],
+            [0, 0, 0, 0, 0],
+            [1, 0, 1, 1, 1],
+            [1, 1, 1, 0, 1],
+        ],
+        dtype=bool,
+    )
+    labels = exporter._label_islands(solid)
+    assert len(set(labels[solid].tolist())) == 3
+    assert (labels[~solid] == -1).all()
+    assert labels[0, 0] == labels[1, 1]
+    assert labels[3, 0] == labels[3, 4] == labels[4, 4]

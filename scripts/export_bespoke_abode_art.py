@@ -68,6 +68,51 @@ def export_jobs(subjects, kind_robots: Path, force: bool = False):
 SPECK_FRACTION = 0.03
 
 
+def _label_islands(solid):
+    """4-connected component labels for a boolean array (numpy only, no scipy).
+
+    Each solid pixel starts labelled with its own flat index; labels then take the minimum
+    over their solid neighbours, with pointer jumping, until nothing changes. Background is -1.
+    """
+    import numpy as np
+
+    height, width = solid.shape
+    big = height * width
+    labels = np.where(solid, np.arange(big).reshape(height, width), big)
+    while True:
+        current = labels.copy()
+        current[1:, :] = np.minimum(current[1:, :], labels[:-1, :])
+        current[:-1, :] = np.minimum(current[:-1, :], labels[1:, :])
+        current[:, 1:] = np.minimum(current[:, 1:], labels[:, :-1])
+        current[:, :-1] = np.minimum(current[:, :-1], labels[:, 1:])
+        current = np.where(solid, current, big)
+        flat = current.ravel()
+        inside = flat < big
+        while True:
+            jumped = flat.copy()
+            jumped[inside] = flat[flat[inside]]
+            if np.array_equal(jumped, flat):
+                break
+            flat = jumped
+        current = flat.reshape(height, width)
+        if np.array_equal(current, labels):
+            return np.where(solid, labels, -1)
+        labels = current
+
+
+def _grow(mask, radius: int):
+    """Boolean dilation by a square of the given radius (numpy only)."""
+    import numpy as np
+
+    out = mask.copy()
+    padded = np.pad(mask, radius)
+    height, width = mask.shape
+    for dy in range(2 * radius + 1):
+        for dx in range(2 * radius + 1):
+            out |= padded[dy : dy + height, dx : dx + width]
+    return out
+
+
 def drop_specks(alpha: Image.Image, fraction: float = SPECK_FRACTION) -> Image.Image:
     """Clear detached alpha islands smaller than ``fraction`` of the largest one.
 
@@ -76,18 +121,18 @@ def drop_specks(alpha: Image.Image, fraction: float = SPECK_FRACTION) -> Image.I
     multi-part piece (a bottle cluster) are each well above the threshold and stay.
     """
     import numpy as np
-    from scipy import ndimage
 
     values = np.asarray(alpha)
-    labels, count = ndimage.label(values > 40)
-    if count < 2:
+    solid = values > 40
+    labels = _label_islands(solid)
+    ids, sizes = np.unique(labels[solid], return_counts=True)
+    if len(ids) < 2:
         return alpha
-    sizes = ndimage.sum(np.ones_like(labels), labels, range(1, count + 1))
-    keep = np.zeros(count + 1, dtype=bool)
-    keep[1:] = sizes >= fraction * sizes.max()
+    kept_ids = ids[sizes >= fraction * sizes.max()]
+    kept = np.isin(labels, kept_ids) & solid
     # Faint fringe pixels (alpha <= 40) belong to whichever island they touch.
-    grown = ndimage.grey_dilation(np.where(keep[labels], labels, 0), size=5)
-    out = np.where(keep[labels] | ((labels == 0) & (grown > 0)), values, 0)
+    fringe = ~solid & _grow(kept, 2)
+    out = np.where(kept | fringe, values, 0)
     return Image.fromarray(out.astype(np.uint8), "L")
 
 
