@@ -16,6 +16,12 @@ goal: >-
   deck building, persistent challenges, multiplayer, artwork and
   replay-verified combat, retaining separate human creative and release gates.
 notes_from_silas: |
+  2026-11-30 PT (latest, art): "We need an art redesign on slime city anarkiss
+  cards and evolutions. Some are ok, but in general, we want less ringling bros,
+  more cirque, more dark carnival, more glam, more butoh, more tattoos, more
+  goth. All art approved at moderately high priority." Tracked as t-075;
+  ledger art/ANARKISS-REDESIGN-ROUND-3.yaml (priority 750).
+
   2026-11-29 PT (latest): "remove journey mode from the game, including
   references in quests or achievements and nav, it's just not fun and it's
   confusing. It may return under a different look later, go ahead and keep
@@ -1253,3 +1259,26 @@ tasks:
       and controls at 390/768/1440 on the normally deployed build. Close
       #6211 only with completion evidence and record the receipt here.
       No deployment, schema, or production economy change authorized.
+  - id: t-075
+    milestone: m2
+    title: 'ANARKISS art redesign: goth glam dark-carnival cirque repaint of all 40 cards and 82 evolution stages'
+    status: in-progress
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    owner: worker
+    note: >-
+      Silas, 2026-11-30 PT: "less ringling bros, more cirque, more dark
+      carnival, more glam, more butoh, more tattoos, more goth. All art
+      approved at moderately high priority." Art is pre-approved; queued in
+      art/ANARKISS-REDESIGN-ROUND-3.yaml (122 krea2 cells, priority 750,
+      auto_submit). Each cell records current_image_id, the painting it
+      would replace. "Some are ok": curate per slot, side by side with the
+      current painting; replace where the redesign reads more goth, glam,
+      butoh, tattooed or dark-cirque, keep the current painting where it
+      already does or the new render fails (off-model, lettering, adult
+      read). Wire replacements in kind_robots utils/slimeCity/artManifest.ts,
+      record verdicts in anarkissArtCuration.json, and verify image delivery.
+      Crew poster and boss portraits (ANARKISS-ROUND-1) are out of scope.
+      No deployment, schema or economy change authorized.
