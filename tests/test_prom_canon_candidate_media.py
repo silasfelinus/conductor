@@ -12,6 +12,9 @@ ASHA = ROOT / (
 CORRECTIONS = ROOT / (
     "projects/comet-city-academy/art/CANON-OUTCOME-CORRECTIONS-2026-11-22.yaml"
 )
+LATE_PAINTINGS = ROOT / (
+    "projects/comet-city-academy/art/LATE-LOCATIONS-AND-FINALES-2026-11-29.yaml"
+)
 WORKFLOW = ROOT / ".github/workflows/prom-canon-candidate-media-proof.yml"
 
 
@@ -52,7 +55,7 @@ def test_private_candidate_proof_fetches_source_and_exact_game_path():
     events = workflow.get("on", workflow.get(True, {}))
     assert "workflow_dispatch" in events
     assert "push" in events
-    for ledger in (ASHA, CORRECTIONS):
+    for ledger in (ASHA, CORRECTIONS, LATE_PAINTINGS):
         relative = str(ledger.relative_to(ROOT))
         assert relative in events["push"]["paths"]
     assert workflow["permissions"] == {"contents": "write"}
@@ -67,8 +70,9 @@ def test_private_candidate_proof_fetches_source_and_exact_game_path():
     assert "scripts/prove_private_media_ledgers.py" in commands
     assert str(ASHA.relative_to(ROOT)) + ":4" in commands
     assert str(CORRECTIONS.relative_to(ROOT)) + ":6" in commands
-    assert commands.count("--write-evidence --require-private") == 2
-    assert commands.count("--checkpoint-message") == 2
+    assert str(LATE_PAINTINGS.relative_to(ROOT)) + ":16" in commands
+    assert commands.count("--write-evidence --require-private") == 3
+    assert commands.count("--checkpoint-message") == 3
     assert "verify_prom_tactics_media.py" in helper_text
     assert "verify_tactics_runtime_media.py" in helper_text
     assert "scripts/checkpoint_art_state.sh" in helper_text
