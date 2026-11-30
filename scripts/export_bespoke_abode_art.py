@@ -65,10 +65,39 @@ def export_jobs(subjects, kind_robots: Path, force: bool = False):
     return jobs
 
 
-def trim_alpha(image: Image.Image, floor: int = ALPHA_FLOOR) -> Image.Image:
-    """Drop faint matting haze below ``floor`` and crop to what remains."""
+SPECK_FRACTION = 0.03
+
+
+def drop_specks(alpha: Image.Image, fraction: float = SPECK_FRACTION) -> Image.Image:
+    """Clear detached alpha islands smaller than ``fraction`` of the largest one.
+
+    Background removal sometimes keeps a stray curl or shadow fleck beside the piece; it
+    would widen the sprite's bounds and float beside it in the room. Islands of a real
+    multi-part piece (a bottle cluster) are each well above the threshold and stay.
+    """
+    import numpy as np
+    from scipy import ndimage
+
+    values = np.asarray(alpha)
+    labels, count = ndimage.label(values > 40)
+    if count < 2:
+        return alpha
+    sizes = ndimage.sum(np.ones_like(labels), labels, range(1, count + 1))
+    keep = np.zeros(count + 1, dtype=bool)
+    keep[1:] = sizes >= fraction * sizes.max()
+    # Faint fringe pixels (alpha <= 40) belong to whichever island they touch.
+    grown = ndimage.grey_dilation(np.where(keep[labels], labels, 0), size=5)
+    out = np.where(keep[labels] | ((labels == 0) & (grown > 0)), values, 0)
+    return Image.fromarray(out.astype(np.uint8), "L")
+
+
+def trim_alpha(
+    image: Image.Image, floor: int = ALPHA_FLOOR, speck_fraction: float = SPECK_FRACTION
+) -> Image.Image:
+    """Drop faint matting haze below ``floor`` and detached specks, then crop."""
     rgba = image.convert("RGBA")
     alpha = rgba.getchannel("A").point(lambda value: 0 if value < floor else value)
+    alpha = drop_specks(alpha, speck_fraction)
     rgba.putalpha(alpha)
     box = alpha.getbbox()
     return rgba.crop(box) if box else rgba
@@ -340,10 +369,17 @@ def main(argv=None) -> int:
         from rembg import new_session
 
         session = new_session("isnet-general-use")
+    specks = {
+        subject.get("key"): float(
+            (subject.get("abode") or {}).get("speck_fraction") or SPECK_FRACTION
+        )
+        for subject in all_subjects
+    }
     for key, image_id, kind, target in jobs:
         image = load_image(image_id)
         if kind == "items":
-            out = fit(trim_alpha(cut_out(image, session)), ITEM_EDGE)
+            cut = cut_out(image, session)
+            out = fit(trim_alpha(cut, speck_fraction=specks.get(key, SPECK_FRACTION)), ITEM_EDGE)
             quality = 86
             target.parent.mkdir(parents=True, exist_ok=True)
             dye_mask(out).save(mask_target(target), "WEBP", lossless=True)
