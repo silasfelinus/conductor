@@ -11,6 +11,9 @@
 #
 # Status per character: dataset-needed -> dataset-ready -> training -> trained. It stays dataset-needed until the
 # twenty renders are delivered and approved.
+# APPROVED 2026-11-30 PT by Silas: "I like chubby Norbert. Do the touchups you feel right." All 20 renders reviewed;
+#   Iris 10/10 (prop image cropped), Norb 8 as delivered plus 281667 mirrored and a front-turnaround face crop
+#   replacing 281664. Both sets are dataset-ready for the render box.
 # HUMAN GATE: Silas approves every dataset image before training. Generated is not approved; a rejected image is
 #   re-rendered (new seed, same ledger) and swapped here before the build.
 # Training: no trainer runs in Conductor or Kind Robots. Silas runs the built train.ps1 (or train_all.ps1) on the
@@ -28,7 +31,7 @@ characters:
   trigger: mnstq_iris
   class: woman
   repeats: 10
-  status: dataset-needed
+  status: dataset-ready
   identity:
   - 1girl
   - adult woman
@@ -192,6 +195,7 @@ characters:
     - lineart
   - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
     ledger_key: mc-lora-iris-prop
+    crop: [0.08, 0.0, 1.0, 1.0]  # trims a stray painted signature at bottom left (Silas approved touch-ups 2026-11-30)
     tags:
     - three-quarter view
     - facing right
@@ -213,7 +217,7 @@ characters:
   trigger: mnstq_norb
   class: man
   repeats: 10
-  status: dataset-needed
+  status: dataset-ready
   identity:
   - 1boy
   - adult man
@@ -221,6 +225,9 @@ characters:
   - dwarfism
   - short stature
   - stocky
+  - chubby
+  - round face
+  - double chin
   - big head
   - brown hair
   - grey temples
@@ -270,15 +277,20 @@ characters:
     - cartoon
     - flat color
     - lineart
+  # mc-lora-norb-profile (281664) is dropped: his glasses hang off the ear with a stray wire. In its place, a
+  # face close-up cropped from the front turnaround.
   - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
-    ledger_key: mc-lora-norb-profile
+    ledger_key: mc-lora-norb-front
+    crop: [0.22, 0.02, 0.78, 0.42]
     tags:
-    - from side
-    - profile
-    - facing right
-    - full body
-    - standing
+    - front view
+    - facing viewer
+    - portrait
+    - close-up
+    - upper body
+    - looking at viewer
     - closed mouth
+    - smile
     - simple background
     - grey background
     - cartoon
@@ -312,19 +324,19 @@ characters:
     - cartoon
     - flat color
     - lineart
-  - ledger: ../art/LEADS-LORA-DATASET-R1.yaml
-    ledger_key: mc-lora-norb-bust-unblinking
+  # mc-lora-norb-bust-unblinking (281667) painted the lens over his LEFT eye; a negative id mirrors it, which puts
+  # the lens over his right eye. Tags describe the image as delivered (a closed smile, not a grin).
+  - id: -281667
     tags:
     - three-quarter view
-    - facing right
+    - facing left
     - portrait
     - upper body
     - head and shoulders
     - wide eyes
     - staring
-    - nervous grin
-    - teeth
-    - furrowed brow
+    - closed mouth
+    - smile
     - simple background
     - grey background
     - cartoon
