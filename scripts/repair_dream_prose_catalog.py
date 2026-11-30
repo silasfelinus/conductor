@@ -593,9 +593,17 @@ def recomposition_findings(backlog: Path | None = None) -> list[dict[str, Any]]:
                 status, data = records.http_json(
                     "GET", f"{records.KR_BASE_URL}{endpoint}/{record_id}"
                 )
+                if not 200 <= status < 300 or not isinstance(data, dict):
+                    raise RuntimeError(
+                        f"cannot verify {kind[:-1]} {record_id} ({bundle['day']}): "
+                        f"HTTP {status}, missing or invalid record response"
+                    )
                 live = data.get(kind[:-1]) or data.get("data") or data
                 if not isinstance(live, dict):
-                    continue
+                    raise RuntimeError(
+                        f"cannot verify {kind[:-1]} {record_id} ({bundle['day']}): "
+                        "invalid record payload"
+                    )
                 for field in fields:
                     got = str(live.get(field) or "")
                     if got and got != want[field]:

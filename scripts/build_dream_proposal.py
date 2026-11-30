@@ -94,6 +94,9 @@ def unbuilt_backlog() -> list[str]:
         # change, or the author stops while the scheduled writer cannot run.
         if current_v4 and (_proposal_data(text) or {}).get("bundle_version") != 4:
             continue
+        # The scheduler cannot consume parked, vetoed, building or built drafts.
+        if str(fm.get("status") or "outline") in ("parked", "vetoed", "built", "building"):
+            continue
         days.append(str(fm.get("proposal_date") or fm.get("created") or path.name[:10]))
     return sorted(days)
 
