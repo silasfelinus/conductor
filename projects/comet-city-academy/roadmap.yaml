@@ -67,7 +67,7 @@ milestones:
   - id: m2
     title: "PLAYABLE - console experience and deterministic engine"
     weight: 35
-    status: in-progress
+    status: done
   - id: m3
     title: "CONTENT - story, encounters, endings and delivered art"
     weight: 30
@@ -368,50 +368,21 @@ tasks:
   - id: t-016
     milestone: m2
     title: "Build playable student-hero-villain evolution, betrayal and accomplice state"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261130T1115Z-comet-t016-c6fd81
     claimed_at: '2026-11-30T11:15:00Z'
     depends_on: t-003
     passes: 0
     stakes: reversible
-    note: |-
-      Preserve 48 signature/save identities, explicit element/focus taxonomy and role/relationship history. First six full six-viewpoint/form character arcs, meaningful partner/romance choices, distinct hero/villain tactics, at least four seeded betrayal candidates with one real NPC heel turn per run, redemption/prevention that honors player choice, two independent evil accomplices per early mastermind. #4842 shipped Hush of the Radio and Partners in Crime three-beat slices; seeded day-20 turn and 48 identities untouched. Remaining 4+ candidate pool reconciled with day 20, redemption after turn, six full character arcs, partner/romance evolution, authored art and 390/768/1440 debrief verification. IDENTITY-SYSTEM.md. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-016.
+    note: >-
+      Preserve 48 signature/save identities, explicit element/focus taxonomy and role/relationship history.
 
-      Kind Robots commit 7bab6a893cc9ddba57ff495f4384182d00f8fc34 adds saved day 8/15/20 betrayal decision history, validated legacy-compatible saves and differing day 24 restitution influence/danger consequences while preserving mandatory day 20 defection and both return/separation options. Regression covers 12 seeds across four histories, save reload and forged trails; full CI pending. Partial task; return ready after merge for remaining character evolution and art/QA.
-
-      Kind Robots #5919 squash-merged cabb1f44772795635ac953349386bee9e8dd5a4d; all eight latest-head workflows and four contract shards passed. Early choices now alter restitution and survive legacy-compatible save/reload; mandatory betrayal and separate path preserved. Remaining personal evolution, relationship and art/QA scope; partial.
-
-      Kind Robots commit 2954356bea3696f48de266d954622e46eaf2cea3 fixes New Game Plus evolution milestones: keep an already-earned heroic/villainous mantle without re-earning it, or explicitly return to student independence. New role changes still require earned values; legacy downgrade saves remain valid. Extracted committed candidate logic passed 2688 assertions across 48 identities and both roles; permanent direct and encounter/save regressions added. Full CI pending. Partial t-016: character-specific evolution/relationship scenes and full-run art/QA remain.
-
-      Kind Robots #5949 merged 9bba5b59ab273e45e11c87c89cba3eb746dfefbf; all eight non-janitor workflows plus janitor passed on 2954356. Earned NG+ mantles persist at days 16 and 23, explicit student return remains possible, and different mantles still require earned values. Partial: personal arcs and relationship/art/QA remain.
-
-      Kind Robots commit 0300f6d160cbfae039bf288208dd4f022f10a7be adds 36 bespoke day-16 and day-23 evolution scenes and 24 authored outcome lines for Backdraft, Skyline, Cornerstone, Tidewarden, The Second Hand and Eureka, keyed by canonical signature, current form and milestone. Existing option IDs, unlock thresholds, influence/danger effects, save state and other 42 identities are unchanged. 7682 isolated assertions on actual extracted old/new evolution logic across all 48 signatures, three forms, both milestones and four value profiles passed; integrated regression added. Full CI pending. Partial t-016: partner/romance, betrayal/accomplice acceptance and art/QA remain. Return ready after green merge.
-
-      Kind Robots #5982 merged b08426bb84c13703ff3ab75c9f35caa7b383abe2. All eight substantive workflows on exact head 49180ecada79eaa3bddd3d4dc9250862aa4626e4 and branch janitor completed successfully. Six characters now have distinct evolution dialogue across three forms and both milestones. Existing progression and saves preserved. Partial; partner/romance, betrayal/accomplice and full-run art/QA remain; return ready.
-
-      Kind Robots commit 62130ec8ed62a5a0f66e599e0e1681dfb7459348 preserves active or isolated betrayal consequences in partner, sidekick, romance and committed triad finale narration without mutating saved bonds. Regression cases cover active, isolated and reconciled relationship endings, either triad member separated and unrelated separation. Full CI pending. Partial t-016; return ready after green merge.
-
-      Kind Robots #5999 merged 3e112075da977f3d2adea5b8a201f6490a1abb54. All nine latest-head workflows including branch janitor succeeded on fc793fab1b1cf3fbe2c309e966830320bdf8a1ce. Active/isolated betrayal now interrupts partner, sidekick, romance and triad finale narration without changing saves. Remaining full personal relationship arcs, accomplice and campaign acceptance; partial scope.
-
-      Kind Robots commit 868e50cf7e6f2ee7b44c3db79ebb982331700884 adds 36 unique character-specific responses to the six mandatory betrayal decision branches across Mina, Sol, Imani, Ash, Nix and Kit; corrects generic coercion claims. Exact choice IDs and influence/danger values unchanged by structural comparison; permanent regression checks added. Full CI pending. Partial t-016; return ready after merge for remaining personal relationship arcs, accomplice and acceptance scope.
-
-      Kind Robots #6080 merged 9349b7ead94eb7c73457679d1149c52aabf05986 after all 17 latest-head checks completed successfully or appropriately skipped on 281a90df1351191d13e4ba3dcba8a88c2b9bdfc4, including seeded playthrough, TypeScript, four contract shards and branch prune. All six seeded betrayal candidates now have individual responses to all six decision branches. Partial; relationship and accomplice arcs and full acceptance remain.
-
-      Kind Robots commit 5a24690ce4574be63ea89f6c47b16b54adb667a5 replaces generic accomplice scenes with 24 distinct investigation locations and evidence beats, plus 48 distinct public-exposure/private-bargain outcomes across all eight masterminds. Structural verification confirmed exact catalog IDs and unchanged choice IDs and influence/danger values. Added regression coverage for all 64 three-operation evidence histories and save round trips; CI pending. Partial t-016; return ready after merge for remaining relationship/acceptance scope.
-
-      Kind Robots #6120 merged a66acd6ebcd9e1959fbd465502f4753d3463109c; all 17 exact-head checks successful or appropriately skipped on ad50177c75a46b963e3a217dfd8a7521fdff5511. Twenty-four individual investigations and all 64 evidence histories verified by CI. Partial; personal relationship arcs and campaign acceptance remain.
-
-      Kind Robots head 77203d4add56e52855c513fd8d8d0d62b18a40fe authors 83 distinct relationship scenes and finale callbacks across all 15 social profiles, matching their eligible field partnership, sidekick, invitation, date and release options. Existing trust thresholds, consent, availability, betrayal and triad state rules unchanged. Catalog completeness and uniqueness checked structurally; regression assertions added. Full CI pending. Partial t-016; return ready after merge for remaining acceptance scope.
-
-      Kind Robots #6134 merged 365adef1eadb034f105ba5271b2503ae750b6beb; all 17 latest-head checks successful or appropriately skipped on 1cf838e910cd2e8985ae7e2b81221d3d68a6134f after retry of unrelated cancelled contract shard. All 83 relationship passages shipped. Partial; campaign acceptance and art/QA remain.
-
-      Kind Robots 178fb3928ca46896505ff46a21811e7212a0f375 adds actual new-game full-term witnesses for six bespoke evolution leads across all nine day-16/day-23 role transitions, earned values, mandatory day-20 turn across six candidates, day-24 reconcile/separate, save-code round trips and final identity preservation. No injected state or new scope. CI pending; reconcile full acceptance with prior companion/relationship evidence and separately tracked art/device scope before closing.
-    updated: '2026-11-30T11:21:32+00:00'
+      Full history: projects/comet-city-academy/HISTORY.md#t-016
+    updated: '2026-11-30T12:22:44+00:00'
   - id: t-017
     milestone: m3
     title: "Deliver 48 stable-name characters, three contextual splashes and meaningful branching arcs"
-    status: waiting
+    status: ready
     depends_on: t-016
     passes: 0
     stakes: reversible
@@ -572,7 +543,7 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Illustrate all patrol, location, relationship and ending branches"
-    status: ready
+    status: claimed
     depends_on: t-006
     passes: 0
     stakes: reversible
@@ -594,7 +565,12 @@ tasks:
       Conductor commit 261352f75a88d115fbdf3827838b0a999c821827 extends the existing private canonical media proof workflow for all sixteen DONE late-location/finale ArtImages 282692-282707, reusing the authenticated source/runtime/visibility helper with count guard and receipt-only checkpoint. No new jobs or publication. Post-merge proof and game attachment remain; return ready after green merge.
 
       Conductor #8253 merged at 0a31e15981f59b4691b8ab9f830e68560186c21a after green CI. Authenticated private media proof run 46407982923 started; the 16 images are DONE but no VERIFIED receipt yet. Return ready for actual proof and runtime attachment, without new generation.
-    updated: '2026-11-30T11:20:10+00:00'
+
+      Attach sixteen verified new paintings and two previously verified finale paintings to exact gameplay slots using existing authenticated store; no public export.
+    updated: '2026-11-30T12:22:45+00:00'
+    owner: worker
+    claimed_by: 20261130T1222Z-comet-t008-4ef8a2
+    claimed_at: '2026-11-30T12:22:45+00:00'
   - id: t-009
     milestone: m4
     title: "Graph and simulate every ending, power, villain, romance and injury branch"

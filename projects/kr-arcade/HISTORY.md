@@ -1463,3 +1463,13 @@ Lantern Swarm late-watch implementation staged at aa65716f649a62c164c40d0e6cd815
 
 Merged f4fc68390e11af3b8984d83fb3519f1195195a3f, final head 2ae0f19ea0a3966090341c7693ec7f95f53f53f1. Verified 18 successful checks including TypeScript 141779944470, aggregate contracts 141790017127, four shards, Chromium 141780002127, viewport 141779939409, formatting and security. Four late-watch zones, 24 stages, 8 moths, four Glow routes and Guardians implemented. Human campaign timing and subjective playtest are post-roadmap evidence.
 <!-- note:end t-095 -->
+
+## t-096 — Lantern Swarm depth slice 4: Dawn and the endings
+
+<!-- note:begin t-096 -->
+CABINETS.md section 14, Lantern Swarm (Galaga riff), slice 4 of 5: Dawn and the endings. The upgrade is "The Long Night Festival". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug lantern-swarm). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Dawn Bonfire, Sunrise Glow and Glare finale staged on worker/kr-arcade-t096-dawn-55b1e2 at 27472a8c187869782f09eb88341ff635134073b3. Three-phase capture/rescue/Welcome Glow ending, standard and true dawn credits, Workshop with five token purchases, stage medals and validated Watch checkpoints. Added deterministic contracts and revised prior lap assumptions. Verify CI and actual acceptance; requeue specific implementation gaps if needed, not human playtest.
+
+Merged cc2e380b72615c337a824bdf0a51708cee9d86c8, final head 7816a574e975f1ebddb519ca1aadf5ac4a14be6a. Verified all sixteen substantive checks, including TypeScript 141819857707, aggregate contracts 141829728481, four shards, Chromium 141819858378, viewport 141819857322 and formatting. Dawn Bonfire, Glare, both endings, Workshop, medals and Watch checkpoints delivered. Human duration and physical-device playtesting follow roadmap completion.
+<!-- note:end t-096 -->
