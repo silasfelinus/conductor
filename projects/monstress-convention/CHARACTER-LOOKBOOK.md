@@ -6,7 +6,7 @@ The characters are all adults. **Apparent age does not equal chronological age.*
 
 ## Draculina · the eternally popular queen bee
 - **Status:** 1963 charter Monstrique founder; left in 1994 and returned in 2006. Ancient vampire, visual age about **20**, emphatically adult.
-- **Look:** short black glossy vintage curls or razor-sharp bob, porcelain-pale but living-feeling complexion, striking fangs and dark eyes, immaculate fashionable uniform-like silhouettes. A 1960s starlet who could walk into a modern campus drama and instantly run the clique. Never drawn as an actual schoolchild or in a real school setting.
+- **Look:** short black glossy vintage curls or razor-sharp bob, porcelain-pale but living-feeling complexion, striking fangs and dark eyes, red lipstick (never black), immaculate fashionable uniform-like silhouettes. A 1960s starlet who could walk into a modern campus drama and instantly run the clique. Never drawn as an actual schoolchild or in a real school setting.
 - **Personality:** deceptively sweet, socially surgical high-school mean-girl mannerisms: compliments that insult, manufactured friendship hierarchies, plausible deniability and fame as a scoreboard. Capable and very old under the youthful act. Her motives are not reducible to jealousy over another woman's looks.
 - **Art beats:** apparent twenty-year-old close-up beside her own 1964 record; youthful 2020s red-carpet lineup against visibly older colleagues; private mansion vanity with impossible archive of changing fashions. Keep the future killer identity out of public-facing art/prompt metadata.
 - **Game/scrapbook:** era-specific covers, clique reputation, solo-career and mansion records. Her final-act secrets stay spoiler-locked through Chapter 6.
@@ -39,7 +39,7 @@ The characters are all adults. **Apparent age does not equal chronological age.*
 
 ## Cleo Pappatra · the elder fashion monarch
 - **Status:** adult living mummy, original-era monster celebrity, returns after her 1986 exclusion. **One of the visibly oldest** cast members, not another indistinguishable eternally 20-year-old glamour model.
-- **Look:** mature, richly expressive face and dignified bearing, authentic bandage anatomy, aged linen, couture textiles, hieroglyphic jewelry as personal design, and a silhouette of self-made authority. She is glamorous *because* of age and history, not despite it.
+- **Look:** mature, richly expressive face and dignified bearing, deep plum lipstick (never black), authentic bandage anatomy, aged linen, couture textiles, hieroglyphic jewelry as personal design, and a silhouette of self-made authority. She is glamorous *because* of age and history, not despite it.
 - **Personality:** dry, erudite, patient enough to terrify people; understands contracts and wardrobes from centuries of practice. Her humor emerges from refusing to accept the industry's memory of her.
 - **Art beats:** 1964 Beach Hex studio glamour, 1980s rejection, private couture atelier, present-day convention signing.
 - **Game/scrapbook:** a recovered royalty barcode and vintage costume archive; strong non-romantic storyline even if flirt settings are off.
@@ -85,7 +85,7 @@ Players play as Iris; there is no character customization.
   full-figured hourglass with a full bust, wide hips, thick thighs and a soft little belly, the trench cinched
   at the waist. She's well-padded and curvy, never model-thin and never fat.
 - **Face:** bright, wide, *curious* eyes with smudged black winged liner; arched, very mobile eyebrows; a
-  wide crooked grin; berry lipstick. An open face, not a sultry pout. She looks like she's about to say
+  wide crooked grin; berry lipstick (never black). An open face, not a sultry pout. She looks like she's about to say
   something rude *and* do something kind.
 - **Hair:** shoulder-length, tousled, swept bangs; the streak starts at the front hairline. **Never brown,
   never a sleek bob** (Draculina's shape) and never multiple lightning streaks or a beehive (Francesca's).
