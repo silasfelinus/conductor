@@ -567,7 +567,7 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Illustrate all patrol, location, relationship and ending branches"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261130T1032Z-comet-t008-e71a9f
     claimed_at: '2026-11-30T10:32:00Z'
@@ -588,7 +588,9 @@ tasks:
       Kind Robots 64415c1367ea8e15e9de843c599e9b1e9a649976 attaches all 24 previously verified return scene ArtImages through the existing admin-only authenticated art store. Exact receipts match source and media proof, and the selector checks the actual offered card title before requesting art, including late-band and plot overrides. No new generation, public export or save schema changes. Regression assertions cover every site, first/return/late/plot paths, private resolver wiring and invalid keys. CI pending; partial t-008, return ready after merge. Sixteen new Krea 2 ArtJobs 79477-79492 have receipts but require DONE/media proof and subsequent attachment.
 
       Kind Robots #6207 merged 167ef02d91e104765419e6f89c394ddd7ce25967; exact head 30d5f2a3bf787aeb3ed56ff8cd03b3949d60e4fb has 16 successful checks and expected autofix skip including prune. All 24 verified return images wired through private loader. Sixteen new jobs 79477-79492 are DONE with images 282692-282707; media proof and attachment remain.
-    updated: '2026-11-30T10:32:00Z'
+
+      Conductor commit 261352f75a88d115fbdf3827838b0a999c821827 extends the existing private canonical media proof workflow for all sixteen DONE late-location/finale ArtImages 282692-282707, reusing the authenticated source/runtime/visibility helper with count guard and receipt-only checkpoint. No new jobs or publication. Post-merge proof and game attachment remain; return ready after green merge.
+    updated: '2026-11-30T10:33:58+00:00'
   - id: t-009
     milestone: m4
     title: "Graph and simulate every ending, power, villain, romance and injury branch"
