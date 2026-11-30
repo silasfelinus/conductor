@@ -1,0 +1,404 @@
+# Bespoke Abode textures round 2 (t-008), 2026-11-30 PT. t-008 asks for 6-10 seamless room-shell textures per theme;
+# round 1 and the pilot gave three each. These 24 add two wall and two floor textures per theme, for seven per theme
+# (42 in all). Same krea2 lane and seamless export as round 1 (scripts/export_bespoke_abode_art.py make_seamless);
+# `abode.part` keeps each texture in the right wall or floor list. Private.
+round: bespoke-abode-catalog-2-textures
+project_slug: bespoke-abode
+designer: bespoke-abode-catalog-2026-11-30
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 100
+auto_submit: true
+lanes:
+- key: krea2-texture
+  label: Krea 2 (flat seamless texture)
+  engine: krea2
+  prompt: prose
+  prefix: Flat seamless tileable surface texture seen straight on, edge to edge pattern filling the whole square,
+  suffix: even soft lighting, painted cozy game texture, consistent repeating scale
+subjects:
+- key: texture-goth-cobweb-plaster
+  keep_lane: krea2-texture
+  asset: surfaces/goth-cobweb-plaster
+  entity: haunted
+  title: goth-cobweb-plaster (wall)
+  size: 1024x1024
+  seed: 622000
+  task: t-008
+  prompt_prose: cracked pale grey plaster wall with soft dusty cobwebs in the corners of the pattern, faint water
+    stains and a few hairline cracks running down
+  abode:
+    title: Cobweb Plaster
+    theme: haunted
+    part: wall
+  jobs:
+    krea2-texture: 79764
+- key: texture-goth-raven-damask
+  keep_lane: krea2-texture
+  asset: surfaces/goth-raven-damask
+  entity: haunted
+  title: goth-raven-damask (wall)
+  size: 1024x1024
+  seed: 622001
+  task: t-008
+  prompt_prose: deep midnight blue damask wallpaper with a repeating motif of perched ravens and crescent moons
+    printed in dull antique gold ink
+  abode:
+    title: Raven Damask
+    theme: haunted
+    part: wall
+  jobs:
+    krea2-texture: 79765
+- key: texture-goth-creaky-boards
+  keep_lane: krea2-texture
+  asset: surfaces/goth-creaky-boards
+  entity: haunted
+  title: goth-creaky-boards (floor)
+  size: 1024x1024
+  seed: 622002
+  task: t-008
+  prompt_prose: old warped dark walnut floorboards with worn grey patches, rusty square nails and thin gaps of shadow
+    between the long uneven planks
+  abode:
+    title: Creaky Boards
+    theme: haunted
+    part: floor
+  jobs:
+    krea2-texture: 79766
+- key: texture-goth-checker-marble
+  keep_lane: krea2-texture
+  asset: surfaces/goth-checker-marble
+  entity: haunted
+  title: goth-checker-marble (floor)
+  size: 1024x1024
+  seed: 622003
+  task: t-008
+  prompt_prose: black and bone white marble checkerboard floor tiles with faint grey veining, chipped corners and
+    a soft dull polish on every square
+  abode:
+    title: Mourning Checker
+    theme: haunted
+    part: floor
+  jobs:
+    krea2-texture: 79767
+- key: texture-villain-circuit-wall
+  keep_lane: krea2-texture
+  asset: surfaces/villain-circuit-wall
+  entity: villain
+  title: villain-circuit-wall (wall)
+  size: 1024x1024
+  seed: 622004
+  task: t-008
+  prompt_prose: dark gunmetal wall panels etched with glowing crimson circuit traces, small rivets at the corners
+    and narrow vent slots between the panels
+  abode:
+    title: Circuit Wall
+    theme: villain
+    part: wall
+  jobs:
+    krea2-texture: 79768
+- key: texture-villain-lava-rock
+  keep_lane: krea2-texture
+  asset: surfaces/villain-lava-rock
+  entity: villain
+  title: villain-lava-rock (wall)
+  size: 1024x1024
+  seed: 622005
+  task: t-008
+  prompt_prose: rough black volcanic rock wall with thin seams of glowing orange lava between the stones and a faint
+    warm haze over the rock
+  abode:
+    title: Lava Rock Wall
+    theme: villain
+    part: wall
+  jobs:
+    krea2-texture: 79769
+- key: texture-villain-grated-floor
+  keep_lane: krea2-texture
+  asset: surfaces/villain-grated-floor
+  entity: villain
+  title: villain-grated-floor (floor)
+  size: 1024x1024
+  seed: 622006
+  task: t-008
+  prompt_prose: heavy industrial steel grating floor with diamond tread plates, yellow and black hazard stripes
+    along the seams and faint red light below
+  abode:
+    title: Grated Floor
+    theme: villain
+    part: floor
+  jobs:
+    krea2-texture: 79770
+- key: texture-villain-obsidian-tile
+  keep_lane: krea2-texture
+  asset: surfaces/villain-obsidian-tile
+  entity: villain
+  title: villain-obsidian-tile (floor)
+  size: 1024x1024
+  seed: 622007
+  task: t-008
+  prompt_prose: large polished obsidian floor tiles with thin gold inlay lines forming a sharp angular pattern and
+    soft reflections across the glassy black surface
+  abode:
+    title: Obsidian Tile
+    theme: villain
+    part: floor
+  jobs:
+    krea2-texture: 79771
+- key: texture-opulent-gilded-panel
+  keep_lane: krea2-texture
+  asset: surfaces/opulent-gilded-panel
+  entity: opulent
+  title: opulent-gilded-panel (wall)
+  size: 1024x1024
+  seed: 622008
+  task: t-008
+  prompt_prose: ivory wall panelling with ornate raised gilded mouldings framing each rectangle, delicate acanthus
+    leaf corners and a soft cream glow on the plaster
+  abode:
+    title: Gilded Panel
+    theme: opulent
+    part: wall
+  jobs:
+    krea2-texture: 79772
+- key: texture-opulent-emerald-brocade
+  keep_lane: krea2-texture
+  asset: surfaces/opulent-emerald-brocade
+  entity: opulent
+  title: opulent-emerald-brocade (wall)
+  size: 1024x1024
+  seed: 622009
+  task: t-008
+  prompt_prose: rich emerald green silk brocade wallpaper woven with a repeating gold peacock feather pattern and
+    a subtle sheen across the fabric threads
+  abode:
+    title: Emerald Brocade
+    theme: opulent
+    part: wall
+  jobs:
+    krea2-texture: 79773
+- key: texture-opulent-herringbone-oak
+  keep_lane: krea2-texture
+  asset: surfaces/opulent-herringbone-oak
+  entity: opulent
+  title: opulent-herringbone-oak (floor)
+  size: 1024x1024
+  seed: 622010
+  task: t-008
+  prompt_prose: honey coloured oak herringbone parquet floor with a warm glossy varnish, tight even blocks and faint
+    darker grain lines in each block
+  abode:
+    title: Herringbone Oak
+    theme: opulent
+    part: floor
+  jobs:
+    krea2-texture: 79774
+- key: texture-opulent-rose-marble
+  keep_lane: krea2-texture
+  asset: surfaces/opulent-rose-marble
+  entity: opulent
+  title: opulent-rose-marble (floor)
+  size: 1024x1024
+  seed: 622011
+  task: t-008
+  prompt_prose: polished blush pink marble floor tiles with soft white and gold veining, thin brass strips between
+    the tiles and a gentle mirror shine
+  abode:
+    title: Rose Marble
+    theme: opulent
+    part: floor
+  jobs:
+    krea2-texture: 79775
+- key: texture-kawaii-candy-stripe
+  keep_lane: krea2-texture
+  asset: surfaces/kawaii-candy-stripe
+  entity: kawaii
+  title: kawaii-candy-stripe (wall)
+  size: 1024x1024
+  seed: 622012
+  task: t-008
+  prompt_prose: soft pastel candy stripe wallpaper in mint, lilac and strawberry pink vertical bands with tiny white
+    hearts scattered along the narrow stripes
+  abode:
+    title: Candy Stripe
+    theme: kawaii
+    part: wall
+  jobs:
+    krea2-texture: 79776
+- key: texture-kawaii-bunny-print
+  keep_lane: krea2-texture
+  asset: surfaces/kawaii-bunny-print
+  entity: kawaii
+  title: kawaii-bunny-print (wall)
+  size: 1024x1024
+  seed: 622013
+  task: t-008
+  prompt_prose: pale butter yellow wallpaper with a repeating print of tiny smiling white bunnies, small carrots
+    and little pink flowers in neat rows
+  abode:
+    title: Bunny Print
+    theme: kawaii
+    part: wall
+  jobs:
+    krea2-texture: 79777
+- key: texture-kawaii-pastel-tatami
+  keep_lane: krea2-texture
+  asset: surfaces/kawaii-pastel-tatami
+  entity: kawaii
+  title: kawaii-pastel-tatami (floor)
+  size: 1024x1024
+  seed: 622014
+  task: t-008
+  prompt_prose: soft pastel lavender tatami mat floor with neat woven straw texture, mint green fabric borders and
+    a gentle even matte finish across the mats
+  abode:
+    title: Pastel Tatami
+    theme: kawaii
+    part: floor
+  jobs:
+    krea2-texture: 79778
+- key: texture-kawaii-sprinkle-tile
+  keep_lane: krea2-texture
+  asset: surfaces/kawaii-sprinkle-tile
+  entity: kawaii
+  title: kawaii-sprinkle-tile (floor)
+  size: 1024x1024
+  seed: 622015
+  task: t-008
+  prompt_prose: glossy white square floor tiles speckled with colourful rainbow sprinkle flecks like a frosted cake,
+    with thin pale pink grout lines between them
+  abode:
+    title: Sprinkle Tile
+    theme: kawaii
+    part: floor
+  jobs:
+    krea2-texture: 79779
+- key: texture-home-white-subway
+  keep_lane: krea2-texture
+  asset: surfaces/home-white-subway
+  entity: conventional
+  title: home-white-subway (wall)
+  size: 1024x1024
+  seed: 622016
+  task: t-008
+  prompt_prose: clean white glossy subway tiles in a running bond pattern with light grey grout lines and a soft
+    even sheen across every tile
+  abode:
+    title: White Subway Tile
+    theme: conventional
+    part: wall
+  jobs:
+    krea2-texture: 79780
+- key: texture-home-linen-paint
+  keep_lane: krea2-texture
+  asset: surfaces/home-linen-paint
+  entity: conventional
+  title: home-linen-paint (wall)
+  size: 1024x1024
+  seed: 622017
+  task: t-008
+  prompt_prose: warm beige painted plaster wall with a subtle soft linen weave texture, gentle brush marks and a
+    calm matte finish over the whole surface
+  abode:
+    title: Linen Paint
+    theme: conventional
+    part: wall
+  jobs:
+    krea2-texture: 79781
+- key: texture-home-grey-carpet
+  keep_lane: krea2-texture
+  asset: surfaces/home-grey-carpet
+  entity: conventional
+  title: home-grey-carpet (floor)
+  size: 1024x1024
+  seed: 622018
+  task: t-008
+  prompt_prose: soft light grey wall to wall carpet with a fine even looped pile texture, faint vacuum lines and
+    a cosy matte finish throughout
+  abode:
+    title: Grey Carpet
+    theme: conventional
+    part: floor
+  jobs:
+    krea2-texture: 79782
+- key: texture-home-terracotta
+  keep_lane: krea2-texture
+  asset: surfaces/home-terracotta
+  entity: conventional
+  title: home-terracotta (floor)
+  size: 1024x1024
+  seed: 622019
+  task: t-008
+  prompt_prose: warm terracotta square clay floor tiles with slightly uneven edges, soft orange and rust tones,
+    cream grout lines and a gentle matte glaze
+  abode:
+    title: Terracotta Tile
+    theme: conventional
+    part: floor
+  jobs:
+    krea2-texture: 79783
+- key: texture-tree-rope-lashed
+  keep_lane: krea2-texture
+  asset: surfaces/tree-rope-lashed
+  entity: treehouse
+  title: tree-rope-lashed (wall)
+  size: 1024x1024
+  seed: 622020
+  task: t-008
+  prompt_prose: wall of round peeled pine logs stacked horizontally and lashed together with thick tan rope at the
+    joints, small knots and warm sap stains
+  abode:
+    title: Rope Lashed Logs
+    theme: treehouse
+    part: wall
+  jobs:
+    krea2-texture: 79784
+- key: texture-tree-fern-wallpaper
+  keep_lane: krea2-texture
+  asset: surfaces/tree-fern-wallpaper
+  entity: treehouse
+  title: tree-fern-wallpaper (wall)
+  size: 1024x1024
+  seed: 622021
+  task: t-008
+  prompt_prose: sage green wallpaper printed with large overlapping fern fronds and tiny brown acorns, a soft woodland
+    pattern with warm cream highlights between leaves
+  abode:
+    title: Fern Wallpaper
+    theme: treehouse
+    part: wall
+  jobs:
+    krea2-texture: 79785
+- key: texture-tree-moss-stone
+  keep_lane: krea2-texture
+  asset: surfaces/tree-moss-stone
+  entity: treehouse
+  title: tree-moss-stone (floor)
+  size: 1024x1024
+  seed: 622022
+  task: t-008
+  prompt_prose: flat round grey river stepping stones set into soft bright green moss, small clover leaves and tiny
+    white flowers growing between the stones
+  abode:
+    title: Moss Stepping Stones
+    theme: treehouse
+    part: floor
+  jobs:
+    krea2-texture: 79786
+- key: texture-tree-woven-reed
+  keep_lane: krea2-texture
+  asset: surfaces/tree-woven-reed
+  entity: treehouse
+  title: tree-woven-reed (floor)
+  size: 1024x1024
+  seed: 622023
+  task: t-008
+  prompt_prose: tightly woven golden reed and bamboo floor matting in a basket weave pattern with darker brown bands
+    and a warm natural dry texture
+  abode:
+    title: Woven Reed Mat
+    theme: treehouse
+    part: floor
+  jobs:
+    krea2-texture: 79787
