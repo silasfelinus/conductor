@@ -1372,34 +1372,17 @@ tasks:
   - id: t-082
     milestone: m8
     title: "Brick Bloom depth slice 5: Two paddles and the modes"
-    status: review
-    owner: worker
+    status: done
     claimed_by: krarcade-t082-timeattack-20261129-c3bd71
     claimed_at: '2026-11-29T21:51:38Z'
     passes: 0
     stakes: reversible
     depends_on: t-081
-    note: |-
-      CABINETS.md section 11, Brick Bloom (Breakout / Arkanoid riff), slice 5 of 5: Two paddles and the modes. The upgrade is "The Glasshouse Grand Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug brick-bloom). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: >-
+      CABINETS.md section 11, Brick Bloom (Breakout / Arkanoid riff), slice 5 of 5: Two paddles and the modes.
 
-      Partial slice: shared-lane two-seat co-op, independent controls and sticky ownership, alternating pollen-chain passes, shared seed and boss interactions, distinct paddle render and contracts on worker/kr-arcade-t082-coop-73af9c. Pollen Duel, Endless Greenhouse, Daily Wall, Time Attack and medals remain; requeue after verified merge.
-
-      kind_robots#6110 merged at 43160a2a; final head checks green including Chromium job 141130920611. Co-op delivered; Pollen Duel, Endless Greenhouse, Daily Wall, Time Attack and medals remain.
-
-      Partial slice: Pollen Duel uses a mirrored Thorn wall, two opposing human paddles, color-owned crates, ball ownership on returns, a timed match with draw handling, unranked and save-isolated entry and result screens, and deterministic contracts. Branch worker/kr-arcade-t082-duel-1fa93d. Endless Greenhouse, Daily Wall, Time Attack, medals and mastery help remain; requeue after verified merge.
-
-      kind_robots#6115 merged at 9e219e89, final head all substantive checks passed including campaign 141144390127 and Chromium 141144509299. Pollen Duel delivered; Endless Greenhouse, Daily Wall, Time Attack and medals remain.
-
-      Partial slice: seeded endless stitched three-row authored chunks, structural wall validation and repair, solo ranked mode with separate tour saves and unranked co-op, progression contracts. Branch worker/kr-arcade-t082-greenhouse-29e6c1. Daily Wall, Time Attack and medals remain; requeue after verified green merge.
-
-      kind_robots#6127 merged at f0aa2069; all final-head checks green including campaign 141181370090, viewport 141181370211 and contracts 141184889504. Endless Greenhouse delivered; Daily Wall, Time Attack and medals remain.
-
-      Daily Wall seeded by UTC date; one consumed attempt persisted in the cabinet save; separate date-keyed leaderboard and offline upload identity; deterministic wall and save contracts. Branch worker/kr-arcade-t082-daily-63bc2f. Per-house Time Attack, medals and mastery remain; requeue after verified green merge.
-
-      Daily Wall implemented and merged kind_robots#6152 at 79e0c109; latest-head TypeScript, contract suite 141333415543 and campaign 141329565020, Chromium 141330391352 all passed. Remaining per-house Time Attack, medals and mastery.
-
-      Time Attack unlocked per cleared house, fixed route and boss, independent best times and checkpoint; per-wall Clean, Quick and Full Chain medals and house board; six mastery goals and registry polish. Branch worker/kr-arcade-t082-timeattack-c3bd71. Final CI and catalog refresh before done.
-    updated: '2026-11-29T21:58:04Z'
+      Full history: projects/kr-arcade/HISTORY.md#t-082
+    updated: '2026-11-30T00:54:47.712Z'
 
   - id: t-083
     milestone: m8
@@ -1451,22 +1434,18 @@ tasks:
   - id: t-086
     milestone: m8
     title: "Pixel Hop depth slice 4: Bubble Nebula, Rainbow Core and the Blank Canvas"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: t-085
-    note: >-
-      CABINETS.md section 12, Pixel Hop (Q*bert riff), slice 4 of 5: Bubble Nebula, Rainbow Core and the Blank
-      Canvas. The upgrade is "The Painted Planets". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read
-      the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every
-      slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug pixel-hop). Silas,
-      2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality
-      improvements, they should not just be thin veneers of the old games. But newer, better, even more
-      awesome."
+    note: |-
+      CABINETS.md section 12, Pixel Hop (Q*bert riff), slice 4 of 5: Bubble Nebula, Rainbow Core and the Blank Canvas. The upgrade is "The Painted Planets". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug pixel-hop). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+      Pixel Hop late planets and finale staged on worker/kr-arcade-t086-finale-4e52bd at 37cb553ec1ca4a5d02a2ed17f6ccd52185d61594. Twelve new campaign rounds, reusable island ferries, paint buckets, star tiles, late foes, Queen and Coil bosses, five secret Canvas layers, normal and true endings, and Repaint save/menu. Added deterministic regression contracts. Review required: check actual TypeScript, campaign, pilot, viewport and Chromium results; verify all scope and reconcile after merge, do not infer visual acceptance or human approval.
     owner: worker
     claimed_by: krarcade-t086-20261130-4e52bd
     claimed_at: '2026-11-30T00:47:09.781Z'
-    updated: '2026-11-30T00:47:09.781Z'
+    updated: '2026-11-30T00:52:45.794Z'
 
   - id: t-087
     milestone: m8

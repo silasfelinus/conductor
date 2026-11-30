@@ -1407,3 +1407,29 @@ Clockwork Tick-Tock beat movement, paint scuffing and off-beat rear catch; Boing
 
 Glacier and Clockwork slice complete. kind_robots#5659, #5674, #6122, #6133 implemented both planets, picture and bosses, beat foes, twins, rainbow discs. #6154 merged ccbebd73; final-head job 141332785056 explicitly ran the four-planet campaign suite and passed, including Clockwork mechanics; all substantive checks green. Human playtest is downstream.
 <!-- note:end t-085 -->
+
+## t-082 — Brick Bloom depth slice 5: Two paddles and the modes
+
+<!-- note:begin t-082 -->
+CABINETS.md section 11, Brick Bloom (Breakout / Arkanoid riff), slice 5 of 5: Two paddles and the modes. The upgrade is "The Glasshouse Grand Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug brick-bloom). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Partial slice: shared-lane two-seat co-op, independent controls and sticky ownership, alternating pollen-chain passes, shared seed and boss interactions, distinct paddle render and contracts on worker/kr-arcade-t082-coop-73af9c. Pollen Duel, Endless Greenhouse, Daily Wall, Time Attack and medals remain; requeue after verified merge.
+
+kind_robots#6110 merged at 43160a2a; final head checks green including Chromium job 141130920611. Co-op delivered; Pollen Duel, Endless Greenhouse, Daily Wall, Time Attack and medals remain.
+
+Partial slice: Pollen Duel uses a mirrored Thorn wall, two opposing human paddles, color-owned crates, ball ownership on returns, a timed match with draw handling, unranked and save-isolated entry and result screens, and deterministic contracts. Branch worker/kr-arcade-t082-duel-1fa93d. Endless Greenhouse, Daily Wall, Time Attack, medals and mastery help remain; requeue after verified merge.
+
+kind_robots#6115 merged at 9e219e89, final head all substantive checks passed including campaign 141144390127 and Chromium 141144509299. Pollen Duel delivered; Endless Greenhouse, Daily Wall, Time Attack and medals remain.
+
+Partial slice: seeded endless stitched three-row authored chunks, structural wall validation and repair, solo ranked mode with separate tour saves and unranked co-op, progression contracts. Branch worker/kr-arcade-t082-greenhouse-29e6c1. Daily Wall, Time Attack and medals remain; requeue after verified green merge.
+
+kind_robots#6127 merged at f0aa2069; all final-head checks green including campaign 141181370090, viewport 141181370211 and contracts 141184889504. Endless Greenhouse delivered; Daily Wall, Time Attack and medals remain.
+
+Daily Wall seeded by UTC date; one consumed attempt persisted in the cabinet save; separate date-keyed leaderboard and offline upload identity; deterministic wall and save contracts. Branch worker/kr-arcade-t082-daily-63bc2f. Per-house Time Attack, medals and mastery remain; requeue after verified green merge.
+
+Daily Wall implemented and merged kind_robots#6152 at 79e0c109; latest-head TypeScript, contract suite 141333415543 and campaign 141329565020, Chromium 141330391352 all passed. Remaining per-house Time Attack, medals and mastery.
+
+Time Attack unlocked per cleared house, fixed route and boss, independent best times and checkpoint; per-wall Clean, Quick and Full Chain medals and house board; six mastery goals and registry polish. Branch worker/kr-arcade-t082-timeattack-c3bd71. Final CI and catalog refresh before done.
+
+Final Brick Bloom modes and mastery landed in kind_robots#6110, kind_robots#6115, kind_robots#6127, kind_robots#6152 and kind_robots#6182. Final head 9c2d9e8 passed all substantive checks including campaign job 141524790343, cabinet Chromium 141525751207 and contracts 141529890650. Catalog synchronized through green merged conductor#8235 (7146b6b0). The five depth slices are implemented; human playtesting remains a separate stage. No production deployment or subjective human signoff claimed.
+<!-- note:end t-082 -->
