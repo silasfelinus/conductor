@@ -1,0 +1,28 @@
+version: 1
+project: monstress-convention
+task: t-009
+operation: ready
+session: 20261130T0045Z-t009-retouch-x3t
+updated: '2026-11-30T04:52:00Z'
+note: 'Retouches per Silas 2026-11-30 ("Yes on retouches"): kind_robots#6205 merged (squash 299a1775). Retouched in place,
+  each with its source ArtImage in stageArt.ts RETOUCHED_ART: the crypt confrontation panel''s gilt mirror frame now holds
+  shadowed stone instead of glass, nothing reflected, matching the crypt backdrop 282024 and Norb''s "a frame with no glass
+  in it" (282289); Iris''s black lipstick on the Last Call plate is her canonical berry (282290, sampled from 280896); black
+  lips on Cleo''s four dialogue moods are her deep plum (281782) and on the Countess''s three moods her red (281784), sweet/bored/delighted
+  with no tell. The rig cutter gains a per-character ink_lips option: the Countess''s A-pose paints her upper lip solid black,
+  so her rest mouth is re-cut with it in her own red; her open/oh mouths, Cleo''s rig (already plum) and every other rig stay
+  byte-identical (Countess, Cleo and Vespa re-cut and compared). Model sheets name each lip colour and list black lipstick
+  under never; verifyMonstriqueArtFixes (shard 4) pins the records and samples the mouth pixels and the mirror frame. conductor#8244
+  merged (squash 5d521f65) records the note in notes_from_silas and the lip canon in CHARACTER-LOOKBOOK. Verified: all 30
+  Monstrique/Monstress/Monstrexx contract tests, achievement-catalog, playbook-kit, layout-contract, vue-tsc (2 known errors),
+  Playwright 390x844 and 1440x900 in both editions (confrontation after the unmasking, Last Call ending, Cleo and the Countess
+  talking with portraits and rigs in Chapter 4) with no page errors, no overflow and zero mature requests in the general edition.
+  Scores and save v3 unchanged. Still open on t-009: (1) wire Albina''s four ART-FIXES-R1 re-renders (ArtJobs 79403-79406,
+  replacing 282012/282014/282020/282022) once reviewed, re-cutting her cut-out, four portraits and rig together (cutter entry
+  albina); the ledger now shows them delivered as 282533-282536, not yet reviewed or wired; (2) swap Little Miss Nobody to
+  its ART-FIXES-R1 re-render (ArtJob 79407, Iris bare-handed, replacing 282015); delivered as 282537, not yet reviewed or
+  wired; (3) wire Siobhan''s CH56-RERENDER-R2 stage figure as her cut-out on her pack-dive-bar mark (CAST_FIGURES.siobhan)
+  once reviewed, only if it has her wolf head; delivered as 282627 (ArtJob 79457), not yet reviewed or wired; (4) the leads''
+  blink masked lid inpaint pass. Art note: the Countess''s stage cut-out 281783 (her rig''s fallback) also paints a dark upper
+  lip, left as delivered. t-009 stays open as the umbrella.'
+verify_pr: silasfelinus/kind_robots#6205
