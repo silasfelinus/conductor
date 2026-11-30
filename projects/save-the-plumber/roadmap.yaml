@@ -564,8 +564,8 @@ tasks:
       Related: PR #4080, issue #4062, conductor/save-the-plumber t-025.
   - id: t-027
     title: "Save the Plumber Maker: playable level editor, saves, sharing, ratings, Mario Maker and Geometry Dash parity"
-    status: review
-    updated: '2026-11-28T23:02:00Z'
+    status: ready
+    updated: '2026-11-30T12:35:00Z'
     stakes: reversible
     passes: 0
     source_issue: "silasfelinus/kind_robots#4347"
@@ -634,9 +634,8 @@ tasks:
       Verified kind_robots#6107 merged at 236489f8; fourteen reported exact-head workflows and branch janitor succeeded on 4d5cb384. Mirrored stamps, direction-correct ramps and conveyors, regression and UI delivered. Remaining advanced Maker scope stays open. Deployment unverified.
 
       App branch worker/save-the-plumber-t-027-overlay-a93c7f at 5e4a5e29 adds optional transparent stamp overlay preserving existing tiles beneath copied empty cells, with undo/redo through applyEdit and validated marker and bounds behavior. Added regression cases for mirrored overlay, solid replacement, empty stamp no-op, start marker preservation, bounds and share roundtrip. Partial advanced Maker scope; runtime CI and viewport acceptance pending.
-    owner: worker
-    claimed_by: plumber-maker-20261128-a93c7f
-    claimed_at: '2026-11-28T22:59:00Z'
+
+      Verified merged kind_robots#6119 at 2b0d3c8c; exact head fbbf700d has 19 successful checks and one skipped check. Transparent overlay stamps delivered; remaining advanced Maker and community acceptance stay open. Reviewer reconciliation; production deployment unverified.
   - id: t-030
     milestone: m2
     title: "Add one water-traversal fixture that runs every heroine and the speed-route pilot through Tidecoat swimming"
@@ -689,7 +688,7 @@ tasks:
   - id: t-032
     milestone: m6
     title: "Gen-2 2-2: Kelpglass Shallows"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -703,10 +702,9 @@ tasks:
       kind_robots#6180 merged at 136ab6d9 after all 18 applicable exact-head checks passed on ed5cbb3a (Prettier autofix skipped). Delivered the 2-2 wreck's-hold sub-area: the course widens to 200 cols and a sunken wreck (cols 136-172) sits on the seabed past the kelp. A deck hatch (cols 140-141) drops into a flooded hold, three bulkheads (148, 156, 164) weave low, high, low past seven cargo tokens and a water heart, and a stern porthole leads out. The main road swims over the deck past a mast stump and four tokens, with a trailing kelp stalk (col 178) before the moved shore (col 184, goal 195). Exported KELP_WRECK. The real-input Kelpglass regression covers hatch entry, the weave, cargo and heart pickup, the porthole exit, the shore clear and the optional over-deck road. Measured real-input clear with Gear and hold: 1959 ticks (32.6 s, up from 25.4 s). Every Save the Plumber suite passed locally. Partial scope, back to ready. Remaining: Low Tide Wildwater and Pearl, the cork-crab vent current slalom test, the Cobalt resting floor, Tidecoat-only gating against Gurgle, course length toward 4 min, painted art and cues, and device evidence. Production deployment unverified.
 
       Low Tide Wildwater for Kelpglass Shallows opened as kind_robots#6202 (branch claude/youthful-faraday-0lrzhf, head 90b1f7bd). Air-bell Wild Tap drains the eastern basin in two seconds (sealed Gear channel kept), five stranded fish flop as spring pads at every too-tall wall, a barnacle ledge is bared on the shore, and the Pearl crowns the wreck's mast; the sea refills on Pearl or death. Real-input regression verifyCabinetSavePlumberLowTide added to Maker CI; local dry run bell to goal 813 ticks (13.6 s), 0 deaths. CI pending.
-    updated: '2026-11-30T04:00:00Z'
-    owner: worker
-    claimed_by: 2026-11-30T024517Z-lowtide-k3p9
-    claimed_at: '2026-11-30T02:45:18Z'
+
+      Verified merged kind_robots#6202 at abbd961f; exact head e84c86bf has 19 success checks and skipped autofix, including maker-contract and Chromium. Low Tide Wildwater delivered. Partial scope: current slalom, Tidecoat gate, course length, art and device acceptance remain. Reviewer reconciliation; production deployment unverified.
+    updated: '2026-11-30T12:35:00Z'
   - id: t-033
     milestone: m6
     title: "Gen-2 2-3: Glassboat Boneyard"
@@ -806,19 +804,18 @@ tasks:
   - id: t-040
     milestone: m6
     title: "Gen-2 3-2: Rootcellar"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 3-2; extend Gen-1 spine 3-2 without confusing it with node ID 3-2.
-      3-2 Rootcellar (level, Gen-1 3-2, dark, 4.5 min). Combine carrying with light: a moss lantern lights a short radius, and scale plates need fruit or Gurgle's weight. Mid: the cider-barrel room. Sub: three root tunnels. Secret (⇢ 3-c): carry a lantern into the sealed tunnel, where the light shows a Bypass Valve no unlit view reveals. Gear: in a pitch-black alcove, found by the sound of a hare. Wildwater, "Roots Wake": roots grow and retract like bridges that follow her light. Test: carrying a flickering lantern across crumbling roots before it dims.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 3-2; extend Gen-1 spine 3-2 without confusing it with node ID 3-2. 3-2 Rootcellar (level, Gen-1 3-2, dark, 4.5 min). Combine carrying with light: a moss lantern lights a short radius, and scale plates need fruit or Gurgle's weight. Mid: the cider-barrel room. Sub: three root tunnels. Secret (⇢ 3-c): carry a lantern into the sealed tunnel, where the light shows a Bypass Valve no unlit view reveals. Gear: in a pitch-black alcove, found by the sound of a hare. Wildwater, "Roots Wake": roots grow and retract like bridges that follow her light. Test: carrying a flickering lantern across crumbling roots before it dims. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      App branch worker/save-the-plumber-t-040-root-tunnels-d4be73 at b259d7ae adds two enclosed root tunnels, low arches and a two-tier root-ledge ascent, six optional tokens and real-input paired entry, traversal, return and revisit regressions. Preserves existing weight-gated tunnel. Geometry and scoped diff inspected; runtime CI pending. Partial t-040: carryable lantern, cider-barrel checkpoint, light-revealed Bypass Valve and Gear, Wildwater, duration, art and device acceptance remain.
     claimed_by: 20261130T122900Z-plumber-rootcellar-d4be73
     claimed_at: '2026-11-30T12:29:00Z'
-    updated: '2026-11-30T12:29:00Z'
+    updated: '2026-11-30T12:33:00Z'
   - id: t-041
     milestone: m6
     title: "Gen-2 3-c: Brass Chapel"
@@ -1161,9 +1158,8 @@ tasks:
   - id: t-067
     milestone: m6
     title: "Gen-2 6-c: Rose Chapel"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
@@ -1174,9 +1170,9 @@ tasks:
       2026-11-29 PT: kind_robots#6201 merged at 14e17ba5 after all 18 applicable exact-head checks on 6a714c81 completed successfully (Prettier autofix skipped), including Contract verifiers, cabinet-viewport and Chromium saves. 670-column Rose course, timed crystal spans and persistent pink rails delivered. Remaining: cache revisit, 6-4/7-4/sky-4 integration, artwork and device/route acceptance. Partial; returned to ready.
 
       App branch worker/save-the-plumber-t-067-cache-bf704c at 996079f2 adds a post-clear reward room with two permanently powered pink bridge spans, one-time 20 tokens/1-up/Sailwing vial, save/consume/revisit regressions and dedicated stage plate binding. Conductor branch worker/save-the-plumber-t-067-art-bf704c at a60c8973 stages original Krea 2 crystal nave art. Scoped diffs inspected; runtime CI and render receipt pending. Remaining 6-4/7-4/sky-4 course integrations and artwork delivery. Partial scope.
-    claimed_by: 20261130-rose-t067-bf704c
-    claimed_at: '2026-11-30T10:53:34Z'
-    updated: '2026-11-30T11:01:38+00:00'
+
+      Verified merged kind_robots#6227 at 1ed42605; exact head 996079f2 has 19 successful checks and one skipped check. Conductor#8255 merged at 45e252ba with applicable validation successful; art prompt staged, not proof of delivery. Rose cache and Sailwing vial shipped; remaining 6-4/7-4/sky-4 integrations, art and device acceptance. Reviewer reconciliation; production deployment unverified.
+    updated: '2026-11-30T12:35:00Z'
   - id: t-068
     milestone: m6
     title: "Gen-2 6-h: Hall of Hums"
