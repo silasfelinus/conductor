@@ -1433,3 +1433,13 @@ Time Attack unlocked per cleared house, fixed route and boss, independent best t
 
 Final Brick Bloom modes and mastery landed in kind_robots#6110, kind_robots#6115, kind_robots#6127, kind_robots#6152 and kind_robots#6182. Final head 9c2d9e8 passed all substantive checks including campaign job 141524790343, cabinet Chromium 141525751207 and contracts 141529890650. Catalog synchronized through green merged conductor#8235 (7146b6b0). The five depth slices are implemented; human playtesting remains a separate stage. No production deployment or subjective human signoff claimed.
 <!-- note:end t-082 -->
+
+## t-086 — Pixel Hop depth slice 4: Bubble Nebula, Rainbow Core and the Blank Canvas
+
+<!-- note:begin t-086 -->
+CABINETS.md section 12, Pixel Hop (Q*bert riff), slice 4 of 5: Bubble Nebula, Rainbow Core and the Blank Canvas. The upgrade is "The Painted Planets". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug pixel-hop). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Pixel Hop late planets and finale staged on worker/kr-arcade-t086-finale-4e52bd at 37cb553ec1ca4a5d02a2ed17f6ccd52185d61594. Twelve new campaign rounds, reusable island ferries, paint buckets, star tiles, late foes, Queen and Coil bosses, five secret Canvas layers, normal and true endings, and Repaint save/menu. Added deterministic regression contracts. Review required: check actual TypeScript, campaign, pilot, viewport and Chromium results; verify all scope and reconcile after merge, do not infer visual acceptance or human approval.
+
+2026-11-29 PT: kind_robots#6199 merged at dde0612b after all 16 applicable exact-head checks on bdf1adb6 completed successfully (Prettier autofix skipped), including TypeScript, browser and viewport contracts. Slice 4 delivered: twelve late rounds, ferries, paint buckets, star tiles, Queen and Coil bosses, five Canvas layers, normal/true endings and Repaint save/menu. Done for slice scope; slice 5 (t-087) unblocked.
+<!-- note:end t-086 -->
