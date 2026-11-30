@@ -13,6 +13,10 @@
 # the in-game crypt shot played only once the Countess is unmasked, and shows no weapon, wound or victim. Identity
 # LoRAs are not trained, so cast_loras is false. General edition: is_mature false, comedy, adults only, fully
 # clothed. Private. priority 60 (game art). auto_submit: true. Seeds 1155001-1155004.
+# Wired 2026-11-29 PT (t-009) in kind_robots#6192 (squash 829e8024): all 4 cells verified (ArtImage isMature
+# false, prompts match, final URLs resolve). The A-pose has Siobhan's wolf head and is her rig; the confrontation
+# panel and Last Call plate put Norb's lens over his right eye and replace 282027/282028. The stage figure came back
+# human-faced again, so it is not wired and is re-rendered in CH56-RERENDER-R2. See each cell's linked_to.
 round: monstrique-ch56-rerender-1
 series: monstrique-ch56-rerender
 project_slug: monstress-convention
@@ -50,6 +54,9 @@ subjects:
     krea2:
       status: DONE
       art_image_id: 282287
+  linked_to: 'not wired (kind_robots#6192 (squash 829e8024)): human-faced with wolf ears only again, which Siobhan''s
+    model sheet forbids; she has no cut-out and stands as her rig with the vector figure as its fallback; re-render
+    queued in CH56-RERENDER-R2'
 - key: mc-rig-siobhan-apose-r2
   lane: krea2
   entity: monstrique-cast
@@ -73,6 +80,9 @@ subjects:
     krea2:
       status: DONE
       art_image_id: 282288
+  linked_to: 'wired in kind_robots#6192 (squash 829e8024): Siobhan''s cast rig (castRigs.ts SIOBHAN_RIG, cutter entry
+    siobhan) with her head sheet 282017, idle, line-synced talk, painted blinks and the headbang signature,
+    public/monstress-convention/rig/siobhan/'
 - key: mc-cut-ch6-confrontation-r2
   lane: krea2
   entity: monstrique-cutscene
@@ -103,6 +113,9 @@ subjects:
     krea2:
       status: DONE
       art_image_id: 282289
+  linked_to: 'wired in kind_robots#6192 (squash 829e8024): general cutscene last-call-again shot confrontation-1,
+    triggered only by countess-unmasked, public/monstress-convention/cutscenes/last-call-again/confrontation-1.webp
+    (replaces 282027)'
 - key: mc-ending-last-call-r2
   lane: krea2
   entity: monstrique-ending
@@ -131,3 +144,5 @@ subjects:
     krea2:
       status: DONE
       art_image_id: 282290
+  linked_to: 'wired in kind_robots#6192 (squash 829e8024): Last Call ending plate, both editions and the ledger
+    Aftermath page once printed, public/monstress-convention/endings/last-call.webp (replaces 282028)'
