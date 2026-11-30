@@ -1,0 +1,246 @@
+# MONSTRIQUE lead LoRA test renders (t-014). Silas trained mnstq_iris and mnstq_norb on the render box on 2026-11-30
+# (train_all.ps1, 10 epochs, 1000 steps each). Kind Robots registered them as private LORA Resources: Iris final 4706
+# (epoch 6: 4704), Norb final 4711 (epoch 6: 4709). Each lead gets three shots (front, in a scene, a close-up), each
+# rendered with the final LoRA and with the epoch-6 checkpoint at strength 0.8 and the same seed, on the Arthemy lane
+# the LoRAs were trained against. Screen against the canonical krea2 portraits (Iris 280896, Norb 280897; Norb's
+# chubby build is canonical, lens over his RIGHT eye) to pick an epoch per lead, then list the pick in
+# projects/comic-creator/cast-loras/ for SDXL lanes. Submit/refresh with scripts/enqueue_art_requests.py. Private, general.
+series: monstrique-leads-lora-test
+project_slug: monstress-convention
+designer: MONSTRIQUE Studio
+is_public: false
+is_mature: false
+priority: 60
+auto_submit: true
+cast_loras: false
+lanes:
+- key: arthemy-house
+  label: Arthemy Western Art v3.0 (the base the LoRAs were trained on)
+  engine: comfy
+  checkpoint: Illustrious/arthemyWesternArt_v30.safetensors
+  prompt: tags
+  prefix: masterpiece, best quality, amazing quality, absurdres, very aesthetic, cartoon, flat color, lineart, western
+    comics (style)
+  suffix: clean ink lines, cel shading
+  steps: 30
+  cfg: 5
+  sampler: euler_ancestral
+subjects:
+- key: loratest-iris-front-final
+  entity: monstrique-iris
+  title: LoRA test mnstq_iris front (final)
+  size: 832x1216
+  seed: 1159001
+  negative: (nude:1.4), (naked:1.3), topless, undressing, nsfw, suggestive, gore, lowres, worst quality, bad anatomy,
+    bad hands, extra limbs, deformed, watermark, signature, blurry, jpeg artifacts, text, multiple views, character
+    sheet, turnaround, multiple persons, chibi
+  prompt_tags: mnstq_iris, 1girl, adult woman, curvy, wide hips, pale skin, blush, black hair, white streak, streaked
+    hair, shoulder-length hair, messy hair, swept bangs, winged eyeliner, berry lipstick, gold hoop earrings, bandaid
+    on neck, pink trench coat, belted coat, black crop top, high-waist skirt, black pencil skirt, fishnet pantyhose,
+    black ankle boots, press pass, (fully clothed:1.3), solo, full body, front view, facing viewer, standing, smile,
+    simple background, grey background
+  loras:
+  - resource_id: 4706
+    strength: 0.8
+  jobs:
+    arthemy-house: 79807
+- key: loratest-iris-front-e6
+  entity: monstrique-iris
+  title: LoRA test mnstq_iris front (epoch 6)
+  size: 832x1216
+  seed: 1159001
+  negative: (nude:1.4), (naked:1.3), topless, undressing, nsfw, suggestive, gore, lowres, worst quality, bad anatomy,
+    bad hands, extra limbs, deformed, watermark, signature, blurry, jpeg artifacts, text, multiple views, character
+    sheet, turnaround, multiple persons, chibi
+  prompt_tags: mnstq_iris, 1girl, adult woman, curvy, wide hips, pale skin, blush, black hair, white streak, streaked
+    hair, shoulder-length hair, messy hair, swept bangs, winged eyeliner, berry lipstick, gold hoop earrings, bandaid
+    on neck, pink trench coat, belted coat, black crop top, high-waist skirt, black pencil skirt, fishnet pantyhose,
+    black ankle boots, press pass, (fully clothed:1.3), solo, full body, front view, facing viewer, standing, smile,
+    simple background, grey background
+  loras:
+  - resource_id: 4704
+    strength: 0.8
+  jobs:
+    arthemy-house: 79808
+- key: loratest-iris-scene-final
+  entity: monstrique-iris
+  title: LoRA test mnstq_iris scene (final)
+  size: 832x1216
+  seed: 1159002
+  negative: (nude:1.4), (naked:1.3), topless, undressing, nsfw, suggestive, gore, lowres, worst quality, bad anatomy,
+    bad hands, extra limbs, deformed, watermark, signature, blurry, jpeg artifacts, text, multiple views, character
+    sheet, turnaround, multiple persons, chibi
+  prompt_tags: mnstq_iris, 1girl, adult woman, curvy, wide hips, pale skin, blush, black hair, white streak, streaked
+    hair, shoulder-length hair, messy hair, swept bangs, winged eyeliner, berry lipstick, gold hoop earrings, bandaid
+    on neck, pink trench coat, belted coat, black crop top, high-waist skirt, black pencil skirt, fishnet pantyhose,
+    black ankle boots, press pass, (fully clothed:1.3), solo, full body, three-quarter view, standing on a motel
+    balcony at night, rain, neon sign glow, holding a press camera, smirk
+  loras:
+  - resource_id: 4706
+    strength: 0.8
+  jobs:
+    arthemy-house: 79809
+- key: loratest-iris-scene-e6
+  entity: monstrique-iris
+  title: LoRA test mnstq_iris scene (epoch 6)
+  size: 832x1216
+  seed: 1159002
+  negative: (nude:1.4), (naked:1.3), topless, undressing, nsfw, suggestive, gore, lowres, worst quality, bad anatomy,
+    bad hands, extra limbs, deformed, watermark, signature, blurry, jpeg artifacts, text, multiple views, character
+    sheet, turnaround, multiple persons, chibi
+  prompt_tags: mnstq_iris, 1girl, adult woman, curvy, wide hips, pale skin, blush, black hair, white streak, streaked
+    hair, shoulder-length hair, messy hair, swept bangs, winged eyeliner, berry lipstick, gold hoop earrings, bandaid
+    on neck, pink trench coat, belted coat, black crop top, high-waist skirt, black pencil skirt, fishnet pantyhose,
+    black ankle boots, press pass, (fully clothed:1.3), solo, full body, three-quarter view, standing on a motel
+    balcony at night, rain, neon sign glow, holding a press camera, smirk
+  loras:
+  - resource_id: 4704
+    strength: 0.8
+  jobs:
+    arthemy-house: 79810
+- key: loratest-iris-closeup-final
+  entity: monstrique-iris
+  title: LoRA test mnstq_iris closeup (final)
+  size: 1024x1024
+  seed: 1159003
+  negative: (nude:1.4), (naked:1.3), topless, undressing, nsfw, suggestive, gore, lowres, worst quality, bad anatomy,
+    bad hands, extra limbs, deformed, watermark, signature, blurry, jpeg artifacts, text, multiple views, character
+    sheet, turnaround, multiple persons, chibi
+  prompt_tags: mnstq_iris, 1girl, adult woman, curvy, wide hips, pale skin, blush, black hair, white streak, streaked
+    hair, shoulder-length hair, messy hair, swept bangs, winged eyeliner, berry lipstick, gold hoop earrings, bandaid
+    on neck, pink trench coat, belted coat, black crop top, high-waist skirt, black pencil skirt, fishnet pantyhose,
+    black ankle boots, press pass, (fully clothed:1.3), solo, portrait, close-up, three-quarter view, raised eyebrow,
+    sassy smile, looking at viewer, simple background, grey background
+  loras:
+  - resource_id: 4706
+    strength: 0.8
+  jobs:
+    arthemy-house: 79811
+- key: loratest-iris-closeup-e6
+  entity: monstrique-iris
+  title: LoRA test mnstq_iris closeup (epoch 6)
+  size: 1024x1024
+  seed: 1159003
+  negative: (nude:1.4), (naked:1.3), topless, undressing, nsfw, suggestive, gore, lowres, worst quality, bad anatomy,
+    bad hands, extra limbs, deformed, watermark, signature, blurry, jpeg artifacts, text, multiple views, character
+    sheet, turnaround, multiple persons, chibi
+  prompt_tags: mnstq_iris, 1girl, adult woman, curvy, wide hips, pale skin, blush, black hair, white streak, streaked
+    hair, shoulder-length hair, messy hair, swept bangs, winged eyeliner, berry lipstick, gold hoop earrings, bandaid
+    on neck, pink trench coat, belted coat, black crop top, high-waist skirt, black pencil skirt, fishnet pantyhose,
+    black ankle boots, press pass, (fully clothed:1.3), solo, portrait, close-up, three-quarter view, raised eyebrow,
+    sassy smile, looking at viewer, simple background, grey background
+  loras:
+  - resource_id: 4704
+    strength: 0.8
+  jobs:
+    arthemy-house: 79812
+- key: loratest-norb-front-final
+  entity: monstrique-norb
+  title: LoRA test mnstq_norb front (final)
+  size: 832x1216
+  seed: 1159004
+  negative: (nude:1.4), (naked:1.3), topless, undressing, nsfw, suggestive, gore, lowres, worst quality, bad anatomy,
+    bad hands, extra limbs, deformed, watermark, signature, blurry, jpeg artifacts, text, multiple views, character
+    sheet, turnaround, multiple persons, chibi
+  prompt_tags: mnstq_norb, 1boy, adult man, middle-aged, dwarfism, short stature, stocky, chubby, round face, double
+    chin, big head, brown hair, grey temples, messy hair, wrinkled brow, big nose, pink nose, ruddy cheeks, stubble,
+    round glasses, wire glasses, magnifying lens over right eye, magnified eye, pink t-shirt, charcoal suit jacket,
+    grey bow tie, grey trousers, brown shoes, yellow rubber gloves, (fully clothed:1.3), solo, full body, front
+    view, facing viewer, standing, closed mouth, smile, simple background, grey background
+  loras:
+  - resource_id: 4711
+    strength: 0.8
+  jobs:
+    arthemy-house: 79813
+- key: loratest-norb-front-e6
+  entity: monstrique-norb
+  title: LoRA test mnstq_norb front (epoch 6)
+  size: 832x1216
+  seed: 1159004
+  negative: (nude:1.4), (naked:1.3), topless, undressing, nsfw, suggestive, gore, lowres, worst quality, bad anatomy,
+    bad hands, extra limbs, deformed, watermark, signature, blurry, jpeg artifacts, text, multiple views, character
+    sheet, turnaround, multiple persons, chibi
+  prompt_tags: mnstq_norb, 1boy, adult man, middle-aged, dwarfism, short stature, stocky, chubby, round face, double
+    chin, big head, brown hair, grey temples, messy hair, wrinkled brow, big nose, pink nose, ruddy cheeks, stubble,
+    round glasses, wire glasses, magnifying lens over right eye, magnified eye, pink t-shirt, charcoal suit jacket,
+    grey bow tie, grey trousers, brown shoes, yellow rubber gloves, (fully clothed:1.3), solo, full body, front
+    view, facing viewer, standing, closed mouth, smile, simple background, grey background
+  loras:
+  - resource_id: 4709
+    strength: 0.8
+  jobs:
+    arthemy-house: 79814
+- key: loratest-norb-scene-final
+  entity: monstrique-norb
+  title: LoRA test mnstq_norb scene (final)
+  size: 832x1216
+  seed: 1159005
+  negative: (nude:1.4), (naked:1.3), topless, undressing, nsfw, suggestive, gore, lowres, worst quality, bad anatomy,
+    bad hands, extra limbs, deformed, watermark, signature, blurry, jpeg artifacts, text, multiple views, character
+    sheet, turnaround, multiple persons, chibi
+  prompt_tags: mnstq_norb, 1boy, adult man, middle-aged, dwarfism, short stature, stocky, chubby, round face, double
+    chin, big head, brown hair, grey temples, messy hair, wrinkled brow, big nose, pink nose, ruddy cheeks, stubble,
+    round glasses, wire glasses, magnifying lens over right eye, magnified eye, pink t-shirt, charcoal suit jacket,
+    grey bow tie, grey trousers, brown shoes, yellow rubber gloves, (fully clothed:1.3), solo, full body, three-quarter
+    view, standing in a shabby motel office at night, desk lamp, peering through his magnifying lens at a clue,
+    frown
+  loras:
+  - resource_id: 4711
+    strength: 0.8
+  jobs:
+    arthemy-house: 79815
+- key: loratest-norb-scene-e6
+  entity: monstrique-norb
+  title: LoRA test mnstq_norb scene (epoch 6)
+  size: 832x1216
+  seed: 1159005
+  negative: (nude:1.4), (naked:1.3), topless, undressing, nsfw, suggestive, gore, lowres, worst quality, bad anatomy,
+    bad hands, extra limbs, deformed, watermark, signature, blurry, jpeg artifacts, text, multiple views, character
+    sheet, turnaround, multiple persons, chibi
+  prompt_tags: mnstq_norb, 1boy, adult man, middle-aged, dwarfism, short stature, stocky, chubby, round face, double
+    chin, big head, brown hair, grey temples, messy hair, wrinkled brow, big nose, pink nose, ruddy cheeks, stubble,
+    round glasses, wire glasses, magnifying lens over right eye, magnified eye, pink t-shirt, charcoal suit jacket,
+    grey bow tie, grey trousers, brown shoes, yellow rubber gloves, (fully clothed:1.3), solo, full body, three-quarter
+    view, standing in a shabby motel office at night, desk lamp, peering through his magnifying lens at a clue,
+    frown
+  loras:
+  - resource_id: 4709
+    strength: 0.8
+  jobs:
+    arthemy-house: 79816
+- key: loratest-norb-closeup-final
+  entity: monstrique-norb
+  title: LoRA test mnstq_norb closeup (final)
+  size: 1024x1024
+  seed: 1159006
+  negative: (nude:1.4), (naked:1.3), topless, undressing, nsfw, suggestive, gore, lowres, worst quality, bad anatomy,
+    bad hands, extra limbs, deformed, watermark, signature, blurry, jpeg artifacts, text, multiple views, character
+    sheet, turnaround, multiple persons, chibi
+  prompt_tags: mnstq_norb, 1boy, adult man, middle-aged, dwarfism, short stature, stocky, chubby, round face, double
+    chin, big head, brown hair, grey temples, messy hair, wrinkled brow, big nose, pink nose, ruddy cheeks, stubble,
+    round glasses, wire glasses, magnifying lens over right eye, magnified eye, pink t-shirt, charcoal suit jacket,
+    grey bow tie, grey trousers, brown shoes, yellow rubber gloves, (fully clothed:1.3), solo, portrait, close-up,
+    front view, wide eyes, staring, magnified eye, looking at viewer, simple background, grey background
+  loras:
+  - resource_id: 4711
+    strength: 0.8
+  jobs:
+    arthemy-house: 79817
+- key: loratest-norb-closeup-e6
+  entity: monstrique-norb
+  title: LoRA test mnstq_norb closeup (epoch 6)
+  size: 1024x1024
+  seed: 1159006
+  negative: (nude:1.4), (naked:1.3), topless, undressing, nsfw, suggestive, gore, lowres, worst quality, bad anatomy,
+    bad hands, extra limbs, deformed, watermark, signature, blurry, jpeg artifacts, text, multiple views, character
+    sheet, turnaround, multiple persons, chibi
+  prompt_tags: mnstq_norb, 1boy, adult man, middle-aged, dwarfism, short stature, stocky, chubby, round face, double
+    chin, big head, brown hair, grey temples, messy hair, wrinkled brow, big nose, pink nose, ruddy cheeks, stubble,
+    round glasses, wire glasses, magnifying lens over right eye, magnified eye, pink t-shirt, charcoal suit jacket,
+    grey bow tie, grey trousers, brown shoes, yellow rubber gloves, (fully clothed:1.3), solo, portrait, close-up,
+    front view, wide eyes, staring, magnified eye, looking at viewer, simple background, grey background
+  loras:
+  - resource_id: 4709
+    strength: 0.8
+  jobs:
+    arthemy-house: 79818
