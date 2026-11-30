@@ -567,9 +567,8 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Illustrate all patrol, location, relationship and ending branches"
-    status: review
+    status: ready
     depends_on: t-006
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
@@ -584,24 +583,23 @@ tasks:
       Attach the existing verified private return-visit paintings to the actual scene selector, without public export or duplicate generation.
 
       Kind Robots 64415c1367ea8e15e9de843c599e9b1e9a649976 attaches all 24 previously verified return scene ArtImages through the existing admin-only authenticated art store. Exact receipts match source and media proof, and the selector checks the actual offered card title before requesting art, including late-band and plot overrides. No new generation, public export or save schema changes. Regression assertions cover every site, first/return/late/plot paths, private resolver wiring and invalid keys. CI pending; partial t-008, return ready after merge. Sixteen new Krea 2 ArtJobs 79477-79492 have receipts but require DONE/media proof and subsequent attachment.
-    updated: '2026-11-30T04:35:52+00:00'
-    claimed_by: 20261130T0434Z-comet-t008-b6f28c
-    claimed_at: '2026-11-30T04:34:29+00:00'
+
+      Kind Robots #6207 merged 167ef02d91e104765419e6f89c394ddd7ce25967; exact head 30d5f2a3bf787aeb3ed56ff8cd03b3949d60e4fb has 16 successful checks and expected autofix skip including prune. All 24 verified return images wired through private loader. Sixteen new jobs 79477-79492 are DONE with images 282692-282707; media proof and attachment remain.
+    updated: '2026-11-30T10:31:29+00:00'
   - id: t-009
     milestone: m4
     title: "Graph and simulate every ending, power, villain, romance and injury branch"
-    status: review
+    status: ready
     depends_on: t-006
-    owner: worker
-    claimed_by: 20261130T0437Z-comet-t009-6e9cb2
-    claimed_at: '2026-11-30T04:38:00Z'
-    updated: '2026-11-30T04:42:51+00:00'
+    updated: '2026-11-30T10:31:29+00:00'
     passes: 0
     stakes: reversible
     note: |-
       Record legitimate from-new-game seeded thirty-day action traces for each finale, six powers, eight villains, good/evil/rogue players, roster exhaustion, friendship/romance/throuple eligibility, injuries and infirmary, map crossover, skipped scenes and migrated saves. Compare authored, reachable, rendered and delivered counts.
 
       Kind Robots 93fdb155cc46bcf0c15db81f8b496e4c8543fb46 extends existing seeded CI with 48 complete new-game campaigns across all six powers and eight masterminds, alternate campus/town map views, varied hero/villain/rogue lead selection, actual recruit/medical skip actions, unavailable roster assignment guards and daily save round trips. Prints compact per-day replay traces and measured branch coverage. Prior strict twelve-ending witness search preserved. Full CI pending; no claims of successful new matrix or complete t-009 yet. Relationship/migration and delivered-art acceptance still need reconciliation.
+
+      Kind Robots #6209 merged 39a141df1e5c54b9da7d0479cb5268cc2d5fcfff; exact head 8042ac39bc5ecd7802eef49fb7b66d06f775e266 all 15 checks successful or expected skip. Seeded job 141733572423 explicitly logs 48/48 power/mastermind pairs, 12/12 finales, 24 sites, three leans, five results, 886 injury days, 496 treatments, 11 roster exhaustion instances, 637 skipped scenes and 48 full replay traces. Partial: relationship and migration witness coverage and authored/reachable/rendered/delivered reconciliation remain.
   - id: t-010
     milestone: m4
     title: "Independent thirty-day narrative/consent, art and viewport red team"
