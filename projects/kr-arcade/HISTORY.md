@@ -1506,3 +1506,17 @@ Repair Rampage remaining slice-one window surprises and rascal threat staged at 
 
 Merged 8861c756fb26b0247db44d0b5b60b3bb1e841d89, final head 3ad2947f25f31edbf82eb919512a67e4847b2eac. All substantive checks successful, including TypeScript 141849281870, contracts 141860404783, Chromium 141851235422 and viewport 141849422541; branch prune 141864307691 successful. Eleven first-slice encounters, five threats, authored towns, existing chains, rooftops, tools, reserves and music. Grumpy neighbour and later region mechanics belong to slice 2.
 <!-- note:end t-110 -->
+
+## t-097 — Lantern Swarm depth slice 5: Lantern Duet and the extra modes
+
+<!-- note:begin t-097 -->
+CABINETS.md section 14, Lantern Swarm (Galaga riff), slice 5 of 5: Lantern Duet and the extra modes. The upgrade is "The Long Night Festival". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug lantern-swarm). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Final modes staged at 3295ef9817d30e77bbc0c522cb2bbe1ba1461c81. Two independent seated lanterns, combined link beam, link break on hit, two-way capture and rescue, all-eight-zone Endless Night rotation with solo-only leaderboard, and cleared/seen Glow Gallery practice with saved best hits. Solo Watch checkpoint is not replaced by replay modes. Deterministic mode and save contracts authored. Verify final-head checks, actual cabinet controls and remaining scope; requeue concrete gaps, not human approval.
+
+Merged a77b4f71c58638705d5e10b5aaed0c8d47a0d20e, final head c561eab54e7232c19e1d977e0dbf95ba2d157465. All 17 substantive checks passed including TypeScript 142162313818, contracts 142170729010, Chromium 142162403980, viewport 142162561032 and prune 142176101856. All five slices delivered. Catalog refresh PR conductor#8267 opened separately. Physical-device and full human campaign playtest follow finite roadmap completion.
+
+AUTO-PARKED by process_task_events.py (conductor/t-112): this event's operation was 'done' and named silasfelinus/conductor#8267 as merged, but the GitHub API reports it is not merged yet. Re-queue a fresh 'done' event once the PR actually merges.
+
+Both implementation silasfelinus/kind_robots#6246 and catalog silasfelinus/conductor#8267 are now verified merged. Final implementation a77b4f71c58638705d5e10b5aaed0c8d47a0d20e, 17 substantive green checks. Catalog c8c24b343d29a68900977e06e078f57183c0c19c, 22 successful checks and two skips. Previous auto-park was solely the unmerged catalog reference, now resolved. All five Lantern Swarm development slices delivered; human playtesting follows roadmap closure.
+<!-- note:end t-097 -->
