@@ -290,13 +290,23 @@ tasks:
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-017]
-    updated: '2026-11-28T23:00:00Z'
+    updated: '2026-11-30T21:00:00Z'
     note: >-
       Every player-facing surface uses original generated art: the public decks' 78 faces and backs from their approved design in readings,
       the deck browser and chart cards; a painted landing/hero and per-view header art; generated thematic icons in place of glyphs; the 12
       achievement badges attached once rendered; collectible art (done, t-016). Decide with evidence whether the reader shows the approved
       design's selected art or only per-card APPROVED art, so a whole approved deck is visible to playtesters without 78 separate clicks.
       Verify render receipts and runtime bindings at 390/768/1440 and short-wide.
+
+      2026-11-30 21:00 UTC: in progress. Reader portraits wired (kind_robots#6247: Kind Oracle 281794, Celestine
+      281796, Sprocket 281798, public, alt text). The 12 tarot-studio achievement badges are rendered and attached
+      (ArtImages 281456-281467) and the reader's Achievements view shows them via game-achievement-strip. All three
+      decks approved (t-004). New ledger art/UI-1.yaml (auto_submit, krea2, literal prose): 2 hero candidates and 7
+      view headers (readings, horoscope, chart, deck, collection, journal, circle). Remaining: render and wire the
+      hero and headers; the chart wheel keeps standard astrological glyphs by design. Silas: "All three decks should be
+      public" (2026-11-30): SuperKate and Zuzu set public; all 237 faces and backs serve 200 to anonymous requests. Then a 390/768/1440 and
+      short-wide pass.
+
   - id: t-019
     milestone: m2
     title: 'Reader personalities: choose a tarot reader, with every reading written in three tones'
