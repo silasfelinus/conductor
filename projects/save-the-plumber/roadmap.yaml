@@ -1166,19 +1166,18 @@ tasks:
   - id: t-067
     milestone: m6
     title: "Gen-2 6-c: Rose Chapel"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 6-c; new authored course, not a reused placeholder.
-      6-c Rose (pink) | 6-2 ⇢ the dead glowpipe | Crystal bridges that stay solid unlit; chase rails | 6-2, 6-4, 7-2, 7-4, 8-3, sky-4 |
-      Verify switch and permanent saved effect, cache revisit and chapel-free routes; target 60–90 seconds.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 6-c; new authored course, not a reused placeholder. 6-c Rose (pink) | 6-2 ⇢ the dead glowpipe | Crystal bridges that stay solid unlit; chase rails | 6-2, 6-4, 7-2, 7-4, 8-3, sky-4 | Verify switch and permanent saved effect, cache revisit and chapel-free routes; target 60–90 seconds. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      App branch worker/save-the-plumber-t-067-rose-48cd3a at b29ce06e replaces 72-column Rose prototype with 670-column course, six timed crystal spans, six checkpoints, permanent pink rails and persistent effects in Glowpipe Caverns, Chimney Lantern Chase and Sky Siphon. Real-input timing and saved dark-phase regressions added; scoped diff and stage geometry inspected, CI pending. Partial: remaining cache revisit, unbuilt 6-4/7-4/sky-4 integration, artwork and full device/route acceptance.
     claimed_by: 20261130-rose-t067-48cd3a
     claimed_at: '2026-11-30T02:53:42+00:00'
-    updated: '2026-11-30T02:53:42+00:00'
+    updated: '2026-11-30T03:00:20+00:00'
   - id: t-068
     milestone: m6
     title: "Gen-2 6-h: Hall of Hums"
