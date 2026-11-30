@@ -203,3 +203,35 @@ def test_manifest_carries_trophy_reward_gate(tmp_path):
     items, _ = exporter.manifest_rows([subject], tmp_path)
     assert items[0]["reward"] == "contest-gold"
     assert "reward: 'contest-gold'" in exporter.render_manifest(items, [])
+
+
+def test_trim_drops_detached_specks_but_keeps_real_parts():
+    from PIL import Image as PILImage, ImageDraw
+
+    image = PILImage.new("RGBA", (200, 100), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((10, 10, 70, 90), fill=(200, 0, 0, 255))  # the piece
+    draw.rectangle((100, 40, 140, 80), fill=(0, 200, 0, 255))  # a second real part
+    draw.rectangle((185, 5, 188, 8), fill=(0, 0, 200, 255))  # a stray speck
+    out = exporter.trim_alpha(image)
+    assert out.size == (131, 81)
+
+
+def test_island_labels_follow_four_connectivity():
+    import numpy as np
+
+    solid = np.array(
+        [
+            [1, 1, 0, 0, 1],
+            [0, 1, 0, 1, 1],
+            [0, 0, 0, 0, 0],
+            [1, 0, 1, 1, 1],
+            [1, 1, 1, 0, 1],
+        ],
+        dtype=bool,
+    )
+    labels = exporter._label_islands(solid)
+    assert len(set(labels[solid].tolist())) == 3
+    assert (labels[~solid] == -1).all()
+    assert labels[0, 0] == labels[1, 1]
+    assert labels[3, 0] == labels[3, 4] == labels[4, 4]

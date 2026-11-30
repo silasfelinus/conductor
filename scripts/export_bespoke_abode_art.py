@@ -65,10 +65,84 @@ def export_jobs(subjects, kind_robots: Path, force: bool = False):
     return jobs
 
 
-def trim_alpha(image: Image.Image, floor: int = ALPHA_FLOOR) -> Image.Image:
-    """Drop faint matting haze below ``floor`` and crop to what remains."""
+SPECK_FRACTION = 0.03
+
+
+def _label_islands(solid):
+    """4-connected component labels for a boolean array (numpy only, no scipy).
+
+    Each solid pixel starts labelled with its own flat index; labels then take the minimum
+    over their solid neighbours, with pointer jumping, until nothing changes. Background is -1.
+    """
+    import numpy as np
+
+    height, width = solid.shape
+    big = height * width
+    labels = np.where(solid, np.arange(big).reshape(height, width), big)
+    while True:
+        current = labels.copy()
+        current[1:, :] = np.minimum(current[1:, :], labels[:-1, :])
+        current[:-1, :] = np.minimum(current[:-1, :], labels[1:, :])
+        current[:, 1:] = np.minimum(current[:, 1:], labels[:, :-1])
+        current[:, :-1] = np.minimum(current[:, :-1], labels[:, 1:])
+        current = np.where(solid, current, big)
+        flat = current.ravel()
+        inside = flat < big
+        while True:
+            jumped = flat.copy()
+            jumped[inside] = flat[flat[inside]]
+            if np.array_equal(jumped, flat):
+                break
+            flat = jumped
+        current = flat.reshape(height, width)
+        if np.array_equal(current, labels):
+            return np.where(solid, labels, -1)
+        labels = current
+
+
+def _grow(mask, radius: int):
+    """Boolean dilation by a square of the given radius (numpy only)."""
+    import numpy as np
+
+    out = mask.copy()
+    padded = np.pad(mask, radius)
+    height, width = mask.shape
+    for dy in range(2 * radius + 1):
+        for dx in range(2 * radius + 1):
+            out |= padded[dy : dy + height, dx : dx + width]
+    return out
+
+
+def drop_specks(alpha: Image.Image, fraction: float = SPECK_FRACTION) -> Image.Image:
+    """Clear detached alpha islands smaller than ``fraction`` of the largest one.
+
+    Background removal sometimes keeps a stray curl or shadow fleck beside the piece; it
+    would widen the sprite's bounds and float beside it in the room. Islands of a real
+    multi-part piece (a bottle cluster) are each well above the threshold and stay.
+    """
+    import numpy as np
+
+    values = np.asarray(alpha)
+    solid = values > 40
+    labels = _label_islands(solid)
+    ids, sizes = np.unique(labels[solid], return_counts=True)
+    if len(ids) < 2:
+        return alpha
+    kept_ids = ids[sizes >= fraction * sizes.max()]
+    kept = np.isin(labels, kept_ids) & solid
+    # Faint fringe pixels (alpha <= 40) belong to whichever island they touch.
+    fringe = ~solid & _grow(kept, 2)
+    out = np.where(kept | fringe, values, 0)
+    return Image.fromarray(out.astype(np.uint8), "L")
+
+
+def trim_alpha(
+    image: Image.Image, floor: int = ALPHA_FLOOR, speck_fraction: float = SPECK_FRACTION
+) -> Image.Image:
+    """Drop faint matting haze below ``floor`` and detached specks, then crop."""
     rgba = image.convert("RGBA")
     alpha = rgba.getchannel("A").point(lambda value: 0 if value < floor else value)
+    alpha = drop_specks(alpha, speck_fraction)
     rgba.putalpha(alpha)
     box = alpha.getbbox()
     return rgba.crop(box) if box else rgba
@@ -340,10 +414,17 @@ def main(argv=None) -> int:
         from rembg import new_session
 
         session = new_session("isnet-general-use")
+    specks = {
+        subject.get("key"): float(
+            (subject.get("abode") or {}).get("speck_fraction") or SPECK_FRACTION
+        )
+        for subject in all_subjects
+    }
     for key, image_id, kind, target in jobs:
         image = load_image(image_id)
         if kind == "items":
-            out = fit(trim_alpha(cut_out(image, session)), ITEM_EDGE)
+            cut = cut_out(image, session)
+            out = fit(trim_alpha(cut, speck_fraction=specks.get(key, SPECK_FRACTION)), ITEM_EDGE)
             quality = 86
             target.parent.mkdir(parents=True, exist_ok=True)
             dye_mask(out).save(mask_target(target), "WEBP", lossless=True)
