@@ -770,16 +770,18 @@ tasks:
   - id: t-040
     milestone: m3
     title: "Mutant: build eight distinct playable villain lairs"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261130T004700Z-evt-t040-6d42
     claimed_at: '2026-11-30T00:47:00Z'
-    updated: '2026-11-30T00:47:00Z'
+    updated: '2026-11-30T00:49:00Z'
     depends_on: [t-004, t-005, t-017]
     passes: 0
     stakes: reversible
-    note: >-
+    note: |-
       Use the canonical mutant signatures in identityCampaignStages.json. Deliver eight actual authored maps and objectives with changing terrain/cover, secrets, cinematic consequences, reusable editor/runtime routing, and distinct verified original art (queue only genuine gaps). Each must have legal playable combat and save validation; test representative cross-matchings. No metadata-only close. Existing t-022 owns final all-family integration and cross-match acceptance.
+
+      KR 0ff629f273f304aec20234e52c661ea91f798dab adds eight Mutant lair studio maps, four hold-zone, three rescue and one survival objective, authored terrain and timed hazards, secrets, choices and distinct evidence endings, temporary painted plates and both-perspective save/load assertions. Static coordinates checked against walls, spawns and collapse/prop overlap. CI pending; original art, specialized mechanics, owner/crew placement, launcher and earned acceptance remain. Partial return ready.
   - id: t-041
     milestone: m3
     title: "Alien: build eight distinct playable villain lairs"
