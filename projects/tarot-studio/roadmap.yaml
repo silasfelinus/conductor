@@ -91,12 +91,12 @@ tasks:
   - id: t-004
     milestone: m2
     title: 'ArtJobs submit, retry, observe and approve card face/back with provenance'
-    status: ready
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: t-003
-    updated: '2026-11-29T21:15:00Z'
+    updated: '2026-11-30T14:30:00Z'
     implementation_pr: 'silasfelinus/kind_robots#6003'
     note: >-
       Use existing queue with a stable request key and explicit queued/rendered/reviewed transitions. Need image preview, resubmission and all 78 faces + deck back.
@@ -125,6 +125,14 @@ tasks:
       Zuzu (design 20, Arthemy + LoRA #4593 + negative prompt): clothed and text-free now, but 2 of 4 faces drift to a human and one
       to a dog; needs a stronger koala hold before its full set. Remaining: SuperKate renders, sync and approve; Zuzu fix, set,
       approve.
+
+      2026-11-30 14:30 UTC: all three decks complete and approved, 78/78 each. SuperKate (design 6, ages theme): 11
+      suspect cards redone, 8 replaced, Tower reworded, Seven of Pentacles kept from the first redo per Silas. Zuzu
+      (design 20, Arthemy + per-card cast LoRAs; kind_robots#6193 cast, #6203 anthro wording): full set rendered; the
+      SDXL lane letters plates, so 46+3 faces were cleaned with a Kontext text-removal edit linked as new variants
+      (originals kept), 3 refills chosen. Silas: "All approved"; approve-art run for superkate and zuzu. SuperKate and
+      Zuzu decks are still private (isPublic false), so the reader does not show them to players yet.
+
   - id: t-005
     milestone: m2
     title: 'Finish bespoke deck bibles and printable content for SuperKate, Kind Robots and Zuzu'
@@ -307,7 +315,7 @@ tasks:
   - id: t-018
     milestone: m3
     title: 'Full art interface: finished deck faces and backs in the reader, generated title/hero and UI art'
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -326,7 +334,7 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    updated: '2026-11-28T23:00:00Z'
+    updated: '2026-11-30T14:30:00Z'
     note: >-
       Silas 2026-11-28 PT: "the user should be able to select from different tarot readers and personalities. So they could get a brezney
       style reading, a comic reading, etc." and "we'll need three different "tone" versions of each reading, at least for that portion".
@@ -347,6 +355,10 @@ tasks:
       2026-11-29 02:20 UTC: kind_robots#6129 merged and live: Celestine and Sprocket voice all 56 minor arcana (own meaning and reflective
       question). #6124 verified live 01:12 UTC (three readers switch, no stack-overflow errors). Remaining: reader portraits wired in t-018
       once art/READERS-1.yaml renders; per-reader questions for the 22 majors (they use the Kind Oracle question).
+
+      2026-11-30 UTC: kind_robots#6178 merged: Celestine and Sprocket ask their own question for all 22 majors (44, validated,
+      no repeats). Text slice complete. Remaining: the three reader portraits (rendered, ArtImages 281794-281799) wired into
+      the picker, tracked in t-018.
 
   - id: t-020
     milestone: m3
