@@ -1,0 +1,15 @@
+version: 1
+project: save-the-plumber
+task: t-012
+operation: ready
+note: >-
+  2026-11-29 PT partial t-012: the in-game art integration review found the delivered
+  cutscenes/credits-vista.webp was never drawn and the game had no rescue/ending credits.
+  kind_robots#6213 merged at ce4dfbe after all 21 latest-head checks completed successfully
+  (one autofix skipped). After the final finale the run now rolls skippable credits over
+  credits-vista (heroine, Teo, all eight bosses and their worlds). Calm motion shows still pages
+  and slow reading lengthens the roll. Covered by verifySavePlumberCredits.test.ts, and a Chromium
+  render was checked with the live art. Review result: boss -tell plates and legacy heroine-a*
+  sheets are intentionally unused (attack and roster sheets replace them). Every other
+  delivered asset has a runtime slot. Remaining: device audio acceptance.
+verify_pr: silasfelinus/kind_robots#6213
