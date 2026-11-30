@@ -235,3 +235,32 @@ def test_island_labels_follow_four_connectivity():
     assert (labels[~solid] == -1).all()
     assert labels[0, 0] == labels[1, 1]
     assert labels[3, 0] == labels[3, 4] == labels[4, 4]
+
+
+def test_textures_are_made_seamless():
+    import numpy as np
+    from PIL import Image as PILImage
+
+    size = 128
+    y, x = np.mgrid[0:size, 0:size]
+    stripes = 120 + 60 * np.sin(x / 3.0)
+    vignette = 1 - 0.5 * (((x - 64) ** 2 + (y - 64) ** 2) / 64**2)
+    raw = np.clip(stripes * vignette, 0, 255).astype(np.uint8)
+    image = PILImage.fromarray(np.stack([raw] * 3, axis=-1), "RGB")
+
+    def wrap_gap(im):
+        """The wrap seam relative to an ordinary neighbouring-pixel step inside the tile."""
+        a = np.asarray(im, dtype=np.float32)
+        seam = abs(a[:, 0] - a[:, -1]).mean() + abs(a[0] - a[-1]).mean()
+        step = abs(a[:, 1:] - a[:, :-1]).mean() + abs(a[1:] - a[:-1]).mean()
+        return seam / step
+
+    def falloff(im):
+        a = np.asarray(im, dtype=np.float32).mean(axis=2)
+        return a[48:80, 48:80].mean() - a[:16, :16].mean()
+
+    out = exporter.make_seamless(image, edge=size)
+    assert out.size == (size, size)
+    assert wrap_gap(image) > 2
+    assert wrap_gap(out) < 1.6
+    assert abs(falloff(out)) < abs(falloff(image)) / 3
