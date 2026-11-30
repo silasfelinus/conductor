@@ -1435,6 +1435,40 @@ class TaskEventProcessorTests(unittest.TestCase):
                 self.assertEqual(before, roadmap_path.read_text(encoding="utf-8"))
                 self.assertFalse(path.exists())
 
+    def test_late_claim_by_session_that_already_advanced_task_is_consumed(self):
+        roadmap_path = self.root / "projects" / "demo" / "roadmap.yaml"
+        data = yaml.safe_load(roadmap_path.read_text(encoding="utf-8"))
+        for task in data["tasks"]:
+            if task["id"] == "t-001":
+                task["status"] = "review"
+                task["claimed_by"] = "sess-own"
+        roadmap_path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+        before = roadmap_path.read_text(encoding="utf-8")
+        path = self.write_event(
+            "late-own-claim.yaml",
+            {"version": 1, "project": "demo", "task": "t-001", "operation": "claim", "session": "sess-own"},
+        )
+        result = MODULE.process(path, dry_run=False)
+        self.assertIn("ALREADY_ADVANCED", result)
+        self.assertEqual(before, roadmap_path.read_text(encoding="utf-8"))
+        self.assertFalse(path.exists())
+
+    def test_claim_by_other_session_on_review_task_stays_queued(self):
+        roadmap_path = self.root / "projects" / "demo" / "roadmap.yaml"
+        data = yaml.safe_load(roadmap_path.read_text(encoding="utf-8"))
+        for task in data["tasks"]:
+            if task["id"] == "t-001":
+                task["status"] = "review"
+                task["claimed_by"] = "sess-own"
+        roadmap_path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+        path = self.write_event(
+            "other-claim.yaml",
+            {"version": 1, "project": "demo", "task": "t-001", "operation": "claim", "session": "sess-other"},
+        )
+        with self.assertRaises(ValueError):
+            MODULE.process(path, dry_run=False)
+        self.assertTrue(path.exists())
+
     def test_claim_on_done_recurring_task_stays_queued(self):
         # A recurring task rearms back to ready, so its claim can still become valid.
         self._set_task_status("t-001", "done", extra="recurring")

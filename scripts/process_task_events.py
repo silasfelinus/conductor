@@ -388,6 +388,20 @@ def compute_transition_ops(
                 f"TASK_CLOSED: claim on non-recurring task with status {current!r} "
                 f"can never apply; losing claim session={session!r}"
             )
+        elif (
+            current not in ("ready", "claimed")
+            and task.get("claimed_by") == session
+            and not force
+        ):
+            # The same session already claimed this task and has since advanced it
+            # (e.g. claimed via a direct roadmap edit, then moved it to review), so
+            # this queued claim is a late replay of a transition that already
+            # happened. Consume it instead of failing every later run
+            # (comet-city-academy/t-009 claim, 2026-11-30: 3+ red runs).
+            raise TaskEventCollision(
+                f"ALREADY_ADVANCED: session {session!r} already claimed this task "
+                f"and moved it to {current!r}; late claim replay consumed"
+            )
         elif current != "ready" and not force:
             raise ValueError(f"claim requires status ready, found {current!r}")
         ops.append(("set", "status", "claimed"))
