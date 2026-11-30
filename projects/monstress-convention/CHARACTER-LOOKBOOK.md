@@ -106,7 +106,7 @@ It replaces the earlier Quasimodo/Igor brief: no hump, no buck teeth, no bald co
 eye sockets._
 - **Read at 64 px:** a short, stocky little man barely waist-high to Iris, with a big round head, a thick
   magnifying lens flashing over one eye, a hot-pink T-shirt and bright yellow rubber gloves.
-- **Body:** adult man with dwarfism, about forty-five: a big round head, short stocky build, short legs,
+- **Body:** adult man with dwarfism, about forty-five: a big round head, short stocky, chubby build (round face, soft double chin; Silas 2026-11-30 PT: "I like chubby Norbert"), short legs,
   gloved hands.
 - **Face:** untidy brown hair greying at the temples, a heavy wrinkled brow, a round bulbous pink nose,
   ruddy cheeks, grey stubble, a small polite closed-mouth smile.
