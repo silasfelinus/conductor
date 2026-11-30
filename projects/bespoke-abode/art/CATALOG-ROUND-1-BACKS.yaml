@@ -1,0 +1,991 @@
+# Bespoke Abode back views (t-008), 2026-11-30 PT. ASSET-PIPELINE.md section 3: directional pieces get a back render made
+# with the Kontext lane from the front render, so a chair can face away from the viewer (facings 2 and 3) without a
+# separate design pass. Seating, tables and beds only: storage and decor stand against the back walls, so their backs
+# are rarely seen and mirroring covers them. Each subject edits the front's own ArtImage and carries abode.back_of, so
+# scripts/export_bespoke_abode_art.py --manifest attaches it to the front piece. Private.
+round: bespoke-abode-catalog-1-backs
+project_slug: bespoke-abode
+designer: bespoke-abode-catalog-2026-11-30
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 100
+auto_submit: true
+lanes:
+- key: kontext-back
+  label: Flux Kontext dev, back view of a catalog piece from its front render
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: goth-gothic-wing-chair-back
+  keep_lane: kontext-back
+  asset: items/goth-gothic-wing-chair-back
+  lane: kontext-back
+  entity: haunted
+  title: Gothic Wing Chair (back view)
+  size: 1024x1024
+  seed: 621000
+  task: t-008
+  source_image_id: 282589
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same gothic wing chair around by half a turn so we see it from behind: a tall wing-back armchair
+    upholstered in plain deep violet velvet with a carved black wooden frame, pointed arch crest and clawed feet. Its back
+    now faces the viewer and its front faces away toward the upper right, still seen three-quarter from above at the same
+    30 degree isometric angle. Keep the same object, the same materials and colours, the same size and framing, the same soft
+    light from the upper left, the same small contact shadow and the same flat plain light grey background with wide empty
+    margins.'
+  abode:
+    back_of: goth-gothic-wing-chair
+    title: Gothic Wing Chair
+    theme: haunted
+- key: goth-bat-wing-loveseat-back
+  keep_lane: kontext-back
+  asset: items/goth-bat-wing-loveseat-back
+  lane: kontext-back
+  entity: haunted
+  title: Bat-Wing Loveseat (back view)
+  size: 1024x1024
+  seed: 621001
+  task: t-008
+  source_image_id: 282590
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same bat-wing loveseat around by half a turn so we see it from behind: a two-seat loveseat in plain
+    black velvet whose high back curves into two scalloped bat wings, silver nailhead trim. Its back now faces the viewer
+    and its front faces away toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle.
+    Keep the same object, the same materials and colours, the same size and framing, the same soft light from the upper left,
+    the same small contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: goth-bat-wing-loveseat
+    title: Bat-Wing Loveseat
+    theme: haunted
+- key: goth-church-pew-back
+  keep_lane: kontext-back
+  asset: items/goth-church-pew-back
+  lane: kontext-back
+  entity: haunted
+  title: Chapel Pew (back view)
+  size: 1024x1024
+  seed: 621002
+  task: t-008
+  source_image_id: 282592
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same chapel pew around by half a turn so we see it from behind: a long dark oak chapel pew with
+    a tall slatted back, carved trefoil ends and a plain crimson seat pad. Its back now faces the viewer and its front faces
+    away toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same
+    object, the same materials and colours, the same size and framing, the same soft light from the upper left, the same small
+    contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: goth-church-pew
+    title: Chapel Pew
+    theme: haunted
+- key: goth-haunted-rocking-chair-back
+  keep_lane: kontext-back
+  asset: items/goth-haunted-rocking-chair-back
+  lane: kontext-back
+  entity: haunted
+  title: Creaky Rocking Chair (back view)
+  size: 1024x1024
+  seed: 621003
+  task: t-008
+  source_image_id: 282593
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same creaky rocking chair around by half a turn so we see it from behind: a spindly black rocking
+    chair with a ragged grey shawl draped over the back and a cobweb under the seat. Its back now faces the viewer and its
+    front faces away toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep
+    the same object, the same materials and colours, the same size and framing, the same soft light from the upper left, the
+    same small contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: goth-haunted-rocking-chair
+    title: Creaky Rocking Chair
+    theme: haunted
+- key: goth-coffin-coffee-table-back
+  keep_lane: kontext-back
+  asset: items/goth-coffin-coffee-table-back
+  lane: kontext-back
+  entity: haunted
+  title: Coffin Coffee Table (back view)
+  size: 1024x1024
+  seed: 621004
+  task: t-008
+  source_image_id: 282596
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same coffin coffee table around by half a turn so we see it from behind: a low coffee table shaped
+    like a six-sided coffin in plain matte black wood with a silver cross-shaped handle on the lid. Its back now faces the
+    viewer and its front faces away toward the upper right, still seen three-quarter from above at the same 30 degree isometric
+    angle. Keep the same object, the same materials and colours, the same size and framing, the same soft light from the upper
+    left, the same small contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: goth-coffin-coffee-table
+    title: Coffin Coffee Table
+    theme: haunted
+- key: goth-spirit-writing-desk-back
+  keep_lane: kontext-back
+  asset: items/goth-spirit-writing-desk-back
+  lane: kontext-back
+  entity: haunted
+  title: Spirit Writing Desk (back view)
+  size: 1024x1024
+  seed: 621005
+  task: t-008
+  source_image_id: 282597
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same spirit writing desk around by half a turn so we see it from behind: an antique slanted writing
+    desk in plain ebony wood with a quill in an inkpot, scattered old letters and a tarnished brass lamp. Its back now faces
+    the viewer and its front faces away toward the upper right, still seen three-quarter from above at the same 30 degree
+    isometric angle. Keep the same object, the same materials and colours, the same size and framing, the same soft light
+    from the upper left, the same small contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: goth-spirit-writing-desk
+    title: Spirit Writing Desk
+    theme: haunted
+- key: goth-apothecary-counter-back
+  keep_lane: kontext-back
+  asset: items/goth-apothecary-counter-back
+  lane: kontext-back
+  entity: haunted
+  title: Apothecary Counter (back view)
+  size: 1024x1024
+  seed: 621006
+  task: t-008
+  source_image_id: 282598
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same apothecary counter around by half a turn so we see it from behind: a long apothecary counter
+    in plain dark green painted wood with dozens of tiny labelled drawers and brass pulls. Its back now faces the viewer and
+    its front faces away toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle.
+    Keep the same object, the same materials and colours, the same size and framing, the same soft light from the upper left,
+    the same small contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: goth-apothecary-counter
+    title: Apothecary Counter
+    theme: haunted
+- key: goth-gothic-four-poster-back
+  keep_lane: kontext-back
+  asset: items/goth-gothic-four-poster-back
+  lane: kontext-back
+  entity: haunted
+  title: Gothic Four-Poster Bed (back view)
+  size: 1024x1024
+  seed: 621007
+  task: t-008
+  source_image_id: 282528
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same gothic four-poster bed around by half a turn so we see it from behind: a gothic canopy bed
+    with four tall twisted black corner posts, plain blood-red velvet curtains tied back and a lace pillow. Its back now faces
+    the viewer and its front faces away toward the upper right, still seen three-quarter from above at the same 30 degree
+    isometric angle. Keep the same object, the same materials and colours, the same size and framing, the same soft light
+    from the upper left, the same small contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: goth-gothic-four-poster
+    title: Gothic Four-Poster Bed
+    theme: haunted
+- key: villain-command-sofa-back
+  keep_lane: kontext-back
+  asset: items/villain-command-sofa-back
+  lane: kontext-back
+  entity: villain
+  title: Command Sofa (back view)
+  size: 1024x1024
+  seed: 621008
+  task: t-008
+  source_image_id: 282639
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same command sofa around by half a turn so we see it from behind: a long angular sofa in plain
+    black leather with red piping and built-in glowing control pads on both arms. Its back now faces the viewer and its front
+    faces away toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the
+    same object, the same materials and colours, the same size and framing, the same soft light from the upper left, the same
+    small contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: villain-command-sofa
+    title: Command Sofa
+    theme: villain
+- key: villain-interrogation-chair-back
+  keep_lane: kontext-back
+  asset: items/villain-interrogation-chair-back
+  lane: kontext-back
+  entity: villain
+  title: Interrogation Chair (back view)
+  size: 1024x1024
+  seed: 621009
+  task: t-008
+  source_image_id: 282641
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same interrogation chair around by half a turn so we see it from behind: a severe metal swivel
+    chair in plain gunmetal grey with a single harsh lamp arm curving over it. Its back now faces the viewer and its front
+    faces away toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the
+    same object, the same materials and colours, the same size and framing, the same soft light from the upper left, the same
+    small contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: villain-interrogation-chair
+    title: Interrogation Chair
+    theme: villain
+- key: villain-lava-lounge-back
+  keep_lane: kontext-back
+  asset: items/villain-lava-lounge-back
+  lane: kontext-back
+  entity: villain
+  title: Lava Lounger (back view)
+  size: 1024x1024
+  seed: 621010
+  task: t-008
+  source_image_id: 282642
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same lava lounger around by half a turn so we see it from behind: a sleek low chaise lounge in
+    plain charcoal suede with a glowing orange lava stripe along the base. Its back now faces the viewer and its front faces
+    away toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same
+    object, the same materials and colours, the same size and framing, the same soft light from the upper left, the same small
+    contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: villain-lava-lounge
+    title: Lava Lounger
+    theme: villain
+- key: villain-henchman-bench-back
+  keep_lane: kontext-back
+  asset: items/villain-henchman-bench-back
+  lane: kontext-back
+  entity: villain
+  title: Henchman Bench (back view)
+  size: 1024x1024
+  seed: 621011
+  task: t-008
+  source_image_id: 282643
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same henchman bench around by half a turn so we see it from behind: a plain steel locker-room bench
+    with two yellow hard hats and a clipboard left on it. Its back now faces the viewer and its front faces away toward the
+    upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object, the same
+    materials and colours, the same size and framing, the same soft light from the upper left, the same small contact shadow
+    and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: villain-henchman-bench
+    title: Henchman Bench
+    theme: villain
+- key: villain-glass-desk-back
+  keep_lane: kontext-back
+  asset: items/villain-glass-desk-back
+  lane: kontext-back
+  entity: villain
+  title: Mastermind Desk (back view)
+  size: 1024x1024
+  seed: 621012
+  task: t-008
+  source_image_id: 282645
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same mastermind desk around by half a turn so we see it from behind: a sleek desk of plain smoked
+    black glass on chrome legs with a red telephone and a stack of blueprints. Its back now faces the viewer and its front
+    faces away toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the
+    same object, the same materials and colours, the same size and framing, the same soft light from the upper left, the same
+    small contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: villain-glass-desk
+    title: Mastermind Desk
+    theme: villain
+- key: villain-lab-bench-back
+  keep_lane: kontext-back
+  asset: items/villain-lab-bench-back
+  lane: kontext-back
+  entity: villain
+  title: Lab Bench (back view)
+  size: 1024x1024
+  seed: 621013
+  task: t-008
+  source_image_id: 282646
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same lab bench around by half a turn so we see it from behind: a steel laboratory bench with bubbling
+    flasks, coiled tubes and a small glowing green reactor. Its back now faces the viewer and its front faces away toward
+    the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object, the
+    same materials and colours, the same size and framing, the same soft light from the upper left, the same small contact
+    shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: villain-lab-bench
+    title: Lab Bench
+    theme: villain
+- key: villain-cocktail-cart-back
+  keep_lane: kontext-back
+  asset: items/villain-cocktail-cart-back
+  lane: kontext-back
+  entity: villain
+  title: Cocktail Cart (back view)
+  size: 1024x1024
+  seed: 621014
+  task: t-008
+  source_image_id: 282647
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same cocktail cart around by half a turn so we see it from behind: a chrome two-tier bar cart with
+    a crystal decanter, martini glasses and a bowl of cherries. Its back now faces the viewer and its front faces away toward
+    the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object, the
+    same materials and colours, the same size and framing, the same soft light from the upper left, the same small contact
+    shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: villain-cocktail-cart
+    title: Cocktail Cart
+    theme: villain
+- key: villain-golden-cat-throne-back
+  keep_lane: kontext-back
+  asset: items/villain-golden-cat-throne-back
+  lane: kontext-back
+  entity: villain
+  title: Cat Throne (back view)
+  size: 1024x1024
+  seed: 621015
+  task: t-008
+  source_image_id: 282660
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same cat throne around by half a turn so we see it from behind: a small velvet throne in plain
+    gold sized for a pet, with a fluffy white cat curled on the cushion. Its back now faces the viewer and its front faces
+    away toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same
+    object, the same materials and colours, the same size and framing, the same soft light from the upper left, the same small
+    contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: villain-golden-cat-throne
+    title: Cat Throne
+    theme: villain
+- key: opulent-tufted-sofa-back
+  keep_lane: kontext-back
+  asset: items/opulent-tufted-sofa-back
+  lane: kontext-back
+  entity: opulent
+  title: Tufted Chesterfield (back view)
+  size: 1024x1024
+  seed: 621016
+  task: t-008
+  source_image_id: 282671
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same tufted chesterfield around by half a turn so we see it from behind: a grand chesterfield sofa
+    in plain cream silk with deep diamond tufting, rolled arms and gilded bun feet. Its back now faces the viewer and its
+    front faces away toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep
+    the same object, the same materials and colours, the same size and framing, the same soft light from the upper left, the
+    same small contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: opulent-tufted-sofa
+    title: Tufted Chesterfield
+    theme: opulent
+- key: opulent-louis-armchair-back
+  keep_lane: kontext-back
+  asset: items/opulent-louis-armchair-back
+  lane: kontext-back
+  entity: opulent
+  title: Gilded Armchair (back view)
+  size: 1024x1024
+  seed: 621017
+  task: t-008
+  source_image_id: 282672
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same gilded armchair around by half a turn so we see it from behind: an ornate gilded armchair
+    with an oval back, carved roses and plain powder-blue upholstery, ribbon-carved crest rail, curved cabriole legs and a
+    small tasselled bolster pillow. Its back now faces the viewer and its front faces away toward the upper right, still seen
+    three-quarter from above at the same 30 degree isometric angle. Keep the same object, the same materials and colours,
+    the same size and framing, the same soft light from the upper left, the same small contact shadow and the same flat plain
+    light grey background with wide empty margins.'
+  abode:
+    back_of: opulent-louis-armchair
+    title: Gilded Armchair
+    theme: opulent
+- key: opulent-peacock-chair-back
+  keep_lane: kontext-back
+  asset: items/opulent-peacock-chair-back
+  lane: kontext-back
+  entity: opulent
+  title: Peacock Chair (back view)
+  size: 1024x1024
+  seed: 621018
+  task: t-008
+  source_image_id: 282674
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same peacock chair around by half a turn so we see it from behind: a dramatic wicker peacock chair
+    painted gold with a huge fan back and a plain teal cushion. Its back now faces the viewer and its front faces away toward
+    the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object, the
+    same materials and colours, the same size and framing, the same soft light from the upper left, the same small contact
+    shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: opulent-peacock-chair
+    title: Peacock Chair
+    theme: opulent
+- key: opulent-settee-bench-back
+  keep_lane: kontext-back
+  asset: items/opulent-settee-bench-back
+  lane: kontext-back
+  entity: opulent
+  title: Piano Bench (back view)
+  size: 1024x1024
+  seed: 621019
+  task: t-008
+  source_image_id: 282675
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same piano bench around by half a turn so we see it from behind: a long padded bench in plain ivory
+    velvet with curved gold legs, deep button tufting along the seat, carved acanthus knees and a silk fringe skirt. Its back
+    now faces the viewer and its front faces away toward the upper right, still seen three-quarter from above at the same
+    30 degree isometric angle. Keep the same object, the same materials and colours, the same size and framing, the same soft
+    light from the upper left, the same small contact shadow and the same flat plain light grey background with wide empty
+    margins.'
+  abode:
+    back_of: opulent-settee-bench
+    title: Piano Bench
+    theme: opulent
+- key: opulent-marble-coffee-table-back
+  keep_lane: kontext-back
+  asset: items/opulent-marble-coffee-table-back
+  lane: kontext-back
+  entity: opulent
+  title: Marble Coffee Table (back view)
+  size: 1024x1024
+  seed: 621020
+  task: t-008
+  source_image_id: 282676
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same marble coffee table around by half a turn so we see it from behind: a low oval coffee table
+    with a white marble top on a sculpted gold leaf base. Its back now faces the viewer and its front faces away toward the
+    upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object, the same
+    materials and colours, the same size and framing, the same soft light from the upper left, the same small contact shadow
+    and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: opulent-marble-coffee-table
+    title: Marble Coffee Table
+    theme: opulent
+- key: opulent-dining-table-grand-back
+  keep_lane: kontext-back
+  asset: items/opulent-dining-table-grand-back
+  lane: kontext-back
+  entity: opulent
+  title: Banquet Table (back view)
+  size: 1024x1024
+  seed: 621021
+  task: t-008
+  source_image_id: 282677
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same banquet table around by half a turn so we see it from behind: a long banquet table in plain
+    polished walnut with a lace runner, candelabras and fine china. Its back now faces the viewer and its front faces away
+    toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object,
+    the same materials and colours, the same size and framing, the same soft light from the upper left, the same small contact
+    shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: opulent-dining-table-grand
+    title: Banquet Table
+    theme: opulent
+- key: opulent-gilt-console-back
+  keep_lane: kontext-back
+  asset: items/opulent-gilt-console-back
+  lane: kontext-back
+  entity: opulent
+  title: Gilt Console Table (back view)
+  size: 1024x1024
+  seed: 621022
+  task: t-008
+  source_image_id: 282678
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same gilt console table around by half a turn so we see it from behind: a narrow gilded console
+    table with swagged garlands carved on the apron and a marble top. Its back now faces the viewer and its front faces away
+    toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object,
+    the same materials and colours, the same size and framing, the same soft light from the upper left, the same small contact
+    shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: opulent-gilt-console
+    title: Gilt Console Table
+    theme: opulent
+- key: opulent-vanity-table-back
+  keep_lane: kontext-back
+  asset: items/opulent-vanity-table-back
+  lane: kontext-back
+  entity: opulent
+  title: Vanity Table (back view)
+  size: 1024x1024
+  seed: 621023
+  task: t-008
+  source_image_id: 282679
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same vanity table around by half a turn so we see it from behind: a dressing vanity table in plain
+    white lacquer with gold trim, a triple mirror and perfume bottles. Its back now faces the viewer and its front faces away
+    toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object,
+    the same materials and colours, the same size and framing, the same soft light from the upper left, the same small contact
+    shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: opulent-vanity-table
+    title: Vanity Table
+    theme: opulent
+- key: opulent-canopy-bed-back
+  keep_lane: kontext-back
+  asset: items/opulent-canopy-bed-back
+  lane: kontext-back
+  entity: opulent
+  title: Canopy Bed (back view)
+  size: 1024x1024
+  seed: 621024
+  task: t-008
+  source_image_id: 282684
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same canopy bed around by half a turn so we see it from behind: a palatial canopy bed with a gilded
+    crown canopy, flowing plain champagne silk drapes and many pillows. Its back now faces the viewer and its front faces
+    away toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same
+    object, the same materials and colours, the same size and framing, the same soft light from the upper left, the same small
+    contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: opulent-canopy-bed
+    title: Canopy Bed
+    theme: opulent
+- key: kawaii-cloud-sofa-back
+  keep_lane: kontext-back
+  asset: items/kawaii-cloud-sofa-back
+  lane: kontext-back
+  entity: kawaii
+  title: Cloud Sofa (back view)
+  size: 1024x1024
+  seed: 621025
+  task: t-008
+  source_image_id: 282744
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same cloud sofa around by half a turn so we see it from behind: a puffy sofa shaped like a white
+    cloud with a sleepy smiling face and plain pastel blue cushions. Its back now faces the viewer and its front faces away
+    toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object,
+    the same materials and colours, the same size and framing, the same soft light from the upper left, the same small contact
+    shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: kawaii-cloud-sofa
+    title: Cloud Sofa
+    theme: kawaii
+- key: kawaii-strawberry-chair-back
+  keep_lane: kontext-back
+  asset: items/kawaii-strawberry-chair-back
+  lane: kontext-back
+  entity: kawaii
+  title: Strawberry Chair (back view)
+  size: 1024x1024
+  seed: 621026
+  task: t-008
+  source_image_id: 282745
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same strawberry chair around by half a turn so we see it from behind: a round armchair shaped like
+    a plain pink strawberry with white seed dots and a green leafy collar. Its back now faces the viewer and its front faces
+    away toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same
+    object, the same materials and colours, the same size and framing, the same soft light from the upper left, the same small
+    contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: kawaii-strawberry-chair
+    title: Strawberry Chair
+    theme: kawaii
+- key: kawaii-cat-beanbag-back
+  keep_lane: kontext-back
+  asset: items/kawaii-cat-beanbag-back
+  lane: kontext-back
+  entity: kawaii
+  title: Kitty Beanbag (back view)
+  size: 1024x1024
+  seed: 621027
+  task: t-008
+  source_image_id: 282746
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same kitty beanbag around by half a turn so we see it from behind: a big squishy beanbag shaped
+    like a lilac cat with ears, whiskers and a happy face. Its back now faces the viewer and its front faces away toward the
+    upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object, the same
+    materials and colours, the same size and framing, the same soft light from the upper left, the same small contact shadow
+    and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: kawaii-cat-beanbag
+    title: Kitty Beanbag
+    theme: kawaii
+- key: kawaii-heart-loveseat-back
+  keep_lane: kontext-back
+  asset: items/kawaii-heart-loveseat-back
+  lane: kontext-back
+  entity: kawaii
+  title: Heart Loveseat (back view)
+  size: 1024x1024
+  seed: 621028
+  task: t-008
+  source_image_id: 282748
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same heart loveseat around by half a turn so we see it from behind: a two-seat loveseat whose back
+    is a big puffy heart in plain bubblegum pink with white piping. Its back now faces the viewer and its front faces away
+    toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object,
+    the same materials and colours, the same size and framing, the same soft light from the upper left, the same small contact
+    shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: kawaii-heart-loveseat
+    title: Heart Loveseat
+    theme: kawaii
+- key: kawaii-bear-desk-back
+  keep_lane: kontext-back
+  asset: items/kawaii-bear-desk-back
+  lane: kontext-back
+  entity: kawaii
+  title: Bear Desk (back view)
+  size: 1024x1024
+  seed: 621029
+  task: t-008
+  source_image_id: 282751
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same bear desk around by half a turn so we see it from behind: a small study desk in plain cream
+    wood with teddy bear ear shapes on top and a pastel lamp. Its back now faces the viewer and its front faces away toward
+    the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object, the
+    same materials and colours, the same size and framing, the same soft light from the upper left, the same small contact
+    shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: kawaii-bear-desk
+    title: Bear Desk
+    theme: kawaii
+- key: kawaii-vanity-kawaii-back
+  keep_lane: kontext-back
+  asset: items/kawaii-vanity-kawaii-back
+  lane: kontext-back
+  entity: kawaii
+  title: Star Vanity (back view)
+  size: 1024x1024
+  seed: 621030
+  task: t-008
+  source_image_id: 282753
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same star vanity around by half a turn so we see it from behind: a dressing table in plain white
+    with a star-shaped mirror, hearts and sparkly hair clips. Its back now faces the viewer and its front faces away toward
+    the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object, the
+    same materials and colours, the same size and framing, the same soft light from the upper left, the same small contact
+    shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: kawaii-vanity-kawaii
+    title: Star Vanity
+    theme: kawaii
+- key: kawaii-cloud-bed-back
+  keep_lane: kontext-back
+  asset: items/kawaii-cloud-bed-back
+  lane: kontext-back
+  entity: kawaii
+  title: Cloud Bed (back view)
+  size: 1024x1024
+  seed: 621031
+  task: t-008
+  source_image_id: 282758
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same cloud bed around by half a turn so we see it from behind: a fluffy cloud-shaped bed with a
+    rainbow headboard and plain pastel pink sheets, a smiling sun pillow, a star-patterned blanket draped over the side and
+    fluffy edges. Its back now faces the viewer and its front faces away toward the upper right, still seen three-quarter
+    from above at the same 30 degree isometric angle. Keep the same object, the same materials and colours, the same size
+    and framing, the same soft light from the upper left, the same small contact shadow and the same flat plain light grey
+    background with wide empty margins.'
+  abode:
+    back_of: kawaii-cloud-bed
+    title: Cloud Bed
+    theme: kawaii
+- key: home-armchair-classic-back
+  keep_lane: kontext-back
+  asset: items/home-armchair-classic-back
+  lane: kontext-back
+  entity: conventional
+  title: Reading Armchair (back view)
+  size: 1024x1024
+  seed: 621032
+  task: t-008
+  source_image_id: 282785
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same reading armchair around by half a turn so we see it from behind: a comfortable armchair in
+    plain sage green fabric with a matching footstool, wooden tapered legs, a folded plaid blanket over the arm and a cushion.
+    Its back now faces the viewer and its front faces away toward the upper right, still seen three-quarter from above at
+    the same 30 degree isometric angle. Keep the same object, the same materials and colours, the same size and framing, the
+    same soft light from the upper left, the same small contact shadow and the same flat plain light grey background with
+    wide empty margins.'
+  abode:
+    back_of: home-armchair-classic
+    title: Reading Armchair
+    theme: conventional
+- key: home-sectional-sofa-back
+  keep_lane: kontext-back
+  asset: items/home-sectional-sofa-back
+  lane: kontext-back
+  entity: conventional
+  title: Corner Sectional (back view)
+  size: 1024x1024
+  seed: 621033
+  task: t-008
+  source_image_id: 282786
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same corner sectional around by half a turn so we see it from behind: an L-shaped sectional sofa
+    in plain charcoal grey fabric with throw pillows and a knit blanket. Its back now faces the viewer and its front faces
+    away toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same
+    object, the same materials and colours, the same size and framing, the same soft light from the upper left, the same small
+    contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: home-sectional-sofa
+    title: Corner Sectional
+    theme: conventional
+- key: home-dining-chair-back
+  keep_lane: kontext-back
+  asset: items/home-dining-chair-back
+  lane: kontext-back
+  entity: conventional
+  title: Dining Chair (back view)
+  size: 1024x1024
+  seed: 621034
+  task: t-008
+  source_image_id: 282787
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same dining chair around by half a turn so we see it from behind: a mid-century dining chair in
+    plain walnut wood with a curved back and a mustard seat cushion. Its back now faces the viewer and its front faces away
+    toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object,
+    the same materials and colours, the same size and framing, the same soft light from the upper left, the same small contact
+    shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: home-dining-chair
+    title: Dining Chair
+    theme: conventional
+- key: home-office-chair-back
+  keep_lane: kontext-back
+  asset: items/home-office-chair-back
+  lane: kontext-back
+  entity: conventional
+  title: Office Chair (back view)
+  size: 1024x1024
+  seed: 621035
+  task: t-008
+  source_image_id: 282788
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same office chair around by half a turn so we see it from behind: an ergonomic swivel office chair
+    in plain black mesh on five wheels, adjustable armrests, a padded headrest and a cardigan hanging on the back. Its back
+    now faces the viewer and its front faces away toward the upper right, still seen three-quarter from above at the same
+    30 degree isometric angle. Keep the same object, the same materials and colours, the same size and framing, the same soft
+    light from the upper left, the same small contact shadow and the same flat plain light grey background with wide empty
+    margins.'
+  abode:
+    back_of: home-office-chair
+    title: Office Chair
+    theme: conventional
+- key: home-rect-dining-table-back
+  keep_lane: kontext-back
+  asset: items/home-rect-dining-table-back
+  lane: kontext-back
+  entity: conventional
+  title: Farmhouse Table (back view)
+  size: 1024x1024
+  seed: 621036
+  task: t-008
+  source_image_id: 282790
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same farmhouse table around by half a turn so we see it from behind: a long farmhouse dining table
+    in plain natural pine with turned legs, a linen runner down the middle, a vase of tulips and two candlesticks. Its back
+    now faces the viewer and its front faces away toward the upper right, still seen three-quarter from above at the same
+    30 degree isometric angle. Keep the same object, the same materials and colours, the same size and framing, the same soft
+    light from the upper left, the same small contact shadow and the same flat plain light grey background with wide empty
+    margins.'
+  abode:
+    back_of: home-rect-dining-table
+    title: Farmhouse Table
+    theme: conventional
+- key: home-coffee-table-modern-back
+  keep_lane: kontext-back
+  asset: items/home-coffee-table-modern-back
+  lane: kontext-back
+  entity: conventional
+  title: Coffee Table (back view)
+  size: 1024x1024
+  seed: 621037
+  task: t-008
+  source_image_id: 282791
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same coffee table around by half a turn so we see it from behind: a low rectangular coffee table
+    in plain light oak with a lower shelf holding magazines. Its back now faces the viewer and its front faces away toward
+    the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object, the
+    same materials and colours, the same size and framing, the same soft light from the upper left, the same small contact
+    shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: home-coffee-table-modern
+    title: Coffee Table
+    theme: conventional
+- key: home-work-desk-back
+  keep_lane: kontext-back
+  asset: items/home-work-desk-back
+  lane: kontext-back
+  entity: conventional
+  title: Work Desk (back view)
+  size: 1024x1024
+  seed: 621038
+  task: t-008
+  source_image_id: 282792
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same work desk around by half a turn so we see it from behind: a simple home office desk in plain
+    white with a laptop, a desk plant and a notebook. Its back now faces the viewer and its front faces away toward the upper
+    right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object, the same materials
+    and colours, the same size and framing, the same soft light from the upper left, the same small contact shadow and the
+    same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: home-work-desk
+    title: Work Desk
+    theme: conventional
+- key: home-kitchen-island-back
+  keep_lane: kontext-back
+  asset: items/home-kitchen-island-back
+  lane: kontext-back
+  entity: conventional
+  title: Kitchen Island (back view)
+  size: 1024x1024
+  seed: 621039
+  task: t-008
+  source_image_id: 282793
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same kitchen island around by half a turn so we see it from behind: a kitchen island in plain navy
+    blue cabinetry with a white quartz countertop and a fruit bowl. Its back now faces the viewer and its front faces away
+    toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object,
+    the same materials and colours, the same size and framing, the same soft light from the upper left, the same small contact
+    shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: home-kitchen-island
+    title: Kitchen Island
+    theme: conventional
+- key: home-nightstand-back
+  keep_lane: kontext-back
+  asset: items/home-nightstand-back
+  lane: kontext-back
+  entity: conventional
+  title: Nightstand (back view)
+  size: 1024x1024
+  seed: 621040
+  task: t-008
+  source_image_id: 282794
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same nightstand around by half a turn so we see it from behind: a small two-drawer nightstand in
+    plain white oak with round brass knobs, a small reading lamp, an alarm clock and a paperback novel on top. Its back now
+    faces the viewer and its front faces away toward the upper right, still seen three-quarter from above at the same 30 degree
+    isometric angle. Keep the same object, the same materials and colours, the same size and framing, the same soft light
+    from the upper left, the same small contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: home-nightstand
+    title: Nightstand
+    theme: conventional
+- key: home-double-bed-back
+  keep_lane: kontext-back
+  asset: items/home-double-bed-back
+  lane: kontext-back
+  entity: conventional
+  title: Double Bed (back view)
+  size: 1024x1024
+  seed: 621041
+  task: t-008
+  source_image_id: 282882
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same double bed around by half a turn so we see it from behind: a double bed with an upholstered
+    headboard in plain oatmeal fabric, white duvet and two pillows. Its back now faces the viewer and its front faces away
+    toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object,
+    the same materials and colours, the same size and framing, the same soft light from the upper left, the same small contact
+    shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: home-double-bed
+    title: Double Bed
+    theme: conventional
+- key: home-bunk-bed-back
+  keep_lane: kontext-back
+  asset: items/home-bunk-bed-back
+  lane: kontext-back
+  entity: conventional
+  title: Bunk Bed (back view)
+  size: 1024x1024
+  seed: 621042
+  task: t-008
+  source_image_id: 282883
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same bunk bed around by half a turn so we see it from behind: a wooden bunk bed in plain white
+    with a ladder and two striped duvets, a safety rail on the top bunk, a teddy bear and a little reading lamp clipped on.
+    Its back now faces the viewer and its front faces away toward the upper right, still seen three-quarter from above at
+    the same 30 degree isometric angle. Keep the same object, the same materials and colours, the same size and framing, the
+    same soft light from the upper left, the same small contact shadow and the same flat plain light grey background with
+    wide empty margins.'
+  abode:
+    back_of: home-bunk-bed
+    title: Bunk Bed
+    theme: conventional
+- key: tree-log-sofa-back
+  keep_lane: kontext-back
+  asset: items/tree-log-sofa-back
+  lane: kontext-back
+  entity: treehouse
+  title: Log Sofa (back view)
+  size: 1024x1024
+  seed: 621043
+  task: t-008
+  source_image_id: 282898
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same log sofa around by half a turn so we see it from behind: a rustic sofa built from split logs
+    with plain moss green cushions and a patchwork pillow. Its back now faces the viewer and its front faces away toward the
+    upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object, the same
+    materials and colours, the same size and framing, the same soft light from the upper left, the same small contact shadow
+    and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: tree-log-sofa
+    title: Log Sofa
+    theme: treehouse
+- key: tree-leaf-beanbag-back
+  keep_lane: kontext-back
+  asset: items/tree-leaf-beanbag-back
+  lane: kontext-back
+  entity: treehouse
+  title: Leaf Beanbag (back view)
+  size: 1024x1024
+  seed: 621044
+  task: t-008
+  source_image_id: 282900
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same leaf beanbag around by half a turn so we see it from behind: a big squashy beanbag shaped
+    like a curled green leaf with a stem, leaf veins stitched on top, a curled tip and a small ladybird sitting on it. Its
+    back now faces the viewer and its front faces away toward the upper right, still seen three-quarter from above at the
+    same 30 degree isometric angle. Keep the same object, the same materials and colours, the same size and framing, the same
+    soft light from the upper left, the same small contact shadow and the same flat plain light grey background with wide
+    empty margins.'
+  abode:
+    back_of: tree-leaf-beanbag
+    title: Leaf Beanbag
+    theme: treehouse
+- key: tree-slab-table-back
+  keep_lane: kontext-back
+  asset: items/tree-slab-table-back
+  lane: kontext-back
+  entity: treehouse
+  title: Live-Edge Table (back view)
+  size: 1024x1024
+  seed: 621045
+  task: t-008
+  source_image_id: 282902
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same live-edge table around by half a turn so we see it from behind: a dining table made from a
+    thick live-edge wood slab on branch legs with a jar of wildflowers. Its back now faces the viewer and its front faces
+    away toward the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same
+    object, the same materials and colours, the same size and framing, the same soft light from the upper left, the same small
+    contact shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: tree-slab-table
+    title: Live-Edge Table
+    theme: treehouse
+- key: tree-crate-desk-back
+  keep_lane: kontext-back
+  asset: items/tree-crate-desk-back
+  lane: kontext-back
+  entity: treehouse
+  title: Crate Desk (back view)
+  size: 1024x1024
+  seed: 621046
+  task: t-008
+  source_image_id: 282904
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same crate desk around by half a turn so we see it from behind: a desk built from stacked fruit
+    crates and a plank, with a map, a compass and a spyglass. Its back now faces the viewer and its front faces away toward
+    the upper right, still seen three-quarter from above at the same 30 degree isometric angle. Keep the same object, the
+    same materials and colours, the same size and framing, the same soft light from the upper left, the same small contact
+    shadow and the same flat plain light grey background with wide empty margins.'
+  abode:
+    back_of: tree-crate-desk
+    title: Crate Desk
+    theme: treehouse
+- key: tree-bunk-tree-bed-back
+  keep_lane: kontext-back
+  asset: items/tree-bunk-tree-bed-back
+  lane: kontext-back
+  entity: treehouse
+  title: Branch Bunk (back view)
+  size: 1024x1024
+  seed: 621047
+  task: t-008
+  source_image_id: 282531
+  source_pad: '1:1'
+  prompt_prose: 'Turn this same branch bunk around by half a turn so we see it from behind: a bunk bed built from rough branches
+    with patchwork quilts and a rope ladder, leafy twigs sprouting from the posts and a jar lantern hanging off the top rail.
+    Its back now faces the viewer and its front faces away toward the upper right, still seen three-quarter from above at
+    the same 30 degree isometric angle. Keep the same object, the same materials and colours, the same size and framing, the
+    same soft light from the upper left, the same small contact shadow and the same flat plain light grey background with
+    wide empty margins.'
+  abode:
+    back_of: tree-bunk-tree-bed
+    title: Branch Bunk
+    theme: treehouse
