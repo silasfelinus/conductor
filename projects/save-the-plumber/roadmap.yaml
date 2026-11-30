@@ -376,11 +376,11 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-11-30T22:47:53Z'
+    updated: '2026-11-30T23:40:00Z'
     note: |-
       Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
 
@@ -473,10 +473,9 @@ tasks:
       valve), bops away from above and hurts from the side. Procedural draw only; painted
       teacup art, remaining authored beats and World 1 timing acceptance remain. Production
       unverified.
+      Verified kind_robots#6260 merged at b9135e14; all 18 exact-head checks on 49dcad7b passed (Prettier autofix skipped), including maker-contract running the new verifyCabinetSavePlumberCottage regression. 1-b Tinker's Cottage is now playable instead of "coming soon": three humming pipes whose back-wall runs rise, stay level or fall; Down on the uphill pipe wins a Tool Roll vial (Springstep, Bottled Storm or Pocket Lift by stock). One pick per stock, restocked and reshuffled by each new World 1 clear; a full roll never burns the stock; persisted as slot.cottage; bonus room excluded from world completion. Real-input regression and headless canvas render (0 errors) verified. Partial World 1 scope: Madame Pressure running the cottage after 1-castle, painted art and timing acceptance remain. Production unverified.
     owner: worker
-    implementation_pr: 'silasfelinus/kind_robots#6241'
-    claimed_by: 20261130T224753Z-plumber-cottage-z5wo
-    claimed_at: '2026-11-30T22:47:53Z'
+    implementation_pr: 'silasfelinus/kind_robots#6260'
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2–4: campaign segment acceptance"
