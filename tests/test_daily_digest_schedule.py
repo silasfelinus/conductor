@@ -64,10 +64,13 @@ def test_digest_sentinel_recovers_from_non_schedule_conductor_activity():
     assert "bash /tmp/ensure_daily_digest.sh" in sentinel
 
 
-def test_daily_dream_sidecars_warn_without_manufacturing_a_failed_digest_run():
+def test_daily_dream_sidecars_annotate_without_manufacturing_a_failed_digest_run():
     workflow = DIGEST.read_text(encoding="utf-8")
 
-    assert "::warning::Tomorrow's Daily Dream object build failed" in workflow
+    # A missing build is surfaced as an error annotation plus a step-summary line,
+    # but delivery continues and no post-email step fails the run.
+    assert "::error::Tomorrow's Daily Dream object build failed or produced no bundle" in workflow
+    assert "Daily Dream production: FAILED" in workflow
     assert "::warning::Daily Dream live composed-field verification found drift" in workflow
     assert_no_post_email_failure_step(workflow)
 

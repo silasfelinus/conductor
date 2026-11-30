@@ -257,7 +257,12 @@ def eligible_proposal(date_override: Optional[str]) -> tuple[Optional[Path], str
         if status in ("parked", "vetoed", "built", "building"):
             continue
         proposal = _data_block(text, "proposal-data")
-        if is_v3_day(pdate) and isinstance(proposal, dict) and proposal.get("bundle_version") != 3:
+        if (is_v4_day(pdate) and isinstance(proposal, dict)
+                and proposal.get("bundle_version") != 4):
+            reason = f"{p.name}: a v4 ten-object catalog proposal is required"
+            continue
+        if (is_v3_day(pdate) and not is_v4_day(pdate)
+                and isinstance(proposal, dict) and proposal.get("bundle_version") != 3):
             reason = (f"{p.name}: old buffered six-asset draft retained as idea inventory; "
                       "a new independent 14-asset proposal is required after cutover")
             continue
@@ -1432,6 +1437,10 @@ def main() -> int:
         return 0
     outcome = run_build(args.date, args.dry_run)
     attach_art(args.dry_run)
+    if (os.environ.get("DAILY_DREAM_SCHEDULED") == "1"
+            and not args.dry_run and outcome.get("status") == "idle"):
+        print(f"::error::Daily Dream produced no new bundle: {outcome['message']}")
+        return 1
     return 1 if outcome.get("status") == "failed" else 0
 
 

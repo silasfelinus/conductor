@@ -755,3 +755,15 @@ def test_a_successful_repair_resets_the_failure_streak(tmp_path, monkeypatch):
 
     assert len(results) == 1
     assert not state_path.exists(), "a cleared failure state should not leave an empty file behind"
+
+
+def test_live_recomposition_reports_null_record_response(monkeypatch, capsys):
+    monkeypatch.setattr(repair.records, "KR_API_TOKEN", "test-token")
+    monkeypatch.setattr(repair, "_load_built_catalog", lambda *_: [{
+        "day": "2026-11-07",
+        "proposal": {},
+        "built": {"records": {"characters": [{"id": 123}]}},
+    }])
+    monkeypatch.setattr(repair.records, "http_json", lambda *_: (404, None))
+    assert repair.main(["--verify-live", "--strict"]) == 2
+    assert "HTTP 404" in capsys.readouterr().err

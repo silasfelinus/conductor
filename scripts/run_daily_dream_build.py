@@ -81,7 +81,8 @@ def eligible_proposal(date_override: Optional[str]) -> tuple[Optional[Path], str
             reason = (f"{path.name}: legacy draft retained, not auto-built; "
                       "the current writer requires private setting/character candidates")
             continue
-        if core.is_v3_day(proposal_date) and isinstance(proposal, dict) and proposal.get("bundle_version") != 3:
+        if (core.is_v3_day(proposal_date) and not v4.is_v4_day(proposal_date)
+                and isinstance(proposal, dict) and proposal.get("bundle_version") != 3):
             reason = (f"{path.name}: old six-asset buffer retained for review; "
                       "re-author a separate fourteen-asset proposal for the date")
             continue

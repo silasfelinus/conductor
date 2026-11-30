@@ -338,7 +338,8 @@ jobs:
             echo "::warning::Daily Dream authoring failed; digest delivery will continue."
           fi
           if [ "${{ steps.daily_dream_build.outcome }}" = "failure" ]; then
-            echo "::warning::Tomorrow's Daily Dream object build failed; digest delivery will continue."
+            echo "::error::Tomorrow's Daily Dream object build failed or produced no bundle; digest delivery will continue."
+            echo "### Daily Dream production: FAILED (no new bundle or build error)" >> "$GITHUB_STEP_SUMMARY"
           elif [ "${{ steps.daily_dream_build.outcome }}" = "success" ] && [ "${{ steps.daily_dream_facets.outcome }}" = "failure" ]; then
             echo "::warning::Tomorrow's Daily Dream Facet attachment failed; digest delivery will continue."
           elif [ "${{ steps.daily_dream_art.outcome }}" != "success" ]; then
@@ -349,6 +350,7 @@ jobs:
           fi
           if [ "${{ steps.daily_dream_verify_live.outcome }}" = "failure" ]; then
             echo "::warning::Daily Dream live composed-field verification found drift (or failed to run); see the 'Verify live prose composition' step output above. Digest delivery will continue."
+            echo "### Daily Dream live verification: FAILED (see Verify live prose composition)" >> "$GITHUB_STEP_SUMMARY"
           fi
 
 

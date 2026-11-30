@@ -184,3 +184,29 @@ def test_old_v3_drafts_do_not_count_toward_v4_authoring_buffer(tmp_path, monkeyp
         proposal_writer, "_proposal_is_current_contract", lambda _text: True
     )
     assert proposal_writer.unbuilt_backlog() == ["2026-11-14"]
+
+
+def test_valid_v4_draft_reaches_both_selectors(tmp_path, monkeypatch):
+    """A full authoring buffer must be consumable by the scheduled writer."""
+    proposal = example_v4()
+    day = "2026-11-14"
+    path = tmp_path / f"{day}-v4.md"
+    fm = {"proposal": True, "proposal_date": day, "status": "outline"}
+    path.write_text(
+        "---\nproposal: true\nproposal_date: '2026-11-14'\nstatus: outline\n---\n"
+        "<!-- proposal-data\n" + json.dumps(proposal) + "\n-->\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(writer, "find_proposals", lambda: [(path, fm, path.read_text())])
+    monkeypatch.setattr(scheduler.creative_contract, "validate_path", lambda _: [])
+    assert writer.eligible_proposal(day) == (path, "")
+    assert scheduler.eligible_proposal(day) == (path, "")
+    assert scheduler.eligible_proposal(None) == (path, "")
+
+
+def test_scheduled_missing_bundle_is_not_a_success(monkeypatch):
+    monkeypatch.setenv("DAILY_DREAM_SCHEDULED", "1")
+    monkeypatch.setattr(sys, "argv", ["run_daily_dream_build.py"])
+    monkeypatch.setattr(writer, "run_build", lambda *_: {"status": "idle", "message": "empty"})
+    monkeypatch.setattr(writer, "attach_art", lambda *_: None)
+    assert writer.main() == 1
