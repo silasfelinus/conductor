@@ -1,0 +1,63 @@
+# MONSTRIQUE art fixes, general edition, round 2 (2026-11-30 PT).
+# Task monstress-convention/t-009 (art wiring umbrella). Two stage figures came back off-model again and are not wired:
+#   mc-ch5-albina-stage-r3  ART-FIXES-R1's Albina figure (282533) paints her pale sage-green with a yellow eye. Her
+#       A-pose (282535), head sheet (282536) and expression sheet (282534) came back milk-white and are wired (kind
+#       robots t-009 PR), so until this lands her cut-out is the white A-pose. This prompt opens in the A-pose's own
+#       words (the cell that came out white) and ties her scales to her white feather stole and her eyes to pink.
+#   mc-ch5-siobhan-stage-r4  CH56-RERENDER-R2's Siobhan figure (282627) is a human face with wolf ears for the third
+#       time, which her model sheet forbids. Her A-pose (282288) is the only full-body cell with her wolf head, and its
+#       prompt was a rig figure with even flat lighting, a small closed-mouth grin and a calm pose. This prompt keeps
+#       those words and asks for a calm hand-on-hip stance instead of a wave.
+# Wiring: once reviewed, each replaces its character's cut-out on her Chapter 5 mark (CAST_FIGURES.albina and
+# CAST_FIGURES.siobhan in kind_robots utils/monstrique/stageArt.ts), which is also her rig's fallback. Identity LoRAs
+# are not trained, so cast_loras is false. General edition: is_mature false, comedy, adults only, fully clothed.
+# Private. priority 60 (game art). auto_submit: true. Seeds 1158001-1158002.
+round: monstrique-art-fixes-2
+series: monstrique-art-fixes
+project_slug: monstress-convention
+designer: Monstrique Studio
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 60
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2, painted 2D point-and-click adventure art
+  engine: krea2
+  prompt: prose
+subjects:
+- key: mc-ch5-albina-stage-r3
+  lane: krea2
+  entity: monstrique-cast
+  title: Albina 'Allie Gator', full-body stage figure, second re-render as a white albino alligator
+  asset: monstress-convention/cast/albina/stage
+  size: 832x1216
+  seed: 1158001
+  prompt_prose: Hand-painted 2D point-and-click adventure game character figure of a pure white albino alligator,
+    full body head to toe, standing alone on a plain light grey background, bold ink outlines and flat cel shading,
+    even flat lighting. Albina, known as Allie Gator, is milk-white all over, her scales the same snow white as her
+    feather stole from the tip of her long snout to the end of her tail, a faint pink blush in the creases, and
+    soft rabbit-pink eyes under heavy blue eyeshadow. She is a giant upright adult alligator woman over six feet
+    tall with true alligator anatomy, a long white snout and heavy jaw, a bald white scaly head, bright red lipstick,
+    white clawed hands and a huge thick white tail curled on the ground behind her. A faded old-Hollywood star, she
+    wears an aging pink satin dressing gown with a train, a moth-eaten white feather stole, a long string of pearls
+    and a rhinestone crown. She stands tall in three-quarter view turned toward the right, one white clawed hand
+    pressed to her chest and the other flung out toward an imaginary audience, her white snout raised. Operatic
+    and grand.
+- key: mc-ch5-siobhan-stage-r4
+  lane: krea2
+  entity: monstrique-cast
+  title: Siobhan MacRae, full-body stage figure, third re-render with her wolf head
+  asset: monstress-convention/cast/siobhan/stage
+  size: 832x1216
+  seed: 1158002
+  prompt_prose: Hand-painted 2D point-and-click adventure game character figure, full body head to toe, standing
+    alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Siobhan
+    MacRae, an adult Scottish werewolf pop singer in her mid twenties whose whole head is a furry wolf's head, a
+    long snout covered in short dark brown fur ending in a shiny black nose, bright amber eyes, a small closed-mouth
+    grin, tall pointed furry wolf ears and a wild shaggy mane of russet brown hair merging into the fur down her neck
+    and arms, furry hands with short claws. She wears a big spiked black leather collar, a ripped faded band T-shirt,
+    a red tartan mini kilt, torn black tights and chunky black platform boots, a green tartan scarf knotted at her
+    wrist. She stands in three-quarter view turned toward the right with her weight on one hip, one furry clawed hand
+    resting on her hip and the other hanging relaxed at her side. Cheerful, cocky and loyal.
