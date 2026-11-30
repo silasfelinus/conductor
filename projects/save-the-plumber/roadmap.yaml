@@ -245,8 +245,8 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Produce illustrated world art, enemy animation, sound and cinematics"
-    status: ready
-    updated: '2026-11-30 02:05:00+00:00'
+    status: claimed
+    updated: '2026-11-30T04:45:19Z'
     depends_on: [t-002, t-006]
     passes: 0
     stakes: reversible
@@ -268,6 +268,9 @@ tasks:
       Partial t-012: kind_robots#6190 merged at 3979b2a3 after all latest-head checks completed successfully. Calm motion (still camera, defaulted from prefers-reduced-motion) now holds story cinematic panels still and stops the boss tell shake; cabinet Motion switch and Settings "Calm motion" toggle added, with assertions in verifySavePlumberReading. Rendered asset delivery verification and device audio acceptance remain open.
 
       2026-11-29 PT asset-delivery verification: all 180 save-the-plumber-* requests in projects/art-prompts.yaml return HTTP 200 at their kindrobots.org source_url. 30 done rows (9 heroine motion sheets, 16 world ledge/block tiles, 5 props) had no ArtJob ID; unique prompt matches recorded ArtJobs 39532-39568 (all DONE with ArtImages). Every request now has a tracked ArtJob and live URL. Remaining: device audio acceptance and in-game integration review of the delivered art; partial, stays ready.
+    owner: worker
+    claimed_by: 2026-11-30T044519-stp012-integ
+    claimed_at: '2026-11-30T04:45:19Z'
   - id: t-013
     milestone: m5
     title: "Whole-campaign playtests, fairness and device verification"
