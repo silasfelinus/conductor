@@ -43,13 +43,18 @@ ICON_EDGE = 256
 ALPHA_FLOOR = 12
 
 
+def skipped(subject) -> bool:
+    """A reviewed render that should not ship: ``abode.skip`` holds the reason."""
+    return bool((subject.get("abode") or {}).get("skip"))
+
+
 def export_jobs(subjects, kind_robots: Path, force: bool = False):
     """(subject key, ArtImage id, kind, target path) for every exportable subject."""
     jobs = []
     for subject in subjects or []:
         lane = subject.get("keep_lane")
         asset = subject.get("asset")
-        if not lane or not asset:
+        if not lane or not asset or skipped(subject):
             continue
         cell = (subject.get("art") or {}).get(lane) or {}
         image_id = cell.get("art_image_id")
@@ -271,7 +276,7 @@ def manifest_rows(subjects, kind_robots: Path):
         asset = subject.get("asset")
         lane = subject.get("keep_lane")
         front = meta.get("back_of")
-        if not front or not asset or not lane:
+        if not front or not asset or not lane or skipped(subject):
             continue
         if not ((subject.get("art") or {}).get(lane) or {}).get("art_image_id"):
             continue
@@ -285,7 +290,7 @@ def manifest_rows(subjects, kind_robots: Path):
         meta = subject.get("abode")
         asset = subject.get("asset")
         lane = subject.get("keep_lane")
-        if not meta or not asset or not lane or meta.get("back_of"):
+        if not meta or not asset or not lane or meta.get("back_of") or skipped(subject):
             continue
         image_id = ((subject.get("art") or {}).get(lane) or {}).get("art_image_id")
         if not image_id:
