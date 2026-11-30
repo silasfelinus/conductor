@@ -1453,3 +1453,13 @@ Pixel Hop final modes staged on worker/kr-arcade-t087-modes-8d1a73 at e4a90a2d6e
 
 Final modes merged at b000d3b049b697cf90bf5649f2243ab369a91bc4, final head a2375d216fcc93f7ec3cd3c5d24fbdedc7f9c7f1. Verified successful TypeScript 141638151299, all four contract shards, browser 141639065469, viewport 141638081984, aggregate contracts 141643771194, Prettier and security. Catalog conductor#8250 merged at a0d79c6805078cfd7dc0c2fb65e11965cdd0a88e with 22 successful checks. All five Pixel Hop depth slices delivered. Human first-clear time and device playtest remain post-roadmap evidence, not gates.
 <!-- note:end t-087 -->
+
+## t-095 — Lantern Swarm depth slice 3: The Midnight and Small Hours forks
+
+<!-- note:begin t-095 -->
+CABINETS.md section 14, Lantern Swarm (Galaga riff), slice 3 of 5: The Midnight and Small Hours forks. The upgrade is "The Long Night Festival". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug lantern-swarm). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Lantern Swarm late-watch implementation staged at aa65716f649a62c164c40d0e6cd81524be16d9a4. Twenty-four stages across Thunderhead, Aurora Sea, Old Clocktower and Moon Garden, four distinct Glow choreographies, eight enemy types and four phased Guardians; zone mechanics and tests. Verify latest head CI and gameplay scope against CABINETS.md. No rendered-device or full route playthrough claimed. Requeue concrete gaps if found. Human playtesting follows roadmap completion.
+
+Merged f4fc68390e11af3b8984d83fb3519f1195195a3f, final head 2ae0f19ea0a3966090341c7693ec7f95f53f53f1. Verified 18 successful checks including TypeScript 141779944470, aggregate contracts 141790017127, four shards, Chromium 141780002127, viewport 141779939409, formatting and security. Four late-watch zones, 24 stages, 8 moths, four Glow routes and Guardians implemented. Human campaign timing and subjective playtest are post-roadmap evidence.
+<!-- note:end t-095 -->

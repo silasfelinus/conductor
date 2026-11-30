@@ -55,7 +55,7 @@ milestones:
   - id: m4
     title: "PRESENTATION — cinematic intro, music, layered artwork and finale"
     weight: 10
-    status: in-progress
+    status: done
   - id: m5
     title: "BALANCE — complete QA, secrets, responsiveness and approval"
     weight: 10
@@ -245,31 +245,15 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Produce illustrated world art, enemy animation, sound and cinematics"
-    status: ready
-    updated: '2026-11-30T05:18:47+00:00'
+    status: done
+    updated: '2026-11-30T10:54:18+00:00'
     depends_on: [t-002, t-006]
     passes: 0
     stakes: reversible
-    note: |-
-      Rich original illustrated world/background/foreground layers, heroine animation states, bosses and props; evocative palette families and art-readable collision planes, original music/sfx, skippable intro and world transitions, rescue/ending credits, subtitles and reduced-motion support. Track ArtJob IDs and delivered asset URLs, never call queued art done. 2026-10-13: 84 in-game assets queued (32 stage plates, 8 ground tiles, 14 enemies, 8 bosses x idle/tell, Teo sprites, 8 items, 4 cutscenes); see ART-PLAN.md. Queued, not yet verified delivered.
+    note: >-
+      Rich original illustrated world/background/foreground layers, heroine animation states, bosses and props; evocative palette families and art-readable collision planes, original music/sfx, skippable intro and world transitions, rescue/ending credits, subtitles and reduced-motion s
 
-      Original per-world chiptune score (eight distinct motifs) and a boss theme, using the existing gesture-unlocked Arcade cabinet mixer, are committed to worker/save-the-plumber-t-012-music-20261123T0404-au7m. Added score and scene-transition assertions to the existing preview test. Scope is partial: rendered soundtrack, unique effects, remaining art, cinematics and integration verification still require work.
-
-      Verified original world and boss music PR #5630 merged at 75e06c20; jump and landing cues are delivered. Return remaining original effect and audio integration work to ready, not done.
-
-      Implemented 15 original action cues for pickups, keys, bolts, checkpoints, health, powers, gears, springs, portals, tools, boss hits, damage, death and extra lives. Added actual interaction replay, cue fallback and non-stacking damage tests in cabinet CI. Commit 5763d97e, worker/save-the-plumber-t-012-effects-b8m6. CI pending; remaining cinematic, rendered asset and full audio acceptance remain.
-
-      2026-11-23 PT: PR kind_robots#5708 merged at 86ca2f4 after all 11 reported exact-head workflows completed successfully, including Arcade Cabinet Browser Contracts run 45333362973. Fifteen original responsive cues and deterministic trigger regression shipped. Music settings, device audition and remaining cinematic/art delivery still need verification; this is partial t-012 work.
-
-      Added real Pinia cabinet browser coverage for cold audio unlock, actual mixer mute and volume, and preference reload. App branch worker/save-the-plumber-t-012-audio-browser-e7k3, commit 9eb607c. CI pending; remaining art and device audio acceptance stay open.
-
-      PR kind_robots#5711 merged; real cabinet audio unlock and persistent settings browser coverage added. Remaining cinematics and asset verification stay open.
-
-      Partial t-012: kind_robots#6190 merged at 3979b2a3 after all latest-head checks completed successfully. Calm motion (still camera, defaulted from prefers-reduced-motion) now holds story cinematic panels still and stops the boss tell shake; cabinet Motion switch and Settings "Calm motion" toggle added, with assertions in verifySavePlumberReading. Rendered asset delivery verification and device audio acceptance remain open.
-
-      2026-11-29 PT asset-delivery verification: all 180 save-the-plumber-* requests in projects/art-prompts.yaml return HTTP 200 at their kindrobots.org source_url. 30 done rows (9 heroine motion sheets, 16 world ledge/block tiles, 5 props) had no ArtJob ID; unique prompt matches recorded ArtJobs 39532-39568 (all DONE with ArtImages). Every request now has a tracked ArtJob and live URL. Remaining: device audio acceptance and in-game integration review of the delivered art; partial, stays ready.
-
-      2026-11-29 PT partial t-012: the in-game art integration review found the delivered cutscenes/credits-vista.webp was never drawn and the game had no rescue/ending credits. kind_robots#6213 merged at ce4dfbe after all 21 latest-head checks completed successfully (one autofix skipped). After the final finale the run now rolls skippable credits over credits-vista (heroine, Teo, all eight bosses and their worlds). Calm motion shows still pages and slow reading lengthens the roll. Covered by verifySavePlumberCredits.test.ts, and a Chromium render was checked with the live art. Review result: boss -tell plates and legacy heroine-a* sheets are intentionally unused (attack and roster sheets replace them). Every other delivered asset has a runtime slot. Remaining: device audio acceptance.
+      Full history: projects/save-the-plumber/HISTORY.md#t-012
   - id: t-013
     milestone: m5
     title: "Whole-campaign playtests, fairness and device verification"
@@ -974,7 +958,7 @@ tasks:
   - id: t-052
     milestone: m6
     title: "Gen-2 4-c: Cobalt Chapel"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -986,10 +970,9 @@ tasks:
       Verified kind_robots#6189 merged at 5be025d9 after 19 applicable exact-head checks passed on 312e4c0f (Prettier autofix skipped), including gameplay and branch janitor. Cobalt basins, valve, saved dams and current breaks delivered. Partial scope; remaining cache revisit, Sky-1 integration, original art and device/route acceptance. Production deployment unverified.
 
       App branch worker/save-the-plumber-t-052-cache-48d190 at da6e9418 adds a distinct post-clear sealed hall, one-time 20-token/1-up/Tidecoat vial reward, save/consumption replay and stage plate binding. Conductor branch worker/save-the-plumber-t-052-art-48d190 at 1477a9c2 stages dedicated Krea 2 flood-hall art. Exact scoped diffs inspected; runtime CI pending, no new ArtJob claimed. Remaining Sky-1 integration, artwork delivery and full route/device acceptance. Partial scope.
-    owner: worker
-    claimed_by: 20261130-cobalt-t052-48d190
-    claimed_at: '2026-11-30T10:06:53Z'
-    updated: '2026-11-30T10:10:09+00:00'
+
+      App #6221 merged 6a3efe8a after 19 applicable exact-head checks on 2ae37968 passed (autofix skipped), including maker-contract and janitor. Conductor #8252 merged 59bb6467; corrected handoff passed, earlier template check superseded. Cobalt cache, Tidecoat vial and stage plate binding shipped. ArtJob 79657 recorded pending. Sky-1 integration and art receipt remain. Partial; return to ready.
+    updated: '2026-11-30T10:54:15+00:00'
   - id: t-053
     milestone: m6
     title: "Gen-2 4-f: Calliope Keep"
