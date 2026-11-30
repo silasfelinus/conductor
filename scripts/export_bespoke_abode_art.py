@@ -221,6 +221,30 @@ def dye_mask(image: Image.Image) -> Image.Image:
     return Image.fromarray(out, "RGBA")
 
 
+def make_seamless(image: Image.Image, edge: int = SURFACE_EDGE) -> Image.Image:
+    """A wall or floor texture that tiles without visible bands or seams.
+
+    Generated textures often carry baked lighting (a vignette, a gradient) and edges that do
+    not meet. First the low-frequency light is divided out against a heavy blur, keeping the
+    texture's own detail and average colour. Then the edges are cross-faded with a copy rolled
+    by half a tile, whose borders come from the middle of the image and so wrap onto each other.
+    """
+    import numpy as np
+    from PIL import ImageFilter
+
+    square = image.convert("RGB").resize((edge, edge), Image.LANCZOS)
+    pixels = np.asarray(square, dtype=np.float32)
+    light = np.asarray(
+        square.filter(ImageFilter.GaussianBlur(radius=edge / 6)), dtype=np.float32
+    )
+    flat = pixels * (light.mean(axis=(0, 1)) / np.maximum(light, 1.0))
+    rolled = np.roll(flat, (edge // 2, edge // 2), axis=(0, 1))
+    ramp = np.abs(np.linspace(-1.0, 1.0, edge, dtype=np.float32))
+    weight = np.clip((np.maximum.outer(ramp, ramp) - 0.55) / 0.45, 0.0, 1.0)[..., None]
+    blended = flat * (1 - weight) + rolled * weight
+    return Image.fromarray(np.clip(blended, 0, 255).astype(np.uint8), "RGB")
+
+
 def mask_target(target: Path) -> Path:
     return target.with_name(target.stem + ".mask.webp")
 
@@ -432,7 +456,7 @@ def main(argv=None) -> int:
             out = fit(trim_alpha(cut_out(image, session)), ICON_EDGE)
             quality = 88
         else:
-            out = image.convert("RGB").resize((SURFACE_EDGE, SURFACE_EDGE), Image.LANCZOS)
+            out = make_seamless(image)
             quality = 84
         target.parent.mkdir(parents=True, exist_ok=True)
         out.save(target, "WEBP", quality=quality, method=6)
