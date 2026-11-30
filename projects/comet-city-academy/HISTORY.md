@@ -433,3 +433,15 @@ Kind Robots 453ce61c62dacd36adfdc0305185626dd5288e10 fixes the witness policy's 
 
 Merged kind_robots#6191 at a75b610ec8ee94fa8c21a540d8c5519f17cbb132. Exact head 453ce61c62dacd36adfdc0305185626dd5288e10: 15 successful checks and one expected autofix skip. Seeded job 141549982256 explicitly reports PROM_FINALE_COVERAGE reached 12, total 12, missing []; all twelve witnesses use legal thirty-day campaign actions. MASTER OF THE SHIELD is reached by seed 2, centralized-shield, command. The prior implementation and this strict witness contract satisfy t-006. Ending art and wider branch QA remain t-008/t-009; no human playtest or publication claimed.
 <!-- note:end t-006 -->
+
+## t-005 — Author 30 daily anchors, 60 location cards and relationship scenes
+
+<!-- note:begin t-005 -->
+Create thirty unique scripted day anchors and sixty week-gated random/location cards across twenty-four connected campus/city nodes, with changing day/night versions, individual follower arcs and eight romance routes including two fully negotiated throuples, sidekick conflicts, betrayal and non-power alternatives.
+
+Complete the missing location-card count and verify existing daily anchors and relationship routes.
+
+Kind Robots commit ae9d9d14aa3bcbe7409fe8dc9df7529475a83f66 adds twelve distinct late-band return scenes, 24 meaningful choices and original literal art prompts, bringing mapped location cards from 48 to 60. Uses the existing seven-day cooldown and visit history, with unchanged numerical effects and stable saves. Regression assertions cover the 60 unique titles, day gates, both choice outcomes and serialization. Existing 30 anchors and eight romance/two triad contracts remain. CI and review pending; rendered art remains t-008.
+
+Merged kind_robots#6196 at 85f1588e68bb5a5c65e4bdff4b94105a63bd1360. Exact head ae9d9d14aa3bcbe7409fe8dc9df7529475a83f66: sixteen successful checks, one expected autofix skip. Runtime contracts cover sixty distinct mapped location cards, thirty unique anchors, individual social stories, eight romance routes and two negotiated triads. Twelve late-band return scenes and 24 choices preserve previous save behavior. Delivered paintings belong to t-008; no deployment or visual acceptance inferred.
+<!-- note:end t-005 -->
