@@ -376,11 +376,11 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-11-30T13:48:04Z'
+    updated: '2026-11-30T14:17:55Z'
     note: |-
       Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
 
@@ -465,9 +465,16 @@ tasks:
       kind_robots#6142 (worker/save-the-plumber-t-021-hallway-5c1e9a at 3312dbae) adds the Drip Parlour Final Hallway: fourth Hush House room whose rising drips reverse the first time she crosses each of two flip lines, resetting per visit, also on the Upside Parlour ceiling loop. Real-input regression covers stale door loop-back, reset, both flips, spent line and clear; overworld and Wildwater replays updated. All 11 maker-contract commands plus Levels/Gears/Preview/MovementReplay passed locally. Runtime CI pending. Partial World 1 scope: original art and timing acceptance remain.
 
       Verified kind_robots#6142 merged at 1206914b; all 18 applicable exact-head checks passed on 6273c43f (Prettier autofix skipped), including maker-contract, TypeScript, browser, viewport and contract shards. Drip Parlour Final Hallway delivered: fourth Hush House room whose rising drips reverse once per flip line crossed (two lines, reset per visit, also on the Upside Parlour ceiling loop), dashed ceiling markers and live direction label. Real-input regression covers stale-door loop-back, reset, both flips, spent line and clear. Offline canvas render of the hallway at 480x270 showed the label flipping and 0 page errors. All GEN2-WORLDS 1-h beats are now implemented. Partial World 1 scope: original art and full course timing acceptance remain. Production deployment unverified.
+
+      Verified kind_robots#6241 merged at e9b00d34; all 17 exact-head checks on d8faf5c5
+      passed, including maker-contract running the new verifyCabinetSavePlumberTeacups
+      regression. Drip Parlour Music Room teacup haunts: a three-cup formation floats without
+      gravity, keeps its spacing while drifting toward the nearest open valve (new tea-urn
+      valve), bops away from above and hurts from the side. Procedural draw only; painted
+      teacup art, remaining authored beats and World 1 timing acceptance remain. Production
+      unverified.
     owner: worker
-    claimed_by: nsvau2-1130
-    claimed_at: '2026-11-30T13:48:04Z'
+    implementation_pr: 'silasfelinus/kind_robots#6241'
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2–4: campaign segment acceptance"
