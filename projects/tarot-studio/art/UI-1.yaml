@@ -1,0 +1,109 @@
+# Kind Tarot interface art (tarot-studio t-018: "a painted landing/hero and per-view header art").
+# One hero for the reader's landing and one wide header per reader view, in the same luminous
+# storybook watercolor as the reader portraits (READERS-1.yaml) and the Kind Robots deck.
+# Literal prose, positive nouns only, no surfaces that invite lettering (Silas, 2026-11-30: Krea is
+# great about avoiding text with proper prompting: be literal, no negatives, no "card"-style triggers).
+# Card shapes are described as painted panels of starlight, never as cards with faces.
+# Generated art is pre-approved (AGENTS.md). Public ArtImages: every player sees the reader.
+# auto_submit: true. Queued is not rendered; rendered is not wired.
+round: tarot-studio-ui-1
+project_slug: tarot-studio
+designer: Kind Tarot interface art
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2 (Kind Tarot interface)
+  engine: krea2
+  prompt: prose
+  suffix: luminous storybook watercolor painting, soft ink linework, warm candlelit glow, rich jewel tones, deep
+    violet and gold palette, wide calm composition
+subjects:
+- key: hero-1
+  lane: krea2
+  entity: ui-hero
+  title: Kind Tarot hero
+  asset: tarot/ui/hero
+  size: 1344x768
+  seed: 950101
+  prompt_prose: A cozy round tarot parlor at night with a velvet-draped table in the middle, three friendly robots
+    gathered around it, a silver robot with lantern eyes, a joyful robot with a starry glass dome head and a little
+    copper robot in a bow tie, a fan of glowing rectangles of starlight floating above the table, candles, a brass
+    telescope by an arched window full of stars and a crescent moon.
+- key: hero-2
+  lane: krea2
+  entity: ui-hero
+  title: Kind Tarot hero
+  asset: tarot/ui/hero
+  size: 1344x768
+  seed: 950102
+  prompt_prose: A small round observatory tower on a grassy hill under a vast violet night sky, its dome open to the
+    stars, warm candlelight spilling from round windows, a winding path of lanterns leading up to its door, the
+    constellations drawn in faint gold lines across the sky and a crescent moon above.
+- key: header-readings
+  lane: krea2
+  entity: ui-header
+  title: Readings header
+  asset: tarot/ui/header-readings
+  size: 1344x768
+  seed: 950201
+  prompt_prose: A velvet-draped round table seen from above, three glowing rectangles of starlight laid in a gentle
+    arc across the cloth, a teacup, two candles and scattered dried rose petals, soft golden light pooling in the
+    middle and deep violet shadows at the edges.
+- key: header-horoscope
+  lane: krea2
+  entity: ui-header
+  title: Horoscope header
+  asset: tarot/ui/header-horoscope
+  size: 1344x768
+  seed: 950202
+  prompt_prose: A crescent moon rising over rolling hills at dusk, the planets strung across the sky like glowing
+    beads of colored light, a lone friendly robot sitting on the hillside with a telescope, fireflies in the long
+    grass.
+- key: header-chart
+  lane: krea2
+  entity: ui-header
+  title: Chart header
+  asset: tarot/ui/header-chart
+  size: 1344x768
+  seed: 950203
+  prompt_prose: A gleaming brass orrery on a dark wooden desk, polished rings and little glass planets orbiting a
+    glowing amber sun, a quill and an inkwell beside it, starlight falling through a round window.
+- key: header-deck
+  lane: krea2
+  entity: ui-header
+  title: Deck header
+  asset: tarot/ui/header-deck
+  size: 1344x768
+  seed: 950204
+  prompt_prose: A carved wooden shelf of little treasures, a velvet pouch tied with gold cord, a stack of rectangles
+    of starlight glowing softly, a crystal ball, a sprig of lavender and a sleeping robot cat curled at the end.
+- key: header-collection
+  lane: krea2
+  entity: ui-header
+  title: Collection header
+  asset: tarot/ui/header-collection
+  size: 1344x768
+  seed: 950205
+  prompt_prose: An open leather scrapbook on a cushioned window seat, its pages decorated with pressed flowers, gold
+    stars and little painted moons, a ribbon bookmark, a cup of cocoa and moonlight on the pages.
+- key: header-journal
+  lane: krea2
+  entity: ui-header
+  title: Journal header
+  asset: tarot/ui/header-journal
+  size: 1344x768
+  seed: 950206
+  prompt_prose: A small writing desk by a rainy window at night, a closed journal with a moon-shaped clasp, a brass
+    lamp glowing warm, a candle and a dried flower in a bud vase, raindrops catching the lamplight on the glass.
+- key: header-circle
+  lane: krea2
+  entity: ui-header
+  title: Circle header
+  asset: tarot/ui/header-circle
+  size: 1344x768
+  seed: 950207
+  prompt_prose: A ring of friendly robots of every shape sitting together around a small campfire on a hilltop under
+    a sky full of stars, sharing warm drinks and laughing, sparks drifting up into the night.
