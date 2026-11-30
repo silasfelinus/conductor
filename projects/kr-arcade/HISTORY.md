@@ -1443,3 +1443,13 @@ Pixel Hop late planets and finale staged on worker/kr-arcade-t086-finale-4e52bd 
 
 2026-11-29 PT: kind_robots#6199 merged at dde0612b after all 16 applicable exact-head checks on bdf1adb6 completed successfully (Prettier autofix skipped), including TypeScript, browser and viewport contracts. Slice 4 delivered: twelve late rounds, ferries, paint buckets, star tiles, Queen and Coil bosses, five Canvas layers, normal/true endings and Repaint save/menu. Done for slice scope; slice 5 (t-087) unblocked.
 <!-- note:end t-086 -->
+
+## t-087 — Pixel Hop depth slice 5: Two hoppers and the modes
+
+<!-- note:begin t-087 -->
+CABINETS.md section 12, Pixel Hop (Q*bert riff), slice 5 of 5: Two hoppers and the modes. The upgrade is "The Painted Planets". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug pixel-hop). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Pixel Hop final modes staged on worker/kr-arcade-t087-modes-8d1a73 at e4a90a2d6eb89e7db05165ab7d5e9b4712808705. Shared two-hopper co-op with High Five, four-seat timed Paint War on ring and ferry islands, 30 foe-free authored puzzle pictures with saved fewest-hop records and campaign unlocks, medal boards and mastery. Tests added to the auto-discovered cabinet suite. Confirm final-head checks and scope; no local runtime or device-rendered verification claimed. Human playtest follows roadmap completion.
+
+Final modes merged at b000d3b049b697cf90bf5649f2243ab369a91bc4, final head a2375d216fcc93f7ec3cd3c5d24fbdedc7f9c7f1. Verified successful TypeScript 141638151299, all four contract shards, browser 141639065469, viewport 141638081984, aggregate contracts 141643771194, Prettier and security. Catalog conductor#8250 merged at a0d79c6805078cfd7dc0c2fb65e11965cdd0a88e with 22 successful checks. All five Pixel Hop depth slices delivered. Human first-clear time and device playtest remain post-roadmap evidence, not gates.
+<!-- note:end t-087 -->

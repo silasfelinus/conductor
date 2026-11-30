@@ -371,3 +371,23 @@ main-game audit scope is complete. Nonblocking playtest handoff per main-game-st
 session); production deployment of #6109 not separately verified. Game-level playtest
 flag still waits on the open Gen-2 tasks.
 <!-- note:end t-028 -->
+
+## t-041 — Gen-2 3-c: Brass Chapel
+
+<!-- note:begin t-041 -->
+Canonical beat sheet: GEN2-WORLDS.md 3-c; new authored course, not a reused placeholder. 3-c Brass (gold) | 3-2 ⇢ sealed root tunnel | High-road stairs to upper routes | Upper routes in 4-1, 5-1, 7-1, 8-2; cache in 3-3 | | 4-c Cobalt (blue) | 4-h ⇢ inside the mirror | Dams, underwater floors, current breaks | 2-2, 2-4, 6-3, 8-1, sky-1 | | 6-c Rose (pink) | 6-2 ⇢ the dead glowpipe | Crystal bridges that stay solid unlit; chase rails | 6-2, 6-4, 7-2, 7-4, 8-3, sky-4 | Verify switch and permanent saved effect, cache revisit and chapel-free routes; target 60–90 seconds. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+App branch worker/save-the-plumber-t-041-brass-9f6c3e at 2617845e adds a three-key gallery Brass Chapel nave, immediate switch activation, outlined gold stairs in four later courses and a Firefly Canopies token cache. Actual-input full nave and cross-course saved switch assertions added; scoped three-file diff, runtime CI pending. Remaining cache revisit gameplay, original art, and device evidence must be verified before done.
+
+Verified kind_robots#6186 merged at af06b7fb; all 19 applicable exact-head checks passed on 77c40ea4 (Prettier autofix skipped), including maker, browser, viewport, TypeScript and branch janitor. Expanded Brass Chapel nave, three key galleries, immediate gold switch and persistent high-road stairs delivered. Remaining cache revisit gameplay, original art and device evidence. Partial scope; production deployment unverified.
+
+App branch worker/save-the-plumber-t-041-cache-f19c7a at 6d61bf91 implements the separate post-clear cache room, one-time 20-token/1-up/Springstep vial reward, six-slot saved power-vial roll, map X equip, full-roll retry without reward loss, and real-input save/return regression. Four-file scoped diff verified; CI pending. Original art and device/route acceptance remain; no human gate.
+
+2026-11-29 PT: kind_robots#6195 merged at cd82028c after all 18 applicable exact-head checks on aca550b3 completed successfully (Prettier autofix skipped). Post-clear cache room, one-time reward, six-slot saved power-vial roll, map equip and save/return regression delivered. Remaining: original art and device/route acceptance. Partial; returned to ready.
+
+Conductor branch worker/save-the-plumber-t-041-art-77e52b at 84bfaed0 stages one dedicated Krea 2 Brass Chapel nave background via the existing media pipeline; no ArtJob ID or render claimed. Generic reviewed job 43440 is a small valve-room concept, not the authored long nave. App branch worker/save-the-plumber-t-041-acceptance-77e52b at 9f29acde binds the exact media path with headless fallback and contract tests. Partial: artwork render, media delivery, decoded visual and route acceptance remain. CI pending.
+
+App #6208 merged c771e1ca; all 16 applicable exact-head checks passed (autofix skipped). Conductor #8246 merged 20f82584; latest handoff succeeded, earlier handoff check failed and processor cancelled. Art request save-the-plumber-stage-3-c-brass-chapel now DONE, job 79536 recorded on main. Media decode not independently verified; connector shell DNS unavailable. Remaining chapel-free route acceptance and decoded visual proof. Return to ready.
+
+Complete under the owner-directed finite acceptance standard. Merged kind_robots#6186, #6195, #6208 and conductor#8246; latest applicable gameplay, TypeScript, viewport and browser checks passed. Maker-contract job 141622952562 verifies the 61.8-second actual-input nave, three keys, persistent switch effects and cache replay. Secret-exit footing verifier passed; Rootcellar's authored secret exit opens Brass. Independent graph traversal of current savePlumberGen2Worlds.json with no secret exits or chapel clears reaches all eight castles and all five Brass target stages; unpowered stairs add no collision. Dedicated Krea 2 ArtJob 79536 submitted in run 46363392310; run 46363399109 job 141678221561 explicitly verified its exact media path already present and marked it done. Stage plate binding merged. Independent live image decode unavailable in this harness; nonblocking playtest observation, not a human gate. No production deployment claimed.
+<!-- note:end t-041 -->
