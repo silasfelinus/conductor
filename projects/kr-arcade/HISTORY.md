@@ -1473,3 +1473,36 @@ Dawn Bonfire, Sunrise Glow and Glare finale staged on worker/kr-arcade-t096-dawn
 
 Merged cc2e380b72615c337a824bdf0a51708cee9d86c8, final head 7816a574e975f1ebddb519ca1aadf5ac4a14be6a. Verified all sixteen substantive checks, including TypeScript 141819857707, aggregate contracts 141829728481, four shards, Chromium 141819858378, viewport 141819857322 and formatting. Dawn Bonfire, Glare, both endings, Workshop, medals and Watch checkpoints delivered. Human duration and physical-device playtesting follow roadmap completion.
 <!-- note:end t-096 -->
+
+## t-110 — Repair Rampage depth slice 1: A city with something in it
+
+<!-- note:begin t-110 -->
+CABINETS.md section 18, Repair Rampage (Rampage riff), slice 1 of 4: A city with something in it. The upgrade is "The Big Fix Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 1 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug repair-rampage). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Partial slice 1 implementation: 25 authored towns in five regions and skyline parameters wired to game; remaining window, threat, chain and power-up systems still required.
+
+PR silasfelinus/kind_robots#5582 merged as e6e9b366da1fc3cca75fe2b491c9414a1c996afc; 25 authored towns, regions, weather, skyline parameters and validation landed. All 14 applicable latest-head checks succeeded (Prettier autofix skipped). Partial scope only: window interactions, fix chains, rooftops, power-ups, threats, reserve robots, music and gameplay verification remain. Return to ready for the next implementation slice.
+
+Added chain multipliers, floor completion bonuses and tower restoration rewards to Repair Rampage; partial slice, pending CI and further mechanics.
+
+Partial Repair Rampage depth pass: fix-chain multipliers, floor and tower completion rewards merged in kind_robots PR #5583 (173d818). Remaining campaign mechanics are still unimplemented; keep task ready.
+
+Partial window surprise slice: deterministic snack, toolbox and birthday cake pickups wired into broken windows with visible markers, charge and score rewards, and a 25-town contract test. Implementation PR pending CI; remaining t-110 mechanics still open.
+
+2026-11-22 PT: Repair Rampage deterministic window pickups merged in kind_robots#5586 (b050ac1); 14 checks passed and optional autofix skipped. Continue t-110 with rooftop systems, threats, reserves and music.
+
+Partial slice 1: activated five rooftop systems and four telegraphed environmental threats for Repair Rampage, with deterministic town checks. Code commit 0d0610ccadfcdd5dd821886aa366be050e9dd950; verify CI before merge.
+
+Merged powered rooftops, four telegraphed hazards and seeded attract pilot in kind_robots#5591 (33fd1ab0a9ad75335a2d495cdc9a2c8a9476ab6f); all nine latest-head GitHub Actions checks passed. Partial slice 1; toolbox abilities, reserves, missing window surprises and music remain.
+
+Partial Repair Rampage slice 1: six usable toolbox powers, three backup robots with oil-break recovery, electricity windows, elevator column bonus, original chiptune loop and deterministic gameplay tests. Implementation PR opening; CI and browser verification required before merge. Remaining window scenarios and full campaign work remain open.
+
+2026-11-26 PT, Silas-directed finite-roadmap clearing: verified
+https://github.com/silasfelinus/kind_robots/pull/5594 merged as partial scope. Complete
+slice-one window interactions and verify tools, threats and recovery before advancing.
+Returned to ready; no human approval or deployment inferred.
+
+Repair Rampage remaining slice-one window surprises and rascal threat staged at d49e1e85cb6b8eb398057c7ed7e6feaf6d0c4212. Grandpa toolbox revisit, pipe push, bees and honey, balloon roof catch, radio drone repulsion, rascal toolkit, floor feedback and pigeon wiggle counterplay. Eleven encounters including existing timed kitten rescue; grumpy neighbour deferred to slice 2 as specified. Added deterministic tests. Verify CI and exact slice scope, including prior toolbox, rooftop, reserve and music implementations; no human playtest gate.
+
+Merged 8861c756fb26b0247db44d0b5b60b3bb1e841d89, final head 3ad2947f25f31edbf82eb919512a67e4847b2eac. All substantive checks successful, including TypeScript 141849281870, contracts 141860404783, Chromium 141851235422 and viewport 141849422541; branch prune 141864307691 successful. Eleven first-slice encounters, five threats, authored towns, existing chains, rooftops, tools, reserves and music. Grumpy neighbour and later region mechanics belong to slice 2.
+<!-- note:end t-110 -->
