@@ -791,19 +791,18 @@ tasks:
   - id: t-039
     milestone: m6
     title: "Gen-2 3-1: Apricot Slope"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     claimed_by: 20261130T122200Z-plumber-apricot-8f6d2c
     claimed_at: '2026-11-30T12:22:00Z'
-    updated: '2026-11-30T12:22:00Z'
+    updated: '2026-11-30T12:25:00Z'
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 3-1; extend Gen-1 spine 3-1 without confusing it with node ID 3-1.
-      3-1 Apricot Slope (level, Gen-1 3-1, 3.5 min). Introduce springfruit: bounce on it, carry it and throw it to make bounce pads. Mid: the picker's ladder. Sub: a climb up the inside of a hollow trunk. Secret: the Gear is on the canopy, reached by a chain of three thrown springfruit. Wildwater, "Harvest Wind": every fruit drops at once and rolls downhill as a bouncing avalanche she rides down. Test: a spring-hare bounce chain up a cliff.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 3-1; extend Gen-1 spine 3-1 without confusing it with node ID 3-1. 3-1 Apricot Slope (level, Gen-1 3-1, 3.5 min). Introduce springfruit: bounce on it, carry it and throw it to make bounce pads. Mid: the picker's ladder. Sub: a climb up the inside of a hollow trunk. Secret: the Gear is on the canopy, reached by a chain of three thrown springfruit. Wildwater, "Harvest Wind": every fruit drops at once and rolls downhill as a bouncing avalanche she rides down. Test: a spring-hare bounce chain up a cliff. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      App branch worker/save-the-plumber-t-039-trunk-8f6d2c at 51f7bc62 adds a sealed hollow trunk with a paired ground pipe, interior ladder, three canopy tokens and input-driven climb/return/revisit assertions in the existing springfruit contract. Geometry and scoped diff inspected; runtime CI pending. Partial t-039: remaining picker's ladder, canopy Gear springfruit chain, Harvest Wind, length, painted art and device acceptance.
   - id: t-040
     milestone: m6
     title: "Gen-2 3-2: Rootcellar"
