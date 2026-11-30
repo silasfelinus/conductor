@@ -415,3 +415,21 @@ Conductor commit 4c4ec57d6edc72297027a0dbbf88631e191954ad consolidates the finit
 
 Conductor #8223 merged d4ef837fb47faf94b0c006237d61dc755b6d9463; all pre-merge PR checks passed or were appropriately skipped on 4c4ec57d6edc72297027a0dbbf88631e191954ad. A later processor job failed on unrelated Crystal Street lifecycle validation, not the design PR. Finite authoring scope complete with 30 anchors, 60 power intervention designs, 16 recruits, 8 romances, 2 negotiated triads, 24 connected sites, 8 villain plans, 12 full-term ending designs and six preserved prototype IDs. Runtime, art and QA obligations remain assigned to t-005/006/007/008/009/010/011. Unblock t-005.
 <!-- note:end t-002 -->
+
+## t-006 — Deliver days 1-30, eight villain plans, prom and twelve earned endings
+
+<!-- note:begin t-006 -->
+Complete thirty-day escalating story, days twenty-nine and thirty prom/graduation climax, eight villain-specific destroy-city schemes with differentiated resolution and at least twelve full end states spanning hero/villain/rogue, relationship and sidekick variants; trace every ending prerequisite.
+
+Kind Robots commit d91b60460254863edec5a6784ebad57a6b552ab8 implements four authored coalition finales using existing earned support, exposed operations, district secrets, guest plan, reconciled betrayer and lieutenant settlement history. Retains eight original and four simulation endings and existing thresholds. Yearbook routes, achievement/archive catalog and four art prompt slots extended. Boundary fixtures authored; full CI pending. Return ready after merge for untouched-seed reachability of all twelve real endings; art delivery belongs to t-008.
+
+Kind Robots #6183 merged 549bd7ac677d8c02f2fcbef425c6de2af6d5d02a after all 17 exact-head checks on 8f083b238d22bc3ad78324ceabe8a7909dba3087 passed or were appropriately skipped. Twelve full-term endings implemented; complete genuine untouched-seed reachability traces before closing.
+
+Kind Robots addfee50c44f1f012d458ff8d41096128114962c adds bounded deterministic 96-term ending witness search in the existing mission-offer contract lane, with six policies and sixteen seeds, legal school and patrol choices, actual tactical movement/fire/evidence/parley actions, daily save round trips and machine-readable coverage/missing titles. CI must execute the search; do not claim twelve reached until output proves it. If any missing, repair the route or improve legal witness search. No fabricated game state.
+
+Kind Robots #6187 merged f3e4171d3c68b781d98b0ff64f90f24220cc6210; 17 latest-head checks passed or appropriately skipped on 26f4c941be440801438f58692b06570308a4fd4c. Actual seeded job 141542368384 reports 11/12 legal full-term endings, including all four new outcomes and a genuine ceasefire. Only MASTER OF THE SHIELD missing. Target that precise route and require all twelve in CI before completion.
+
+Kind Robots 453ce61c62dacd36adfdc0305185626dd5288e10 fixes the witness policy's unintended day-24 reconciliation fallback, adds centralized-shield policy, verifies the actual saved betrayal status, and upgrades the CI contract to require all twelve real titles. 112 legitimate full terms and 448 final choices. Previous merged #6187 produced 11/12 including genuine tactical ceasefire; only MASTER OF THE SHIELD absent. Close t-006 on green merge with explicit 12/12 witness evidence.
+
+Merged kind_robots#6191 at a75b610ec8ee94fa8c21a540d8c5519f17cbb132. Exact head 453ce61c62dacd36adfdc0305185626dd5288e10: 15 successful checks and one expected autofix skip. Seeded job 141549982256 explicitly reports PROM_FINALE_COVERAGE reached 12, total 12, missing []; all twelve witnesses use legal thirty-day campaign actions. MASTER OF THE SHIELD is reached by seed 2, centralized-shield, command. The prior implementation and this strict witness contract satisfy t-006. Ending art and wider branch QA remain t-008/t-009; no human playtest or publication claimed.
+<!-- note:end t-006 -->
