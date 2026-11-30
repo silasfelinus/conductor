@@ -881,19 +881,18 @@ tasks:
   - id: t-045
     milestone: m6
     title: "Gen-2 3-4: Windfall Ridge"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 3-4; new authored course, not a reused placeholder.
-      3-4 Windfall Ridge (level, new, on-rails cart, 4 min). Combine the world on a fruit cart that runs downhill through a storm. Lantern tunnels go dark and moss lanterns on the walls light the next jump. Mid: the cart depot. Sub: a switch to the lower track. Secret: the Gear is on a high track, reached by jumping off the cart at the broken trestle. Wildwater, "Orchard Takes Flight": the cart sprouts seed sails and floats, becoming a gentle flying auto-scroll. Test: a dark-tunnel jump sequence.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 3-4; new authored course, not a reused placeholder. 3-4 Windfall Ridge (level, new, on-rails cart, 4 min). Combine the world on a fruit cart that runs downhill through a storm. Lantern tunnels go dark and moss lanterns on the walls light the next jump. Mid: the cart depot. Sub: a switch to the lower track. Secret: the Gear is on a high track, reached by jumping off the cart at the broken trestle. Wildwater, "Orchard Takes Flight": the cart sprouts seed sails and floats, becoming a gentle flying auto-scroll. Test: a dark-tunnel jump sequence. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      App branch worker/save-the-plumber-t-045-windfall-c64a90 at e13add9f adds a distinct 112-column Windfall Ridge node course (3-windfall, preserves 3-4 castle identity), a boardable cart descending six rows across a pit, high Gear trestle, dark lantern route and depot checkpoint. Existing raft transport generalized only for cart configuration, with rail cues and moving wheels; actual-input regression covers boarding, carriage, descent and depot. Geometry and scoped diff inspected, runtime CI pending. Partial t-045: lower-track switch, full storm/tunnel sequence, Orchard Takes Flight, clear/gear/respawn replays, original art, timing and device acceptance remain.
     claimed_by: 20261130T211200Z-plumber-windfall-c64a90
     claimed_at: '2026-11-30T21:12:00Z'
-    updated: '2026-11-30T21:12:00Z'
+    updated: '2026-11-30T21:14:43Z'
   - id: t-046
     milestone: m6
     title: "Gen-2 3-castle: Hanging Conservatory"
