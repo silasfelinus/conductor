@@ -1604,21 +1604,18 @@ tasks:
   - id: t-097
     milestone: m8
     title: "Lantern Swarm depth slice 5: Lantern Duet and the extra modes"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: krarcade-t097-20261130-c24e9a
     claimed_at: '2026-11-30T20:27:47.586Z'
-    updated: '2026-11-30T20:27:47.586Z'
+    updated: '2026-11-30T20:31:49.220Z'
     passes: 0
     stakes: reversible
     depends_on: t-096
-    note: >-
-      CABINETS.md section 14, Lantern Swarm (Galaga riff), slice 5 of 5: Lantern Duet and the extra modes. The
-      upgrade is "The Long Night Festival". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's
-      section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the
-      top applies. Code: kind_robots utils/arcade/games/ (registry slug lantern-swarm). Silas, 2026-10-11: "I
-      need an assessment done of the other arcade games. I want the same level of quality improvements, they
-      should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: |-
+      CABINETS.md section 14, Lantern Swarm (Galaga riff), slice 5 of 5: Lantern Duet and the extra modes. The upgrade is "The Long Night Festival". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug lantern-swarm). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+      Final modes staged at 3295ef9817d30e77bbc0c522cb2bbe1ba1461c81. Two independent seated lanterns, combined link beam, link break on hit, two-way capture and rescue, all-eight-zone Endless Night rotation with solo-only leaderboard, and cleared/seen Glow Gallery practice with saved best hits. Solo Watch checkpoint is not replaced by replay modes. Deterministic mode and save contracts authored. Verify final-head checks, actual cabinet controls and remaining scope; requeue concrete gaps, not human approval.
 
   - id: t-098
     milestone: m8
