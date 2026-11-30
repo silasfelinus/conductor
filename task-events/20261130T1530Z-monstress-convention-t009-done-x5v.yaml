@@ -1,0 +1,29 @@
+version: 1
+project: monstress-convention
+task: t-009
+operation: done
+session: 20261130T1315Z-t009-close-x5v
+verify_pr: silasfelinus/kind_robots#6242
+note: >-
+  ART-FIXES-R2 reviewed and wired: kind_robots#6242 merged (squash a525c92b). Albina's stage figure r3
+  (282992, isMature false) is milk-white and fully reptilian, so it is her cut-out (CAST_FIGURES.albina, her rig's
+  fallback) in place of the A-pose stand-in 282535; its yellow iris is recoloured pink and recorded in
+  RETOUCHED_ART. Siobhan's r4 (282993) is a human face with wolf ears for the fourth time, so it is not wired;
+  under the decided fallback her cut-out and rig fallback is her wolf-headed A-pose 282288, recorded in
+  RETOUCHED_ART. Neither figure is re-queued. Neither cut-out covers a hotspot in its room (elementFromPoint
+  at every pip, plus an opaque-pixel check, in the Kennel and Albina's dressing room). Verified: all 30
+  Monstrique/Monstress/Monstrexx contract tests (fair play and no-fail included), achievement-catalog,
+  playbook-kit, layout-contract, vue-tsc (2 known astronomy-engine errors), eslint and prettier. Playwright at 390x844
+  and 1440x900 in both editions, with rigs live and with rig parts aborted so the cut-outs stand in: no page
+  errors, no overflow, zero mature requests in the general edition. Scores and save v3 unchanged.
+  conductor#8260 merged (squash 49d47284): ledger header and linked_to on the wired cells. Every item the t-009
+  umbrella carried is closed: Chapters 4-6 art wired, retouches done, leads' blinks closed, Little Miss Nobody
+  swapped, Albina and Siobhan on their marks.
+learning:
+  date: 2026-11-30
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: When a cast stage figure keeps drifting off-model, the on-model A-pose cell makes a sound cut-out and rig fallback; set a fallback after two failed re-renders instead of queueing more.
