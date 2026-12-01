@@ -1632,21 +1632,16 @@ tasks:
   - id: t-099
     milestone: m8
     title: "Rover Ramble depth slice 2: The Tow Train, outposts, Rime and Cinder"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: t-098
-    note: >-
-      CABINETS.md section 15, Rover Ramble (Moon Patrol riff), slice 2 of 4: The Tow Train, outposts, Rime and
-      Cinder. The upgrade is "The Five Moons Rally". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read
-      the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every
-      slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug rover-ramble). Silas,
-      2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality
-      improvements, they should not just be thin veneers of the old games. But newer, better, even more
-      awesome."
-
+    note: |-
+      CABINETS.md section 15, Rover Ramble (Moon Patrol riff), slice 2 of 4: The Tow Train, outposts, Rime and Cinder. The upgrade is "The Five Moons Rally". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug rover-ramble). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
       Unblocked: t-098 (slice 1) shipped in kind_robots#3854.
-    updated: '2026-12-01T04:28:49.034Z'
+
+      Tow train delayed trajectory, cargo and goodwill, three functional pods, outpost garage, validated moon-start checkpoint saves and regression tests staged at ea65cc486321129c1e3af707a2eb35e027f47272 on worker/kr-arcade-t099-tow-train-c6a81d. Partial t-099: Rime and Cinder terrain, guardians, remaining garage upgrades and pod types remain. Requeue after verified green merge.
+    updated: '2026-12-01T04:42:36.718Z'
     owner: worker
     claimed_by: krarcade-t099-20261201-c6a81d
     claimed_at: '2026-12-01T04:28:49.034Z'
