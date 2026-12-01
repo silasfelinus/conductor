@@ -6,6 +6,7 @@ autonomous: true
 goal: >-
   Ship MONSTRIQUE, an original art-led point-and-click mystery: Iris investigates Odette and Violet's murders with Norb and two ghost witnesses, fair evidence/verb puzzles, connected city sites, optional consensual adult romance and evidence-driven endings. Keep a safe general edition and strictly server-authorized mature opt-in extras; verify saves, full story, art, security and device QA. Existing route approval remains scoped; further publication separately gated.
 notes_from_silas: |
+  2026-12-01 PT GAMEPLAY AND ART: "As to some gameplay notes: we have a weird loop where the user can click on an interactive, which updates the text field and user options. But those screens are tiny and ugly. And oh my god, that norb portrait is just svg I think. We should single click on looking around. Multiple options should handle in game screen. Maximally using the main screen and letting people touch command their way through. The descriptions that show up should be in screen as well. All that extra stuff should be revealed on the screen. And we need to generate real images for icons and portraits, no svg or low efforts" — UI work is t-028 (in-screen touch UI); art is t-029 (painted portraits and icons, 218 krea2 cells queued in art/UI-PORTRAITS-R1.yaml, UI-ICONS-R1.yaml, UI-EVIDENCE-ICONS-R1.yaml and UI-PLACES-AND-SCRAPBOOK-R1.yaml).
   2026-11-30 PT LEAD LORA DATASETS: "I like chubby Norbert. Do the touchups you feel right." — approves the 20 LEADS-LORA-DATASET-R1 renders for training (the t-014 human gate), with the touch-ups chosen by Claude: Iris's camera-pose image cropped to drop a stray painted signature; Norb's wrong-eye bust (281667) mirrored so the lens is over his right eye; Norb's profile (281664, glasses hanging off the ear) replaced by a face crop of his front turnaround. Norb's heavier, chubby build in the dataset is canonical. Both sets are dataset-ready; training runs on the render box.
   2026-11-30 PT RETOUCHES: "Yes on retouches" — approves the three retouches flagged after kind_robots#6192, done in place in kind_robots#6205 (source ArtImages kept in stageArt.ts RETOUCHED_ART): the crypt confrontation panel's gilt mirror frame holds shadowed stone instead of glass, nothing reflected, matching the crypt backdrop (282024) and Norb's "a frame with no glass in it" (282289); Iris's black lipstick on the Last Call plate recoloured her canonical berry (282290); black lips on Cleo's four dialogue moods recoloured her deep plum (281782) and on the Countess's three moods her red (281784). The rig cutter's per-character ink_lips repaints the Countess's black-painted A-pose upper lip in her own red on her rest mouth (every other rig part byte-identical; Cleo's rig lips were already plum). Lip canon: Iris berry, Cleo deep plum, the Countess red, never black (CHARACTER-LOOKBOOK.md and the model sheets).
   2026-11-29 PT ART FIXES: "Yes, fix those errors, for the norb one, do what makes the most sense." — the art notes of kind_robots#6149 and #6166. Retouched in place in kind_robots#6184 (source ArtImages kept in stageArt.ts RETOUCHED_ART): garbled lettering on the Night Creatures sleeve (281775), the hot-tub MOTEL neon (281780), the dealer's sign (282005), the Kennel chalkboard (282007), the scapegoat front page and back-wall notice (282030) and the ten-percent motel neon (282032); the real dagger on the back-room catalogues became a catalogue page photograph (282023); the crypt's mirror frame is empty (282024). The exhibit hall keeps its five painted easels and its lines now count five (seven albums on the timeline banner). Norb: canon is the RIGHT eye (krea2 Norb 280897); Kind Robots characterModels.ts said left and now says right, pinned by a contract test, and CHARACTER-LOOKBOOK.md asks new prompts to say "on the left side of his face as we look at him"; pre-2026-11-28 ledgers keep their submitted wording as records; the CH56-RERENDER-R1 lens re-renders stand. Re-rendered in art/ART-FIXES-R1.yaml (krea2, priority 60): Albina's four cells as a white albino alligator with pink eyes (282012/282014/282020/282022; her cut-out, portraits and rig are re-cut together when they land) and Little Miss Nobody (282015) with Iris bare-handed.
@@ -223,7 +224,7 @@ tasks:
     milestone: m4
     title: "Adversarial end-to-end playthroughs and visual/performance acceptance preparation"
     status: waiting
-    depends_on: [t-007, t-009, t-010, t-011]
+    depends_on: [t-007, t-009, t-010, t-011, t-028, t-029]
     owner: null
     passes: 0
     stakes: reversible
@@ -405,3 +406,23 @@ tasks:
       Full history: projects/monstress-convention/HISTORY.md#t-027
     claimed_by: 20261128T1200Z-t027-nofail-q4k
     claimed_at: '2026-11-28T11:53:33Z'
+  - id: t-028
+    milestone: m4
+    title: "In-screen touch UI: single-tap look, contextual on-scene options, on-screen descriptions, full-screen stage"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    updated: '2026-12-01T05:00:00Z'
+    note: >-
+      Silas 2026-12-01 PT (notes_from_silas "GAMEPLAY AND ART"): the click-a-hotspot loop that updates a tiny side text field and option list is "tiny and ugly". In kind_robots components/monstress-convention/monstress-convention-scene.vue: a single tap on a hotspot looks at it; when a hotspot has several options (verbs, topics, held item, romance answers, hang out), they appear on the game screen at the hotspot, not in the tray below; descriptions and dialogue show on screen over the stage; maximise the stage to the full screen and keep it touch-first (big targets, no hover-only affordances); remove the tiny side text panel loop (the .mc-dialogue strip and .mc-verbs tray as the only way to read and act). Keep the no-fail rules, both editions, saves and every existing hotspot, verb and topic reachable. Use the t-029 painted icons and portraits as they are delivered (vector glyphs stay only as a fallback for undelivered art). Verify at phone 390, tablet 768 and desktop 1440.
+  - id: t-029
+    milestone: m4
+    title: "Painted portraits and icons replace every vector UI image"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    updated: '2026-12-01T05:00:00Z'
+    note: >-
+      Silas 2026-12-01 PT: "we need to generate real images for icons and portraits, no svg or low efforts". Depends on delivery of four krea2 ledgers queued 2026-12-01 PT (priority 60, general, private): art/UI-PORTRAITS-R1.yaml 20 cells, ArtJobs 80021-80040 (Iris 10 moods, Norb 7, the Countess delighted, Iris and Norb swap avatars); art/UI-ICONS-R1.yaml 60 cells, ArtJobs 80041-80100 (8 verbs, 17 inventory items, 24 game buttons, 11 title-menu and chapter icons); art/UI-EVIDENCE-ICONS-R1.yaml 71 cells, ArtJobs 80101-80171 (one per EVIDENCE clue); art/UI-PLACES-AND-SCRAPBOOK-R1.yaml 67 cells, ArtJobs 80172-80238 (36 map locations, 31 scrapbook pages). Each ledger header records the vector inventory and each cell's `replaces` names the kind_robots source (file/constant) and target file. Wiring waits for art_image_id: run enqueue_art_requests.py --status, verify each DONE cell (isMature false, prompt and seed match, final URL resolves, Norb's lens on his right eye, lips on canon), then wire it into kind_robots (CAST_PORTRAITS and EXPRESSIONS_FOR_MOOD for Iris and Norb, the swap chip, verbIcon, inventory, notebook, map, scrapbook artFor, title menu) and record linked_to per cell. Re-queue only off-model cells. Done when no shipped MONSTRIQUE screen shows a vector figure or stock glyph where a painted image was queued.

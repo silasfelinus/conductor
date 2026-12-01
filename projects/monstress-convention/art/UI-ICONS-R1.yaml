@@ -1,0 +1,963 @@
+# MONSTRIQUE painted UI icons: verbs, inventory items, game buttons and title menu, general edition, round 1 (2026-12-01 PT).
+# Silas, 2026-12-01 PT: "we need to generate real images for icons and portraits, no svg or low efforts". Task
+# monstress-convention/t-029. Silas gave full permission to submit art requests. Queued is not delivered: wiring waits
+# for each cell's DONE ArtJob, art_image_id and a verified final URL; the in-screen touch UI is t-028.
+# Inventory (kind_robots origin/main dba87977): every game control is a stock vector glyph from the kind-icon set.
+#   Verbs (8, Verb in utils/monstressConvention/prologue.ts): walk, look, talk, take, use, photograph, ask, flirt use
+#     verbIcon() in components/monstress-convention/monstress-convention-scene.vue (map, eye, book-open, hand, hand,
+#     camera, book-open, heart). 0 painted.
+#   Inventory items (17, ITEMS in prologue.ts plus the chapter *_ITEMS maps): every .mc-item button shows
+#     kind-icon:camera (camera) or kind-icon:book-open (all others). 0 painted. Prompts follow each item's name and
+#     the game's own look and wrong-combination text (Odette's purse holds a flask, a cosmetics case and fifties;
+#     garlic-scented protection is a vending-machine sachet, mature edition only, drawn as a plain foil packet).
+#   Game buttons (24): the swap chip's SWAP glyph, case notebook, map, exits, title, close, Norb's chat, hunch bulb,
+#     hotspot pip, use-held, hang out, the two romance answers, topics, the three deduction kinds (deductionIcon),
+#     filed and unfiled facts, the scrapbook/album lock, score, evidence rows, good graces and Norb's rebuffs. 0
+#     painted. The swap chip's lettered I/N tile gets painted avatars in UI-PORTRAITS-R1.yaml.
+#   Title menu (components/monstrexx/monstrexx-front.vue, 11): new game, continue, trailer, settings, scrapbook,
+#     achievements, and the chapter two to six jump buttons (kind-icon:movie/map-pin). 0 painted. The title screen's
+#     hero and splash art (public/monstrique/front/*.webp) is already painted; public/monstrique/link-preview.svg is
+#     a social card with a painted .webp twin and is left alone.
+# Not queued here: achievements (41 in utils/achievements/catalog/main/monstress-convention.ts) already carry
+# artPrompt and render through kind_robots scripts/generate_achievement_art.ts; the front menu's archive tabs (People,
+# Memories, Albums and so on) stay text tabs for the UI worker to decide.
+# Style: one painted object per square, 1024x1024, centred on plain light grey with an even margin so each cuts out
+# cleanly or sits on a rounded tile; same ink-and-cel house style as the stage art. No lettering anywhere (krea2
+# garbles text): papers, signs and labels are asked for bare. Each cell's `replaces` names the kind_robots source it
+# replaces and its target file under public/monstress-convention/ui/. Spoiler rule: no title or prompt names the
+# killer. General edition: is_mature false, comedy, adults only. Private. priority 60 (game art). auto_submit: true.
+# Seeds 1161001-1161060.
+# Submitted 2026-12-01 PT with scripts/enqueue_art_requests.py --live: 60 cells, ArtJobs 80041-80100 (verbs 80041-80048,
+# items 80049-80065, buttons 80066-80089, title menu 80090-80100). Not yet delivered; wiring waits for art_image_id.
+round: monstrique-ui-icons-1
+series: monstrique-ui-icons
+project_slug: monstress-convention
+designer: Monstrique Studio
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 60
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2, painted 2D point-and-click adventure art
+  engine: krea2
+  prompt: prose
+subjects:
+- key: mc-ui-verb-walk
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Verb icon: walk'
+  asset: monstress-convention/ui/verbs/walk
+  size: 1024x1024
+  seed: 1161001
+  replaces: 'scene.vue verbIcon(): the stock kind-icon:map glyph on the walk verb button; target public/monstress-convention/ui/verbs/walk.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A pair of scuffed black ankle boots caught
+    mid-stride, one heel lifted off the ground, little puffs of dust kicked up behind them and a laddered fishnet
+    ankle showing above one boot. The object sits alone in the centre of the square with an even margin of plain
+    light grey all round, on a plain flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80041
+- key: mc-ui-verb-look
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Verb icon: look'
+  asset: monstress-convention/ui/verbs/look
+  size: 1024x1024
+  seed: 1161002
+  replaces: 'scene.vue verbIcon(): the stock kind-icon:eye glyph on the look verb button; target public/monstress-convention/ui/verbs/look.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. One big wide-open cartoon eye with long lashes
+    and smudged black winged eyeliner, a bright curious brown iris and a white highlight, the arched eyebrow above
+    it raised in interest. The object sits alone in the centre of the square with an even margin of plain light
+    grey all round, on a plain flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80042
+- key: mc-ui-verb-talk
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Verb icon: talk'
+  asset: monstress-convention/ui/verbs/talk
+  size: 1024x1024
+  seed: 1161003
+  replaces: 'scene.vue verbIcon(): the stock kind-icon:book-open glyph on the talk verb button; target public/monstress-convention/ui/verbs/talk.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A big rounded cream speech bubble with a
+    soft ink edge and a little pointed tail at the bottom left, three fat rose-pink dots inside it. The object sits
+    alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey
+    background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80043
+- key: mc-ui-verb-take
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Verb icon: take'
+  asset: monstress-convention/ui/verbs/take
+  size: 1024x1024
+  seed: 1161004
+  replaces: 'scene.vue verbIcon(): the stock kind-icon:hand glyph on the take verb button; target public/monstress-convention/ui/verbs/take.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A cartoon woman's hand with chipped berry
+    nail polish reaching forward, fingers curled to grab, a gold ring on one finger and a rose-pink trench-coat
+    cuff at the wrist. The object sits alone in the centre of the square with an even margin of plain light grey
+    all round, on a plain flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80044
+- key: mc-ui-verb-use
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Verb icon: use'
+  asset: monstress-convention/ui/verbs/use
+  size: 1024x1024
+  seed: 1161005
+  replaces: 'scene.vue verbIcon(): the stock kind-icon:hand glyph on the use verb button; target public/monstress-convention/ui/verbs/use.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A red-handled screwdriver and a small brass
+    cog crossed over each other, a little spark of light where the screwdriver tip touches the cog. The object sits
+    alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey
+    background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80045
+- key: mc-ui-verb-photograph
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Verb icon: photograph'
+  asset: monstress-convention/ui/verbs/photograph
+  size: 1024x1024
+  seed: 1161006
+  replaces: 'scene.vue verbIcon(): the stock kind-icon:camera glyph on the photograph verb button; target public/monstress-convention/ui/verbs/photograph.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A chunky vintage press camera with a round
+    silver flash reflector, the flash bulb going off in a bright white starburst, a worn leather strap curling below.
+    The object sits alone in the centre of the square with an even margin of plain light grey all round, on a plain
+    flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80046
+- key: mc-ui-verb-ask
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Verb icon: ask'
+  asset: monstress-convention/ui/verbs/ask
+  size: 1024x1024
+  seed: 1161007
+  replaces: 'scene.vue verbIcon(): the stock kind-icon:book-open glyph on the ask verb button; target public/monstress-convention/ui/verbs/ask.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A big rounded cream speech bubble with a
+    little pointed tail, holding one fat curly magenta question mark drawn like neon tubing. The object sits alone
+    in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80047
+- key: mc-ui-verb-flirt
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Verb icon: flirt'
+  asset: monstress-convention/ui/verbs/flirt
+  size: 1024x1024
+  seed: 1161008
+  replaces: 'scene.vue verbIcon(): the stock kind-icon:heart glyph on the flirt verb button; target public/monstress-convention/ui/verbs/flirt.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A pair of glossy berry-pink cartoon lips
+    puckered in a kiss, blowing one small red heart that floats up beside them with a white shine. The object sits
+    alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey
+    background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80048
+- key: mc-ui-item-camera
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: Camera (camera)'
+  asset: monstress-convention/ui/items/camera
+  size: 1024x1024
+  seed: 1161009
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''camera'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/camera.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. Iris's chunky vintage press camera, black
+    and chrome, with a round silver flash reflector, a fresh flash bulb fitted and a worn brown leather strap looped
+    below it. The object sits alone in the centre of the square with an even margin of plain light grey all round,
+    on a plain flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80049
+- key: mc-ui-item-motel-key
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: Emergency key (motel-key)'
+  asset: monstress-convention/ui/items/motel-key
+  size: 1024x1024
+  seed: 1161010
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''motel-key'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/motel-key.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A brass motel emergency key on a big red
+    diamond-shaped plastic key fob, the key long and old-fashioned, a little brass ring joining them, slightly scuffed.
+    The object sits alone in the centre of the square with an even margin of plain light grey all round, on a plain
+    flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80050
+- key: mc-ui-item-odette-purse
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: Odette''s purse (odette-purse)'
+  asset: monstress-convention/ui/items/odette-purse
+  size: 1024x1024
+  seed: 1161011
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''odette-purse'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/odette-purse.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A glamorous 1960s black patent clutch purse
+    with a gold clasp, snapped half open to show a silver hip flask, a little cosmetics case and a fat fold of green
+    banknotes. The object sits alone in the centre of the square with an even margin of plain light grey all round,
+    on a plain flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80051
+- key: mc-ui-item-plastic-fangs
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: Violet''s rental fangs (plastic-fangs)'
+  asset: monstress-convention/ui/items/plastic-fangs
+  size: 1024x1024
+  seed: 1161012
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''plastic-fangs'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/plastic-fangs.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A set of cheap white plastic vampire costume
+    fangs on a pink plastic gum plate, slightly chewed, with a tiny paper rental tag tied on with string. The object
+    sits alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light
+    grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80052
+- key: mc-ui-item-garlic-protection
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: Garlic-scented protection (garlic-protection)'
+  asset: monstress-convention/ui/items/garlic-protection
+  size: 1024x1024
+  seed: 1161013
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''garlic-protection'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/garlic-protection.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A small square foil sachet in shiny purple
+    foil with a cartoon garlic bulb printed on it, fresh out of a motel vending machine, a crinkle at one corner.
+    The object sits alone in the centre of the square with an even margin of plain light grey all round, on a plain
+    flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80053
+- key: mc-ui-item-reel-can
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: The 1964 reel (reel-can)'
+  asset: monstress-convention/ui/items/reel-can
+  size: 1024x1024
+  seed: 1161014
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''reel-can'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/reel-can.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A round dented tin film can, lid half off,
+    holding a reel of old 16 mm film with a strip of amber movie film curling out over the edge. The object sits
+    alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey
+    background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80054
+- key: mc-ui-item-invoice-sheet
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: Francesca''s 1964 invoice (invoice-sheet)'
+  asset: monstress-convention/ui/items/invoice-sheet
+  size: 1024x1024
+  seed: 1161015
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''invoice-sheet'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/invoice-sheet.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A yellowed 1964 invoice sheet clipped to
+    a battered clipboard, five tiny pencil sketches of jewelled daggers down one side and a round red overdue stamp.
+    The object sits alone in the centre of the square with an even margin of plain light grey all round, on a plain
+    flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80055
+- key: mc-ui-item-fish-stick-box
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: Box of Lagoon Lass Fish Sticks (fish-stick-box)'
+  asset: monstress-convention/ui/items/fish-stick-box
+  size: 1024x1024
+  seed: 1161016
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''fish-stick-box'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/fish-stick-box.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A frosty cardboard box of frozen fish sticks
+    in sea green and orange, painted with the smiling face of a glamorous 1970s green fish-woman with gill frills.
+    The object sits alone in the centre of the square with an even margin of plain light grey all round, on a plain
+    flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80056
+- key: mc-ui-item-pawn-ticket
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: Laguna''s 1975 pawn ticket (pawn-ticket)'
+  asset: monstress-convention/ui/items/pawn-ticket
+  size: 1024x1024
+  seed: 1161017
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''pawn-ticket'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/pawn-ticket.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A small faded orange cardboard pawn ticket
+    with a punched hole and a loop of string, torn along a perforated edge, a coffee ring stain on one corner. The
+    object sits alone in the centre of the square with an even margin of plain light grey all round, on a plain
+    flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80057
+- key: mc-ui-item-hand-steamer
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: Cleo''s hand steamer (hand-steamer)'
+  asset: monstress-convention/ui/items/hand-steamer
+  size: 1024x1024
+  seed: 1161018
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''hand-steamer'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/hand-steamer.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A compact handheld clothes steamer in gold
+    and cream, puffing a soft white plume of steam from its nozzle, its coiled cord tucked beside it. The object
+    sits alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light
+    grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80058
+- key: mc-ui-item-motel-ice
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: A scoop of motel ice (motel-ice)'
+  asset: monstress-convention/ui/items/motel-ice
+  size: 1024x1024
+  seed: 1161019
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''motel-ice'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/motel-ice.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A chrome motel ice scoop heaped with glistening
+    cloudy ice cubes, a few cubes sliding off the edge, drops of meltwater beading on the metal. The object sits
+    alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey
+    background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80059
+- key: mc-ui-item-printers-proof
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: Vespa''s 1986 printer''s proof (printers-proof)'
+  asset: monstress-convention/ui/items/printers-proof
+  size: 1024x1024
+  seed: 1161020
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''printers-proof'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/printers-proof.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A large glossy 1986 printer's proof sheet
+    of a neon pink and chrome record sleeve, with crop marks at the corners and colour bars along one edge, curling
+    at the ends. The object sits alone in the centre of the square with an even margin of plain light grey all round,
+    on a plain flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80060
+- key: mc-ui-item-comeback-invite
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: A 2006 comeback-party invitation (comeback-invite)'
+  asset: monstress-convention/ui/items/comeback-invite
+  size: 1024x1024
+  seed: 1161021
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''comeback-invite'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/comeback-invite.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. An engraved black-and-silver party invitation
+    card trimmed with black lace and a little silver bat charm, tucked half out of a black envelope. The object
+    sits alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light
+    grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80061
+- key: mc-ui-item-pack-master
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: The Pack''s master reel (pack-master)'
+  asset: monstress-convention/ui/items/pack-master
+  size: 1024x1024
+  seed: 1161022
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''pack-master'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/pack-master.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A big reel-to-reel audio master tape on a
+    silver metal reel, brown tape wound thick, a strip of torn masking tape stuck across the hub. The object sits
+    alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey
+    background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80062
+- key: mc-ui-item-manor-tape
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: Monstrique Manor, 1999, on videotape (manor-tape)'
+  asset: monstress-convention/ui/items/manor-tape
+  size: 1024x1024
+  seed: 1161023
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''manor-tape'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/manor-tape.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A 1990s VHS videotape in a cardboard sleeve
+    painted with a spooky purple haunted mansion under a full moon, the black cassette sliding half out. The object
+    sits alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light
+    grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80063
+- key: mc-ui-item-costume-wig
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: A licensed Countess costume wig (costume-wig)'
+  asset: monstress-convention/ui/items/costume-wig
+  size: 1024x1024
+  seed: 1161024
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''costume-wig'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/costume-wig.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A glossy black bob costume wig with a razor-sharp
+    fringe on a white foam wig head, a little cardboard licence tag hanging from it on a ribbon. The object sits
+    alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey
+    background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80064
+- key: mc-ui-item-drumsticks
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Inventory item icon: Little Miss Nobody''s 1964 drumsticks (drumsticks)'
+  asset: monstress-convention/ui/items/drumsticks
+  size: 1024x1024
+  seed: 1161025
+  replaces: 'scene.vue .mc-item inventory button: kind-icon:camera or kind-icon:book-open for ITEMS[''drumsticks'']
+    (utils/monstressConvention/prologue.ts ITEMS); target public/monstress-convention/ui/items/drumsticks.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A pair of worn 1964 wooden drumsticks crossed
+    over each other, the tips chipped, wrapped at the grip with faded pink tape and a tiny rhinestone. The object
+    sits alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light
+    grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80065
+- key: mc-ui-button-swap
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Swap Iris and Norb'
+  asset: monstress-convention/ui/buttons/swap
+  size: 1024x1024
+  seed: 1161026
+  replaces: scene.vue .mc-actor-chip SWAP glyph; target public/monstress-convention/ui/buttons/swap.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. Two chunky curved arrows chasing each other
+    in a loop, one rose-pink and one teal, each with a fat rounded arrowhead and a bright shine. The object sits
+    alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey
+    background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80066
+- key: mc-ui-button-notebook
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Case notebook'
+  asset: monstress-convention/ui/buttons/notebook
+  size: 1024x1024
+  seed: 1161027
+  replaces: scene.vue header kind-icon:book-open (Case notebook); target public/monstress-convention/ui/buttons/notebook.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A battered reporter's spiral notebook with
+    a scuffed tan cover, a red elastic band around it, a pencil tucked under the band and the corners of instant
+    photos poking out. The object sits alone in the centre of the square with an even margin of plain light grey
+    all round, on a plain flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80067
+- key: mc-ui-button-map
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Hotel and city map'
+  asset: monstress-convention/ui/buttons/map
+  size: 1024x1024
+  seed: 1161028
+  replaces: scene.vue header kind-icon:map (map drawer); target public/monstress-convention/ui/buttons/map.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A folded paper city map half open in teal
+    and magenta, streets drawn as glowing neon lines, a fat red pushpin stuck in the middle. The object sits alone
+    in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80068
+- key: mc-ui-button-exits
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Exits'
+  asset: monstress-convention/ui/buttons/exits
+  size: 1024x1024
+  seed: 1161029
+  replaces: scene.vue footer Exits kind-icon:map and the map drawer's exit rows; target public/monstress-convention/ui/buttons/exits.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A motel room door standing ajar in peeling
+    turquoise paint, warm yellow light spilling through the gap, a brass knob and a little brass chain hanging loose.
+    The object sits alone in the centre of the square with an even margin of plain light grey all round, on a plain
+    flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80069
+- key: mc-ui-button-title
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Back to the title'
+  asset: monstress-convention/ui/buttons/title
+  size: 1024x1024
+  seed: 1161030
+  replaces: scene.vue footer Title kind-icon:home; target public/monstress-convention/ui/buttons/title.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A shiny brass motel front-desk service bell
+    on a little round wooden base, a tiny sparkle on its dome as if it has just been rung. The object sits alone
+    in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80070
+- key: mc-ui-button-close
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Close'
+  asset: monstress-convention/ui/buttons/close
+  size: 1024x1024
+  seed: 1161031
+  replaces: scene.vue drawer kind-icon:close; target public/monstress-convention/ui/buttons/close.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A bold cross made of two strips of bright
+    red tape stuck over each other, the ends a little torn and curling. The object sits alone in the centre of the
+    square with an even margin of plain light grey all round, on a plain flat light grey background, even flat lighting,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80071
+- key: mc-ui-button-chat
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Chat with Norb'
+  asset: monstress-convention/ui/buttons/chat
+  size: 1024x1024
+  seed: 1161032
+  replaces: scene.vue footer Chat kind-icon:book-open (banter); target public/monstress-convention/ui/buttons/chat.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. Two overlapping rounded speech bubbles, one
+    rose-pink in front and one hot-pink behind, each with a little pointed tail on opposite sides. The object sits
+    alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey
+    background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80072
+- key: mc-ui-button-hunch
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Norb has a hunch'
+  asset: monstress-convention/ui/buttons/hunch
+  size: 1024x1024
+  seed: 1161033
+  replaces: scene.vue .mc-hunch kind-icon:lightbulb; target public/monstress-convention/ui/buttons/hunch.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A glowing old-fashioned light bulb with a
+    warm orange filament and little rays of light around it, a pair of small round wire spectacles hooked over its
+    neck. The object sits alone in the centre of the square with an even margin of plain light grey all round, on
+    a plain flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80073
+- key: mc-ui-button-hotspot
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Inspect hotspot'
+  asset: monstress-convention/ui/buttons/hotspot
+  size: 1024x1024
+  seed: 1161034
+  replaces: scene.vue .mc-hotspot-pip kind-icon:search; target public/monstress-convention/ui/buttons/hotspot.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A big brass magnifying glass with a polished
+    wooden handle tilted to one side, a bright curved glint across the glass lens. The object sits alone in the
+    centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80074
+- key: mc-ui-button-use-held
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Use the held item'
+  asset: monstress-convention/ui/buttons/use-held
+  size: 1024x1024
+  seed: 1161035
+  replaces: scene.vue Use <item> kind-icon:gift; target public/monstress-convention/ui/buttons/use-held.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. An open cartoon hand with chipped berry nail
+    polish held palm up, offering a small wrapped gift box tied with a rose-pink ribbon bow. The object sits alone
+    in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80075
+- key: mc-ui-button-hang-out
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Hang out'
+  asset: monstress-convention/ui/buttons/hang-out
+  size: 1024x1024
+  seed: 1161036
+  replaces: scene.vue Hang out kind-icon:users; target public/monstress-convention/ui/buttons/hang-out.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. Two thick white diner coffee mugs clinking
+    together, steam curling up from both and twisting into one little heart shape. The object sits alone in the
+    centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80076
+- key: mc-ui-button-romance-yes
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Romance answer: yes'
+  asset: monstress-convention/ui/buttons/romance-yes
+  size: 1024x1024
+  seed: 1161037
+  replaces: scene.vue romance answer kind-icon:heart; target public/monstress-convention/ui/buttons/romance-yes.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A glossy red cartoon heart, plump and rounded,
+    with a white shine on its upper curve and a soft pink glow around it. The object sits alone in the centre of
+    the square with an even margin of plain light grey all round, on a plain flat light grey background, even flat
+    lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80077
+- key: mc-ui-button-romance-no
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Romance answer: friends'
+  asset: monstress-convention/ui/buttons/romance-no
+  size: 1024x1024
+  seed: 1161038
+  replaces: scene.vue romance answer kind-icon:users; target public/monstress-convention/ui/buttons/romance-no.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. Two cartoon hands hooked together by the
+    little fingers in a pinky promise, one with berry nail polish and one in a yellow rubber glove. The object sits
+    alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey
+    background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80078
+- key: mc-ui-button-topic
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Conversation topic'
+  asset: monstress-convention/ui/buttons/topic
+  size: 1024x1024
+  seed: 1161039
+  replaces: scene.vue topic chips and notebook topics kind-icon:book-open; target public/monstress-convention/ui/buttons/topic.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A small open pocket notepad with a stub of
+    pencil lying across it and one fat magenta question mark doodled on the page. The object sits alone in the centre
+    of the square with an even margin of plain light grey all round, on a plain flat light grey background, even
+    flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80079
+- key: mc-ui-button-deduction-norb
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Norb''s deduction'
+  asset: monstress-convention/ui/buttons/deduction-norb
+  size: 1024x1024
+  seed: 1161040
+  replaces: scene.vue deductionIcon(norb) kind-icon:lightbulb; target public/monstress-convention/ui/buttons/deduction-norb.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A pair of small round wire spectacles, the
+    right-hand lens as we look at them thin and clear and the left-hand lens a thick bulging magnifier catching
+    a bright gleam. The object sits alone in the centre of the square with an even margin of plain light grey all
+    round, on a plain flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80080
+- key: mc-ui-button-deduction-reactive
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Reactive deduction'
+  asset: monstress-convention/ui/buttons/deduction-reactive
+  size: 1024x1024
+  seed: 1161041
+  replaces: scene.vue deductionIcon(reactive) kind-icon:sparkles; target public/monstress-convention/ui/buttons/deduction-reactive.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A burst of golden four-pointed sparkles and
+    little stars of different sizes, the biggest one in the middle glowing warm white. The object sits alone in
+    the centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80081
+- key: mc-ui-button-deduction-link
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Linked clues'
+  asset: monstress-convention/ui/buttons/deduction-link
+  size: 1024x1024
+  seed: 1161042
+  replaces: scene.vue deductionIcon(default) and pinned clue kind-icon:link; target public/monstress-convention/ui/buttons/deduction-link.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. Two instant photographs pinned to a scrap
+    of cork board with red pushpins and joined by a taut red string. The object sits alone in the centre of the
+    square with an even margin of plain light grey all round, on a plain flat light grey background, even flat lighting,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80082
+- key: mc-ui-button-filed
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Fact filed'
+  asset: monstress-convention/ui/buttons/filed
+  size: 1024x1024
+  seed: 1161043
+  replaces: scene.vue filing list kind-icon:check-circle; target public/monstress-convention/ui/buttons/filed.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A manila case folder with a big red rubber-stamp
+    check mark printed across its cover, the stamp lying beside it. The object sits alone in the centre of the square
+    with an even margin of plain light grey all round, on a plain flat light grey background, even flat lighting,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80083
+- key: mc-ui-button-unfiled
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Fact still to file'
+  asset: monstress-convention/ui/buttons/unfiled
+  size: 1024x1024
+  seed: 1161044
+  replaces: scene.vue filing list kind-icon:circle; target public/monstress-convention/ui/buttons/unfiled.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. An empty manila case folder lying closed
+    with a paperclip on its edge and a blank sticky note on its cover. The object sits alone in the centre of the
+    square with an even margin of plain light grey all round, on a plain flat light grey background, even flat lighting,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80084
+- key: mc-ui-button-locked
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Locked'
+  asset: monstress-convention/ui/buttons/locked
+  size: 1024x1024
+  seed: 1161045
+  replaces: monstrique-scrapbook-ledger.vue and monstrique-album-archive.vue kind-icon:lock; target public/monstress-convention/ui/buttons/locked.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A heavy brass padlock, closed, with a round
+    keyhole and a scuffed shackle, a tiny bat-shaped charm hanging from it. The object sits alone in the centre
+    of the square with an even margin of plain light grey all round, on a plain flat light grey background, even
+    flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80085
+- key: mc-ui-button-score
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Score'
+  asset: monstress-convention/ui/buttons/score
+  size: 1024x1024
+  seed: 1161046
+  replaces: scene.vue .mc-score (text only); target public/monstress-convention/ui/buttons/score.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A shiny gold star rosette with a short red
+    ribbon tail, the star plump and rounded with a bright white shine. The object sits alone in the centre of the
+    square with an even margin of plain light grey all round, on a plain flat light grey background, even flat lighting,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80086
+- key: mc-ui-button-evidence
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Evidence'
+  asset: monstress-convention/ui/buttons/evidence
+  size: 1024x1024
+  seed: 1161047
+  replaces: scene.vue evidence rows kind-icon:camera; target public/monstress-convention/ui/buttons/evidence.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A small fan of three instant photographs
+    held together with a black bulldog clip, their white borders slightly curled. The object sits alone in the centre
+    of the square with an even margin of plain light grey all round, on a plain flat light grey background, even
+    flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80087
+- key: mc-ui-button-graces
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Good graces'
+  asset: monstress-convention/ui/buttons/graces
+  size: 1024x1024
+  seed: 1161048
+  replaces: scene.vue GOOD GRACES rows kind-icon:heart (mature drawer); target public/monstress-convention/ui/buttons/graces.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. Three little red hearts in a row tied together
+    on a pink ribbon, the middle one a little bigger than the others. The object sits alone in the centre of the
+    square with an even margin of plain light grey all round, on a plain flat light grey background, even flat lighting,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80088
+- key: mc-ui-button-rebuffs
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Times Norb said no'
+  asset: monstress-convention/ui/buttons/rebuffs
+  size: 1024x1024
+  seed: 1161049
+  replaces: scene.vue rebuffs row kind-icon:hand; target public/monstress-convention/ui/buttons/rebuffs.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A yellow rubber-gloved hand held up flat
+    like a traffic officer saying stop, a few little motion lines around the fingers. The object sits alone in the
+    centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80089
+- key: mc-ui-menu-new-game
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Title menu icon: New game (check in)'
+  asset: monstress-convention/ui/menu/new-game
+  size: 1024x1024
+  seed: 1161050
+  replaces: monstrexx-front.vue NEW GAME kind-icon:play and the title CHECK IN kind-icon:home; target public/monstress-convention/ui/menu/new-game.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A brand-new brass motel room key on a big
+    red diamond-shaped plastic fob, gleaming, with a little sparkle on the key's bow. The object sits alone in the
+    centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80090
+- key: mc-ui-menu-continue
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Title menu icon: Continue'
+  asset: monstress-convention/ui/menu/continue
+  size: 1024x1024
+  seed: 1161051
+  replaces: monstrexx-front.vue CONTINUE kind-icon:arrow-right; target public/monstress-convention/ui/menu/continue.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A closed leather-bound case file with a red
+    satin ribbon bookmark hanging out of the middle pages and a pencil tucked under its strap. The object sits alone
+    in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80091
+- key: mc-ui-menu-trailer
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Title menu icon: Trailer'
+  asset: monstress-convention/ui/menu/trailer
+  size: 1024x1024
+  seed: 1161052
+  replaces: monstrexx-front.vue TRAILER kind-icon:movie; target public/monstress-convention/ui/menu/trailer.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A vintage movie clapperboard in black and
+    white stripes, the hinged arm snapping shut, a puff of dust at the hinge. The object sits alone in the centre
+    of the square with an even margin of plain light grey all round, on a plain flat light grey background, even
+    flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80092
+- key: mc-ui-menu-settings
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Title menu icon: Settings'
+  asset: monstress-convention/ui/menu/settings
+  size: 1024x1024
+  seed: 1161053
+  replaces: monstrexx-front.vue SETTINGS kind-icon:settings; target public/monstress-convention/ui/menu/settings.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A little vintage radio control panel in wood
+    and cream bakelite with one big brass knob and two chunky slider faders. The object sits alone in the centre
+    of the square with an even margin of plain light grey all round, on a plain flat light grey background, even
+    flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80093
+- key: mc-ui-menu-scrapbook
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Title menu icon: Scrapbook'
+  asset: monstress-convention/ui/menu/scrapbook
+  size: 1024x1024
+  seed: 1161054
+  replaces: monstrexx-front.vue SCRAPBOOK kind-icon:book-open; target public/monstress-convention/ui/menu/scrapbook.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A fat scrapbook bound in plum velvet, stuffed
+    with instant photos, ticket stubs and a pressed red rose poking out of its pages. The object sits alone in the
+    centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80094
+- key: mc-ui-menu-achievements
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Title menu icon: Achievements'
+  asset: monstress-convention/ui/menu/achievements
+  size: 1024x1024
+  seed: 1161055
+  replaces: monstrexx-front.vue ACHIEVEMENTS kind-icon:star; target public/monstress-convention/ui/menu/achievements.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A small gold trophy cup with two bat-wing
+    handles on a black lacquered base, shining under a spotlight. The object sits alone in the centre of the square
+    with an even margin of plain light grey all round, on a plain flat light grey background, even flat lighting,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80095
+- key: mc-ui-menu-chapter-two
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Title menu icon: Chapter Two, Beach Hex'
+  asset: monstress-convention/ui/menu/chapter-two
+  size: 1024x1024
+  seed: 1161056
+  replaces: monstrexx-front.vue CHAPTER TWO kind-icon:movie; target public/monstress-convention/ui/menu/chapter-two.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A vintage drive-in speaker box hooked over
+    a car window at night, a jewelled stage dagger and a striped beach towel lying below it on the sand, palm fronds
+    behind. The object sits alone in the centre of the square with an even margin of plain light grey all round,
+    on a plain flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80096
+- key: mc-ui-menu-chapter-three
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Title menu icon: Chapter Three, Brine Bottoms'
+  asset: monstress-convention/ui/menu/chapter-three
+  size: 1024x1024
+  seed: 1161057
+  replaces: monstrexx-front.vue CHAPTER THREE kind-icon:map-pin; target public/monstress-convention/ui/menu/chapter-three.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A rusty little mobile home on cinder blocks
+    in a misty green bayou, a pink flamingo lawn ornament and a frozen fish-stick box on the porch step. The object
+    sits alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light
+    grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80097
+- key: mc-ui-menu-chapter-four
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Title menu icon: Chapter Four, Silver Bite'
+  asset: monstress-convention/ui/menu/chapter-four
+  size: 1024x1024
+  seed: 1161058
+  replaces: monstrexx-front.vue CHAPTER FOUR kind-icon:map-pin; target public/monstress-convention/ui/menu/chapter-four.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A shining 1990s silver compact disc in a
+    cracked jewel case, propped against a red velvet cushion with a single red rose. The object sits alone in the
+    centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80098
+- key: mc-ui-menu-chapter-five
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Title menu icon: Chapter Five, Six Decades of Screams'
+  asset: monstress-convention/ui/menu/chapter-five
+  size: 1024x1024
+  seed: 1161059
+  replaces: monstrexx-front.vue CHAPTER FIVE kind-icon:map-pin; target public/monstress-convention/ui/menu/chapter-five.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A chrome stage microphone wrapped in a red
+    tartan scarf under a hot pink spotlight, a spiked black leather collar hanging from the stand. The object sits
+    alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey
+    background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80099
+- key: mc-ui-menu-chapter-six
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'Title menu icon: Chapter Six, Last Call Again'
+  asset: monstress-convention/ui/menu/chapter-six
+  size: 1024x1024
+  seed: 1161060
+  replaces: monstrexx-front.vue CHAPTER SIX kind-icon:map-pin; target public/monstress-convention/ui/menu/chapter-six.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A pair of empty white cotton gloves lying
+    on a motel front-desk counter at dusk beside a brass service bell and a single room key. The object sits alone
+    in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80100

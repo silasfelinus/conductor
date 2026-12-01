@@ -1,0 +1,1139 @@
+# MONSTRIQUE painted map location icons and scrapbook page art, general edition, round 1 (2026-12-01 PT).
+# Silas, 2026-12-01 PT: "we need to generate real images for icons and portraits, no svg or low efforts". Task
+# monstress-convention/t-029. Silas gave full permission to submit art requests. Queued is not delivered: wiring waits
+# for each cell's DONE ArtJob, art_image_id and a verified final URL.
+# Inventory (kind_robots origin/main dba87977):
+#   Map locations (36, HOTEL_ROOMS in utils/monstressConvention/prologue.ts): the map drawer's exit and shortcut rows
+#     show the stock kind-icon:map glyph for every room. 0 painted icons. 34 rooms already have painted backdrops
+#     (ROOM_BACKDROPS in utils/monstrique/stageArt.ts); the city map and the convention center are text-only hubs.
+#     One 1024x1024 icon each, a small painted emblem of the place on plain light grey, in HOTEL_ROOMS order; titles
+#     use the stable room id.
+#   Scrapbook (components/monstrique/monstrique-scrapbook-ledger.vue, LEDGER_PAGES in
+#     utils/monstressConvention/scrapbookLedger.ts, 55 pages): the 24 cast pages show painted dialogue portraits
+#     (Iris and Norb's come from UI-PORTRAITS-R1.yaml); the other 31 (8 eras, 11 secrets, 12 deals) are brief-only
+#     PlaybookKitArt tiles with a stock music/eye/news icon. 0 painted. One 896x1152 (4:5 tile) still life each, with
+#     calm space at the bottom for the era year the page overlays.
+# Spoiler rule: no title or prompt names the killer; the reveal page is a cracked carnival mask on velvet. Pages only
+# show once earned. Style: same ink-and-cel house style as UI-ICONS-R1.yaml; no lettering anywhere (krea2 garbles
+# text). Each cell's `replaces` names the source and its target file. General edition: is_mature false, comedy,
+# adults only. Private. priority 60 (game art). auto_submit: true. Seeds 1161201-1161236 (places) and
+# 1161301-1161331 (scrapbook).
+# Submitted 2026-12-01 PT with scripts/enqueue_art_requests.py --live: 67 cells, ArtJobs 80172-80238 (places
+# 80172-80207, scrapbook 80208-80238). Not yet delivered; wiring waits for art_image_id.
+round: monstrique-ui-places-scrapbook-1
+series: monstrique-ui-places-scrapbook
+project_slug: monstress-convention
+designer: Monstrique Studio
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 60
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2, painted 2D point-and-click adventure art
+  engine: krea2
+  prompt: prose
+subjects:
+- key: mc-ui-place-motel-exterior
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: motel-exterior'
+  asset: monstress-convention/ui/places/motel-exterior
+  size: 1024x1024
+  seed: 1161201
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''motel-exterior''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/motel-exterior.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A miniature two-storey roadside motel at
+    night with a blank pink and teal neon sign shaped like a cocktail glass, rain shining on its little parking
+    lot. The object sits alone in the centre of the square with an even margin of plain light grey all round, on
+    a plain flat light grey background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80172
+- key: mc-ui-place-front-office
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: front-office'
+  asset: monstress-convention/ui/places/front-office
+  size: 1024x1024
+  seed: 1161202
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''front-office''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/front-office.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A brass motel service bell on a wooden front
+    desk beside a small key rack of brass keys on red diamond-shaped fobs, a desk lamp glowing. The object sits
+    alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey
+    background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80173
+- key: mc-ui-place-ice-alcove
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: ice-alcove'
+  asset: monstress-convention/ui/places/ice-alcove
+  size: 1024x1024
+  seed: 1161203
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''ice-alcove''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/ice-alcove.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A dented old cream ice machine with frost
+    on its door, a chrome ice scoop hanging on a hook beside it and a puddle on the floor. The object sits alone
+    in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80174
+- key: mc-ui-place-balcony
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: balcony'
+  asset: monstress-convention/ui/places/balcony
+  size: 1024x1024
+  seed: 1161204
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''balcony''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/balcony.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A stretch of second-floor motel balcony railing
+    in peeling turquoise paint, a flickering wall lamp and rain dripping off the edge. The object sits alone in
+    the centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80175
+- key: mc-ui-place-investigators-room
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: investigators-room'
+  asset: monstress-convention/ui/places/investigators-room
+  size: 1024x1024
+  seed: 1161205
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''investigators-room'']
+    (utils/monstressConvention/prologue.ts); target public/monstress-convention/ui/places/investigators-room.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A motel desk under a green banker's lamp
+    holding a portable typewriter, a press camera and a can of disinfectant spray. The object sits alone in the
+    centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80176
+- key: mc-ui-place-neighbor-room
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: neighbor-room'
+  asset: monstress-convention/ui/places/neighbor-room
+  size: 1024x1024
+  seed: 1161206
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''neighbor-room''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/neighbor-room.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A motel room door with a blank hanging door
+    tag and a drinking glass pressed to the floral wallpaper beside it, a pink slipper on the mat. The object sits
+    alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey
+    background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80177
+- key: mc-ui-place-odette-room
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: odette-room'
+  asset: monstress-convention/ui/places/odette-room
+  size: 1024x1024
+  seed: 1161207
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''odette-room''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/odette-room.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A motel room door standing slightly ajar,
+    cold blue light spilling out of the gap and a brass key left in the lock. The object sits alone in the centre
+    of the square with an even margin of plain light grey all round, on a plain flat light grey background, even
+    flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80178
+- key: mc-ui-place-city-map
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: city-map'
+  asset: monstress-convention/ui/places/city-map
+  size: 1024x1024
+  seed: 1161208
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''city-map''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/city-map.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A tiny night skyline of a spooky neon city
+    with a gothic mansion on a hill above it and a crescent moon, a bayou glinting at one side. The object sits
+    alone in the centre of the square with an even margin of plain light grey all round, on a plain flat light grey
+    background, even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80179
+- key: mc-ui-place-convention-center
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: convention-center'
+  asset: monstress-convention/ui/places/convention-center
+  size: 1024x1024
+  seed: 1161209
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''convention-center''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/convention-center.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A miniature convention hall with a big arched
+    glass entrance, two searchlights crossing in the night sky and strings of bunting. The object sits alone in
+    the centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80180
+- key: mc-ui-place-drive-in
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: drive-in'
+  asset: monstress-convention/ui/places/drive-in
+  size: 1024x1024
+  seed: 1161210
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''drive-in''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/drive-in.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A miniature drive-in movie screen glowing
+    white above a little classic convertible and a speaker post on a moonlit beach. The object sits alone in the
+    centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80181
+- key: mc-ui-place-projection-booth
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: projection-booth'
+  asset: monstress-convention/ui/places/projection-booth
+  size: 1024x1024
+  seed: 1161211
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''projection-booth''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/projection-booth.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A vintage film projector with two big spinning
+    reels on top, a cone of dusty light beaming out of its lens. The object sits alone in the centre of the square
+    with an even margin of plain light grey all round, on a plain flat light grey background, even flat lighting,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80182
+- key: mc-ui-place-snack-bar
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: snack-bar'
+  asset: monstress-convention/ui/places/snack-bar
+  size: 1024x1024
+  seed: 1161212
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''snack-bar''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/snack-bar.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A drive-in snack bar tray holding a striped
+    popcorn bucket, a hot dog and a fizzy soda in a striped paper cup. The object sits alone in the centre of the
+    square with an even margin of plain light grey all round, on a plain flat light grey background, even flat lighting,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80183
+- key: mc-ui-place-starlite-office
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: starlite-office'
+  asset: monstress-convention/ui/places/starlite-office
+  size: 1024x1024
+  seed: 1161213
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''starlite-office''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/starlite-office.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A cluttered film studio office desk with
+    a rotary telephone, a leaning stack of film cans and a little desk fan. The object sits alone in the centre
+    of the square with an even margin of plain light grey all round, on a plain flat light grey background, even
+    flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80184
+- key: mc-ui-place-science-cinema
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: science-cinema'
+  asset: monstress-convention/ui/places/science-cinema
+  size: 1024x1024
+  seed: 1161214
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''science-cinema''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/science-cinema.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A retro science-fiction cinema building with
+    a rocket-shaped blank marquee and a row of lightning-bolt light bulbs. The object sits alone in the centre of
+    the square with an even margin of plain light grey all round, on a plain flat light grey background, even flat
+    lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80185
+- key: mc-ui-place-francesca-lab
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: francesca-lab'
+  asset: monstress-convention/ui/places/francesca-lab
+  size: 1024x1024
+  seed: 1161215
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''francesca-lab''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/francesca-lab.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A mad scientist's workbench with a crackling
+    Tesla coil, bubbling green flasks and a dagger design drawing pinned above it. The object sits alone in the
+    centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80186
+- key: mc-ui-place-brine-bottoms
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: brine-bottoms'
+  asset: monstress-convention/ui/places/brine-bottoms
+  size: 1024x1024
+  seed: 1161216
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''brine-bottoms''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/brine-bottoms.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A rusty little mobile home on cinder blocks
+    in a misty green bayou with a pink flamingo lawn ornament and hanging moss. The object sits alone in the centre
+    of the square with an even margin of plain light grey all round, on a plain flat light grey background, even
+    flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80187
+- key: mc-ui-place-laguna-trailer
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: laguna-trailer'
+  asset: monstress-convention/ui/places/laguna-trailer
+  size: 1024x1024
+  seed: 1161217
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''laguna-trailer''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/laguna-trailer.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A cosy cluttered trailer corner with a floral
+    armchair, a bubbling fish tank and a baby's mobile of little green frogs. The object sits alone in the centre
+    of the square with an even margin of plain light grey all round, on a plain flat light grey background, even
+    flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80188
+- key: mc-ui-place-bait-shop
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: bait-shop'
+  asset: monstress-convention/ui/places/bait-shop
+  size: 1024x1024
+  seed: 1161218
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''bait-shop''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/bait-shop.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A bait-and-pawn shop counter with a jar of
+    wriggling worms, a fishing rod and a gold pocket watch wearing a pawn tag. The object sits alone in the centre
+    of the square with an even margin of plain light grey all round, on a plain flat light grey background, even
+    flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80189
+- key: mc-ui-place-airboat-dock
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: airboat-dock'
+  asset: monstress-convention/ui/places/airboat-dock
+  size: 1024x1024
+  seed: 1161219
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''airboat-dock''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/airboat-dock.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A flat-bottomed airboat with a big caged
+    propeller tied to a weathered wooden dock in a misty swamp. The object sits alone in the centre of the square
+    with an even margin of plain light grey all round, on a plain flat light grey background, even flat lighting,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80190
+- key: mc-ui-place-gator-bait-bar
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: gator-bait-bar'
+  asset: monstress-convention/ui/places/gator-bait-bar
+  size: 1024x1024
+  seed: 1161220
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''gator-bait-bar''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/gator-bait-bar.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A ramshackle swamp roadhouse on stilts with
+    a mounted alligator head over the door and a blank neon beer sign glowing at dusk. The object sits alone in
+    the centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80191
+- key: mc-ui-place-velvet-crypt
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: velvet-crypt'
+  asset: monstress-convention/ui/places/velvet-crypt
+  size: 1024x1024
+  seed: 1161221
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''velvet-crypt''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/velvet-crypt.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A retro nightclub stage hung with purple
+    velvet curtains, a glittering microphone and a coffin-shaped record deck. The object sits alone in the centre
+    of the square with an even margin of plain light grey all round, on a plain flat light grey background, even
+    flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80192
+- key: mc-ui-place-crypt-dressing-room
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: crypt-dressing-room'
+  asset: monstress-convention/ui/places/crypt-dressing-room
+  size: 1024x1024
+  seed: 1161222
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''crypt-dressing-room'']
+    (utils/monstressConvention/prologue.ts); target public/monstress-convention/ui/places/crypt-dressing-room.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A dressing table with a ring of bare light
+    bulbs, a foam wig head wearing a pink feathered plume and pots of stage makeup. The object sits alone in the
+    centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80193
+- key: mc-ui-place-couture-house
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: couture-house'
+  asset: monstress-convention/ui/places/couture-house
+  size: 1024x1024
+  seed: 1161223
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''couture-house''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/couture-house.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A grand fashion house shopfront with gold
+    awnings and a mannequin in the window wearing a gown of wrapped golden bandages. The object sits alone in the
+    centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80194
+- key: mc-ui-place-couture-atelier
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: couture-atelier'
+  asset: monstress-convention/ui/places/couture-atelier
+  size: 1024x1024
+  seed: 1161224
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''couture-atelier''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/couture-atelier.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A dressmaker's dummy in a gauzy golden gown
+    with a pincushion, tailor's scissors and a hand steamer on the table beside it. The object sits alone in the
+    centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80195
+- key: mc-ui-place-mansion-parlour
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: mansion-parlour'
+  asset: monstress-convention/ui/places/mansion-parlour
+  size: 1024x1024
+  seed: 1161225
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''mansion-parlour''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/mansion-parlour.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A gothic red velvet wingback armchair beside
+    a tall silver candelabra and heavy crimson drapes in a hilltop mansion. The object sits alone in the centre
+    of the square with an even margin of plain light grey all round, on a plain flat light grey background, even
+    flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80196
+- key: mc-ui-place-mansion-screening
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: mansion-screening'
+  asset: monstress-convention/ui/places/mansion-screening
+  size: 1024x1024
+  seed: 1161226
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''mansion-screening''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/mansion-screening.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A private screening room with a few rows
+    of red velvet seats facing a glowing old television set on a stand. The object sits alone in the centre of the
+    square with an even margin of plain light grey all round, on a plain flat light grey background, even flat lighting,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80197
+- key: mc-ui-place-mansion-vanity
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: mansion-vanity'
+  asset: monstress-convention/ui/places/mansion-vanity
+  size: 1024x1024
+  seed: 1161227
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''mansion-vanity''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/mansion-vanity.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A white-and-gold vanity table holding a row
+    of gold-capped foundation jars and a little coffin-shaped jewel box spilling pearls. The object sits alone in
+    the centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80198
+- key: mc-ui-place-hot-tub
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: hot-tub'
+  asset: monstress-convention/ui/places/hot-tub
+  size: 1024x1024
+  seed: 1161228
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''hot-tub''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/hot-tub.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A steaming bubbling motel hot tub under looping
+    string lights with a rubber duck and two cocktails on its tiled edge. The object sits alone in the centre of
+    the square with an even margin of plain light grey all round, on a plain flat light grey background, even flat
+    lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80199
+- key: mc-ui-place-exhibit-hall
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: exhibit-hall'
+  asset: monstress-convention/ui/places/exhibit-hall
+  size: 1024x1024
+  seed: 1161229
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''exhibit-hall''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/exhibit-hall.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A museum easel holding a framed vintage record
+    sleeve under a warm spotlight, two brass posts and a velvet rope in front. The object sits alone in the centre
+    of the square with an even margin of plain light grey all round, on a plain flat light grey background, even
+    flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80200
+- key: mc-ui-place-next-stage
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: next-stage'
+  asset: monstress-convention/ui/places/next-stage
+  size: 1024x1024
+  seed: 1161230
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''next-stage''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/next-stage.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A glittery pop-idol stage with a light-up
+    runway, crossing pink spotlights and a sparkly microphone on a stand. The object sits alone in the centre of
+    the square with an even margin of plain light grey all round, on a plain flat light grey background, even flat
+    lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80201
+- key: mc-ui-place-pack-dive-bar
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: pack-dive-bar'
+  asset: monstress-convention/ui/places/pack-dive-bar
+  size: 1024x1024
+  seed: 1161231
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''pack-dive-bar''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/pack-dive-bar.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A grungy punk dive bar corner with a dartboard,
+    a glowing jukebox and a bowl of dog biscuits on the sticky bar top. The object sits alone in the centre of the
+    square with an even margin of plain light grey all round, on a plain flat light grey background, even flat lighting,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80202
+- key: mc-ui-place-sewer-tunnel
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: sewer-tunnel'
+  asset: monstress-convention/ui/places/sewer-tunnel
+  size: 1024x1024
+  seed: 1161232
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''sewer-tunnel''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/sewer-tunnel.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A dripping brick sewer tunnel with a rusty
+    ladder rising to a round open hatch and a green glow on the water. The object sits alone in the centre of the
+    square with an even margin of plain light grey all round, on a plain flat light grey background, even flat lighting,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80203
+- key: mc-ui-place-sewer-dressing-room
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: sewer-dressing-room'
+  asset: monstress-convention/ui/places/sewer-dressing-room
+  size: 1024x1024
+  seed: 1161233
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''sewer-dressing-room'']
+    (utils/monstressConvention/prologue.ts); target public/monstress-convention/ui/places/sewer-dressing-room.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A faded star's dressing table down in a sewer
+    with a moulting feather boa, a cracked rhinestone crown and curling old playbills. The object sits alone in
+    the centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80204
+- key: mc-ui-place-hex-giggles
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: hex-giggles'
+  asset: monstress-convention/ui/places/hex-giggles
+  size: 1024x1024
+  seed: 1161234
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''hex-giggles''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/hex-giggles.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A joke-shop glass counter crowded with rubber
+    bats, plastic fangs, a whoopee cushion and an old brass cash register. The object sits alone in the centre of
+    the square with an even margin of plain light grey all round, on a plain flat light grey background, even flat
+    lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80205
+- key: mc-ui-place-hex-giggles-back
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: hex-giggles-back'
+  asset: monstress-convention/ui/places/hex-giggles-back
+  size: 1024x1024
+  seed: 1161235
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''hex-giggles-back''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/hex-giggles-back.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A curtain of purple and green beads half
+    drawn aside, a wall telephone and a spike of order slips glimpsed in the back room. The object sits alone in
+    the centre of the square with an even margin of plain light grey all round, on a plain flat light grey background,
+    even flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80206
+- key: mc-ui-place-mansion-crypt
+  lane: krea2
+  entity: monstrique-ui-place
+  title: 'Map location icon: mansion-crypt'
+  asset: monstress-convention/ui/places/mansion-crypt
+  size: 1024x1024
+  seed: 1161236
+  replaces: 'scene.vue map drawer exit and shortcut rows: kind-icon:map for HOTEL_ROOMS[''mansion-crypt''] (utils/monstressConvention/prologue.ts);
+    target public/monstress-convention/ui/places/mansion-crypt.webp'
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A candlelit stone crypt with an open black
+    coffin lined with dark earth on a stone plinth, candle stubs dripping wax. The object sits alone in the centre
+    of the square with an even margin of plain light grey all round, on a plain flat light grey background, even
+    flat lighting, every surface bare and unmarked.
+  jobs:
+    krea2: 80207
+- key: mc-ui-scrapbook-era-roadshow-1963
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: era-roadshow-1963'
+  asset: monstress-convention/ui/scrapbook/era-roadshow-1963
+  size: 896x1152
+  seed: 1161301
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-era-roadshow-1963'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/era-roadshow-1963.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A battered 1963
+    travelling roadshow trunk with brass corners, a pink feather stole spilling out of it, a rhinestone crown and
+    a pair of drumsticks on the lid. A tall unpeopled still life, the main object in the upper two thirds with calm
+    open space at the bottom, every surface bare and unmarked.
+  jobs:
+    krea2: 80208
+- key: mc-ui-scrapbook-era-beach-hex
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: era-beach-hex'
+  asset: monstress-convention/ui/scrapbook/era-beach-hex
+  size: 896x1152
+  seed: 1161302
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-era-beach-hex'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/era-beach-hex.webp'
+  prompt_prose: 'Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A 1964 surf-pop
+    beach party: a striped beach towel on golden sand, a transistor radio, a surfboard and a drive-in screen glowing
+    in the dusk behind. A tall unpeopled still life, the main object in the upper two thirds with calm open space
+    at the bottom, every surface bare and unmarked.'
+  jobs:
+    krea2: 80209
+- key: mc-ui-scrapbook-era-velvet-crypt
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: era-velvet-crypt'
+  asset: monstress-convention/ui/scrapbook/era-velvet-crypt
+  size: 896x1152
+  seed: 1161303
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-era-velvet-crypt'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/era-velvet-crypt.webp'
+  prompt_prose: 'Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A 1974 glam-rock
+    scene: a purple velvet platform boot, a glitter microphone and a swirling psychedelic lava lamp on a velvet
+    stage. A tall unpeopled still life, the main object in the upper two thirds with calm open space at the bottom,
+    every surface bare and unmarked.'
+  jobs:
+    krea2: 80210
+- key: mc-ui-scrapbook-era-night-creatures
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: era-night-creatures'
+  asset: monstress-convention/ui/scrapbook/era-night-creatures
+  size: 896x1152
+  seed: 1161304
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-era-night-creatures'' (utils/monstressConvention/scrapbookLedger.ts);
+    target public/monstress-convention/ui/scrapbook/era-night-creatures.webp'
+  prompt_prose: 'Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A 1986 arena-rock
+    scene: a chrome neon stage with crossing laser beams, a keytar propped on a speaker stack and smoke rolling
+    across the floor. A tall unpeopled still life, the main object in the upper two thirds with calm open space
+    at the bottom, every surface bare and unmarked.'
+  jobs:
+    krea2: 80211
+- key: mc-ui-scrapbook-era-silver-bite
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: era-silver-bite'
+  asset: monstress-convention/ui/scrapbook/era-silver-bite
+  size: 896x1152
+  seed: 1161305
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-era-silver-bite'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/era-silver-bite.webp'
+  prompt_prose: 'Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A 1994 grunge motel
+    scene: a damp motel bed with a flannel shirt thrown over it, a portable CD player and a torn tour bill on the
+    wall. A tall unpeopled still life, the main object in the upper two thirds with calm open space at the bottom,
+    every surface bare and unmarked.'
+  jobs:
+    krea2: 80212
+- key: mc-ui-scrapbook-era-back-from-the-grave
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: era-back-from-the-grave'
+  asset: monstress-convention/ui/scrapbook/era-back-from-the-grave
+  size: 896x1152
+  seed: 1161306
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-era-back-from-the-grave'' (utils/monstressConvention/scrapbookLedger.ts);
+    target public/monstress-convention/ui/scrapbook/era-back-from-the-grave.webp'
+  prompt_prose: 'Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A 2006 gothic comeback
+    scene: a black velvet stage with a spotlit coffin standing open, black roses and a studded leather jacket on
+    a chair. A tall unpeopled still life, the main object in the upper two thirds with calm open space at the bottom,
+    every surface bare and unmarked.'
+  jobs:
+    krea2: 80213
+- key: mc-ui-scrapbook-era-blood-moon
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: era-blood-moon'
+  asset: monstress-convention/ui/scrapbook/era-blood-moon
+  size: 896x1152
+  seed: 1161307
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-era-blood-moon'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/era-blood-moon.webp'
+  prompt_prose: 'Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A 2017 pop-idol
+    scene: a huge red blood moon over a glossy idol stage, a row of colour-coded microphones and a scatter of photocards
+    on the floor. A tall unpeopled still life, the main object in the upper two thirds with calm open space at the
+    bottom, every surface bare and unmarked.'
+  jobs:
+    krea2: 80214
+- key: mc-ui-scrapbook-era-six-decades
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: era-six-decades'
+  asset: monstress-convention/ui/scrapbook/era-six-decades
+  size: 896x1152
+  seed: 1161308
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-era-six-decades'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/era-six-decades.webp'
+  prompt_prose: 'Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A 2024 legacy-tour
+    scene: a gleaming anniversary vinyl box set on a velvet plinth under a spotlight, confetti drifting through
+    the beam. A tall unpeopled still life, the main object in the upper two thirds with calm open space at the bottom,
+    every surface bare and unmarked.'
+  jobs:
+    krea2: 80215
+- key: mc-ui-scrapbook-secret-file-1
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: secret-file-1'
+  asset: monstress-convention/ui/scrapbook/secret-file-1
+  size: 896x1152
+  seed: 1161309
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-secret-file-1'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/secret-file-1.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A thick manila
+    file folder tied with red ribbon lying in an open steel filing cabinet drawer, beach sand and a paper cocktail
+    umbrella spilling from it. A tall unpeopled still life, the main object in the upper two thirds with calm open
+    space at the bottom, every surface bare and unmarked.
+  jobs:
+    krea2: 80216
+- key: mc-ui-scrapbook-secret-fifth-dent
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: secret-fifth-dent'
+  asset: monstress-convention/ui/scrapbook/secret-fifth-dent
+  size: 896x1152
+  seed: 1161310
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-secret-fifth-dent'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/secret-fifth-dent.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A red velvet display
+    cushion on a lobby shrine table holding four jewelled daggers and one empty dent, a votive candle flickering
+    beside it. A tall unpeopled still life, the main object in the upper two thirds with calm open space at the
+    bottom, every surface bare and unmarked.
+  jobs:
+    krea2: 80217
+- key: mc-ui-scrapbook-secret-file-2
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: secret-file-2'
+  asset: monstress-convention/ui/scrapbook/secret-file-2
+  size: 896x1152
+  seed: 1161311
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-secret-file-2'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/secret-file-2.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A manila file folder
+    tied with red ribbon on a workbench beside a heap of cheap plastic replica daggers in blister packs. A tall
+    unpeopled still life, the main object in the upper two thirds with calm open space at the bottom, every surface
+    bare and unmarked.
+  jobs:
+    krea2: 80218
+- key: mc-ui-scrapbook-secret-file-3
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: secret-file-3'
+  asset: monstress-convention/ui/scrapbook/secret-file-3
+  size: 896x1152
+  seed: 1161312
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-secret-file-3'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/secret-file-3.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A manila file folder
+    tied with red ribbon lying on a stack of frozen fish-stick boxes painted with a smiling green fish-woman's face.
+    A tall unpeopled still life, the main object in the upper two thirds with calm open space at the bottom, every
+    surface bare and unmarked.
+  jobs:
+    krea2: 80219
+- key: mc-ui-scrapbook-secret-file-4
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: secret-file-4'
+  asset: monstress-convention/ui/scrapbook/secret-file-4
+  size: 896x1152
+  seed: 1161313
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-secret-file-4'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/secret-file-4.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A manila file folder
+    tied with red ribbon on a stack of neon pink record sleeves, a silver foil starburst sticker peeled half off
+    the top one. A tall unpeopled still life, the main object in the upper two thirds with calm open space at the
+    bottom, every surface bare and unmarked.
+  jobs:
+    krea2: 80220
+- key: mc-ui-scrapbook-secret-file-5
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: secret-file-5'
+  asset: monstress-convention/ui/scrapbook/secret-file-5
+  size: 896x1152
+  seed: 1161314
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-secret-file-5'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/secret-file-5.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A manila file folder
+    tied with red ribbon between two rival band jackets, one a ripped tartan punk jacket and one a sleek black panther-print
+    jacket. A tall unpeopled still life, the main object in the upper two thirds with calm open space at the bottom,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80221
+- key: mc-ui-scrapbook-secret-nobody
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: secret-nobody'
+  asset: monstress-convention/ui/scrapbook/secret-nobody
+  size: 896x1152
+  seed: 1161315
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-secret-nobody'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/secret-nobody.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A spotlight falling
+    on an empty drum kit at the back of an old 1960s stage, a pair of drumsticks resting on the snare and a pink
+    sequinned stool. A tall unpeopled still life, the main object in the upper two thirds with calm open space at
+    the bottom, every surface bare and unmarked.
+  jobs:
+    krea2: 80222
+- key: mc-ui-scrapbook-secret-mist
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: secret-mist'
+  asset: monstress-convention/ui/scrapbook/secret-mist
+  size: 896x1152
+  seed: 1161316
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-secret-mist'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/secret-mist.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A pale curling
+    mist creeping up an outdoor motel staircase at night against slanting rain, a single door at the top glowing
+    faintly. A tall unpeopled still life, the main object in the upper two thirds with calm open space at the bottom,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80223
+- key: mc-ui-scrapbook-secret-standing-invite
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: secret-standing-invite'
+  asset: monstress-convention/ui/scrapbook/secret-standing-invite
+  size: 896x1152
+  seed: 1161317
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-secret-standing-invite'' (utils/monstressConvention/scrapbookLedger.ts);
+    target public/monstress-convention/ui/scrapbook/secret-standing-invite.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. An old handwritten
+    note on cream motel stationery in an ornate gilt photo frame hanging on a stone wall, a faded lipstick kiss
+    on the paper, candlelight below. A tall unpeopled still life, the main object in the upper two thirds with calm
+    open space at the bottom, every surface bare and unmarked.
+  jobs:
+    krea2: 80224
+- key: mc-ui-scrapbook-secret-file-6
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: secret-file-6'
+  asset: monstress-convention/ui/scrapbook/secret-file-6
+  size: 896x1152
+  seed: 1161318
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-secret-file-6'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/secret-file-6.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A fat manila file
+    folder tied with a red ribbon bow, overflowing with old contracts, a paintbrush dripping white paint and a pot
+    of white paint beside it. A tall unpeopled still life, the main object in the upper two thirds with calm open
+    space at the bottom, every surface bare and unmarked.
+  jobs:
+    krea2: 80225
+- key: mc-ui-scrapbook-secret-unmasked
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: secret-unmasked'
+  asset: monstress-convention/ui/scrapbook/secret-unmasked
+  size: 896x1152
+  seed: 1161319
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-secret-unmasked'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/secret-unmasked.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A cracked white
+    porcelain carnival mask lying on crimson velvet, a single candle and a scatter of red rose petals around it.
+    A tall unpeopled still life, the main object in the upper two thirds with calm open space at the bottom, every
+    surface bare and unmarked.
+  jobs:
+    krea2: 80226
+- key: mc-ui-scrapbook-deal-violet-booking
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: deal-violet-booking'
+  asset: monstress-convention/ui/scrapbook/deal-violet-booking
+  size: 896x1152
+  seed: 1161320
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-deal-violet-booking'' (utils/monstressConvention/scrapbookLedger.ts);
+    target public/monstress-convention/ui/scrapbook/deal-violet-booking.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A black satin costume
+    cape, a glossy black wig and a pair of plastic fangs laid on a motel bed beside a few unpaid banknotes held
+    by a paperclip. A tall unpeopled still life, the main object in the upper two thirds with calm open space at
+    the bottom, every surface bare and unmarked.
+  jobs:
+    krea2: 80227
+- key: mc-ui-scrapbook-deal-prop-invoice
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: deal-prop-invoice'
+  asset: monstress-convention/ui/scrapbook/deal-prop-invoice
+  size: 896x1152
+  seed: 1161321
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-deal-prop-invoice'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/deal-prop-invoice.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. Five jewelled stage
+    daggers laid fan-wise on a workbench beside a yellowed invoice with a big red overdue stamp. A tall unpeopled
+    still life, the main object in the upper two thirds with calm open space at the bottom, every surface bare and
+    unmarked.
+  jobs:
+    krea2: 80228
+- key: mc-ui-scrapbook-deal-replicas
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: deal-replicas'
+  asset: monstress-convention/ui/scrapbook/deal-replicas
+  size: 896x1152
+  seed: 1161322
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-deal-replicas'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/deal-replicas.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A shop display
+    rack of cheap plastic replica daggers in blister packs, a blue-pencil design drawing pinned forgotten behind
+    them. A tall unpeopled still life, the main object in the upper two thirds with calm open space at the bottom,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80229
+- key: mc-ui-scrapbook-deal-lagoon-lullaby
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: deal-lagoon-lullaby'
+  asset: monstress-convention/ui/scrapbook/deal-lagoon-lullaby
+  size: 896x1152
+  seed: 1161323
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-deal-lagoon-lullaby'' (utils/monstressConvention/scrapbookLedger.ts);
+    target public/monstress-convention/ui/scrapbook/deal-lagoon-lullaby.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A 1970s swamp-green
+    vinyl single on a turntable, a songwriter's quill and an ink pot beside it, the quill crossed out in red. A
+    tall unpeopled still life, the main object in the upper two thirds with calm open space at the bottom, every
+    surface bare and unmarked.
+  jobs:
+    krea2: 80230
+- key: mc-ui-scrapbook-deal-lagoon-lass
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: deal-lagoon-lass'
+  asset: monstress-convention/ui/scrapbook/deal-lagoon-lass
+  size: 896x1152
+  seed: 1161324
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-deal-lagoon-lass'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/deal-lagoon-lass.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A supermarket freezer
+    shelf stacked with fish-stick boxes painted with a glamorous green fish-woman's face, an empty coin purse on
+    the shelf edge. A tall unpeopled still life, the main object in the upper two thirds with calm open space at
+    the bottom, every surface bare and unmarked.
+  jobs:
+    krea2: 80231
+- key: mc-ui-scrapbook-deal-lookalike
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: deal-lookalike'
+  asset: monstress-convention/ui/scrapbook/deal-lookalike
+  size: 896x1152
+  seed: 1161325
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-deal-lookalike'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/deal-lookalike.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A green rubber
+    fish-woman mask with gill frills on a dressing-room wig stand, a contract with a red wax seal pinned beneath
+    it. A tall unpeopled still life, the main object in the upper two thirds with calm open space at the bottom,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80232
+- key: mc-ui-scrapbook-deal-barcode
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: deal-barcode'
+  asset: monstress-convention/ui/scrapbook/deal-barcode
+  size: 896x1152
+  seed: 1161326
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-deal-barcode'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/deal-barcode.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A neon pink 1980s
+    record sleeve on a light table, a silver foil starburst sticker lifted with tweezers to show a barcode beneath.
+    A tall unpeopled still life, the main object in the upper two thirds with calm open space at the bottom, every
+    surface bare and unmarked.
+  jobs:
+    krea2: 80233
+- key: mc-ui-scrapbook-deal-tour-insert
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: deal-tour-insert'
+  asset: monstress-convention/ui/scrapbook/deal-tour-insert
+  size: 896x1152
+  seed: 1161327
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-deal-tour-insert'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/deal-tour-insert.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A torn silver-and-black
+    tour insert pinned to a corkboard, every line crossed out by red rubber stamps, the stamp and its ink pad below.
+    A tall unpeopled still life, the main object in the upper two thirds with calm open space at the bottom, every
+    surface bare and unmarked.
+  jobs:
+    krea2: 80234
+- key: mc-ui-scrapbook-deal-deluxe-insert
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: deal-deluxe-insert'
+  asset: monstress-convention/ui/scrapbook/deal-deluxe-insert
+  size: 896x1152
+  seed: 1161328
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-deal-deluxe-insert'' (utils/monstressConvention/scrapbookLedger.ts);
+    target public/monstress-convention/ui/scrapbook/deal-deluxe-insert.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A black deluxe
+    box set lying open with a glossy insert card of a punk werewolf woman with a russet mane sliding out on top.
+    A tall unpeopled still life, the main object in the upper two thirds with calm open space at the bottom, every
+    surface bare and unmarked.
+  jobs:
+    krea2: 80235
+- key: mc-ui-scrapbook-deal-roadshow
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: deal-roadshow'
+  asset: monstress-convention/ui/scrapbook/deal-roadshow
+  size: 896x1152
+  seed: 1161329
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-deal-roadshow'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/deal-roadshow.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. A worn 1963 roadshow
+    programme with a pink feather-stole alligator diva on its cover, propped against a rhinestone crown and a pair
+    of drumsticks. A tall unpeopled still life, the main object in the upper two thirds with calm open space at
+    the bottom, every surface bare and unmarked.
+  jobs:
+    krea2: 80236
+- key: mc-ui-scrapbook-deal-lot-five
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: deal-lot-five'
+  asset: monstress-convention/ui/scrapbook/deal-lot-five
+  size: 896x1152
+  seed: 1161330
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-deal-lot-five'' (utils/monstressConvention/scrapbookLedger.ts); target
+    public/monstress-convention/ui/scrapbook/deal-lot-five.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. An auctioneer's
+    wooden gavel resting on an open auction catalogue beside a jewelled dagger on a velvet stand. A tall unpeopled
+    still life, the main object in the upper two thirds with calm open space at the bottom, every surface bare and
+    unmarked.
+  jobs:
+    krea2: 80237
+- key: mc-ui-scrapbook-deal-drums
+  lane: krea2
+  entity: monstrique-ui-scrapbook
+  title: 'Scrapbook page art: deal-drums'
+  asset: monstress-convention/ui/scrapbook/deal-drums
+  size: 896x1152
+  seed: 1161331
+  replaces: 'components/monstrique/monstrique-scrapbook-ledger.vue artFor(): brief-only PlaybookKitArt tile with
+    a stock icon for LEDGER_PAGES ''ledger-deal-drums'' (utils/monstressConvention/scrapbookLedger.ts); target public/monstress-convention/ui/scrapbook/deal-drums.webp'
+  prompt_prose: Hand-painted scrapbook keepsake illustration for a 2D point-and-click comedy mystery adventure,
+    bold ink outlines and flat cel shading with soft painted highlights, warm saturated colours. An old contract
+    with a blank space where a name should be, lying on a snare drum with a pair of drumsticks crossed on top of
+    it. A tall unpeopled still life, the main object in the upper two thirds with calm open space at the bottom,
+    every surface bare and unmarked.
+  jobs:
+    krea2: 80238
