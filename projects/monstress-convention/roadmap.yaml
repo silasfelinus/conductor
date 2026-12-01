@@ -410,13 +410,15 @@ tasks:
   - id: t-028
     milestone: m4
     title: "In-screen touch UI: single-tap look, contextual on-scene options, on-screen descriptions, full-screen stage"
-    status: ready
+    status: done
     passes: 0
     stakes: reversible
     depends_on: []
-    updated: '2026-12-01T05:00:00Z'
+    updated: '2026-12-01T09:16:13Z'
     note: >-
-      Silas 2026-12-01 PT (notes_from_silas "GAMEPLAY AND ART"): the click-a-hotspot loop that updates a tiny side text field and option list is "tiny and ugly". In kind_robots components/monstress-convention/monstress-convention-scene.vue: a single tap on a hotspot looks at it; when a hotspot has several options (verbs, topics, held item, romance answers, hang out), they appear on the game screen at the hotspot, not in the tray below; descriptions and dialogue show on screen over the stage; maximise the stage to the full screen and keep it touch-first (big targets, no hover-only affordances); remove the tiny side text panel loop (the .mc-dialogue strip and .mc-verbs tray as the only way to read and act). Keep the no-fail rules, both editions, saves and every existing hotspot, verb and topic reachable. Use the t-029 painted icons and portraits as they are delivered (vector glyphs stay only as a fallback for undelivered art). Verify at phone 390, tablet 768 and desktop 1440.
+      Silas 2026-12-01 PT (notes_from_silas "GAMEPLAY AND ART"): the click-a-hotspot loop that updates a tiny side text field and option list is "tiny and ugly".
+
+      Full history: projects/monstress-convention/HISTORY.md#t-028
   - id: t-029
     milestone: m4
     title: "Painted portraits and icons replace every vector UI image"
