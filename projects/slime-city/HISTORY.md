@@ -1911,3 +1911,9 @@ Silas, 2026-12-01 PT: "Mythics should really feel like mythics", "Each faction s
 <!-- note:begin t-081 -->
 Silas, 2026-12-01 PT: "we want to see a bit more widening between evolves, so threes are more impressive statwise ... all level three cards should have a wow factor." Spec in CARD-FUN-PASS-2026-12-01.md (t-081): raise L3 budgets and caps, author L2/L3 for the 38 fighters with none, decide Volatile-by-level by CPU sweep, make tap abilities visible and used by the CPU. No deployment, schema or economy change authorized.
 <!-- note:end t-081 -->
+
+## t-085 — Apply Silas's card-by-card review notes (21 cards, Todos #1337-#1357)
+
+<!-- note:begin t-085 -->
+Silas, 2026-12-01 PT, through the admin card review portal: 21 notes on Catgirls, Bloodfairies, Ironjaw and Anarkiss cards (his numbers, e.g. Patent Shredder 3/4 then 5/6, Titania 7/14 at L3, Bulldozard 15/12, Moshpit 3/5/8, Amp-Stack 25 at L3). Razor Spurs, Spiked Choker and Safety-Pin Stab are reworked as character fighters (Titania Razorspur, Vesper Choke, Safety-Pin Sniper); Ninth Life Collar becomes the Collar Rep. Repaints: ledger projects/slime-city/art/CARD-REVIEW-2026-12-01.yaml (priority 1000, pre-approved). No deployment, schema or economy change authorized.
+<!-- note:end t-085 -->
