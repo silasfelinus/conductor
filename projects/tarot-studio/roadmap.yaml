@@ -162,7 +162,7 @@ tasks:
   - id: t-009
     milestone: m3
     title: 'Run keyboard/screen-reader/mobile accessibility and full deck quality acceptance'
-    status: ready
+    status: waiting
     owner: null
     passes: 0
     stakes: reversible
@@ -178,6 +178,12 @@ tasks:
 
       2026-12-01 UTC: ready; every dependency is done. Known item to fix: at 390 wide the Circle tab sits past the right edge of
       the view tabs (found in t-018's live pass).
+
+      2026-12-01 03:20 UTC: production pass after kind_robots#6268 (merged 02:30, live 03:05): axe-core 4.10 (WCAG 2.1 A/AA
+      and best practice) on all 9 views at 390x844, 768x1024, 1440x900 and 1280x600, and every deck x reader on Readings and
+      Deck at 390 and 1440. Only finding: page-has-heading-one on every page (the shell shows the title inside the channel
+      picker and the layout contract forbids page h1s; a shell-level change, not tarot's). No broken images, page errors or
+      horizontal scroll; every tab in view; all 78 faces load per deck. Waiting on t-018's icons, then a last pass.
 
   - id: t-010
     milestone: m2
@@ -292,17 +298,23 @@ tasks:
   - id: t-018
     milestone: m3
     title: 'Full art interface: finished deck faces and backs in the reader, generated title/hero and UI art'
-    status: done
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-017]
-    updated: '2026-12-01T01:10:00Z'
+    updated: '2026-12-01T03:20:00Z'
     implementation_pr: 'silasfelinus/kind_robots#6261'
     note: >-
       Every player-facing surface uses original generated art: the public decks' 78 faces and backs from their approved design in readings, the deck browser and chart cards; a painted landing/hero and per-view header art; generated thematic icons in place of glyphs; the 12 achievement .
 
       Full history: projects/tarot-studio/HISTORY.md#t-018
+
+      2026-12-01 03:20 UTC: reopened. Closing it missed the thematic-icon clause (ACCEPTANCE.md row 10): the collectibles
+      board still shows the Moonbeam glyph, 🎟 and 🔥 badges and a CSS-drawn ✦ pack, and the reader keeps a ✦ title
+      mark. art/UI-ICONS-1.yaml submitted five krea2 icons (jobs 79985-79989, queued, not rendered). Remaining: wire
+      them in kind_robots, then close. Card-face suit glyphs only appear when a deck has no art; all three public decks
+      have full faces and backs.
 
   - id: t-019
     milestone: m2

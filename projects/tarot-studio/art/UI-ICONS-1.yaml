@@ -1,0 +1,113 @@
+# Kind Tarot thematic UI icons (tarot-studio t-018). The main-game standard (docs/agents/main-game-standard.md
+# item 10) needs generated thematic icons, not emoji or glyph stand-ins: these replace the Moonbeam currency
+# glyph, the 🎟 free-pack and 🔥 streak badges, the CSS-drawn ✦ pack on the collectibles board, the ✦ title
+# mark and the unlocked-collectible fallback mark. Shown as small round badges, so each sits centred on a
+# plain deep violet ground with wide margins. Literal prose, positive nouns, nothing that invites lettering.
+# 2026-12-01: the first suffix's "reads at small sizes" was drawn as tiny lettering on the moon, flame and star;
+# those three are refilled in the krea2-fill lane (suffix without that phrase, a close view).
+# Generated art is pre-approved (AGENTS.md). Public ArtImages. Queued is not rendered; rendered is not wired.
+round: tarot-studio-ui-icons-1
+project_slug: tarot-studio
+designer: Kind Tarot interface icons
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2 (Kind Tarot icon)
+  engine: krea2
+  prompt: prose
+  suffix: a single small object centred on a plain smooth deep violet background with wide empty margins, bold simple
+    silhouette that reads at small sizes, soft warm glow, luminous storybook watercolor with soft ink linework,
+    rich jewel tones
+- key: krea2-fill
+  label: Krea 2 (Kind Tarot icon, close view)
+  engine: krea2
+  prompt: prose
+  suffix: a close view, the object large and centred on a plain smooth deep violet background, a bold simple silhouette
+    with a soft warm glow, luminous storybook watercolor with soft ink linework, rich jewel tones
+subjects:
+- key: icon-moonbeam
+  lane: krea2
+  entity: ui-icon
+  title: Moonbeam (currency)
+  asset: tarot/ui/icon-moonbeam
+  size: 1024x1024
+  seed: 950301
+  prompt_prose: A small glowing silver crescent moon with a soft pale blue beam of light falling from its tip.
+  jobs:
+    krea2: 79985
+- key: icon-pack-pass
+  lane: krea2
+  entity: ui-icon
+  title: Free pack pass
+  asset: tarot/ui/icon-pack-pass
+  size: 1024x1024
+  seed: 950302
+  prompt_prose: A small golden paper pass with scalloped edges and a crescent moon shape punched through its middle,
+    tilted slightly.
+  jobs:
+    krea2: 79986
+- key: icon-streak
+  lane: krea2
+  entity: ui-icon
+  title: Daily streak flame
+  asset: tarot/ui/icon-streak
+  size: 1024x1024
+  seed: 950303
+  prompt_prose: A single bright candle flame of orange and gold rising from a short cream candle stub.
+  jobs:
+    krea2: 79987
+- key: icon-star
+  lane: krea2
+  entity: ui-icon
+  title: Kind Tarot star mark
+  asset: tarot/ui/icon-star
+  size: 1024x1024
+  seed: 950304
+  prompt_prose: A single four-pointed golden star sparkling with tiny rays of light.
+  jobs:
+    krea2: 79988
+- key: pack-sealed
+  lane: krea2
+  entity: ui-pack
+  title: Sealed collectible pack
+  asset: tarot/ui/pack-sealed
+  size: 1024x1024
+  seed: 950305
+  prompt_prose: A small sealed envelope of deep plum velvet paper closed with a round gold wax seal pressed with
+    a star, glowing softly at its edges, tilted slightly.
+  jobs:
+    krea2: 79989
+- key: icon-moonbeam-2
+  lane: krea2-fill
+  entity: ui-icon
+  title: Moonbeam (currency)
+  asset: tarot/ui/icon-moonbeam
+  size: 1024x1024
+  seed: 950311
+  prompt_prose: A glowing silver crescent moon with a soft pale blue beam of light falling from its lower tip.
+  jobs:
+    krea2-fill: 80014
+- key: icon-streak-2
+  lane: krea2-fill
+  entity: ui-icon
+  title: Daily streak flame
+  asset: tarot/ui/icon-streak
+  size: 1024x1024
+  seed: 950313
+  prompt_prose: A bright candle flame of orange and gold rising from a short cream candle stub.
+  jobs:
+    krea2-fill: 80015
+- key: icon-star-2
+  lane: krea2-fill
+  entity: ui-icon
+  title: Kind Tarot star mark
+  asset: tarot/ui/icon-star
+  size: 1024x1024
+  seed: 950314
+  prompt_prose: A gleaming gold four-rayed starburst with long slender points, a bright white heart and a few tiny
+    golden motes drifting around it like dust in candlelight.
+  jobs:
+    krea2-fill: 80016
