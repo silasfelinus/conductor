@@ -1539,3 +1539,31 @@ Remaining shared pickup/danger/impact/victory cue routing for Gloom Invaders, Pr
 
 Admin and scene switching shipped in #5652; remaining shared event cues and playback controls merged in kind_robots#6276. All substantive latest-head checks passed (8502ad4d). Job 142388378934 log explicitly confirms mixer contracts and actual Chromium gesture, scene, volume, mute, teardown at 390, 768, 1440; synthetic gamepad exercised at 768. Real track ingestion belongs to t-155, physical audio listening to post-roadmap playtest. No deployment claimed.
 <!-- note:end t-154 -->
+
+## t-107 — Burrow Buddy depth slice 2: Spring and Summer
+
+<!-- note:begin t-107 -->
+CABINETS.md section 17, Burrow Buddy (Dig Dug riff), slice 2 of 4: Spring and Summer. The upgrade is "The Year Under the Garden". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug burrow-buddy). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Partial t-107: twelve authored Spring/Summer layouts, clay digging and stable tunnels, dark pockets and puff-lit lanterns, Plant the Seeds and Keepsakes objectives with clear gating and tests staged at 2659b643149460c4b637082e023316d67d54f85e on worker/kr-arcade-t107-seasons-7d6c91. Remaining Worm Escort, snail/firefly, two three-phase bosses, surface garden, Potting Shed, saves, full Spring clear/screenshots. Requeue after verified green merge; no human gate.
+
+Kind Robots #6297 merged as d2194905437c2e99b8ea6bd6f380917fa1c56c33 after all eleven latest-head workflows passed. Twelve gardens and seasonal foundations landed. Remaining Worm Escort, snail/firefly, two three-phase bosses, surface garden, Potting Shed, saves and full Spring clear/screenshots; return to ready, not done.
+
+kind_robots#6297 merged d2194905437c2e99b8ea6bd6f380917fa1c56c33; final head 9815a392 all substantive checks passed, including contract shards, TypeScript, formatting and browser matrix. Partial slice: next implement escort, snail and firefly, bosses and season progression. No deployment or full cabinet QA asserted.
+
+Partial t-107: Worm Escort, snail shell/slow trail and harmless fireflies that light nearby Buddy and convert to lanterns, authored Summer placements, goal-aware pursuit and regression tests at 1318eaf4d69d9681dc976618ccc43ea0a0201956 on worker/kr-arcade-t107-escort-c8e42a. Remaining two three-phase bosses, surface garden, Potting Shed, season checkpoint saves and full Spring playthrough/screenshots. No human gate; requeue after green merge.
+
+Kind Robots #6298 merged 34687a75d06069b9680183877d0384a252ab15a3; final head f902e871 all substantive checks passed, prune passed. Escort, snail and firefly tests landed. Remaining bosses, surface garden, Potting Shed, save/resume and visual/full-campaign QA. No human gate.
+
+Partial t-107: Queen Thimble and Old Kettle gated encounters, two authored arenas, three phases each with puff windows, grublet guard, physical slump and turnip collisions, row steam and underside charge vulnerability, boss HUD and regression tests staged at 1958746ae12c78f09d6da9ea988179b5eb971ffa. Remaining surface garden, Potting Shed, season saves, Spring clear and screenshot evidence. Requeue after verified green merge; no human gate.
+
+Kind Robots #6300 merged a73805f785b2e77227e7aaa611ab733d1b431d67, final head ed321a48e98a16d84c0db2487336662e53a5ad6a; all substantive checks and prune passed. Both Season Grumps landed. Partial task: Potting Shed, surface garden, seasonal saves, full Spring clear and screenshots remain. No human gate or live deployment verified.
+
+t-107 remaining feature implementation staged at 29977534ce7f935409441750ae768692785fee03 on worker/kr-arcade-t107-progression-f8c93b: surface garden patches bloom, earn seeds on clear, Potting Shed five items with escalating costs, season checkpoint/resume, two Keepsakes truly buried in slumps, engine regression tests and Chromium artifact capture for all twelve gardens at 390/768/1440. CI and visual inspection pending; unstaged Spring clear not yet evidenced (pilot progress logging added). Requeue if QA remains incomplete; no human gate.
+
+#6312 merged 5ae25999257cfca6eca87024290c34fd24cf6a2f, all final-head c60a5e90 substantive checks and prune passed. Chromium run 46624161877 artifact 15475635026 contains 39 captures, all 12 gardens and shed at 390/768/1440; inspected contact sheets, no canvas clipping or shop overflow. Continuous Spring clear remains unverified; requeue for a genuine input-only scripted clear, not another staged smoke test.
+
+#6312 merged green; 39 Chromium screenshots inspected (artifact 15475635026). Follow-up 4a2002250984784bb7b292978413aaffa6ce86af explicitly runs soil/boss/save suite in CI, fixes final-life race and obstacles in pilot steering, and requires genuine six-garden Spring input replay on fresh engine, including all Thimble phases. Replay and candidate progress uploaded as evidence. Do not close until this actual run passes; no human gate.
+
+2026-12-01 PT: kind_robots#6317 merged as e6938fa27b0c5fff53beff607793d9e1beb039c4 after every latest-head check passed on 3bb31880 (contract shards 1-4, contract verifiers, the cabinet Chromium job running the soil/boss/save suite and the Spring replay, TypeScript, Prettier, layout and viewport). The attract pilot alone died in gardens 3-4 on every seed, so the test now runs a deterministic backtracking search over ordinary controller states (rewind before a death, try a short held detour, keep it only when Buddy survives well past it). Seed 1 clears Spring with legitimate rising-edge input only: all six gardens restored, Queen Thimble phases 1-3, Summer reached with a life left, and the 8137-frame stream replays exactly on a fresh engine. Assertions were not weakened. With the gardens, objectives, snail/firefly, both grumps, Potting Shed, surface garden, saves and the 39 inspected screenshots already merged, slice 2 is complete. Production deployment unverified.
+<!-- note:end t-107 -->
