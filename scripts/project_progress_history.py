@@ -1,5 +1,5 @@
 """Daily committed roadmap snapshots; no credit for claims, comments or PR attempts."""
-from datetime import datetime, time, timedelta
+from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import json
@@ -53,10 +53,19 @@ def open_game_masters(root=ROOT):
     }
 
 
-def history(root=ROOT, days=14, now=None, slugs=None):
-    """One point per Pacific day, today's point as of HEAD. Missing is not zero."""
+def rolling_cutoffs(now, days=14):
+    """Exactly 24 elapsed hours between points, even across Pacific DST."""
+    if now.tzinfo is None:
+        raise ValueError("Rolling history requires an aware datetime")
+    anchor = now.astimezone(timezone.utc)
+    return [anchor - timedelta(hours=24 * i) for i in reversed(range(days + 1))]
+
+
+def history(root=ROOT, days=14, now=None, slugs=None, rolling=False):
+    """Committed snapshots; rolling mode uses exact elapsed 24-hour cutoffs."""
     now = now or datetime.now(PT)
-    dates = [now.date() - timedelta(days=i) for i in reversed(range(days + 1))]
+    dates = (rolling_cutoffs(now, days) if rolling else
+             [now.date() - timedelta(days=i) for i in reversed(range(days + 1))])
     paths = {
         path.parent.name: str(path.relative_to(root))
         for path in (root / "projects").glob("*/roadmap.yaml")
@@ -66,11 +75,13 @@ def history(root=ROOT, days=14, now=None, slugs=None):
     counts_by_blob = {}
     source = git(root, "rev-parse", "HEAD")
     for day in dates:
-        if day == now.date():
+        if rolling:
+            sha = git(root, "rev-list", "--first-parent", "-1", f"--before={day.isoformat()}", source)
+        elif day == now.date():
             sha = source
         else:
             cutoff = datetime.combine(day + timedelta(days=1), time.min, PT) - timedelta(seconds=1)
-            sha = git(root, "rev-list", "--first-parent", "-1", f"--before={cutoff.isoformat()}", "HEAD")
+            sha = git(root, "rev-list", "--first-parent", "-1", f"--before={cutoff.isoformat()}", source)
         blobs = {}
         if sha and paths:
             for line in git(root, "ls-tree", "-r", sha, "--", *paths.values()).splitlines():
@@ -83,7 +94,11 @@ def history(root=ROOT, days=14, now=None, slugs=None):
                     yaml.safe_load(git(root, "cat-file", "blob", blob)) or {}
                 )
             series[slug].append(counts_by_blob.get(blob))
-    return {"sourceCommitSha": source, "dates": [day.isoformat() for day in dates], "series": series}
+    payload = {"sourceCommitSha": source, "dates": [day.isoformat() for day in dates], "series": series}
+    if rolling:
+        payload["generatedAt"] = dates[-1].isoformat()
+        payload["intervalHours"] = 24
+    return payload
 
 
 def digest_history(root=ROOT, full=None):
@@ -102,3 +117,29 @@ def digest_history(root=ROOT, full=None):
         return {**payload, "masters": masters, "status": "ready"}
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.CalledProcessError, yaml.YAMLError):
         return {"status": "unavailable", "dates": [], "series": {}, "masters": {}}
+
+
+def write_journal_snapshots(root=ROOT):
+    """Refresh legacy website projection and the separate rolling journal data."""
+    now = datetime.now(timezone.utc)
+    full = history(root, days=90, now=now.astimezone(PT))
+    rolling = history(root, now=now, rolling=True)
+    try:
+        masters = open_game_masters(root)
+    except (OSError, ValueError, KeyError, RuntimeError, yaml.YAMLError):
+        rolling["status"] = "master-filter-unavailable"
+    else:
+        rolling["masters"] = masters
+        rolling["series"] = {
+            slug: points for slug, points in rolling["series"].items() if slug in masters
+        }
+        rolling["status"] = "ready"
+    for name, payload in (
+        ("project-progress-history.json", full),
+        ("project-progress-rolling.json", rolling),
+    ):
+        (root / name).write_text(json.dumps(payload, separators=(",", ":")) + "\n")
+
+
+if __name__ == "__main__":
+    write_journal_snapshots()

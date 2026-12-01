@@ -128,3 +128,15 @@ def test_watchdog_requires_pacific_date_and_actual_email_step():
     assert 'fromdateiso8601) >= $since' in script
     assert '.name == "Email via Brevo" and .conclusion == "success"' in script
     assert "missed >= MAX_ATTEMPTS" in script
+
+
+def test_journal_schedule_is_read_only_and_legacy_is_explicit():
+    workflow = DIGEST.read_text(encoding="utf-8")
+    journal = workflow[workflow.index("  journal-progress:"):workflow.index("  delivery-guard:")]
+    assert "python scripts/project_progress_history.py" in journal
+    assert "project-progress-rolling.json" in journal
+    assert "send_digest" not in journal
+    assert "KR_API_TOKEN" not in journal
+    assert "github.event_name == 'workflow_dispatch' && inputs.legacy_creative_cycle == true" in workflow
+    assert "if: ${{ false }} # Historical revision path" in workflow
+    assert 'LEGACY_CREATIVE_DIGEST:-false' in (ROOT / "scripts" / "ensure_daily_digest.sh").read_text()

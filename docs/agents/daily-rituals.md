@@ -1,5 +1,7 @@
 # Daily rituals and the session report — full text
 
+**2026-11-30 PT:** The Daily Dream and five daily improvements below are historical, not executable assignments. The [Daily Dream Journal contract](daily-creative-direction.md) supersedes them. Normal session reporting and independent roadmap work continue.
+
 > Moved verbatim from `CLAUDE.md` on 2026-11-01 PT (token-essentialization pass 2). CLAUDE.md is
 > injected into every session's context, so it now keeps a one-line pointer per ritual and this
 > file holds Silas's full directions. Open the section for a ritual only when that ritual is due.

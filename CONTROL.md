@@ -47,11 +47,7 @@ cultures, gender identities and expression through distinctive, fully realized p
 checklists or stereotypes. Reconcile with existing canon and art; identity never implies balance
 penalties. Project cast bibles decide individuals.
 
-**Daily creative:** Daily Dream/digest is the top scheduled creative commitment; next,
-animation-manager/t-007 gets one Pacific-day attempt at a genuinely new screensaver before
-ordinary backlog. Review and broken-work recovery outrank both. Contract:
-[daily creative direction](docs/agents/daily-creative-direction.md), loaded only for that
-assignment; never revive stopped rituals or count queued assets as delivered.
+**Daily Dream Journal (2026-11-30 PT):** reporting only: a one-paragraph verified news update (roughly 12 hours), one verified trivia fact, one verified animal collective, and a rolling 24-hour roadmap progress graph. A dedicated agent delivers the private morning journal; no creative creations, art, website work or five-upgrade quota. Ordinary roadmap work remains independent. [Current journal contract](docs/agents/daily-creative-direction.md) supersedes all earlier daily-creative requirements.
 
 **Ordering:** Finite `active` work outranks `continuous` programs (animation-manager, then
 dream-cycle last), apart from the t-007 daily attempt. With no finite ready work, follow the
@@ -241,6 +237,8 @@ proportions, and cautiously framed 3D-aware analysis.
   remain human-gated outward actions.
 
 ### dream-cycle  (software, autonomous: true)
+**CURRENT 2026-11-30 PT:** Daily Dream Journal is read-only reporting only. The creation and daily upgrade routines below are historical; do not select or execute them as fallback. Preserve historical data and tools. See [current journal contract](docs/agents/daily-creative-direction.md).
+
 **Direction (2026-07-10, new project; generalized same day):** The creation-a-day
 idle fallback — testing a new option for conductor sweeps. When there isn't
 anything better to do, agents make something for the site, ONE creation at a time,

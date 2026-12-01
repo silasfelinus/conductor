@@ -4,7 +4,7 @@ Use [AGENTS.md](AGENTS.md) as the shared agent contract. Read it once; do not du
 
 For a direct task, proceed with that task and its role-specific context. Otherwise use the SessionStart hook's current signals and `scripts/select_role.py`; load only the named playbook. For the assigned project, use the [master issue index](docs/agents/master-issues.yaml) and [targeted issue context](docs/agents/project-issue-context.md). Use `scripts/session_sweep.py --max-lines 3` when diagnosing maintenance signals, not as a mandatory full sweep before every assignment. Scheduled deterministic checks own routine detection; inspect failures and stale results as needed.
 
-Daily Dream, Dead Air, five daily upgrades and other recurring creative commitments retain their current CONTROL.md requirements. Load [daily rituals](docs/agents/daily-rituals.md) only for that assignment. Never revive stopped rituals.
+Daily Dream Journal is a separate read-only morning report: news, trivia, animal collective and rolling 24-hour roadmap progress. No creative or daily upgrade assignments for the journal. See [current journal contract](docs/agents/daily-creative-direction.md); never revive stopped rituals.
 
 Open PRs, verify completed green checks, merge safe work and reconcile the actual task state per AGENTS.md. Genuine gates remain gated. Do not ask Silas to select routine work. Report the result concisely.
 

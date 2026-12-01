@@ -31,6 +31,13 @@
 #                   is not due for another thirteen hours.
 set -euo pipefail
 
+# The dedicated journal agent now owns email and deduplication. Never retry or
+# dispatch the historical creative email automatically.
+if [[ "${LEGACY_CREATIVE_DIGEST:-false}" != "true" ]]; then
+  echo "::notice::Daily Dream Journal is agent-delivered; legacy digest retry disabled."
+  exit 0
+fi
+
 WORKFLOW_FILE="${WORKFLOW_FILE:-daily-digest.yml}"
 MAX_ATTEMPTS="${MAX_ATTEMPTS:-3}"
 MIN_UTC_HOUR="${MIN_UTC_HOUR:-18}"

@@ -1,5 +1,8 @@
 name: daily-digest
 
+# Current default: refresh read-only project history for the Daily Dream Journal.
+# The legacy creative and email path below is retained for explicit manual use only.
+
 # One ordered Daily Dream cycle with a one-day render runway:
 #   1. author today's steering proposal
 #   2. render the digest from previously built/submitted work
@@ -37,6 +40,11 @@ on:
       - "projects/dream-cycle/revisions/*-request.json"
   workflow_dispatch:
     inputs:
+      legacy_creative_cycle:
+        description: "Explicitly run the historical creative cycle (normally disabled)."
+        required: false
+        default: false
+        type: boolean
       send_email:
         description: "Actually send the Brevo email. Leave false for a safe dry run."
         required: false
@@ -53,13 +61,53 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  journal-progress:
+    # The agent owns editorial research and private email delivery.
+    # This scheduled job only refreshes committed roadmap snapshots.
+    if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.legacy_creative_cycle != true) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Generate rolling 24-hour progress and website history
+        run: python scripts/project_progress_history.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: journal-progress
+          path: |
+            project-progress-rolling.json
+            project-progress-history.json
+      - name: Commit generated roadmap history
+        if: ${{ github.event_name == 'schedule' }}
+        run: |
+          set -euo pipefail
+          git config user.name "kind-robots-bot"
+          git config user.email "noreply@kindrobots.app"
+          git add project-progress-rolling.json project-progress-history.json
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "chore: refresh journal progress history [skip ci]"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort || true
+            sleep "$attempt"
+          done
+          exit 1
+
   delivery-guard:
     # GitHub can deliver the nominal 15:30 UTC schedule hours late. If the
     # hourly watchdog already dispatched and completed today's replacement,
     # that delayed schedule is not a second Daily Dream cycle; it is a zombie
     # copy of the first trigger. Human workflow_dispatch runs remain explicit
     # operator actions and are never suppressed here.
-    if: ${{ github.event_name != 'push' }}
+    if: ${{ github.event_name != 'push' && github.event_name == 'workflow_dispatch' && inputs.legacy_creative_cycle == true }}
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -399,7 +447,7 @@ jobs:
           DIGEST_FROM_NAME: ${{ secrets.DIGEST_FROM_NAME || vars.DIGEST_FROM_NAME }}
 
   creative-revision:
-    if: ${{ github.event_name == 'push' }}
+    if: ${{ false }} # Historical revision path retained, not automatically executed.
     runs-on: ubuntu-latest
     permissions:
       contents: write
