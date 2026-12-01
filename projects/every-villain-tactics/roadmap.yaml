@@ -521,8 +521,8 @@ tasks:
   - id: t-021
     milestone: m3
     title: "Ship 48 power-specific playable origin opening battles"
-    status: review
-    updated: '2026-12-01T22:26:00Z'
+    status: ready
+    updated: '2026-12-01T23:48:00Z'
     depends_on: [t-005, t-017, t-032, t-033]
     passes: 0
     stakes: reversible
@@ -582,9 +582,8 @@ tasks:
       KR #6153 merged 28319edf8aeba59b6522ac29eb782f0ef3148efb; exact head b3b6a38 all substantive checks green. Job 141329850330 reports 88/96 wins from real spawns, 44/48 stages won in both roles. Ferris Wheel, Bell and Door, Probability of Panic, Equation That Escaped fail in both roles. Partial; origin remediation remains.
 
       KR 2ef1f1c02520e1de0a33a37f32fc7a09a0fa5578 preserves the original 96 earned origin runs and retries failures with cover-aware movement, adjacent rescue positions, hunkering and combat-first alternatives across four deterministic seeds. Logs every result, intervention, evacuations, surviving squad and turn; protects the previously verified 88 cases. No difficulty changes or forced outcomes. CI pending; do not count new victories or close t-021 without actual results and remaining acceptance.
-    owner: worker
-    claimed_by: 20261201T2225Z-evt-t021-7e39c8b2
-    claimed_at: '2026-12-01T22:25:00Z'
+
+      KR #6330 merged 5efe8cd2da76562f7792fa40b1ab96641b442e77; all nine exact-head workflows passed on 1e944879, dedicated job 143058377925 confirms 96/96 earned victories, strict regression now enforced. Remaining alternate choice consequences and full origin acceptance; return ready.
   - id: t-022
     milestone: m3
     title: "Build 48 villain-owned lairs with changing tactical environments"
@@ -767,11 +766,8 @@ tasks:
   - id: t-038
     milestone: m3
     title: "Magic: build eight distinct playable villain lairs"
-    status: review
-    owner: worker
-    claimed_by: 20261201T2240Z-evt-t038-64b1e8c9
-    claimed_at: '2026-12-01T22:40:00Z'
-    updated: '2026-12-01T22:41:00Z'
+    status: ready
+    updated: '2026-12-01T23:48:00Z'
     depends_on: [t-004, t-005, t-017]
     passes: 0
     stakes: reversible
@@ -787,6 +783,8 @@ tasks:
       KR #6225 merged 3e7f710df68870e11e0145502d793dad5de4e430; exact head 9b19b5af all substantive checks green, Prettier autofix skipped, branch janitor cancelled. Canonical owners and named crews now fielded in all 48 lairs. Partial; original art, specialized phase/crew mechanics, lieutenants and earned acceptance remain.
 
       KR 0f5093541b724ce79439405e231bef3a6b204a6a attaches all 48 dedicated lair paintings through the existing verified receipt override, preserving all 48 origins. Independently checked six private ledgers for matching DONE job/image and VERIFIED byte proof, 1152x768, blank check, hash and unique IDs. Existing exact-head Tactics log job 143052146204 verifies 64/64 Magic earned lair victories. New registry CI and rendered acceptance pending; partial until remaining t-038 mechanics and acceptance are verified. No duplicate jobs.
+
+      KR #6331 merged 2930b7ed353ac81724d858e99e5dbd85fc1467c6; all nine exact-head workflows and 14 substantive checks green on 0f509354, autofix skipped. All 48 lair paintings and existing 48 origins wired through verified private receipts. Magic 64/64 earned wins previously confirmed. Remaining specific phase mechanics and rendered acceptance; return ready.
   - id: t-039
     milestone: m3
     title: "Technology: build eight distinct playable villain lairs"
