@@ -904,19 +904,18 @@ tasks:
   - id: t-046
     milestone: m6
     title: "Gen-2 3-castle: Hanging Conservatory"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     claimed_by: 20261201T042930Z-plumber-conservatory-1b7d9c
     claimed_at: '2026-12-01T04:29:30Z'
-    updated: '2026-12-01T04:29:30Z'
+    updated: '2026-12-01T04:31:15Z'
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 3-castle; extend Gen-1 spine 3-4 without confusing it with node ID 3-castle.
-      3-castle Hanging Conservatory (castle, Gen-1 3-4, 6 min). A climb through swinging planters. Mid: the palm house. Secret: the Gear is on the roof lantern. Wildwater, "Greenhouse Spin": the conservatory rotates 90°, so the swinging planters hang as stairs. Boss The Overripe Baron: he wobbles and drips before every belly-slam. In phase two he spits seeds that sprout as platforms. In phase three he goes soft and bouncy, and she must bounce on him to reach the stem. Test: the boss.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 3-castle; extend Gen-1 spine 3-4 without confusing it with node ID 3-castle. 3-castle Hanging Conservatory (castle, Gen-1 3-4, 6 min). A climb through swinging planters. Mid: the palm house. Secret: the Gear is on the roof lantern. Wildwater, "Greenhouse Spin": the conservatory rotates 90°, so the swinging planters hang as stairs. Boss The Overripe Baron: he wobbles and drips before every belly-slam. In phase two he spits seeds that sprout as platforms. In phase three he goes soft and bouncy, and she must bounce on him to reach the stem. Test: the boss. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      App branch worker/save-the-plumber-t-046-planters-1b7d9c at 7ea09c63 adds a sealed greenhouse room, two suspended swinging planters, Greenhouse Spin tap aligning them into a stair route, a Pearl and reward ledge, and Overripe Baron drip tell. Actual-input regression covers tap, platform alignment, three jumps, Pearl and restored swing; geometry and scoped diff checked. Partial t-046: full 90-degree greenhouse presentation, main-route planter traversal and palm checkpoint, roof Gear, unique Baron phases/counterplay, replay timing, art and device evidence remain. Runtime CI pending.
   - id: t-047
     milestone: m6
     title: "Gen-2 Lantern Orchard: world integration and acceptance"

@@ -1520,3 +1520,22 @@ AUTO-PARKED by process_task_events.py (conductor/t-112): this event's operation 
 
 Both implementation silasfelinus/kind_robots#6246 and catalog silasfelinus/conductor#8267 are now verified merged. Final implementation a77b4f71c58638705d5e10b5aaed0c8d47a0d20e, 17 substantive green checks. Catalog c8c24b343d29a68900977e06e078f57183c0c19c, 22 successful checks and two skips. Previous auto-park was solely the unmerged catalog reference, now resolved. All five Lantern Swarm development slices delivered; human playtesting follows roadmap closure.
 <!-- note:end t-097 -->
+
+## t-154 — Arcade audio approval-queue admin page, and cabinets that switch music scenes
+
+<!-- note:begin t-154 -->
+Follow-up to silasfelinus/kind_robots#3606 (closed by kind_robots#3681, which shipped the soundtrack manifest, the gesture-safe mixer and admin-only GET/POST /api/arcade/audio-jobs). (1) Add an admin page plus a content/channels/admin/*.md tab (requiredRole ADMIN) over those endpoints: list briefs per cabinet/cue, relay readiness, existing jobs, and an Approve button that POSTs {game, cue, approve: true}. (2) Have Gloom Invaders, Ghost Trail and Prize Show Panic set musicScene ('boss' / 'level-2') so the cabinet crossfades between tracks, and call playCue for the shared cues where it fits. (3) Check in a real browser at 390/768/1440 and with a gamepad: no sound before the first gesture, mute and the Vol slider work, and music stops on cabinet exit and route change. Does not enable generation; that is t-155.
+
+2026-11-23 PT: implemented an admin-only Arcade Soundtrack Studio page with channel registration, per-cue brief list, relay readiness and existing ArtJob status, explicit approve/retry actions using the existing secured API, and client-side gating that cannot bypass server authorization. Added unit and source contract coverage to verifyArcadeSoundtrackBriefs. Kind Robots worker PR awaits final-head CI. Remaining t-154 scope includes Gloom Invaders, Ghost Trail, and Prize Show Panic soundtrack scene-switching and post-deploy browser/audio-device verification; do not mark full task done on this UI slice alone.
+
+Follow-up on open Kind Robots PR #5652 (commit 7ebdf2e): added musicScene getters to Gloom Invaders, Prize Show Panic and Zuzu Ghost Trail for pressure-based level-2 transitions, later-episode themes and live boss cues; source contracts now assert those hooks. Still pending CI, verified rendered/ingested recordings, shared playCue integration and real browser/gamepad/audio QA. No generation enabled, no publication or deployment.
+
+2026-11-26 PT, Silas-directed finite-roadmap clearing: verified
+https://github.com/silasfelinus/kind_robots/pull/5652 merged as partial scope. Shared
+recorded cues and automated browser/controller playback tests remain. Audible and physical-device observations are post-roadmap playtest notes, not acceptance gates.
+Returned to ready; no human approval or deployment inferred.
+
+Remaining shared pickup/danger/impact/victory cue routing for Gloom Invaders, Prize Show Panic, Ghost Trail staged at e5c0e08dc34b09bc0912ffe6851e1b335eb18f36. Mixer active recorded cue bus honors live volume, effects mix, mute and retirement/route teardown. Unit and actual Chromium cabinet contracts at 390/768/1440 exercise gesture, scene changes, synthetic gamepad, volume, mute and unmount; included in cabinet CI. Verify final-head checks. No new recordings, production writes or generation enabled; real audio-device listening belongs to post-roadmap playtest, and actual track ingestion to t-155.
+
+Admin and scene switching shipped in #5652; remaining shared event cues and playback controls merged in kind_robots#6276. All substantive latest-head checks passed (8502ad4d). Job 142388378934 log explicitly confirms mixer contracts and actual Chromium gesture, scene, volume, mute, teardown at 390, 768, 1440; synthetic gamepad exercised at 768. Real track ingestion belongs to t-155, physical audio listening to post-roadmap playtest. No deployment claimed.
+<!-- note:end t-154 -->

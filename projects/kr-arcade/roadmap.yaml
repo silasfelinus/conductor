@@ -1632,7 +1632,7 @@ tasks:
   - id: t-099
     milestone: m8
     title: "Rover Ramble depth slice 2: The Tow Train, outposts, Rime and Cinder"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: t-098
@@ -1646,7 +1646,10 @@ tasks:
       awesome."
 
       Unblocked: t-098 (slice 1) shipped in kind_robots#3854.
-    updated: '2026-11-22T00:04:00Z'
+    updated: '2026-12-01T04:28:49.034Z'
+    owner: worker
+    claimed_by: krarcade-t099-20261201-c6a81d
+    claimed_at: '2026-12-01T04:28:49.034Z'
 
   - id: t-100
     milestone: m8
@@ -2515,26 +2518,16 @@ tasks:
   - id: t-154
     milestone: m8
     title: "Arcade audio approval-queue admin page, and cabinets that switch music scenes"
-    status: review
-    owner: worker
+    status: done
     claimed_by: krarcade-t154-20261201-55af9c
     claimed_at: '2026-12-01T02:54:06.913Z'
-    updated: '2026-12-01T02:56:41.833Z'
+    updated: '2026-12-01T04:30:43.278Z'
     passes: 0
     stakes: reversible
-    note: |-
-      Follow-up to silasfelinus/kind_robots#3606 (closed by kind_robots#3681, which shipped the soundtrack manifest, the gesture-safe mixer and admin-only GET/POST /api/arcade/audio-jobs). (1) Add an admin page plus a content/channels/admin/*.md tab (requiredRole ADMIN) over those endpoints: list briefs per cabinet/cue, relay readiness, existing jobs, and an Approve button that POSTs {game, cue, approve: true}. (2) Have Gloom Invaders, Ghost Trail and Prize Show Panic set musicScene ('boss' / 'level-2') so the cabinet crossfades between tracks, and call playCue for the shared cues where it fits. (3) Check in a real browser at 390/768/1440 and with a gamepad: no sound before the first gesture, mute and the Vol slider work, and music stops on cabinet exit and route change. Does not enable generation; that is t-155.
+    note: >-
+      Follow-up to silasfelinus/kind_robots#3606 (closed by kind_robots#3681, which shipped the soundtrack manifest, the gesture-safe mixer and admin-only GET/POST /api/arcade/audio-jobs).
 
-      2026-11-23 PT: implemented an admin-only Arcade Soundtrack Studio page with channel registration, per-cue brief list, relay readiness and existing ArtJob status, explicit approve/retry actions using the existing secured API, and client-side gating that cannot bypass server authorization. Added unit and source contract coverage to verifyArcadeSoundtrackBriefs. Kind Robots worker PR awaits final-head CI. Remaining t-154 scope includes Gloom Invaders, Ghost Trail, and Prize Show Panic soundtrack scene-switching and post-deploy browser/audio-device verification; do not mark full task done on this UI slice alone.
-
-      Follow-up on open Kind Robots PR #5652 (commit 7ebdf2e): added musicScene getters to Gloom Invaders, Prize Show Panic and Zuzu Ghost Trail for pressure-based level-2 transitions, later-episode themes and live boss cues; source contracts now assert those hooks. Still pending CI, verified rendered/ingested recordings, shared playCue integration and real browser/gamepad/audio QA. No generation enabled, no publication or deployment.
-
-      2026-11-26 PT, Silas-directed finite-roadmap clearing: verified
-      https://github.com/silasfelinus/kind_robots/pull/5652 merged as partial scope. Shared
-      recorded cues and automated browser/controller playback tests remain. Audible and physical-device observations are post-roadmap playtest notes, not acceptance gates.
-      Returned to ready; no human approval or deployment inferred.
-
-      Remaining shared pickup/danger/impact/victory cue routing for Gloom Invaders, Prize Show Panic, Ghost Trail staged at e5c0e08dc34b09bc0912ffe6851e1b335eb18f36. Mixer active recorded cue bus honors live volume, effects mix, mute and retirement/route teardown. Unit and actual Chromium cabinet contracts at 390/768/1440 exercise gesture, scene changes, synthetic gamepad, volume, mute and unmount; included in cabinet CI. Verify final-head checks. No new recordings, production writes or generation enabled; real audio-device listening belongs to post-roadmap playtest, and actual track ingestion to t-155.
+      Full history: projects/kr-arcade/HISTORY.md#t-154
     implementation_pr: 'silasfelinus/kind_robots#5652'
   - id: t-155
     milestone: m8
