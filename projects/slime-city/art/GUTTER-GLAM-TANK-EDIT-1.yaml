@@ -15,6 +15,17 @@
 # served URLs: jobs 79975/79976 desktop, 79977/79978 tablet, 79979/79980 mobile (priority 1000),
 # masks desktop [0.655, 0.38, 0.79, 0.70], tablet [0.195, 0.35, 0.385, 0.535],
 # mobile [0.10, 0.355, 0.33, 0.535].
+# Round 2 result: desktop 79975 (ArtImage 283373) KEEPER, an octopus-slug mutant; 79976 returned the blank
+# tank. Tablet 79977/79978 and mobile 79979/79980 painted creatures wider than the tank, clipped at the
+# mask edge. Round 3 (tablet and mobile only): erase ellipse kept inside the glass (tablet 268,580-437,845;
+# mobile 130,705-340,1000 px), masks tablet [0.218, 0.357, 0.369, 0.533], mobile [0.115, 0.36, 0.32, 0.528],
+# prompt asks for a small creature about half the tank's width. Tablet 79981 (ArtImage 283379) KEEPER,
+# 79982 not used; mobile 79983 (ArtImage 283381) KEEPER, 79984 cancelled.
+# Finishing: each keeper is pasted back onto the full-resolution original inside its mask box only
+# (Kontext returns a centre crop, re-aligned before pasting), then violet/magenta creature pixels inside
+# the tank are recoloured along a dark-olive -> lime ramp at 0.8 so the creature reads as seen through
+# the liquid like the neighbouring specimens. Delivered 2026-12-01 to Silas as the three
+# slime-city-02-gene-riot-laboratory-{desktop,tablet,mobile}.webp files for the media share.
 round: slime-city-gutter-glam-tank-edit-1
 project_slug: slime-city
 designer: Slime City Gutter Glam tank edit
