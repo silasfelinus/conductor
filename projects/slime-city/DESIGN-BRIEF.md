@@ -40,6 +40,8 @@ Five color philosophies remain from the original pitch, but **team/crew identity
 | **Undertow Intelligence** | Blue · traps | The Undertow | Sewer spy network; surveillance, concealed tripwires, timed sabotage |
 | **Meat Exchange** | Gold · control | Crown Market | Corporate corpse merchants and collection agents; debts, contracts, expensive champions |
 
+**Cast canon, pronouns (Silas, 2026-12-01 PT):** Saint Kaboom, ringmaster of ANARKISS and the Riot Saints, uses she/they. Write new prompts, scripts and card text with she/her or they/them. Some earlier art prompts (FACTION-IDENTITY-ROUND-1, TITLE-AND-BOSS-REACTIONS-ROUND-1, ANARKISS-ROUND-1) said "he"; they are kept as a record of what was rendered, not as canon.
+
 The two Blue teams illustrate why teams and colors are separate systems. Later teams can express other interpretations of colors without artificially inventing 12 new mana schools. The original five schools (Red chaos, Blue traps, Purple speed/horde, Green cybernetic armor, Gold market control) still matter for card flavor. Creature stats never derive penalties from real-world identities. The roster above provides **three named creatures and three special cards per crew** as the comparison minimum, 36 distinct starter cards; they are initial game-data experiments and are not final balanced, illustrated collectible editions.
 
 ## Special card grammar

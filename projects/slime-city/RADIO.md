@@ -37,9 +37,8 @@ across every scene. A true voice LoRA equivalent would be a reference-audio voic
 staged on the render box as a new relay engine, with a short reference clip per character. That is
 a possible follow-up, not part of t-082.
 
-Canon note: Saint Kaboom's gender is inconsistent in the repo (campaign text says "she", current
-art prompts say "he"). The radio scripts avoid pronouns for Saint Kaboom and use an expressive voice;
-settle it when the canon is settled.
+Canon note: Saint Kaboom uses she/they (Silas, 2026-12-01 PT). The voice card uses the neutral `alloy`
+voice and names her as a gender-fluid glam ringmaster; the Man in the Drain moved to `verse`.
 
 ## Stations
 
