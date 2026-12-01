@@ -714,11 +714,11 @@ tasks:
       Kind Robots #6121 merged 49276e0ab591943422080fb2979bffe108f603e0; 17 checks successful or appropriately skipped including branch prune; all 48 canonical visual contracts shipped. Partial; art and guest integration/QA remain.
   - id: t-022
     title: "Prom of Doom: rewrite nighttime patrol as player-led missions with authored secrets and roster growth"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     source_issue: "silasfelinus/kind_robots#4402"
-    updated: '2026-12-01T09:45:00Z'
+    updated: '2026-12-01T09:49:00Z'
     note: |-
       FROM GITHUB ISSUE silasfelinus/kind_robots#4402 (https://github.com/silasfelinus/kind_robots/issues/4402), opened by @silasfelinus on 2026-10-28. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#4402`) so it closes on merge; the bridge closes it otherwise once this task is done.
 
@@ -794,6 +794,8 @@ tasks:
       Kind Robots commit 48c677e7f3f1145ae3b18983d0272c119d0912e1 introduces a third player-led approach, coordinated backup, for expanded incidents from day four. Supported response +2, solo -1, versus rescue +1 and investigation -1; visual-novel mode reserves the first available teammate for the chosen call, potentially leaving others unstaffed. Added selection, outcome narration, save validation and 48-seed regression fixtures. Existing rescue/investigate and day-three crisis rules preserved. Full CI pending. Partial t-022; return ready after green merge.
 
       Kind Robots #6146 merged 2f36759485e7d7bdfc867801d7f14632465e34c0, all 17 exact-head checks successful or appropriately skipped. Coordinated backup approach shipped. Final original issue acceptance audit remains; do not add unrelated scope.
+
+      Kind Robots commit 1e7a98bf1ff6907ee15229fabd075a8d9e67ab2a shares manual dispatch's 1/2/3 follower assignment budget with visual-novel mode, preserving the player's separate lead and coordination reservation. Adds saturated-roster seeded boundary-day regression coverage for distinct assignments, refusal counts and saves. Partial t-022; return ready after green merge for remaining original issue acceptance and visual QA. No local test runner used; CI required.
     owner: worker
     claimed_by: 20261201T0945Z-comet-t022-8f41cd72
     claimed_at: '2026-12-01T09:45:00Z'
