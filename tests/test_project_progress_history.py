@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import subprocess
 import sys
@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from project_progress_history import history, task_counts
+from project_progress_history import history, rolling_cutoffs, task_counts
 from build_digest_email_v2_impl import project_progress_history_section
 
 
@@ -39,3 +39,11 @@ def test_email_uses_actual_points_and_archive_link():
     assert "50%" in html and "75%" in html and "+1" in html
     assert "/admin/dead-air" in html
     assert "unavailable" in project_progress_history_section(None)
+
+
+def test_rolling_cutoffs_use_elapsed_hours_across_dst():
+    now = datetime(2026, 11, 2, 9, 30, tzinfo=ZoneInfo("America/Los_Angeles"))
+    cutoffs = rolling_cutoffs(now, days=3)
+    assert cutoffs[-1] == now.astimezone(timezone.utc)
+    assert all(b - a == timedelta(hours=24) for a, b in zip(cutoffs, cutoffs[1:]))
+    assert cutoffs[0].astimezone(ZoneInfo("America/Los_Angeles")).hour == 10

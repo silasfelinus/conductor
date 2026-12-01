@@ -97,14 +97,16 @@ tasks:
 - id: t-006
   milestone: m4
   title: 'Daily Dream maintenance: author proposals and verify the canonical pipeline'
-  status: ready
+  status: cancelled
   owner: null
   recurring: true
   passes: 0
   stakes: reversible
-  updated: '2026-11-30T20:21:00Z'
+  updated: '2026-12-01T08:00:00Z'
   depends_on: t-004
   note: >-
+    Owner superseded this recurring creative/delivery obligation on 2026-11-30 PT with a read-only Daily Dream Journal. Historical evidence follows; no further execution.
+
     RAN (conductor scheduled Agent run, session sched-conductor-dc-t006-20260815T063000Z): flagged stale by select_role.py (no RAN/NO-OP marker or updated bump since 2026-08-09). Verified rather than re-derived: today's Pacific (2026-08-14) daily-dream proposal exists (build_dream_proposal.py --check --fetch passes). Checked the last 6 daily-digest.yml runs (2026-08-09 through 2026-08-14): 5/6 succeeded; the one failure (2026-08-12, run 31616582389) was already root-caused and closed out in the 2026-08-13 TALKBACK entry (conductor/t-115, t-116, dream-cycle pattern note) as a stale GitHub Actions re-run replaying a pre-migration workflow file (KR_BASE_URL still kind-robots.vercel.app) rather than a live regression -- main already had the kindrobots.org fix at the time, and every run since has been green. No new signal, no code change needed. The task itself has gone quiet not because the pipeline is unhealthy but because daily-digest.yml's own author_dream_proposal.py step (CLAUDE.md: "a backstop, not the primary path") now produces the day's proposal automatically most days, so this task's own manual-authoring branch simply hasn't had to fire. Re-arming to ready per recurring-task convention; no idea-inventory replenishment needed this pass (proposal pipeline healthy, not a content shortage). CURRENT CONTRACT: read PIPELINE.md. Maintain today's deterministic six-asset proposal, fold in Silas notes, inspect pinned retries, verify Facets/art/digest evidence, and replenish useful idea inventory. Never create Daily Dream objects manually. Only delegated non-dream scheduler cards may advance stage by stage in their home projects. Last consolidated through PRs #1580 and #1581; this pass removes remaining stale project references and extends CI so the old contract cannot return. Merged PR #1583 and completed its post-merge cleanup. Removed stale Daily Dream project contracts, enforced exact seed_facets-v2 six-asset proposals in preflight and the object builder, demoted 14 retired pre-v2 proposals to idea inventory, repaired dead queue links, updated roadmap and project documentation, and validated the pipeline, roadmaps, 63 focused tests, and diff checks. Stitch & Echo remains historical output; no production rows were deleted. Limited the Daily Dream digest to today's current proposal/build and the immediately preceding completed bundle; older completed bundles are no longer emitted in recent_dream_outputs. Added regression coverage for stale legacy history. [...]
 
     [Earlier history (7,140 chars) archived verbatim to projects/dream-cycle/T006-HISTORY.md -- read it there only when you need a specific past cycle. Append new cycles below, one short paragraph each.]
@@ -515,14 +517,15 @@ tasks:
 - id: t-035
   milestone: m4
   title: 'Daily improvements: ship five changes and close out their canonical roadmap tasks'
-  status: ready
+  status: cancelled
   recurring: true
-  daily_commitment: true
   daily_last_checked: '2026-11-30'
   passes: 0
   stakes: reversible
-  updated: '2026-11-30T11:00:00Z'
+  updated: '2026-12-01T08:00:00Z'
   note: >-
+    Owner superseded this recurring creative/delivery obligation on 2026-11-30 PT with a read-only Daily Dream Journal. Historical evidence follows; no further execution.
+
     HISTORICAL DAILY CONTRACT (Silas, 2026-10-02): every day's digest carries FIVE new project
     pitches, biased to free-to-play ideas that need no LLM at runtime (Kind Robots has a lot
     locked behind LLM API access; authoring tokens and image generation are plentiful). Silas
@@ -680,11 +683,13 @@ tasks:
 - id: t-039
   milestone: m4
   title: 'Verify daily delivery ledger PR, Pacific merge date and exact-head CI evidence'
-  status: ready
+  status: cancelled
   passes: 0
   stakes: reversible
-  updated: '2026-10-13T11:07:44Z'
+  updated: '2026-12-01T08:00:00Z'
   note: >-
+    Owner superseded this recurring creative/delivery obligation on 2026-11-30 PT with a read-only Daily Dream Journal. Historical evidence follows; no further execution.
+
     Kaizen from conductor#6117. The first real build-first docket was manually verified against live GitHub: five distinct gameplay additions merged October13PT, with33 completed passing checks each. daily_project_deliveries.validate currently validates evidence URL/SHA shapes, not source truth. Add a read-only verification command that confirms merged PR and claimed merge SHA, exact implementation head check completion, and Pacific-day attribution, with fixtures for stale heads, prior-day merges, pending/red CI and duplicate implementation evidence. Keep ordinary unit CI network-independent, retain current human gates and do not deploy/send/change source systems. Existing historical dockets must remain intact; an unavailable connector is verification pending, never fake success.
 - id: t-040
   milestone: m4
