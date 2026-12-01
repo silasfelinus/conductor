@@ -153,3 +153,51 @@ subjects:
             "sourceLedger": "new-origin.yaml",
         }
     }
+
+
+def test_lair_assets_exactly_match_six_existing_ledgers():
+    import yaml
+
+    assets = []
+    for path in sorted(module.PROJECT.glob("LAIR-ARENAS-*-ROUND-1.yaml")):
+        ledger = yaml.safe_load(path.read_text())
+        assert ledger["is_public"] is False
+        assert len(ledger["subjects"]) == 8
+        for subject in ledger["subjects"]:
+            assert subject["size"] == "1152x768"
+            assets.append(subject["asset"])
+    assert len(assets) == len(set(assets)) == 48
+    assert set(assets) == set(module.LAIR_STAGES_BY_ASSET)
+    assert not set(assets) & set(module.STAGES_BY_ASSET)
+
+
+def test_lair_receipts_are_opt_in_and_require_exact_private_media_proof(tmp_path):
+    import yaml
+
+    asset = "every-villain-tactics/maps/lair-accident-fire"
+    subject = {
+        "asset": asset,
+        "size": "1152x768",
+        "jobs": {"krea2": 123},
+        "art": {"krea2": {"status": "DONE", "art_image_id": 456}},
+    }
+    ledger = {"is_public": False, "subjects": [subject]}
+    path = tmp_path / "lairs.yaml"
+    path.write_text(yaml.safe_dump(ledger))
+    assert module.receipts_from_ledgers(tmp_path, include_lairs=True) == {}
+    subject["media_proof"] = {"krea2": {
+        "status": "VERIFIED", "art_job_id": 123, "art_image_id": 456,
+        "downloaded_bytes": 1234, "width": 1152, "height": 768,
+        "aspect_match": True, "blank_check": "PASS", "pixel_sha256": "a" * 64,
+    }}
+    path.write_text(yaml.safe_dump(ledger))
+    assert module.receipts_from_ledgers(tmp_path) == {}
+    assert module.receipts_from_ledgers(tmp_path, include_lairs=True) == {
+        "lair-accident-fire": {
+            "artKey": asset, "jobId": 123, "imageId": 456, "sourceLedger": "lairs.yaml",
+        }
+    }
+    subject["media_proof"]["krea2"]["width"] = 768
+    path.write_text(yaml.safe_dump(ledger))
+    with pytest.raises(ValueError, match="wrong dimensions"):
+        module.receipts_from_ledgers(tmp_path, include_lairs=True)

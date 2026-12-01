@@ -65,10 +65,16 @@ STAGES_BY_ASSET = {
     "every-villain-tactics/maps/prophecy-auction": "prophecy-auction",
     "every-villain-tactics/maps/rumor-after-midnight": "rumor-after-midnight",
 }
+LAIR_STAGES_BY_ASSET = {
+    f"every-villain-tactics/maps/lair-{family}-{affinity}": f"lair-{family}-{affinity}"
+    for family in ("accident", "magic", "tech", "mutant", "alien", "psychic")
+    for affinity in ("fire", "air", "earth", "water", "discipline", "genius", "birthright", "social")
+}
 HASH = re.compile(r"^[a-f0-9]{64}$")
 
 
-def receipts_from_ledgers(ledger_dir: Path) -> dict[str, dict[str, str | int]]:
+def receipts_from_ledgers(ledger_dir: Path, *, include_lairs: bool = False) -> dict[str, dict[str, str | int]]:
+    stage_map = {**STAGES_BY_ASSET, **LAIR_STAGES_BY_ASSET} if include_lairs else STAGES_BY_ASSET
     results: dict[str, dict[str, str | int]] = {}
     for ledger_path in sorted(ledger_dir.glob("*.yaml")):
         ledger = yaml.safe_load(ledger_path.read_text(encoding="utf-8")) or {}
@@ -78,7 +84,7 @@ def receipts_from_ledgers(ledger_dir: Path) -> dict[str, dict[str, str | int]]:
             if not isinstance(subject, dict):
                 continue
             asset = subject.get("asset")
-            stage = STAGES_BY_ASSET.get(asset)
+            stage = stage_map.get(asset)
             if stage is None:
                 continue
             for lane, proof in (subject.get("media_proof") or {}).items():
@@ -148,8 +154,9 @@ def main() -> int:
     parser.add_argument("--ledger-dir", type=Path, default=PROJECT)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--include-lairs", action="store_true", help="Include authenticated dedicated lair receipts alongside origins.")
     args = parser.parse_args()
-    generated = render_typescript(receipts_from_ledgers(args.ledger_dir))
+    generated = render_typescript(receipts_from_ledgers(args.ledger_dir, include_lairs=args.include_lairs))
     if args.check:
         if not args.out or not args.out.is_file():
             parser.error("--check requires --out pointing to an existing file")
