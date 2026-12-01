@@ -6,6 +6,15 @@
 # Each source is the shipped media file; the keeper is composited back onto the full-resolution
 # original inside the mask box only, then re-encoded to the same /images/slime-city/ file name.
 # Submit/refresh with scripts/enqueue_art_requests.py (dry run by default; --live; --status).
+# Round 1 result (2026-12-01 UTC): desktop A (job 79966, ArtImage 283371) came back with the woman
+# almost unchanged; Kontext kept the masked figure. The other tablet/mobile cells (79968-79971) were
+# cancelled before they ran. Round 2 erases the figure from each source first (an ellipse filled with
+# the tank's median lime, blurred, light noise: desktop 1285,425-1500,735; tablet 250,575-445,840;
+# mobile 120,705-345,1000 px), then a masked Kontext edit paints a mutant into the empty tank.
+# Round 2 was posted straight to /api/comfy/kontext/enqueue because its sources are local files, not
+# served URLs: jobs 79975/79976 desktop, 79977/79978 tablet, 79979/79980 mobile (priority 1000),
+# masks desktop [0.655, 0.38, 0.79, 0.70], tablet [0.195, 0.35, 0.385, 0.535],
+# mobile [0.10, 0.355, 0.33, 0.535].
 round: slime-city-gutter-glam-tank-edit-1
 project_slug: slime-city
 designer: Slime City Gutter Glam tank edit
@@ -42,8 +51,8 @@ subjects:
     kontext-tank: 79966
   art:
     kontext-tank:
-      status: PENDING
-      art_image_id: null
+      status: DONE
+      art_image_id: 283371
 - key: gene-riot-desktop-tank-b
   lane: kontext-tank
   entity: key-art
@@ -63,7 +72,7 @@ subjects:
     kontext-tank: 79967
   art:
     kontext-tank:
-      status: PENDING
+      status: RUNNING
       art_image_id: null
 - key: gene-riot-tablet-tank-a
   lane: kontext-tank
@@ -84,7 +93,7 @@ subjects:
     kontext-tank: 79968
   art:
     kontext-tank:
-      status: PENDING
+      status: CANCELLED
       art_image_id: null
 - key: gene-riot-tablet-tank-b
   lane: kontext-tank
@@ -105,7 +114,7 @@ subjects:
     kontext-tank: 79969
   art:
     kontext-tank:
-      status: PENDING
+      status: CANCELLED
       art_image_id: null
 - key: gene-riot-mobile-tank-a
   lane: kontext-tank
@@ -126,7 +135,7 @@ subjects:
     kontext-tank: 79970
   art:
     kontext-tank:
-      status: PENDING
+      status: CANCELLED
       art_image_id: null
 - key: gene-riot-mobile-tank-b
   lane: kontext-tank
@@ -147,5 +156,5 @@ subjects:
     kontext-tank: 79971
   art:
     kontext-tank:
-      status: PENDING
+      status: CANCELLED
       art_image_id: null
