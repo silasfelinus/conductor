@@ -126,7 +126,7 @@ The query cannot select the mature slot. For an API key, the server picks the ge
 
 ### Automated re-run
 
-kind_robots#6277 adds `utils/scripts/probeMonstriqueProduction.ts`. It is anonymous only and not in CI, and it re-runs checks 1–5, the anonymous half of check 6, and the achievement check: 88/88 passed against `fa1e395d`.
+kind_robots#6278 adds `utils/scripts/probeMonstriqueProduction.ts`. It is anonymous only and not in CI, and it re-runs checks 1–5, the anonymous half of check 6, and the achievement check: 88/88 passed against `fa1e395d`.
 
 ```
 NODE_USE_ENV_PROXY=1 npx tsx utils/scripts/probeMonstriqueProduction.ts --base https://kindrobots.org
