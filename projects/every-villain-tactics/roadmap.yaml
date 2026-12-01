@@ -49,6 +49,11 @@ notes_from_silas: |
   reveals (especially minions and lieutenants) through durable ArtJobs.
   Rewrite the dim front/splash as saturated, kinetic comic-book art.
   Live feedback: https://github.com/silasfelinus/kind_robots/issues/4407#issuecomment-6838918339
+  2026-12-01 PT: Preset Crossfire matchups are narrated retrospectively by
+  named supporting characters on both sides, with an authored primary voice,
+  personality-specific knowledge and bias, and at least one complete idiot
+  narrator run. Preserve actual outcomes, existing identities and saves.
+  See NARRATOR-REWRITE.md and t-055–t-062.
 # Playtest-readiness requirements: docs/agents/main-game-standard.md (project acceptance ownership).
 milestones:
   - id: m1
@@ -399,7 +404,7 @@ tasks:
     milestone: m4
     title: "Adversarial full-campaign tests and rendered cross-device QA"
     status: waiting
-    depends_on: [t-006, t-009, t-011, t-012]
+    depends_on: [t-006, t-009, t-011, t-012, t-062]
     owner: null
     passes: 0
     stakes: reversible
@@ -972,3 +977,75 @@ tasks:
       KR a3989db9ddd1944f36c8f120ec13bfa8f4371b68 implements eight Psychic crew specialists: nightmare entry damage and civilian rescue counter, temporary lifted cover and receipt counter, secret suppression, grief movement surcharge, one-obstruction shelf phase, predicted movement mark, timed raven strike, and explicit basic-shot decoy redirection. Eight loyalty/defection exchanges, saved warnings, accessible labels, shot preview parity and canonical roster/effect regressions. Original eight group portraits exist. Partial: dedicated warning/pose art, precise canonical counter refinements and earned/rendered acceptance. CI pending.
 
       KR #6287 merged 5a422c713d39999bdf46436a778e633f26264f8b; all eleven exact-head workflows and branch janitor passed. Eight Psychic crew mechanics on main, completing all 48 specialist implementations. Dedicated art, precise counter refinements and earned/rendered acceptance remain.
+  - id: t-055
+    milestone: m3
+    title: "Implement fixed-cast storyteller framework and complete idiot-narrator pilot"
+    status: ready
+    depends_on: [t-030, t-031]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Assign a stable named supporting narrator on each side and explicit primary narrator per route/viewpoint. Use real opening, transition, triggered, debrief and earned ending facts; separate commentary from mechanics and character dialogue. Add speaker art and captions, no runtime LLM, keep old saves and generic/one-shot/editor behavior. Build and play the complete Monolith/Cornerstone pilot with hero-mode Sterling as the absurd primary storyteller in the Monolith-villain preset; Groundtruth is the countervoice. See NARRATOR-REWRITE.md. Preserve all existing combat cast slots. Test both perspectives, defeats, choices, skipped dialogue and save round-trip.
+  - id: t-056
+    milestone: m3
+    title: "Accident: rewrite eight fixed-cast campaigns as character-narrated stories"
+    status: waiting
+    depends_on: [t-055]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Author eight canonical Accident leads with two named supporting storytellers and deliberate primary voice per viewpoint. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency.
+  - id: t-057
+    milestone: m3
+    title: "Mutant: rewrite eight fixed-cast campaigns as character-narrated stories"
+    status: waiting
+    depends_on: [t-055]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Author eight canonical Mutant leads with two named supporting storytellers and deliberate primary voice per viewpoint. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency.
+  - id: t-058
+    milestone: m3
+    title: "Technology: rewrite eight fixed-cast campaigns as character-narrated stories"
+    status: waiting
+    depends_on: [t-055]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Author eight canonical Technology leads with two named supporting storytellers and deliberate primary voice per viewpoint. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency.
+  - id: t-059
+    milestone: m3
+    title: "Magic: rewrite eight fixed-cast campaigns as character-narrated stories"
+    status: waiting
+    depends_on: [t-055]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Author eight canonical Magic leads with two named supporting storytellers and deliberate primary voice per viewpoint. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency.
+  - id: t-060
+    milestone: m3
+    title: "Alien: rewrite eight fixed-cast campaigns as character-narrated stories"
+    status: waiting
+    depends_on: [t-055]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Author eight canonical Alien leads with two named supporting storytellers and deliberate primary voice per viewpoint. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency.
+  - id: t-061
+    milestone: m3
+    title: "Psychic: rewrite eight fixed-cast campaigns as character-narrated stories"
+    status: waiting
+    depends_on: [t-055]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Author eight canonical Psychic leads with two named supporting storytellers and deliberate primary voice per viewpoint. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency.
+  - id: t-062
+    milestone: m4
+    title: "Verify all 48 storyteller matchups and narrator-specific full-run acceptance"
+    status: waiting
+    depends_on: [t-056, t-057, t-058, t-059, t-060, t-061]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Audit the full narrator matrix (48 presets × two perspectives × six chapters) and both sides' support identities, all actual outcome branches and speaker art. Require an earned complete idiot-narrator run, not just a funny opening. Play seeded runs, inspect real transcripts for voice, humor, dramatic timing and unrevealed secrets, validate legacy saves, accessibility, 390/768/1440/XL layout and absence of narrator-caused state changes. Coordinate with t-009 and t-013; no publication approval implied.

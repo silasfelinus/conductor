@@ -62,3 +62,7 @@ Read `projects/comet-city-academy/IDENTITY-SYSTEM.md`, `DESIGN-BRIEF.md`, `roadm
 ## Completion
 
 One complete end-to-end battle before expanding. Track actual authored scene and asset coverage for all 192 arcs and 48 bespoke six-mission scripts. Seeded adversarial tests, editor safety, permissions, saved RNG, endings, phones/tablets/desktops/XL and keyboard/gamepad/motion. First route is `/admin/every-villain-tactics`; human subjective acceptance and public release/community sharing are separate gates.
+
+## Scripted matchup storytellers (2026-12-01 PT)
+
+The 48 fixed-cast personal Crossfire routes now require retrospective storytelling by named sidekicks/henchpeople, with a different voice on each side and an authored primary storyteller per route/viewpoint. See [NARRATOR-REWRITE.md](NARRATOR-REWRITE.md) for the authoritative scope, voice contract, pilot and test matrix. Existing tactical facts, canonical identities, character dialogue, saves, generic campaign, one-shot and editor semantics remain intact. This supersedes narratorless scripted-matchup presentation only; it does not replace the separate 30-day Prom of Doom RPG.
