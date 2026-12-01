@@ -1769,11 +1769,11 @@ tasks:
   - id: t-107
     milestone: m8
     title: "Burrow Buddy depth slice 2: Spring and Summer"
-    status: review
-    owner: worker
+    status: done
     claimed_by: krarcade-t107-20261201-70e5c3
     claimed_at: '2026-12-01T11:25:00Z'
-    updated: '2026-12-01T11:30:00Z'
+    updated: '2026-12-01T19:25:00Z'
+    implementation_pr: 'silasfelinus/kind_robots#6317'
     passes: 0
     stakes: reversible
     depends_on: t-106
@@ -1800,10 +1800,12 @@ tasks:
 
       #6312 merged green; 39 Chromium screenshots inspected (artifact 15475635026). Follow-up 4a2002250984784bb7b292978413aaffa6ce86af explicitly runs soil/boss/save suite in CI, fixes final-life race and obstacles in pilot steering, and requires genuine six-garden Spring input replay on fresh engine, including all Thimble phases. Replay and candidate progress uploaded as evidence. Do not close until this actual run passes; no human gate.
 
+      2026-12-01 PT: kind_robots#6317 merged as e6938fa27b0c5fff53beff607793d9e1beb039c4 after every latest-head check passed on 3bb31880 (contract shards 1-4, contract verifiers, the cabinet Chromium job running the soil/boss/save suite and the Spring replay, TypeScript, Prettier, layout and viewport). The attract pilot alone died in gardens 3-4 on every seed, so the test now runs a deterministic backtracking search over ordinary controller states (rewind before a death, try a short held detour, keep it only when Buddy survives well past it). Seed 1 clears Spring with legitimate rising-edge input only: all six gardens restored, Queen Thimble phases 1-3, Summer reached with a life left, and the 8137-frame stream replays exactly on a fresh engine. Assertions were not weakened. With the gardens, objectives, snail/firefly, both grumps, Potting Shed, surface garden, saves and the 39 inspected screenshots already merged, slice 2 is complete. Production deployment unverified.
+
   - id: t-108
     milestone: m8
     title: "Burrow Buddy depth slice 3: Autumn, Winter and the deep"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-107
