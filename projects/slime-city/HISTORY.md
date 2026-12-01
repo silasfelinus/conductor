@@ -1875,3 +1875,9 @@ Silas played a two-player VS duel on iPad and desktop, 2026-11-22 PT: hands hidd
 <!-- note:end t-072 -->
 
 2026-11-29 PT: Silas closed JOURNEY ("not fun and confusing"; may return under a different look). kind_robots#6165 gates the story and city screens behind `SLIME_JOURNEY_OPEN = false`, hides the tab, title tile, Continue, import offer and Scrapbook, shelves the *Called Out* quest and 12 JOURNEY achievements (rows deactivated, earned records kept; Slime City at 7 live achievements on the ratchet), and keeps all code and saves. t-009 cancelled.
+
+## t-082 — Slime City Radio: six stations, admin audio-set studio, sample run of 20 songs and 20 scenes
+
+<!-- note:begin t-082 -->
+Owner-directed 2026-12-01 PT (CONTROL slime-city LATEST SLIME CITY RADIO). kind_robots /admin/slime-city-radio: SlimeRadioEntry and SlimeRadioAudio (additive migration), songs on ACE-Step via ArtJob, scenes voiced with voice cards plus procedural effects, line/genre lyric editor, pitch/script/audio scene editor, create and edit, station mode. Canon set, pitches and cast in projects/slime-city/RADIO.md. Done when 20 song renders and 20 voiced scenes exist and verify as playable audio. Admin-private; public in-game radio is a separate, later decision. DONE 2026-12-01: kind_robots#6281 merged and deployed; production sample run verified by download plus ffprobe. 20/20 songs are ACE-Step mp3s (ArtJobs 80239-80258, 120-200 s each, mean -14 dB); 20/20 scenes are voiced 24 kHz WAVs (41-80 s, mean -21 to -30 dB). Follow-ups, not blockers: loudness-normalize scenes toward the songs; reference-audio voice cloning as a true voice-LoRA engine; t-083.
+<!-- note:end t-082 -->
