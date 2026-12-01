@@ -1283,3 +1283,21 @@ tasks:
       record verdicts in anarkissArtCuration.json, and verify image delivery.
       Crew poster and boss portraits (ANARKISS-ROUND-1) are out of scope.
       No deployment, schema or economy change authorized.
+  - id: t-076
+    milestone: m4
+    title: 'Deliver original illustrated achievements and settings controls on the Slime City splash'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-11-30 PT. Kind Robots PR #6264 removes the arcade
+      overline and Meat tagline clause, moves the Alpha notice into a jagged
+      badge and modal, and replaces SVG controls with existing generated art
+      fallbacks. Dedicated Krea 2 art in art/TITLE-CONTROLS-ROUND-1.yaml
+      must be rendered, curated, and wired into utils/slimeCity/artManifest.ts
+      under ui/achievements-control and ui/settings-control. Verify delivered
+      image bytes, guest and account access, popup open/close and feedback
+      link, and layout at 390/768/1440 widths on the normally deployed build.
+      No publication, deployment, schema or economy changes authorized.
