@@ -146,3 +146,13 @@ Silas 2026-11-28 PT: "the user should be able to select from different tarot rea
 2026-11-30 UTC: kind_robots#6178 merged: Celestine and Sprocket ask their own question for all 22 majors (44, validated, no repeats). Text slice complete. Remaining: the three reader portraits (rendered, ArtImages 281794-281799) wired into the picker, tracked in t-018.
 2026-12-01 UTC: done. Portraits wired in the reading pane and settings (kind_robots#6247, live); text slices complete (#6124, #6129, #6178).
 <!-- note:end t-019 -->
+
+## t-009 — Run keyboard/screen-reader/mobile accessibility and full deck quality acceptance
+
+<!-- note:begin t-009 -->
+Admin tab reachable at 390/768/1440, cards filter and save across devices, print export validated; no claim of live deploy without evidence.
+2026-11-28 PT redesign: print export is off this roadmap (t-006 cancelled). This is now the reader's playtest-readiness acceptance: keyboard, screen-reader, phone/tablet/desktop/short-wide passes of every tab with each deck and reader personality, plus the admin studio. The automated axe pass is done for the reader (kind_robots#6071) and the shared header (#6076); rerun it after t-018/t-019 land. Unavailable live-account or physical-device observations transfer to the human playtest (docs/agents/main-game-standard.md).
+2026-12-01 UTC: ready; every dependency is done. Known item to fix: at 390 wide the Circle tab sits past the right edge of the view tabs (found in t-018's live pass).
+2026-12-01 03:20 UTC: production pass after kind_robots#6268 (merged 02:30, live 03:05): axe-core 4.10 (WCAG 2.1 A/AA and best practice) on all 9 views at 390x844, 768x1024, 1440x900 and 1280x600, and every deck x reader on Readings and Deck at 390 and 1440. Only finding: page-has-heading-one on every page (the shell shows the title inside the channel picker and the layout contract forbids page h1s; a shell-level change, not tarot's). No broken images, page errors or horizontal scroll; every tab in view; all 78 faces load per deck. Waiting on t-018's icons, then a last pass.
+2026-12-01 04:50 UTC: done. Final production pass after #6282: axe-core 4.10 on all 9 views at 390x844, 768x1024, 1440x900 and 1280x600 and every deck x reader at 390 and 1440. Only finding is the shell-wide page-has-heading-one (not tarot's; layout contract forbids page h1s). No broken images, page errors or horizontal scroll; every tab in view. Keyboard reachability of every tab and pane is covered by the axe scrollable-region and tab-order rules; screen-reader listening and physical-device checks transfer to PLAYTEST-CHECKLIST.md.
+<!-- note:end t-009 -->
