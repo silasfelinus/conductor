@@ -1632,7 +1632,7 @@ tasks:
   - id: t-099
     milestone: m8
     title: "Rover Ramble depth slice 2: The Tow Train, outposts, Rime and Cinder"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-098
@@ -1641,10 +1641,9 @@ tasks:
       Unblocked: t-098 (slice 1) shipped in kind_robots#3854.
 
       Tow train delayed trajectory, cargo and goodwill, three functional pods, outpost garage, validated moon-start checkpoint saves and regression tests staged at ea65cc486321129c1e3af707a2eb35e027f47272 on worker/kr-arcade-t099-tow-train-c6a81d. Partial t-099: Rime and Cinder terrain, guardians, remaining garage upgrades and pod types remain. Requeue after verified green merge.
-    updated: '2026-12-01T04:42:36.718Z'
-    owner: worker
-    claimed_by: krarcade-t099-20261201-c6a81d
-    claimed_at: '2026-12-01T04:28:49.034Z'
+
+      Verified kind_robots#6292 merged (cc7527451a62692d93db2f1ee36a7e60a6f7a79f); final head 058500f2b741aeb6f2b52332207be852691a2d92 passed all substantive CI including TypeScript, contract shards, cabinet Chromium and viewport. Tow Train, garage and checkpoint saves landed. Remaining Rime/Cinder terrain and Guardians, lamp/magnet pods and garage upgrades are still t-099 scope. No deployment asserted.
+    updated: '2026-12-01T05:28:25.731Z'
 
   - id: t-100
     milestone: m8
