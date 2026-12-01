@@ -847,19 +847,18 @@ tasks:
   - id: t-042
     milestone: m6
     title: "Gen-2 3-h: Hollow Cider House"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     claimed_by: 20261201T024900Z-plumber-cider-62fa91
     claimed_at: '2026-12-01T02:49:00Z'
-    updated: '2026-12-01T02:49:00Z'
+    updated: '2026-12-01T02:53:38Z'
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 3-h; new authored course, not a reused placeholder.
-      3-h Hollow Cider House (Hush House, new, 4 min). Exit logic: doors "ferment". A door changes its destination whenever a teacup haunt passes through it. Follow one particular haunt, the chipped one, through the house to the exit. Mid: the vat room. Sub: the attic still. Gear: the chipped haunt detours past it once. Normal exit only. Wildwater, "Bubbling Over": cider rises as a buoyant liquid she can launch out of for very high jumps. Test: a six-door chase in which a second haunt tries to scramble the doors.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 3-h; new authored course, not a reused placeholder. 3-h Hollow Cider House (Hush House, new, 4 min). Exit logic: doors "ferment". A door changes its destination whenever a teacup haunt passes through it. Follow one particular haunt, the chipped one, through the house to the exit. Mid: the vat room. Sub: the attic still. Gear: the chipped haunt detours past it once. Normal exit only. Wildwater, "Bubbling Over": cider rises as a buoyant liquid she can launch out of for very high jumps. Test: a six-door chase in which a second haunt tries to scramble the doors. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      App branch worker/save-the-plumber-t-042-cider-62fa91 at c290448d adds six authored rooms with timed chipped-guide and decoy haunt door rewiring, vat checkpoint, sealed attic still with ladder Gear, and normal-only map progression. Input regressions cover stale door, six-door clear, decoy scramble, checkpoint and map gating; room geometry and diff inspected. Runtime CI pending. Partial: actual haunt transitions between rooms and Gear detour timing, Bubbling Over liquid launch, attic Gear/respawn/revisit replay, artwork, first-clear timing and device acceptance remain.
   - id: t-043
     milestone: m6
     title: "Gen-2 3-3: Firefly Canopies"
