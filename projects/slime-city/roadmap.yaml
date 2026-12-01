@@ -1466,3 +1466,60 @@ tasks:
       slime-city/evolutions/<id>@2/@3) and verify image delivery. No
       deployment, schema or economy change authorized.
     updated: '2026-12-01T10:30:00Z'
+  - id: t-087
+    milestone: m2
+    title: "Apply the numeric notes from Silas's second card-review batch (Todos #1358-#1417)"
+    status: claimed
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      Silas, 2026-12-01 PT, admin card review portal: 60 notes on Riot,
+      Undertow, Exchange, Catgirls, Bloodfairies and Ironjaw cards. This task
+      is the pure numbers half (stats, spell power, Volatile bursts, swarm),
+      e.g. Splice Runner 5/8 at L2, Flaming High Diver Volatile 3/6/9, Thunder
+      Sheet Volatile 15 at L3, Pocket-Sized Problem swarm +1/+2/+3. Rules
+      reworks go to t-088; character redesigns and repaints to t-089.
+
+      Full history: projects/slime-city/HISTORY.md#t-087
+    owner: worker
+    claimed_by: claude-2026-12-01T12-00-00Z-slime-review-two
+    claimed_at: '2026-12-01T12:00:00Z'
+    updated: '2026-12-01T12:00:00Z'
+  - id: t-088
+    milestone: m2
+    title: "Card-review batch two: rules, text and glossary notes (Todos #1358-#1417)"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-087]
+    playtest_iteration: true
+    note: >-
+      The rules half of Silas's second review batch. Apply each note at the
+      card's Clash handler, its text and the glossary, with tests; the full
+      list is in projects/slime-city/HISTORY.md#t-088. No deployment, schema
+      or economy change authorized.
+
+      Full history: projects/slime-city/HISTORY.md#t-088
+    updated: '2026-12-01T12:00:00Z'
+  - id: t-089
+    milestone: m2
+    title: "Card-review batch two: character redesigns, renames and repaints (Todos #1384, #1389, #1390, #1395, #1407, #1412, #1416, #1417)"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-087]
+    playtest_iteration: true
+    note: >-
+      Eight cards Silas asked to rebuild as characters, rename or repaint
+      (Pipe Seer missing art, Catnip Tripwire, Surgical Piercers, Feedback
+      Wire, Audience Volunteer Sash, Needle-Wire Antenna, Tithe Flagstone,
+      Backstreet Organ Donor). Follow the t-085 pattern: new identity and
+      mechanics in kind_robots, repaints queued in a priority ledger
+      (pre-approved under the standing Slime City art direction). Details in
+      projects/slime-city/HISTORY.md#t-089. No deployment, schema or economy
+      change authorized.
+
+      Full history: projects/slime-city/HISTORY.md#t-089
+    updated: '2026-12-01T12:00:00Z'
