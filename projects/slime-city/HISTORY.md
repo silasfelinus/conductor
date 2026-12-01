@@ -1956,3 +1956,28 @@ No deployment, schema or economy change authorized.
 - #1417 Backstreet Organ Donor: the three levels' art is discordant; regen increases each level; last breath full heal and +2 power.
 Repaints are pre-approved under the standing Slime City art direction. No deployment, schema or economy change authorized.
 <!-- note:end t-090 -->
+
+## t-091 — Card review #1418-#1427: numbers, draws and wording
+
+<!-- note:begin t-091 -->
+Silas, 2026-12-01 PT, admin card review portal (his words abbreviated):
+- #1419 Emergency Molt: add a draw +1.
+- #1422 Glitterglass Flood: damage should be higher; add a draw +1.
+- #1423 Afterparty First Aid: increase the heal to every hurt ally.
+- #1425 Roadie Megaphone: swarm should be for each ally.
+- #1426 Roadie Megaphone: add a draw +1 as well.
+- #1427 Union Bridgebearer: higher toughness at L3; add +2 power at L3.
+- #1418 Parapet Ghost-Kitten: higher toughness (mechanic and art in t-092).
+- #1424 Earworm Feedback: the snare wording is odd; one consistent phrase (or single word) for stunning the foe across (art in t-092).
+No deployment, schema or economy change authorized.
+<!-- note:end t-091 -->
+
+## t-092 — Card review #1418-#1427: redesigns, new mechanics and repaints
+
+<!-- note:begin t-092 -->
+- #1418 Parapet Ghost-Kitten: first image looks weird; old L2 and L3 become L1 and L2, with a grander L3; gains attack equal to damage taken.
+- #1420 Sterile Alley Wire: "just gear with a gun"; needs a character, a rename and better stats; maybe upgrades cards in the discard pile when played.
+- #1421 Lab Escape Atlas: too conditional; +1 card, upgrade and discard a card, L3 draw 2 discard 1.
+- #1424 Earworm Feedback: L1 reads as Tinkerbell and needs a redo; L3 is not loud enough.
+Repaints are pre-approved under the standing Slime City art direction. No deployment, schema or economy change authorized.
+<!-- note:end t-092 -->
