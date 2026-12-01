@@ -126,19 +126,9 @@ tasks:
     lane: art
     depends_on: [t-003]
     note: >-
-      Ledgers per theme (haunted/goth, evil villain, opulent, kawaii, conventional, treehouse):
-      about 40 archetype items each with directional back views via Kontext, 6-10 seamless
-      textures each, screen backgrounds, contest/quest/achievement art. Conventional set first,
-      then Kontext re-skins per ASSET-PIPELINE.md section 7. Target 240 base items and 1,200+
-      placeable variants. Wire delivered items through t-006.
+      Ledgers per theme (haunted/goth, evil villain, opulent, kawaii, conventional, treehouse): about 40 archetype items each with directional back views via Kontext, 6-10 seamless textures each, screen backgrounds, contest/quest/achievement art.
 
-      2026-11-29 PT queued: art/CATALOG-ROUND-1-ITEMS.yaml (191 isometric floor and tabletop pieces, Z-Image), -WALL.yaml (30 flat wall pieces, krea2), -RUGS.yaml (18 top-down rugs, krea2) and -TEXTURES.yaml (12 more wall and floor textures, krea2), auto_submit at priority 100. Each subject carries keep_lane, asset and abode game metadata (mount floor/surface/wall/rug, footprint, category, symmetry, glow, surface height) so the export script and game manifest come from the ledger. With the 12 pilot pieces and 6 textures that makes 216 pieces and 18 textures. Remaining: export and wire the delivered renders; back views for directional pieces via Kontext once fronts land.
-
-      2026-11-29 PT: the 251 catalog renders are submitted (ArtJob ids in the ledgers) and PENDING on the GPU queue; art/UI-ICONS-AND-TROPHIES.yaml (14 icons, 3 trophies) is queued too. Remaining: once renders land, run scripts/export_bespoke_abode_art.py projects/bespoke-abode/art/*.yaml --kind-robots ../kind_robots --manifest and ship the art in a kind_robots PR, then queue Kontext back views for directional pieces.
-
-      2026-11-30 PT: shipped in kind_robots #6204, #6216, #6233, #6243 and #6254. That covers 242 pieces with dye masks (including 3 contest trophies), 18 rugs, 18 textures, 14 UI icons and 37 Kontext back views. Eleven weak back renders are left out through abode.skip, so those pieces mirror their front. 242 pieces x S/M/L x six palettes per channel clears the 1,200+ placeable-variant target. Textures were three per theme against the 6-10 this task asks for, so art/CATALOG-ROUND-2-TEXTURES.yaml queues 24 more (two wall and two floor per theme, ArtJobs 79764-79787). Remaining: export those with --manifest, check them for seams and ship; then t-016 hands off.
-
-      2026-12-01 PT done. kind_robots #6263 adds 22 round-2 textures (cobweb plaster and pastel tatami left out through abode.skip for tiling seams). Every style now has six or seven room-shell textures, 40 in all with the pilot set. The catalog ships 242 pieces with dye masks, 18 rugs, 14 UI icons, 3 trophies and 37 back views, every one generated.
+      Full history: projects/bespoke-abode/HISTORY.md#t-008
   - id: t-009
     milestone: m2
     title: "Catalog drawer, homes with multiple rooms and account-backed saves"
@@ -232,13 +222,9 @@ tasks:
     lane: qa
     depends_on: [t-007, t-008, t-010, t-011, t-012, t-013, t-014, t-015]
     note: >-
-      Audit against docs/agents/main-game-standard.md, Playwright at 390x844, 768x1024 and
-      1440x900, no overflow or page errors, keyboard and touch placement, reduced motion,
-      colour-blind-safe UI, save round trip. Then playtest handoff.
+      Audit against docs/agents/main-game-standard.md, Playwright at 390x844, 768x1024 and 1440x900, no overflow or page errors, keyboard and touch placement, reduced motion, colour-blind-safe UI, save round trip.
 
-      2026-11-29 PT: standard audit drafted in projects/bespoke-abode/STANDARD-AUDIT.md. Every row is met or not applicable except generated art (row 10), which waits on t-008 renders. Playwright at 390x844, 768x1024 and 1440x900 (including Larger text and high contrast) shows no overflow or page errors.
-
-      2026-12-01 PT done; playtest handoff. Every row of STANDARD-AUDIT.md is Met or Not applicable. After the last art shipped, the 29-check npm run test:bespoke-abode passes, and the Playwright harness at 390x844 (touch), 768x1024 (touch) and 1440x900 shows no document overflow, no art 404s and no page errors. That run covered a furnished room with back views and new textures, a save to a slot, and the Quests, Settings and Collection sheets. Live-only observations (cross-device account restore, audible music, badge awards on a deployed build) move to PLAYTEST-CHECKLIST.md. Public release stays behind t-017.
+      Full history: projects/bespoke-abode/HISTORY.md#t-016
   - id: t-017
     milestone: m3
     title: "Public route and external sharing release"
