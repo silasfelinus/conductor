@@ -1197,13 +1197,15 @@ tasks:
   - id: t-052
     milestone: m3
     title: "Stitch optional scripted Crossfire encounters into Prom with romance-aware storytellers"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261201T2257Z-comet-t052-62a91fbe
     claimed_at: '2026-12-01T22:57:00Z'
-    updated: '2026-12-01T22:57:00Z'
+    updated: '2026-12-01T23:00:37Z'
     depends_on: [t-003, t-016]
     passes: 0
     stakes: reversible
-    note: >-
+    note: |-
       Silas 2026-12-01 PT reminder: scripted Tactics runs are meant to be optionally stitched into Prom of Doom encounters; sidekicks should generally be romanceable and the narrator's perspective must reflect the relationship. Reuse the existing tacticalInterlude bridge and shared Crossfire preset/chapter selectors, coordinating with every-villain-tactics/t-055–t-062. Audit and map all 48 presets to compatible bounded day/night encounters. Each preset has one fixed rival and two authored, generally romanceable adult candidates; introduce and choose one early (target days 1–3, before partner-dependent scenes, preserving solo nights and night-three dilemma), with the other joining the foil. Persist the complementary allocation once for tactics-on and narrative-only paths; pass both identities/roles and actual relationship states to shared selectors. Preserve legacy casts and no forced romance. Then preserve actual player/rival, available roster, injuries, role changes, established story knowledge, calendar, relationship and consent state. Provide a full narrative alternative with tactics off or declined. Romanceable adult identity mapping must be explicit, with canon exceptions and platonic, interested, reciprocated, declined, separated and consensual multi-partner variants; do not treat fixed cast as consent. Resume the host encounter with one validated outcome, no duplicate rewards or forced romance; preserve standalone and RPG saves. Test both early allocations and both roles, incompatible/unavailable cast fallback, old save/resume, victory/defeat/decline, and seeded full RPG paths with tactics on/off. See ../every-villain-tactics/NARRATOR-REWRITE.md. Start with host mapping and existing bridge audit while reusable script support is in development; no task closure until both sides work. No publication approval implied.
+
+      Partial KR 6462cfeea46f4a3c293da5b75cc90f99179b0964: explicit early Monolith Crossfire alliance choice in Prom with illustrated shared hand; choosing Sterling/Groundtruth fixes Cornerstone as rival and stores the complement, independent of romance, contacts, clock and tactical option. Save validator rejects forged allocation or rival replacement, established alliance prevents later rival reroll. Other freecast and legacy runs preserved. Added regression for both choices, tactics on/off, save and invalid cases. Full CI and device verification pending; actual embedded stage mapping, field roster, relationship support and outcome integration remain. Return ready after merge.
