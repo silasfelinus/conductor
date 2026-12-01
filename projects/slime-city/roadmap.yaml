@@ -1407,7 +1407,7 @@ tasks:
   - id: t-082
     milestone: m4
     title: 'Slime City Radio: six stations, admin audio-set studio, sample run of 20 songs and 20 scenes'
-    status: ready
+    status: done
     stakes: reversible
     passes: 0
     depends_on: []
@@ -1421,8 +1421,13 @@ tasks:
       mode. Canon set, pitches and cast in projects/slime-city/RADIO.md.
       Done when 20 song renders and 20 voiced scenes exist and verify as
       playable audio. Admin-private; public in-game radio is a separate,
-      later decision.
-    updated: '2026-12-01T05:35:47Z'
+      later decision. DONE 2026-12-01: kind_robots#6281 merged and deployed;
+      production sample run verified by download plus ffprobe. 20/20 songs
+      are ACE-Step mp3s (ArtJobs 80239-80258, 120-200 s each, mean -14 dB);
+      20/20 scenes are voiced 24 kHz WAVs (41-80 s, mean -21 to -30 dB).
+      Follow-ups, not blockers: loudness-normalize scenes toward the songs;
+      reference-audio voice cloning as a true voice-LoRA engine; t-083.
+    updated: '2026-12-01T09:20:00Z'
   - id: t-083
     milestone: m4
     title: 'Card sound effects: entry, damage taken and hit landed, scaled by card level'

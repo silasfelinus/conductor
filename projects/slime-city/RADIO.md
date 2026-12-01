@@ -195,3 +195,13 @@ A jittery new wave love song about the red dot: the one thing in the universe a 
 - **The Rooftop Dentist** (commercial, Purr FM): A dental office that only operates on rooftops, at night, in the rain. Calico Nine provides a testimonial, Purr FM's sponsor read in its purest form. It's the bargain-basement trust of late-night local radio ads.
 - **Edible Kevlar** (commercial, Foundry Union Radio): The snack that protects you from the inside out. A breakfast-cereal commercial for body armor that you eat, with Forewoman Rivet as reluctant celebrity spokeslizard. The Ironjaw armor mechanic as a jingle-free cereal ad.
 - **Undertow Lost and Found** (skit, Undertow Frequency): The Undertow's lost-and-found hour, in which Sister Sump gently reads out items recovered from the sewers. Each object is a tiny horror story or an unexpected heartbreak. The Man in the Drain calls in to claim something. It's the most Lynch the radio gets.
+
+## Sample run, 2026-12-01 (t-082 done)
+
+Rendered and verified in production by downloading each file and probing it with ffprobe.
+
+- 20 songs: ACE-Step 1.5 turbo mp3s, ArtJobs 80239-80258, 120-200 seconds each, mean loudness
+  about -14 dB.
+- 20 scenes: voiced 24 kHz 16-bit WAVs, 41-80 seconds each, mean loudness -21 to -30 dB.
+  The scenes sit quieter than the songs; a loudness-normalize pass on voiced scenes is the
+  obvious next polish for station mode.
