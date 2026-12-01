@@ -1917,3 +1917,42 @@ Silas, 2026-12-01 PT: "we want to see a bit more widening between evolves, so th
 <!-- note:begin t-085 -->
 Silas, 2026-12-01 PT, through the admin card review portal: 21 notes on Catgirls, Bloodfairies, Ironjaw and Anarkiss cards (his numbers, e.g. Patent Shredder 3/4 then 5/6, Titania 7/14 at L3, Bulldozard 15/12, Moshpit 3/5/8, Amp-Stack 25 at L3). Razor Spurs, Spiked Choker and Safety-Pin Stab are reworked as character fighters (Titania Razorspur, Vesper Choke, Safety-Pin Sniper); Ninth Life Collar becomes the Collar Rep. Repaints: ledger projects/slime-city/art/CARD-REVIEW-2026-12-01.yaml (priority 1000, pre-approved). No deployment, schema or economy change authorized.
 <!-- note:end t-085 -->
+
+## t-088 — Apply the numeric notes from Silas's card review #1388-#1417
+
+<!-- note:begin t-088 -->
+Silas, 2026-12-01 PT, admin card review portal, Todos #1388-#1417. Numbers applied through kind_robots utils/slimeCity/clashCardNotes.ts: fighter stats for Glitter Riot Choir, Scrap Welder, Union Bolt Clamp, Basement Ghost (L3), Blue-Ink Deadfall, Relic Reaper (L3), Greasepaint Fuse Mime (L3) and Thunder Sheet, with level ones held on the shared curve; spell power for Nine Lives No Refunds, Confetti Shrapnel Cannon, Unlicensed Stage Dive, Emergency Overtime, Forge Lightning, Front Row Splash Zone; Volatile bursts Greasepaint Fuse Mime 2/4/6 and Thunder Sheet 3/7/15; Pocket-Sized Problem swarm +1/+2/+3. The sizes of the raises were set by CPU sweep to stay inside the Clash balance guards. No deployment, schema or economy change authorized.
+<!-- note:end t-088 -->
+
+## t-089 — Card review #1388-#1417: rules and text notes
+
+<!-- note:begin t-089 -->
+Silas's notes still to apply after t-088 (his words abbreviated):
+- #1391 Glitter Riot Choir: stronger swarm minions, 1/1, 3/3, two 5/5s (stats done in t-088).
+- #1396 Blood Karaoke Microphone: stunned at -5 power for each.
+- #1398 Emergency Overtime: differentiate from other crews' power-ups (bonus done in t-088).
+- #1401 Collective Bargaining Plate: L3 all allies get +1 power.
+- #1402 Greasepaint Fuse Mime: Volatile share is all at L3 (burst and stats done in t-088).
+- #1403 Madame Blast Radius: clarify adjacent foes (facing, or beside it too).
+- #1405 Mystery Glitter Bomb: much higher damage; 50% to hit another random lane, repeating at 50% up to all five lanes.
+- #1409 Floodlight Sweep: traps are invisible; maybe deactivate all traps and gain life.
+- #1410 Wiretap Restraining Order: draw 1 at all levels.
+- #1411 Blue-Ink Deadfall: L3 skips two strikes (stats done in t-088).
+- #1413 Relic Reaper: always Collect, plus a Prodigal-Sorcerer-style tap that only hits fighters (stats done in t-088).
+- #1414 Call of the Tithe: L2 stuns all lanes including your own, L3 stuns all rival lanes; no damage to your side.
+- #1415 Vow of Silence: the stun is permanent.
+No deployment, schema or economy change authorized.
+<!-- note:end t-089 -->
+
+## t-090 — Card review #1388-#1417: character redesigns, renames and repaints
+
+<!-- note:begin t-090 -->
+- #1389 Catnip Tripwire: fun tripwire-themed rename; instead of attacking or summoning echoes it sets a 2/4/6 damage trap each round in a chosen lane.
+- #1390 Surgical Piercers: rename and stat boost (Bulldoze); gains attack equal to damage taken, all levels.
+- #1395 Feedback Wire: rename and art redo to fit the character; a leeching healer with higher numbers.
+- #1407 Audience Volunteer Sash: remodel as a real character, not gear; large power, low toughness, much higher each round, 50% chance to attack each turn.
+- #1412 Needle-Wire Antenna: character name, art redesign, stats; Undertow is about upgrades: a smallish fighter that also upgrades and discards a card, no discard at L3.
+- #1416 Tithe Flagstone: character, art and stats redesign as a scorch-style dragon: a wussy void at L1, a respectable 6/6, then a 23/16 behemoth that gains power on kills.
+- #1417 Backstreet Organ Donor: the three levels' art is discordant; regen increases each level; last breath full heal and +2 power.
+Repaints are pre-approved under the standing Slime City art direction. No deployment, schema or economy change authorized.
+<!-- note:end t-090 -->
