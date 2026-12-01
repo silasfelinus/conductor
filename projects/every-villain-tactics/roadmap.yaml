@@ -521,8 +521,8 @@ tasks:
   - id: t-021
     milestone: m3
     title: "Ship 48 power-specific playable origin opening battles"
-    status: claimed
-    updated: '2026-12-01T22:25:00Z'
+    status: review
+    updated: '2026-12-01T22:26:00Z'
     depends_on: [t-005, t-017, t-032, t-033]
     passes: 0
     stakes: reversible
@@ -580,6 +580,8 @@ tasks:
       KR ecc396638a126d5888124c3ec04036e8ad4722ce extracts the existing earned origin playthrough driver and adds the nine bespoke early origins, including dynamic legal ally targeting for Valcourt and the clocktower timing mechanic. Asserts the 96 attempts exactly match the canonical 48-stage by two-allegiance matrix and the 48 unique verified arena images. Prior verified baseline 74/78 wins. Full runtime CI pending; no new wins claimed; failures and rendered acceptance remain open.
 
       KR #6153 merged 28319edf8aeba59b6522ac29eb782f0ef3148efb; exact head b3b6a38 all substantive checks green. Job 141329850330 reports 88/96 wins from real spawns, 44/48 stages won in both roles. Ferris Wheel, Bell and Door, Probability of Panic, Equation That Escaped fail in both roles. Partial; origin remediation remains.
+
+      KR 2ef1f1c02520e1de0a33a37f32fc7a09a0fa5578 preserves the original 96 earned origin runs and retries failures with cover-aware movement, adjacent rescue positions, hunkering and combat-first alternatives across four deterministic seeds. Logs every result, intervention, evacuations, surviving squad and turn; protects the previously verified 88 cases. No difficulty changes or forced outcomes. CI pending; do not count new victories or close t-021 without actual results and remaining acceptance.
     owner: worker
     claimed_by: 20261201T2225Z-evt-t021-7e39c8b2
     claimed_at: '2026-12-01T22:25:00Z'
