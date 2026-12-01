@@ -376,11 +376,11 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: ready
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-12-01 07:45:00+00:00'
+    updated: '2026-12-01T11:25:00Z'
     note: |-
       Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
 
@@ -479,6 +479,15 @@ tasks:
       Verified kind_robots#6295 merged at ec780996; all 18 exact-head checks passed on d5e198e8 (Prettier autofix skipped), including maker-contract running the new verifyCabinetSavePlumberRustValve regression. 1-1 Rainy Courtyard secret delivered per GEN2-WORLDS.md: a rivet roller patrols the yard; the rusted valve at the plateau wall refuses wrench and Bottled Storm and opens only to a kicked/thrown roller, unfolding the gutter ledges to the Golden Gear (raised to row 6, proven out of plain reach by verifySavePlumberGears). Real-input replay covers refusal, stun, lift, throw, ledge raise, climb, Gear save and refold on reload. Partial World 1 scope: remaining authored beats (e.g. 1-1 downhill pumpbug finish), painted art and full timing acceptance remain. Production deployment unverified.
 
       Verified kind_robots#6299 merged at eece105c; all 18 applicable checks passed on exact head e5e14b31 (Prettier autofix skipped), including maker-contract running the new verifyCabinetSavePlumberDownhill regression. 1-1 Rainy Courtyard Test delivered per GEN2-WORLDS.md: the pre-goal pillar became a wet hill (8 ramp tiles up, crest, 8 down to the valve); three crest pumpbugs (StageDef.slopeRush) wake in turn once she reaches the hill and charge down the climb, accelerating on the ramp to 3.4 px/tick. Real-input regression covers staggered wake, slope acceleration, standing-still hit, clean bop and a hop-over run that crests and clears 1-1 (autopilot 33.5s vs 210s target). Partial World 1 scope: remaining Test beats, painted art and full timing acceptance. Production unverified.
+
+      App branch worker/save-the-plumber-t-021-pistons-4d27e9 at 26a5d0a082b3f6c4faa3420d04e548f9b6f4e9 replaces Copper Greenhouses final static stepping stones with three independently phased piston decks over a steam-lined recovery trench, fulfilling the authored final Test. Adds opt-in phase offsets, preserves existing piston timings and Overgrowth behavior, and adds actual-input deck-by-deck crossing and no-damage assertions to the existing Maker CI-covered potting-shed suite. Verified 24 rectangular rows and clear deck sweeps, four-file scope; runtime CI pending. Partial World 1 scope: remaining authored beats, full art and timing acceptance. User directed general development focus to World 1 then World 2, not additional partial worlds.
+
+      Verified kind_robots#6311 merged at c241af4a5803ab594b7810e9df15416d0a36c216, exact head d373523a55b84e114c3c65f3968268af25f9ed7c; 19 successful checks, one skipped. Staggered greenhouse piston finale and gameplay replay delivered. Partial World 1 scope; remaining authored beats, route duration, art and device acceptance. Production unverified.
+
+      App branch worker/save-the-plumber-t-021-wheel-b32ad9 at dff5b8f0b968fd78757a1f114995b878239a27fa delivers the missing Buried Meter carried valve wheel requirement: physical pickup in meter shaft, carry through ladder and pipe, no empty-handed bypass activation, wheel consumed on deliberate secret clear, existing key hit/reset behavior reused without repeatable pickup score. Input regression covers refusal, room traversal, pickup and return and final valve/save; long intervening moving-step route still uses a positional fixture and needs continuous replay. Scoped three-file diff and tile placement verified; runtime CI pending. Partial World 1 scope, remaining authored beats, art and duration acceptance.
+    owner: worker
+    claimed_by: 20261201T112244Z-plumber-t021-wheel-b32ad9
+    claimed_at: '2026-12-01T11:22:44Z'
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2–4: campaign segment acceptance"
@@ -728,7 +737,7 @@ tasks:
   - id: t-033
     milestone: m6
     title: "Gen-2 2-3: Glassboat Boneyard"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -742,25 +751,23 @@ tasks:
       kind_robots#6217 merged at b3fa1dbe after all 18 applicable exact-head checks passed on 38c83e51 (Prettier autofix skipped). Delivered the 2-3 secret: the Golden Gear moved from a plain-reach ledge (col 168) into a wreck's crow's nest over the lagoon (col 114 row 6, nest ledge cols 112-116 row 7). A driftwood log rests ashore (col 100). X lifts it, mounted or not, and X throws it. A log thrown into the waterspout (cols 108-110) bobs until she boards, then rises to row 8, holds 240 ticks and sinks. Thrown-elsewhere or dropped logs wash ashore, leaving no crate tile. New StageDef.waterspout and spout deck, with canvas log, plume, mast and nest. The plain-move Gears check now proves the Gear out of reach. Real-input regression verifyCabinetSavePlumberWaterspout (in the Save Plumber contract workflow) covers short jump, lift, wash-ashore, throw, wait, board, ride, nest Gear, sink, reset and autopilot. Gears, Interactions, Levels, Maker, MovementReplay, Preview and all other local Plumber suites passed, and a headless canvas render showed 0 errors. Partial scope, back to ready. Remaining: driftwood throw/ride combined with Gurgle, Ghost Fleet Sails Wildwater and Pearl, course length toward 4.5 min, painted hull/nest art and device evidence. Production deployment unverified.
 
       App branch worker/save-the-plumber-t-033-gurgle-log-6f1a9c at 170fd3120bb6ada040558e3efd7945338339acb6 protects mounted deck support from water detection and removes repeatable log pickup score farming. Existing gameplay regressions now exercise the mounted throw, waterspout ride, nest Gear and saved companion, plus boarding the moving raft, staying aboard over three bob cycles and swimming after leaving it. Scoped diff inspected; CI pending. Partial t-033: Ghost Fleet Sails Wildwater, duration, painted art and device acceptance remain.
-    updated: '2026-12-01T07:34:14Z'
-    owner: worker
-    claimed_by: 20261201T072920Z-plumber-t033-6f1a9c
-    claimed_at: '2026-12-01T07:29:20Z'
+
+      Verified kind_robots#6303 merged at c177eef532689a6dd983c5fe0921ec19791ec2bc, exact head 169aef0dccc5a79e0d459198f3664253cdcd629d. Mounted driftwood/raft route and anti-farming fix merged; 19 successful exact-head checks including prune, one skipped. Remaining Ghost Fleet Sails, course length, painted art and device evidence. Partial scope; production deployment unverified.
+    updated: '2026-12-01T10:01:44Z'
   - id: t-034
     milestone: m6
     title: "Gen-2 2-h: The Lighthouse Hush"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
       Canonical beat sheet: GEN2-WORLDS.md 2-h; new authored course, not a reused placeholder. 2-h The Lighthouse Hush (Hush House, new, 4 min). Exit logic: rooms exist only while the beam lights them. Hitting the lens with Bottled Storm turns the beam and changes which rooms exist. Mid: the keeper's study. Sub: the spiral stair and the oil cellar. Secret (⇢ sky-1): on the beam's third turn, climb past the lamp onto the outside gallery. The Bypass Valve in the lens housing turns the beam into the first updraft spout. Wildwater, "Lamp Out": the house goes dark, only her scarf glows, and wallpaper shades show only as outlines. Test: a lens-timed staircase that exists for two seconds per turn. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
       App branch worker/save-the-plumber-t-034-lighthouse-b8e31f at 7d6fe0905870197eb881c8817f85a3276ee84dd5 authors playable 2-h Lighthouse Hush: four distinct rooms, keeper study midpoint, gust-rotated beam selects accessible door, unlit doors refuse entry, oil cellar hatch/ladder/Gear, Gurgle waits, map and save Gear registration. Real-input normal route regression added to existing overworld CI; rectangular geometry and scoped diff checked, runtime CI pending. Partial t-034: secret third-turn gallery/upspout, timed staircase, Lamp Out Wildwater, full duration and original art/device acceptance remain.
-    claimed_by: 20261201T074806Z-plumber-t034-b8e31f
-    claimed_at: '2026-12-01T07:48:06Z'
-    updated: '2026-12-01T07:51:19Z'
+
+      Verified kind_robots#6305 merged at 2c84cb4ced4bfa991250d46010168afd6ca91e71, exact head c1d59a42a007c5c85e85e6ed8093f69c15e4fefb. Lighthouse normal-route chambers merged; 18 successful exact-head checks, one skipped. Remaining third-turn secret, timed staircase, Lamp Out, duration and art/device acceptance. Partial scope; production deployment unverified.
+    updated: '2026-12-01T10:01:47Z'
   - id: t-035
     milestone: m6
     title: "Gen-2 2-4: Moonpool Locks"

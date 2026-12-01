@@ -49,6 +49,17 @@ notes_from_silas: |
   reveals (especially minions and lieutenants) through durable ArtJobs.
   Rewrite the dim front/splash as saturated, kinetic comic-book art.
   Live feedback: https://github.com/silasfelinus/kind_robots/issues/4407#issuecomment-6838918339
+  2026-12-01 PT: Preset Crossfire matchups are narrated retrospectively by
+  named supporting characters on both sides, with an authored primary voice,
+  personality-specific knowledge and bias, and at least one complete idiot
+  narrator run. Preserve actual outcomes, existing identities and saves.
+  Each scripted lead keeps one authored rival and has two early selectable
+  partner candidates; the chosen one joins the lead, the other joins the foil.
+  Both allocations must be authored for hero/villain perspectives and saved.
+  The same scripted routes must be optionally usable inside Prom encounters;
+  sidekick narrators are generally romanceable adults, with actual relationship
+  state and consent controlling narration. See NARRATOR-REWRITE.md and
+  t-055–t-062; Prom t-052 owns the host integration.
 # Playtest-readiness requirements: docs/agents/main-game-standard.md (project acceptance ownership).
 milestones:
   - id: m1
@@ -399,7 +410,7 @@ tasks:
     milestone: m4
     title: "Adversarial full-campaign tests and rendered cross-device QA"
     status: waiting
-    depends_on: [t-006, t-009, t-011, t-012]
+    depends_on: [t-006, t-009, t-011, t-012, t-062]
     owner: null
     passes: 0
     stakes: reversible
@@ -972,3 +983,81 @@ tasks:
       KR a3989db9ddd1944f36c8f120ec13bfa8f4371b68 implements eight Psychic crew specialists: nightmare entry damage and civilian rescue counter, temporary lifted cover and receipt counter, secret suppression, grief movement surcharge, one-obstruction shelf phase, predicted movement mark, timed raven strike, and explicit basic-shot decoy redirection. Eight loyalty/defection exchanges, saved warnings, accessible labels, shot preview parity and canonical roster/effect regressions. Original eight group portraits exist. Partial: dedicated warning/pose art, precise canonical counter refinements and earned/rendered acceptance. CI pending.
 
       KR #6287 merged 5a422c713d39999bdf46436a778e633f26264f8b; all eleven exact-head workflows and branch janitor passed. Eight Psychic crew mechanics on main, completing all 48 specialist implementations. Dedicated art, precise counter refinements and earned/rendered acceptance remain.
+  - id: t-055
+    milestone: m3
+    title: "Implement fixed-cast storyteller framework and complete idiot-narrator pilot"
+    status: review
+    owner: worker
+    claimed_by: 20261201T1121Z-evt-t055-c9f21d74
+    claimed_at: '2026-12-01T11:21:00Z'
+    updated: '2026-12-01T11:27:00Z'
+    depends_on: [t-030, t-031]
+    passes: 0
+    stakes: reversible
+    note: |-
+      Implement the mandatory early choice between exactly two authored partner/narrator candidates for each fixed rival preset; selected joins lead, complement joins foil. Both allocations and both roles drive actual combat cast, speaker, dialogue and relationship context; version and validate saved allocation while retaining legacy casts. Default primary is the selected partner, with authored opposing-primary exceptions. Use real opening, transition, triggered, debrief and earned ending facts; separate commentary from mechanics and character dialogue. Add speaker art and captions, no runtime LLM, keep old saves and generic/one-shot/editor behavior. Build and play the complete Monolith/Cornerstone pilot with Groundtruth or Sterling as the early selectable partner, the other joining the foil. Require a complete hero-Monolith/Sterling idiot-narrator run; author the rival-side Sterling option for villain-Monolith/Groundtruth and both other branches. See NARRATOR-REWRITE.md. Preserve non-partner cast slots and stable IDs; test both allocations, both perspectives, no duplicated identities, pre-choice spoiler safety, defeats, choices, skipped dialogue and save round-trip. Expose stable, reusable preset/chapter selectors and a bounded host context for standalone or embedded narration; implement the pilot's optional encounter mapping and romance-aware variants (platonic, interested, reciprocal, refusal, separation, consensual multi-partner) based on real state. Coordinate with Prom t-052; do not duplicate its host save/result ownership.
+
+      Partial increment: KR a2723c2770315e26cacf7e515bc1322871b5cf3e implements Monolith vs Cornerstone early Groundtruth/Sterling selection in the illustrated campaign setup, swaps designated combat identities and preserves Granny Mayhem/Rebar, records the chosen identity through saved chapters/retry/validation and adds both storyteller opening voices. Legacy casts unchanged. Six extracted cast assertions passed; integrated four configurations x six chapter regression uses synthetic earned checkpoints and is pending CI. Remaining full narrator/relationship scripts, actual earned full-run pilot, all other candidate pairs and host RPG integration. Return ready after merge, not done.
+  - id: t-056
+    milestone: m3
+    title: "Accident: rewrite eight fixed-cast campaigns as character-narrated stories"
+    status: waiting
+    depends_on: [t-055]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Author eight canonical Accident leads with one fixed rival and two named early selectable partner/storytellers. Author the chosen/complement sides and primary/counter voices for both allocations and both viewpoints; introduce both before commitment, with generally romanceable adult options and separate consent. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both partner allocations, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency. Map all eight to compatible Prom encounters/stages and author context-safe sidekick relationship variants, generally romanceable adults with explicit canon exceptions and genuine platonic outcomes. Do not assume the narrator or opposite side's relationship to the playable lead.
+  - id: t-057
+    milestone: m3
+    title: "Mutant: rewrite eight fixed-cast campaigns as character-narrated stories"
+    status: waiting
+    depends_on: [t-055]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Author eight canonical Mutant leads with one fixed rival and two named early selectable partner/storytellers. Author the chosen/complement sides and primary/counter voices for both allocations and both viewpoints; introduce both before commitment, with generally romanceable adult options and separate consent. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both partner allocations, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency. Map all eight to compatible Prom encounters/stages and author context-safe sidekick relationship variants, generally romanceable adults with explicit canon exceptions and genuine platonic outcomes. Do not assume the narrator or opposite side's relationship to the playable lead.
+  - id: t-058
+    milestone: m3
+    title: "Technology: rewrite eight fixed-cast campaigns as character-narrated stories"
+    status: waiting
+    depends_on: [t-055]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Author eight canonical Technology leads with one fixed rival and two named early selectable partner/storytellers. Author the chosen/complement sides and primary/counter voices for both allocations and both viewpoints; introduce both before commitment, with generally romanceable adult options and separate consent. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both partner allocations, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency. Map all eight to compatible Prom encounters/stages and author context-safe sidekick relationship variants, generally romanceable adults with explicit canon exceptions and genuine platonic outcomes. Do not assume the narrator or opposite side's relationship to the playable lead.
+  - id: t-059
+    milestone: m3
+    title: "Magic: rewrite eight fixed-cast campaigns as character-narrated stories"
+    status: waiting
+    depends_on: [t-055]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Author eight canonical Magic leads with one fixed rival and two named early selectable partner/storytellers. Author the chosen/complement sides and primary/counter voices for both allocations and both viewpoints; introduce both before commitment, with generally romanceable adult options and separate consent. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both partner allocations, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency. Map all eight to compatible Prom encounters/stages and author context-safe sidekick relationship variants, generally romanceable adults with explicit canon exceptions and genuine platonic outcomes. Do not assume the narrator or opposite side's relationship to the playable lead.
+  - id: t-060
+    milestone: m3
+    title: "Alien: rewrite eight fixed-cast campaigns as character-narrated stories"
+    status: waiting
+    depends_on: [t-055]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Author eight canonical Alien leads with one fixed rival and two named early selectable partner/storytellers. Author the chosen/complement sides and primary/counter voices for both allocations and both viewpoints; introduce both before commitment, with generally romanceable adult options and separate consent. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both partner allocations, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency. Map all eight to compatible Prom encounters/stages and author context-safe sidekick relationship variants, generally romanceable adults with explicit canon exceptions and genuine platonic outcomes. Do not assume the narrator or opposite side's relationship to the playable lead.
+  - id: t-061
+    milestone: m3
+    title: "Psychic: rewrite eight fixed-cast campaigns as character-narrated stories"
+    status: waiting
+    depends_on: [t-055]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Author eight canonical Psychic leads with one fixed rival and two named early selectable partner/storytellers. Author the chosen/complement sides and primary/counter voices for both allocations and both viewpoints; introduce both before commitment, with generally romanceable adult options and separate consent. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both partner allocations, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency. Map all eight to compatible Prom encounters/stages and author context-safe sidekick relationship variants, generally romanceable adults with explicit canon exceptions and genuine platonic outcomes. Do not assume the narrator or opposite side's relationship to the playable lead.
+  - id: t-062
+    milestone: m4
+    title: "Verify all 48 storyteller matchups and narrator-specific full-run acceptance"
+    status: waiting
+    depends_on: [t-056, t-057, t-058, t-059, t-060, t-061]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Audit the full narrator matrix (48 presets × two partner allocations × two perspectives × six chapters = 1,152 base chapter contexts) and both sides' actual support identities, all outcome branches and speaker art. Verify exactly one fixed rival, two distinct candidates, early mandatory choice, saved complementary allocations, no double casting, legacy compatibility and no forced romance or unearned knowledge. Require an earned complete idiot-narrator run, not just a funny opening. Play seeded runs, inspect real transcripts for voice, humor, dramatic timing and unrevealed secrets, validate legacy saves, accessibility, 390/768/1440/XL layout and absence of narrator-caused state changes. Also verify 48/48 compatible optional RPG encounter mappings, standalone/embedded script parity, no future-story or romance spoilers, and narrator variants for actual platonic, interested, partnered, declined, separated and consensually non-monogamous states. Validate host resume, no-tactics alternatives, exactly-once outcomes and role/cast/consent continuity with Prom t-052. Coordinate with t-009 and t-013; no publication approval implied.

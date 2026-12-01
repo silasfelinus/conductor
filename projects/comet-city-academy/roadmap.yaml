@@ -624,7 +624,7 @@ tasks:
     milestone: m4
     title: "Verified Prom of Doom production playtest handoff"
     status: waiting
-    depends_on: [t-010, t-018, t-049]
+    depends_on: [t-010, t-018, t-049, t-052]
     owner: null
     passes: 0
     stakes: reversible
@@ -714,11 +714,11 @@ tasks:
       Kind Robots #6121 merged 49276e0ab591943422080fb2979bffe108f603e0; 17 checks successful or appropriately skipped including branch prune; all 48 canonical visual contracts shipped. Partial; art and guest integration/QA remain.
   - id: t-022
     title: "Prom of Doom: rewrite nighttime patrol as player-led missions with authored secrets and roster growth"
-    status: ready
+    status: review
     stakes: reversible
     passes: 0
     source_issue: "silasfelinus/kind_robots#4402"
-    updated: '2026-11-29T20:34:07.805Z'
+    updated: '2026-12-01T09:49:00Z'
     note: |-
       FROM GITHUB ISSUE silasfelinus/kind_robots#4402 (https://github.com/silasfelinus/kind_robots/issues/4402), opened by @silasfelinus on 2026-10-28. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#4402`) so it closes on merge; the bridge closes it otherwise once this task is done.
 
@@ -794,6 +794,11 @@ tasks:
       Kind Robots commit 48c677e7f3f1145ae3b18983d0272c119d0912e1 introduces a third player-led approach, coordinated backup, for expanded incidents from day four. Supported response +2, solo -1, versus rescue +1 and investigation -1; visual-novel mode reserves the first available teammate for the chosen call, potentially leaving others unstaffed. Added selection, outcome narration, save validation and 48-seed regression fixtures. Existing rescue/investigate and day-three crisis rules preserved. Full CI pending. Partial t-022; return ready after green merge.
 
       Kind Robots #6146 merged 2f36759485e7d7bdfc867801d7f14632465e34c0, all 17 exact-head checks successful or appropriately skipped. Coordinated backup approach shipped. Final original issue acceptance audit remains; do not add unrelated scope.
+
+      Kind Robots commit 1e7a98bf1ff6907ee15229fabd075a8d9e67ab2a shares manual dispatch's 1/2/3 follower assignment budget with visual-novel mode, preserving the player's separate lead and coordination reservation. Adds saturated-roster seeded boundary-day regression coverage for distinct assignments, refusal counts and saves. Partial t-022; return ready after green merge for remaining original issue acceptance and visual QA. No local test runner used; CI required.
+    owner: worker
+    claimed_by: 20261201T0945Z-comet-t022-8f41cd72
+    claimed_at: '2026-12-01T09:45:00Z'
   - id: t-023
     title: "Prom of Doom: ingest Oct 29 larger-than-life NPCs and SPECIES henchmen with real art"
     status: ready
@@ -1189,3 +1194,12 @@ tasks:
       Added exact decoded-dimension validation for all twelve original telegraph ArtImages 277786–277797 in the shared private loader, sourced from verified ledger dimensions. Wrong-sized media now fails before attachment or curator review, retaining retry and object URL cleanup. Regression tests cover all 12 valid dimensions and 24 mismatch cases. Kind Robots commit cda72af352a51649c5633269c43d8b2eaad40102. Production DNS resolution failed in this environment and KR_API_TOKEN absent; no new submissions, byte downloads or subjective approvals. Partial scope; return to ready after merge.
 
       Kind Robots #5733 merged e5f4aa1a; eight completed successful workflows including janitor on e70aa6e. Exact dimension validation for twelve private telegraph ArtImages 277786–277797 is shipped, alongside prior 24 atlas mappings and curator controls. Independent private visual curation and live UI verification remain; no new jobs or approvals. Return ready.
+  - id: t-052
+    milestone: m3
+    title: "Stitch optional scripted Crossfire encounters into Prom with romance-aware storytellers"
+    status: ready
+    depends_on: [t-003, t-016]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Silas 2026-12-01 PT reminder: scripted Tactics runs are meant to be optionally stitched into Prom of Doom encounters; sidekicks should generally be romanceable and the narrator's perspective must reflect the relationship. Reuse the existing tacticalInterlude bridge and shared Crossfire preset/chapter selectors, coordinating with every-villain-tactics/t-055–t-062. Audit and map all 48 presets to compatible bounded day/night encounters. Each preset has one fixed rival and two authored, generally romanceable adult candidates; introduce and choose one early (target days 1–3, before partner-dependent scenes, preserving solo nights and night-three dilemma), with the other joining the foil. Persist the complementary allocation once for tactics-on and narrative-only paths; pass both identities/roles and actual relationship states to shared selectors. Preserve legacy casts and no forced romance. Then preserve actual player/rival, available roster, injuries, role changes, established story knowledge, calendar, relationship and consent state. Provide a full narrative alternative with tactics off or declined. Romanceable adult identity mapping must be explicit, with canon exceptions and platonic, interested, reciprocated, declined, separated and consensual multi-partner variants; do not treat fixed cast as consent. Resume the host encounter with one validated outcome, no duplicate rewards or forced romance; preserve standalone and RPG saves. Test both early allocations and both roles, incompatible/unavailable cast fallback, old save/resume, victory/defeat/decline, and seeded full RPG paths with tactics on/off. See ../every-villain-tactics/NARRATOR-REWRITE.md. Start with host mapping and existing bridge audit while reusable script support is in development; no task closure until both sides work. No publication approval implied.

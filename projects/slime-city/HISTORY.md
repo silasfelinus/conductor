@@ -1918,59 +1918,35 @@ Silas, 2026-12-01 PT: "we want to see a bit more widening between evolves, so th
 Silas, 2026-12-01 PT, through the admin card review portal: 21 notes on Catgirls, Bloodfairies, Ironjaw and Anarkiss cards (his numbers, e.g. Patent Shredder 3/4 then 5/6, Titania 7/14 at L3, Bulldozard 15/12, Moshpit 3/5/8, Amp-Stack 25 at L3). Razor Spurs, Spiked Choker and Safety-Pin Stab are reworked as character fighters (Titania Razorspur, Vesper Choke, Safety-Pin Sniper); Ninth Life Collar becomes the Collar Rep. Repaints: ledger projects/slime-city/art/CARD-REVIEW-2026-12-01.yaml (priority 1000, pre-approved). No deployment, schema or economy change authorized.
 <!-- note:end t-085 -->
 
-## t-087 — Apply the numeric notes from Silas's second card-review batch (Todos #1358-#1417)
-
-<!-- note:begin t-087 -->
-Silas, 2026-12-01 PT, admin card review portal, Todos #1358-#1417 (60 notes). Numbers applied here through utils/slimeCity/clashCardNotes.ts: fighter stats for Eel Courier, Splice Runner (5/8 at L2), Union Millwright, Flesh-Ledger Fiend, Glitter Riot Choir, Scrap Welder, Union Bolt Clamp, Basement Ghost, Blue-Ink Deadfall, Relic Reaper, Greasepaint Fuse Mime; spell power for Unrehearsed Pyro Cue, Glitter Cannon, Summons of the Butchers, Merciful Altar, Nine Lives No Refunds, Confetti Shrapnel Cannon, Unlicensed Stage Dive, Emergency Overtime, Forge Lightning, Front Row Splash Zone; Volatile bursts Flaming High Diver 3/6/9, Greasepaint Fuse Mime 2/4/6, Thunder Sheet 3/7/15; Pocket-Sized Problem swarm +1/+2/+3. No deployment, schema or economy change authorized.
-<!-- note:end t-087 -->
-
-## t-088 — Card-review batch two: rules, text and glossary notes (Todos #1358-#1417)
+## t-088 — Apply the numeric notes from Silas's card review #1388-#1417
 
 <!-- note:begin t-088 -->
-Silas's notes still to apply after t-087 (his words abbreviated):
-- #1359 Trapdoor Surprise: the percentage chance takes the same damage, no reduction.
-- #1360 Cannonball Booster: higher boost at all levels, self-damage close to it.
-- #1362 Sparkler Corset: granted Volatile 2/4/6.
-- #1363 Hold My Sequins: drop "seeded"; weapon icon instead of "surge"; explain or remove recoil (glossary link if it hits the boss).
-- #1364 Sewer Watcher: define Trash in the glossary and on the card.
-- #1366 Signal Blackout: a little more damage each level.
-- #1367 Tripwire: much more damage; a second duplicate trap at L3.
-- #1368 Spyglass Visor: no-neighbor power +4/+6/+8.
-- #1369 Drain Sonar: upgrade and discard a card in your hand instead of draw, at each level.
-- #1370 Rubber Drysuit: remove the no-foe limit.
-- #1371 Tithe-Bell Ringer: no max 10.
-- #1372 Butcher-Priest: drop "kill it" from "kill it and gain +2/+3".
-- #1373 Summons of the Butchers: life gain higher at all levels (damage done in t-087).
-- #1374 Hungry Sigil: explain "weak lean" and whose hand.
-- #1375 Drowned Saint's Hide: health gain higher at each level.
-- #1376 Blackened Palm Oath: L1 just "gain Collect"; L3 draw 2.
-- #1377 Merciful Altar: boss life restore higher at each level; Exchange should have life gain in general (heal done in t-087).
-- #1379 Mutual Aid Serum: second choice includes draw 2.
-- #1381 Spare Pistons: slight armor boost at L2 and L3.
-- #1383 Torchlight Conga: deal 4 plus 1 to all lanes at L1, increasing from there.
-- #1385 Flesh-Ledger Fiend: tap power to the boss at L1 too (stats done in t-087).
-- #1386 Drowned Reprieve: damage extends to nearby lanes at smaller damage.
-- #1387 Rooftop Phantom: remove the "no foe across" limitation.
-- #1391 Glitter Riot Choir: stronger swarm minions, 1/1, 3/3, two 5/5s (stats done in t-087).
+Silas, 2026-12-01 PT, admin card review portal, Todos #1388-#1417. Numbers applied through kind_robots utils/slimeCity/clashCardNotes.ts: fighter stats for Glitter Riot Choir, Scrap Welder, Union Bolt Clamp, Basement Ghost (L3), Blue-Ink Deadfall, Relic Reaper (L2-L3), Greasepaint Fuse Mime (L3), Thunder Sheet; spell power for Nine Lives No Refunds, Confetti Shrapnel Cannon, Unlicensed Stage Dive, Emergency Overtime, Forge Lightning, Front Row Splash Zone; Volatile bursts Greasepaint Fuse Mime 2/4/6 and Thunder Sheet 3/7/15; Pocket-Sized Problem swarm +1/+2/+3. The sizes of the raises were set by CPU sweep to stay inside the Clash balance guards. No deployment, schema or economy change authorized.
+<!-- note:end t-088 -->
+
+## t-089 — Card review #1388-#1417: rules and text notes
+
+<!-- note:begin t-089 -->
+Silas's notes still to apply after t-088 (his words abbreviated):
+- #1391 Glitter Riot Choir: stronger swarm minions, 1/1, 3/3, two 5/5s (stats done in t-088).
 - #1396 Blood Karaoke Microphone: stunned at -5 power for each.
-- #1398 Emergency Overtime: differentiate from other power-ups (bonus done in t-087).
+- #1398 Emergency Overtime: differentiate from other crews' power-ups (bonus done in t-088).
 - #1401 Collective Bargaining Plate: L3 all allies get +1 power.
-- #1402 Greasepaint Fuse Mime: Volatile share is all at L3 (burst and stats done in t-087).
+- #1402 Greasepaint Fuse Mime: Volatile share is all at L3 (burst and stats done in t-088).
 - #1403 Madame Blast Radius: clarify adjacent foes (facing, or beside it too).
 - #1405 Mystery Glitter Bomb: much higher damage; 50% to hit another random lane, repeating at 50% up to all five lanes.
 - #1409 Floodlight Sweep: traps are invisible; maybe deactivate all traps and gain life.
 - #1410 Wiretap Restraining Order: draw 1 at all levels.
-- #1411 Blue-Ink Deadfall: L3 skips two strikes (stats done in t-087).
-- #1413 Relic Reaper: always Collect, and a Prodigal-Sorcerer-style tap that only hits fighters (stats done in t-087).
+- #1411 Blue-Ink Deadfall: L3 skips two strikes (stats done in t-088).
+- #1413 Relic Reaper: always Collect, plus a Prodigal-Sorcerer-style tap that only hits fighters (stats done in t-088).
 - #1414 Call of the Tithe: L2 stuns all lanes including your own, L3 stuns all rival lanes; no damage to your side.
 - #1415 Vow of Silence: the stun is permanent.
 No deployment, schema or economy change authorized.
-<!-- note:end t-088 -->
+<!-- note:end t-089 -->
 
-## t-089 — Card-review batch two: character redesigns, renames and repaints
+## t-090 — Card review #1388-#1417: character redesigns, renames and repaints
 
-<!-- note:begin t-089 -->
-- #1384 Pipe Seer: art is missing; include the draw effect at all levels and choices.
+<!-- note:begin t-090 -->
 - #1389 Catnip Tripwire: fun tripwire-themed rename; instead of attacking or summoning echoes it sets a 2/4/6 damage trap each round in a chosen lane.
 - #1390 Surgical Piercers: rename and stat boost (Bulldoze); gains attack equal to damage taken, all levels.
 - #1395 Feedback Wire: rename and art redo to fit the character; a leeching healer with higher numbers.
@@ -1979,5 +1955,4 @@ No deployment, schema or economy change authorized.
 - #1416 Tithe Flagstone: character, art and stats redesign as a scorch-style dragon: a wussy void at L1, a respectable 6/6, then a 23/16 behemoth that gains power on kills.
 - #1417 Backstreet Organ Donor: the three levels' art is discordant; regen increases each level; last breath full heal and +2 power.
 Repaints are pre-approved under the standing Slime City art direction. No deployment, schema or economy change authorized.
-<!-- note:end t-089 -->
-
+<!-- note:end t-090 -->
