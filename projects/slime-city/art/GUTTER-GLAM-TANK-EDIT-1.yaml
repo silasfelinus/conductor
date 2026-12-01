@@ -1,0 +1,171 @@
+# Owner-directed 2026-11-30 PT (Silas, on the 02-gene-riot-laboratory Gutter Glam title backdrop):
+# "I'm going for a ya friendly vibe here. The cleavage in front is fine, but this booby creature in
+# glass is a bit too boobular." Masked Flux Kontext edits repaint only the specimen tank that holds the
+# nude tentacle-haired woman (desktop) or bikini-scaled woman (tablet, mobile) and put a non-humanoid
+# mutant in her place. The lab scientist in front is unchanged by design.
+# Each source is the shipped media file; the keeper is composited back onto the full-resolution
+# original inside the mask box only, then re-encoded to the same /images/slime-city/ file name.
+# Submit/refresh with scripts/enqueue_art_requests.py (dry run by default; --live; --status).
+# Round 1 result (2026-12-01 UTC): desktop A (job 79966, ArtImage 283371) came back with the woman
+# almost unchanged; Kontext kept the masked figure. The other tablet/mobile cells (79968-79971) were
+# cancelled before they ran. Round 2 erases the figure from each source first (an ellipse filled with
+# the tank's median lime, blurred, light noise: desktop 1285,425-1500,735; tablet 250,575-445,840;
+# mobile 120,705-345,1000 px), then a masked Kontext edit paints a mutant into the empty tank.
+# Round 2 was posted straight to /api/comfy/kontext/enqueue because its sources are local files, not
+# served URLs: jobs 79975/79976 desktop, 79977/79978 tablet, 79979/79980 mobile (priority 1000),
+# masks desktop [0.655, 0.38, 0.79, 0.70], tablet [0.195, 0.35, 0.385, 0.535],
+# mobile [0.10, 0.355, 0.33, 0.535].
+# Round 2 result: desktop 79975 (ArtImage 283373) KEEPER, an octopus-slug mutant; 79976 returned the blank
+# tank. Tablet 79977/79978 and mobile 79979/79980 painted creatures wider than the tank, clipped at the
+# mask edge. Round 3 (tablet and mobile only): erase ellipse kept inside the glass (tablet 268,580-437,845;
+# mobile 130,705-340,1000 px), masks tablet [0.218, 0.357, 0.369, 0.533], mobile [0.115, 0.36, 0.32, 0.528],
+# prompt asks for a small creature about half the tank's width. Tablet 79981 (ArtImage 283379) KEEPER,
+# 79982 not used; mobile 79983 (ArtImage 283381) KEEPER, 79984 cancelled.
+# Finishing: each keeper is pasted back onto the full-resolution original inside its mask box only
+# (Kontext returns a centre crop, re-aligned before pasting), then violet/magenta creature pixels inside
+# the tank are recoloured along a dark-olive -> lime ramp at 0.8 so the creature reads as seen through
+# the liquid like the neighbouring specimens. Delivered 2026-12-01 to Silas as the three
+# slime-city-02-gene-riot-laboratory-{desktop,tablet,mobile}.webp files for the media share.
+round: slime-city-gutter-glam-tank-edit-1
+project_slug: slime-city
+designer: Slime City Gutter Glam tank edit
+is_public: true
+is_mature: false
+cast_loras: false
+priority: 1000
+lanes:
+- key: kontext-tank
+  label: Flux Kontext masked tank repaint
+  engine: kontext
+  prompt: prose
+  steps: 24
+  guidance: 2.5
+  suffix: Keep everything outside the tank exactly as it is. Same bold inked underground comic style, halftone dots,
+    acid lime and hot magenta palette, same glass, cracks, pipes and lighting.
+subjects:
+- key: gene-riot-desktop-tank-a
+  lane: kontext-tank
+  entity: key-art
+  title: Gene Riot lab desktop, tank repaint A
+  size: 1392x784
+  seed: 7302101
+  source_url: /images/slime-city/slime-city-02-gene-riot-laboratory-desktop.webp
+  mask_box:
+  - 0.655
+  - 0.385
+  - 0.79
+  - 0.7
+  prompt_prose: Replace the woman floating in the tall glass specimen tank with a hulking mutant creature, a lumpy
+    sea-slug and octopus hybrid with three glowing magenta eyes, a wide fanged grin and curling tentacles, suspended
+    in the glowing lime liquid with bubbles rising. The creature is the only occupant of the tank.
+  jobs:
+    kontext-tank: 79966
+  art:
+    kontext-tank:
+      status: DONE
+      art_image_id: 283371
+- key: gene-riot-desktop-tank-b
+  lane: kontext-tank
+  entity: key-art
+  title: Gene Riot lab desktop, tank repaint B
+  size: 1392x784
+  seed: 7302102
+  source_url: /images/slime-city/slime-city-02-gene-riot-laboratory-desktop.webp
+  mask_box:
+  - 0.655
+  - 0.385
+  - 0.79
+  - 0.7
+  prompt_prose: Replace the woman floating in the tall glass specimen tank with a hulking mutant creature, a lumpy
+    sea-slug and octopus hybrid with three glowing magenta eyes, a wide fanged grin and curling tentacles, suspended
+    in the glowing lime liquid with bubbles rising. The creature is the only occupant of the tank.
+  jobs:
+    kontext-tank: 79967
+  art:
+    kontext-tank:
+      status: RUNNING
+      art_image_id: null
+- key: gene-riot-tablet-tank-a
+  lane: kontext-tank
+  entity: key-art
+  title: Gene Riot lab tablet, tank repaint A
+  size: 864x1152
+  seed: 7302111
+  source_url: /images/slime-city/slime-city-02-gene-riot-laboratory-tablet.webp
+  mask_box:
+  - 0.2
+  - 0.36
+  - 0.37
+  - 0.52
+  prompt_prose: Replace the woman floating in the middle glass specimen tank with a mutant creature, a lumpy axolotl
+    and octopus hybrid with frilly gills, three glowing eyes and curling tentacles, suspended in the glowing lime
+    liquid with bubbles rising. The creature is the only occupant of the tank.
+  jobs:
+    kontext-tank: 79968
+  art:
+    kontext-tank:
+      status: CANCELLED
+      art_image_id: null
+- key: gene-riot-tablet-tank-b
+  lane: kontext-tank
+  entity: key-art
+  title: Gene Riot lab tablet, tank repaint B
+  size: 864x1152
+  seed: 7302112
+  source_url: /images/slime-city/slime-city-02-gene-riot-laboratory-tablet.webp
+  mask_box:
+  - 0.2
+  - 0.36
+  - 0.37
+  - 0.52
+  prompt_prose: Replace the woman floating in the middle glass specimen tank with a mutant creature, a lumpy axolotl
+    and octopus hybrid with frilly gills, three glowing eyes and curling tentacles, suspended in the glowing lime
+    liquid with bubbles rising. The creature is the only occupant of the tank.
+  jobs:
+    kontext-tank: 79969
+  art:
+    kontext-tank:
+      status: CANCELLED
+      art_image_id: null
+- key: gene-riot-mobile-tank-a
+  lane: kontext-tank
+  entity: key-art
+  title: Gene Riot lab mobile, tank repaint A
+  size: 768x1360
+  seed: 7302121
+  source_url: /images/slime-city/slime-city-02-gene-riot-laboratory-mobile.webp
+  mask_box:
+  - 0.11
+  - 0.365
+  - 0.32
+  - 0.525
+  prompt_prose: Replace the woman floating in the middle glass specimen tank with a mutant creature, a lumpy axolotl
+    and octopus hybrid with frilly gills, three glowing eyes and curling tentacles, suspended in the glowing lime
+    liquid with bubbles rising. The creature is the only occupant of the tank.
+  jobs:
+    kontext-tank: 79970
+  art:
+    kontext-tank:
+      status: CANCELLED
+      art_image_id: null
+- key: gene-riot-mobile-tank-b
+  lane: kontext-tank
+  entity: key-art
+  title: Gene Riot lab mobile, tank repaint B
+  size: 768x1360
+  seed: 7302122
+  source_url: /images/slime-city/slime-city-02-gene-riot-laboratory-mobile.webp
+  mask_box:
+  - 0.11
+  - 0.365
+  - 0.32
+  - 0.525
+  prompt_prose: Replace the woman floating in the middle glass specimen tank with a mutant creature, a lumpy axolotl
+    and octopus hybrid with frilly gills, three glowing eyes and curling tentacles, suspended in the glowing lime
+    liquid with bubbles rising. The creature is the only occupant of the tank.
+  jobs:
+    kontext-tank: 79971
+  art:
+    kontext-tank:
+      status: CANCELLED
+      art_image_id: null
