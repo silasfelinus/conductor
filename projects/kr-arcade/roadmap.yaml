@@ -1831,11 +1831,11 @@ tasks:
   - id: t-111
     milestone: m8
     title: "Repair Rampage depth slice 2: The first two regions"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: krarcade-t111-20261201-a7d9c2
     claimed_at: '2026-12-01T21:52:00Z'
-    updated: '2026-12-01T21:52:00Z'
+    updated: '2026-12-01T21:56:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-110
@@ -1845,6 +1845,8 @@ tasks:
       First ten town scenes, narrow lighthouses, chimney and clock faces, crane and washing-line traversal, day clock, wave and flowerpot tells, grumpy neighbour, lamp and bell deadlines, three-phase Wanda and Sulk repair encounters, Wanda rebuild, Town Hall purchases, postcards and region checkpoint saves staged at 7f2835be638ceff82d881669346c7fd0cb86b183. Scripted Harbourside clear and phase contracts authored. Verify CI and acceptance, especially actual boss traversal and rebuild interactions; no human approval gate.
 
       #6274 merged eadebdf1cfa02788881b226a77849cf954dd3790, final head 0bcc0491 all substantive checks passed. Remaining original acceptance: continuous Harbourside clear driven by input, ten town captures, real boss traversal. Existing test writes windows/coordinates directly, so does not establish that acceptance. Prioritize closure without adding scope.
+
+      975fb1d7d18ba0fff88916f0e07bd25853790ac6 on worker/kr-arcade-t111-harbour-a7d9c2: require input-only Harbourside clear, real repairs in all five towns, three Wanda phases and postcards, deterministic fresh replay; run all existing Repair Rampage engine regressions explicitly in CI and capture ten towns, two bosses and Town Hall in Chromium at three widths. Do not mark complete until evidence passes and screenshots inspected; no new scope or human gate.
 
   - id: t-112
     milestone: m8
