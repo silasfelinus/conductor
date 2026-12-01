@@ -87,3 +87,62 @@ Use existing queue with a stable request key and explicit queued/rendered/review
 2026-11-29 21:15 UTC: Kind Robots watercolor deck complete: all 78 faces approved and public, back chosen, live in /play/tarot (79 images serve 200 to anonymous requests; kind_robots#6136 publishes approved art, adds "Approve all art"). SuperKate retheme (Silas: "each picture should be her at a different age"): kind_robots#6159 gives every card a distinct age, 4 on the Fool to 84 on the World, suits Ace to King child to elder, body words only from 20 up; deployed, bootstrap upgraded 78 prompts, samples 282-286 approved by Silas ("Go ahead and render"), design 6 approved, full set queued (art 287-360) with the samples as defaults. Zuzu (design 20, Arthemy + LoRA #4593 + negative prompt): clothed and text-free now, but 2 of 4 faces drift to a human and one to a dog; needs a stronger koala hold before its full set. Remaining: SuperKate renders, sync and approve; Zuzu fix, set, approve.
 2026-11-30 14:30 UTC: all three decks complete and approved, 78/78 each. SuperKate (design 6, ages theme): 11 suspect cards redone, 8 replaced, Tower reworded, Seven of Pentacles kept from the first redo per Silas. Zuzu (design 20, Arthemy + per-card cast LoRAs; kind_robots#6193 cast, #6203 anthro wording): full set rendered; the SDXL lane letters plates, so 46+3 faces were cleaned with a Kontext text-removal edit linked as new variants (originals kept), 3 refills chosen. Silas: "All approved"; approve-art run for superkate and zuzu. SuperKate and Zuzu decks are still private (isPublic false), so the reader does not show them to players yet.
 <!-- note:end t-004 -->
+
+## t-012 — Kind Tarot reader: settings menu, sound effects and ambient music
+
+<!-- note:begin t-012 -->
+Silas, 2026-11-27 PT: like the other large projects, the reader needs a settings menu, sound and music. Settings (music and effects volume, text size, card reveal speed, reduced motion, high contrast, two-tap reset of browser progress) persist locally; sound uses the shared arcade WebAudio engine with a soft chime palette and one ambient loop. Implementation PR follows kind_robots#6003.
+2026-11-27 PT: merged in kind_robots#6003 (merge 311c4816; all 22 checks green on its head). Merged is not deployed. Remaining after deploy: verify settings persist across reloads and that music and effects play after a gesture on a real device.
+2026-11-28 PT: settings persistence verified on production at three widths. Account sync for charts and progress merged in kind_robots#6044 (no schema change). Remaining: hear music and effects after a gesture on a real device, and a two-browser signed-in sync round trip.
+2026-12-01 UTC: done under main-game-standard owner direction (2026-11-27): delivered, merged (#6003, #6044) and settings persistence verified on production. Nonblocking playtest handoff: hear music and effects after a gesture on a real device; a two-browser signed-in sync round trip. Not observed by an agent.
+<!-- note:end t-012 -->
+
+## t-013 — Kind Tarot reader: 12 achievements registered as a main project
+
+<!-- note:begin t-013 -->
+Twelve tarot-studio-* achievements (spreads, shuffles, charts, deck study, daily streaks, packs, legendary pull, 50 and 100 cards, first circle message) in utils/achievements/catalog/main/tarot-studio.ts, awarded at the deed and shown in the reader's achievements view. Seeding and badge art follow the existing achievement catalog workflows after merge; verify award, dedupe and badge art on the deployed build.
+2026-11-27 PT: merged in kind_robots#6003 (merge 311c4816; all 22 checks green on its head). Merged is not deployed. Remaining after deploy: confirm the catalog workflow seeded all 12 tarot-studio-* rows, badge art queued, and one award dedupes on a signed-in account.
+2026-11-28 PT: all 12 tarot-studio-* Achievement rows are seeded in production and their 12 badge ArtJobs are queued (priority 5). Remaining: one award and dedupe on a signed-in account, and badge art attached once rendered.
+2026-12-01 UTC: done under main-game-standard owner direction: 12 rows seeded in production and all 12 badges rendered and attached (ArtImages 281456-281467), shown in the reader's Achievements view. Nonblocking playtest handoff: one award and its dedupe on a signed-in account. Not observed by an agent.
+<!-- note:end t-013 -->
+
+## t-014 — Shared live group chat for front-end pages; first room Tarot Circle
+
+<!-- note:begin t-014 -->
+Silas, 2026-11-27 PT: a group chat interface for people, soon a goal for all projects with tarot as the test case. Built project-agnostic: ChatRoom/ChatRoomMessage (additive migration), /api/rooms/:slug/messages polling, <kr-group-chat room="...">. Signed-in adult accounts only, blocks honored both ways, rate limits, author or admin removal. A dedicated report/moderation queue is optional follow-up, not built here.
+2026-11-27 PT: merged in kind_robots#6003 (merge 311c4816; all 22 checks green on its head). Merged is not deployed. Remaining after deploy: two signed-in adult accounts exchange messages in Tarot Circle; verify rate limits, author/admin removal, block filtering and that a CHILD account is refused.
+2026-12-01 UTC: done under main-game-standard owner direction: delivered and merged (#6003), deployed. Nonblocking playtest handoff: two signed-in adult accounts exchange messages in Tarot Circle; rate limits, author/admin removal, block filtering, a CHILD account refused. Not observed by an agent.
+<!-- note:end t-014 -->
+
+## t-015 — Shared collectibles: daily rewards, 100-card pack set, unlockable card backs and scrapbook
+
+<!-- note:begin t-015 -->
+Silas, 2026-11-27 PT: a gacha-style system with earnable daily rewards, a 100 pack of collectible digital art cards of various rarity, fresh card backs to unlock and a scrapbook of collected cards and backs. Built project-agnostic (utils/collectibles, CollectibleWallet/Ownership/Pull/Art). Kind Tarot set: 40 common pips, 16 uncommon courts, 22 rare majors, 12 epic zodiac guardians, 10 legendary planet spirits; 12 backs unlocked by streaks and completed groups. Earn-only Moonbeams currency; no purchase path exists or is implied (money remains a human gate). Server-side crypto rolls, floor and pity, compare-and-swap wallet. Simulated completion about 63 days of daily play.
+2026-11-27 PT: merged in kind_robots#6003 (merge 311c4816; all 22 checks green on its head). Merged is not deployed. Remaining after deploy: on a signed-in account claim a daily reward, complete a task, open a pack, check the scrapbook and history, and confirm wallet compare-and-swap under two tabs.
+2026-12-01 UTC: done under main-game-standard owner direction: delivered and merged (#6003), deployed. Nonblocking playtest handoff: on a signed-in account claim a daily reward, complete a task, open a pack, check scrapbook and history, wallet compare-and-swap under two tabs. Not observed by an agent.
+<!-- note:end t-015 -->
+
+## t-016 — Render and link the Kind Tarot collectible art (112 cells)
+
+<!-- note:begin t-016 -->
+projects/tarot-studio/art/COLLECTIBLES-1.yaml (auto_submit) holds 100 card and 12 back cells generated from kind_robots utils/collectibles/sets/tarot.ts. After t-015 deploys, the art sweep submits them; then an admin runs Link rendered collectible art (POST /api/collectibles/tarot/art-sync) and verifies final images in the scrapbook. Queued is not rendered; rendered is not linked.
+2026-11-28 13:40 UTC: all 112 cells rendered; POST /api/collectibles/tarot/art-sync linked 112 images from 112 rendered jobs, and GET /api/collectibles/tarot maps all 112 slugs to /api/collectibles/tarot/art/<slug>, which serves image/webp to an anonymous request. On production the signed-out Scrapbook shows the 100 uncollected cards as "?" placeholders, by design. Remaining: on a signed-in account open a pack and see the collected card's art in the Scrapbook and Backs (shared with t-015's signed-in check).
+2026-12-01 UTC: done under main-game-standard owner direction: all 112 cells rendered and linked, served anonymously as image/webp. Nonblocking playtest handoff: a signed-in pack opening shows the collected art in Scrapbook and Backs. Not observed by an agent.
+<!-- note:end t-016 -->
+
+## t-018 — Full art interface: finished deck faces and backs in the reader, generated title/hero and UI art
+
+<!-- note:begin t-018 -->
+Every player-facing surface uses original generated art: the public decks' 78 faces and backs from their approved design in readings, the deck browser and chart cards; a painted landing/hero and per-view header art; generated thematic icons in place of glyphs; the 12 achievement badges attached once rendered; collectible art (done, t-016). Decide with evidence whether the reader shows the approved design's selected art or only per-card APPROVED art, so a whole approved deck is visible to playtesters without 78 separate clicks. Verify render receipts and runtime bindings at 390/768/1440 and short-wide.
+2026-12-01 01:10 UTC: done. Portraits (#6247), 12 badges (ArtImages 281456-281467), three approved public decks (237 faces and backs serve 200 anonymously). UI-1 rendered (ArtImages 283289-283297, public, no lettering); kind_robots#6261 merged and live: parlor hero (283289) on the shuffle screen and the achievements/settings strip, a painted header per view, hidden under 620px tall, "Painted scene art" setting. Live Playwright pass: every view's header at 390x844, 768x1024 and 1440x900; hidden at 1280x600; the setting removes it; no horizontal scroll; deck view loads all 78 faces. Chart wheel keeps astrological glyphs by design. Observatory candidate (283290) archived. Found for t-009: at 390 the Circle tab sits past the right edge.
+<!-- note:end t-018 -->
+
+## t-019 — Reader personalities: choose a tarot reader, with every reading written in three tones
+
+<!-- note:begin t-019 -->
+Silas 2026-11-28 PT: "the user should be able to select from different tarot readers and personalities. So they could get a brezney style reading, a comic reading, etc." and "we'll need three different "tone" versions of each reading, at least for that portion". Free-to-play, no LLM at runtime: every tone is pre-authored. Three readers to start: the current Kind Oracle voice (warm, plain); a lyrical cosmic-optimist voice in the spirit of Rob Brezsny's Free Will Astrology (mythic, playful, pronoia-flavored, original text, never imitating his columns); and a comic voice (warm jokes, never mocking the querent). Each reader gets a name, portrait (generated art), short intro, openings and closings per spread, and its own version of every card passage the reading engine shows (the 396 major position passages at minimum, then the 78 card meanings), validated by validateOracle's budgets and banned-word checks per tone. The reader choice lives in settings, syncs with the account save and shows on the reading. Grow it in slices: engine + picker + one new reader's majors first, then the third reader, then minors.
+2026-11-29 UTC: kind_robots#6124 merged: three readers (The Kind Oracle; Celestine, the Cosmic Optimist; Sprocket, the Stand-up Oracle), each new tone with all 396 major position passages, openings/closings, its own position frames and all 76 pair texts; picker in the reading view and settings, synced setting, validator coverage. It also fixed a writeLocal/touch recursion from #6044. Next slice in progress: each new reader's own meanings and reflective questions for the 56 minor arcana; portraits queued via art/READERS-1.yaml (wired in t-018).
+2026-11-29 02:20 UTC: kind_robots#6129 merged and live: Celestine and Sprocket voice all 56 minor arcana (own meaning and reflective question). #6124 verified live 01:12 UTC (three readers switch, no stack-overflow errors). Remaining: reader portraits wired in t-018 once art/READERS-1.yaml renders; per-reader questions for the 22 majors (they use the Kind Oracle question).
+2026-11-30 UTC: kind_robots#6178 merged: Celestine and Sprocket ask their own question for all 22 majors (44, validated, no repeats). Text slice complete. Remaining: the three reader portraits (rendered, ArtImages 281794-281799) wired into the picker, tracked in t-018.
+2026-12-01 UTC: done. Portraits wired in the reading pane and settings (kind_robots#6247, live); text slices complete (#6124, #6129, #6178).
+<!-- note:end t-019 -->
