@@ -1304,7 +1304,7 @@ tasks:
   - id: t-077
     milestone: m2
     title: 'Collection reset to the six starter decks, fighter-forward packs and spelled-out Volatile'
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     depends_on: []
@@ -1312,98 +1312,75 @@ tasks:
     owner: worker
     implementation_pr: 'silasfelinus/kind_robots#6272'
     note: >-
-      Silas, 2026-12-01 PT: "make the alliance decks only buildable from the
-      base faction set ... we can even keep cards opened already in packs, so
-      just lock the ones that were used to pad alliance decks", "we need
-      funner gear and a better gear/character ratio", and Volatile "is not
-      clearly spelled out". Kind Robots branch
-      claude/slime-city-card-review-8l42q5 (kind_robots#6272): base = the 120 starter-deck
-      cards, 50 padding cards relocked into packs with a one-time save
-      migration (collection: 2) that keeps pack-opened cards; packs lead
-      with a fighter-weighted rare and always deal a fighter in slot two;
-      card faces name the Volatile burst. Plan and evidence:
-      projects/slime-city/CARD-FUN-PASS-2026-12-01.md. No deployment,
-      schema or real-money economy change authorized.
+      Silas, 2026-12-01 PT: "make the alliance decks only buildable from the base faction set ...
+
+      Full history: projects/slime-city/HISTORY.md#t-077
+    merged_at: '2026-12-01T02:46:21Z'
+    updated: '2026-12-01T10:30:00Z'
   - id: t-078
     milestone: m2
     title: 'Engine primitives for the card fun pass: charm, prowl, deck trash, hand size, promote from discard, banish/devolve, late bloomers'
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     depends_on: []
     playtest_iteration: true
     note: >-
-      Owner-directed 2026-12-01 PT; spec in
-      projects/slime-city/CARD-FUN-PASS-2026-12-01.md (t-078 section). Add
-      each primitive to utils/slimeCity/evolutions/dsl.ts and the CLASH
-      handlers in clash.ts with CPU scoring, deterministic replay and
-      verifySlimeCity tests; preserve every saved transcript. Bloodfairy
-      charm takes a rival into an empty friendly alley stunned at 0 power;
-      prowl is the catgirl mobility keyword. Silas's card-by-card notes win
-      over this spec where they conflict. No deployment, schema or economy
-      change authorized.
+      Owner-directed 2026-12-01 PT; spec in projects/slime-city/CARD-FUN-PASS-2026-12-01.md (t-078 section).
+
+      Full history: projects/slime-city/HISTORY.md#t-078
     owner: worker
     implementation_pr: 'silasfelinus/kind_robots#6279'
+    merged_at: '2026-12-01T03:58:32Z'
+    updated: '2026-12-01T10:30:00Z'
   - id: t-079
     milestone: m2
     title: 'Gear and trap redesign: at least 60% fighters per crew, gear that is worth a full play, traps with varied effects'
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     depends_on: [t-078]
     playtest_iteration: true
     note: >-
-      Silas, 2026-12-01 PT: gear "invariably means I am now dedicating two
-      cards to one lane, which must get at least a two card gain to break
-      even." Spec in CARD-FUN-PASS-2026-12-01.md (t-079): convert surplus
-      gear/traps into fighters (t-051 pattern), give remaining gear a real
-      decision (jumps on death, rig mode, granted taps, placement payoffs),
-      vary trap handlers. Keep Ironjaw armor. Hold every crew at 45-55% in
-      CLASH CPU sweeps. Fold in Silas's card-by-card notes as they arrive.
-      No deployment, schema or economy change authorized.
+      Silas, 2026-12-01 PT: gear "invariably means I am now dedicating two cards to one lane, which must get at least a two card gain to break even." Spec in CARD-FUN-PASS-2026-12-01.md (t-079): convert surplus gear/traps into fighters (t-051 pattern), give remaining gear a real decisi
+
+      Full history: projects/slime-city/HISTORY.md#t-079
     owner: worker
-    claimed_by: session_01L5NKxYotrgoFzUj7awQVow
     implementation_pr: 'silasfelinus/kind_robots#6283'
+    merged_at: '2026-12-01T04:37:37Z'
+    updated: '2026-12-01T10:30:00Z'
   - id: t-080
     milestone: m2
     title: 'Mythic rarity with two "holy fuck" cards per crew and answers to them'
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     depends_on: [t-078]
     playtest_iteration: true
     note: >-
-      Silas, 2026-12-01 PT: "Mythics should really feel like mythics", "Each
-      faction should have some holey fuck cards. As well as ways to remove
-      holy fuck cars", and a Scorch-style late bloomer. Spec in
-      CARD-FUN-PASS-2026-12-01.md (t-080): mythic rarity, about one pack in
-      eight, two per crew plus two mercenaries, at least one answer per
-      crew. Card concepts there are starting points; new cards are new
-      catalog entries, so existing saves and decks stay valid. Mythic art is
-      pre-approved under the standing Slime City art direction. No
-      deployment, schema or economy change authorized.
+      Silas, 2026-12-01 PT: "Mythics should really feel like mythics", "Each faction should have some holey fuck cards.
+
+      Full history: projects/slime-city/HISTORY.md#t-080
     owner: worker
-    claimed_by: session_01L5NKxYjxEMoLt8ANXu5ymN
     implementation_pr: 'silasfelinus/kind_robots#6285'
+    merged_at: '2026-12-01T05:48:31Z'
+    updated: '2026-12-01T10:30:00Z'
   - id: t-081
     milestone: m2
     title: 'Wider level curve: impressive level threes, an authored L3 for every fighter, Volatile scaling decision'
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     depends_on: [t-078]
     playtest_iteration: true
     note: >-
-      Silas, 2026-12-01 PT: "we want to see a bit more widening between
-      evolves, so threes are more impressive statwise ... all level three
-      cards should have a wow factor." Spec in CARD-FUN-PASS-2026-12-01.md
-      (t-081): raise L3 budgets and caps, author L2/L3 for the 38 fighters
-      with none, decide Volatile-by-level by CPU sweep, make tap abilities
-      visible and used by the CPU. No deployment, schema or economy change
-      authorized.
+      Silas, 2026-12-01 PT: "we want to see a bit more widening between evolves, so threes are more impressive statwise ...
+
+      Full history: projects/slime-city/HISTORY.md#t-081
     owner: worker
-    claimed_by: session_01L5NKxYzExktqzzyzRz6Urv
     implementation_pr: 'silasfelinus/kind_robots#6284'
+    merged_at: '2026-12-01T05:29:00Z'
+    updated: '2026-12-01T10:30:00Z'
   - id: t-082
     milestone: m4
     title: 'Slime City Radio: six stations, admin audio-set studio, sample run of 20 songs and 20 scenes'
@@ -1456,3 +1433,41 @@ tasks:
       image delivery. Card names are provisional until Silas's card-by-card
       review; regenerate a slot if a card is renamed or reworked. No
       deployment, schema or economy change authorized.
+  - id: t-085
+    milestone: m2
+    title: "Apply Silas's card-by-card review notes (21 cards, Todos #1337-#1357)"
+    status: review
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      Silas, 2026-12-01 PT, through the admin card review portal: 21 notes
+      on Catgirls, Bloodfairies, Ironjaw and Anarkiss cards (his numbers,
+      e.g. Patent Shredder 3/4 then 5/6, Titania 7/14 at L3, Bulldozard
+      15/12, Moshpit 3/5/8, Amp-Stack 25 at L3). Razor Spurs, Spiked Choker
+      and Safety-Pin Stab are reworked as character fighters (Titania
+      Razorspur, Vesper Choke, Safety-Pin Sniper); Ninth Life Collar becomes
+      the Collar Rep. Repaints: ledger
+      projects/slime-city/art/CARD-REVIEW-2026-12-01.yaml (priority 1000,
+      pre-approved). No deployment, schema or economy change authorized.
+    owner: worker
+    implementation_pr: 'silasfelinus/kind_robots#6307'
+    updated: '2026-12-01T10:30:00Z'
+  - id: t-086
+    milestone: m2
+    title: 'Curate and wire the card-review repaints (Titania, Vesper Choke, Safety-Pin Sniper, Collar Rep, Pogo Brat L1)'
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-085]
+    playtest_iteration: true
+    note: >-
+      Follow-up to t-085. Ledger projects/slime-city/art/CARD-REVIEW-2026-12-01.yaml
+      holds 13 krea2 cells (card, L2, L3 for the four reworked cards and a
+      new Pogo Brat level one; Silas: "The art needs to be redone for this
+      one, at least level one"). Curate each slot, wire picks into kind_robots
+      utils/slimeCity/artManifest.ts (slime-city/cards/<id>,
+      slime-city/evolutions/<id>@2/@3) and verify image delivery. No
+      deployment, schema or economy change authorized.
+    updated: '2026-12-01T10:30:00Z'

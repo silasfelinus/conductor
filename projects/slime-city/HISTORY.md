@@ -1881,3 +1881,33 @@ Silas played a two-player VS duel on iPad and desktop, 2026-11-22 PT: hands hidd
 <!-- note:begin t-082 -->
 Owner-directed 2026-12-01 PT (CONTROL slime-city LATEST SLIME CITY RADIO). kind_robots /admin/slime-city-radio: SlimeRadioEntry and SlimeRadioAudio (additive migration), songs on ACE-Step via ArtJob, scenes voiced with voice cards plus procedural effects, line/genre lyric editor, pitch/script/audio scene editor, create and edit, station mode. Canon set, pitches and cast in projects/slime-city/RADIO.md. Done when 20 song renders and 20 voiced scenes exist and verify as playable audio. Admin-private; public in-game radio is a separate, later decision. DONE 2026-12-01: kind_robots#6281 merged and deployed; production sample run verified by download plus ffprobe. 20/20 songs are ACE-Step mp3s (ArtJobs 80239-80258, 120-200 s each, mean -14 dB); 20/20 scenes are voiced 24 kHz WAVs (41-80 s, mean -21 to -30 dB). Follow-ups, not blockers: loudness-normalize scenes toward the songs; reference-audio voice cloning as a true voice-LoRA engine; t-083.
 <!-- note:end t-082 -->
+
+## t-077 — Collection reset to the six starter decks, fighter-forward packs and spelled-out Volatile
+
+<!-- note:begin t-077 -->
+Silas, 2026-12-01 PT: "make the alliance decks only buildable from the base faction set ... we can even keep cards opened already in packs, so just lock the ones that were used to pad alliance decks", "we need funner gear and a better gear/character ratio", and Volatile "is not clearly spelled out". Kind Robots branch claude/slime-city-card-review-8l42q5 (kind_robots#6272): base = the 120 starter-deck cards, 50 padding cards relocked into packs with a one-time save migration (collection: 2) that keeps pack-opened cards; packs lead with a fighter-weighted rare and always deal a fighter in slot two; card faces name the Volatile burst. Plan and evidence: projects/slime-city/CARD-FUN-PASS-2026-12-01.md. No deployment, schema or real-money economy change authorized.
+<!-- note:end t-077 -->
+
+## t-078 — Engine primitives for the card fun pass: charm, prowl, deck trash, hand size, promote from discard, banish/devolve, late bloomers
+
+<!-- note:begin t-078 -->
+Owner-directed 2026-12-01 PT; spec in projects/slime-city/CARD-FUN-PASS-2026-12-01.md (t-078 section). Add each primitive to utils/slimeCity/evolutions/dsl.ts and the CLASH handlers in clash.ts with CPU scoring, deterministic replay and verifySlimeCity tests; preserve every saved transcript. Bloodfairy charm takes a rival into an empty friendly alley stunned at 0 power; prowl is the catgirl mobility keyword. Silas's card-by-card notes win over this spec where they conflict. No deployment, schema or economy change authorized.
+<!-- note:end t-078 -->
+
+## t-079 — Gear and trap redesign: at least 60% fighters per crew, gear that is worth a full play, traps with varied effects
+
+<!-- note:begin t-079 -->
+Silas, 2026-12-01 PT: gear "invariably means I am now dedicating two cards to one lane, which must get at least a two card gain to break even." Spec in CARD-FUN-PASS-2026-12-01.md (t-079): convert surplus gear/traps into fighters (t-051 pattern), give remaining gear a real decision (jumps on death, rig mode, granted taps, placement payoffs), vary trap handlers. Keep Ironjaw armor. Hold every crew at 45-55% in CLASH CPU sweeps. Fold in Silas's card-by-card notes as they arrive. No deployment, schema or economy change authorized.
+<!-- note:end t-079 -->
+
+## t-080 — Mythic rarity with two "holy fuck" cards per crew and answers to them
+
+<!-- note:begin t-080 -->
+Silas, 2026-12-01 PT: "Mythics should really feel like mythics", "Each faction should have some holey fuck cards. As well as ways to remove holy fuck cars", and a Scorch-style late bloomer. Spec in CARD-FUN-PASS-2026-12-01.md (t-080): mythic rarity, about one pack in eight, two per crew plus two mercenaries, at least one answer per crew. Card concepts there are starting points; new cards are new catalog entries, so existing saves and decks stay valid. Mythic art is pre-approved under the standing Slime City art direction. No deployment, schema or economy change authorized.
+<!-- note:end t-080 -->
+
+## t-081 — Wider level curve: impressive level threes, an authored L3 for every fighter, Volatile scaling decision
+
+<!-- note:begin t-081 -->
+Silas, 2026-12-01 PT: "we want to see a bit more widening between evolves, so threes are more impressive statwise ... all level three cards should have a wow factor." Spec in CARD-FUN-PASS-2026-12-01.md (t-081): raise L3 budgets and caps, author L2/L3 for the 38 fighters with none, decide Volatile-by-level by CPU sweep, make tap abilities visible and used by the CPU. No deployment, schema or economy change authorized.
+<!-- note:end t-081 -->

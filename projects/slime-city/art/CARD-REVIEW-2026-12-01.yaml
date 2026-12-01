@@ -1,0 +1,161 @@
+# Slime City card review repaints (2026-12-01 PT; Silas's admin card-review notes, Todos #1337-#1357).
+# Silas asked for new art on four cards he sent "back to the drawing board" as characters, not gear: Titania
+# Razorspur (was Razor Spurs: "Do we have a Titania card? She is sharp but alluring"), Vesper Choke (was Spiked
+# Choker: "Needs new art and a character first design"), Safety-Pin Sniper (was the Safety-Pin Stab spell: "We
+# can use more fighters") and the Ninth Life Collar Rep ("just make it a 9 life collar MLM"), plus Pogo Brat
+# level one ("The art needs to be redone for this one, at least level one"). Card, L2 and L3 paintings for the
+# four reworked cards; one level-one painting for Pogo Brat. Art is pre-approved under the standing Slime City
+# direction (priority 1000). Original characters, adults only. Wire curated renders into
+# utils/slimeCity/artManifest.ts once the card review PR has merged. auto_submit.
+round: slime-city-card-review-2026-12-01
+project_slug: slime-city
+designer: Slime City card review repaints (2026-12-01)
+is_public: true
+is_mature: false
+cast_loras: false
+priority: 1000
+auto_submit: true
+lanes:
+- key: krea2-bloodfairies-card
+  label: Krea 2 bloodfairies card and evolution paintings
+  engine: krea2
+  prompt: prose
+  suffix: 'Punk Bloodfairies, an adult touring punk band of blood-red fairies, safety pins, torn wings, stage lights.
+    Slime City: grimy neon-punk comic illustration, rain-slick city at night, toxic green slime accents, bold inks,
+    dramatic rim light, tall portrait framing with one continuous full-bleed vertical scene. Every character is
+    a clearly adult grown-up. Surfaces, signs and props carry plain unlettered faces.'
+- key: krea2-catgirls-card
+  label: Krea 2 catgirls card and evolution paintings
+  engine: krea2
+  prompt: prose
+  suffix: 'Gene-spliced lab-escapee catgirls, adult women with cat ears and tails, scrubs-and-street-leather look.
+    Slime City: grimy neon-punk comic illustration, rain-slick city at night, toxic green slime accents, bold inks,
+    dramatic rim light, tall portrait framing with one continuous full-bleed vertical scene. Every character is
+    a clearly adult grown-up. Surfaces, signs and props carry plain unlettered faces.'
+subjects:
+- key: slime-review-spurs-l1
+  lane: krea2-bloodfairies-card
+  entity: card-art
+  title: Titania Razorspur
+  asset: slime-city/cards/spurs
+  size: 832x1216
+  seed: 1312001
+  prompt_prose: 'Titania Razorspur: a tall fairy queen of the mosh pit with a crown of black thorns and safety pins,
+    torn crimson wings, a lace and leather corset and knee boots ending in long silver razor spurs, smiling a dangerous
+    inviting smile as she steps off a speaker stack above a cheering crowd.'
+- key: slime-review-spurs-l2
+  lane: krea2-bloodfairies-card
+  entity: card-art
+  title: Crowd Kick (L2)
+  asset: slime-city/evolutions/spurs@2
+  size: 832x1216
+  seed: 1312002
+  prompt_prose: 'Crowd Kick: the same thorn-crowned fairy queen spins mid-kick on the lip of the stage, razor spurs
+    throwing sparks, while two snarling bandmates beside her surge forward with guitars raised like axes.'
+- key: slime-review-spurs-l3
+  lane: krea2-bloodfairies-card
+  entity: card-art
+  title: Mosh Pit Crush (L3)
+  asset: slime-city/evolutions/spurs@3
+  size: 832x1216
+  seed: 1312003
+  prompt_prose: 'Mosh Pit Crush: the same fairy queen enthroned on a heap of amplifiers, wings fully spread and glowing,
+    beckoning with one finger as a dazed rival brawler in chrome armor walks toward her through the pit, hearts
+    of red stage light swirling around them.'
+- key: slime-review-choker-l1
+  lane: krea2-bloodfairies-card
+  entity: card-art
+  title: Vesper Choke
+  asset: slime-city/cards/choker
+  size: 832x1216
+  seed: 1312011
+  prompt_prose: 'Vesper Choke: a wiry punk fairy hype screamer in a studded black spiked collar and ripped fishnet
+    sleeves, mouth wide open in a raw scream into a taped-up microphone, a visible shockwave rippling out and freezing
+    a front-row brawler mid-swing.'
+- key: slime-review-choker-l2
+  lane: krea2-bloodfairies-card
+  entity: card-art
+  title: Car Alarm Voice (L2)
+  asset: slime-city/evolutions/choker@2
+  size: 832x1216
+  seed: 1312012
+  prompt_prose: 'Car Alarm Voice: the same spike-collared screamer on top of a dented taxi in the street, every car
+    alarm on the block flashing as she howls, two bandmates on either side of her jumping in time with fists up.'
+- key: slime-review-choker-l3
+  lane: krea2-bloodfairies-card
+  entity: card-art
+  title: Front Row Freeze (L3)
+  asset: slime-city/evolutions/choker@3
+  size: 832x1216
+  seed: 1312013
+  prompt_prose: 'Front Row Freeze: the same screamer at the edge of a towering stage, her collar spikes glowing white,
+    a wall of sound rolling off her that has frozen an entire front row of rival brawlers in place like statues
+    coated in frost-blue light.'
+- key: slime-review-pinprick-l1
+  lane: krea2-bloodfairies-card
+  entity: card-art
+  title: Safety-Pin Sniper
+  asset: slime-city/cards/pinprick
+  size: 832x1216
+  seed: 1312021
+  prompt_prose: 'Safety-Pin Sniper: a lanky fairy roadie lying flat on a lighting truss high above a punk club, one
+    eye shut, flicking a single gleaming oversized safety pin from between two fingers toward the crowd below, a
+    belt of spare pins slung across her chest.'
+- key: slime-review-pinprick-l2
+  lane: krea2-bloodfairies-card
+  entity: card-art
+  title: Cue Light Sniper (L2)
+  asset: slime-city/evolutions/pinprick@2
+  size: 832x1216
+  seed: 1312022
+  prompt_prose: 'Cue Light Sniper: the same fairy roadie crouched behind a hot spotlight, a cluster of pins fanned
+    in each hand, three pins already streaking down in bright arcs toward a brawler who clutches his shoulder.'
+- key: slime-review-pinprick-l3
+  lane: krea2-bloodfairies-card
+  entity: card-art
+  title: Follow-Spot Assassin (L3)
+  asset: slime-city/evolutions/pinprick@3
+  size: 832x1216
+  seed: 1312023
+  prompt_prose: 'Follow-Spot Assassin: the same roadie swinging upside down from the rig by her knees, the follow-spot
+    beam locked onto a hulking rival boss far below, a single enormous glowing safety pin leaving her hand like
+    a javelin.'
+- key: slime-review-ninthlife-l1
+  lane: krea2-catgirls-card
+  entity: card-art
+  title: Ninth Life Collar Rep
+  asset: slime-city/cards/ninthlife
+  size: 832x1216
+  seed: 1312031
+  prompt_prose: 'Ninth Life Collar Rep: a peppy catgirl saleswoman in a pastel blazer over a scrubs top, a bell collar
+    at her throat, holding open a suitcase lined with nine jingling bell collars under a flickering street lamp,
+    pitching them with a huge rehearsed smile to two wary alley strays.'
+- key: slime-review-ninthlife-l2
+  lane: krea2-catgirls-card
+  entity: card-art
+  title: Lucky Bell (L2)
+  asset: slime-city/evolutions/ninthlife@2
+  size: 832x1216
+  seed: 1312032
+  prompt_prose: 'Lucky Bell: the same collar saleswoman fastening bell collars onto two grinning catgirl recruits
+    beside her at a folding table in a rainy alley, a hand-drawn pyramid chart with cat faces pinned on the wall
+    behind them.'
+- key: slime-review-ninthlife-l3
+  lane: krea2-catgirls-card
+  entity: card-art
+  title: Ninth Life (L3)
+  asset: slime-city/evolutions/ninthlife@3
+  size: 832x1216
+  seed: 1312033
+  prompt_prose: 'Ninth Life: the same saleswoman on a rooftop stage addressing a rally of a dozen collared catgirls,
+    every bell glowing gold, one recruit springing back up from a fall with a halo of light around her collar.'
+- key: slime-review-pogo-l1
+  lane: krea2-bloodfairies-card
+  entity: card-art
+  title: Pogo Brat
+  asset: slime-city/cards/pogo
+  size: 832x1216
+  seed: 1312041
+  prompt_prose: 'Pogo Brat: a scrappy little punk fairy with a bleached mohawk and patched denim vest bouncing high
+    on a battered pogo stick above a packed club floor, knees up, tongue out, about to land on the heads of the
+    crowd below.'
