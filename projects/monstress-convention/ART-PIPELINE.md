@@ -43,6 +43,10 @@ covered by `utils/scripts/verifyMonstriqueArtPipeline.test.ts`._
    the enqueue `loras` field (ComfyUI chain, never `<lora:…>` text) and the description shortens.
 4. **Human gate:** Silas approves every dataset image before training. Generated is not
    approved; queued is not delivered; delivered is not verified.
+5. **Trained (2026-11-30 PT):** `mnstq_iris` (Resource 4706) and `mnstq_norb` (Resource 4711), final checkpoints,
+   picked from `art/LEADS-LORA-TEST.yaml`. They are listed in `projects/comic-creator/cast-loras/monstrique.yaml`, so any
+   Illustrious/NoobAI ledger with `series: monstrique` whose prompt names Iris or Norb stacks them automatically.
+   The krea2 lane can't take SDXL LoRAs, so krea2 rounds keep the full identity description.
 5. **Order:** Iris and Norb first (on screen in every scene), then Odette and Violet, then the
    motel regulars, then the stars by chapter.
 

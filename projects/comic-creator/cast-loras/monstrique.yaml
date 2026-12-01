@@ -1,0 +1,25 @@
+# Character LoRAs for MONSTRIQUE's leads (monstress-convention t-014). Silas trained them on the render box on
+# 2026-11-30 (train_all.ps1, 10 epochs); the epoch pick is the final checkpoint for both, from the side-by-side test
+# renders in projects/monstress-convention/art/LEADS-LORA-TEST.yaml (ArtImages 283298-283309). Both held identity in
+# every shot. Epoch 6 put Norb's lens over his left eye in the three-quarter close-up (283309), and the final did not.
+#
+# scripts/enqueue_art_requests.py reads this for any ledger with `series: monstrique`. A LoRA rides on a render only
+# when the subject's prompt names its character (its trigger, or a `match` term as a whole word). One character gets
+# `strength`; two or more each get `shared_scale` of it. Only SDXL-family lanes (Illustrious/NoobAI checkpoints) use
+# them; the krea2 lane MONSTRIQUE paints most of its art on cannot take an SDXL LoRA. A ledger opts out with
+# `cast_loras: false`, and a subject or lane with its own `loras:` keeps them. Iris and Norb together in one render
+# is untested: check the first such round before relying on it.
+lane_checkpoint_prefixes: [Illustrious/, NoobAI/]
+shared_scale: 0.75
+max_per_render: 4
+cast:
+- key: iris
+  resource_id: 4706
+  trigger: mnstq_iris
+  strength: 0.8
+  match: [iris, iris quill]
+- key: norb
+  resource_id: 4711
+  trigger: mnstq_norb
+  strength: 0.8
+  match: [norb, norbert, norb vale]
