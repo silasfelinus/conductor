@@ -1,6 +1,6 @@
 # Crossfire: the person telling the story
 
-Owner direction, 2026-12-01 PT. Applies to the **48 bespoke six-mission scripted matchups** of Prom of Doom: Crossfire (Every Villain Tactics), not the separate 30-day RPG or free-cast story generator. This is a private working design and authored pilot, not shipped gameplay.
+Owner direction, 2026-12-01 PT. Applies to the **48 bespoke six-mission scripted matchups** of Prom of Doom: Crossfire (Every Villain Tactics), both as standalone tactical stories and as optional encounters stitched into the separate 30-day Prom of Doom RPG; not an indiscriminate rewrite of the free-cast story generator. This is a private working design and authored pilot, not shipped gameplay.
 
 ## The frame
 
@@ -15,6 +15,42 @@ Do not make every voice a quipping fourth-wall comedian. A narrator can be since
 - Retrospective commentary may know what happened, but never reveal an unearned secret, invent a rescued civilian, award a victory after defeat, or override game choices. Source factual narration from the actual branch/flags/outcome. A narrator can speculate incorrectly or misunderstand the obvious, clearly distinguished from facts and actionable objective UI.
 - Keep the mechanic labels truthful; narration is skippable, accessible, deterministic and cannot alter combat, flags, choice effects, RNG, save integrity or reward accounting. Legacy saves remain loadable; generic campaigns, one-shots and editor scripts must not accidentally acquire a fixed-cast narrator.
 - Every route needs distinct opening, chapter links and outcome-aware conclusions in its storyteller's voice. Verify both player perspectives, all six chapters, meaningful branch states, defeat and earned endings. Count delivered route implementations separately from authored drafts.
+
+## Optional Prom of Doom encounter integration
+
+The scripted tactical routes are not isolated cartridges. The RPG can offer a compatible bespoke encounter or linked sequence at a relevant day/night case, using the same authored stage and storyteller material. The player can accept tactics or continue with an authored narrative alternative; neither mode is required for a valid 30-day ending. Standalone Crossfire retains its six-chapter structure. An embedded encounter is a bounded slice, not a forced six-battle detour that advances the RPG calendar or replays an already-resolved crisis.
+
+- Map each of the 48 presets to compatible encounter IDs, canon lead/foil signatures, role, stage, day band and story prerequisites. Do not replace the selected RPG rival, lead, current alignment, or actual available companions with a fixed cast to force a match. A fixed storyteller may narrate retrospectively without becoming a field companion. If a cast or story prerequisite fails, offer another compatible scripted encounter or the existing generic/narrative path. Preserve injuries, absence, defection and prior outcomes.
+- Share the authored script selectors and stable route/chapter/beat IDs, not whole standalone save objects. Adapt the RPG's current identity, role, relationship knowledge, learned secrets and encounter state into the narrative context. Resume in the correct host scene and record a validated result exactly once using the existing tactical interlude/result flow; no duplicated rewards, forced romance, clock advance, overwritten rival, or irreversible choice made by the narrator. Preserve the player's original day/night schedule, save slots and tactical-off setting.
+- Use an encounter-local retrospective horizon. Standalone end-of-campaign framing can reflect an earned complete history; a mid-RPG scene cannot speak as though a later romance, heel turn, finale or discovery is already settled. Omit unearned callbacks or use an authored present-safe variant. The primary storyteller may remain stable for a preset even when the player changes allegiance; if the actual role or relationship changes, update the attribution and voice context, not the speaker identity.
+
+## The sidekick may be the love interest
+
+Make the designated sidekick a generally romanceable adult character, and consider the henchperson on the other side a possible partner where canon allows. This is an editorial default, not a mandate to make every pairing available or to romance every companion. Audit both sides of every preset for age, orientation, compatibility, established boundaries and meaningful platonic alternatives. Exceptions need a character-specific reason. Existing canon and consensual relationship constraints win; field assignment, affection and formal partnership are separate axes. Never infer romance from a fixed cast, a sidekick title, tactical success, a player's altruism or the narrator's desire.
+
+Author a distinct emotional register for the same narrator based on actual relationship state:
+
+| Context | Storytelling treatment |
+| --- | --- |
+| Unmet / not recruited | A retrospective observer or rival witness, not a person claiming a shared intimate history. |
+| Platonic / recruited sidekick | Familiarity earned by actual events; no automatic flirting or pet names. |
+| Unreciprocated interest | Attraction can color the narrator's own account, without claiming the lead reciprocates; respect explicit boundaries. |
+| Mutually interested / partnered | A warmer, more intimate or more conflicted telling grounded in actual reciprocal choices; do not invent dates, kisses or commitments. |
+| Declined / separated / betrayed | Respect a refusal and acknowledge changed trust without rewriting the player's decision or treating refusal as failure. |
+| Consensual non-monogamy / triad | Respect each person's separately earned consent and relationship knowledge; no assumed jealousy, exclusivity or permission to speak for a third partner. |
+
+The narrator can love someone and still find them ridiculous, disagree with their ethics, become their enemy or decline to continue as sidekick. They can say what *they* felt; they cannot declare what the player felt. Never use narration to make a romance canonical when it is merely possible. Standalone presets default to a non-romantic account unless their own explicitly authored and earned relationship choices establish otherwise. Embedded play reads the RPG's saved relationship state; an unmapped canonical identity is not silently treated as a romanceable recruit. Extend the actual recruit/relationship mapping where appropriate, using canonical IDs and voluntary, adult, reciprocal choices rather than invented compatibility.
+
+### A sample of the tricky perspective
+
+Same fictional moment, same factual outcome: Cornerstone held a collapsing beam. Sterling is telling the story from Cornerstone's side. These are example conditional lines, not a declaration that a romance is already supported in the runtime.
+
+- Platonic: "He held up the ceiling. I stood underneath it to show solidarity. Rebar explained that solidarity is less helpful than getting everybody out."
+- Private crush, not reciprocated: "He held up the ceiling. I thought he looked magnificent. I kept that to myself, except for the part where I said it into the emergency radio."
+- Earned mutual romance: "He held up the ceiling. I told him I loved him. He asked me to move the civilians, which is also a lovely thing to say to somebody."
+- Declined romance: "He held up the ceiling. We're friends. He was very clear about that. I am still allowed to think the ceiling was lucky to have him."
+
+The mutual-romance line requires a permitted declaration at that moment; if it was not an actual authored choice, use a retrospective statement of the narrator's own feeling instead. If Monolith is the playable lead, Sterling narrates his own side and never assumes the player has a romance with him; the RPG's current relationship with its own sidekick is the authoritative player-facing context. No new romance is earned merely by hearing a line.
 
 ## Pilot: Monolith versus Cornerstone
 
@@ -48,4 +84,4 @@ The joke does not erase loss or rewrite a serious character's own speech. At lea
 
 ## Delivery slices
 
-t-055: shared runtime/first complete pilot. t-056–t-061: eight identities per origin family; each family closes only on implemented, checked routes. t-062: full matrix, transcript and device QA. t-013 final campaign QA depends on t-062 so the new framing cannot silently disappear into completed older dialogue work. No additional publication or subjective approval is inferred.
+t-055: shared runtime/first complete pilot, reusable encounter and relationship context, standalone/embedded parity. t-056–t-061: eight identities per origin family; each family closes only on implemented, checked routes. t-062: full matrix, transcript and device QA. t-013 final campaign QA depends on t-062 so the new framing cannot silently disappear into completed older dialogue work. Prom t-052 owns the host encounter integration and round-trip acceptance, reusing the tactical selector rather than duplicating the scripts. No additional publication or subjective approval is inferred.
