@@ -376,11 +376,11 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-12-01T11:22:44Z'
+    updated: '2026-12-01T11:25:00Z'
     note: |-
       Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
 
@@ -483,6 +483,8 @@ tasks:
       App branch worker/save-the-plumber-t-021-pistons-4d27e9 at 26a5d0a082b3f6c4faa3420d04e548f9b6f4e9 replaces Copper Greenhouses final static stepping stones with three independently phased piston decks over a steam-lined recovery trench, fulfilling the authored final Test. Adds opt-in phase offsets, preserves existing piston timings and Overgrowth behavior, and adds actual-input deck-by-deck crossing and no-damage assertions to the existing Maker CI-covered potting-shed suite. Verified 24 rectangular rows and clear deck sweeps, four-file scope; runtime CI pending. Partial World 1 scope: remaining authored beats, full art and timing acceptance. User directed general development focus to World 1 then World 2, not additional partial worlds.
 
       Verified kind_robots#6311 merged at c241af4a5803ab594b7810e9df15416d0a36c216, exact head d373523a55b84e114c3c65f3968268af25f9ed7c; 19 successful checks, one skipped. Staggered greenhouse piston finale and gameplay replay delivered. Partial World 1 scope; remaining authored beats, route duration, art and device acceptance. Production unverified.
+
+      App branch worker/save-the-plumber-t-021-wheel-b32ad9 at dff5b8f0b968fd78757a1f114995b878239a27fa delivers the missing Buried Meter carried valve wheel requirement: physical pickup in meter shaft, carry through ladder and pipe, no empty-handed bypass activation, wheel consumed on deliberate secret clear, existing key hit/reset behavior reused without repeatable pickup score. Input regression covers refusal, room traversal, pickup and return and final valve/save; long intervening moving-step route still uses a positional fixture and needs continuous replay. Scoped three-file diff and tile placement verified; runtime CI pending. Partial World 1 scope, remaining authored beats, art and duration acceptance.
     owner: worker
     claimed_by: 20261201T112244Z-plumber-t021-wheel-b32ad9
     claimed_at: '2026-12-01T11:22:44Z'
