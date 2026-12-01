@@ -82,3 +82,11 @@ Audit against docs/agents/main-game-standard.md, Playwright at 390x844, 768x1024
 2026-11-29 PT: standard audit drafted in projects/bespoke-abode/STANDARD-AUDIT.md. Every row is met or not applicable except generated art (row 10), which waits on t-008 renders. Playwright at 390x844, 768x1024 and 1440x900 (including Larger text and high contrast) shows no overflow or page errors.
 2026-12-01 PT done; playtest handoff. Every row of STANDARD-AUDIT.md is Met or Not applicable. After the last art shipped, the 29-check npm run test:bespoke-abode passes, and the Playwright harness at 390x844 (touch), 768x1024 (touch) and 1440x900 shows no document overflow, no art 404s and no page errors. That run covered a furnished room with back views and new textures, a save to a slot, and the Quests, Settings and Collection sheets. Live-only observations (cross-device account restore, audible music, badge awards on a deployed build) move to PLAYTEST-CHECKLIST.md. Public release stays behind t-017.
 <!-- note:end t-016 -->
+
+## t-017 — Public route and external sharing release
+
+<!-- note:begin t-017 -->
+FOR SILAS: public Play route, nav/highlights and public gallery/contest exposure need explicit release approval. Gate re-checked 2026-11-29: set waiting because t-016 is not done; the publish approval still applies once it is released.
+2026-12-01 PT: t-016 is done and the game is in playtest at /admin/bespoke-abode (PLAYTEST-CHECKLIST.md). Parked here for Silas's publish decision: whether and when to open a public Play route, nav highlight and public gallery/contest exposure.
+APPROVED by Silas in session 2026-12-01 PT: "Public release!" Public Play release is approved. Released at /play/bespoke-abode (kind_robots #6265) as an Arcade channel tab, with a home highlight card, a share card and painted front art (art/FRONT-ART.yaml); /admin/bespoke-abode redirects there. Gallery, visits, likes and contests were already signed-in community features and are now reachable from the public page. The Request Desk stays admin and superkate only.
+<!-- note:end t-017 -->
