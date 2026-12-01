@@ -1,0 +1,120 @@
+# Bespoke Abode front art for the public Play release (t-017), 2026-12-01 PT. Silas approved the public release in
+# session ("Public release!"). The Play tab, home highlight card, share card, tutorial card and header icon each need
+# painted art (main-game standard: generated art, no code-drawn or SVG stand-ins). No `asset`/`abode` keys: these are
+# exported by hand to kind_robots public/bespoke-abode/front/, not into the catalog manifest. Private until chosen.
+round: bespoke-abode-front-art
+project_slug: bespoke-abode
+designer: bespoke-abode-front-2026-12-01
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 100
+auto_submit: true
+lanes:
+- key: krea2-keyart
+  label: Krea 2 (painted key art scene)
+  engine: krea2
+  prompt: prose
+  suffix: quiet unoccupied rooms, polished cozy decorating video game key art, crisp painted detail, rich warm light,
+    every surface bare and unmarked
+- key: zimage-icon
+  label: Z-Image (app icon emblem)
+  engine: zimage
+  prompt: prose
+  prefix: Video game app icon, a single chunky emblem filling the square,
+  suffix: bold simple silhouette that reads at small sizes, soft key light from the upper left, crisp clean painted
+    edges, polished cozy decorating game art, every surface bare and unmarked
+subjects:
+- key: front-splash
+  lane: krea2-keyart
+  title: Bespoke Abode splash
+  size: 1344x768
+  seed: 623000
+  task: t-017
+  prompt_prose: A wide isometric cutaway dollhouse floating on a soft violet night sky, six open rooms side by side,
+    each decorated in its own style - a candlelit gothic parlour with a coffin bookcase, an evil villain lair with
+    a glowing shark tank, an opulent gilded salon with a velvet chaise, a pastel kawaii bedroom with a cloud bed,
+    a calm everyday living room with a green sofa, and a cosy treehouse loft with leafy walls and a rope ladder,
+    warm lamps glowing in every room
+  jobs:
+    krea2-keyart: 79838
+  art:
+    krea2-keyart:
+      status: DONE
+      art_image_id: 283356
+- key: front-splash-b
+  lane: krea2-keyart
+  title: Bespoke Abode splash (alternate)
+  size: 1344x768
+  seed: 623001
+  task: t-017
+  prompt_prose: A charming isometric three-storey cutaway house on a small floating island at dusk, every room open
+    to the viewer and furnished in a different style, gothic velvet and candles, a villain lair with red neon, gilded
+    opulence, pastel kawaii plush, a tidy modern living room and a leafy treehouse nook, tiny glowing lamps, paint
+    swatches and a floating colour wheel drifting around the house
+  jobs:
+    krea2-keyart: 79839
+  art:
+    krea2-keyart:
+      status: RUNNING
+      art_image_id: null
+- key: front-highlight
+  lane: krea2-keyart
+  title: Bespoke Abode highlight
+  size: 1344x768
+  seed: 623002
+  task: t-017
+  prompt_prose: A single cosy isometric room seen from above at a thirty degree angle with two cutaway walls, half
+    decorated as a pastel kawaii bedroom and half as a candlelit gothic parlour, a velvet armchair being dyed from
+    violet to mint with a sparkling swirl of colour, rugs, lamps, framed art and plants, a soft purple background
+    around the floating room
+  jobs:
+    krea2-keyart: 79840
+  art:
+    krea2-keyart:
+      status: PENDING
+      art_image_id: null
+- key: front-link-preview
+  lane: krea2-keyart
+  title: Bespoke Abode share card
+  size: 1344x768
+  seed: 623003
+  task: t-017
+  prompt_prose: A bright inviting isometric cutaway living room floating on a soft lilac background, a green sofa,
+    a round rug, a reading lamp, a bookcase, potted plants and framed pictures, a few spare furniture pieces hovering
+    above the room as if about to be placed, cheerful and clean, generous empty space on the right side of the image
+  jobs:
+    krea2-keyart: 79841
+  art:
+    krea2-keyart:
+      status: PENDING
+      art_image_id: null
+- key: front-tutorial
+  lane: krea2-keyart
+  title: Bespoke Abode tutorial card
+  size: 1152x896
+  seed: 623004
+  task: t-017
+  prompt_prose: An empty isometric room seen from above with pale wooden floorboards and plain cream walls, a single
+    plush armchair hovering just above a glowing green placement square on the floor, a few dye paint pots and a
+    small floor lamp waiting in one corner, a calm soft lavender background around the floating room
+  jobs:
+    krea2-keyart: 79842
+  art:
+    krea2-keyart:
+      status: PENDING
+      art_image_id: null
+- key: front-icon
+  lane: zimage-icon
+  title: Bespoke Abode icon
+  size: 1024x1024
+  seed: 623005
+  task: t-017
+  prompt_prose: a tiny isometric cosy house with a heart-shaped window and a striped awning, a little paint brush
+    leaning against it dripping rainbow paint, set on a rounded lilac tile like a game app badge
+  jobs:
+    zimage-icon: 79843
+  art:
+    zimage-icon:
+      status: PENDING
+      art_image_id: null
