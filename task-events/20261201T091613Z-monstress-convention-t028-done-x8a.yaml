@@ -1,0 +1,27 @@
+version: 1
+project: monstress-convention
+task: t-028
+operation: done
+session: 20261201T0700Z-touch-ui-x8a
+updated: '2026-12-01T09:16:13Z'
+verify_pr: silasfelinus/kind_robots#6309
+note: >-
+  In-screen touch UI shipped in kind_robots#6309 (squash a4e9f9f5dd43e62e4e132f2a65859a66d9eb3b6d).
+  One tap on a hotspot looks; its other options (verbs, held item, romance answers, hang out,
+  topics) open as 44px+ touch targets in a popover anchored at the hotspot, with the line and
+  speaker portrait on top; narration docks as a caption card over the stage; score, swap, chat,
+  inventory drawer, notebook, exits and title are an on-stage HUD. The old .mc-dialogue strip,
+  .mc-verbs tray and footer are gone. Saves (v3), scores, no-fail rules and both editions unchanged;
+  new verifyMonstriqueTouchUi (shard 4) proves all 337 hotspots look on tap and 398 verbs and 334
+  topic asks stay reachable in both editions. Painted t-029 icons slot in via UI_ICON_ART and
+  portraitFor (not wired here). Playwright playthroughs at 390x844, 768x1024 and 1440x900 in both
+  editions (look, multi-option hotspot, conversation, item use). All 14 latest-head checks green.
+  Merged, not yet deployed.
+learning:
+  date: 2026-12-01
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Keep contextual adventure commands in a pure option builder so a reachability sweep can prove a UI rewrite drops no verb or topic.
