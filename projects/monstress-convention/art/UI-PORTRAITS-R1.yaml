@@ -1,0 +1,478 @@
+# MONSTRIQUE painted dialogue portraits and swap avatars, general edition, round 1 (2026-12-01 PT).
+# Silas, 2026-12-01 PT: "we need to generate real images for icons and portraits, no svg or low efforts" and "that
+# norb portrait is just svg I think". Task monstress-convention/t-029 (painted portraits and icons replace every vector
+# UI image). Silas gave full permission to submit art requests. Queued is not delivered: each cell needs a DONE
+# ArtJob, an ArtImage id and a verified final URL before the wiring worker puts it in the game; wiring waits for
+# art_image_id.
+# Inventory (kind_robots origin/main dba87977): CAST_PORTRAITS in utils/monstrique/stageArt.ts holds 41 painted
+# dialogue portraits (public/monstress-convention/portraits/*.webp, 256x256, cut from delivered expression sheets) for
+# 22 speakers, plus MARTA_INVISIBLE_PORTRAIT. The only speakers with none are the two leads: Iris (about 380 tagged
+# lines) and Norb (about 375), so every Iris and Norb line shows the vector MonstriqueCharacterSprite bust
+# (components/monstrique/monstrique-character-sprite.vue) in the dialogue box (scene.vue .mc-dialogue-portrait). Pip
+# and Roxie have model sheets but no spoken lines and get no cell. The swap button (scene.vue .mc-actor-chip
+# .mc-portrait) is a gradient tile with the letter I or N.
+# Moods: scene.vue speakerMood gives Norb recoil or deduce and everyone else shock, smirk, grudge, wistful or neutral;
+# portraitFor maps them through EXPRESSIONS_FOR_MOOD (shock -> double-take, smirk -> scheming/laughing, recoil ->
+# annoyed/deadpan, deduce -> deadpan/annoyed, wistful -> rueful/weary, grudge -> annoyed). Iris gets every one of
+# those (neutral, laughing, double-take, annoyed, rueful) plus her model-sheet set (sass, curious, brave, flirt,
+# disgust); Norb gets neutral, his sheet set (unblinking, recoil, deduce) and double-take, annoyed and deadpan. The
+# Countess's smirk mood falls back to neutral, so she gets one delighted laugh. Blinks are skipped (krea2 returns them
+# open-eyed; rig blinks are painted from lid colours).
+# Canon: Iris = ArtImage 280896 (berry lipstick, never black); Norb = 280897 with the chubby build canonical (Silas
+# 2026-11-30 PT) and the thick magnifying lens over his RIGHT eye, written facing the viewer "on the left side of his
+# face as we look at him"; the Countess's lips are red, never black. Prompts use the flat-lit wording that stayed on
+# model in earlier rounds ("character figure ... even flat lighting"), identity and colour first, then the face.
+# Spoiler rule: the Countess's portrait is sweet and delighted, never guilty; no title or prompt names the killer.
+# Framing: 1024x1024 square busts on plain light grey, the same head size and crop in every cell so they cut cleanly
+# into the dialogue box, the scrapbook cast page and the swap button. Each cell's `replaces` names the kind_robots
+# source it replaces and its target file. General edition: is_mature false, comedy, adults only, fully clothed.
+# Identity LoRAs cannot stack on krea2, so cast_loras is false and every prompt carries full identity prose.
+# Private. priority 60 (game art). auto_submit: true. Seeds 1160001-1160020.
+# Submitted 2026-12-01 PT with scripts/enqueue_art_requests.py --live: 20 cells, ArtJobs 80021-80040 (Iris 80021-80030,
+# Norb 80031-80037, the Countess 80038, avatars 80039-80040). Not yet delivered; wiring waits for art_image_id.
+round: monstrique-ui-portraits-1
+series: monstrique-ui-portraits
+project_slug: monstress-convention
+designer: Monstrique Studio
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 60
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2, painted 2D point-and-click adventure art
+  engine: krea2
+  prompt: prose
+subjects:
+- key: mc-ui-iris-portrait-neutral
+  lane: krea2
+  entity: monstrique-cast
+  title: Iris Quill dialogue portrait bust, neutral
+  asset: monstress-convention/portraits/iris-neutral
+  size: 1024x1024
+  seed: 1160001
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no iris
+    entry); target public/monstress-convention/portraits/iris-neutral.webp
+  prompt_prose: Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Iris
+    Quill, a sassy curvy adult woman about thirty with soft round shoulders and a full bust, pale rosy skin with
+    pink-blushed cheeks and a soft round jaw, a big messy shoulder-length mane of jet-black hair with swept bangs
+    and one thick bold white streak sweeping back from the front hairline, bright wide curious eyes with smudged
+    black winged eyeliner, arched eyebrows, berry lipstick, big gold hoop earrings, a small flesh-coloured plaster
+    on the side of her neck and the collar of a belted rose-and-plum trench coat over a black crop top. Her face
+    is calm and open, bright attentive eyes looking straight at us, eyebrows relaxed, a small warm closed-mouth
+    smile, both gold hoops hanging evenly, ready to listen. Square head-and-shoulders bust facing the viewer, her
+    head centred with a little grey space above her hair, cropped at mid-chest.
+  jobs:
+    krea2: 80021
+- key: mc-ui-iris-portrait-sass
+  lane: krea2
+  entity: monstrique-cast
+  title: Iris Quill dialogue portrait bust, sass (signature)
+  asset: monstress-convention/portraits/iris-sass
+  size: 1024x1024
+  seed: 1160002
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no iris
+    entry); target public/monstress-convention/portraits/iris-sass.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Iris
+    Quill, a sassy curvy adult woman about thirty with soft round shoulders and a full bust, pale rosy skin with
+    pink-blushed cheeks and a soft round jaw, a big messy shoulder-length mane of jet-black hair with swept bangs
+    and one thick bold white streak sweeping back from the front hairline, bright wide curious eyes with smudged
+    black winged eyeliner, arched eyebrows, berry lipstick, big gold hoop earrings, a small flesh-coloured plaster
+    on the side of her neck and the collar of a belted rose-and-plum trench coat over a black crop top. Her signature
+    sass look: one arched eyebrow cocked high, eyes narrowed with mischief, a wide crooked grin mid-wisecrack showing
+    her teeth, head tipped a little to one side. Square head-and-shoulders bust facing the viewer, her head centred
+    with a little grey space above her hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80022
+- key: mc-ui-iris-portrait-laughing
+  lane: krea2
+  entity: monstrique-cast
+  title: Iris Quill dialogue portrait bust, laughing
+  asset: monstress-convention/portraits/iris-laughing
+  size: 1024x1024
+  seed: 1160003
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no iris
+    entry); target public/monstress-convention/portraits/iris-laughing.webp
+  prompt_prose: Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Iris
+    Quill, a sassy curvy adult woman about thirty with soft round shoulders and a full bust, pale rosy skin with
+    pink-blushed cheeks and a soft round jaw, a big messy shoulder-length mane of jet-black hair with swept bangs
+    and one thick bold white streak sweeping back from the front hairline, bright wide curious eyes with smudged
+    black winged eyeliner, arched eyebrows, berry lipstick, big gold hoop earrings, a small flesh-coloured plaster
+    on the side of her neck and the collar of a belted rose-and-plum trench coat over a black crop top. She is laughing
+    out loud, eyes squeezed into happy crescents, mouth wide open in a big warm laugh, shoulders bunched up, one
+    hand with chipped nail polish flat on her chest. Square head-and-shoulders bust facing the viewer, her head
+    centred with a little grey space above her hair, cropped at mid-chest.
+  jobs:
+    krea2: 80023
+- key: mc-ui-iris-portrait-double-take
+  lane: krea2
+  entity: monstrique-cast
+  title: Iris Quill dialogue portrait bust, double-take
+  asset: monstress-convention/portraits/iris-double-take
+  size: 1024x1024
+  seed: 1160004
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no iris
+    entry); target public/monstress-convention/portraits/iris-double-take.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Iris
+    Quill, a sassy curvy adult woman about thirty with soft round shoulders and a full bust, pale rosy skin with
+    pink-blushed cheeks and a soft round jaw, a big messy shoulder-length mane of jet-black hair with swept bangs
+    and one thick bold white streak sweeping back from the front hairline, bright wide curious eyes with smudged
+    black winged eyeliner, arched eyebrows, berry lipstick, big gold hoop earrings, a small flesh-coloured plaster
+    on the side of her neck and the collar of a belted rose-and-plum trench coat over a black crop top. A comic
+    double-take: her eyes popping wide, both eyebrows shot up, jaw dropped in a round open-mouthed oh, the white
+    streak bouncing loose over her forehead. Square head-and-shoulders bust facing the viewer, her head centred
+    with a little grey space above her hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80024
+- key: mc-ui-iris-portrait-annoyed
+  lane: krea2
+  entity: monstrique-cast
+  title: Iris Quill dialogue portrait bust, annoyed
+  asset: monstress-convention/portraits/iris-annoyed
+  size: 1024x1024
+  seed: 1160005
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no iris
+    entry); target public/monstress-convention/portraits/iris-annoyed.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Iris
+    Quill, a sassy curvy adult woman about thirty with soft round shoulders and a full bust, pale rosy skin with
+    pink-blushed cheeks and a soft round jaw, a big messy shoulder-length mane of jet-black hair with swept bangs
+    and one thick bold white streak sweeping back from the front hairline, bright wide curious eyes with smudged
+    black winged eyeliner, arched eyebrows, berry lipstick, big gold hoop earrings, a small flesh-coloured plaster
+    on the side of her neck and the collar of a belted rose-and-plum trench coat over a black crop top. A deadpan
+    annoyed glare: eyelids half lowered, one eyebrow pulled down, lips pressed flat and sideways, arms folded under
+    her bust, thoroughly unimpressed. Square head-and-shoulders bust facing the viewer, her head centred with a
+    little grey space above her hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80025
+- key: mc-ui-iris-portrait-rueful
+  lane: krea2
+  entity: monstrique-cast
+  title: Iris Quill dialogue portrait bust, rueful
+  asset: monstress-convention/portraits/iris-rueful
+  size: 1024x1024
+  seed: 1160006
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no iris
+    entry); target public/monstress-convention/portraits/iris-rueful.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Iris
+    Quill, a sassy curvy adult woman about thirty with soft round shoulders and a full bust, pale rosy skin with
+    pink-blushed cheeks and a soft round jaw, a big messy shoulder-length mane of jet-black hair with swept bangs
+    and one thick bold white streak sweeping back from the front hairline, bright wide curious eyes with smudged
+    black winged eyeliner, arched eyebrows, berry lipstick, big gold hoop earrings, a small flesh-coloured plaster
+    on the side of her neck and the collar of a belted rose-and-plum trench coat over a black crop top. A rueful,
+    wistful half-smile: her eyes soft and glancing down to one side, brows tilted up in the middle, lips closed,
+    remembering something sad and funny at once. Square head-and-shoulders bust facing the viewer, her head centred
+    with a little grey space above her hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80026
+- key: mc-ui-iris-portrait-curious
+  lane: krea2
+  entity: monstrique-cast
+  title: Iris Quill dialogue portrait bust, curious
+  asset: monstress-convention/portraits/iris-curious
+  size: 1024x1024
+  seed: 1160007
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no iris
+    entry); target public/monstress-convention/portraits/iris-curious.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Iris
+    Quill, a sassy curvy adult woman about thirty with soft round shoulders and a full bust, pale rosy skin with
+    pink-blushed cheeks and a soft round jaw, a big messy shoulder-length mane of jet-black hair with swept bangs
+    and one thick bold white streak sweeping back from the front hairline, bright wide curious eyes with smudged
+    black winged eyeliner, arched eyebrows, berry lipstick, big gold hoop earrings, a small flesh-coloured plaster
+    on the side of her neck and the collar of a belted rose-and-plum trench coat over a black crop top. Curious
+    and delighted: leaning in toward us, eyes wide and shining, eyebrows up, lips parted in an eager grin, one finger
+    lifted as if about to poke something strange. Square head-and-shoulders bust facing the viewer, her head centred
+    with a little grey space above her hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80027
+- key: mc-ui-iris-portrait-brave
+  lane: krea2
+  entity: monstrique-cast
+  title: Iris Quill dialogue portrait bust, brave
+  asset: monstress-convention/portraits/iris-brave
+  size: 1024x1024
+  seed: 1160008
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no iris
+    entry); target public/monstress-convention/portraits/iris-brave.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Iris
+    Quill, a sassy curvy adult woman about thirty with soft round shoulders and a full bust, pale rosy skin with
+    pink-blushed cheeks and a soft round jaw, a big messy shoulder-length mane of jet-black hair with swept bangs
+    and one thick bold white streak sweeping back from the front hairline, bright wide curious eyes with smudged
+    black winged eyeliner, arched eyebrows, berry lipstick, big gold hoop earrings, a small flesh-coloured plaster
+    on the side of her neck and the collar of a belted rose-and-plum trench coat over a black crop top. Brave and
+    determined: chin up, jaw set, eyes blazing, a fierce tight-lipped smile, her chunky vintage press camera with
+    its flash bulb raised beside her face like a weapon. Square head-and-shoulders bust facing the viewer, her head
+    centred with a little grey space above her hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80028
+- key: mc-ui-iris-portrait-flirt
+  lane: krea2
+  entity: monstrique-cast
+  title: Iris Quill dialogue portrait bust, flirt
+  asset: monstress-convention/portraits/iris-flirt
+  size: 1024x1024
+  seed: 1160009
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no iris
+    entry); target public/monstress-convention/portraits/iris-flirt.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Iris
+    Quill, a sassy curvy adult woman about thirty with soft round shoulders and a full bust, pale rosy skin with
+    pink-blushed cheeks and a soft round jaw, a big messy shoulder-length mane of jet-black hair with swept bangs
+    and one thick bold white streak sweeping back from the front hairline, bright wide curious eyes with smudged
+    black winged eyeliner, arched eyebrows, berry lipstick, big gold hoop earrings, a small flesh-coloured plaster
+    on the side of her neck and the collar of a belted rose-and-plum trench coat over a black crop top. Playful
+    and flirty: a cheeky wink with one eye shut tight, the other eyebrow raised, a teasing lopsided grin with her
+    tongue tucked in her cheek. Square head-and-shoulders bust facing the viewer, her head centred with a little
+    grey space above her hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80029
+- key: mc-ui-iris-portrait-disgust
+  lane: krea2
+  entity: monstrique-cast
+  title: Iris Quill dialogue portrait bust, disgust
+  asset: monstress-convention/portraits/iris-disgust
+  size: 1024x1024
+  seed: 1160010
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no iris
+    entry); target public/monstress-convention/portraits/iris-disgust.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Iris
+    Quill, a sassy curvy adult woman about thirty with soft round shoulders and a full bust, pale rosy skin with
+    pink-blushed cheeks and a soft round jaw, a big messy shoulder-length mane of jet-black hair with swept bangs
+    and one thick bold white streak sweeping back from the front hairline, bright wide curious eyes with smudged
+    black winged eyeliner, arched eyebrows, berry lipstick, big gold hoop earrings, a small flesh-coloured plaster
+    on the side of her neck and the collar of a belted rose-and-plum trench coat over a black crop top. Comic disgust:
+    nose wrinkled, mouth pulled sideways in a grimace showing clenched teeth, eyes squinting, holding a dripping
+    sponge away from her face between finger and thumb. Square head-and-shoulders bust facing the viewer, her head
+    centred with a little grey space above her hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80030
+- key: mc-ui-norb-portrait-neutral
+  lane: krea2
+  entity: monstrique-cast
+  title: Norb Vale dialogue portrait bust, neutral
+  asset: monstress-convention/portraits/norb-neutral
+  size: 1024x1024
+  seed: 1160011
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no norb
+    entry); target public/monstress-convention/portraits/norb-neutral.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Norb
+    Vale, a chubby middle-aged adult man about forty-five with dwarfism, a big round head, a round chubby face with
+    a soft double chin, untidy brown hair greying at the temples, a heavy wrinkled brow, a round bulbous pink nose,
+    ruddy cheeks and grey stubble. Small round wire spectacles: a thick magnifying lens over his right eye, on the
+    left side of his face as we look at him, makes that eye look huge, and a small clear lens sits over his left
+    eye. A grey bow tie, a hot-pink T-shirt collar and a rumpled charcoal-grey suit jacket. Drawn like a 1990s TV
+    cartoon. His face is mild and attentive, a small polite closed-mouth smile, both eyes open and calm, the magnified
+    eye huge and patient, yellow rubber gloves out of sight. Square head-and-shoulders bust facing the viewer, his
+    big round head centred with a little grey space above his hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80031
+- key: mc-ui-norb-portrait-unblinking
+  lane: krea2
+  entity: monstrique-cast
+  title: Norb Vale dialogue portrait bust, unblinking (signature)
+  asset: monstress-convention/portraits/norb-unblinking
+  size: 1024x1024
+  seed: 1160012
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no norb
+    entry); target public/monstress-convention/portraits/norb-unblinking.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Norb
+    Vale, a chubby middle-aged adult man about forty-five with dwarfism, a big round head, a round chubby face with
+    a soft double chin, untidy brown hair greying at the temples, a heavy wrinkled brow, a round bulbous pink nose,
+    ruddy cheeks and grey stubble. Small round wire spectacles: a thick magnifying lens over his right eye, on the
+    left side of his face as we look at him, makes that eye look huge, and a small clear lens sits over his left
+    eye. A grey bow tie, a hot-pink T-shirt collar and a rumpled charcoal-grey suit jacket. Drawn like a 1990s TV
+    cartoon. His signature unblinking stare: both eyes wide open and staring fixedly, the magnified eye enormous,
+    a small nervous closed-mouth smile, brow knotted with worry. Square head-and-shoulders bust facing the viewer,
+    his big round head centred with a little grey space above his hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80032
+- key: mc-ui-norb-portrait-recoil
+  lane: krea2
+  entity: monstrique-cast
+  title: Norb Vale dialogue portrait bust, recoil
+  asset: monstress-convention/portraits/norb-recoil
+  size: 1024x1024
+  seed: 1160013
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no norb
+    entry); target public/monstress-convention/portraits/norb-recoil.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Norb
+    Vale, a chubby middle-aged adult man about forty-five with dwarfism, a big round head, a round chubby face with
+    a soft double chin, untidy brown hair greying at the temples, a heavy wrinkled brow, a round bulbous pink nose,
+    ruddy cheeks and grey stubble. Small round wire spectacles: a thick magnifying lens over his right eye, on the
+    left side of his face as we look at him, makes that eye look huge, and a small clear lens sits over his left
+    eye. A grey bow tie, a hot-pink T-shirt collar and a rumpled charcoal-grey suit jacket. Drawn like a 1990s TV
+    cartoon. Recoiling in horror: leaning back, eyes popping wide, mouth a tight wobbly line, two bright yellow
+    rubber-gloved hands raised defensively beside his cheeks like a surgeon. Square head-and-shoulders bust facing
+    the viewer, his big round head centred with a little grey space above his hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80033
+- key: mc-ui-norb-portrait-deduce
+  lane: krea2
+  entity: monstrique-cast
+  title: Norb Vale dialogue portrait bust, deduce
+  asset: monstress-convention/portraits/norb-deduce
+  size: 1024x1024
+  seed: 1160014
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no norb
+    entry); target public/monstress-convention/portraits/norb-deduce.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Norb
+    Vale, a chubby middle-aged adult man about forty-five with dwarfism, a big round head, a round chubby face with
+    a soft double chin, untidy brown hair greying at the temples, a heavy wrinkled brow, a round bulbous pink nose,
+    ruddy cheeks and grey stubble. Small round wire spectacles: a thick magnifying lens over his right eye, on the
+    left side of his face as we look at him, makes that eye look huge, and a small clear lens sits over his left
+    eye. A grey bow tie, a hot-pink T-shirt collar and a rumpled charcoal-grey suit jacket. Drawn like a 1990s TV
+    cartoon. Smug deduction: one bright yellow rubber-gloved finger raised beside his cheek, the big magnified eye
+    glinting, both lids heavy and smug, a tiny satisfied smile. Square head-and-shoulders bust facing the viewer,
+    his big round head centred with a little grey space above his hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80034
+- key: mc-ui-norb-portrait-double-take
+  lane: krea2
+  entity: monstrique-cast
+  title: Norb Vale dialogue portrait bust, double-take
+  asset: monstress-convention/portraits/norb-double-take
+  size: 1024x1024
+  seed: 1160015
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no norb
+    entry); target public/monstress-convention/portraits/norb-double-take.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Norb
+    Vale, a chubby middle-aged adult man about forty-five with dwarfism, a big round head, a round chubby face with
+    a soft double chin, untidy brown hair greying at the temples, a heavy wrinkled brow, a round bulbous pink nose,
+    ruddy cheeks and grey stubble. Small round wire spectacles: a thick magnifying lens over his right eye, on the
+    left side of his face as we look at him, makes that eye look huge, and a small clear lens sits over his left
+    eye. A grey bow tie, a hot-pink T-shirt collar and a rumpled charcoal-grey suit jacket. Drawn like a 1990s TV
+    cartoon. A startled double-take: eyebrows shot up to his hairline, the magnified eye bulging hugely, mouth a
+    small round oh, his bow tie askew. Square head-and-shoulders bust facing the viewer, his big round head centred
+    with a little grey space above his hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80035
+- key: mc-ui-norb-portrait-annoyed
+  lane: krea2
+  entity: monstrique-cast
+  title: Norb Vale dialogue portrait bust, annoyed
+  asset: monstress-convention/portraits/norb-annoyed
+  size: 1024x1024
+  seed: 1160016
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no norb
+    entry); target public/monstress-convention/portraits/norb-annoyed.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Norb
+    Vale, a chubby middle-aged adult man about forty-five with dwarfism, a big round head, a round chubby face with
+    a soft double chin, untidy brown hair greying at the temples, a heavy wrinkled brow, a round bulbous pink nose,
+    ruddy cheeks and grey stubble. Small round wire spectacles: a thick magnifying lens over his right eye, on the
+    left side of his face as we look at him, makes that eye look huge, and a small clear lens sits over his left
+    eye. A grey bow tie, a hot-pink T-shirt collar and a rumpled charcoal-grey suit jacket. Drawn like a 1990s TV
+    cartoon. Fussy and exasperated: brow knotted tight, lips pursed small, the magnified eye narrowed, nostrils
+    flared on his pink nose, plainly disapproving. Square head-and-shoulders bust facing the viewer, his big round
+    head centred with a little grey space above his hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80036
+- key: mc-ui-norb-portrait-deadpan
+  lane: krea2
+  entity: monstrique-cast
+  title: Norb Vale dialogue portrait bust, deadpan
+  asset: monstress-convention/portraits/norb-deadpan
+  size: 1024x1024
+  seed: 1160017
+  replaces: kind_robots components/monstress-convention/monstress-convention-scene.vue .mc-dialogue-portrait falls
+    back to the vector MonstriqueCharacterSprite bust (CAST_PORTRAITS in utils/monstrique/stageArt.ts has no norb
+    entry); target public/monstress-convention/portraits/norb-deadpan.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Norb
+    Vale, a chubby middle-aged adult man about forty-five with dwarfism, a big round head, a round chubby face with
+    a soft double chin, untidy brown hair greying at the temples, a heavy wrinkled brow, a round bulbous pink nose,
+    ruddy cheeks and grey stubble. Small round wire spectacles: a thick magnifying lens over his right eye, on the
+    left side of his face as we look at him, makes that eye look huge, and a small clear lens sits over his left
+    eye. A grey bow tie, a hot-pink T-shirt collar and a rumpled charcoal-grey suit jacket. Drawn like a 1990s TV
+    cartoon. Flat deadpan: heavy lids lowered halfway over both eyes, mouth a perfectly straight line, cheeks slack,
+    the look of a man filing a complaint in his head. Square head-and-shoulders bust facing the viewer, his big
+    round head centred with a little grey space above his hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80037
+- key: mc-ui-draculina-portrait-laughing
+  lane: krea2
+  entity: monstrique-cast
+  title: Countess Draculina dialogue portrait bust, delighted laugh
+  asset: monstress-convention/portraits/draculina-laughing
+  size: 1024x1024
+  seed: 1160018
+  replaces: CAST_PORTRAITS.draculina (stageArt.ts) has only neutral/deadpan/double-take, so the smirk mood falls
+    back to neutral; target public/monstress-convention/portraits/draculina-laughing.webp
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Countess
+    Draculina, an ancient vampire film star who looks like a poised adult woman of about twenty, porcelain-pale
+    skin, a glossy razor-sharp black bob, dark eyes with long lashes, red lipstick, two neat little fangs, the high
+    stand-up collar of a black 1960s starlet coat and a blood-red brooch at her throat. Sweetly delighted: a bright
+    tinkling laugh, eyes sparkling, head tilted, one black opera-gloved hand raised daintily to her cheek, sugar-sweet
+    and charming. Square head-and-shoulders bust facing the viewer, her head centred with a little grey space above
+    her hair, cropped at mid-chest.'
+  jobs:
+    krea2: 80038
+- key: mc-ui-iris-avatar
+  lane: krea2
+  entity: monstrique-cast
+  title: Iris Quill avatar for the swap button, head only
+  asset: monstress-convention/ui/avatar-iris
+  size: 1024x1024
+  seed: 1160019
+  replaces: 'scene.vue .mc-actor-chip .mc-portrait: a gradient tile with the letter I; target public/monstress-convention/ui/avatar-iris.webp'
+  prompt_prose: Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Iris
+    Quill, a sassy curvy adult woman about thirty with soft round shoulders and a full bust, pale rosy skin with
+    pink-blushed cheeks and a soft round jaw, a big messy shoulder-length mane of jet-black hair with swept bangs
+    and one thick bold white streak sweeping back from the front hairline, bright wide curious eyes with smudged
+    black winged eyeliner, arched eyebrows, berry lipstick, big gold hoop earrings, a small flesh-coloured plaster
+    on the side of her neck and the collar of a belted rose-and-plum trench coat over a black crop top. A big warm
+    crooked grin and bright eyes, the whole head and hair filling the middle of the square with grey space all round,
+    cropped just below her chin, made for a small round button.
+  jobs:
+    krea2: 80039
+- key: mc-ui-norb-avatar
+  lane: krea2
+  entity: monstrique-cast
+  title: Norb Vale avatar for the swap button, head only
+  asset: monstress-convention/ui/avatar-norb
+  size: 1024x1024
+  seed: 1160020
+  replaces: 'scene.vue .mc-actor-chip .mc-portrait: a gradient tile with the letter N; target public/monstress-convention/ui/avatar-norb.webp'
+  prompt_prose: 'Hand-painted 2D point-and-click adventure game character figure for a dialogue portrait, a head-and-shoulders
+    bust alone on a plain light grey background, bold ink outlines and flat cel shading, even flat lighting. Norb
+    Vale, a chubby middle-aged adult man about forty-five with dwarfism, a big round head, a round chubby face with
+    a soft double chin, untidy brown hair greying at the temples, a heavy wrinkled brow, a round bulbous pink nose,
+    ruddy cheeks and grey stubble. Small round wire spectacles: a thick magnifying lens over his right eye, on the
+    left side of his face as we look at him, makes that eye look huge, and a small clear lens sits over his left
+    eye. A grey bow tie, a hot-pink T-shirt collar and a rumpled charcoal-grey suit jacket. Drawn like a 1990s TV
+    cartoon. A small polite closed-mouth smile and the magnified eye bright, the whole big round head filling the
+    middle of the square with grey space all round, cropped just below his chin, made for a small round button.'
+  jobs:
+    krea2: 80040
