@@ -609,6 +609,14 @@ def build_masked_request(ledger, lane, subject, source_image, mask):
             body[field] = lane[field]
     if ledger.get("designer"):
         body["designer"] = ledger["designer"]
+    # The Kontext route defaults to priority 5, so a ledger's priority must ride along
+    # or a masked edit waits behind the whole backlog.
+    priority = subject.get("priority", ledger.get("priority"))
+    if priority is not None:
+        priority = int(priority)
+        if priority < 0 or priority > 1000:
+            raise ValueError("Art ledger priority must be between 0 and 1000")
+        body["priority"] = priority
     return body
 
 
