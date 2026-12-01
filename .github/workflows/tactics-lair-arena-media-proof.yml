@@ -1,0 +1,68 @@
+name: Tactics Lair Arena Media Proof
+
+# Reuse the existing authenticated verifier for all 48 distinct delivered lairs.
+# Only receipt metadata is uploaded; never export private media bytes or URLs.
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/tactics-lair-arena-media-proof.yml"
+      - "projects/every-villain-tactics/art/LAIR-ARENAS-*-ROUND-1.yaml"
+      - "scripts/export_verified_tactics_arenas.py"
+  workflow_dispatch:
+
+concurrency:
+  group: tactics-lair-arena-media-proof
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  verify-lair-arenas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KR_BASE_URL: https://kindrobots.org
+      KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install verification dependencies
+        run: pip install pyyaml pillow pytest
+      - name: Test receipt and private media contracts
+        run: python -m pytest -q tests/test_prom_tactics_media_verification.py tests/test_tactics_runtime_media.py tests/test_prove_private_media_ledgers.py tests/test_export_verified_tactics_arenas.py
+      - name: Check production credential
+        run: |
+          if [ -z "$KR_API_TOKEN" ]; then
+            echo "::error::Production media token is unavailable."
+            exit 1
+          fi
+      - name: Verify all 48 lair paintings through source and private game media
+        run: |
+          python scripts/prove_private_media_ledgers.py \
+            --ledger projects/every-villain-tactics/art/LAIR-ARENAS-ACCIDENT-ROUND-1.yaml:8 \
+            --ledger projects/every-villain-tactics/art/LAIR-ARENAS-MAGIC-ROUND-1.yaml:8 \
+            --ledger projects/every-villain-tactics/art/LAIR-ARENAS-TECH-ROUND-1.yaml:8 \
+            --ledger projects/every-villain-tactics/art/LAIR-ARENAS-MUTANT-ROUND-1.yaml:8 \
+            --ledger projects/every-villain-tactics/art/LAIR-ARENAS-ALIEN-ROUND-1.yaml:8 \
+            --ledger projects/every-villain-tactics/art/LAIR-ARENAS-PSYCHIC-ROUND-1.yaml:8 \
+            --write-evidence --require-private \
+            --checkpoint-message "chore: checkpoint Tactics lair arena private media proof [skip ci]"
+      - name: Export combined verified origin and lair receipts
+        run: |
+          python scripts/export_verified_tactics_arenas.py --include-lairs --out "$RUNNER_TEMP/verifiedArenaReceipts.generated.ts"
+          python -c 'from scripts.export_verified_tactics_arenas import PROJECT, STAGES_BY_ASSET, LAIR_STAGES_BY_ASSET, receipts_from_ledgers; receipts = receipts_from_ledgers(PROJECT, include_lairs=True); expected = set(STAGES_BY_ASSET.values()) | set(LAIR_STAGES_BY_ASSET.values()); assert set(receipts) == expected and len(receipts) == 96, "Missing verified arena receipts"; assert len({r["imageId"] for r in receipts.values()}) == 96, "Duplicate image IDs"; print("VERIFIED_ORIGINS=48 VERIFIED_LAIRS=48")'
+      - name: Attach verified receipt registry only
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-tactics-origin-and-lair-receipts
+          path: ${{ runner.temp }}/verifiedArenaReceipts.generated.ts
+          if-no-files-found: error
+          retention-days: 7
