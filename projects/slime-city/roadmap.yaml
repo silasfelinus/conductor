@@ -1509,27 +1509,63 @@ tasks:
       yet triaged. No deployment, schema or economy change authorized.
   - id: t-088
     milestone: m2
-    title: "Apply Silas's card review numbers, Todos #1388-#1417 (third batch)"
+    title: "Apply the numeric notes from Silas's card review #1388-#1417"
     status: review
-    owner: worker
     stakes: reversible
     passes: 0
     depends_on: [t-087]
     playtest_iteration: true
-    implementation_pr: 'silasfelinus/kind_robots#6321'
-    updated: '2026-12-01T14:40:00Z'
     note: >-
-      Silas, 2026-12-01 PT, admin card review portal, Todos #1388-#1417.
-      Numeric notes only, all in kind_robots utils/slimeCity/clashCardNotes.ts
-      (balance v2): Glitter Riot Choir, Scrap Welder, Union Bolt Clamp, Basement
-      Ghost, Blue-Ink Deadfall, Relic Reaper, Greasepaint Fuse Mime stat lifts;
-      Nine Lives, Confetti Shrapnel Cannon, Stage Dive, Emergency Overtime, Forge
-      Lightning, Front Row Splash Zone power; Fuse Mime and Thunder Sheet Volatile
-      (3/7/15); Pocket-Sized Problem swarm +1/+2/+3. kind_robots#6318 (another
-      session) went red on the 30% worst head-to-head guard; #6321 supersedes it
-      and holds Relic Reaper L2 attack at 4 and Scrap Welder L2 attack at 3
-      (one step under the note) to keep every pairing above 30% (worst 32.5%).
-      NOT covered: rules/redesign notes in this range (including #1389, #1390, #1395,
-      #1396, #1402 share, #1405, #1407, #1409-#1414 rules, #1415-#1417) and Todos
-      #1418-#1427, still untriaged. No deployment, schema or economy change
-      authorized.
+      Silas, 2026-12-01 PT, admin card review portal, Todos #1388-#1417 (the
+      batch t-087 left untriaged). The numbers half: fighter stats, spell
+      power, Volatile bursts (Thunder Sheet 15 at L3, Fuse Mime 2/4/6) and
+      Pocket-Sized Problem swarm +1/+2/+3. Rules notes go to t-089; character
+      redesigns and repaints to t-090.
+
+      2026-12-01 14:20Z: kind_robots#6318 stayed red on the 30% worst
+      head-to-head guard (riot>exchange, then ironjaw>undertow at 30.0%).
+      kind_robots#6321 (supersedes it; same notes, merged with main) holds
+      Relic Reaper L2 attack at 4 and Scrap Welder L2 attack at 3; worst
+      pairing 32.5% on the CI seeds. Todos #1418-#1427 remain untriaged.
+
+      Full history: projects/slime-city/HISTORY.md#t-088
+    owner: worker
+    implementation_pr: 'silasfelinus/kind_robots#6321'
+    claimed_by: claude-2026-12-01T12-00-00Z-slime-review-1388
+    claimed_at: '2026-12-01T12:00:00Z'
+    updated: '2026-12-01T13:30:00Z'
+  - id: t-089
+    milestone: m2
+    title: "Card review #1388-#1417: rules and text notes"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      The rules half of Silas's notes #1388-#1417. Apply each at the card's
+      Clash handler, its text and the glossary, with tests; the list is in
+      projects/slime-city/HISTORY.md#t-089. No deployment, schema or economy
+      change authorized.
+
+      Full history: projects/slime-city/HISTORY.md#t-089
+    updated: '2026-12-01T13:30:00Z'
+  - id: t-090
+    milestone: m2
+    title: "Card review #1388-#1417: character redesigns, renames and repaints"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      Seven cards Silas asked to rebuild as characters, rename or repaint
+      (Catnip Tripwire, Surgical Piercers, Feedback Wire, Audience Volunteer
+      Sash, Needle-Wire Antenna, Tithe Flagstone, Backstreet Organ Donor).
+      Follow the t-085 pattern: new identity and mechanics in kind_robots,
+      repaints queued in a priority ledger (pre-approved under the standing
+      Slime City art direction). Details in projects/slime-city/HISTORY.md#t-090.
+      No deployment, schema or economy change authorized.
+
+      Full history: projects/slime-city/HISTORY.md#t-090
+    updated: '2026-12-01T13:30:00Z'
