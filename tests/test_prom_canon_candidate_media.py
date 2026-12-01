@@ -18,6 +18,9 @@ LATE_PAINTINGS = ROOT / (
 SOCIAL_PAINTINGS = ROOT / (
     "projects/comet-city-academy/art/SOCIAL-MILESTONES-2026-11-30.yaml"
 )
+CONTEXT_REPLACEMENTS = ROOT / (
+    "projects/comet-city-academy/art/CANON-CONTEXT-REPLACEMENTS-2026-11-30.yaml"
+)
 WORKFLOW = ROOT / ".github/workflows/prom-canon-candidate-media-proof.yml"
 
 
@@ -66,13 +69,23 @@ def test_nineteen_social_receipts_match_unique_private_scene_keys():
     assert all(not item["reviewed"] for item in records)
 
 
+def test_final_context_replacements_preserve_exact_private_slots():
+    records = candidates([CONTEXT_REPLACEMENTS])
+    assert yaml.safe_load(CONTEXT_REPLACEMENTS.read_text())["is_public"] is False
+    assert [(item["job_id"], item["image_id"], item["asset"]) for item in records] == [
+        (80017, 283409, "comet-city-academy/identities/accident-fire/hero"),
+        (80018, 283410, "comet-city-academy/identities/mutant-earth/student"),
+    ]
+    assert all(not item["reviewed"] for item in records)
+
+
 def test_private_candidate_proof_fetches_source_and_exact_game_path():
     source = WORKFLOW.read_text()
     workflow = yaml.safe_load(source)
     events = workflow.get("on", workflow.get(True, {}))
     assert "workflow_dispatch" in events
     assert "push" in events
-    for ledger in (ASHA, CORRECTIONS, LATE_PAINTINGS, SOCIAL_PAINTINGS):
+    for ledger in (ASHA, CORRECTIONS, LATE_PAINTINGS, SOCIAL_PAINTINGS, CONTEXT_REPLACEMENTS):
         relative = str(ledger.relative_to(ROOT))
         assert relative in events["push"]["paths"]
     assert workflow["permissions"] == {"contents": "write"}
@@ -89,8 +102,9 @@ def test_private_candidate_proof_fetches_source_and_exact_game_path():
     assert str(CORRECTIONS.relative_to(ROOT)) + ":6" in commands
     assert str(LATE_PAINTINGS.relative_to(ROOT)) + ":16" in commands
     assert str(SOCIAL_PAINTINGS.relative_to(ROOT)) + ":19" in commands
-    assert commands.count("--write-evidence --require-private") == 4
-    assert commands.count("--checkpoint-message") == 4
+    assert str(CONTEXT_REPLACEMENTS.relative_to(ROOT)) + ":2" in commands
+    assert commands.count("--write-evidence --require-private") == 5
+    assert commands.count("--checkpoint-message") == 5
     assert "verify_prom_tactics_media.py" in helper_text
     assert "verify_tactics_runtime_media.py" in helper_text
     assert "scripts/checkpoint_art_state.sh" in helper_text
