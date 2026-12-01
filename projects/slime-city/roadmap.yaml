@@ -1618,3 +1618,80 @@ tasks:
 
       Full history: projects/slime-city/HISTORY.md#t-092
     updated: '2026-12-01T15:30:00Z'
+  - id: t-093
+    milestone: m4
+    title: 'Move settings beside mute and fit the settings console in one viewport'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
+      Remove the VS-specific settings entry; retain accessibility, sound, deck format, dashboard pin and guarded reset. Verify shared Play/Admin surface and compact widths.
+  - id: t-094
+    milestone: m3
+    title: 'Tower run state and three starting modifiers with actual combat effects'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
+      Version the run and validate legacy saves. Seed exactly two beneficial and one harmful modifier, apply their effects to actual Tower-only battles, and test deterministic refresh behavior.
+  - id: t-095
+    milestone: m3
+    title: 'Art-first twelve-floor Tower map and branching nonfight encounters'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-094]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
+      Render climb, branches, progress and encounter art; implement real merchants, card removal, clinics and modifier nodes, with persisted choices.
+  - id: t-096
+    milestone: m3
+    title: 'Tower post-fight card drafting and run-local deck economy'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-094]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
+      After wins offer three cards or skip; append to a run deck with bounded legal draws, distinct instances or distinct card choices, and run-only currency; never alter saved Alliance or account inventory.
+  - id: t-097
+    milestone: m3
+    title: 'Permanent Tower victory relics and one-relic loadout'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-094]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
+      Award once only on complete victory, persist unlocked relics separately from old run relics, and allow selecting at most one before a future run; implement and test real passive effects.
+  - id: t-098
+    milestone: m4
+    title: 'Generate and deliver Tower modifiers, relics and encounter artwork'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-094]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
+      Create priority-1000 ArtJob ledger for original gutterglam modifier/relic/event art. Curate, wire, verify URLs; do not close on queue alone.
+  - id: t-099
+    milestone: m4
+    title: 'Full Tower roguelike integration and end-to-end device QA'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-095, t-096, t-097, t-098]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
+      Verify twelve-floor run, branching, post-battle drafting, merchant/removal/modifier choices, victory relics, save compatibility, refresh idempotence and no leakage into account rewards; verify phone/tablet/desktop/XL.
