@@ -1,0 +1,41 @@
+# MONSTRIQUE painted UI icons, general edition, round 2 (2026-12-01 PT): the inventory button.
+# Silas, 2026-12-01 PT: "we need to generate real images for icons and portraits, no svg or low efforts". Task
+# monstress-convention/t-029. Silas gave full permission to submit art requests. Queued is not delivered: wiring waits
+# for the cell's DONE ArtJob, art_image_id and a verified final URL.
+# Why: the touch UI (kind_robots#6309, t-028) added an Inventory button to the stage HUD after UI-ICONS-R1 was
+# written, so it is the one HUD control with no painted icon (scene.vue buttonArt('bag') falls back to the stock
+# kind-icon:bag glyph). No UI-ICONS-R1 cell was off-model, so nothing is re-queued here. Same style, size and lane
+# as UI-ICONS-R1.yaml; distinct from Odette's black clasp purse (items/odette-purse). General edition: is_mature
+# false. Private. priority 60 (game art). auto_submit: true. Seed 1161061.
+# Submitted 2026-12-01 PT with scripts/enqueue_art_requests.py --live: 1 cell, ArtJob 80364. Not yet delivered.
+round: monstrique-ui-icons-2
+series: monstrique-ui-icons
+project_slug: monstress-convention
+designer: Monstrique Studio
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 60
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2, painted 2D point-and-click adventure art
+  engine: krea2
+  prompt: prose
+subjects:
+- key: mc-ui-button-bag
+  lane: krea2
+  entity: monstrique-ui-icon
+  title: 'UI icon: Inventory'
+  asset: monstress-convention/ui/buttons/bag
+  size: 1024x1024
+  seed: 1161061
+  replaces: scene.vue stage HUD Inventory button buttonArt('bag') (kind-icon:bag fallback); target public/monstress-convention/ui/buttons/bag.webp
+  prompt_prose: Hand-painted game icon for a 2D point-and-click comedy adventure, bold ink outlines and flat cel
+    shading with soft painted highlights, saturated neon-noir colours. A slouchy rose-pink vinyl shoulder bag with
+    a scuffed gold buckle and a long strap, the flap open, a roll of camera film, a lipstick tube and a crumpled
+    instant photo poking out of the top. The object sits alone in the centre of the square with an even margin of
+    plain light grey all round, on a plain flat light grey background, even flat lighting, every surface bare and
+    unmarked.
+  jobs:
+    krea2: 80364
