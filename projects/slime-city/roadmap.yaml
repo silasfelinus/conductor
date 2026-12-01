@@ -1469,15 +1469,15 @@ tasks:
   - id: t-087
     milestone: m2
     title: "Apply Silas's card review notes #1358-#1387 (30 cards, second batch)"
-    status: claimed
-    owner: worker
+    status: ready
+    owner: null
     stakes: reversible
     passes: 0
     depends_on: [t-085]
     playtest_iteration: true
-    implementation_pr: 'silasfelinus/kind_robots#6313'
-    merged_at: '2026-12-01T11:20:12Z'
-    updated: '2026-12-01T11:46:08Z'
+    implementation_pr: 'silasfelinus/kind_robots#6319'
+    merged_at: '2026-12-01T12:55:00Z'
+    updated: '2026-12-01T12:56:00Z'
     note: >-
       Silas, 2026-12-01 PT, admin card review portal, Todos #1358-#1387
       (Riot, Undertow, Exchange and reserve cards; t-085 covered #1337-#1357).
@@ -1492,17 +1492,21 @@ tasks:
       Trash glossary). Crew life re-tuned: 45.3-55.3% over three seed sets,
       worst head-to-head 31.3%, mythic 46.3-51.9%.
       kind_robots#6313 merged 2026-12-01 (all 15 checks green); status ready
-      for the open remainder. STILL OPEN after #6313: Drain Sonar becomes upgrade-and-discard at every
-      level (#1369); Tripwire much more damage and a second copy at L3 (#1367);
-      Torchlight Conga 4 plus 1 to all lanes at L1 (#1383); Drowned Reprieve
-      smaller damage to nearby lanes (#1386); Mutual Aid Serum second choice
-      adds draw 2 (#1379); Pipe Seer art and draw at every level (#1384);
-      Exchange-wide life gain (#1377); Spare Pistons L3 (armor cap, #1381);
+      for the open remainder.
+      kind_robots#6319 (merged 2026-12-01, 13 checks green, 1 skipped, head
+      03bd5dc, squash ccb51f0) applied: Tripwire trap damage 6/8/10 (L3
+      already arms both neighbors, #1367); Torchlight Conga 4/5/7 plus 1/2/3
+      to every other rival (#1383); Drowned Reprieve 1 to neighbors at L3 only
+      (#1386; any earlier splash broke the constructed near-dead ceiling or the
+      30% riot>exchange floor, Silas may want a larger value with an Exchange
+      retune); Mutual Aid Emergency Ward draws 2 (#1379); Pipe Seer draws at
+      L1 and on Pressure Point (#1384). Full test:slime-city-lab green locally.
+      STILL OPEN: Drain Sonar upgrade-and-discard at every level (#1369; needs
+      a new in-hand upgrade mechanic, also wanted by Todos #1412/#1420/#1421);
+      Pipe Seer missing art (#1384); Exchange-wide life gain (#1377); Spare Pistons L3 (armor cap, #1381);
       Spyglass Visor at the full +4/+6/+8 (#1368; it pushed the Alliance
       Undertow general to 70%). Silas has since filed Todos #1388-#1427, not
       yet triaged. No deployment, schema or economy change authorized.
-    claimed_by: 2026-12-01T12-00-sc087-remainder-vx9e2f
-    claimed_at: '2026-12-01T11:46:08Z'
   - id: t-088
     milestone: m2
     title: "Apply the numeric notes from Silas's card review #1388-#1417"
