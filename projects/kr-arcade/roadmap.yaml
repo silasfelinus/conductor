@@ -1701,10 +1701,9 @@ tasks:
   - id: t-103
     milestone: m8
     title: "Hedgehog Crossing depth slice 2: Leg 1 and the scrolling engine"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
-    owner: worker
     depends_on: t-102
     note: |-
       CABINETS.md section 16, Hedgehog Crossing (Frogger riff), slice 2 of 4: Leg 1 and the scrolling engine. The upgrade is "The Long Way Home". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug hedgehog-crossing). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
@@ -1717,10 +1716,9 @@ tasks:
       remain. Returned to ready; no human approval or deployment inferred.
 
       Partial t-103: Ladybug Hunt five deliveries, Fruit Stall timed collection and sweeper retries, worm snack and magpie visitors, four region/half music loops, objective HUD and regression tests at 7222a2cc8fbd5b8f1c7a3eaf4c8f2124365a6159 on worker/kr-arcade-t103-leg-one-65b28e. Remaining Big Crossings vertical scrolling/checkpoints, pigeon flock, Burrow Pantry, region saves and rendered/full-run QA. Requeue after green merge; no human gate.
-    updated: '2026-12-01T07:42:00Z'
-    implementation_pr: 'silasfelinus/kind_robots#5613'
-    claimed_by: krarcade-t103-20261201-65b28e
-    claimed_at: '2026-12-01T07:39:00Z'
+
+      Kind Robots #6304 merged f2e24a826be11f02612eba50517b8bfb74ee64d6; all final-head d282464e checks completed green (autofix skipped). Special objectives, visitors and music landed. Big Crossing scrolling, checkpoints, pigeon flock, Pantry, region saves and full QA remain. No human gate.
+    updated: '2026-12-01T10:01:00Z'
 
   - id: t-104
     milestone: m8
