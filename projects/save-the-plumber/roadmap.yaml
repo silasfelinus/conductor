@@ -700,7 +700,7 @@ tasks:
   - id: t-032
     milestone: m6
     title: "Gen-2 2-2: Kelpglass Shallows"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -719,11 +719,10 @@ tasks:
 
       Reconciled (2026-12-01): kind_robots#6256 merged at 55db5461 (2026-11-30T22:23Z); exact head 1bcecbb4 has 19 success checks and one skipped. Delivered the cork-crab vent current slalom Test: course widened to 250 cols, reef-shelf checkpoint and spare oilskin, westward vent channel, four trailing/three rising kelp stalks, stompable cork crabs bursting vents on staggered beats; real-input regression verifyCabinetSavePlumberVentSlalom. Full real-input clear with Gear and hold now 3273 ticks (54.5 s).
 
-      Tidecoat gate: a slot traveling with Gurgle from 2-1 entered 2-2 mounted and skated the surface to the goal in about 1185 ticks with zero deaths, skipping slalom, bell, wreck and vent Test (Gear stayed unreachable). kind_robots#6269 (branch worker/save-the-plumber-t-032-gurgle-waits-om8a, head f1b39b64) adds StageDef.gurgleWaits on Kelpglass: Gurgle waits asleep on the harbour shelf, cannot be mounted, survives deaths and rejoins her after the clear. Real-input regression verifyCabinetSavePlumberKelpGurgle added to maker-contract; 20/21 maker-contract commands passed locally (Preview test needs installed yaml package). CI pending. Remaining: course length toward 4 min, painted art and cues, device evidence.
-    updated: '2026-12-01T01:45:50Z'
+      Tidecoat gate: a slot traveling with Gurgle from 2-1 entered 2-2 mounted and skated the surface to the goal in about 1185 ticks with zero deaths, skipping slalom, bell, wreck and vent Test (Gear stayed unreachable). kind_robots#6269 (branch worker/save-the-plumber-t-032-gurgle-waits-om8a, head f1b39b64) adds StageDef.gurgleWaits on Kelpglass: Gurgle waits asleep on the harbour shelf, cannot be mounted, survives deaths and rejoins her after the clear. Real-input regression verifyCabinetSavePlumberKelpGurgle added to maker-contract; 20/21 maker-contract commands passed locally (Preview test needs installed yaml package). After a TypeScript narrowing fix, all 18 applicable exact-head checks passed on 1e373977 (Prettier autofix skipped), including maker-contract and TypeScript; PR mergeable clean. Merge was not performed in this session (merge permission denied), so it awaits a reviewer merge. Partial scope, back to ready. Remaining: course length toward 4 min, painted art and cues, device evidence.
+    updated: '2026-12-01T02:40:00Z'
     owner: worker
-    claimed_by: 2026-12-01T-slalom-om8akv
-    claimed_at: '2026-12-01T01:45:50Z'
+    implementation_pr: 'silasfelinus/kind_robots#6269'
   - id: t-033
     milestone: m6
     title: "Gen-2 2-3: Glassboat Boneyard"
