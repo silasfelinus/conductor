@@ -23,11 +23,11 @@ milestones:
   - id: m2
     title: "BUILD — designer, catalog, sharing, contests, quests, Request Desk"
     weight: 65
-    status: not-started
+    status: done
   - id: m3
     title: "POLISH — main-game standard, device QA, playtest handoff"
     weight: 20
-    status: not-started
+    status: in-progress
 tasks:
   - id: t-001
     milestone: m1
@@ -119,7 +119,7 @@ tasks:
   - id: t-008
     milestone: m2
     title: "Launch catalog: six themed item sets, room-shell textures and screen art"
-    status: ready
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -137,6 +137,8 @@ tasks:
       2026-11-29 PT: the 251 catalog renders are submitted (ArtJob ids in the ledgers) and PENDING on the GPU queue; art/UI-ICONS-AND-TROPHIES.yaml (14 icons, 3 trophies) is queued too. Remaining: once renders land, run scripts/export_bespoke_abode_art.py projects/bespoke-abode/art/*.yaml --kind-robots ../kind_robots --manifest and ship the art in a kind_robots PR, then queue Kontext back views for directional pieces.
 
       2026-11-30 PT: shipped in kind_robots #6204, #6216, #6233, #6243 and #6254. That covers 242 pieces with dye masks (including 3 contest trophies), 18 rugs, 18 textures, 14 UI icons and 37 Kontext back views. Eleven weak back renders are left out through abode.skip, so those pieces mirror their front. 242 pieces x S/M/L x six palettes per channel clears the 1,200+ placeable-variant target. Textures were three per theme against the 6-10 this task asks for, so art/CATALOG-ROUND-2-TEXTURES.yaml queues 24 more (two wall and two floor per theme, ArtJobs 79764-79787). Remaining: export those with --manifest, check them for seams and ship; then t-016 hands off.
+
+      2026-12-01 PT done. kind_robots #6263 adds 22 round-2 textures (cobweb plaster and pastel tatami left out through abode.skip for tiling seams). Every style now has six or seven room-shell textures, 40 in all with the pilot set. The catalog ships 242 pieces with dye masks, 18 rugs, 14 UI icons, 3 trophies and 37 back views, every one generated.
   - id: t-009
     milestone: m2
     title: "Catalog drawer, homes with multiple rooms and account-backed saves"
@@ -223,7 +225,7 @@ tasks:
   - id: t-016
     milestone: m3
     title: "Main-game standard audit, accessibility and device QA"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -235,17 +237,24 @@ tasks:
       colour-blind-safe UI, save round trip. Then playtest handoff.
 
       2026-11-29 PT: standard audit drafted in projects/bespoke-abode/STANDARD-AUDIT.md. Every row is met or not applicable except generated art (row 10), which waits on t-008 renders. Playwright at 390x844, 768x1024 and 1440x900 (including Larger text and high contrast) shows no overflow or page errors.
+
+      2026-12-01 PT done; playtest handoff. Every row of STANDARD-AUDIT.md is Met or Not applicable. After the last art shipped, the 29-check npm run test:bespoke-abode passes, and the Playwright harness at 390x844 (touch), 768x1024 (touch) and 1440x900 shows no document overflow, no art 404s and no page errors. That run covered a furnished room with back views and new textures, a save to a slot, and the Quests, Settings and Collection sheets. Live-only observations (cross-device account restore, audible music, badge awards on a deployed build) move to PLAYTEST-CHECKLIST.md. Public release stays behind t-017.
   - id: t-017
     milestone: m3
     title: "Public route and external sharing release"
-    status: waiting
+    status: needs-human
     owner: null
     passes: 0
     stakes: irreversible
+    gate_human: true
     gate_reason: publish
     depends_on: [t-016]
     note: >-
       FOR SILAS: public Play route, nav/highlights and public gallery/contest exposure need
       explicit release approval. Gate re-checked 2026-11-29: set waiting because t-016 is not done;
       the publish approval still applies once it is released.
-    gate_rechecked: '2026-11-29'
+
+      2026-12-01 PT: t-016 is done and the game is in playtest at /admin/bespoke-abode
+      (PLAYTEST-CHECKLIST.md). Parked here for Silas's publish decision: whether and when to open
+      a public Play route, nav highlight and public gallery/contest exposure.
+    gate_rechecked: '2026-12-01'
