@@ -521,8 +521,8 @@ tasks:
   - id: t-021
     milestone: m3
     title: "Ship 48 power-specific playable origin opening battles"
-    status: ready
-    updated: '2026-11-29T20:34:00Z'
+    status: claimed
+    updated: '2026-12-01T22:25:00Z'
     depends_on: [t-005, t-017, t-032, t-033]
     passes: 0
     stakes: reversible
@@ -580,6 +580,9 @@ tasks:
       KR ecc396638a126d5888124c3ec04036e8ad4722ce extracts the existing earned origin playthrough driver and adds the nine bespoke early origins, including dynamic legal ally targeting for Valcourt and the clocktower timing mechanic. Asserts the 96 attempts exactly match the canonical 48-stage by two-allegiance matrix and the 48 unique verified arena images. Prior verified baseline 74/78 wins. Full runtime CI pending; no new wins claimed; failures and rendered acceptance remain open.
 
       KR #6153 merged 28319edf8aeba59b6522ac29eb782f0ef3148efb; exact head b3b6a38 all substantive checks green. Job 141329850330 reports 88/96 wins from real spawns, 44/48 stages won in both roles. Ferris Wheel, Bell and Door, Probability of Panic, Equation That Escaped fail in both roles. Partial; origin remediation remains.
+    owner: worker
+    claimed_by: 20261201T2225Z-evt-t021-7e39c8b2
+    claimed_at: '2026-12-01T22:25:00Z'
   - id: t-022
     milestone: m3
     title: "Build 48 villain-owned lairs with changing tactical environments"
@@ -986,11 +989,11 @@ tasks:
   - id: t-055
     milestone: m3
     title: "Implement fixed-cast storyteller framework and complete idiot-narrator pilot"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261201T2151Z-evt-t055-91d3c682
     claimed_at: '2026-12-01T21:51:00Z'
-    updated: '2026-12-01T21:51:00Z'
+    updated: '2026-12-01T22:27:28Z'
     depends_on: [t-030, t-031]
     passes: 0
     stakes: reversible
@@ -1000,6 +1003,8 @@ tasks:
       Partial increment: KR a2723c2770315e26cacf7e515bc1322871b5cf3e implements Monolith vs Cornerstone early Groundtruth/Sterling selection in the illustrated campaign setup, swaps designated combat identities and preserves Granny Mayhem/Rebar, records the chosen identity through saved chapters/retry/validation and adds both storyteller opening voices. Legacy casts unchanged. Six extracted cast assertions passed; integrated four configurations x six chapter regression uses synthetic earned checkpoints and is pending CI. Remaining full narrator/relationship scripts, actual earned full-run pilot, all other candidate pairs and host RPG integration. Return ready after merge, not done.
 
       KR #6316 merged 78cc2cb46cda9908d46f2837f43b3e13028c8d27; all ten exact-head workflows completed successfully on 88f540072be315d2ddb80ddc590f96106f26b3b9 including Every Villain Tactics, typecheck, contract tests and branch janitor. Partner choice and opening speakers shipped; resume full six-chapter pilot narration, relationship context and earned acceptance. Partial return ready.
+
+      Partial increment KR 05214fae74e27d83db6c49a1af59a4410097a70b: 144 distinct authored Monolith pilot lines across six chapters, two characters and both alignments with opening, pressure, three outcome and defeat registers; selected partner normally primary, Sterling opposing-primary in villain/Groundtruth branch. Both speakers feed actual scene presentation and earned chapter accounts; opposing defeat testimony does not claim their own loss. Legacy/other routes unchanged. Isolated authored matrix check 144/144 unique nonempty entries; regression matrix and runtime CI pending. Remaining romance/relationship context, earned finale-specific writing, actual full-run playtests and host mapping. Return ready after merge.
   - id: t-056
     milestone: m3
     title: "Accident: rewrite eight fixed-cast campaigns as character-narrated stories"
