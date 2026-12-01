@@ -18,6 +18,7 @@ on:
       - "tests/test_prom_tactics_media_verification.py"
       - "projects/every-villain-tactics/art/ONE-HIT-CREW-TELEGRAPHS-2026-11-20.yaml"
       - "projects/every-villain-tactics/art/ONE-HIT-CREW-COMBAT-STATES-2026-11-22.yaml"
+      - "projects/every-villain-tactics/art/ACCIDENT-CREW-TELEGRAPHS-ROUND-2.yaml"
       - "projects/every-villain-tactics/art/LAST-ORDER-DINER-ROUND-1.yaml"
       - "projects/every-villain-tactics/art/SUNKEN-STREET-ROUND-1.yaml"
       - "projects/every-villain-tactics/art/VALCOURT-LIBRARY-ROUND-1.yaml"
@@ -81,6 +82,25 @@ jobs:
           python scripts/verify_tactics_runtime_media.py \
             projects/every-villain-tactics/art/ONE-HIT-CREW-TELEGRAPHS-2026-11-20.yaml \
             --require-count 12 2>&1 | tee -a "$RUNNER_TEMP/prom-tactics-proof.log"
+      - name: Prove available Accident crew paintings and private runtime media
+        run: |
+          set -o pipefail
+          ledger=projects/every-villain-tactics/art/ACCIDENT-CREW-TELEGRAPHS-ROUND-2.yaml
+          count=$(python -c 'from pathlib import Path; from scripts.verify_prom_tactics_media import candidates; import sys; print(len(candidates([Path(sys.argv[1])])))' "$ledger")
+          if [ "$count" -gt 24 ]; then
+            echo "::error::Accident crew ledger exceeds its 24 planned paintings."
+            exit 1
+          fi
+          echo "ACCIDENT_CREW_RECEIPTS=$count/24" | tee -a "$RUNNER_TEMP/prom-tactics-proof.log"
+          if [ "$count" -gt 0 ]; then
+            python scripts/prove_private_media_ledgers.py \
+              --ledger "$ledger:$count" \
+              --write-evidence --require-private \
+              --checkpoint-message "chore: checkpoint Accident crew private media proof [skip ci]" 2>&1 | tee -a "$RUNNER_TEMP/prom-tactics-proof.log"
+          fi
+          if [ "$count" -lt 24 ]; then
+            echo "::notice::Accident artwork delivery incomplete; only existing receipts proved."
+          fi
       - name: Verify and checkpoint nineteen private canonical Prom paintings
         run: |
           set -o pipefail
@@ -131,4 +151,4 @@ jobs:
         if: always()
         continue-on-error: true
         run: |
-          python scripts/summarize_prom_tactics_media_proof.py --log "$RUNNER_TEMP/prom-tactics-proof.log" --summary "$GITHUB_STEP_SUMMARY" --ledger projects/every-villain-tactics/art/ONE-HIT-CREW-TELEGRAPHS-2026-11-20.yaml --ledger projects/every-villain-tactics/art/ONE-HIT-CREW-COMBAT-STATES-2026-11-22.yaml --ledger projects/every-villain-tactics/art/LAST-ORDER-DINER-ROUND-1.yaml --ledger projects/every-villain-tactics/art/SUNKEN-STREET-ROUND-1.yaml --ledger projects/every-villain-tactics/art/VALCOURT-LIBRARY-ROUND-1.yaml --ledger projects/comet-city-academy/art/AUTHORED-RECRUITS-EMOTIONS-2026-11-22.yaml --ledger projects/comet-city-academy/art/UNSTABLE-PRODUCTION-FAMILY-ROUND-1.yaml --ledger projects/comet-city-academy/art/FRANCHISE-SAFE-RERENDERS-ROUND-1.yaml --ledger projects/comet-city-academy/art/RUNTIME-REFILL-ROUND-1.yaml --ledger projects/comet-city-academy/art/OCT-29-CAST-KREA2-ROUND-1.yaml --ledger projects/comet-city-academy/art/CANON-OUTCOME-CORRECTIONS-2026-11-22.yaml
+          python scripts/summarize_prom_tactics_media_proof.py --log "$RUNNER_TEMP/prom-tactics-proof.log" --summary "$GITHUB_STEP_SUMMARY" --ledger projects/every-villain-tactics/art/ONE-HIT-CREW-TELEGRAPHS-2026-11-20.yaml --ledger projects/every-villain-tactics/art/ONE-HIT-CREW-COMBAT-STATES-2026-11-22.yaml --ledger projects/every-villain-tactics/art/ACCIDENT-CREW-TELEGRAPHS-ROUND-2.yaml --ledger projects/every-villain-tactics/art/LAST-ORDER-DINER-ROUND-1.yaml --ledger projects/every-villain-tactics/art/SUNKEN-STREET-ROUND-1.yaml --ledger projects/every-villain-tactics/art/VALCOURT-LIBRARY-ROUND-1.yaml --ledger projects/comet-city-academy/art/AUTHORED-RECRUITS-EMOTIONS-2026-11-22.yaml --ledger projects/comet-city-academy/art/UNSTABLE-PRODUCTION-FAMILY-ROUND-1.yaml --ledger projects/comet-city-academy/art/FRANCHISE-SAFE-RERENDERS-ROUND-1.yaml --ledger projects/comet-city-academy/art/RUNTIME-REFILL-ROUND-1.yaml --ledger projects/comet-city-academy/art/OCT-29-CAST-KREA2-ROUND-1.yaml --ledger projects/comet-city-academy/art/CANON-OUTCOME-CORRECTIONS-2026-11-22.yaml
