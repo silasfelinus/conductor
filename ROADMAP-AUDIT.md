@@ -1,20 +1,20 @@
 # Roadmap Audit
 
-Generated: `2026-12-01T13:59:57.390617+00:00`
+Generated: `2026-12-01T16:47:46.091299+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
-- **100** roadmaps, **8** active + **17** playtest + **15** continuous projects, **3346** tasks
-- **248 ready**, **167 waiting**, **34 needs-human**, **23 claimed/review**, **2779 done**
+- **100** roadmaps, **8** active + **17** playtest + **15** continuous projects, **3348** tasks
+- **251 ready**, **167 waiting**, **34 needs-human**, **21 claimed/review**, **2780 done**
 - Findings: **0 errors**, **33 warnings**, **131 informational**
 
 ## Project inventory
 
 | # | Project | State | Kind | Ready | Waiting | Human | In progress | Done / Total |
 |---:|---|---|---|---:|---:|---:|---:|---:|
-| 1 | `save-the-plumber` | active | software | 52 | 19 | 0 | 2 | 22 / 95 |
+| 1 | `save-the-plumber` | active | software | 53 | 19 | 0 | 1 | 22 / 95 |
 | 2 | `kind-pinball` | finished | software | 0 | 0 | 0 | 0 | 35 / 35 |
 | 3 | `zuzu-lair` | paused | software | 1 | 4 | 2 | 0 | 8 / 15 |
 | 4 | `kr-arcade` | active | software | 14 | 26 | 0 | 3 | 148 / 191 |
@@ -43,7 +43,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 27 | `zuzu-shifting-lands` | playtest | software | 0 | 0 | 0 | 0 | 49 / 52 |
 | 28 | `shifting-desks` | playtest | software | 3 | 0 | 1 | 2 | 53 / 59 |
 | 29 | `weird-humboldt` | playtest | software | 0 | 0 | 0 | 0 | 78 / 79 |
-| 30 | `slime-city` | playtest | software | 9 | 1 | 1 | 2 | 75 / 90 |
+| 30 | `slime-city` | playtest | software | 11 | 1 | 1 | 1 | 76 / 92 |
 | 31 | `emperor-of-dust` | playtest | software | 1 | 0 | 0 | 0 | 74 / 75 |
 | 32 | `game-of-captains` | playtest | software | 0 | 0 | 0 | 0 | 45 / 46 |
 | 33 | `rainbow-bullet-hell-space-princess` | playtest | software | 0 | 0 | 0 | 0 | 65 / 67 |
