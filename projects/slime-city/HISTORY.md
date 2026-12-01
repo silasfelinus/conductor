@@ -1921,7 +1921,7 @@ Silas, 2026-12-01 PT, through the admin card review portal: 21 notes on Catgirls
 ## t-088 — Apply the numeric notes from Silas's card review #1388-#1417
 
 <!-- note:begin t-088 -->
-Silas, 2026-12-01 PT, admin card review portal, Todos #1388-#1417. Numbers applied through kind_robots utils/slimeCity/clashCardNotes.ts: fighter stats for Glitter Riot Choir, Scrap Welder, Union Bolt Clamp, Basement Ghost (L3), Blue-Ink Deadfall, Relic Reaper (L2-L3), Greasepaint Fuse Mime (L3), Thunder Sheet; spell power for Nine Lives No Refunds, Confetti Shrapnel Cannon, Unlicensed Stage Dive, Emergency Overtime, Forge Lightning, Front Row Splash Zone; Volatile bursts Greasepaint Fuse Mime 2/4/6 and Thunder Sheet 3/7/15; Pocket-Sized Problem swarm +1/+2/+3. The sizes of the raises were set by CPU sweep to stay inside the Clash balance guards. No deployment, schema or economy change authorized.
+Silas, 2026-12-01 PT, admin card review portal, Todos #1388-#1417. Numbers applied through kind_robots utils/slimeCity/clashCardNotes.ts: fighter stats for Glitter Riot Choir, Scrap Welder, Union Bolt Clamp, Basement Ghost (L3), Blue-Ink Deadfall, Relic Reaper (L3), Greasepaint Fuse Mime (L3) and Thunder Sheet, with level ones held on the shared curve; spell power for Nine Lives No Refunds, Confetti Shrapnel Cannon, Unlicensed Stage Dive, Emergency Overtime, Forge Lightning, Front Row Splash Zone; Volatile bursts Greasepaint Fuse Mime 2/4/6 and Thunder Sheet 3/7/15; Pocket-Sized Problem swarm +1/+2/+3. The sizes of the raises were set by CPU sweep to stay inside the Clash balance guards. No deployment, schema or economy change authorized.
 <!-- note:end t-088 -->
 
 ## t-089 — Card review #1388-#1417: rules and text notes
