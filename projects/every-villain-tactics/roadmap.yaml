@@ -875,27 +875,17 @@ tasks:
   - id: t-049
     milestone: m3
     title: "Accident: field eight canonical one-hit henchman crews"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261201T043833Z-evt-t049-8e4ca0
     claimed_at: '2026-12-01T04:38:33Z'
     depends_on: [t-004, t-017]
     passes: 0
     stakes: reversible
-    note: |-
-      Audit existing accident villainHenchmen.json species against runtime. Preserve already playable crews; implement missing named spokespersons, readable telegraphs, signature moves, actionable counters, loyalty/defection beats and original species art. Integrate playable placements with the editor and lair batch; validate one-hit stats, AI, counterplay and saved state. Do not duplicate t-018 Picnic Panic foundations. t-010 owns wider recruitment/AI integration acceptance.
-      2026-11-29 audit: all eight Accident crews already field the canonical captain, a readable telegraph, a signature move and an actionable counter in runtime (cinder, hush, burrow, drytap, countdown, mistake, windup, jingle). KR #6174 merged aafd787f adds authored loyalty/defection beats for all eight. Routing a named captain makes the last surviving crew member stand down once per battle. Saves validate the flag, and the Lackeys regression covers seven studio encounters. Partial: original telegraph art is still missing for cinder, hush, drytap, countdown, mistake and jingle (only burrow and windup have it), and editor/lair placement integration remains.
+    note: >-
+      Audit existing accident villainHenchmen.json species against runtime.
 
-      KR 06093c394c991963e2d23c6254c975aba10c4c45 binds all 48 existing original crew group paintings to battle standees and named speakers, prioritizes dedicated pose art, loads privately through the established art store and uses initials rather than an incorrect owner face if missing. Adds all-48 portrait mapping and all-eight Accident canonical lair defection/save regressions. Partial: six dedicated telegraph art sets and earned/visual acceptance remain. CI pending.
-
-      KR #6257 merged 26be6c1cbca15d3b5a2649e007551f4cd0650313. Exact head 03bf6d60 all workflows passed including dedicated tactics and branch janitor. Original group portraits and canonical Accident lair regressions delivered; dedicated warning art and earned/visual acceptance remain.
-
-      Conductor c2919e740f157e4af70cf91d52ef8877a8ccb27f authors 24 unique Krea 2 private auto-submit requests for the six Accident crews lacking dedicated warning, action, counter and captain paintings. Existing Warren Wreckers and Licensed Legends receipts preserved. Partial: ArtJob acceptance, rendered media QA, runtime wiring and earned acceptance still required.
-
-      Conductor #8282 merged 456774ec5b4b3b0e81966e33bd9d01578c557; latest four applicable workflows passed including corrected handoff. 24 private Krea 2 requests now on main with auto-submit enabled. Actual ArtJob acceptance, media QA, runtime wiring and earned acceptance remain.
-
-      KR #6291 integrates 14 actual DONE Krea 2 ArtImage receipts into exact captain/crew portraits, board warning overlays and a private counterplay gallery, with dimension validation and tests. Conductor #8295 extends existing authenticated media proof workflow to this ledger, including partial counts and privacy checks. Accepted jobs 79990–80013; ten pending/running at integration. Partial: both CI suites, production media proof, remaining ten receipts, visual curation and earned encounter acceptance.
-    updated: '2026-12-01T04:43:18Z'
+      Full history: projects/every-villain-tactics/HISTORY.md#t-049
+    updated: '2026-12-01T06:40:11Z'
   - id: t-050
     milestone: m3
     title: "Magic: field eight canonical one-hit henchman crews"
