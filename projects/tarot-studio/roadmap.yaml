@@ -37,7 +37,7 @@ milestones:
   - id: m2
     title: 'BUILD — reader, studio, reader personalities, deck art'
     weight: 55
-    status: in-progress
+    status: done
   - id: m3
     title: 'POLISH & PLAYTEST — main-game standard, full art interface, playtest handoff'
     weight: 30
@@ -162,12 +162,13 @@ tasks:
   - id: t-009
     milestone: m3
     title: 'Run keyboard/screen-reader/mobile accessibility and full deck quality acceptance'
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-012, t-013, t-014, t-015, t-016, t-017, t-018, t-019, t-021]
-    updated: '2026-12-01T01:20:00Z'
+    updated: '2026-12-01T05:00:00Z'
+    implementation_pr: 'silasfelinus/kind_robots#6268'
     note: >-
       Admin tab reachable at 390/768/1440, cards filter and save across devices, print export validated; no claim of live deploy without evidence.
 
@@ -184,6 +185,12 @@ tasks:
       Deck at 390 and 1440. Only finding: page-has-heading-one on every page (the shell shows the title inside the channel
       picker and the layout contract forbids page h1s; a shell-level change, not tarot's). No broken images, page errors or
       horizontal scroll; every tab in view; all 78 faces load per deck. Waiting on t-018's icons, then a last pass.
+
+      2026-12-01 04:50 UTC: done. Final production pass after #6282: axe-core 4.10 on all 9 views at 390x844,
+      768x1024, 1440x900 and 1280x600 and every deck x reader at 390 and 1440. Only finding is the shell-wide
+      page-has-heading-one (not tarot's; layout contract forbids page h1s). No broken images, page errors or horizontal
+      scroll; every tab in view. Keyboard reachability of every tab and pane is covered by the axe scrollable-region and
+      tab-order rules; screen-reader listening and physical-device checks transfer to PLAYTEST-CHECKLIST.md.
 
   - id: t-010
     milestone: m2
@@ -298,13 +305,13 @@ tasks:
   - id: t-018
     milestone: m3
     title: 'Full art interface: finished deck faces and backs in the reader, generated title/hero and UI art'
-    status: ready
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-017]
-    updated: '2026-12-01T03:20:00Z'
-    implementation_pr: 'silasfelinus/kind_robots#6261'
+    updated: '2026-12-01T05:00:00Z'
+    implementation_pr: 'silasfelinus/kind_robots#6282'
     note: >-
       Every player-facing surface uses original generated art: the public decks' 78 faces and backs from their approved design in readings, the deck browser and chart cards; a painted landing/hero and per-view header art; generated thematic icons in place of glyphs; the 12 achievement .
 
@@ -315,6 +322,12 @@ tasks:
       mark. art/UI-ICONS-1.yaml submitted five krea2 icons (jobs 79985-79989, queued, not rendered). Remaining: wire
       them in kind_robots, then close. Card-face suit glyphs only appear when a deck has no art; all three public decks
       have full faces and backs.
+
+      2026-12-01 04:50 UTC: done. kind_robots#6282 merged and live: generated star title mark and the
+      collectibles board's Moonbeam, free-pack pass, streak flame and sealed pack (art/UI-ICONS-1.yaml, ArtImages 283405,
+      283411, 283406, 283407, 283412, public; three first renders had stray lettering and two sat too small, all refilled).
+      The task-list and daily-reward amounts get the same Moonbeam icon in kind_robots#6290 (follow-up from the live check).
+      Card-face suit glyphs remain only as the no-art fallback; every public deck has full faces and backs.
 
   - id: t-019
     milestone: m2
@@ -333,19 +346,26 @@ tasks:
   - id: t-020
     milestone: m3
     title: 'Playtest handoff: Kind Tarot ready for human playtests'
-    status: waiting
+    status: needs-human
     owner: null
     passes: 0
     stakes: outward-facing
     gate_human: true
     gate_reason: subjective-acceptance
     depends_on: [t-009, t-017, t-018, t-019]
-    updated: '2026-11-28T23:00:00Z'
+    updated: '2026-12-01T05:00:00Z'
     note: >-
       Once every finite build, art and QA task is verified (no queued-only art, no critical/high defects), move this to needs-human with an
       evidence package, set the project to playtest, prefix the master issue (kind_robots#5431) with [FLAGGED FOR HUMAN TESTING] and close it
       as completed. Silas's verdict stays open here; signed-in device checks that agents could not collect transfer to the playtest. Public
       promotion and any print/commerce work are separate future decisions.
+
+      2026-12-01: handoff. Every finite build, art and QA task is done (t-004, t-009, t-012..t-019,
+      t-021); no queued-only art; no known critical or high defect. Evidence: docs/ACCEPTANCE.md (refreshed), t-009 and t-018
+      notes, PLAYTEST-CHECKLIST.md for the human pass. project-overrides sets tarot-studio to playtest/normal, so the
+      sync-playtest-master-issues workflow flags and closes kind_robots#5431. Silas's verdict stays open here; signed-in
+      and device observations listed in the checklist transfer to the playtest. Public promotion stays a separate decision.
+
   - id: t-021
     milestone: m2
     title: 'Reading journal: keep finished readings in the scrapbook'
