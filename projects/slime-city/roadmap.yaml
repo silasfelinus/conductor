@@ -1572,11 +1572,13 @@ tasks:
   - id: t-091
     milestone: m2
     title: "Card review #1418-#1427: numbers, draws and wording"
-    status: claimed
+    status: done
     stakes: reversible
     passes: 0
     depends_on: []
     playtest_iteration: true
+    implementation_pr: 'silasfelinus/kind_robots#6323'
+    merged_at: '2026-12-01T17:30:00Z'
     note: >-
       Silas, 2026-12-01 PT, admin card review portal, Todos #1418-#1427 (the
       batch t-088 left untriaged). The numbers half: draw +1 on Emergency
@@ -1587,11 +1589,15 @@ tasks:
       Feedback's snare text). Redesigns and repaints go to t-092. No
       deployment, schema or economy change authorized.
 
+      kind_robots#6323 merged 2026-12-01 (all checks green; head aa79e66,
+      squash c590f4f): Glitterglass 7/8/10 with L3 all-foes 3; Union
+      Bridgebearer L3 18 life and its pacifist aura +1 -> +3 (read as the
+      "+2 power"); Megaphone swarm counts every ally on its side; Snare text
+      now "stuns the rival it hits". Full test:slime-city-lab green locally.
+
       Full history: projects/slime-city/HISTORY.md#t-091
-    updated: '2026-12-01T16:55:08Z'
+    updated: '2026-12-01T17:30:00Z'
     owner: worker
-    claimed_by: 2026-12-01T15-45-00-sc091-kr6323
-    claimed_at: '2026-12-01T16:55:08Z'
   - id: t-092
     milestone: m2
     title: "Card review #1418-#1427: redesigns, new mechanics and repaints"
