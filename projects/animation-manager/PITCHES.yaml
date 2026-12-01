@@ -3034,3 +3034,18 @@ pitches:
         verification:
           - headless Chromium render at 1280x800 for ~22 s with pointer wipe and click, 390x844 with click, reduced-motion 800x500 and unmount, no page errors, ~60 fps
           - eslint, prettier, audit:icons and test:animation-catalog (114 effects) clean; registered in stores/animationCatalog.ts; all PR checks green on head fdcd60f (TypeScript included)
+  - id: turtle-hatchling-moonrun
+    title: Turtle Hatchling Moonrun
+    status: shipped
+    priority: 99
+    surprise: A moonlit nesting beach where nests boil and erupt in pulses and sea-turtle hatchlings flipper-walk toward the moon's glitter path, leaving paired tracks, resting, veering around scuttling ghost crabs, until the swash lifts them and they paddle out through the breakers; waves wash the lower tracks smooth and sea oats sway on the dune; the pointer is a lantern that lures nearby hatchlings off course until it stills or leaves, click on dry sand starts a nest.
+    builds:
+      - version: 1
+        status: shipped
+        component: components/screenfx/turtle-hatchling-moonrun.vue
+        pull_request: silasfelinus/kind_robots#6314
+        merge_sha: MERGE_SHA
+        released_at: '2026-12-01T14:00:00Z'
+        verification:
+          - headless Chromium render at 1280x800 for ~25 s with click-to-nest and lantern pointer path, 390x844 with click, reduced-motion 800x500 and repeated mount/unmount, no page errors, ~60 fps
+          - eslint, prettier, audit:icons and test:animation-catalog (115 effects) clean; registered in stores/animationCatalog.ts; CHECKS_NOTE
