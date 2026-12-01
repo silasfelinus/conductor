@@ -468,6 +468,20 @@ def test_masked_subject_goes_to_the_kontext_route_with_a_mask(tmp_path):
     assert mask.getpixel((5, 10)) == (255, 255, 255) and mask.getpixel((35, 10)) == (0, 0, 0)
 
 
+def test_masked_request_carries_the_ledger_priority():
+    pytest = __import__("pytest")
+    pytest.importorskip("PIL")
+    lane = {"key": "tank", "engine": "kontext", "prompt": "prose"}
+    subject = {"key": "tank", "size": "40x20", "prompt_prose": "a tank"}
+    source = _png("red", (40, 20))
+    mask = enq.make_mask(source, [0, 0, 0.5, 1])
+    assert enq.build_masked_request({"priority": 1000}, lane, subject, source, mask)["priority"] == 1000
+    assert enq.build_masked_request({"priority": 1000}, lane, {**subject, "priority": 300}, source, mask)["priority"] == 300
+    assert "priority" not in enq.build_masked_request({}, lane, subject, source, mask)
+    with pytest.raises(ValueError):
+        enq.build_masked_request({"priority": 5000}, lane, subject, source, mask)
+
+
 def test_bad_mask_box_is_refused():
     pytest = __import__("pytest")
     pytest.importorskip("PIL")
