@@ -767,11 +767,11 @@ tasks:
   - id: t-038
     milestone: m3
     title: "Magic: build eight distinct playable villain lairs"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261201T2240Z-evt-t038-64b1e8c9
     claimed_at: '2026-12-01T22:40:00Z'
-    updated: '2026-12-01T22:40:00Z'
+    updated: '2026-12-01T22:41:00Z'
     depends_on: [t-004, t-005, t-017]
     passes: 0
     stakes: reversible
@@ -785,6 +785,8 @@ tasks:
       KR b90600c3e6677848ce1f9f0c2c398613657d4a0d adds explicit canonical lair owner in stage snapshot, fields all 48 owners with their one-hit named captain and species member, retains existing specialist crew behaviors where available, generic attacks otherwise, preserves legacy save reconstruction and strict share/save validation. Tests cover both perspectives and legacy snapshots. CI pending; distinct lieutenant encounters, remaining specialized crew/phase mechanics, verified original art and earned acceptance remain. Partial return ready.
 
       KR #6225 merged 3e7f710df68870e11e0145502d793dad5de4e430; exact head 9b19b5af all substantive checks green, Prettier autofix skipped, branch janitor cancelled. Canonical owners and named crews now fielded in all 48 lairs. Partial; original art, specialized phase/crew mechanics, lieutenants and earned acceptance remain.
+
+      KR 0f5093541b724ce79439405e231bef3a6b204a6a attaches all 48 dedicated lair paintings through the existing verified receipt override, preserving all 48 origins. Independently checked six private ledgers for matching DONE job/image and VERIFIED byte proof, 1152x768, blank check, hash and unique IDs. Existing exact-head Tactics log job 143052146204 verifies 64/64 Magic earned lair victories. New registry CI and rendered acceptance pending; partial until remaining t-038 mechanics and acceptance are verified. No duplicate jobs.
   - id: t-039
     milestone: m3
     title: "Technology: build eight distinct playable villain lairs"
