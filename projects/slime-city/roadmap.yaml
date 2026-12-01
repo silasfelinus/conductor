@@ -1347,7 +1347,7 @@ tasks:
   - id: t-079
     milestone: m2
     title: 'Gear and trap redesign: at least 60% fighters per crew, gear that is worth a full play, traps with varied effects'
-    status: waiting
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-078]
@@ -1363,10 +1363,11 @@ tasks:
       No deployment, schema or economy change authorized.
     owner: worker
     claimed_by: session_01L5NKxYotrgoFzUj7awQVow
+    implementation_pr: 'silasfelinus/kind_robots#6283'
   - id: t-080
     milestone: m2
     title: 'Mythic rarity with two "holy fuck" cards per crew and answers to them'
-    status: waiting
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-078]
@@ -1383,10 +1384,11 @@ tasks:
       deployment, schema or economy change authorized.
     owner: worker
     claimed_by: session_01L5NKxYjxEMoLt8ANXu5ymN
+    implementation_pr: 'silasfelinus/kind_robots#6285'
   - id: t-081
     milestone: m2
     title: 'Wider level curve: impressive level threes, an authored L3 for every fighter, Volatile scaling decision'
-    status: waiting
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-078]
@@ -1401,6 +1403,7 @@ tasks:
       authorized.
     owner: worker
     claimed_by: session_01L5NKxYzExktqzzyzRz6Urv
+    implementation_pr: 'silasfelinus/kind_robots#6284'
   - id: t-082
     milestone: m4
     title: 'Slime City Radio: six stations, admin audio-set studio, sample run of 20 songs and 20 scenes'
@@ -1438,3 +1441,24 @@ tasks:
       path (10 s minimum, trimmed at ingestion, as the Arcade pipeline does)
       or a dedicated SFX engine if one is staged on the relay. Respect the
       existing sound toggle and reduced-motion settings.
+  - id: t-084
+    milestone: m2
+    title: 'Curate and wire the mythic wave art (60 krea2 paintings)'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      Follow-up to t-080 (kind_robots#6285, merged 2026-12-01). The 20
+      mythic-wave cards show crew-art fallbacks until their paintings land.
+      Ledger projects/slime-city/art/MYTHIC-WAVE-T080.yaml (conductor#8292,
+      priority 1000, auto_submit, pre-approved) holds 60 krea2 cells: card,
+      L2 and L3 for each card. Check status with
+      scripts/enqueue_art_requests.py <ledger> --status, curate each slot
+      (on-model across L1/L2/L3, adults only, no lettering), wire the picks
+      into kind_robots utils/slimeCity/artManifest.ts under
+      slime-city/cards/<id> and slime-city/evolutions/<id>@2/@3, and verify
+      image delivery. Card names are provisional until Silas's card-by-card
+      review; regenerate a slot if a card is renamed or reworked. No
+      deployment, schema or economy change authorized.
