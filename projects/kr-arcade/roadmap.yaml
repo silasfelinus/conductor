@@ -1769,11 +1769,11 @@ tasks:
   - id: t-107
     milestone: m8
     title: "Burrow Buddy depth slice 2: Spring and Summer"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: krarcade-t107-20261201-70e5c3
     claimed_at: '2026-12-01T11:25:00Z'
-    updated: '2026-12-01T11:25:00Z'
+    updated: '2026-12-01T11:30:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-106
@@ -1797,6 +1797,8 @@ tasks:
       t-107 remaining feature implementation staged at 29977534ce7f935409441750ae768692785fee03 on worker/kr-arcade-t107-progression-f8c93b: surface garden patches bloom, earn seeds on clear, Potting Shed five items with escalating costs, season checkpoint/resume, two Keepsakes truly buried in slumps, engine regression tests and Chromium artifact capture for all twelve gardens at 390/768/1440. CI and visual inspection pending; unstaged Spring clear not yet evidenced (pilot progress logging added). Requeue if QA remains incomplete; no human gate.
 
       #6312 merged 5ae25999257cfca6eca87024290c34fd24cf6a2f, all final-head c60a5e90 substantive checks and prune passed. Chromium run 46624161877 artifact 15475635026 contains 39 captures, all 12 gardens and shed at 390/768/1440; inspected contact sheets, no canvas clipping or shop overflow. Continuous Spring clear remains unverified; requeue for a genuine input-only scripted clear, not another staged smoke test.
+
+      #6312 merged green; 39 Chromium screenshots inspected (artifact 15475635026). Follow-up 4a2002250984784bb7b292978413aaffa6ce86af explicitly runs soil/boss/save suite in CI, fixes final-life race and obstacles in pilot steering, and requires genuine six-garden Spring input replay on fresh engine, including all Thimble phases. Replay and candidate progress uploaded as evidence. Do not close until this actual run passes; no human gate.
 
   - id: t-108
     milestone: m8
