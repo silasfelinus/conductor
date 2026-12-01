@@ -1,0 +1,22 @@
+version: 1
+project: kr-arcade
+task: t-154
+operation: done
+session: krarcade-t154-20261201-55af9c
+updated: '2026-12-01T04:30:43.278Z'
+verify_pr: silasfelinus/kind_robots#6276
+note: >-
+  Admin and scene switching shipped in #5652; remaining shared event cues and
+  playback controls merged in kind_robots#6276. All substantive latest-head checks
+  passed (8502ad4d). Job 142388378934 log explicitly confirms mixer contracts
+  and actual Chromium gesture, scene, volume, mute, teardown at 390, 768, 1440;
+  synthetic gamepad exercised at 768. Real track ingestion belongs to t-155,
+  physical audio listening to post-roadmap playtest. No deployment claimed.
+learning:
+  date: 2026-11-30
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Verify browser playback controls and recorded cue lifecycle with one shared mixer contract.
