@@ -2515,11 +2515,11 @@ tasks:
   - id: t-154
     milestone: m8
     title: "Arcade audio approval-queue admin page, and cabinets that switch music scenes"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: krarcade-t154-20261201-55af9c
     claimed_at: '2026-12-01T02:54:06.913Z'
-    updated: '2026-12-01T02:54:06.913Z'
+    updated: '2026-12-01T02:56:41.833Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -2533,6 +2533,8 @@ tasks:
       https://github.com/silasfelinus/kind_robots/pull/5652 merged as partial scope. Shared
       recorded cues and automated browser/controller playback tests remain. Audible and physical-device observations are post-roadmap playtest notes, not acceptance gates.
       Returned to ready; no human approval or deployment inferred.
+
+      Remaining shared pickup/danger/impact/victory cue routing for Gloom Invaders, Prize Show Panic, Ghost Trail staged at e5c0e08dc34b09bc0912ffe6851e1b335eb18f36. Mixer active recorded cue bus honors live volume, effects mix, mute and retirement/route teardown. Unit and actual Chromium cabinet contracts at 390/768/1440 exercise gesture, scene changes, synthetic gamepad, volume, mute and unmount; included in cabinet CI. Verify final-head checks. No new recordings, production writes or generation enabled; real audio-device listening belongs to post-roadmap playtest, and actual track ingestion to t-155.
     implementation_pr: 'silasfelinus/kind_robots#5652'
   - id: t-155
     milestone: m8
