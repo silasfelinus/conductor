@@ -728,7 +728,7 @@ tasks:
   - id: t-033
     milestone: m6
     title: "Gen-2 2-3: Glassboat Boneyard"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -740,8 +740,10 @@ tasks:
       kind_robots#6215 merged at e86f481c after all 17 applicable exact-head checks passed on f796607d (Prettier autofix skipped). Delivered the 2-3 sub-area: a hatch pipe just past the midpoint checkpoint (col 102) drops her onto the deck of a sealed beached hull (cols 50-96, rows 1-11) whose cargo hold, galley and mast well open into each other through doorways (token trail, shelf tokens). The mast's rope ladder climbs to a crow's nest (5 tokens and a water heart) above plain-jump reach. Real-input regression verifyCabinetSavePlumberHullRooms (in the Save Plumber contract workflow) covers entry, every room, the jump falling short, climbing up and down the mast, the exit and no token farming. Partial scope, back to ready. Remaining: driftwood throw/ride with Gurgle, the crow's-nest waterspout Gear (Gear not yet moved), Ghost Fleet Sails Wildwater and Pearl, course length toward 4.5 min, painted hull art and device evidence. Production deployment unverified.
 
       kind_robots#6217 merged at b3fa1dbe after all 18 applicable exact-head checks passed on 38c83e51 (Prettier autofix skipped). Delivered the 2-3 secret: the Golden Gear moved from a plain-reach ledge (col 168) into a wreck's crow's nest over the lagoon (col 114 row 6, nest ledge cols 112-116 row 7). A driftwood log rests ashore (col 100). X lifts it, mounted or not, and X throws it. A log thrown into the waterspout (cols 108-110) bobs until she boards, then rises to row 8, holds 240 ticks and sinks. Thrown-elsewhere or dropped logs wash ashore, leaving no crate tile. New StageDef.waterspout and spout deck, with canvas log, plume, mast and nest. The plain-move Gears check now proves the Gear out of reach. Real-input regression verifyCabinetSavePlumberWaterspout (in the Save Plumber contract workflow) covers short jump, lift, wash-ashore, throw, wait, board, ride, nest Gear, sink, reset and autopilot. Gears, Interactions, Levels, Maker, MovementReplay, Preview and all other local Plumber suites passed, and a headless canvas render showed 0 errors. Partial scope, back to ready. Remaining: driftwood throw/ride combined with Gurgle, Ghost Fleet Sails Wildwater and Pearl, course length toward 4.5 min, painted hull/nest art and device evidence. Production deployment unverified.
-    updated: '2026-11-30T08:12:51Z'
-    owner: null
+    updated: '2026-12-01T07:29:20Z'
+    owner: worker
+    claimed_by: 20261201T072920Z-plumber-t033-6f1a9c
+    claimed_at: '2026-12-01T07:29:20Z'
   - id: t-034
     milestone: m6
     title: "Gen-2 2-h: The Lighthouse Hush"
