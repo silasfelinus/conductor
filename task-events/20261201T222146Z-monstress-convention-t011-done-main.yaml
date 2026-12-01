@@ -1,0 +1,25 @@
+version: 1
+project: monstress-convention
+task: t-011
+operation: done
+session: 20261201T0430Z-main
+updated: '2026-12-01T22:21:46Z'
+verify_pr: silasfelinus/kind_robots#5990
+note: >-
+  Silas 2026-12-01 PT, in session, after running the 7-step signed-in device checklist from
+  PROD-SECURITY-CHECK-2026-11-30.md (desktop and phone): "Checks passed." That covers the items
+  automation could not: opted-in adult JWT gets the mature edition and splash in production;
+  opting out falls back to general without touching mature progress; cross-device and
+  cross-edition save round trip; signed-out Play/Studio access; optional CHILD/CHILD+ADMIN check.
+  Together with the automated production check (PROD-SECURITY-CHECK-2026-11-30.md, all gates PASS,
+  no finding), the contract suite (kind_robots#5990 verifyMonstriqueSecurity) and the admin-only
+  nav/route fix (kind_robots#6296, verifyMonstriqueNavVisibility, merged; live on the next
+  scheduled deploy), the t-011 security matrix is complete. No deploy or new publication.
+learning:
+  date: 2026-12-01
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Hand a human only the signed-in, multi-device steps automation cannot fake, as a short checklist with expected results per step, and close on their report.
