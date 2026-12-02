@@ -1757,3 +1757,13 @@ tasks:
     updated: '2026-11-20T09:35:00Z'
     note: >-
       Follow-up for the agent who checks back when the Memory Dungeon art queue drains (Silas, 2026-11-20 PT: "assign another agent to check back when the queue is drained"). Full steps in projects/memory-dungeon/HANDOFF-2026-11-20.md. (1) kind_robots: npx tsx utils/scripts/exportMemoryArtRequests.ts /tmp/missing.json until it reports 0 still to paint; repair or resubmit failures; spot-check Rowan (grey cardigan), Morrow on Earth, Char and Scylla. (2) npm run memory:delivered-art and commit (status only). (3) Production device check at 390/820/1440: opening, an e03-e10 site, e11 + Well of Records, e12 Last Door to an ending. (4) Reconcile the open original roadmap scopes listed in the handoff against current evidence; finish all unmet build/art/QA work, then record the PLAYTEST-HANDOFF, set playtest/normal, flag and close kind_robots#4136. Human verdict follows handoff and is not required. No publication or deployment is authorized. At handoff 09:30 PT: 3,080 of 3,087 requests had ArtJob ids; fn-22..fn-28 (PART-6) were still pending for the next scheduled run.
+  - id: t-081
+    milestone: m4
+    title: "Adopt the shared save and the daily, weekly and evergreen quest board"
+    status: ready
+    updated: '2026-12-02T05:10:00Z'
+    playtest_iteration: true
+    passes: 0
+    stakes: reversible
+    note: >-
+      Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests. Non-arcade games..." (the message ended there). Not a handoff blocker: it rides as playtest iteration. Shared layer shipped in kind_robots#6361: quest books register in kind_robots utils/quests/registry.ts, games report metrics through stores/questStore.ts `record`, and `<kr-quest-board game="<slug>">` shows today, this week and any time with claimable quest stars. Days and weeks reset at midnight Pacific, weeks on Monday. Prom of Doom and Every Villain Tactics are the reference adoptions. This game's progress lives only in the browser today. Save: list every storage key that holds its progress in utils/gameSaves/registry.ts, call the game save store's `prepare` before the game store loads and `watch` after, and mount `<kr-save-panel>` in its settings; then test a save on one device and a load on another, the device-or-account choice and a backup restore. Quests: write a book of at least four daily, four weekly and five evergreen quests in the game's own voice, report each metric from a real player action exactly once, mount the board on the front screen and add the game to verifyGameSaves and verifyQuests.
