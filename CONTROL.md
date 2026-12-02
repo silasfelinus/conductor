@@ -508,6 +508,8 @@ with persistent aquariums, a collectible monster-fish bestiary, and browsable pu
 - (your notes)
 
 ### kr-arcade  (software)
+**Current owner priority (2026-12-02 PT): finite roadmap clearance first.** Finish the existing cabinets to their full original scope and agent-owned acceptance, starting with the nearest-to-complete cabinet, before opening discretionary enhancements or new cabinets. Prefer closing a whole task/milestone over producing another partial PR; finish gameplay, art, sound, saves, tests and rendered device QA required by the existing acceptance contract. Do not shrink acceptance criteria, manufacture work, or mark partial implementations done. The recurring game-factory task t-009 is not a priority while finite work remains. After a verified merge, close the completed task promptly; if CI or a dependency blocks it, hand off the PR and take the next independently finishable task. Human playtest/normal follows only when the finite roadmap is genuinely complete.
+
 **Direction:** A free, in-browser Kind Robots arcade on its own Arcade tab in the Projects channel: a classic-cabinet front end with attract-mode splash screens, three-initial leaderboards, and original Kind Robots games that riff on golden-age classics (maze chase, twin-stick rescue, single-screen platformer, sink-bubble, lumberjack, flap-and-joust, pinball, co-op dungeon), each with rising difficulty. No LLM at runtime; all art pre-generated.
 **Notes:**
 - Silas, 2026-10-06: "our ghosts and goblin game should also be zuzu themed" -- the Ghosts 'n Goblins
