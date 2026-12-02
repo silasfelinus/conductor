@@ -1748,3 +1748,40 @@ tasks:
       path generation with multiple fights and noncombat encounters. Coordinate
       the event art list with t-098 before generation. No deployment or account
       economy change authorized.
+  - id: t-101
+    milestone: m4
+    title: 'XL hand sizing and persistent Back to VS navigation'
+    status: review
+    owner: worker
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    implementation_pr: 'silasfelinus/kind_robots#6371'
+    updated: '2026-12-02T06:20:00Z'
+    note: >-
+      Owner-directed 2026-12-01 PT: resting cards 40% of the lower lane,
+      inspected cards 80%, consistent visible sizing on XL. Always provide
+      a return to the main VS screen beside the upper mode selector, including
+      compact phone fights and PvP. PR #6371 implements proportional hand
+      sizes and shared-header return; verify CI and rendered phone/tablet/XL
+      layout, card drag, and non-forfeiting PvP navigation before closure.
+  - id: t-102
+    milestone: m4
+    title: 'Repaint Anarkiss VS boss reactions in queer neo-noir punk style'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-01 PT: keep the Rocky direction, less cabaret
+      and less Frank N Furter, more Jennifer Tilly and Gina Gershon in Bound.
+      Original character, not actor likenesses. Translate the references into
+      dangerous streetwise femme-fatale swagger, leather, dark satin,
+      cinematic shadows and gutterglam attitude. The four existing reaction
+      slots (ready, hit, gloat, beaten) must be consistent. Submit and curate
+      art/ANARKISS-VS-NOIR-ROUND-4.yaml, wire all four approved ArtImage IDs
+      in kind_robots utils/slimeCity/artManifest.ts and verify final delivery
+      and in-battle reactions. Keep the current set until the new set passes.
+      No deployment, schema or economy change authorized.
