@@ -55,6 +55,26 @@ test case. Its implementations are shared and project-agnostic: kind_robots
 project adopts them by registering a room or set; it does not fork them. The requirement is not yet
 in force for other projects; don't open retrofit tasks until Silas confirms the test case.
 
+**Shared save and quests (Silas, 2026-12-01 PT):** "I would like each game to share save load, and have
+daily weekly and evergreen quests. Non-arcade games..." (the message ended there; read as: every main
+game, not arcade cabinets). Both are shared and project-agnostic, and a project adopts them by
+registering, not forking:
+
+- **Save and load:** kind_robots `utils/gameSaves/registry.ts` lists the storage keys that hold a
+  game's progress; `stores/gameSaveStore.ts` keeps them in the signed-in player's account through
+  `/api/game-saves/[game]` (the existing `ArcadeCabinetSave` table, no schema change) and
+  `components/saves/kr-save-panel.vue` is the settings panel. When a device and the account hold
+  different progress the player chooses; nothing is overwritten silently. Games that already keep an
+  account save through their own route meet this without change.
+- **Quests:** `utils/quests/registry.ts` holds one book per game with daily, weekly and evergreen
+  quests; games report metrics through `stores/questStore.ts`; `components/quests/kr-quest-board.vue`
+  is the board. Days and weeks reset at midnight Pacific, weeks on Monday. The reward is quest stars
+  for now; what stars buy is Silas's open call.
+
+Prom of Doom and Every Villain Tactics are the reference adoptions (kind_robots#6361). Slime City
+already has all three quest tiers and an account save. Every other main game carries one adoption
+task in its own roadmap, marked `playtest_iteration` so it never blocks a playtest handoff.
+
 ## The standard
 
 1. **Title screen.** It offers New Game, Continue, Settings, Scrapbook and Achievements. The

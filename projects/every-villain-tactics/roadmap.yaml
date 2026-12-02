@@ -1132,3 +1132,13 @@ tasks:
       rival or its own origin is open; handoff scope then becomes the starter eight plus their seven rivals, and the other
       villains ship as origin packs. Option B: keep every opponent reachable from the start and leave the handoff scope as
       it is. Until he answers, leave t-009..t-062 scoped and labelled as they are.
+  - id: t-065
+    milestone: m3
+    title: "Shared save and daily, weekly and evergreen quests (reference adoption)"
+    status: review
+    updated: '2026-12-02T05:10:00Z'
+    playtest_iteration: true
+    passes: 0
+    stakes: reversible
+    note: >-
+      Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests. Non-arcade games..." Delivered in kind_robots#6361 as a reference adoption: the game's storage keys are registered in utils/gameSaves/registry.ts and sync to the signed-in player's account through /api/game-saves (the existing ArcadeCabinetSave table, no schema change), with a save panel in settings; a quest book of daily, weekly and evergreen quests is registered and the store reports its metrics; the board is on the front screen. Verified locally by verifyGameSaves and verifyQuests, the existing suites, the project typecheck and a signed-out browser pass. Not verified: a signed-in sync against a real database, and two real devices. Close when kind_robots#6361 merges with green latest-head checks.
