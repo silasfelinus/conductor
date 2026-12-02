@@ -1,0 +1,14 @@
+version: 1
+project: kr-arcade
+task: t-113
+operation: done
+updated: '2026-12-02T16:15:00Z'
+note: >-
+  Reviewer close-out: Kind Robots #6401 merged (squash 4ab94574) after all 16
+  substantive final-head checks on 884adb43 passed (one expected Prettier
+  autofix skip). The red Chromium check was a test-locator bug: multi-seat
+  cabinets move .cabinet-screen out of #cabinet, so the three-seat screenshot
+  now targets '.cabinet-screen canvas'. Rendered three-seat acceptance passed in
+  real Chromium (CI and locally; seat two and three move independently, Bolt,
+  Rivet and Gizmo render with their own d-pads, Fix-Off starts). With #6374
+  medals and #6392 Rush Hour/Postcard Run, the full slice 4 scope has landed.
