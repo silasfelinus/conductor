@@ -2071,3 +2071,13 @@ kind_robots#6404: one deck model (optional second faction), one workbench, six f
 
 kind_robots#6404 merged 2026-12-02 (one deck model, workbench, collection purge edition 3).
 <!-- note:end t-103 -->
+
+## t-104 — One deck selection across VS, challenges, rematches and Tower
+
+<!-- note:begin t-104 -->
+Remove format UI/preferences and split opponent labels; retain mixed CPU recipes. Each PvP seat independently chooses any legal deck. Tower accepts same deck library. See UNIFIED-DECKS-2026-12-01.md.
+
+kind_robots#6408 - one deck select across VS, CPU and Tower; SOLO/ALLIANCE toggle, format preference and format copy removed. All Slime City suites, ratchets and vue-tsc pass.
+
+kind_robots#6408 merged 2026-12-02 with green CI - one deck select across VS, CPU and Tower; also Tower slot reels and per-floor server-verified Tower Meat (t-106 partial; full-victory missing card still open).
+<!-- note:end t-104 -->
