@@ -2037,3 +2037,13 @@ Runtime and regression tests committed in kind_robots branch worker/slime-city-t
 
 PR #6385 merged at head 7e0f34e92549cf071715ed396a2e30e798010682; all nine latest-head workflows passed, including actual Slime City contract step in run 46845616340. Twelve authored scenes, 36 actions, ten event variants, seeded path variety, run-only deck edits and level-2 Clash effects implemented and regression-covered; current main retains artwork bindings. Actual art delivery remains t-098, full rendered end-to-end QA remains t-099. Implementation scope complete.
 <!-- note:end t-100 -->
+
+## t-101 — XL hand sizing and persistent Back to VS navigation
+
+<!-- note:begin t-101 -->
+Owner-directed 2026-12-01 PT: resting cards 40% of the lower lane, inspected cards 80%, consistent visible sizing on XL. Always provide a return to the main VS screen beside the upper mode selector, including compact phone fights and PvP. PR #6371 implements proportional hand sizes and shared-header return; verify CI and rendered phone/tablet/XL layout, card drag, and non-forfeiting PvP navigation before closure.
+
+PR #6371 merged; all nine latest-head workflows passed. Remaining actual rendered phone/tablet/desktop/XL hand ratio, drag/tap and non-forfeiting PvP Back to VS checks. Release review for QA.
+
+Rendered QA of merged #6371 on a local dev build (Playwright, stubbed session): resting hand card / player lane height = 0.44 at 1440x900, 1920x1080 and 2560x1440, inspected = 0.81 (target 40%/80%); the inspected card stays inside the viewport at every size. Phone 390x844 and tablet 768x1024 keep their smaller-screen sizing by design. A 1-play fighter drag-plays into an alley at XL and tap-plays at phone and tablet. "← VS" is docked in the shared bar at every size (own strip on phone). PvP Back to VS links (header, lobby, result, finished) are plain NuxtLinks; unmount only stops watching and forfeit stays behind its two-tap button; verifySlimeCityPvp passes.
+<!-- note:end t-101 -->

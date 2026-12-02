@@ -2044,22 +2044,18 @@ tasks:
   - id: t-124
     milestone: m8
     title: "Cocoa Counter depth slice 3: Moonbase Milk Bar and Clocktower Tea Room"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261202T100500Z-krarcade-t124-venues-4c97ef
     claimed_at: '2026-12-02T10:05:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-123
-    note: >-
-      CABINETS.md section 21, Cocoa Counter (Tapper riff), slice 3 of 5: Moonbase Milk Bar and Clocktower Tea
-      Room. The upgrade is "The Cozy Cafe Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the
-      game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice'
-      at the top applies. Code: kind_robots utils/arcade/games/ (registry slug cocoa-counter). Silas,
-      2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality
-      improvements, they should not just be thin veneers of the old games. But newer, better, even more
-      awesome."
-    updated: '2026-12-02T10:05:00Z'
+    note: |-
+      CABINETS.md section 21, Cocoa Counter (Tapper riff), slice 3 of 5: Moonbase Milk Bar and Clocktower Tea Room. The upgrade is "The Cozy Cafe Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug cocoa-counter). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+      worker/kr-arcade-t124-venues-4c97ef implements Moonbase and Clocktower shifts, low-gravity and conveyor/turntable counters, five patron behaviours, both three-phase regulars, two bonus games, music, skins and staged engine regressions. Candidate for full t-124 close after green CI and real rendered acceptance; do not mark done on implementation alone.
+    updated: '2026-12-02T10:13:21Z'
 
   - id: t-125
     milestone: m8
