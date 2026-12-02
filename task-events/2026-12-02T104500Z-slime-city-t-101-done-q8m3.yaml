@@ -1,0 +1,16 @@
+version: 1
+project: slime-city
+task: t-101
+operation: done
+updated: '2026-12-02T10:45:00Z'
+note: >-
+  Rendered QA of merged #6371 on a local dev build (Playwright, stubbed
+  session): resting hand card / player lane height = 0.44 at 1440x900,
+  1920x1080 and 2560x1440, inspected = 0.81 (target 40%/80%); the inspected
+  card stays inside the viewport at every size. Phone 390x844 and tablet
+  768x1024 keep their smaller-screen sizing by design. A 1-play fighter
+  drag-plays into an alley at XL and tap-plays at phone and tablet. "← VS"
+  is docked in the shared bar at every size (own strip on phone). PvP Back
+  to VS links (header, lobby, result, finished) are plain NuxtLinks; unmount
+  only stops watching and forfeit stays behind its two-tap button;
+  verifySlimeCityPvp passes.
