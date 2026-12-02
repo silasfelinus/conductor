@@ -1,0 +1,18 @@
+version: 1
+project: monstress-convention
+task: t-013
+operation: done
+session: 20261202T0745Z-t013-handoff
+updated: '2026-12-02T08:18:30Z'
+verify_pr: silasfelinus/conductor#8340
+note: >-
+  conductor#8340 merged 9afa9bde (24 checks success, 2 skipped at head 4ba3c16c). Verified handoff in PLAYTEST-HANDOFF-2026-12-02.md: production 94931060 read-only checks green (gated APIs private/no-store + Vary Authorization, static art week cache, 16 painted assets real WebP, guest to sign-in); 36 MONSTRIQUE scripts, achievement-catalog, playbook-kit, layout-contract green, vue-tsc only the 2 known astronomy-engine errors; canon scores both editions, saves v3; general browser arc Ch1-6 at 390/768/1440; CHILD/CHILD+ADMIN/USER refused. Project playtest/normal; kind_robots#4874 flagged and closed by sync-playtest-master-issues (run 46839598169) with summary comment. Admin-only (#6296) kept; no bug, no kind_robots PR, nothing deployed or published.
+learning:
+  date: '2026-12-02'
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: >-
+    A playtest flip must carry the final task's done status in the same PR (validate_roadmaps enforces playtest readiness), so the task event after merge only adds the receipt and learning. A fresh kind_robots worktree needs .nuxt aliases (from nuxt dev or prepare) before the nav/preview-access tsx tests resolve '@/stores'.
