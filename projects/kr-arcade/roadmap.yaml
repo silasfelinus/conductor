@@ -1647,10 +1647,7 @@ tasks:
   - id: t-100
     milestone: m8
     title: "Rover Ramble depth slice 3: Prism, the Far Side and the endings"
-    status: review
-    owner: worker
-    claimed_by: krarcade-t100-20261201-e29c73
-    claimed_at: '2026-12-02T00:10:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-099
@@ -1658,7 +1655,9 @@ tasks:
       CABINETS.md section 15, Rover Ramble (Moon Patrol riff), slice 3 of 4: Prism, the Far Side and the endings. The upgrade is "The Five Moons Rally". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug rover-ramble). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
 
       b93f1fc2feb101001f9e7ced65c0a1eca40384f5 on worker/kr-arcade-t100-late-moons-e29c73: Prism lower gravity, floating rocks, crystal shot bending, prism drones and wells; Far Side headlight mask, flare and mimic crates, faster shadow pursuers; Geode Matriarch and Big Mischief three-phase encounters; fork options, 25 collectible gems and magnet reach, saved unlock and credits; extend CI normal-input replay through both moons and capture all sections/guardians/credits. CI pending; verify original acceptance and inspect screenshots before done, including route par and final phase playability. Championship mode belongs to t-101, not this PR. No human gate.
-    updated: '2026-12-02T00:15:00Z'
+
+      KR #6344 merged as cac8713f2d30a6bfe3bb4467cca4464f78bcaa09 after all eleven exact-head workflows passed, including continuous late-moon input and cabinet browser contracts. Prism, Far Side and Rally finale landed. Route-specific par, detailed acceptance and screenshot inspection remain; requeue partial scope, do not mark done.
+    updated: '2026-12-02T01:34:00Z'
 
   - id: t-101
     milestone: m8
