@@ -376,14 +376,11 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: review
-    owner: worker
-    claimed_by: 20261202T213800Z-plumber-t021-rustbolt-9f2c7a
-    claimed_at: '2026-12-02T21:38:20.462Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-12-02T21:39:45.156Z'
+    updated: '2026-12-02T22:25:33.827Z'
     note: |-
       Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
 
@@ -518,6 +515,8 @@ tasks:
       Recovered kind_robots#6414 merged at 4095656fbed79e76d0da0fd3bd2a94d6d4e13c7b; 17 successful completed exact-head checks and one skipped autofix on 264c80370b2ada5438ea1b0565e4e00efaa3980c. Maker-contract measured Sluicegate Steps expert clear 147s versus previous 12s, meeting revised 120–180s expert target (Conductor#8366). Partial World 1 scope; remaining short courses, authored beats, art and device acceptance. Production unverified.
 
       App commit a0525e1fad06005a33ef7c914e888eea4805922f, planned branch worker/save-the-plumber-t021-rustbolt-9f2c7a. Rustbolt Keep expands from 122 to 1274 columns, eight forge bays with differing stair sequences, conveyor strips, 16 piston/lateral lift routes, upper token shelves, phased pistons, optional vents and two extra checkpoints. Original key chambers, press Gear, Assembly Line and Foreman Flange arena preserved. Actual-input shared approach now used in timing and map progression regression; asserts arena reached, no deaths, checkpoints, then existing boss counter replay. Four-file scoped change; source verified against Git blobs, runtime and measured timing pending CI. Partial World 1 scope; no new tasks.
+
+      kind_robots#6418 merged at 4bab487afc90317a9471a640d615ae2dbbc3cdfb. Exact head 6ce3e334ddd8bd4571a59ca5eca8b08b108d95a6: all applicable checks passed, autofix skipped, branch prune passed. Steam vent-aware input replay passes no-death traversal, checkpoints and boss; measured expert clear 139.6s versus 22.1s, meets 120–180s target. Remaining Rainy Courtyard, Copper Greenhouses, Buried Meter, Pump Tower and art/device acceptance. Production unverified.
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2–4: campaign segment acceptance"
@@ -818,9 +817,9 @@ tasks:
   - id: t-035
     milestone: m6
     title: "Gen-2 2-4: Moonpool Locks"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    updated: '2026-12-02T21:50:17Z'
+    updated: '2026-12-02T22:27:05Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -833,9 +832,8 @@ tasks:
       App commit 04d2b7dbc33c3a563f0457df4a477319f70fd373, planned branch worker/save-the-plumber-t-035-inversion-f83b12. Adds Moonpool Inversion Wildwater in the deep lock: Tidecoat-only tap swaps 36 basin water cells with 36 ceiling air cells, swim-up Pearl, underside waterline cue, and restoration on clear/death. Actual-input swimming, return, no repeat and save whitelist regression plus reset check; static geometry verified. Runtime CI pending. Remaining ordered-valve Gear, lock timer, duration, art and device acceptance stay open.
 
       Verified kind_robots#6395 merged at 00660078c64ae4ff16f718f51b96c129a7222714; 19 successful exact-head checks on 25969c78cc2de84145d632a82feaae8ff25d28dd, one skipped. Moonpool Inversion shipped; remaining ordered valve Gear, lock timer, duration, art/device acceptance. Production unverified.
-    owner: worker
-    claimed_by: 2026-12-02T215016Z-stp-t035-valves
-    claimed_at: '2026-12-02T21:50:17Z'
+
+      kind_robots#6421 merged at 085e255c4b270030a432f1be0aa763ca3eaca9ca; exact head d26cf5a260381df12950971a47b35c5df22a4ee3 has 18 successful checks and one skipped. Delivered the ordered-valve Gear secret: the 2-3 Golden Gear moved into a sealed flooded valve lock on the high road (cols 118-131); three moon-marked wheels on a one-way walkway must be turned crescent, half, full (wrong wheel resets all); the lock drains row by row and its gate opens. Plain-move Gears check proves it out of reach; real-input regression verifyCabinetSavePlumberValveLock added to maker-contract. Partial scope: three-lock tide-timer Test, duration, painted art and device evidence remain. Production unverified.
   - id: t-036
     milestone: m6
     title: "Gen-2 2-f: Barnacle Bulwark"
