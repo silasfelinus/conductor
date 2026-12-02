@@ -65,6 +65,8 @@ def sample_clip(path: Path) -> list[Image.Image]:
         ends = []
         total = 0
         for frame in ImageSequence.Iterator(source):
+            # WebP timing is populated lazily when the frame is decoded.
+            frame.load()
             duration = frame.info.get("duration")
             if not isinstance(duration, (int, float)) or duration <= 0:
                 raise ValueError(f"{path.name}: missing frame timing")
@@ -93,9 +95,7 @@ def pack_frames(frames: list[Image.Image]) -> Image.Image:
         (CELL - 16) / max(frame.width for frame in crops),
         (CELL - 16) / max(frame.height for frame in crops),
     )
-    atlas = Image.new(
-        "RGBA", (COLS * CELL, math.ceil(len(crops) / COLS) * CELL)
-    )
+    atlas = Image.new("RGBA", (COLS * CELL, math.ceil(len(crops) / COLS) * CELL))
     for index, frame in enumerate(crops):
         size = (
             max(1, round(frame.width * scale)),
