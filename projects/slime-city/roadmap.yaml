@@ -1650,18 +1650,19 @@ tasks:
   - id: t-095
     milestone: m3
     title: 'Art-first twelve-floor Tower map and branching nonfight encounters'
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261202T0506Z-slime-city-t095-b62fc8e1
     claimed_at: '2026-12-02T05:06:40.713Z'
-    updated: '2026-12-02T05:06:40.713Z'
+    updated: '2026-12-02T05:08:17.603Z'
     stakes: reversible
     passes: 0
     depends_on: [t-094]
     playtest_iteration: true
-    note: >-
-      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
-      Render climb, branches, progress and encounter art; implement real merchants, card removal, clinics and modifier nodes, with persisted choices.
+    note: |-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. Render climb, branches, progress and encounter art; implement real merchants, card removal, clinics and modifier nodes, with persisted choices.
+
+      Implemented deterministic twelve-floor map and persisted route visits, actual merchant purchases, card destruction, clinic treatments and guard modifier trades. New runs use branching encounters; legacy runs preserved. Added 100 seeded full-run regression cases. Kind Robots commit 5331ab973f68cf6cd954054763439e52c4724b45; CI, original art and device QA pending.
   - id: t-096
     milestone: m3
     title: 'Tower post-fight card drafting and run-local deck economy'
