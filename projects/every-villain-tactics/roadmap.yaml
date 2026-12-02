@@ -1033,7 +1033,7 @@ tasks:
   - id: t-063
     milestone: m3
     title: "Starter roster and origin unlock gates shared with Prom of Doom"
-    status: review
+    status: done
     updated: '2026-12-02T04:00:00Z'
     depends_on: [t-016, t-032]
     passes: 0
@@ -1048,6 +1048,7 @@ tasks:
       existing Tactics and Prom suites, the project typecheck, and a browser pass of both pickers. Not verified: the Tactics
       locked cards by eye, phone and tablet widths, a deed earned by playing a battle through. Close when kind_robots#6361 merges with
       green latest-head checks.
+      Merged 2026-12-02T04:49:10Z: silasfelinus/kind_robots#6361 was merged by Silas as 90472530d1 on head 44bf1c72, with 21 latest-head checks green and 1 skipped. The unverified items above carry to playtest as observations.
   - id: t-064
     milestone: m3
     title: "Decide whether locked origins also hide their villains' lairs, crews and lieutenants"
@@ -1071,10 +1072,11 @@ tasks:
   - id: t-065
     milestone: m3
     title: "Shared save and daily, weekly and evergreen quests (reference adoption)"
-    status: review
+    status: done
     updated: '2026-12-02T05:10:00Z'
     playtest_iteration: true
     passes: 0
     stakes: reversible
     note: >-
       Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests. Non-arcade games..." Delivered in kind_robots#6361 as a reference adoption: the game's storage keys are registered in utils/gameSaves/registry.ts and sync to the signed-in player's account through /api/game-saves (the existing ArcadeCabinetSave table, no schema change), with a save panel in settings; a quest book of daily, weekly and evergreen quests is registered and the store reports its metrics; the board is on the front screen. Verified locally by verifyGameSaves and verifyQuests, the existing suites, the project typecheck and a signed-out browser pass. Not verified: a signed-in sync against a real database, and two real devices. Close when kind_robots#6361 merges with green latest-head checks.
+      Merged 2026-12-02T04:49:10Z: silasfelinus/kind_robots#6361 was merged by Silas as 90472530d1 on head 44bf1c72, with 21 latest-head checks green and 1 skipped. The unverified items above carry to playtest as observations.
