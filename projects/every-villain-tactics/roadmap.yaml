@@ -3,8 +3,9 @@ project: every-villain-tactics
 kind: software
 autonomous: true
 goal: >-
-  Ship Every Villain Tactics: six linked Crossfire missions, 48 canonical identities with hero/villain perspectives and bespoke personal routes, 48 unique origin battles and lairs, distinct lieutenants/supporting cast, tactical LOS/cover/elevation/hit odds/AI, cinematic choices and persistent saves. Include community level/editor functionality, original art, main-game standard and full campaign/device QA. Finish at verified playtest readiness; publication remains separately gated.
+  Ship Villain Tactics, the unified non-collectible superhero card battler and branching Graduation Run.
 notes_from_silas: |
+  2026-12-02 PT OWNER RESET: Both predecessor designs are superseded by Villain Tactics, a simultaneous three-source non-collectible card battler with Graduation Run, VS, permanent identity card unlocks and bonds. Preserve all code, art and saves. See projects/every-villain-tactics/VILLAIN-TACTICS-2026-12-02.md. Historical directions below are not actionable where superseded.
   2026-12-01 PT PRESETS FIRST, RUNS UNLOCK: "Each heroes unlocked able characters should be available for selection so they can have the preset experience. That should be the default for. First run. Once they do a run, they can unlock doing it with different settings (with generic responses), and will unlock another set of hero's to play with their presets" — this replaces the five separate deeds of the first gate build and answers t-064. Decision: a new player has the eight Freak Accident heroes, each played as its preset, and a preset's authored rival and partners are always available whatever set they come from. Each finished run (a Prom of Doom term or a Tactics Crossfire campaign) opens the next set of eight in picker order (Mutant, Tech, Magic, Alien, Psychic), and the first finished run also opens free play: the settings and matchups that answer with generic responses. One ledger is shared by both games. In Tactics the preset is the Crossfire campaign and the lead's own origin battle; free play is the Villain Lairs tab and the other one-shot battles. Leads and free play that a device already had before the gate are kept. Built in kind_robots#6368 (t-066).
   2026-12-01 PT STARTER ROSTER AND GATES: "I'm ok if the ship and tactics games seperate out their starter players. that's fine. these kind of gates can be fun. build them in." — read as Prom of Doom and Every Villain Tactics; he was answering a recommendation to finish one starter roster end to end and deliver the rest afterwards. Built in kind_robots#6361 (t-063): a new player starts as the eight Freak Accident identities; Mutant, Tech, Magic, Alien and Psychic each open through one deed in either game, on one ledger both games share; identities already played keep their origin. The gate decides who the player may START as. It does not hide opponents: the starter eight's authored rivals are tech-birthright (twice), alien-air, alien-earth, alien-genius, mutant-water, psychic-discipline and psychic-social, and the Lairs tab still lists all 48. Whether locked origins should also hide their villains is his open call (t-064); no task was re-scoped or relabelled on the strength of this note.
   2026-10-28 PT: A tactical squad movement shooter with XCOM 2, Advance Wars
@@ -65,23 +66,42 @@ notes_from_silas: |
 # Playtest-readiness requirements: docs/agents/main-game-standard.md (project acceptance ownership).
 milestones:
   - id: m1
-    title: "SHAPE - art-led front end, combat mathematics and role matrix"
-    weight: 20
+    title: "LEGACY — SHAPE - art-led front end, combat mathematics and role matrix"
+    weight: 0
     status: done
   - id: m2
-    title: "VIGNETTE - polished first battle plus level and cutscene editor"
-    weight: 35
+    title: "LEGACY — VIGNETTE - polished first battle plus level and cutscene editor"
+    weight: 0
     status: done
   - id: m3
-    title: "CAMPAIGN - six missions, roles, routes, AI and sharing"
-    weight: 30
+    title: "LEGACY — CAMPAIGN - six missions, roles, routes, AI and sharing"
+    weight: 0
     status: in-progress
   - id: m4
-    title: "POLISH - real art, adversarial QA and final human gates"
-    weight: 15
+    title: "LEGACY — POLISH - real art, adversarial QA and final human gates"
+    weight: 0
     status: in-progress
-tasks:
-  - id: t-001
+  - id: m5
+    title: "Core redesign and playable proof"
+    weight: 25
+    status: not-started
+  - id: m6
+    title: "Graduation Run and persistent progression"
+    weight: 25
+    status: not-started
+  - id: m7
+    title: "VS, rewards and unified account experience"
+    weight: 15
+    status: not-started
+  - id: m8
+    title: "48-character content and original art"
+    weight: 25
+    status: not-started
+  - id: m9
+    title: "Unified presentation and playtest QA"
+    weight: 10
+    status: not-started
+tasks:  - id: t-001
     milestone: m1
     title: "Build Playbook Kit Vignette spec and designed console front screen"
     status: done
@@ -96,13 +116,15 @@ tasks:
       Full history: projects/every-villain-tactics/HISTORY.md#t-001
   - id: t-025
     title: 'Main-game standard: audit and close the gaps for Every Villain Tactics'
-    status: ready
+    status: cancelled
     milestone: m4
     stakes: reversible
     passes: 0
     depends_on: []
     updated: '2026-11-27T05:32:00Z'
     note: |-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Main-game standard: start with STANDARD-AUDIT-2026-11-12.md and docs/agents/main-game-standard.md. Verify title/settings, persistent saves, 12+ achievements, scrapbook, painted endings, customization and three replay hooks. Historical #5626/#5631 merged; latter b15a4afe, eight green checks, named captain portraits ArtImages 277789/277793/277797 (ArtJobs 74396/74400/74404). Twelve DONE combat-pose ArtImages 278823–278834 and twelve telegraphs have an authored atlas integration slice; verify merge and runtime rather than infer approval. Remaining: re-audit all standard rows, attach/verify outstanding original art, rendered QA. Coordinate with t-018/t-012 and avoid duplicating those tasks. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-025.
 
       Kind Robots commit 0ad5ac1000d53c5cf2ff65b2a93ba72a392fa173 repairs the unreachable Everyone's Villain achievement: use the actual HERO/VILLAIN launcher roles and require First Bell victories; legacy supporting-role results cannot substitute. Update obsolete eight-stage award copy without changing earned codes. Extracted actual award condition passed 48 assertions; permanent regression added, full CI pending. Partial t-025: original art and full-game/device acceptance remain.
@@ -229,11 +251,13 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Author 48 bespoke six-level fixed-cast personal routes"
-    status: ready
+    status: cancelled
     depends_on: [t-008, t-030, t-031]
     passes: 0
     stakes: reversible
     note: |-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Closure focus: preserve all original acceptance; finish genuinely missing in-mission content and actual defects, then final route verification. Do not repeatedly tune bots in isolation while playable construction remains. Verified 84/96 wins and 47/48 identities. Completed authored catalogs and cast work are t-030/t-031.
 
       Each character gets hand-selected adversaries, allies, sidekicks and henchmen plus fully custom dialogue across all six missions and ending. Require 48/48 playable distinct scripts and automated coverage reports.
@@ -310,12 +334,14 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Henchmen, lackeys, guests and smart tactical enemy behavior"
-    status: waiting
+    status: cancelled
     updated: '2026-11-29T01:46:00Z'
     depends_on: [t-007, t-036, t-049, t-050, t-051, t-052, t-053, t-054]
     passes: 0
     stakes: reversible
     note: |-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Closure focus: six independently finishable crew batches t-049..054 now own remaining production crew implementation. Final integration, recruitment/reversal and AI acceptance remain here.
 
       Named motivated lackeys and special guests, power-specific attacks, recruitment/reversal, role-specific responses and enemy AI that flanks, retreats, uses cover/overwatch and follows same LOS/chance rules. Import the exact 48 one-hit SPECIES crews by villain signature from Kind Robots utils/cometAcademy/villainHenchmen.json and the paired Conductor VILLAIN-HENCHMEN.md. Keep the original villain hero identities stable; each crew has a named spokesperson, readable telegraph, signature move, actionable counter and loyalty/defection beat. Do not substitute these minions for major named accomplices or call static data playable.
@@ -362,11 +388,13 @@ tasks:
   - id: t-011
     milestone: m3
     title: "Save, fork, share and browse versioned community levels"
-    status: ready
+    status: cancelled
     depends_on: [t-004, t-005, t-034, t-035]
     passes: 0
     stakes: reversible
     note: |-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Closure focus: private sharing, authenticated multi-device permission acceptance and safe browsing; completed local and owner-private versioned shelves are t-034/t-035. Public release still separate.
 
       Authenticated drafts, private permissions, immutable versions, provenance, editable forks and level browsing. Validate user scenario schemas, scripts and referenced assets; prevent code execution/private asset leaks. External public publishing remains a separate human gate.
@@ -382,12 +410,13 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Audit and deliver painted art, reused portraits and animation states"
-    status: waiting
+    status: cancelled
     depends_on: [t-007, t-010]
-    owner: null
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Shared highest-priority production art direction (Silas Oct 29 PT):
       approve the six-by-six private Western animation checkpoint bakeoff
       at /admin/capes before scaling original card/poster/emotion/portrait/
@@ -411,12 +440,13 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Adversarial full-campaign tests and rendered cross-device QA"
-    status: waiting
+    status: cancelled
     depends_on: [t-006, t-009, t-011, t-012, t-062]
-    owner: null
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Test corner/cover/elevation LOS, preview equals actual chance,
       movement exploits, AI, triggers, all 48 personal paths and both
       playable lead roles, plus legacy four-role save compatibility,
@@ -425,12 +455,13 @@ tasks:
   - id: t-014
     milestone: m4
     title: "Verified Every Villain Tactics production playtest handoff"
-    status: waiting
+    status: cancelled
     depends_on: [t-013, t-029]
-    owner: null
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Verify all engineering, authored content, art, game/editor QA, tactical fairness and full
       device/run evidence. When every finite task passes, follow CONTROL.md for playtest/normal
       and flag and close the master issue. Human gameplay and visual acceptance belongs to the
@@ -487,12 +518,14 @@ tasks:
   - id: t-018
     milestone: m3
     title: "One-hit henchmen and Picnic Panic one-shot encounter"
-    status: ready
+    status: cancelled
     updated: '2026-11-25T23:27:53.666Z'
     depends_on: [t-004, t-017]
     passes: 0
     stakes: reversible
     note: |-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       One-hit burrowers, teleporting imps and haunted toy swarms, with named elite exceptions and proper SPECIES Facets. Picnic Panic: Foreman Thumpkin/Cornerstone Warren Wreckers, visible dirt-ring emergence, three civilian rescues, authored intro/trigger/finale, replayable editor map and loss state. Preserve distinct Clockwork Wombat Ronin and Licensed Legends mechanics (#4498). Historical 12/12 authenticated source/runtime bytes run 44976289684; #5507 and conductor#7788 merged, actual original action portraits wired instead of owner-superhero fallback. Remaining SPECIES/FACET records, visual curation and actual gameplay integration/QA; verify existing receipts and avoid redundant media infrastructure or duplicate ArtJobs. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-018.
   - id: t-019
     milestone: m3
@@ -509,12 +542,13 @@ tasks:
   - id: t-020
     milestone: m3
     title: "48 canonical hero-villain foil pairings beyond generic story mode"
-    status: waiting
+    status: cancelled
     depends_on: t-009
-    owner: null
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Each of the 48 fixed-cast protagonist paths names a deliberately
       selected other hero as bespoke villain foil and has genuinely distinct
       stage-by-stage scripts, allies, special matchup dialogue, secrets
@@ -537,12 +571,13 @@ tasks:
   - id: t-022
     milestone: m3
     title: "Build 48 villain-owned lairs with changing tactical environments"
-    status: waiting
+    status: cancelled
     depends_on: [t-011, t-021, t-037, t-038, t-039, t-040, t-041, t-042]
-    owner: null
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Closure focus: final 48-lair integration, generic/bespoke cross-matching and authored endings; six independently finishable implementation batches t-037..042. Keep original acceptance intact.
 
       Each canonical villain signature contributes its own lair when facing
@@ -555,12 +590,13 @@ tasks:
   - id: t-023
     milestone: m3
     title: "Implement 48 empowered second-in-command bosses with defections"
-    status: waiting
+    status: cancelled
     depends_on: [t-017, t-018, t-043, t-044, t-045, t-046, t-047, t-048]
-    owner: null
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Closure focus: final 48-lieutenant integration, durable defections, lair phase control and cross-match acceptance; six implementation batches t-043..048. Keep original acceptance intact.
 
       One named independent lieutenant per canonical villain, NOT another
@@ -574,12 +610,13 @@ tasks:
   - id: t-024
     milestone: m4
     title: "Audit 96 built levels, 48 lieutenants and verified original art"
-    status: waiting
+    status: cancelled
     depends_on: [t-022, t-023, t-012]
-    owner: null
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Verify each of the 48 origin battles, 48 lair stages, and 48 multi-hit
       named lieutenant encounters through seeded runs, cross-match
       adversarial pairings, breakable environment/secret conditions,
@@ -771,12 +808,14 @@ tasks:
   - id: t-043
     milestone: m3
     title: "Accident: deliver eight named powered lieutenant encounters"
-    status: ready
+    status: cancelled
     updated: '2026-12-02T05:20:00Z'
     depends_on: [t-017, t-037]
     passes: 0
     stakes: reversible
     note: |-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Field all eight canonical accident lieutenant profiles in their playable lairs; four-HP benchmark, distinctive telegraph, actionable counter, motive, negotiation/mercy/defection, durable consequences, original verified reveal art. Use shared signatureLieutenant engine, retain one-hit species and permanent hero aliases. Require actual combat and save tests; t-023 owns final all-family integration.
 
       KR 4b9789e3574b8570784373c1d0a87a9521e709fc adds a separate powered-lieutenant challenge for all 48 canonical lair maps, retaining original objective mode and existing saves. Fields canonical named four-HP boss with two one-hit species, uses shared signature telegraphs and one-AP counter station, authored motive and distinct surrender/custody flags, accessible warnings, save reconstruction and 96 real-spawn warning/save/tamper checks. No earned victories or new art claimed; full CI, earned combat, original lieutenant reveal art, individual negotiation/defection depth and visual QA remain. Other family tasks retain their own acceptance.
@@ -785,12 +824,14 @@ tasks:
   - id: t-044
     milestone: m3
     title: "Magic: deliver eight named powered lieutenant encounters"
-    status: ready
+    status: cancelled
     updated: '2026-12-02T06:25:00Z'
     depends_on: [t-017, t-038]
     passes: 0
     stakes: reversible
     note: |-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Field all eight canonical magic lieutenant profiles in their playable lairs; four-HP benchmark, distinctive telegraph, actionable counter, motive, negotiation/mercy/defection, durable consequences, original verified reveal art. Use shared signatureLieutenant engine, retain one-hit species and permanent hero aliases. Require actual combat and save tests; t-023 owns final all-family integration.
 
       KR 21eedb709ae9ee26d24eeca061042b91de1f3a38 adds actual legal combat-to-victory attempts for all 48 lieutenant arenas, both tested perspectives and both surrender choices, retrying failures across four deterministic seeds. Checks real boss defeat, scene idempotence, mutually exclusive persistent surrender flags and exact save round-trip; logs all attempts and counter use without inventing victories. Existing 48 portrait IDs and 47 DONE original ArtJob receipts plus Mags Hardpan identified; media proof and character-specific consequences remain. Exact-head CI pending; no new wins claimed.
@@ -799,12 +840,14 @@ tasks:
   - id: t-045
     milestone: m3
     title: "Technology: deliver eight named powered lieutenant encounters"
-    status: ready
+    status: cancelled
     updated: '2026-12-02T06:40:00Z'
     depends_on: [t-017, t-039]
     passes: 0
     stakes: reversible
     note: |-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Field all eight canonical tech lieutenant profiles in their playable lairs; four-HP benchmark, distinctive telegraph, actionable counter, motive, negotiation/mercy/defection, durable consequences, original verified reveal art. Use shared signatureLieutenant engine, retain one-hit species and permanent hero aliases. Require actual combat and save tests; t-023 owns final all-family integration.
 
       Conductor 05b87b2cc3d0ab2f5098305fd418feff2e1dbce9 extends existing authenticated private media proof to 47 original DONE lieutenant paintings plus Mags Hardpan (existing ArtJob 50524/ArtImage 257611, temporary selection from the benchmark ledger, no new queue request). KR 2d07b8de1cf01e0cbc1ed66b65e784188fb6771f binds original lieutenant portraits to actual four-HP units and cinematic speaker frames, avoiding incorrect hero art, retaining crew mappings; tests require 48 unique portrait IDs and reject crew cross-mapping. Prior #6369 earned 192/192 wins; authenticated proof, CI, character-specific negotiation/defection and full encounter counterplay remain. Partial, not complete.
@@ -813,35 +856,38 @@ tasks:
   - id: t-046
     milestone: m3
     title: "Mutant: deliver eight named powered lieutenant encounters"
-    status: review
-    owner: worker
-    claimed_by: 20261202T0640Z-evt-t046-7c5fe920
-    claimed_at: '2026-12-02T06:40:00Z'
+    status: cancelled
     updated: '2026-12-02T06:41:00Z'
     depends_on: [t-017, t-040]
     passes: 0
     stakes: reversible
     note: |-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Field all eight canonical mutant lieutenant profiles in their playable lairs; four-HP benchmark, distinctive telegraph, actionable counter, motive, negotiation/mercy/defection, durable consequences, original verified reveal art. Use shared signatureLieutenant engine, retain one-hit species and permanent hero aliases. Require actual combat and save tests; t-023 owns final all-family integration.
 
       KR 6c9ffb29c07c81c21766cfb18722f1060be1b8bd adds 48 individually authored negotiated surrender terms and voluntary testimony/defection lines grounded in canonical lieutenant agendas, retaining existing mercy/custody flag compatibility and adding mutually exclusive defection flags. Defection is a refusal of orders, not automatic roster recruitment. Extend real earned challenge matrix to all three choices (288 configurations); third choice policy waits for an actual warning and prioritizes legal station interaction/approach before combat. CI and actual counter use pending. Original media workflow 46827751975 remains running; no completion claimed.
   - id: t-047
     milestone: m3
     title: "Alien: deliver eight named powered lieutenant encounters"
-    status: ready
+    status: cancelled
     depends_on: [t-017, t-041]
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Field all eight canonical alien lieutenant profiles in their playable lairs; four-HP benchmark, distinctive telegraph, actionable counter, motive, negotiation/mercy/defection, durable consequences, original verified reveal art. Use shared signatureLieutenant engine, retain one-hit species and permanent hero aliases. Require actual combat and save tests; t-023 owns final all-family integration.
   - id: t-048
     milestone: m3
     title: "Psychic: deliver eight named powered lieutenant encounters"
-    status: ready
+    status: cancelled
     depends_on: [t-017, t-042]
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Field all eight canonical psychic lieutenant profiles in their playable lairs; four-HP benchmark, distinctive telegraph, actionable counter, motive, negotiation/mercy/defection, durable consequences, original verified reveal art. Use shared signatureLieutenant engine, retain one-hit species and permanent hero aliases. Require actual combat and save tests; t-023 owns final all-family integration.
   - id: t-049
     milestone: m3
@@ -860,11 +906,13 @@ tasks:
   - id: t-050
     milestone: m3
     title: "Magic: field eight canonical one-hit henchman crews"
-    status: ready
+    status: cancelled
     depends_on: [t-004, t-017]
     passes: 0
     stakes: reversible
     note: |-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Audit existing magic villainHenchmen.json species against runtime. Preserve already playable crews; implement missing named spokespersons, readable telegraphs, signature moves, actionable counters, loyalty/defection beats and original species art. Integrate playable placements with the editor and lair batch; validate one-hit stats, AI, counterplay and saved state. Do not duplicate t-018 Picnic Panic foundations. t-010 owns wider recruitment/AI integration acceptance.
 
       KR 1ef71fd26abf4f836085ce67bcd0f3f44a138279 adds eight Magic captain loyalty/defection beats and two distinct delayed tactical attacks (Wickling candle chain and Marginalia Nimbus ink cloud) with visible warnings, counterplay and validated persistent target state. Both perspectives and save regressions added; full CI pending. Partial: six additional signature mechanics, original art and earned acceptance remain.
@@ -886,14 +934,13 @@ tasks:
   - id: t-051
     milestone: m3
     title: "Technology: field eight canonical one-hit henchman crews"
-    status: review
-    owner: worker
-    claimed_by: 20261202T0716Z-evt-t051-8ac4e9f2
-    claimed_at: '2026-12-02T07:16:00Z'
+    status: cancelled
     depends_on: [t-004, t-017]
     passes: 0
     stakes: reversible
     note: |-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Audit existing tech villainHenchmen.json species against runtime. Preserve already playable crews; implement missing named spokespersons, readable telegraphs, signature moves, actionable counters, loyalty/defection beats and original species art. Integrate playable placements with the editor and lair batch; validate one-hit stats, AI, counterplay and saved state. Do not duplicate t-018 Picnic Panic foundations. t-010 owns wider recruitment/AI integration acceptance.
 
       Implement canonical Technology specialist crews.
@@ -907,12 +954,14 @@ tasks:
   - id: t-052
     milestone: m3
     title: "Mutant: field eight canonical one-hit henchman crews"
-    status: ready
+    status: cancelled
     updated: '2026-12-01T04:27:01Z'
     depends_on: [t-004, t-017]
     passes: 0
     stakes: reversible
     note: |-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Audit existing mutant villainHenchmen.json species against runtime. Preserve already playable crews; implement missing named spokespersons, readable telegraphs, signature moves, actionable counters, loyalty/defection beats and original species art. Integrate playable placements with the editor and lair batch; validate one-hit stats, AI, counterplay and saved state. Do not duplicate t-018 Picnic Panic foundations. t-010 owns wider recruitment/AI integration acceptance.
 
       KR b367c1ca1682326a8dcbe4c6beaa81c427ac0c54 implements eight Mutant specialists: temporary shot-blocking soot, interceptible objective progress theft, destructive cover charge, anchor root, basic-shot disarm, domino AP stun, directional one-hit interception, and counterfeit badge masking ranged basic targets. Eight authored defections, persistent warnings, UI parity, and both-perspective save/controlled effect regressions. Partial: original specialized art, exact badge highlight swap and signature-power interactions, earned/visual acceptance. CI pending.
@@ -921,12 +970,14 @@ tasks:
   - id: t-053
     milestone: m3
     title: "Alien: field eight canonical one-hit henchman crews"
-    status: ready
+    status: cancelled
     updated: '2026-12-01T04:27:01Z'
     depends_on: [t-004, t-017]
     passes: 0
     stakes: reversible
     note: |-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Audit existing alien villainHenchmen.json species against runtime. Preserve already playable crews; implement missing named spokespersons, readable telegraphs, signature moves, actionable counters, loyalty/defection beats and original species art. Integrate playable placements with the editor and lair batch; validate one-hit stats, AI, counterplay and saved state. Do not duplicate t-018 Picnic Panic foundations. t-010 owns wider recruitment/AI integration acceptance.
 
       KR 21703649667c502e8a2066f74d6499b76892b4b5 implements seven missing Alien crew specialists with solar sweep and retreat, annexed movement surcharge, display case movement lock, water-edge pull, reusable-power cooldown delay, paired mirror hop, and identity-bound tether movement surcharge; eight original loyalty/defection beats including existing Ronin phase crew, validated saved warnings and effect/counter regressions. Original eight group portraits already exist. Partial: specialized warning/pose art, exact name-call counter and special-power movement interactions, earned/rendered acceptance. CI pending.
@@ -935,12 +986,14 @@ tasks:
   - id: t-054
     milestone: m3
     title: "Psychic: field eight canonical one-hit henchman crews"
-    status: ready
+    status: cancelled
     updated: '2026-12-01T05:15:40Z'
     depends_on: [t-004, t-017]
     passes: 0
     stakes: reversible
     note: |-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Audit existing psychic villainHenchmen.json species against runtime. Preserve already playable crews; implement missing named spokespersons, readable telegraphs, signature moves, actionable counters, loyalty/defection beats and original species art. Integrate playable placements with the editor and lair batch; validate one-hit stats, AI, counterplay and saved state. Do not duplicate t-018 Picnic Panic foundations. t-010 owns wider recruitment/AI integration acceptance.
 
       KR a3989db9ddd1944f36c8f120ec13bfa8f4371b68 implements eight Psychic crew specialists: nightmare entry damage and civilian rescue counter, temporary lifted cover and receipt counter, secret suppression, grief movement surcharge, one-obstruction shelf phase, predicted movement mark, timed raven strike, and explicit basic-shot decoy redirection. Eight loyalty/defection exchanges, saved warnings, accessible labels, shot preview parity and canonical roster/effect regressions. Original eight group portraits exist. Partial: dedicated warning/pose art, precise canonical counter refinements and earned/rendered acceptance. CI pending.
@@ -949,12 +1002,14 @@ tasks:
   - id: t-055
     milestone: m3
     title: "Implement fixed-cast storyteller framework and complete idiot-narrator pilot"
-    status: ready
+    status: cancelled
     updated: '2026-12-02T06:45:00Z'
     depends_on: [t-030, t-031]
     passes: 0
     stakes: reversible
     note: |-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Implement the mandatory early choice between exactly two authored partner/narrator candidates for each fixed rival preset; selected joins lead, complement joins foil. Both allocations and both roles drive actual combat cast, speaker, dialogue and relationship context; version and validate saved allocation while retaining legacy casts. Default primary is the selected partner, with authored opposing-primary exceptions. Use real opening, transition, triggered, debrief and earned ending facts; separate commentary from mechanics and character dialogue. Add speaker art and captions, no runtime LLM, keep old saves and generic/one-shot/editor behavior. Build and play the complete Monolith/Cornerstone pilot with Groundtruth or Sterling as the early selectable partner, the other joining the foil. Require a complete hero-Monolith/Sterling idiot-narrator run; author the rival-side Sterling option for villain-Monolith/Groundtruth and both other branches. See NARRATOR-REWRITE.md. Preserve non-partner cast slots and stable IDs; test both allocations, both perspectives, no duplicated identities, pre-choice spoiler safety, defeats, choices, skipped dialogue and save round-trip. Expose stable, reusable preset/chapter selectors and a bounded host context for standalone or embedded narration; implement the pilot's optional encounter mapping and romance-aware variants (platonic, interested, reciprocal, refusal, separation, consensual multi-partner) based on real state. Coordinate with Prom t-052; do not duplicate its host save/result ownership.
 
       Partial increment: KR a2723c2770315e26cacf7e515bc1322871b5cf3e implements Monolith vs Cornerstone early Groundtruth/Sterling selection in the illustrated campaign setup, swaps designated combat identities and preserves Granny Mayhem/Rebar, records the chosen identity through saved chapters/retry/validation and adds both storyteller opening voices. Legacy casts unchanged. Six extracted cast assertions passed; integrated four configurations x six chapter regression uses synthetic earned checkpoints and is pending CI. Remaining full narrator/relationship scripts, actual earned full-run pilot, all other candidate pairs and host RPG integration. Return ready after merge, not done.
@@ -983,65 +1038,79 @@ tasks:
   - id: t-056
     milestone: m3
     title: "Accident: rewrite eight fixed-cast campaigns as character-narrated stories"
-    status: waiting
+    status: cancelled
     depends_on: [t-055]
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Author eight canonical Accident leads with one fixed rival and two named early selectable partner/storytellers. Author the chosen/complement sides and primary/counter voices for both allocations and both viewpoints; introduce both before commitment, with generally romanceable adult options and separate consent. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both partner allocations, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency. Map all eight to compatible Prom encounters/stages and author context-safe sidekick relationship variants, generally romanceable adults with explicit canon exceptions and genuine platonic outcomes. Do not assume the narrator or opposite side's relationship to the playable lead.
   - id: t-057
     milestone: m3
     title: "Mutant: rewrite eight fixed-cast campaigns as character-narrated stories"
-    status: waiting
+    status: cancelled
     depends_on: [t-055]
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Author eight canonical Mutant leads with one fixed rival and two named early selectable partner/storytellers. Author the chosen/complement sides and primary/counter voices for both allocations and both viewpoints; introduce both before commitment, with generally romanceable adult options and separate consent. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both partner allocations, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency. Map all eight to compatible Prom encounters/stages and author context-safe sidekick relationship variants, generally romanceable adults with explicit canon exceptions and genuine platonic outcomes. Do not assume the narrator or opposite side's relationship to the playable lead.
   - id: t-058
     milestone: m3
     title: "Technology: rewrite eight fixed-cast campaigns as character-narrated stories"
-    status: waiting
+    status: cancelled
     depends_on: [t-055]
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Author eight canonical Technology leads with one fixed rival and two named early selectable partner/storytellers. Author the chosen/complement sides and primary/counter voices for both allocations and both viewpoints; introduce both before commitment, with generally romanceable adult options and separate consent. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both partner allocations, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency. Map all eight to compatible Prom encounters/stages and author context-safe sidekick relationship variants, generally romanceable adults with explicit canon exceptions and genuine platonic outcomes. Do not assume the narrator or opposite side's relationship to the playable lead.
   - id: t-059
     milestone: m3
     title: "Magic: rewrite eight fixed-cast campaigns as character-narrated stories"
-    status: waiting
+    status: cancelled
     depends_on: [t-055]
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Author eight canonical Magic leads with one fixed rival and two named early selectable partner/storytellers. Author the chosen/complement sides and primary/counter voices for both allocations and both viewpoints; introduce both before commitment, with generally romanceable adult options and separate consent. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both partner allocations, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency. Map all eight to compatible Prom encounters/stages and author context-safe sidekick relationship variants, generally romanceable adults with explicit canon exceptions and genuine platonic outcomes. Do not assume the narrator or opposite side's relationship to the playable lead.
   - id: t-060
     milestone: m3
     title: "Alien: rewrite eight fixed-cast campaigns as character-narrated stories"
-    status: waiting
+    status: cancelled
     depends_on: [t-055]
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Author eight canonical Alien leads with one fixed rival and two named early selectable partner/storytellers. Author the chosen/complement sides and primary/counter voices for both allocations and both viewpoints; introduce both before commitment, with generally romanceable adult options and separate consent. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both partner allocations, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency. Map all eight to compatible Prom encounters/stages and author context-safe sidekick relationship variants, generally romanceable adults with explicit canon exceptions and genuine platonic outcomes. Do not assume the narrator or opposite side's relationship to the playable lead.
   - id: t-061
     milestone: m3
     title: "Psychic: rewrite eight fixed-cast campaigns as character-narrated stories"
-    status: waiting
+    status: cancelled
     depends_on: [t-055]
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Author eight canonical Psychic leads with one fixed rival and two named early selectable partner/storytellers. Author the chosen/complement sides and primary/counter voices for both allocations and both viewpoints; introduce both before commitment, with generally romanceable adult options and separate consent. Rewrite all six chapter framing beats, significant event reactions, earned rescue/evidence/command outcomes, defeat/retry and epilogues in their actual voices. Preserve the existing authored in-character conversations, objectives and facts; no name-swapped templates. Reuse any pilot route rather than duplicate it. Verify eight signatures, both partner allocations, both player perspectives, every chapter and conditional ending, art attribution, save/resume and narrator consistency. Map all eight to compatible Prom encounters/stages and author context-safe sidekick relationship variants, generally romanceable adults with explicit canon exceptions and genuine platonic outcomes. Do not assume the narrator or opposite side's relationship to the playable lead.
   - id: t-062
     milestone: m4
     title: "Verify all 48 storyteller matchups and narrator-specific full-run acceptance"
-    status: waiting
+    status: cancelled
     depends_on: [t-056, t-057, t-058, t-059, t-060, t-061]
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Audit the full narrator matrix (48 presets × two partner allocations × two perspectives × six chapters = 1,152 base chapter contexts) and both sides' actual support identities, all outcome branches and speaker art. Verify exactly one fixed rival, two distinct candidates, early mandatory choice, saved complementary allocations, no double casting, legacy compatibility and no forced romance or unearned knowledge. Require an earned complete idiot-narrator run, not just a funny opening. Play seeded runs, inspect real transcripts for voice, humor, dramatic timing and unrevealed secrets, validate legacy saves, accessibility, 390/768/1440/XL layout and absence of narrator-caused state changes. Also verify 48/48 compatible optional RPG encounter mappings, standalone/embedded script parity, no future-story or romance spoilers, and narrator variants for actual platonic, interested, partnered, declined, separated and consensually non-monogamous states. Validate host resume, no-tactics alternatives, exactly-once outcomes and role/cast/consent continuity with Prom t-052. Coordinate with t-009 and t-013; no publication approval implied.
   - id: t-063
     milestone: m3
@@ -1095,10 +1164,241 @@ tasks:
   - id: t-067
     milestone: m3
     title: "Re-cut the handoff scope around presets: set one first, later sets in unlock order"
-    status: ready
+    status: cancelled
     updated: '2026-12-02T06:00:00Z'
     depends_on: [t-066]
     passes: 0
     stakes: reversible
     note: >-
+      OWNER RESET 2026-12-02 PT: superseded; retain historical work and receipts, not an acceptance claim. New scope in Villain Tactics roadmap.
+
       Follows Silas's presets-first direction (notes_from_silas, 2026-12-01 PT). A first run can only be one of the eight Freak Accident presets, so handoff needs those eight complete end to end: their storyteller rewrites (t-056) and the lairs, lieutenants and crews of their seven authored rivals (tech-birthright, alien-air, alien-earth, alien-genius, mutant-water, psychic-discipline, psychic-social), which sit across the Tech, Alien, Mutant and Psychic batches, plus free play answering any matchup with generic responses. Each later set opens one run at a time, so its presets can ship in unlock order: Mutant, Tech, Magic, Alien, Psychic. Output: a roadmap PR that names what blocks handoff and what follows as packs, keeps every original acceptance and task ID, and changes no task that is claimed or in review. Do not relabel anything until that PR is reviewed.
+  - id: t-068
+    milestone: m5
+    title: "Audit both predecessors and map preservation / migration"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Inventory routes, cast, assets, save schemas, shared unlocks, open PRs and ArtJobs; document every retained legacy surface, stop obsolete tactical work, plan non-destructive versioned adapters.
+  - id: t-069
+    milestone: m5
+    title: "Create illustrated unified front end and vertical slice card contract"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-068]
+    note: >-
+      Design one-screen comic cover, three-source board and evolution inspect UI; use verified existing art and queue original front end art; define card/source/effect schema and fixtures for four leads.
+  - id: t-070
+    milestone: m5
+    title: "Implement deterministic simultaneous three-source card engine"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-069]
+    note: >-
+      Implement hidden commit/reveal, source value, ties, seeded draws, independent instance evolution, legal targets and effect ordering; test adversarial cases and replay.
+  - id: t-071
+    milestone: m5
+    title: "Build CPU, interactive board and starter deck builder"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-070]
+    note: >-
+      Five-card hand and provisional two plays, accessible source selection, lock/reveal, smart non-cheating CPU, inspect all levels; legal 20-card combined lead/partner choices; four distinct lead kits.
+  - id: t-072
+    milestone: m5
+    title: "Prove the fun loop before scaling"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-071]
+    note: >-
+      Run seeded simulations and hands-on-shaped full matches, evaluate match length, source tension, meaningful effects, upgrade/thinning tradeoffs and easy difficulty; tune and record outcomes.
+  - id: t-073
+    milestone: m6
+    title: "Build branching Graduation Run graph and encounter engine"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-071]
+    note: >-
+      Reuse existing canon, school, rival, origin, narrator and ending stories; seed branching fights, school/social decisions, card gain/removal/replacement and final encounter; short complete vertical slice.
+  - id: t-074
+    milestone: m6
+    title: "Implement identity-scoped card unlocks and run deck mutations"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-073]
+    note: >-
+      20-card start, combined availability, duplicates, additions/removal equally offered, persistent earned pool across runs and roles, target roughly half advanced options by successful first run; preserve prior unlocks.
+  - id: t-075
+    milestone: m6
+    title: "Port partner choice, friendship/romance and bond cards"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-073]
+    note: >-
+      Early two-candidate choice, rival gets other; actual consent and relationship state, friendship equally rewarded; persistent signature bond unlock usable in future Graduation and VS decks.
+  - id: t-076
+    milestone: m6
+    title: "Implement gadgets, difficulty and replayable endings"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-074, t-075]
+    note: >-
+      Earn gadgets that alter future run rules/deck size, persistent scrapbook endings, flexible difficulty, risk/reward and route variety; keep run-only modifiers out of default VS.
+  - id: t-077
+    milestone: m7
+    title: "Implement global account saves and legacy-safe resume"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-068, t-074]
+    note: >-
+      Versioned server saves, safe boundary snapshots, guest/import compatibility, idempotent unlocks and device resume, preserve legacy saves and existing unlock ledger.
+  - id: t-078
+    milestone: m7
+    title: "Build random/specific CPU VS and friend challenges"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-071, t-077]
+    note: >-
+      Slime City-style server-owned challenge flow, saved legal decks, sealed simultaneous submissions, no hidden data leak, reconnect/forfeit/rematch, test authentication and concurrency.
+  - id: t-079
+    milestone: m7
+    title: "Rebuild achievements, daily weekly evergreen quests and scrapbook"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-076, t-078]
+    note: >-
+      Retire obsolete requirements without deleting history; grant unused predecessor art with provenance, earned endings/bonds/gadgets, badges and idempotent quest/reward claims.
+  - id: t-080
+    milestone: m8
+    title: "Create 48-character card bible and asset manifest"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-072]
+    note: >-
+      Preserve identities, 10 base designs per identity with 20 starter copies, 10 earned including bond, 3 stages each; meaningful archetypes and counters, stable keys, audit existing art, prioritize first 1,440 base stage slots.
+  - id: t-081
+    milestone: m8
+    title: "Freak Accident wave: eight complete character kits and art"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-080, t-076]
+    note: >-
+      Author and validate 80 base and 80 earned designs including bond, 480 stage slots for this eight-identity wave; implement effects, original verified art or eligible reused art, starter lists, unlock pacing and full matchup regression. No queued-only completion.
+  - id: t-082
+    milestone: m8
+    title: "Mutant wave: eight complete character kits and art"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-080, t-076]
+    note: >-
+      Author and validate 80 base and 80 earned designs including bond, 480 stage slots for this eight-identity wave; implement effects, original verified art or eligible reused art, starter lists, unlock pacing and full matchup regression. No queued-only completion.
+  - id: t-083
+    milestone: m8
+    title: "Tech wave: eight complete character kits and art"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-080, t-076]
+    note: >-
+      Author and validate 80 base and 80 earned designs including bond, 480 stage slots for this eight-identity wave; implement effects, original verified art or eligible reused art, starter lists, unlock pacing and full matchup regression. No queued-only completion.
+  - id: t-084
+    milestone: m8
+    title: "Magic wave: eight complete character kits and art"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-080, t-076]
+    note: >-
+      Author and validate 80 base and 80 earned designs including bond, 480 stage slots for this eight-identity wave; implement effects, original verified art or eligible reused art, starter lists, unlock pacing and full matchup regression. No queued-only completion.
+  - id: t-085
+    milestone: m8
+    title: "Alien wave: eight complete character kits and art"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-080, t-076]
+    note: >-
+      Author and validate 80 base and 80 earned designs including bond, 480 stage slots for this eight-identity wave; implement effects, original verified art or eligible reused art, starter lists, unlock pacing and full matchup regression. No queued-only completion.
+  - id: t-086
+    milestone: m8
+    title: "Psychic wave: eight complete character kits and art"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-080, t-076]
+    note: >-
+      Author and validate 80 base and 80 earned designs including bond, 480 stage slots for this eight-identity wave; implement effects, original verified art or eligible reused art, starter lists, unlock pacing and full matchup regression. No queued-only completion.
+  - id: t-087
+    milestone: m8
+    title: "Port all 48 preset narrative routes and endings into Graduation"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-073, t-075, t-080]
+    note: >-
+      Use existing rival/partner/narrator content, school branches, encounter variety and relationship endings; test all origin families, both allocations and roles, no XCOM dependency.
+  - id: t-088
+    milestone: m9
+    title: "Unify Play, Highlights and admin navigation"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-069, t-077]
+    note: >-
+      One Villain Tactics public-facing game link/cover and icon; remove Prom and Every Villain separate Play/Admin links, admin-only front-end entry; compatible old URLs and saved games. No launch/promotion.
+  - id: t-089
+    milestone: m9
+    title: "Deliver original mode, board, gadget and UI art and audio"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-069, t-080]
+    note: >-
+      Verify generated original cover, highlights, nav/sidebar, card frames/backs, source illustrations, mode icons, gadget/quest/achievement art, audio and art receipts; reuse eligible assets without duplicates.
+  - id: t-090
+    milestone: m9
+    title: "Full game device, progression, multiplayer and art QA"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-077, t-078, t-079, t-081, t-082, t-083, t-084, t-085, t-086, t-087, t-088, t-089]
+    note: >-
+      Complete Graduation and VS runs, 48 kits, starter-to-full roster, reward and global save continuity, no leaks or stale objectives; phone/tablet/desktop, accessibility, actual delivered art and performance; report readiness per main-game standard.
