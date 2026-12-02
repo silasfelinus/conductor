@@ -1732,25 +1732,19 @@ tasks:
   - id: t-100
     milestone: m3
     title: 'Author and implement illustrated narrative encounters and deck-event variants'
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-095, t-096]
     playtest_iteration: true
-    note: >-
-      Owner follow-up 2026-12-01 PT: repeated battles, art-based encounters with
-      multiple morality/action choices leading to rewards or harmful effects,
-      and encounters for gaining or removing cards, including gifts offering
-      two or three cards. See TOWER-ASCENT-2026-12-01.md for provisional content
-      targets and persistence rules. Implement real branch outcomes, distinct
-      event illustrations through t-098, run-local card choices and deterministic
-      path generation with multiple fights and noncombat encounters. Coordinate
-      the event art list with t-098 before generation. No deployment or account
-      economy change authorized.
+    note: |-
+      Owner follow-up 2026-12-01 PT: repeated battles, art-based encounters with multiple morality/action choices leading to rewards or harmful effects, and encounters for gaining or removing cards, including gifts offering two or three cards. See TOWER-ASCENT-2026-12-01.md for provisional content targets and persistence rules. Implement real branch outcomes, distinct event illustrations through t-098, run-local card choices and deterministic path generation with multiple fights and noncombat encounters. Coordinate the event art list with t-098 before generation. No deployment or account economy change authorized.
+
+      Runtime and regression tests committed in kind_robots branch worker/slime-city-t100-7c8b2e91fd, head 4eece1dc81d842adad9761689bf66ce3dcc2af8b. Twelve illustrated story scenes, eight deck-event variants, seeded no-repeat routes, run-local choice effects and real level-2 upgrades. Latest-head CI and delivered art/device checks pending; t-098 owns final image QA.
     owner: worker
     claimed_by: 20261202T081017352Z-slime-city-t100-7c8b2e91fd
     claimed_at: '2026-12-02T08:10:17.352Z'
-    updated: '2026-12-02T08:10:17.352Z'
+    updated: '2026-12-02T08:13:41.023Z'
   - id: t-101
     milestone: m4
     title: 'XL hand sizing and persistent Back to VS navigation'
