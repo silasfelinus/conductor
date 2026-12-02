@@ -1702,7 +1702,7 @@ tasks:
   - id: t-103
     milestone: m8
     title: "Hedgehog Crossing depth slice 2: Leg 1 and the scrolling engine"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-102
@@ -1721,10 +1721,9 @@ tasks:
       Kind Robots #6304 merged f2e24a826be11f02612eba50517b8bfb74ee64d6; all final-head d282464e checks completed green (autofix skipped). Special objectives, visitors and music landed. Big Crossing scrolling, checkpoints, pigeon flock, Pantry, region saves and full QA remain. No human gate.
 
       Partial Market Day slice on worker/kr-arcade-t103-pigeons-b89c. Added the pigeon ruffle and scatter hazard with a safe wait and updated the attract pilot. Restored lost hoglet escorts on Market Day floating crates. Both Hedgehog contracts, targeted TypeScript and chromium at 390/768/1440 passed. Big Crossing scrolling/checkpoints, Pantry, region saves and full-run QA remain. Return to ready after verified partial merge.
-    updated: '2026-12-02T07:16:52Z'
-    owner: worker
-    claimed_by: 20261202T071225Z-pigeons-b89c
-    claimed_at: '2026-12-02T07:12:25Z'
+
+      Kind Robots #6378 merged at eab8dc7230ad28af1906c17b281e0e6bb367f2cf. All 17 substantive final-head checks passed; optional autofix skipped. Market Day flock, safe warning and crate escorts landed. Big Crossings, Pantry, region saves and full run QA remain.
+    updated: '2026-12-02T20:49:56Z'
 
   - id: t-104
     milestone: m8
@@ -2675,11 +2674,11 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-12-02T07:29:14Z'
+    updated: '2026-12-02T20:49:58Z'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2726,9 +2725,8 @@ tasks:
       Kind Robots #6376 merged at 9493106025a32479bf6e69c5e8b78e8803409def. All 16 substantive final-head checks passed and the autofix check skipped. The five cabinet help cards and Spectrum mastery hints fit at phone, tablet and desktop widths. Broader game legibility, input and performance acceptance remains under kind_robots#4062.
 
       Partial device readability slice on worker/kr-arcade-t164-clearstage-5d3a. Rain Catcher and Hedgehog Crossing use the existing clear-stage touch layout so system, direction and face controls do not cover the game display. Fifteen real-cabinet Chromium configurations passed across portrait, compact landscape, tablet and DPR 1/2/3. Larger cross-game acceptance remains under kind_robots#4062. Return to ready after a green merge.
-    owner: worker
-    claimed_by: 20261202T072631Z-clearstage-5d3a
-    claimed_at: '2026-12-02T07:26:32Z'
+
+      Kind Robots #6379 merged at e5659709811fbc3692f70b3dd3539706f6db680c. All 17 substantive final-head checks passed; optional autofix skipped. Rain Catcher and Hedgehog Crossing touch controls now sit off the playfield. The 51-case viewport matrix and the updated floating-control regression passed. Issue #4062 remains open.
 
   - id: t-165
     milestone: m10
