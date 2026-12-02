@@ -1,0 +1,45 @@
+# TOWER-MODIFIERS-ROUND-2 contact sheet (2026-12-02 PT): Cold Open rendered a literal leather
+# shoe, and the slot machine carried a lettered sign. Re-render both; curate before wiring.
+round: slime-city-tower-modifiers-redo-1
+project_slug: slime-city
+designer: Slime City Tower slot-machine art redo
+is_public: true
+is_mature: false
+cast_loras: false
+priority: 1000
+auto_submit: true
+lanes:
+- key: krea2-tower-token
+  label: Krea 2 Tower modifier paintings
+  engine: krea2
+  prompt: prose
+  suffix: Gutterglam underground Western comic illustration, thick black ink, saturated acid lime and hot magenta,
+    distressed metal and halftone texture, one centered high-contrast subject, every surface plain and unlettered.
+- key: krea2-tower-scene
+  label: Krea 2 Tower key art
+  engine: krea2
+  prompt: prose
+  suffix: Gutterglam underground Western comic illustration, acid lime and hot magenta lighting, charcoal, thick
+    black inks, rust and gouache, one cinematic continuous scene, adults only, every surface plain and unlettered.
+subjects:
+- key: tower-cold-open-r1
+  lane: krea2-tower-token
+  entity: key-art
+  title: Cold Open (rare curse)
+  asset: slime-city/tower/modifiers/cold-open
+  size: 768x768
+  seed: 6629108
+  replaces_image_id: 284533
+  prompt_prose: A casino card-dealing box made of steel, frozen solid inside a cracked block of blue ice, frost
+    crawling over it, two lonely playing cards trapped in the ice, cold breath of mist.
+- key: tower-slot-machine-r1
+  lane: krea2-tower-scene
+  entity: key-art
+  title: Tower Slot Machine
+  asset: slime-city/tower/encounters/slot-machine
+  size: 1344x768
+  seed: 6629111
+  replaces_image_id: 284536
+  prompt_prose: A towering rusted gutterpunk slot machine in a dim alley casino, three empty glowing reel windows,
+    a giant lever shaped like a femur, slime dripping from the coin tray, its cabinet decorated only with bulbs,
+    rivets and painted skulls, blank glowing panels.
