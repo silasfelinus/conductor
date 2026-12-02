@@ -2017,3 +2017,13 @@ Implemented post-win draft of three unique cards or skip, persisted run-local Sc
 
 Verified merged kind_robots#6343 at b99c6d3; final-head e7e50616 nine successful workflows including Contract Tests 46781517081, TypeScript 46781517529, branch janitor 46784407921. Run-local drafts and Scrap implemented; overall integration QA remains t-099.
 <!-- note:end t-096 -->
+
+## t-095 — Art-first twelve-floor Tower map and branching nonfight encounters
+
+<!-- note:begin t-095 -->
+Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. Render climb, branches, progress and encounter art; implement real merchants, card removal, clinics and modifier nodes, with persisted choices.
+
+Implemented deterministic twelve-floor map and persisted route visits, actual merchant purchases, card destruction, clinic treatments and guard modifier trades. New runs use branching encounters; legacy runs preserved. Added 100 seeded full-run regression cases. Kind Robots commit 5331ab973f68cf6cd954054763439e52c4724b45; CI, original art and device QA pending.
+
+Verified merged kind_robots#6364 at c4f0ae3; final head e259588b passed all eight implementation workflows, Contract Tests 46815916072 and TypeScript 46815915653. Branch janitor cancelled but branch search confirms deleted. Original artwork integration and final device QA remain explicitly tracked in t-098 and t-099.
+<!-- note:end t-095 -->
