@@ -1662,11 +1662,8 @@ tasks:
   - id: t-101
     milestone: m8
     title: "Rover Ramble depth slice 4: Championship, Tandem and modes"
-    status: review
-    owner: worker
-    claimed_by: 20261202T080900Z-krarcade-rover-6df19c42
-    claimed_at: '2026-12-02T08:09:00Z'
-    updated: '2026-12-02T08:12:30Z'
+    status: ready
+    updated: '2026-12-02T09:49:50Z'
     passes: 0
     stakes: reversible
     depends_on: t-100
@@ -1674,6 +1671,8 @@ tasks:
       CABINETS.md section 15, Rover Ramble (Moon Patrol riff), slice 4 of 4: Championship, Tandem and modes. The upgrade is "The Five Moons Rally". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug rover-ramble). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
 
       PARTIAL t-101: Kind Robots worker/kr-arcade-t-101-20261202-rover-6df19c42 implements Tandem seat controls and persistent ranked-score exclusion. Return to ready after merge, not done: Championship, Time Attack, Endless and medal board remain.
+
+      Kind Robots #6387 merged at 1a0cad1bf15cc64d39d7ae9d7d65aa12e5bb12fa; final head de2d5f9311cae0364daf5b479b66c3d583364d42, 17 substantive checks passed, autofix skipped. Tandem landed. Partial only: Championship, Time Attack, Endless and medal board remain. No deployed verification.
 
   - id: t-102
     milestone: m8
@@ -1783,7 +1782,7 @@ tasks:
   - id: t-108
     milestone: m8
     title: "Burrow Buddy depth slice 3: Autumn, Winter and the deep"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261202T094800Z-krarcade-t108-grumps-bce91f
     claimed_at: '2026-12-02T09:48:00Z'
@@ -1796,7 +1795,9 @@ tasks:
       Partial t-108 at f68acffee145032b7d2d5287f1e36c43f476ceca on worker/kr-arcade-t108-late-gardens-3f87ac: twelve distinct authored gardens, connected cellular water flow, root blockers breakable by slumps, water effects on movement and fire, thawable frost, sliding ice, telegraphed falling icicles, Water the Roots and timed Rescue Moles objectives, season palettes and expanded regression/browser capture. CI pending. Remaining four grump types, season bosses, Warm Deep and escape, Golden Seeds/Greenhouse, endings, Second Year and continuous campaign proof. No human gate; requeue after green partial merge.
 
       #6349 merged 26977139de14674a83644e1c7b0b76c136c2c03c; final head 125f69329f5c47ab604aa832aef8b262baf44b6a all substantive checks green, prune passed. Late gardens and terrain landed. Remaining four grumps, two season bosses, Warm Deep and escape, Golden Seeds/Greenhouse, endings/Second Year and continuous campaign acceptance. Partial, not done.
-    updated: '2026-12-02T09:48:00Z'
+
+      PARTIAL t-108: worker/kr-arcade-t108-winter-bce91f adds frost spider webs and telegraphed snow vole ambushes, authored Winter roster and engine tests. Return to ready after verified merge, not done. Root worm, termite crew, autumn and winter bosses, Warm Deep, escape, secret garden, endings and campaign proof remain.
+    updated: '2026-12-02T09:49:00Z'
 
   - id: t-109
     milestone: m8

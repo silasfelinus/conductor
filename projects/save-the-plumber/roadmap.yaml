@@ -799,12 +799,12 @@ tasks:
   - id: t-035
     milestone: m6
     title: "Gen-2 2-4: Moonpool Locks"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261202T094719Z-plumber-t035-inversion-f83b12
     claimed_at: '2026-12-02T09:47:19Z'
     depends_on: [t-002, t-011, t-020]
-    updated: '2026-12-02T09:47:19Z'
+    updated: '2026-12-02T09:47:50Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -813,6 +813,8 @@ tasks:
       App commit c9c440ef1760ae4bc5778371e2e79e9287447b08, planned branch worker/save-the-plumber-t-035-locks-1c7a92. Adds two sealed optional pipe chambers with different water depths, Tidecoat and far-bank token rewards. Existing scale-plate lock, checkpoint and Golden Gear preserved. Added actual-input chamber entry, crossing, return and pickup-isolation regression. Static grid/door pairing/enclosure checks passed; runtime CI pending. Partial scope: valve inversion, Gear puzzle, Wildwater/Pearl, three-lock timer, duration, art and device acceptance remain.
 
       Verified kind_robots#6381 merged at f511028a6eb2d3bd9bd848e4489ad6be95bf4650; exact head af0cc1053fce3204cd5273c6e59016913cd18b60 has 18 successful checks including branch prune and one skipped Prettier autofix. Authored chamber scope shipped; remaining original beats, duration and art/device acceptance stay open. Production unverified.
+
+      App commit 04d2b7dbc33c3a563f0457df4a477319f70fd373, planned branch worker/save-the-plumber-t-035-inversion-f83b12. Adds Moonpool Inversion Wildwater in the deep lock: Tidecoat-only tap swaps 36 basin water cells with 36 ceiling air cells, swim-up Pearl, underside waterline cue, and restoration on clear/death. Actual-input swimming, return, no repeat and save whitelist regression plus reset check; static geometry verified. Runtime CI pending. Remaining ordered-valve Gear, lock timer, duration, art and device acceptance stay open.
   - id: t-036
     milestone: m6
     title: "Gen-2 2-f: Barnacle Bulwark"
