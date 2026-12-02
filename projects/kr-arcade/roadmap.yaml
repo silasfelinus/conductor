@@ -1662,11 +1662,11 @@ tasks:
   - id: t-101
     milestone: m8
     title: "Rover Ramble depth slice 4: Championship, Tandem and modes"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261202T095100Z-krarcade-t101-finish-2a74d1
     claimed_at: '2026-12-02T09:50:23Z'
-    updated: '2026-12-02T09:50:23Z'
+    updated: '2026-12-02T09:59:19Z'
     passes: 0
     stakes: reversible
     depends_on: t-100
@@ -1676,6 +1676,8 @@ tasks:
       PARTIAL t-101: Kind Robots worker/kr-arcade-t-101-20261202-rover-6df19c42 implements Tandem seat controls and persistent ranked-score exclusion. Return to ready after merge, not done: Championship, Time Attack, Endless and medal board remain.
 
       Kind Robots #6387 merged at 1a0cad1bf15cc64d39d7ae9d7d65aa12e5bb12fa; final head de2d5f9311cae0364daf5b479b66c3d583364d42, 17 substantive checks passed, autofix skipped. Tandem landed. Partial only: Championship, Time Attack, Endless and medal board remain. No deployed verification.
+
+      worker/kr-arcade-t101-modes-2a74d1 implements Championship, gold ending, moon Time Attack, ranked Endless Ramble and persistent per-letter split/stamp board. Tandem was merged in #6387. Review against full t-101 scope and close only after substantive CI and rendered acceptance pass; do not mark done on implementation alone.
 
   - id: t-102
     milestone: m8

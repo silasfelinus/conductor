@@ -376,14 +376,14 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261202T095532Z-plumber-t021-chapel-5c8a2e
     claimed_at: '2026-12-02T09:55:32Z'
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-12-02T09:55:32Z'
+    updated: '2026-12-02T09:58:34Z'
     note: |-
       Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
 
@@ -504,6 +504,8 @@ tasks:
       App commit 6c24df6468b0bae5e4089e3a40d036c48aab68cb, planned branch worker/save-the-plumber-t-021-crawlway-8f12b5. Adds the authored flooded crawlway as a sealed second pipe room with a jumpable flood and duck-only beam guarding two tokens. Keeps the existing shaft, wheel, Gear and checkpoint. Actual-input traversal, return and non-farming assertions added; static 420-by-24 grid, paired pipes and 89 noncolliding cell edits checked. Runtime CI pending. Partial World 1 scope; duration, art/device and remaining authored acceptance stay open.
 
       Verified kind_robots#6382 merged at 2e2e84e3d0a7e9fcc45baa438f3bd8f6162f388b; exact head ccb598d600336fd1f4fb4a6d415690f70ce647fc has 18 successful checks including branch prune and one skipped Prettier autofix. Authored chamber scope shipped; remaining original beats, duration and art/device acceptance stay open. Production unverified.
+
+      App commit b923d5550180aed69ea2ae74a74336a9b4eba454, planned branch worker/save-the-plumber-t021-chapel-5c8a2e. Audited actual green maker-contract log run 46836721227 job 143307095684: expert route total 215.2s vs 1935s first-clear targets (1-1 33.5/210, 1-2 35.5/240, 1-h 4/240, 1-3 42.4/270, 1-c 4.3/75, 1-f 22.1/300, 1-4 12/240, castle 61.4/360). Expert floor not human first-clear, but strong evidence of length gaps. Verdigris Chapel grows from 52 to 680 columns with distinct token galleries, green outlined switch stairs, checkpoints and altar; removes teleport from campaign chapel clear regression, requires >=3600 walking ticks and checks switch activation. Scoped diff inspected; runtime CI pending. Do not close t-021 until remaining authored, measured timing, art and device acceptance are satisfied. No new tasks.
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2–4: campaign segment acceptance"
