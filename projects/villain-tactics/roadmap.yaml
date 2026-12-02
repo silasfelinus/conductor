@@ -1,0 +1,310 @@
+# Villain Tactics — fresh unified roadmap; predecessor task IDs preserved in retired projects.
+project: villain-tactics
+kind: software
+autonomous: true
+goal: >-
+  Deliver the complete non-collectible simultaneous three-source superhero card battler and branching Graduation Run, all 48 character kits, original art, VS, global progression and full main-game standard, then close the master issue and graduate to playtest / normal without human gates.
+notes_from_silas: |
+  2026-12-02 PT: New project merges Every Villain Tactics and Prom of Doom without destroying existing code, art or saves. Both predecessor projects retired, their original issues closed as superseded.
+  Master issue: https://github.com/silasfelinus/kind_robots/issues/6389
+  DESIGN-BRIEF.md and HERO-REDESIGN.md specify scope. Complete all finite build, art, content, settings and QA work, then handoff automatically as ready for human playtests; human playtesting and release are outside this roadmap.
+milestones:
+  - id: m5
+    title: "Core redesign and playable proof"
+    weight: 25
+    status: not-started
+  - id: m6
+    title: "Graduation Run and persistent progression"
+    weight: 25
+    status: not-started
+  - id: m7
+    title: "VS, rewards and unified account experience"
+    weight: 15
+    status: not-started
+  - id: m8
+    title: "48-character content and original art"
+    weight: 25
+    status: not-started
+  - id: m9
+    title: "Unified presentation and playtest QA"
+    weight: 10
+    status: not-started
+tasks:
+  - id: t-068
+    milestone: m5
+    title: "Audit both predecessors and map preservation / migration"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Inventory routes, cast, assets, save schemas, shared unlocks, open PRs and ArtJobs; document every retained legacy surface, stop obsolete tactical work, plan non-destructive versioned adapters.
+  - id: t-069
+    milestone: m5
+    title: "Create illustrated unified front end and vertical slice card contract"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-068, t-091]
+    note: >-
+      Design one-screen comic cover, three-source board and evolution inspect UI; use verified existing art and queue original front end art; define card/source/effect schema and fixtures for four visually and mechanically distinct leads; use actual roster reference sheets, no generic cast. Produce independently usable splash and battlefield backgrounds without controls.
+  - id: t-070
+    milestone: m5
+    title: "Implement deterministic simultaneous three-source card engine"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-069]
+    note: >-
+      Implement hidden commit/reveal, source value, ties, seeded draws, independent instance evolution, legal targets and effect ordering; test adversarial cases and replay.
+  - id: t-071
+    milestone: m5
+    title: "Build CPU, interactive board and starter deck builder"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-070]
+    note: >-
+      Five-card hand and provisional two plays, accessible source selection, lock/reveal, smart non-cheating CPU, inspect all levels; legal 20-card combined lead/partner choices; four distinct lead kits.
+  - id: t-072
+    milestone: m5
+    title: "Prove the fun loop before scaling"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-071]
+    note: >-
+      Run seeded simulations and hands-on-shaped full matches, evaluate match length, source tension, meaningful effects, upgrade/thinning tradeoffs and easy difficulty; tune and record outcomes.
+  - id: t-073
+    milestone: m6
+    title: "Build branching Graduation Run graph and encounter engine"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-071, t-093]
+    note: >-
+      Reuse existing canon, school, rival, origin, narrator and ending stories; seed branching fights, school/social decisions, card gain/removal/replacement and final encounter; short complete vertical slice; make superhero stakes and comic absurdity the core of encounters, not class scheduling.
+  - id: t-074
+    milestone: m6
+    title: "Implement identity-scoped card unlocks and run deck mutations"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-073]
+    note: >-
+      20-card start, combined availability, duplicates, additions/removal equally offered, persistent earned pool across runs and roles, target roughly half advanced options by successful first run; preserve prior unlocks.
+  - id: t-075
+    milestone: m6
+    title: "Port partner choice, friendship/romance and bond cards"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-073]
+    note: >-
+      Early two-candidate choice, rival gets other; actual consent and relationship state, friendship equally rewarded; persistent signature bond unlock usable in future Graduation and VS decks.
+  - id: t-076
+    milestone: m6
+    title: "Implement gadgets, difficulty and replayable endings"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-074, t-075]
+    note: >-
+      Earn gadgets that alter future run rules/deck size, persistent scrapbook endings, flexible difficulty, risk/reward and route variety; keep run-only modifiers out of default VS.
+  - id: t-077
+    milestone: m7
+    title: "Implement global account saves and legacy-safe resume"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-068, t-074]
+    note: >-
+      Versioned server saves, safe boundary snapshots, guest/import compatibility, idempotent unlocks and device resume, preserve legacy saves and existing unlock ledger.
+  - id: t-078
+    milestone: m7
+    title: "Build random/specific CPU VS and friend challenges"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-071, t-077]
+    note: >-
+      Slime City-style server-owned challenge flow, saved legal decks, sealed simultaneous submissions, no hidden data leak, reconnect/forfeit/rematch, test authentication and concurrency.
+  - id: t-079
+    milestone: m7
+    title: "Rebuild achievements, daily weekly evergreen quests and scrapbook"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-076, t-078]
+    note: >-
+      Retire obsolete requirements without deleting history; grant unused predecessor art with provenance, earned endings/bonds/gadgets, badges and idempotent quest/reward claims. At least 12 live achievements with original badges and verified award/deduplication/persistence. Scrapbook includes locked silhouettes, counts, characters, ending art and per-run history.
+  - id: t-080
+    milestone: m8
+    title: "Create 48-character card bible and asset manifest"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-072, t-091, t-092]
+    note: >-
+      Preserve identities, 10 base designs per identity with 20 starter copies, 10 earned including bond, 3 stages each; distinct silhouettes and mechanically differentiated archetypes, branching synergies, meaningful evolution payoffs and counters, stable keys, audit existing art, prioritize first 1,440 base stage slots.
+  - id: t-081
+    milestone: m8
+    title: "Freak Accident wave: eight complete character kits and art"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-080, t-076]
+    note: >-
+      Author and validate 80 base and 80 earned designs including bond, 480 stage slots for this eight-identity wave; implement effects, original verified art or eligible reused art, starter lists, unlock pacing and full matchup regression. No queued-only completion.
+  - id: t-082
+    milestone: m8
+    title: "Mutant wave: eight complete character kits and art"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-080, t-076]
+    note: >-
+      Author and validate 80 base and 80 earned designs including bond, 480 stage slots for this eight-identity wave; implement effects, original verified art or eligible reused art, starter lists, unlock pacing and full matchup regression. No queued-only completion.
+  - id: t-083
+    milestone: m8
+    title: "Tech wave: eight complete character kits and art"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-080, t-076]
+    note: >-
+      Author and validate 80 base and 80 earned designs including bond, 480 stage slots for this eight-identity wave; implement effects, original verified art or eligible reused art, starter lists, unlock pacing and full matchup regression. No queued-only completion.
+  - id: t-084
+    milestone: m8
+    title: "Magic wave: eight complete character kits and art"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-080, t-076]
+    note: >-
+      Author and validate 80 base and 80 earned designs including bond, 480 stage slots for this eight-identity wave; implement effects, original verified art or eligible reused art, starter lists, unlock pacing and full matchup regression. No queued-only completion.
+  - id: t-085
+    milestone: m8
+    title: "Alien wave: eight complete character kits and art"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-080, t-076]
+    note: >-
+      Author and validate 80 base and 80 earned designs including bond, 480 stage slots for this eight-identity wave; implement effects, original verified art or eligible reused art, starter lists, unlock pacing and full matchup regression. No queued-only completion.
+  - id: t-086
+    milestone: m8
+    title: "Psychic wave: eight complete character kits and art"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-080, t-076]
+    note: >-
+      Author and validate 80 base and 80 earned designs including bond, 480 stage slots for this eight-identity wave; implement effects, original verified art or eligible reused art, starter lists, unlock pacing and full matchup regression. No queued-only completion.
+  - id: t-087
+    milestone: m8
+    title: "Port all 48 preset narrative routes and endings into Graduation"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-073, t-075, t-080]
+    note: >-
+      Use existing rival/partner/narrator content, school branches, encounter variety and relationship endings; test all origin families, both allocations and roles, no XCOM dependency.
+  - id: t-088
+    milestone: m9
+    title: "Unify Play, Highlights and admin navigation"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-069, t-077]
+    note: >-
+      Register new canonical villain-tactics project/Dream slug and presentation identity through existing Kind Robots projection and placement infrastructure. Retire legacy project placements without deleting records. One Villain Tactics public-facing game link/cover and icon; remove Prom and Every Villain separate Play/Admin links, admin-only front-end entry; compatible old URLs and saved games. No launch/promotion.
+  - id: t-089
+    milestone: m9
+    title: "Deliver original mode, board, gadget and UI art and audio"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-069, t-080]
+    note: >-
+      Verify generated original cover, highlights, nav/sidebar, card frames/backs, source illustrations, mode icons, gadget/quest/achievement art, audio and art receipts; reuse eligible assets without duplicates. Multiple randomized splash scenes with recognizable reviewed roster; distinct battle environment backgrounds without cards, logos or controls; phone/tablet/desktop safe crops.
+  - id: t-090
+    milestone: m9
+    title: "Full game device, progression, multiplayer and art QA"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-077, t-078, t-079, t-081, t-082, t-083, t-084, t-085, t-086, t-087, t-088, t-089, t-091, t-092, t-093, t-094]
+    note: >-
+      Complete Graduation and VS runs, 48 kits, starter-to-full roster, reward and global save continuity, no leaks or stale objectives; phone/tablet/desktop, accessibility, actual delivered art and performance; verify admin authorization, review persistence, individual stage/card feedback and roster art continuity; compare repeat matches with different pairings/upgrades/decks; record main-game standard Met/Partial/Missing audit and reproducible full-run evidence; fix all material defects before closure. Unavailable physical-device/live deployment/subjective art checks become handoff observations, not human gates.
+  - id: t-091
+    milestone: m5
+    title: "Redesign actual 48-person superhero roster and lock reference sheets"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Read canonical identityArcs.json, predecessor art and actual portraits. Audit all 48 by stable signature, codename, silhouette, age, anatomy, powers, costume, personality and gameplay hooks. Preserve established canon and legacy assets; selectively revise generic designs and stale aliases without changing save keys. Deliver distinct character reference sheets, action motifs, card mechanical signatures, art prompts and roster-grounded cover casting. See HERO-REDESIGN.md. Pilot four maximally distinct characters; no mass art before this audit. Review feedback later must remain actionable, not block initial build.
+  - id: t-092
+    milestone: m5
+    title: "Build admin hero and three-stage card editorial review console"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-069]
+    note: >-
+      Admin-only Heroes tab from unified game admin entry. Browse all 48 heroes, canonical identity and art, profile/whole-kit comment, optional card set, search and origin filters, card-family groups with simultaneous L1/L2/L3 art and rules plus individual level filters, family and individual-stage notes, general notes, local cleared checkbox, durable Conductor feedback routing by stable hero/card/stage IDs, submit-and-continue without losing position or filter. Test role protection, persistence, successful acknowledgement, failure recovery, and no duplicate feedback on retry. Reuse Slime City review patterns where suitable. Do not require admin approval to build content.
+  - id: t-093
+    milestone: m6
+    title: "Rewrite Graduation Run story tone around comic-book superhero adventures"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-091]
+    note: >-
+      Audit existing school, city, rival and partner stories; preserve useful original scenes and endings, rewrite dull administrative school beats into dramatic superhero problems, outrageous villains, strange powers, comedy, meaningful choices and consequences. School is backdrop, not a timetable. Provide encounter families, concrete choices/rewards, voices and visual references grounded in canonical characters; include varied stakes, relationship friendship/romance and graduation climax, not interchangeable generic scripts. See HERO-REDESIGN.md.
+  - id: t-094
+    milestone: m9
+    title: "Complete shared main-game settings, audio and title standard"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-069, t-077]
+    note: >-
+      Title offers New Game/Graduation Run, Continue, VS, Settings, Scrapbook, Achievements and deck workshop. Persistent settings from title and during play: music and sound volume/mute, text size and reading speed, reduced motion, high contrast, reset progress with confirmation. Reuse rights-safe original predecessor soundtrack where suitable; verify cue and music playback controls, gesture unlock, looping and transitions. Shared save panel, conflict resolution, guest fallback, account isolation and no silent overwrite. Test settings persistence, accessibility and restart behavior; coordinate generated art with t-089.
+  - id: t-095
+    milestone: m9
+    title: "Graduate Villain Tactics to playtest / normal and close master issue"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-090]
+    note: >-
+      Mandatory agent-owned final handoff, not a human approval task. Verify all original finite tasks t-068 through t-094 genuinely done, all applicable main-game standard rows met, actual art and code receipts and full-run automated QA on main, no known material defects. In the same reviewed Conductor PR mark this final task done and set villain-tactics lifecycle playtest and priority normal. Include a readiness report with the exact words "ready for human playtests", actual verification and nonblocking observations. Verify projection sync and scripts/sync_playtest_master_issues.py closes Kind Robots #6389 as completed with [FLAGGED FOR HUMAN TESTING] prefix; if needed update the issue title/body to include "ready for human playtests", and verify closed state. Do not require any subjective approval, human playtesting, manual physical device, live deployment or manual art review as a prerequisite. Publication is separately gated. No extra routine tasks after handoff.
