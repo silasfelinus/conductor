@@ -3049,3 +3049,18 @@ pitches:
         verification:
           - headless Chromium render at 1280x800 for ~25 s with click-to-nest and lantern pointer path, 390x844 with click, reduced-motion 800x500 and repeated mount/unmount, no page errors, ~60 fps
           - eslint, prettier, audit:icons and test:animation-catalog (115 effects) clean; registered in stores/animationCatalog.ts; all 12 PR checks green on head b4087aa
+  - id: geyser-basin-eruption
+    title: Geyser Basin Eruption
+    status: shipped
+    priority: 99
+    surprise: A geyser basin seen from the boardwalk where a sinter cone keeps an Old Faithful-style cycle (quiet refill, preplay surges down glinting runoff channels, a ballistic droplet column that drifts downwind and falls as a spray curtain, then a roaring steam phase) while a ranger sign predicts the next interval from the last eruption's length; with the low sun behind the viewer each airborne droplet takes the colour its antisolar angle gives, so a primary bow and faint reversed secondary appear only where spray hangs; a linked hot spring sinks and refills and a bison sometimes grazes in the steam; the pointer is a breeze that leans the plume and parts the steam, click a pool to burst a bubble or the cone to stir an early surge.
+    builds:
+      - version: 1
+        status: shipped
+        component: components/screenfx/geyser-basin-eruption.vue
+        pull_request: silasfelinus/kind_robots#6388
+        merge_sha: 9eccafd
+        released_at: '2026-12-02T14:00:00Z'
+        verification:
+          - headless Chromium harness render at 1280x800 for ~23 s with pointer sweep, pool and cone clicks and unmount/remount, 390x844 with click, reduced-motion 800x500 single still frame, no page or console errors, 50-60 fps
+          - eslint, prettier, vue-tsc, audit:icons and test:animation-catalog (116 effects) clean; registered in stores/animationCatalog.ts; all 12 PR checks green on head f2973b0
