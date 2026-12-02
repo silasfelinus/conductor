@@ -9,3 +9,14 @@
 - Collapse duplicate format-specific bounty pools into distinct useful themes (six daily and six weekly if viable); count both old formats equally; audit evergreen and achievements. Retire obsolete definitions safely; preserve earned wallet and inventory. Owner permits obsolete achievement/quest progress to be lost/re-earned. No destructive DB reset.
 - Prior owner follow-up: Tower battles pay virtual Meat under verified settlement; complete verified run earns bonus Meat and a random missing card drawn from entire collectible catalog, including Mythics and the last missing card. Server must validate run and fight transitions, prevent replays/duplicates, distinguish practice and guest play, keep Scrap and relics run-local. No account reward on PvP. No production mutations to seed rewards manually.
 - End-to-end tests for starters, editing/saving, optional second faction, third-faction rejection, mercenary ownership, independent PvP selections, mixed opponents, Tower drafts, reward claims, and viewport checks. No schema or deployment change authorized.
+
+## Collection purge — owner direction, 2026-12-02 PT
+
+> Since we're merging alliance and faction ..., I would like to do a larger game collection purge. The users entire collection starts at zero. Any card can be opened in a pack. Any starter deck can be augmented with an opened card (useless if it's a starter card and the starter faction, but it can swap out a card in another starter set, max of two factions, the starter faction still determines faction power).
+
+Asked in the same session, Silas chose: wipe every account's opened cards once and keep Meat (quests, achievements and deck names stay); mercenaries do not count toward the two-faction limit.
+
+- The collection is exactly the cards opened in packs; packs draw from the whole catalog, starter cards included; duplicates still refund Meat.
+- The six faction starters stay free to play. A deck's own faction starter cards are free to it; every other card (another starter's cards, mercenaries, everything else) must be opened first.
+- A deck: 20 distinct cards, its starter faction (boss and one power), at most one other faction, plus mercenaries.
+- Implemented in kind_robots#6404 (collection edition 3). Supersedes the 2026-12-01 "base is exactly the six starter decks (120 owned)" collection reset. t-106's "random unowned card" draws from this purged collection.
