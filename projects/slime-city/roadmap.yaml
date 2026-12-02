@@ -1243,22 +1243,16 @@ tasks:
   - id: t-074
     milestone: m4
     title: 'Verify and close existing Slime City playtest issue #6211'
-    status: review
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: []
     playtest_iteration: true
-    owner: worker
-    implementation_pr: 'silasfelinus/kind_robots#6253'
-    note: >-
-      Owner-directed repair 2026-11-30 PT. Existing kind_robots#6211 was not
-      tracked; no replacement issue authorized. Runtime PR #6253 implements
-      preview alignment, single mute, one general power per new match,
-      persisted match format, and legacy replay compatibility. Verify latest
-      head checks, merge when green, then verify rendered card/tab geometry
-      and controls at 390/768/1440 on the normally deployed build. Close
-      #6211 only with completion evidence and record the receipt here.
-      No deployment, schema, or production economy change authorized.
+    note: |-
+      Owner-directed repair 2026-11-30 PT. Existing kind_robots#6211 was not tracked; no replacement issue authorized. Runtime PR #6253 implements preview alignment, single mute, one general power per new match, persisted match format, and legacy replay compatibility. Verify latest head checks, merge when green, then verify rendered card/tab geometry and controls at 390/768/1440 on the normally deployed build. Close #6211 only with completion evidence and record the receipt here. No deployment, schema, or production economy change authorized.
+
+      PR #6253 merged; all ten latest-head workflows passed, and issue #6211 is closed. Required deployed 390/768/1440 card/tab geometry and controls have not been evidenced. Return to ready for verification rather than repeating implementation.
+    updated: '2026-12-02T09:40:13.232Z'
   - id: t-075
     milestone: m2
     title: 'ANARKISS art redesign: goth glam dark-carnival cirque repaint of all 40 cards and 82 evolution stages'
@@ -1639,11 +1633,8 @@ tasks:
   - id: t-093
     milestone: m4
     title: 'Move settings beside mute and fit the settings console in one viewport'
-    status: review
-    owner: worker
-    claimed_by: 20261201T2348Z-slime-city-t093-a67b
-    claimed_at: '2026-12-01T23:48:00Z'
-    updated: '2026-12-01T23:49:00Z'
+    status: ready
+    updated: '2026-12-02T09:40:13.232Z'
     stakes: reversible
     passes: 0
     depends_on: []
@@ -1652,6 +1643,8 @@ tasks:
       Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. Remove the VS-specific settings entry; retain accessibility, sound, deck format, dashboard pin and guarded reset. Verify shared Play/Admin surface and compact widths.
 
       Moved the illustrated settings control beside mute and implemented three bounded settings panes, return-to-prior-view, and source contract tests. Preserved the existing in-fight quick accessibility controls. Branch worker/slime-city-t093-a67b head 3375680; CI and device QA pending.
+
+      PR #6335 merged with nine successful latest-head workflows. Remaining acceptance is deployed shared Play/Admin settings console geometry and controls at phone/tablet/desktop/XL. Release stale review for QA.
   - id: t-094
     milestone: m3
     title: 'Tower run state and three starting modifiers with actual combat effects'
@@ -1715,8 +1708,8 @@ tasks:
   - id: t-098
     milestone: m4
     title: 'Generate and deliver Tower modifiers, relics and encounter artwork'
-    status: review
-    updated: '2026-12-02T08:19:23.695Z'
+    status: ready
+    updated: '2026-12-02T09:40:13.232Z'
     stakes: reversible
     passes: 0
     depends_on: [t-094]
@@ -1729,9 +1722,8 @@ tasks:
       Conductor#8325 merged green; ledger records all 36 ArtJobs 80369–80404 DONE with ArtImages 284084–284119. Curate, verify authenticated image bytes/final URLs and wire manifest; not complete.
 
       Modifier, relic and ascent map runtime artwork wiring committed in kind_robots at 0dc52b5a7b5a42ad9d3b977c1f3d6680fc23a632. Encounter art is wired separately by #6385. All 36 ArtJobs previously rendered at priority 1000; final bytes/curation remain outstanding. Current session has no KR_API_TOKEN and kindrobots.org DNS resolution failed. Return to ready after partial merge unless delivery and curation are verified.
-    owner: worker
-    claimed_by: 20261202T081518034Z-slime-city-t098-2b6cd394fa
-    claimed_at: '2026-12-02T08:15:18.034Z'
+
+      PR #6386 merged; all eleven latest-head workflows passed, and current main contains all 36 artwork bindings together with #6385. ArtJobs 80369–80404, ArtImages 284084–284119 are DONE in ledger; authenticated final image bytes, curation and runtime art delivery still need verification. No duplicate jobs. Release review for remaining delivery scope.
   - id: t-099
     milestone: m4
     title: 'Full Tower roguelike integration and end-to-end device QA'
@@ -1746,37 +1738,31 @@ tasks:
   - id: t-100
     milestone: m3
     title: 'Author and implement illustrated narrative encounters and deck-event variants'
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     depends_on: [t-095, t-096]
     playtest_iteration: true
-    note: |-
-      Owner follow-up 2026-12-01 PT: repeated battles, art-based encounters with multiple morality/action choices leading to rewards or harmful effects, and encounters for gaining or removing cards, including gifts offering two or three cards. See TOWER-ASCENT-2026-12-01.md for provisional content targets and persistence rules. Implement real branch outcomes, distinct event illustrations through t-098, run-local card choices and deterministic path generation with multiple fights and noncombat encounters. Coordinate the event art list with t-098 before generation. No deployment or account economy change authorized.
+    note: >-
+      Owner follow-up 2026-12-01 PT: repeated battles, art-based encounters with multiple morality/action choices leading to rewards or harmful effects, and encounters for gaining or removing cards, including gifts offering two or three cards.
 
-      Runtime and regression tests committed in kind_robots branch worker/slime-city-t100-7c8b2e91fd, head 4eece1dc81d842adad9761689bf66ce3dcc2af8b. Twelve illustrated story scenes, eight deck-event variants, seeded no-repeat routes, run-local choice effects and real level-2 upgrades. Latest-head CI and delivered art/device checks pending; t-098 owns final image QA.
-    owner: worker
+      Full history: projects/slime-city/HISTORY.md#t-100
     claimed_by: 20261202T081017352Z-slime-city-t100-7c8b2e91fd
     claimed_at: '2026-12-02T08:10:17.352Z'
-    updated: '2026-12-02T08:13:41.023Z'
+    updated: '2026-12-02T09:40:13.232Z'
   - id: t-101
     milestone: m4
     title: 'XL hand sizing and persistent Back to VS navigation'
-    status: review
-    owner: worker
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: []
     playtest_iteration: true
-    implementation_pr: 'silasfelinus/kind_robots#6371'
-    updated: '2026-12-02T06:20:00Z'
-    note: >-
-      Owner-directed 2026-12-01 PT: resting cards 40% of the lower lane,
-      inspected cards 80%, consistent visible sizing on XL. Always provide
-      a return to the main VS screen beside the upper mode selector, including
-      compact phone fights and PvP. PR #6371 implements proportional hand
-      sizes and shared-header return; verify CI and rendered phone/tablet/XL
-      layout, card drag, and non-forfeiting PvP navigation before closure.
+    updated: '2026-12-02T09:40:13.232Z'
+    note: |-
+      Owner-directed 2026-12-01 PT: resting cards 40% of the lower lane, inspected cards 80%, consistent visible sizing on XL. Always provide a return to the main VS screen beside the upper mode selector, including compact phone fights and PvP. PR #6371 implements proportional hand sizes and shared-header return; verify CI and rendered phone/tablet/XL layout, card drag, and non-forfeiting PvP navigation before closure.
+
+      PR #6371 merged; all nine latest-head workflows passed. Remaining actual rendered phone/tablet/desktop/XL hand ratio, drag/tap and non-forfeiting PvP Back to VS checks. Release review for QA.
   - id: t-102
     milestone: m4
     title: 'Repaint Anarkiss VS boss reactions in queer neo-noir punk style'
@@ -1823,11 +1809,8 @@ tasks:
   - id: t-105
     milestone: m4
     title: 'Retire format-specific quests and achievements'
-    status: review
-    owner: worker
-    claimed_by: 20261202T0804Z-slime-city-t105-9d71c2af
-    claimed_at: '2026-12-02T08:06:32.954Z'
-    updated: '2026-12-02T08:07:26.669Z'
+    status: ready
+    updated: '2026-12-02T09:40:13.232Z'
     stakes: reversible
     passes: 0
     depends_on: []
@@ -1836,6 +1819,8 @@ tasks:
       Merge or replace faction/alliance-only daily, weekly and evergreen goals and achievements. Preserve existing wallet/cards; obsolete quest/achievement progress may be re-earned. Keep six starter ascent missions. Test both historical formats count equally.
 
       Kind Robots commit 9bc51772daf7e455ee03e3c1b7a8714a855f594c replaces four format-exclusive bounty pools with crew-specific wins and fighter-play pools, keeps six slots per period, retains starter Tower missions and rewords deck achievement. New tests exercise mixed and solo replay wins, obsolete claims and wallet/card preservation. CI pending.
+
+      No associated PR or surviving t-105 branch found. Recover candidate commit 9bc51772daf7e455ee03e3c1b7a8714a855f594c (compare against main shows one divergent commit, five files); current main still contains format-specific faction/alliance bounties. Reapply scoped diff on fresh main, test and open PR; no completion claimed.
   - id: t-106
     milestone: m3
     title: 'Server-verified Tower Meat and guaranteed missing collection card'

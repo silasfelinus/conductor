@@ -2027,3 +2027,13 @@ Implemented deterministic twelve-floor map and persisted route visits, actual me
 
 Verified merged kind_robots#6364 at c4f0ae3; final head e259588b passed all eight implementation workflows, Contract Tests 46815916072 and TypeScript 46815915653. Branch janitor cancelled but branch search confirms deleted. Original artwork integration and final device QA remain explicitly tracked in t-098 and t-099.
 <!-- note:end t-095 -->
+
+## t-100 — Author and implement illustrated narrative encounters and deck-event variants
+
+<!-- note:begin t-100 -->
+Owner follow-up 2026-12-01 PT: repeated battles, art-based encounters with multiple morality/action choices leading to rewards or harmful effects, and encounters for gaining or removing cards, including gifts offering two or three cards. See TOWER-ASCENT-2026-12-01.md for provisional content targets and persistence rules. Implement real branch outcomes, distinct event illustrations through t-098, run-local card choices and deterministic path generation with multiple fights and noncombat encounters. Coordinate the event art list with t-098 before generation. No deployment or account economy change authorized.
+
+Runtime and regression tests committed in kind_robots branch worker/slime-city-t100-7c8b2e91fd, head 4eece1dc81d842adad9761689bf66ce3dcc2af8b. Twelve illustrated story scenes, eight deck-event variants, seeded no-repeat routes, run-local choice effects and real level-2 upgrades. Latest-head CI and delivered art/device checks pending; t-098 owns final image QA.
+
+PR #6385 merged at head 7e0f34e92549cf071715ed396a2e30e798010682; all nine latest-head workflows passed, including actual Slime City contract step in run 46845616340. Twelve authored scenes, 36 actions, ten event variants, seeded path variety, run-only deck edits and level-2 Clash effects implemented and regression-covered; current main retains artwork bindings. Actual art delivery remains t-098, full rendered end-to-end QA remains t-099. Implementation scope complete.
+<!-- note:end t-100 -->
