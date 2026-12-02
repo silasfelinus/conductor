@@ -103,17 +103,18 @@ every room at three widths a few hours earlier, on the same code.
 These are open. They are not done and they do not block the handoff. Any fix rides as `playtest_iteration`.
 
 1. **t-030 quests.** Daily, weekly and evergreen quests through the shared quest board. Ready, `playtest_iteration`.
-2. **Caption dock over low pins at desktop.** The ice alcove's sewer hatch sits under the docked caption at 1440
-   (from PLAYTHROUGH-REPORT-2026-12-02 #2). Folding the caption reveals it, and a second route exists, so it is not
-   a lockout.
+2. ~~**Caption dock over low pins at desktop.**~~ Fixed by kind_robots#6367 (deployed): while a line is docked, low
+   pins lift above the caption (ResizeObserver ceiling in `monstress-convention-scene.vue`); its Playwright sweep
+   found 0 overlaps in every room at 390/768/1440. Listed from the older playthrough report in error.
 3. **Client-side route guard flash.** On a slow dev-server load, a guest briefly sees the general-edition title
    shell (about 8 s here) before the client-side redirect to `/login`. Production redirected before the shell
    showed. The APIs refuse or return general-only data either way. This is a visibility gate by design (#6296), not
    a server lockdown.
 4. **`/api/monstrique/bible` omits `Vary: Authorization`.** It is `private, no-store` and returns 401 to a guest, so
    nothing can cache it. Adding the header would only be for consistency with the other routes.
-5. **Settings "Dashboard icon" pin is 32px tall at phone width.** This is a site-wide component (from the
-   playthrough report).
+5. ~~**Settings "Dashboard icon" pin is 32px tall at phone width.**~~ Fixed by kind_robots#6367 (deployed):
+   `game-header-pin.vue` has `min-h-11` (measured 168x44 at 390). Only the iframe games' plain-DOM pin
+   (`public/game-header-pin-frame.js`) is separate and unchanged.
 6. **Mature-edition browser pass.** This session drove only the general edition in the browser. The mature full
    arc rests on the engine solvers and t-012's 1440/390 mature runs. The first human playtest should include a
    mature-on adult admin account.
