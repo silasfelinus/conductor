@@ -726,3 +726,51 @@ tasks:
     Kaizen from reviewer merge of conductor#8014 (2026-11-25 PT). project-progress-history.json
     now ships in projection v2 (receiver: kind_robots#5825); have the site read that snapshot
     rather than fetching each roadmap/issue live.
+
+- id: t-042
+  milestone: m4
+  title: 'Implement private daily Slime City resource production'
+  status: ready
+  passes: 0
+  stakes: reversible
+  depends_on: []
+  note: >-
+    Owner direction 2026-12-01 PT. See SLIME-CITY-DAILY.md. Reuse the
+    existing catalog writer, Facet and ArtJob machinery for one independent
+    Pacific-day Slime City batch of one LOCATION, two Character records and
+    one ITEM Reward with distinct art. Private actual Kind Robots records,
+    stable provenance and persisted IDs; no card or canon mutations.
+    Validate exact cardinality, retries, privacy, attribution and historical
+    compatibility. No legacy creation lanes or journal changes.
+- id: t-043
+  milestone: m4
+  title: 'Add private Slime City daily radio and song review with optional comments'
+  status: ready
+  passes: 0
+  stakes: reversible
+  depends_on: []
+  note: >-
+    Owner direction 2026-12-01 PT. See SLIME-CITY-DAILY.md.
+    In Kind Robots reuse the existing admin radio studio and authenticated
+    review mechanisms; present daily resource cards and a scene pitch using
+    one or both new characters, plus a distinct song pitch. Independent
+    approval buttons with optional comments create the approved scene or
+    song using existing voice-card, script, lyrics and audio-generation
+    mechanisms; no audio before approval, no public broadcast. Test auth,
+    comments, action idempotence, separate approvals and retry visibility.
+- id: t-044
+  milestone: m4
+  title: 'Run and verify the daily Slime City creative batch'
+  status: waiting
+  recurring: true
+  passes: 0
+  stakes: reversible
+  depends_on: [t-042, t-043]
+  note: >-
+    Owner direction 2026-12-01 PT. Separate once-per-Pacific-day scheduled
+    creative lane, not the morning journal and not idle legacy production.
+    Deliver actual resource IDs, art job and delivery status, private review
+    link and pitches; verify the first real run and approval path before
+    rearming. Record daily_last_checked and daily_last_completed accurately.
+    Retry same dated identities without creating duplicates; no paid authoring,
+    secrets, public release or game changes. See SLIME-CITY-DAILY.md.

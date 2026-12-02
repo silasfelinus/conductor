@@ -1,6 +1,6 @@
 # Daily Dream Journal — current contract (2026-11-30 PT)
 
-The owner's latest instruction supersedes all prior Daily Dream creative/digest requirements. The morning journal is private, read-only reporting, delivered by a dedicated scheduled agent to the existing digest recipient. Exactly four sections:
+The owner's 2026-11-30 instruction governs the morning journal. The independent Slime City creative lane authorized 2026-12-01 is not part of the journal. The morning journal is private, read-only reporting, delivered by a dedicated scheduled agent to the existing digest recipient. Exactly four sections:
 
 1. News: one interesting, concise paragraph about verified developments in roughly the last 12 hours; compare event and publication timestamps and include reliable source links.
 2. Trivia: one entertaining, verified true fact, with a credible source link.
@@ -8,6 +8,10 @@ The owner's latest instruction supersedes all prior Daily Dream creative/digest 
 4. Project progress: graph canonical committed roadmap done/total values at a single generation instant T and T minus successive 24-hour intervals, in UTC, not calendar days. Use the same open-game cohort and show actual changes in done/total, including scope changes; exclude recurring and cancelled tasks. Missing snapshots are unknown, not zero. Label the actual timestamp, newest 24-hour interval and source commit. The separate 90-day calendar-date projection for the website remains unchanged.
 
 The journal agent sends exactly one private email per Pacific date, deduplicated by subject, and reports any delivery or data failure truthfully. No paid model API calls. No Daily Dream proposals, database records, facets, ArtJobs, Zuzu/Emperor sidecars, daily film, website improvements, daily project-upgrade quotas, playbook pitches or other creative/operational chores belong to the journal. Ordinary independently authorized roadmap work continues separately. The legacy digest workflow's creative mode is dormant unless explicitly manually requested; historical content and repair tools are retained. The scheduled GitHub workflow only refreshes read-only roadmap history for the agent. Do not revive legacy production to satisfy a missing journal.
+
+## Independent Slime City creative lane (2026-12-01 PT)
+
+One Pacific-day batch of real private Kind Robots resources (one location, two characters, one ITEM) and private radio-bit/song pitches, with optional-comment approval controls. See [the new creative contract](../../projects/dream-cycle/SLIME-CITY-DAILY.md) and dream-cycle/t-042–t-044. This is explicitly authorized creative work separate from the journal; do not resume any legacy creative quota or include it in the four-section journal. No automatic incorporation or radio generation before approval.
 
 Earlier daily-creative instructions below or in other historical documents are superseded for this assignment.
 
