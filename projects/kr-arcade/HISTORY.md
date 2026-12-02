@@ -1567,3 +1567,36 @@ t-107 remaining feature implementation staged at 29977534ce7f935409441750ae76869
 
 2026-12-01 PT: kind_robots#6317 merged as e6938fa27b0c5fff53beff607793d9e1beb039c4 after every latest-head check passed on 3bb31880 (contract shards 1-4, contract verifiers, the cabinet Chromium job running the soil/boss/save suite and the Spring replay, TypeScript, Prettier, layout and viewport). The attract pilot alone died in gardens 3-4 on every seed, so the test now runs a deterministic backtracking search over ordinary controller states (rewind before a death, try a short held detour, keep it only when Buddy survives well past it). Seed 1 clears Spring with legitimate rising-edge input only: all six gardens restored, Queen Thimble phases 1-3, Summer reached with a life left, and the 8137-frame stream replays exactly on a fresh engine. Assertions were not weakened. With the gardens, objectives, snail/firefly, both grumps, Potting Shed, surface garden, saves and the 39 inspected screenshots already merged, slice 2 is complete. Production deployment unverified.
 <!-- note:end t-107 -->
+
+## t-099 — Rover Ramble depth slice 2: The Tow Train, outposts, Rime and Cinder
+
+<!-- note:begin t-099 -->
+CABINETS.md section 15, Rover Ramble (Moon Patrol riff), slice 2 of 4: The Tow Train, outposts, Rime and Cinder. The upgrade is "The Five Moons Rally". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug rover-ramble). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+Unblocked: t-098 (slice 1) shipped in kind_robots#3854.
+
+Tow train delayed trajectory, cargo and goodwill, three functional pods, outpost garage, validated moon-start checkpoint saves and regression tests staged at ea65cc486321129c1e3af707a2eb35e027f47272 on worker/kr-arcade-t099-tow-train-c6a81d. Partial t-099: Rime and Cinder terrain, guardians, remaining garage upgrades and pod types remain. Requeue after verified green merge.
+
+Verified kind_robots#6292 merged (cc7527451a62692d93db2f1ee36a7e60a6f7a79f); final head 058500f2b741aeb6f2b52332207be852691a2d92 passed all substantive CI including TypeScript, contract shards, cabinet Chromium and viewport. Tow Train, garage and checkpoint saves landed. Remaining Rime/Cinder terrain and Guardians, lamp/magnet pods and garage upgrades are still t-099 scope. No deployment asserted.
+
+Rime throttle and ice terrain, Cinder vents/geysers/ash, distinct moon visuals and music, mandatory three-phase Guardians, expanded garage and pod powers with checkpoint persistence staged at f316a98835c782d42306d237e2ad12a1d33e5a50. Regression tests authored; verify final-head CI and real encounter playability. Lamp and magnet currently support ash/cargo; extend to Far Side darkness and gems in t-100. No human gate.
+
+#6294 merged 56afced767a0a69ebc302bc24ba94fef35dbb7ac; final b3eb9ef9 checks green. Existing tests call guardian damage directly. Remaining original acceptance: controller-driven clear through Rime and Cinder, outpost verification and cabinet screenshots. No new scope or human gate.
+
+c0efe82de173a39366a0aea205944abcdb1a1cf9 on worker/kr-arcade-t099-rally-4ac8d2 adds continuous normal-input Rime/Cinder replay from a validated Rime-start save, all six Guardian phases, outpost purchases and checkpoint verification; explicit existing terrain/train/garage regressions, 39 Chromium captures. Original acceptance only; no human gate. CI and capture review pending.
+
+#6292 and #6294 implementation plus #6328 acceptance merged. Final head 71bab8e76016a43caab2a16864e97e8091232a2d all substantive checks completed green; merge 6b7e04556a2b9d7563fd3b571bb03a80454b59cd. Cabinet job 143050320281 verified continuous Rime/Cinder input-only replay from validated section 6 checkpoint, seed 1, 27373 ticks, all ten sections and six Guardian phases, garage purchases and checkpoint 16 with eight lives. Inspected 39 cabinet screenshots at 390/768/1440 from artifact 15549675113: distinct moons, shop, bosses and readable HUD. Boss intro labels briefly overlay sprites but do not clip controls. Original slice scope satisfied. No manual deployment asserted.
+<!-- note:end t-099 -->
+
+## t-111 — Repair Rampage depth slice 2: The first two regions
+
+<!-- note:begin t-111 -->
+CABINETS.md section 18, Repair Rampage (Rampage riff), slice 2 of 4: The first two regions. The upgrade is "The Big Fix Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug repair-rampage). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+First ten town scenes, narrow lighthouses, chimney and clock faces, crane and washing-line traversal, day clock, wave and flowerpot tells, grumpy neighbour, lamp and bell deadlines, three-phase Wanda and Sulk repair encounters, Wanda rebuild, Town Hall purchases, postcards and region checkpoint saves staged at 7f2835be638ceff82d881669346c7fd0cb86b183. Scripted Harbourside clear and phase contracts authored. Verify CI and acceptance, especially actual boss traversal and rebuild interactions; no human approval gate.
+
+#6274 merged eadebdf1cfa02788881b226a77849cf954dd3790, final head 0bcc0491 all substantive checks passed. Remaining original acceptance: continuous Harbourside clear driven by input, ten town captures, real boss traversal. Existing test writes windows/coordinates directly, so does not establish that acceptance. Prioritize closure without adding scope.
+
+975fb1d7d18ba0fff88916f0e07bd25853790ac6 on worker/kr-arcade-t111-harbour-a7d9c2: require input-only Harbourside clear, real repairs in all five towns, three Wanda phases and postcards, deterministic fresh replay; run all existing Repair Rampage engine regressions explicitly in CI and capture ten towns, two bosses and Town Hall in Chromium at three widths. Do not mark complete until evidence passes and screenshots inspected; no new scope or human gate.
+
+#6274 implementation and #6325 acceptance merged. Final head a13d2cda48939d10453069919afad05f9351cfb6 passed all substantive checks and prune; merge bd402108574785827a836a837d0d188b2d0fb139. Cabinet job 143043192184 verified continuous Harbourside clear, seed 1, 4108 ticks, five towns repaired, all three Wanda phases, four surviving robots and five postcards. Existing region suite verified Sulk, rebuilding, purchases and saves. Inspected all 39 town/boss/Hall Chromium captures from prior equivalent head; final browser run passed again. Original acceptance satisfied; no manual deployment asserted.
+<!-- note:end t-111 -->

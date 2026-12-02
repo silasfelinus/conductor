@@ -1632,32 +1632,22 @@ tasks:
   - id: t-099
     milestone: m8
     title: "Rover Ramble depth slice 2: The Tow Train, outposts, Rime and Cinder"
-    status: review
-    owner: worker
+    status: done
     claimed_by: krarcade-t099-20261201-4ac8d2
     claimed_at: '2026-12-01T22:28:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-098
-    note: |-
-      CABINETS.md section 15, Rover Ramble (Moon Patrol riff), slice 2 of 4: The Tow Train, outposts, Rime and Cinder. The upgrade is "The Five Moons Rally". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug rover-ramble). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
-      Unblocked: t-098 (slice 1) shipped in kind_robots#3854.
+    note: >-
+      CABINETS.md section 15, Rover Ramble (Moon Patrol riff), slice 2 of 4: The Tow Train, outposts, Rime and Cinder.
 
-      Tow train delayed trajectory, cargo and goodwill, three functional pods, outpost garage, validated moon-start checkpoint saves and regression tests staged at ea65cc486321129c1e3af707a2eb35e027f47272 on worker/kr-arcade-t099-tow-train-c6a81d. Partial t-099: Rime and Cinder terrain, guardians, remaining garage upgrades and pod types remain. Requeue after verified green merge.
-
-      Verified kind_robots#6292 merged (cc7527451a62692d93db2f1ee36a7e60a6f7a79f); final head 058500f2b741aeb6f2b52332207be852691a2d92 passed all substantive CI including TypeScript, contract shards, cabinet Chromium and viewport. Tow Train, garage and checkpoint saves landed. Remaining Rime/Cinder terrain and Guardians, lamp/magnet pods and garage upgrades are still t-099 scope. No deployment asserted.
-
-      Rime throttle and ice terrain, Cinder vents/geysers/ash, distinct moon visuals and music, mandatory three-phase Guardians, expanded garage and pod powers with checkpoint persistence staged at f316a98835c782d42306d237e2ad12a1d33e5a50. Regression tests authored; verify final-head CI and real encounter playability. Lamp and magnet currently support ash/cargo; extend to Far Side darkness and gems in t-100. No human gate.
-
-      #6294 merged 56afced767a0a69ebc302bc24ba94fef35dbb7ac; final b3eb9ef9 checks green. Existing tests call guardian damage directly. Remaining original acceptance: controller-driven clear through Rime and Cinder, outpost verification and cabinet screenshots. No new scope or human gate.
-
-      c0efe82de173a39366a0aea205944abcdb1a1cf9 on worker/kr-arcade-t099-rally-4ac8d2 adds continuous normal-input Rime/Cinder replay from a validated Rime-start save, all six Guardian phases, outpost purchases and checkpoint verification; explicit existing terrain/train/garage regressions, 39 Chromium captures. Original acceptance only; no human gate. CI and capture review pending.
-    updated: '2026-12-01T22:31:00Z'
+      Full history: projects/kr-arcade/HISTORY.md#t-099
+    updated: '2026-12-01T23:57:00Z'
 
   - id: t-100
     milestone: m8
     title: "Rover Ramble depth slice 3: Prism, the Far Side and the endings"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-099
@@ -1835,27 +1825,22 @@ tasks:
   - id: t-111
     milestone: m8
     title: "Repair Rampage depth slice 2: The first two regions"
-    status: review
-    owner: worker
+    status: done
     claimed_by: krarcade-t111-20261201-a7d9c2
     claimed_at: '2026-12-01T21:52:00Z'
-    updated: '2026-12-01T21:56:00Z'
+    updated: '2026-12-01T23:54:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-110
-    note: |-
-      CABINETS.md section 18, Repair Rampage (Rampage riff), slice 2 of 4: The first two regions. The upgrade is "The Big Fix Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug repair-rampage). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: >-
+      CABINETS.md section 18, Repair Rampage (Rampage riff), slice 2 of 4: The first two regions.
 
-      First ten town scenes, narrow lighthouses, chimney and clock faces, crane and washing-line traversal, day clock, wave and flowerpot tells, grumpy neighbour, lamp and bell deadlines, three-phase Wanda and Sulk repair encounters, Wanda rebuild, Town Hall purchases, postcards and region checkpoint saves staged at 7f2835be638ceff82d881669346c7fd0cb86b183. Scripted Harbourside clear and phase contracts authored. Verify CI and acceptance, especially actual boss traversal and rebuild interactions; no human approval gate.
-
-      #6274 merged eadebdf1cfa02788881b226a77849cf954dd3790, final head 0bcc0491 all substantive checks passed. Remaining original acceptance: continuous Harbourside clear driven by input, ten town captures, real boss traversal. Existing test writes windows/coordinates directly, so does not establish that acceptance. Prioritize closure without adding scope.
-
-      975fb1d7d18ba0fff88916f0e07bd25853790ac6 on worker/kr-arcade-t111-harbour-a7d9c2: require input-only Harbourside clear, real repairs in all five towns, three Wanda phases and postcards, deterministic fresh replay; run all existing Repair Rampage engine regressions explicitly in CI and capture ten towns, two bosses and Town Hall in Chromium at three widths. Do not mark complete until evidence passes and screenshots inspected; no new scope or human gate.
+      Full history: projects/kr-arcade/HISTORY.md#t-111
 
   - id: t-112
     milestone: m8
     title: "Repair Rampage depth slice 3: The rest of the tour and the storm"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-111
