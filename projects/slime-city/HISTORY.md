@@ -2081,3 +2081,19 @@ kind_robots#6408 - one deck select across VS, CPU and Tower; SOLO/ALLIANCE toggl
 
 kind_robots#6408 merged 2026-12-02 with green CI - one deck select across VS, CPU and Tower; also Tower slot reels and per-floor server-verified Tower Meat (t-106 partial; full-victory missing card still open).
 <!-- note:end t-104 -->
+
+## t-102 — Repaint Anarkiss VS boss reactions in queer neo-noir punk style
+
+<!-- note:begin t-102 -->
+Owner-directed 2026-12-01 PT: keep the Rocky direction, less cabaret and less Frank N Furter, more Jennifer Tilly and Gina Gershon in Bound. Original character, not actor likenesses. Translate the references into dangerous streetwise femme-fatale swagger, leather, dark satin, cinematic shadows and gutterglam attitude. The four existing reaction slots (ready, hit, gloat, beaten) must be consistent. Submit and curate art/ANARKISS-VS-NOIR-ROUND-4.yaml, wire all four approved ArtImage IDs in kind_robots utils/slimeCity/artManifest.ts and verify final delivery and in-battle reactions. Keep the current set until the new set passes. No deployment, schema or economy change authorized.
+
+kind_robots#6413 merged 2026-12-02 with green CI (t-102). t-106 - per-floor Tower Meat (#6408) plus server-verified full-climb reward (+150 Meat and a random unowned card, Mythics included).
+<!-- note:end t-102 -->
+
+## t-106 — Server-verified Tower Meat and guaranteed missing collection card
+
+<!-- note:begin t-106 -->
+Owner explicitly authorized virtual Meat per Tower battle and a full victory bonus with a random unowned collectible including Mythics. Verify every run/fight transition on server; no client story flag grants account rewards. Handle final missing card and full collection, duplicate submissions, refresh and concurrency. No schema/deploy.
+
+kind_robots#6413 merged 2026-12-02 with green CI (t-106). t-106 - per-floor Tower Meat (#6408) plus server-verified full-climb reward (+150 Meat and a random unowned card, Mythics included).
+<!-- note:end t-106 -->
