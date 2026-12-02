@@ -1663,18 +1663,19 @@ tasks:
   - id: t-096
     milestone: m3
     title: 'Tower post-fight card drafting and run-local deck economy'
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261202T0023Z-slime-city-t096-6bd1
     claimed_at: '2026-12-02T00:23:00Z'
-    updated: '2026-12-02T00:23:00Z'
+    updated: '2026-12-02T00:24:00Z'
     stakes: reversible
     passes: 0
     depends_on: [t-094]
     playtest_iteration: true
-    note: >-
-      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
-      After wins offer three cards or skip; append to a run deck with bounded legal draws, distinct instances or distinct card choices, and run-only currency; never alter saved Alliance or account inventory.
+    note: |-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. After wins offer three cards or skip; append to a run deck with bounded legal draws, distinct instances or distinct card choices, and run-only currency; never alter saved Alliance or account inventory.
+
+      Implemented post-win draft of three unique cards or skip, persisted run-local Scrap, variable-size Tower deck validation and actual Clash draws, legacy save compatibility and regression tests. Branch worker/slime-city-t096-6bd1 head df0cb18. CI pending.
   - id: t-097
     milestone: m3
     title: 'Permanent Tower victory relics and one-relic loadout'
