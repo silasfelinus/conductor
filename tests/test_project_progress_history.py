@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from project_progress_history import history, rolling_cutoffs, task_counts
+from project_progress_history import history, rolling_cutoffs, select_game_masters, task_counts
 from build_digest_email_v2_impl import project_progress_history_section
 
 
@@ -47,3 +47,43 @@ def test_rolling_cutoffs_use_elapsed_hours_across_dst():
     assert cutoffs[-1] == now.astimezone(timezone.utc)
     assert all(b - a == timedelta(hours=24) for a, b in zip(cutoffs, cutoffs[1:]))
     assert cutoffs[0].astimezone(ZoneInfo("America/Los_Angeles")).hour == 10
+
+
+def test_closed_active_game_still_included(tmp_path):
+    (tmp_path / "project-overrides.yaml").write_text(
+        "overrides:\n  - slug: kr-arcade\n    status: active\n"
+        "  - slug: finished-game\n    status: playtest\n"
+    )
+    path = tmp_path / "projects" / "kr-arcade" / "roadmap.yaml"
+    path.parent.mkdir(parents=True)
+    path.write_text("tasks:\n  - status: done\n  - status: ready\n")
+    index = {
+        "kr-arcade": "https://github.com/example/repo/issues/1",
+        "finished-game": "https://github.com/example/repo/issues/2",
+        "open-game": "https://github.com/example/repo/issues/3",
+    }
+    assert select_game_masters(tmp_path, index, {3}) == {
+        slug: index[slug] for slug in ("kr-arcade", "open-game")
+    }
+
+
+def test_malformed_historical_blob_does_not_erase_other_games(tmp_path, capsys):
+    def run(*args):
+        subprocess.run(["git", "-C", str(tmp_path), *args], check=True)
+
+    run("init", "-q")
+    run("config", "user.email", "test@example.org")
+    run("config", "user.name", "Test")
+    for slug, content in (
+        ("broken", "project: broken\n- id: t-001\n"),
+        ("healthy", "tasks:\n  - status: done\n  - status: ready\n"),
+    ):
+        path = tmp_path / "projects" / slug / "roadmap.yaml"
+        path.parent.mkdir(parents=True)
+        path.write_text(content)
+    run("add", ".")
+    run("commit", "-qm", "test")
+    result = history(tmp_path, days=0, now=datetime.now(timezone.utc), rolling=True)
+    assert result["series"]["broken"] == [None]
+    assert result["series"]["healthy"] == [{"done": 1, "total": 2}]
+    assert "invalid roadmap projects/broken/roadmap.yaml" in capsys.readouterr().err
