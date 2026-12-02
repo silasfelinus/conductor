@@ -1811,20 +1811,19 @@ tasks:
   - id: t-105
     milestone: m4
     title: 'Retire format-specific quests and achievements'
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261202T0804Z-slime-city-t105-9d71c2af
     claimed_at: '2026-12-02T08:06:32.954Z'
-    updated: '2026-12-02T08:06:32.954Z'
+    updated: '2026-12-02T08:07:26.669Z'
     stakes: reversible
     passes: 0
     depends_on: []
     playtest_iteration: true
-    note: >-
-      Merge or replace faction/alliance-only daily, weekly and evergreen
-      goals and achievements. Preserve existing wallet/cards; obsolete
-      quest/achievement progress may be re-earned. Keep six starter ascent
-      missions. Test both historical formats count equally.
+    note: |-
+      Merge or replace faction/alliance-only daily, weekly and evergreen goals and achievements. Preserve existing wallet/cards; obsolete quest/achievement progress may be re-earned. Keep six starter ascent missions. Test both historical formats count equally.
+
+      Kind Robots commit 9bc51772daf7e455ee03e3c1b7a8714a855f594c replaces four format-exclusive bounty pools with crew-specific wins and fighter-play pools, keeps six slots per period, retains starter Tower missions and rewords deck achievement. New tests exercise mixed and solo replay wins, obsolete claims and wallet/card preservation. CI pending.
   - id: t-106
     milestone: m3
     title: 'Server-verified Tower Meat and guaranteed missing collection card'
