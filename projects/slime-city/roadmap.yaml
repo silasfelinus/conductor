@@ -1706,8 +1706,8 @@ tasks:
   - id: t-098
     milestone: m4
     title: 'Generate and deliver Tower modifiers, relics and encounter artwork'
-    status: claimed
-    updated: '2026-12-02T08:15:18.034Z'
+    status: review
+    updated: '2026-12-02T08:19:23.695Z'
     stakes: reversible
     passes: 0
     depends_on: [t-094]
@@ -1718,6 +1718,8 @@ tasks:
       Authored 36 priority-1000 Krea2 art request cells for the eight existing modifiers, five relics, twelve narrative encounters, ten deck/event encounter variants and tower map. Branch worker/slime-city-t098-91ae, commit 51b6d33. Ledger is not a delivery receipt; return to ready after ledger merge for job submission, curation, runtime manifest and URL QA.
 
       Conductor#8325 merged green; ledger records all 36 ArtJobs 80369–80404 DONE with ArtImages 284084–284119. Curate, verify authenticated image bytes/final URLs and wire manifest; not complete.
+
+      Modifier, relic and ascent map runtime artwork wiring committed in kind_robots at 0dc52b5a7b5a42ad9d3b977c1f3d6680fc23a632. Encounter art is wired separately by #6385. All 36 ArtJobs previously rendered at priority 1000; final bytes/curation remain outstanding. Current session has no KR_API_TOKEN and kindrobots.org DNS resolution failed. Return to ready after partial merge unless delivery and curation are verified.
     owner: worker
     claimed_by: 20261202T081518034Z-slime-city-t098-2b6cd394fa
     claimed_at: '2026-12-02T08:15:18.034Z'
