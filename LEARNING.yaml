@@ -19709,3 +19709,15 @@ records:
   failure_category: null
   lesson: Continuous input replays verify campaign progression and boss mechanics without requiring interactive
     play to traverse every authored town.
+- date: '2026-12-02'
+  project: monstress-convention
+  task: t-013
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: A playtest flip must carry the final task's done status in the same PR (validate_roadmaps enforces
+    playtest readiness), so the task event after merge only adds the receipt and learning. A fresh kind_robots
+    worktree needs .nuxt aliases (from nuxt dev or prepare) before the nav/preview-access tsx tests resolve
+    '@/stores'.
