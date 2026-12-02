@@ -2007,3 +2007,13 @@ Implemented five victory relics, single loadout, selected run-card removal and l
 
 Kind Robots PR #6357 merged at dfc7373a272724ed4294e9d009d8a54d690d280a after all latest-head workflow runs and applicable check runs passed. Permanent relics and replay regression coverage delivered. Full device QA remains in t-099.
 <!-- note:end t-097 -->
+
+## t-096 — Tower post-fight card drafting and run-local deck economy
+
+<!-- note:begin t-096 -->
+Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. After wins offer three cards or skip; append to a run deck with bounded legal draws, distinct instances or distinct card choices, and run-only currency; never alter saved Alliance or account inventory.
+
+Implemented post-win draft of three unique cards or skip, persisted run-local Scrap, variable-size Tower deck validation and actual Clash draws, legacy save compatibility and regression tests. Branch worker/slime-city-t096-6bd1 head df0cb18. CI pending.
+
+Verified merged kind_robots#6343 at b99c6d3; final-head e7e50616 nine successful workflows including Contract Tests 46781517081, TypeScript 46781517529, branch janitor 46784407921. Run-local drafts and Scrap implemented; overall integration QA remains t-099.
+<!-- note:end t-096 -->

@@ -18,6 +18,7 @@
 - **Respect dependencies and collision risk.** If the next task depends on an unmerged change or touches the same contested files, take another independent task. Do not stack changes on the old PR or manufacture fake tasks.
 - **Preserve human gates.** Public publishing, deploys, billing, DNS, secrets, irreversible changes and subjective approval stay gated and unmerged, regardless of CI outcome.
 - **Art and content have distinct states.** Ledger prepared, ArtJob submitted, image rendered, asset attached and user-visible final image verified are different. Likewise design concepts, playable content and tested complete routes.
+- **Watch submitted art instead of waiting on crons.** Kind Robots marks an ArtJob DONE the moment it renders; the 6-hourly Auto Art schedule only resweeps and retries. After submitting a ledger, run `python3 scripts/enqueue_art_requests.py LEDGER --wait` in the background (exit 0 all DONE, 1 failed/cancelled, 2 timeout after `--max-wait`, default 6h) and wire, verify or report as soon as it exits.
 - **Maintain project-specific canon.** Prom Story remains a consequential 30-day choice-driven campaign without upfront morality selection. Tactics is the separate HERO/VILLAIN grid game; both use the same 48 permanent identities and keep existing routes and save compatibility.
 
 ## Example
