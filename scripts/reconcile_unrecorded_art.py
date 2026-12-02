@@ -306,10 +306,15 @@ STUDIO_GALLERIES = ("/api/monstrique/bible",)
 # Tarot Studio creates a TarotArt row first and enqueues it as `tarot-art:<id>` (kind_robots
 # server/utils/tarotStudio.ts); 2026-11-28: all 104 non-manifest "strays" were its renders.
 STUDIO_REQUEST_KEY_PREFIXES = ("tarot-art:",)
+# Designer prefixes of Kind Robots studios that store the job id on their own rows. Slime City
+# Radio enqueues songs as `slime-radio:<slug>` and keeps SlimeRadioEntry.audioJobId (kind_robots
+# server/api/slime-radio/[id]/render.post.ts); 2026-12-02: all 17 slime-city "strays" were its songs.
+STUDIO_DESIGNER_PREFIXES = ("slime-radio:",)
 
 
 def studio_owned(job: dict) -> bool:
-    return str(job.get("requestKey") or "").startswith(STUDIO_REQUEST_KEY_PREFIXES)
+    return (str(job.get("requestKey") or "").startswith(STUDIO_REQUEST_KEY_PREFIXES)
+            or str(job.get("designer") or "").startswith(STUDIO_DESIGNER_PREFIXES))
 
 
 def studio_gallery_numbers(get=None) -> set[int]:

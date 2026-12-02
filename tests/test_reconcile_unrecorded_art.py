@@ -174,6 +174,19 @@ def test_find_strays_skips_studio_owned_request_keys():
     assert [j["id"] for j in strays] == [2, 3]
 
 
+def test_find_strays_skips_studio_owned_designers():
+    old = (datetime.now(timezone.utc) - timedelta(hours=10)).isoformat()
+    jobs = [
+        {"id": 1, "status": "DONE", "projectSlug": "slime-city", "artImageId": 11, "createdAt": old,
+         "designer": "slime-radio:song-get-anarkissed"},
+        {"id": 2, "status": "DONE", "projectSlug": "slime-city", "artImageId": 22, "createdAt": old,
+         "designer": "Slime City card art"},
+    ]
+    min_age = datetime.now(timezone.utc) - timedelta(hours=3)
+    strays, _ = rec.find_strays(jobs, set(), {"slime-city"}, set(), min_age)
+    assert [j["id"] for j in strays] == [2]
+
+
 def test_extra_renders_of_known_prompts_are_duplicates_not_strays(tmp_path):
     _write_ledger(tmp_path, subjects=[_subject("done", prose="Choirfish sings under the dock at dawn.", jobs={"krea": 3})])
     (tmp_path / "projects" / "art-prompts.yaml").write_text(yaml.safe_dump({"requests": [
