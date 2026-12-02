@@ -1,52 +1,52 @@
 # Roadmap Audit
 
-Generated: `2026-12-01T16:47:46.091299+00:00`
+Generated: `2026-12-02T08:03:59.492906+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
-- **100** roadmaps, **8** active + **17** playtest + **15** continuous projects, **3348** tasks
-- **251 ready**, **167 waiting**, **34 needs-human**, **21 claimed/review**, **2780 done**
+- **100** roadmaps, **8** active + **17** playtest + **15** continuous projects, **3390** tasks
+- **269 ready**, **159 waiting**, **34 needs-human**, **25 claimed/review**, **2808 done**
 - Findings: **0 errors**, **33 warnings**, **131 informational**
 
 ## Project inventory
 
 | # | Project | State | Kind | Ready | Waiting | Human | In progress | Done / Total |
 |---:|---|---|---|---:|---:|---:|---:|---:|
-| 1 | `save-the-plumber` | active | software | 53 | 19 | 0 | 1 | 22 / 95 |
+| 1 | `save-the-plumber` | active | software | 53 | 19 | 0 | 2 | 22 / 96 |
 | 2 | `kind-pinball` | finished | software | 0 | 0 | 0 | 0 | 35 / 35 |
 | 3 | `zuzu-lair` | paused | software | 1 | 4 | 2 | 0 | 8 / 15 |
-| 4 | `kr-arcade` | active | software | 14 | 26 | 0 | 3 | 148 / 191 |
+| 4 | `kr-arcade` | active | software | 14 | 21 | 0 | 3 | 153 / 191 |
 | 5 | `zuzu-showdown` | paused | software | 3 | 0 | 0 | 0 | 29 / 32 |
-| 6 | `memory-dungeon` | active | software | 29 | 16 | 0 | 0 | 35 / 80 |
-| 7 | `cthulhuquarium` | playtest | software | 0 | 0 | 1 | 0 | 107 / 110 |
+| 6 | `memory-dungeon` | active | software | 30 | 16 | 0 | 0 | 35 / 81 |
+| 7 | `cthulhuquarium` | playtest | software | 1 | 0 | 1 | 0 | 107 / 111 |
 | 8 | `kind-economy` | paused | software | 1 | 4 | 1 | 0 | 22 / 28 |
-| 9 | `comet-city-academy` | active | software | 11 | 5 | 0 | 3 | 33 / 52 |
+| 9 | `comet-city-academy` | active | software | 11 | 5 | 0 | 3 | 36 / 55 |
 | 10 | `butterfly-gallery` | finished | software | 1 | 0 | 0 | 0 | 34 / 35 |
 | 11 | `art-archive` | finished | software | 2 | 2 | 0 | 0 | 40 / 44 |
-| 12 | `crystal-street` | playtest | software | 0 | 0 | 0 | 0 | 26 / 26 |
+| 12 | `crystal-street` | playtest | software | 1 | 0 | 0 | 0 | 26 / 27 |
 | 13 | `hybridizer` | playtest | software | 0 | 0 | 2 | 0 | 9 / 11 |
-| 14 | `every-villain-tactics` | active | software | 14 | 21 | 0 | 3 | 23 / 62 |
-| 15 | `monstress-convention` | active | software | 2 | 2 | 0 | 0 | 25 / 29 |
+| 14 | `every-villain-tactics` | active | software | 15 | 15 | 0 | 2 | 34 / 67 |
+| 15 | `monstress-convention` | active | software | 1 | 0 | 0 | 1 | 28 / 30 |
 | 16 | `mandarin-tutor` | paused | software | 1 | 0 | 0 | 0 | 30 / 31 |
-| 17 | `bespoke-abode` | playtest | software | 0 | 0 | 0 | 0 | 17 / 17 |
+| 17 | `bespoke-abode` | playtest | software | 1 | 0 | 0 | 0 | 17 / 18 |
 | 18 | `interface-vision` | continuous | software | 7 | 2 | 0 | 5 | 143 / 157 |
 | 19 | `humboldt-scoop-cms` | paused | software | 1 | 1 | 4 | 0 | 40 / 46 |
 | 20 | `digital-storefront` | paused | software | 1 | 2 | 1 | 0 | 40 / 44 |
 | 21 | `kind-robots` | retired | software | 0 | 0 | 0 | 0 | 143 / 149 |
-| 22 | `tarot-studio` | playtest | software | 0 | 0 | 1 | 0 | 16 / 21 |
+| 22 | `tarot-studio` | playtest | software | 1 | 0 | 1 | 0 | 16 / 22 |
 | 23 | `rainbow-butterflies` | paused | software | 0 | 1 | 2 | 0 | 50 / 53 |
 | 24 | `music-video` | finished | software | 6 | 3 | 0 | 0 | 26 / 35 |
 | 25 | `comic-film` | paused | software | 3 | 6 | 0 | 0 | 2 / 11 |
-| 26 | `zuzu-gamebook` | playtest | software | 1 | 0 | 0 | 0 | 15 / 17 |
-| 27 | `zuzu-shifting-lands` | playtest | software | 0 | 0 | 0 | 0 | 49 / 52 |
-| 28 | `shifting-desks` | playtest | software | 3 | 0 | 1 | 2 | 53 / 59 |
-| 29 | `weird-humboldt` | playtest | software | 0 | 0 | 0 | 0 | 78 / 79 |
-| 30 | `slime-city` | playtest | software | 11 | 1 | 1 | 1 | 76 / 92 |
-| 31 | `emperor-of-dust` | playtest | software | 1 | 0 | 0 | 0 | 74 / 75 |
-| 32 | `game-of-captains` | playtest | software | 0 | 0 | 0 | 0 | 45 / 46 |
-| 33 | `rainbow-bullet-hell-space-princess` | playtest | software | 0 | 0 | 0 | 0 | 65 / 67 |
+| 26 | `zuzu-gamebook` | playtest | software | 2 | 0 | 0 | 0 | 15 / 18 |
+| 27 | `zuzu-shifting-lands` | playtest | software | 1 | 0 | 0 | 0 | 49 / 53 |
+| 28 | `shifting-desks` | playtest | software | 4 | 0 | 1 | 2 | 53 / 60 |
+| 29 | `weird-humboldt` | playtest | software | 1 | 0 | 0 | 0 | 78 / 80 |
+| 30 | `slime-city` | playtest | software | 13 | 5 | 1 | 4 | 82 / 107 |
+| 31 | `emperor-of-dust` | playtest | software | 2 | 0 | 0 | 0 | 74 / 76 |
+| 32 | `game-of-captains` | playtest | software | 1 | 0 | 0 | 0 | 45 / 47 |
+| 33 | `rainbow-bullet-hell-space-princess` | playtest | software | 1 | 0 | 0 | 0 | 65 / 68 |
 | 34 | `zuzu-pinball` | finished | software | 4 | 1 | 1 | 0 | 16 / 22 |
 | 35 | `tzaddik-gallery` | finished | software | 1 | 1 | 1 | 0 | 31 / 34 |
 | 36 | `scene-animator` | finished | software | 0 | 0 | 0 | 0 | 11 / 11 |
@@ -58,7 +58,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 42 | `coat-dance` | paused | content | 1 | 4 | 0 | 0 | 7 / 17 |
 | 43 | `conductor-app` | retired | software | 0 | 0 | 0 | 0 | 14 / 15 |
 | 44 | `media-watchlist` | finished | software | 0 | 0 | 0 | 0 | 20 / 20 |
-| 45 | `ruler-hooked` | playtest | software | 0 | 0 | 0 | 0 | 77 / 78 |
+| 45 | `ruler-hooked` | playtest | software | 1 | 0 | 0 | 0 | 77 / 79 |
 | 46 | `brainstorm` | finished | software | 4 | 0 | 1 | 0 | 33 / 38 |
 | 47 | `dead-air` | continuous | software | 4 | 0 | 1 | 1 | 5 / 12 |
 | 48 | `animation-manager` | continuous | software | 3 | 0 | 0 | 0 | 22 / 26 |
@@ -79,10 +79,10 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 63 | `kind-nonogram-gallery` | continuous | software | 4 | 1 | 0 | 0 | 1 / 6 |
 | 64 | `robot-paper-boat-regatta` | continuous | software | 3 | 1 | 0 | 0 | 2 / 6 |
 | 65 | `kind-sliding-tile-gallery` | continuous | software | 4 | 0 | 0 | 0 | 1 / 5 |
-| 66 | `deepheart` | playtest | software | 0 | 0 | 0 | 0 | 17 / 18 |
+| 66 | `deepheart` | playtest | software | 1 | 0 | 0 | 0 | 17 / 19 |
 | 67 | `chessweeper` | playtest | software | 0 | 0 | 0 | 1 | 10 / 11 |
 | 68 | `hopeful-hues` | playtest | software | 0 | 0 | 0 | 0 | 14 / 14 |
-| 69 | `dream-cycle` | continuous | software | 1 | 0 | 0 | 0 | 35 / 41 |
+| 69 | `dream-cycle` | continuous | software | 3 | 1 | 0 | 0 | 35 / 44 |
 | — | `ai-art-academy` | finished | software | 0 | 0 | 0 | 0 | 79 / 79 |
 | — | `alexa-integration` | paused | software | 0 | 0 | 1 | 0 | 21 / 22 |
 | — | `animation-studio` | retired | software | 0 | 0 | 0 | 0 | 4 / 8 |
@@ -126,17 +126,17 @@ _None._
 - **STALE_CLAIM_FIELDS** — `animation-manager` / `t-022`: status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed.
 - **STALE_CLAIM_FIELDS** — `art-archive` / `t-033`: status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed.
 - **STALE_CLAIM_FIELDS** — `art-archive` / `t-044`: status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed.
-- **STALE_IN_PROGRESS** — `chessweeper` / `t-011`: Task has remained review for 8 days.
+- **STALE_IN_PROGRESS** — `chessweeper` / `t-011`: Task has remained review for 9 days.
 - **STALE_CLAIM_FIELDS** — `coloring-book` / `t-058`: status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed.
 - **POSSIBLY_UNNECESSARY_GATE** — `comic-film` / `t-009`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
-- **STALE_IN_PROGRESS** — `dead-air` / `t-003`: Task has remained review for 16 days.
+- **STALE_IN_PROGRESS** — `dead-air` / `t-003`: Task has remained review for 17 days.
 - **MIXED_HARD_SOFT_GATE** — `hybridizer` / `t-002`: Task is marked both gate_human and soft_gate. Split the human decision from any remaining execution/access assist so the queue says what it means.
 - **POSSIBLY_UNNECESSARY_GATE** — `hybridizer` / `t-002`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
 - **STALE_IN_PROGRESS** — `interface-vision` / `t-105`: Task has remained review for 19 days.
-- **STALE_IN_PROGRESS** — `interface-vision` / `t-143`: Task has remained review for 3 days.
+- **STALE_IN_PROGRESS** — `interface-vision` / `t-143`: Task has remained review for 4 days.
 - **STALE_IN_PROGRESS** — `interface-vision` / `t-145`: Task has remained review for 16 days.
 - **STALE_IN_PROGRESS** — `interface-vision` / `t-149`: Task has remained review for 42 days.
-- **STALE_IN_PROGRESS** — `interface-vision` / `t-156`: Task has remained review for 13 days.
+- **STALE_IN_PROGRESS** — `interface-vision` / `t-156`: Task has remained review for 14 days.
 - **STALE_CLAIM_FIELDS** — `kind-economy` / `t-011`: status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kind-economy` / `t-017`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kind-robots` / `t-139`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
@@ -148,8 +148,8 @@ _None._
 - **STALE_CLAIM_FIELDS** — `mandarin-tutor` / `t-030`: status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed.
 - **STALE_CLAIM_FIELDS** — `memory-dungeon` / `t-029`: status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed.
 - **IN_PROGRESS_WITHOUT_TIMESTAMP** — `playbook-kit` / `t-026`: Claimed/review task has no parseable updated timestamp.
-- **STALE_IN_PROGRESS** — `shifting-desks` / `t-046`: Task has remained review for 15 days.
-- **STALE_IN_PROGRESS** — `shifting-desks` / `t-049`: Task has remained review for 13 days.
+- **STALE_IN_PROGRESS** — `shifting-desks` / `t-046`: Task has remained review for 16 days.
+- **STALE_IN_PROGRESS** — `shifting-desks` / `t-049`: Task has remained review for 14 days.
 - **IN_PROGRESS_WITHOUT_TIMESTAMP** — `slime-city` / `t-074`: Claimed/review task has no parseable updated timestamp.
 - **POSSIBLY_UNNECESSARY_GATE** — `tzaddik-gallery` / `t-013`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
 - **SOFT_NEEDS_HUMAN** — `zuzu-lair` / `t-006`: needs-human has no obvious hard-gate marker; consider returning it to ready, setting soft_gate: true, or documenting the actual gate.
