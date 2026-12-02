@@ -539,10 +539,10 @@ tasks:
   - id: t-024
     milestone: m6
     title: "Gen-2 art round 1: overworld maps, far skies, arrival vistas, level types, Pip key poses"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
-    updated: '2026-12-02T16:51:38Z'
+    updated: '2026-12-02T18:48:11Z'
     note: |-
       art/GEN2-ROUND-1.yaml (36 subjects x krea2/zimage = 72 cells) submitted 2026-10-22 through scripts/sweep_art_ledgers.py (auto_submit). Done when every cell is DONE, reviewed in the ledger (keep/reroll with a reason) and the keepers are exported to the media host for t-011/t-021.
       2026-10-22 review of the first 14 renders: the Z-Image overworld maps are excellent (SMB3-style painted maps with empty clearings, a fortress, cottage and waterfall trail); far skies and arrival vistas also keep. Next: when the round is DONE, review the rest in the ledger, export keepers to the media host, and author per-map node coordinates matched to each plate's clearings so savePlumberOverworld.ts draws the painted map instead of the code-drawn land.
@@ -554,6 +554,9 @@ tasks:
       Verified kind_robots#6403 merged at e41704976d623b1348350f1f04d4d372fb833cb7; 19 successful exact-head checks on 197261df49825c42b546fe55d9863e4c69f26812, one skipped. Five Bluebell art runtime slots, parallax and fallback tests shipped; media export/delivery and rendered verification, remaining worlds and poses stay open. Three missing sprites queued in art-prompts.yaml at 74e4be746fcb16d9594266b3f45e266ac04a282c. Production unverified.
 
       2026-12-02 PT: Bluebell keepers delivered through POST /api/admin/save-the-plumber/art-deliver (dry-run first, then write+curated): sky 43389/251324, vista 43391/251325, fortress 43435/251347, Hush House 43438/251373, Valve Chapel 43440/251374 all "written". Each /images/arcade/save-the-plumber/{skies/world-1,vistas/world-1,level-types/fortress,hush-house,valve-chapel}.webp serves 200 image/webp with SHA-256 matching the endpoint digest. Production render checked with Playwright: stage 1-1 Rainy Courtyard draws the painted World 1 sky and the vista loads; fortress/interior plates are served but not yet seen in-stage. Remaining: other worlds' skies/vistas, Pip poses (t-025) and GEN2-ROUND-1-FIXES keepers. No new scope.
+    owner: worker
+    claimed_by: 2026-12-02T19:40:00Z-plumber-w28-media-r3k
+    claimed_at: '2026-12-02T18:48:11Z'
 
   - id: t-025
     milestone: m6
