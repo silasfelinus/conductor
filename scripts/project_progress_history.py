@@ -4,6 +4,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import json
 import subprocess
+import sys
 import urllib.request
 
 import yaml
@@ -47,10 +48,31 @@ def open_game_masters(root=ROOT):
             break
     else:
         raise RuntimeError("Master issue pagination limit exceeded")
-    return {
-        slug: url for slug, url in index.items()
-        if slug not in NON_GAME_MASTERS and int(url.rsplit("/", 1)[1]) in numbers
-    }
+    return select_game_masters(root, index, numbers)
+
+
+def select_game_masters(root, index, open_numbers):
+    """Keep active indexed games visible even if their issue was closed early."""
+    overrides = yaml.safe_load((root / "project-overrides.yaml").read_text())["overrides"]
+    active = {entry["slug"] for entry in overrides if entry.get("status") == "active"}
+    masters = {}
+    for slug, url in index.items():
+        if slug in NON_GAME_MASTERS:
+            continue
+        if int(url.rsplit("/", 1)[1]) in open_numbers:
+            masters[slug] = url
+        elif slug in active:
+            path = root / "projects" / slug / "roadmap.yaml"
+            try:
+                counts = task_counts(yaml.safe_load(path.read_text()) or {})
+                unfinished = counts["done"] < counts["total"]
+            except (OSError, ValueError, TypeError, AttributeError, yaml.YAMLError):
+                unfinished = True
+            if unfinished:
+                print(f"Warning: active game {slug} has a closed or unlisted master issue",
+                      file=sys.stderr)
+                masters[slug] = url
+    return masters
 
 
 def rolling_cutoffs(now, days=14):
@@ -90,9 +112,16 @@ def history(root=ROOT, days=14, now=None, slugs=None, rolling=False):
         for slug, path in paths.items():
             blob = blobs.get(path)
             if blob and blob not in counts_by_blob:
-                counts_by_blob[blob] = task_counts(
-                    yaml.safe_load(git(root, "cat-file", "blob", blob)) or {}
-                )
+                try:
+                    counts_by_blob[blob] = task_counts(
+                        yaml.safe_load(git(root, "cat-file", "blob", blob)) or {}
+                    )
+                except (yaml.YAMLError, TypeError, AttributeError, ValueError) as exc:
+                    # A broken historical roadmap is not a zero, and must not
+                    # erase the other projects or dates in the report.
+                    print(f"Warning: invalid roadmap {path} at {sha} (blob {blob}): {exc}",
+                          file=sys.stderr)
+                    counts_by_blob[blob] = None
             series[slug].append(counts_by_blob.get(blob))
     payload = {"sourceCommitSha": source, "dates": [day.isoformat() for day in dates], "series": series}
     if rolling:
