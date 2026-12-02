@@ -522,7 +522,7 @@ tasks:
     milestone: m3
     title: "Ship 48 power-specific playable origin opening battles"
     status: ready
-    updated: '2026-11-29T20:34:00Z'
+    updated: '2026-12-01T23:48:00Z'
     depends_on: [t-005, t-017, t-032, t-033]
     passes: 0
     stakes: reversible
@@ -580,6 +580,10 @@ tasks:
       KR ecc396638a126d5888124c3ec04036e8ad4722ce extracts the existing earned origin playthrough driver and adds the nine bespoke early origins, including dynamic legal ally targeting for Valcourt and the clocktower timing mechanic. Asserts the 96 attempts exactly match the canonical 48-stage by two-allegiance matrix and the 48 unique verified arena images. Prior verified baseline 74/78 wins. Full runtime CI pending; no new wins claimed; failures and rendered acceptance remain open.
 
       KR #6153 merged 28319edf8aeba59b6522ac29eb782f0ef3148efb; exact head b3b6a38 all substantive checks green. Job 141329850330 reports 88/96 wins from real spawns, 44/48 stages won in both roles. Ferris Wheel, Bell and Door, Probability of Panic, Equation That Escaped fail in both roles. Partial; origin remediation remains.
+
+      KR 2ef1f1c02520e1de0a33a37f32fc7a09a0fa5578 preserves the original 96 earned origin runs and retries failures with cover-aware movement, adjacent rescue positions, hunkering and combat-first alternatives across four deterministic seeds. Logs every result, intervention, evacuations, surviving squad and turn; protects the previously verified 88 cases. No difficulty changes or forced outcomes. CI pending; do not count new victories or close t-021 without actual results and remaining acceptance.
+
+      KR #6330 merged 5efe8cd2da76562f7792fa40b1ab96641b442e77; all nine exact-head workflows passed on 1e944879, dedicated job 143058377925 confirms 96/96 earned victories, strict regression now enforced. Remaining alternate choice consequences and full origin acceptance; return ready.
   - id: t-022
     milestone: m3
     title: "Build 48 villain-owned lairs with changing tactical environments"
@@ -763,7 +767,7 @@ tasks:
     milestone: m3
     title: "Magic: build eight distinct playable villain lairs"
     status: ready
-    updated: '2026-11-30T21:08:00Z'
+    updated: '2026-12-01T23:48:00Z'
     depends_on: [t-004, t-005, t-017]
     passes: 0
     stakes: reversible
@@ -777,11 +781,15 @@ tasks:
       KR b90600c3e6677848ce1f9f0c2c398613657d4a0d adds explicit canonical lair owner in stage snapshot, fields all 48 owners with their one-hit named captain and species member, retains existing specialist crew behaviors where available, generic attacks otherwise, preserves legacy save reconstruction and strict share/save validation. Tests cover both perspectives and legacy snapshots. CI pending; distinct lieutenant encounters, remaining specialized crew/phase mechanics, verified original art and earned acceptance remain. Partial return ready.
 
       KR #6225 merged 3e7f710df68870e11e0145502d793dad5de4e430; exact head 9b19b5af all substantive checks green, Prettier autofix skipped, branch janitor cancelled. Canonical owners and named crews now fielded in all 48 lairs. Partial; original art, specialized phase/crew mechanics, lieutenants and earned acceptance remain.
+
+      KR 0f5093541b724ce79439405e231bef3a6b204a6a attaches all 48 dedicated lair paintings through the existing verified receipt override, preserving all 48 origins. Independently checked six private ledgers for matching DONE job/image and VERIFIED byte proof, 1152x768, blank check, hash and unique IDs. Existing exact-head Tactics log job 143052146204 verifies 64/64 Magic earned lair victories. New registry CI and rendered acceptance pending; partial until remaining t-038 mechanics and acceptance are verified. No duplicate jobs.
+
+      KR #6331 merged 2930b7ed353ac81724d858e99e5dbd85fc1467c6; all nine exact-head workflows and 14 substantive checks green on 0f509354, autofix skipped. All 48 lair paintings and existing 48 origins wired through verified private receipts. Magic 64/64 earned wins previously confirmed. Remaining specific phase mechanics and rendered acceptance; return ready.
   - id: t-039
     milestone: m3
     title: "Technology: build eight distinct playable villain lairs"
     status: ready
-    updated: '2026-11-30T00:47:00Z'
+    updated: '2026-12-02T00:18:00Z'
     depends_on: [t-004, t-005, t-017]
     passes: 0
     stakes: reversible
@@ -791,6 +799,10 @@ tasks:
       KR dc5484b6cb2d3114512934f50b0181ee1ca4c286 adds eight Technology lair maps with four hold objectives, three rescue objectives and one survive objective, authored timed hazards, secrets, cinematic choice branches and existing temporary painted plates. Adds real stage creation, both perspectives and save/load assertions. CI pending; canonical owner/crew placement, bespoke machinery mechanics, original artwork, launcher and earned acceptance remain. Partial return ready.
 
       KR #6188 merged 46e0d5fb4b4ed69dbe925c0d52e5ae6abde746dc; exact head c255e1f all substantive checks and prune green. Eight maps and both-perspective save assertions. Conductor #8233 merged dedicated art requests. Remaining original receipts, owner/crew placement, bespoke mechanics, launcher and earned acceptance.
+
+      KR b1217ee60ad5839e4f1ebe37031df27081e6d3e2 extends the real-action lair matrix to eight Technology arenas, 64 attempts including survival, hold and rescue objectives, cinematic choices, exactly-once effects, ending branches and save checks. No forced outcomes. Prior merged #6331 supplies verified lair paintings; canonical owner/crew and menu already integrated. CI pending; remaining specialized phases and earned/rendered acceptance must be verified before closing.
+
+      KR #6336 merged as ba2c28f51c7676f411bde4bf963f85caa5fad119; all nine exact-head workflows passed, including dedicated Tactics. Technology real-action and cinematic coverage landed. Remaining specialized phases and earned/rendered acceptance must be verified; partial, not done.
   - id: t-040
     milestone: m3
     title: "Mutant: build eight distinct playable villain lairs"
@@ -986,11 +998,8 @@ tasks:
   - id: t-055
     milestone: m3
     title: "Implement fixed-cast storyteller framework and complete idiot-narrator pilot"
-    status: claimed
-    owner: worker
-    claimed_by: 20261201T2151Z-evt-t055-91d3c682
-    claimed_at: '2026-12-01T21:51:00Z'
-    updated: '2026-12-01T21:51:00Z'
+    status: ready
+    updated: '2026-12-02T00:19:00Z'
     depends_on: [t-030, t-031]
     passes: 0
     stakes: reversible
@@ -1000,6 +1009,14 @@ tasks:
       Partial increment: KR a2723c2770315e26cacf7e515bc1322871b5cf3e implements Monolith vs Cornerstone early Groundtruth/Sterling selection in the illustrated campaign setup, swaps designated combat identities and preserves Granny Mayhem/Rebar, records the chosen identity through saved chapters/retry/validation and adds both storyteller opening voices. Legacy casts unchanged. Six extracted cast assertions passed; integrated four configurations x six chapter regression uses synthetic earned checkpoints and is pending CI. Remaining full narrator/relationship scripts, actual earned full-run pilot, all other candidate pairs and host RPG integration. Return ready after merge, not done.
 
       KR #6316 merged 78cc2cb46cda9908d46f2837f43b3e13028c8d27; all ten exact-head workflows completed successfully on 88f540072be315d2ddb80ddc590f96106f26b3b9 including Every Villain Tactics, typecheck, contract tests and branch janitor. Partner choice and opening speakers shipped; resume full six-chapter pilot narration, relationship context and earned acceptance. Partial return ready.
+
+      Partial increment KR 05214fae74e27d83db6c49a1af59a4410097a70b: 144 distinct authored Monolith pilot lines across six chapters, two characters and both alignments with opening, pressure, three outcome and defeat registers; selected partner normally primary, Sterling opposing-primary in villain/Groundtruth branch. Both speakers feed actual scene presentation and earned chapter accounts; opposing defeat testimony does not claim their own loss. Legacy/other routes unchanged. Isolated authored matrix check 144/144 unique nonempty entries; regression matrix and runtime CI pending. Remaining romance/relationship context, earned finale-specific writing, actual full-run playtests and host mapping. Return ready after merge.
+
+      KR #6329 merged 1edd053c9ca46064408a16e6f22bf6e20b0b9b77; all required exact-head implementation workflows passed. 160 authored chapter/finale passages and typecheck repair shipped. Remaining relationship context and earned pilot QA. Partial return ready; no task completion claimed.
+
+      Partial KR e1fb737ddd45b80e4cc1f86dba79920e99d8a94b: 16 character-specific relationship passages, identity-scoped explicit context on opening and earned finale selectors; no implicit romance or opponent leakage. Isolated 48 assertions on extracted selector with stub cast passed. Added actual four-configuration pilot campaign combat harness using legal moves, real victory only, retry and checkpoint verification, logs honest completed chapters and finale without forcing success. Runtime CI pending; host must supply actual relationship context and embedded stage mapping, plus earned wins and visual acceptance still required. Return ready unless full scope verified.
+
+      KR #6338 merged as 649e3b87f2952fb265deb7bc302f7a6d0ecd4ab0 after nine exact-head workflows passed. Relationship-scoped narrator testimony and earned pilot harness landed. Host wiring, embedded encounter mapping, complete earned pilot and visual acceptance remain; partial, not done.
   - id: t-056
     milestone: m3
     title: "Accident: rewrite eight fixed-cast campaigns as character-narrated stories"

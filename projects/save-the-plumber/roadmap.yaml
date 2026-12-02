@@ -682,7 +682,9 @@ tasks:
   - id: t-031
     milestone: m6
     title: "Gen-2 2-1: Floating Wharves"
-    status: ready
+    status: review
+    claimed_by: 20261201T222626Z-plumber-t031-market-6c83af
+    claimed_at: '2026-12-01T22:26:26Z'
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -711,7 +713,9 @@ tasks:
       s, so the 3-6 min level length is unmet campaign-wide (also relevant to t-021 World 1).
       Partial scope, back to ready. Remaining: level length or route expansion toward the 4
       min target, painted market art and device evidence. Production deployment unverified.
-    updated: '2026-11-29T20:05:00Z'
+
+      Conductor branch worker/save-the-plumber-t-031-market-6c83af at 011d8d3e2ad7d828eac1ffb6de7fd20ca79d5343 adds auto-submit Krea 2 market art ledger with a painted fish stall and full/empty Gurgle barrel poses, exact runtime destinations. Kind Robots same branch at 0c627b312e9b945f22008b42977f447168cedd84 draws the stall behind gameplay (omits it in high contrast) and swaps barrel sprites on hatch, preserving fallback and live bubble cue. Audited existing ledger keys and scoped diffs. Render, keeper review, delivery, CI and device evidence pending; no ArtJob IDs yet. Partial t-031; duration and art acceptance remain. Both PRs must be reconciled before returning to ready.
+    updated: '2026-12-01T22:28:44Z'
     owner: worker
     implementation_pr: 'silasfelinus/kind_robots#6171'
   - id: t-032
@@ -832,12 +836,9 @@ tasks:
   - id: t-039
     milestone: m6
     title: "Gen-2 3-1: Apricot Slope"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
-    claimed_by: 20261201T043340Z-plumber-harvest-8cbb6d
-    claimed_at: '2026-12-01T04:33:40Z'
-    updated: '2026-12-01T04:38:17Z'
+    updated: '2026-12-01T22:26:00Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -848,6 +849,8 @@ tasks:
       Verified merged kind_robots#6238 at 4d6354e4; exact head 3c04985c has 18 successful checks and skipped autofix, including maker-contract and branch prune. Hollow trunk delivered; remaining picker's ladder, canopy Gear chain, Harvest Wind, length, art and device acceptance. Partial, return to ready.
 
       App branch worker/save-the-plumber-t-039-harvest-8cbb6d at d71b7814 adds a sealed harvest chute, repeating four-fruit downhill wave, bounce-gated Pearl and cleanup, retaining ordinary springfruit and hollow trunk. Input regression covers tap, moving wave, bounce and reward; room geometry and exact diff inspected. Runtime CI pending. Partial t-039: course-wide fruit avalanche, picker ladder/checkpoint, canopy Gear chain, spring-hare cliff replay, first-clear timing, original art and device acceptance remain.
+
+      Verified kind_robots#6308 merged at 6acc9ad70f2fb741d34f9c5e677571c298032e72; exact head d55abe86f558978c98ccc2d89dd32f0458618c76 has 19 successful checks and one skipped. Harvest Wind chute, repeating fruit wave and bounce-gated Pearl delivered. Partial scope, back to ready; course-wide avalanche, picker ladder/checkpoint, canopy Gear chain, cliff replay, duration, artwork and device acceptance remain. Production unverified.
   - id: t-040
     milestone: m6
     title: "Gen-2 3-2: Rootcellar"

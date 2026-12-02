@@ -1618,3 +1618,108 @@ tasks:
 
       Full history: projects/slime-city/HISTORY.md#t-092
     updated: '2026-12-01T15:30:00Z'
+  - id: t-093
+    milestone: m4
+    title: 'Move settings beside mute and fit the settings console in one viewport'
+    status: review
+    owner: worker
+    claimed_by: 20261201T2348Z-slime-city-t093-a67b
+    claimed_at: '2026-12-01T23:48:00Z'
+    updated: '2026-12-01T23:49:00Z'
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: |-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. Remove the VS-specific settings entry; retain accessibility, sound, deck format, dashboard pin and guarded reset. Verify shared Play/Admin surface and compact widths.
+
+      Moved the illustrated settings control beside mute and implemented three bounded settings panes, return-to-prior-view, and source contract tests. Preserved the existing in-fight quick accessibility controls. Branch worker/slime-city-t093-a67b head 3375680; CI and device QA pending.
+  - id: t-094
+    milestone: m3
+    title: 'Tower run state and three starting modifiers with actual combat effects'
+    status: review
+    owner: worker
+    claimed_by: 20261201T2345Z-slime-city-t094-c9e4
+    claimed_at: '2026-12-01T23:45:00Z'
+    updated: '2026-12-01T23:46:00Z'
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: |-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. Version the run and validate legacy saves. Seed exactly two beneficial and one harmful modifier, apply their effects to actual Tower-only battles, and test deterministic refresh behavior.
+
+      Implemented seeded distinct two-good/one-bad modifiers with actual boss and opening-hand effects, legacy save validation and Tower-only replay terms; branch worker/slime-city-t094-c9e4, head 9b21225. Art remains t-098. CI and implementation PR pending.
+  - id: t-095
+    milestone: m3
+    title: 'Art-first twelve-floor Tower map and branching nonfight encounters'
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-094]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
+      Render climb, branches, progress and encounter art; implement real merchants, card removal, clinics and modifier nodes, with persisted choices.
+  - id: t-096
+    milestone: m3
+    title: 'Tower post-fight card drafting and run-local deck economy'
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-094]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
+      After wins offer three cards or skip; append to a run deck with bounded legal draws, distinct instances or distinct card choices, and run-only currency; never alter saved Alliance or account inventory.
+  - id: t-097
+    milestone: m3
+    title: 'Permanent Tower victory relics and one-relic loadout'
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-094]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
+      Award once only on complete victory, persist unlocked relics separately from old run relics, and allow selecting at most one before a future run. Implement and test the two owner-specified relics: remove three starting run cards, or start with two cards at level 2. Persist selections and actual combat effects, including refresh safety.
+  - id: t-098
+    milestone: m4
+    title: 'Generate and deliver Tower modifiers, relics and encounter artwork'
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-094]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
+      Create priority-1000 ArtJob ledger for original gutterglam modifier/relic/event art. Curate, wire, verify URLs; do not close on queue alone.
+  - id: t-099
+    milestone: m4
+    title: 'Full Tower roguelike integration and end-to-end device QA'
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-095, t-096, t-097, t-098, t-100]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
+      Verify twelve-floor runs with multiple fights and noncombat encounters, moral/action outcomes, card gifts/removal/upgrades, both deck-altering starting relics, save compatibility, refresh idempotence and no leakage into account rewards; verify phone/tablet/desktop/XL.
+  - id: t-100
+    milestone: m3
+    title: 'Author and implement illustrated narrative encounters and deck-event variants'
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-095, t-096]
+    playtest_iteration: true
+    note: >-
+      Owner follow-up 2026-12-01 PT: repeated battles, art-based encounters with
+      multiple morality/action choices leading to rewards or harmful effects,
+      and encounters for gaining or removing cards, including gifts offering
+      two or three cards. See TOWER-ASCENT-2026-12-01.md for provisional content
+      targets and persistence rules. Implement real branch outcomes, distinct
+      event illustrations through t-098, run-local card choices and deterministic
+      path generation with multiple fights and noncombat encounters. Coordinate
+      the event art list with t-098 before generation. No deployment or account
+      economy change authorized.
