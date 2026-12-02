@@ -1781,7 +1781,7 @@ tasks:
   - id: t-108
     milestone: m8
     title: "Burrow Buddy depth slice 3: Autumn, Winter and the deep"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-107
@@ -1797,10 +1797,9 @@ tasks:
       Kind Robots #6393 merged e1b59bba90f56dca2878fb47d28e1d113758a5a2; all substantive final-head checks passed, prune passed, autofix skipped. Frost spiders and snow voles landed. Remaining root worm, termite crew, autumn/winter bosses, Warm Deep/escape, Golden Seeds/Greenhouse, endings, Second Year and continuous campaign acceptance. Return to ready, partial.
 
       PARTIAL t-108: worker/kr-arcade-t108-autumn-9f37c2 at 7decab7954bbd87380c71fcee184b3bb71a2b862 adds segmented root worms, queen-led three-termite crews, telegraphed chewing of actual slump support cells, authored Autumn rosters and engine regressions. Exact-head CI pending. Remaining Autumn/Winter bosses, Warm Deep and escape, Golden Seeds/Greenhouse, endings, Second Year and continuous acceptance. Return to ready after verified partial merge.
-    updated: '2026-12-02T21:46:00Z'
-    owner: worker
-    claimed_by: 20261202T213800Z-krarcade-t108-9f37c2
-    claimed_at: '2026-12-02T21:38:00Z'
+
+      Kind Robots #6420 merged 3c0cebc8d925c8d5a7d02212f7e72e44a975cde6. Exact head 7096803ce9b137e820a9b271ce4f4079d6649eb8: all 16 substantive checks green, optional autofix skipped, run 46979248625 passed Burrow Buddy engine, Spring pilot and Chromium contract. Autumn enemy mechanics landed. Partial: remaining Tangle, Grandmother Glacier, Warm Deep/escape, Golden Seeds/Greenhouse, endings, Second Year and continuous campaign acceptance.
+    updated: '2026-12-02T22:18:00Z'
 
   - id: t-109
     milestone: m8
@@ -2032,27 +2031,22 @@ tasks:
   - id: t-124
     milestone: m8
     title: "Cocoa Counter depth slice 3: Moonbase Milk Bar and Clocktower Tea Room"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: t-123
-    note: |-
-      CABINETS.md section 21, Cocoa Counter (Tapper riff), slice 3 of 5: Moonbase Milk Bar and Clocktower Tea Room. The upgrade is "The Cozy Cafe Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug cocoa-counter). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: >-
+      CABINETS.md section 21, Cocoa Counter (Tapper riff), slice 3 of 5: Moonbase Milk Bar and Clocktower Tea Room.
 
-      worker/kr-arcade-t124-venues-4c97ef implements Moonbase and Clocktower shifts, low-gravity and conveyor/turntable counters, five patron behaviours, both three-phase regulars, two bonus games, music, skins and staged engine regressions. Candidate for full t-124 close after green CI and real rendered acceptance; do not mark done on implementation alone.
-
-      Kind Robots #6399 merged a0828ae6f6ed07f9618e4cb7f10b24e207f46634 after all substantive final-head checks passed. Venues three and four landed. Targeted Chromium coverage and continuous playable tour/pilot proof not yet verified; finish acceptance before closing t-124. No human gate.
-
-      After the venue implementation in Kind Robots #6399, staged actual-cabinet Chromium captures at 390/768/1440 and an uninterrupted input-only tour cover both new venues, the six boss phases, both bonuses, and four golden mugs. The acceptance branch also corrects the Endless order test for the new rotation. Open the Kind Robots acceptance PR and verify latest-head CI and merge before closure.
-    updated: '2026-12-02T20:56:37Z'
-    owner: worker
+      Full history: projects/kr-arcade/HISTORY.md#t-124
+    updated: '2026-12-02T22:18:00Z'
     claimed_by: 20261202T204950Z-cocoa-acceptance-f281
     claimed_at: '2026-12-02T20:50:04Z'
 
   - id: t-125
     milestone: m8
     title: "Cocoa Counter depth slice 4: Campfire Canteen and the Rainbow Diner"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-124

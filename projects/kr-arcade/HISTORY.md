@@ -1686,3 +1686,17 @@ worker/kr-arcade-t115-spirits-8d3e71 adds Nimbus and Monsoon Drummer at waves 5/
 
 Kind Robots #6412 merged as 538dadcf4498963027aeafc976e12bfb27e99baa. Exact head 2362e19521be86084bac868a26b8a0fd241c6855: all 17 substantive checks completed successfully, optional autofix skipped; Arcade Cabinet Browser Contracts run 46968591306 explicitly passed Rain Catcher first two gardens and Storm Spirits. Prior #6410 covered harvest/Greenhouse; first two gardens complete. No production deployment verified.
 <!-- note:end t-115 -->
+
+## t-124 — Cocoa Counter depth slice 3: Moonbase Milk Bar and Clocktower Tea Room
+
+<!-- note:begin t-124 -->
+CABINETS.md section 21, Cocoa Counter (Tapper riff), slice 3 of 5: Moonbase Milk Bar and Clocktower Tea Room. The upgrade is "The Cozy Cafe Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug cocoa-counter). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+worker/kr-arcade-t124-venues-4c97ef implements Moonbase and Clocktower shifts, low-gravity and conveyor/turntable counters, five patron behaviours, both three-phase regulars, two bonus games, music, skins and staged engine regressions. Candidate for full t-124 close after green CI and real rendered acceptance; do not mark done on implementation alone.
+
+Kind Robots #6399 merged a0828ae6f6ed07f9618e4cb7f10b24e207f46634 after all substantive final-head checks passed. Venues three and four landed. Targeted Chromium coverage and continuous playable tour/pilot proof not yet verified; finish acceptance before closing t-124. No human gate.
+
+After the venue implementation in Kind Robots #6399, staged actual-cabinet Chromium captures at 390/768/1440 and an uninterrupted input-only tour cover both new venues, the six boss phases, both bonuses, and four golden mugs. The acceptance branch also corrects the Endless order test for the new rotation. Open the Kind Robots acceptance PR and verify latest-head CI and merge before closure.
+
+Kind Robots #6419 merged 6f38060475a2949588eb0ae36b6038d7e9f8193d. Exact head efeecd340133f4cc0bc5cf865185423affd70b19: all 17 substantive checks successful, optional autofix skipped; run 46980700091 explicitly passed continuous four-venue tour and actual cabinet Moonbase/Clocktower browser acceptance. Prior #6399 landed the venues. Complete t-124; no deployment verified.
+<!-- note:end t-124 -->
