@@ -1646,3 +1646,21 @@ worker/kr-arcade-t113-finish-3e71ca adds selectable Bolt/Rivet/Gizmo with differ
 
 Reviewer close-out: Kind Robots #6401 merged (squash 4ab94574) after all 16 substantive final-head checks on 884adb43 passed (one expected Prettier autofix skip). The red Chromium check was a test-locator bug: multi-seat cabinets move .cabinet-screen out of #cabinet, so the three-seat screenshot now targets '.cabinet-screen canvas'. Rendered three-seat acceptance passed in real Chromium (CI and locally; seat two and three move independently, Bolt, Rivet and Gizmo render with their own d-pads, Fix-Off starts). With #6374 medals and #6392 Rush Hour/Postcard Run, the full slice 4 scope has landed.
 <!-- note:end t-113 -->
+
+## t-101 — Rover Ramble depth slice 4: Championship, Tandem and modes
+
+<!-- note:begin t-101 -->
+CABINETS.md section 15, Rover Ramble (Moon Patrol riff), slice 4 of 4: Championship, Tandem and modes. The upgrade is "The Five Moons Rally". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug rover-ramble). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+PARTIAL t-101: Kind Robots worker/kr-arcade-t-101-20261202-rover-6df19c42 implements Tandem seat controls and persistent ranked-score exclusion. Return to ready after merge, not done: Championship, Time Attack, Endless and medal board remain.
+
+Kind Robots #6387 merged at 1a0cad1bf15cc64d39d7ae9d7d65aa12e5bb12fa; final head de2d5f9311cae0364daf5b479b66c3d583364d42, 17 substantive checks passed, autofix skipped. Tandem landed. Partial only: Championship, Time Attack, Endless and medal board remain. No deployed verification.
+
+worker/kr-arcade-t101-modes-2a74d1 implements Championship, gold ending, moon Time Attack, ranked Endless Ramble and persistent per-letter split/stamp board. Tandem was merged in #6387. Review against full t-101 scope and close only after substantive CI and rendered acceptance pass; do not mark done on implementation alone.
+
+Kind Robots #6397 merged 4675e4d6e6f0a88fef4b2a1966d7867642b029bd, final head 87bf59f866d02daf4b14e2c6fd78d36c1fd823e5; all substantive checks succeeded, optional autofix skipped. Gameplay modes landed. Remaining explicit CABINETS.md last-slice acceptance: registry blurb/howTo, games.yaml catalog entry, targeted Chromium screenshots of the mode menu, medal board and rendered modes; verify pilot and then close t-101, not another gameplay expansion.
+
+worker/kr-arcade-t101-acceptance-8a2f63 fills earlier missing Big Tumble Guardian, makes full-train Time Attack stamp attainable, replenishes Endless turret, updates registry, and exercises all five Guardians and replay screens through Chromium. Catalog update companion PR required. Full t-101 closure after both PRs land green, mode screenshots and pilot pass.
+
+Full Rover Ramble final slice verified. Tandem landed in kind_robots#6387; Championship, Time Attack, Endless and medals landed in #6397. #6411 merged at 9f4c73105a7218d738d5fb90534a01c7946fbd33 with all 16 substantive checks passing at head 841b59fb6a32453b0942913717c0ac1d863edb05. Catalog companion conductor#8362 merged 8bd967ca9f2c4dd4ca37404ba010ecaace381935 with all 22 substantive checks passing. Deterministic pilot, Rime/Cinder and Prism/Far Side continuous replays passed. Exact-head local Chromium rerun covered 26 sections, all five Guardians, menus, medals, replay modes and the golden ending at 390/768/1440; inspected representative images at each width. Production deployment and human playtesting remain separate.
+<!-- note:end t-101 -->
