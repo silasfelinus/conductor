@@ -20,3 +20,7 @@ Asked in the same session, Silas chose: wipe every account's opened cards once a
 - The six faction starters stay free to play. A deck's own faction starter cards are free to it; every other card (another starter's cards, mercenaries, everything else) must be opened first.
 - A deck: 20 distinct cards, its starter faction (boss and one power), at most one other faction, plus mercenaries.
 - Implemented in kind_robots#6404 (collection edition 3). Supersedes the 2026-12-01 "base is exactly the six starter decks (120 owned)" collection reset. t-106's "random unowned card" draws from this purged collection.
+
+## Collection edition 4 (owner, 2026-12-02 PT, supersedes the edition-3 purge)
+
+"Users should have all start cards. So they have 120 to begin (all 20 of their faction cards) and the meat packs again block those starter cards." Implemented in kind_robots#6416: every account owns BASE_CARD_IDS, cards opened under edition 3 stay, and packs deal only non-starter cards. Smog Moth left the Bloodfairies starter for packs; the Escape Crab is the guest. t-106's "random unowned card" draws from the non-starter pool.
