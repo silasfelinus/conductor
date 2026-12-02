@@ -376,14 +376,14 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261202-plumber-t021-rainy-5e9d2b
     claimed_at: '2026-12-02T22:27:45.061Z'
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-12-02T22:27:45.061Z'
+    updated: '2026-12-02T22:28:39.780Z'
     note: |-
       Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
 
@@ -520,6 +520,8 @@ tasks:
       App commit a0525e1fad06005a33ef7c914e888eea4805922f, planned branch worker/save-the-plumber-t021-rustbolt-9f2c7a. Rustbolt Keep expands from 122 to 1274 columns, eight forge bays with differing stair sequences, conveyor strips, 16 piston/lateral lift routes, upper token shelves, phased pistons, optional vents and two extra checkpoints. Original key chambers, press Gear, Assembly Line and Foreman Flange arena preserved. Actual-input shared approach now used in timing and map progression regression; asserts arena reached, no deaths, checkpoints, then existing boss counter replay. Four-file scoped change; source verified against Git blobs, runtime and measured timing pending CI. Partial World 1 scope; no new tasks.
 
       kind_robots#6418 merged at 4bab487afc90317a9471a640d615ae2dbbc3cdfb. Exact head 6ce3e334ddd8bd4571a59ca5eca8b08b108d95a6: all applicable checks passed, autofix skipped, branch prune passed. Steam vent-aware input replay passes no-death traversal, checkpoints and boss; measured expert clear 139.6s versus 22.1s, meets 120–180s target. Remaining Rainy Courtyard, Copper Greenhouses, Buried Meter, Pump Tower and art/device acceptance. Production unverified.
+
+      App commit fe850f4d6bb917166d239667a3168f92ae77e32f, planned branch worker/save-the-plumber-t021-rainy-5e9d2b. Rainy Courtyard expands from 322 to 1258 columns through six authored garden stretches with varied bank heights, slopes, jump rises, pumpbugs, timed vents, elevated token paths and three checkpoints. Preserves original cellar, rusted gutter valve/Golden Gear, Rain Stands Still and downhill pumpbug finale by shifting its rush metadata. Full-route expert replay and no-death assertion added alongside existing finale regression. Two-file scoped diff, source matched Git blobs; timing and runtime CI pending. Partial t-021; no new scope.
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2–4: campaign segment acceptance"
