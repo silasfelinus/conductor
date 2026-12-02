@@ -1997,3 +1997,13 @@ kind_robots#6334 merged at c7c66b65e3839b65107983c6ba1659289c812c06. Verified la
 <!-- note:begin t-083 -->
 Silas, 2026-12-01 PT: "I want sound effects when character cards come out and take damage/hit opponent, with adjustments for level. That's a lot of sound effects." Secondary to t-082. Plan: per-crew event families (enter, hit, hurt, defeat) with L1/L2/L3 intensity layers rather than one file per card; extend stores/slimeCitySound.ts and its gesture-safe mixer; render short cues through the ACE-Step ArtJob path (10 s minimum, trimmed at ingestion, as the Arcade pipeline does) or a dedicated SFX engine if one is staged on the relay. Respect the existing sound toggle and reduced-motion settings. DONE 2026-12-02: kind_robots#6346 merged. Built on the existing WebAudio synth instead of rendered files (instant, deterministic, testable): a hurt cue per crew, and slimeLevelNotes() layers L2 (octave-down double, crack) and L3 (plus 55 Hz sub and shimmer) onto every summon, strike, style and hurt cue, inside the never-loud two-second budget. The board diff plays entry at the played level, hits at the attacker's level and hurts for survivors at their own level; KOs stay KOs; PvP seats hear only their own levels. Defeat stays the shared KO squelch. A CPU match now plays 22 distinct cues (was 14). Effects and mute switches still govern all of it. Next only on Silas's listen: retune any crew he flags.
 <!-- note:end t-083 -->
+
+## t-097 — Permanent Tower victory relics and one-relic loadout
+
+<!-- note:begin t-097 -->
+Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. Award once only on complete victory, persist unlocked relics separately from old run relics, and allow selecting at most one before a future run. Implement and test the two owner-specified relics: remove three starting run cards, or start with two cards at level 2. Persist selections and actual combat effects, including refresh safety.
+
+Implemented five victory relics, single loadout, selected run-card removal and level-two cards in actual Clash, persisted battle replay, once-only unlocks and regression tests. Kind Robots commit 9894bcedc7409a39689747f1869a362a6e500760; CI and device QA pending.
+
+Kind Robots PR #6357 merged at dfc7373a272724ed4294e9d009d8a54d690d280a after all latest-head workflow runs and applicable check runs passed. Permanent relics and replay regression coverage delivered. Full device QA remains in t-099.
+<!-- note:end t-097 -->
