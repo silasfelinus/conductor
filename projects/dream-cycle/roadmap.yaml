@@ -774,3 +774,20 @@ tasks:
     rearming. Record daily_last_checked and daily_last_completed accurately.
     Retry same dated identities without creating duplicates; no paid authoring,
     secrets, public release or game changes. See SLIME-CITY-DAILY.md.
+- id: t-045
+  milestone: m4
+  title: 'Verify t-041 against the shipped kind_robots progress-history route and close or narrow it'
+  status: ready
+  owner: null
+  passes: 0
+  stakes: reversible
+  depends_on: []
+  note: >-
+    Filed by the 2026-12-02 site audit (projects/global-ui/AUDIT-REPORT-2026-12-02.md). t-041 is
+    still ready, but kind_robots e0bdae05c8 (2026-11-25 11:23Z, before t-041 was filed) added
+    server/api/conductor/progress-history.get.ts, which returns the stored projection snapshot's
+    progressHistory via readConductorProjection(), plus pages/admin/project-progress.vue and
+    conductorStore.fetchProgressHistory(); /api/conductor/progress also reads the stored
+    projection. Confirm no project-progress surface still makes live per-project GitHub
+    requests, then close t-041 with that evidence or narrow it to whatever remains. Roadmap
+    reconciliation only; no kind_robots changes.
