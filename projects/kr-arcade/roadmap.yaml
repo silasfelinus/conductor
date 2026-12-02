@@ -1662,11 +1662,8 @@ tasks:
   - id: t-101
     milestone: m8
     title: "Rover Ramble depth slice 4: Championship, Tandem and modes"
-    status: review
-    owner: worker
-    claimed_by: 20261202T095100Z-krarcade-t101-finish-2a74d1
-    claimed_at: '2026-12-02T09:50:23Z'
-    updated: '2026-12-02T09:59:19Z'
+    status: ready
+    updated: '2026-12-02T11:11:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-100
@@ -1678,6 +1675,8 @@ tasks:
       Kind Robots #6387 merged at 1a0cad1bf15cc64d39d7ae9d7d65aa12e5bb12fa; final head de2d5f9311cae0364daf5b479b66c3d583364d42, 17 substantive checks passed, autofix skipped. Tandem landed. Partial only: Championship, Time Attack, Endless and medal board remain. No deployed verification.
 
       worker/kr-arcade-t101-modes-2a74d1 implements Championship, gold ending, moon Time Attack, ranked Endless Ramble and persistent per-letter split/stamp board. Tandem was merged in #6387. Review against full t-101 scope and close only after substantive CI and rendered acceptance pass; do not mark done on implementation alone.
+
+      Kind Robots #6397 merged 4675e4d6e6f0a88fef4b2a1966d7867642b029bd, final head 87bf59f866d02daf4b14e2c6fd78d36c1fd823e5; all substantive checks succeeded, optional autofix skipped. Gameplay modes landed. Remaining explicit CABINETS.md last-slice acceptance: registry blurb/howTo, games.yaml catalog entry, targeted Chromium screenshots of the mode menu, medal board and rendered modes; verify pilot and then close t-101, not another gameplay expansion.
 
   - id: t-102
     milestone: m8
@@ -1787,10 +1786,7 @@ tasks:
   - id: t-108
     milestone: m8
     title: "Burrow Buddy depth slice 3: Autumn, Winter and the deep"
-    status: review
-    owner: worker
-    claimed_by: 20261202T094800Z-krarcade-t108-grumps-bce91f
-    claimed_at: '2026-12-02T09:48:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-107
@@ -1802,7 +1798,9 @@ tasks:
       #6349 merged 26977139de14674a83644e1c7b0b76c136c2c03c; final head 125f69329f5c47ab604aa832aef8b262baf44b6a all substantive checks green, prune passed. Late gardens and terrain landed. Remaining four grumps, two season bosses, Warm Deep and escape, Golden Seeds/Greenhouse, endings/Second Year and continuous campaign acceptance. Partial, not done.
 
       PARTIAL t-108: worker/kr-arcade-t108-winter-bce91f adds frost spider webs and telegraphed snow vole ambushes, authored Winter roster and engine tests. Return to ready after verified merge, not done. Root worm, termite crew, autumn and winter bosses, Warm Deep, escape, secret garden, endings and campaign proof remain.
-    updated: '2026-12-02T09:49:00Z'
+
+      Kind Robots #6393 merged e1b59bba90f56dca2878fb47d28e1d113758a5a2; all substantive final-head checks passed, prune passed, autofix skipped. Frost spiders and snow voles landed. Remaining root worm, termite crew, autumn/winter bosses, Warm Deep/escape, Golden Seeds/Greenhouse, endings, Second Year and continuous campaign acceptance. Return to ready, partial.
+    updated: '2026-12-02T11:11:00Z'
 
   - id: t-109
     milestone: m8
