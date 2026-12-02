@@ -521,11 +521,11 @@ tasks:
   - id: t-021
     milestone: m3
     title: "Ship 48 power-specific playable origin opening battles"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261202T0208Z-evt-t021-09ab4de7
     claimed_at: '2026-12-02T02:08:00Z'
-    updated: '2026-12-02T02:08:00Z'
+    updated: '2026-12-02T02:09:00Z'
     depends_on: [t-005, t-017, t-032, t-033]
     passes: 0
     stakes: reversible
@@ -587,6 +587,8 @@ tasks:
       KR 2ef1f1c02520e1de0a33a37f32fc7a09a0fa5578 preserves the original 96 earned origin runs and retries failures with cover-aware movement, adjacent rescue positions, hunkering and combat-first alternatives across four deterministic seeds. Logs every result, intervention, evacuations, surviving squad and turn; protects the previously verified 88 cases. No difficulty changes or forced outcomes. CI pending; do not count new victories or close t-021 without actual results and remaining acceptance.
 
       KR #6330 merged 5efe8cd2da76562f7792fa40b1ab96641b442e77; all nine exact-head workflows passed on 1e944879, dedicated job 143058377925 confirms 96/96 earned victories, strict regression now enforced. Remaining alternate choice consequences and full origin acceptance; return ready.
+
+      KR 42b7c7636e2e2557f02c4387003f6cb563934d58 preserves 96 primary earned origins and exercises 96 opposite-choice cases independently of allegiance. Opposite path deliberately leaves final rescue until the decision, verifies scene idempotence, exact save flags and fired scene receipts, and distinct closing branches where both decisions reached. Logs all alternative attempts and failures without forcing wins. CI pending; close only after actual alternate acceptance and remaining applicable scope verified.
   - id: t-022
     milestone: m3
     title: "Build 48 villain-owned lairs with changing tactical environments"
