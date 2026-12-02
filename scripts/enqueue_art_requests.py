@@ -40,8 +40,9 @@ Usage:
     python scripts/enqueue_art_requests.py LEDGER            # dry run, print requests
     python scripts/enqueue_art_requests.py LEDGER --live     # submit missing cells
     python scripts/enqueue_art_requests.py LEDGER --status   # record job status + ArtImage ids
+    python scripts/enqueue_art_requests.py LEDGER --wait     # poll until every job finishes
 
-Environment: KR_API_TOKEN (required for --live/--status), KR_BASE_URL.
+Environment: KR_API_TOKEN (required for --live/--status/--wait), KR_BASE_URL.
 """
 
 from __future__ import annotations
@@ -49,6 +50,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import time
 from pathlib import Path
 
 import yaml
@@ -870,12 +872,52 @@ def refresh_status(path, header, ledger, get=None, full=False):
     return counts
 
 
+PENDING_STATUSES = {"PENDING", "RUNNING"}
+
+
+def wait_for_jobs(path, interval=120, max_wait=6 * 3600, get=None, sleep=None, clock=None, out=print):
+    """Poll ``refresh_status`` until no job is PENDING or RUNNING.
+
+    Exit codes: 0 when every job is DONE, 1 when any job FAILED or was CANCELLED, 2 on timeout.
+    Prints a line only when the counts change, so a background watcher stays quiet.
+
+    WHY. 2026-12-02 PT: a MONSTRIQUE convention-center render (ArtJob 80626) finished on Kind
+    Robots while the session waiting on it had no signal; Silas noticed first, about an hour later.
+    A finished job shows as DONE on Kind Robots straight away. The conductor crons that run every
+    6 hours never record a ledger's job status, so a session that submits art should run this in
+    the background and act on its exit.
+    """
+    sleep = sleep or time.sleep
+    clock = clock or time.monotonic
+    deadline = clock() + max_wait
+    last = None
+    while True:
+        header, ledger = load_ledger(path)
+        counts = refresh_status(path, header, ledger, get=get)
+        line = ", ".join(f"{k}={v}" for k, v in sorted(counts.items())) or "no jobs"
+        if line != last:
+            out(f"status: {line}")
+            last = line
+        # A failed lookup (HTTP502 from the relay) says nothing about the job: keep waiting.
+        waiting = sum(v for k, v in counts.items() if k in PENDING_STATUSES or k.startswith("HTTP"))
+        if not waiting:
+            failed = sum(v for k, v in counts.items() if k != "DONE")
+            return 1 if failed else 0
+        if clock() >= deadline:
+            out(f"timed out after {max_wait}s with {waiting} job(s) unfinished")
+            return 2
+        sleep(interval)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("ledger")
     parser.add_argument("--live", action="store_true", help="submit cells that have no job id")
     parser.add_argument("--status", action="store_true", help="refresh job status and ArtImage ids")
     parser.add_argument("--full", action="store_true", help="with --status, re-check settled DONE cells too")
+    parser.add_argument("--wait", action="store_true", help="poll status until no job is PENDING/RUNNING (exit 0 all DONE, 1 failed, 2 timeout)")
+    parser.add_argument("--interval", type=int, default=120, help="with --wait, seconds between polls")
+    parser.add_argument("--max-wait", type=int, default=6 * 3600, help="with --wait, give up after this many seconds")
     parser.add_argument("--lane", action="append", help="limit to a lane key (repeatable)")
     parser.add_argument("--subject", action="append", help="limit to a subject key (repeatable)")
     args = parser.parse_args(argv)
@@ -883,9 +925,12 @@ def main(argv=None):
     header, ledger = load_ledger(args.ledger)
     cells = list(iter_cells(ledger, args.lane, args.subject))
 
-    if (args.live or args.status) and not core.KR_API_TOKEN:
-        print("KR_API_TOKEN is required for --live and --status.", file=sys.stderr)
+    if (args.live or args.status or args.wait) and not core.KR_API_TOKEN:
+        print("KR_API_TOKEN is required for --live, --status and --wait.", file=sys.stderr)
         return 1
+
+    if args.wait:
+        return wait_for_jobs(args.ledger, interval=args.interval, max_wait=args.max_wait)
 
     if args.status:
         counts = refresh_status(args.ledger, header, ledger, full=args.full)
