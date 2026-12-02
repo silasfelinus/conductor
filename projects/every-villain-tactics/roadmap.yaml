@@ -5,6 +5,7 @@ autonomous: true
 goal: >-
   Ship Villain Tactics, the unified non-collectible superhero card battler and branching Graduation Run.
 notes_from_silas: |
+  2026-12-02 PT CREATIVE RESET: Revise actual roster and comic tone, build admin hero/card editorial workflow, exciting L1/L2/L3 evolution and rotating canon-grounded splash art. See HERO-REDESIGN-2026-12-02.md; t-091–t-093.
   2026-12-02 PT OWNER RESET: Both predecessor designs are superseded by Villain Tactics, a simultaneous three-source non-collectible card battler with Graduation Run, VS, permanent identity card unlocks and bonds. Preserve all code, art and saves. See projects/every-villain-tactics/VILLAIN-TACTICS-2026-12-02.md. Historical directions below are not actionable where superseded.
   2026-12-01 PT PRESETS FIRST, RUNS UNLOCK: "Each heroes unlocked able characters should be available for selection so they can have the preset experience. That should be the default for. First run. Once they do a run, they can unlock doing it with different settings (with generic responses), and will unlock another set of hero's to play with their presets" — this replaces the five separate deeds of the first gate build and answers t-064. Decision: a new player has the eight Freak Accident heroes, each played as its preset, and a preset's authored rival and partners are always available whatever set they come from. Each finished run (a Prom of Doom term or a Tactics Crossfire campaign) opens the next set of eight in picker order (Mutant, Tech, Magic, Alien, Psychic), and the first finished run also opens free play: the settings and matchups that answer with generic responses. One ledger is shared by both games. In Tactics the preset is the Crossfire campaign and the lead's own origin battle; free play is the Villain Lairs tab and the other one-shot battles. Leads and free play that a device already had before the gate are kept. Built in kind_robots#6368 (t-066).
   2026-12-01 PT STARTER ROSTER AND GATES: "I'm ok if the ship and tactics games seperate out their starter players. that's fine. these kind of gates can be fun. build them in." — read as Prom of Doom and Every Villain Tactics; he was answering a recommendation to finish one starter roster end to end and deliver the rest afterwards. Built in kind_robots#6361 (t-063): a new player starts as the eight Freak Accident identities; Mutant, Tech, Magic, Alien and Psychic each open through one deed in either game, on one ledger both games share; identities already played keep their origin. The gate decides who the player may START as. It does not hide opponents: the starter eight's authored rivals are tech-birthright (twice), alien-air, alien-earth, alien-genius, mutant-water, psychic-discipline and psychic-social, and the Lairs tab still lists all 48. Whether locked origins should also hide their villains is his open call (t-064); no task was re-scoped or relabelled on the strength of this note.
@@ -1190,9 +1191,9 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-068]
+    depends_on: [t-068, t-091]
     note: >-
-      Design one-screen comic cover, three-source board and evolution inspect UI; use verified existing art and queue original front end art; define card/source/effect schema and fixtures for four leads.
+      Design one-screen comic cover, three-source board and evolution inspect UI; use verified existing art and queue original front end art; define card/source/effect schema and fixtures for four visually and mechanically distinct leads; use actual roster reference sheets, no generic cast. Produce independently usable splash and battlefield backgrounds without controls.
   - id: t-070
     milestone: m5
     title: "Implement deterministic simultaneous three-source card engine"
@@ -1230,9 +1231,9 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-071]
+    depends_on: [t-071, t-093]
     note: >-
-      Reuse existing canon, school, rival, origin, narrator and ending stories; seed branching fights, school/social decisions, card gain/removal/replacement and final encounter; short complete vertical slice.
+      Reuse existing canon, school, rival, origin, narrator and ending stories; seed branching fights, school/social decisions, card gain/removal/replacement and final encounter; short complete vertical slice; make superhero stakes and comic absurdity the core of encounters, not class scheduling.
   - id: t-074
     milestone: m6
     title: "Implement identity-scoped card unlocks and run deck mutations"
@@ -1300,9 +1301,9 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-072]
+    depends_on: [t-072, t-091, t-092]
     note: >-
-      Preserve identities, 10 base designs per identity with 20 starter copies, 10 earned including bond, 3 stages each; meaningful archetypes and counters, stable keys, audit existing art, prioritize first 1,440 base stage slots.
+      Preserve identities, 10 base designs per identity with 20 starter copies, 10 earned including bond, 3 stages each; distinct silhouettes and mechanically differentiated archetypes, branching synergies, meaningful evolution payoffs and counters, stable keys, audit existing art, prioritize first 1,440 base stage slots.
   - id: t-081
     milestone: m8
     title: "Freak Accident wave: eight complete character kits and art"
@@ -1392,7 +1393,7 @@ tasks:
     stakes: reversible
     depends_on: [t-069, t-080]
     note: >-
-      Verify generated original cover, highlights, nav/sidebar, card frames/backs, source illustrations, mode icons, gadget/quest/achievement art, audio and art receipts; reuse eligible assets without duplicates.
+      Verify generated original cover, highlights, nav/sidebar, card frames/backs, source illustrations, mode icons, gadget/quest/achievement art, audio and art receipts; reuse eligible assets without duplicates. Multiple randomized splash scenes with recognizable reviewed roster; distinct battle environment backgrounds without cards, logos or controls; phone/tablet/desktop safe crops.
   - id: t-090
     milestone: m9
     title: "Full game device, progression, multiplayer and art QA"
@@ -1400,6 +1401,35 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-077, t-078, t-079, t-081, t-082, t-083, t-084, t-085, t-086, t-087, t-088, t-089]
+    depends_on: [t-077, t-078, t-079, t-081, t-082, t-083, t-084, t-085, t-086, t-087, t-088, t-089, t-091, t-092, t-093]
     note: >-
-      Complete Graduation and VS runs, 48 kits, starter-to-full roster, reward and global save continuity, no leaks or stale objectives; phone/tablet/desktop, accessibility, actual delivered art and performance; report readiness per main-game standard.
+      Complete Graduation and VS runs, 48 kits, starter-to-full roster, reward and global save continuity, no leaks or stale objectives; phone/tablet/desktop, accessibility, actual delivered art and performance; verify admin authorization, review persistence, individual stage/card feedback and roster art continuity; compare repeat matches with different pairings/upgrades/decks; report readiness per main-game standard.
+  - id: t-091
+    milestone: m5
+    title: "Redesign actual 48-person superhero roster and lock reference sheets"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Read canonical identityArcs.json, predecessor art and actual portraits. Audit all 48 by stable signature, codename, silhouette, age, anatomy, powers, costume, personality and gameplay hooks. Preserve established canon and legacy assets; selectively revise generic designs and stale aliases without changing save keys. Deliver distinct character reference sheets, action motifs, card mechanical signatures, art prompts and roster-grounded cover casting. See HERO-REDESIGN-2026-12-02.md. Pilot four maximally distinct characters; no mass art before this audit. Review feedback later must remain actionable, not block initial build.
+  - id: t-092
+    milestone: m5
+    title: "Build admin hero and three-stage card editorial review console"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-069]
+    note: >-
+      Admin-only Heroes tab from unified game admin entry. Browse all 48 heroes, canonical identity and art, profile/whole-kit comment, optional card set, search and origin filters, card-family groups with simultaneous L1/L2/L3 art and rules plus individual level filters, family and individual-stage notes, general notes, local cleared checkbox, durable Conductor feedback routing by stable hero/card/stage IDs, submit-and-continue without losing position or filter. Test role protection, persistence, successful acknowledgement, failure recovery, and no duplicate feedback on retry. Reuse Slime City review patterns where suitable. Do not require admin approval to build content.
+  - id: t-093
+    milestone: m6
+    title: "Rewrite Graduation Run story tone around comic-book superhero adventures"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-091]
+    note: >-
+      Audit existing school, city, rival and partner stories; preserve useful original scenes and endings, rewrite dull administrative school beats into dramatic superhero problems, outrageous villains, strange powers, comedy, meaningful choices and consequences. School is backdrop, not a timetable. Provide encounter families, concrete choices/rewards, voices and visual references grounded in canonical characters; include varied stakes, relationship friendship/romance and graduation climax, not interchangeable generic scripts. See HERO-REDESIGN-2026-12-02.md.

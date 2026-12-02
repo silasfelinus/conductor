@@ -1,6 +1,9 @@
 # Villain Tactics — unified card battler
 Owner-directed 2026-12-02 PT. Supersedes both Every Villain Tactics / Crossfire and Prom of Doom as active game designs. Keep every existing implementation, asset, canonical identity, script, save reader, editor and prior receipt. Do not continue grid/LOS/AP/dispatch gameplay work. Existing saves are retained in a versioned legacy compatibility path; never reinterpret them as new runs or delete data. One active Conductor slug: every-villain-tactics; player-facing title Villain Tactics. Comet City Academy / Prom of Doom is retired as a separate project, not erased.
 
+## Creative direction and editorial workflow
+The follow-up [hero redesign contract](HERO-REDESIGN-2026-12-02.md) governs canonical cast differentiation, three-stage card excitement, admin review, random front-end art and the superhero-comic story rewrite. It supersedes generic splash imagery and any school-simulation interpretation.
+
 ## The core
 Non-collectible, earn-by-playing simultaneous-reveal superhero card battler. No packs, rarity economy, purchases or grinding for duplicate ownership. 48 existing identities; each has a 20-card starter list (copies of ten distinct base designs, initially a provisional two copies each) plus ten distinct advanced designs to earn. Each design has L1/L2/L3; playing a physical card upgrades that instance for its next draw, level capped at three. Base art count 48 × 10 × 3 = 1,440; advanced designs add up to another 1,440 stage slots, plus up to 48 bond designs × 3 (144) if not counted among the ten advanced designs. Budget explicitly for this ambiguity: first wave 1,440 base stages, then advanced/bond stages; do not promise that 1,500 covers all art. Keep art coverage counted by stable key, allow vetted existing art reuse, no placeholders at handoff. Treat bond as one of the ten advanced designs unless a specific character needs a distinct additional design.
 
