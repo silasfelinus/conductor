@@ -1,0 +1,24 @@
+version: 1
+project: kr-arcade
+task: t-112
+operation: done
+session: krarcade-t112-20261201-b7f29d
+updated: '2026-12-02T06:51:13Z'
+verify_pr: silasfelinus/kind_robots#6362
+note: >-
+  Repair Rampage slice 3 landed in kind_robots#6355 and #6362. Verified
+  #6362 merge 5ad1366e79954662f5c51f3b0771602351690802 is on main and
+  final head 15ba24668c58c7f676e751dd081d82a1ca25a878 passed all substantive
+  checks. Actions run 46817960150 passed region and boss regressions, the
+  continuous full 25-town input replay through credits, and browser capture
+  at 390, 768 and 1440 widths. Screenshot artifact 15575565384 was published
+  by CI; download returned 403, so manual visual inspection was unavailable.
+  Crew, co-op and additional modes remain t-113.
+learning:
+  date: 2026-12-01
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Continuous input replays verify campaign progression and boss mechanics without requiring interactive play to traverse every authored town.
