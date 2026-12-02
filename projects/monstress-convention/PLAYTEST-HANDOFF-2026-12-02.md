@@ -121,8 +121,10 @@ These are open. They are not done and they do not block the handoff. Any fix rid
 
 ## Gates still standing
 
-- Human playtesting and Silas's subjective verdict
-- Public release
-- Any move off admin-only
-- Marketing and home-page promotion
+- ~~Human playtesting and Silas's subjective verdict~~ / ~~Public release~~ / ~~Any move off admin-only~~:
+  Silas, 2026-12-02 PT, after this handoff: "We should be public and ready to go, great job". Asked to scope
+  it, he chose **everyone, listed under Play, no promotion**. kind_robots#6390 reopens the public Play route
+  (general edition for every viewer; mature stays signed-in adult + opt-in, never CHILD; the Admin Studio stays
+  admin-only).
+- Marketing and home-page promotion (Silas chose "just playable": no feature, announcement or marketing copy)
 - Broader mature-content publishing
