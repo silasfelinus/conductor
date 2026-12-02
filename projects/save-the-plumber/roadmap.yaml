@@ -376,11 +376,11 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-12-01T21:51:27Z'
+    updated: '2026-12-02T02:08:45Z'
     note: |-
       Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
 
@@ -491,9 +491,8 @@ tasks:
       Verified kind_robots#6324 merged at 5ba2f3ff after all applicable exact-head checks passed on 55f1d282 (maker-contract, TypeScript, layout-contract, contract shards 1-4, contract verifiers, changed-file Prettier; Prettier autofix skipped). Buried Meter wheel route is now a continuous input replay: the test pilot's frames carry the held wheel from the return pipe to the ledge stair with no deaths, then input hops land the row 13/10/7 ledges and the airborne-Down refusal and bypass clear follow; the positional fixture is gone. Partial World 1 scope, back to ready: remaining authored beats, route duration, painted art and device acceptance. Production unverified.
 
       App branch worker/save-the-plumber-t-021-reservoir-8fa27c at a8a9b6a91d1f7a1276620e8077ec463910ef0c90 replaces Sluicegate Steps flat exit with a 116-column route, three independently linked wrench valves/gates, two climbing terraces and a rising reservoir that begins at the final test, fills empty cells and resets on checkpoint death. Extends existing actual-input regression for idle flood death, reset, unopened gate isolation and successful timed escape. Three-file diff and geometry inspected; runtime CI pending. Partial World 1 scope: remaining authored beats, meaningful duration, original art and device acceptance. No roadmap denominator change.
-    owner: worker
-    claimed_by: 20261201T214945Z-plumber-t021-dam-8fa27c
-    claimed_at: '2026-12-01T21:49:45Z'
+
+      Verified kind_robots#6326 merged at 98c6daa41802293ff5c0096b2f4c8b4e53921477; exact head 30eddd8aedb12aa1269a39a28a4bdf8beea0e4e5 has 18 success checks, one skipped. Three-gate rising reservoir and terrace escape replay delivered; moved compulsory spring off main route and targeted valves in spatial order. Partial scope: duration, remaining beats, art/device acceptance. Production unverified.
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2–4: campaign segment acceptance"
@@ -682,9 +681,7 @@ tasks:
   - id: t-031
     milestone: m6
     title: "Gen-2 2-1: Floating Wharves"
-    status: review
-    claimed_by: 20261201T222626Z-plumber-t031-market-6c83af
-    claimed_at: '2026-12-01T22:26:26Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -715,9 +712,9 @@ tasks:
       min target, painted market art and device evidence. Production deployment unverified.
 
       Conductor branch worker/save-the-plumber-t-031-market-6c83af at 011d8d3e2ad7d828eac1ffb6de7fd20ca79d5343 adds auto-submit Krea 2 market art ledger with a painted fish stall and full/empty Gurgle barrel poses, exact runtime destinations. Kind Robots same branch at 0c627b312e9b945f22008b42977f447168cedd84 draws the stall behind gameplay (omits it in high contrast) and swaps barrel sprites on hatch, preserving fallback and live bubble cue. Audited existing ledger keys and scoped diffs. Render, keeper review, delivery, CI and device evidence pending; no ArtJob IDs yet. Partial t-031; duration and art acceptance remain. Both PRs must be reconciled before returning to ready.
-    updated: '2026-12-01T22:28:44Z'
-    owner: worker
-    implementation_pr: 'silasfelinus/kind_robots#6171'
+
+      Verified both paired PRs merged: conductor#8323 at 72508cbd4ab2eff48bdcb140d714fad60dc92196, head e8b1071773295b596378d8c38612c5868a2a4773 (24 success, 3 skipped); kind_robots#6332 at 616d205a7c32d8589aeeaea6cc83f5b461840182, head 4a9377d80e28e24f35f206524706048dc8835b89 (19 success, 1 skipped). Market and barrel art ledger and runtime hooks delivered; render/keeper/delivery receipts, duration and device evidence remain. Production unverified.
+    updated: '2026-12-02T02:08:45Z'
   - id: t-032
     milestone: m6
     title: "Gen-2 2-2: Kelpglass Shallows"
