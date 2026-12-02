@@ -430,3 +430,20 @@ tasks:
     claimed_by: 2026-10-27T192605Z-forge-ferry
     claimed_at: '2026-10-27T19:26:06Z'
     implementation_pr: 'silasfelinus/kind_robots#4328'
+  - id: t-030
+    milestone: m2
+    title: "Reconcile stale adoption notes (t-003, t-004) and the shipped Studio kit adapter (t-008, t-013) against kind_robots main"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Filed by the 2026-12-02 site audit (projects/global-ui/AUDIT-REPORT-2026-12-02.md).
+      t-004 points workers at components/shifting-desks/shifting-desks-endings-gallery.vue,
+      which kind_robots#4663 (2026-11-02, "Unify progress collection menus across five story
+      games") removed in favour of the Personnel Archive; the same PR consolidated Prom's
+      Yearbook and Scrapbook (t-003). t-008 asks to build utils/playbook/kit.ts and register
+      KIT_PLAYBOOKS in PLAYBOOK_GAMES; both already exist on kind_robots main (buildKitPlaybook,
+      kind_robots#4251), which is also t-013's stated remainder apart from live-overlay support.
+      Verify, close t-008 if nothing remains, narrow t-013 to what is left, and rewrite the
+      t-003/t-004 notes to describe the current surfaces. Notes and statuses only; no game changes.
