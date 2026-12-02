@@ -7,7 +7,7 @@ Owner-directed 2026-12-02 PT. Supersedes both Every Villain Tactics / Crossfire 
 
 And, on art: "And the demo art needs someth8ng klimtian, nouveau, ...it's too modern and flat"
 
-This replaces the lane board recorded in the follow-up below; the deck shape (duplicated basics plus about ten specials with one bond card), Versus and the Graduation Run scope still stand. Built in kind_robots#6398 (`utils/villainTactics/`), with these agent defaults. All are reversible and were tuned on seeded CPU games:
+This replaces the lane board recorded in the follow-up below; the deck shape (duplicated basics plus about ten specials with one bond card), Versus and the Graduation Run scope still stand. Built in kind_robots#6402 (`utils/villainTactics/`), with these agent defaults. All are reversible and were tuned on seeded CPU games:
 
 - **Round:** three quest/encounter cards turn face up. Each side draws to a five-card hand, secretly sends cards to quests, then both allocations are revealed and resolved at once. Played cards return one level higher (L1 → L2 → L3, per copy). Unplayed cards stay in hand.
 - **Actions:** 1 card in round 1, 2 in rounds 2–5, 3 from round 6, 4 from round 8, capped by hand size; hand-size effects (the Cheat Sheet gadget) give more options.
