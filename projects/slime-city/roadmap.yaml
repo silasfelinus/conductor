@@ -1650,31 +1650,34 @@ tasks:
   - id: t-095
     milestone: m3
     title: 'Art-first twelve-floor Tower map and branching nonfight encounters'
-    status: ready
-    updated: '2026-12-02T02:10:17Z'
+    status: review
+    owner: worker
+    claimed_by: 20261202T0506Z-slime-city-t095-b62fc8e1
+    claimed_at: '2026-12-02T05:06:40.713Z'
+    updated: '2026-12-02T05:08:17.603Z'
+    stakes: reversible
+    passes: 0
+    depends_on: [t-094]
+    playtest_iteration: true
+    note: |-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. Render climb, branches, progress and encounter art; implement real merchants, card removal, clinics and modifier nodes, with persisted choices.
+
+      Implemented deterministic twelve-floor map and persisted route visits, actual merchant purchases, card destruction, clinic treatments and guard modifier trades. New runs use branching encounters; legacy runs preserved. Added 100 seeded full-run regression cases. Kind Robots commit 5331ab973f68cf6cd954054763439e52c4724b45; CI, original art and device QA pending.
+  - id: t-096
+    milestone: m3
+    title: 'Tower post-fight card drafting and run-local deck economy'
+    status: done
+    claimed_by: 20261202T0023Z-slime-city-t096-6bd1
+    claimed_at: '2026-12-02T00:23:00Z'
+    updated: '2026-12-02T05:09:20.902Z'
     stakes: reversible
     passes: 0
     depends_on: [t-094]
     playtest_iteration: true
     note: >-
       Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
-      Render climb, branches, progress and encounter art; implement real merchants, card removal, clinics and modifier nodes, with persisted choices.
-  - id: t-096
-    milestone: m3
-    title: 'Tower post-fight card drafting and run-local deck economy'
-    status: review
-    owner: worker
-    claimed_by: 20261202T0023Z-slime-city-t096-6bd1
-    claimed_at: '2026-12-02T00:23:00Z'
-    updated: '2026-12-02T00:24:00Z'
-    stakes: reversible
-    passes: 0
-    depends_on: [t-094]
-    playtest_iteration: true
-    note: |-
-      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. After wins offer three cards or skip; append to a run deck with bounded legal draws, distinct instances or distinct card choices, and run-only currency; never alter saved Alliance or account inventory.
 
-      Implemented post-win draft of three unique cards or skip, persisted run-local Scrap, variable-size Tower deck validation and actual Clash draws, legacy save compatibility and regression tests. Branch worker/slime-city-t096-6bd1 head df0cb18. CI pending.
+      Full history: projects/slime-city/HISTORY.md#t-096
   - id: t-097
     milestone: m3
     title: 'Permanent Tower victory relics and one-relic loadout'
@@ -1693,11 +1696,8 @@ tasks:
   - id: t-098
     milestone: m4
     title: 'Generate and deliver Tower modifiers, relics and encounter artwork'
-    status: review
-    owner: worker
-    claimed_by: 20261202T0035Z-slime-city-t098-91ae
-    claimed_at: '2026-12-02T00:35:00Z'
-    updated: '2026-12-02T00:36:00Z'
+    status: ready
+    updated: '2026-12-02T05:09:20.902Z'
     stakes: reversible
     passes: 0
     depends_on: [t-094]
@@ -1706,6 +1706,8 @@ tasks:
       Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. Create priority-1000 ArtJob ledger for original gutterglam modifier/relic/event art. Curate, wire, verify URLs; do not close on queue alone.
 
       Authored 36 priority-1000 Krea2 art request cells for the eight existing modifiers, five relics, twelve narrative encounters, ten deck/event encounter variants and tower map. Branch worker/slime-city-t098-91ae, commit 51b6d33. Ledger is not a delivery receipt; return to ready after ledger merge for job submission, curation, runtime manifest and URL QA.
+
+      Conductor#8325 merged green; ledger records all 36 ArtJobs 80369–80404 DONE with ArtImages 284084–284119. Curate, verify authenticated image bytes/final URLs and wire manifest; not complete.
   - id: t-099
     milestone: m4
     title: 'Full Tower roguelike integration and end-to-end device QA'

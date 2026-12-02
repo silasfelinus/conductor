@@ -441,3 +441,61 @@ Conductor #8299 adds authenticated proof of all 48 existing DONE lair paintings,
 
 Finite Accident lair scope verified on main: eight distinct authored playable layouts, hold objectives, timed collapse and terrain hazards, secrets and cinematic branches (#6175); launcher #6219, canonical owner and one-hit crews #6225; all eight unique original authenticated paintings #6331 (jobs 79395–79402, images 282501–282508). Merged #6291 supplies earned legal combat and round-trip save checks; latest verified job 143094913740 reports 64/64 Accident wins across four seeds and both tested lead/save perspectives. Studio contract verifies unique valid maps, canonical crews, opening and saves. Original family batch acceptance met; broader cross-family integration belongs to t-022, powered lieutenants t-043, full-game rendered/device QA t-025. No publication or subjective art approval inferred.
 <!-- note:end t-037 -->
+
+## t-038 — Magic: build eight distinct playable villain lairs
+
+<!-- note:begin t-038 -->
+Use the canonical magic signatures in identityCampaignStages.json. Deliver eight actual authored maps and objectives with changing terrain/cover, secrets, cinematic consequences, reusable editor/runtime routing, and distinct verified original art (queue only genuine gaps). Each must have legal playable combat and save validation; test representative cross-matchings. No metadata-only close. Existing t-022 owns final all-family integration and cross-match acceptance.
+
+KR 3a0ef7dc7cf4b9ddb6267f0341396140d71b95c4 adds eight Magic lair studio presets with individually authored terrain, phase hazards, five hold objectives and three rescue objectives, choice/secret/closing scripts and temporary existing painted plates. Tests cover preset construction and actual engine turn. CI pending; dedicated original art, canonical owner/crew placement, specialized phase mechanics and earned cross-match acceptance remain. Partial return ready.
+
+KR #6181 merged ae82451f87cd8e509b37b0008004cf63616fb135; exact head 9988309 all checks green including prune. Eight Magic maps; original art, owner/crew placement, bespoke mechanics and earned acceptance remain.
+
+KR b90600c3e6677848ce1f9f0c2c398613657d4a0d adds explicit canonical lair owner in stage snapshot, fields all 48 owners with their one-hit named captain and species member, retains existing specialist crew behaviors where available, generic attacks otherwise, preserves legacy save reconstruction and strict share/save validation. Tests cover both perspectives and legacy snapshots. CI pending; distinct lieutenant encounters, remaining specialized crew/phase mechanics, verified original art and earned acceptance remain. Partial return ready.
+
+KR #6225 merged 3e7f710df68870e11e0145502d793dad5de4e430; exact head 9b19b5af all substantive checks green, Prettier autofix skipped, branch janitor cancelled. Canonical owners and named crews now fielded in all 48 lairs. Partial; original art, specialized phase/crew mechanics, lieutenants and earned acceptance remain.
+
+KR 0f5093541b724ce79439405e231bef3a6b204a6a attaches all 48 dedicated lair paintings through the existing verified receipt override, preserving all 48 origins. Independently checked six private ledgers for matching DONE job/image and VERIFIED byte proof, 1152x768, blank check, hash and unique IDs. Existing exact-head Tactics log job 143052146204 verifies 64/64 Magic earned lair victories. New registry CI and rendered acceptance pending; partial until remaining t-038 mechanics and acceptance are verified. No duplicate jobs.
+
+KR #6331 merged 2930b7ed353ac81724d858e99e5dbd85fc1467c6; all nine exact-head workflows and 14 substantive checks green on 0f509354, autofix skipped. All 48 lair paintings and existing 48 origins wired through verified private receipts. Magic 64/64 earned wins previously confirmed. Remaining specific phase mechanics and rendered acceptance; return ready.
+
+Reviewer reconciliation of unowned ready finite family scope: eight distinct authored playable Magic maps with changing terrain/cover, secrets, objective and cinematic branches (#6181), canonical launcher and owner/crew placement (#6219/#6225), eight unique verified original private paintings (#6331, ArtJobs 79441–79448, ArtImages 282551–282558), specialist crew mechanics (#6258). #6360 merged 6f27bc1b108768504272b8b48496bc83a954546e after nine exact-head workflows and 14 substantive checks passed; job 143204521228 confirms 64/64 Magic earned victories with legal actions and save round-trips across four seeds and two tested perspectives. Finite family criteria met; t-022 retains final all-family integration, t-044 powered lieutenant encounters, t-050 specialist crew refinements, t-025 rendered/device QA. No publication or subjective art approval inferred.
+<!-- note:end t-038 -->
+
+## t-040 — Mutant: build eight distinct playable villain lairs
+
+<!-- note:begin t-040 -->
+Use the canonical mutant signatures in identityCampaignStages.json. Deliver eight actual authored maps and objectives with changing terrain/cover, secrets, cinematic consequences, reusable editor/runtime routing, and distinct verified original art (queue only genuine gaps). Each must have legal playable combat and save validation; test representative cross-matchings. No metadata-only close. Existing t-022 owns final all-family integration and cross-match acceptance.
+
+KR 0ff629f273f304aec20234e52c661ea91f798dab adds eight Mutant lair studio maps, four hold-zone, three rescue and one survival objective, authored terrain and timed hazards, secrets, choices and distinct evidence endings, temporary painted plates and both-perspective save/load assertions. Static coordinates checked against walls, spawns and collapse/prop overlap. CI pending; original art, specialized mechanics, owner/crew placement, launcher and earned acceptance remain. Partial return ready.
+
+KR #6194 merged 00252e1bec4c7bae07764d719678a7ae24c16f6d; exact head 31bf486 all substantive checks and prune green. Eight authored maps, both-perspective save/load smoke. Conductor #8236 merged art requests. Original receipts, bespoke mechanics, owner/crew placement, launcher and earned acceptance remain.
+
+KR 7d7ce1ea95b192327826dd2e5b73eac5b22ca0f1 extends the shared real-action cinematic/save matrix to all 24 remaining Mutant, Alien and Psychic arenas (192 seeded attempts across both tested perspectives). Retains existing Accident, Magic and Technology tests and guards accepted Technology wins. The three families share the same authored evidence/choice scene contract. No new outcomes claimed before CI; t-041/t-042 remain independently owned and should be reconciled only against actual results.
+
+Original finite family acceptance verified: eight distinct authored playable maps, timed hazards, cover, secrets, three objective types and cinematic consequences (#6194), canonical lair launcher and owner/crew placement (#6219/#6225), eight unique verified private paintings (#6331, jobs 79460–79467, images 282609–282616), specialist crew mechanics (#6275). #6360 merged 6f27bc1b108768504272b8b48496bc83a954546e, all nine exact-head workflows and 14 substantive checks green; job 143204521228 reports 64/64 Mutant earned victories with legal actions, cinematic choice checks and save round-trips. Full cross-family integration t-022, lieutenants t-046, crew-specific refinements t-052 and rendered/device QA t-025 remain separately owned. No publication or subjective approval inferred.
+<!-- note:end t-040 -->
+
+## t-041 — Alien: build eight distinct playable villain lairs
+
+<!-- note:begin t-041 -->
+Use the canonical alien signatures in identityCampaignStages.json. Deliver eight actual authored maps and objectives with changing terrain/cover, secrets, cinematic consequences, reusable editor/runtime routing, and distinct verified original art (queue only genuine gaps). Each must have legal playable combat and save validation; test representative cross-matchings. No metadata-only close. Existing t-022 owns final all-family integration and cross-match acceptance.
+
+KR a19165a058193fc42f5aa529d564cf4eb76be6a5 adds eight Alien lair studio maps with four hold-zone, three rescue and one survival objective, authored terrain and timed hazards, secrets, choices, distinct evidence endings, temporary painted plates and both-perspective save/load assertions. Static coordinates checked against walls, spawns and collapse/prop overlap. CI pending; original art, specialized mechanics, owner/crew placement, launcher and earned acceptance remain. Partial return ready.
+
+2026-11-29 PT: kind_robots#6200 merged at ebb2847c after all 14 applicable exact-head checks on 679e73ad completed successfully (Prettier autofix skipped), including Contract verifiers and seeded tactics. Eight Alien lair maps with objectives, hazards, secrets and save/load assertions delivered; conductor #8239 queued their eight original paintings (requests only). Remaining: art delivery, specialized mechanics, owner/crew placement, launcher and earned acceptance. Partial; returned to ready.
+
+Reviewer reconciliation of unowned ready finite family scope: eight distinct authored playable Alien maps with changing terrain/cover, secrets, objective and cinematic branches (#6200), canonical launcher and owner/crew placement (#6219/#6225), eight unique verified original private paintings (#6331, ArtJobs 79502–79509, ArtImages 282718–282725), specialist crew mechanics (#6280). #6360 merged 6f27bc1b108768504272b8b48496bc83a954546e after nine exact-head workflows and 14 substantive checks passed; job 143204521228 confirms 64/64 Alien earned victories with legal actions and save round-trips across four seeds and two tested perspectives. Finite family criteria met; t-022 retains final all-family integration, t-047 powered lieutenant encounters, t-053 specialist crew refinements, t-025 rendered/device QA. No publication or subjective art approval inferred.
+<!-- note:end t-041 -->
+
+## t-042 — Psychic: build eight distinct playable villain lairs
+
+<!-- note:begin t-042 -->
+Use the canonical psychic signatures in identityCampaignStages.json. Deliver eight actual authored maps and objectives with changing terrain/cover, secrets, cinematic consequences, reusable editor/runtime routing, and distinct verified original art (queue only genuine gaps). Each must have legal playable combat and save validation; test representative cross-matchings. No metadata-only close. Existing t-022 owns final all-family integration and cross-match acceptance.
+
+KR 74db6e30b3d60bbd6355777c9236cdba703311a3 adds eight Psychic lair maps with four hold-zone, three rescue and one survival objective, timed hazards, secrets, choices, evidence endings and temporary painted plates. Both-perspective save/load smoke and all-48 unique stage ID assertions. Static geometry checks passed; runtime CI pending. Original art, specialized mechanics, canonical owner/crew placement, launcher and earned acceptance remain. Partial return ready.
+
+KR #6206 merged 87cd68d04ce42e7e7b73527358ee6a4dc5c55e67; exact head 554cb8f all substantive checks and prune green. All 48 layouts now on main. Conductor #8245 merged original art requests. Remaining original receipts, bespoke mechanics, canonical owner/crew, launcher and earned acceptance.
+
+Reviewer reconciliation of unowned ready finite family scope: eight distinct authored playable Psychic maps with changing terrain/cover, secrets, objective and cinematic branches (#6206), canonical launcher and owner/crew placement (#6219/#6225), eight unique verified original private paintings (#6331, ArtJobs 79528–79535, ArtImages 282800–282807), specialist crew mechanics (#6287). #6360 merged 6f27bc1b108768504272b8b48496bc83a954546e after nine exact-head workflows and 14 substantive checks passed; job 143204521228 confirms 64/64 Psychic earned victories with legal actions and save round-trips across four seeds and two tested perspectives. Finite family criteria met; t-022 retains final all-family integration, t-048 powered lieutenant encounters, t-054 specialist crew refinements, t-025 rendered/device QA. No publication or subjective art approval inferred.
+<!-- note:end t-042 -->

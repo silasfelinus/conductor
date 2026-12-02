@@ -1078,3 +1078,72 @@ def test_kontext_cells_are_judged_as_flux_like_claim_does():
     seen = []
     enq.contract_rules(cells, live=lambda rows: seen.extend(rows) or [])
     assert [r["engine"] for r in seen] == ["flux", "krea2"]
+
+
+def _wait_ledger(tmp_path, jobs):
+    path = _ledger(tmp_path)
+    header, ledger = enq.load_ledger(path)
+    ledger["subjects"][0]["jobs"] = jobs
+    enq.save_ledger(path, header, ledger)
+    return path
+
+
+def _clock(step=120):
+    now = [0]
+
+    def clock():
+        return now[0]
+
+    def sleep(seconds):
+        now[0] += seconds
+
+    return clock, sleep
+
+
+def test_wait_returns_zero_once_the_job_finishes(tmp_path):
+    path = _wait_ledger(tmp_path, {"zimage-turbo": 7, "il": None})
+    replies = iter(["PENDING", "RUNNING", "RUNNING", "DONE"])
+    clock, sleep = _clock()
+    lines = []
+    code = enq.wait_for_jobs(
+        path,
+        get=lambda job_id: (200, {"data": {"job": {"status": next(replies), "artImageId": 9}}}),
+        sleep=sleep,
+        clock=clock,
+        out=lines.append,
+    )
+    assert code == 0
+    # Only changes are printed, so a background watcher stays quiet.
+    assert lines == ["status: PENDING=1", "status: RUNNING=1", "status: DONE=1"]
+    assert yaml.safe_load(path.read_text())["subjects"][0]["art"]["zimage-turbo"]["art_image_id"] == 9
+
+
+def test_wait_reports_a_failed_job(tmp_path):
+    path = _wait_ledger(tmp_path, {"zimage-turbo": 7, "il": 8})
+    statuses = {7: "DONE", 8: "FAILED"}
+    clock, sleep = _clock()
+    code = enq.wait_for_jobs(
+        path,
+        get=lambda job_id: (200, {"data": {"job": {"status": statuses[job_id], "artImageId": None}}}),
+        sleep=sleep,
+        clock=clock,
+        out=lambda line: None,
+    )
+    assert code == 1
+
+
+def test_wait_keeps_polling_through_a_relay_error_then_times_out(tmp_path):
+    path = _wait_ledger(tmp_path, {"zimage-turbo": 7, "il": None})
+    clock, sleep = _clock()
+    lines = []
+    code = enq.wait_for_jobs(
+        path,
+        interval=60,
+        max_wait=300,
+        get=lambda job_id: (502, "Bad Gateway"),
+        sleep=sleep,
+        clock=clock,
+        out=lines.append,
+    )
+    assert code == 2
+    assert lines[-1].startswith("timed out after 300s")

@@ -1778,10 +1778,7 @@ tasks:
   - id: t-108
     milestone: m8
     title: "Burrow Buddy depth slice 3: Autumn, Winter and the deep"
-    status: review
-    owner: worker
-    claimed_by: krarcade-t108-20261201-3f87ac
-    claimed_at: '2026-12-02T02:06:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-107
@@ -1789,7 +1786,9 @@ tasks:
       CABINETS.md section 17, Burrow Buddy (Dig Dug riff), slice 3 of 4: Autumn, Winter and the deep. The upgrade is "The Year Under the Garden". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug burrow-buddy). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
 
       Partial t-108 at f68acffee145032b7d2d5287f1e36c43f476ceca on worker/kr-arcade-t108-late-gardens-3f87ac: twelve distinct authored gardens, connected cellular water flow, root blockers breakable by slumps, water effects on movement and fire, thawable frost, sliding ice, telegraphed falling icicles, Water the Roots and timed Rescue Moles objectives, season palettes and expanded regression/browser capture. CI pending. Remaining four grump types, season bosses, Warm Deep and escape, Golden Seeds/Greenhouse, endings, Second Year and continuous campaign proof. No human gate; requeue after green partial merge.
-    updated: '2026-12-02T02:12:00Z'
+
+      #6349 merged 26977139de14674a83644e1c7b0b76c136c2c03c; final head 125f69329f5c47ab604aa832aef8b262baf44b6a all substantive checks green, prune passed. Late gardens and terrain landed. Remaining four grumps, two season bosses, Warm Deep and escape, Golden Seeds/Greenhouse, endings/Second Year and continuous campaign acceptance. Partial, not done.
+    updated: '2026-12-02T05:01:00Z'
 
   - id: t-109
     milestone: m8
@@ -1839,7 +1838,10 @@ tasks:
   - id: t-112
     milestone: m8
     title: "Repair Rampage depth slice 3: The rest of the tour and the storm"
-    status: ready
+    status: review
+    owner: worker
+    claimed_by: krarcade-t112-20261201-b7f29d
+    claimed_at: '2026-12-02T05:03:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-111
@@ -1849,7 +1851,9 @@ tasks:
       Partial t-112 at 9ab31154e4a532f54e0144ea4aa58e8a309d8fb7 on worker/kr-arcade-t112-late-towns-9de4af: 15 authored town scenes, staggered floors, 12-floor glass towers, cable cars/bridges/gondolas, pylon and ordered marquee objectives, street goats/cart/mud hazards, lightning/searchlight, distinct day/night music, updated regional regression and 25-town viewport captures. CI pending. Remaining Big Blimp/Ironjaw/Storm bosses, credits, true ending/Encore Tour, full campaign acceptance, detailed hazard/transport and screenshot QA. Requeue on green partial merge. No human gate.
 
       KR #6355 merged as 25e09ccff90b66fbf661014170e30fc9a57f3a0a after ten exact-head workflows passed. Fifteen late town scenes, transports and hazards landed. Remaining three bosses, credits/Encore, full campaign replay and visual acceptance; partial, not done.
-    updated: '2026-12-02T03:40:00Z'
+
+      #6355 merged green, branch pruned. 6f39bae5a4e214d2b449ea38a2d6a75bdae38a57 on worker/kr-arcade-t112-finale-b7f29d adds the three remaining storm bosses with three phases each, finite tour ending, gold postcard ending, persistent Encore unlock and harder remixed Tour, plus an input-only full 25-town replay with Town Hall purchases, phase regressions and browser capture of all five bosses and credits. CI and visual review pending. Verify actual full-tour clear and boss mechanics before closing; no human gate.
+    updated: '2026-12-02T05:06:00Z'
 
   - id: t-113
     milestone: m8
