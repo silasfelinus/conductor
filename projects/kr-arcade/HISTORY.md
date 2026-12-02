@@ -1614,3 +1614,17 @@ KR #6344 merged as cac8713f2d30a6bfe3bb4467cca4464f78bcaa09 after all eleven exa
 
 #6344 and #6347 merged; latter merge 2d509a139477c672bf645c68f5848a1f9a290495, final head 4aa7f1ce6ee60d6db902330c920cc980e704fb8b: all 16 substantive checks passed, formatting autofix skipped. Continuous Prism/Far Side input replay and all Guardian phases passed. Final fork acceptance (route-specific par, garage selections, gem pickup and persistence) passed in cabinet job 143157333311. Inspected all three canyon-fork captures from artifact 15560709997; scout and par labels legible without clipping. Earlier 45 late-moon/guardian/credits screenshots verified. Championship gameplay is t-101. No manual deployment asserted.
 <!-- note:end t-100 -->
+
+## t-112 — Repair Rampage depth slice 3: The rest of the tour and the storm
+
+<!-- note:begin t-112 -->
+CABINETS.md section 18, Repair Rampage (Rampage riff), slice 3 of 4: The rest of the tour and the storm. The upgrade is "The Big Fix Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug repair-rampage). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Partial t-112 at 9ab31154e4a532f54e0144ea4aa58e8a309d8fb7 on worker/kr-arcade-t112-late-towns-9de4af: 15 authored town scenes, staggered floors, 12-floor glass towers, cable cars/bridges/gondolas, pylon and ordered marquee objectives, street goats/cart/mud hazards, lightning/searchlight, distinct day/night music, updated regional regression and 25-town viewport captures. CI pending. Remaining Big Blimp/Ironjaw/Storm bosses, credits, true ending/Encore Tour, full campaign acceptance, detailed hazard/transport and screenshot QA. Requeue on green partial merge. No human gate.
+
+KR #6355 merged as 25e09ccff90b66fbf661014170e30fc9a57f3a0a after ten exact-head workflows passed. Fifteen late town scenes, transports and hazards landed. Remaining three bosses, credits/Encore, full campaign replay and visual acceptance; partial, not done.
+
+#6355 merged green, branch pruned. 6f39bae5a4e214d2b449ea38a2d6a75bdae38a57 on worker/kr-arcade-t112-finale-b7f29d adds the three remaining storm bosses with three phases each, finite tour ending, gold postcard ending, persistent Encore unlock and harder remixed Tour, plus an input-only full 25-town replay with Town Hall purchases, phase regressions and browser capture of all five bosses and credits. CI and visual review pending. Verify actual full-tour clear and boss mechanics before closing; no human gate.
+
+Repair Rampage slice 3 landed in kind_robots#6355 and #6362. Verified #6362 merge 5ad1366e79954662f5c51f3b0771602351690802 is on main and final head 15ba24668c58c7f676e751dd081d82a1ca25a878 passed all substantive checks. Actions run 46817960150 passed region and boss regressions, the continuous full 25-town input replay through credits, and browser capture at 390, 768 and 1440 widths. Screenshot artifact 15575565384 was published by CI; download returned 403, so manual visual inspection was unavailable. Crew, co-op and additional modes remain t-113.
+<!-- note:end t-112 -->
