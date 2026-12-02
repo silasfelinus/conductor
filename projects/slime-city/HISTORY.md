@@ -1991,3 +1991,9 @@ Implemented seeded distinct two-good/one-bad modifiers with actual boss and open
 
 kind_robots#6334 merged at c7c66b65e3839b65107983c6ba1659289c812c06. Verified latest head cea2a8f6: 14 checks successful, autofix skipped. Starting modifiers affect actual boss and hand terms and saved replay; art, deck mutation and later modifiers remain separate roadmap tasks.
 <!-- note:end t-094 -->
+
+## t-083 — Card sound effects: entry, damage taken and hit landed, scaled by card level
+
+<!-- note:begin t-083 -->
+Silas, 2026-12-01 PT: "I want sound effects when character cards come out and take damage/hit opponent, with adjustments for level. That's a lot of sound effects." Secondary to t-082. Plan: per-crew event families (enter, hit, hurt, defeat) with L1/L2/L3 intensity layers rather than one file per card; extend stores/slimeCitySound.ts and its gesture-safe mixer; render short cues through the ACE-Step ArtJob path (10 s minimum, trimmed at ingestion, as the Arcade pipeline does) or a dedicated SFX engine if one is staged on the relay. Respect the existing sound toggle and reduced-motion settings. DONE 2026-12-02: kind_robots#6346 merged. Built on the existing WebAudio synth instead of rendered files (instant, deterministic, testable): a hurt cue per crew, and slimeLevelNotes() layers L2 (octave-down double, crack) and L3 (plus 55 Hz sub and shimmer) onto every summon, strike, style and hurt cue, inside the never-loud two-second budget. The board diff plays entry at the played level, hits at the attacker's level and hurts for survivors at their own level; KOs stay KOs; PvP seats hear only their own levels. Defeat stays the shared KO squelch. A CPU match now plays 22 distinct cues (was 14). Effects and mute switches still govern all of it. Next only on Silas's listen: retune any crew he flags.
+<!-- note:end t-083 -->
