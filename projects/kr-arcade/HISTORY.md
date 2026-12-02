@@ -1628,3 +1628,21 @@ KR #6355 merged as 25e09ccff90b66fbf661014170e30fc9a57f3a0a after ten exact-head
 
 Repair Rampage slice 3 landed in kind_robots#6355 and #6362. Verified #6362 merge 5ad1366e79954662f5c51f3b0771602351690802 is on main and final head 15ba24668c58c7f676e751dd081d82a1ca25a878 passed all substantive checks. Actions run 46817960150 passed region and boss regressions, the continuous full 25-town input replay through credits, and browser capture at 390, 768 and 1440 widths. Screenshot artifact 15575565384 was published by CI; download returned 403, so manual visual inspection was unavailable. Crew, co-op and additional modes remain t-113.
 <!-- note:end t-112 -->
+
+## t-113 — Repair Rampage depth slice 4: The crew
+
+<!-- note:begin t-113 -->
+CABINETS.md section 18, Repair Rampage (Rampage riff), slice 4 of 4: The crew. The upgrade is "The Big Fix Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug repair-rampage). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Partial scope: Repair Rampage per-town medal board and save compatibility on worker/kr-arcade-t113-medals-e67b. Medal regressions and continuous 25-town replay passed. Browser matrix running locally. Rivet, Gizmo, Team Lift, three-seat co-op and the three additional modes remain open. Return to ready after a verified partial merge.
+
+Kind Robots #6374 merged at edc479a177c80e106310bf24904bffbb8316adf5 after all 16 substantive final-head checks passed. The per-town medal board and saves landed. The full 25-town replay and Chromium cabinet assertions at phone/tablet/desktop widths passed. Rivet, Gizmo, Team Lift, three-seat co-op, Fix-Off, Rush Hour and Postcard Run remain.
+
+PARTIAL t-113: worker/kr-arcade-t113-replay-891a52 adds Rush Hour and Postcard Run, ranked Rush only, validated persistent time records and save isolation. After verified merge return to ready, not done. Rivet, Gizmo, Team Lift, three-seat co-op and Fix-Off remain.
+
+Kind Robots #6392 merged at e8a07f6e7212228b35c56d29aa20235df0d91aac after all 15 substantive final-head CI jobs passed (one expected autofix skip). Rush Hour and Postcard Run landed. Rivet, Gizmo, Team Lift, three-seat co-op and Fix-Off remain. Partial scope; return to ready.
+
+worker/kr-arcade-t113-finish-3e71ca adds selectable Bolt/Rivet/Gizmo with differentiated sprites and movement, independent three-seat movement/tools/charge, Team Lift, shared hazards and boss attacks, Fix-Off window race, and co-op-safe rankings. Prior PRs #6374 and #6392 delivered medals and solo replays. Candidate for full t-113 closure only after green tests and rendered three-seat acceptance, not a partial close or human gate.
+
+Reviewer close-out: Kind Robots #6401 merged (squash 4ab94574) after all 16 substantive final-head checks on 884adb43 passed (one expected Prettier autofix skip). The red Chromium check was a test-locator bug: multi-seat cabinets move .cabinet-screen out of #cabinet, so the three-seat screenshot now targets '.cabinet-screen canvas'. Rendered three-seat acceptance passed in real Chromium (CI and locally; seat two and three move independently, Bolt, Rivet and Gizmo render with their own d-pads, Fix-Off starts). With #6374 medals and #6392 Rush Hour/Postcard Run, the full slice 4 scope has landed.
+<!-- note:end t-113 -->
