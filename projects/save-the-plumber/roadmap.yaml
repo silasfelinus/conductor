@@ -376,14 +376,11 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: review
-    owner: worker
-    claimed_by: 20261202T021047Z-plumber-t021-meter-descent-7c10ab
-    claimed_at: '2026-12-02T02:10:47Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-12-02T02:13:08Z'
+    updated: '2026-12-02T07:17:00Z'
     note: |-
       Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
 
@@ -498,6 +495,8 @@ tasks:
       Verified kind_robots#6326 merged at 98c6daa41802293ff5c0096b2f4c8b4e53921477; exact head 30eddd8aedb12aa1269a39a28a4bdf8beea0e4e5 has 18 success checks, one skipped. Three-gate rising reservoir and terrace escape replay delivered; moved compulsory spring off main route and targeted valves in spatial order. Partial scope: duration, remaining beats, art/device acceptance. Production unverified.
 
       App branch worker/save-the-plumber-t-021-meter-descent-7c10ab at 64398e84e9171e62517f2923473ef8e2db03d6f8 extends 1-3 from 378 to 420 columns, replacing the abrupt final stairs with seven downhill ramps, three descending horizontal moving decks, three uphill rivet rollers and token paths. Reuses native slope and moving-platform physics; earlier meter/secret/Wildwater geometry unchanged. Existing downhill suite now verifies deck sweep, roller climbing and normal-route clear with live hazards using real input. Scoped two-file diff, rectangular grid and clear sweep geometry inspected; runtime CI pending. Partial World 1 scope: all remaining authored beats, duration and art/device acceptance remain.
+
+      Reconciled merged kind_robots#6352 at 59f5786616f258e56a07bbcf4c0ee5df72b79af9; exact head 30265e3f197b0284827eca7f8615fecb57bdcc00 reported 18 successful completed checks and one skipped Prettier autofix. Partial authored course scope, not full duration/art/device acceptance. Production unverified.
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2–4: campaign segment acceptance"
@@ -769,10 +768,7 @@ tasks:
   - id: t-034
     milestone: m6
     title: "Gen-2 2-h: The Lighthouse Hush"
-    status: review
-    owner: worker
-    claimed_by: 20261202T022506Z-plumber-t034-stair-39adf1
-    claimed_at: '2026-12-02T02:25:06Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -788,23 +784,24 @@ tasks:
       kind_robots#6320 merged at 5f3911d1dcde75b2d6c3d08544b07390ef06b418 after all 18 applicable exact-head checks passed on db4fabb34c6dc635b8ed4029e5a1b5d6bc407be0 (Prettier autofix skipped). Delivered the 2-h third-turn secret: the Lantern Gallery's third storm-lens turn unseals the roof hatch, the rungs climb past the lamp to a railed outside gallery, and the Bypass Valve takes the secret exit; 2-h is in SECRET_EXITS_READY, so the 2-h => sky-1 path opens. Real-input regression covers sealed hatch, two-turn refusal, opening, climb, roof tokens and deliberate secret clear. Partial scope, back to ready. Remaining: lens-timed two-second staircase Test, Lamp Out Wildwater/Pearl, duration, original art and device evidence. Stray branch worker/save-the-plumber-t-034-secret-k4q8 (same commit) could not be deleted through the proxy. Production deployment unverified.
 
       App branch worker/save-the-plumber-t-034-stair-39adf1 at 80e4177f7fc78e6f84da897b5931c778732d19a7 implements Lantern Gallery's normal exit via two solid-light steps refreshed by each storm lens turn for 120 ticks. Elevated door cannot be used from the floor, only while lit; steps expire and reset on room travel/reload, roof secret remains independent. Adds visible countdown and real-input expiry/retry/two-hop normal exit regression. Scoped three-file diff inspected; runtime CI pending. Partial t-034: Lamp Out Wildwater, oil cellar acceptance, duration, original art and device evidence remain.
-    updated: '2026-12-02T02:26:12Z'
+
+      Reconciled merged kind_robots#6353 at d4d08682378d94c7da6273237a21ea2d3202b341; exact head ab0fd74dc2629a177caaa455f71d59ab71a2f8de reported 19 successful completed checks and one skipped Prettier autofix. Partial authored course scope, not full duration/art/device acceptance. Production unverified.
+    updated: '2026-12-02T07:17:00Z'
   - id: t-035
     milestone: m6
     title: "Gen-2 2-4: Moonpool Locks"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     claimed_by: 20261202T071824Z-plumber-t035-1c7a92
     claimed_at: '2026-12-02T07:18:24Z'
-    updated: '2026-12-02T07:18:24Z'
+    updated: '2026-12-02T07:23:11Z'
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 2-4; extend Gen-1 spine 2-3 without confusing it with node ID 2-4.
-      2-4 Moonpool Locks (level, Gen-1 2-3, 5 min). Subvert the canal gates: filling a lock lowers the water above her, and she climbs by draining. Mid: the lock-keeper's hut. Sub: three lock chambers, each a room with its own water level. Secret: the Gear is in a flooded lock that only the right order of valves drains. Wildwater, "Moonpool Inversion": water and air swap places, so the water hangs as a ceiling band and she swims in the "sky". Test: the three-lock sequence against a tide timer, with minnows.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 2-4; extend Gen-1 spine 2-3 without confusing it with node ID 2-4. 2-4 Moonpool Locks (level, Gen-1 2-3, 5 min). Subvert the canal gates: filling a lock lowers the water above her, and she climbs by draining. Mid: the lock-keeper's hut. Sub: three lock chambers, each a room with its own water level. Secret: the Gear is in a flooded lock that only the right order of valves drains. Wildwater, "Moonpool Inversion": water and air swap places, so the water hangs as a ceiling band and she swims in the "sky". Test: the three-lock sequence against a tide timer, with minnows. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      App commit c9c440ef1760ae4bc5778371e2e79e9287447b08, planned branch worker/save-the-plumber-t-035-locks-1c7a92. Adds two sealed optional pipe chambers with different water depths, Tidecoat and far-bank token rewards. Existing scale-plate lock, checkpoint and Golden Gear preserved. Added actual-input chamber entry, crossing, return and pickup-isolation regression. Static grid/door pairing/enclosure checks passed; runtime CI pending. Partial scope: valve inversion, Gear puzzle, Wildwater/Pearl, three-lock timer, duration, art and device acceptance remain.
   - id: t-036
     milestone: m6
     title: "Gen-2 2-f: Barnacle Bulwark"
