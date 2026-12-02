@@ -2047,3 +2047,17 @@ PR #6371 merged; all nine latest-head workflows passed. Remaining actual rendere
 
 Rendered QA of merged #6371 on a local dev build (Playwright, stubbed session): resting hand card / player lane height = 0.44 at 1440x900, 1920x1080 and 2560x1440, inspected = 0.81 (target 40%/80%); the inspected card stays inside the viewport at every size. Phone 390x844 and tablet 768x1024 keep their smaller-screen sizing by design. A 1-play fighter drag-plays into an alley at XL and tap-plays at phone and tablet. "← VS" is docked in the shared bar at every size (own strip on phone). PvP Back to VS links (header, lobby, result, finished) are plain NuxtLinks; unmount only stops watching and forfeit stays behind its two-tap button; verifySlimeCityPvp passes.
 <!-- note:end t-101 -->
+
+## t-105 — Retire format-specific quests and achievements
+
+<!-- note:begin t-105 -->
+Merge or replace faction/alliance-only daily, weekly and evergreen goals and achievements. Preserve existing wallet/cards; obsolete quest/achievement progress may be re-earned. Keep six starter ascent missions. Test both historical formats count equally.
+
+Kind Robots commit 9bc51772daf7e455ee03e3c1b7a8714a855f594c replaces four format-exclusive bounty pools with crew-specific wins and fighter-play pools, keeps six slots per period, retains starter Tower missions and rewords deck achievement. New tests exercise mixed and solo replay wins, obsolete claims and wallet/card preservation. CI pending.
+
+No associated PR or surviving t-105 branch found. Recover candidate commit 9bc51772daf7e455ee03e3c1b7a8714a855f594c (compare against main shows one divergent commit, five files); current main still contains format-specific faction/alliance bounties. Reapply scoped diff on fresh main, test and open PR; no completion claimed.
+
+Recovered candidate 9bc5177 onto fresh main (clean apply) plus lint fix: kind_robots#6394. Format-only bounty pools replaced by crew-win and fighters-played pools (six slots kept), deck achievement reworded, Tower starter missions and shelved Journey goals untouched. Progression, Store, CampaignRewards, ArtCoverage, AllianceTower, Tournament, Achievements and achievement catalog checks pass locally; CI pending.
+
+kind_robots#6394 merged (format-only bounty pools replaced, deck achievement reworded, earned Meat and cards preserved).
+<!-- note:end t-105 -->
