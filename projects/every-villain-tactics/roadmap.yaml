@@ -1085,16 +1085,17 @@ tasks:
   - id: t-066
     milestone: m3
     title: "Presets first: finished runs unlock the next set and free play"
-    status: review
+    status: done
     updated: '2026-12-02T06:00:00Z'
     passes: 0
     stakes: reversible
     note: >-
       Silas, 2026-12-01 PT (notes_from_silas). kind_robots#6368 replaces the five deeds with one rule: a new player has the eight Freak Accident heroes, each played as its preset, and a preset's authored rival and partners are always available whatever set they come from. Each finished run (a Prom of Doom term or a Tactics Crossfire campaign) opens the next set of eight in picker order (Mutant, Tech, Magic, Alien, Psychic), and the first finished run also opens free play: the settings and matchups that answer with generic responses. One ledger is shared by both games. Tactics: a finished Crossfire campaign is a run; the Lairs tab and one-shots other than the lead's own origin battle need free play; the preset campaign is never behind it. Verified locally: the rewritten verifyCapesOriginGates test, the existing Tactics and Prom suites, lint, and a browser pass in both games (fresh player, a finished term, the same ledger in Tactics). Close when kind_robots#6368 merges with green latest-head checks.
+      Merged 2026-12-02T06:01:39Z: silasfelinus/kind_robots#6368 was merged as ec47d51a85 on head ca6b4b50, with 17 latest-head checks green and 1 skipped. Not verified before merge: a term or campaign played through by hand, phone and tablet widths; both carry to playtest as observations.
   - id: t-067
     milestone: m3
     title: "Re-cut the handoff scope around presets: set one first, later sets in unlock order"
-    status: waiting
+    status: ready
     updated: '2026-12-02T06:00:00Z'
     depends_on: [t-066]
     passes: 0
