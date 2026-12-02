@@ -769,7 +769,7 @@ tasks:
   - id: t-034
     milestone: m6
     title: "Gen-2 2-h: The Lighthouse Hush"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261202T022506Z-plumber-t034-stair-39adf1
     claimed_at: '2026-12-02T02:25:06Z'
@@ -786,7 +786,9 @@ tasks:
       App branch claude/youthful-faraday-4dp8xp at db4fabb34c6dc635b8ed4029e5a1b5d6bc407be0 delivers the 2-h third-turn secret: the Lantern Gallery's third storm-lens turn unseals a roof hatch (rungs at col 92 continue through row 7), she climbs past the lamp onto a railed outside gallery with a two-token trail, and pressing down at the Bypass Valve (col 85) takes the secret exit; 2-h joins SECRET_EXITS_READY so the existing 2-h => sky-1 map path opens. Real-input regression covers sealed hatch, two-turn refusal, third-turn opening, climb, roof tokens, deliberate secret clear and zero deaths. Locally Overworld, Collection, Levels, Gears and Maker suites pass. Partial t-034: timed lens staircase, Lamp Out Wildwater, duration and art/device acceptance remain. Runtime CI pending.
 
       kind_robots#6320 merged at 5f3911d1dcde75b2d6c3d08544b07390ef06b418 after all 18 applicable exact-head checks passed on db4fabb34c6dc635b8ed4029e5a1b5d6bc407be0 (Prettier autofix skipped). Delivered the 2-h third-turn secret: the Lantern Gallery's third storm-lens turn unseals the roof hatch, the rungs climb past the lamp to a railed outside gallery, and the Bypass Valve takes the secret exit; 2-h is in SECRET_EXITS_READY, so the 2-h => sky-1 path opens. Real-input regression covers sealed hatch, two-turn refusal, opening, climb, roof tokens and deliberate secret clear. Partial scope, back to ready. Remaining: lens-timed two-second staircase Test, Lamp Out Wildwater/Pearl, duration, original art and device evidence. Stray branch worker/save-the-plumber-t-034-secret-k4q8 (same commit) could not be deleted through the proxy. Production deployment unverified.
-    updated: '2026-12-02T02:25:06Z'
+
+      App branch worker/save-the-plumber-t-034-stair-39adf1 at 80e4177f7fc78e6f84da897b5931c778732d19a7 implements Lantern Gallery's normal exit via two solid-light steps refreshed by each storm lens turn for 120 ticks. Elevated door cannot be used from the floor, only while lit; steps expire and reset on room travel/reload, roof secret remains independent. Adds visible countdown and real-input expiry/retry/two-hop normal exit regression. Scoped three-file diff inspected; runtime CI pending. Partial t-034: Lamp Out Wildwater, oil cellar acceptance, duration, original art and device evidence remain.
+    updated: '2026-12-02T02:26:12Z'
   - id: t-035
     milestone: m6
     title: "Gen-2 2-4: Moonpool Locks"
