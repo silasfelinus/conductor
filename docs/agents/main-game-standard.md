@@ -32,9 +32,8 @@ Silas, 2026-11-11 PT, in session:
 - Terrors on Crystal Street
 - The Ruler Is Hooked
 - Cthulhuquarium
-- Prom of Doom (`comet-city-academy`)
+- Villain Tactics (`villain-tactics`), replacing retired Prom of Doom and Every Villain Tactics
 - Space Couch (`game-of-captains`)
-- Every Villain Tactics
 - MONSTRIQUE (`monstress-convention`)
 - Deepheart (`deepheart`)
 - Bespoke Abode (`bespoke-abode`; a decorating sandbox, so themed contests, the collection book and photo album stand in for story endings and branching)
@@ -155,9 +154,8 @@ Existing scopes to reconcile, not another task ledger. Live roadmaps own task st
 | Save the Plumber | t-028 standard, t-005 traversal, t-021–023 worlds, t-012/024–026 art/audio, t-027 Maker, t-013 QA; t-014 verified handoff; release separate |
 | Kind Robots Arcade | Finite cabinet depth slices and existing display/audio/device tasks; 3 achievements per small cabinet; t-009 recurring factory not a finite blocker |
 | Memory Dungeon | t-068 standard, t-025–028/047/077 maps/dungeons, t-075/076 art, t-079 opening, t-078 endings, t-080 delivery/device readiness, existing balance tests |
-| Prom of Doom | t-034 standard, t-002/004–006/016–017/021–027 campaign/identity, t-007/008/031/033/046/051 art, t-009/010/018 QA, t-032 reconciliation; t-049 audio done; t-011 verified handoff; release separate |
+| Villain Tactics | t-068–t-093 unified build, 48 kits, art, admin, VS, Graduation Run, quests/saves; t-094 settings/audio; t-090 standard audit and full QA; t-095 mandatory playtest/normal handoff and issue #6389 closure. No human approval gate. |
 | Terrors on Crystal Street | t-024 standard, t-004/005 art, t-016 Jess slice plus complete-game coverage, t-011 verified handoff; release separate |
-| Every Villain Tactics | t-025 standard, t-009–011/018/020–024 routes/AI/editor/identity, t-012 art, t-013 QA; t-029 audio done, t-014 verified handoff; t-015 publication moved post-roadmap |
 | MONSTRIQUE | t-015 standard, t-003–010 story/rooms/art/endings, t-014 art, t-011 security, t-012 QA; t-013 verified handoff; release separate |
 | Kind Tarot (`tarot-studio`) | Playable digital reader at /play/tarot (Silas, 2026-11-28 PT: print and giftshop are off this roadmap): t-011 reader, t-012 settings/sound/music, t-013 achievements (12), t-014 group chat, t-015 collectibles/daily rewards/backs/scrapbook, t-016 collectible art, t-019 reader personalities in three tones, t-004 deck art, t-018 full art interface, t-017 standard audit, t-009 acceptance QA; t-020 verified playtest handoff. The admin studio is the non-game production tool for t-004 |
 | The Ruler Is Hooked | t-067 standard, t-047/057/058 art, t-048 fairness/economy, t-050/061 device QA, t-051 readiness; t-032 cancelled obsolete human gate |
