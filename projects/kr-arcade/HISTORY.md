@@ -1700,3 +1700,13 @@ After the venue implementation in Kind Robots #6399, staged actual-cabinet Chrom
 
 Kind Robots #6419 merged 6f38060475a2949588eb0ae36b6038d7e9f8193d. Exact head efeecd340133f4cc0bc5cf865185423affd70b19: all 17 substantive checks successful, optional autofix skipped; run 46980700091 explicitly passed continuous four-venue tour and actual cabinet Moonbase/Clocktower browser acceptance. Prior #6399 landed the venues. Complete t-124; no deployment verified.
 <!-- note:end t-124 -->
+
+## t-118 — Petal Post depth slice 1: Street engine and Primrose Lane
+
+<!-- note:begin t-118 -->
+Petal Post, A Season in Blossom Valley: depth-pass/CABINETS.md section 20, slice 1 (Street engine and Primrose Lane), plus shared Rules for every slice. #5676 (28514e53) delivered bloom persistence/wilting/subscriptions; #5690 (e62e1e46, 8 green workflows) delivered Park Loop, ramp throws, seven landmarks and shop refills. Finish authored Primrose Lane segments/two-sided street and slope audit, deterministic day/week and pilot evidence, rendered device QA. Existing earlier archive T118-HISTORY.md. No deployment/human playtest verified. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-118.
+
+Recovered the owner-directed existing claim. worker/kr-arcade-t118-primrose-8c32 at 8672779410551cfc76290699e4ad886dd86ef281 adds authored variable-length street segments, four new houses across the week with persistent bloom, flat Primrose grade with slope movement contract, authored refills, adaptive Gazette, deterministic pilot and six-day actual cabinet captures at 390/768/1440. Candidate for closure only after exact-head checks and full original acceptance; no local execution or deployment verified.
+
+Kind Robots #6422 merged 10f1bdef522923771172de34dd6cabeacd72ffc8; final head 5b87634c95b46874dde949608737f27fcbfac388 all 17 substantive checks green and optional autofix skipped. Browser job 143838527157/run 46984739512 explicitly passed all six authored weekdays/Gazettes at 390/768/1440, engine rules and deterministic input-only pilot (five completed daily reports, reached Saturday, ended at 48325 score). Slice 1 requires a deterministic week test and terminating pilot, not a campaign win. All six weekdays covered by staged deterministic tests; Sunday and depot/save are slice 2. #5676 and #5690 delivered preceding bloom and Park Loop work. No deployment verified.
+<!-- note:end t-118 -->
