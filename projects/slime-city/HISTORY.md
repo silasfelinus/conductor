@@ -1981,3 +1981,13 @@ No deployment, schema or economy change authorized.
 - #1424 Earworm Feedback: L1 reads as Tinkerbell and needs a redo; L3 is not loud enough.
 Repaints are pre-approved under the standing Slime City art direction. No deployment, schema or economy change authorized.
 <!-- note:end t-092 -->
+
+## t-094 — Tower run state and three starting modifiers with actual combat effects
+
+<!-- note:begin t-094 -->
+Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. Version the run and validate legacy saves. Seed exactly two beneficial and one harmful modifier, apply their effects to actual Tower-only battles, and test deterministic refresh behavior.
+
+Implemented seeded distinct two-good/one-bad modifiers with actual boss and opening-hand effects, legacy save validation and Tower-only replay terms; branch worker/slime-city-t094-c9e4, head 9b21225. Art remains t-098. CI and implementation PR pending.
+
+kind_robots#6334 merged at c7c66b65e3839b65107983c6ba1659289c812c06. Verified latest head cea2a8f6: 14 checks successful, autofix skipped. Starting modifiers affect actual boss and hand terms and saved replay; art, deck mutation and later modifiers remain separate roadmap tasks.
+<!-- note:end t-094 -->

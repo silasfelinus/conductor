@@ -1637,23 +1637,22 @@ tasks:
   - id: t-094
     milestone: m3
     title: 'Tower run state and three starting modifiers with actual combat effects'
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261201T2345Z-slime-city-t094-c9e4
     claimed_at: '2026-12-01T23:45:00Z'
-    updated: '2026-12-01T23:46:00Z'
+    updated: '2026-12-02T00:18:00Z'
     stakes: reversible
     passes: 0
     depends_on: []
     playtest_iteration: true
-    note: |-
-      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. Version the run and validate legacy saves. Seed exactly two beneficial and one harmful modifier, apply their effects to actual Tower-only battles, and test deterministic refresh behavior.
+    note: >-
+      Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md.
 
-      Implemented seeded distinct two-good/one-bad modifiers with actual boss and opening-hand effects, legacy save validation and Tower-only replay terms; branch worker/slime-city-t094-c9e4, head 9b21225. Art remains t-098. CI and implementation PR pending.
+      Full history: projects/slime-city/HISTORY.md#t-094
   - id: t-095
     milestone: m3
     title: 'Art-first twelve-floor Tower map and branching nonfight encounters'
-    status: waiting
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-094]
@@ -1664,7 +1663,7 @@ tasks:
   - id: t-096
     milestone: m3
     title: 'Tower post-fight card drafting and run-local deck economy'
-    status: waiting
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-094]
@@ -1675,7 +1674,7 @@ tasks:
   - id: t-097
     milestone: m3
     title: 'Permanent Tower victory relics and one-relic loadout'
-    status: waiting
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-094]
@@ -1686,7 +1685,7 @@ tasks:
   - id: t-098
     milestone: m4
     title: 'Generate and deliver Tower modifiers, relics and encounter artwork'
-    status: waiting
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-094]
