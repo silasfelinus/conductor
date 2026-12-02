@@ -1888,8 +1888,8 @@ tasks:
   - id: t-115
     milestone: m8
     title: "Rain Catcher depth slice 2: The first two gardens"
-    status: review
-    updated: '2026-12-02T07:07:53Z'
+    status: ready
+    updated: '2026-12-02T07:29:58Z'
     passes: 0
     stakes: reversible
     depends_on: t-114
@@ -1901,9 +1901,8 @@ tasks:
       kind_robots#6010 merged after all substantive latest-head checks passed. Garden objectives and monsoon mechanics shipped; bosses, terraces, Harvest, Greenhouse and save/resume remain.
 
       Partial garden checkpoint slice on worker/kr-arcade-t115-checkpoints-ad61. Save the next garden at the fifth-wave clear, including score, bed growth and reserve beds. Continue or start over through the real cabinet save path. Scripted Orchard clear and reload regressions, targeted TypeScript, and Chromium at 390/768/1440 passed. Terrace refinements, Harvest, Greenhouse, Nimbus and Monsoon Drummer remain. Return to ready after a verified partial merge.
-    owner: worker
-    claimed_by: 20261202T070532Z-rain-save-ad61
-    claimed_at: '2026-12-02T07:05:33Z'
+
+      Kind Robots #6377 merged as ce8bdd09143efc9ce6b85a4bb71ad9bbeb4ed5de after 16 substantive final-head checks passed. Garden checkpoints, Continue Garden and New Tour were verified by scripted Orchard clear and Chromium including touch. Terrace refinements, Harvest, Greenhouse, Nimbus and Monsoon Drummer remain.
 
   - id: t-116
     milestone: m8
@@ -2654,11 +2653,11 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-12-02T07:26:32Z'
+    updated: '2026-12-02T07:29:14Z'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2703,6 +2702,8 @@ tasks:
       Partial help-card legibility slice on worker/kr-arcade-t164-help-8bf2. Fixed register text overflow in Spectrum, Ribbon Riders, Brick Bloom and Lantern Swarm, and vertical crowding in Rover Ramble. The arcade-engine contract passed after fixing all five. Cross-game visual, input and performance acceptance remains under kind_robots#4062.
 
       Kind Robots #6376 merged at 9493106025a32479bf6e69c5e8b78e8803409def. All 16 substantive final-head checks passed and the autofix check skipped. The five cabinet help cards and Spectrum mastery hints fit at phone, tablet and desktop widths. Broader game legibility, input and performance acceptance remains under kind_robots#4062.
+
+      Partial device readability slice on worker/kr-arcade-t164-clearstage-5d3a. Rain Catcher and Hedgehog Crossing use the existing clear-stage touch layout so system, direction and face controls do not cover the game display. Fifteen real-cabinet Chromium configurations passed across portrait, compact landscape, tablet and DPR 1/2/3. Larger cross-game acceptance remains under kind_robots#4062. Return to ready after a green merge.
     owner: worker
     claimed_by: 20261202T072631Z-clearstage-5d3a
     claimed_at: '2026-12-02T07:26:32Z'
