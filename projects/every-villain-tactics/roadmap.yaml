@@ -5,6 +5,7 @@ autonomous: true
 goal: >-
   Ship Every Villain Tactics: six linked Crossfire missions, 48 canonical identities with hero/villain perspectives and bespoke personal routes, 48 unique origin battles and lairs, distinct lieutenants/supporting cast, tactical LOS/cover/elevation/hit odds/AI, cinematic choices and persistent saves. Include community level/editor functionality, original art, main-game standard and full campaign/device QA. Finish at verified playtest readiness; publication remains separately gated.
 notes_from_silas: |
+  2026-12-01 PT STARTER ROSTER AND GATES: "I'm ok if the ship and tactics games seperate out their starter players. that's fine. these kind of gates can be fun. build them in." — read as Prom of Doom and Every Villain Tactics; he was answering a recommendation to finish one starter roster end to end and deliver the rest afterwards. Built in kind_robots#6361 (t-063): a new player starts as the eight Freak Accident identities; Mutant, Tech, Magic, Alien and Psychic each open through one deed in either game, on one ledger both games share; identities already played keep their origin. The gate decides who the player may START as. It does not hide opponents: the starter eight's authored rivals are tech-birthright (twice), alien-air, alien-earth, alien-genius, mutant-water, psychic-discipline and psychic-social, and the Lairs tab still lists all 48. Whether locked origins should also hide their villains is his open call (t-064); no task was re-scoped or relabelled on the strength of this note.
   2026-10-28 PT: A tactical squad movement shooter with XCOM 2, Advance Wars
   and Divinity 2 inspiration but an immersive browser console feel. Unit cards
   flip, strike, react to damage or die. Before a move show new position LOS and
@@ -1093,3 +1094,41 @@ tasks:
     stakes: reversible
     note: >-
       Audit the full narrator matrix (48 presets × two partner allocations × two perspectives × six chapters = 1,152 base chapter contexts) and both sides' actual support identities, all outcome branches and speaker art. Verify exactly one fixed rival, two distinct candidates, early mandatory choice, saved complementary allocations, no double casting, legacy compatibility and no forced romance or unearned knowledge. Require an earned complete idiot-narrator run, not just a funny opening. Play seeded runs, inspect real transcripts for voice, humor, dramatic timing and unrevealed secrets, validate legacy saves, accessibility, 390/768/1440/XL layout and absence of narrator-caused state changes. Also verify 48/48 compatible optional RPG encounter mappings, standalone/embedded script parity, no future-story or romance spoilers, and narrator variants for actual platonic, interested, partnered, declined, separated and consensually non-monogamous states. Validate host resume, no-tactics alternatives, exactly-once outcomes and role/cast/consent continuity with Prom t-052. Coordinate with t-009 and t-013; no publication approval implied.
+  - id: t-063
+    milestone: m3
+    title: "Starter roster and origin unlock gates shared with Prom of Doom"
+    status: review
+    updated: '2026-12-02T04:00:00Z'
+    depends_on: [t-016, t-032]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Silas, 2026-12-01 PT (notes_from_silas): starter players separated out, with gates built in. kind_robots#6361 adds
+      utils/cometAcademy/originGates.ts, one ledger shared with Prom of Doom (kr-capes-origin-gates-v1). Freak Accident is
+      open; each other origin opens through one deed in either game (Tactics: win any battle, win an origin battle, clear
+      First Bell, finish a Crossfire campaign, win with three different leads). startStory, startOneShot and chooseLead refuse
+      a locked lead; the front menu and dossier show locked cards with the way in; leads with an existing save or battle
+      result keep their origin; admins have a playtest switch. Verified locally: the new verifyCapesOriginGates test, the
+      existing Tactics and Prom suites, the project typecheck, and a browser pass of both pickers. Not verified: the Tactics
+      locked cards by eye, phone and tablet widths, a deed earned by playing a battle through. Close when kind_robots#6361 merges with
+      green latest-head checks.
+  - id: t-064
+    milestone: m3
+    title: "Decide whether locked origins also hide their villains' lairs, crews and lieutenants"
+    status: needs-human
+    updated: '2026-12-02T04:00:00Z'
+    owner: null
+    passes: 0
+    stakes: reversible
+    # Runs in parallel and blocks nothing: the gates in t-063 work either way.
+    soft_gate: true
+    note: >-
+      Open product call for Silas, shared with Prom of Doom (comet-city-academy t-053). Today the gate limits who the player
+      starts as, not what they meet. Evidence at kind_robots e5df9854: the eight Freak Accident leads' authored rivals are
+      seven villains from Tech, Alien, Mutant and Psychic (none from Freak Accident); the Lairs tab lists all 48 strongholds;
+      Prom's late-month patrol can spawn any of the 48 signature crews. So the per-origin villain batches (t-037..t-054) are
+      all still reachable from a starter save, and gating players alone does not shrink the handoff scope. Option A
+      (recommended): a villain's lair, crew and lieutenant appear only once that villain is an open identity's authored
+      rival or its own origin is open; handoff scope then becomes the starter eight plus their seven rivals, and the other
+      villains ship as origin packs. Option B: keep every opponent reachable from the start and leave the handoff scope as
+      it is. Until he answers, leave t-009..t-062 scoped and labelled as they are.

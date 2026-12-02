@@ -723,6 +723,8 @@ with persistent aquariums, a collectible monster-fish bestiary, and browsable pu
 
 ### comet-city-academy (software)
 
+**Starter roster and origin gates (Silas, 2026-12-01 PT):** new players start as the eight Freak Accident identities; the other five origins unlock through play in either game, on one shared ledger (kind_robots#6361, t-053). Preserve it: never gate an identity someone has already played, an existing save or save-code import. Gates cover who the player starts as only; whether locked origins also hide their villains is Silas's open call (every-villain-tactics t-064). Do not re-scope or relabel 48-wide tasks until he answers.
+
 **LATEST partner-choice direction (Silas, 2026-12-01 PT):** Each of the 48 scripted presets has ONE authored rival and TWO authored potential partner/narrators. Introduce both early, then require an explicit choice of one as the player's sidekick (hero) or henchperson (villain); the other joins the fixed rival in the complementary role. Both candidates should generally be romanceable adults subject to canon and consent; choosing a field partner is not choosing a lover. Persist the selected signature and resulting sides before partner-dependent scenes; author both allocations, both lead roles, both voices and actual relationship/outcome branches. Earlier fixed supporting rosters are defaults/legacy evidence, NOT immutable partner assignments for new scripted runs. Share this early choice with Prom's optional tactical/narrative encounters without forcing romance, changing the scripted rival, duplicating a decision or breaking existing saves. See [shared editorial contract](projects/every-villain-tactics/NARRATOR-REWRITE.md); existing Tactics t-055–t-062 and Prom t-052 own this change.
 
 
@@ -772,6 +774,8 @@ with persistent aquariums, a collectible monster-fish bestiary, and browsable pu
 - (your notes)
 
 ### every-villain-tactics (software)
+
+**Starter roster and origin gates (Silas, 2026-12-01 PT):** new players start as the eight Freak Accident identities; the other five origins unlock through play in either game, on one shared ledger (kind_robots#6361, t-063). Preserve it: never gate an identity someone has already played, an existing save or save-code import. Gates cover who the player starts as only; whether locked origins also hide their villains is Silas's open call (every-villain-tactics t-064). Do not re-scope or relabel 48-wide tasks until he answers.
 
 **LATEST partner-choice direction (Silas, 2026-12-01 PT):** Each of the 48 scripted presets has ONE authored rival and TWO authored potential partner/narrators. Introduce both early, then require an explicit choice of one as the player's sidekick (hero) or henchperson (villain); the other joins the fixed rival in the complementary role. Both candidates should generally be romanceable adults subject to canon and consent; choosing a field partner is not choosing a lover. Persist the selected signature and resulting sides before partner-dependent scenes; author both allocations, both lead roles, both voices and actual relationship/outcome branches. Earlier fixed supporting rosters are defaults/legacy evidence, NOT immutable partner assignments for new scripted runs. Share this early choice with Prom's optional tactical/narrative encounters without forcing romance, changing the scripted rival, duplicating a decision or breaking existing saves. See [shared editorial contract](projects/every-villain-tactics/NARRATOR-REWRITE.md); existing Tactics t-055–t-062 and Prom t-052 own this change.
 
