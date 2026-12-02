@@ -1812,8 +1812,8 @@ tasks:
   - id: t-105
     milestone: m4
     title: 'Retire format-specific quests and achievements'
-    status: claimed
-    updated: '2026-12-02T09:49:01Z'
+    status: review
+    updated: '2026-12-02T10:05:00Z'
     stakes: reversible
     passes: 0
     depends_on: []
@@ -1824,6 +1824,8 @@ tasks:
       Kind Robots commit 9bc51772daf7e455ee03e3c1b7a8714a855f594c replaces four format-exclusive bounty pools with crew-specific wins and fighter-play pools, keeps six slots per period, retains starter Tower missions and rewords deck achievement. New tests exercise mixed and solo replay wins, obsolete claims and wallet/card preservation. CI pending.
 
       No associated PR or surviving t-105 branch found. Recover candidate commit 9bc51772daf7e455ee03e3c1b7a8714a855f594c (compare against main shows one divergent commit, five files); current main still contains format-specific faction/alliance bounties. Reapply scoped diff on fresh main, test and open PR; no completion claimed.
+
+      Recovered candidate 9bc5177 onto fresh main (clean apply) plus lint fix: kind_robots#6394. Format-only bounty pools replaced by crew-win and fighters-played pools (six slots kept), deck achievement reworded, Tower starter missions and shelved Journey goals untouched. Progression, Store, CampaignRewards, ArtCoverage, AllianceTower, Tournament, Achievements and achievement catalog checks pass locally; CI pending.
     owner: worker
     claimed_by: 2026-12-02T09-55-00Z-claude-t105-
     claimed_at: '2026-12-02T09:49:01Z'
