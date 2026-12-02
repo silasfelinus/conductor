@@ -3,10 +3,12 @@ project: villain-tactics
 kind: software
 autonomous: true
 goal: >-
-  Deliver the complete non-collectible Slime City lane-based three-evolution superhero card battler and branching Graduation Run, all 48 character kits, original art, VS, global progression and full main-game standard, then close the master issue and graduate to playtest / normal without human gates.
+  Deliver the complete non-collectible quest-allocation three-evolution superhero card battler and branching Graduation Run, all 48 character kits, original art, VS, global progression and full main-game standard, then close the master issue and graduate to playtest / normal without human gates.
 notes_from_silas: |
+  2026-12-02 PT (latest; supersedes the Slime City lane board; verbatim): "I want to stop you because I actually think we should do something different than Solforge and slime city. Cards should attack the opponents plans or support something. Do raids? Surprise monster? Self improvement? *0(trim a deck card. Our super hero starts with 1 action/card. Then 2 actions..it's three after five rounds, four after seven, etc. if they happen to 8n erase their hand size, they might play more. But we should have a variable method of paper rock scissors for play. If both players play the same thing, the card stats judge, but a defensive play might defend an attack while giving a small benefit (draw1, upgrade a card, but do nothing if an attack isn't played. There should be encounters where if they don't get a certain amount of defense....ah, so each round is a series of quest/encounters. The two players play three out of five of their cards, which are upgraded to the next level 1/2/3, on the three quests as they see fit. The allocations are revealed. If an encounter isn't met, something bad happens. Good things may happen to finished quests, and wh9mever allocated the biggest reward gets the biggest benefit. This should be the format moving forward" And: "And the demo art needs someth8ng klimtian, nouveau, ...it's too modern and flat"
+  Agent defaults and tuning: DESIGN-BRIEF.md "Quest format". Built in kind_robots#6398.
   2026-12-02 PT (later, latest; verbatim): "We just did a major redesign of prom of doom and every villain tactics, which are now merged into one project Villain Tactics, a three-evolution card battler similar to solforge and slime city. We should use slime city for a lot of the infrastructure. The difference is that each fight can have some duplicated simple fight cards, as well as 10 or so special cards, including 1 card earned from romanceable. The user can play versus mode by choosing a hero and sidekick, versus villain and henchman, with randomized and a preset matchup. The road to graduation should be a slay the spire series of adventures in a university with a mad science lab, mysteries and monsters abounding, and the ability to power-up your deck. Different gadgets should allow shrinking deck size, as well as card auto upgrades, power up, etc. there's a lot to do and I don't know how much of the previous two projects are up for reuse; but we want to save what we can and use the previous two projects as inspiration. So help make this work"
-  Agent reading: shared duplicated basic fight cards plus about ten specials incl. one bond card; Slime City infrastructure first; board shape decided the same day in session: "Slime City lanes". See DESIGN-BRIEF.md "Owner follow-up" and REUSE-AUDIT.md.
+  Agent reading: shared duplicated basic fight cards plus about ten specials incl. one bond card; Slime City infrastructure first; board shape first decided as "Slime City lanes", then replaced the same day by the quest format above. See DESIGN-BRIEF.md "Owner follow-up" and REUSE-AUDIT.md.
   2026-12-02 PT: New project merges Every Villain Tactics and Prom of Doom without destroying existing code, art or saves. Both predecessor projects retired, their original issues closed as superseded.
   Master issue: https://github.com/silasfelinus/kind_robots/issues/6389
   DESIGN-BRIEF.md and HERO-REDESIGN.md specify scope. Complete all finite build, art, content, settings and QA work, then handoff automatically as ready for human playtests; human playtesting and release are outside this roadmap.
@@ -50,17 +52,17 @@ tasks:
     stakes: reversible
     depends_on: [t-068, t-091]
     note: >-
-      Design one-screen comic cover, lane board and evolution inspect UI; use verified existing art and queue original front end art; define card/source/effect schema and fixtures for four visually and mechanically distinct leads; use actual roster reference sheets, no generic cast. Produce independently usable splash and battlefield backgrounds without controls. Owner follow-up 2026-12-02 PT: board shape decided as Slime City lanes. Admin front end, versus setup and lane board prototype exist in kind_robots#6398 using verified public Prom portraits; extend it.
+      Design one-screen Klimt/Art Nouveau cover, quest board and evolution inspect UI; use verified existing art and queue original front end art; define card/source/effect schema and fixtures for four visually and mechanically distinct leads; use actual roster reference sheets, no generic cast. Produce independently usable splash and battlefield backgrounds without controls. Owner format 2026-12-02 PT: quest board (three quests, hidden allocation, reveal). Admin front end, versus setup, quest board and Graduation screens exist in kind_robots#6398 using verified public Prom art; extend them, restyled toward Klimt / Art Nouveau.
   - id: t-070
     milestone: m5
-    title: "Implement the deterministic Slime City lane card engine"
+    title: "Implement the deterministic quest-allocation card engine"
     status: waiting
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-069]
     note: >-
-      Implement hidden commit/reveal, source value, ties, seeded draws, independent instance evolution, legal targets and effect ordering; test adversarial cases and replay. Owner follow-up 2026-12-02 PT names SolForge and Slime City: a seeded Slime City-shaped lane engine (five lanes, two plays, lane strikes, shared-copy L1-L3 evolution, discard/recycle, tested on 400 CPU games: first seat ~47%, heroes ~50%) is in kind_robots#6398 utils/villainTactics/. Silas chose Slime City lanes in session; extend this engine (no three-source engine). The hidden commit/reveal acceptance above is superseded; seeded determinism, effect ordering, legal targets and replay tests still apply.
+      Implement hidden commit/reveal, source value, ties, seeded draws, independent instance evolution, legal targets and effect ordering; test adversarial cases and replay. Superseded 2026-12-02 PT by the owner's quest format: hidden allocation to three quests, simultaneous reveal, raid/guard/scheme/monster/trick roles, per-copy L1-L3 evolution and a renown race, built in kind_robots#6398 utils/villainTactics/battle.ts with a non-cheating sampling CPU; tests in utils/scripts/verifyVillainTactics.test.ts.
   - id: t-071
     milestone: m5
     title: "Build CPU, interactive board and starter deck builder"
@@ -90,7 +92,7 @@ tasks:
     stakes: reversible
     depends_on: [t-071, t-093]
     note: >-
-      Reuse existing canon, school, rival, origin, narrator and ending stories; seed branching fights, school/social decisions, card gain/removal/replacement and final encounter; short complete vertical slice; make superhero stakes and comic absurdity the core of encounters, not class scheduling. Owner follow-up 2026-12-02 PT: a Slay the Spire series of university adventures with a mad science lab, mysteries and monsters abounding, and ways to power up the deck; port the Slime City Tower pattern.
+      Reuse existing canon, school, rival, origin, narrator and ending stories; seed branching fights, school/social decisions, card gain/removal/replacement and final encounter; short complete vertical slice; make superhero stakes and comic absurdity the core of encounters, not class scheduling. Owner follow-up 2026-12-02 PT: a Slay the Spire series of university adventures with a mad science lab, mysteries and monsters abounding, and ways to power up the deck; port the Slime City Tower pattern. 2026-12-02 PT first slice in kind_robots#6398: three acts of five floors (bouts, monster elites, mysteries, Mad Science Lab, Night Bazaar, infirmary, Club Fair, detention, date night, bosses from the lead's authored rivals and foil), grit, credits, card spoils, retakes and the /admin Road to Graduation screen.
   - id: t-074
     milestone: m6
     title: "Implement identity-scoped card unlocks and run deck mutations"
@@ -110,7 +112,7 @@ tasks:
     stakes: reversible
     depends_on: [t-073]
     note: >-
-      Early two-candidate choice, rival gets other; actual consent and relationship state, friendship equally rewarded; persistent signature bond unlock usable in future Graduation and VS decks.
+      Early two-candidate choice, rival gets other; actual consent and relationship state, friendship equally rewarded; persistent signature bond unlock usable in future Graduation and VS decks. 2026-12-02 PT first slice in kind_robots#6398: date-night and mystery bond points; friendship or a consensual yes both earn the partner's bond card at 2 points; asking out before any bond gets a respected "friends for now".
   - id: t-076
     milestone: m6
     title: "Implement gadgets, difficulty and replayable endings"
@@ -120,7 +122,7 @@ tasks:
     stakes: reversible
     depends_on: [t-074, t-075]
     note: >-
-      Earn gadgets that alter future run rules/deck size, persistent scrapbook endings, flexible difficulty, risk/reward and route variety; keep run-only modifiers out of default VS. Owner follow-up 2026-12-02 PT: gadgets must include deck shrinking, card auto-upgrades and power-ups (Slime City Shredder's Blessing / Double Exposure pattern; VtBattleOptions startLevels/deckOverride already support them).
+      Earn gadgets that alter future run rules/deck size, persistent scrapbook endings, flexible difficulty, risk/reward and route variety; keep run-only modifiers out of default VS. Owner follow-up 2026-12-02 PT: gadgets must include deck shrinking, card auto-upgrades and power-ups (Slime City Shredder's Blessing / Double Exposure pattern; VtBattleOptions startLevels/deckOverride already support them). 2026-12-02 PT first slice in kind_robots#6398: nine gadgets including Shrink Ray, Auto-Evolver and Power Cell, one permanent gadget per graduation, equip one at enrollment.
   - id: t-077
     milestone: m7
     title: "Implement global account saves and legacy-safe resume"
@@ -250,7 +252,7 @@ tasks:
     stakes: reversible
     depends_on: [t-069, t-080]
     note: >-
-      Verify generated original cover, highlights, nav/sidebar, card frames/backs, source illustrations, mode icons, gadget/quest/achievement art, audio and art receipts; reuse eligible assets without duplicates. Multiple randomized splash scenes with recognizable reviewed roster; distinct battle environment backgrounds without cards, logos or controls; phone/tablet/desktop safe crops.
+      Verify generated original cover, highlights, nav/sidebar, card frames/backs, source illustrations, mode icons, gadget/quest/achievement art, audio and art receipts; reuse eligible assets without duplicates. Multiple randomized splash scenes with recognizable reviewed roster; distinct battle environment backgrounds without cards, logos or controls; phone/tablet/desktop safe crops. Owner art direction 2026-12-02 PT: "And the demo art needs someth8ng klimtian, nouveau, ...it's too modern and flat". Generate in a Klimt / Art Nouveau idiom (gold leaf, mosaic, ornamental frames, flowing line), not flat modern comic.
   - id: t-090
     milestone: m9
     title: "Full game device, progression, multiplayer and art QA"
