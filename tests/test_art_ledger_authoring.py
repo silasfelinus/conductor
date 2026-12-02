@@ -160,3 +160,47 @@ def test_repo_ledgers_unsubmitted_cells_pass_negation_rules(parsed_repo_ledgers)
             if problems:
                 failing[f"{path.relative_to(ROOT)}::{subject.get('key')}"] = problems
     assert not failing, failing
+
+
+def test_repo_ledgers_unsubmitted_composed_prompts_pass_negation_rules(parsed_repo_ledgers):
+    """Check the prompt a lane actually sends (prefix + prose + suffix), not just the prose.
+
+    slime-city TOWER-MODIFIERS-ROUND-2 (2026-12-02 PT) had clean prose but both lane suffixes
+    ended "no text.", so all 11 cells were skipped as contract-rejected (text-exclusion).
+    """
+    from scripts.repair_negation_art_prompts import violations
+
+    failing = {}
+    for path, ledger in parsed_repo_ledgers:
+        if not isinstance(ledger, dict) or not isinstance(ledger.get("subjects"), list):
+            continue
+        lanes = {
+            lane["key"]: lane
+            for lane in ledger.get("lanes") or []
+            if isinstance(lane, dict) and lane.get("key")
+        }
+        for subject in ledger["subjects"]:
+            if not isinstance(subject, dict):
+                continue
+            jobs = subject.get("jobs") or {}
+            own = [subject["lane"]] if subject.get("lane") else list(lanes)
+            for key in own:
+                lane = lanes.get(key)
+                if lane is None or jobs.get(key):
+                    continue
+                if str(lane.get("prompt") or "prose").strip().lower() != "prose":
+                    continue
+                problems = violations(enq.compose_prompt(lane, subject))
+                if problems:
+                    failing[f"{path.relative_to(ROOT)}::{subject.get('key')}::{key}"] = problems
+    assert not failing, failing
+
+
+def test_composed_prompt_check_catches_negated_suffix():
+    from scripts.repair_negation_art_prompts import violations
+
+    lane = {"key": "l", "prompt": "prose", "suffix": "Thick black ink, plain unlettered surfaces, no text."}
+    subject = {"key": "s", "prompt_prose": "A rat in a leather jacket."}
+    assert "text-exclusion" in violations(enq.compose_prompt(lane, subject))
+    lane["suffix"] = "Thick black ink, every surface plain and unlettered."
+    assert violations(enq.compose_prompt(lane, subject)) == []
