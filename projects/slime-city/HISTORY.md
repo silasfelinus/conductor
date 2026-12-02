@@ -2097,3 +2097,11 @@ Owner explicitly authorized virtual Meat per Tower battle and a full victory bon
 
 kind_robots#6413 merged 2026-12-02 with green CI (t-106). t-106 - per-floor Tower Meat (#6408) plus server-verified full-climb reward (+150 Meat and a random unowned card, Mythics included).
 <!-- note:end t-106 -->
+
+## t-107 — Unified deck, quest, matchmaking and Tower reward integration QA
+
+<!-- note:begin t-107 -->
+Verify all acceptance criteria in UNIFIED-DECKS-2026-12-01.md across phone, tablet, desktop and XL, including existing saves and old replays.
+
+kind_robots#6416 merged 2026-12-02 with green CI. Rendered integration QA of VS, Tower and Collection at 390/1024/1440/2560 px found no horizontal scroll, no format wording and no page errors; it fixed crew names breaking mid-word at 390px. All Slime City suites, balance gates and vue-tsc pass. Owner direction the same day: collection edition 4 restores all 120 starter cards to every account and packs block them; Smog Moth left the Bloodfairies starter (Escape Crab is the guest).
+<!-- note:end t-107 -->
