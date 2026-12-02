@@ -222,7 +222,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Adversarial end-to-end playthroughs and visual/performance acceptance preparation"
-    status: waiting
+    status: ready
     depends_on: [t-007, t-009, t-010, t-011, t-028, t-029]
     owner: null
     passes: 0
@@ -420,10 +420,12 @@ tasks:
   - id: t-029
     milestone: m4
     title: "Painted portraits and icons replace every vector UI image"
-    status: ready
+    status: done
     passes: 0
     stakes: reversible
     depends_on: []
-    updated: '2026-12-01T05:00:00Z'
+    updated: '2026-12-02T00:21:46Z'
     note: >-
-      Silas 2026-12-01 PT: "we need to generate real images for icons and portraits, no svg or low efforts". Depends on delivery of four krea2 ledgers queued 2026-12-01 PT (priority 60, general, private): art/UI-PORTRAITS-R1.yaml 20 cells, ArtJobs 80021-80040 (Iris 10 moods, Norb 7, the Countess delighted, Iris and Norb swap avatars); art/UI-ICONS-R1.yaml 60 cells, ArtJobs 80041-80100 (8 verbs, 17 inventory items, 24 game buttons, 11 title-menu and chapter icons); art/UI-EVIDENCE-ICONS-R1.yaml 71 cells, ArtJobs 80101-80171 (one per EVIDENCE clue); art/UI-PLACES-AND-SCRAPBOOK-R1.yaml 67 cells, ArtJobs 80172-80238 (36 map locations, 31 scrapbook pages). Each ledger header records the vector inventory and each cell's `replaces` names the kind_robots source (file/constant) and target file. Wiring waits for art_image_id: run enqueue_art_requests.py --status, verify each DONE cell (isMature false, prompt and seed match, final URL resolves, Norb's lens on his right eye, lips on canon), then wire it into kind_robots (CAST_PORTRAITS and EXPRESSIONS_FOR_MOOD for Iris and Norb, the swap chip, verbIcon, inventory, notebook, map, scrapbook artFor, title menu) and record linked_to per cell. Re-queue only off-model cells. Done when no shipped MONSTRIQUE screen shows a vector figure or stock glyph where a painted image was queued.
+      Silas 2026-12-01 PT: "we need to generate real images for icons and portraits, no svg or low efforts".
+
+      Full history: projects/monstress-convention/HISTORY.md#t-029
