@@ -1662,11 +1662,11 @@ tasks:
   - id: t-101
     milestone: m8
     title: "Rover Ramble depth slice 4: Championship, Tandem and modes"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261202T110525Z-krarcade-t101-acceptance-8a2f63
     claimed_at: '2026-12-02T11:05:25Z'
-    updated: '2026-12-02T11:05:25Z'
+    updated: '2026-12-02T11:24:44Z'
     passes: 0
     stakes: reversible
     depends_on: t-100
@@ -1680,6 +1680,8 @@ tasks:
       worker/kr-arcade-t101-modes-2a74d1 implements Championship, gold ending, moon Time Attack, ranked Endless Ramble and persistent per-letter split/stamp board. Tandem was merged in #6387. Review against full t-101 scope and close only after substantive CI and rendered acceptance pass; do not mark done on implementation alone.
 
       Kind Robots #6397 merged 4675e4d6e6f0a88fef4b2a1966d7867642b029bd, final head 87bf59f866d02daf4b14e2c6fd78d36c1fd823e5; all substantive checks succeeded, optional autofix skipped. Gameplay modes landed. Remaining explicit CABINETS.md last-slice acceptance: registry blurb/howTo, games.yaml catalog entry, targeted Chromium screenshots of the mode menu, medal board and rendered modes; verify pilot and then close t-101, not another gameplay expansion.
+
+      worker/kr-arcade-t101-acceptance-8a2f63 fills earlier missing Big Tumble Guardian, makes full-train Time Attack stamp attainable, replenishes Endless turret, updates registry, and exercises all five Guardians and replay screens through Chromium. Catalog update companion PR required. Full t-101 closure after both PRs land green, mode screenshots and pilot pass.
 
   - id: t-102
     milestone: m8
