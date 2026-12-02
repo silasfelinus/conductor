@@ -1,0 +1,156 @@
+"""Build a private review atlas from Pip's six GEN2-PIP-MOTION-1 WAN clips.
+
+Place the original animated WebPs in INPUT as <ArtImage id>.webp.
+Run: python scripts/export_plumber_pip_atlas.py INPUT NEW_OUTPUT
+No network, credentials, source changes or media-share writes. The output is
+a candidate for visual review, not a shipped game asset.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from collections import deque
+from pathlib import Path
+
+from PIL import Image, ImageSequence
+
+FPS = 16
+CELL = 160
+COLS = 12
+PIVOT = (80, 152)
+CLIPS = {
+    "idle": (279510,),
+    "run": (279511, 279512),
+    "jump": (279513,),
+    "landing": (279514,),
+    "climb": (279515,),
+}
+
+
+def matte(frame: Image.Image) -> Image.Image:
+    """Remove only edge-connected neutral whites; keep enclosed highlights."""
+    image = frame.convert("RGBA")
+    width, height = image.size
+    pixels = image.load()
+    pending = deque(
+        [(x, 0) for x in range(width)]
+        + [(x, height - 1) for x in range(width)]
+        + [(0, y) for y in range(height)]
+        + [(width - 1, y) for y in range(height)]
+    )
+    seen = set()
+    while pending:
+        x, y = pending.popleft()
+        if (x, y) in seen:
+            continue
+        seen.add((x, y))
+        r, g, b, a = pixels[x, y]
+        if a and (min(r, g, b) < 228 or max(r, g, b) - min(r, g, b) > 24):
+            continue
+        pixels[x, y] = (0, 0, 0, 0)
+        for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if 0 <= nx < width and 0 <= ny < height:
+                pending.append((nx, ny))
+    if image.getchannel("A").getbbox() is None:
+        raise ValueError("Frame has no remaining silhouette")
+    return image
+
+
+def sample_clip(path: Path) -> list[Image.Image]:
+    """Sample the source timing at 16 fps; reject still or mistimed sources."""
+    with Image.open(path) as source:
+        frames = []
+        ends = []
+        total = 0
+        for frame in ImageSequence.Iterator(source):
+            duration = frame.info.get("duration")
+            if not isinstance(duration, (int, float)) or duration <= 0:
+                raise ValueError(f"{path.name}: missing frame timing")
+            total += duration
+            ends.append(total)
+            frames.append(frame.convert("RGBA"))
+    if len(frames) < 8 or total < 500:
+        raise ValueError(f"{path.name}: not an adequate animated source")
+    count = round(total * FPS / 1000)
+    index = 0
+    chosen = []
+    for i in range(count):
+        target = min(total - 1, (i + 0.5) * 1000 / FPS)
+        while index < len(ends) - 1 and ends[index] <= target:
+            index += 1
+        chosen.append(matte(frames[index]))
+    return chosen
+
+
+def pack_frames(frames: list[Image.Image]) -> Image.Image:
+    """Use one common scale, a fixed center and a stable bottom/foot pivot."""
+    if not frames:
+        raise ValueError("No frames to pack")
+    crops = [frame.crop(frame.getchannel("A").getbbox()) for frame in frames]
+    scale = min(
+        (CELL - 16) / max(frame.width for frame in crops),
+        (CELL - 16) / max(frame.height for frame in crops),
+    )
+    atlas = Image.new(
+        "RGBA", (COLS * CELL, math.ceil(len(crops) / COLS) * CELL)
+    )
+    for index, frame in enumerate(crops):
+        size = (
+            max(1, round(frame.width * scale)),
+            max(1, round(frame.height * scale)),
+        )
+        resized = frame.resize(size, Image.Resampling.LANCZOS)
+        x = (index % COLS) * CELL + PIVOT[0] - resized.width // 2
+        y = (index // COLS) * CELL + PIVOT[1] - resized.height
+        atlas.paste(resized, (x, y))
+    return atlas
+
+
+def export(input_dir: Path, output_dir: Path) -> dict:
+    if output_dir.exists():
+        raise FileExistsError("Use a new output directory; never overwrite a review")
+    cells = []
+    clips = {}
+    for name, ids in CLIPS.items():
+        first = len(cells)
+        for image_id in ids:
+            cells.extend(sample_clip(input_dir / f"{image_id}.webp"))
+        clips[name] = {
+            "first": first,
+            "count": len(cells) - first,
+            "fps": FPS,
+            "loop": name in {"idle", "run", "climb"},
+            "sourceImageIds": list(ids),
+        }
+    atlas = pack_frames(cells)
+    manifest = {
+        "status": "unreviewed",
+        "asset": "pip-motion.webp",
+        "cell": CELL,
+        "cols": COLS,
+        "rows": atlas.height // CELL,
+        "pivot": list(PIVOT),
+        "clips": clips,
+    }
+    output_dir.mkdir(parents=True, exist_ok=False)
+    atlas.save(output_dir / "pip-motion.webp", "WEBP", lossless=True)
+    (output_dir / "pip-motion.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+    )
+    return manifest
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    result = export(args.input, args.output)
+    print(f"Unreviewed Pip candidate: {result['rows']} atlas rows")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
