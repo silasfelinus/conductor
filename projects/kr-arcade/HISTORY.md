@@ -1664,3 +1664,25 @@ worker/kr-arcade-t101-acceptance-8a2f63 fills earlier missing Big Tumble Guardia
 
 Full Rover Ramble final slice verified. Tandem landed in kind_robots#6387; Championship, Time Attack, Endless and medals landed in #6397. #6411 merged at 9f4c73105a7218d738d5fb90534a01c7946fbd33 with all 16 substantive checks passing at head 841b59fb6a32453b0942913717c0ac1d863edb05. Catalog companion conductor#8362 merged 8bd967ca9f2c4dd4ca37404ba010ecaace381935 with all 22 substantive checks passing. Deterministic pilot, Rime/Cinder and Prism/Far Side continuous replays passed. Exact-head local Chromium rerun covered 26 sections, all five Guardians, menus, medals, replay modes and the golden ending at 390/768/1440; inspected representative images at each width. Production deployment and human playtesting remain separate.
 <!-- note:end t-101 -->
+
+## t-115 — Rain Catcher depth slice 2: The first two gardens
+
+<!-- note:begin t-115 -->
+CABINETS.md section 19, Rain Catcher (Missile Command riff), slice 2 of 4: The first two gardens. The upgrade is "Gardens of the World". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug rain-catcher). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Implemented two playable special forecasts, three paddy barrels and monsoon bands. Partial: bosses, terraces, harvest, greenhouse and save/resume remain.
+
+kind_robots#6010 merged after all substantive latest-head checks passed. Garden objectives and monsoon mechanics shipped; bosses, terraces, Harvest, Greenhouse and save/resume remain.
+
+Partial garden checkpoint slice on worker/kr-arcade-t115-checkpoints-ad61. Save the next garden at the fifth-wave clear, including score, bed growth and reserve beds. Continue or start over through the real cabinet save path. Scripted Orchard clear and reload regressions, targeted TypeScript, and Chromium at 390/768/1440 passed. Terrace refinements, Harvest, Greenhouse, Nimbus and Monsoon Drummer remain. Return to ready after a verified partial merge.
+
+Kind Robots #6377 merged as ce8bdd09143efc9ce6b85a4bb71ad9bbeb4ed5de after 16 substantive final-head checks passed. Garden checkpoints, Continue Garden and New Tour were verified by scripted Orchard clear and Chromium including touch. Terrace refinements, Harvest, Greenhouse, Nimbus and Monsoon Drummer remain.
+
+Partial Garden slice on worker/kr-arcade-t115-harvest-a620. Greenhouse offers six working seed purchases, checkpoints retain purchases and interlude phase, and Harvest tallies growth and fruit. Scripted Orchard clear, all upgrade rules, strict TypeScript and real Chromium purchase flows at 390/768/1440 passed. Nimbus, Monsoon Drummer and final terrace QA remain. Return to ready after verified partial merge.
+
+Kind Robots #6410 merged as 133f33e113b585c0de50ef146b209227c84e4ce3 after all 16 substantive checks passed on exact head edc5e7aebac754b7473abcb8eba0c9e77dba2be1 (Prettier autofix skipped); reviewer opened the PR from the stranded worker branch. Greenhouse upgrades and Harvest delivered. Partial scope, back to ready with the claim released. Nimbus, Monsoon Drummer and final terrace QA remain. Production deployment unverified.
+
+worker/kr-arcade-t115-spirits-8d3e71 adds Nimbus and Monsoon Drummer at waves 5/10, each three distinct phases, gusts, watering tears, telegraphed launcher lightning, giant hail and thunder-beat chain bonus. Adds terrace music, Spirit music, phase/pilot regressions and CI Chromium screenshots of ten waves/six boss phases at 390/768/1440. Prior #6410 delivered greenhouse/harvest. Candidate for t-115 closure only after exact-head engine/pilot and rendered acceptance pass.
+
+Kind Robots #6412 merged as 538dadcf4498963027aeafc976e12bfb27e99baa. Exact head 2362e19521be86084bac868a26b8a0fd241c6855: all 17 substantive checks completed successfully, optional autofix skipped; Arcade Cabinet Browser Contracts run 46968591306 explicitly passed Rain Catcher first two gardens and Storm Spirits. Prior #6410 covered harvest/Greenhouse; first two gardens complete. No production deployment verified.
+<!-- note:end t-115 -->

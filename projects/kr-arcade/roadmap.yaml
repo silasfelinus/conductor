@@ -1781,7 +1781,7 @@ tasks:
   - id: t-108
     milestone: m8
     title: "Burrow Buddy depth slice 3: Autumn, Winter and the deep"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: t-107
@@ -1795,7 +1795,9 @@ tasks:
       PARTIAL t-108: worker/kr-arcade-t108-winter-bce91f adds frost spider webs and telegraphed snow vole ambushes, authored Winter roster and engine tests. Return to ready after verified merge, not done. Root worm, termite crew, autumn and winter bosses, Warm Deep, escape, secret garden, endings and campaign proof remain.
 
       Kind Robots #6393 merged e1b59bba90f56dca2878fb47d28e1d113758a5a2; all substantive final-head checks passed, prune passed, autofix skipped. Frost spiders and snow voles landed. Remaining root worm, termite crew, autumn/winter bosses, Warm Deep/escape, Golden Seeds/Greenhouse, endings, Second Year and continuous campaign acceptance. Return to ready, partial.
-    updated: '2026-12-02T21:38:00Z'
+
+      PARTIAL t-108: worker/kr-arcade-t108-autumn-9f37c2 at 7decab7954bbd87380c71fcee184b3bb71a2b862 adds segmented root worms, queen-led three-termite crews, telegraphed chewing of actual slump support cells, authored Autumn rosters and engine regressions. Exact-head CI pending. Remaining Autumn/Winter bosses, Warm Deep and escape, Golden Seeds/Greenhouse, endings, Second Year and continuous acceptance. Return to ready after verified partial merge.
+    updated: '2026-12-02T21:46:00Z'
     owner: worker
     claimed_by: 20261202T213800Z-krarcade-t108-9f37c2
     claimed_at: '2026-12-02T21:38:00Z'
@@ -1893,35 +1895,22 @@ tasks:
   - id: t-115
     milestone: m8
     title: "Rain Catcher depth slice 2: The first two gardens"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261202T203130Z-krarcade-t115-spirits-8d3e71
     claimed_at: '2026-12-02T20:31:30Z'
-    updated: '2026-12-02T20:32:26Z'
+    updated: '2026-12-02T21:43:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-114
-    note: |-
-      CABINETS.md section 19, Rain Catcher (Missile Command riff), slice 2 of 4: The first two gardens. The upgrade is "Gardens of the World". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug rain-catcher). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: >-
+      CABINETS.md section 19, Rain Catcher (Missile Command riff), slice 2 of 4: The first two gardens.
 
-      Implemented two playable special forecasts, three paddy barrels and monsoon bands. Partial: bosses, terraces, harvest, greenhouse and save/resume remain.
-
-      kind_robots#6010 merged after all substantive latest-head checks passed. Garden objectives and monsoon mechanics shipped; bosses, terraces, Harvest, Greenhouse and save/resume remain.
-
-      Partial garden checkpoint slice on worker/kr-arcade-t115-checkpoints-ad61. Save the next garden at the fifth-wave clear, including score, bed growth and reserve beds. Continue or start over through the real cabinet save path. Scripted Orchard clear and reload regressions, targeted TypeScript, and Chromium at 390/768/1440 passed. Terrace refinements, Harvest, Greenhouse, Nimbus and Monsoon Drummer remain. Return to ready after a verified partial merge.
-
-      Kind Robots #6377 merged as ce8bdd09143efc9ce6b85a4bb71ad9bbeb4ed5de after 16 substantive final-head checks passed. Garden checkpoints, Continue Garden and New Tour were verified by scripted Orchard clear and Chromium including touch. Terrace refinements, Harvest, Greenhouse, Nimbus and Monsoon Drummer remain.
-
-      Partial Garden slice on worker/kr-arcade-t115-harvest-a620. Greenhouse offers six working seed purchases, checkpoints retain purchases and interlude phase, and Harvest tallies growth and fruit. Scripted Orchard clear, all upgrade rules, strict TypeScript and real Chromium purchase flows at 390/768/1440 passed. Nimbus, Monsoon Drummer and final terrace QA remain. Return to ready after verified partial merge.
-
-      Kind Robots #6410 merged as 133f33e113b585c0de50ef146b209227c84e4ce3 after all 16 substantive checks passed on exact head edc5e7aebac754b7473abcb8eba0c9e77dba2be1 (Prettier autofix skipped); reviewer opened the PR from the stranded worker branch. Greenhouse upgrades and Harvest delivered. Partial scope, back to ready with the claim released. Nimbus, Monsoon Drummer and final terrace QA remain. Production deployment unverified.
-
-      worker/kr-arcade-t115-spirits-8d3e71 adds Nimbus and Monsoon Drummer at waves 5/10, each three distinct phases, gusts, watering tears, telegraphed launcher lightning, giant hail and thunder-beat chain bonus. Adds terrace music, Spirit music, phase/pilot regressions and CI Chromium screenshots of ten waves/six boss phases at 390/768/1440. Prior #6410 delivered greenhouse/harvest. Candidate for t-115 closure only after exact-head engine/pilot and rendered acceptance pass.
+      Full history: projects/kr-arcade/HISTORY.md#t-115
 
   - id: t-116
     milestone: m8
     title: "Rain Catcher depth slice 3: Around the world"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-115
