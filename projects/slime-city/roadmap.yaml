@@ -1785,3 +1785,65 @@ tasks:
       in kind_robots utils/slimeCity/artManifest.ts and verify final delivery
       and in-battle reactions. Keep the current set until the new set passes.
       No deployment, schema or economy change authorized.
+  - id: t-103
+    milestone: m4
+    title: 'Unify deck legality and Collection workbench around editable faction starters'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      Owner direction in UNIFIED-DECKS-2026-12-01.md. One named deck model,
+      six exact starters, optional second faction and mercenaries, one
+      workbench and power. Preserve saved legal decks and historical replays.
+  - id: t-104
+    milestone: m4
+    title: 'One deck selection across VS, challenges, rematches and Tower'
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-103]
+    playtest_iteration: true
+    note: >-
+      Remove format UI/preferences and split opponent labels; retain mixed
+      CPU recipes. Each PvP seat independently chooses any legal deck.
+      Tower accepts same deck library. See UNIFIED-DECKS-2026-12-01.md.
+  - id: t-105
+    milestone: m4
+    title: 'Retire format-specific quests and achievements'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      Merge or replace faction/alliance-only daily, weekly and evergreen
+      goals and achievements. Preserve existing wallet/cards; obsolete
+      quest/achievement progress may be re-earned. Keep six starter ascent
+      missions. Test both historical formats count equally.
+  - id: t-106
+    milestone: m3
+    title: 'Server-verified Tower Meat and guaranteed missing collection card'
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-103, t-104, t-100]
+    playtest_iteration: true
+    note: >-
+      Owner explicitly authorized virtual Meat per Tower battle and a full
+      victory bonus with a random unowned collectible including Mythics.
+      Verify every run/fight transition on server; no client story flag
+      grants account rewards. Handle final missing card and full collection,
+      duplicate submissions, refresh and concurrency. No schema/deploy.
+  - id: t-107
+    milestone: m4
+    title: 'Unified deck, quest, matchmaking and Tower reward integration QA'
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-103, t-104, t-105, t-106, t-099]
+    playtest_iteration: true
+    note: >-
+      Verify all acceptance criteria in UNIFIED-DECKS-2026-12-01.md across
+      phone, tablet, desktop and XL, including existing saves and old replays.
