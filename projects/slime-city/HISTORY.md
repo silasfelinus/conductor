@@ -2061,3 +2061,13 @@ Recovered candidate 9bc5177 onto fresh main (clean apply) plus lint fix: kind_ro
 
 kind_robots#6394 merged (format-only bounty pools replaced, deck achievement reworded, earned Meat and cards preserved).
 <!-- note:end t-105 -->
+
+## t-103 — Unify deck legality and Collection workbench around editable faction starters
+
+<!-- note:begin t-103 -->
+Owner direction in UNIFIED-DECKS-2026-12-01.md. One named deck model, six exact starters, optional second faction and mercenaries, one workbench and power. Preserve saved legal decks and historical replays.
+
+kind_robots#6404: one deck model (optional second faction), one workbench, six faction starters, plus the owner-directed 2026-12-02 collection purge (edition 3: cards to zero, Meat kept, packs draw the whole catalog, own starter free). 76 Slime City suites and ratchets pass; rendered at 390/768/1440/2560. Direction recorded in the conductor docs PR.
+
+kind_robots#6404 merged 2026-12-02 (one deck model, workbench, collection purge edition 3).
+<!-- note:end t-103 -->
