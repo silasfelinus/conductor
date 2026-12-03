@@ -8,12 +8,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import deliver_plumber_foreman as delivery
 
 
-def test_pending_review_cannot_write():
-    assert delivery.checked_keys(delivery.LEDGER) == ["foremanIdle", "foremanTell"]
-    with pytest.raises(ValueError, match="approval"):
-        delivery.checked_keys(delivery.LEDGER, True)
-    with pytest.raises(ValueError, match="KEEP"):
-        delivery.checked_keys(delivery.LEDGER, True, delivery.APPROVAL)
+def test_pending_review_cannot_write(tmp_path):
+    document = yaml.safe_load(delivery.LEDGER.read_text())
+    for subject in document['subjects']:
+        subject.pop('verdict', None)
+    ledger = tmp_path / 'pending.yaml'
+    ledger.write_text(yaml.safe_dump(document))
+    assert delivery.checked_keys(ledger) == ['foremanIdle', 'foremanTell']
+    with pytest.raises(ValueError, match='approval'):
+        delivery.checked_keys(ledger, True)
+    with pytest.raises(ValueError, match='KEEP'):
+        delivery.checked_keys(ledger, True, delivery.APPROVAL)
 
 
 def test_exact_dry_run_and_reviewed_write(tmp_path):
