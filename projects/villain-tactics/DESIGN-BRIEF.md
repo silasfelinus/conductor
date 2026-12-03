@@ -1,6 +1,21 @@
 # Villain Tactics — unified card battler
 Owner-directed 2026-12-02 PT. Supersedes both Every Villain Tactics / Crossfire and Prom of Doom as active game designs. Keep every existing implementation, asset, canonical identity, script, save reader, editor and prior receipt. Do not continue grid/LOS/AP/dispatch gameplay work. Existing saves are retained in a versioned legacy compatibility path; never reinterpret them as new runs or delete data. One fresh active Conductor slug: villain-tactics; player-facing title Villain Tactics. Both predecessor projects are retired, not erased. Master issue #6389.
 
+## Card pools, shared traits and a dimensional art style (Silas, 2026-12-02/03 PT, latest)
+
+> Plan for the cards. We talked about generic cards: those should come from a pool of their power and affinity sets. If the hero/sidekick or villain/henchman shares a trait, it should unlock special versions and or a thinner d3ck
+
+> The art also needs a style redo. There is s9meth8ng flat about it. We want less 2d, more 3D. More Jim Cho.
+
+Agreed plan (Silas: "Yes. I like that solution"):
+
+- **Generic cards come from pools.** Each origin (Accident, Mutant, Tech, Magic, Alien, Psychic) and each affinity (Fire, Air, Earth, Water, Discipline, Genius, Birthright, Social) has a pool of four simple cards, one per role (raid, guard, scheme, trick), each with L1–L3: 14 pools, 56 designs, replacing the four shared basics.
+- **Deck:** still 10 generic + 10 special. The 10 generic cards come from the pairing: 3 from the lead's origin pool, 3 from the lead's affinity pool, 2 from each of the partner's two pools. The 10 specials are unchanged.
+- **Shared affinity ("kindred powers"):** that affinity's pool cards come in special versions and the team-up move is empowered. 83 of the 96 authored lead–partner pairings share an affinity, so this is the normal feel of an authored pairing; random and custom pairings mostly won't have it.
+- **Shared origin ("same story"):** rare (7 of 96 authored pairings). The deck thins to 18 cards (two weakest generic cards cut) and a joint origin card joins it.
+- **Road to Graduation** rewards draw from the pairing's pools, so picking a partner who shares a trait is a real enrollment choice.
+- **Art style:** less flat, more dimensional and painterly: sculpted volume, dramatic rim and volumetric light, real material texture, depth of field. Prompts describe these qualities rather than naming an artist. A three-way style test (art/STYLE-TEST-ROUND-1.yaml) picks the house style before the round-1 images and the pool art are re-rendered. The eight flat-style redos (conductor#8368) were closed unmerged.
+
 ## Art style and partner team-ups (Silas, 2026-12-02 PT, latest)
 
 > I decided against Klimt, they should be in the krea 2 style we decided on. I think it was krea not arthemy. It was workable. At least for now.

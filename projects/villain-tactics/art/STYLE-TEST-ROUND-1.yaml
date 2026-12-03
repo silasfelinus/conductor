@@ -1,0 +1,243 @@
+# Villain Tactics style test (2026-12-03 PT). Silas on round 1: "The art also needs a style redo. There is s9meth8ng flat about it. We want less 2d, more 3D. More Jim Cho."
+# Six round-1 subjects (same prose) in three dimensional, painterly candidate styles,
+# 18 private Krea 2 images, for Silas to pick the house style before the full
+# re-render. The prompts describe the qualities he named; no artist names in prompts.
+round: villain-tactics-style-test-1
+project_slug: villain-tactics
+designer: Villain Tactics dimensional style test
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 950
+status: awaiting-submission
+lanes:
+- key: krea2-dim-painted
+  label: Krea 2 Dimensional painted cover
+  engine: krea2
+  prompt: prose
+  suffix: Dimensional painted superhero cover illustration, sculpted three-dimensional forms with weight and volume,
+    dramatic rim light and volumetric glow, rich textured brushwork, detailed fabric, metal and skin, cinematic
+    depth of field, adults only, every surface plain and unlettered.
+- key: krea2-cg-feature
+  label: Krea 2 Stylized 3D feature-film still
+  engine: krea2
+  prompt: prose
+  suffix: Stylized 3D animated feature film still, sculpted characters with soft global illumination, subsurface
+    skin, detailed fabric and metal materials, warm key light and cool fill, shallow depth of field, adults only,
+    every surface plain and unlettered.
+- key: krea2-painted-realism
+  label: Krea 2 Painted heroic realism
+  engine: krea2
+  prompt: prose
+  suffix: Painted comic book variant cover with heroic realism, anatomically grounded proportions, high-contrast
+    chiaroscuro lighting, glowing energy effects, airbrushed gradients and fine surface texture, deep atmospheric
+    background, adults only, every surface plain and unlettered.
+subjects:
+- key: vt-card-haymaker-style-dim-painted
+  lane: krea2-dim-painted
+  entity: style-test
+  title: Haymaker (dim-painted)
+  asset: villain-tactics/style-test/dim-painted/cards/basic-haymaker
+  size: 1024x768
+  seed: 998200
+  prompt_prose: A young caped superhero in a bright red costume throwing a huge wind-up punch at a hulking masked
+    thug on a college quad at dusk, motion lines trailing the fist, autumn leaves scattering.
+- key: vt-card-museum-mummy-style-dim-painted
+  lane: krea2-dim-painted
+  entity: style-test
+  title: Museum Mummy (dim-painted)
+  asset: villain-tactics/style-test/dim-painted/cards/campus-mummy
+  size: 1024x768
+  seed: 998201
+  prompt_prose: A museum mummy partly unwrapped to reveal brass gears and a glowing robotic eye, stepping out of
+    its display case in a dim campus museum gallery, a dropped flashlight on the floor.
+- key: vt-teamup-accident-fire-tech-genius-style-dim-painted
+  lane: krea2-dim-painted
+  entity: style-test
+  title: 'Backdraft & Dr. Frog: Perfect Plan (dim-painted)'
+  asset: villain-tactics/style-test/dim-painted/teamups/accident-fire--tech-genius
+  size: 1024x768
+  seed: 998202
+  prompt_prose: 'Beside a rooftop water tower at midnight, two adult partners crouch over a glowing blue holographic
+    city map, one pointing a padded oven mitt at a target while the other adjusts a spring-loaded leap harness:
+    Backdraft, a broad-shouldered young man with dark brown skin, short black curls and a faint orange glow under
+    the skin of his forearms, oversized kitchen mitts clipped to a scorched apron belt, and Dr. Frog, a lean adult
+    human inventor with light brown skin, dark wavy hair, a sharp curious face, oversized brass safety goggles and
+    a green coat covered in frog-footed mechanical sketches, a glass reagent bandolier and tiny waterproof spectacles.
+    Both faces visible, warm trust between them.'
+- key: vt-teamup-accident-water-alien-water-style-dim-painted
+  lane: krea2-dim-painted
+  entity: style-test
+  title: 'Tidewarden & Lighthouse: Riptide Rendezvous (dim-painted)'
+  asset: villain-tactics/style-test/dim-painted/teamups/accident-water--alien-water
+  size: 1024x768
+  seed: 998203
+  prompt_prose: 'Down a flooded downtown avenue at night, two adult partners surf the crest of a towering curling
+    wave, streetlights reflected in the water below: Tidewarden, a slim young woman with warm tan skin, long black
+    hair that is always dripping wet and faint blue ripples of gill skin along her throat, a dented metal cooling-pond
+    sample canister clipped to a diving belt, and Lighthouse, a graceful young alien woman with glossy blue-green
+    skin, small dark fins in place of ears, long trailing kelp-green hair and large black eyes, a spiral shell bracelet
+    and sealed sea-glass vessel of water from home. Both faces visible, warm trust between them.'
+- key: vt-gadget-power-cell-style-dim-painted
+  lane: krea2-dim-painted
+  entity: style-test
+  title: Power Cell (dim-painted)
+  asset: villain-tactics/style-test/dim-painted/gadgets/power-cell
+  size: 768x768
+  seed: 998204
+  prompt_prose: A glowing cylindrical battery with lightning crackling inside clear glass, set in a padded metal
+    cradle on a workbench.
+- key: vt-title-splash-style-dim-painted
+  lane: krea2-dim-painted
+  entity: style-test
+  title: Villain Tactics title splash (dim-painted)
+  asset: villain-tactics/style-test/dim-painted/key-art/title-splash
+  size: 1280x720
+  seed: 998205
+  prompt_prose: Two superhero partners and two rival villains facing off across a moonlit college quad with three
+    glowing quest beacons between them. On the left, Backdraft, a broad-shouldered young man with dark brown skin,
+    short black curls and a faint orange glow under the skin of his forearms, oversized kitchen mitts clipped to
+    a scorched apron belt, beside Dr. Frog, a lean adult human inventor with light brown skin, dark wavy hair, a
+    sharp curious face, oversized brass safety goggles and a green coat covered in frog-footed mechanical sketches,
+    a glass reagent bandolier and tiny waterproof spectacles. On the right, Sterling, a tall square-jawed young
+    man with pale skin, perfectly styled chestnut hair and a tight anxious smile, a Sterling Dynamics suit control
+    cuff and worn liability folder, with a smirking henchman. A comet streaks over the academy clock tower.
+- key: vt-card-haymaker-style-cg-feature
+  lane: krea2-cg-feature
+  entity: style-test
+  title: Haymaker (cg-feature)
+  asset: villain-tactics/style-test/cg-feature/cards/basic-haymaker
+  size: 1024x768
+  seed: 998206
+  prompt_prose: A young caped superhero in a bright red costume throwing a huge wind-up punch at a hulking masked
+    thug on a college quad at dusk, motion lines trailing the fist, autumn leaves scattering.
+- key: vt-card-museum-mummy-style-cg-feature
+  lane: krea2-cg-feature
+  entity: style-test
+  title: Museum Mummy (cg-feature)
+  asset: villain-tactics/style-test/cg-feature/cards/campus-mummy
+  size: 1024x768
+  seed: 998207
+  prompt_prose: A museum mummy partly unwrapped to reveal brass gears and a glowing robotic eye, stepping out of
+    its display case in a dim campus museum gallery, a dropped flashlight on the floor.
+- key: vt-teamup-accident-fire-tech-genius-style-cg-feature
+  lane: krea2-cg-feature
+  entity: style-test
+  title: 'Backdraft & Dr. Frog: Perfect Plan (cg-feature)'
+  asset: villain-tactics/style-test/cg-feature/teamups/accident-fire--tech-genius
+  size: 1024x768
+  seed: 998208
+  prompt_prose: 'Beside a rooftop water tower at midnight, two adult partners crouch over a glowing blue holographic
+    city map, one pointing a padded oven mitt at a target while the other adjusts a spring-loaded leap harness:
+    Backdraft, a broad-shouldered young man with dark brown skin, short black curls and a faint orange glow under
+    the skin of his forearms, oversized kitchen mitts clipped to a scorched apron belt, and Dr. Frog, a lean adult
+    human inventor with light brown skin, dark wavy hair, a sharp curious face, oversized brass safety goggles and
+    a green coat covered in frog-footed mechanical sketches, a glass reagent bandolier and tiny waterproof spectacles.
+    Both faces visible, warm trust between them.'
+- key: vt-teamup-accident-water-alien-water-style-cg-feature
+  lane: krea2-cg-feature
+  entity: style-test
+  title: 'Tidewarden & Lighthouse: Riptide Rendezvous (cg-feature)'
+  asset: villain-tactics/style-test/cg-feature/teamups/accident-water--alien-water
+  size: 1024x768
+  seed: 998209
+  prompt_prose: 'Down a flooded downtown avenue at night, two adult partners surf the crest of a towering curling
+    wave, streetlights reflected in the water below: Tidewarden, a slim young woman with warm tan skin, long black
+    hair that is always dripping wet and faint blue ripples of gill skin along her throat, a dented metal cooling-pond
+    sample canister clipped to a diving belt, and Lighthouse, a graceful young alien woman with glossy blue-green
+    skin, small dark fins in place of ears, long trailing kelp-green hair and large black eyes, a spiral shell bracelet
+    and sealed sea-glass vessel of water from home. Both faces visible, warm trust between them.'
+- key: vt-gadget-power-cell-style-cg-feature
+  lane: krea2-cg-feature
+  entity: style-test
+  title: Power Cell (cg-feature)
+  asset: villain-tactics/style-test/cg-feature/gadgets/power-cell
+  size: 768x768
+  seed: 998210
+  prompt_prose: A glowing cylindrical battery with lightning crackling inside clear glass, set in a padded metal
+    cradle on a workbench.
+- key: vt-title-splash-style-cg-feature
+  lane: krea2-cg-feature
+  entity: style-test
+  title: Villain Tactics title splash (cg-feature)
+  asset: villain-tactics/style-test/cg-feature/key-art/title-splash
+  size: 1280x720
+  seed: 998211
+  prompt_prose: Two superhero partners and two rival villains facing off across a moonlit college quad with three
+    glowing quest beacons between them. On the left, Backdraft, a broad-shouldered young man with dark brown skin,
+    short black curls and a faint orange glow under the skin of his forearms, oversized kitchen mitts clipped to
+    a scorched apron belt, beside Dr. Frog, a lean adult human inventor with light brown skin, dark wavy hair, a
+    sharp curious face, oversized brass safety goggles and a green coat covered in frog-footed mechanical sketches,
+    a glass reagent bandolier and tiny waterproof spectacles. On the right, Sterling, a tall square-jawed young
+    man with pale skin, perfectly styled chestnut hair and a tight anxious smile, a Sterling Dynamics suit control
+    cuff and worn liability folder, with a smirking henchman. A comet streaks over the academy clock tower.
+- key: vt-card-haymaker-style-painted-realism
+  lane: krea2-painted-realism
+  entity: style-test
+  title: Haymaker (painted-realism)
+  asset: villain-tactics/style-test/painted-realism/cards/basic-haymaker
+  size: 1024x768
+  seed: 998212
+  prompt_prose: A young caped superhero in a bright red costume throwing a huge wind-up punch at a hulking masked
+    thug on a college quad at dusk, motion lines trailing the fist, autumn leaves scattering.
+- key: vt-card-museum-mummy-style-painted-realism
+  lane: krea2-painted-realism
+  entity: style-test
+  title: Museum Mummy (painted-realism)
+  asset: villain-tactics/style-test/painted-realism/cards/campus-mummy
+  size: 1024x768
+  seed: 998213
+  prompt_prose: A museum mummy partly unwrapped to reveal brass gears and a glowing robotic eye, stepping out of
+    its display case in a dim campus museum gallery, a dropped flashlight on the floor.
+- key: vt-teamup-accident-fire-tech-genius-style-painted-realism
+  lane: krea2-painted-realism
+  entity: style-test
+  title: 'Backdraft & Dr. Frog: Perfect Plan (painted-realism)'
+  asset: villain-tactics/style-test/painted-realism/teamups/accident-fire--tech-genius
+  size: 1024x768
+  seed: 998214
+  prompt_prose: 'Beside a rooftop water tower at midnight, two adult partners crouch over a glowing blue holographic
+    city map, one pointing a padded oven mitt at a target while the other adjusts a spring-loaded leap harness:
+    Backdraft, a broad-shouldered young man with dark brown skin, short black curls and a faint orange glow under
+    the skin of his forearms, oversized kitchen mitts clipped to a scorched apron belt, and Dr. Frog, a lean adult
+    human inventor with light brown skin, dark wavy hair, a sharp curious face, oversized brass safety goggles and
+    a green coat covered in frog-footed mechanical sketches, a glass reagent bandolier and tiny waterproof spectacles.
+    Both faces visible, warm trust between them.'
+- key: vt-teamup-accident-water-alien-water-style-painted-realism
+  lane: krea2-painted-realism
+  entity: style-test
+  title: 'Tidewarden & Lighthouse: Riptide Rendezvous (painted-realism)'
+  asset: villain-tactics/style-test/painted-realism/teamups/accident-water--alien-water
+  size: 1024x768
+  seed: 998215
+  prompt_prose: 'Down a flooded downtown avenue at night, two adult partners surf the crest of a towering curling
+    wave, streetlights reflected in the water below: Tidewarden, a slim young woman with warm tan skin, long black
+    hair that is always dripping wet and faint blue ripples of gill skin along her throat, a dented metal cooling-pond
+    sample canister clipped to a diving belt, and Lighthouse, a graceful young alien woman with glossy blue-green
+    skin, small dark fins in place of ears, long trailing kelp-green hair and large black eyes, a spiral shell bracelet
+    and sealed sea-glass vessel of water from home. Both faces visible, warm trust between them.'
+- key: vt-gadget-power-cell-style-painted-realism
+  lane: krea2-painted-realism
+  entity: style-test
+  title: Power Cell (painted-realism)
+  asset: villain-tactics/style-test/painted-realism/gadgets/power-cell
+  size: 768x768
+  seed: 998216
+  prompt_prose: A glowing cylindrical battery with lightning crackling inside clear glass, set in a padded metal
+    cradle on a workbench.
+- key: vt-title-splash-style-painted-realism
+  lane: krea2-painted-realism
+  entity: style-test
+  title: Villain Tactics title splash (painted-realism)
+  asset: villain-tactics/style-test/painted-realism/key-art/title-splash
+  size: 1280x720
+  seed: 998217
+  prompt_prose: Two superhero partners and two rival villains facing off across a moonlit college quad with three
+    glowing quest beacons between them. On the left, Backdraft, a broad-shouldered young man with dark brown skin,
+    short black curls and a faint orange glow under the skin of his forearms, oversized kitchen mitts clipped to
+    a scorched apron belt, beside Dr. Frog, a lean adult human inventor with light brown skin, dark wavy hair, a
+    sharp curious face, oversized brass safety goggles and a green coat covered in frog-footed mechanical sketches,
+    a glass reagent bandolier and tiny waterproof spectacles. On the right, Sterling, a tall square-jawed young
+    man with pale skin, perfectly styled chestnut hair and a tight anxious smile, a Sterling Dynamics suit control
+    cuff and worn liability folder, with a smirking henchman. A comet streaks over the academy clock tower.
