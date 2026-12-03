@@ -376,14 +376,11 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: review
-    owner: worker
-    claimed_by: 20261203-plumber-world1-integrated-31fd8b
-    claimed_at: '2026-12-03T20:34:00Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-12-03T20:36:00Z'
+    updated: '2026-12-03T23:00:00Z'
     note: |-
       Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
 
@@ -546,6 +543,8 @@ tasks:
       KR #6460 merged ac8837c0863a32117fea266d25405527a0a19e79; exact head c9367795147dc7a713a8c75b8b02f671c0b14540, 19 successful checks including prune, one autofix skipped. Three-phase boss, actual Storm inputs, dialogue shield and cold route passed. Remaining integrated World 1 normal and alternate-route acceptance, first-clear proxy, delivered original art and device checks. No further broad length expansion.
 
       App commit f85d6d92568f685c754b229a5f58740ecf9134c3, planned branch worker/save-the-plumber-t021-integrated-31fd8b. Replaces synthetic castle-clear fixture with a seven-course normal saved-adventure replay using shared real-input route drivers, unlock checks after every clear, no-death assertions, measured per-course first-visit agent timings, World 2 warp and reload. No direct stageClear calls or prefilled completion flags in this integrated test. Existing secret and chapel tests retained. Scoped diff inspected; CI pending. Remaining actual original art/device evidence and any replay failures. Partial t-021.
+
+      KR #6466 merged d3eb3671b5eb8ebbdea19c7e9cacc6d1f68bde6b, exact head 09812416ef99ebc635c7f8ab32bfe741dd6bf0e4 all 17 substantive checks successful including prune, autofix skipped. Maker 144591452226 integrated normal saved campaign to World 2: 124.0/140.0/111.9/276.9/138.8/147.0/233.4s, one Copper checkpoint recovery, all other courses deathless; reload and prior paths pass. #6465 device/control and synthetic interior integration merged. Five principal Bluebell plates previously delivered/hash verified; outstanding live media for three sprites and two Foreman poses. Keep t-021 open for remaining media acceptance only, no further construction. Production access unavailable in connector sandbox; read-only runner evidence next.
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2–4: campaign segment acceptance"
