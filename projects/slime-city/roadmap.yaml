@@ -1754,31 +1754,19 @@ tasks:
   - id: t-108
     milestone: m4
     title: 'Restore three-state fanned battle hand and square card edges'
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: []
     playtest_iteration: true
-    note: >-
-      Owner playtest feedback 2026-12-03 PT, regression after t-101.
-      Resting hand at screen bottom: fanned cards, only top half visible,
-      visible height reaches 40% of the lower player lane. Hover without
-      selection enlarges only the hovered card, showing most of its height
-      and reaching 80% of the lower lane; other cards stay at resting size.
-      On click/tap the selected card appears only on the right side at
-      regular full-card size, centered vertically at the screen midpoint;
-      do not leave a duplicate in the bottom hand. Provide an obvious Back
-      control to deselect and restore the hand without playing a card.
-      Square corners on in-hand cards in all states: no rounded clipping
-      of printed stats, art, or text. Preserve drag/tap, legal targeting,
-      keyboard interaction, and one-screen layout. Verify actual rendered
-      geometry and state transitions on landscape phone, tablet, desktop
-      and XL in VS CPU and PvP, plus shared Tower battles as applicable.
-      No rules, account data, or deployment changes.
+    note: |-
+      Owner playtest feedback 2026-12-03 PT, regression after t-101. Resting hand at screen bottom: fanned cards, only top half visible, visible height reaches 40% of the lower player lane. Hover without selection enlarges only the hovered card, showing most of its height and reaching 80% of the lower lane; other cards stay at resting size. On click/tap the selected card appears only on the right side at regular full-card size, centered vertically at the screen midpoint; do not leave a duplicate in the bottom hand. Provide an obvious Back control to deselect and restore the hand without playing a card. Square corners on in-hand cards in all states: no rounded clipping of printed stats, art, or text. Preserve drag/tap, legal targeting, keyboard interaction, and one-screen layout. Verify actual rendered geometry and state transitions on landscape phone, tablet, desktop and XL in VS CPU and PvP, plus shared Tower battles as applicable. No rules, account data, or deployment changes.
+
+      Shared hand implementation and PvP CSS cleanup staged; rendered geometry and CI must pass before completion.
     owner: worker
     claimed_by: 20261203T2201Z-slime-city-t108-chat-7ca2f9
     claimed_at: '2026-12-03T22:01:00Z'
-    updated: '2026-12-03T22:01:00Z'
+    updated: '2026-12-03T22:05:00Z'
 
   - id: t-109
     milestone: m4
