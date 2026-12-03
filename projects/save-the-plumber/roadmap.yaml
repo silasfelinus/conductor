@@ -861,9 +861,9 @@ tasks:
   - id: t-035
     milestone: m6
     title: "Gen-2 2-4: Moonpool Locks"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
-    updated: '2026-12-03T12:52:52Z'
+    updated: '2026-12-03T13:46:05Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -878,9 +878,24 @@ tasks:
       Verified kind_robots#6395 merged at 00660078c64ae4ff16f718f51b96c129a7222714; 19 successful exact-head checks on 25969c78cc2de84145d632a82feaae8ff25d28dd, one skipped. Moonpool Inversion shipped; remaining ordered valve Gear, lock timer, duration, art/device acceptance. Production unverified.
 
       kind_robots#6421 merged at 085e255c4b270030a432f1be0aa763ca3eaca9ca; exact head d26cf5a260381df12950971a47b35c5df22a4ee3 has 18 successful checks and one skipped. Delivered the ordered-valve Gear secret: the 2-3 Golden Gear moved into a sealed flooded valve lock on the high road (cols 118-131); three moon-marked wheels on a one-way walkway must be turned crescent, half, full (wrong wheel resets all); the lock drains row by row and its gate opens. Plain-move Gears check proves it out of reach; real-input regression verifyCabinetSavePlumberValveLock added to maker-contract. Partial scope: three-lock tide-timer Test, duration, painted art and device evidence remain. Production unverified.
+
+      kind_robots#6463 (branch worker/save-the-plumber-t-035-tidelocks-k3v9, head
+      0eef5a7d64a18bdcde0c4e9e5271b8238a32ea1e) delivers the 2-4 Test: Moonpool Locks' final
+      stretch is a climbing flight of three tide locks, each lock pool with a leaping
+      clockwork minnow and a checkpoint before it. Crossing col 315 starts an 11 s tide clock
+      (HUD TIDE/LOCKS, rising tide band); each wheel opens only its own water-sheet gate; at
+      zero the tide sweeps her away and the flight reseals. Gates are runtime-only for player
+      runs, so static gear checks and autopilot see an open flight (autopilot 2-3 clear, 0
+      deaths). Real-input regression verifyCabinetSavePlumberTideLocks (clean run 260/660
+      ticks) added to maker-contract. All 18 exact-head checks green, one skipped autofix;
+      mergeable clean. Merge was refused by this session's permission classifier, so the PR is
+      open and awaiting merge. Pre-existing on main: verifySavePlumberLevels autopilot fails
+      on 1-3 (not in CI). Remaining after merge: measured human first-clear duration, painted
+      art, device evidence. Production unverified.
     owner: worker
     claimed_by: 2026-12-03T1215Z-plumber-tidelocks-k3v9
     claimed_at: '2026-12-03T12:52:52Z'
+    implementation_pr: 'silasfelinus/kind_robots#6463'
   - id: t-036
     milestone: m6
     title: "Gen-2 2-f: Barnacle Bulwark"
