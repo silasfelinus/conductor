@@ -1,31 +1,31 @@
 {
-  "generated_at": "2026-12-02T02:59:44.163528+00:00",
+  "generated_at": "2026-12-03T07:47:01.391360+00:00",
   "summary": {
-    "status": "semantic-review-upcoming",
+    "status": "clean",
     "roadmap_errors": 0,
-    "roadmap_warnings": 33,
+    "roadmap_warnings": 34,
     "project_forward_drift": 0,
     "project_reverse_orphans": 0,
     "project_unresolved": null,
     "openai_scheduled_agent_overdue": true,
     "openai_scheduled_agent_authoritative": false,
     "intent_review_due": false,
-    "intent_review_upcoming": true
+    "intent_review_upcoming": false
   },
   "openai_scheduled_agent": {
     "overdue": true,
     "last_activity": "2026-10-25T01:09:44+00:00",
-    "hours_since": 913.83,
+    "hours_since": 942.62,
     "stale_hours": 6.0,
     "marker": "openai-scheduled-",
     "note": "Legacy git diagnostic only: OPENAI-SCHEDULED-HEARTBEAT.json and coordination markers do not determine ChatGPT scheduler health. Native ChatGPT task metadata is authoritative for scheduler liveness."
   },
   "intent_review": {
     "due": false,
-    "upcoming": true,
-    "last_report": "INTENT-AUDIT-2026-11-30.md",
-    "days_since": 2,
-    "days_until_due": 1.0,
+    "upcoming": false,
+    "last_report": "INTENT-AUDIT-2026-12-02.md",
+    "days_since": 1,
+    "days_until_due": 2.0,
     "stale_days": 3.0,
     "failed_attempt": null
   },
@@ -35,20 +35,20 @@
     "unresolved": null
   },
   "roadmap_audit": {
-    "generated_at": "2026-12-02T02:59:44.163533+00:00",
+    "generated_at": "2026-12-03T07:47:01.391366+00:00",
     "summary": {
-      "roadmaps": 100,
-      "active_projects": 8,
+      "roadmaps": 101,
+      "active_projects": 6,
       "continuous_projects": 15,
-      "playtest_projects": 17,
-      "tasks": 3359,
-      "ready": 249,
-      "waiting": 164,
-      "needs_human": 34,
-      "in_progress": 27,
-      "done": 2790,
+      "playtest_projects": 18,
+      "tasks": 3421,
+      "ready": 234,
+      "waiting": 156,
+      "needs_human": 33,
+      "in_progress": 14,
+      "done": 2838,
       "errors": 0,
-      "warnings": 33,
+      "warnings": 34,
       "info": 131
     },
     "errors": [],
@@ -79,7 +79,7 @@
         "code": "STALE_IN_PROGRESS",
         "project": "chessweeper",
         "task": "t-011",
-        "message": "Task has remained review for 8 days."
+        "message": "Task has remained review for 10 days."
       },
       {
         "severity": "warning",
@@ -100,7 +100,7 @@
         "code": "STALE_IN_PROGRESS",
         "project": "dead-air",
         "task": "t-003",
-        "message": "Task has remained review for 17 days."
+        "message": "Task has remained review for 18 days."
       },
       {
         "severity": "warning",
@@ -121,35 +121,35 @@
         "code": "STALE_IN_PROGRESS",
         "project": "interface-vision",
         "task": "t-105",
-        "message": "Task has remained review for 19 days."
+        "message": "Task has remained review for 20 days."
       },
       {
         "severity": "warning",
         "code": "STALE_IN_PROGRESS",
         "project": "interface-vision",
         "task": "t-143",
-        "message": "Task has remained review for 4 days."
+        "message": "Task has remained review for 5 days."
       },
       {
         "severity": "warning",
         "code": "STALE_IN_PROGRESS",
         "project": "interface-vision",
         "task": "t-145",
-        "message": "Task has remained review for 16 days."
+        "message": "Task has remained review for 17 days."
       },
       {
         "severity": "warning",
         "code": "STALE_IN_PROGRESS",
         "project": "interface-vision",
         "task": "t-149",
-        "message": "Task has remained review for 42 days."
+        "message": "Task has remained review for 43 days."
       },
       {
         "severity": "warning",
         "code": "STALE_IN_PROGRESS",
         "project": "interface-vision",
         "task": "t-156",
-        "message": "Task has remained review for 13 days."
+        "message": "Task has remained review for 15 days."
       },
       {
         "severity": "warning",
@@ -233,21 +233,28 @@
         "code": "STALE_IN_PROGRESS",
         "project": "shifting-desks",
         "task": "t-046",
-        "message": "Task has remained review for 15 days."
+        "message": "Task has remained review for 17 days."
       },
       {
         "severity": "warning",
         "code": "STALE_IN_PROGRESS",
         "project": "shifting-desks",
         "task": "t-049",
-        "message": "Task has remained review for 13 days."
+        "message": "Task has remained review for 15 days."
       },
       {
         "severity": "warning",
-        "code": "IN_PROGRESS_WITHOUT_TIMESTAMP",
+        "code": "GATED_DONE_WITHOUT_APPROVAL",
         "project": "slime-city",
-        "task": "t-074",
-        "message": "Claimed/review task has no parseable updated timestamp."
+        "task": "t-014",
+        "message": "Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect."
+      },
+      {
+        "severity": "warning",
+        "code": "GATED_DONE_WITHOUT_APPROVAL",
+        "project": "slime-city",
+        "task": "t-015",
+        "message": "Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect."
       },
       {
         "severity": "warning",
