@@ -1,6 +1,16 @@
 # Villain Tactics — unified card battler
 Owner-directed 2026-12-02 PT. Supersedes both Every Villain Tactics / Crossfire and Prom of Doom as active game designs. Keep every existing implementation, asset, canonical identity, script, save reader, editor and prior receipt. Do not continue grid/LOS/AP/dispatch gameplay work. Existing saves are retained in a versioned legacy compatibility path; never reinterpret them as new runs or delete data. One fresh active Conductor slug: villain-tactics; player-facing title Villain Tactics. Both predecessor projects are retired, not erased. Master issue #6389.
 
+## A bidding game, style A, one painting per card (Silas, 2026-12-03 PT, latest)
+
+> ADimensional painter is absolutely the way to go
+
+> The more I think about this game the less I feel it needs the solforge evolve mechanic. It's a bidding game. That's its interest at its core. The variety should come from interactions with different decks. We can still have evolved cards when played, but it should be more the same card with better or different stats, same art is probably fine, so we can save on generation costs . A fire punch is a fire punch, later evolves should have a new colored frame and sparkly effects to differentiate
+
+- **Core:** Villain Tactics is a bidding game: the interest is the secret allocation to quests and how different decks interact. Evolution stays (a played card comes back one level higher) but is secondary: the same card with better or different stats, never a new design or a new painting per level.
+- **Art:** one painting per card design. L2 and L3 reuse it with a colored frame and sparkle effects; Kindred versions reuse their base card's painting. This supersedes the per-stage art budget below (48 × 10 × 3 base stages and so on).
+- **Style:** style A from the style test, "dimensional painted": sculpted volume, rim and volumetric light, textured brushwork, detailed materials, depth of field. art/DIMENSIONAL-ROUND-2.yaml re-renders the 46 round-1 subjects in it and paints the 56 pool cards and 6 joint cards (108 images).
+
 ## Card pools, shared traits and a dimensional art style (Silas, 2026-12-02/03 PT, latest)
 
 > Plan for the cards. We talked about generic cards: those should come from a pool of their power and affinity sets. If the hero/sidekick or villain/henchman shares a trait, it should unlock special versions and or a thinner d3ck

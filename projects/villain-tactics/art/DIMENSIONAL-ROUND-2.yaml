@@ -1,0 +1,1078 @@
+# Villain Tactics art round 2 (2026-12-03 PT). Silas picked style A from the style test:
+# "ADimensional painter is absolutely the way to go". Re-renders the 46 round-1
+# subjects (original chest emblems and explicit wall art where round 1 drifted into
+# franchise imagery) and paints the 56 origin/affinity pool cards and 6 same-story
+# joint cards. One painting per card: L2/L3 evolutions and Kindred versions reuse it
+# with a colored frame and sparkle effects ("same art is probably fine").
+round: villain-tactics-dimensional-round-2
+project_slug: villain-tactics
+designer: Villain Tactics dimensional painted art
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 900
+status: awaiting-submission
+lanes:
+- key: krea2-card
+  label: Krea 2 dimensional painted card faces
+  engine: krea2
+  prompt: prose
+  suffix: Dimensional painted superhero cover illustration, sculpted three-dimensional forms with weight and volume,
+    dramatic rim light and volumetric glow, rich textured brushwork, detailed fabric, metal and skin, one clear
+    focal action, cinematic depth of field, original costume emblems, adults only, every surface plain and unlettered.
+- key: krea2-token
+  label: Krea 2 dimensional painted gadget tokens
+  engine: krea2
+  prompt: prose
+  suffix: Dimensional painted superhero cover illustration, sculpted three-dimensional forms with weight and volume,
+    dramatic rim light and volumetric glow, rich textured brushwork, detailed fabric, metal and skin, one centered
+    object on a softly lit background, cinematic depth of field, original costume emblems, adults only, every surface
+    plain and unlettered.
+- key: krea2-scene
+  label: Krea 2 dimensional painted cast scenes
+  engine: krea2
+  prompt: prose
+  suffix: Dimensional painted superhero cover illustration, sculpted three-dimensional forms with weight and volume,
+    dramatic rim light and volumetric glow, rich textured brushwork, detailed fabric, metal and skin, one cinematic
+    continuous scene, cinematic depth of field, original costume emblems, adults only, every surface plain and unlettered.
+subjects:
+- key: vt-card-haymaker-dim
+  lane: krea2-card
+  entity: card-art
+  title: Haymaker
+  asset: villain-tactics/dim/cards/basic-haymaker
+  size: 1024x768
+  seed: 998300
+  prompt_prose: A young superhero in a crimson suit with a white comet chest emblem throwing a huge wind-up punch
+    at a hulking masked thug on a college quad at dusk, motion lines trailing the fist, autumn leaves scattering.
+- key: vt-card-brace-dim
+  lane: krea2-card
+  entity: card-art
+  title: Brace
+  asset: villain-tactics/dim/cards/basic-brace
+  size: 1024x768
+  seed: 998301
+  prompt_prose: A sturdy young hero in a teal and orange armored jumpsuit with a white comet emblem on the chest,
+    bracing behind crossed forearms as a shower of bricks bounces off a glowing hexagon shield, two frightened classmates
+    behind them in a campus hallway.
+- key: vt-card-legwork-dim
+  lane: krea2-card
+  entity: card-art
+  title: Legwork
+  asset: villain-tactics/dim/cards/basic-legwork
+  size: 1024x768
+  seed: 998302
+  prompt_prose: A young hero in a green hooded costume knocking on a dormitory door at night with a notebook in
+    hand, a corkboard of photos and red string visible through an open doorway behind them.
+- key: vt-card-groundwork-dim
+  lane: krea2-card
+  entity: card-art
+  title: Groundwork
+  asset: villain-tactics/dim/cards/basic-groundwork
+  size: 1024x768
+  seed: 998303
+  prompt_prose: A grinning costumed villain in a purple trench coat studying blueprints of a museum spread across
+    a rooftop ledge at night, binoculars hanging from their neck, the lit museum dome across the street.
+- key: vt-card-study-hall-dim
+  lane: krea2-card
+  entity: card-art
+  title: Study Hall
+  asset: villain-tactics/dim/cards/basic-study-hall
+  size: 1024x768
+  seed: 998304
+  prompt_prose: A young hero in a mustard-yellow hooded costume with a white comet emblem asleep on a stack of library
+    books under a green desk lamp, a chalk diagram of swirling arrows and lightning on the blackboard behind them.
+- key: vt-card-origin-accident-dim
+  lane: krea2-card
+  entity: card-art
+  title: Freak Accident
+  asset: villain-tactics/dim/cards/origin-accident
+  size: 1024x768
+  seed: 998305
+  prompt_prose: 'A chain reaction in a university chemistry lab: a tipping beaker, a sparking power cable and a
+    startled janitor in grey overalls blown backwards in a burst of rainbow smoke, floating glassware glowing as
+    a lab-coated student shields her face.'
+- key: vt-card-origin-mutant-dim
+  lane: krea2-card
+  entity: card-art
+  title: Growth Spurt
+  asset: villain-tactics/dim/cards/origin-mutant
+  size: 1024x768
+  seed: 998306
+  prompt_prose: A young woman in a gym locker room whose forearms are sprouting glittering pink quartz plates, her
+    torn grey sweatshirt sleeve fluttering, two friends in track jackets staring in awe.
+- key: vt-card-origin-tech-dim
+  lane: krea2-card
+  entity: card-art
+  title: Deploy Drone
+  asset: villain-tactics/dim/cards/origin-tech
+  size: 1024x768
+  seed: 998307
+  prompt_prose: A swarm of small homemade quadcopter drones with mismatched propellers launching from an open backpack
+    held up by a grinning engineering student in a green flight jacket on a rooftop at sunset.
+- key: vt-card-origin-magic-dim
+  lane: krea2-card
+  entity: card-art
+  title: Hex Circle
+  asset: villain-tactics/dim/cards/origin-magic
+  size: 1024x768
+  seed: 998308
+  prompt_prose: A ring of glowing violet runes drawn in chalk on a stone courtyard, a young sorcerer kneeling in
+    the center with one hand pressed to the ground as wind lifts their robes.
+- key: vt-card-origin-alien-dim
+  lane: krea2-card
+  entity: card-art
+  title: Orbital Drop
+  asset: villain-tactics/dim/cards/origin-alien
+  size: 1024x768
+  seed: 998309
+  prompt_prose: A sleek silver alien escape pod streaking down from a night sky full of stars toward a city plaza
+    fountain, trailing blue fire, pedestrians looking up and pointing.
+- key: vt-card-origin-psychic-dim
+  lane: krea2-card
+  entity: card-art
+  title: Mind Lock
+  asset: villain-tactics/dim/cards/origin-psychic
+  size: 1024x768
+  seed: 998310
+  prompt_prose: A calm young psychic in a lavender bodysuit with a white eye-shaped emblem, glowing white eyes and
+    two fingers at her temple, while a charging brute in a spiked leather vest freezes mid-stride, outlined in rippling
+    pink light.
+- key: vt-card-crew-accident-dim
+  lane: krea2-card
+  entity: card-art
+  title: Hazmat Interns
+  asset: villain-tactics/dim/cards/crew-accident-hero
+  size: 1024x768
+  seed: 998311
+  prompt_prose: Four college interns in yellow hazmat suits with clipboards and fire extinguishers, posed bravely
+    in front of a smoking laboratory doorway.
+- key: vt-card-crew-mutant-dim
+  lane: krea2-card
+  entity: card-art
+  title: Registry Rebels
+  asset: villain-tactics/dim/cards/crew-mutant-hero
+  size: 1024x768
+  seed: 998312
+  prompt_prose: Four young mutant activists on courthouse steps, one with blue feathers, one with green scales,
+    one with glowing freckles, one with stone skin, raising fists beside bright banners painted with large star
+    and raised-fist shapes.
+- key: vt-card-crew-tech-dim
+  lane: krea2-card
+  entity: card-art
+  title: Drone Club
+  asset: villain-tactics/dim/cards/crew-tech-hero
+  size: 1024x768
+  seed: 998313
+  prompt_prose: Five members of a university drone club in matching orange hoodies, each holding a remote control,
+    small drones hovering above them in formation over a soccer field.
+- key: vt-card-crew-magic-dim
+  lane: krea2-card
+  entity: card-art
+  title: Coven Prefects
+  asset: villain-tactics/dim/cards/crew-magic-hero
+  size: 1024x768
+  seed: 998314
+  prompt_prose: Four student prefects in dark academic robes with silver badges, each holding a lit candle that
+    floats above their palm, standing in a moonlit cloister.
+- key: vt-card-crew-alien-dim
+  lane: krea2-card
+  entity: card-art
+  title: Exchange Students
+  asset: villain-tactics/dim/cards/crew-alien-hero
+  size: 1024x768
+  seed: 998315
+  prompt_prose: 'Four alien exchange students waving on a sunny campus lawn: one tall and blue with three eyes,
+    one small and mossy green, one made of soft glowing light, one lilac with antennae, all wearing matching purple
+    campus hoodies and lanyards.'
+- key: vt-card-crew-psychic-dim
+  lane: krea2-card
+  entity: card-art
+  title: Dream Team
+  asset: villain-tactics/dim/cards/crew-psychic-hero
+  size: 1024x768
+  seed: 998316
+  prompt_prose: Four sleepy student psychics in pajamas and capes sitting cross-legged in a circle on a dormitory
+    rug, a shared glowing dream cloud floating above their heads.
+- key: vt-card-paperwork-dim
+  lane: krea2-card
+  entity: card-art
+  title: Paperwork
+  asset: villain-tactics/dim/cards/campus-paperwork
+  size: 1024x768
+  seed: 998317
+  prompt_prose: A towering wobbling stack of carbon-copy forms on a cluttered dean’s office desk, a single rubber
+    stamp balanced on top, morning light through the blinds.
+- key: vt-card-museum-mummy-dim
+  lane: krea2-card
+  entity: card-art
+  title: Museum Mummy
+  asset: villain-tactics/dim/cards/campus-mummy
+  size: 1024x768
+  seed: 998318
+  prompt_prose: A museum mummy partly unwrapped to reveal brass gears and a glowing robotic eye, stepping out of
+    its glass display case in a dim campus museum gallery hung with framed paintings of deserts and pyramids, a
+    dropped flashlight on the floor.
+- key: vt-gadget-shrink-ray-dim
+  lane: krea2-token
+  entity: gadget-icon
+  title: Shrink Ray
+  asset: villain-tactics/dim/gadgets/shrink-ray
+  size: 768x768
+  seed: 998319
+  prompt_prose: A chunky retro ray gun with a glass coil and a chrome dish, firing a beam that shrinks a stack of
+    playing cards on a lab bench.
+- key: vt-gadget-auto-evolver-dim
+  lane: krea2-token
+  entity: gadget-icon
+  title: Auto-Evolver
+  asset: villain-tactics/dim/gadgets/auto-evolver
+  size: 768x768
+  seed: 998320
+  prompt_prose: A brass and glass laboratory machine with a conveyor belt feeding a playing card into a glowing
+    chamber that pushes out the same card shining brighter.
+- key: vt-gadget-power-cell-dim
+  lane: krea2-token
+  entity: gadget-icon
+  title: Power Cell
+  asset: villain-tactics/dim/gadgets/power-cell
+  size: 768x768
+  seed: 998321
+  prompt_prose: A glowing cylindrical battery with lightning crackling inside clear glass, set in a padded metal
+    cradle on a workbench.
+- key: vt-gadget-lab-coat-dim
+  lane: krea2-token
+  entity: gadget-icon
+  title: Reinforced Lab Coat
+  asset: villain-tactics/dim/gadgets/lab-coat
+  size: 768x768
+  seed: 998322
+  prompt_prose: A white laboratory coat reinforced with riveted armor plates and quilted padding, hanging on a coat
+    hook in a science lab.
+- key: vt-gadget-spare-battery-dim
+  lane: krea2-token
+  entity: gadget-icon
+  title: Spare Battery
+  asset: villain-tactics/dim/gadgets/spare-battery
+  size: 768x768
+  seed: 998323
+  prompt_prose: A small rugged spare battery pack with a coiled cable and a green charge light, sitting in a cracked
+    plastic case.
+- key: vt-gadget-pocket-protector-dim
+  lane: krea2-token
+  entity: gadget-icon
+  title: Pocket Protector
+  asset: villain-tactics/dim/gadgets/pocket-protector
+  size: 768x768
+  seed: 998324
+  prompt_prose: A shirt pocket protector made of shining blue energy, holding three pens and a tiny shield emblem,
+    clipped to a striped shirt.
+- key: vt-gadget-cheat-sheet-dim
+  lane: krea2-token
+  entity: gadget-icon
+  title: Cheat Sheet
+  asset: villain-tactics/dim/gadgets/cheat-sheet
+  size: 768x768
+  seed: 998325
+  prompt_prose: A folded paper cheat sheet tucked inside a superhero glove, covered in tiny diagrams and arrows,
+    held up to the camera under a desk.
+- key: vt-gadget-grant-proposal-dim
+  lane: krea2-token
+  entity: gadget-icon
+  title: Grant Proposal
+  asset: villain-tactics/dim/gadgets/grant-proposal
+  size: 768x768
+  seed: 998326
+  prompt_prose: A thick bound grant proposal with a gold seal and colored tabs, resting on a podium in a lecture
+    hall under a spotlight.
+- key: vt-gadget-hall-pass-dim
+  lane: krea2-token
+  entity: gadget-icon
+  title: Hall Pass
+  asset: villain-tactics/dim/gadgets/hall-pass
+  size: 768x768
+  seed: 998327
+  prompt_prose: A wooden hall pass paddle hanging from a lanyard, gleaming with a gold star sticker, held up in
+    a long school hallway.
+- key: vt-card-back-dim
+  lane: krea2-card
+  entity: card-back
+  title: Card back
+  asset: villain-tactics/dim/cards/back
+  size: 768x1024
+  seed: 998328
+  prompt_prose: A symmetrical emblem of a flowing crimson cape and a black domino mask crossed over a glowing golden
+    comet, centered on a deep indigo field with a thin gold border and small silver stars.
+- key: vt-title-splash-dim
+  lane: krea2-scene
+  entity: key-art
+  title: Villain Tactics title splash
+  asset: villain-tactics/dim/key-art/title-splash
+  size: 1280x720
+  seed: 998329
+  prompt_prose: Two superhero partners and two rival villains facing off across a moonlit college quad with three
+    glowing quest beacons between them. On the left, Backdraft, a broad-shouldered young man with dark brown skin,
+    short black curls and a faint orange glow under the skin of his forearms, oversized kitchen mitts clipped to
+    a scorched apron belt, beside Dr. Frog, a lean adult human inventor with light brown skin, dark wavy hair, a
+    sharp curious face, oversized brass safety goggles and a green coat covered in frog-footed mechanical sketches,
+    a glass reagent bandolier and tiny waterproof spectacles. On the right, Sterling, a tall square-jawed young
+    man with pale skin, perfectly styled chestnut hair and a tight anxious smile, a Sterling Dynamics suit control
+    cuff and worn liability folder, with a smirking henchman. A comet streaks over the academy clock tower.
+- key: vt-teamup-accident-fire-tech-genius-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'Backdraft & Dr. Frog: Perfect Plan'
+  asset: villain-tactics/dim/teamups/accident-fire--tech-genius
+  size: 1024x768
+  seed: 998330
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, leaning over a glowing holographic
+    plan, finishing each other’s idea: Backdraft, a broad-shouldered young man with dark brown skin, short black
+    curls and a faint orange glow under the skin of his forearms, oversized kitchen mitts clipped to a scorched
+    apron belt, and Dr. Frog, a lean adult human inventor with light brown skin, dark wavy hair, a sharp curious
+    face, oversized brass safety goggles and a green coat covered in frog-footed mechanical sketches, a glass reagent
+    bandolier and tiny waterproof spectacles. Both faces visible, warm trust between them.'
+- key: vt-teamup-accident-fire-mutant-earth-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'Backdraft & Groundswell: Shield Wall'
+  asset: villain-tactics/dim/teamups/accident-fire--mutant-earth
+  size: 1024x768
+  seed: 998331
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, locking arms behind a shimmering
+    shared shield: Backdraft, a broad-shouldered young man with dark brown skin, short black curls and a faint orange
+    glow under the skin of his forearms, oversized kitchen mitts clipped to a scorched apron belt, and Groundswell,
+    a seven-and-a-half-foot-tall broad young woman with deep brown skin, close-cropped natural hair and smooth slate-grey
+    mineral plates along her cheekbones, shoulders and forearms, a reinforced masonry glove with a bright rescue
+    strap. Both faces visible, warm trust between them.'
+- key: vt-teamup-accident-air-tech-air-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'Skyline & Tailwind: Sky Rescue'
+  asset: villain-tactics/dim/teamups/accident-air--tech-air
+  size: 1024x768
+  seed: 998332
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, swooping together through the
+    air to catch a falling bus: Skyline, a small wiry young woman with light olive skin, a windblown dark brown
+    pixie cut and a pale branching lightning scar down her left arm, two bright orange parachute steering toggles
+    on a battered chest strap, and Tailwind, a slim young man with light skin, spiky black hair dyed blue at the
+    tips and racing goggles pushed up on his forehead, paired turbine control grips and an orange battery pack mounted
+    on the suit waist. Both faces visible, warm trust between them.'
+- key: vt-teamup-accident-air-psychic-air-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'Skyline & Weightless: Sky Rescue'
+  asset: villain-tactics/dim/teamups/accident-air--psychic-air
+  size: 1024x768
+  seed: 998333
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, swooping together through the
+    air to catch a falling bus: Skyline, a small wiry young woman with light olive skin, a windblown dark brown
+    pixie cut and a pale branching lightning scar down her left arm, two bright orange parachute steering toggles
+    on a battered chest strap, and Weightless, a slim young adult with light skin, a short black asymmetric haircut
+    and calm dark eyes, an old climbing cord looped neatly around a pair of worn high-top shoes. Both faces visible,
+    warm trust between them.'
+- key: vt-teamup-accident-earth-magic-earth-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'Cornerstone & Granny Mayhem: Shield Wall'
+  asset: villain-tactics/dim/teamups/accident-earth--magic-earth
+  size: 1024x768
+  seed: 998334
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, locking arms behind a shimmering
+    shared shield: Cornerstone, a stocky barrel-chested young man with ruddy pale skin, a shaved head, a thick red
+    beard and grey granite patches across his knuckles and cheekbones, scuffed tunnel helmet with a battery headlamp,
+    and Granny Mayhem, a powerful elderly woman with rich brown skin, deep smile lines, silver hair braided into
+    two high buns and a formidable grin, two ancestral rune-stitching needles and a ball of thick colored yarn.
+    Both faces visible, warm trust between them.'
+- key: vt-teamup-accident-earth-tech-earth-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'Cornerstone & Rebar: Shield Wall'
+  asset: villain-tactics/dim/teamups/accident-earth--tech-earth
+  size: 1024x768
+  seed: 998335
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, locking arms behind a shimmering
+    shared shield: Cornerstone, a stocky barrel-chested young man with ruddy pale skin, a shaved head, a thick red
+    beard and grey granite patches across his knuckles and cheekbones, scuffed tunnel helmet with a battery headlamp,
+    and Rebar, a sturdy young woman with dark brown skin, short locs tied back with a bandana and a small scar through
+    one eyebrow, a heavy articulated excavator arm and orange emergency stop pendant. Both faces visible, warm trust
+    between them.'
+- key: vt-teamup-accident-water-tech-water-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'Tidewarden & Lifeline: Riptide Rendezvous'
+  asset: villain-tactics/dim/teamups/accident-water--tech-water
+  size: 1024x768
+  seed: 998336
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, riding a curling wave together
+    through a flooded street: Tidewarden, a slim young woman with warm tan skin, long black hair that is always
+    dripping wet and faint blue ripples of gill skin along her throat, a dented metal cooling-pond sample canister
+    clipped to a diving belt, and Lifeline, a strong young woman with brown skin and long wavy black hair pulled
+    into a high ponytail, brass rescue light and two flexible pressure hoses mounted to the diving harness. Both
+    faces visible, warm trust between them.'
+- key: vt-teamup-accident-water-alien-water-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'Tidewarden & Lighthouse: Riptide Rendezvous'
+  asset: villain-tactics/dim/teamups/accident-water--alien-water
+  size: 1024x768
+  seed: 998337
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, riding a curling wave together
+    through a flooded street: Tidewarden, a slim young woman with warm tan skin, long black hair that is always
+    dripping wet and faint blue ripples of gill skin along her throat, a dented metal cooling-pond sample canister
+    clipped to a diving belt, and Lighthouse, a graceful young alien woman with glossy blue-green skin, small dark
+    fins in place of ears, long trailing kelp-green hair and large black eyes, a spiral shell bracelet and sealed
+    sea-glass vessel of water from home. Both faces visible, warm trust between them.'
+- key: vt-teamup-accident-discipline-tech-discipline-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'The Second Hand & Hurdler: Double Strike'
+  asset: villain-tactics/dim/teamups/accident-discipline--tech-discipline
+  size: 1024x768
+  seed: 998338
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, landing a perfectly synchronized
+    double punch: The Second Hand, a lean young man with light brown skin, a short black topknot and a small pale
+    starburst scar on his left temple, a worn wooden practice sword with a wrapped grip, and Hurdler, an athletic
+    young man with dark brown skin, a shaved head, a trimmed beard and two carbon-fiber running-blade prosthetics
+    below the knee, a compact prosthetic adjustment wrench clipped to the waist. Both faces visible, warm trust
+    between them.'
+- key: vt-teamup-accident-discipline-mutant-discipline-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'The Second Hand & Lotus Guard: Double Strike'
+  asset: villain-tactics/dim/teamups/accident-discipline--mutant-discipline
+  size: 1024x768
+  seed: 998339
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, landing a perfectly synchronized
+    double punch: The Second Hand, a lean young man with light brown skin, a short black topknot and a small pale
+    starburst scar on his left temple, a worn wooden practice sword with a wrapped grip, and Lotus Guard, a poised
+    young woman with medium brown skin, a long black braid and a second pair of slender arms below her first, four
+    matching cloth wrist wraps embroidered by her grandmother. Both faces visible, warm trust between them.'
+- key: vt-teamup-accident-genius-tech-genius-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'Eureka & Dr. Frog: Perfect Plan'
+  asset: villain-tactics/dim/teamups/accident-genius--tech-genius
+  size: 1024x768
+  seed: 998340
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, leaning over a glowing holographic
+    plan, finishing each other’s idea: Eureka, a tall gangly young woman with freckled pale skin, a frizzy copper-red
+    bun stuck through with pencils and faint green stains on her fingertips, a pocket carousel of impossible prototype
+    tools, and Dr. Frog, a lean adult human inventor with light brown skin, dark wavy hair, a sharp curious face,
+    oversized brass safety goggles and a green coat covered in frog-footed mechanical sketches, a glass reagent
+    bandolier and tiny waterproof spectacles. Both faces visible, warm trust between them.'
+- key: vt-teamup-accident-genius-magic-genius-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'Eureka & Theorem: Perfect Plan'
+  asset: villain-tactics/dim/teamups/accident-genius--magic-genius
+  size: 1024x768
+  seed: 998341
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, leaning over a glowing holographic
+    plan, finishing each other’s idea: Eureka, a tall gangly young woman with freckled pale skin, a frizzy copper-red
+    bun stuck through with pencils and faint green stains on her fingertips, a pocket carousel of impossible prototype
+    tools, and Theorem, a thin young man with olive skin, black hair falling into his eyes, wire-rim glasses and
+    ink-stained fingers, a folding brass ruler etched with impossible theorems. Both faces visible, warm trust between
+    them.'
+- key: vt-teamup-accident-birthright-magic-birthright-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'Captain Valcourt & The Hearthwitch: Guardian Vow'
+  asset: villain-tactics/dim/teamups/accident-birthright--magic-birthright
+  size: 1024x768
+  seed: 998342
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, clasping hands as a warm golden
+    aura surrounds them both: Captain Valcourt, a tall slim young man with pale skin, slicked-back blond hair and
+    a narrow face, a tarnished family medal pinned to the cape clasp, and The Hearthwitch, a pale young woman with
+    long straight black hair, a sharp face, dark plum lipstick and a silver crescent-moon pendant, a weathered ancestral
+    grimoire with metal corner fittings. Both faces visible, warm trust between them.'
+- key: vt-teamup-accident-birthright-mutant-birthright-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'Captain Valcourt & The Guardian: Guardian Vow'
+  asset: villain-tactics/dim/teamups/accident-birthright--mutant-birthright
+  size: 1024x768
+  seed: 998343
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, clasping hands as a warm golden
+    aura surrounds them both: Captain Valcourt, a tall slim young man with pale skin, slicked-back blond hair and
+    a narrow face, a tarnished family medal pinned to the cape clasp, and The Guardian, a statuesque young woman
+    with dark brown skin, a high crown of silver-white braids and large white feathered wings folded at her back,
+    an old family rescue crest mounted on a leather harness. Both faces visible, warm trust between them.'
+- key: vt-teamup-accident-social-tech-social-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'Chorus & Witness: Crowd Goes Wild'
+  asset: villain-tactics/dim/teamups/accident-social--tech-social
+  size: 1024x768
+  seed: 998344
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, posing back to back as a cheering
+    crowd throws confetti: Chorus, a lanky young adult with pale freckled skin, a shaggy dyed-green mullet and silver
+    rings in both ears, a battered acoustic guitar with a hand-taped pickup, and Witness, a slender young adult
+    with tan skin, a sleek black bob with bleached front streaks and a septum ring, glasses with a tiny side-mounted
+    camera and palm-sized recording controller. Both faces visible, warm trust between them.'
+- key: vt-teamup-accident-social-magic-social-dim
+  lane: krea2-scene
+  entity: card-art
+  title: 'Chorus & Curtain Call: Crowd Goes Wild'
+  asset: villain-tactics/dim/teamups/accident-social--magic-social
+  size: 1024x768
+  seed: 998345
+  prompt_prose: 'Two adult superhero partners mid-move on a city rooftop at night, posing back to back as a cheering
+    crowd throws confetti: Chorus, a lanky young adult with pale freckled skin, a shaggy dyed-green mullet and silver
+    rings in both ears, a battered acoustic guitar with a hand-taped pickup, and Curtain Call, a charming young
+    man with medium brown skin, a thin mustache, a neat black pompadour and one gold tooth, a vintage microphone
+    with a red velvet cable and crossroads token. Both faces visible, warm trust between them.'
+- key: vt-pool-origin-accident-raid
+  lane: krea2-card
+  entity: card-art
+  title: Chain Reaction
+  asset: villain-tactics/dim/cards/pool-origin-accident-raid
+  size: 1024x768
+  seed: 998346
+  prompt_prose: A row of lab carts toppling into each other like dominoes in a smoky university corridor, each one
+    bursting into a bigger cloud of colored foam, a startled hero in a hazard-orange jumpsuit riding the last cart.
+- key: vt-pool-origin-accident-guard
+  lane: krea2-card
+  entity: card-art
+  title: Lucky Dodge
+  asset: villain-tactics/dim/cards/pool-origin-accident-guard
+  size: 1024x768
+  seed: 998347
+  prompt_prose: A wiry hero in a patched grey windbreaker leaning back as a falling piano misses by an inch on a
+    campus sidewalk, sheet music swirling around them.
+- key: vt-pool-origin-accident-scheme
+  lane: krea2-card
+  entity: card-art
+  title: Happy Accident
+  asset: villain-tactics/dim/cards/pool-origin-accident-scheme
+  size: 1024x768
+  seed: 998348
+  prompt_prose: A spilled beaker of glowing green liquid accidentally drawing a perfect map on a chalkboard, a delighted
+    student in safety goggles pointing at it.
+- key: vt-pool-origin-accident-trick
+  lane: krea2-card
+  entity: card-art
+  title: Lab Mishap
+  asset: villain-tactics/dim/cards/pool-origin-accident-trick
+  size: 1024x768
+  seed: 998349
+  prompt_prose: A singed student with frizzed hair and a soot-streaked lab coat holding a smoking test tube, a tiny
+    friendly lightning cloud hovering over their head.
+- key: vt-pool-origin-mutant-raid
+  lane: krea2-card
+  entity: card-art
+  title: Feral Lunge
+  asset: villain-tactics/dim/cards/pool-origin-mutant-raid
+  size: 1024x768
+  seed: 998350
+  prompt_prose: A lean mutant woman with tiger-striped forearms and amber eyes leaping across a moonlit rooftop,
+    claws extended toward a fleeing thief.
+- key: vt-pool-origin-mutant-guard
+  lane: krea2-card
+  entity: card-art
+  title: Thick Hide
+  asset: villain-tactics/dim/cards/pool-origin-mutant-guard
+  size: 1024x768
+  seed: 998351
+  prompt_prose: A broad mutant man with skin like grey rhinoceros armor shrugging off a hail of rubber bullets in
+    an alley, sparks bouncing from his shoulders.
+- key: vt-pool-origin-mutant-scheme
+  lane: krea2-card
+  entity: card-art
+  title: Adapt
+  asset: villain-tactics/dim/cards/pool-origin-mutant-scheme
+  size: 1024x768
+  seed: 998352
+  prompt_prose: A mutant swimmer with webbed hands and gill slits gliding through a flooded subway tunnel, guiding
+    a lantern toward trapped commuters.
+- key: vt-pool-origin-mutant-trick
+  lane: krea2-card
+  entity: card-art
+  title: Molt
+  asset: villain-tactics/dim/cards/pool-origin-mutant-trick
+  size: 1024x768
+  seed: 998353
+  prompt_prose: A mutant shedding a translucent outer skin in a gym locker room, emerging with brighter scales,
+    the old shell standing like a glass statue beside them.
+- key: vt-pool-origin-tech-raid
+  lane: krea2-card
+  entity: card-art
+  title: Taser Net
+  asset: villain-tactics/dim/cards/pool-origin-tech-raid
+  size: 1024x768
+  seed: 998354
+  prompt_prose: A crackling electric net launched from a wrist gauntlet wrapping around a masked burglar on a fire
+    escape, blue arcs lighting the bricks.
+- key: vt-pool-origin-tech-guard
+  lane: krea2-card
+  entity: card-art
+  title: Force Field
+  asset: villain-tactics/dim/cards/pool-origin-tech-guard
+  size: 1024x768
+  seed: 998355
+  prompt_prose: A hexagonal blue energy dome projected from a backpack generator shielding three students in a library
+    as bookshelves fall around it.
+- key: vt-pool-origin-tech-scheme
+  lane: krea2-card
+  entity: card-art
+  title: Hack the Grid
+  asset: villain-tactics/dim/cards/pool-origin-tech-scheme
+  size: 1024x768
+  seed: 998356
+  prompt_prose: A hacker in a hooded jacket with glowing circuit tattoos typing on a folding keyboard on a rooftop
+    as the city skyline lights switch on block by block.
+- key: vt-pool-origin-tech-trick
+  lane: krea2-card
+  entity: card-art
+  title: Upgrade Patch
+  asset: villain-tactics/dim/cards/pool-origin-tech-trick
+  size: 1024x768
+  seed: 998357
+  prompt_prose: A robotic arm on a workbench receiving a glowing new forearm plate from a soldering iron, sparks
+    and tiny screws scattered across the bench.
+- key: vt-pool-origin-magic-raid
+  lane: krea2-card
+  entity: card-art
+  title: Hex Bolt
+  asset: villain-tactics/dim/cards/pool-origin-magic-raid
+  size: 1024x768
+  seed: 998358
+  prompt_prose: A sorcerer in a dark green coat hurling a crackling violet bolt of magic down a cobblestone alley
+    at a golem made of trash cans.
+- key: vt-pool-origin-magic-guard
+  lane: krea2-card
+  entity: card-art
+  title: Ward
+  asset: villain-tactics/dim/cards/pool-origin-magic-guard
+  size: 1024x768
+  seed: 998359
+  prompt_prose: A ring of floating silver runes forming a shimmering wall between a young witch and a charging shadow
+    beast in a candlelit cloister.
+- key: vt-pool-origin-magic-scheme
+  lane: krea2-card
+  entity: card-art
+  title: Scrying
+  asset: villain-tactics/dim/cards/pool-origin-magic-scheme
+  size: 1024x768
+  seed: 998360
+  prompt_prose: A crystal ball on a velvet cloth showing a glowing image of a city map, two hands hovering over
+    it in the light of a single candle.
+- key: vt-pool-origin-magic-trick
+  lane: krea2-card
+  entity: card-art
+  title: Ritual
+  asset: villain-tactics/dim/cards/pool-origin-magic-trick
+  size: 1024x768
+  seed: 998361
+  prompt_prose: Five candles arranged in a star on a dorm room floor, a cross-legged student in a knit sweater reading
+    from a leather spellbook as smoke curls upward.
+- key: vt-pool-origin-alien-raid
+  lane: krea2-card
+  entity: card-art
+  title: Plasma Volley
+  asset: villain-tactics/dim/cards/pool-origin-alien-raid
+  size: 1024x768
+  seed: 998362
+  prompt_prose: An alien hero with smooth blue skin and a silver flight suit firing three glowing plasma orbs from
+    both palms over a highway at night.
+- key: vt-pool-origin-alien-guard
+  lane: krea2-card
+  entity: card-art
+  title: Shield Generator
+  asset: villain-tactics/dim/cards/pool-origin-alien-guard
+  size: 1024x768
+  seed: 998363
+  prompt_prose: A floating alien disc device projecting a curved golden shield over a city bus while debris bounces
+    off it.
+- key: vt-pool-origin-alien-scheme
+  lane: krea2-card
+  entity: card-art
+  title: First Contact
+  asset: villain-tactics/dim/cards/pool-origin-alien-scheme
+  size: 1024x768
+  seed: 998364
+  prompt_prose: A tall gentle alien with three eyes shaking hands with a nervous university dean in front of a crowd
+    holding phones, a small ship parked on the lawn.
+- key: vt-pool-origin-alien-trick
+  lane: krea2-card
+  entity: card-art
+  title: Beam Up
+  asset: villain-tactics/dim/cards/pool-origin-alien-trick
+  size: 1024x768
+  seed: 998365
+  prompt_prose: A column of soft white light lifting a surprised student and their backpack off a campus quad toward
+    a hovering saucer.
+- key: vt-pool-origin-psychic-raid
+  lane: krea2-card
+  entity: card-art
+  title: Psychic Spike
+  asset: villain-tactics/dim/cards/pool-origin-psychic-raid
+  size: 1024x768
+  seed: 998366
+  prompt_prose: A psychic hero in a deep purple bodysuit with a white eye emblem pointing two fingers, a sharp pink
+    wave of light knocking a thug off his feet.
+- key: vt-pool-origin-psychic-guard
+  lane: krea2-card
+  entity: card-art
+  title: Precognition
+  asset: villain-tactics/dim/cards/pool-origin-psychic-guard
+  size: 1024x768
+  seed: 998367
+  prompt_prose: A calm psychic sidestepping a thrown brick that hangs frozen mid-air beside a faint glowing afterimage
+    of where it would have hit.
+- key: vt-pool-origin-psychic-scheme
+  lane: krea2-card
+  entity: card-art
+  title: Read the Room
+  asset: villain-tactics/dim/cards/pool-origin-psychic-scheme
+  size: 1024x768
+  seed: 998368
+  prompt_prose: A psychic at a crowded party with soft colored thought bubbles floating above every guest, one bubble
+    glowing brighter than the rest.
+- key: vt-pool-origin-psychic-trick
+  lane: krea2-card
+  entity: card-art
+  title: Mind Palace
+  asset: villain-tactics/dim/cards/pool-origin-psychic-trick
+  size: 1024x768
+  seed: 998369
+  prompt_prose: A psychic sitting with eyes closed while a vast glowing library of floating doors and staircases
+    unfolds behind them.
+- key: vt-pool-affinity-fire-raid
+  lane: krea2-card
+  entity: card-art
+  title: Flare
+  asset: villain-tactics/dim/cards/pool-affinity-fire-raid
+  size: 1024x768
+  seed: 998370
+  prompt_prose: A fist wreathed in roaring orange fire punching through a wooden door in a dark warehouse, embers
+    spraying outward.
+- key: vt-pool-affinity-fire-guard
+  lane: krea2-card
+  entity: card-art
+  title: Heat Shield
+  asset: villain-tactics/dim/cards/pool-affinity-fire-guard
+  size: 1024x768
+  seed: 998371
+  prompt_prose: A wall of shimmering heat haze bending the air in front of a hero, melting incoming ice spears into
+    steam.
+- key: vt-pool-affinity-fire-scheme
+  lane: krea2-card
+  entity: card-art
+  title: Spark of Hope
+  asset: villain-tactics/dim/cards/pool-affinity-fire-scheme
+  size: 1024x768
+  seed: 998372
+  prompt_prose: A single warm flame cupped in two hands lighting the faces of a group of children in a blackout-dark
+    apartment hallway.
+- key: vt-pool-affinity-fire-trick
+  lane: krea2-card
+  entity: card-art
+  title: Kindle
+  asset: villain-tactics/dim/cards/pool-affinity-fire-trick
+  size: 1024x768
+  seed: 998373
+  prompt_prose: A small campfire on a rooftop at dusk with a hero feeding it a sketchbook page, the flames forming
+    the shape of a phoenix.
+- key: vt-pool-affinity-air-raid
+  lane: krea2-card
+  entity: card-art
+  title: Gust
+  asset: villain-tactics/dim/cards/pool-affinity-air-raid
+  size: 1024x768
+  seed: 998374
+  prompt_prose: A blast of wind sweeping three henchmen off their feet across a parking garage, their hats and papers
+    flying.
+- key: vt-pool-affinity-air-guard
+  lane: krea2-card
+  entity: card-art
+  title: Updraft
+  asset: villain-tactics/dim/cards/pool-affinity-air-guard
+  size: 1024x768
+  seed: 998375
+  prompt_prose: A hero lifting a falling window washer platform on a spiraling column of wind beside a glass skyscraper.
+- key: vt-pool-affinity-air-scheme
+  lane: krea2-card
+  entity: card-art
+  title: Tailwind
+  asset: villain-tactics/dim/cards/pool-affinity-air-scheme
+  size: 1024x768
+  seed: 998376
+  prompt_prose: A courier on a bicycle racing across a bridge with swirling ribbons of wind pushing at their back,
+    a package strapped to the rack.
+- key: vt-pool-affinity-air-trick
+  lane: krea2-card
+  entity: card-art
+  title: Second Breath
+  asset: villain-tactics/dim/cards/pool-affinity-air-trick
+  size: 1024x768
+  seed: 998377
+  prompt_prose: An exhausted hero on one knee on a rooftop taking a deep breath as cool blue wind swirls around
+    them and lifts their cape.
+- key: vt-pool-affinity-earth-raid
+  lane: krea2-card
+  entity: card-art
+  title: Rockslide
+  asset: villain-tactics/dim/cards/pool-affinity-earth-raid
+  size: 1024x768
+  seed: 998378
+  prompt_prose: A cascade of boulders tumbling down a quarry wall toward a villain’s armored truck, dust billowing.
+- key: vt-pool-affinity-earth-guard
+  lane: krea2-card
+  entity: card-art
+  title: Stone Wall
+  asset: villain-tactics/dim/cards/pool-affinity-earth-guard
+  size: 1024x768
+  seed: 998379
+  prompt_prose: A thick wall of granite slabs erupting from a city street to block a speeding car, a hero kneeling
+    with both palms on the asphalt.
+- key: vt-pool-affinity-earth-scheme
+  lane: krea2-card
+  entity: card-art
+  title: Lay Foundations
+  asset: villain-tactics/dim/cards/pool-affinity-earth-scheme
+  size: 1024x768
+  seed: 998380
+  prompt_prose: A burly hero in a hard hat lifting a steel beam into place on a half-built community center, volunteers
+    cheering below.
+- key: vt-pool-affinity-earth-trick
+  lane: krea2-card
+  entity: card-art
+  title: Bedrock
+  asset: villain-tactics/dim/cards/pool-affinity-earth-trick
+  size: 1024x768
+  seed: 998381
+  prompt_prose: A cross-section view of glowing crystal veins deep under a city park, roots and stones lit warmly
+    from within.
+- key: vt-pool-affinity-water-raid
+  lane: krea2-card
+  entity: card-art
+  title: Riptide
+  asset: villain-tactics/dim/cards/pool-affinity-water-raid
+  size: 1024x768
+  seed: 998382
+  prompt_prose: A swirling whirlpool of dark green water rising out of a storm drain and dragging a villain’s getaway
+    motorcycle under.
+- key: vt-pool-affinity-water-guard
+  lane: krea2-card
+  entity: card-art
+  title: Ice Wall
+  asset: villain-tactics/dim/cards/pool-affinity-water-guard
+  size: 1024x768
+  seed: 998383
+  prompt_prose: A curved wall of clear blue ice freezing in place across a narrow street, a fireball splashing harmlessly
+    against it.
+- key: vt-pool-affinity-water-scheme
+  lane: krea2-card
+  entity: card-art
+  title: Go with the Flow
+  asset: villain-tactics/dim/cards/pool-affinity-water-scheme
+  size: 1024x768
+  seed: 998384
+  prompt_prose: A hero surfing a gentle river of water down a flooded staircase, carrying a rescued cat under one
+    arm.
+- key: vt-pool-affinity-water-trick
+  lane: krea2-card
+  entity: card-art
+  title: Wellspring
+  asset: villain-tactics/dim/cards/pool-affinity-water-trick
+  size: 1024x768
+  seed: 998385
+  prompt_prose: A spring of glowing clear water bubbling up through cracked pavement in a dry city plaza, people
+    filling bottles around it.
+- key: vt-pool-affinity-discipline-raid
+  lane: krea2-card
+  entity: card-art
+  title: Precise Strike
+  asset: villain-tactics/dim/cards/pool-affinity-discipline-raid
+  size: 1024x768
+  seed: 998386
+  prompt_prose: A martial artist in a crisp white gi landing a single exact palm strike that cracks a stone dummy
+    in a quiet dojo.
+- key: vt-pool-affinity-discipline-guard
+  lane: krea2-card
+  entity: card-art
+  title: Parry
+  asset: villain-tactics/dim/cards/pool-affinity-discipline-guard
+  size: 1024x768
+  seed: 998387
+  prompt_prose: A fencer in dark armor deflecting a glowing sword with a short staff, sparks tracing a perfect arc.
+- key: vt-pool-affinity-discipline-scheme
+  lane: krea2-card
+  entity: card-art
+  title: Drill
+  asset: villain-tactics/dim/cards/pool-affinity-discipline-scheme
+  size: 1024x768
+  seed: 998388
+  prompt_prose: A line of students in matching tracksuits practicing synchronized kicks in a sunlit gym, their coach
+    watching with crossed arms.
+- key: vt-pool-affinity-discipline-trick
+  lane: krea2-card
+  entity: card-art
+  title: Meditate
+  asset: villain-tactics/dim/cards/pool-affinity-discipline-trick
+  size: 1024x768
+  seed: 998389
+  prompt_prose: A hero sitting cross-legged on a rooftop water tank at dawn, eyes closed, mist curling around them.
+- key: vt-pool-affinity-genius-raid
+  lane: krea2-card
+  entity: card-art
+  title: Calculated Shot
+  asset: villain-tactics/dim/cards/pool-affinity-genius-raid
+  size: 1024x768
+  seed: 998390
+  prompt_prose: A precise ricochet of a single silver ball bearing bouncing off three walls along glowing dotted
+    trajectory lines to knock a gun from a thug’s hand.
+- key: vt-pool-affinity-genius-guard
+  lane: krea2-card
+  entity: card-art
+  title: Countermeasure
+  asset: villain-tactics/dim/cards/pool-affinity-genius-guard
+  size: 1024x768
+  seed: 998391
+  prompt_prose: A small spinning gadget on the floor absorbing a villain’s energy beam into a glass coil, a scientist
+    ducking behind a desk nearby.
+- key: vt-pool-affinity-genius-scheme
+  lane: krea2-card
+  entity: card-art
+  title: Blueprint
+  asset: villain-tactics/dim/cards/pool-affinity-genius-scheme
+  size: 1024x768
+  seed: 998392
+  prompt_prose: Large blue engineering blueprints pinned across a cluttered workshop wall, a young inventor tracing
+    a design with a pencil.
+- key: vt-pool-affinity-genius-trick
+  lane: krea2-card
+  entity: card-art
+  title: Eureka
+  asset: villain-tactics/dim/cards/pool-affinity-genius-trick
+  size: 1024x768
+  seed: 998393
+  prompt_prose: An inventor leaping up from a messy desk with a lit light bulb glowing above their head and papers
+    flying into the air.
+- key: vt-pool-affinity-birthright-raid
+  lane: krea2-card
+  entity: card-art
+  title: Royal Decree
+  asset: villain-tactics/dim/cards/pool-affinity-birthright-raid
+  size: 1024x768
+  seed: 998394
+  prompt_prose: A regal hero in an ornate crimson coat pointing a jeweled scepter, a golden shockwave rolling across
+    a marble ballroom.
+- key: vt-pool-affinity-birthright-guard
+  lane: krea2-card
+  entity: card-art
+  title: Heirloom Shield
+  asset: villain-tactics/dim/cards/pool-affinity-birthright-guard
+  size: 1024x768
+  seed: 998395
+  prompt_prose: An old engraved silver family shield glowing with blue light, held up by a young hero against a
+    storm of arrows.
+- key: vt-pool-affinity-birthright-scheme
+  lane: krea2-card
+  entity: card-art
+  title: Old Money
+  asset: villain-tactics/dim/cards/pool-affinity-birthright-scheme
+  size: 1024x768
+  seed: 998396
+  prompt_prose: A stack of antique gold coins and a wax-sealed letter on a mahogany desk in a wood-paneled study
+    lit by a green banker’s lamp.
+- key: vt-pool-affinity-birthright-trick
+  lane: krea2-card
+  entity: card-art
+  title: Lineage
+  asset: villain-tactics/dim/cards/pool-affinity-birthright-trick
+  size: 1024x768
+  seed: 998397
+  prompt_prose: A long gallery of painted ancestor portraits whose eyes glow faintly as a young hero walks past
+    them holding a candle.
+- key: vt-pool-affinity-social-raid
+  lane: krea2-card
+  entity: card-art
+  title: Rabble Rouse
+  asset: villain-tactics/dim/cards/pool-affinity-social-raid
+  size: 1024x768
+  seed: 998398
+  prompt_prose: A street performer with a megaphone leading a cheering crowd that surges forward and pins a villain
+    against a food truck.
+- key: vt-pool-affinity-social-guard
+  lane: krea2-card
+  entity: card-art
+  title: Crowd Cover
+  asset: villain-tactics/dim/cards/pool-affinity-social-guard
+  size: 1024x768
+  seed: 998399
+  prompt_prose: A tight circle of locked-arm neighbors protecting a frightened kid in the middle of a busy market
+    street.
+- key: vt-pool-affinity-social-scheme
+  lane: krea2-card
+  entity: card-art
+  title: Networking
+  asset: villain-tactics/dim/cards/pool-affinity-social-scheme
+  size: 1024x768
+  seed: 998400
+  prompt_prose: A charming hero at a rooftop party handing out business cards, glowing string lines connecting the
+    guests to one another.
+- key: vt-pool-affinity-social-trick
+  lane: krea2-card
+  entity: card-art
+  title: Pep Talk
+  asset: villain-tactics/dim/cards/pool-affinity-social-trick
+  size: 1024x768
+  seed: 998401
+  prompt_prose: A coach-like hero with a hand on a teammate’s shoulder in a locker room, both grinning, a team huddle
+    forming behind them.
+- key: vt-joint-accident
+  lane: krea2-scene
+  entity: card-art
+  title: Partners in Chaos
+  asset: villain-tactics/dim/cards/joint-accident
+  size: 1024x768
+  seed: 998402
+  prompt_prose: Two grinning adult heroes in mismatched hazard suits standing back to back in the middle of a laboratory
+    explosion of rainbow smoke, high-fiving.
+- key: vt-joint-mutant
+  lane: krea2-scene
+  entity: card-art
+  title: Pack Bond
+  asset: villain-tactics/dim/cards/joint-mutant
+  size: 1024x768
+  seed: 998403
+  prompt_prose: Two mutant heroes, one with wolf-grey fur on her arms and one with green scales, standing shoulder
+    to shoulder on a cliff at moonrise with protective stances.
+- key: vt-joint-tech
+  lane: krea2-scene
+  entity: card-art
+  title: Lab Partners
+  asset: villain-tactics/dim/cards/joint-tech
+  size: 1024x768
+  seed: 998404
+  prompt_prose: Two engineers in welding goggles building a glowing robot together on a cluttered workbench, one
+    holding the wrench while the other solders.
+- key: vt-joint-magic
+  lane: krea2-scene
+  entity: card-art
+  title: Coven Circle
+  asset: villain-tactics/dim/cards/joint-magic
+  size: 1024x768
+  seed: 998405
+  prompt_prose: Two sorcerers in dark robes with joined hands inside a glowing double ring of violet runes on a
+    stone floor.
+- key: vt-joint-alien
+  lane: krea2-scene
+  entity: card-art
+  title: Twin Stars
+  asset: villain-tactics/dim/cards/joint-alien
+  size: 1024x768
+  seed: 998406
+  prompt_prose: Two alien heroes with luminous skin flying side by side through a starry night sky, trailing intertwined
+    streaks of gold and blue light.
+- key: vt-joint-psychic
+  lane: krea2-scene
+  entity: card-art
+  title: Mind Meld
+  asset: villain-tactics/dim/cards/joint-psychic
+  size: 1024x768
+  seed: 998407
+  prompt_prose: Two psychics with foreheads nearly touching and eyes glowing white, a shared swirl of pink and blue
+    light connecting their minds.
