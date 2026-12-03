@@ -376,14 +376,14 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261203-plumber-meter-phases-6d8c1e
     claimed_at: '2026-12-03T03:12:00Z'
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-12-03T03:12:00Z'
+    updated: '2026-12-03T03:15:00Z'
     note: |-
       Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
 
@@ -528,6 +528,8 @@ tasks:
       App commit ef6db63d6d1eed69f1db6af296b834c85b7b344e, planned branch worker/save-the-plumber-t021-copper-83af91. Copper Greenhouses expands from 351 to 1287 columns with six growing houses, varied banks, ramps, six moving decks, staggered piston phases, pumpbugs, vents, elevated token routes and three checkpoints. Preserves shed, chimney, Gear, Overgrowth and final piston crossing; shifts finale phases and regression coordinates. Full-route expert replay and no-death assertion added. Two-file scoped source change verified against Git blobs; runtime CI and timing pending. Partial t-021.
 
       Verified kind_robots#6439 merged at 1424befc4f6b86f9beecf7bb6c415dd9d7c78694 after 17 successful exact-head checks and one skipped autofix on e5880ef9b7fbfa21a5b33a8a0bcc7db0e2e35630. Maker job 143966645287 measured Copper Greenhouses 125.4s (previously 35.5s), no-death full route and ten-piston Wildwater regression passed. Partial t-021; Buried Meter and Pump Tower, art and device acceptance remain. Owner's new pacing direction: a roughly five-minute midworld course, four-minute finale, two short approximately 90-second courses and other courses 120-180 seconds. Separate expert timing from first-clear evidence. Production unverified.
+
+      App commit 4bda5c3aedf50b9492322113ab72d65a32e65c35, planned branch worker/save-the-plumber-t021-meter-phases-6d8c1e. Adds four mandatory Buried Meter sectors: counterflow and crawl beams, sump descent and lift galleries, forced camera rail with varied bank heights, and pressure gallery with moving decks and vents. Inserts 800 columns before the preserved roller descent, adds three checkpoints, and updates full-route and rail release replays plus the entrance Wildwater lift selection. Scoped source diff inspected; runtime and measured timing pending CI. Partial five-minute pacing goal, not full acceptance.
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2–4: campaign segment acceptance"
