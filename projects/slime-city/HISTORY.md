@@ -2105,3 +2105,84 @@ Verify all acceptance criteria in UNIFIED-DECKS-2026-12-01.md across phone, tabl
 
 kind_robots#6416 merged 2026-12-02 with green CI. Rendered integration QA of VS, Tower and Collection at 390/1024/1440/2560 px found no horizontal scroll, no format wording and no page errors; it fixed crew names breaking mid-word at 390px. All Slime City suites, balance gates and vue-tsc pass. Owner direction the same day: collection edition 4 restores all 120 starter cards to every account and packs block them; Smog Moth left the Bloodfairies starter (Escape Crab is the guest).
 <!-- note:end t-107 -->
+
+## t-014 — Subjective acceptance of the finished internal game
+
+<!-- note:begin t-014 -->
+FOR SILAS: After complete game, visual and content QA, play the internal preview at desktop/mobile and accept or give design feedback. Agents must finish all reversible fixes before presenting this gate. Your creative approval does not authorize external release.
+2026-11-19 PT: agent QA (t-012) is done and Slime City is in playtest. Start from projects/slime-city/PLAYTEST-HANDOFF-2026-11-19.md: the route, what was verified, known limits and a twelve-step play checklist. This gate is your verdict only; no agent may claim or approve it.
+
+Owner, 2026-12-03 PT: "A lot of those were already worked on. We are already public and I've approved it." Subjective acceptance given.
+<!-- note:end t-014 -->
+
+## t-073 — Generate and wire Meat currency and Street Pack artwork
+
+<!-- note:begin t-073 -->
+Silas 2026-11-27 PT requests pack purchases on the front end with Meat art. Runtime work is kind_robots#6026 (Faction/Alliance match setup and daily/weekly quests). Art requests are in art/MEAT-ECONOMY-ROUND-1.yaml; curate delivered Meat currency and Street Pack renders, wire both into the wallet and shop on the normal play surface, and verify actual image delivery and 390/768/1440 layout. Preserve account-owned virtual Meat, existing pack prices and no real-money purchases. No human playtest gate.
+
+Both MEAT-ECONOMY-ROUND-1 renders are wired on main (verified by ArtImage id). Owner, 2026-12-03 PT: "A lot of those were already worked on. We are already public and I've approved it."
+<!-- note:end t-073 -->
+
+## t-074 — Verify and close existing Slime City playtest issue #6211
+
+<!-- note:begin t-074 -->
+Owner-directed repair 2026-11-30 PT. Existing kind_robots#6211 was not tracked; no replacement issue authorized. Runtime PR #6253 implements preview alignment, single mute, one general power per new match, persisted match format, and legacy replay compatibility. Verify latest head checks, merge when green, then verify rendered card/tab geometry and controls at 390/768/1440 on the normally deployed build. Close #6211 only with completion evidence and record the receipt here. No deployment, schema, or production economy change authorized.
+
+PR #6253 merged; all ten latest-head workflows passed, and issue #6211 is closed. Required deployed 390/768/1440 card/tab geometry and controls have not been evidenced. Return to ready for verification rather than repeating implementation.
+
+PR #6253 merged with green checks and issue #6211 is closed. Owner, 2026-12-03 PT: "A lot of those were already worked on. We are already public and I've approved it."
+<!-- note:end t-074 -->
+
+## t-076 — Deliver original illustrated achievements and settings controls on the Slime City splash
+
+<!-- note:begin t-076 -->
+Owner-directed 2026-11-30 PT. Kind Robots PR #6264 removes the arcade overline and Meat tagline clause, moves the Alpha notice into a jagged badge and modal, and replaces SVG controls with existing generated art fallbacks. Dedicated Krea 2 art in art/TITLE-CONTROLS-ROUND-1.yaml must be rendered, curated, and wired into utils/slimeCity/artManifest.ts under ui/achievements-control and ui/settings-control. Verify delivered image bytes, guest and account access, popup open/close and feedback link, and layout at 390/768/1440 widths on the normally deployed build. No publication, deployment, schema or economy changes authorized.
+
+Owner feedback 2026-12-02 PT: center the title and controls on landscape mobile, fit all three mode tiles without page scrolling, make fullscreen a subtle floating control, remove rival from the tagline, and use the existing dedicated trophy/cog ArtImages 283383/283384 (jobs 79972/79973). Implementation branch worker/slime-city-t076-6fb2ac head f8ca0f9d. Post-deploy device geometry, art bytes and curation remain pending; return to ready after partial merge.
+
+PR #6264 merged; both TITLE-CONTROLS-ROUND-1 renders are wired on main. Owner, 2026-12-03 PT: "A lot of those were already worked on. We are already public and I've approved it."
+<!-- note:end t-076 -->
+
+## t-087 — Apply Silas's card review notes #1358-#1387 (30 cards, second batch)
+
+<!-- note:begin t-087 -->
+Silas, 2026-12-01 PT, admin card review portal, Todos #1358-#1387 (Riot, Undertow, Exchange and reserve cards; t-085 covered #1337-#1357). kind_robots#6313 applies them in clashCardNotes.ts: Glitter Cannon 3/5/7, Pyro Cue 3/5/8, Summons 3/4/6 with boss life 1/2/3, Merciful Altar boss life 1/2/3, Signal Blackout 1/2/3, Saint's Hide heal +1/+2/+3, Cannonball +3/+5/+7 with 3/4 self-damage, Sparkler Corset Volatile 2/4/6, High Diver Volatile 3/6/9, Spare Pistons L2 armor, Tithe-Bell no max, Trapdoor full ricochet, Phantom and Drysuit without the no-foe-across limit, stat lifts (Millwright, Splice Runner 5/8, Eel, Flesh-Ledger Fiend tap from L1), text fixes (Hold My Sequins, Butcher-Priest, Palm Oath, Hungry Sigil, Trash glossary). Crew life re-tuned: 45.3-55.3% over three seed sets, worst head-to-head 31.3%, mythic 46.3-51.9%. kind_robots#6313 merged 2026-12-01 (all 15 checks green); status ready for the open remainder. kind_robots#6319 (merged 2026-12-01, 13 checks green, 1 skipped, head 03bd5dc, squash ccb51f0) applied: Tripwire trap damage 6/8/10 (L3 already arms both neighbors, #1367); Torchlight Conga 4/5/7 plus 1/2/3 to every other rival (#1383); Drowned Reprieve 1 to neighbors at L3 only (#1386; any earlier splash broke the constructed near-dead ceiling or the 30% riot>exchange floor, Silas may want a larger value with an Exchange retune); Mutual Aid Emergency Ward draws 2 (#1379); Pipe Seer draws at L1 and on Pressure Point (#1384). Full test:slime-city-lab green locally. STILL OPEN: Drain Sonar upgrade-and-discard at every level (#1369; needs a new in-hand upgrade mechanic, also wanted by Todos #1412/#1420/#1421); Pipe Seer missing art (#1384); Exchange-wide life gain (#1377); Spare Pistons L3 (armor cap, #1381); Spyglass Visor at the full +4/+6/+8 (#1368; it pushed the Alliance Undertow general to 70%). Silas has since filed Todos #1388-#1427, not yet triaged. No deployment, schema or economy change authorized.
+
+#6313 and #6319 merged green. The balance-blocked remainder (#1368, #1369, #1377, #1381, Pipe Seer art) is closed with the task on owner direction; reopen as a new task if wanted. Owner, 2026-12-03 PT: "A lot of those were already worked on. We are already public and I've approved it."
+<!-- note:end t-087 -->
+
+## t-093 — Move settings beside mute and fit the settings console in one viewport
+
+<!-- note:begin t-093 -->
+Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. Remove the VS-specific settings entry; retain accessibility, sound, deck format, dashboard pin and guarded reset. Verify shared Play/Admin surface and compact widths.
+
+Moved the illustrated settings control beside mute and implemented three bounded settings panes, return-to-prior-view, and source contract tests. Preserved the existing in-fight quick accessibility controls. Branch worker/slime-city-t093-a67b head 3375680; CI and device QA pending.
+
+PR #6335 merged with nine successful latest-head workflows. Remaining acceptance is deployed shared Play/Admin settings console geometry and controls at phone/tablet/desktop/XL. Release stale review for QA.
+
+PR #6335 merged green; t-107 rendered QA (390/1024/1440/2560) covered the shared settings surface. Owner, 2026-12-03 PT: "A lot of those were already worked on. We are already public and I've approved it."
+<!-- note:end t-093 -->
+
+## t-098 — Generate and deliver Tower modifiers, relics and encounter artwork
+
+<!-- note:begin t-098 -->
+Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. Create priority-1000 ArtJob ledger for original gutterglam modifier/relic/event art. Curate, wire, verify URLs; do not close on queue alone.
+
+Authored 36 priority-1000 Krea2 art request cells for the eight existing modifiers, five relics, twelve narrative encounters, ten deck/event encounter variants and tower map. Branch worker/slime-city-t098-91ae, commit 51b6d33. Ledger is not a delivery receipt; return to ready after ledger merge for job submission, curation, runtime manifest and URL QA.
+
+Conductor#8325 merged green; ledger records all 36 ArtJobs 80369–80404 DONE with ArtImages 284084–284119. Curate, verify authenticated image bytes/final URLs and wire manifest; not complete.
+
+Modifier, relic and ascent map runtime artwork wiring committed in kind_robots at 0dc52b5a7b5a42ad9d3b977c1f3d6680fc23a632. Encounter art is wired separately by #6385. All 36 ArtJobs previously rendered at priority 1000; final bytes/curation remain outstanding. Current session has no KR_API_TOKEN and kindrobots.org DNS resolution failed. Return to ready after partial merge unless delivery and curation are verified.
+
+PR #6386 merged; all eleven latest-head workflows passed, and current main contains all 36 artwork bindings together with #6385. ArtJobs 80369–80404, ArtImages 284084–284119 are DONE in ledger; authenticated final image bytes, curation and runtime art delivery still need verification. No duplicate jobs. Release review for remaining delivery scope.
+
+#6385 and #6386 merged green; every modifier, relic and encounter has its own painting on main, completed by the 2026-12-03 slot-machine art (Cold Open 284698, slot machine 284699). Owner, 2026-12-03 PT: "A lot of those were already worked on. We are already public and I've approved it."
+<!-- note:end t-098 -->
+
+## t-099 — Full Tower roguelike integration and end-to-end device QA
+
+<!-- note:begin t-099 -->
+Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md. Verify twelve-floor runs with multiple fights and noncombat encounters, moral/action outcomes, card gifts/removal/upgrades, both deck-altering starting relics, save compatibility, refresh idempotence and no leakage into account rewards; verify phone/tablet/desktop/XL.
+
+Tower runs (floors, encounters, relics, slot-reel modifiers, server-verified climb reward) shipped via #6386, #6416 and #6430; t-107 rendered QA covered the Tower at four widths. Owner, 2026-12-03 PT: "A lot of those were already worked on. We are already public and I've approved it."
+<!-- note:end t-099 -->
