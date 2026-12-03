@@ -2057,27 +2057,22 @@ tasks:
   - id: t-125
     milestone: m8
     title: "Cocoa Counter depth slice 4: Campfire Canteen and the Rainbow Diner"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: t-124
-    note: |-
-      CABINETS.md section 21, Cocoa Counter (Tapper riff), slice 4 of 5: Campfire Canteen and the Rainbow Diner. The upgrade is "The Cozy Cafe Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug cocoa-counter). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: >-
+      CABINETS.md section 21, Cocoa Counter (Tapper riff), slice 4 of 5: Campfire Canteen and the Rainbow Diner.
 
-      worker/kr-arcade-t125-campfire-rainbow-6f91bd at fe098b242cc1330efb6c5aae875bae4320f1895d adds Campfire Canteen log bumpers, sleepy bears/raccoon tip thieves, Big Bear Picnic order ladder, timing-based Toast the Marshmallows, secret Rainbow Diner with mixed counter mechanics/eight drinks/all five returning regulars, distinct room/music, normal and true endings, persistent Double Shift New Game+ and tests. Require exact-head green checks including continuous input-only tour and rendered cabinet evidence before completion; no local execution or deployment verified.
-
-      #6434 head e3e02a8d4cf2a8a41e49816d0ea210996515d340 passed browser captures but cabinet run 47013983469/job 143941117954 failed stale Burrow greenhouse and the Cocoa input-only tour reached the secret diner without clearing Rainbow Rush. Merged current main (includes verified #6432) into the existing branch without force, retained all five bosses and all shifts, added staggered shared attack warnings, more readable finale pacing, clock/conveyor flight prediction and life-loss replay diagnostics. Latest repair head b3d9dc42ef662e1c393f70a14d8905833f54c7f4 remains in review pending all substantive exact-head checks; continuous true-ending acceptance assertion unchanged. No deployment verified.
-
-      #6434 exact-head 91cede5cc73488108e5efbd4face6fa7f854ae7d cabinet run 47017963802/job 143954152236: browser captures passed; continuous replay reached Rainbow Rush (venue 5 shift 5), score 1119585, 101217 ticks, but last life lost to a full mug sliding off the end with moving/splitting bosses. Repair c3f47ea233e271563f6dabd7de786223aba110b8 merges current main and guards one outstanding delivery per counter in Rainbow Rush pilot, predicts crab movement, holds crab warning until in-flight deliveries resolve, grants one extra mug-bot on entering secret diner as reward for all five Golden Mugs (not on resume), and tests the reward and delivery guard. Full true-ending acceptance assertion remains unchanged. Remain in review until exact-head substantive checks green; no deployment verified.
-    updated: '2026-12-03T02:36:00Z'
-    owner: worker
+      Full history: projects/kr-arcade/HISTORY.md#t-125
+    updated: '2026-12-03T03:49:00Z'
     claimed_by: 20261203T013300Z-krarcade-t125-6f91bd
     claimed_at: '2026-12-03T01:33:00Z'
 
   - id: t-126
     milestone: m8
     title: "Cocoa Counter depth slice 5: Two baristas and the modes"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-125
