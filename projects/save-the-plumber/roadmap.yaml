@@ -616,14 +616,11 @@ tasks:
       KR #6440 merged with 19 successful exact-head checks. Runtime support shipped; source curation, atlas delivery and other heroine/enemy animation remain. Head ecd1a7c9167e5ce4bee97f9401c08c35252b8926, merge 25ae8dca523b0ff1aa3e8e0928b218bd19d26532. Partial scope; production unverified.
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
-    status: review
+    status: ready
     stakes: reversible
-    owner: worker
-    claimed_by: 20261203-plumber-cinematic-export-91c4b8
-    claimed_at: '2026-12-03T07:07:00Z'
     passes: 0
     source_issue: "silasfelinus/kind_robots#4081"
-    updated: '2026-12-03T07:09:00Z'
+    updated: '2026-12-03T11:11:00Z'
     note: |-
       FROM GITHUB ISSUE silasfelinus/kind_robots#4081 (https://github.com/silasfelinus/kind_robots/issues/4081), opened by @silasfelinus on 2026-10-23. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#4081`) so it closes on merge; the bridge closes it otherwise once this task is done.
 
@@ -653,6 +650,8 @@ tasks:
       Related: PR #4080, issue #4062, conductor/save-the-plumber t-025.
 
       Conductor commit 3f19d3ff7f61970deb5e034fb7fa7f7b6f95c2fe, planned branch worker/save-the-plumber-t026-cinematic-export-91c4b8. Adds offline private cinematic candidate exporter pinned to four DONE WAN clips (43383–43386 / ArtImages 251358–251361). Validates animated WebP dimensions and timing, encodes WebM/MP4 via existing map encoder, creates still posters and hash-stamped unreviewed manifest, refuses public paths/overwrites. Adds synthetic source and manifest tests. Actual clips are not available here; no visual approval, export, delivery, publication or runtime playback claimed. Partial t-026; CI pending.
+
+      Conductor #8390 merged 9a52a7872373333939b6165bf77108f1fe5eac70 after all 22 substantive exact-head checks succeeded on 3f19d3ff7f61970deb5e034fb7fa7f7b6f95c2fe. Private pinned cinematic exporter and synthetic regression tests shipped. Actual source curation, real encoding and runtime delivery remain; production unverified. Partial t-026.
   - id: t-027
     title: "Save the Plumber Maker: playable level editor, saves, sharing, ratings, Mario Maker and Geometry Dash parity"
     status: ready
