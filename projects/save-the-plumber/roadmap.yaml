@@ -863,9 +863,9 @@ tasks:
   - id: t-035
     milestone: m6
     title: "Gen-2 2-4: Moonpool Locks"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    updated: '2026-12-03T13:46:05Z'
+    updated: '2026-12-03T14:40:00Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -894,9 +894,13 @@ tasks:
       open and awaiting merge. Pre-existing on main: verifySavePlumberLevels autopilot fails
       on 1-3 (not in CI). Remaining after merge: measured human first-clear duration, painted
       art, device evidence. Production unverified.
+
+      kind_robots#6463 merged at 03d0676671e467f09343c238f5308169bdad9405 after all 18
+      applicable exact-head checks passed on 0eef5a7d64a18bdcde0c4e9e5271b8238a32ea1e
+      (Prettier autofix skipped). Delivered the three-lock tide-timer Test with minnows.
+      Partial scope, back to ready. Remaining: measured human first-clear duration, painted
+      art and device evidence. Production deployment unverified.
     owner: worker
-    claimed_by: 2026-12-03T1215Z-plumber-tidelocks-k3v9
-    claimed_at: '2026-12-03T12:52:52Z'
     implementation_pr: 'silasfelinus/kind_robots#6463'
   - id: t-036
     milestone: m6
