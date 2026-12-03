@@ -376,11 +376,11 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-12-03T05:23:00Z'
+    updated: '2026-12-03T11:05:00Z'
     note: |-
       Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
 
@@ -535,9 +535,8 @@ tasks:
       KR #6446 merged 46709ad8b1398877ff77dcd20af2b1c2e3646c98, exact head 1cf9bc51741a48a31bad81492cbe896e3b01ede2 all 17 substantive checks passed, autofix skipped, prune pending. Maker job 144022224161 measured 278.9s with no-death cold route, rail and original descent passing. Within roughly five-minute pacing target; no further padding. Pump Tower, art/device and first-clear acceptance remain. Production unverified.
 
       App commit 8a6f5da0b424cd3f4efb35bffad4cd2604a98e30, planned branch worker/save-the-plumber-t021-tower-47cb91. Adds seven pressure-system traversal sectors and 1400 columns before original Pump Tower boss approach: vertical staircases, inspection ducts, exposed gusts, condenser descent, spring/piston gallery, forced-scroll emergency exhaust and final landings with four checkpoints. Original boiler room, Gear, Tower Tilt and arena unchanged. Adds rail release, elevation, belt, gust, gate and full-route/no-death regression. Exact scoped diff inspected; gameplay CI and timing pending. Boss phase-two and phase-three mechanics remain separate acceptance work, as do original art/device checks. Partial t-021.
-    owner: worker
-    claimed_by: 20261203-plumber-tower-47cb91
-    claimed_at: '2026-12-03T05:20:00Z'
+
+      KR #6453 merged 3784ba4e3becfcc4347a7d3c40da49fd5070e725. Exact head a36e6863b3d43fa4795bcef14e912de5d1756a8c: 19 successful checks (including prune), autofix skipped. Maker job 144156481204 measured Pump Tower 242s, full route no-death regression passed. World 1 broad pacing targets reached. Remaining Madame Pressure authored phase mechanics, alternate/first-clear evidence, art and device acceptance. Production unverified.
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2–4: campaign segment acceptance"
