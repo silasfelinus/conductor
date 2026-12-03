@@ -376,14 +376,11 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: review
-    owner: worker
-    claimed_by: 20261202-plumber-t021-rainy-5e9d2b
-    claimed_at: '2026-12-02T22:27:45.061Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-12-02T22:28:39.780Z'
+    updated: '2026-12-03T01:31:48.545Z'
     note: |-
       Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
 
@@ -522,6 +519,8 @@ tasks:
       kind_robots#6418 merged at 4bab487afc90317a9471a640d615ae2dbbc3cdfb. Exact head 6ce3e334ddd8bd4571a59ca5eca8b08b108d95a6: all applicable checks passed, autofix skipped, branch prune passed. Steam vent-aware input replay passes no-death traversal, checkpoints and boss; measured expert clear 139.6s versus 22.1s, meets 120–180s target. Remaining Rainy Courtyard, Copper Greenhouses, Buried Meter, Pump Tower and art/device acceptance. Production unverified.
 
       App commit fe850f4d6bb917166d239667a3168f92ae77e32f, planned branch worker/save-the-plumber-t021-rainy-5e9d2b. Rainy Courtyard expands from 322 to 1258 columns through six authored garden stretches with varied bank heights, slopes, jump rises, pumpbugs, timed vents, elevated token paths and three checkpoints. Preserves original cellar, rusted gutter valve/Golden Gear, Rain Stands Still and downhill pumpbug finale by shifting its rush metadata. Full-route expert replay and no-death assertion added alongside existing finale regression. Two-file scoped diff, source matched Git blobs; timing and runtime CI pending. Partial t-021; no new scope.
+
+      KR #6425 merged 61bcf8698672158cc04cb22f90d20d8a1275c59b; exact head ad9a6635f3d9f4dd0c05eebaa0981915f2c24a8e all applicable checks passed, prune succeeded. Maker-contract measured Rainy Courtyard 124.6s (previously 33.5s) with full-route no-death assertion passing. Partial World 1 acceptance; Copper Greenhouses, Buried Meter and Pump Tower remain. Production unverified.
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2–4: campaign segment acceptance"
@@ -576,11 +575,8 @@ tasks:
   - id: t-025
     milestone: m6
     title: "Gen-2 animation: pose-to-pose WAN sprite clips, atlases and animated cinematics"
-    status: review
-    owner: worker
-    claimed_by: 20261202-plumber-t025-pip-atlas-b7e14c
-    claimed_at: '2026-12-02T23:06:47.110Z'
-    updated: '2026-12-02T23:08:32.312Z'
+    status: ready
+    updated: '2026-12-03T01:31:50.733Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -591,6 +587,8 @@ tasks:
       Verified conductor#7917 merged at 1db40172. GEN2-PIP-MOTION-1.yaml on main records all six WAN jobs 76836–76841 DONE with ArtImages 279510–279515. Render status is not curation or delivery. Return to ready for frame review, matte/pivot/atlas and runtime integration, plus remaining roster/enemies.
 
       Conductor commit 6f398a9625cb7589bcbc62bf61c3bf4c9c83f423, planned branch worker/save-the-plumber-t025-pip-atlas-b7e14c. Offline candidate atlas exporter for six DONE Pip motion sources ArtImages 279510-279515, 16 fps sampled source timing, border-connected white matte preserving enclosed highlights, shared scale and foot pivot, manifest with source IDs, no overwrites or production writes. Synthetic WebP timing probe verified Pillow requires frame decoding before duration metadata. Added offline synthetic regression tests; full CI and actual source review pending. No runtime delivery claimed, token absent and media DNS unavailable. Partial t-025.
+
+      Conductor #8369 merged d6811d98f8050e7aa54804154a4bb9a596eaf133; exact head 6f398a9625cb7589bcbc62bf61c3bf4c9c83f423 22 checks passed and two skipped. Python tests and lint passed. Private Pip atlas exporter ready; actual clip review, generated atlas and runtime delivery remain. Partial t-025.
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
     status: ready
