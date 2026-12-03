@@ -570,13 +570,13 @@ tasks:
   - id: t-024
     milestone: m6
     title: "Gen-2 art round 1: overworld maps, far skies, arrival vistas, level types, Pip key poses"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261203-plumber-media-proof-5d4a8f
     claimed_at: '2026-12-03T23:00:00Z'
     passes: 0
     stakes: reversible
-    updated: '2026-12-03T23:00:00Z'
+    updated: '2026-12-03T23:02:00Z'
     note: |-
       art/GEN2-ROUND-1.yaml (36 subjects x krea2/zimage = 72 cells) submitted 2026-10-22 through scripts/sweep_art_ledgers.py (auto_submit). Done when every cell is DONE, reviewed in the ledger (keep/reroll with a reason) and the keepers are exported to the media host for t-011/t-021.
       2026-10-22 review of the first 14 renders: the Z-Image overworld maps are excellent (SMB3-style painted maps with empty clearings, a fortress, cottage and waterfall trail); far skies and arrival vistas also keep. Next: when the round is DONE, review the rest in the ledger, export keepers to the media host, and author per-map node coordinates matched to each plate's clearings so savePlumberOverworld.ts draws the painted map instead of the code-drawn land.
@@ -602,6 +602,8 @@ tasks:
       App commit ed2c68b7e5c1898fbdddf7220ad3ccf05bf6c715, planned branch worker/save-the-plumber-t024-interior-qa-6d3e17. Adds Chromium cabinet fixture for decoded interior plates on four World 1 courses at 390, 768 and 1440px widths. Intercepts pinned paths with synthetic browser-decodable images, observes actual canvas draws and bounds, not production artwork quality or delivery. Scoped diff inspected, CI pending. Partial t-024.
 
       KR #6465 merged 18174d2369a12aefab7ab903e331d7a80020d2ce; 14 successful exact-head checks on 562b8abb01a26e9f1a3a2e2b4eeadc29f35796e3, autofix skipped. Chromium job 144581477974 verified decoded synthetic interior plates drawn in-stage at 390/768/1440px, real keyboard/touch/gamepad and audio controls. Original source imagery and production delivery are not verified by synthetic images. Remaining original art delivery; partial t-024.
+
+      Conductor commit 4bd92991389de9437995b511278bccbf2a0c9190, planned branch worker/save-the-plumber-t024-media-proof-5d4a8f. Read-only trusted-main CI audit uses existing ArtJob credential to obtain the exact five existing DONE job/image receipts, verifies identity and public runtime WebP response, timestamp, decoding, dimensions and hash, records artifact and reports failure if any unverified. No render, write, curation or public launch; destination proof alone does not establish pixel identity. Synthetic tests for success, stale, wrong job and corrupt media. Partial t-024. CI and live receipts pending.
 
   - id: t-025
     milestone: m6

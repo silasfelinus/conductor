@@ -1796,7 +1796,7 @@ tasks:
   - id: t-109
     milestone: m8
     title: "Burrow Buddy depth slice 4: Together and endless"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: t-108
@@ -1806,7 +1806,9 @@ tasks:
       Partial final slice on worker/kr-arcade-t109-coop-b719c at f8a1524b: independent two-seat input, shared terrain and resources, per-seat bubbles and objective movement, partner-safe turnip/slump warnings, second-seat collision checks and visual markers, registry maxPlayers, engine and Chromium coverage. Remaining co-op boss/escape scope audit, Deep Dig, Garden Time Trial, medals and final listing/catalog. Return to ready after green partial merge, not done. No local runtime or deployment verified.
 
       KR #6468 merged as 3322c734f8d378e1147b8409e3cfe34f008df5fa after all 11 exact-head workflows passed, including the continuous year replay and Chromium cabinet contract. Independent two-seat input and shared hazards landed. Partial t-109 remains open for co-op boss and Warm Deep audit, modes, medals and catalog acceptance; #6470 is a follow-on PR, not yet verified.
-    updated: '2026-12-03T23:00:00Z'
+
+      Prior PRs #6468, #6470 and conductor#8396 verified merged green (18, 17 and 22 successful checks respectively). Final audit branch worker/kr-arcade-t109-acceptance-cc9e2 implements second-seat boss collisions, safe phase-reset handling, cooperative bubble state, shared-camera two-seat Warm Deep descent and escape, and focused tests for both-player exit/rumble, trial locks and medal persistence, plus Chromium screenshots. Requires exact-head green full solo campaign regression, engine and cabinet acceptance before done. No deployment or physical playtest verified.
+    updated: '2026-12-03T23:04:00Z'
     owner: worker
     claimed_by: 20261203T230000Z-krarcade-t109-cc9e2
     claimed_at: '2026-12-03T23:00:00Z'
