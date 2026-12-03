@@ -178,36 +178,10 @@ def test_verified_playtest_handoff_flags_and_closes_once(tmp_path, monkeypatch):
 
 def test_incomplete_playtest_does_not_close_issue(tmp_path, monkeypatch):
     _handoff_fixture(tmp_path, monkeypatch, task_status="ready")
-    calls = []
-
-    def fake_github(method, number, token, data=None):
-        calls.append((method, data))
-        return {"title": "[ROADMAP] Game", "state": "open"}
-
-    monkeypatch.setattr(handoff, "github_issue", fake_github)
-    assert handoff.main() == 1
-    assert [method for method, _ in calls] == ["GET"], "an open issue for an incomplete game stays as it is"
-
-
-def test_open_playtest_iteration_reopens_closed_master_issue(tmp_path, monkeypatch):
-    """Owner, 2026-12-03 PT: an open roadmap keeps its GitHub roadmap issue open."""
-    _handoff_fixture(tmp_path, monkeypatch)
-    with (tmp_path / "projects" / "game" / "roadmap.yaml").open("a", encoding="utf-8") as file:
-        file.write("  - id: t-002\n    status: ready\n    playtest_iteration: true\n")
-    issue = {"title": "[FLAGGED FOR HUMAN TESTING] [ROADMAP] Game", "state": "closed"}
     writes = []
-
-    def fake_github(method, number, token, data=None):
-        if method == "PATCH":
-            writes.append(data)
-            issue.update(data)
-        return issue.copy()
-
-    monkeypatch.setattr(handoff, "github_issue", fake_github)
-    assert handoff.main() == 0
-    assert writes == [{"state": "open"}]
-    assert handoff.main() == 0
-    assert len(writes) == 1, "an already open issue is left alone"
+    monkeypatch.setattr(handoff, "github_issue", lambda *args: writes.append(args))
+    assert handoff.main() == 1
+    assert writes == [], "incomplete games must not change GitHub issues"
 
 
 def test_active_project_does_not_close_master_issue(tmp_path, monkeypatch):
@@ -241,9 +215,7 @@ def test_shifting_desks_owner_waiver_preserves_known_incomplete_work(tmp_path: P
     }
     master = {"shifting-desks": "https://github.com/silasfelinus/kind_robots/issues/4150"}
     eligible, errors = eligible_issues({"shifting-desks": project}, master, tmp_path)
-    # The waiver keeps the handoff from failing, but known open work keeps the issue open
-    # (owner, 2026-12-03 PT: an open roadmap keeps its GitHub roadmap issue open).
-    assert eligible == []
+    assert eligible == [("shifting-desks", 4150)]
     assert errors == []
 
     # Never extend this owner waiver to newly discovered incomplete work.
@@ -261,3 +233,14 @@ def test_shifting_desks_owner_waiver_preserves_known_incomplete_work(tmp_path: P
     )
     assert eligible == []
     assert errors
+
+
+def test_keep_master_issue_open_flag_skips_the_close(tmp_path: Path):
+    game = tmp_path / "game"
+    game.mkdir()
+    (game / "roadmap.yaml").write_text("tasks:\n  - id: t-001\n    status: done\n", encoding="utf-8")
+    master = {"game": "https://github.com/silasfelinus/kind_robots/issues/123"}
+    issues, errors = eligible_issues({"game": {"status": "playtest", "keep_master_issue_open": True}}, master, tmp_path)
+    assert issues == [] and errors == []
+    issues, errors = eligible_issues({"game": {"status": "playtest"}}, master, tmp_path)
+    assert issues == [("game", 123)]

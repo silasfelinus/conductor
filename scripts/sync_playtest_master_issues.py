@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
 """Close a game's master roadmap issue only after the actual playtest handoff.
 
-Owner, 2026-12-03 PT: "If the roadmap is still open it should be literally opened, we should
-still have the GitHub roadmap issue open." Open playtest-iteration tasks therefore keep the
-master issue open, and a closed master issue reopens while any roadmap task is still open.
-
 Conductor lifecycle and finite roadmap verification are authoritative. The issue is flagged and
 closed as completed to clear the open roadmap backlog, but no human verdict or
 publication permission is implied.
@@ -57,44 +53,15 @@ def explicitly_waived_owner_playtest(slug: str, config: dict, tasks: list[dict],
     return bool(pending) and errors == [expected_error] and set(pending).issubset(set(known))
 
 
-def open_roadmap_task_ids(tasks: list[dict]) -> list[str]:
-    """Agent-owned roadmap tasks still open, playtest iterations included."""
-    return pending_agent_owned_task_ids(
-        [{**task, "playtest_iteration": False} if isinstance(task, dict) else task for task in tasks]
-    )
-
-
-def roadmap_tasks(slug: str, roadmaps_dir: Path) -> list[dict] | None:
-    path = roadmaps_dir / slug / "roadmap.yaml"
-    try:
-        roadmap = yaml.safe_load(path.read_text(encoding="utf-8"))
-    except (OSError, yaml.YAMLError):
-        return None
-    tasks = roadmap.get("tasks") if isinstance(roadmap, dict) else None
-    return tasks if isinstance(tasks, list) else None
-
-
-def issues_to_reopen(overrides: dict, masters: dict, roadmaps_dir: Path) -> list[tuple[str, int, list[str]]]:
-    """Playtest master issues whose roadmap still has open tasks."""
-    reopen = []
-    for slug, config in overrides.items():
-        if config.get("status") != "playtest":
-            continue
-        match = MASTER_URL.fullmatch(str(masters.get(slug, "")))
-        tasks = roadmap_tasks(slug, roadmaps_dir)
-        if not match or tasks is None:
-            continue
-        still_open = open_roadmap_task_ids(tasks)
-        if still_open:
-            reopen.append((slug, int(match.group(1)), still_open))
-    return reopen
-
-
 def eligible_issues(overrides: dict, masters: dict, roadmaps_dir: Path) -> tuple[list[tuple[str, int]], list[str]]:
     changes = []
     problems = []
     for slug, config in overrides.items():
         if config.get("status") != "playtest":
+            continue
+        # Owner-directed exception: a playtest game under active agent work keeps its
+        # master issue open until the flag is removed (slime-city, Silas 2026-12-03 PT).
+        if config.get("keep_master_issue_open"):
             continue
         url = masters.get(slug, "")
         match = MASTER_URL.fullmatch(str(url))
@@ -123,8 +90,6 @@ def eligible_issues(overrides: dict, masters: dict, roadmaps_dir: Path) -> tuple
             errors = []
         for problem in errors:
             problems.append(f"{slug}: {problem}")
-        if open_roadmap_task_ids(tasks):
-            continue
         if not any(problem.startswith(f"{slug}:") for problem in problems):
             changes.append((slug, int(match.group(1))))
     return changes, problems
@@ -155,28 +120,19 @@ def main(argv: list[str] | None = None) -> int:
     overrides = load_project_overrides(ROOT / "project-overrides.yaml")
     masters = (yaml.safe_load((ROOT / "docs/agents/master-issues.yaml").read_text(encoding="utf-8")) or {}).get("master_issues", {})
     eligible, errors = eligible_issues(overrides, masters, ROOT / "projects")
-    reopen = issues_to_reopen(overrides, masters, ROOT / "projects")
     for error in errors:
         print(f"PLAYTEST NOT READY: {error}", file=sys.stderr)
+    if errors:
+        return 1
     if args.check:
-        for slug, number, still_open in reopen:
-            print(f"KEEP OPEN {slug}: Kind Robots issue #{number} ({', '.join(still_open[:12])})")
         for slug, number in eligible:
             print(f"READY {slug}: Kind Robots issue #{number}")
-        return 1 if errors else 0
+        return 0
 
     token = os.environ.get("ISSUE_BRIDGE_TOKEN", "").strip()
     if not token:
         print("ISSUE_BRIDGE_TOKEN missing: playtest issue handoff skipped", file=sys.stderr)
-        return 1 if eligible or reopen or errors else 0
-    for slug, number, still_open in reopen:
-        issue = github_issue("GET", number, token)
-        if issue.get("state") == "open":
-            continue
-        github_issue("PATCH", number, token, {"state": "open"})
-        print(f"REOPENED {slug}: #{number}; open roadmap tasks {', '.join(still_open[:12])}")
-    if errors:
-        return 1
+        return 1 if eligible else 0
     for slug, number in eligible:
         issue = github_issue("GET", number, token)
         title = str(issue["title"])
