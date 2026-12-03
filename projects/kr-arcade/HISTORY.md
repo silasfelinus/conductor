@@ -1724,3 +1724,13 @@ worker/kr-arcade-t125-campfire-rainbow-6f91bd at fe098b242cc1330efb6c5aae875bae4
 
 #6434 merged 1210c9452e891cdaf75ff163f03f488d20a8ea79. Exact head a4ec970357cdaa6c5fcabd26d97f8e6d92ce09d5 all 17 substantive checks successful, optional autofix skipped. Cabinet run 47021477944/job 143966369210 passed continuous input-only six-venue tour with all five Golden Mugs, Rainbow Rush true ending, 1320250 score at 117334 ticks, deterministic repeat and final save assertions, as well as Campfire/Rainbow cabinet captures at 390/768/1440. Campfire, secret diner, normal/true ending, Double Shift and save regressions accepted. Branch prune succeeded. Unlock t-126. No deployment verified.
 <!-- note:end t-125 -->
+
+## t-126 — Cocoa Counter depth slice 5: Two baristas and the modes
+
+<!-- note:begin t-126 -->
+CABINETS.md section 21, Cocoa Counter (Tapper riff), slice 5 of 5: Two baristas and the modes. The upgrade is "The Cozy Cafe Tour". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug cocoa-counter). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+worker/kr-arcade-t126-final-modes-4e92c1 at c1881c8a2f6326eb6fd2ca24b8a6e28b0575dcf5 implements simultaneous independent baristas, shared mugs and hand-off points, competing happy-patron counts and tip tiebreaker, deterministic UTC Daily Special, unlocked Bonus Bar, persistent per-shift medals and eight mastery goals; adds save migration and engine/browser regressions with real two-seat keyboard input at 390/768/1440. Full task scope, require exact-head substantive checks including Chromium and continuous six-venue tour before done. No local execution or deployment verified.
+
+Full final slice verified: kind_robots#6447 merged 324b01ac (16 substantive checks, continuous six-venue replay 117334 ticks and 1320250 points, Chromium job 144020374518); registry and controls kind_robots#6450 merged 1286e7259 with 17 successful checks, catalog conductor#8382 merged 83ba85a6 with 22 successful checks. Co-op, Battle, daily, bonus, medals and mastery complete. No deployment or physical-device playtest claimed.
+<!-- note:end t-126 -->
