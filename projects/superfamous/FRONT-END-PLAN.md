@@ -16,11 +16,11 @@ Built in Kind Robots pull request 6477 (open, not merged, not deployed):
 
 | Screen | Route or entry | State |
 | --- | --- | --- |
-| Title | `/play/superfamous` | Working. Placeholder splash until the art round is curated. |
+| Title | `/play/superfamous` | Working. A profile page with a Top Friends list. Placeholder splash until the art round is curated. |
 | Standard Game | title menu | Placeholder showing the plan. |
 | Versus | title menu | Placeholder showing the plan. |
 | Legacy | title menu | Placeholder showing the plan. |
-| NPC Deck | title menu | Working preview: 48 NPCs, six roles each, draw three. |
+| NPC Deck | title menu | Working preview: 48 NPC profiles, six roles each, draw three, add to Top Friends. |
 | Daily Quests | title menu | Placeholder showing the first quest list. |
 | Achievements | title menu | Placeholder showing the first twelve. |
 | Scrapbook | title menu | Placeholder showing the plan. |
@@ -31,20 +31,45 @@ Navigation: Superfamous is in the Play menu and the home highlights. The Prom of
 Doom and Villain Tactics tabs are hidden from menus. Their routes, pages, assets
 and saves are untouched.
 
+## Layout: the profile page
+
+Silas, 2026-12-03 PT: "Inspiration for the layout! I want it to be inspired by the old MySpace websites. The game is about reputation, we should lean into it: the MySpace friends list should be the model for the role assignments"
+
+The front end is laid out as an old social profile page. Inspiration only: no MySpace name, logo or copied assets ship, and colors come from the site theme.
+
+| Part of the page | What it holds |
+| --- | --- |
+| Banner | The splash art, title and tagline. |
+| Link strip | Every screen, as a row of text links. |
+| Profile block | "A Nobody": default picture, headline, last headline. In a match, the player's hero. |
+| Start a career | The menu again as a two-column link list with small icons. |
+| Your Details | Status, here for, Renown as fans, players, game length. |
+| Blurbs | "About me" and "Who I'd like to meet". |
+| Top Friends | The role slots. Top 4 for Standard, Top 8 for Legacy. |
+| Friend Comments | A comment from each Top Friend. Headlines and table chat post here in a match. |
+
+Top Friends is the model for role assignment. Top 4 is Sidekick, Love Interest, Nemesis and the Grand Villain, who is in everyone's list and cannot be removed. Top 8 adds the Nemesis's Partner and three Super Team members. A person can hold only one slot. Each NPC has a profile of their own with a contact box: pick a role, read what they do in it, add them. The list is saved on the device.
+
+The match screen (t-007) follows the same page: the player's tableau is their profile, rivals are collapsed profiles, and the opportunity board is the bulletin space.
+
+Not built yet: profile themes as cosmetic rewards, a profile song tied to the music setting, and live comments.
+
 ## Art
 
-Round ledger: [art/FRONT-END-ROUND-1.yaml](art/FRONT-END-ROUND-1.yaml), twelve
+Round ledger: [art/FRONT-END-ROUND-1.yaml](art/FRONT-END-ROUND-1.yaml), thirteen
 subjects on the Krea 2 lane, submitted automatically once it reaches `main`.
 
 | Asset | Used for |
 | --- | --- |
 | `splash` | Title splash with the SUPERFAMOUS hillside sign. |
 | `splash-plain` | Same scene with open sky and no lettering, in case the sign renders badly. |
+| `avatar` | The default profile picture: a nobody's mirror self-portrait. |
 | `highlight` | Play menu, navigation and home highlights card. |
 | `tutorial` | Tutorial card: a nobody discovering a first power. |
 | `menu-standard`, `menu-versus`, `menu-legacy`, `menu-deck`, `menu-quests`, `menu-achievements`, `menu-scrapbook`, `menu-settings` | One plate per title menu entry. |
 
-Until curated images are bound in `utils/superfamous/art.ts`, the title shows four
+The menu plates appear as small thumbnails beside the links and as headers on
+their screens. Until curated images are bound in `utils/superfamous/art.ts`, the title shows four
 existing cast portraits with a "Placeholder art" badge, menu entries show icons, and
 the menu card uses an existing Prom of Doom image of the same cast. NPC portraits
 are the existing 48-character identity art and need no new work.

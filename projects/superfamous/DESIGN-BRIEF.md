@@ -96,6 +96,34 @@ The risk is the weight around the core. The draft has eleven opportunity types, 
 
 Silas plays E2 and decides (t-010). Only then do full content, production art, multiplayer and Legacy begin.
 
+## The profile page (owner direction, 2026-12-03)
+
+Silas, verbatim: "Inspiration for the layout! I want it to be inspired by the old MySpace websites. The game is about reputation, we should lean into it: the MySpace friends list should be the model for the role assignments"
+
+The game is laid out as an old social profile page, and that page is also the player's tableau. Inspiration only: no MySpace name, logo or copied assets ship.
+
+| Profile page | Superfamous |
+| --- | --- |
+| Profile picture, name and headline | The hero: alias, origin, morality tier |
+| Friend count | Renown, shown as fans |
+| Top Friends | Role assignments. Position in the list is the role |
+| Interests and details tables | Attributes, powers and support cards |
+| Friend comments | Headlines, NPC reactions and table chat |
+| Bulletins | The opportunity board and the grand villain's scheme |
+| Contact box on someone else's page | Drafting an NPC into a role |
+| Custom profile themes | Cosmetic rewards from quests and achievements |
+| Profile song | The music setting |
+
+Why it suits the design: a Top Friends list is public by nature, so every rival's cast is readable at a glance. That is the open information the bidding game needs, at no cost in screen space.
+
+Top 4 is the Standard cast: Sidekick, Love Interest, Nemesis and the Grand Villain, who is in everyone's list from the start. Top 8 is Legacy: the same four plus the Nemesis's Partner and a three-person Super Team or Syndicate. This matches decision 1.
+
+Proposals for the experiment to test, not adopted rules:
+
+- **Dropping a friend.** Replacing an NPC in a slot returns them to the deck with a Grudge against you, and a rival who drafts them as a Nemesis gets a bonus. Tests whether cast changes should have a cost.
+- **Rank matters.** The first slot gives its effect at full strength and later slots slightly less, so ordering the list is a decision. Likely too fiddly for Standard; test in Legacy only.
+- **Fans, not points.** Renown is displayed as a fan count that everyone can see rising. No rules change, only presentation.
+
 ## Decisions for Silas
 
 Nothing below blocks the experiment; each is a recommendation that stands unless redirected.
@@ -107,6 +135,7 @@ Nothing below blocks the experiment; each is a recommendation that stands unless
 5. The grand villain is any of the 48 over about six Scheme archetypes.
 6. Start from the dimensional painted style chosen for Villain Tactics on 2026-12-03, on the Krea 2 lane, and confirm it at the gate.
 7. The concept images named in the draft (Armello-style board, hillside sign) are not in either repo; t-007 needs them attached to #6475.
+8. Top 4 in Standard and Top 8 in Legacy, with the Grand Villain in everyone's list. The three rules ideas under The profile page are untested proposals.
 
 ## Baseline standard
 
