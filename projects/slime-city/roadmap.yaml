@@ -1750,3 +1750,64 @@ tasks:
 
       Full history: projects/slime-city/HISTORY.md#t-107
     updated: '2026-12-02T23:37:17+00:00'
+
+  - id: t-108
+    milestone: m4
+    title: 'Restore three-state fanned battle hand and square card edges'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      Owner playtest feedback 2026-12-03 PT, regression after t-101.
+      Resting hand at screen bottom: fanned cards, only top half visible,
+      visible height reaches 40% of the lower player lane. Hover without
+      selection enlarges only the hovered card, showing most of its height
+      and reaching 80% of the lower lane; other cards stay at resting size.
+      On click/tap the selected card appears only on the right side at
+      regular full-card size, centered vertically at the screen midpoint;
+      do not leave a duplicate in the bottom hand. Provide an obvious Back
+      control to deselect and restore the hand without playing a card.
+      Square corners on in-hand cards in all states: no rounded clipping
+      of printed stats, art, or text. Preserve drag/tap, legal targeting,
+      keyboard interaction, and one-screen layout. Verify actual rendered
+      geometry and state transitions on landscape phone, tablet, desktop
+      and XL in VS CPU and PvP, plus shared Tower battles as applicable.
+      No rules, account data, or deployment changes.
+
+  - id: t-109
+    milestone: m4
+    title: 'Dock Back to VS inside the existing navigation header row'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      Owner playtest feedback 2026-12-03 PT: keep the existing Back to VS
+      action, but place it beside the mode selector in the same nav/header
+      row, never a dedicated row, including compact landscape and PvP.
+      Verify it returns to the VS hub without forfeiting or changing a duel
+      and does not add vertical height or duplicate navigation.
+
+  - id: t-110
+    milestone: m4
+    title: 'Give the tutorial an in-world recurring illustrated narrator'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      Owner playtest feedback 2026-12-03 PT: preserve the existing good
+      tutorial, but deliver it through one recognizable existing Slime City
+      character, preferably a mercenary or Meat Exchange character. Choose
+      one whose personality suits the guide; give them consistent original
+      portraits with several distinct emotions (neutral, pleased, concerned,
+      surprised, for example) matched to tutorial beats and a characterful
+      voice without losing mechanical clarity. Reuse suitable existing art
+      or queue consistent variants through the approved Slime City art
+      pipeline. Verify delivered assets and tutorial readability, accessibility,
+      and single-screen presentation; queued art alone is not completion.
+      No public release or deployment authorization.
