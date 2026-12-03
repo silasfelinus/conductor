@@ -13,6 +13,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import time
 import urllib.error
@@ -21,6 +22,8 @@ from urllib.parse import urlsplit
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_API_BASE = "https://kindrobots.org"
@@ -65,13 +68,107 @@ def text_map(directory: Path, pattern: str) -> dict[str, str]:
     }
 
 
+# Kind Robots reads only these roadmap fields (server/utils/conductorRoadmap.ts:
+# parseRoadmapYaml / toMilestone / toTask). Everything else in a roadmap --
+# claimed_by, implementation_pr, retry_context, history pointers -- is Conductor
+# bookkeeping the board never shows, so the projection leaves it out (t-222).
+# Add a key here in the same change that teaches Kind Robots to read it.
+PROJECTED_ROADMAP_KEYS = ("project", "kind", "goal", "milestones", "tasks", "notes_from_silas", "notesFromSilas")
+PROJECTED_MILESTONE_KEYS = ("id", "title", "weight", "status")
+PROJECTED_TASK_KEYS = (
+    "id", "milestone", "title", "status", "owner", "passes", "stakes",
+    "gate_human", "gateHuman", "gate_reason", "gateReason", "recurring",
+    "playtest_iteration", "playtestIteration", "soft_gate", "softGate", "note",
+    "depends_on", "dependsOn", "approved_by_human", "approvedByHuman", "updated",
+)
+# The board clamps a task note to three lines, so a longer note is never seen
+# there. Tasks waiting on Silas keep the whole note: Kind Robots' taskmaster
+# quests show a needs-human note as the checkpoint detail. The full text of
+# every note stays in the roadmap in this repo.
+PROJECTED_NOTE_MAX_CHARS = 1000
+PROJECTED_NOTE_SUFFIX = " … (full note in Conductor)"
+
+
+class _Yaml12Loader(yaml.SafeLoader):
+    """SafeLoader with YAML 1.2 core-schema scalars, as Kind Robots' `yaml` parses them.
+
+    PyYAML's 1.1 resolvers turn `2026-11-24` into a date, `yes`/`on` into booleans and
+    `1:20` into 80. Re-dumping those would change what Kind Robots reads, so only
+    true/false, null, decimal/hex/octal ints and plain floats resolve; every other plain
+    scalar stays the exact string Kind Robots would have seen in the raw file.
+    """
+
+
+_Yaml12Loader.yaml_implicit_resolvers = {}
+for _tag, _pattern, _first in (
+    ("tag:yaml.org,2002:bool", r"^(?:true|True|TRUE|false|False|FALSE)$", list("tTfF")),
+    ("tag:yaml.org,2002:null", r"^(?:~|null|Null|NULL|)$", ["~", "n", "N", ""]),
+    ("tag:yaml.org,2002:int", r"^(?:[-+]?[0-9]+|0o[0-7]+|0x[0-9a-fA-F]+)$", list("-+0123456789")),
+    (
+        "tag:yaml.org,2002:float",
+        r"^(?:[-+]?(?:\.[0-9]+|[0-9]+(?:\.[0-9]*)?)(?:[eE][-+]?[0-9]+)?|[-+]?\.(?:inf|Inf|INF)|\.(?:nan|NaN|NAN))$",
+        list("-+.0123456789"),
+    ),
+):
+    _Yaml12Loader.add_implicit_resolver(_tag, re.compile(_pattern), _first)
+
+
+def _int_12(loader: yaml.SafeLoader, node: yaml.Node) -> int:
+    value = loader.construct_scalar(node)
+    if value.startswith("0o"):
+        return int(value[2:], 8)
+    if value.startswith("0x"):
+        return int(value[2:], 16)
+    return int(value, 10)
+
+
+_Yaml12Loader.add_constructor("tag:yaml.org,2002:int", _int_12)
+
+
+def _picked(source: Any, keys: tuple[str, ...]) -> Any:
+    if not isinstance(source, dict):
+        return source
+    return {key: source[key] for key in keys if key in source}
+
+
+def _projected_task(task: Any) -> Any:
+    task = _picked(task, PROJECTED_TASK_KEYS)
+    if not isinstance(task, dict):
+        return task
+    note = task.get("note")
+    waiting_on_silas = task.get("status") == "needs-human" or task.get("gate_human") is True or task.get("gateHuman") is True
+    if isinstance(note, str) and len(note) > PROJECTED_NOTE_MAX_CHARS and not waiting_on_silas:
+        task["note"] = note[:PROJECTED_NOTE_MAX_CHARS].rstrip() + PROJECTED_NOTE_SUFFIX
+    return task
+
+
+def projected_roadmap(text: str) -> str:
+    """Return the slice of a roadmap Kind Robots parses, as YAML.
+
+    A roadmap this cannot read as a mapping is sent unchanged, so Kind Robots
+    keeps its own malformed-roadmap handling.
+    """
+    try:
+        doc = yaml.load(text, Loader=_Yaml12Loader)  # noqa: S506 - SafeLoader subclass
+    except yaml.YAMLError:
+        return text
+    if not isinstance(doc, dict):
+        return text
+    out = _picked(doc, PROJECTED_ROADMAP_KEYS)
+    if isinstance(out.get("milestones"), list):
+        out["milestones"] = [_picked(entry, PROJECTED_MILESTONE_KEYS) for entry in out["milestones"]]
+    if isinstance(out.get("tasks"), list):
+        out["tasks"] = [_projected_task(entry) for entry in out["tasks"]]
+    return yaml.safe_dump(out, allow_unicode=True, sort_keys=False, width=10**9)
+
+
 def roadmap_map() -> dict[str, str]:
     projects_dir = ROOT / "projects"
     roadmaps: dict[str, str] = {}
     for path in sorted(projects_dir.glob("*/roadmap.yaml")):
         if path.parent.name == "_template":
             continue
-        roadmaps[path.parent.name] = read_text(path)
+        roadmaps[path.parent.name] = projected_roadmap(read_text(path))
     return roadmaps
 
 

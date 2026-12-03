@@ -280,6 +280,7 @@ def test_payload_line_reports_headroom_and_warns_past_the_ratio():
         }
     )
     assert "archive_done_task_notes.py" in text
+    assert "PROJECTED_NOTE_MAX_CHARS" in text, "point at the lever that still frees bytes (t-222)"
     assert "4,000,134" in text, "the warning should name the time it actually broke"
 
 
