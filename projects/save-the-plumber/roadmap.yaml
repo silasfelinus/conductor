@@ -580,11 +580,11 @@ tasks:
   - id: t-025
     milestone: m6
     title: "Gen-2 animation: pose-to-pose WAN sprite clips, atlases and animated cinematics"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261203-plumber-t025-pip-runtime-7db9a2
     claimed_at: '2026-12-03T02:32:06.593Z'
-    updated: '2026-12-03T02:32:06.593Z'
+    updated: '2026-12-03T02:33:35.573Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -597,6 +597,8 @@ tasks:
       Conductor commit 6f398a9625cb7589bcbc62bf61c3bf4c9c83f423, planned branch worker/save-the-plumber-t025-pip-atlas-b7e14c. Offline candidate atlas exporter for six DONE Pip motion sources ArtImages 279510-279515, 16 fps sampled source timing, border-connected white matte preserving enclosed highlights, shared scale and foot pivot, manifest with source IDs, no overwrites or production writes. Synthetic WebP timing probe verified Pillow requires frame decoding before duration metadata. Added offline synthetic regression tests; full CI and actual source review pending. No runtime delivery claimed, token absent and media DNS unavailable. Partial t-025.
 
       Conductor #8369 merged d6811d98f8050e7aa54804154a4bb9a596eaf133; exact head 6f398a9625cb7589bcbc62bf61c3bf4c9c83f423 22 checks passed and two skipped. Python tests and lint passed. Private Pip atlas exporter ready; actual clip review, generated atlas and runtime delivery remain. Partial t-025.
+
+      App commit 5157715ea739210d8d9cb174ba11f188916ecc48, planned branch worker/save-the-plumber-t025-pip-runtime-7db9a2. Runtime accepts only reviewed Pip atlas manifests at /save-the-plumber/pip-motion.json paired with pip-motion.webp; validates pinned six source IDs, dimensions, contiguous ranges and 16fps clips. Idle/run/climb loop; jump and landing follow physics; retains existing painted/action fallback when absent, invalid, mounted, swinging, crouching or using specials. Regression checks manifest rejection, frame mapping and headless fallback. Source verified against Git blobs; CI pending. Actual art review, atlas export and delivery remain outstanding. Partial t-025.
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
     status: ready
