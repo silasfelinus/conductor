@@ -788,7 +788,7 @@ tasks:
   - id: t-033
     milestone: m6
     title: "Gen-2 2-3: Glassboat Boneyard"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -804,10 +804,9 @@ tasks:
       App branch worker/save-the-plumber-t-033-gurgle-log-6f1a9c at 170fd3120bb6ada040558e3efd7945338339acb6 protects mounted deck support from water detection and removes repeatable log pickup score farming. Existing gameplay regressions now exercise the mounted throw, waterspout ride, nest Gear and saved companion, plus boarding the moving raft, staying aboard over three bob cycles and swimming after leaving it. Scoped diff inspected; CI pending. Partial t-033: Ghost Fleet Sails Wildwater, duration, painted art and device acceptance remain.
 
       Verified kind_robots#6303 merged at c177eef532689a6dd983c5fe0921ec19791ec2bc, exact head 169aef0dccc5a79e0d459198f3664253cdcd629d. Mounted driftwood/raft route and anti-farming fix merged; 19 successful exact-head checks including prune, one skipped. Remaining Ghost Fleet Sails, course length, painted art and device evidence. Partial scope; production deployment unverified.
-    updated: '2026-12-03T01:47:23Z'
-    owner: worker
-    claimed_by: 2026-12-03T-rl8590-ghostfleet
-    claimed_at: '2026-12-03T01:47:23Z'
+
+      Verified kind_robots#6438 merged at 405c037edb4bd7ddfc8973c2a065dc0b18f737bf; exact head c4cc0d9c4df9d7843a156c47857318e46585c474 had 18 successful completed checks and one skipped. Delivered the 2-3 Wildwater "Ghost Fleet Sails": the Wild Tap in the crow's nest refloats four ghost ships that sail east in a ship-to-ship auto-scroll (camera rail), each sinking in turn; the flagship carries her under the Wild Pearl (col 190 row 1). Missing the fleet ends Wildwater unspent and re-armable; a fall from it is not a death. New real-input regression verifyCabinetSavePlumberGhostFleet in the Save Plumber contract workflow. Same PR raised the achievements suite pilot budget to 240 s because #6425's longer 1-1 (124.6 s) had turned it red on main. Partial scope, back to ready. Remaining: course length toward 4.5 min, painted hull/nest/fleet art and device evidence. Production deployment unverified.
+    updated: '2026-12-03T02:42:00Z'
   - id: t-034
     milestone: m6
     title: "Gen-2 2-h: The Lighthouse Hush"
