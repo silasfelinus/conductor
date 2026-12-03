@@ -233,3 +233,14 @@ def test_shifting_desks_owner_waiver_preserves_known_incomplete_work(tmp_path: P
     )
     assert eligible == []
     assert errors
+
+
+def test_keep_master_issue_open_flag_skips_the_close(tmp_path: Path):
+    game = tmp_path / "game"
+    game.mkdir()
+    (game / "roadmap.yaml").write_text("tasks:\n  - id: t-001\n    status: done\n", encoding="utf-8")
+    master = {"game": "https://github.com/silasfelinus/kind_robots/issues/123"}
+    issues, errors = eligible_issues({"game": {"status": "playtest", "keep_master_issue_open": True}}, master, tmp_path)
+    assert issues == [] and errors == []
+    issues, errors = eligible_issues({"game": {"status": "playtest"}}, master, tmp_path)
+    assert issues == [("game", 123)]

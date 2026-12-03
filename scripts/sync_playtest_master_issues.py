@@ -59,6 +59,10 @@ def eligible_issues(overrides: dict, masters: dict, roadmaps_dir: Path) -> tuple
     for slug, config in overrides.items():
         if config.get("status") != "playtest":
             continue
+        # Owner-directed exception: a playtest game under active agent work keeps its
+        # master issue open until the flag is removed (slime-city, Silas 2026-12-03 PT).
+        if config.get("keep_master_issue_open"):
+            continue
         url = masters.get(slug, "")
         match = MASTER_URL.fullmatch(str(url))
         if not match:
