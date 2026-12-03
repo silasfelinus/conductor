@@ -567,13 +567,13 @@ tasks:
   - id: t-024
     milestone: m6
     title: "Gen-2 art round 1: overworld maps, far skies, arrival vistas, level types, Pip key poses"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261203-plumber-interior-qa-6d3e17
     claimed_at: '2026-12-03T11:28:00Z'
     passes: 0
     stakes: reversible
-    updated: '2026-12-03T11:28:00Z'
+    updated: '2026-12-03T11:30:00Z'
     note: |-
       art/GEN2-ROUND-1.yaml (36 subjects x krea2/zimage = 72 cells) submitted 2026-10-22 through scripts/sweep_art_ledgers.py (auto_submit). Done when every cell is DONE, reviewed in the ledger (keep/reroll with a reason) and the keepers are exported to the media host for t-011/t-021.
       2026-10-22 review of the first 14 renders: the Z-Image overworld maps are excellent (SMB3-style painted maps with empty clearings, a fortress, cottage and waterfall trail); far skies and arrival vistas also keep. Next: when the round is DONE, review the rest in the ledger, export keepers to the media host, and author per-map node coordinates matched to each plate's clearings so savePlumberOverworld.ts draws the painted map instead of the code-drawn land.
@@ -595,6 +595,8 @@ tasks:
       App commit 17009c36129974a065d92b17095d579baa41c472; branch worker/save-the-plumber-t024-foreman-delivery-3f7c91. Extends pinned admin media delivery for Foreman Flange idle/tell candidates (77542/280876, 77543/280877). Explicit key selection only; defaults unchanged; existing curated-write, admin, no-overwrite, mature-content and DONE job/image checks retained. Tests assert runtime paths, pinned IDs, explicit selection and prototype-key rejection. No claim of visual curation or delivery: media DNS unavailable and KR_API_TOKEN absent in sandbox. Partial World 1 art acceptance; CI pending.
 
       KR #6423 merged 08010da44b03fee9ba73899dc3e8acd688498cae, all 19 substantive exact-head checks passed. Explicit pinned candidate jobs 77542 and 77543, images 280876 and 280877; default approved delivery unchanged. Return ready: visual curation and actual media delivery remain unverified. No production write or deployment claimed.
+
+      App commit ed2c68b7e5c1898fbdddf7220ad3ccf05bf6c715, planned branch worker/save-the-plumber-t024-interior-qa-6d3e17. Adds Chromium cabinet fixture for decoded interior plates on four World 1 courses at 390, 768 and 1440px widths. Intercepts pinned paths with synthetic browser-decodable images, observes actual canvas draws and bounds, not production artwork quality or delivery. Scoped diff inspected, CI pending. Partial t-024.
 
   - id: t-025
     milestone: m6
