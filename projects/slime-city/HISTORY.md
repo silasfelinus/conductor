@@ -1957,6 +1957,8 @@ No deployment, schema or economy change authorized.
 Repaints are pre-approved under the standing Slime City art direction. No deployment, schema or economy change authorized.
 <!-- note:end t-090 -->
 
+Silas, 2026-12-03 PT, after kind_robots#6452: "Tithemaw is dragon. Toned numbers are cool." The dragon replaces the design-pass Widow Ossory for good, and the balance-tuned numbers (Roxy 4/2 growing, Vexa life boost, Ghost-Kitten base attack) are approved as shipped.
+
 ## t-091 — Card review #1418-#1427: numbers, draws and wording
 
 <!-- note:begin t-091 -->
