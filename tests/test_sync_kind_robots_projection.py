@@ -234,3 +234,96 @@ def test_operational_scripts_and_workflows_have_no_retired_vercel_urls():
                 if obsolete_host in path.read_text(encoding="utf-8", errors="replace"):
                     matches.append(str(path.relative_to(projection.ROOT)))
     assert not matches, f"Retired Vercel endpoint in runnable files: {matches}"
+
+
+ROADMAP_WITH_BOOKKEEPING = """\
+project: Demo
+kind: game
+goal: Ship it.
+notes_from_silas: Keep it weird.
+references: [a, b]
+milestones:
+  - id: m1
+    title: First
+    weight: 20
+    status: in-progress
+    gate_human: false
+tasks:
+  - id: t-001
+    milestone: m1
+    title: Long note
+    status: ready
+    owner: null
+    passes: 1
+    stakes: reversible
+    depends_on: [t-000]
+    updated: 2026-11-24T00:00:00Z
+    claimed_by: worker/session
+    implementation_pr: https://github.com/example/pr/1
+    retry_context: old
+    note: {long}
+  - id: t-002
+    title: Waiting on Silas
+    status: needs-human
+    gate_human: true
+    gate_reason: approve spend
+    note: {long}
+  - id: t-003
+    title: on
+    status: done
+    approved_by_human: yes
+    updated: 2026-11-24
+    note: 1:20
+"""
+
+
+def _projected_doc(text):
+    import yaml
+
+    # Kind Robots parses with the YAML 1.2 core schema: dates and yes/on stay strings.
+    return yaml.load(projection.projected_roadmap(text), Loader=projection._Yaml12Loader)
+
+
+def test_projected_roadmap_keeps_only_what_kind_robots_parses():
+    long_note = "word " * 400
+    doc = _projected_doc(ROADMAP_WITH_BOOKKEEPING.replace("{long}", long_note.strip()))
+
+    assert set(doc) == {"project", "kind", "goal", "notes_from_silas", "milestones", "tasks"}
+    assert doc["milestones"] == [{"id": "m1", "title": "First", "weight": 20, "status": "in-progress"}]
+    first, gated, done = doc["tasks"]
+    assert "claimed_by" not in first and "implementation_pr" not in first and "retry_context" not in first
+    assert first["owner"] is None and first["passes"] == 1 and first["depends_on"] == ["t-000"]
+    assert first["updated"] == "2026-11-24T00:00:00Z"
+    assert first["note"].endswith(projection.PROJECTED_NOTE_SUFFIX)
+    assert len(first["note"]) <= projection.PROJECTED_NOTE_MAX_CHARS + len(projection.PROJECTED_NOTE_SUFFIX)
+    assert long_note.startswith(first["note"][: -len(projection.PROJECTED_NOTE_SUFFIX)])
+    # Needs-human notes feed Kind Robots taskmaster checkpoints whole.
+    assert gated["note"] == long_note.strip() and gated["gate_reason"] == "approve spend"
+    # YAML 1.1 quirks must not leak: these are the strings Kind Robots reads raw.
+    assert done == {
+        "id": "t-003",
+        "title": "on",
+        "status": "done",
+        "approved_by_human": "yes",
+        "updated": "2026-11-24",
+        "note": "1:20",
+    }
+
+
+def test_projected_roadmap_passes_unreadable_text_through():
+    for text in ("tasks: [unclosed\n", "- just a list\n", ""):
+        assert projection.projected_roadmap(text) == text
+
+
+def test_build_snapshot_sends_projected_roadmaps(tmp_path, monkeypatch):
+    write(tmp_path / "project-overrides.yaml", "overrides: []\n")
+    write(
+        tmp_path / "projects" / "demo" / "roadmap.yaml",
+        "project: Demo\ntasks:\n  - id: t-1\n    title: T\n    claimed_by: someone\n",
+    )
+    monkeypatch.setattr(projection, "ROOT", tmp_path)
+    monkeypatch.setattr(projection, "source_commit_sha", lambda: "a" * 40)
+
+    roadmap = projection.build_snapshot()["roadmaps"]["demo"]
+
+    assert "claimed_by" not in roadmap and "id: t-1" in roadmap

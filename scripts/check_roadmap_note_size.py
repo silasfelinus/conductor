@@ -340,8 +340,13 @@ def render(result: dict[str, Any]) -> str:
         lines.append(
             f"  !! at or past {PAYLOAD_WARN_RATIO * 100:.0f}% of the hard limit. Crossing it "
             "fails tests/test_sync_kind_robots_projection.py and stops the Kind Robots "
-            "board syncing (it happened 2026-09-11 at 4,000,134 bytes). Run "
-            "`python scripts/archive_done_task_notes.py --all`."
+            "board syncing (it happened 2026-09-11 at 4,000,134 bytes). The projection "
+            "already sends only the roadmap fields Kind Robots parses and caps long "
+            "notes (PROJECTED_* in scripts/sync_kind_robots_projection.py, t-222), so "
+            "what is left is live notes, goals and notes_from_silas: lower "
+            "PROJECTED_NOTE_MAX_CHARS, or move older paragraphs of a live task's note "
+            "into a history file (the t-104 pattern). Newly done tasks still archive "
+            "with `python scripts/archive_done_task_notes.py --all`."
         )
 
     lines.append(
