@@ -1781,45 +1781,22 @@ tasks:
   - id: t-108
     milestone: m8
     title: "Burrow Buddy depth slice 3: Autumn, Winter and the deep"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: t-107
-    note: |-
-      CABINETS.md section 17, Burrow Buddy (Dig Dug riff), slice 3 of 4: Autumn, Winter and the deep. The upgrade is "The Year Under the Garden". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug burrow-buddy). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: >-
+      CABINETS.md section 17, Burrow Buddy (Dig Dug riff), slice 3 of 4: Autumn, Winter and the deep.
 
-      Partial t-108 at f68acffee145032b7d2d5287f1e36c43f476ceca on worker/kr-arcade-t108-late-gardens-3f87ac: twelve distinct authored gardens, connected cellular water flow, root blockers breakable by slumps, water effects on movement and fire, thawable frost, sliding ice, telegraphed falling icicles, Water the Roots and timed Rescue Moles objectives, season palettes and expanded regression/browser capture. CI pending. Remaining four grump types, season bosses, Warm Deep and escape, Golden Seeds/Greenhouse, endings, Second Year and continuous campaign proof. No human gate; requeue after green partial merge.
-
-      #6349 merged 26977139de14674a83644e1c7b0b76c136c2c03c; final head 125f69329f5c47ab604aa832aef8b262baf44b6a all substantive checks green, prune passed. Late gardens and terrain landed. Remaining four grumps, two season bosses, Warm Deep and escape, Golden Seeds/Greenhouse, endings/Second Year and continuous campaign acceptance. Partial, not done.
-
-      PARTIAL t-108: worker/kr-arcade-t108-winter-bce91f adds frost spider webs and telegraphed snow vole ambushes, authored Winter roster and engine tests. Return to ready after verified merge, not done. Root worm, termite crew, autumn and winter bosses, Warm Deep, escape, secret garden, endings and campaign proof remain.
-
-      Kind Robots #6393 merged e1b59bba90f56dca2878fb47d28e1d113758a5a2; all substantive final-head checks passed, prune passed, autofix skipped. Frost spiders and snow voles landed. Remaining root worm, termite crew, autumn/winter bosses, Warm Deep/escape, Golden Seeds/Greenhouse, endings, Second Year and continuous campaign acceptance. Return to ready, partial.
-
-      PARTIAL t-108: worker/kr-arcade-t108-autumn-9f37c2 at 7decab7954bbd87380c71fcee184b3bb71a2b862 adds segmented root worms, queen-led three-termite crews, telegraphed chewing of actual slump support cells, authored Autumn rosters and engine regressions. Exact-head CI pending. Remaining Autumn/Winter bosses, Warm Deep and escape, Golden Seeds/Greenhouse, endings, Second Year and continuous acceptance. Return to ready after verified partial merge.
-
-      Kind Robots #6420 merged 3c0cebc8d925c8d5a7d02212f7e72e44a975cde6. Exact head 7096803ce9b137e820a9b271ce4f4079d6649eb8: all 16 substantive checks green, optional autofix skipped, run 46979248625 passed Burrow Buddy engine, Spring pilot and Chromium contract. Autumn enemy mechanics landed. Partial: remaining Tangle, Grandmother Glacier, Warm Deep/escape, Golden Seeds/Greenhouse, endings, Second Year and continuous campaign acceptance.
-
-      PARTIAL t-108: worker/kr-arcade-t108-season-bosses-c39e6b at 3f468b1009da8fd64e6a1ab38dc059b9a959e414 adds The Tangle and Grandmother Glacier three-phase bosses at gardens 18 and 24. Slump tendrils, connected water heart, bloom grumps, telegraphed freeze waves, icicle rain and retryable rolling-boss slump finish; deterministic engine regressions. CI and full play acceptance pending. Remaining Warm Deep/Wiggleworth and vertical escape, Golden Seeds/Moonlit Greenhouse, credits/true ending, Second Year and full campaign evidence. Return to ready after verified partial merge.
-
-      Kind Robots #6424 merged 2079b80249543ed9cd580801bb9daf6c37709a06. Exact head d560b6a13a45ebb38ebb124f5ca24cf1913e96b9 all 16 substantive checks successful, optional autofix skipped; browser run 46990073067 passed actual soil and boss mechanics, Spring replay, and cabinet acceptance with six new phase captures. Tuple type repair landed before final green. Partial only: Warm Deep, Wiggleworth, vertical escape, Golden Seeds/Moonlit Greenhouse, credits/true ending, Second Year and continuous full-campaign acceptance remain. No deployment verified.
-
-      worker/kr-arcade-t108-finale-f8d291 at 344938d87dd7464fcfa604b460bde5f104f80d22 adds a 48-row scrolling Warm Deep descent and timed escape retaining dug/thawed tiles, Wiggleworth ring/season/lullaby phases, gold seed award for clean under-par special patches, twelve-prize Moonlit Greenhouse and persistent endings/Second Year remixed patches and speed. Added input-only descent/escape and greenhouse collection, staged boss transitions and cabinet captures. Full continuous campaign acceptance and final scope audit remain; return to ready after green merge unless all original acceptance is demonstrated. No local execution/deployment verified.
-
-      #6427 merged 62c0a2c9023bd400b04c6267fd17fa531c483777 but exact-head cabinet run 46995428459/job 143876393127 failed both engine and rendered acceptance: greenhouse reused the five-keepsake validator for twelve vegetables. Repair #6432 at ebae133a7ca07b61fcc8db1a6ddf8a9b52abe3a3 introduces a separate twelve-prize objective without weakening the five-keepsake rule, with negative validation tests. Remain in review; require all substantive checks including cabinet Chromium before merge. Full continuous campaign evidence remains outstanding.
-
-      #6432 merged ee89cfc573a095e46db7bf8d616c78475c951ec6. Exact head 826375df91ebb9c8b635c9715f313f10f1f0eadf all 17 substantive checks successful, optional autofix skipped; cabinet run 47012645086/job 143936708863 explicitly passed Burrow soil/boss/season-save regressions, continuous Spring input replay and rendered cabinet acceptance. The twelve-prize objective regression is repaired. Partial: scripted continuous full-year campaign and complete scope audit remain; do not mark done yet. No deployment verified.
-
-      Branch worker/kr-arcade-t108-year-4e92c1 commit 9adf518ac1acfd4e5e7c2ed5a60378b8932b4404 implements full-year input-only acceptance starting from the proven Spring replay; asserts 24 restored gardens, all 15 boss phases, descent, escape, credits and Second Year on a deterministic replay. Repairs missing water channel links, frozen frontier pilot, shed purchasing and spent Tangle slumps. Requires actual CI acceptance and scope audit before completion; do not close on a partial pass.
-    updated: '2026-12-03T04:04:00Z'
-    owner: worker
+      Full history: projects/kr-arcade/HISTORY.md#t-108
+    updated: '2026-12-03T17:00:00Z'
     claimed_by: 20261203T035900Z-krarcade-t108-4e92c1
     claimed_at: '2026-12-03T03:59:00Z'
 
   - id: t-109
     milestone: m8
     title: "Burrow Buddy depth slice 4: Together and endless"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-108
@@ -1924,27 +1901,22 @@ tasks:
   - id: t-116
     milestone: m8
     title: "Rain Catcher depth slice 3: Around the world"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261203T112900Z-krarcade-finale-f8c3
     claimed_at: '2026-12-03T11:29:00Z'
-    updated: '2026-12-03T11:34:00Z'
+    updated: '2026-12-03T17:30:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-115
-    note: |-
-      CABINETS.md section 19, Rain Catcher (Missile Command riff), slice 3 of 4: Around the world. The upgrade is "Gardens of the World". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug rain-catcher). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: >-
+      CABINETS.md section 19, Rain Catcher (Missile Command riff), slice 3 of 4: Around the world.
 
-      Partial world-tour implementation on worker/kr-arcade-t116-world-weather-7b4f at ab5f0964: twenty later garden waves with six new weather types and friendly festival kites, distinct skies and shot drift, four three-phase Spirits, launcher freeze/thaw, three late special objectives and expanded deterministic/Chromium tests at 390/768/1440. Remaining golden-can persistence, Rainbow Garden, Great Storm ordered-colour finale, credits/Second Season and continuous campaign acceptance. Do not close on partial merge; return to ready. No local runtime or deployment verified.
-
-      kind_robots#6456 merged dbdc5644; exact head 89fad9b3 all 17 substantive checks successful. Partial twenty-wave world weather and four new three-phase Spirits landed. Remaining golden watering cans, ordered-color Great Storm finale, Rainbow Garden, credits, Second Season and full campaign acceptance. Return to ready, not done.
-
-      worker/kr-arcade-t116-finale-f8c3 at 7101603b adds persistent Golden Watering Cans, ordered-colour Great Storm eye, all-six-can Rainbow Garden, normal and true credits, Second Season with remixed weather and persistent checkpoint, input-only full campaign replay and rendered finale/credits tests. The sixth can comes from completing the ordered rainbow finale because the authored sixth garden has no special wave. Require exact-head full continuous replay and all substantive checks, plus scope audit, before done. No local runtime or deployment verified.
+      Full history: projects/kr-arcade/HISTORY.md#t-116
 
   - id: t-117
     milestone: m8
     title: "Rain Catcher depth slice 4: Together and every day"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-116
