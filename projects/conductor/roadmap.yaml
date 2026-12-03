@@ -3343,11 +3343,11 @@ tasks:
 - id: t-222
   milestone: m1
   title: 'Restore Kind Robots projection headroom: inactive-project roadmaps are ~46% of the payload'
-  status: review
+  status: done
   stakes: reversible
   passes: 0
   depends_on: []
-  updated: '2026-12-03T02:51:22Z'
+  updated: '2026-12-03T03:07:48Z'
   note: >-
     Filed 2026-11-24 PT by a scheduled agent run. check_roadmap_note_size.py reports the
     projection payload at 3,225,785 / 4,000,000 bytes (80.6%), past the 80% warn line, and the
@@ -3363,9 +3363,15 @@ tasks:
     trim pointer notes to the archive reference where backfill_learning.py does not need the
     first sentence -- with a test pinning the new payload shape, and update the advisory text
     in check_roadmap_note_size.py so it no longer points at a script that cannot help.
+
+    Done 2026-12-02 PT: conductor#8377 merged (c58a90b). Projection sends only the roadmap
+    fields Kind Robots parses and caps non-gated notes at 1,000 chars; payload 3,502,804 ->
+    2,620,657 bytes (65.5%), parity-checked with Kind Robots' parseRoadmapYaml over all 101
+    roadmaps.
   owner: worker
   claimed_by: claude-focused-johnson-68lnl4
   claimed_at: '2026-12-03T02:46:39Z'
+  implementation_pr: 'silasfelinus/conductor#8377'
 - id: t-223
   milestone: m1
   title: 'Make select_role report when the worker-PR lookup was skipped for lack of a GitHub token'
