@@ -2194,3 +2194,23 @@ Silas, 2026-11-30 PT: "less ringling bros, more cirque, more dark carnival, more
 
 kind_robots#6431 merged green (squash aaeba8d4): all 122 ANARKISS-REDESIGN-ROUND-3 renders curated side by side with the current painting; 91 adopted, 31 keep current (24 slots already repainted by the 2026-12-02 design pass, Wrong Side of the Curtain renders empty, Final Benediction rendered a conventional couple instead of the briefed queer pair). Verdicts in utils/slimeCity/anarkissArtCuration.json roundThree.
 <!-- note:end t-075 -->
+
+## t-084 — Curate and wire the mythic wave art (60 krea2 paintings)
+
+<!-- note:begin t-084 -->
+Follow-up to t-080 (kind_robots#6285, merged 2026-12-01). The 20 mythic-wave cards show crew-art fallbacks until their paintings land. Ledger projects/slime-city/art/MYTHIC-WAVE-T080.yaml (conductor#8292, priority 1000, auto_submit, pre-approved) holds 60 krea2 cells: card, L2 and L3 for each card. Check status with scripts/enqueue_art_requests.py <ledger> --status, curate each slot (on-model across L1/L2/L3, adults only, no lettering), wire the picks into kind_robots utils/slimeCity/artManifest.ts under slime-city/cards/<id> and slime-city/evolutions/<id>@2/@3, and verify image delivery. Card names are provisional until Silas's card-by-card review; regenerate a slot if a card is renamed or reworked. No deployment, schema or economy change authorized.
+
+kind_robots#6431 merged green (squash aaeba8d4): 46 of 60 mythic-wave renders wired. 14 rejected (readable lettering, split panels, white bars, photoreal, nude read, children in a crowd) and re-queued in art/CARD-ART-REDO-2026-12-03.yaml (conductor#8373). Remaining: curate and wire those redo renders.
+
+All slots wired. kind_robots#6431 (first pass), #6444 (redo 1 keepers incl. Ninth Life and Pogo Brat) and #6454 (ten sign-free redo-2 paintings, conductor#8383) merged green; art coverage reports pack waves awaiting art 0/27.
+<!-- note:end t-084 -->
+
+## t-086 — Curate and wire the card-review repaints (Titania, Vesper Choke, Safety-Pin Sniper, Collar Rep, Pogo Brat L1)
+
+<!-- note:begin t-086 -->
+Follow-up to t-085. Ledger projects/slime-city/art/CARD-REVIEW-2026-12-01.yaml holds 13 krea2 cells (card, L2, L3 for the four reworked cards and a new Pogo Brat level one; Silas: "The art needs to be redone for this one, at least level one"). Curate each slot, wire picks into kind_robots utils/slimeCity/artManifest.ts (slime-city/cards/<id>, slime-city/evolutions/<id>@2/@3) and verify image delivery. No deployment, schema or economy change authorized.
+
+kind_robots#6431 merged green (squash aaeba8d4): 11 of 13 card-review repaints wired. Ninth Life and Pogo Brat card faces did not read clearly adult and are re-queued in art/CARD-ART-REDO-2026-12-03.yaml (conductor#8373). Remaining: curate and wire those two redo renders.
+
+All slots wired. kind_robots#6431 (first pass), #6444 (redo 1 keepers incl. Ninth Life and Pogo Brat) and #6454 (ten sign-free redo-2 paintings, conductor#8383) merged green; art coverage reports pack waves awaiting art 0/27.
+<!-- note:end t-086 -->
