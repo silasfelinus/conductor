@@ -1,0 +1,113 @@
+# Superfamous: design brief and review (2026-12-03 PT)
+
+*With great power comes great publicity.*
+
+**Status:** design reviewed; a small playable experiment is next. Nothing here approves mass art or full production. That waits on the owner gate (roadmap t-010), after Silas has played the experiment.
+
+**Sources:** Silas's rough draft of 2026-12-03 (17 sections; the condensed copy first filed on the master issue is kept in [ISSUE-6475-ROUGH-DRAFT-2026-12-03.md](ISSUE-6475-ROUGH-DRAFT-2026-12-03.md)), the [reuse audit](REUSE-AUDIT.md), and the predecessor briefs in `projects/villain-tactics/`. Master issue: [kind_robots#6475](https://github.com/silasfelinus/kind_robots/issues/6475).
+
+Everything under "Rules v0.1" and "Recommendations" is an agent proposal to be tested, not owner direction. Owner direction is the first section only.
+
+## Locked owner direction
+
+- A competitive superhero-building board game. You start as a nobody and finish as a distinctive hero, villain, antihero or influencer. The winner is the most famous, not the most good. Morality and fame are independent.
+- Every game is independent: no persistent characters, inherited powers or progression advantages. The final character is a souvenir only.
+- Standard: about 20 minutes, provisionally eight escalating rounds, two to four human or CPU players, asynchronous multiplayer, one grand villain. Legacy: a longer self-contained run on the same rules (Slay the Spire, Slime City Tower).
+- Six attributes: Strength, Psychic, Magic, Intellect, Agility, Rizz.
+- Powers are discovered, never granted automatically, and should change rules instead of adding numbers.
+- Each round players secretly allocate Action Tokens (and Plot Armor) to a shared board of opportunities. Uncontested claims succeed; contested ones are superhero duels with a small random factor. **No bonus for bidding less.** A one-point Plot Armor hedge must be worth making.
+- A psychic power really does show opponents' committed plays first. Ordinary players never see hidden information.
+- The existing 48-character roster is the shared NPC deck and the pool the grand villain is drawn from. Players draft NPCs into their own relationship slots, nemesis included; nobody assigns NPCs to an opponent. Draft, assign, gain the ability. No relationship meters in Standard. Romance respects compatibility and consent.
+- The grand villain changes the whole game, not only the last round, and heroes and villains both have reasons to confront them.
+- Presentation: a premium digital adaptation of a physical board game. The board is the interface. Painterly human heroes, Art Deco, a SUPERFAMOUS hillside sign, tactile pieces, single screen on desktop, tablet and phone. No gacha gloss, no web-app menus.
+- Reuse the Prom of Doom, Every Villain Tactics and Villain Tactics work. Destroy no code, asset or save.
+- Prove the game is fun with a small experiment before mass art or full implementation.
+
+## The review in short
+
+The game inside the draft is a simultaneous blind-allocation game in which your build changes what you can win and how you win it. That core can carry repeated 20-minute games if three things hold: the best spots are the contested ones, losing a duel still moves you forward, and opponents' builds are open enough that you can guess where they are going. The mind game is "will they come here?", which is the part of the Game of Malkav worth keeping.
+
+The risk is the weight around the core. The draft has eleven opportunity types, five relationship slots, five resources and a score that pays for nearly everything a player can do. Eight rounds in 20 minutes is 150 seconds a round including reveals, so most of that would never be read, and on a phone it would not fit. The recommendation is to keep every owner decision, strip the bookkeeping around it, and prove the loop with bots before drawing anything.
+
+## Answers to the draft's fifteen questions
+
+| # | Question | Recommendation |
+| --- | --- | --- |
+| 1 | Is the bidding loop compelling? | Yes, with three supports: a runner-up reward on every contested card, open tableaus with sealed bids, and a board small enough that players must collide (players + 3 cards). |
+| 2 | Duels that entertain without delay | Take no extra input. Everything is committed in the sealed bid, so async never waits on a duel. The show is the reveal: a three-beat comic panel written from templates by what decided it (outclassed, outworked, saved by the script, upset). |
+| 3 | Action Tokens vs Plot Armor | As drafted both are "+1 to a duel". Make them different: tokens are tempo (refilled each round, spent win or lose); Plot Armor is scarce insurance (counts double in a duel, **comes back if nobody contests you**, and is also your shield against the villain). The refund is what makes a one-point hedge correct play. |
+| 4 | More psychology, dice tricks, other duel rules | One addition only: a tied duel goes to nobody and the villain's Doom rises. Dice manipulation belongs to powers, not the base rules. |
+| 5 | Fair psychic reads with several psychics | Two-phase commit. Everyone seals a bid. Each reader then sees a snapshot of one opponent's sealed tokens and may move up to two of their own. All readers adjust at once from the same snapshot, so no reader sees another's adjustment. Details below. |
+| 6 | Losing bids | The runner-up takes the card's smaller printed reward. Every loser gains a Grudge (+1 in their next duel against that winner). Tokens and Plot Armor spent are still gone, so the risk is real. |
+| 7 | Runaway specialists, engines, Rizz | Raising an attribute costs its new level. Each card names its own attribute, so a specialist is strong on about a sixth of the board. Advanced powers need two attributes. Credits score nothing at the end. Rizz gets one fame power like every other attribute, and Renown comes from deeds, not from Rizz itself. |
+| 8 | Discovering and combining powers | A face-up Power Row of four from a shuffled deck. Winning a Discovery card lets you take one you qualify for. Four powers at most per hero. One card can carry a heroic and a villainous face. |
+| 9 | Balancing NPC roles and nemeses | Nemesis effects are symmetric (they hit the owner too), announced at round start before anyone bids, and usable once. The owner's edge is timing. Later the owner can cash the nemesis in with a final showdown for Renown. |
+| 10 | Villain pressure without one strategy | Each round the villain adds a Scheme card. Unclaimed, Doom rises. Claimed, the winner picks Foil (heroic) or Hijack (ruthless), so both alignments want the same card for different pay. Doom taxes Renown unless you burn Plot Armor; it never ends the game early. |
+| 11 | What fits on a phone | Six attributes as one badge, four powers, three relationship slots, three support cards, four counters (tokens, Plot Armor, Credits, Renown) and morality as a dial on the portrait. Board of five to seven cards in a grid; opponents as collapsed strips. |
+| 12 | Is scoring coherent? | Not as drafted; it is a point salad. Score deeds (headlines earned in play), small printed star values on what you built, three award categories drawn per game, and a share of the finale. |
+| 13 | Deckbuilding or tableau? | Tableau. No personal deck or hand. Variety comes from shared decks: which villain, which powers, which NPCs and opportunities turn up. Silas already called this on 2026-12-03: "It's a bidding game." |
+| 14 | Replace Villain Tactics? | Decided by the owner on 2026-12-03: Superfamous replaces it as the roadmap. It is a new game in its own namespace and route; the Villain Tactics code and routes stay untouched. |
+| 15 | What to cut | See "Cut or deferred" below. |
+
+## Rules v0.1 (what the experiment tests)
+
+**Setup.** Two to four players. Each is dealt two Origin cards and keeps one (two starting attribute levels and a small trait; the six existing origin sets are the source). Start with 3 Plot Armor, 2 Credits, morality 0. One NPC becomes the grand villain and takes a Scheme archetype. Three Award cards are revealed.
+
+**Round.** Reveal players + 3 opportunity cards and the villain's Scheme card. The Day Job is always open and never contested (one Credit per token), so nobody is ever locked out. Tokens per round: 3, 3, 4, 4, 5, 5, 6, 6. Everyone seals one bid: tokens split across cards (each card has a minimum of 1 to 3), with Plot Armor added to any card they are on. Reveal, resolve, take rewards, buy from the market, advance Doom.
+
+**Opportunity cards** are one type with a tag: Training (raise the printed attribute), Discovery (take a power), Recruit (draw three NPCs, keep one, assign a role), Patrol, Media, Market. Patrol, Media and Scheme cards offer a heroic and a ruthless resolution, chosen with one tap after winning; that choice is the only thing that moves morality.
+
+**Showdown.** Card's attribute + tokens + 2 per Plot Armor + power and NPC modifiers + one Clash die (faces 0, 0, 1, 1, 2, 3). Highest claims the card, second takes the runner-up reward, every loser gains a Grudge. A tie goes to the villain: nobody claims, Doom +1.
+
+**Plot Armor.** Returned if the card turns out uncontested. Otherwise spent. Also discarded to ignore a Doom strike, and worth double in the finale. Few sources during play.
+
+**Morality.** Runs from -5 to +5 in three readable tiers: Villain (-3 or lower), Antihero, Hero (+3 or higher). Tiers gate some powers and relabel roles (Sidekick or Henchman).
+
+**NPC roles.** Three slots in the experiment: Sidekick, Love Interest, Nemesis. Each NPC prints one effect per role. Love Interest is available only where the existing relationship data allows it.
+
+**Grand villain.** Any of the 48 characters paired with one of about six Scheme archetypes, plus one signature twist of their own. Round eight adds the Final Confrontation: all bids count together against a threshold that grows with Doom. Stop the villain and Renown is shared by contribution. Fail and the villain takes first place in the standings, with the players ranked behind them.
+
+**Psychic read (Precognition).** Twice per game. Phase A: everyone, the reader included, seals a full bid. Phase B: the server shows the reader one chosen opponent's sealed tokens (not their Plot Armor) and the reader may move up to two tokens. All readers act in Phase B at once from the Phase A snapshot. A reader who times out keeps the Phase A bid. The target learns afterwards that they were read. Phase B exists only in rounds where someone pays for a read, so ordinary rounds stay single-step.
+
+**Scoring.** Renown = headlines earned in play + star values on powers, NPCs and support cards + awards + finale share. Unspent Credits score nothing.
+
+## Cut or deferred
+
+- Personal decks, hands and card evolution (cut).
+- Nemesis's Partner and Super Team / Syndicate slots (held for Legacy, or added back if the experiment shows room; owner decision 1).
+- Injuries, relationship meters, loyalty, autonomous personal enemies (cut from Standard).
+- Separate patrol, quest, moral encounter and media systems (one Opportunity card type with tags).
+- Headquarters, lairs, sponsors, publicists, fan clubs, vehicles and artifacts as categories (one Support card type with a keyword).
+- 48 bespoke villain scenarios (48 characters over about six Scheme archetypes).
+- Credits are the first resource to cut if the simulation shows they are inert.
+
+## The experiment
+
+**E1, paper proof (no interface, no art).** A deterministic, seeded rules engine and five bot styles (specialist, generalist, engine builder, fame rusher, villain hunter), 10,000 four-player games per rules variant. Variants: Clash die on or off, Plot Armor refund on or off, tie rule, board size, Credits on or off, three slots or five. Proposed pass marks:
+
+- No bot style wins more than 35% or fewer than 15% of four-player games.
+- 30 to 60% of claimed opportunity cards involve a showdown.
+- The winner was not leading after round five in at least 25% of games.
+- Each attribute is the winner's highest in 10 to 25% of wins, and a Rizz-first bot beats no other single-attribute bot by more than five points.
+- Hero, antihero and villain winners each take at least 20% of wins.
+- A player gains nothing in fewer than 10% of player-rounds.
+
+**E2, first playable.** One human against one to three CPUs on a single screen, a full eight rounds, existing art only: 3 villain schemes, 12 NPCs with three role effects each, about 24 powers, about 24 opportunity cards drawn from Prom of Doom patrols and cases, a small support market and a text dossier at the end. Unlisted route. Pass marks: a learned game finishes in 20 minutes, and the board reads at 390 px wide without sideways scrolling.
+
+Silas plays E2 and decides (t-010). Only then do full content, production art, multiplayer and Legacy begin.
+
+## Decisions for Silas
+
+Nothing below blocks the experiment; each is a recommendation that stands unless redirected.
+
+1. Three relationship slots in Standard, with the other two held for Legacy.
+2. Score from deeds, star values, three awards and the finale; Credits worth nothing at the end.
+3. If nobody stops the villain, the villain takes first place and players rank behind.
+4. Tied showdowns go to the villain.
+5. The grand villain is any of the 48 over about six Scheme archetypes.
+6. Start from the dimensional painted style chosen for Villain Tactics on 2026-12-03, on the Krea 2 lane, and confirm it at the gate.
+7. The concept images named in the draft (Armello-style board, hillside sign) are not in either repo; t-007 needs them attached to #6475.
+
+## Baseline standard
+
+The new-creation baseline (front end, settings, global save, achievements, daily, weekly and evergreen quests, scrapbook, group chat, collectible art) is planned in the production milestones. Two constraints follow from the design: quests and achievements pay cosmetic and scrapbook rewards only, never an in-match advantage, and the collectible art is the souvenir dossier or comic cover of a finished hero.

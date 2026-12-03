@@ -1,0 +1,293 @@
+# Superfamous: successor to Villain Tactics (itself the merger of Prom of Doom and
+# Every Villain Tactics). Fresh task IDs; predecessor roadmaps stay intact in their
+# retired projects. Prove the fun first: nothing past t-010 starts without the owner.
+project: superfamous
+kind: software
+goal: >-
+  Deliver Superfamous, a 20-minute competitive superhero-celebrity board game of sealed bidding and character building, with CPU and asynchronous play, Legacy mode, original art and the full main-game standard, proven fun by a small experiment before production, then hand off to human playtests.
+notes_from_silas: |
+  2026-12-03 PT (verbatim): "This started as prom of doom and every Villain Tactic. That merged to Villain Tactics. That issue is now closed and we've created on GitHub Superfamous as a new roadmap. I want you to create that roadmap and update our GitHub issue, ideally keeping the best of the work we did on the original projects as we evolve into something new."
+  2026-12-03 PT (rough draft, verbatim): "Do not begin mass artwork production or full implementation based solely on this rough draft. First challenge the design, propose refinements and identify a small playable experiment that can demonstrate whether the game is genuinely fun."
+  2026-12-03 PT (rough draft, verbatim): "The goal is not to preserve every idea in this document. The goal is to find the strongest possible game. Prioritize strategic depth, simplicity, replayability, character individuality and enjoyment over feature count."
+  2026-12-03 PT (rough draft, verbatim): "Do not destroy existing implementations, assets or saves."
+  Agent reading: the design review is done (DESIGN-BRIEF.md) and the experiment is defined. Milestones m2 and m3 build that experiment with existing art only. t-010 is the hard owner gate; every production task waits on it and may be reshaped by it.
+  Master issue: https://github.com/silasfelinus/kind_robots/issues/6475
+  Design: DESIGN-BRIEF.md. Reuse: REUSE-AUDIT.md. First-filed draft: ISSUE-6475-ROUGH-DRAFT-2026-12-03.md.
+milestones:
+  - id: m1
+    title: "Design review, rules v0.1 and reuse audit"
+    weight: 10
+    status: not-started
+  - id: m2
+    title: "Paper proof: headless engine, bots and balance simulation"
+    weight: 15
+    status: not-started
+  - id: m3
+    title: "First playable: one-screen CPU match with existing art"
+    weight: 15
+    status: not-started
+  - id: m4
+    title: "Standard game: full rules, content and CPU"
+    weight: 20
+    status: not-started
+  - id: m5
+    title: "Asynchronous multiplayer, Legacy and persistence"
+    weight: 15
+    status: not-started
+  - id: m6
+    title: "Presentation, original art, main-game standard and playtest handoff"
+    weight: 25
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Verify the reuse audit against Kind Robots main and pick the experiment set"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      REUSE-AUDIT.md was built from the 2026-12-02 Villain Tactics audit without re-reading code. Verify each retain, adapt and archive row against current Kind Robots main and replace descriptions with real IDs and paths. Choose the experiment content by ID: 12 NPCs, about 24 powers from specialPowers.json, about 24 opportunity cards from patrols, night cases and mission offers, 3 grand villains from the eight masterminds. List queued Villain Tactics art jobs, keep renders that fit Superfamous cards and stop only work with no use here. Delete nothing.
+  - id: t-002
+    milestone: m1
+    title: "Confirm or redirect the design review"
+    status: needs-human
+    owner: null
+    passes: 0
+    stakes: reversible
+    soft_gate: true
+    gate_rechecked: 2026-12-03
+    note: >-
+      FOR SILAS: soft checkpoint, nothing is blocked on it. DESIGN-BRIEF.md answers the draft's fifteen questions and lists seven recommendations under "Decisions for Silas" (three relationship slots in Standard, scoring by deeds, the villain taking first place if unstopped, ties going to the villain, 48 villains over six scheme archetypes, the dimensional painted style, and the missing concept images). Each stands unless you redirect it; the experiment starts meanwhile.
+  - id: t-003
+    milestone: m2
+    title: "Build the deterministic sealed-bid rules engine"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Pure seeded TypeScript in a new utils/superfamous namespace, sharing no code with the Villain Tactics or Slime City engines. Implement rules v0.1: origins, token curve, opportunity board, sealed bids with minimums, showdown formula, Plot Armor refund when uncontested, runner-up rewards, Grudges, tie to the villain, morality tiers, power row and eligibility, NPC draft and role effects, Doom, finale and scoring. Every rule variant in the brief is a switch. Unit tests and replay from a seed and command log.
+  - id: t-004
+    milestone: m2
+    title: "Author the experiment content as data"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Data only, existing names and art: about 24 powers with attribute and morality requirements where each changes a rule instead of adding a number, 12 NPCs with one effect each for Sidekick, Love Interest and Nemesis, about 24 opportunity cards with heroic and ruthless resolutions adapted from Prom of Doom patrol and case text, 3 grand villain schemes with distinct global modifiers, about 12 support cards and 6 award cards. Love Interest availability follows the existing relationship data and consent contract.
+  - id: t-005
+    milestone: m2
+    title: "Implement the psychic read protocol and prove it leaks nothing"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003]
+    note: >-
+      Two-phase commit per DESIGN-BRIEF.md: everyone seals in phase A, readers see one opponent's sealed tokens and adjust at once in phase B from the same snapshot, a timeout keeps the phase A bid. Adversarial tests: an ordinary player never receives hidden data, a reader never sees another reader's adjustment or any Plot Armor, several psychics resolve in one extra step, and rounds without a read stay single-step.
+  - id: t-006
+    milestone: m2
+    title: "Run the bot simulation, tune and report"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-004]
+    note: >-
+      Five bot styles (specialist, generalist, engine builder, fame rusher, villain hunter) and a harness for 10,000 seeded four-player games per variant, plus two- and three-player runs. Compare the variants named in the brief (Clash die, Plot Armor refund, tie rule, board size, Credits on or off, three slots or five). Tune toward the pass marks in the brief and write SIM-REPORT.md with the numbers, the chosen rules, what failed and what to cut. If no variant passes, say so plainly and propose the redesign before any interface work.
+  - id: t-007
+    milestone: m3
+    title: "Design the one-screen tabletop for desktop, tablet and phone"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Layout studies where the board is the interface: opportunity grid, own tableau (attribute badge, four powers, three roles, three support cards, four counters, morality dial), collapsed opponent strips, token placement, sealed reveal and showdown states. Must read at 390 px wide without sideways scrolling and need no menus during play. Uses the concept images once Silas attaches them to the master issue.
+  - id: t-008
+    milestone: m3
+    title: "Build the first playable CPU match on an unlisted route"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005, t-006, t-007]
+    note: >-
+      One human against one to three CPUs for a full eight rounds on a single screen, using the tuned rules and the experiment content. Tokens are picked up and placed, bids reveal together, showdowns play as a three-beat comic panel written from templates by what decided them, and the game ends in a text dossier of the finished hero built only from the game log. Existing verified art only; no new renders, no entry in public navigation, no change to any predecessor route or save.
+  - id: t-009
+    milestone: m3
+    title: "Play it adversarially and write the experiment report"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008]
+    note: >-
+      Seeded full playthroughs at two, three and four players on phone, tablet and desktop sizes. Fix defects. Record match length, dead rounds, contested share, lead changes and which choices felt empty. Write EXPERIMENT-REPORT.md: what is fun, what is flat, recommended cuts and the open owner decisions, with the route and a short how-to-play for Silas.
+  - id: t-010
+    milestone: m3
+    title: "Owner gate: play the experiment and approve production"
+    status: waiting
+    gate_human: true
+    gate_rechecked: 2026-12-03
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009]
+    note: >-
+      FOR SILAS: hard gate. Play the experiment and read EXPERIMENT-REPORT.md. Decide go, redirect or stop, and settle the decisions in DESIGN-BRIEF.md. Full content, production art, multiplayer, Legacy and any public route wait on this, per your 2026-12-03 instruction not to begin mass artwork or full implementation from the rough draft alone. Agents fold your answer into this roadmap before starting m4.
+  - id: t-011
+    milestone: m4
+    title: "Complete the power deck"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010]
+    note: >-
+      Extend to the full discoverable set drawn from the 48 signature powers: single-attribute, two-attribute and morality-gated powers, heroic and villainous faces where the fiction supports it, and one fame power per attribute so Rizz is not special. Each power changes how a rule works. Re-run the simulation for dominant pairs.
+  - id: t-012
+    milestone: m4
+    title: "Complete the 48-character NPC deck and role effects"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010]
+    note: >-
+      Every roster character gets an effect for each approved role and a grand villain twist, with role labels that follow morality. Nemesis effects are symmetric, announced before bids and limited in use; each nemesis can be cashed in with a final showdown. Add the remaining roles if the owner approves them. Pair bonuses come from the authored rival and partner data. Consent and compatibility follow the narrator contract.
+  - id: t-013
+    milestone: m4
+    title: "Build the grand villain schemes, henchmen and finale"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010]
+    note: >-
+      About six scheme archetypes that each change the whole game (outbreak, occupation, spectacle, manipulation, chaos, corruption), mapped across the 48 characters with their own twist, events that escalate with Doom, henchman and lieutenant cards from the existing crews, Foil and Hijack resolutions and the final confrontation. Trailing players must not be able to hold the table hostage through Doom.
+  - id: t-014
+    milestone: m4
+    title: "Complete the opportunity deck, support market and awards"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010]
+    note: >-
+      At least 72 opportunity cards adapted from patrols, night cases, mission offers and district encounters, each with heroic and ruthless resolutions and a runner-up reward, plus media cards that carry the celebrity satire. A support market of one card type with keywords, and enough award cards that no two games score alike.
+  - id: t-015
+    milestone: m4
+    title: "CPU personalities, difficulty and full-content balance"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-011, t-012, t-013, t-014]
+    note: >-
+      CPU opponents with readable temperaments and three difficulty levels that never see hidden bids. Re-run the simulation across the full content at two, three and four players, fix runaway builds and dead cards, and update SIM-REPORT.md.
+  - id: t-016
+    milestone: m4
+    title: "Headlines, comic narration and the final dossier"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010]
+    note: >-
+      Deterministic headlines from recorded events during play and a closing dossier: identity, attributes, powers, alignment, cast, support, deeds and failures, Renown and placement. Optional generated narration and an optional generated portrait are built from the game log only and may not add an accomplishment that did not happen. The dossier is a souvenir with no effect on later games.
+  - id: t-017
+    milestone: m5
+    title: "Asynchronous sealed multiplayer"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-015]
+    note: >-
+      Server-owned sealed bids and resolution, account isolation, the live psychic protocol, turn timers with a default bid, reconnect, forfeit and rematch, and friend or open challenges following the Slime City challenge pattern without refactoring Slime City. Security tests that no client can read another player's sealed bid.
+  - id: t-018
+    milestone: m5
+    title: "Legacy mode"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-015]
+    note: >-
+      A longer self-contained run on the same rules, shaped after the Slime City Tower: a branching map, advanced powers, escalating antagonists, the extra relationship roles and relationship stories, several endings. Nothing mechanical carries from one run to the next.
+  - id: t-019
+    milestone: m5
+    title: "Saves, resume and settings"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010]
+    note: >-
+      Shared account save and resume for matches in progress and Legacy runs, guest fallback, reset with confirmation, and persistent settings for music, effects, text size, reduced motion and high contrast through the shared registries. Predecessor saves are never read, migrated or altered.
+  - id: t-020
+    milestone: m6
+    title: "Lock the art direction with a small style test"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010]
+    note: >-
+      A short test, not a catalogue: board, one opportunity card, one NPC card in each role, tokens and the SUPERFAMOUS hillside skyline, starting from the dimensional painted style on the Krea 2 lane. Painterly human heroes, Art Deco, restrained metal, no gacha gloss. Silas picks the look before any production round is queued.
+  - id: t-021
+    milestone: m6
+    title: "Produce the board, pieces, card frames and illustrations"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-020]
+    note: >-
+      Original art for everything on screen that existing art does not already cover: board and skyline, tokens, counters, markers, dice, card frames and backs, opportunity, power and support illustrations, and villain scheme plates. Reuse the roster portraits and predecessor paintings wherever they fit. No stock, placeholder or queued-only art counts as delivered.
+  - id: t-022
+    milestone: m6
+    title: "Tabletop animation, audio and the title front end"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-020]
+    note: >-
+      Animations for drafting, placing tokens, revealing bids, showdowns, power discovery, NPC recruitment and psychic reads that stay inside the board instead of opening screens. An illustrated title and front end with Play, Legacy, Scrapbook and Settings, original or rights-safe music and cues, and one unified entry in Kind Robots navigation once the owner approves a public route.
+  - id: t-023
+    milestone: m6
+    title: "Main-game standard: quests, achievements, scrapbook, chat and collectibles"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-016, t-019]
+    note: >-
+      Daily, weekly and evergreen quests, at least twelve achievements with original badges and award tests, a scrapbook of finished heroes, villains faced and endings, the front-end group chat room and collectible art, all through the shared registries. Rewards are cosmetic or scrapbook only and never change a match, so every game stays independent. The collectible is the hero's dossier or comic cover.
+  - id: t-024
+    milestone: m6
+    title: "Full adversarial, balance, security and device QA"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-017, t-018, t-021, t-022, t-023]
+    note: >-
+      Seeded adversarial matches and Legacy runs at every player count, every villain scheme and role, sealed-information security, saves, quests and achievements, accessibility and phone, tablet and desktop coverage. Fix material defects, record reproducible evidence and complete the main-game standard audit.
+  - id: t-025
+    milestone: m6
+    title: "Graduate Superfamous to playtest and close the master issue"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-024]
+    note: >-
+      When every agent-owned task is complete and the standard is verified: set lifecycle playtest and priority normal, keep the issue index entry, prefix the master issue with the human-testing flag, state that it is ready for human playtests with evidence and known nonblocking observations, and close it as completed. Publication and deployment stay separately gated.
