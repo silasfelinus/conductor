@@ -1781,3 +1781,13 @@ worker/kr-arcade-t116-finale-f8c3 at 7101603b adds persistent Golden Watering Ca
 
 Kind Robots #6461 merged 5563f7c906205904ecdaea23aed4ea4624634a2e. Exact head 08cbeba5 all 16 substantive checks successful (optional autofix skipped; one contract shard cancelled in an unrelated Monstrique step and passed on rerun). Golden Watering Cans, ordered-colour Great Storm eye, Rainbow Garden, normal/true credits and Second Season landed, and the continuous input-only campaign replay reaches credits after all 30 waves and 18 Spirit phases. Final repair: the Rain Catcher pilot follows real hail paths (wind, drift), spends umbrellas only on harmful stones and shares blooms across swarms; acceptance gates are unchanged. 12 of 14 sampled seeds finish locally. Rain Catcher Chromium test passed locally at 390/768/1440. No deployment verified.
 <!-- note:end t-116 -->
+
+## t-117 — Rain Catcher depth slice 4: Together and every day
+
+<!-- note:begin t-117 -->
+CABINETS.md section 19, Rain Catcher (Missile Command riff), slice 4 of 4: Together and every day. The upgrade is "Gardens of the World". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug rain-catcher). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+worker/kr-arcade-t117-modes-d39e6 at f1cbd26c implements independent simultaneous Two Sights through player frames, shared launchers and chains, ranked solo Classic Storm, date-seeded five-wave Daily Forecast with persistent attempt lock and best, persistent six-garden medal board, mode menu and registry maxPlayers/blurb/howTo. Added engine two-seat/daily/medal/ending probes and browser menu/sights snapshots. Require exact-head full campaign regression and all substantive checks, plus catalog companion PR, before done. No local runtime or deployment verified.
+
+kind_robots#6467 merged 22307003 at verified head c729cdb2, all substantive checks passed, actual Chromium job 144586976620 verified full-tour repeat, independent two seats, Classic Storm ending, daily determinism, persistent medals and 390/768/1440 captures. Catalog conductor#8395 merged 6f27e84d, all 22 latest checks passed. No deployment or physical playtest claimed.
+<!-- note:end t-117 -->
