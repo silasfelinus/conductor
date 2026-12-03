@@ -2186,3 +2186,11 @@ Owner-directed 2026-12-01 PT; see projects/slime-city/TOWER-ASCENT-2026-12-01.md
 
 Tower runs (floors, encounters, relics, slot-reel modifiers, server-verified climb reward) shipped via #6386, #6416 and #6430; t-107 rendered QA covered the Tower at four widths. Owner, 2026-12-03 PT: "A lot of those were already worked on. We are already public and I've approved it."
 <!-- note:end t-099 -->
+
+## t-075 — ANARKISS art redesign: goth glam dark-carnival cirque repaint of all 40 cards and 82 evolution stages
+
+<!-- note:begin t-075 -->
+Silas, 2026-11-30 PT: "less ringling bros, more cirque, more dark carnival, more glam, more butoh, more tattoos, more goth. All art approved at moderately high priority." Art is pre-approved; queued in art/ANARKISS-REDESIGN-ROUND-3.yaml (122 krea2 cells, priority 750, auto_submit); curate once renders land (check with scripts/enqueue_art_requests.py <ledger> --status). Each cell records current_image_id, the painting it would replace. "Some are ok": curate per slot, side by side with the current painting; replace where the redesign reads more goth, glam, butoh, tattooed or dark-cirque, keep the current painting where it already does or the new render fails (off-model, lettering, adult read). Wire replacements in kind_robots utils/slimeCity/artManifest.ts, record verdicts in anarkissArtCuration.json, and verify image delivery. Crew poster and boss portraits (ANARKISS-ROUND-1) are out of scope. No deployment, schema or economy change authorized.
+
+kind_robots#6431 merged green (squash aaeba8d4): all 122 ANARKISS-REDESIGN-ROUND-3 renders curated side by side with the current painting; 91 adopted, 31 keep current (24 slots already repainted by the 2026-12-02 design pass, Wrong Side of the Curtain renders empty, Final Benediction rendered a conventional couple instead of the briefed queer pair). Verdicts in utils/slimeCity/anarkissArtCuration.json roundThree.
+<!-- note:end t-075 -->

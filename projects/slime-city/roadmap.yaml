@@ -1244,27 +1244,16 @@ tasks:
   - id: t-075
     milestone: m2
     title: 'ANARKISS art redesign: goth glam dark-carnival cirque repaint of all 40 cards and 82 evolution stages'
-    status: ready
+    status: done
     stakes: reversible
     passes: 0
     depends_on: []
     playtest_iteration: true
-    owner: worker
     note: >-
-      Silas, 2026-11-30 PT: "less ringling bros, more cirque, more dark
-      carnival, more glam, more butoh, more tattoos, more goth. All art
-      approved at moderately high priority." Art is pre-approved; queued in
-      art/ANARKISS-REDESIGN-ROUND-3.yaml (122 krea2 cells, priority 750,
-      auto_submit); curate once renders land (check with
-      scripts/enqueue_art_requests.py <ledger> --status). Each cell records current_image_id, the painting it
-      would replace. "Some are ok": curate per slot, side by side with the
-      current painting; replace where the redesign reads more goth, glam,
-      butoh, tattooed or dark-cirque, keep the current painting where it
-      already does or the new render fails (off-model, lettering, adult
-      read). Wire replacements in kind_robots utils/slimeCity/artManifest.ts,
-      record verdicts in anarkissArtCuration.json, and verify image delivery.
-      Crew poster and boss portraits (ANARKISS-ROUND-1) are out of scope.
-      No deployment, schema or economy change authorized.
+      Silas, 2026-11-30 PT: "less ringling bros, more cirque, more dark carnival, more glam, more butoh, more tattoos, more goth.
+
+      Full history: projects/slime-city/HISTORY.md#t-075
+    updated: '2026-12-03T01:43:56+00:00'
   - id: t-076
     milestone: m4
     title: 'Deliver original illustrated achievements and settings controls on the Slime City splash'
@@ -1394,19 +1383,11 @@ tasks:
     passes: 0
     depends_on: []
     playtest_iteration: true
-    note: >-
-      Follow-up to t-080 (kind_robots#6285, merged 2026-12-01). The 20
-      mythic-wave cards show crew-art fallbacks until their paintings land.
-      Ledger projects/slime-city/art/MYTHIC-WAVE-T080.yaml (conductor#8292,
-      priority 1000, auto_submit, pre-approved) holds 60 krea2 cells: card,
-      L2 and L3 for each card. Check status with
-      scripts/enqueue_art_requests.py <ledger> --status, curate each slot
-      (on-model across L1/L2/L3, adults only, no lettering), wire the picks
-      into kind_robots utils/slimeCity/artManifest.ts under
-      slime-city/cards/<id> and slime-city/evolutions/<id>@2/@3, and verify
-      image delivery. Card names are provisional until Silas's card-by-card
-      review; regenerate a slot if a card is renamed or reworked. No
-      deployment, schema or economy change authorized.
+    note: |-
+      Follow-up to t-080 (kind_robots#6285, merged 2026-12-01). The 20 mythic-wave cards show crew-art fallbacks until their paintings land. Ledger projects/slime-city/art/MYTHIC-WAVE-T080.yaml (conductor#8292, priority 1000, auto_submit, pre-approved) holds 60 krea2 cells: card, L2 and L3 for each card. Check status with scripts/enqueue_art_requests.py <ledger> --status, curate each slot (on-model across L1/L2/L3, adults only, no lettering), wire the picks into kind_robots utils/slimeCity/artManifest.ts under slime-city/cards/<id> and slime-city/evolutions/<id>@2/@3, and verify image delivery. Card names are provisional until Silas's card-by-card review; regenerate a slot if a card is renamed or reworked. No deployment, schema or economy change authorized.
+
+      kind_robots#6431 merged green (squash aaeba8d4): 46 of 60 mythic-wave renders wired. 14 rejected (readable lettering, split panels, white bars, photoreal, nude read, children in a crowd) and re-queued in art/CARD-ART-REDO-2026-12-03.yaml (conductor#8373). Remaining: curate and wire those redo renders.
+    updated: '2026-12-03T01:43:57+00:00'
   - id: t-085
     milestone: m2
     title: "Apply Silas's card-by-card review notes (21 cards, Todos #1337-#1357)"
@@ -1431,15 +1412,11 @@ tasks:
     passes: 0
     depends_on: [t-085]
     playtest_iteration: true
-    note: >-
-      Follow-up to t-085. Ledger projects/slime-city/art/CARD-REVIEW-2026-12-01.yaml
-      holds 13 krea2 cells (card, L2, L3 for the four reworked cards and a
-      new Pogo Brat level one; Silas: "The art needs to be redone for this
-      one, at least level one"). Curate each slot, wire picks into kind_robots
-      utils/slimeCity/artManifest.ts (slime-city/cards/<id>,
-      slime-city/evolutions/<id>@2/@3) and verify image delivery. No
-      deployment, schema or economy change authorized.
-    updated: '2026-12-01T10:30:00Z'
+    note: |-
+      Follow-up to t-085. Ledger projects/slime-city/art/CARD-REVIEW-2026-12-01.yaml holds 13 krea2 cells (card, L2, L3 for the four reworked cards and a new Pogo Brat level one; Silas: "The art needs to be redone for this one, at least level one"). Curate each slot, wire picks into kind_robots utils/slimeCity/artManifest.ts (slime-city/cards/<id>, slime-city/evolutions/<id>@2/@3) and verify image delivery. No deployment, schema or economy change authorized.
+
+      kind_robots#6431 merged green (squash aaeba8d4): 11 of 13 card-review repaints wired. Ninth Life and Pogo Brat card faces did not read clearly adult and are re-queued in art/CARD-ART-REDO-2026-12-03.yaml (conductor#8373). Remaining: curate and wire those two redo renders.
+    updated: '2026-12-03T01:43:57+00:00'
   - id: t-087
     milestone: m2
     title: "Apply Silas's card review notes #1358-#1387 (30 cards, second batch)"
