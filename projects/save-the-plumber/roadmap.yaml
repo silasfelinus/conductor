@@ -376,14 +376,11 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: review
-    owner: worker
-    claimed_by: 20261203-plumber-meter-phases-6d8c1e
-    claimed_at: '2026-12-03T03:12:00Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-12-03T03:15:00Z'
+    updated: '2026-12-03T03:51:00Z'
     note: |-
       Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
 
@@ -530,6 +527,8 @@ tasks:
       Verified kind_robots#6439 merged at 1424befc4f6b86f9beecf7bb6c415dd9d7c78694 after 17 successful exact-head checks and one skipped autofix on e5880ef9b7fbfa21a5b33a8a0bcc7db0e2e35630. Maker job 143966645287 measured Copper Greenhouses 125.4s (previously 35.5s), no-death full route and ten-piston Wildwater regression passed. Partial t-021; Buried Meter and Pump Tower, art and device acceptance remain. Owner's new pacing direction: a roughly five-minute midworld course, four-minute finale, two short approximately 90-second courses and other courses 120-180 seconds. Separate expert timing from first-clear evidence. Production unverified.
 
       App commit 4bda5c3aedf50b9492322113ab72d65a32e65c35, planned branch worker/save-the-plumber-t021-meter-phases-6d8c1e. Adds four mandatory Buried Meter sectors: counterflow and crawl beams, sump descent and lift galleries, forced camera rail with varied bank heights, and pressure gallery with moving decks and vents. Inserts 800 columns before the preserved roller descent, adds three checkpoints, and updates full-route and rail release replays plus the entrance Wildwater lift selection. Scoped source diff inspected; runtime and measured timing pending CI. Partial five-minute pacing goal, not full acceptance.
+
+      KR #6445 merged, 18 successful exact-head checks. Maker job 143981919556 measures 180.5s, no-death replay, camera rail and original descent pass. Remaining roughly two minutes of distinct gameplay, Pump Tower, art and device acceptance. Head 77ddc2293e081c09d1cd854ff568044b616793b3, merge 9aba0f68d9a91a1940e547f8422350b20b122eea. Partial scope; production unverified.
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2–4: campaign segment acceptance"
@@ -584,11 +583,8 @@ tasks:
   - id: t-025
     milestone: m6
     title: "Gen-2 animation: pose-to-pose WAN sprite clips, atlases and animated cinematics"
-    status: review
-    owner: worker
-    claimed_by: 20261203-plumber-t025-pip-runtime-7db9a2
-    claimed_at: '2026-12-03T02:32:06.593Z'
-    updated: '2026-12-03T02:33:35.573Z'
+    status: ready
+    updated: '2026-12-03T03:51:00Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -603,6 +599,8 @@ tasks:
       Conductor #8369 merged d6811d98f8050e7aa54804154a4bb9a596eaf133; exact head 6f398a9625cb7589bcbc62bf61c3bf4c9c83f423 22 checks passed and two skipped. Python tests and lint passed. Private Pip atlas exporter ready; actual clip review, generated atlas and runtime delivery remain. Partial t-025.
 
       App commit 5157715ea739210d8d9cb174ba11f188916ecc48, planned branch worker/save-the-plumber-t025-pip-runtime-7db9a2. Runtime accepts only reviewed Pip atlas manifests at /save-the-plumber/pip-motion.json paired with pip-motion.webp; validates pinned six source IDs, dimensions, contiguous ranges and 16fps clips. Idle/run/climb loop; jump and landing follow physics; retains existing painted/action fallback when absent, invalid, mounted, swinging, crouching or using specials. Regression checks manifest rejection, frame mapping and headless fallback. Source verified against Git blobs; CI pending. Actual art review, atlas export and delivery remain outstanding. Partial t-025.
+
+      KR #6440 merged with 19 successful exact-head checks. Runtime support shipped; source curation, atlas delivery and other heroine/enemy animation remain. Head ecd1a7c9167e5ce4bee97f9401c08c35252b8926, merge 25ae8dca523b0ff1aa3e8e0928b218bd19d26532. Partial scope; production unverified.
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
     status: ready
