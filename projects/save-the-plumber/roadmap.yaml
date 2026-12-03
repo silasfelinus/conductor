@@ -773,6 +773,8 @@ tasks:
       Conductor branch worker/save-the-plumber-t-031-market-6c83af at 011d8d3e2ad7d828eac1ffb6de7fd20ca79d5343 adds auto-submit Krea 2 market art ledger with a painted fish stall and full/empty Gurgle barrel poses, exact runtime destinations. Kind Robots same branch at 0c627b312e9b945f22008b42977f447168cedd84 draws the stall behind gameplay (omits it in high contrast) and swaps barrel sprites on hatch, preserving fallback and live bubble cue. Audited existing ledger keys and scoped diffs. Render, keeper review, delivery, CI and device evidence pending; no ArtJob IDs yet. Partial t-031; duration and art acceptance remain. Both PRs must be reconciled before returning to ready.
 
       Verified both paired PRs merged: conductor#8323 at 72508cbd4ab2eff48bdcb140d714fad60dc92196, head e8b1071773295b596378d8c38612c5868a2a4773 (24 success, 3 skipped); kind_robots#6332 at 616d205a7c32d8589aeeaea6cc83f5b461840182, head 4a9377d80e28e24f35f206524706048dc8835b89 (19 success, 1 skipped). Market and barrel art ledger and runtime hooks delivered; render/keeper/delivery receipts, duration and device evidence remain. Production unverified.
+
+      2026-12-03 PT: Reviewed the FLOATING-WHARVES-MARKET renders (stall 80365/284029, full barrel 80366/284030, empty barrel 80367/284031); all three KEEP, verdicts in the ledger. kind_robots#6458 pins them as opt-in art-deliver keys (marketStall, rainBarrelFull, rainBarrelEmpty) and mirrors the empty barrel so the spigot stays on the left at hatch. Remaining: after deploy, art-deliver those keys (dry-run first) and verify in-stage; level length toward the 4 min target; device evidence. No new scope.
     updated: '2026-12-02T02:08:45Z'
   - id: t-032
     milestone: m6
