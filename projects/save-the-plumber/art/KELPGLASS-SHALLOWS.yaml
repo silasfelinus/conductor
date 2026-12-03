@@ -1,0 +1,54 @@
+# Kelpglass Shallows t-032: original painted glass kelp, sunken-wreck planks and air-bell interior.
+# Runtime destinations under /images/arcade/save-the-plumber: tiles/<key>.webp for the two textures,
+# props/<key>.webp for the bell (kind_robots KELPGLASS_ART, #6464). Each keeps its code-drawn fallback
+# until a reviewed keeper is delivered to that exact URL. No render, review or delivery claimed yet.
+round: save-the-plumber-kelpglass-shallows
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 100
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: kelpglass-glass-kelp
+  entity: tile
+  title: Kelpglass Shallows glass kelp texture
+  size: 512x512
+  seed: 83141
+  negative: text, letters, logo, watermark, interface, characters, creatures, fish, frame, border, vignette, perspective,
+    horizon, photorealism, visible seams
+  prompt_prose: A seamless tileable square texture of translucent sea-glass kelp for an original hand-painted storybook
+    platformer, covering the whole image edge to edge. Tall vertical ribbons of glassy aqua and jade kelp with pale
+    mint highlights along each frond's spine, small round air bubbles caught between ribbons, soft teal shadows,
+    flat orthographic view with no horizon and no single focal point, wraps cleanly on every edge, warm saturated
+    painterly animation style, readable when shown as a narrow column sixteen pixels wide.
+- key: kelpglass-wreck-planks
+  entity: tile
+  title: Kelpglass Shallows sunken wreck hull planks
+  size: 512x512
+  seed: 83142
+  negative: text, letters, logo, watermark, interface, characters, creatures, frame, border, vignette, perspective,
+    horizon, whole ship, photorealism, visible seams
+  prompt_prose: A seamless tileable square texture of weathered sunken ship hull planks for an original hand-painted
+    storybook platformer, covering the whole image edge to edge. Horizontal water-darkened oak boards in teal-brown
+    and driftwood grey, dull copper nail heads, small barnacle clusters and a few soft green algae streaks, flat
+    orthographic view with no horizon, wraps cleanly on every edge, warm saturated painterly animation style, medium
+    contrast so the heroine and hazards read clearly in front.
+- key: kelpglass-air-bell
+  entity: prop
+  title: Kelpglass Shallows air-bell interior
+  size: 1024x576
+  seed: 83143
+  negative: text, letters, logo, watermark, interface, people, characters, creatures, water filling the room, exterior
+    view, cropped, photorealism, perspective distortion
+  prompt_prose: The dry interior of an old brass diving bell pocket under the sea, seen flat from the side as a painted
+    backdrop covering the whole image for an original hand-painted storybook platformer. Riveted curved brass walls
+    with a green patina, a warm glowing oil lamp hanging from a hook, coiled air hose, a small round porthole showing
+    blue water and drifting bubbles, a pale wooden floor rail along the bottom edge, empty and unpeopled, gentle
+    subdued contrast so gameplay in front remains readable, warm saturated painterly animation style.
