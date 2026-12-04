@@ -1,8 +1,0 @@
-version: 1
-project: save-the-plumber
-task: t-024
-operation: review
-session: 20261204T041600Z-plumber-export-4f9ce7
-updated: '2026-12-04T04:19:00Z'
-note: >-
-  Conductor commit ae3658d4a946364d1e13ea2b9ea00b74e6033315, planned branch worker/save-the-plumber-t024-export-review-4f9ce7. Root cause: exporter requires nonexistent top-level verdict rather than canonical review.krea2; synthetic tests invented verdict and preflight never checked write eligibility. Read exact lane review, reject malformed/rejected reviews or bogus verdict, test real committed ledger, restore full YAML-safe KEEP receipts. Existing manual explicit approval, exact private job/image IDs, no overwrite and hash checks unchanged. CI pending, no production write performed. Partial t-024.

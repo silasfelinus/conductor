@@ -436,10 +436,10 @@ tasks:
   - id: t-024
     milestone: m6
     title: "Gen-2 art round 1: overworld maps, far skies, arrival vistas, level types, Pip key poses"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
-    updated: '2026-12-04T04:16:00Z'
+    updated: '2026-12-04T04:19:00Z'
     note: |-
       art/GEN2-ROUND-1.yaml (36 subjects x krea2/zimage = 72 cells) submitted 2026-10-22 through scripts/sweep_art_ledgers.py (auto_submit). Done when every cell is DONE, reviewed in the ledger (keep/reroll with a reason) and the keepers are exported to the media host for t-011/t-021.
       2026-10-22 review of the first 14 renders: the Z-Image overworld maps are excellent (SMB3-style painted maps with empty clearings, a fortress, cottage and waterfall trail); far skies and arrival vistas also keep. Next: when the round is DONE, review the rest in the ledger, export keepers to the media host, and author per-map node coordinates matched to each plate's clearings so savePlumberOverworld.ts draws the painted map instead of the code-drawn land.
@@ -477,6 +477,8 @@ tasks:
       Recovered interrupted visual-review evidence from kind_robots#6481 and #6482. Both code fixes merged on green exact-head checks (b3ab0959 and 61f26c18). Prior reviewers inspected the exact two ArtImages and kept both; actual cabinet test at 390/768/1440 with those source images reported no page errors and visible backdrop through wheel spokes. Record the prior reviewer verdicts in the ledger; delivery and hash proof remain, not a completion. No new render or publication.
 
       Conductor #8404 merged fad462929f6e87f8a51e92839dd8e46a1c2673d2; all 22 substantive exact-head checks passed, two skipped. Both prior-agent KEEP verdicts are now canonical. Remaining delivery requires existing manual export workflow explicit approval and actual source/destination hash verification; no production write performed. Other art-round items remain. Partial scope.
+
+      Conductor commit ae3658d4a946364d1e13ea2b9ea00b74e6033315, planned branch worker/save-the-plumber-t024-export-review-4f9ce7. Root cause: exporter requires nonexistent top-level verdict rather than canonical review.krea2; synthetic tests invented verdict and preflight never checked write eligibility. Read exact lane review, reject malformed/rejected reviews or bogus verdict, test real committed ledger, restore full YAML-safe KEEP receipts. Existing manual explicit approval, exact private job/image IDs, no overwrite and hash checks unchanged. CI pending, no production write performed. Partial t-024.
     owner: worker
     claimed_by: 20261204T041600Z-plumber-export-4f9ce7
     claimed_at: '2026-12-04T04:16:00Z'
@@ -675,7 +677,7 @@ tasks:
   - id: t-032
     milestone: m6
     title: "Gen-2 2-2: Kelpglass Shallows"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -701,14 +703,13 @@ tasks:
       2026-12-03 PT: Conductor art/KELPGLASS-SHALLOWS.yaml queues three auto-submit Krea 2 subjects (glass-kelp texture, wreck hull planks, air-bell interior) for the paired runtime hooks in kind_robots#6464 (head 7d4caa67): kelp stalk cells and the wreck's own blocks fill with the painted textures, the bell interior draws behind its dry pocket, high contrast and missing art keep the code fills. No ArtJob IDs, review or delivery yet. Remaining: render review and delivery, course length toward 4 min, device evidence. Partial scope.
 
       App commit e3a7a1391cac87e4f31941be0aeca2c84f5f1779; planned branch worker/save-the-plumber-t032-reef-84f2b. Expands Kelpglass from 250 to 790 columns with three reef passages, alternating current lanes, kelp gates and a drowned stone arcade. Existing bell, wreck, vents, Gear and Low Tide remain coordinate-stable. Shared real-input course route traverses all added gates; asserts minimum 90-second measured traversal as partial pacing improvement. CI pending. Three art jobs 80947/80948/80949 are DONE, awaiting actual review and delivery. No completion claimed.
-    updated: '2026-12-04T02:52:00Z'
-    owner: worker
-    claimed_by: 20261204T024900Z-plumber-kelp-84f2b
-    claimed_at: '2026-12-04T02:49:00Z'
+
+      KR #6486 merged d0a84962e527df1419e5da8c15d4b265a7fd81d3; exact head 82ac308e930f540a196e945a7b78fe12770da9b1 all 19 substantive checks successful, autofix skipped. Maker run 47255668278 reports 6542 ticks / 109.0 s real-input clear with Gear (previously 54.5 s), 74.2 s shelf-to-goal, 12.8 s Low Tide dry segment. Three reef passages now verified in gameplay. Partial scope; remaining pacing allocation, original art delivery and actual-art device evidence. Production unverified.
+    updated: '2026-12-04T04:20:00Z'
   - id: t-033
     milestone: m6
     title: "Gen-2 2-3: Glassboat Boneyard"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -726,7 +727,9 @@ tasks:
       Verified kind_robots#6303 merged at c177eef532689a6dd983c5fe0921ec19791ec2bc, exact head 169aef0dccc5a79e0d459198f3664253cdcd629d. Mounted driftwood/raft route and anti-farming fix merged; 19 successful exact-head checks including prune, one skipped. Remaining Ghost Fleet Sails, course length, painted art and device evidence. Partial scope; production deployment unverified.
 
       Verified kind_robots#6438 merged at 405c037edb4bd7ddfc8973c2a065dc0b18f737bf; exact head c4cc0d9c4df9d7843a156c47857318e46585c474 had 18 successful completed checks and one skipped. Delivered the 2-3 Wildwater "Ghost Fleet Sails": the Wild Tap in the crow's nest refloats four ghost ships that sail east in a ship-to-ship auto-scroll (camera rail), each sinking in turn; the flagship carries her under the Wild Pearl (col 190 row 1). Missing the fleet ends Wildwater unspent and re-armable; a fall from it is not a death. New real-input regression verifyCabinetSavePlumberGhostFleet in the Save Plumber contract workflow. Same PR raised the achievements suite pilot budget to 240 s because #6425's longer 1-1 (124.6 s) had turned it red on main. Partial scope, back to ready. Remaining: course length toward 4.5 min, painted hull/nest/fleet art and device evidence. Production deployment unverified.
-    updated: '2026-12-04T04:22:00Z'
+
+      Paired commits: Kind Robots 90a9fd6ffabc380946399e3c20ce9cd7ad4e681d, Conductor ecd4d35943d3e7a9fa36847682a9db90fb2adb2e; planned branch worker/save-the-plumber-t033-boneyard-art-84f2b. Adds three private original material requests for beached hull, crow's-nest wicker and spectral ship hull; runtime uses exact matching texture paths with existing geometry/high-contrast fallbacks. Tests assert path isolation and no unreviewed delivery keeper. Scoped diffs inspected; CI, render, review, delivery and device evidence pending. No new gameplay or completion claimed.
+    updated: '2026-12-04T04:25:00Z'
     owner: worker
     claimed_by: 20261204T042200Z-plumber-boneyard-art-84f2b
     claimed_at: '2026-12-04T04:22:00Z'
