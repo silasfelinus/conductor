@@ -796,7 +796,7 @@ tasks:
   - id: t-036
     milestone: m6
     title: "Gen-2 2-f: Barnacle Bulwark"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -809,25 +809,23 @@ tasks:
       KR #6514 merged at a74f0ccd47a830c20a7bcb019530c9f1d9275ebb after 18 exact-head successes on d7bf18729cb2164278ddbd9836133bf887df794c and skipped autofix. Maker run 47331348443 logs confirm actual-input tap, climb, Pearl and safe return, with death reset and existing fort tide contracts passed. Partial scope: remaining boss drain/crate pop, rising-water shaft, pacing, original art and device acceptance. Production unverified.
 
       KR commit fac8f3365b348ee0179502077c7cfb3e39f6fbc2 on worker/save-the-plumber-t036-bosun-d2b7c9 adds two-clack lunge, plugged drain with three rising water rows, dry crate supply and crate-only recovery damage, drain on hit, and fortress-not-world-boss progression distinction. Existing real-input fort replay extended through three crate hits and no-power clear. Scoped diff inspected; runtime CI pending. Partial: rising-water shaft, pacing, art and device acceptance remain. Predictive autopilot keeps existing boss path pending actual-input timing evidence.
-    updated: '2026-12-04T12:47:00Z'
-    owner: worker
-    claimed_by: 20261204T124100Z-plumber-bosun-d2b7c9
-    claimed_at: '2026-12-04T12:41:00Z'
+
+      KR #6520 merged at 42a440667373284abe468e46a489b31c6af4b609; exact head a7e82ecd961e93279437b88fb344254cdcb8e6ce had 18 successful checks and skipped autofix, including maker job 145076867443 with actual-input Bulwark contract green. Boss drain and crate fight delivered. Partial; shaft escape, pacing, original art and device acceptance remain. Production unverified.
+    updated: '2026-12-04T21:19:00Z'
   - id: t-037
     milestone: m6
     title: "Gen-2 2-castle: Tidal Drydock"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
       Canonical beat sheet: GEN2-WORLDS.md 2-castle; extend Gen-1 spine 2-4 without confusing it with node ID 2-castle. 2-castle Tidal Drydock (castle, Gen-1 2-4, 6 min). Board the dry-docked ship. Mid: the gangway. Secret: the Gear is under the keel. Wildwater, "Hull Roll": the ship rolls over, and she runs along the keel while the deck becomes the ceiling. Boss Captain Barnaclejack: his anchor glows before it swings, and the tide always pulls the same way. In phase two the tide tilts the whole arena. In phase three the dock floods. Gurgle waits outside, but the Tidecoat shines here. Test: the boss. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
       KR commit 45ae83cf3fc5dc3b50132134fc9e66971f389a0a on worker/save-the-plumber-t037-keel-7d9ae1 moves the Golden Gear from the upper ledge to a sealed under-keel pipe room near the existing gangway checkpoint, with two cargo tokens and paired return. Gurgle waits outside the castle when traveling with Pip. Adds dedicated real-input secret replay from checkpoint fixture, token repeat protection, companion waiting/death regression, and CI wiring. Static geometry and three-file diff inspected; runtime CI pending. Partial task; authored Hull Roll, full castle boss phases, pacing, original art and device acceptance remain.
-    claimed_by: 20261204T122300Z-plumber-drydock-7d9ae1
-    claimed_at: '2026-12-04T12:23:00Z'
-    updated: '2026-12-04T12:29:00Z'
+
+      KR #6518 merged at 1f55964178b24e647e5824ecf63d5a9ffc0607d9; exact head 45ae83cf3fc5dc3b50132134fc9e66971f389a0a had 18 successful checks including branch prune and skipped autofix. Maker job 145052563036 confirms under-keel pipe, Gear, return and Gurgle wait. Partial; Hull Roll, full boss phases, pacing, original art and device acceptance remain. Production unverified.
+    updated: '2026-12-04T21:20:00Z'
   - id: t-038
     milestone: m6
     title: "Gen-2 Tideglass Marina: world integration and acceptance"
