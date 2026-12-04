@@ -63,7 +63,7 @@ The risk is the weight around the core. The draft has eleven opportunity types, 
 
 **Morality.** Runs from -5 to +5 in three readable tiers: Villain (-3 or lower), Antihero, Hero (+3 or higher). Tiers gate some powers and relabel roles (Sidekick or Henchman).
 
-**NPC roles.** Three slots in the experiment: Sidekick, Love Interest, Nemesis. Each NPC prints one effect per role. Love Interest is available only where the existing relationship data allows it.
+**NPC roles.** Three slots in the experiment: Sidekick, Love Interest, Nemesis. Each NPC prints a base effect and a reinforced bonus per role; two tokens from a bid reinforce one of your own filled roles for good. Love Interest is available only where the existing relationship data allows it.
 
 **Grand villain.** Any of the 48 characters paired with one of about six Scheme archetypes, plus one signature twist of their own. Round eight adds the Final Confrontation: all bids count together against a threshold that grows with Doom. Stop the villain and Renown is shared by contribution. Fail and the villain takes first place in the standings, with the players ranked behind them.
 
@@ -118,9 +118,24 @@ Why it suits the design: a Top Friends list is public by nature, so every rival'
 
 Top 4 is the Standard cast: Sidekick, Love Interest, Nemesis and the Grand Villain, who is in everyone's list from the start. Top 8 is Legacy: the same four plus the Nemesis's Partner and a three-person Super Team or Syndicate. This matches decision 1.
 
-**Correction (Silas, 2026-12-03 PT, evening):** "You went a little overboard with friend rankings and roles switching. We want the design of MySpace, but a role is a role. Unless it gets swapped around by someone with mind control powers or something. Don't overcomplicate a drafting game, is all I'm saying, we already have a lot of moving parts"
+**Correction (Silas, 2026-12-03 PT, afternoon):** "You went a little overboard with friend rankings and roles switching. We want the design of MySpace, but a role is a role. Unless it gets swapped around by someone with mind control powers or something. Don't overcomplicate a drafting game, is all I'm saying, we already have a lot of moving parts"
 
 So the friends list is a look and nothing more. A role is fixed once someone takes it. There is no ranking, no cost for changing the cast and no reordering. The earlier proposals for ranked slots and for a cost on dropping a friend are withdrawn. The only way a role moves is a rare power that says so, such as mind control swapping two of a rival's roles. Renown still shows as a fan count, which is presentation only.
+
+### Reinforcing a role (owner direction, 2026-12-03)
+
+Silas, verbatim: "We should have a mechanic where allocating resources in draft to a friends role should upgrade it, and each npc should have an upgraded bonus if the role has been reinforced."
+
+A role is still a role. Reinforcing does not move anyone; it makes the role they hold stronger.
+
+- **How.** In a sealed bid a player may put Action Tokens on one of their own filled roles. Draft cost: two tokens. Nobody else can bid on your cast, so it resolves like the Day Job, with no showdown.
+- **What it does.** The role becomes reinforced for the rest of the game. One step, not a ladder of levels.
+- **Two lines per role.** Every character prints a base effect and a reinforced bonus for each role they can hold. The reinforced line is a bigger version of the base line, so there is nothing new to learn. Example, Strength sidekick: "Once a round, win a tied Strength showdown" becomes "Once a round, win any tied showdown."
+- **Limits.** The Grand Villain slot cannot be reinforced. A role swapped by a power such as mind control keeps or loses its reinforcement as that power says; the draft default is that reinforcement stays with the slot.
+- **Why it earns its place.** It gives a late-game use for tokens that is about the cast a player chose, and it makes the choice of who to recruit matter twice.
+- **What the simulation must watch.** This is a second uncontested place to put tokens, next to the Day Job. If bots reinforce instead of contesting, the contest rate drops and the game gets quieter. E1 reports the reinforce rate and the contest rate with and without it, and tunes the cost. If two tokens is too cheap, the fallback is to allow reinforcing only on Recruit cards.
+
+The 30 draft reinforced lines (five roles by six attributes) are placeholders in the Kind Robots deck, to be replaced per character under t-012.
 
 ## Becoming someone: starter pick and three forms (owner direction, 2026-12-03)
 
@@ -151,7 +166,7 @@ Silas, verbatim: "Another idea: the game starts with the user picking from a cho
 - *Sameness.* Countered by the open powers: at each form a player chooses between their own power and what is in the row.
 - *Never transforming.* A game where a player never changes form feels bad, so the second form must be close to certain.
 
-**The power pool** (Silas, 2026-12-03 PT, evening: "That gets us a starter pool of 48 level 1 powers, level 2, and level 3. I think we should aim double that list for 300-ish total powers").
+**The power pool** (Silas, 2026-12-03 PT, afternoon: "That gets us a starter pool of 48 level 1 powers, level 2, and level 3. I think we should aim double that list for 300-ish total powers").
 
 | Source | Count | State |
 | --- | --- | --- |
@@ -180,6 +195,7 @@ Nothing below blocks the experiment; each is a recommendation that stands unless
 9. Settled by Silas 2026-12-03: every character has a level 1, 2 and 3 power, open to others when nobody plays that character. Still open: the split of the second 150 powers (72 power-pool, 72 affinity-pool, 12 wild) and building all 300 from about twenty effect patterns.
 10. Powers are offered in a short face-up row per level; Discovery cards go, since forms now grant powers.
 11. The second form looks the same for heroes and villains; only the third form splits by morality.
+12. Reinforcing a role is one permanent step for two tokens, uncontested, and the Grand Villain slot is excluded. The simulation tunes the cost.
 
 ## Baseline standard
 
