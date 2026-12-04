@@ -1,0 +1,13 @@
+# Shared turn-based multiplayer foundation (2026-12-04 PT)
+
+Owner requested a shared infrastructure for Space Couch and Deepheart, not shared game rules. Canonical implementation owner: game-of-captains/t-050; Deepheart uses the same interface and must not build a second lobby/service. Audit existing Kind Robots Slime City PvP endpoints and Superfamous seeded match/private-view code before deciding what is reusable; don't couple unrelated games to their schemas. Keep stable game slugs and classic routes/save formats. Initial scope 2–4 seats, CPU, local pass-and-play and authenticated online invite/private match. Prototype synchronous play with asynchronous persistence; support turn-based resume and rematches without requiring a websocket or public matchmaking.
+
+## Contract
+Pure typed per-game rules adapter: create(seed, rulesVersion, contentVersion, seats), legalActions(state, actor), apply(state, actor, command), playerView(state, viewer), terminalResult(state), CPU choice from legal information only. Shared generic command envelope with match ID, seat identity derived from auth, expected revision and idempotency key. Server owns authoritative RNG, state transition, revision, turn ownership, hidden information and scoring; clients receive only redacted views. Store durable snapshot and event log (or equivalent existing safe persistence), transactional compare-and-swap, bounded retries, no double reward, no cross-game access, explicit version compatibility. Keep game-specific rules and content registries isolated; never leak seed while unrevealed decks depend on it. Freeze content versions per match, allow seed replay after conclusion or authorized debug. No secrets or destructive DB migration. Reuse account/quest services where applicable; match state is not classic save data.
+
+## Milestones
+1. Audit reusable existing code and define contract, deterministic fake adapter tests, game/seat authorization and hidden state tests.
+2. Each game supplies a headless rules engine and CPU; local CPU/hotseat slice exercises same commands and private view.
+3. Shared server persistence, lobby/invite, join, start, resume, reconnect, resign, rematch and idempotent completion. Test concurrent/duplicate commands, wrong seat/game, stale revision, invalid command, hidden deck/hand/alien projection, disconnected client and CPU parity.
+4. Game-specific board, tutorials, match history, settings, accessibility and art, playtest against CPU and human seats. Existing account save and quests remain compatible.
+Use existing server/store/UI conventions, additive migrations only if required, no new top-level channel. No production deployment or public release authorization from this brief.

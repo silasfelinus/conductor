@@ -52,23 +52,37 @@ notes_from_silas: |
   its pending review rather than editing another worker's branch.
   Master issue: https://github.com/silasfelinus/kind_robots/issues/4182
   Definitive new design brief: DESIGN-BRIEF.md
+  2026-12-04 PT: Owner requested multiplayer remix retaining original as Classic Solo. Couch seats and attachments materially affect recruitment and strategy; separate captain, redshirt, crew, planet, casino, other encounter and hidden alien decks. Seed fresh colorful characters and events. Shared foundation with Deepheart. See MULTIPLAYER-BRIEF.md and MULTIPLAYER-FOUNDATION.md. New finite development phase, no deletion of classic saves or art.
+
 milestones:
   - id: m1
     title: "FOUNDATION - cast, lore, choice systems"
-    weight: 20
+    weight: 8
     status: done
   - id: m2
     title: "PLAYABLE - console experience and deterministic engine"
-    weight: 35
+    weight: 14
     status: done
   - id: m3
     title: "CONTENT - story, encounters, endings and delivered art"
-    weight: 30
+    weight: 12
     status: done
   - id: m4
     title: "QUALITY - adversarial playtests, full coverage, acceptance"
-    weight: 15
+    weight: 6
     status: done
+  - id: m5
+    title: "Multiplayer foundation and expedition prototype"
+    weight: 20
+    status: not-started
+  - id: m6
+    title: "Expedition content, online and illustrated board"
+    weight: 25
+    status: not-started
+  - id: m7
+    title: "Balance, art delivery and playtest readiness"
+    weight: 15
+    status: not-started
 tasks:
   - id: t-001
     milestone: m2
@@ -797,3 +811,91 @@ tasks:
       gap: consequence keys never commissioned are every warp-e1, e2, e3 and e7 outcome (24) and the
       failure outcomes for warp-b1 through d3 (27). Queue them or record that the fallback is
       intentional.
+
+  - id: t-050
+    milestone: m5
+    title: "Shared seeded multiplayer adapter and transport audit"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    source: silas-2026-12-04
+    note: >-
+      Own the shared foundation in MULTIPLAYER-FOUNDATION.md. Audit Slime City PvP and Superfamous private views; ship a small reusable deterministic command/seat/view adapter and test fake games, hidden information, revisions and legal CPU actions. Share actual interface with Deepheart/t-020. No classic route or save changes.
+
+  - id: t-051
+    milestone: m5
+    title: "Headless couch expedition rules, seats, upgrades and CPU"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    source: silas-2026-12-04
+    note: >-
+      Build a pure seeded game engine and CPU with occupied-seat limits, recruitment, modules, costs, encounter resolution, rewards and end scoring. Test complete games and competing strategies; use MULTIPLAYER-BRIEF.md prototype parameters.
+
+  - id: t-052
+    milestone: m5
+    title: "Seeded encounter deck prototype and original character effects"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    source: silas-2026-12-04
+    note: >-
+      Author distinct captain, redshirt, crew, planet, casino, other encounter, hidden alien and couch upgrade decks; reuse existing assets and data, typed effects and stable IDs. Test reproducible variety and legal card effects.
+
+  - id: t-053
+    milestone: m6
+    title: "Shared authenticated online match service and reconnect"
+    status: blocked
+    stakes: reversible
+    passes: 0
+    depends_on: [t-050]
+    source: silas-2026-12-04
+    note: >-
+      Implement reusable invite/join/start/turn/resume/resign/rematch persistence, authenticated seat ownership, revision/idempotency and filtered views, using existing safe infrastructure. Add race, wrong-seat and hidden-state regression tests. Coordinate Deepheart online integration.
+
+  - id: t-054
+    milestone: m6
+    title: "Space Couch launcher, local CPU and illustrated expedition board"
+    status: blocked
+    stakes: reversible
+    passes: 0
+    depends_on: [t-050, t-051, t-052]
+    source: silas-2026-12-04
+    note: >-
+      Keep Classic Solo route and save; add CPU and hotseat match choices, tutorial, settings and achievements. Render the couch with occupied seats, actual attached modules, encounter decks and rival couches. Add deck admin review and art requests; no scrolling page.
+
+  - id: t-055
+    milestone: m6
+    title: "Space Couch online integration and complete match lifecycle"
+    status: blocked
+    stakes: reversible
+    passes: 0
+    depends_on: [t-053, t-054]
+    source: silas-2026-12-04
+    note: >-
+      Use shared server adapter with human and CPU seats, private alien draws, lobby, resume, rematch, saves and result handling. Exercise two authenticated seats and CPU parity.
+
+  - id: t-056
+    milestone: m7
+    title: "Expand, balance and deliver unique expedition artwork"
+    status: blocked
+    stakes: reversible
+    passes: 0
+    depends_on: [t-054]
+    source: silas-2026-12-04
+    note: >-
+      Simulate seed diversity and strategies, expand all decks beyond first slice, cure runaway capacity and repetitiveness; commission missing rendered cards and modules and verify actual integration. Preserve outstanding classic art tasks.
+
+  - id: t-057
+    milestone: m7
+    title: "Space Couch new-mode playtest handoff"
+    status: blocked
+    stakes: reversible
+    passes: 0
+    depends_on: [t-055, t-056, t-047, t-048, t-049]
+    source: silas-2026-12-04
+    note: >-
+      Verify classic compatibility, full CPU/human game, quests, achievements, sound, tutorial and viewport layout. Confirm no missing assets or open agent work; return to playtest/normal and close master issue only after evidence.
