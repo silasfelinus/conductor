@@ -796,7 +796,7 @@ tasks:
   - id: t-036
     milestone: m6
     title: "Gen-2 2-f: Barnacle Bulwark"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -811,7 +811,9 @@ tasks:
       KR commit fac8f3365b348ee0179502077c7cfb3e39f6fbc2 on worker/save-the-plumber-t036-bosun-d2b7c9 adds two-clack lunge, plugged drain with three rising water rows, dry crate supply and crate-only recovery damage, drain on hit, and fortress-not-world-boss progression distinction. Existing real-input fort replay extended through three crate hits and no-power clear. Scoped diff inspected; runtime CI pending. Partial: rising-water shaft, pacing, art and device acceptance remain. Predictive autopilot keeps existing boss path pending actual-input timing evidence.
 
       KR #6520 merged at 42a440667373284abe468e46a489b31c6af4b609; exact head a7e82ecd961e93279437b88fb344254cdcb8e6ce had 18 successful checks and skipped autofix, including maker job 145076867443 with actual-input Bulwark contract green. Boss drain and crate fight delivered. Partial; shaft escape, pacing, original art and device acceptance remain. Production unverified.
-    updated: '2026-12-04T21:22:00Z'
+
+      KR commit b1b6e71a0e43593cb3b9bb6c0b396c6671bbac95 on worker/save-the-plumber-t036-shaft-85ba3e adds mandatory rising-water rope shaft before the arena: one-second warning, progressively flooding cells, dry climb opens gate and drains water, idle drowning and death reset. Existing actual-input fortress route now includes shaft ascent before Bosun; separate idle/reset regression. Three-file diff inspected; runtime CI pending. Partial task: course pacing and original-art/device acceptance remain. Autopilot does not exercise runtime shaft.
+    updated: '2026-12-04T21:25:00Z'
     owner: worker
     claimed_by: 20261204T212200Z-plumber-shaft-85ba3e
     claimed_at: '2026-12-04T21:22:00Z'
