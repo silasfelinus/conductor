@@ -172,88 +172,48 @@ tasks:
     depends_on:
       - t-003
       - t-004
-    note: >-
+    note: |-
       STANDING DAILY CONTRACT (Silas, 2026-09-23): target one genuinely new shipped screensaver per Pacific calendar day. Prefer the next buildable pitched animation; polish an existing effect only when no buildable pitch exists or a critical repair blocks a safe new release. Every completed daily attempt updates daily_last_checked to that Pacific date. Update daily_last_completed only after a new effect is merged, registered in the animation catalog, and therefore actually tryable. An honest no-op may satisfy today's check only when no buildable pitch can safely ship; it does not advance daily_last_completed, and the digest will continue to expose the stale release. Reconciliation (conductor scheduled sweep, state-reconciliation duty): task was left at status: review (claimed 2026-08-12T17:30:11Z by 20260812T1727-am-t007) even though kind_robots PR #1821 (Ant Farm Excavation screen FX) merged over 6 hours ago -- merged_at 2026-08-12T20:58:06Z, verified via GitHub MCP, all CI green. Rearmed to ready per recurring-task convention -- t-007 never reaches done; no code change, bookkeeping only. kind_robots#2135 merged (squash 2b49dc5) -- Marble Run Contraption shipped. All CI green (37/37 checks including Contract verifiers, TypeScript, layout-contract). Re-armed to ready per recurring-task convention. Cycle (conductor scheduled Agent run, 2026-08-29T02:27Z session, claude-scheduled-20260829T0227Z-am-t007): re-checked before doing any work (per convention) -- interface-vision/t-104's slice 57 and mermaids-of-venice/t-013's daily check had already run earlier this same hour with no new evidence (kind_robots main advanced by one commit since t-104's last check, d93fe3a home-page pass; grepped its changed files against both t-104 mechanical pools, zero new candidates). Every other active project's ready task was either genuinely blocked pending Silas (coat-dance/t-010 on t-003's source video) or deeply exhausted with an explicit no-new-lens note (model-builder/t-029 at 65+ cycles, media-watchlist/t-006 waiting on its own t-017 retire-or-v2 decision). Fell through to this continuous-lifecycle task per AGENTS.md's fallback rule, last run 2026-08-26 (marble-run-contraption). [...]
-
       [Earlier history (7,953 chars) archived verbatim to projects/animation-manager/T007-HISTORY.md -- read it there only when you need a specific past cycle. Append new cycles below, one short paragraph each.]
-
       [Kept from the archived history because other scripts read it:] [Kept from the archived history because other scripts read it:] Not fixed in this cycle (out of this task's scope -- a batch status-only bookkeeping pass across 17 pitches deserves its own reviewed diff, not a rider on today's new build); filed as animation-manager/t-023 for a future cycle. daily_last_checked and daily_last_completed both advanced to 2026-09-27 (Pacific) -- a new effect shipped and is registered/tryable today.
-
       [Earlier history (3,607 chars) archived verbatim to projects/animation-manager/T007-HISTORY.md -- read it there only when you need a specific past cycle. Append new cycles below, one short paragraph each.]
-
       Cycle (2026-11-03 PT): teacup-steam-curls shipped (kind_robots PR #4701, 941be12, 11/11 checks green), recorded in PITCHES.yaml. Cycle (2026-11-04 PT): music-box-comb shipped (kind_robots PR #4738, 256edd6, 11/11 checks green after dropping an unused var), recorded in PITCHES.yaml.
-
       Cycle (2026-11-05 PT): spinning-top-wobble shipped (kind_robots PR #4822, ca13e8d, 11/11 checks green after a prettier fix), recorded in PITCHES.yaml.
-
       Cycle (2026-11-07 PT): tuning-fork-ripples shipped (kind_robots PR #4887, d9b2efa, 11/11 checks green), recorded in PITCHES.yaml.
-
       Cycle (2026-11-09 PT): paper-boat-regatta shipped (kind_robots PR #4915, 48f28ec, 11/11 checks green), recorded in PITCHES.yaml.
-
       Cycle (2026-11-10 PT): no pitched entry remained; authored and built ferris-wheel- twilight (kind_robots PR #4966, squash 5dff6c2, 11/11 checks green), recorded in PITCHES.yaml.
-
       Cycle (2026-11-11 PT): no pitched entry remained; authored and built hot-air-balloon- dawn (kind_robots PR #5002, squash 92110fe, 11/11 checks green), recorded in PITCHES.yaml.
-
       Cycle (2026-11-12 PT): no pitched entry remained; authored and built shishi-odoshi- garden (kind_robots PR #5077, squash 92bdfca, 10/10 checks green), recorded in PITCHES.yaml.
-
       Cycle (2026-11-13 PT): no pitched entry remained; authored and built windmill-polder- dusk (kind_robots PR #5135, squash 52df00c, 11/11 checks green), recorded in PITCHES.yaml.
-
       Cycle (2026-11-14 PT): no pitched entry remained; authored and built laundry-line- breeze (kind_robots PR #5148, squash e54cc15, 11/11 checks green), recorded in PITCHES.yaml.
-
       Cycle (2026-11-15 PT): no pitched entry remained; authored and built honeycomb- hive (kind_robots PR #5235, squash 3eba291, 11/11 checks green), recorded in PITCHES.yaml.
-
       Cycle (2026-11-16 PT): no pitched entry remained; authored and built frozen-pond-skaters (kind_robots PR #5243, squash 5d9e894, all checks green), recorded in PITCHES.yaml.
-
       Cycle (2026-11-17 PT): no pitched entry remained; authored and built maple-creek-drift (kind_robots PR #5278, squash bb3e0fb, all checks green after a strict-index type fix), recorded in PITCHES.yaml.
-
       Cycle (2026-11-18 PT): no pitched entry remained; authored and built hummingbird- trumpet-vine (kind_robots PR #5308, squash 85767ff, all checks green), recorded in PITCHES.yaml.
-
       Cycle (2026-11-19 PT): no pitched entry remained; authored and built rice-terrace- monsoon (kind_robots PR #5339, squash 38d486e, all 12 checks green), recorded in PITCHES.yaml.
-
       Cycle (2026-11-20 PT): no pitched entry remained; authored and built pottery-wheel-throw (kind_robots PR #5409, squash 1c0c336, all 12 checks green), recorded in PITCHES.yaml.
-
       Cycle (2026-11-21 PT): no pitched entry remained; authored and built weathervane-hilltop (kind_robots PR #5502, squash 5e16335, all 12 checks green), recorded in PITCHES.yaml.
-
       Cycle (2026-11-22 PT): no pitched entry remained; authored and built cloud-chamber- tracks (kind_robots PR #5585, squash 9a4836f, all 12 checks green), recorded in PITCHES.yaml.
+      Cycle (2026-11-23 PT): no pitched entry remained; authored and built starling- murmuration (kind_robots PR #5702, squash 77314f5, all checks green after porting a main layout-contract fix for ruler-hooked-scrapbook), recorded in PITCHES.yaml.
+      Cycle (2026-11-24 PT): no pitched entry remained; authored and built dewdrop-orb-web (kind_robots PR #5739, squash c4527de, all checks green), recorded in PITCHES.yaml.
+      Cycle (2026-11-25 PT): no pitched entry remained; authored and built prism-sun-catcher (kind_robots PR #5817, squash 2018d5a, all 12 checks green), recorded in PITCHES.yaml.
+      Cycle (2026-11-26 PT): no pitched entry remained; authored and built cranberry-bog- harvest (kind_robots PR #5888, squash cf1e76c, all checks green after swapping a missing kind-icon:fruit for kind-icon:wave), recorded in PITCHES.yaml.
+      Cycle (2026-11-27 PT): no pitched entry remained; authored and built sea-glass-swash (kind_robots PR #5991, squash 7a68bdb, all 12 checks green), recorded in PITCHES.yaml.
+      Cycle (2026-11-28 PT): no pitched entry remained; authored and built suminagashi- marbling (kind_robots PR #6061, squash 2540907, all checks green), recorded in PITCHES.yaml.
+      Cycle (2026-11-29 PT): no pitched entry remained; authored and built sand-mandala (kind_robots PR #6148, squash 84a1c05, all checks green), recorded in PITCHES.yaml.
+      Cycle (2026-11-30 PT): no pitched entry remained; authored and built cafe-window-rain (kind_robots PR #6218, merged ab089d0 at 2026-11-30T10:26:19Z; all checks green on head fdcd60f), recorded in PITCHES.yaml.
+      Cycle (2026-12-01 PT): no pitched entry remained; authored and built turtle-hatchling- moonrun (kind_robots PR #6314, squash b248fef, all 12 checks green on head b4087aa), recorded in PITCHES.yaml.
+      Cycle (2026-12-02 PT): no pitched entry remained; authored and built geyser-basin- eruption (kind_robots PR #6388, squash 9eccafd, all 12 checks green on head f2973b0), recorded in PITCHES.yaml.
 
-      Cycle (2026-11-23 PT): no pitched entry remained; authored and built starling-
-      murmuration (kind_robots PR #5702, squash 77314f5, all checks green after porting a main
-      layout-contract fix for ruler-hooked-scrapbook), recorded in PITCHES.yaml.
+      Cycle (2026-12-03 PT): no pitched entry remained; authored and built canal-lock-staircase (kind_robots PR #6492, head bb4c51e0, 11 checks green and 1 skipped). Not merged: the session's permission policy refused the merge call, so the PR is open and waiting for a merge at that head. PITCHES.yaml entry and daily_last_checked/daily_last_completed are not updated until it merges.
 
-      Cycle (2026-11-24 PT): no pitched entry remained; authored and built dewdrop-orb-web
-      (kind_robots PR #5739, squash c4527de, all checks green), recorded in PITCHES.yaml.
-
-      Cycle (2026-11-25 PT): no pitched entry remained; authored and built prism-sun-catcher
-      (kind_robots PR #5817, squash 2018d5a, all 12 checks green), recorded in PITCHES.yaml.
-
-      Cycle (2026-11-26 PT): no pitched entry remained; authored and built cranberry-bog-
-      harvest (kind_robots PR #5888, squash cf1e76c, all checks green after swapping a missing
-      kind-icon:fruit for kind-icon:wave), recorded in PITCHES.yaml.
-
-      Cycle (2026-11-27 PT): no pitched entry remained; authored and built sea-glass-swash
-      (kind_robots PR #5991, squash 7a68bdb, all 12 checks green), recorded in PITCHES.yaml.
-
-      Cycle (2026-11-28 PT): no pitched entry remained; authored and built suminagashi-
-      marbling (kind_robots PR #6061, squash 2540907, all checks green), recorded in PITCHES.yaml.
-
-      Cycle (2026-11-29 PT): no pitched entry remained; authored and built sand-mandala
-      (kind_robots PR #6148, squash 84a1c05, all checks green), recorded in PITCHES.yaml.
-
-      Cycle (2026-11-30 PT): no pitched entry remained; authored and built cafe-window-rain
-      (kind_robots PR #6218, merged ab089d0 at 2026-11-30T10:26:19Z; all checks green on head
-      fdcd60f), recorded in PITCHES.yaml.
-
-      Cycle (2026-12-01 PT): no pitched entry remained; authored and built turtle-hatchling-
-      moonrun (kind_robots PR #6314, squash b248fef, all 12 checks green on head b4087aa),
-      recorded in PITCHES.yaml.
-
-      Cycle (2026-12-02 PT): no pitched entry remained; authored and built geyser-basin-
-      eruption (kind_robots PR #6388, squash 9eccafd, all 12 checks green on head f2973b0),
-      recorded in PITCHES.yaml.
+      2026-12-03 PT close-out: kind_robots PR #6492 merged by Silas as squash d19021d at 2026-12-04T06:41:13Z; recorded in PITCHES.yaml and re-armed.
     status: ready
-    updated: '2026-12-03T13:24:48Z'
-    implementation_pr: 'silasfelinus/kind_robots#6388'
-    daily_last_checked: '2026-12-02'
-    daily_last_completed: '2026-12-02'
+    updated: '2026-12-04T06:45:00Z'
+    implementation_pr: 'silasfelinus/kind_robots#6492'
+    daily_last_checked: '2026-12-03'
+    daily_last_completed: '2026-12-03'
+    owner: worker
 
   - id: t-008
     milestone: m3
