@@ -168,6 +168,7 @@ Env:
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 import sys
@@ -1387,10 +1388,13 @@ def main() -> None:
         default=DEFAULT_RECURRING_STALE_DAYS,
         help='flag a recurring: true task as stale-recurring once this many days pass with no RAN/NO-OP note marker or updated: bump',
     )
+    parser.add_argument(
+        '--full',
+        action='store_true',
+        help='print every field, including empty lists, zero counts and the whole ready queue',
+    )
     args = parser.parse_args()
 
-    print('[select-role] model API calls are disabled by design', file=sys.stderr)
-    print('[select-role] this only recommends a role; the session decides what to do with it', file=sys.stderr)
 
     workflow_fail_thresholds: dict[str, int] = {}
     for entry in args.workflow_fail_thresholds.split(','):
@@ -1414,7 +1418,55 @@ def main() -> None:
         workflow_fail_thresholds=workflow_fail_thresholds,
         recurring_stale_days=args.recurring_stale_days,
     )
-    print(json.dumps(result, indent=2))
+    if args.full:
+        print(json.dumps(result, indent=2))
+    else:
+        print(json.dumps(compact_result(result), separators=(',', ':')))
+
+
+COMPACT_READY_TASKS = 5
+
+
+def _drop_empty(value):
+    if isinstance(value, dict):
+        return {
+            key: _drop_empty(item)
+            for key, item in value.items()
+            if not (item is None or item is False or item in ([], {}, ''))
+        }
+    if isinstance(value, list):
+        return [_drop_empty(item) for item in value]
+    return value
+
+
+def compact_result(result: dict) -> dict:
+    """Session-facing view of select_role(): same signals, fewer tokens.
+
+    Drops null/empty/false fields and zero counts (their lists are empty too),
+    repeats of role/reason, the default roadmap path and queue entries past the
+    first few. `--full` prints the unabridged result.
+    """
+    out = copy.deepcopy(result)
+    if out.get('underlying_role') == out.get('role'):
+        out.pop('underlying_role', None)
+        if out.get('underlying_reason') == out.get('reason'):
+            out.pop('underlying_reason', None)
+    for key in [k for k, v in out.items() if k.endswith('_count') and v == 0]:
+        out.pop(key)
+    for key in ('ready_task', 'ready_tasks'):
+        tasks = out.get(key)
+        items = tasks if isinstance(tasks, list) else [tasks] if isinstance(tasks, dict) else []
+        for task in items:
+            if task.get('roadmap_path') == f"projects/{task.get('project')}/roadmap.yaml":
+                task.pop('roadmap_path')
+    ready = out.get('ready_tasks') or []
+    if ready and ready[0] == out.get('ready_task'):
+        ready = ready[1:]
+    if len(ready) > COMPACT_READY_TASKS:
+        out['more_ready_tasks'] = len(ready) - COMPACT_READY_TASKS
+        ready = ready[:COMPACT_READY_TASKS]
+    out['ready_tasks'] = ready
+    return _drop_empty(out)
 
 
 if __name__ == '__main__':
