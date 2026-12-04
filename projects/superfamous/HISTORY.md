@@ -46,3 +46,13 @@ Seen in a browser 2026-12-03 PT: an agent saw the profile page render at 1280 px
 
 Starter and three-form profile preview on main via PR 6477. Contract checks nonoverlapping candidate hands across 200 seeds and form power counts. Form pilot artwork remains t-032; real level 2/3 power rules remain t-003/t-004/t-011.
 <!-- note:end t-031 -->
+
+## t-001 — Verify the reuse audit against Kind Robots main and pick the experiment set
+
+<!-- note:begin t-001 -->
+REUSE-AUDIT.md was built from the 2026-12-02 Villain Tactics audit without re-reading code. Verify each retain, adapt and archive row against current Kind Robots main and replace descriptions with real IDs and paths. Choose the experiment content by ID: 12 NPCs, about 24 powers from specialPowers.json, about 24 opportunity cards from patrols, night cases and mission offers, 3 grand villains from the eight masterminds. List queued Villain Tactics art jobs, keep renders that fit Superfamous cards and stop only work with no use here. Delete nothing.
+
+Verified current source paths and explicit experiment IDs, recorded old art receipt inventory, corrected independent antagonist casting. Audit PR pending; no live queue or delivery claim.
+
+Conductor #8424 merged; 21 successful and 2 skipped latest-head checks verified. Canonical REUSE-AUDIT.md contains the exact source paths and experiment IDs (12 NPCs, 24 signatures, 24 encounters, 3 independent boss candidates). All 203 predecessor ledger receipts are DONE; no recorded queued jobs to cancel. Live queue and final URL verification unavailable here and remain with the art delivery tasks; no cancellation or deletion performed.
+<!-- note:end t-001 -->

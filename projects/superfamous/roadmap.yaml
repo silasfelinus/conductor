@@ -62,17 +62,16 @@ tasks:
   - id: t-001
     milestone: m1
     title: "Verify the reuse audit against Kind Robots main and pick the experiment set"
-    status: review
-    owner: worker
+    status: done
     passes: 0
     stakes: reversible
-    note: |-
-      REUSE-AUDIT.md was built from the 2026-12-02 Villain Tactics audit without re-reading code. Verify each retain, adapt and archive row against current Kind Robots main and replace descriptions with real IDs and paths. Choose the experiment content by ID: 12 NPCs, about 24 powers from specialPowers.json, about 24 opportunity cards from patrols, night cases and mission offers, 3 grand villains from the eight masterminds. List queued Villain Tactics art jobs, keep renders that fit Superfamous cards and stop only work with no use here. Delete nothing.
+    note: >-
+      REUSE-AUDIT.md was built from the 2026-12-02 Villain Tactics audit without re-reading code.
 
-      Verified current source paths and explicit experiment IDs, recorded old art receipt inventory, corrected independent antagonist casting. Audit PR pending; no live queue or delivery claim.
+      Full history: projects/superfamous/HISTORY.md#t-001
     claimed_by: superfamous-20261204T114700Z-5c3a
     claimed_at: '2026-12-04T11:47:00Z'
-    updated: '2026-12-04T11:49:00Z'
+    updated: '2026-12-04T12:26:35.498Z'
   - id: t-002
     milestone: m1
     title: "Confirm or redirect the design review"
@@ -87,7 +86,7 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Build the deterministic sealed-bid rules engine"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -125,7 +124,7 @@ tasks:
   - id: t-004
     milestone: m2
     title: "Author the experiment content as data"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -195,7 +194,7 @@ tasks:
   - id: t-007
     milestone: m3
     title: "Design the one-screen tabletop for desktop, tablet and phone"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -466,14 +465,17 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Generate the splash and front-end art"
-    status: ready
-    owner: null
+    status: claimed
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
       Owner authorizes prototype art submission now: reuse completed front-end ledger and bind its ArtImages to the actual front end; PROTOTYPE-UI-ROUND-1.yaml supplies 28 new board/location/icon assets. Verify delivery and visible screen.
 
       Round authored 2026-12-03 PT as art/FRONT-END-ROUND-1.yaml (13 subjects, auto_submit); nothing is rendered, curated or bound yet. Owner-directed 2026-12-03 PT. A small ComfyUI round on the Krea 2 lane for the title splash (Hollywood-style skyline with the SUPERFAMOUS hillside sign, painterly human heroes, Art Deco), the navigation and highlights card, and a plate for each front-end entry. Queueing is not delivery: curate, then bind delivered images in place of the placeholders. This is front-end art only, not the production card catalogue.
+    claimed_by: superfamous-art-20261204T122741Z-a73f
+    claimed_at: '2026-12-04T12:27:41.285Z'
+    updated: '2026-12-04T12:27:41.285Z'
   - id: t-028
     milestone: m7
     title: "Build the admin NPC deck console"
