@@ -1,0 +1,69 @@
+name: Memory Dungeon full-batch render receipts
+
+# Read-only evidence for t-080; never submits or mutates jobs.
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/memory-dungeon-full-batch-receipts.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: memory-dungeon-full-batch-receipts
+  cancel-in-progress: false
+
+jobs:
+  audit-receipts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      KR_BASE_URL: https://kindrobots.org
+      KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Audit exact full-batch job identities and render receipts
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          from collections import Counter
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts")
+          from audit_memory_dungeon_art_delivery import load_receipts, audit_jobs
+          from reconcile_memory_dungeon_art_jobs import server_jobs
+
+          directory = Path("projects/memory-dungeon/art")
+          ledgers = tuple(sorted(directory.glob("EVENT-OUTCOME-REQUESTS-PART-[4-7]-*.yaml")))
+          if len(ledgers) != 4:
+              raise RuntimeError("Expected four full-batch ledgers")
+          receipts = load_receipts(ledgers, expected=3087)
+          report = {"total": len(receipts), "submitted": len(receipts), "renderStatus": "unavailable"}
+          if os.environ.get("KR_API_TOKEN"):
+              # Existing audit checks exact request/job/destination and ArtImage ID.
+              # Return rendered, NOT delivered: no media URL check was attempted.
+              evidence = audit_jobs(receipts, server_jobs(), media_probe=lambda *_: "rendered")
+              rows = evidence["results"]
+              report.update(renderStatus="checked", counts=dict(Counter(row["status"] for row in rows)), results=rows)
+          else:
+              print("::warning::KR_API_TOKEN unavailable; render status unknown")
+          output = Path(os.environ["RUNNER_TEMP"]) / "memory-dungeon-full-batch.json"
+          output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps({key: value for key, value in report.items() if key != "results"}, sort_keys=True))
+          PY
+      - name: Retain read-only evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: memory-dungeon-full-batch-receipts
+          path: ${{ runner.temp }}/memory-dungeon-full-batch.json
+          if-no-files-found: warn
+          retention-days: 14
