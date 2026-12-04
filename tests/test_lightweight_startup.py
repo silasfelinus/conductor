@@ -23,7 +23,9 @@ def test_directed_startup_is_small_and_keeps_secret_bootstrap(tmp_path):
         capture_output=True, check=True, timeout=15,
     )
     assert (tmp_path / "installed").exists()
-    message = json.loads(result.stdout)["message"]
+    output = json.loads(result.stdout)["hookSpecificOutput"]
+    assert output["hookEventName"] == "SessionStart"
+    message = output["additionalContext"]
     assert len(message) < 800
     assert "DO_NOT_LOAD_HISTORY" not in message
     assert "explicit work" in message and "select_role.py once" in message

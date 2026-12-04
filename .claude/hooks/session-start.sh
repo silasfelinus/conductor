@@ -35,5 +35,12 @@ message = (
     "Read SOURCE_OF_TRUTH.md before cross-repo writes. Verify live task ownership. "
     "Run targeted session_sweep.py checks only for stale or failed signals."
 )
-print(json.dumps({"message": message}))
+# SessionStart only adds recognized fields to Claude's context; a bare
+# {"message": ...} object is parsed as hook JSON and silently dropped.
+print(json.dumps({
+    "hookSpecificOutput": {
+        "hookEventName": "SessionStart",
+        "additionalContext": message,
+    }
+}))
 PYEOF

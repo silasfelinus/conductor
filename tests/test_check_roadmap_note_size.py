@@ -2,7 +2,17 @@
 
 import textwrap
 
+import pytest
+
 import scripts.check_roadmap_note_size as note_size
+
+
+@pytest.fixture(autouse=True)
+def _skip_real_payload_measurement(monkeypatch):
+    # scan() measures the real Kind Robots projection payload by default, which
+    # serializes every live roadmap (~4s per call). These tests use tmp_path
+    # fixtures, so keep them hermetic and fast.
+    monkeypatch.setattr(note_size, "payload_status", lambda: {"measured": False})
 
 
 def write_roadmap(root, slug, content):
