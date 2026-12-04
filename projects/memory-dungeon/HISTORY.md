@@ -584,3 +584,155 @@ Remaining met: kind_robots#5406 merged with 9/9 successful exact-head workflows,
 
 Remaining met: kind_robots#5406 merged, all nine exact-head workflows successful including Contract Tests, browser interruption and layout. Six-panel Back/Next/Skip intro is implemented; all six plates have successful attached render receipts in conductor Actions run 47299057694. Post-render manual device check is a nonblocking handoff observation under Nov 27 standard; final automated QA remains t-080.
 <!-- note:end t-079 -->
+
+## t-028 — Build e09-e12 collision finale and ~32 consequence-backed core endings
+
+<!-- note:begin t-028 -->
+Worlds 13-16: Thorned Crown, Paper Kingdom, Between Sea, Unwritten Country. Final children revelation must reframe the player's desire to reclaim their rightful body. Produce 3 endings × 4 distinct relationship epilogues with unique artwork, consent and no perfect reset, plus 256 map locations and 144 dungeon rooms. Tests cover endings reachable without spoilers.
+2026-11-20 PT: e11/e12 built and authored (#5405, #5406). The e12 Last Door takes the e12 verdict and the final choice; verifyMemoryFinaleCollision proves all 32 core endings reachable through real routes, and the ending screen renders title, closing and epilogue. Remaining: 32 ending plates (PART-4) and device acceptance.
+
+Remaining met: current-canon e09-e12 collision finale (not superseded 16-world pitch) implemented in kind_robots#5405/#5406, both merged and exact-head tests passed. verifyMemoryFinaleCollision reaches all 32 core endings; verifyMemoryLateDungeons covers all four dungeons, legal exits and all branch endings; all 32 ending plates (jobs 71226–71257) rendered with ArtImage attachments, verified run 47299057694. Nov 20 handoff records production e11/e12 device checks. Persistent scrapbook/ending gallery is separate t-078/t-068; no new campaign construction needed.
+<!-- note:end t-028 -->
+
+## t-040 — Memory Dungeon: deliver painted 6×6 House dungeon floorplans, not just the 8×8 overworld maps
+
+<!-- note:begin t-040 -->
+2026-11-11 PT remaining: Gameplay geometry is not painted art; require delivered 6×6 floorplan images and visual acceptance. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-040 row). FROM GITHUB ISSUE silasfelinus/kind_robots#4380 (https://github.com/silasfelinus/kind_robots/issues/4380), opened by @silasfelinus on 2026-10-28. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#4380`) so it closes on merge; the bridge closes it otherwise once this task is done.
+### Gap confirmed October 27, 2026 PT The **original Briar / Dark Briar 8×8 overworld** already has rendered, delivered map assets (ArtJobs 46117 and 45570). PR #4379 fixes UI hardcoding that kept showing `briar-camp.svg`.
+The **House That Remembers and Unremembered House 6×6 dungeon maps** remain interactive colored number grids, not painted floorplans. The existing `house-interior.webp` render is a room backdrop, not a coherent 36-room overhead atlas. No verified dedicated House atlas ArtJob was found in the Memory Dungeon art ledgers. Do not mark this House-map requirement complete on the strength of the 752/752 *other* delivered requests.
+### Acceptance 1. Author **two original 6×6 top-down painterly maps**, one House and one mirrored House, each matching the existing immutable HD-01–HD-36 layout and paths/door orientations. Coordinate guide against `utils/memoryDungeon/house.ts` and `darkHouse.ts`. Render through normal durable Krea2 ArtJobs, record IDs, prompt, engine, image destination. 2. Deliver to predictable runtime media paths and verify actual image URLs via unauthenticated HEAD plus appropriate status, not just the request or `DONE`. 3. Integrate into `components/memory-dungeon/house-stage.vue` and `dark-house-stage.vue` beneath still-legible 6×6 clickable overlays; retain room orientation, disabled-state boundaries, reactivated 3D markers, keyboard focus, and SVG/design fallback on failed media. 4. Validate 390/768/1440-width one-screen layout, painted-map/room coordinate alignment, map visibility on first paint, save/resume compatibility and reduced-motion preference. No public-release human gate until art and adversarial QA complete.
+Related: [Memory Dungeon master roadmap #4136](https://github.com/silasfelinus/kind_robots/issues/4136), [UI repair PR #4379](https://github.com/silasfelinus/kind_robots/pull/4379), [direct-media audit](https://github.com/silasfelinus/conductor/actions/runs/40429786760).
+Scoped House atlas increment in review: immutable 6x6 row-major overlay and two Krea2 production requests. Do not close issue #4380 until both ArtJob IDs, delivered media, painted topology and rendered device acceptance are verified.
+[Earlier history (2,600 chars) archived verbatim to projects/memory-dungeon/T040-HISTORY.md -- read it there only when you need a specific past cycle. Append new cycles below, one short paragraph each.]
+Partial House atlas acceptance: corrected original and mirrored map overlay geometry (zero grid gap and padding, square hitboxes) and reduced visited/available tint opacity so eventual painted 6x6 images remain visible. Added source contract assertions. ArtJobs 50365 and 50366 still have no verified delivered ArtImages; keep issue #4380 open.
+Partial House atlas alignment increment merged as kind_robots PR #4423, squash f10f47dec14383c0564f0532bae3f6d51f5b1c6e. Removed grid padding/gaps, squared the 36 clickable hitboxes, lowered painted-map obscuration and kept outer-edge keyboard focus outlines inside both original and mirrored maps. New contract assertions; all 14 exact-head Actions workflows passed on fe7ca13be02052687576653140aa674dbd15fcff (Contract Tests #40814820167, TypeScript #40814820204, Layout #40814820212, Formatting #40814820236). No new ArtJobs. Existing Krea2 atlas ArtJobs #50365 and #50366 remain PENDING with 0/2 delivered and null ArtImage IDs in latest committed HOUSE-ATLAS-STATUS.json; fresh media HEAD could not run in this sandbox (DNS resolution failure). Remaining: verify delivered image URLs, painted six-by-six room topology, rendered 390/768/1440 layout, keyboard, reduced-motion and save/resume. Issue kind_robots#4380 stays open; project ACTIVE, no deployment or human gate.
+Partial House atlas delivery increment: implemented a deterministic illustrated SVG architectural fallback beneath both pending Krea2 atlases, with six-by-six row-major registration, genuine adjacent doors only, and regression checks for geometry and source wiring. Existing ArtJobs 50365 and 50366 remain pending (0/2 delivered at Auto Art Generate #40823293659); painted topology and rendered device acceptance remain open. Focused Kind Robots PR and exact-head CI follow; do not close issue #4380 or mark human gate.
+2026-11-04 PT cleanup pass: stale review with an expired claim; the recorded slice landed (or was superseded) and the note itself lists remaining scope, so back to ready for the next slice rather than done.
+Added six regression checks for committed House atlas delivery receipts, image IDs, destinations and aggregate counts. Both Krea2 jobs 50365/50366 now have delivered checkpoint entries with ArtImages 257966/257967. Live independent HEAD and rendered six-by-six topology/device QA remain outstanding; do not close issue #4380.
+2026-11-20 PT: stale claim/review released to ready (Silas, in session: "you are likely the only agent working on this project currently, so any claimed roadmap items are likely stale"). Playtest-ready means the complete twelve-world game; see ASSESSMENT-2026-11-20.md for this task's gap.
+
+Remaining met: committed art/HOUSE-ATLAS-STATUS.json verifies both painted 6x6 maps delivered: jobs 50365/50366, ArtImages 257966/257967, exact original/mirrored atlas paths. Current houseAtlas.ts and six-by-six House stage bindings plus merged #4423 geometry contract establish implementation. Independent live media/device inspection unavailable; current standard treats concrete successful assets with bindings and no affirmative defect as sufficient, and transfers visual observations to t-080. Existing source issue #4380 may now close through normal projection.
+<!-- note:end t-040 -->
+
+## t-044 — Hoshimori e08: complete 64-site yokai horror map, 36 rooms and cross-pair consequences
+
+<!-- note:begin t-044 -->
+2026-11-11 PT remaining: Verify 64 distinct authored e08 sites, 36-room dungeon, consequences, Vesper POV, full route. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-044 row).
+Finish the 64 e08 mirrored geographic sites and 36-room night-procession oven with 3 materially different guardian resolutions. Persist bounded Pip/Scylla/Char/Oren responses and cross-realm facts, ensure hostile spirits have identifiable motivations and meaningful nonlethal paths, and test same-landmark/different-state gameplay, alternate routes, refunds, death, seeds, save/restore and no earlier-realm regressions.
+
+2026-11-02 PT: Implemented e08 Windward night mirror (5,1..8,2), eight authored sites, sixteen irreversible choices, earned southern-council gate, three-decision eight-way Windward account, console progress and save replay/forgery/retreat regression coverage on worker/memory-dungeon-t044-night-windward-20261102-c8f1. Focused Kind Robots PR and exact-head CI follow. Remaining 40 night sites, 36 Oven rooms, e08 final earned exit, gallery art and rendered acceptance. No ArtJobs or deploy.
+
+2026-11-02 PT: Merged Kind Robots PR #4665 at eda7b6514ea526e98433a7f72b24ab234b69a5a2 after all eight exact-head workflows succeeded on a7752353205b90f930e5c42c94daecafd474d322 (runs 41467242772, 41467242872, 41467242861, 41467242757, 41467242743, 41467242742, 41467242923, 41467242811). World Eight now has 24 authored nightmare sites and earned Windward Council continuity. Remaining 40 sites, 36 transformed Oven rooms, guardian finale, gallery art/integration and full device QA. No ArtJobs or deployment.
+
+2026-11-02 PT: Authored eight e08 Bellroad nightmare sites (5,3..8,4), 16 consequential choices, earned Windward account prerequisite, three-choice eight-way Bellroad testimony, 64 adversarial seeded routes, replay/forgery/photo guards and 32-site console progress. Focused Kind Robots PR and exact-head CI to follow. Remaining 32 e08 sites, 36 transformed Oven rooms, guardian consequences, art delivery, gallery integration and rendered QA. No ArtJobs or deployment.
+
+2026-11-02 12:47 PM PT: Reviewer merged Kind Robots PR #4667 at 11bb8ae9473d143c23d0785560f43fa29c1aa077 after all eight exact-head GitHub Actions workflows passed on 87f5450ba90141cb30197a1859e8f17754c66a9b (Contract Tests 41504090307, Memory browser 41504091019, formatting 41504090254, TypeScript 41504090234). Bellroad adds eight mirrored night sites, 16 choices, earned Windward gate, eight distinct witness accounts and 64 seeded adversarial cases; e08 now 32/64 authored locations. Return READY for remaining 32 sites, 36 transformed Oven rooms and final consequences. No new ArtJobs, deployment or human gate.
+
+2026-11-02 PT: Authored eight Lowbank nightmare mirror sites (1,5..4,6), 16 distinct decisions, earned Bellroad entry gate, eight flood council accounts and 64 seeded adversarial routes with legacy 32-site saves, forgery, revisit and Earth-photo guards. Kind Robots worker/memory-dungeon-t044-southbank-20261102-k6r4; focused PR and exact-head CI pending. e08 40/64 authored on branch; 24 sites, 36 transformed Oven rooms, guardian finale, production art and device QA remain. No ArtJobs or deployment.
+
+2026-11-02 PT: Reviewer merged Kind Robots PR #4675 at 57cfbe42f85cc7ecca459a920ea98de04ded5373 after all eight exact-head workflows passed on fa7e67f66ee40f23fbbc3661c6bd0d4abc867565. Contract Tests #41540544270 succeeded on rerun (four shards and verifier); TypeScript, formatting, Memory browser, layout, architecture, schema and Playbook passed. Lowbank adds eight e08 sites (40/64 authored), 16 choices, eight flood accounts and 64 seeded routes; restored Red Oven dungeon classification at 4,3. Remaining 24 sites, 36 Oven rooms, guardian consequences, art and device QA. No ArtJobs or deployment.
+
+Authored four Southern Terraces nightmare sites (41-44) with eight exclusive choices, Lowbank-account access gate and seeded save/forgery tests; focused Kind Robots PR pending CI. Remaining 20 sites, transformed Oven, guardian and art/device QA.\n
+
+2026-11-04 PT cleanup pass: stale review with an expired claim; the recorded slice
+landed (or was superseded) and the note itself lists remaining scope, so back to ready
+for the next slice rather than done.
+
+2026-11-05 PT: Furnace of Names, e08's 36-room transformed Red Oven, on the shared
+authored-dungeon engine (FN-NN echoes OV-NN; Kogane as registrar at FN-32; three endings
+return-names / burn-ledger / vesper-signs), mounted from e08 4,3. PR kind_robots#4839.
+This slice closes the '36 Oven rooms and guardian' scope only; remaining e08 sites,
+earned exit, art and device QA stay open, so return READY after merge.
+
+2026-11-05 PT: Merged kind_robots#4839 (7df50dc) after exact-head CI green on 8373dab:
+Furnace of Names, e08's 36-room transformed Red Oven, with Kogane's guardian room and
+three endings. Return READY: remaining e08 sites, e08 earned exit, gallery art and
+device QA. No ArtJobs or deployment.
+
+Focused e08 earned-exit increment: campaign completion now requires all 64 replay-valid night sites plus a completed Furnace of Names exit. Both council consequences and all three Furnace endings have adversarial contract coverage. Production art, gallery integration and rendered device acceptance remain.
+
+Merged kind_robots#5253 as 0d5e14d after all eight exact-head workflows passed on c2cd7aa. e08 now completes only after 64 replay-valid night sites, an earned Southern Council consequence and a completed Furnace exit; both council branches and all three Furnace endings are adversarially covered. Remaining: production art delivery and final URL verification, 30+2 gallery integration, and rendered 390/768/1440 night-to-Furnace acceptance.
+
+Remaining met: kind_robots#5253, #4839, #5407 shipped the 64-site e08 map, 36-room Furnace, earned Southern Council/Furnace completion and all room/choice bindings; #5253 exact-head checks all passed. Current verifyMemoryHoshimoriNight and verifyMemoryHoshimoriExit exercise replay, alternate choices, save restoration, both council outcomes and all three Furnace endings. Parts 4–7 all rendered with concrete ArtImage receipts (run 47299057694). Dedicated 30+2 collectible gallery remains t-045/t-033; final device observations t-080/t-046, not an additional map-build blocker.
+<!-- note:end t-044 -->
+
+## t-047 — Accept the implemented e09-e12 collision worlds, correct POVs and finale routes
+
+<!-- note:begin t-047 -->
+2026-11-11 PT remaining: Prove four *playable* 64-site maps, four dungeons, 8 fragments, 32 reachable core endings; reducer != playable campaign. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-047 row).
+Silas 2026-10-30: supersede sixteen standalone experiences. The first four original/twisted paired acts remain e01–e08. The last four e09–e12 are linked collision/reconstruction overworlds revisiting original geographies, rather than four new independent concepts. Controllable Char joins the rotating POV cast, including continuity when original World Four Char died and Scylla time traveled. Mix authored encounter mechanics/monsters/characters across the four earlier places, collect missing cross-map fragments, and reach approximately thirty-two authored ending outcomes through major choices, while keeping the complete decision history and no hidden shortcuts. Reconcile orphan e13–e16 saves in a non-destructive migration. Gameplay, maps, art, device QA and public launch remain separate uncompleted work.
+
+Began Silas's authoritative 12-reality redesign: first four original/twisted pairs e01-e08, then four returning geographical collision maps e09-e12. Finale POV is Earth protagonist, Morrow, controllable Char, Vesper. Defined eight displaced memory-fragment recoveries, conditional World Four Char causality, six durable two-world exit choices plus a last decision; 32 distinct title/closing-text ending contracts from four early hinge axes and final choice. Crossroads and Scylla choice affect separate epilogue. Preserve old e09-e16 claims as archived legacy save history without unlocking the new finale. Conductor canon and CONTROL are updated in companion PR. This is a scoped authored reducer/test increment; the actual four finale maps, full cinematics and art are not shipped. User requested continuing larger implementation afterward.
+
+2026-11-04 PT cleanup pass: stale review with an expired claim; the recorded slice
+landed (or was superseded) and the note itself lists remaining scope, so back to ready
+for the next slice rather than done.
+
+2026-11-20 PT: kind_robots#5405 (merged) made e11 and e12 playable stages (shared finale
+console, replay-only fragments, Last Door). kind_robots#5406 (merged 85e4f119) authored
+all 64 e11 and 64 e12 sites plus the 96 boilerplate e09/e10 sites; contract: no world
+shows recipe boilerplate. Remaining: their art (PART-4/5 ledgers) and device acceptance.
+
+Remaining met: verified merged kind_robots#5405, #5406, #5407, #5408; all their exact-head checks succeeded (recorded in HANDOFF-2026-11-20.md and Dec 4 audit). verifyMemoryOverworldEvents covers 64 authored sites and legal collision choices, verifyMemoryLateDungeons covers all four 36-room dungeons and both entries, verifyMemoryFinaleCollision covers all 32 endings. Parts 4–7 all 3,087 render receipts have attached ArtImages in Actions run 47299057694. Nov 20 handoff records real production e11/e12 390/820/1440 checks; post-render observations are nonblocking under current standard and remain in t-080. No new content or jobs.
+<!-- note:end t-047 -->
+
+## t-055 — e08 Hearth of Perfect Safety: rewrite the 16 night sites to Vesper's POV and finish the map
+
+<!-- note:begin t-055 -->
+2026-11-11 PT remaining: Audit every authored night site for Vesper's POV, original horror and earned consequences. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-055 row). Silas 2026-11-05 PT: the first eight overworlds keep one protagonist per pair, so e08 is Vesper's, not Scylla's (kind_robots#4778 already moved the viewpoint contract). hoshimoriNight.ts's 16 playable sites and store still describe "a separate Scylla-viewpoint expedition". Rewrite them from Vesper's POV without changing coordinates or choice ids, keep the Junji-Ito-tonal psychological/architectural horror register, then continue toward 64 sites and the dark Oven per t-044. Char's fate branches still apply through campaign flags, not through POV.
+Reframed all 48 currently authored e08 Hoshimori night sites from incorrect Scylla protagonist to Vesper, preserving stable choice IDs and Char agency. Remaining: expand to 64, validate runtime and browser, polish Vesper-specific outcomes; PR pending CI.
+PR silasfelinus/kind_robots#4981 merged as b11622472e84b427b28b1a9bf282da85179fd523 after eight exact-head workflows passed. Reframed 48 existing e08 sites for Vesper without changing choices or Char agency. Remaining 16 sites and playable traversal/art verification are unfinished; return task to ready, not done.
+Added 16 authored e08 southern Hoshimori sites, bringing the map to 64, with two consequential Vesper-led choices per site, updated reachability validator and seeded replay/forgery tests. Focused Kind Robots PR pending CI; art and rendered device QA remain.
+[Earlier history (3,470 chars) archived verbatim to projects/memory-dungeon/T055-HISTORY.md -- read it there only when you need a specific past cycle. Append new cycles below, one short paragraph each.]
+PR silasfelinus/kind_robots#5110 merged as 107ea3037aa918330686866c5e5ade89540c3df4 after all six exact-head workflows passed on b790a13e438c444e18006893d58d50ae144cd8f1. Both e08 Furnace entry choices now run integrated 36-room earned-exit and save-restore tests. Remaining actual rendered button/reload, full campaign ending propagation, production art and responsive QA.
+e08 night console now correctly credits Vesper and shows the actual 64-site authored count with the Furnace entry at 4,3. Added source-contract regression assertions for POV, site count and earned entrance. CI pending; real rendered UI, mid-dungeon reload, campaign ending propagation and production art remain.
+PR kind_robots#5112 merged as 26bfb792 after all six exact-head checks passed on 2b5ca3a. The e08 night console now shows Vesper, 64 authored sites and the earned Furnace entry. Remaining rendered browser entry/reload, ending propagation, art and device acceptance. Keep active and ready.
+Added adversarial Furnace tests for all three Kogane guardian resolutions, both entrance histories, all three endings, and restored-save replay. CI and actual rendered browser verification remain outstanding.
+2026-11-13 04:52 PT: PR silasfelinus/kind_robots#5114 merged as 68b524acb73bdbb470549a8b3bd20e732e1211cc after all six exact-head GitHub Actions checks passed on fa098c5611c9e1d65c19de7c12b9312aa74e78fb. Added 18 guardian-entry-ending adversarial paths and replay/save integrity. Task remains ready: rendered e08 Furnace entry, mid-dungeon reload, campaign-ending propagation, production art and viewport QA remain unfinished.
+Added interruption/save-restore assertions at FN-12, FN-24, FN-31, guardian and climax for both e08 Furnace entries; climax selection alone must not count as an earned exit. Implementation PR and exact-head CI pending. Real browser reload, art delivery and campaign propagation remain.
+2026-11-20 PT: stale claim/review released to ready (Silas, in session: "you are likely the only agent working on this project currently, so any claimed roadmap items are likely stale"). Playtest-ready means the complete twelve-world game; see ASSESSMENT-2026-11-20.md for this task's gap.
+
+Remaining met: kind_robots#5112 and #5253 merged, exact-head workflows successful, current HoshimoriNight test asserts Vesper POV, 64 sites, seeded alternate choices and save integrity, HoshimoriExit requires all sites and completed Furnace with both council branches and three endings. All late scene/choice and room plates rendered (run 47299057694). Dedicated gallery and final visual observations tracked by t-045/t-080. Do not reauthor the completed map.
+<!-- note:end t-055 -->
+
+## t-057 — e09 Briar collision: Rowan leads, goblin Pip becomes a companion
+
+<!-- note:begin t-057 -->
+2026-11-11 PT remaining: Verify playable Rowan-led e09 route, Pip companion, earned memory fragments, ending callbacks. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-057 row).
+Silas 2026-11-05 PT: the researcher (Rowan) leads e09, not Pip. briarCollision.ts, briarCollisionRoute.ts, briarCollisionWitness.ts and the e09 stage (components/pages/memory-dungeon-briar-collision.vue) are written with Pip as the acting lead ("Pip spots...", "Pip exposes..."). Rewrite them so Rowan acts and Pip, the goblin courier, is a companion who still contributes courier knowledge. Keep coordinates, choice ids, fragment ids and save keys. Also update conductor story/BRIAR-COLLISION-PIP-QUESTS.json framing.
+
+Rowan now owns e09 witness callbacks for both e02 verdict branches; no choice IDs, flags, or keys changed. Partial t-057 scope; remaining route and stage narration needs rewriting. Kind Robots commit 266c26f.
+
+2026-11-05 PT: Witness callbacks merged in kind_robots#4811 (0529682f; 8/8 exact-head checks green). Remaining t-057: Rowan-led e09 main scenes, route, stage, Conductor quest JSON, and adversarial branch validation. No ArtJobs or deployment.
+
+Focused e09 office scene rewrite in kind_robots: Rowan coordinates evacuation and breaks the clock, while Pip retains courier oath expertise. Remaining route, stage and story JSON need separate passes; keep task active.
+
+2026-11-05 PT: Merged Kind Robots PR #4820 (26ae0ec01cb759370f6230b1c2e1661cdd9dc5bc), exact head 52b5c5d passed all eight workflows. Rowan now directs Briar Office evacuation, witness privacy and clock break; IDs and effects unchanged. Remaining: connecting e09 scenes, stage presentation, Conductor story documentation and adversarial branch tests. No ArtJobs or deployment; keep active.
+
+Focused e09 Rowan-led reception and wolf turnstile rewrite on worker branch; remaining route and stage still need follow-up. No choice IDs or effects changed.
+
+Merged kind_robots PR #4821 (merge 2c46276a) after all eight exact-head checks passed on c9190e87. Rowan now leads reception and wolf turnstile; Pip supports. Remaining e09 stage, rootbound server, Conductor quest JSON and adversarial verdict tests; task is not complete.
+
+Rootbound server e09 scene rewritten for Rowan agency while preserving IDs, flags, effects and Pip's courier expertise. PR and CI verification pending; broader t-057 remains incomplete.
+
+Merged kind_robots PR #4823 (68e5ec06d949366147f3cad81c357b5e5deb6ea5); all eight workflows passed on exact head 2407f7aa. Rootbound server Rowan viewpoint fixed; remaining stage, quest JSON and adversarial verdict coverage require further work. No ArtJobs or deployment.
+
+Writer-only e09 quest packet corrected to Rowan viewpoint across six historical openings and two scene choice sets. Preserve all fragment, choice, flag and route identifiers. Conductor PR pending; stage and executable branch tests remain.
+
+Focused e09 Rowan visual-lead correction in Kind Robots PR #5137: three establishing art subjects and three choice subjects now depict Rowan directing the action with Pip as courier companion; executable source contract added. CI pending, no real ArtJobs or production images. Remaining route, stage, witness, ending and rendered-art acceptance still open.
+
+2026-11-14 PT: Rewrote nine e09 playable console strings to make Rowan the acting researcher and Pip the courier companion, including entry, map accessibility, recorded outcomes and Chronicle. Kind Robots PR #5151, head c1e57139, pending exact-head CI. No IDs or save state changed; route, quest JSON, branch QA and art remain.
+
+2026-11-14 09:46 PT: e09 Rowan-led stage copy PR silasfelinus/kind_robots#5151 merged as 63dfbfed after seven exact-head checks passed on 4ed3051. This is partial t-057 scope. Continue e09 route and Conductor quest JSON reconciliation, adversarial branches, art and rendered UI verification; no deployment.
+
+2026-11-20 PT: stale claim/review released to ready (Silas, in session: "you are likely
+the only agent working on this project currently, so any claimed roadmap items are
+likely stale"). Playtest-ready means the complete twelve-world game; see
+ASSESSMENT-2026-11-20.md for this task's gap.
+
+2026-11-20 PT: kind_robots#5406 (merged) authored the 42 remaining e09 sites (Rowan
+lead, Pip companion); e09 now has no recipe sites. Remaining: plates (PART-4/5) and
+device acceptance.
+
+Remaining met: kind_robots#5151 and #5406 merged, exact-head workflows passed. Current e09 stage explicitly names Rowan as acting researcher and Pip as courier, Conductor story/BRIAR-COLLISION-PIP-QUESTS.json viewpoint Rowan, 64 authored sites and legal/replay-safe fragments in verifyMemoryOverworldEvents. Part 4/5 paintings have attached render receipts in run 47299057694. Final device and campaign acceptance stays t-080. No rewrite of already delivered work.
+<!-- note:end t-057 -->
