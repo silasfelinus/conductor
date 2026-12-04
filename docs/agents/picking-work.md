@@ -102,7 +102,7 @@
 
 Picking a task does not reserve it — always claim with `claim_task.py` (step 6), which fails
 fast into `ALREADY_CLAIMED` on a race; claims self-expire after 90 minutes. Full history and the
-same-session post-compaction variant: `docs/agents/roles/worker.md`.
+same-session post-compaction variant: `docs/agents/worker-reference-2026-12-04.md`.
 
 ### Review-claim markers — avoiding duplicate review work
 
