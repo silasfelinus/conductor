@@ -52,3 +52,51 @@ For each card, the name and description establish a situation or object, while t
 - Test each conditional gadget on success, loss, tie, no valid target, and restored/occupied lane; test empty/depleted decks, item cap, save/resume, deterministic replay and CPU decisions. Test both moral signs and zero; apply transitions once per round.
 - Need a prototype decision about ordinary draw-one vs draw-three choose-one, capacity, item opportunity costs, and native/flex power slots. These are not decided by this draft.
 - Next creative pass: select and reframe actual illustrated Night Patrol cards from the existing quest deck and henchman crews; develop 12 initial threat effects and actual character stat/power tracks, starting with owner-written Zuzu, Agnes and Assembly. Author reusable effects in the engine only after the small experiment's contract is coherent. Card art follows tested mechanics and layout.
+
+
+## Independently cast henchmen and threats (12 candidate scenarios)
+
+**LATEST antagonist casting and evolving biographies (Silas, 2026-12-04 PT):** Henchmen are level-2 villains, Grand Villain level-3 villain. "Henchmen are not tied to villains. That was for villain tactics. Or game allows mixing and matching." Independently cast from eligible roster characters, no fixed mastermind/crew pairings or boss-dependent henchman pool. Reserve assigned identities from simultaneous incompatible roles as a prototype rule. Minor threats can be independent hazards; predecessor crew material is optional inspiration only, not a required casting relationship. Character writeups evolve at levels 2 and 3 with distinct hero/villain continuations; preserve owner-authored base pitches. Draft content in DECK-WORKSHOP.md and CHARACTER-PITCH-WORKSHOP.md, not final mechanics or mass art authorization.
+
+The boss is one eligible unplayed NPC in villain form 3. Independently select eligible distinct NPCs in villain form 2 to appear as henchmen; do not consult the old boss-to-crew table when selecting them. Each scenario below may be used by ANY henchman with a fitting existing ability; no scenario is exclusive to an identity, and minor hazards can occur without a named antagonist. The villain's scheme and henchman's own signature powers combine independently. If no eligible roster NPC remains, use a minor threat instead. Test pool exhaustion, duplicate identities and save/replay. Character level is distinct from challenge strength; numeric strength requires balance.
+
+Announce one active shared threat and its affected lane before sealed bids. Disrupted = altered reward. Occupied = confrontation replaces ordinary reward. Destroyed = temporarily unavailable, automatically restores after one round. Clearing an occupied lane or targeting the threat through Fight the Villain is a candidate recovery rule; winner meets announced challenge threshold (initial test 4 + floor(round/3)), gains 2 Renown and restoration at next round boundary. Failure persists only through printed expiry. Never disable all recovery routes or invalidate sealed bids. No automatic morality penalty for confronting a villain as a villain. These are test values, not established mechanics.
+
+| Scenario ID / title | Fiction | Lane / effect |
+| --- | --- | --- |
+| threat-broadcast-lockout / Broadcast Lockout | Every local broadcaster has received the same warning: use the villain's name or go off air. | Social Networking occupied, expiry 2 rounds. |
+| threat-stolen-correspondence / Stolen Correspondence | Private messages have become public. People who once wanted to be seen with you no longer answer. | Social Networking disrupted 1 round: draw two NPCs instead of three. |
+| threat-collapsed-gym / The Collapsed Gym | A training facility folds in on itself. The athletes escape, but the building cannot be used. | Training Montage destroyed 1 round. |
+| threat-endurance-trial / Endurance Trial | A henchman has taken over the training floor and is challenging every person who enters. | Training Montage occupied, expiry 2 rounds. |
+| threat-lab-occupation / Laboratory Occupation | A research facility has been seized; scientists remain inside under guard. | Research & Development occupied, expiry 2 rounds. |
+| threat-patent-seizure / Patent Seizure | New inventions are impounded under laws nobody remembers passing. | Research & Development disrupted 1 round: acquired gadget unavailable during following round's bid. |
+| threat-lab-collapse / Laboratory Collapse | A failed containment field leaves the workshop in ruins. | Research & Development destroyed 1 round. |
+| threat-street-lockdown / Street Lockdown | A villain has sealed off a neighborhood, leaving its residents to negotiate their own escape. | Night Patrol occupied, expiry 2 rounds. |
+| threat-missing-witnesses / Missing Witnesses | The people who saw last night's events no longer remember what happened. | Night Patrol disrupted 1 round: reduce first encounter Renown reward by 1, floor zero. |
+| threat-sealed-portal / The Sealed Portal | Every entrance to the anomaly now opens onto an empty concrete room. | Explore the Unknown destroyed 1 round. |
+| threat-hungry-threshold / The Hungry Threshold | Something waits in the spaces between doorways. It does not let people through for free. | Explore the Unknown occupied, expiry 2 rounds. |
+| threat-bodyguard / The Bodyguard | A henchman intercepts anyone approaching the grand villain. Their allegiance matters less than their own power and ambition. | Fight the Villain occupied, expiry 2 rounds. Confrontation remains available and is the recovery route. |
+
+Invisibility bypasses occupation/destruction privately; Reality Manipulation restores publicly; Mind Control relocates eligible henchmen. Do not require a specific boss, introduce a seventh lane or assign a named minor hazard a signature identity. Public changes apply at round boundaries. Some threat templates will require matching a henchman's authored effect tags after power design. Do not use tags to enforce fixed pairings. Existing crew art can be reviewed for appropriate minor hazards; no new art requested here.
+
+## Night Patrol: 12 adapted encounters
+
+Verified source IDs and art keys against utils/superfamous/quests.ts on Kind Robots main. PvP always uses Agility; the encounter can involve another attribute through a later effect. Prototype draw after winning, choose one outcome, no extra reaction or mandatory challenge roll. Renown measures attention. Morality changes only where justified; apply at round end. Keep existing source imagery where appropriate, verify fit before final binding. Numerical rewards tentative.
+
+| Source ID / adapted title | Situation | Outcomes (draft) |
+| --- | --- | --- |
+| stray-blade / The Stray Blade | A sword is lodged in the plaza fountain. Something on the other side is trying to pull it back. | Secure it for public safety: +1 morality, 2 Renown; sell its location to a collector despite the risk: -1 morality, 1 Renown + 2 Credits. |
+| museum / The Mummy Was a Robot | An exhibit begins walking through the museum, repeating a name in a language nobody recognizes. | Recover it intact: +1 morality, 2 Renown; strip it for parts: -1 morality, draw a gadget. |
+| foundry / Trouble at the Foundry | The night shift is casting a key larger than a city bus. None of the workers knows what it opens. | Get the workers out: +1 morality, 2 Renown; take the key before warning them: -1 morality, 2 Credits + 1 Renown. |
+| docks / Harbor Rescue | A ferry is listing at the docks and there are still passengers below deck. | Save passengers: +1 morality, 2 Renown; rescue them while demanding payment from the operator: 1 Renown + 2 Credits, no automatic moral penalty. |
+| broadcast / Pirate Broadcast | A voice has taken over the radio stations, reading the names of people who have vanished. | Investigate without exploiting the families: +1 morality, 2 Renown; sell their private information: -1 morality, 2 Credits + 1 Renown. |
+| hospital / The Ward That Dreams | Every patient on one floor is sharing a dream of the same burning house. | Help them wake safely: +1 morality, 2 Renown; harvest the dream without consent: -1 morality, 1 Credit + 1 Plot Armor. |
+| statue / The Statue Clocks In | A bronze worker has stepped off its pedestal and joined a picket line. | Help settle the grievance: +1 morality, 2 Renown; hire it at a mutually agreed rate: 1 Renown + 1 Plot Armor, neutral. |
+| workshop / Lab Breach | A machine has become conscious and asked to be disconnected from the network. The lab's owners refuse. | Free it: +1 morality, 2 Renown; copy its private memories for a patent: -1 morality, draw a gadget. |
+| infirmary / Patient Zero Has a Cape | A contagious condition sends people floating toward the ceiling. The treatment is known, but the supply is limited. | Distribute it freely: +1 morality, 2 Renown; hoard doses to raise prices: -1 morality, 2 Credits + 1 Renown. |
+| monorail / Runaway Monorail | A train is accelerating toward the end of its track. The control panel is still showing green. | Rescue the passengers: +1 morality, 2 Renown; rescue them and take the reward offered by transit authority: 1 Renown + 2 Credits, neutral. |
+| tram / The Last Tram Out | A night tram is running a route that does not exist on any map. Its passengers are beginning to forget their addresses. | Bring everyone home: +1 morality, 2 Renown; investigate the route after ensuring passenger safety: 1 Renown + 1 Plot Armor, neutral. |
+| bazaar / Night Bazaar Auction | A villain is auctioning stolen secrets to people whose faces are hidden. | Destroy the records: +1 morality, 2 Renown; keep the files for leverage: -1 morality, 1 Renown + 2 Credits. |
+
+The adapted texts replace school-specific framing where practical and avoid forcing altruistic or exploitative labels onto harmless choices. Reuse current quest IDs as source references; new runtime IDs and exact reward effect vocabulary are implementation decisions.
+
