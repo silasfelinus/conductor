@@ -88,6 +88,8 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      LATEST owner confirmation: uncontested successful visitor also automatically clears/reduces threat for Renown PLUS ordinary activity reward; no either/or choice or rival requirement. One bounty per location per round, only actual removal; exactly-filled capacity-two bounty allocation remains open.
+
       LATEST owner reward correction: contested first-place winner clears/reduces existing threat for Renown AND receives the normal activity action. Do not double-pay second place at capacity two. Uncontested clearance and occupied-lane recovery semantics remain open; preserve access restrictions.
 
       Owner: some four-seat activities allow up to two successful visitors. Implement explicit activity reward capacity, oversubscription PvP and deterministic separate rewards; keep shared threat removal bounded, no duplicate rewards. Proposed capacities in DECK-WORKSHOP.md.
@@ -150,6 +152,8 @@ tasks:
     stakes: reversible
     depends_on: [t-003, t-004]
     note: >-
+      Verify identical ordinary-action-plus-threat-bounty semantics for solo and contested first-place winners. Test bounty allocation for two successful unranked visitors, ties, actual token removal and incentives to neglect then clear.
+
       Test contested threat bounty plus ordinary action against neglected-lane incentives, farming and reward balance. Compare uncontested and capacity-two exactly-filled cases without assuming they are contests; verify second place receives only ordinary action, no duplicate threat bounty.
 
       Compare one- and two-capacity activities at four seats, two winners versus oversubscribed clashes, ties at cutoff, character progression and conflict density, shared threat reward fairness and coverage. Empty capacity is not neglect. Exact assignments provisional.
@@ -266,6 +270,8 @@ tasks:
     stakes: reversible
     depends_on: [t-010]
     note: >-
+      LATEST: uncontested clearance also awards Renown and ordinary action. Do not require a PvP contest for a bounty; no duplicate bounty or free reward without actual removal.
+
       LATEST: first-place contested winner gets threat-clearing Renown plus action. One bounty per actual clearance; do not apply this to a destroyed lane without legitimate recovery or access.
 
       LATEST: neglect-generated tokens instead of manually assigned tokens; independent henchmen appear at occupation thresholds, no automatic Renown for generating threats. Threats persist on visits unless actually cleared.
