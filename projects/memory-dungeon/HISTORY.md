@@ -944,3 +944,51 @@ Test 16×64 map uniqueness/reachability and 16×36 room graphs; all difficulty/d
 
 Remaining met: current twelve-world canon, 768 unique authored cells and 12 connected graphs, all 12 36-room dungeons, replay-gated eight finale fragments, 32/32 endings reachable, old save migration and fixed photographs verified by exact-head Contract Tests 47320124915 (jobs 144997178731/144997178615). Includes 54 Scylla histories, 64-site Hoshimori branches, all late dungeon entries/three endings and forge rejection, 1,500 House epilogue journeys and combat/minefield seed sweeps. Browser run 47320124819 verified 56 persona runs, 4,166 reloads, no softlocks or save drifts. Final integrated device observations and art audit remain t-080; no repeat of retired 16-world tests.
 <!-- note:end t-031 -->
+
+## t-004 — Create character, set difficulty/depth and play authored intro
+
+<!-- note:begin t-004 -->
+Add optional avatar/origin/name, three starter disciplines, independent Short/Full/Endless depth, meaningful authored opening, immediate decision and clear Classic/RPG mode selection within current page and one-screen accessible stage.
+
+Remaining met: current owner-directed twelve-world narrative replaces generic custom character/depth runs with fixed Rowan/Morrow/Scylla/Vesper and conditional Char viewpoint; completed t-020 prologue and merged #5405 six-panel cinematic opening, t-079 opening art receipt closure. Current memory-dungeon-launcher.vue offers separate Classic Match difficulty and Explore mode with shared cosmetic deck/card-back selection. The optional generic avatar, origin and Short/Full/Endless expedition depth belonged to the superseded roguelite design, not the authored campaign. Do not change the narrative identity; any applicable light cosmetic customization remains in t-068 standard audit. Contract Tests 47320124915 verified campaign gates, character POV, save restoration and Classic contracts.
+<!-- note:end t-004 -->
+
+## t-005 — Procedural room director for three encounter piles and floor forks
+
+<!-- note:begin t-005 -->
+Seeded, weighted and cooldown-controlled encounter, wandering monster, treasure piles plus authored injections; risk/Danger telegraph, meaningful fork/choice and rest/extract at exits; reachability invariants and multi-seed simulation tests.
+
+Remaining met: owner-directed authored, persistent 8x8 geography and 6x6 nested rooms supersede random three encounter piles/floor forks. Existing t-018/t-022, t-025–027 implementations cover all twelve worlds, meaningful fixed authored choices, varied combat/puzzle/treasure/rest and safe route forks. Contract Tests 47320124915 verifies 768 cells, 12 graphs, original and mirrored House routes, all later dungeons with replayable gates/shortcuts, both entries/three endings and forged-save rejection; 56 seeded real-store persona runs 47320124819 verify recovery and zero softlocks. No second procedural director or rerandomization of stable encounter IDs.
+<!-- note:end t-005 -->
+
+## t-013 — Deliver character, room, weapon and ending art pipeline
+
+<!-- note:begin t-013 -->
+2026-11-11 PT remaining: No verified durable ArtJob IDs, delivered ArtImages or per-world coverage in this audit; require delivery evidence. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-013 row).
+Use ART-PROMPTS.md new project icon/card/hero prompts and generate presentation-quality game-scene mockups: overworld explorer, battle-match board, treasure cut-in, minefield vault and character creator. Avoid a generic web app surface. Draft modular fantasy-biome concept art and positive physical-subject first art requests for character portraits, weapon masks, scene illustrations and endings. Existing memory card images remain useful. Record output provenance and ArtJob IDs when available; do not claim generated images exist because prompts were written.
+
+Scoped Kind Robots map/art presentation PR: show original and mirrored delivered map URLs with fallback, readable quest and choice typography modeled on Shifting Desks, and reduced-motion 3D action markers that follow unresolved scene state. Verified audited 752/752 Memory Dungeon art request delivery from Conductor workflow #40429786760; runtime rendering and exact-head PR CI still pending.
+
+Merged scoped Kind Robots PR #4379 at 9c970fb325fba84752144e771bb51bc8cc3d5257 after all 14 exact-head workflows passed, including four contract shards, TypeScript, changed-file formatting, layout and art safety. Replaced unconditional Briar and Dark Briar SVG underlays with verified delivered painted-map media paths and safe SVG fallback; enlarged quest and choice typography; added reduced-motion-aware 3D action markers to both overworld and both 36-room House maps. Conductor audit run #40429786760 documented 752/752 first-two-reality media deliveries (Briar ArtJob 46117 and Dark Briar 45570 included). Master issue kind_robots#4136 updated, separate unpainted 6x6 House floorplan gap tracked in kind_robots#4380. This is partial t-013 art pipeline work, not complete game-art/visual acceptance. No new ArtJobs, production deployment or rendered device screenshots verified.
+
+Scoped first-four Earth Chronicle production art handoff: durable direct-media Krea2 requests for the four playable photographs, separate from the 752 historical receipts and House atlases; workflow submits and checkpoints IDs, strict identity audit and regressions added. PR exact-head checks and actual ArtJob receipts pending. Wider character/room/weapon/ending art, media HEAD and rendered acceptance remain open.
+
+2026-11-04 PT cleanup pass: stale review with an expired claim; the recorded slice
+landed (or was superseded) and the note itself lists remaining scope, so back to ready
+for the next slice rather than done.
+
+2026-11-20 PT: stale claim/review released to ready (Silas, in session: "you are likely
+the only agent working on this project currently, so any claimed roadmap items are
+likely stale"). Playtest-ready means the complete twelve-world game; see
+ASSESSMENT-2026-11-20.md for this task's gap.
+
+Remaining met: actual reusable production pipeline delivered, not merely art prompts. ART-ROUND-1.yaml records 184 DONE cells with concrete ArtImage IDs (concept screens, portraits, weapons, scenes, card backs), ART-ROUND-2.yaml 23 DONE cells; authenticated audit 47327242132 job 145021450664 confirms all 752 legacy, 777 early choice, 3,087 finale/opening/room/choice and four original dedicated photo requests rendered with exact identities and attached ArtImages. Merged #5407/#5408 bind scene/room/choice/ending images and exporter; Contract Tests 47320124915 verifies 3,174 unique request paths. Distinct remaining photograph, realm collection, final URL/device acceptance are separately tracked t-023/t-033/t-035/t-045/t-080; no redundant render work.
+<!-- note:end t-013 -->
+
+## t-037 — Build bounded cross-realm consequence ledger
+
+<!-- note:begin t-037 -->
+Bounded replay-backed consequence ledger: retain all choices in Chronicle but promote only compact resolution, relationship, portable discovery and collaboration facts into future-world conditions; real dialogue/route/reward/ending effects, retire debts, avoid softlocks, test incompatible or forged decisions and restoration. Reuse interpreter across twelve playable worlds. #5205 c1e56e93 (six green workflows) added six original/mirrored House serialized restoration cases. Further forgery tests were recorded as pending; verify live code, then complete later-world ledger and adversarial acceptance. See RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md and ASSESSMENT-2026-11-20.md. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-037.
+
+Remaining met: firstTwoConsequences.ts implements a compact thirteen-field crossRealmConsequenceLedger with earned source/partner accords, one-time clue effects and conditional epilogues. Later world pairs use replay-validated journals, bounded pair decisions, flags, anchors, Char fate/agency and eight earned fragments in reimaginerCampaign.ts, campaignPersistence.ts, earthJournal.ts and world-specific replay reducers, not arbitrary saved flags. Exact-head Contract Tests 47320124915 job 144997178731 runs verifyMemoryFirstTwoConsequences (144 resolved House rooms, eight earned clues, four source combinations and both endings survive round-trips), 54 Scylla histories, Hoshimori earned council exits, 32/32 ending reachability, later dungeon forge rejection and no duplicate rewards. Existing optional writer packets t-064 remain distinct; no new parallel ledger needed.
+<!-- note:end t-037 -->

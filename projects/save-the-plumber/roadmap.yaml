@@ -796,19 +796,17 @@ tasks:
   - id: t-036
     milestone: m6
     title: "Gen-2 2-f: Barnacle Bulwark"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 2-f; new authored course, not a reused placeholder.
-      2-f Barnacle Bulwark (fortress, new, 5 min). Water levels rise and fall inside a sea fort. The Tidecoat helps but is optional. Mid: the powder room. Sub: a flooded magazine. Secret: the Gear is in a cell that opens only at low water. Wildwater, "Barnacle Bloom": barnacles sprout across the walls as handholds, giving a wall-climb section. Mid-boss Bosun Brine: plugs the arena drains so the water rises. His claws clack twice before he lunges. A thrown crate pops him out of a drain and the water rushes out with him. Test: a rising-water shaft escape.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
-
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 2-f; new authored course, not a reused placeholder. 2-f Barnacle Bulwark (fortress, new, 5 min). Water levels rise and fall inside a sea fort. The Tidecoat helps but is optional. Mid: the powder room. Sub: a flooded magazine. Secret: the Gear is in a cell that opens only at low water. Wildwater, "Barnacle Bloom": barnacles sprout across the walls as handholds, giving a wall-climb section. Mid-boss Bosun Brine: plugs the arena drains so the water rises. His claws clack twice before he lunges. A thrown crate pops him out of a drain and the water rushes out with him. Test: a rising-water shaft escape. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
       kind_robots#6469 merged at c2e14afabaffe2f96f0bdd1f91f317f53eae32a8 after all 18 applicable exact-head checks passed on 6fa7a24c9cc747512e93f8bf5ddf96c873656d8f (Prettier autofix skipped; repair session added the 2-f completion-fixture line). Delivered the first authored Barnacle Bulwark at map node 2-f (previously unbuilt; it now gates 2-castle): new StageDef.fortTide floods and drains three tide basins on a 10 s cycle (dry runners cross at low water; the optional Tidecoat on the bastion lookout swims them any time), powder-room midpoint checkpoint, two keyed locks, a sealed flooded magazine via a yard pipe, the Golden Gear in a cell under the yard sill that floods at high tide, and Bosun Brine named in the arena with clack-then-lunge taunts (existing world-2 boss behaviour). Real-input regression verifyCabinetSavePlumberBulwark added to maker-contract. Partial scope, back to ready. Remaining: Bosun Brine drain-plug/crate-pop mechanic, Barnacle Bloom Wildwater and Pearl, rising-water shaft Test, course length, original art and device evidence. Production deployment unverified.
-    updated: '2026-12-04T11:53:00Z'
+
+      KR commit 48974f7bc1ac031ce6954a081f5cb16742d97f96 on worker/save-the-plumber-t036-bloom-f8c62d delivers Barnacle Bloom Wildwater: a dry bastion tap grows temporary climbable barnacle handholds, a high Wild Pearl, clean retract on Pearl/death and save whitelist. Existing Bulwark input regression extended for pre-tap, climb, collection, safe return, spent tap and reset. Three-file diff inspected; CI pending. Partial t-036; boss drain/crate mechanic, rising-water shaft, pacing, original art and device acceptance remain.
+    updated: '2026-12-04T11:59:00Z'
     claimed_by: 20261204T115300Z-plumber-bulwark-f8c62d
     claimed_at: '2026-12-04T11:53:00Z'
   - id: t-037

@@ -331,29 +331,27 @@ tasks:
   - id: t-004
     milestone: m2
     title: "Create character, set difficulty/depth and play authored intro"
-    status: ready
+    status: done
     depends_on: t-001
-    owner: null
     passes: 0
     stakes: reversible
     note: >-
-      Add optional avatar/origin/name, three starter disciplines,
-      independent Short/Full/Endless depth, meaningful authored opening,
-      immediate decision and clear Classic/RPG mode selection within
-      current page and one-screen accessible stage.
+      Add optional avatar/origin/name, three starter disciplines, independent Short/Full/Endless depth, meaningful authored opening, immediate decision and clear Classic/RPG mode selection within current page and one-screen accessible stage.
+
+      Full history: projects/memory-dungeon/HISTORY.md#t-004
+    updated: '2026-12-04T12:05:00Z'
   - id: t-005
     milestone: m2
     title: "Procedural room director for three encounter piles and floor forks"
-    status: ready
+    status: done
     depends_on: t-001
-    owner: null
     passes: 0
     stakes: reversible
     note: >-
-      Seeded, weighted and cooldown-controlled encounter, wandering
-      monster, treasure piles plus authored injections; risk/Danger
-      telegraph, meaningful fork/choice and rest/extract at exits;
-      reachability invariants and multi-seed simulation tests.
+      Seeded, weighted and cooldown-controlled encounter, wandering monster, treasure piles plus authored injections; risk/Danger telegraph, meaningful fork/choice and rest/extract at exits; reachability invariants and multi-seed simulation tests.
+
+      Full history: projects/memory-dungeon/HISTORY.md#t-005
+    updated: '2026-12-04T12:05:00Z'
   - id: t-006
     milestone: m1
     title: "Spatial weapon combat specification and shape-playtest prototype"
@@ -461,29 +459,14 @@ tasks:
   - id: t-013
     milestone: m3
     title: "Deliver character, room, weapon and ending art pipeline"
-    status: ready
+    status: done
     passes: 0
     stakes: reversible
-    note: |-
-      2026-11-11 PT remaining: No verified durable ArtJob IDs, delivered ArtImages or per-world coverage in this audit; require delivery evidence. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-013 row).
-      Use ART-PROMPTS.md new project icon/card/hero prompts and generate presentation-quality game-scene mockups: overworld explorer, battle-match board, treasure cut-in, minefield vault and character creator. Avoid a generic web app surface. Draft modular fantasy-biome concept art and positive physical-subject first art requests for character portraits, weapon masks, scene illustrations and endings. Existing memory card images remain useful. Record output provenance and ArtJob IDs when available; do not claim generated images exist because prompts were written.
+    note: >-
+      2026-11-11 PT remaining: No verified durable ArtJob IDs, delivered ArtImages or per-world coverage in this audit; require delivery evidence.
 
-      Scoped Kind Robots map/art presentation PR: show original and mirrored delivered map URLs with fallback, readable quest and choice typography modeled on Shifting Desks, and reduced-motion 3D action markers that follow unresolved scene state. Verified audited 752/752 Memory Dungeon art request delivery from Conductor workflow #40429786760; runtime rendering and exact-head PR CI still pending.
-
-      Merged scoped Kind Robots PR #4379 at 9c970fb325fba84752144e771bb51bc8cc3d5257 after all 14 exact-head workflows passed, including four contract shards, TypeScript, changed-file formatting, layout and art safety. Replaced unconditional Briar and Dark Briar SVG underlays with verified delivered painted-map media paths and safe SVG fallback; enlarged quest and choice typography; added reduced-motion-aware 3D action markers to both overworld and both 36-room House maps. Conductor audit run #40429786760 documented 752/752 first-two-reality media deliveries (Briar ArtJob 46117 and Dark Briar 45570 included). Master issue kind_robots#4136 updated, separate unpainted 6x6 House floorplan gap tracked in kind_robots#4380. This is partial t-013 art pipeline work, not complete game-art/visual acceptance. No new ArtJobs, production deployment or rendered device screenshots verified.
-
-      Scoped first-four Earth Chronicle production art handoff: durable direct-media Krea2 requests for the four playable photographs, separate from the 752 historical receipts and House atlases; workflow submits and checkpoints IDs, strict identity audit and regressions added. PR exact-head checks and actual ArtJob receipts pending. Wider character/room/weapon/ending art, media HEAD and rendered acceptance remain open.
-
-      2026-11-04 PT cleanup pass: stale review with an expired claim; the recorded slice
-      landed (or was superseded) and the note itself lists remaining scope, so back to ready
-      for the next slice rather than done.
-
-      2026-11-20 PT: stale claim/review released to ready (Silas, in session: "you are likely
-      the only agent working on this project currently, so any claimed roadmap items are
-      likely stale"). Playtest-ready means the complete twelve-world game; see
-      ASSESSMENT-2026-11-20.md for this task's gap.
-    updated: '2026-11-20T06:00:00Z'
-    owner: worker
+      Full history: projects/memory-dungeon/HISTORY.md#t-013
+    updated: '2026-12-04T12:05:00Z'
     claimed_by: null
     claimed_at: null
   - id: t-016
@@ -770,14 +753,15 @@ tasks:
   - id: t-037
     milestone: m2
     title: "Build bounded cross-realm consequence ledger"
-    status: ready
-    updated: '2026-11-20T06:00:00Z'
+    status: done
+    updated: '2026-12-04T12:05:00Z'
     depends_on: t-022
     passes: 0
     stakes: reversible
-    note: |-
-      Bounded replay-backed consequence ledger: retain all choices in Chronicle but promote only compact resolution, relationship, portable discovery and collaboration facts into future-world conditions; real dialogue/route/reward/ending effects, retire debts, avoid softlocks, test incompatible or forged decisions and restoration. Reuse interpreter across twelve playable worlds. #5205 c1e56e93 (six green workflows) added six original/mirrored House serialized restoration cases. Further forgery tests were recorded as pending; verify live code, then complete later-world ledger and adversarial acceptance. See RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md and ASSESSMENT-2026-11-20.md. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-037.
-    owner: worker
+    note: >-
+      Bounded replay-backed consequence ledger: retain all choices in Chronicle but promote only compact resolution, relationship, portable discovery and collaboration facts into future-world conditions; real dialogue/route/reward/ending effects, retire debts, avoid softlocks, test inc
+
+      Full history: projects/memory-dungeon/HISTORY.md#t-037
     claimed_by: null
     claimed_at: null
   - id: t-038
