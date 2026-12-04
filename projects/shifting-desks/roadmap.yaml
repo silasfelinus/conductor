@@ -775,6 +775,19 @@ tasks:
       check that every Employee of the Month elevator shows the identical portraits. Verify
       those, then close done or narrow the task to that.
 
+      2026-12-04 PT: the 8 missing per-ending badges were submitted in art/ENDING-
+      BADGES-2026-12-04.yaml (jobs 81100-81107: promoted-to-management, escape-through-the-
+      ducts, roach-union-general-strike, society-coup, whistleblower, early-retirement,
+      position-eliminated, permanent-adjournment). They copy the live badge settings from
+      kind_robots scripts/generate_achievement_art.ts (krea2, 1024x1024, steps 8, no
+      lettering). To wire them: (1) add 8 tier-3 entries keyed by ending id to
+      utils/achievements/catalog/main/shifting-desks.ts, which makes 25 achievements; (2) add
+      the ids to ENDING_ACHIEVEMENTS in utils/shiftingDesks/achievements.ts; (3) attach each
+      curated keeper to its achievement record before achievement-catalog-maintenance runs
+      generate:achievement-art, or it will queue duplicates; (4) update verifyGameAchievements
+      and the verifyShiftingDesks* tests. Close t-041 once they're wired and the Employee of
+      the Month elevator check passes.
+
   - id: t-042
     milestone: m4
     title: 'End-of-run reward ceremony: achievement unlock, milestone progress and clear run summary'
