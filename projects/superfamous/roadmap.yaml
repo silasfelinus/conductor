@@ -465,17 +465,18 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Generate the splash and front-end art"
-    status: claimed
+    status: review
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
+    note: |-
       Owner authorizes prototype art submission now: reuse completed front-end ledger and bind its ArtImages to the actual front end; PROTOTYPE-UI-ROUND-1.yaml supplies 28 new board/location/icon assets. Verify delivery and visible screen.
-
       Round authored 2026-12-03 PT as art/FRONT-END-ROUND-1.yaml (13 subjects, auto_submit); nothing is rendered, curated or bound yet. Owner-directed 2026-12-03 PT. A small ComfyUI round on the Krea 2 lane for the title splash (Hollywood-style skyline with the SUPERFAMOUS hillside sign, painterly human heroes, Art Deco), the navigation and highlights card, and a plate for each front-end entry. Queueing is not delivery: curate, then bind delivered images in place of the placeholders. This is front-end art only, not the production card catalogue.
+
+      Partial: wired all 13 existing front-end ArtImage receipt IDs into the authenticated private-image loader, with splash, avatar, menu and plan bindings, decoded-image fallback and object URL cleanup. No publication or visibility mutation. New prototype UI art, highlight/tutorial surface integration, live delivery and device QA remain; return to ready after merge, not done.
     claimed_by: superfamous-art-20261204T122741Z-a73f
     claimed_at: '2026-12-04T12:27:41.285Z'
-    updated: '2026-12-04T12:27:41.285Z'
+    updated: '2026-12-04T12:30:10.526Z'
   - id: t-028
     milestone: m7
     title: "Build the admin NPC deck console"
