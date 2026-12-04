@@ -1,0 +1,44 @@
+# Glassboat Boneyard t-033: original painted hull, nest and Ghost Fleet materials.
+# Runtime destinations: /images/arcade/save-the-plumber/tiles/<key>.webp.
+# All three retain their existing geometric fallback; no keeper or delivery claimed.
+round: save-the-plumber-glassboat-boneyard
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 100
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: boneyard-hull-planks
+  entity: tile
+  title: Glassboat Boneyard beached hull planks
+  size: 512x512
+  seed: 83231
+  negative: text, letters, watermark, logo, people, whole ship, perspective, horizon, visible seams
+  prompt_prose: Seamless square tile texture, weathered ochre and driftwood-brown horizontal ship hull boards,
+    copper nails, restrained sea-glass green paint flakes and salt bleaching, original warm hand-painted
+    storybook platformer style, flat orthographic view, no single focal point, edge-to-edge and wraps cleanly.
+- key: boneyard-nest-wicker
+  entity: tile
+  title: Glassboat Boneyard crow's nest wicker
+  size: 512x512
+  seed: 83232
+  negative: text, letters, watermark, logo, people, whole basket, perspective, horizon, visible seams
+  prompt_prose: Seamless square tile texture of tightly woven amber and honey-brown willow wicker with occasional
+    dark rope binding, hand-painted original storybook platformer, flat orthographic edge-to-edge repeating weave,
+    readable at tiny scale, restrained contrast, no single focal point.
+- key: boneyard-ghost-hull
+  entity: tile
+  title: Glassboat Boneyard spectral ship hull
+  size: 512x512
+  seed: 83233
+  negative: text, letters, watermark, logo, people, whole ship, perspective, horizon, visible seams
+  prompt_prose: Seamless square tile texture of spectral sea-glass teal ship planks, translucent-looking painted
+    turquoise wood grain and pale mint luminous seams, small dark emerald nail marks, no actual transparency,
+    flat orthographic edge-to-edge texture for a ghost ship hull, original hand-painted animation style.
