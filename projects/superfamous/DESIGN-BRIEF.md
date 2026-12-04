@@ -137,6 +137,10 @@ A role is still a role. Reinforcing does not move anyone; it makes the role they
 
 The 30 draft reinforced lines (five roles by six attributes) are placeholders in the Kind Robots deck, to be replaced per character under t-012.
 
+## Latest correction: signature powers only (2026-12-03 evening)
+
+Owner limits the game to three signature powers per character, each with hero and villain versions: 144 power identities / 288 faces. No additional generic pools; the old 300 target and distribution are withdrawn. Focus on interesting, playable characters whose powers and forms have a recognizable silhouette and mechanical identity. See [SIGNATURE-EVOLUTION.md](SIGNATURE-EVOLUTION.md) for the draft 48-track workshop. Native tracks first; earlier unpicked-character borrowing is not expressly withdrawn, so same-tier borrowing is a comparison variant, not an extra slot. Each face changes an actual decision, not merely die count; the tier and alignment rules, costs and caps are tested in the experiment. The production gate remains intact.
+
 ## Becoming someone: starter pick and three forms (owner direction, 2026-12-03)
 
 Silas, verbatim: "Another idea: the game starts with the user picking from a choice of power and affinity to get one of the starter npcs (each user gets a different set to choose from, so can choose at same time). Npcs that become players have starting stats and one superpower at level 1, which could be unique to them, or could be part of the pool. Then when they reach certain stat goals, they get a second power and then a third, entering their second and third variations (we'll need more exiting art for each version...and maybe a different one depending on morality)."
@@ -166,7 +170,7 @@ Silas, verbatim: "Another idea: the game starts with the user picking from a cho
 - *Sameness.* Countered by the open powers: at each form a player chooses between their own power and what is in the row.
 - *Never transforming.* A game where a player never changes form feels bad, so the second form must be close to certain.
 
-**The power pool** (Silas, 2026-12-03 PT, afternoon: "That gets us a starter pool of 48 level 1 powers, level 2, and level 3. I think we should aim double that list for 300-ish total powers").
+**Historical power-pool proposal (superseded by the 2026-12-03 evening correction below)** (Silas, 2026-12-03 PT, afternoon: "That gets us a starter pool of 48 level 1 powers, level 2, and level 3. I think we should aim double that list for 300-ish total powers").
 
 | Source | Count | State |
 | --- | --- | --- |
