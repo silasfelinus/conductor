@@ -1825,3 +1825,23 @@ PR #6478 merged 04ad2c05. Exact head 84fce190: 17 successful checks, browser job
 
 KR #6478 merged 04ad2c05, exact head 84fce190 now all 15 substantive checks completed successfully, browser job 144759688981 passed after merge. Prior equipment #6476 also green. Autumn and Winter twelve plots, six grumps, weather, two bonuses, two three-phase bosses and chain-thaw acceptance implemented. No physical playtest or production deploy claimed.
 <!-- note:end t-138 -->
+
+## t-119 — Petal Post depth slice 2: Sundays and Maple Market
+
+<!-- note:begin t-119 -->
+CABINETS.md section 20, Petal Post (Paperboy riff), slice 2 of 4: Sundays and Maple Market. The upgrade is "A Season in Blossom Valley". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug petal-post). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+Partial PR #6484 at 9fe0a74a: Sunday events, Maple Market, six hazards and Trolley Slalom. Require fresh CI; Depot, stamps and week/Sunday checkpoints remain. Return to ready after green merge, not done.
+
+Partial t-119: worker/kr-arcade-t119-sundays-e641c implements Sunday heavy parcels, mower and float encounters, seven authored Maple Market deliveries and distinct homes, six hazards, Trolley Slalom, artwork and input-only Sunday tests. Depot, stamps and week/Sunday save-resume remain. Require exact-head green CI then return to ready, not done. No local runtime or deployment verified.
+
+Verified kind_robots#6484 merged at 05894daed63dbce1f63e4cc0d94615703a9483a6 (exact head
+4d759b801f8507d6ebc99583c708159a118a788d: 17 success, 1 skipped). Delivered Primrose
+Sunday heavy parcels, Runaway Lawnmower and Carnival Float encounters, seven Maple
+Market deliveries with distinct homes, six hazards and Trolley Slalom, with input-only
+Sunday pilots. Partial scope, back to ready. Remaining: Depot, stamps and week/Sunday
+save-resume. Production deployment unverified.
+
+worker/kr-arcade-t119-depot-2c84 at bc5e9874 adds the between-day Depot with spendable tips, all six upgrade categories, actual satchel/bell/cape/wheels/basket/paint effects, four daily stamp bits and week/Sunday checkpoint/continue with validated save shape. Added regression assertions and actual Chromium Depot and stamp-book captures at 390/768/1440. Requires exact-head green and inspection of screenshots before completion. Full week stamp book navigation remains part of t-121.
+
+Slice 2 complete across kind_robots#6484 and #6505. The latter merged at 5e068ef8ba7f09cefb9392ce9652072f2f466e76 with exact head 4b0f7395859cb8142257d9185f03775e655ddfa4, all eleven implementation workflows and branch janitor successful. Sunday input pilots, Depot purchase/limits, persistent daily stamps, Sunday and week checkpoints, and real cabinet Depot purchase at 390/768/1440 passed. Cabinet browser run 47310011290 preserved screenshot artifact 15828598689 (automated layout checked; no manual image inspection or production deploy verified). Full stamp-book navigation belongs to t-121. Release t-120.
+<!-- note:end t-119 -->
