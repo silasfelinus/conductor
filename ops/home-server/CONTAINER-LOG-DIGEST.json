@@ -1,249 +1,348 @@
 {
-  "generated_at": "2026-12-03T15:00:01.924847+00:00",
+  "generated_at": "2026-12-04T15:00:01.608901+00:00",
   "host": "alexandria",
   "new": [
     {
       "baseline": null,
-      "container": "prowlarr",
-      "count": 1,
-      "fingerprint": "5aadf119ba74",
-      "sample": "[Error] Cardigann: Cloudflare protection detected for [TorrentDownload], Flaresolverr may be required.",
+      "container": "files",
+      "count": 68,
+      "fingerprint": "ea1c2b5e7819",
+      "sample": "2026/12/04 01:40:33 [ERROR] Video preview generation failed for 'anniversary (2025) {imdb-tt12583926} [amzn][webdl-1080p][eac3 atmos 5.1][h264]-flux.mkv' (path: /movies/unsorted/anniversary (2025)/ann",
       "severity": "error",
-      "skeleton": "[error] cardigann: cloudflare protection detected for [torrentdownload], flaresolverr may be required."
+      "skeleton": "<num>/<num>/<num> <ts> [error] video preview generation failed for <str> (path: <path>"
     },
     {
       "baseline": null,
-      "container": "prowlarr",
-      "count": 1,
-      "fingerprint": "30cfc68da530",
-      "sample": "[v3.1.0.5799] NzbDrone.Core.Http.CloudFlare.CloudFlareProtectionException: Unable to access www.torrentdownload.info, blocked by CloudFlare Protection.",
-      "severity": "other",
-      "skeleton": "[v3.<num>.<num>] nzbdrone.core.http.cloudflare.cloudflareprotectionexception: unable to access www.torrentdownload.info, blocked by cloudflare protection."
+      "container": "files",
+      "count": 2,
+      "fingerprint": "30db271480fb",
+      "sample": "2026/12/04 01:40:33 [ERROR] error getting directory preview: failed to create image for video file: ffmpeg CaptureFrame: ffmpeg: encode failed: context deadline exceeded",
+      "severity": "error",
+      "skeleton": "<num>/<num>/<num> <ts> [error] error getting directory preview: failed to create image for video file: ffmpeg captureframe: ffmpeg: encode failed: context deadline exceeded"
     },
     {
       "baseline": null,
-      "container": "audiobookshelf",
+      "container": "netdata",
       "count": 1,
-      "fingerprint": "e5ff2667e10d",
-      "sample": "[2026-12-02 08:26:57.319] INFO: [SocketAuthority] Socket nIMsE4EaP2er37yXAACJ disconnected from client \"superkate\" after 120421ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket nimse4eap2er37yxaacj disconnected from client <str> after <num> (reason: ping timeout)"
+      "fingerprint": "2d68afef6965",
+      "sample": "time=2026-12-03T17:41:07.510-08:00 comm=debugfs.plugin source=collector level=error errno=\"125, Operation canceled\" tid=685325 thread=DEBUGFS_READER msg=\"PARSER: thread cancelled while waiting for dat",
+      "severity": "error",
+      "skeleton": "time=<ts> comm=debugfs.plugin source=collector level=error errno=<str> tid=<num> thread=debugfs_reader msg=<str>"
     },
     {
       "baseline": null,
-      "container": "audiobookshelf",
+      "container": "netdata",
       "count": 1,
-      "fingerprint": "1d9e99a4a40f",
-      "sample": "[2026-12-02 08:32:30.347] INFO: [SocketAuthority] Socket dtg0JsaNZ-BfZOd5AACN disconnected from client \"superkate\" after 95061ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket dtg0jsanz-bfzod5aacn disconnected from client <str> after <num> (reason: ping timeout)"
+      "fingerprint": "1918a474b6d5",
+      "sample": "time=2026-12-03T17:41:08.359-08:00 comm=netdata source=daemon level=warning errno=\"32, Broken pipe\" tid=685257 thread=PD[debugfs] module=plugins.d[debugfs.plugin] node=94792286c6a6   src_transport=plu",
+      "severity": "warn",
+      "skeleton": "time=<ts> comm=netdata source=daemon level=warning errno=<str> tid=<num> thread=pd[debugfs] module=plugins.d[debugfs.plugin] node=<hex> src_transport=pluginsd msg=<str>"
     },
     {
       "baseline": null,
-      "container": "audiobookshelf",
+      "container": "netdata",
       "count": 1,
-      "fingerprint": "364c1f0988cf",
-      "sample": "[2026-12-02 09:53:45.709] INFO: [SocketAuthority] Socket mHT7jXeEhG042YOHAACP disconnected from client \"superkate\" after 95202ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket mht7jxeehg042yohaacp disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "faed52d46b81",
-      "sample": "[2026-12-02 09:54:20.762] INFO: [SocketAuthority] Socket EVP8xyMbGZnreZwCAACR disconnected from client \"superkate\" after 44817ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket evp8xymbgznrezwcaacr disconnected from client <str> after <num> (reason: ping timeout)"
+      "fingerprint": "5f67faaa6218",
+      "sample": "time=2026-12-03T17:41:08.360-08:00 comm=netdata source=collector level=warning tid=685257 thread=PD[debugfs] module=plugins.d[debugfs.plugin] node=94792286c6a6 src_transport=pluginsd msg=\"PLUGINSD: 'h",
+      "severity": "warn",
+      "skeleton": "time=<ts> comm=netdata source=collector level=warning tid=<num> thread=pd[debugfs] module=plugins.d[debugfs.plugin] node=<hex> src_transport=pluginsd msg=\"pluginsd: <str>, '<path>"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "4d895f41f4b5",
-      "sample": "[2026-12-02 10:01:02.140] INFO: [SocketAuthority] Socket f6feFf4LZ8JxR7v7AACT disconnected from client \"superkate\" after 70011ms (Reason: ping timeout)",
+      "fingerprint": "7d649df68c01",
+      "sample": "[2026-12-03 07:41:29.549] INFO: [SocketAuthority] Socket Hvec1MzUXcgHtLqVAADP disconnected from client \"edanahurley\" after 321551ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket f6feff4lz8jxr7v7aact disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket hvec1mzuxcghtlqvaadp disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "45b1bce38147",
-      "sample": "[2026-12-02 10:58:39.322] INFO: [SocketAuthority] Socket QItnqCB5rZDLK6jdAACV disconnected from client \"edanahurley\" after 413169ms (Reason: ping timeout)",
+      "fingerprint": "cc5511632a01",
+      "sample": "[2026-12-03 07:47:01.147] INFO: [SocketAuthority] Socket DVNo0MmrhVsqleblAADR disconnected from client \"edanahurley\" after 120354ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket qitnqcb5rzdlk6jdaacv disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket dvno0mmrhvsqleblaadr disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "9e9a866523d3",
-      "sample": "[2026-12-02 11:18:20.227] INFO: [SocketAuthority] Socket uaEWpnDhTKoZmbNSAACX disconnected from client \"edanahurley\" after 95189ms (Reason: ping timeout)",
+      "fingerprint": "4bdc9b57ebbb",
+      "sample": "[2026-12-03 08:29:23.644] INFO: [SocketAuthority] Socket 4geXlCoW1TEzahWgAADT disconnected from client \"superkate\" after 145689ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket uaewpndhtkozmbnsaacx disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket 4gexlcow1tezahwgaadt disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "562f6b288ff4",
-      "sample": "[2026-12-02 11:23:41.996] INFO: [SocketAuthority] Socket 4FJSxG3bwWBRxcJzAACZ disconnected from client \"edanahurley\" after 170457ms (Reason: ping timeout)",
+      "fingerprint": "f8d661b2c217",
+      "sample": "[2026-12-03 09:22:03.142] INFO: [SocketAuthority] Socket -sK4oDEIutwmZZF0AADX disconnected from client \"superkate\" after 120090ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket 4fjsxg3bwwbrxcjzaacz disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket -sk4odeiutwmzzf0aadx disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "98be8a19dcff",
-      "sample": "[2026-12-02 11:49:34.337] INFO: [SocketAuthority] Socket PgH9H5A0-OMIinx_AACb disconnected from client \"edanahurley\" after 196301ms (Reason: ping timeout)",
+      "fingerprint": "c82e4260db03",
+      "sample": "[2026-12-03 09:43:19.328] INFO: [SocketAuthority] Socket Wxd-M3ATnjfx9uWsAADZ disconnected from client \"superkate\" after 95174ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket pgh9h5a0-omiinx_aacb disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket wxd-m3atnjfx9uwsaadz disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "a3a8ed2c8e22",
-      "sample": "[2026-12-02 11:54:33.346] INFO: [SocketAuthority] Socket kWd37GFR5763UMk1AACd disconnected from client \"edanahurley\" after 95140ms (Reason: ping timeout)",
+      "fingerprint": "ce730ff4b267",
+      "sample": "[2026-12-03 09:48:14.575] INFO: [SocketAuthority] Socket -Wufut7I8DceCF00AADb disconnected from client \"superkate\" after 70086ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket kwd37gfr5763umk1aacd disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket -wufut7i8dcecf00aadb disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "d5eaf4aab0a7",
-      "sample": "[2026-12-02 13:30:13.966] INFO: [SocketAuthority] Socket hPT8aVaB1GMQAG7pAACh disconnected from client \"edanahurley\" after 95249ms (Reason: ping timeout)",
+      "fingerprint": "92c3f37e4e48",
+      "sample": "[2026-12-03 09:49:18.207] INFO: [SocketAuthority] Socket oynutOY8ab1tCXt8AADf disconnected from client \"superkate\" after 70038ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket hpt8avab1gmqag7paach disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket oynutoy8ab1tcxt8aadf disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "6fe1b985773a",
-      "sample": "[2026-12-02 13:59:17.549] INFO: [SocketAuthority] Socket dmYJTDjmmc5RkgOAAACj disconnected from client \"edanahurley\" after 148152ms (Reason: ping timeout)",
+      "fingerprint": "1477800b9d9a",
+      "sample": "[2026-12-03 09:49:32.733] INFO: [SocketAuthority] Socket xjbSdkgGAjmztSydAADd disconnected from client \"edanahurley\" after 94925ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket dmyjtdjmmc5rkgoaaacj disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket xjbsdkggajmztsydaadd disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "0d3dd9d81552",
-      "sample": "[2026-12-02 14:06:51.378] INFO: [SocketAuthority] Socket 0XnipLkqEAcmFe5yAACl disconnected from client \"edanahurley\" after 120785ms (Reason: ping timeout)",
+      "fingerprint": "599368705602",
+      "sample": "[2026-12-03 09:55:15.547] INFO: [SocketAuthority] Socket PQ-63F4LrLmou0EDAADh disconnected from client \"edanahurley\" after 94637ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket 0xniplkqeacmfe5yaacl disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket pq-63f4lrlmou0edaadh disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "74e83b8b6f48",
-      "sample": "[2026-12-02 14:12:33.312] INFO: [SocketAuthority] Socket NPxPsxL9M5y0vw6lAACn disconnected from client \"edanahurley\" after 180874ms (Reason: ping timeout)",
+      "fingerprint": "2453c4195c1d",
+      "sample": "[2026-12-03 09:56:42.255] INFO: [SocketAuthority] Socket _O03NNBdN3z4FDUcAADj disconnected from client \"superkate\" after 95274ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket npxpsxl9m5y0vw6laacn disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket _o03nnbdn3z4fducaadj disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "db4c5c2ab657",
-      "sample": "[2026-12-02 14:34:47.722] INFO: [SocketAuthority] Socket cJbkwVs1fhU9nWuFAACp disconnected from client \"edanahurley\" after 422239ms (Reason: ping timeout)",
+      "fingerprint": "a71acc4af465",
+      "sample": "[2026-12-03 10:05:26.754] INFO: [SocketAuthority] Socket WQK8Aq7OkPuf0tG8AADl disconnected from client \"edanahurley\" after 432242ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket cjbkwvs1fhu9nwufaacp disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket wqk8aq7okpuf0tg8aadl disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "e795e5ee777a",
-      "sample": "[2026-12-02 14:42:13.123] INFO: [SocketAuthority] Socket 45HqMj4NAZqQBrgDAACr disconnected from client \"edanahurley\" after 95214ms (Reason: ping timeout)",
+      "fingerprint": "c6a3570a63ac",
+      "sample": "[2026-12-03 10:23:56.734] INFO: [SocketAuthority] Socket a8UAjDSkSZlxBIhyAADn disconnected from client \"edanahurley\" after 170590ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket 45hqmj4nazqqbrgdaacr disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket a8uajdskszlxbihyaadn disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "72d372459d2d",
-      "sample": "[2026-12-02 15:11:44.959] INFO: [SocketAuthority] Socket Ev9lJBea-MveKY5IAACt disconnected from client \"edanahurley\" after 145680ms (Reason: ping timeout)",
+      "fingerprint": "5299feb76d5b",
+      "sample": "[2026-12-03 10:29:27.503] INFO: [SocketAuthority] Socket cWGYWa8BByq7dIQpAADp disconnected from client \"edanahurley\" after 174008ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket ev9ljbea-mveky5iaact disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket cwgywa8bbyq7diqpaadp disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "d9010590fc95",
-      "sample": "[2026-12-02 15:40:43.408] INFO: [SocketAuthority] Socket zx_NOeAZr4POLG9XAACz disconnected from client \"poopyloopy\" after 121760ms (Reason: ping timeout)",
+      "fingerprint": "173c66819f57",
+      "sample": "[2026-12-03 10:35:58.584] INFO: [SocketAuthority] Socket HO4FlKP9pBHm3M4eAADr disconnected from client \"edanahurley\" after 95232ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket zx_noeazr4polg9xaacz disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket ho4flkp9pbhm3m4eaadr disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "a9a3a1093623",
-      "sample": "[2026-12-02 16:27:50.388] INFO: [SocketAuthority] Socket TIygAFUc1fOaR2k-AAC1 disconnected from client \"poopyloopy\" after 96547ms (Reason: ping timeout)",
+      "fingerprint": "68e1fc0e56a0",
+      "sample": "[2026-12-03 11:19:25.468] INFO: [SocketAuthority] Socket mYZCIb4LuxOp-vkMAADt disconnected from client \"edanahurley\" after 120093ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket tiygafuc1foar2k-aac1 disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket myzcib4luxop-vkmaadt disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "8fe851eb89df",
-      "sample": "[2026-12-02 17:45:58.407] INFO: [SocketAuthority] Socket _LQcI3dRDa4pjwV4AAC5 disconnected from client \"superkate\" after 120315ms (Reason: ping timeout)",
+      "fingerprint": "59ba6b744dc3",
+      "sample": "[2026-12-03 11:32:17.468] INFO: [SocketAuthority] Socket HSbrciNZd1ydLlKHAADv disconnected from client \"edanahurley\" after 120267ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket _lqci3drda4pjwv4aac5 disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket hsbrcinzd1ydllkhaadv disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "386dc56874b9",
-      "sample": "[2026-12-02 17:49:41.296] INFO: [SocketAuthority] Socket LC94vCNsL2pqsrFYAAC7 disconnected from client \"superkate\" after 95394ms (Reason: ping timeout)",
+      "fingerprint": "3a2bba1ddb68",
+      "sample": "[2026-12-03 12:07:54.827] INFO: [SocketAuthority] Socket qX5VbMfsaO_tH--uAADx disconnected from client \"edanahurley\" after 95299ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket lc94vcnsl2pqsrfyaac7 disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket qx5vbmfsao_th--uaadx disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "33b421d2d6bc",
-      "sample": "[2026-12-02 20:22:08.942] INFO: [SocketAuthority] Socket wlyvUSHYkf0J3DSJAADB disconnected from client \"superkate\" after 95134ms (Reason: ping timeout)",
+      "fingerprint": "faf9ef85e918",
+      "sample": "[2026-12-03 13:14:10.194] INFO: [SocketAuthority] Socket UUcpE-r6CETDsnBmAAD1 disconnected from client \"edanahurley\" after 95111ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket wlyvushykf0j3dsjaadb disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket uucpe-r6cetdsnbmaad1 disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "7e0d348b855d",
-      "sample": "[2026-12-02 20:44:59.126] INFO: [SocketAuthority] Socket YPz_66ZwKwONbKNEAADD disconnected from client \"poopyloopy\" after 270874ms (Reason: ping timeout)",
+      "fingerprint": "b0c3906a5fca",
+      "sample": "[2026-12-03 13:23:40.778] INFO: [SocketAuthority] Socket Oa0lB2IJkwplxnayAAD3 disconnected from client \"edanahurley\" after 95338ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket ypz_66zwkwonbkneaadd disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket oa0lb2ijkwplxnayaad3 disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "f223b4cc0e4f",
-      "sample": "[2026-12-02 20:57:14.762] INFO: [SocketAuthority] Socket RHvayHkcH0BbKGFZAADF disconnected from client \"superkate\" after 95010ms (Reason: ping timeout)",
+      "fingerprint": "74475aed9171",
+      "sample": "[2026-12-03 13:27:45.622] INFO: [SocketAuthority] Socket 7W7rxfE_rZSXXgX_AAD5 disconnected from client \"superkate\" after 120469ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket rhvayhkch0bbkgfzaadf disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket 7w7rxfe_rzsxxgx_aad5 disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "5d201bf71a46",
-      "sample": "[2026-12-03 03:19:08.354] INFO: [SocketAuthority] Socket sdBbc6A3hZE1Xl23AADH disconnected from client \"poopyloopy\" after 951560ms (Reason: ping timeout)",
+      "fingerprint": "9cd23066b0bc",
+      "sample": "[2026-12-03 13:29:46.052] INFO: [SocketAuthority] Socket JsHlLNLzVNRqDh5-AAD7 disconnected from client \"edanahurley\" after 95104ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket sdbbc6a3hze1xl23aadh disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket jshllnlzvnrqdh5-aad7 disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "41f4726884c2",
+      "sample": "[2026-12-03 13:40:59.672] INFO: [SocketAuthority] Socket ZNKETxSfDLEFRfMTAAD9 disconnected from client \"edanahurley\" after 120305ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket znketxsfdlefrfmtaad9 disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "ec60698e0314",
+      "sample": "[2026-12-03 13:46:33.426] INFO: [SocketAuthority] Socket Y9DSmHUi2xjYheaQAAD_ disconnected from client \"edanahurley\" after 95187ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket y9dsmhui2xjyheaqaad_ disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "006859d137e9",
+      "sample": "[2026-12-03 13:47:17.238] INFO: [SocketAuthority] Socket zEg65X6L86iTEAPKAAEB disconnected from client \"superkate\" after 95192ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket zeg65x6l86iteapkaaeb disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "9abdcb0967cf",
+      "sample": "[2026-12-03 14:17:02.806] INFO: [SocketAuthority] Socket PlRvxTwFWxDCYPrEAAED disconnected from client \"edanahurley\" after 146354ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket plrvxtwfwxdcypreaaed disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "9128835a336d",
+      "sample": "[2026-12-03 14:30:20.658] INFO: [SocketAuthority] Socket UibkZ5BLMaHo9Js7AAEF disconnected from client \"edanahurley\" after 120795ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket uibkz5blmaho9js7aaef disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "121987660554",
+      "sample": "[2026-12-03 14:36:28.082] INFO: [SocketAuthority] Socket jwIVZQ5OUHO5sot1AAEH disconnected from client \"edanahurley\" after 95386ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket jwivzq5ouho5sot1aaeh disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "b5608092a567",
+      "sample": "[2026-12-03 15:27:08.761] INFO: [SocketAuthority] Socket ey59M_QJCmLyLuv7AAEJ disconnected from client \"silasfelinus\" after 44988ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket ey59m_qjcmlyluv7aaej disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "24277f54327e",
+      "sample": "[2026-12-03 15:40:38.857] INFO: [SocketAuthority] Socket cf5amisQfrPjnemSAAEN disconnected from client \"silasfelinus\" after 323356ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket cf5amisqfrpjnemsaaen disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "21a2b368e23b",
+      "sample": "[2026-12-03 18:26:30.912] INFO: [SocketAuthority] Socket eAkA01rtRTqLTQLRAAEP disconnected from client \"superkate\" after 120191ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket eaka01rtrtqltqlraaep disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "b43232c230d7",
+      "sample": "[2026-12-03 19:29:54.408] INFO: [SocketAuthority] Socket BexAd8xBXwJdik04AAEV disconnected from client \"superkate\" after 120493ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket bexad8xbxwjdik04aaev disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "7a8e8a5369e5",
+      "sample": "[2026-12-03 20:56:08.236] INFO: [SocketAuthority] Socket fmlKN_Y4H2duGyprAAEZ disconnected from client \"poopyloopy\" after 296789ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket fmlkn_y4h2dugypraaez disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "35da51963974",
+      "sample": "[2026-12-04 03:46:52.284] INFO: [SocketAuthority] Socket MR25PwFVZ-3LWk3OAAEe disconnected from client \"poopyloopy\" after 723660ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket mr25pwfvz-3lwk3oaaee disconnected from client <str> after <num> (reason: ping timeout)"
     }
   ],
   "quiet": [
@@ -257,22 +356,13 @@
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request failed for url <url> (connectiontimeouterror: connection timeout to host <url> retrying for round <num>..."
     },
     {
-      "baseline": 109.0,
-      "container": "requests",
+      "baseline": 126.0,
+      "container": "netdata",
       "count": 0,
-      "fingerprint": "b0b22d3dd961",
-      "sample": "2026-12-02T12:34:21.953Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to get TV show using the external TVDB ID: No show returned from API for ID 328637\",\"title\"",
+      "fingerprint": "2107195e439a",
+      "sample": "2026-12-03T01:41:10.612937Z  WARN ThreadId(09) journal_registry::registry::monitor: 23: Failed to send file system event: receiver dropped (channel closed)",
       "severity": "error",
-      "skeleton": "<ts> [error][sonarr scan]: failed to process sonarr media {<str>:<str>,<str>:<str>}"
-    },
-    {
-      "baseline": 66.0,
-      "container": "komga",
-      "count": 0,
-      "fingerprint": "c4a56760173f",
-      "sample": "2026-11-30T04:53:33.132-08:00  WARN 1 --- [taskProcessor-3] org.apache.pdfbox.pdfparser.COSParser    : found wrong object number. expected [2] found [1]",
-      "severity": "warn",
-      "skeleton": "<ts> warn <num> --- [taskprocessor-<num>] org.apache.pdfbox.pdfparser.cosparser : found wrong object number. expected [<num>] found [<num>]"
+      "skeleton": "<ts> warn threadid(<num>) journal_registry<ip>registry<ip>monitor: <num>: failed to send file system event: receiver dropped (channel closed)"
     },
     {
       "baseline": 42.0,
@@ -334,34 +424,34 @@
     "containers_scanned": 44,
     "containers_total": 44,
     "high_cardinality": [],
-    "lines_matched": 13666,
-    "lines_read": 160432,
-    "signatures_total": 159,
+    "lines_matched": 11683,
+    "lines_read": 142701,
+    "signatures_total": 148,
     "truncated": []
   },
   "spiking": [
     {
       "baseline": 0.0,
       "container": "scoopspress",
-      "count": 45,
+      "count": 135,
       "fingerprint": "e9aa591b1dc1",
-      "sample": "[Wed Dec 02 17:41:13.824554 2026] [autoindex:error] [pid 1822:tid 1822] [client 20.28.214.139:0] AH01276: Cannot serve directory /var/www/html/wp-includes/js/: No matching DirectoryIndex (index.php,in",
+      "sample": "[Thu Dec 03 10:24:03.885528 2026] [autoindex:error] [pid 1822:tid 1822] [client 20.214.228.16:0] AH01276: Cannot serve directory /var/www/html/wp-includes/js/: No matching DirectoryIndex (index.php,in",
       "severity": "error",
       "skeleton": "[<ts>] [autoindex:error] [pid <num>:tid <num>] [client <ip>] ah01276: cannot serve directory <path>"
     },
     {
       "baseline": 0.0,
       "container": "hairpress",
-      "count": 45,
+      "count": 135,
       "fingerprint": "b32e674d9dd1",
-      "sample": "[Wed Dec 02 14:46:53.483104 2026] [autoindex:error] [pid 725:tid 725] [client 20.28.214.139:0] AH01276: Cannot serve directory /var/www/html/wp-includes/js/: No matching DirectoryIndex (index.php,inde",
+      "sample": "[Thu Dec 03 10:07:15.770257 2026] [autoindex:error] [pid 703:tid 703] [client 20.28.214.139:0] AH01276: Cannot serve directory /var/www/html/wp-includes/js/: No matching DirectoryIndex (index.php,inde",
       "severity": "error",
       "skeleton": "[<ts>] [autoindex:error] [pid <num>:tid <num>] [client <ip>] ah01276: cannot serve directory <path>"
     },
     {
       "baseline": 0.0,
       "container": "radarr",
-      "count": 40,
+      "count": 45,
       "fingerprint": "aa426eb83d56",
       "sample": "--- End of inner exception stack trace ---",
       "severity": "error",
@@ -372,99 +462,126 @@
     {
       "baseline": null,
       "container": "jellyfin",
-      "count": 3845,
-      "fingerprint": "0adacf397c67",
-      "sample": "[h264 @ 0x15312f0cf500] Error splitting the input into NAL units.",
-      "severity": "error",
-      "skeleton": "[h264 @ <hex>] error splitting the input into nal units."
-    },
-    {
-      "baseline": null,
-      "container": "jellyfin",
-      "count": 3845,
+      "count": 3850,
       "fingerprint": "7f642122dd3d",
-      "sample": "[vist#0:0/h264 @ 0x15312f0b9480] [dec:h264 @ 0x15312f09d640] Error submitting packet to decoder: Invalid data found when processing input",
+      "sample": "[vist#0:0/h264 @ 0x14fcd00b9480] [dec:h264 @ 0x14fcd009d640] Error submitting packet to decoder: Invalid data found when processing input",
       "severity": "error",
       "skeleton": "[vist#<num>:<num>/h264 @ <hex>] [dec:h264 @ <hex>] error submitting packet to decoder: invalid data found when processing input"
     },
     {
       "baseline": null,
-      "container": "critical-mass",
-      "count": 2509,
-      "fingerprint": "66e5e147a739",
-      "sample": "2026-12-02 07:00:56: \u274c \ud83d\udcca Scorecard journal write failed type=outcome err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); if ",
+      "container": "jellyfin",
+      "count": 3849,
+      "fingerprint": "0adacf397c67",
+      "sample": "[h264 @ 0x14fcd00cf500] Error splitting the input into NAL units.",
       "severity": "error",
-      "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=outcome err=scorecard maintenance lock <path>"
+      "skeleton": "[h264 @ <hex>] error splitting the input into nal units."
     },
     {
       "baseline": null,
       "container": "critical-mass",
-      "count": 1497,
+      "count": 1445,
       "fingerprint": "82f1df2d2f65",
-      "sample": "2026-12-02 07:00:56: \u274c \ud83d\udcca Scorecard journal write failed type=prediction err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); ",
+      "sample": "2026-12-03 07:01:03: \u274c \ud83d\udcca Scorecard journal write failed type=prediction err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); ",
       "severity": "error",
       "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=prediction err=scorecard maintenance lock <path>"
     },
     {
       "baseline": null,
       "container": "proxysql",
-      "count": 503,
+      "count": 464,
       "fingerprint": "a9cfc33818b3",
-      "sample": "2026-12-02 08:10:52 MySQL_Thread.cpp:5190:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:56258 , user 'kindrobot_migrate' , hostgroup 30 , connection 19877",
+      "sample": "2026-12-03 08:41:02 MySQL_Thread.cpp:5190:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:45866 , user 'kindrobot_migrate' , hostgroup 30 , connection 65098",
       "severity": "warn",
       "skeleton": "<ts> mysql_thread.cpp<ip>processallsessions_healthy0(): [warning] closing unhealthy client connection <ip> , user <str> , hostgroup <num> , connection <num>"
     },
     {
       "baseline": null,
-      "container": "critical-mass",
-      "count": 156,
-      "fingerprint": "fdc467da6935",
-      "sample": "2026-12-02 07:02:56: \u274c \ud83d\udcca Scorecard journal write failed type=weights err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); if ",
-      "severity": "error",
-      "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=weights err=scorecard maintenance lock <path>"
-    },
-    {
-      "baseline": null,
-      "container": "netdata",
-      "count": 138,
-      "fingerprint": "2107195e439a",
-      "sample": "2026-12-03T01:41:10.612937Z  WARN ThreadId(09) journal_registry::registry::monitor: 23: Failed to send file system event: receiver dropped (channel closed)",
-      "severity": "error",
-      "skeleton": "<ts> warn threadid(<num>) journal_registry<ip>registry<ip>monitor: <num>: failed to send file system event: receiver dropped (channel closed)"
-    },
-    {
-      "baseline": null,
       "container": "scoopspress",
-      "count": 98,
+      "count": 405,
       "fingerprint": "6497ddc377f6",
-      "sample": "[Wed Dec 02 10:07:29.454987 2026] [php:warn] [pid 1983:tid 1983] [client 166.143.96.230:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90",
+      "sample": "[Thu Dec 03 07:19:03.662495 2026] [php:warn] [pid 1979:tid 1979] [client 65.21.113.203:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90",
       "severity": "warn",
       "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>"
     },
     {
       "baseline": null,
-      "container": "netdata",
-      "count": 83,
-      "fingerprint": "24756dae8afd",
-      "sample": "time=2026-12-02T17:41:19.217-08:00 comm=spawn-unnamed source=collector level=warning tid=688234  msg=\"SPAWN SERVER: child with pid 688235 (request 1) exited with exit code 1: /usr/libexec/netdata/plug",
-      "severity": "warn",
-      "skeleton": "time=<ts> comm=spawn-unnamed source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
+      "container": "critical-mass",
+      "count": 148,
+      "fingerprint": "66e5e147a739",
+      "sample": "2026-12-04 00:00:01: \u274c \ud83d\udcca Scorecard journal write failed type=outcome err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); if ",
+      "severity": "error",
+      "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=outcome err=scorecard maintenance lock <path>"
+    },
+    {
+      "baseline": null,
+      "container": "scoopspress",
+      "count": 135,
+      "fingerprint": "e9aa591b1dc1",
+      "sample": "[Thu Dec 03 10:24:03.885528 2026] [autoindex:error] [pid 1822:tid 1822] [client 20.214.228.16:0] AH01276: Cannot serve directory /var/www/html/wp-includes/js/: No matching DirectoryIndex (index.php,in",
+      "severity": "error",
+      "skeleton": "[<ts>] [autoindex:error] [pid <num>:tid <num>] [client <ip>] ah01276: cannot serve directory <path>"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 135,
+      "fingerprint": "b32e674d9dd1",
+      "sample": "[Thu Dec 03 10:07:15.770257 2026] [autoindex:error] [pid 703:tid 703] [client 20.28.214.139:0] AH01276: Cannot serve directory /var/www/html/wp-includes/js/: No matching DirectoryIndex (index.php,inde",
+      "severity": "error",
+      "skeleton": "[<ts>] [autoindex:error] [pid <num>:tid <num>] [client <ip>] ah01276: cannot serve directory <path>"
+    },
+    {
+      "baseline": null,
+      "container": "requests",
+      "count": 114,
+      "fingerprint": "b0b22d3dd961",
+      "sample": "2026-12-04T12:34:00.582Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to get TV show using the external TVDB ID: No show returned from API for ID 174131\",\"title\"",
+      "severity": "error",
+      "skeleton": "<ts> [error][sonarr scan]: failed to process sonarr media {<str>:<str>,<str>:<str>}"
     },
     {
       "baseline": null,
       "container": "netdata",
-      "count": 76,
+      "count": 111,
       "fingerprint": "8ef3774a1987",
-      "sample": "time=2026-12-02T17:42:11.331-08:00 comm=apps.plugin source=collector level=error errno=\"3, No such process\" tid=685259  msg=\"Cannot process /host/proc/701158/io (command 'date')\"",
+      "sample": "time=2026-12-03T07:01:44.333-08:00 comm=apps.plugin source=collector level=error errno=\"3, No such process\" tid=685259  msg=\"Cannot process /host/proc/2681020/cgroup (command 'mariadbd-safe')\"",
       "severity": "error",
       "skeleton": "time=<ts> comm=apps.plugin source=collector level=error errno=<str> tid=<num> msg=\"cannot process <path>"
+    },
+    {
+      "baseline": null,
+      "container": "netdata",
+      "count": 72,
+      "fingerprint": "29a758d0ae5d",
+      "sample": "time=2026-12-03T07:41:35.062-08:00 comm=tc-qos-helper.sh source=collector level=warning tid=3194348 thread=tc-qos-helper request=\"'/usr/libexec/netdata/plugins.d/tc-qos-helper.sh' '1' \" msg=\"FireQOS i",
+      "severity": "warn",
+      "skeleton": "time=<ts> comm=tc-qos-helper.sh source=collector level=warning tid=<num> thread=tc-qos-helper request=\"'<path>"
+    },
+    {
+      "baseline": null,
+      "container": "files",
+      "count": 68,
+      "fingerprint": "ea1c2b5e7819",
+      "sample": "2026/12/04 01:40:33 [ERROR] Video preview generation failed for 'anniversary (2025) {imdb-tt12583926} [amzn][webdl-1080p][eac3 atmos 5.1][h264]-flux.mkv' (path: /movies/unsorted/anniversary (2025)/ann",
+      "severity": "error",
+      "skeleton": "<num>/<num>/<num> <ts> [error] video preview generation failed for <str> (path: <path>"
+    },
+    {
+      "baseline": null,
+      "container": "netdata",
+      "count": 58,
+      "fingerprint": "24756dae8afd",
+      "sample": "time=2026-12-03T08:41:12.509-08:00 comm=spawn-unnamed source=collector level=warning tid=3965386  msg=\"SPAWN SERVER: child with pid 3965387 (request 1) exited with exit code 1: /usr/libexec/netdata/pl",
+      "severity": "warn",
+      "skeleton": "time=<ts> comm=spawn-unnamed source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
     },
     {
       "baseline": null,
       "container": "jellyfin",
       "count": 55,
       "fingerprint": "88ae24b890c7",
-      "sample": "[03:02:01] [ERR] [44] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
+      "sample": "[03:02:07] [ERR] [165] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
       "severity": "error",
       "skeleton": "[<ts>] [err] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: error creating trickplay images."
     },
@@ -482,7 +599,7 @@
       "container": "jellyfin",
       "count": 55,
       "fingerprint": "1216e7532b7e",
-      "sample": "[03:02:01] [WRN] [44] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Pruning trickplay files for /personal/silas/video/vids/badfamilypov.25.06.28.the.best.stepdaughters.have.an.oral.fixat",
+      "sample": "[03:02:07] [WRN] [165] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Pruning trickplay files for /personal/silas/video/vids/badfamilypov.25.06.28.the.best.stepdaughters.have.an.oral.fixa",
       "severity": "warn",
       "skeleton": "[<ts>] [wrn] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: pruning trickplay files for <path>"
     },
@@ -491,7 +608,7 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "aa2b230dac1a",
-      "sample": "[vost#0:0/mjpeg @ 0x15249b4b8100] [enc:mjpeg @ 0x15249b409480] Error submitting video frame to the encoder",
+      "sample": "[vost#0:0/mjpeg @ 0x145d11eb8100] [enc:mjpeg @ 0x145d11e09480] Error submitting video frame to the encoder",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error submitting video frame to the encoder"
     },
@@ -500,7 +617,7 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "62765883ae17",
-      "sample": "[vost#0:0/mjpeg @ 0x15249b4b8100] [enc:mjpeg @ 0x15249b409480] Error encoding a frame: Invalid argument",
+      "sample": "[vost#0:0/mjpeg @ 0x145d11eb8100] [enc:mjpeg @ 0x145d11e09480] Error encoding a frame: Invalid argument",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error encoding a frame: invalid argument"
     },
@@ -509,50 +626,14 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "baa3f4eb44ca",
-      "sample": "[vost#0:0/mjpeg @ 0x15249b4b8100] Task finished with error code: -22 (Invalid argument)",
+      "sample": "[vost#0:0/mjpeg @ 0x145d11eb8100] Task finished with error code: -22 (Invalid argument)",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] task finished with error code: -<num> (invalid argument)"
     },
     {
       "baseline": null,
-      "container": "scoopspress",
-      "count": 45,
-      "fingerprint": "e9aa591b1dc1",
-      "sample": "[Wed Dec 02 17:41:13.824554 2026] [autoindex:error] [pid 1822:tid 1822] [client 20.28.214.139:0] AH01276: Cannot serve directory /var/www/html/wp-includes/js/: No matching DirectoryIndex (index.php,in",
-      "severity": "error",
-      "skeleton": "[<ts>] [autoindex:error] [pid <num>:tid <num>] [client <ip>] ah01276: cannot serve directory <path>"
-    },
-    {
-      "baseline": null,
-      "container": "hairpress",
-      "count": 45,
-      "fingerprint": "b32e674d9dd1",
-      "sample": "[Wed Dec 02 14:46:53.483104 2026] [autoindex:error] [pid 725:tid 725] [client 20.28.214.139:0] AH01276: Cannot serve directory /var/www/html/wp-includes/js/: No matching DirectoryIndex (index.php,inde",
-      "severity": "error",
-      "skeleton": "[<ts>] [autoindex:error] [pid <num>:tid <num>] [client <ip>] ah01276: cannot serve directory <path>"
-    },
-    {
-      "baseline": null,
-      "container": "netdata",
-      "count": 42,
-      "fingerprint": "29a758d0ae5d",
-      "sample": "time=2026-12-02T17:41:07.873-08:00 comm=tc-qos-helper.sh source=collector level=warning tid=685343 thread=tc-qos-helper request=\"'/usr/libexec/netdata/plugins.d/tc-qos-helper.sh' '1' \" msg=\"FireQOS is",
-      "severity": "warn",
-      "skeleton": "time=<ts> comm=tc-qos-helper.sh source=collector level=warning tid=<num> thread=tc-qos-helper request=\"'<path>"
-    },
-    {
-      "baseline": null,
-      "container": "netdata",
-      "count": 41,
-      "fingerprint": "b4a4f3c0319b",
-      "sample": "time=2026-12-02T17:41:07.827-08:00 comm=spawn-plugins source=collector level=warning tid=684254  msg=\"SPAWN SERVER: child with pid 685301 (request 9) exited with exit code 1: /bin/sh -c \\\"exec /usr/li",
-      "severity": "warn",
-      "skeleton": "time=<ts> comm=spawn-plugins source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
-    },
-    {
-      "baseline": null,
       "container": "radarr",
-      "count": 40,
+      "count": 45,
       "fingerprint": "aa426eb83d56",
       "sample": "--- End of inner exception stack trace ---",
       "severity": "error",
@@ -563,23 +644,23 @@
       "container": "jellyfin",
       "count": 26,
       "fingerprint": "bfb1668042a1",
-      "sample": "[03:02:19] [WRN] [44] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Video width 240 is smaller than trickplay setting 320, using video width for thumbnails",
+      "sample": "[03:02:24] [WRN] [165] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Video width 240 is smaller than trickplay setting 320, using video width for thumbnails",
       "severity": "warn",
       "skeleton": "[<ts>] [wrn] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: video width <num> is smaller than trickplay setting <num>, using video width for thumbnails"
     },
     {
       "baseline": null,
-      "container": "radarr",
-      "count": 19,
-      "fingerprint": "4d229acc8094",
-      "sample": "[Warn] DownloadMonitoringService: Unable to retrieve queue and history items from QBtorrent",
+      "container": "netdata",
+      "count": 21,
+      "fingerprint": "28346e8a5fd3",
+      "sample": "time=2026-12-03T08:13:52.400-08:00 comm=netdata source=health level=warning tid=685247 thread=HEALTH <REDACTED-BLOB> node=94792286c6a6 instance=net_drops.shim-br0 context=net.drops code=0 alert_id=178",
       "severity": "warn",
-      "skeleton": "[warn] downloadmonitoringservice: unable to retrieve queue and history items from qbtorrent"
+      "skeleton": "time=<ts> comm=netdata source=health level=warning tid=<num> thread=health <redacted-blob> node=<hex> instance=net_drops.shim-br0 context=net.drops code=<num> alert_id=<hex> alert_unique_id=<hex> alert_event_id=<num> <redacted-blob> <redacted-blob> alert=inbound_packets_dropped_ratio alert_class=err"
     },
     {
       "baseline": null,
       "container": "radarr",
-      "count": 19,
+      "count": 21,
       "fingerprint": "7cd62f8babce",
       "sample": "[v7.0.3.10918] System.Net.Http.HttpRequestException: One or more errors occurred. (Connection refused) (192.168.7.172:8080)",
       "severity": "error",
@@ -588,11 +669,20 @@
     {
       "baseline": null,
       "container": "radarr",
-      "count": 19,
+      "count": 21,
       "fingerprint": "ad9cdf990298",
       "sample": "---> System.AggregateException: One or more errors occurred. (Connection refused)",
       "severity": "error",
       "skeleton": "---> system.aggregateexception: one or more errors occurred. (connection refused)"
+    },
+    {
+      "baseline": null,
+      "container": "radarr",
+      "count": 21,
+      "fingerprint": "58e854eb0a46",
+      "sample": "---> System.Net.Sockets.SocketException (111): Connection refused",
+      "severity": "other",
+      "skeleton": "---> system.net.sockets.socketexception (<num>): connection refused"
     }
   ],
   "version": 1,
