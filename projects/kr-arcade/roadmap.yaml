@@ -1943,11 +1943,11 @@ tasks:
   - id: t-119
     milestone: m8
     title: "Petal Post depth slice 2: Sundays and Maple Market"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261204T021700Z-krarcade-t119-e641c
     claimed_at: '2026-12-04T02:17:00Z'
-    updated: '2026-12-04T02:17:00Z'
+    updated: '2026-12-04T02:22:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-118
@@ -1958,6 +1958,8 @@ tasks:
       top applies. Code: kind_robots utils/arcade/games/ (registry slug petal-post). Silas, 2026-10-11: "I
       need an assessment done of the other arcade games. I want the same level of quality improvements, they
       should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+      Partial PR #6484 at 9fe0a74a: Sunday events, Maple Market, six hazards and Trolley Slalom. Require fresh CI; Depot, stamps and week/Sunday checkpoints remain. Return to ready after green merge, not done.
 
   - id: t-120
     milestone: m8
@@ -2259,12 +2261,9 @@ tasks:
   - id: t-138
     milestone: m8
     title: "Seed Burst depth slice 3: Autumn and Winter"
-    status: review
-    owner: worker
-    claimed_by: 20261204T010300Z-krarcade-t138-4f9d1
-    claimed_at: '2026-12-04T01:03:00Z'
-    updated: '2026-12-04T01:06:00Z'
-    passes: 0
+    status: done
+    updated: '2026-12-04T02:21:00Z'
+    passes: 1
     stakes: reversible
     depends_on: t-137
     note: |-
@@ -2278,10 +2277,12 @@ tasks:
 
       Partial slice worker/kr-arcade-t138-terrain-4f9d1 at cd7fcf1f: twelve authored late plots, Autumn wind warnings, dandelion direction, leaf cover and rolling apples; Winter sliding ice, two-bloom snow, cracking ponds; distinct palette, sprites and two new music loops. Tests stage ordinary plots through the actual buildPlot and probe fixtures. The live campaign remains unchanged until the new grumps, bonus beds and bosses are ready, then activate all four seasons together. Exact-head CI required; no local execution or deployment verified. Return to ready after green merge, not done.
 
+      PR #6478 merged 04ad2c05. Exact head 84fce190: 17 successful checks, browser job 144759688981 successful after merge. Prior equipment #6476 green. Four-season expansion implemented and verified. No deployment claimed.
+
   - id: t-139
     milestone: m8
     title: "Seed Burst depth slice 4: The Midnight Greenhouse and the endings"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-138
