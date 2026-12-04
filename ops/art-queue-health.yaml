@@ -3,6 +3,13 @@
 # docs/agents/roles/art-medic.md) and the next run drops the entry.
 failures:
 - source: ledgers
+  target: projects/slime-city/art/VS-SIGNATURE-POWERS-2026-12-03.yaml
+  kind: contract-rejected
+  rules:
+  - frame-noun
+  detail: 1 cell(s) skipped, e.g. slime-vs-power-ironjaw [krea2-signature-power]
+  first_seen: '2026-12-04'
+- source: ledgers
   target: projects/superfamous/art/EVENT-DECK-ROUND-1.yaml
   kind: contract-rejected
   rules:
