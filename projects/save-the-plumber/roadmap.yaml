@@ -811,19 +811,18 @@ tasks:
   - id: t-037
     milestone: m6
     title: "Gen-2 2-castle: Tidal Drydock"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 2-castle; extend Gen-1 spine 2-4 without confusing it with node ID 2-castle.
-      2-castle Tidal Drydock (castle, Gen-1 2-4, 6 min). Board the dry-docked ship. Mid: the gangway. Secret: the Gear is under the keel. Wildwater, "Hull Roll": the ship rolls over, and she runs along the keel while the deck becomes the ceiling. Boss Captain Barnaclejack: his anchor glows before it swings, and the tide always pulls the same way. In phase two the tide tilts the whole arena. In phase three the dock floods. Gurgle waits outside, but the Tidecoat shines here. Test: the boss.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 2-castle; extend Gen-1 spine 2-4 without confusing it with node ID 2-castle. 2-castle Tidal Drydock (castle, Gen-1 2-4, 6 min). Board the dry-docked ship. Mid: the gangway. Secret: the Gear is under the keel. Wildwater, "Hull Roll": the ship rolls over, and she runs along the keel while the deck becomes the ceiling. Boss Captain Barnaclejack: his anchor glows before it swings, and the tide always pulls the same way. In phase two the tide tilts the whole arena. In phase three the dock floods. Gurgle waits outside, but the Tidecoat shines here. Test: the boss. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      KR commit 45ae83cf3fc5dc3b50132134fc9e66971f389a0a on worker/save-the-plumber-t037-keel-7d9ae1 moves the Golden Gear from the upper ledge to a sealed under-keel pipe room near the existing gangway checkpoint, with two cargo tokens and paired return. Gurgle waits outside the castle when traveling with Pip. Adds dedicated real-input secret replay from checkpoint fixture, token repeat protection, companion waiting/death regression, and CI wiring. Static geometry and three-file diff inspected; runtime CI pending. Partial task; authored Hull Roll, full castle boss phases, pacing, original art and device acceptance remain.
     claimed_by: 20261204T122300Z-plumber-drydock-7d9ae1
     claimed_at: '2026-12-04T12:23:00Z'
-    updated: '2026-12-04T12:23:00Z'
+    updated: '2026-12-04T12:29:00Z'
   - id: t-038
     milestone: m6
     title: "Gen-2 Tideglass Marina: world integration and acceptance"
