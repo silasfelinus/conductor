@@ -88,6 +88,14 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      Owner power idea (2026-12-04 PT): "invisibility: can use occupied or destroyed draft locations as if they were available." Add an explicit typed activity-access override to the signature power experiment. An eligible invisible character may bid on the original activity and receive its ordinary reward despite occupation or destruction. Bypass does not clear the threat or repair the location for others. If multiple eligible players access the original activity, resolve their conflict with its fixed PvP attribute; no automatic victory, no hidden-bid information leakage, no extra reaction. Ordinary confrontation/repair remains available separately under the threat rules. Test occupied and destroyed cases, simultaneous eligible users, normal reward routing, save/replay, timing and CPU parity. Exact character assignment, tier, alignment faces and usage cap remain open; no generic additional power identity.
+
+      LATEST threat direction: implement a minimal reversible lane occupation/temporary disable state, with visible prebid targeting, deterministic recovery/expiry, no inaccessible recovery path and no forced seventh competitive activity. Threat rules and rewards are distinct from PvP attribute resolution.
+
+      LATEST: six fixed activities with fixed PvP stats: Rizz networking, Strength villain, Agility patrol, Guts training, Mind research, Occult tempt fate. Mind merges intellect/psychic; preserve origin/affinity IDs. Reward draws can use other stats. End-round earned stat allocation, forms and alignment: negative villain, positive hero, zero neutral; supersede +/-3. Social draw three NPCs, pick one eligible open role. Rizz thresholds 3/6 replace 1/3. Safe save migration/versioning. Exactly six competitive activities; shared villain pressure belongs to Fight the Villain, contribution details pending.
+
+      Owner 2026-12-04 PT: every competitive drafting conflict uses the card's related attribute (e.g. Rizz social networking = flame war). Proposed fixed six competitive lanes, one per attribute; rotating quest/event cards, separate cooperative scheme. Compare up to three distinct selections with four; preserve token investments and sealed commitments, no mandatory quota until tested. See DESIGN-BRIEF.md latest draft experiment.
+
       Latest owner direction 22:48: replace action-token reinforcement with Rizz-funded role levels; lifetime budget = Rizz, level 2 at 1 point and level 3 at 3 total as prototype thresholds. Standard implementation in kind_robots#6495. Preserve sealed bids and old saves. Test before tuning.
 
       Owner approved 2026-12-03 evening: players must be able to acquire new powers, with the extent unresolved. Compare native evolution plus same-tier borrowing against a bounded flex-slot variant; do not treat native-only as the final design. Retain the 144 identities and both faces, no new generic pool.
@@ -102,6 +110,14 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      **LATEST character voice correction (Silas, 2026-12-04 PT):** The absurdity is in the extraordinary premise and the character's believable response, not a string of cute punchlines, random incidents or parody names. Preserve emotional grounding, genuine danger, darkness, joy and contradiction. Owner-authored pitches for Zuzu, Granny Mayhem and Assembly in SIGNATURE-EVOLUTION.md are the authoritative examples and supersede incompatible earlier workshop material. Zuzu is a ronin/assassin displaced from a post-apocalyptic elder-monster world by an encounter at a demonic monastery; acclimate him to a colorful world with joy without losing his edge. Agnes is a formerly excessively cautious woman whose invulnerability turns her into a reckless thrill seeker; the old knitting-witch concept is superseded. Assembly is a plural self with no memory before multiplicity, internal disagreements and the power of large; no invented accountant/celebrity origin. Character-specific powers/stats/art must follow these premises. Keep the other characters' backstories to one or two solid paragraphs; write character-first, not gag-first. Do not treat the previous assistant samples as canon.
+
+      Owner writing correction: experiment characters must each have a genuinely amusing one- or two-paragraph original backstory, not just a visual concept or mechanical track. Show them at starter selection and in review.
+
+      Latest content-first direction: author deck data and character stat goals/representative three-tier signature faces before expanding UI. Explicit reward families: NPC, threats, Night Patrol encounters, Gadgets, Explore the Unknown (Occult), signature catalogue. Training is direct stat gain. Reuse old content but specify executable contracts; test representative cards with minimal resolver.
+
+      LATEST: content maps to six fixed activity rewards; reuse illustrated encounters, NPC deck, support draws, eligible signature power discovery and earned stat choice. Prioritize real typed signature effects and both moral faces.
+
       Owner approved the character redesign direction, all 48 concepts are the working creative brief. App catalogue preview is in kind_robots#6487; it is not an executable power engine. Implement the experiment subset with real effects and test acquisition choices.
 
       Latest scope: sample complete three-tier native tracks with both alignment faces from SIGNATURE-EVOLUTION.md; no generic power pool. Choose mechanically diverse sample identities from the actual roster, use existing art, test before full expansion. Versus build 2026-12-03 PT (t-033): a quest deck of 30 and an event deck of 38 exist as data with existing art, and all 48 characters carry typed role effects for Sidekick, Love Interest and Nemesis. Still to do here: the power pool for levels 2 and 3, the support market, the scheme archetypes and award cards beyond the three in the build. Owner direction 2026-12-03 PT: the level 1 power is each character's existing signature power; the experiment needs a small pool for second and third powers. Data only, existing names and art: about 24 powers with attribute and morality requirements where each changes a rule instead of adding a number, 12 NPCs with one effect each for Sidekick, Love Interest and Nemesis, about 24 opportunity cards with heroic and ruthless resolutions adapted from Prom of Doom patrol and case text, 3 grand villain schemes with distinct global modifiers, about 12 support cards and 6 award cards. Love Interest availability follows the existing relationship data and consent contract.
@@ -124,6 +140,12 @@ tasks:
     stakes: reversible
     depends_on: [t-003, t-004]
     note: >-
+      Measure occupied/destroyed lane frequency and duration, player choices when their specialty is blocked, conflict rate, time to clear, payoff for clearing, and whether villain pressure can produce lockout or kingmaking. Compare one-threat cap with later escalation only after baseline fun.
+
+      LATEST: simulate sign-based alignment (-1 villain/+1 hero/0 neutral), transition frequency, neutral behavior, role consistency, attainable 3/6 relationship levels (old cap 5 incompatible with lifetime budget), end-round growth and villain pressure. Stat cap and universal free stat grants not settled.
+
+      Add fixed six-attribute board experiments with two/three/four seats and up-to-two/three/four distinct competitive selections, including exact-three and exact-four stress tests. Record no-conflict rounds, contests per round, uncontested claims, meaningful reward access by attribute, broad-versus-deep bidding, relationship progression, villain participation and duration. Uniform random estimates are baselines, not balance results. Preserve viable specialist and underdog play.
+
       Include relationship upgrade rate, Rizz-first win rate, role tier distribution, action contest rate and alternative thresholds in balance report. Compare lifetime budget against a bounded periodic version only if needed.
 
       Versus build 2026-12-03 PT (t-033): first numbers exist from 150 games per seat count with one bot style (DESIGN-BRIEF.md, The playable Versus build). They are a smoke test, not this task: the five bot styles, the 10,000-game runs, the variants and SIM-REPORT.md are all still to do. Known miss to start from: antihero winners are near zero. Five bot styles (specialist, generalist, engine builder, fame rusher, villain hunter) and a harness for 10,000 seeded four-player games per variant, plus two- and three-player runs. Compare the variants named in the brief (Clash die, Plot Armor refund, tie rule, board size, Credits on or off, three slots or five). Tune toward the pass marks in the brief and write SIM-REPORT.md with the numbers, the chosen rules, what failed and what to cut. If no variant passes, say so plainly and propose the redesign before any interface work.
@@ -136,6 +158,8 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      Design proposal: stable six attribute positions, with changing illustrated opportunities and visible attribute/showdown cues; shared villain scheme on a separate area of the table, not another competitive slot. Attribute-themed reveal animation, same underlying resolver. Preserve tactile pieces and phone fit.
+
       Table rebuild 2026-12-03 PT (evening): after Silas said the first build 'looks very much like a web app, not a video game digital board game', the match was rebuilt as a card table in kind_robots pull request 6498 (t-033). That table is a first answer to this task for phone, tablet and desktop: board of cards on a playmat, a player tray, seat medallions, a Doom track. Agent interpretation: the match table is a game board, and the profile page survives on it only as the Top Friends role slots and the tabloid news; the layout studies below should start from the built table. Still open here: the psychic read, the support market, Legacy roles and anything the experiment changes. Earlier note: Versus build 2026-12-03 PT (t-033): the first built match was a plain single-column board, not the profile-page tabletop this task designs. Owner direction 2026-12-03 PT: lay the match out as a profile page (DESIGN-BRIEF.md, The profile page). The player's tableau is their profile, roles are the Top Friends list, headlines post as comments and the opportunity board is the bulletin space. Layout studies where the board is the interface: opportunity grid, own tableau (attribute badge, four powers, three roles, three support cards, four counters, morality dial), collapsed opponent strips, token placement, sealed reveal and showdown states. Must read at 390 px wide without sideways scrolling and need no menus during play. Uses the concept images once Silas attaches them to the master issue.
   - id: t-008
     milestone: m3
@@ -178,6 +202,16 @@ tasks:
     stakes: reversible
     depends_on: [t-010]
     note: >-
+      **LATEST character voice correction (Silas, 2026-12-04 PT):** The absurdity is in the extraordinary premise and the character's believable response, not a string of cute punchlines, random incidents or parody names. Preserve emotional grounding, genuine danger, darkness, joy and contradiction. Owner-authored pitches for Zuzu, Granny Mayhem and Assembly in SIGNATURE-EVOLUTION.md are the authoritative examples and supersede incompatible earlier workshop material. Zuzu is a ronin/assassin displaced from a post-apocalyptic elder-monster world by an encounter at a demonic monastery; acclimate him to a colorful world with joy without losing his edge. Agnes is a formerly excessively cautious woman whose invulnerability turns her into a reckless thrill seeker; the old knitting-witch concept is superseded. Assembly is a plural self with no memory before multiplicity, internal disagreements and the power of large; no invented accountant/celebrity origin. Character-specific powers/stats/art must follow these premises. Keep the other characters' backstories to one or two solid paragraphs; write character-first, not gag-first. Do not treat the previous assistant samples as canon.
+
+      Content-first: finish the character signature power catalogue (3 tiers x 2 moral faces for 48 characters, no generic extra pool), precise triggers/costs/targets/effects/timing. Explore the Unknown can award eligible existing signature powers. Avoid duplicated mechanics. Validate representative effects early; no mass art until mechanics/layout stable.
+
+      Owner clarification (2026-12-04 PT): Reality Manipulation (restore a destroyed draft location for everyone) and Mind Control (redirect a henchman to another eligible location) are approved power concepts alongside Invisibility. Intangibility and Technopathy are explicitly rejected as functional powers for this game; do not add them as separate access-override mechanics. Distinguish private access, public restoration and threat relocation. Preserve sealed bids; resolve public location changes before the next draft, never invalidate commitments. Assign these within existing signature tracks, not an extra generic pool; tier, cost, timing and alignment details remain open.
+
+      Owner power idea (2026-12-04 PT): "invisibility: can use occupied or destroyed draft locations as if they were available." Add an explicit typed activity-access override to the signature power experiment. An eligible invisible character may bid on the original activity and receive its ordinary reward despite occupation or destruction. Bypass does not clear the threat or repair the location for others. If multiple eligible players access the original activity, resolve their conflict with its fixed PvP attribute; no automatic victory, no hidden-bid information leakage, no extra reaction. Ordinary confrontation/repair remains available separately under the threat rules. Test occupied and destroyed cases, simultaneous eligible users, normal reward routing, save/replay, timing and CPU parity. Exact character assignment, tier, alignment faces and usage cap remain open; no generic additional power identity.
+
+      LATEST: actual typed signature effects with hero and villain faces; sign-based alignment at round boundary, no extra once-per-game activation when switching. Neutral face handling is a test question. Mind covers psychic and invention aptitude; Occult discovery.
+
       Owner explicitly approves the roster redesign direction, and requires some ability to gain new powers beyond the native track. Exact acquisition limits and numerical effects remain open. The previous three active slots are a prototype constraint to compare, not a final ban on extra slots. App catalogue review in kind_robots#6487 is partial progress only; do not close this task on written text.
 
       Owner correction 2026-12-03 PT (evening): exactly 48 character tracks with three signature power identities each, 144 identities total and 288 hero/villain effect faces. No additional origin, affinity or wild power pools. Implement distinct, coherent three-tier abilities using a bounded typed effect vocabulary; each tier changes a gameplay decision and both morality faces are strategically viable. The old 300-power target is superseded. SIGNATURE-EVOLUTION.md is the full draft roster matrix, visual editorial test and test contract, not approved final mechanics. Prior borrowing from unplayed characters is not expressly withdrawn; compare native tracks against same-tier borrowing within three active slots, no extra powers. Replace placeholder dice effects and ensure the actual play, power display, admin review and totals agree. Simulate both faces, tier progression, antihero, costs, timing, target availability and dominant builds. Full production remains gated by t-010.
@@ -190,6 +224,14 @@ tasks:
     stakes: reversible
     depends_on: [t-010]
     note: >-
+      **LATEST character voice correction (Silas, 2026-12-04 PT):** The absurdity is in the extraordinary premise and the character's believable response, not a string of cute punchlines, random incidents or parody names. Preserve emotional grounding, genuine danger, darkness, joy and contradiction. Owner-authored pitches for Zuzu, Granny Mayhem and Assembly in SIGNATURE-EVOLUTION.md are the authoritative examples and supersede incompatible earlier workshop material. Zuzu is a ronin/assassin displaced from a post-apocalyptic elder-monster world by an encounter at a demonic monastery; acclimate him to a colorful world with joy without losing his edge. Agnes is a formerly excessively cautious woman whose invulnerability turns her into a reckless thrill seeker; the old knitting-witch concept is superseded. Assembly is a plural self with no memory before multiplicity, internal disagreements and the power of large; no invented accountant/celebrity origin. Character-specific powers/stats/art must follow these premises. Keep the other characters' backstories to one or two solid paragraphs; write character-first, not gag-first. Do not treat the previous assistant samples as canon.
+
+      LATEST character editorial acceptance: all 48 get one or two substantial original paragraphs, with memorable bizarre premises, actual motivation, a connection to their powers and plausible heroic/villainous paths. Keep the dimensionally shifted samurai koala. Aim for irreverent indie-comic energy, not imitations or generic caped humans. Preserve stable IDs and predecessor data. Backstory quality and mechanical distinctness both required.
+
+      Content-first: finalize all 48 characters' starting stats, evolution requirements, identity, role tier effects and morality expressions in concert with the power deck. Keep the NPC deck as Social Networking's direct source.
+
+      LATEST: Rizz thresholds 3/6; direct NPC draw. Preserve recruited identities and investment on alignment changes; sidekick/henchman, team/syndicate, romance expression and opposite-alignment rival presentation switch. Recommend omit personal rival's partner slot; exact Legacy count pending. Grand Villain crew is threat state, not friendship.
+
       Latest owner direction: three effect levels for each personal NPC role, funded by Rizz rather than Action Tokens. No Grand Villain upgrade. Standard pattern implementation in kind_robots#6495 is provisional; every character needs distinct authored role tiers, and approved Legacy roles need parity. No new relationship meter.
 
       Owner direction 2026-12-03 PT (late afternoon): every character prints a base effect and a reinforced bonus for each role. Thirty draft reinforced lines by attribute and role are in the Kind Robots deck as placeholders. Every roster character gets an effect for each approved role and a grand villain twist, with role labels that follow morality. Nemesis effects are symmetric, announced before bids and limited in use; each nemesis can be cashed in with a final showdown. Add the remaining roles if the owner approves them. Pair bonuses come from the authored rival and partner data. Consent and compatibility follow the narrator contract.
@@ -202,6 +244,10 @@ tasks:
     stakes: reversible
     depends_on: [t-010]
     note: >-
+      Owner explicitly supports actual henchmen and minor threats blocking or temporarily destroying draft activities. Use existing crew identities and illustrations; give individual threats different lane-specific effects, announce before bids, allow removal and bounded automatic restoration. Start one shared threat; never make the only recovery route unavailable. No permanent destruction or extra friendship slot.
+
+      LATEST: actual independent Grand Villain henchmen from existing authored crews/lieutenants. Fight the Villain uses Strength for PvP; actual crew encounter can differ. Prototype shared pressure, heroic foil and villainous hijack; no additional friendship role.
+
       About six scheme archetypes that each change the whole game (outbreak, occupation, spectacle, manipulation, chaos, corruption), mapped across the 48 characters with their own twist, events that escalate with Doom, henchman and lieutenant cards from the existing crews, Foil and Hijack resolutions and the final confrontation. Trailing players must not be able to hold the table hostage through Doom.
   - id: t-014
     milestone: m4
@@ -212,6 +258,8 @@ tasks:
     stakes: reversible
     depends_on: [t-010]
     note: >-
+      Latest deck contracts: Night Patrol encounter deck, Gadgets for Mind, Explore the Unknown for Occult. Distinguish extraordinary event rewards from signature power identities; no additional generic powers. Reuse existing quest/support content where useful. Coordinate threat deck under t-013 and NPC deck under t-012. Training earns a point directly.
+
       At least 72 opportunity cards adapted from patrols, night cases, mission offers and district encounters, each with heroic and ruthless resolutions and a runner-up reward, plus media cards that carry the celebrity satire. A support market of one card type with keywords, and enough award cards that no two games score alike.
   - id: t-015
     milestone: m4
@@ -252,6 +300,8 @@ tasks:
     stakes: reversible
     depends_on: [t-015]
     note: >-
+      LATEST: personal rival's partner no longer assumed required; use actual Grand Villain crew separately. Preserve historical saves; final Legacy slot count undecided.
+
       A longer self-contained run on the same rules, shaped after the Slime City Tower: a branching map, advanced powers, escalating antagonists, the extra relationship roles and relationship stories, several endings. Nothing mechanical carries from one run to the next.
   - id: t-019
     milestone: m5
@@ -282,6 +332,8 @@ tasks:
     stakes: reversible
     depends_on: [t-020]
     note: >-
+      Production sequence: card art follows finalized card rules, character content and validated gameplay/layout, not the other way around. Reuse temporary existing art for prototype and preserve already-authorized pilot work.
+
       The visual character redesign direction is approved; use the 48 concepts as the creative brief and preserve usable prior art. Distinctive anatomy and silhouettes are mandatory where called for, not just costume recolors. Full production gate t-010 remains; first curate the existing Backdraft pilot before commissioning mass renders.
 
       Latest scope: characterize silhouette and evolution before rendering; art for both faces at each tier is an option to test, not an automatic 288-image batch. Preserve strong existing art and gate t-010. Owner direction 2026-12-03 PT: five portraits per character (first form, second form, hero and villain third forms, partner). Forty-eight second-form portraits do not exist yet. Original art for everything on screen that existing art does not already cover: board and skyline, tokens, counters, markers, dice, card frames and backs, opportunity, power and support illustrations, and villain scheme plates. Reuse the roster portraits and predecessor paintings wherever they fit. No stock, placeholder or queued-only art counts as delivered.
@@ -294,6 +346,10 @@ tasks:
     stakes: reversible
     depends_on: [t-020]
     note: >-
+      Show a threat occupying the actual illustrated activity space, lock and repair countdown when temporarily destroyed, a satisfying defeat/restoration reveal, with accessible text and reduced-motion support.
+
+      LATEST: alignment change is a comic-book event at round end, personal skin/cherubs/devils, hero/villain power faces and relationship presentation, audio/animation and clear summary. Respect reduced motion; no mass art before gate.
+
       Animations for drafting, placing tokens, revealing bids, showdowns, power discovery, NPC recruitment and psychic reads that stay inside the board instead of opening screens. An illustrated title and front end with Play, Legacy, Scrapbook and Settings, original or rights-safe music and cues, and one unified entry in Kind Robots navigation once the owner approves a public route.
   - id: t-023
     milestone: m6
@@ -304,6 +360,8 @@ tasks:
     stakes: reversible
     depends_on: [t-016, t-019]
     note: >-
+      Bells and whistles follow the finished gameplay/content/layout and final artwork. Do not let peripheral polish block the core playable prototype.
+
       Daily, weekly and evergreen quests, at least twelve achievements with original badges and award tests, a scrapbook of finished heroes, villains faced and endings, the front-end group chat room and collectible art, all through the shared registries. Rewards are cosmetic or scrapbook only and never change a match, so every game stays independent. The collectible is the hero's dossier or comic cover.
   - id: t-024
     milestone: m6

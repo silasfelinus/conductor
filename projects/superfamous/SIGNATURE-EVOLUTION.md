@@ -76,3 +76,31 @@ Each cell has a named power with **H** (heroic) and **V** (villainous) mechanica
 ## Test and editorial handoff
 
 For each track, compare whether the player's optimal opportunity choices actually differ from at least two other characters of the same origin and attribute; reject cosmetic aliases for identical mechanics. Measure win rate by seat, face, scenario, tier reached, trigger frequency and opponent frustration. Include antihero, weak early draw, no recruit opportunities, and unavailable target cases. Prototype tests should cover deterministic replay, no extra active powers, costs/usage limits, alignment transitions, stale save parsing and hidden-information isolation. Balance around reachable choices in an eight-round game. Current match extra-dice behavior is a placeholder, not an acceptable final power system. No claim that any number or ability above has been implemented or tested.
+
+
+## Latest writing requirement (2026-12-04 PT)
+
+**LATEST character writing direction (Silas, 2026-12-04 PT; verbatim):** "I actually think short and interesting backstories are helpful. We want a solid paragraph or two. It should be fun. Think wild, god hates astronauts, image comics, I love creative backstories. Heck, one of our characters is a dimensionally shifted samurai koala. We want fascinating and fun and memorable characters. Every time someone plays this game, I want them to be amused at whatever the hero pitch is." Supersedes any interpretation that backstory is unimportant or should be omitted. All 48 characters need one or two substantial, funny, original paragraphs (not generic lore or just a power list). Write absurd, offbeat independent-comic premises with sincere character motivation, memorable contradictions, and a reason for either hero or villain evolution. Preserve the dimensionally shifted samurai koala, existing identity IDs, distinctive nonhuman silhouettes and origin/affinity; no copying other comics' characters, wording, or worlds. Character pitches should be accessible at selection and in admin review, with no long compulsory reading during bids. Treat strong backstories and interesting mechanics as parallel acceptance criteria. Draft and review privately; existing production gate remains intact.
+
+The visual concepts and power names above are not substitutes for the required full character pitches. The alien-discipline row retains Zuzu, the dimensionally shifted samurai koala, rather than replacing him with a generic alien. Creative prose is authored alongside the roster's final stat/effect contracts; existing Comet Academy canon and saves are not overwritten.
+
+
+## Owner-authored character pitches and tone calibration (2026-12-04 PT)
+
+**LATEST character voice correction (Silas, 2026-12-04 PT):** The absurdity is in the extraordinary premise and the character's believable response, not a string of cute punchlines, random incidents or parody names. Preserve emotional grounding, genuine danger, darkness, joy and contradiction. Owner-authored pitches for Zuzu, Granny Mayhem and Assembly in SIGNATURE-EVOLUTION.md are the authoritative examples and supersede incompatible earlier workshop material. Zuzu is a ronin/assassin displaced from a post-apocalyptic elder-monster world by an encounter at a demonic monastery; acclimate him to a colorful world with joy without losing his edge. Agnes is a formerly excessively cautious woman whose invulnerability turns her into a reckless thrill seeker; the old knitting-witch concept is superseded. Assembly is a plural self with no memory before multiplicity, internal disagreements and the power of large; no invented accountant/celebrity origin. Character-specific powers/stats/art must follow these premises. Keep the other characters' backstories to one or two solid paragraphs; write character-first, not gag-first. Do not treat the previous assistant samples as canon.
+
+The following are the owner's words, not agent rewrites. Treat them as canonical character direction; retain the prose for editorial review.
+
+### Zuzu (alien-discipline)
+
+> Zuzu is a ronin, normally traveling a post apocalyptic world of elder monsters trying to take over the world. He was teleported to our world after an encounter at a demonic monastery, but since he’s in a new world, he’s been acclimating to a very different energy. This world is colorful, and has moments of joy. But he is an assassin at heart, and he will make his mark on our world with the blade.
+
+### Granny Mayhem (magic-earth)
+
+> Granny Mayhem was always careful. She never married, because it seemed so risky. She never flew, because it was dangerous, despite the studies. And besides, people sometimes got kidnapped! When she got her powers, it took Agnes time to realize what it meant to not be hurt. The first time she got hit by a semi, it was accident, but she laughed it off. The third time she did it, she was riding a motorcycle while swigging a liter of vodka. And just before it happened, she yelled, “Hey, watch this!”
+
+### Assembly (alien-social)
+
+> Assembly doesn’t remember life before it became itselves.  And sometimes it gets confused about what part of itselves are really itself, especially when itselves are arguing. But Assembly’s got the power of large on its side. And it knows how to cloudsource.
+
+**Editorial consequences:** Prior Granny knitting-themed ability names and effects need redesign, not superficial renaming. Zuzu's interdimensional blade and Assembly's duplication tracks can be retained only where they fit the corrected story and new six-activity game. The owner pitches establish no new numeric stats or specific mechanics. Do not invent missing origins (e.g. how Agnes obtained invulnerability or why Assembly became plural) simply to fill an origin template. Assess future pitches for emotional authenticity and an interesting premise before looking for a joke.
