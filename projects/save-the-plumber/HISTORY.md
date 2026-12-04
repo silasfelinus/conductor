@@ -439,3 +439,45 @@ KR #6466 merged d3eb3671b5eb8ebbdea19c7e9cacc6d1f68bde6b, exact head 09812416ef9
 
 COMPLETE: World 1 Bluebell Pipeworks authored courses, secrets, Wildwater, chapel, fortress, boss and castle, integrated normal saved adventure, device controls, and original media acceptance. Prior #6466/#6465 and current maker run 47265583022 verify seven-course progression (124.0/140.0/111.9/276.9/138.8/147.0/233.4s, one Copper checkpoint recovery), secret/chapel checks and viewport/input evidence. Expert allocation previously verified, scripted first-visit evidence is not human novice timing. Five principal keepers previously delivered/hash verified; audit 47225828733 job 144679745239 verified teacup 80663/284402, wallpaper 80666/284424, bloom 80664/284403. Its only failed destinations were the two Foreman poses, now written and independently checksum verified by approved installation run 47269553295 job 144828643864 after conductor#8407 merged. Both verified=true, complete=true, HTTP 200. Actual-art Foreman viewport evidence in KR #6481/#6482; no remaining original World 1 blocker. Owner authorization restricted to these files, no public release or human playtest verdict claimed. Proceed with World 2; t-024 remains separate whole-campaign art scope.
 <!-- note:end t-021 -->
+
+## t-097 — Gen-2 1-1: Rainy Courtyard
+
+<!-- note:begin t-097 -->
+Retrospective subdivision of the already accepted t-021 scope, not new work or a new playtest verdict. Kind Robots #6466 and maker run 47265583022 verified the seven-course saved adventure; t-021 completion receipt verifies authored beats, secret/chapel routes, original media and device evidence. Original acceptance evidence: projects/save-the-plumber/HISTORY.md#t-021 and projects/save-the-plumber/T021-HISTORY.md.
+<!-- note:end t-097 -->
+
+## t-098 — Gen-2 1-2: Copper Greenhouses
+
+<!-- note:begin t-098 -->
+Retrospective subdivision of the already accepted t-021 scope, not new work or a new playtest verdict. Kind Robots #6466 and maker run 47265583022 verified the seven-course saved adventure; t-021 completion receipt verifies authored beats, secret/chapel routes, original media and device evidence. Original acceptance evidence: projects/save-the-plumber/HISTORY.md#t-021 and projects/save-the-plumber/T021-HISTORY.md.
+<!-- note:end t-098 -->
+
+## t-099 — Gen-2 1-h: The Drip Parlour
+
+<!-- note:begin t-099 -->
+Retrospective subdivision of the already accepted t-021 scope, not new work or a new playtest verdict. Kind Robots #6466 and maker run 47265583022 verified the seven-course saved adventure; t-021 completion receipt verifies authored beats, secret/chapel routes, original media and device evidence. Original acceptance evidence: projects/save-the-plumber/HISTORY.md#t-021 and projects/save-the-plumber/T021-HISTORY.md.
+<!-- note:end t-099 -->
+
+## t-100 — Gen-2 1-3: Buried Meter
+
+<!-- note:begin t-100 -->
+Retrospective subdivision of the already accepted t-021 scope, not new work or a new playtest verdict. Kind Robots #6466 and maker run 47265583022 verified the seven-course saved adventure; t-021 completion receipt verifies authored beats, secret/chapel routes, original media and device evidence. Original acceptance evidence: projects/save-the-plumber/HISTORY.md#t-021 and projects/save-the-plumber/T021-HISTORY.md.
+<!-- note:end t-100 -->
+
+## t-102 — Gen-2 1-f: Rustbolt Keep
+
+<!-- note:begin t-102 -->
+Retrospective subdivision of the already accepted t-021 scope, not new work or a new playtest verdict. Kind Robots #6466 and maker run 47265583022 verified the seven-course saved adventure; t-021 completion receipt verifies authored beats, secret/chapel routes, original media and device evidence. Original acceptance evidence: projects/save-the-plumber/HISTORY.md#t-021 and projects/save-the-plumber/T021-HISTORY.md.
+<!-- note:end t-102 -->
+
+## t-103 — Gen-2 1-4: Sluicegate Steps
+
+<!-- note:begin t-103 -->
+Retrospective subdivision of the already accepted t-021 scope, not new work or a new playtest verdict. Kind Robots #6466 and maker run 47265583022 verified the seven-course saved adventure; t-021 completion receipt verifies authored beats, secret/chapel routes, original media and device evidence. Original acceptance evidence: projects/save-the-plumber/HISTORY.md#t-021 and projects/save-the-plumber/T021-HISTORY.md.
+<!-- note:end t-103 -->
+
+## t-104 — Gen-2 1-castle: The Pump Tower
+
+<!-- note:begin t-104 -->
+Retrospective subdivision of the already accepted t-021 scope, not new work or a new playtest verdict. Kind Robots #6466 and maker run 47265583022 verified the seven-course saved adventure; t-021 completion receipt verifies authored beats, secret/chapel routes, original media and device evidence. Original acceptance evidence: projects/save-the-plumber/HISTORY.md#t-021 and projects/save-the-plumber/T021-HISTORY.md.
+<!-- note:end t-104 -->

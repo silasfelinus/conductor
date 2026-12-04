@@ -36,15 +36,19 @@ tasks:
   - id: t-001
     milestone: m1
     title: "Write the design brief and start building"
-    status: claimed
-    owner: worker
+    status: needs-human
     claimed_by: 20261204T215000Z-rebel-button-t001-6d4e92
     claimed_at: '2026-12-04T21:50:00Z'
-    updated: '2026-12-04T21:50:00Z'
+    updated: '2026-12-04T21:51:00Z'
     passes: 0
     stakes: reversible
     note: |-
       DESIGN-BRIEF.md already exists (2026-10-27) and records Todo #1324's 100-press MVP. t-003 and t-004 record merged movement/walls and seeded minigames; t-005 is the unfinished finale. Verify the existing brief against actual implemented work and close this setup task only with evidence; do not create duplicate BUILD tasks or wait on the soft scope checkpoint t-002. Preserve the visitor-controlled share and donation boundary. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-001.
+
+      Verified DESIGN-BRIEF.md dated 2026-10-27 against the original Todo 1324 and CONTROL direction. Build kickoff independently confirmed by merged kind_robots#4560 (32b973e3302dee47154985db05dec949e1cfeb0c), stage store and seeded encounter tests on main; remaining finale is tracked separately in t-005 / kind_robots#6529. This closes only the completed design and build-start task, not the scope approval or game handoff.
+
+      AUTO-PARKED by process_task_events.py (conductor/t-112): this event's operation was 'done' and named silasfelinus/kind_robots#6529 as merged, but the GitHub API reports it is not merged yet. Re-queue a fresh 'done' event once the PR actually merges.
+    soft_gate: true
   - id: t-002
     milestone: m1
     title: "Confirm scope with Silas"
