@@ -634,10 +634,8 @@ tasks:
   - id: t-031
     milestone: m6
     title: "Gen-2 2-1: Floating Wharves"
-    status: review
+    status: ready
     owner: worker
-    claimed_by: 20261204-plumber-wharves-length-a71e5c
-    claimed_at: '2026-12-04T01:05:08Z'
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -674,7 +672,17 @@ tasks:
       2026-12-03 PT: Reviewed the FLOATING-WHARVES-MARKET renders (stall 80365/284029, full barrel 80366/284030, empty barrel 80367/284031); all three KEEP, verdicts in the ledger. kind_robots#6458 pins them as opt-in art-deliver keys (marketStall, rainBarrelFull, rainBarrelEmpty) and mirrors the empty barrel so the spigot stays on the left at hatch. Remaining: after deploy, art-deliver those keys (dry-run first) and verify in-stage; level length toward the 4 min target; device evidence. No new scope.
 
       App commit 0739a3fb3dfaf81aa66b26bb4a979ea5dfde4c74, planned branch worker/save-the-plumber-t031-wharves-a71e5c. Expands Floating Wharves 355 to 1315 columns via six harbour/cargo sectors, 480 columns on either side of market. Breakwater ramps, moving lifts/pistons, sheltered crawl belts, exposed wind and short jumpable swim slips. Original High Tide, Gurgle hatch, under-pier room, buoy Gear and final sinking-pier channel preserved by coordinate remap. Four existing actual-input regressions adapted and cold no-death expert timing asserted. Scoped five-file diff inspected; gameplay CI and actual duration pending. Partial t-031; no new art jobs, market art delivery and device evidence remain.
-    updated: '2026-12-04T01:06:55Z'
+
+      Verified kind_robots#6483 merged at cb66029d3ed27830652c398083c74b4f0462e39f (exact head
+      c1fcd5cb6b8378b3495863001fdbb770f39643a9: 18 success, 1 skipped) and follow-up
+      kind_robots#6485 merged at e9deb3a31b364a7b2e41fe58bde8fe60108c33c6 (exact head
+      36470909f3f9c73b3aba6d18e6726eb61b2338de: 19 success, 1 skipped). Floating Wharves is
+      now 1315 columns; #6485 registers the buoy Gear, under-pier tunnel and sinking-pier
+      fixtures in maker-contract, and job 144815260037 ran all three OK and measured the full
+      route at 127.6 s (was 35.4 s; 4 min target still unmet). Partial scope, back to ready.
+      Remaining: route length toward 4 min, market art delivery (art-deliver keys from #6458)
+      and device evidence. Production deployment unverified.
+    updated: '2026-12-04T06:49:56Z'
   - id: t-032
     milestone: m6
     title: "Gen-2 2-2: Kelpglass Shallows"
