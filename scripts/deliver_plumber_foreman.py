@@ -41,7 +41,10 @@ def checked_keys(ledger, write=False, approval=""):
         art = subject["art"]["krea2"]
         if subject["jobs"]["krea2"] != job or art["art_image_id"] != image or art["status"] != "DONE":
             raise ValueError("Original Foreman source identity changed")
-        if write and not str(subject.get("verdict", "")).lower().startswith("keep"):
+        # Art ledgers store per-lane curation under review, not verdict.
+        review = subject.get("review") or {}
+        verdict = review.get("krea2", "") if isinstance(review, dict) else ""
+        if write and not re.match(r"^keep\b", str(verdict).strip(), re.IGNORECASE):
             raise ValueError("Both actual renders require recorded KEEP verdicts")
     return list(POSES)
 

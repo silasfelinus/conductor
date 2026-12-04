@@ -1,0 +1,68 @@
+name: Approved Foreman Flange installation
+
+# One concrete owner-authorized install. The dated receipt is immutable evidence,
+# not a reusable approval mechanism. No secrets are exposed to PR validation.
+on:
+  pull_request:
+    paths:
+      - "projects/save-the-plumber/art/approvals/2026-12-03-foreman-flange.json"
+      - ".github/workflows/install-approved-foreman.yml"
+      - "scripts/deliver_plumber_foreman.py"
+      - "tests/test_deliver_plumber_foreman.py"
+  push:
+    branches: [main]
+    paths:
+      - "projects/save-the-plumber/art/approvals/2026-12-03-foreman-flange.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: save-plumber-foreman-media
+  cancel-in-progress: false
+
+jobs:
+  validate-and-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml pillow pytest
+      - run: python -m pytest -q tests/test_deliver_plumber_foreman.py
+      - name: Verify exact scoped owner approval
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          receipt = json.loads(Path("projects/save-the-plumber/art/approvals/2026-12-03-foreman-flange.json").read_text())
+          expected = {"approved_by":"silasfelinus","approval":"APPROVED_CURATED_ART_DELIVERY","source":"https://github.com/silasfelinus/kind_robots/issues/4873#issuecomment-7401264830","scope":"install existing reviewed Foreman Flange poses only; no overwrite or public launch","poses":[{"key":"foremanIdle","job":77542,"image":280876},{"key":"foremanTell","job":77543,"image":280877}]}
+          if receipt != expected:
+              raise SystemExit("Receipt does not match the two approved existing poses.")
+          PY
+      - name: Verify receipt was newly added to trusted main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          git diff --diff-filter=A --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- "projects/save-the-plumber/art/approvals/2026-12-03-foreman-flange.json" |
+            grep -Fx "projects/save-the-plumber/art/approvals/2026-12-03-foreman-flange.json"
+      - name: Install the exact reviewed sprites and independently verify live bytes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+          KR_BASE_URL: https://kindrobots.org
+          DELIVERY_APPROVAL: APPROVED_CURATED_ART_DELIVERY
+        run: python scripts/deliver_plumber_foreman.py --write --report "$RUNNER_TEMP/foreman-approved.json"
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'push'
+        with:
+          name: foreman-approved-install-receipts
+          path: ${{ runner.temp }}/foreman-approved.json
+          if-no-files-found: warn
+          retention-days: 14
