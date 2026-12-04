@@ -106,7 +106,7 @@ The game is laid out as an old social profile page, and that page is also the pl
 | --- | --- |
 | Profile picture, name and headline | The hero: alias, origin, morality tier |
 | Friend count | Renown, shown as fans |
-| Top Friends | Role assignments. Position in the list is the role |
+| Top Friends | Role assignments. Each slot is a role. The order means nothing |
 | Interests and details tables | Attributes, powers and support cards |
 | Friend comments | Headlines, NPC reactions and table chat |
 | Bulletins | The opportunity board and the grand villain's scheme |
@@ -118,11 +118,9 @@ Why it suits the design: a Top Friends list is public by nature, so every rival'
 
 Top 4 is the Standard cast: Sidekick, Love Interest, Nemesis and the Grand Villain, who is in everyone's list from the start. Top 8 is Legacy: the same four plus the Nemesis's Partner and a three-person Super Team or Syndicate. This matches decision 1.
 
-Proposals for the experiment to test, not adopted rules:
+**Correction (Silas, 2026-12-03 PT, evening):** "You went a little overboard with friend rankings and roles switching. We want the design of MySpace, but a role is a role. Unless it gets swapped around by someone with mind control powers or something. Don't overcomplicate a drafting game, is all I'm saying, we already have a lot of moving parts"
 
-- **Dropping a friend.** Replacing an NPC in a slot returns them to the deck with a Grudge against you, and a rival who drafts them as a Nemesis gets a bonus. Tests whether cast changes should have a cost.
-- **Rank matters.** The first slot gives its effect at full strength and later slots slightly less, so ordering the list is a decision. Likely too fiddly for Standard; test in Legacy only.
-- **Fans, not points.** Renown is displayed as a fan count that everyone can see rising. No rules change, only presentation.
+So the friends list is a look and nothing more. A role is fixed once someone takes it. There is no ranking, no cost for changing the cast and no reordering. The earlier proposals for ranked slots and for a cost on dropping a friend are withdrawn. The only way a role moves is a rare power that says so, such as mind control swapping two of a rival's roles. Renown still shows as a fan count, which is presentation only.
 
 ## Becoming someone: starter pick and three forms (owner direction, 2026-12-03)
 
@@ -140,8 +138,9 @@ Silas, verbatim: "Another idea: the game starts with the user picking from a cho
 - **Start.** The character's signature power at level 1, their lead attribute at 2 and a second attribute at 1.
 - **Chosen characters leave the NPC deck.** The grand villain is drawn from the rest.
 - **Three forms.** Nobody (one power), Rising Star (two) and Superfamous (three). Draft goals: level 3 in any attribute, then level 5 in one or level 4 in two. E1 sets the real numbers, aiming for the second form around rounds three to four and the third around rounds six to seven for a typical player.
-- **Powers two and three.** On reaching a form, choose one of three offered from the shared pool, filtered by attributes and morality tier. Recommendation: the first power is unique, later powers are pooled. That gives individuality at the start and build variety later.
-- **Simpler board.** Discovery cards and the Power Row go. Training carries that weight, so there is one fewer card type and a clear goal every round.
+- **Three powers per character.** Every one of the 48 has a level 1, a level 2 and a level 3 power. Reaching a form gives a power of that level.
+- **Open powers.** A character nobody is playing leaves all three of their powers open for anyone to take at the matching level. In a four-player game that is 132 open character powers. A player can always take their own.
+- **How powers are offered.** A short face-up row of open powers for each level, refreshed each round. This is the Power Row from answer 8, kept simple: reach the form, take one from the row or your own.
 - **Morality shows in the last form.** The third form has a hero look and a villain look. An antihero takes whichever side of zero they are on.
 
 **Why it suits the game.** Character individuality from the first click, which the draft named as a priority. Setup with no waiting. Two big visible moments per game. And it reuses 48 identities, 48 signature powers and about 142 portraits.
@@ -149,8 +148,20 @@ Silas, verbatim: "Another idea: the game starts with the user picking from a cho
 **Risks for the experiment to watch.**
 
 - *Snowballing.* Goals reward whoever trains fastest. The existing pass mark (the winner was not leading after round five in at least 25% of games) covers it. Add: every bot style reaches the second form in at least 90% of games, and the third in 40 to 70%.
-- *Sameness.* Three powers with a fixed first one is narrower than drafting four. The pooled choice at each form is the counter. E1 compares the evolution track against the Power Row.
+- *Sameness.* Countered by the open powers: at each form a player chooses between their own power and what is in the row.
 - *Never transforming.* A game where a player never changes form feels bad, so the second form must be close to certain.
+
+**The power pool** (Silas, 2026-12-03 PT, evening: "That gets us a starter pool of 48 level 1 powers, level 2, and level 3. I think we should aim double that list for 300-ish total powers").
+
+| Source | Count | State |
+| --- | --- | --- |
+| Character powers: 48 characters, levels 1 to 3 | 144 | The 48 level 1 powers exist with names and descriptions. 96 to write |
+| Power pools: 6 powers, 4 per level | 72 | Proposed. Villain Tactics has 24 power-pool cards to adapt |
+| Affinity pools: 8 affinities, 3 per level | 72 | Proposed. Villain Tactics has 32 affinity-pool cards to adapt |
+| Wild cards, including the mind-control role swap | 12 | Proposed |
+| **Total** | **300** | 48 written |
+
+One caution, in the spirit of not overcomplicating: 300 powers must not be 300 rules. Build them from about twenty effect patterns that scale with level, so a level 3 power is a bigger version of something the player has already read. Each character's three powers should be one pattern growing. The experiment needs only a small slice of this; the full list is production work behind t-010.
 
 **Art.** Five portraits per character cover it: first form, second form, hero and villain third forms, and the existing partner portrait. Forms one and three mostly exist in the older style. The 48 second-form portraits do not exist (96 if the second form also splits by morality; recommendation: it does not, the first costume is the same whichever way you lean). Redrawing every form in the new style is 240 renders, which is mass art and stays behind t-010. A four-image pilot of one character (art/EVOLUTION-PILOT-ROUND-1.yaml) tests the look now.
 
@@ -165,9 +176,9 @@ Nothing below blocks the experiment; each is a recommendation that stands unless
 5. The grand villain is any of the 48 over about six Scheme archetypes.
 6. Start from the dimensional painted style chosen for Villain Tactics on 2026-12-03, on the Krea 2 lane, and confirm it at the gate.
 7. The concept images named in the draft (Armello-style board, hillside sign) are not in either repo; t-007 needs them attached to #6475.
-8. Top 4 in Standard and Top 8 in Legacy, with the Grand Villain in everyone's list. The three rules ideas under The profile page are untested proposals.
-9. The level 1 power is the character's own signature power; powers two and three are chosen from a shared pool.
-10. The three-form track replaces the Power Row and Discovery cards. E1 compares both before this is settled.
+8. Top 4 in Standard and Top 8 in Legacy, with the Grand Villain in everyone's list. The list is a look only: a role is a role.
+9. Settled by Silas 2026-12-03: every character has a level 1, 2 and 3 power, open to others when nobody plays that character. Still open: the split of the second 150 powers (72 power-pool, 72 affinity-pool, 12 wild) and building all 300 from about twenty effect patterns.
+10. Powers are offered in a short face-up row per level; Discovery cards go, since forms now grant powers.
 11. The second form looks the same for heroes and villains; only the third form splits by morality.
 
 ## Baseline standard
