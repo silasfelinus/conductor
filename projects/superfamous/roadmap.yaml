@@ -86,8 +86,8 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Build the deterministic sealed-bid rules engine"
-    status: ready
-    owner: null
+    status: claimed
+    owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -121,6 +121,9 @@ tasks:
       Owner approved 2026-12-03 evening: players must be able to acquire new powers, with the extent unresolved. Compare native evolution plus same-tier borrowing against a bounded flex-slot variant; do not treat native-only as the final design. Retain the 144 identities and both faces, no new generic pool.
 
       Latest scope: native three-tier tracks with two alignment faces only; bounded borrowing is a test variant, no generic pool, and never more than three active powers. Replace the generic dice pattern with typed signature effects. SIGNATURE-EVOLUTION.md. Versus build 2026-12-03 PT (t-033): a first deterministic, seeded engine exists in kind_robots utils/superfamous/match.ts (sealed bids, showdowns, Plot Armor, Grudges, Doom, schemes, the finale, forms, awards, save and resume). Still to do here: the psychic read, open powers, the scheme archetypes and the rules variants. Owner direction 2026-12-03 PT (late afternoon): a bid may put tokens on one of the bidder's own filled roles to reinforce it, once and for good. Draft cost two tokens, uncontested. The simulation reports how often bots reinforce and what it does to the contest rate. Owner correction 2026-12-03 PT (afternoon): a role is fixed once taken, with no ranking or swap cost, and a character nobody plays leaves their three powers open to take. Owner direction 2026-12-03 PT (DESIGN-BRIEF.md, Becoming someone): setup is the simultaneous power-and-affinity pick, and the engine models the three-form evolution track with the Power Row kept as a comparison variant. Pure seeded TypeScript in a new utils/superfamous namespace, sharing no code with the Villain Tactics or Slime City engines. Implement rules v0.1: origins, token curve, opportunity board, sealed bids with minimums, showdown formula, Plot Armor refund when uncontested, runner-up rewards, Grudges, tie to the villain, morality tiers, power row and eligibility, NPC draft and role effects, Doom, finale and scoring. Every rule variant in the brief is a switch. Unit tests and replay from a seed and command log.
+    claimed_by: superfamous-rules-20261204T125834Z-c81f
+    claimed_at: '2026-12-04T12:58:34.812Z'
+    updated: '2026-12-04T12:58:34.812Z'
   - id: t-004
     milestone: m2
     title: "Author the experiment content as data"
@@ -465,8 +468,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Generate the splash and front-end art"
-    status: review
-    owner: worker
+    status: ready
     passes: 0
     stakes: reversible
     note: |-
@@ -474,9 +476,9 @@ tasks:
       Round authored 2026-12-03 PT as art/FRONT-END-ROUND-1.yaml (13 subjects, auto_submit); nothing is rendered, curated or bound yet. Owner-directed 2026-12-03 PT. A small ComfyUI round on the Krea 2 lane for the title splash (Hollywood-style skyline with the SUPERFAMOUS hillside sign, painterly human heroes, Art Deco), the navigation and highlights card, and a plate for each front-end entry. Queueing is not delivery: curate, then bind delivered images in place of the placeholders. This is front-end art only, not the production card catalogue.
 
       Partial: wired all 13 existing front-end ArtImage receipt IDs into the authenticated private-image loader, with splash, avatar, menu and plan bindings, decoded-image fallback and object URL cleanup. No publication or visibility mutation. New prototype UI art, highlight/tutorial surface integration, live delivery and device QA remain; return to ready after merge, not done.
-    claimed_by: superfamous-art-20261204T122741Z-a73f
-    claimed_at: '2026-12-04T12:27:41.285Z'
-    updated: '2026-12-04T12:30:10.526Z'
+
+      Kind Robots #6517 merged with green contract/type/format checks. Existing front-end receipt binding done; new UI kit delivery, highlight/tutorial integration and visual QA remain.
+    updated: '2026-12-04T12:58:34.812Z'
   - id: t-028
     milestone: m7
     title: "Build the admin NPC deck console"
@@ -533,7 +535,7 @@ tasks:
   - id: t-033
     milestone: m7
     title: "Playable Versus build with quest and event decks"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     note: |-
@@ -542,10 +544,9 @@ tasks:
       Owner directs continued playable development in parallel with prototype art. Previous tabletop PR #6498 merged; user has not approved the visual result. Return implementation to ready for integrating the seven fixed activities and new resolver from merged #6510 into the existing local Versus lifecycle. Preserve existing saved matches and do not mark production approved.
 
       Partial integration: Last Call 48-card data and deterministic visit lifecycle on Kind Robots worker/superfamous-t-033-last-call-9f7c42. Includes distinct draws, guaranteed armor, one-time choices and typed downstream requests; fixed board wiring and actual gear/recruit/preview routing still outstanding. Return to ready, not done, on merge.
-    updated: '2026-12-04T12:14:00Z'
-    owner: worker
-    claimed_by: superfamous-20261204T121100Z-9f7c42
-    claimed_at: '2026-12-04T12:11:00Z'
+
+      Kind Robots #6515 merged with green contract/type/format checks. Last Call deck lifecycle implemented; seven-lane match wiring and reward routing remain.
+    updated: '2026-12-04T12:58:34.812Z'
   - id: t-034
     milestone: m7
     title: "Event deck art round: one plate per kind of event card"
