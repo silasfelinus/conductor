@@ -248,6 +248,21 @@ This is built now in Kind Robots (roadmap t-033) and does not replace the experi
 - Two marks sit at the edge: the two-seat comeback rate is 23% against a mark of 25%, and four-seat contests are 61% against a ceiling of 60%. With 150 games each, both are within noise.
 - One bot style cannot say whether any strategy dominates. No claim is made about the bot-style marks or the attribute marks.
 
+**The table (owner direction, 2026-12-03 evening).** Silas, on screenshots of the first build: "I definitely have issues with the artistry of the layout, this looks very much like a web app, not a video game digital board game"
+
+The match was rebuilt to be played on a table (kind_robots pull request 6498). Nothing in the rules changed.
+
+- The shell takes a night theme for the length of a match.
+- Board cards are painted 5:7 cards on a playmat, each with a ribbon for its kind, an attribute gem and its prize shown as pieces.
+- A player picks up a card and places tokens and Plot Armor on it. Tapping a stack takes one back.
+- A tray under the board holds the card reader, the player's pool, their Top Friends and Seal bid.
+- Seats are medallions with Renown, tier, armor, Credits and role medallions. Rounds are pips and Doom is a track beside the Grand Villain.
+- The reveal stamps each card with its outcome and the winner's medallion. News and the final standings are a tabloid.
+
+Agent interpretation: the profile-page look belongs to the menus and the deck console. On the table it survives as the Top Friends role slots and the tabloid. If Silas wants the table itself to read as a profile page, that is a change to make.
+
+Open on the look: lettering uses system display faces because the repo ships no web fonts; pieces do not animate between pool and card; there is no sound; event cards and the setup poster still use interim plates.
+
 ## Decisions for Silas
 
 Nothing below blocks the experiment; each is a recommendation that stands unless redirected.

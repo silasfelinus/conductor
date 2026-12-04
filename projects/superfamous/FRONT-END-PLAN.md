@@ -18,7 +18,7 @@ Built in Kind Robots pull request 6477 (open, not merged, not deployed):
 | --- | --- | --- |
 | Title | `/play/superfamous` | Working. A profile page with a Top Friends list. Placeholder splash until the art round is curated. |
 | Standard Game | title menu | Placeholder showing the plan. |
-| Versus | title menu | Playable on one device (t-033): two to four seats, each a person or a CPU, a full eight rounds with the quest and event decks. Online play is still planned. |
+| Versus | title menu | Playable on one device (t-033): two to four seats, each a person or a CPU, a full eight rounds with the quest and event decks. Rebuilt as a card table after owner feedback (kind_robots pull request 6498, open): painted cards on a playmat, placed pieces, medallions, a Doom track and a tabloid. Online play is still planned. |
 | Legacy | title menu | Placeholder showing the plan. |
 | NPC Deck | title menu | Working preview: 48 NPC profiles, six roles each, draw three, add to Top Friends. |
 | Daily Quests | title menu | Placeholder showing the first quest list. |
@@ -36,6 +36,8 @@ and saves are untouched.
 Silas, 2026-12-03 PT: "Inspiration for the layout! I want it to be inspired by the old MySpace websites. The game is about reputation, we should lean into it: the MySpace friends list should be the model for the role assignments"
 
 The front end is laid out as an old social profile page. Inspiration only: no MySpace name, logo or copied assets ship, and colors come from the site theme.
+
+The Versus match is the exception since 2026-12-03 PT evening. Silas, on the first build: "I definitely have issues with the artistry of the layout, this looks very much like a web app, not a video game digital board game" The match is a card table under its own night theme. The profile page shows on it only as the Top Friends role slots and the tabloid news (agent interpretation).
 
 | Part of the page | What it holds |
 | --- | --- |
@@ -216,7 +218,7 @@ picks the task up and makes the change in a pull request.
 ## What comes next
 
 1. Curate the art rounds and bind the chosen images (t-027, t-034).
-2. Play the Versus build (t-033) and fix what it shows.
+2. Play the Versus build on its new table (t-033) and fix what it shows. Silas has not yet accepted the look.
 3. Run the paper proof and the bot simulation (m2), then the tuned first playable (m3).
 4. Owner gate t-010 on whether the game is fun enough to produce.
 5. After the gate: the audio layer, live quests and achievements, online Versus, Legacy.
