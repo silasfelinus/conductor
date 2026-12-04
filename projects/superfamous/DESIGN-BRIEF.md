@@ -139,6 +139,8 @@ The 30 draft reinforced lines (five roles by six attributes) are placeholders in
 
 ## Latest correction: signature powers only (2026-12-03 evening)
 
+**Follow-up owner approval:** character redesigns are approved for development. Players should be able to acquire new powers, but the extent is unresolved. Test native evolution with same-tier borrowing and a bounded additional flex slot; do not lock the design to native-only or treat any active-slot cap as final. See SIGNATURE-EVOLUTION.md. No additional generic catalogue or production gate clearance.
+
 Owner limits the game to three signature powers per character, each with hero and villain versions: 144 power identities / 288 faces. No additional generic pools; the old 300 target and distribution are withdrawn. Focus on interesting, playable characters whose powers and forms have a recognizable silhouette and mechanical identity. See [SIGNATURE-EVOLUTION.md](SIGNATURE-EVOLUTION.md) for the draft 48-track workshop. Native tracks first; earlier unpicked-character borrowing is not expressly withdrawn, so same-tier borrowing is a comparison variant, not an extra slot. Each face changes an actual decision, not merely die count; the tier and alignment rules, costs and caps are tested in the experiment. The production gate remains intact.
 
 ## Becoming someone: starter pick and three forms (owner direction, 2026-12-03)
