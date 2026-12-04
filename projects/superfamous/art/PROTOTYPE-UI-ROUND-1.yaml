@@ -1,0 +1,247 @@
+# Owner-directed private prototype art, 2026-12-04 PT. No final character evolutions or bespoke card catalogue.
+# Stable asset paths; queue acceptance is not render, delivery, or runtime binding.
+round: superfamous-prototype-ui-round-1
+project_slug: superfamous
+designer: "Superfamous board and location art plus game icons"
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 940
+status: awaiting-submission
+lanes:
+- key: krea2-scene
+  label: "Painted location and playmat artwork"
+  engine: krea2
+  prompt: prose
+  suffix: "Dimensional painted comic-book board game illustration, bold readable silhouette, richly textured brushwork, Art Deco city, cinematic lighting, full bleed composition, adults only, original designs, no text or letters."
+- key: krea2-icon
+  label: "Small-scale game piece icon"
+  engine: krea2
+  prompt: prose
+  suffix: "A single isolated sculpted enamel game-piece emblem, extremely readable at 32 pixels, bold clean silhouette, restrained metallic rim, flat dark charcoal background, centrally composed with generous margin, no text, no lettering, no other symbols."
+subjects:
+- key: sf-proto-board
+  lane: krea2-scene
+  entity: board-art
+  title: "Superfamous board playmat"
+  asset: superfamous/prototype/board
+  size: 1280x720
+  seed: 997500
+  prompt_prose: "Top-down flat art deco tabletop playmat, charcoal and dark blue brushed felt and subtly embossed brass perimeter, understated city skyline linework at the edges, open dark unobstructed center for seven cards and player tokens, no printed spaces or labels, no figures or cards."
+- key: sf-proto-location-networking
+  lane: krea2-scene
+  entity: location-art
+  title: "Social Networking"
+  asset: superfamous/prototype/locations/networking
+  size: 1024x768
+  seed: 997501
+  prompt_prose: "A crowded art deco hotel lobby after a costumed celebrity event, adults in unusual costumes mingling beneath warm chandeliers, cameras at the entrance, intimate lively conversation, clear focal gathering."
+- key: sf-proto-location-fight-villain
+  lane: krea2-scene
+  entity: location-art
+  title: "Fight the Villain"
+  asset: superfamous/prototype/locations/fight-villain
+  size: 1024x768
+  seed: 997502
+  prompt_prose: "An elevated bridge leading toward a shadowed imposing criminal stronghold in the city at twilight, searchlights and damaged pavement, a distant imposing figure, dramatic purple and crimson."
+- key: sf-proto-location-night-patrol
+  lane: krea2-scene
+  entity: location-art
+  title: "Night Patrol"
+  asset: superfamous/prototype/locations/night-patrol
+  size: 1024x768
+  seed: 997503
+  prompt_prose: "Wet city rooftops looking into a narrow neon-lit street, a costumed adult figure keeping watch from a fire escape, midnight teal and blue, one bright streetlight."
+- key: sf-proto-location-training
+  lane: krea2-scene
+  entity: location-art
+  title: "Training Montage"
+  asset: superfamous/prototype/locations/training
+  size: 1024x768
+  seed: 997504
+  prompt_prose: "A converted industrial gym with battered boxing bags, weight racks, crash mats and a reinforced wall, determined costumed adults practicing, warm orange and steel."
+- key: sf-proto-location-research
+  lane: krea2-scene
+  entity: location-art
+  title: "Research & Development"
+  asset: superfamous/prototype/locations/research
+  size: 1024x768
+  seed: 997505
+  prompt_prose: "A packed workshop of mechanical arms, prototypes, oscilloscopes and practical tools, focused adult inventor in rolled sleeves at a workbench, cool turquoise and brass."
+- key: sf-proto-location-unknown
+  lane: krea2-scene
+  entity: location-art
+  title: "Explore the Unknown"
+  asset: superfamous/prototype/locations/unknown
+  size: 1024x768
+  seed: 997506
+  prompt_prose: "A fissure in the night sky opens above an abandoned observatory, unearthly luminous mist and impossible depth, a lone explorer at the threshold, deep indigo and green."
+- key: sf-proto-location-last-call
+  lane: krea2-scene
+  entity: location-art
+  title: "The Last Call"
+  asset: superfamous/prototype/locations/last-call
+  size: 1024x768
+  seed: 997507
+  prompt_prose: "An inviting neighborhood Art Deco bar, warm amber lamplight and dark wood, a weary adult bartender, an alien patron and a costumed adult hero sharing a quiet booth with an obvious rival, uncanny but welcoming, no readable signage."
+- key: sf-proto-stat-strength
+  lane: krea2-icon
+  entity: game-icon
+  title: "Strength"
+  asset: superfamous/prototype/icons/stat-strength
+  size: 512x512
+  seed: 997508
+  prompt_prose: "A powerful clenched fist, red enamel"
+- key: sf-proto-stat-agility
+  lane: krea2-icon
+  entity: game-icon
+  title: "Agility"
+  asset: superfamous/prototype/icons/stat-agility
+  size: 512x512
+  seed: 997509
+  prompt_prose: "A winged boot with sweeping motion lines, cyan enamel"
+- key: sf-proto-stat-mind
+  lane: krea2-icon
+  entity: game-icon
+  title: "Mind"
+  asset: superfamous/prototype/icons/stat-mind
+  size: 512x512
+  seed: 997510
+  prompt_prose: "A stylized brain with three luminous circuit branches, blue enamel"
+- key: sf-proto-stat-occult
+  lane: krea2-icon
+  entity: game-icon
+  title: "Occult"
+  asset: superfamous/prototype/icons/stat-occult
+  size: 512x512
+  seed: 997511
+  prompt_prose: "An open eye surrounded by a crescent and geometric arc, violet enamel"
+- key: sf-proto-stat-guts
+  lane: krea2-icon
+  entity: game-icon
+  title: "Guts"
+  asset: superfamous/prototype/icons/stat-guts
+  size: 512x512
+  seed: 997512
+  prompt_prose: "A sturdy upright heart in a protective metal cage, orange enamel"
+- key: sf-proto-stat-rizz
+  lane: krea2-icon
+  entity: game-icon
+  title: "Rizz"
+  asset: superfamous/prototype/icons/stat-rizz
+  size: 512x512
+  seed: 997513
+  prompt_prose: "A sparkling star with an elegant speech bubble, pink enamel"
+- key: sf-proto-resource-renown
+  lane: krea2-icon
+  entity: game-icon
+  title: "Renown"
+  asset: superfamous/prototype/icons/resource-renown
+  size: 512x512
+  seed: 997514
+  prompt_prose: "A golden five-point celebrity star on a polished coin"
+- key: sf-proto-resource-plot-armor
+  lane: krea2-icon
+  entity: game-icon
+  title: "Plot Armor"
+  asset: superfamous/prototype/icons/resource-plot-armor
+  size: 512x512
+  seed: 997515
+  prompt_prose: "A bright silver and cobalt shield with one golden star, solid silhouette"
+- key: sf-proto-resource-credits
+  lane: krea2-icon
+  entity: game-icon
+  title: "Credits"
+  asset: superfamous/prototype/icons/resource-credits
+  size: 512x512
+  seed: 997516
+  prompt_prose: "A brass coin with a simple unlettered geometric mark"
+- key: sf-proto-resource-threat
+  lane: krea2-icon
+  entity: game-icon
+  title: "Threat"
+  asset: superfamous/prototype/icons/resource-threat
+  size: 512x512
+  seed: 997517
+  prompt_prose: "A crimson skull on a black enamel disc"
+- key: sf-proto-role-sidekick
+  lane: krea2-icon
+  entity: game-icon
+  title: "Sidekick or henchman"
+  asset: superfamous/prototype/icons/role-sidekick
+  size: 512x512
+  seed: 997518
+  prompt_prose: "A small and large silhouette standing shoulder to shoulder, silver"
+- key: sf-proto-role-love
+  lane: krea2-icon
+  entity: game-icon
+  title: "Love interest"
+  asset: superfamous/prototype/icons/role-love
+  size: 512x512
+  seed: 997519
+  prompt_prose: "Two interlocking hearts, ruby enamel"
+- key: sf-proto-role-nemesis
+  lane: krea2-icon
+  entity: game-icon
+  title: "Personal rival"
+  asset: superfamous/prototype/icons/role-nemesis
+  size: 512x512
+  seed: 997520
+  prompt_prose: "Two opposing profiles separated by a jagged bolt, violet enamel"
+- key: sf-proto-role-team
+  lane: krea2-icon
+  entity: game-icon
+  title: "Team or syndicate"
+  asset: superfamous/prototype/icons/role-team
+  size: 512x512
+  seed: 997521
+  prompt_prose: "Three overlapping shield silhouettes, emerald enamel"
+- key: sf-proto-role-grand-villain
+  lane: krea2-icon
+  entity: game-icon
+  title: "Grand villain"
+  asset: superfamous/prototype/icons/role-grand-villain
+  size: 512x512
+  seed: 997522
+  prompt_prose: "A spiked crown above a shadowed mask, black and scarlet"
+- key: sf-proto-piece-action
+  lane: krea2-icon
+  entity: game-icon
+  title: "Action token"
+  asset: superfamous/prototype/icons/piece-action
+  size: 512x512
+  seed: 997523
+  prompt_prose: "A circular gold game disc with a strong raised lightning mark"
+- key: sf-proto-piece-hero
+  lane: krea2-icon
+  entity: game-icon
+  title: "Hero alignment"
+  asset: superfamous/prototype/icons/piece-hero
+  size: 512x512
+  seed: 997524
+  prompt_prose: "A small golden halo with two ivory wings"
+- key: sf-proto-piece-villain
+  lane: krea2-icon
+  entity: game-icon
+  title: "Villain alignment"
+  asset: superfamous/prototype/icons/piece-villain
+  size: 512x512
+  seed: 997525
+  prompt_prose: "A pair of crimson horns and pointed tail on a dark disc"
+- key: sf-proto-piece-blocked
+  lane: krea2-icon
+  entity: game-icon
+  title: "Blocked location"
+  asset: superfamous/prototype/icons/piece-blocked
+  size: 512x512
+  seed: 997526
+  prompt_prose: "A jagged red barricade emblem, clearly crossed beams"
+- key: sf-proto-piece-destroyed
+  lane: krea2-icon
+  entity: game-icon
+  title: "Destroyed location"
+  asset: superfamous/prototype/icons/piece-destroyed
+  size: 512x512
+  seed: 997527
+  prompt_prose: "A cracked stone tile with a broken central star, dark red"
