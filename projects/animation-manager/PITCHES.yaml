@@ -3064,3 +3064,18 @@ pitches:
         verification:
           - headless Chromium harness render at 1280x800 for ~23 s with pointer sweep, pool and cone clicks and unmount/remount, 390x844 with click, reduced-motion 800x500 single still frame, no page or console errors, 50-60 fps
           - eslint, prettier, vue-tsc, audit:icons and test:animation-catalog (116 effects) clean; registered in stores/animationCatalog.ts; all 12 PR checks green on head f2973b0
+  - id: canal-lock-staircase
+    title: Canal Lock Staircase
+    status: shipped
+    priority: 99
+    surprise: A staircase lock in cutaway at golden hour where a keeper sets the shared chambers for the direction of travel, winds one paddle at a time and a narrowboat rides each chamber up or down the flight; water is conserved so the upper chamber sinks exactly as far as the lower rises, flow tapers with the head and a gate swings only once levels meet; wet stone marks the fallen level, culverts spill as a cascade until drowned and ducks swim the pounds; the pointer is a breeze on the water and chimney smoke, click a gate to speed the paddle or a duck to make it dabble.
+    builds:
+      - version: 1
+        status: shipped
+        component: components/screenfx/canal-lock-staircase.vue
+        pull_request: silasfelinus/kind_robots#6492
+        merge_sha: d19021d
+        released_at: '2026-12-03T14:00:00Z'
+        verification:
+          - headless Chromium harness render at 1280x800 for ~45 s with pointer sweep, gate and water clicks and unmount/remount, 390x844 with clicks, reduced-motion 800x500 single still frame, no page or console errors, 60 fps
+          - eslint, prettier, audit:icons and test:animation-catalog (118 effects) clean locally; vue-tsc not run locally (out of memory), TypeScript passed in CI; registered in stores/animationCatalog.ts; 11 PR checks green and 1 skipped on head bb4c51e0
