@@ -1693,7 +1693,7 @@ tasks:
   - id: t-103
     milestone: m8
     title: "Hedgehog Crossing depth slice 2: Leg 1 and the scrolling engine"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261204T214900Z-krarcade-t103-28bc
     claimed_at: '2026-12-04T21:49:00Z'
@@ -1717,7 +1717,9 @@ tasks:
       Partial Market Day slice on worker/kr-arcade-t103-pigeons-b89c. Added the pigeon ruffle and scatter hazard with a safe wait and updated the attract pilot. Restored lost hoglet escorts on Market Day floating crates. Both Hedgehog contracts, targeted TypeScript and chromium at 390/768/1440 passed. Big Crossing scrolling/checkpoints, Pantry, region saves and full-run QA remain. Return to ready after verified partial merge.
 
       Kind Robots #6378 merged at eab8dc7230ad28af1906c17b281e0e6bb367f2cf. All 17 substantive final-head checks passed; optional autofix skipped. Market Day flock, safe warning and crate escorts landed. Big Crossings, Pantry, region saves and full run QA remain.
-    updated: '2026-12-04T21:49:00Z'
+
+      worker/kr-arcade-t103-journey-28bc at 71ab50c2 implements 36-row continuous Ring Road and Fair using shared lane behaviours, two internal checkpoints, following hoglets, acorn currency, pantry purchases, versioned region-start saves and resume. Added real input checkpoint regression, pantry persistence and dedicated Chromium captures. Exact-head checks required. Distinct roundabout and carousel behavior, full pantry effects (lantern, sniffer and extra dash in regular crossings), and uninterrupted Big Crossing clear remain to verify or finish before done. No local runtime or production deploy verified. Return to ready if partial.
+    updated: '2026-12-04T21:52:00Z'
 
   - id: t-104
     milestone: m8
