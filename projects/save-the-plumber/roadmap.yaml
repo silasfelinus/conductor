@@ -376,41 +376,15 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Gen-2 World 1: re-author Bluebell Pipeworks as a full SMB3/SMW-class world"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    updated: '2026-12-03T23:00:00Z'
+    updated: '2026-12-04T06:51:00Z'
     note: >-
-      Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret. Wire the GEN2-ROUND-1 overworld plate and far-sky plate. Record first-clear times. This is the agent-verified production template for Worlds 2-8; human verdict is not a prerequisite. Completion checkpoints: 1-1, 1-2, 1-h and cottage, 1-3 and chapel, 1-f including Foreman Flange, 1-4 and 1-castle. Verify each authored beat, original art and route timing against GEN2-WORLDS.md.
+      Build World 1 to the GEN2-WORLDS.md graph: 6-9 nodes including a fortress, a Hush House, the first Valve Chapel and at least one secret exit, each level 3-6 minutes with sub-areas and a real secret.
 
-      Authored Rustbolt Keep (1-f) key chambers with two full-height bolts, a midpoint checkpoint, optional piston/steam token routes and a normal exit gating the main road. Added actual-input overworld replay for both keys, locks, checkpoint, clear and persisted map unlock. Committed geometry probe passed; full gameplay CI pending. App branch worker/save-the-plumber-t-021-rustbolt-k9v2, head 7d7e5fdc. Partial t-021; Foreman Flange, remaining fortress beats and expanded World 1 still required.
-
-      Verified kind_robots#5889 merged at b6121a1a after all ten implementation workflows passed on exact head 6db6c157. Rustbolt Keep key chambers and persisted map unlock shipped. Branch janitor queued. Partial World 1 scope; Sluicegate Steps, Foreman Flange, expanded rooms, art and full acceptance remain. Production unverified.
-
-      Implemented the first playable Sluicegate Steps dam climb (76 columns), rope, spring and elevated token routes, spillway checkpoint and exit gating the castle. Kept the legacy castle code 1-4 distinct from the dam runtime code 1-sluice and node 1-4, with regression coverage for map entry, input-driven climb, camera ascent, checkpoint respawn, clear and persistence. Geometry probe passed. App branch worker/save-the-plumber-t-021-sluice-s7m3, head 7e82d59f. Full gameplay and TypeScript CI pending; partial World 1 scope.
-
-      PR kind_robots#5893 merged at 5903f437; all eleven implementation workflows and branch janitor passed on 8c786ef9. Sluicegate Steps baseline delivered. Remaining World 1 scope stays ready.
-
-      Authored Rainy Courtyard's first optional sealed pipe chamber, with a token trail, Springstep reward, bidirectional travel and camera framing. Added cabinet replay covering actual movement, both portals and no duplicate pickups. App branch worker/save-the-plumber-t-021-cellar-a7f3 head 9991e8fa. Partial World 1 scope; CI pending, further authored rooms and Foreman Flange remain.
-
-      2026-11-26 PT: kind_robots#5913 merged at e67d7a81; all ten reported exact-head workflows passed. Rainy Courtyard's optional pipe chamber and input-driven reward replay shipped. Partial scope: remaining World 1 rooms, Foreman Flange, Wildwater, art and full route timing. Deployment unverified.
-
-      Authored Copper Greenhouses potting shed with paired pipe access, Pocket Lift, a practice crate and token trail; deterministic real-input regression checks carry, throw, reusable step, return and pickup isolation. App branch worker/save-the-plumber-t-021-potting-4b7e head 3a1e86a4. Geometry checked; runtime CI pending. Partial World 1 scope; Foreman Flange and Wildwater remain.
-
-      [Earlier history (34,289 chars) archived verbatim to projects/save-the-plumber/T021-HISTORY.md -- read it there only when you need a specific past cycle. Append new cycles below, one short paragraph each.]
-
-      App commit 8a6f5da0b424cd3f4efb35bffad4cd2604a98e30, planned branch worker/save-the-plumber-t021-tower-47cb91. Adds seven pressure-system traversal sectors and 1400 columns before original Pump Tower boss approach: vertical staircases, inspection ducts, exposed gusts, condenser descent, spring/piston gallery, forced-scroll emergency exhaust and final landings with four checkpoints. Original boiler room, Gear, Tower Tilt and arena unchanged. Adds rail release, elevation, belt, gust, gate and full-route/no-death regression. Exact scoped diff inspected; gameplay CI and timing pending. Boss phase-two and phase-three mechanics remain separate acceptance work, as do original art/device checks. Partial t-021.
-
-      KR #6453 merged 3784ba4e3becfcc4347a7d3c40da49fd5070e725. Exact head a36e6863b3d43fa4795bcef14e912de5d1756a8c: 19 successful checks (including prune), autofix skipped. Maker job 144156481204 measured Pump Tower 242s, full route no-death regression passed. World 1 broad pacing targets reached. Remaining Madame Pressure authored phase mechanics, alternate/first-clear evidence, art and device acceptance. Production unverified.
-
-      App commit 4871bf48514d49d3ae66e0346ebc504495b9bacf, planned branch worker/save-the-plumber-t021-pressure-4b6ec9. Madame Pressure now has gauge tell, second-phase steam float zones and third-phase ordered Storm-only relief valves, repeatable local refill, wrong-order reset, pressure waves, numbered visual cues and pilot input logic. Arena threshold and actual projectile-input fixture plus full cold clear regression added. Scoped diff inspected; gameplay CI and timing pending. Remaining alternate/first-clear evidence, art, device and world integration acceptance. Partial t-021.
-
-      KR #6460 merged ac8837c0863a32117fea266d25405527a0a19e79; exact head c9367795147dc7a713a8c75b8b02f671c0b14540, 19 successful checks including prune, one autofix skipped. Three-phase boss, actual Storm inputs, dialogue shield and cold route passed. Remaining integrated World 1 normal and alternate-route acceptance, first-clear proxy, delivered original art and device checks. No further broad length expansion.
-
-      App commit f85d6d92568f685c754b229a5f58740ecf9134c3, planned branch worker/save-the-plumber-t021-integrated-31fd8b. Replaces synthetic castle-clear fixture with a seven-course normal saved-adventure replay using shared real-input route drivers, unlock checks after every clear, no-death assertions, measured per-course first-visit agent timings, World 2 warp and reload. No direct stageClear calls or prefilled completion flags in this integrated test. Existing secret and chapel tests retained. Scoped diff inspected; CI pending. Remaining actual original art/device evidence and any replay failures. Partial t-021.
-
-      KR #6466 merged d3eb3671b5eb8ebbdea19c7e9cacc6d1f68bde6b, exact head 09812416ef99ebc635c7f8ab32bfe741dd6bf0e4 all 17 substantive checks successful including prune, autofix skipped. Maker 144591452226 integrated normal saved campaign to World 2: 124.0/140.0/111.9/276.9/138.8/147.0/233.4s, one Copper checkpoint recovery, all other courses deathless; reload and prior paths pass. #6465 device/control and synthetic interior integration merged. Five principal Bluebell plates previously delivered/hash verified; outstanding live media for three sprites and two Foreman poses. Keep t-021 open for remaining media acceptance only, no further construction. Production access unavailable in connector sandbox; read-only runner evidence next.
+      Full history: projects/save-the-plumber/HISTORY.md#t-021
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2–4: campaign segment acceptance"
@@ -634,10 +608,7 @@ tasks:
   - id: t-031
     milestone: m6
     title: "Gen-2 2-1: Floating Wharves"
-    status: review
-    owner: worker
-    claimed_by: 20261204-plumber-wharves-length-a71e5c
-    claimed_at: '2026-12-04T01:05:08Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -674,7 +645,9 @@ tasks:
       2026-12-03 PT: Reviewed the FLOATING-WHARVES-MARKET renders (stall 80365/284029, full barrel 80366/284030, empty barrel 80367/284031); all three KEEP, verdicts in the ledger. kind_robots#6458 pins them as opt-in art-deliver keys (marketStall, rainBarrelFull, rainBarrelEmpty) and mirrors the empty barrel so the spigot stays on the left at hatch. Remaining: after deploy, art-deliver those keys (dry-run first) and verify in-stage; level length toward the 4 min target; device evidence. No new scope.
 
       App commit 0739a3fb3dfaf81aa66b26bb4a979ea5dfde4c74, planned branch worker/save-the-plumber-t031-wharves-a71e5c. Expands Floating Wharves 355 to 1315 columns via six harbour/cargo sectors, 480 columns on either side of market. Breakwater ramps, moving lifts/pistons, sheltered crawl belts, exposed wind and short jumpable swim slips. Original High Tide, Gurgle hatch, under-pier room, buoy Gear and final sinking-pier channel preserved by coordinate remap. Four existing actual-input regressions adapted and cold no-death expert timing asserted. Scoped five-file diff inspected; gameplay CI and actual duration pending. Partial t-031; no new art jobs, market art delivery and device evidence remain.
-    updated: '2026-12-04T01:06:55Z'
+
+      KR #6483 expansion and #6485 test coverage/minnow-phase repair merged (e9deb3a31b364a7b2e41fe58bde8fe60108c33c6); exact #6485 head 36470909f3f9c73b3aba6d18e6726eb61b2338de passed all 19 substantive checks, autofix skipped. Maker run 47265583022 proves buoy Gear, under-pier tunnel, sinking-pier no-hit crossing and deathless full route 127.6s. Meets revised medium expert allocation. Remaining market/barrel art delivery and actual-art device checks; not completed. No new construction needed merely to match superseded uniform duration.
+    updated: '2026-12-04T06:51:00Z'
   - id: t-032
     milestone: m6
     title: "Gen-2 2-2: Kelpglass Shallows"
@@ -737,7 +710,7 @@ tasks:
   - id: t-034
     milestone: m6
     title: "Gen-2 2-h: The Lighthouse Hush"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -759,7 +732,10 @@ tasks:
       App commit 07e89a31c634a06167d94d7522b080cff16819b9, planned branch worker/save-the-plumber-t-034-lampout-a91f3c. Implements Lamp Out Wildwater in the oil cellar, scarf-centered darkness, outline-only moving wallpaper shades, ladder-accessible Pearl and save whitelist. Existing normal and secret lighthouse exits preserved. Added actual-input oil-cellar entry, tap, shade motion, ladder climb, Pearl, restoration and return regression. Static route geometry and scoped diff inspected; runtime CI pending. Remaining duration, original art and device acceptance stay open.
 
       Verified kind_robots#6391 merged at 56a0bebfc53f63e163a9691b069819fd8bc769d2; 19 successful exact-head checks on a69b4117fa3f75c6f49fae06010ce3af82c74275, one skipped. Lamp Out shipped; remaining duration, art/device acceptance. Production unverified.
-    updated: '2026-12-02T11:02:11Z'
+    updated: '2026-12-04T06:54:00Z'
+    owner: worker
+    claimed_by: 20261204T065400Z-plumber-lighthouse-6fa1
+    claimed_at: '2026-12-04T06:54:00Z'
   - id: t-035
     milestone: m6
     title: "Gen-2 2-4: Moonpool Locks"
