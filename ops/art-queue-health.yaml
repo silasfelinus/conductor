@@ -2,6 +2,11 @@
 # end of every Auto Art Generate run. Do not hand-edit: fix the cause (see
 # docs/agents/roles/art-medic.md) and the next run drops the entry.
 failures:
+- source: requests
+  target: public/images/channels/admin/superfamous.webp
+  kind: error
+  detail: IncompleteRead(1521400 bytes read, 1102144 more expected)
+  first_seen: '2026-12-04'
 - source: ledgers
   target: projects/slime-city/art/VS-SIGNATURE-POWERS-2026-12-03.yaml
   kind: contract-rejected
