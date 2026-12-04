@@ -439,7 +439,7 @@ tasks:
     status: review
     passes: 0
     stakes: reversible
-    updated: '2026-12-04T04:19:00Z'
+    updated: '2026-12-04T04:31:00Z'
     note: |-
       art/GEN2-ROUND-1.yaml (36 subjects x krea2/zimage = 72 cells) submitted 2026-10-22 through scripts/sweep_art_ledgers.py (auto_submit). Done when every cell is DONE, reviewed in the ledger (keep/reroll with a reason) and the keepers are exported to the media host for t-011/t-021.
       2026-10-22 review of the first 14 renders: the Z-Image overworld maps are excellent (SMB3-style painted maps with empty clearings, a fortress, cottage and waterfall trail); far skies and arrival vistas also keep. Next: when the round is DONE, review the rest in the ledger, export keepers to the media host, and author per-map node coordinates matched to each plate's clearings so savePlumberOverworld.ts draws the painted map instead of the code-drawn land.
@@ -479,6 +479,8 @@ tasks:
       Conductor #8404 merged fad462929f6e87f8a51e92839dd8e46a1c2673d2; all 22 substantive exact-head checks passed, two skipped. Both prior-agent KEEP verdicts are now canonical. Remaining delivery requires existing manual export workflow explicit approval and actual source/destination hash verification; no production write performed. Other art-round items remain. Partial scope.
 
       Conductor commit ae3658d4a946364d1e13ea2b9ea00b74e6033315, planned branch worker/save-the-plumber-t024-export-review-4f9ce7. Root cause: exporter requires nonexistent top-level verdict rather than canonical review.krea2; synthetic tests invented verdict and preflight never checked write eligibility. Read exact lane review, reject malformed/rejected reviews or bogus verdict, test real committed ledger, restore full YAML-safe KEEP receipts. Existing manual explicit approval, exact private job/image IDs, no overwrite and hash checks unchanged. CI pending, no production write performed. Partial t-024.
+
+      Owner explicitly replied Yes to installing only the existing reviewed Foreman idle 77542/280876 and tell 77543/280877 (kind_robots#4873 comment 7401264830). Recovered the staged validation repair and opened conductor#8407 at 2ecf7a841d76701b91c612d0f2d30c8862e0cdc7. Exact dated approval receipt and trusted-main-only installation workflow added because connector cannot dispatch manually. Existing approval checks, no-overwrite semantics, source pins and independent destination hashes retained. No public launch or broader production authorization. CI pending; merge only on green and inspect Approved Foreman Flange installation workflow; close t-021 only on both verified=true, then return t-024 to ready for unrelated art round scope.
     owner: worker
     claimed_by: 20261204T041600Z-plumber-export-4f9ce7
     claimed_at: '2026-12-04T04:16:00Z'
