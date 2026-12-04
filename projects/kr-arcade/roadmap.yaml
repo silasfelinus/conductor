@@ -1958,8 +1958,11 @@ tasks:
   - id: t-120
     milestone: m8
     title: "Petal Post depth slice 3: Hilltop Heights, Snowdrop Village and the finale"
-    status: ready
-    updated: '2026-12-04 20:50:00+00:00'
+    status: claimed
+    owner: worker
+    claimed_by: 20261204T212700Z-krarcade-t120-19cf
+    claimed_at: '2026-12-04T21:27:00Z'
+    updated: '2026-12-04T21:27:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-119
@@ -2282,21 +2285,18 @@ tasks:
   - id: t-140
     milestone: m8
     title: "Seed Burst depth slice 5: The Flower Show"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261204T212300Z-krarcade-t140-7fa2
     claimed_at: '2026-12-04T21:23:00Z'
-    updated: '2026-12-04T21:23:00Z'
+    updated: '2026-12-04T21:25:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-139
-    note: >-
-      CABINETS.md section 24, Seed Burst (Bomberman riff), slice 5 of 5: The Flower Show. The upgrade is "The
-      Four Seasons Allotment". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section
-      first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top
-      applies. Code: kind_robots utils/arcade/games/ (registry slug seed-burst). Silas, 2026-10-11: "I need an
-      assessment done of the other arcade games. I want the same level of quality improvements, they should
-      not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: |-
+      CABINETS.md section 24, Seed Burst (Bomberman riff), slice 5 of 5: The Flower Show. The upgrade is "The Four Seasons Allotment". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug seed-burst). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+      worker/kr-arcade-t140-flower-7fa2 at 750eac4d adds local 2–4 seat Flower Show, eight arena gimmicks, colored tile ownership, two-second rival stuns with dropped seed, all three transferable spore curses, two-minute regulation followed by shrinking Last Bloom tiebreaker and results podium/rematch. Tour checkpoint and ranked score isolated. Registry blurb/howTo updated. Deterministic matches for all arena/seat combinations and specific cabinet Chromium captures at 390/768/1440 added. Exact-head CI and screenshot artifact pending; Conductor games.yaml final metadata update required after verified merge. No local execution or production deployment verified.
 
   - id: t-141
     milestone: m8
