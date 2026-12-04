@@ -1,0 +1,68 @@
+name: CodeQL
+
+# Replaces GitHub's CodeQL default setup (disabled 2026-12-04). Default setup
+# ignored [skip ci] and scanned four languages on every bot commit to main
+# (task events, STATUS refreshes): ~335 runs in 15 hours, about 65% of all
+# Actions runner time. This scans only when code changes, plus weekly.
+# c-cpp, swift and java-kotlin are omitted: they only matched generated
+# Flutter platform shims under apps/ (and swift/kotlin never built).
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "ops/**"
+      - "apps/**"
+      - "tests/**"
+      - ".claude/hooks/**"
+      - ".github/workflows/**"
+      - "projects/**/*.py"
+      - "projects/**/*.js"
+      - "projects/**/*.mjs"
+      - "projects/**/*.ts"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "ops/**"
+      - "apps/**"
+      - "tests/**"
+      - ".claude/hooks/**"
+      - ".github/workflows/**"
+      - "projects/**/*.py"
+      - "projects/**/*.js"
+      - "projects/**/*.mjs"
+      - "projects/**/*.ts"
+  schedule:
+    - cron: "29 9 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, javascript-typescript, python]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:${{ matrix.language }}"
