@@ -1,0 +1,68 @@
+# Superfamous evolution pilot (2026-12-03 PT): one character through all three
+# forms, so the look of "more exciting art for each version" can be judged before any
+# of the other 47 are drawn. Backdraft (accident-fire): one first form, one second
+# form, and a hero and a villain third form. Four images, not a production round.
+# Full production of the forms stays behind roadmap gate t-010.
+round: superfamous-evolution-pilot-round-1
+project_slug: superfamous
+designer: Superfamous three-form evolution pilot (Backdraft)
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 900
+status: awaiting-submission
+lanes:
+- key: krea2-portrait
+  label: Krea 2 dimensional painted form portraits
+  engine: krea2
+  prompt: prose
+  suffix: Dimensional painted cover illustration, sculpted three-dimensional forms with weight and volume, dramatic
+    rim light and volumetric glow, rich textured brushwork, detailed fabric, metal and skin, one adult figure from
+    the knees up filling the frame, cinematic depth of field, costume in the colors described with a small abstract
+    geometric emblem or none, adults only, every surface plain and unlettered.
+subjects:
+- key: sf-form-accident-fire-1
+  lane: krea2-portrait
+  entity: character-form
+  title: Backdraft, first form, a nobody
+  asset: superfamous/forms/accident-fire/form-1
+  size: 832x1216
+  seed: 997200
+  prompt_prose: A broad-shouldered young man with dark brown skin and short black curls in stained white line cook's
+    clothes and a grease-marked apron, standing in a cramped diner kitchen on the night shift, staring down at
+    a faint orange glow under the skin of his forearms, oversized oven mitts tucked into his apron belt, steam
+    rising from a pot behind him, worried and a little amazed.
+- key: sf-form-accident-fire-2
+  lane: krea2-portrait
+  entity: character-form
+  title: Backdraft, second form, rising star
+  asset: superfamous/forms/accident-fire/form-2
+  size: 832x1216
+  seed: 997201
+  prompt_prose: A broad-shouldered young man with dark brown skin and short black curls in a homemade costume, a
+    charcoal flame-resistant welder's jacket with orange stitched trim, a red bandana tied as a mask and oversized
+    kitchen mitts clipped to a scorched apron belt, standing on the roof of a food truck at dusk with his forearms
+    glowing bright orange, a small crowd below holding up phones, grinning like he cannot believe it is working.
+- key: sf-form-accident-fire-3-hero
+  lane: krea2-portrait
+  entity: character-form
+  title: Backdraft, third form, hero
+  asset: superfamous/forms/accident-fire/form-3-hero
+  size: 832x1216
+  seed: 997202
+  prompt_prose: A broad-shouldered man with dark brown skin and short black curls in a sleek heat-proof suit of deep
+    red and gold with a short cape that shimmers like hot air, both forearms blazing white and orange as he holds
+    up a collapsing steel beam with one hand, firefighters cheering behind him and camera flashes lighting the
+    smoke, calm and completely sure of himself.
+- key: sf-form-accident-fire-3-villain
+  lane: krea2-portrait
+  entity: character-form
+  title: Backdraft, third form, villain
+  asset: superfamous/forms/accident-fire/form-3-villain
+  size: 832x1216
+  seed: 997203
+  prompt_prose: A broad-shouldered man with dark brown skin and short black curls in black scorched armor split by
+    glowing molten orange cracks, a ring of embers hanging above his head like a crown, standing in a burning ballroom
+    under half-melted chandeliers with one blazing hand raised, guests in evening wear fleeing behind him, smiling
+    slowly as if the heat is finally his to enjoy.

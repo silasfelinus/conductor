@@ -1,0 +1,186 @@
+# Superfamous front-end art round 1 (2026-12-03 PT), owner-directed: the title
+# splash, the default profile picture, the highlights card, the tutorial image and one plate per
+# front-end menu entry. Asset keys match SF_FRONT_ART in kind_robots
+# utils/superfamous/art.ts, which shows labelled placeholders until curated ids are
+# bound there. Style follows the Villain Tactics round 3 lesson: every outfit and
+# color is spelled out and the style line never says "superhero". Queued is not
+# rendered, rendered is not delivered, delivered is not curated.
+round: superfamous-front-end-round-1
+project_slug: superfamous
+designer: Superfamous front-end splash, highlight and menu art
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 900
+status: awaiting-submission
+lanes:
+- key: krea2-scene
+  label: Krea 2 dimensional painted front-end scenes
+  engine: krea2
+  prompt: prose
+  suffix: Dimensional painted cover illustration, sculpted three-dimensional forms with weight and volume, dramatic
+    rim light and volumetric glow, rich textured brushwork, detailed fabric, metal and skin, Art Deco city architecture,
+    one cinematic continuous scene, cinematic depth of field, costumes in the colors described with small abstract
+    geometric emblems or none, adults only, every surface plain and unlettered.
+- key: krea2-sign
+  label: Krea 2 dimensional painted splash with the hillside sign
+  engine: krea2
+  prompt: prose
+  suffix: Dimensional painted cover illustration, sculpted three-dimensional forms with weight and volume, dramatic
+    rim light and volumetric glow, rich textured brushwork, detailed fabric, metal and skin, Art Deco city architecture,
+    one cinematic continuous scene, cinematic depth of field, costumes in the colors described with small abstract
+    geometric emblems or none, adults only, the hillside sign is the only lettering anywhere in the image.
+- key: krea2-plate
+  label: Krea 2 dimensional painted menu plates
+  engine: krea2
+  prompt: prose
+  suffix: Dimensional painted cover illustration, sculpted three-dimensional forms with weight and volume, dramatic
+    rim light and volumetric glow, rich textured brushwork, detailed fabric, metal and paper, one clear focal subject
+    with open space around it, cinematic depth of field, costumes in the colors described with small abstract geometric
+    emblems or none, adults only, every surface plain and unlettered.
+subjects:
+- key: sf-splash-sign
+  lane: krea2-sign
+  entity: key-art
+  title: Superfamous title splash with the hillside sign
+  asset: superfamous/front/splash
+  size: 1280x720
+  seed: 997100
+  prompt_prose: A glittering Art Deco city at dusk seen from a rooftop, searchlights sweeping a violet and gold sky.
+    On the dry hills behind the skyline stands a row of giant white capital block letters spelling the single word Superfamous. In the foreground
+    three adult costumed champions pose for a wall of camera flashes. In the center a confident woman with brown
+    skin and a cloud of dark curls in a crimson bodysuit with a short gold cape and gold boots, one fist on her
+    hip. On the left a lean man with light brown skin and brass goggles pushed up into dark wavy hair, in a long
+    green inventor's coat with rolled sleeves. On the right a tall pale man with styled chestnut hair in a charcoal
+    pinstripe suit and a violet half mask, smirking with his arms crossed.
+- key: sf-splash-plain
+  lane: krea2-scene
+  entity: key-art
+  title: Superfamous title splash without lettering
+  asset: superfamous/front/splash-plain
+  size: 1280x720
+  seed: 997101
+  prompt_prose: A glittering Art Deco city at dusk seen from a rooftop, searchlights sweeping a violet and gold sky
+    above dry hills, the upper third of the frame open sky. In the lower foreground three adult costumed champions
+    pose for a wall of camera flashes. In the center a confident woman with brown skin and a cloud of dark curls
+    in a crimson bodysuit with a short gold cape and gold boots, one fist on her hip. On the left a lean man with
+    light brown skin and brass goggles pushed up into dark wavy hair, in a long green inventor's coat with rolled
+    sleeves. On the right a tall pale man with styled chestnut hair in a charcoal pinstripe suit and a violet half
+    mask, smirking with his arms crossed.
+- key: sf-avatar-nobody
+  lane: krea2-scene
+  entity: key-art
+  title: Default profile picture, a nobody
+  asset: superfamous/front/avatar
+  size: 1024x1024
+  seed: 997104
+  prompt_prose: An ordinary adult in a grey hoodie with short black hair and tan skin taking an arm's-length self-portrait
+    in a small bathroom mirror with a silver point-and-shoot camera, the flash blooming white in the glass, a slightly
+    awkward half smile, a cluttered shelf of toiletries with blank labels behind them, late at night, shot from
+    slightly above.
+- key: sf-highlight
+  lane: krea2-scene
+  entity: key-art
+  title: Superfamous navigation and highlights card
+  asset: superfamous/front/highlight
+  size: 1024x768
+  seed: 997102
+  prompt_prose: A close heroic portrait of a confident adult woman with brown skin and a cloud of dark curls in a
+    crimson bodysuit with a short gold cape, stepping onto a red carpet between velvet ropes while a crowd of photographers
+    raises old-fashioned flash cameras. Behind her a tall pale man with styled chestnut hair in a charcoal pinstripe
+    suit and a violet half mask watches from a balcony. Art Deco theater marquee lights glow warm gold with blank
+    panels.
+- key: sf-tutorial
+  lane: krea2-scene
+  entity: key-art
+  title: Superfamous tutorial image
+  asset: superfamous/front/tutorial
+  size: 1024x768
+  seed: 997103
+  prompt_prose: An ordinary adult in a grey hoodie and jeans with short black hair and tan skin standing in a cluttered
+    apartment at night, staring at a faint golden glow rising from their own open hands. Through the window an
+    Art Deco skyline and one distant searchlight. A plain crimson cape hangs unfinished on a dressmaker's form
+    beside a sewing machine.
+- key: sf-menu-standard
+  lane: krea2-plate
+  entity: menu-art
+  title: Standard Game plate
+  asset: superfamous/front/menu-standard
+  size: 1280x720
+  seed: 997110
+  prompt_prose: A round felt game table seen from above at an angle, stacks of plain glossy discs in crimson, gold,
+    green and violet beside face-down cards with plain gold backs, four adult hands in different colored gloves
+    reaching toward the same glowing card in the center.
+- key: sf-menu-versus
+  lane: krea2-plate
+  entity: menu-art
+  title: Versus plate
+  asset: superfamous/front/menu-versus
+  size: 1280x720
+  seed: 997111
+  prompt_prose: Two adult rivals face each other in profile across a narrow gap, lit from opposite sides. On the left
+    a woman with brown skin and dark curls in a crimson bodysuit and short gold cape with a raised glowing fist.
+    On the right a tall pale man with styled chestnut hair in a charcoal pinstripe suit and violet half mask holding
+    a sealed blank envelope between two fingers. A jagged bolt of gold light splits the background between them.
+- key: sf-menu-legacy
+  lane: krea2-plate
+  entity: menu-art
+  title: Legacy plate
+  asset: superfamous/front/menu-legacy
+  size: 1280x720
+  seed: 997112
+  prompt_prose: A long museum hall of fame at night, a row of bronze statues of caped adult champions receding into
+    the distance under Art Deco skylights, and at the near end one empty marble pedestal lit by a single warm spotlight
+    with a folded crimson cape resting on it.
+- key: sf-menu-deck
+  lane: krea2-plate
+  entity: menu-art
+  title: NPC Deck plate
+  asset: superfamous/front/menu-deck
+  size: 1280x720
+  seed: 997113
+  prompt_prose: A fan of large illustrated portrait cards spread across a dark green felt table, each card showing
+    a different adult face in a different colored costume, one card lifted toward the viewer by a hand in a gold
+    glove, showing a smiling young adult in a green jacket with a wrench over one shoulder. Card borders are plain
+    gold with blank title bars.
+- key: sf-menu-quests
+  lane: krea2-plate
+  entity: menu-art
+  title: Daily Quests plate
+  asset: superfamous/front/menu-quests
+  size: 1280x720
+  seed: 997114
+  prompt_prose: A city newsstand at sunrise, stacks of folded newspapers with blank front pages and bold empty photo
+    frames, a cork board beside it covered in blank pinned notes and three gold star stickers, an adult vendor
+    in a flat cap and blue apron handing a paper to a passing figure in a crimson cape seen from behind.
+- key: sf-menu-achievements
+  lane: krea2-plate
+  entity: menu-art
+  title: Achievements plate
+  asset: superfamous/front/menu-achievements
+  size: 1280x720
+  seed: 997115
+  prompt_prose: A glass trophy case under warm spotlights holding twelve different gold medals and small statuettes
+    on velvet shelves, among them a star, a lightning bolt, a mask, a heart and a crown, each plaque blank, with
+    the reflection of a caped adult figure faintly visible in the glass.
+- key: sf-menu-scrapbook
+  lane: krea2-plate
+  entity: menu-art
+  title: Scrapbook plate
+  asset: superfamous/front/menu-scrapbook
+  size: 1280x720
+  seed: 997116
+  prompt_prose: An open leather scrapbook on a wooden desk under a brass lamp, its pages filled with taped photographs
+    of adult costumed champions, blank newspaper clippings, a pressed flower, a ticket stub with no print and a
+    small torn swatch of crimson cape fabric, a fountain pen resting across the page.
+- key: sf-menu-settings
+  lane: krea2-plate
+  entity: menu-art
+  title: Settings plate
+  asset: superfamous/front/menu-settings
+  size: 1280x720
+  seed: 997117
+  prompt_prose: A backstage dressing room mirror ringed with warm round bulbs, a brass control panel of unlabelled
+    sliders, dials and toggle switches on the counter beneath it, a pair of headphones and a violet half mask
+    resting beside the panel, a gold cape draped over the chair.
