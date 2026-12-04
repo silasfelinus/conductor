@@ -11,7 +11,9 @@ import deliver_plumber_foreman as delivery
 def test_pending_review_cannot_write(tmp_path):
     document = yaml.safe_load(delivery.LEDGER.read_text())
     for subject in document['subjects']:
-        subject.pop('verdict', None)
+        subject['review'] = {'krea2': 'Pending visual review'}
+        # A stray noncanonical field must not authorize delivery.
+        subject['verdict'] = 'KEEP: not the lane review'
     ledger = tmp_path / 'pending.yaml'
     ledger.write_text(yaml.safe_dump(document))
     assert delivery.checked_keys(ledger) == ['foremanIdle', 'foremanTell']
@@ -24,7 +26,7 @@ def test_pending_review_cannot_write(tmp_path):
 def test_exact_dry_run_and_reviewed_write(tmp_path):
     document = yaml.safe_load(delivery.LEDGER.read_text())
     for subject in document["subjects"]:
-        subject["verdict"] = "keep: reviewed original render"
+        subject["review"] = {"krea2": "KEEP: reviewed original render"}
     ledger = tmp_path / "reviewed.yaml"
     ledger.write_text(yaml.safe_dump(document))
     calls = []
@@ -45,3 +47,19 @@ def test_exact_dry_run_and_reviewed_write(tmp_path):
     report = delivery.export_receipts(True, delivery.APPROVAL, ledger, request=request)
     assert not report["complete"]
     assert calls[1]["write"] and calls[1]["curated"]
+
+
+def test_committed_ledger_authorizes_exact_reviewed_sources():
+    assert delivery.checked_keys(delivery.LEDGER, True, delivery.APPROVAL) == [
+        "foremanIdle", "foremanTell",
+    ]
+
+
+def test_malformed_or_rejected_lane_cannot_write(tmp_path):
+    document = yaml.safe_load(delivery.LEDGER.read_text())
+    ledger = tmp_path / "rejected.yaml"
+    for review in ({}, "KEEP", {"krea2": "REROLL"}, {"krea2": "KEEPER? pending"}):
+        document["subjects"][0]["review"] = review
+        ledger.write_text(yaml.safe_dump(document))
+        with pytest.raises(ValueError, match="KEEP"):
+            delivery.checked_keys(ledger, True, delivery.APPROVAL)
