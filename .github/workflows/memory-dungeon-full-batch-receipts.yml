@@ -50,14 +50,66 @@ jobs:
           if os.environ.get("KR_API_TOKEN"):
               # Existing audit checks exact request/job/destination and ArtImage ID.
               # Return rendered, NOT delivered: no media URL check was attempted.
-              evidence = audit_jobs(receipts, server_jobs(), media_probe=lambda *_: "rendered")
-              rows = evidence["results"]
-              report.update(renderStatus="checked", counts=dict(Counter(row["status"] for row in rows)), results=rows)
+              jobs = server_jobs()
+              def render_evidence(group):
+                  evidence = audit_jobs(group, jobs, media_probe=lambda *_: "rendered")
+                  rows = evidence["results"]
+                  return {"total": len(rows), "counts": dict(Counter(row["status"] for row in rows)), "results": rows}
+              primary = render_evidence(receipts)
+              report.update(renderStatus="checked", counts=primary["counts"], results=primary["results"])
+              legacy = load_receipts((
+                  directory / "DRAINED-SUBMISSION-RECEIPTS.yaml",
+                  directory / "KNOWN-ART-REQUESTS.yaml",
+              ), expected=752)
+              early_choices = load_receipts(tuple(sorted(directory.glob("EVENT-OUTCOME-REQUESTS-PART-[1-3]-*.yaml"))), expected=777)
+              early_photos = load_receipts((directory / "EARTH-PHOTO-REQUESTS.yaml",), expected=4)
+              report["legacy"] = render_evidence(legacy)
+              report["earlyChoices"] = render_evidence(early_choices)
+              report["earlyPhotos"] = render_evidence(early_photos)
+
+              # Reconcile by exact destination, not merely a similarly named job.
+              # An absent result means no matching receipt in this API inventory,
+              # NOT proof that committed files or already hosted media are absent.
+              from audit_memory_dungeon_art_delivery import job_identity, TARGET_REPO
+              import yaml
+              by_path = {}
+              for job in jobs:
+                  identity = job_identity(job)
+                  if not identity or identity[2] != TARGET_REPO:
+                      continue
+                  by_path.setdefault(identity[1], []).append((identity[0], job))
+
+              def inspect_paths(paths):
+                  results = []
+                  for path in sorted(set(paths)):
+                      candidates = by_path.get(path, [])
+                      done = [(rid, job) for rid, job in candidates
+                              if job.get("status") == "DONE" and job.get("artImageId")]
+                      if done:
+                          rid, job = max(done, key=lambda pair: int(pair[1]["id"]))
+                          results.append({"imagePath": path, "requestId": rid, "jobId": job["id"],
+                                          "artImageId": job["artImageId"], "status": "rendered"})
+                      else:
+                          results.append({"imagePath": path, "status": "no_render_receipt",
+                                          "candidateJobs": [job.get("id") for _, job in candidates]})
+                  return {"total": len(results), "counts": dict(Counter(row["status"] for row in results)), "results": results}
+
+              photo_paths = ["public/images/memory-dungeon/earth-photographs/" + name + ".webp"
+                             for name in ["dismissal", "gathering"] + [f"earth-{n:02}" for n in range(3, 25)]]
+              report["allPlayablePhotos"] = inspect_paths(photo_paths)
+              gallery_paths = []
+              for brief in sorted(directory.glob("HOSHIMORI-E0[78]-GALLERY-BRIEFS.yaml")):
+                  gallery_paths.extend(row["image_path"] for row in yaml.safe_load(brief.read_text())["faces"])
+              if len(set(gallery_paths)) != 64:
+                  raise RuntimeError("Expected 64 unique Hoshimori gallery destinations")
+              report["hoshimoriGalleries"] = inspect_paths(gallery_paths)
           else:
               print("::warning::KR_API_TOKEN unavailable; render status unknown")
           output = Path(os.environ["RUNNER_TEMP"]) / "memory-dungeon-full-batch.json"
           output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-          print(json.dumps({key: value for key, value in report.items() if key != "results"}, sort_keys=True))
+          summary = {key: ({"total": value["total"], "counts": value["counts"]} if isinstance(value, dict) and "results" in value else value)
+                     for key, value in report.items() if key != "results"}
+          print(json.dumps(summary, sort_keys=True))
           PY
       - name: Retain read-only evidence
         if: always()

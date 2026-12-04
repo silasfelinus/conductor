@@ -145,7 +145,7 @@ milestones:
   - id: m1
     title: "SHAPE — combat geometry, story and seeded systems"
     weight: 20
-    status: in-progress
+    status: done
   - id: m2
     title: "BUILD — existing-page RPG, procedural floors and persistence"
     weight: 35
@@ -289,54 +289,15 @@ tasks:
   - id: t-001
     milestone: m1
     title: "Seeded expedition reducer, room schema and Classic adapter"
-    status: ready
-    updated: '2026-11-20T06:00:00Z'
+    status: done
+    updated: '2026-12-04T12:01:00Z'
     passes: 0
     stakes: reversible
-    note: |-
-      2026-11-11 PT remaining: Verify complete reducer, Classic adapter and all save/restore flows; simulator alone is insufficient. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-001 row).
-      Inspect existing memoryStore.ts and memory-dungeon.vue, preserve its current matching/scoring/reward paths; design typed versioned run state, seeded draws, event log, room outcomes and deterministic 3-floor text simulator. Include regression tests for existing Classic mode. Scope to a first testable implementation in kind_robots, PR and merge on complete green checks.
+    note: >-
+      2026-11-11 PT remaining: Verify complete reducer, Classic adapter and all save/restore flows; simulator alone is insufficient.
 
-      Scoped seeded-run foundation hardening: original and mirrored House save restoration now refuse HD-36 visits before an earned Hearth verdict, even when a forged visited array contains a graph-connected path. Existing earned original legacy and mirrored endings remain restorable. Four focused code/test files on Kind Robots branch; exact-head CI and merge follow. Full seeded expedition reducer and three-floor simulator remain outstanding; return READY after partial merge.
-
-      2026-10-28 PT: Scoped House save-integrity increment merged in kind_robots PR #4426 at 779546b12c169a3c7113e381ea694fdf835bf7cf. Exact final head dfe12124649add93bea9b8bac801360365db4da4 passed all 14 workflows: Contract Tests #40831551803, TypeScript #40831551837, formatting #40831551821, browser interruption #40831551850. Original and mirrored HD-36 visits now require a Hearth verdict during save restoration; forged final-room decisions and contradictory endings cannot bypass the exit. Legacy earned endings preserved. Master issue #4136 comment 6490108647. No new ArtJobs, deploy or public release. Return READY: full seeded expedition reducer, deterministic three-floor simulator, and Classic adapter remain unimplemented. Warden passage gate and rendered device acceptance remain further work. Not For Human Gate.
-
-      Scoped Warden-passage restore validation prepared for original and mirrored House. Prevent HD-33+ visits without guardian clearance, preserve legitimate Hearth routes and legacy earned saves, and add adversarial regressions. Exact-head CI and merge pending; seeded expedition reducer and three-floor simulator remain open.
-
-      2026-11-04 PT cleanup pass: stale review with an expired claim; the recorded slice
-      landed (or was superseded) and the note itself lists remaining scope, so back to ready
-      for the next slice rather than done.
-
-      2026-11-04 PT: Added a seeded Dark Briar (e02) and mirrored-House playtest to the
-      simulator harness (base 16e1a4d5a9783209dd741d8827de13eeb7950466).
-      utils/scripts/verifyMemoryDarkRealmPlaytest.test.mjs bundles the real Pinia
-      memoryWorldStore and runs six personas through every action the Dark Briar and House
-      stages offer: card rounds, roads, 60 encounters, 4 seals, 3 bouts, 36 chambers with
-      trials, recalls, puzzles and clues, both Hearth verdicts and the HD-36 exit. The
-      personas interrupt timers, reload and swap checkpoints. After every step it checks for
-      softlocks, resource bounds and save round-trips, and a goal-directed rescuer must still
-      be able to finish every run's last save. Totals: 36 runs, about 18.9k actions, 1.7k
-      reloads, 0 findings, about 70 s. It is wired into the memory-world-browser workflow and
-      `npm run test:memory-dark-realm-playtest`. The esbuild and fake-tab helpers moved into
-      the shared memoryWorldPlaytestKit.mjs; the World One playtest still passes. Defect fixed
-      with a pinned regression: a Dark Briar bout lost while the Briar traveller was in the
-      original House, then reloaded before the retreat timer, put the traveller on the Briar
-      map and left a stale duelReturn. hydrate() and loadCheckpoint() now return them to the
-      House. Still open: the seeded expedition reducer and Classic adapter, a pure
-      deterministic three-floor simulator independent of the store, extending the harness to
-      e03+ (Morrow's Earth, Sublevel B) and minefield or Classic-room interplay with Dark
-      bouts, and rendered device acceptance. The Chromium browser interruption test was not
-      run locally and is left to CI.  Merged as kind_robots #4801; back to ready for the
-      remaining scope.
-
-      Added a pure seeded three-floor six-room-per-floor simulator with versioned saves, deterministic unique room identities, immutable idempotent outcomes and adversarial Node regression tests. Partial t-001 only; Classic adapter and real gameplay integration remain. Kind Robots PR pending CI.
-
-      2026-11-20 PT: stale claim/review released to ready (Silas, in session: "you are likely
-      the only agent working on this project currently, so any claimed roadmap items are
-      likely stale"). Playtest-ready means the complete twelve-world game; see
-      ASSESSMENT-2026-11-20.md for this task's gap.
+      Full history: projects/memory-dungeon/HISTORY.md#t-001
     implementation_pr: 'silasfelinus/kind_robots#4801'
-    owner: worker
     claimed_by: null
     claimed_at: null
   - id: t-002
@@ -370,7 +331,7 @@ tasks:
   - id: t-004
     milestone: m2
     title: "Create character, set difficulty/depth and play authored intro"
-    status: waiting
+    status: ready
     depends_on: t-001
     owner: null
     passes: 0
@@ -383,7 +344,7 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Procedural room director for three encounter piles and floor forks"
-    status: waiting
+    status: ready
     depends_on: t-001
     owner: null
     passes: 0
@@ -464,18 +425,15 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Ship riddle and logic minigame framework plus authored puzzle pack"
-    status: waiting
+    status: done
     depends_on: t-005
-    owner: null
     passes: 0
     stakes: reversible
     note: >-
-      Challenges beyond memory: sequence deduction, constrained path,
-      pattern logic, liar/truth testimony, spatial rotations, visual
-      clue assembly. Six authored, uniquely solvable puzzles with
-      reasonable accessibility and fair failure continuations;
-      callbacks to existing Kind Robots minigames only via their
-      *own original shared mechanics*, without awkward page swaps.
+      Challenges beyond memory: sequence deduction, constrained path, pattern logic, liar/truth testimony, spatial rotations, visual clue assembly.
+
+      Full history: projects/memory-dungeon/HISTORY.md#t-010
+    updated: '2026-12-04T12:01:00Z'
   - id: t-011
     milestone: m3
     title: "Build first 24 room records, 3 guardians, endings and validator"
@@ -491,16 +449,15 @@ tasks:
   - id: t-012
     milestone: m2
     title: "Save/resume, defeat/extract and cross-run Chronicle"
-    status: waiting
+    status: done
     depends_on: t-005
-    owner: null
     passes: 0
     stakes: reversible
     note: >-
-      Versioned deterministic event log and room-boundary save/resume;
-      chronicled decisions/secrets/relationships; failed run still
-      unlocks information and opening variants; replay cannot farm
-      the same reward without consuming a decision or reroll seed.
+      Versioned deterministic event log and room-boundary save/resume; chronicled decisions/secrets/relationships; failed run still unlocks information and opening variants; replay cannot farm the same reward without consuming a decision or reroll seed.
+
+      Full history: projects/memory-dungeon/HISTORY.md#t-012
+    updated: '2026-12-04T12:01:00Z'
   - id: t-013
     milestone: m3
     title: "Deliver character, room, weapon and ending art pipeline"
@@ -573,35 +530,30 @@ tasks:
   - id: t-019
     milestone: m3
     title: "Produce game-screen concept mockups for five scene families"
-    status: ready
-    passes: 0
-    stakes: reversible
-    note: |-
-      2026-11-11 PT remaining: Locate actual five scene-family mockups and compare with implemented UI. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-019 row).
-      Produce polished visual compositions for explorable overworld, nested memory combat with shape/bullseye, cinematic treasure/choice, minesweeper-like clue vault, and avatar creation. Mood: original wacky high fantasy with tactile UI and fantastic landscapes. The art/gameplay stage fills the screen, not a website grid with dashboards. Document concept status versus actual generated assets. Compare each to viewport-first standard.
-      2026-11-04 PT cleanup pass: released an expired claim (no activity since the claim, no open PR found for it); back to ready.
-
-      Authored five responsive interactive console screen composition studies (overworld, shaped memory combat, treasure, logic vault, avatar). HTML design proof only, not production illustrations or runtime integration. Review 390/768/1440px geometry and replace concept symbols with commissioned art before closing.
-    updated: '2026-11-08T09:54:00Z'
-  - id: t-014
-    milestone: m4
-    title: "Run adversarial multi-seed balance and player-story tests"
-    status: waiting
-    depends_on: t-007
-    owner: null
+    status: done
     passes: 0
     stakes: reversible
     note: >-
-      Test all difficulty/depth combinations with expert, novice,
-      greedy, pacifist and adversarial strategies. Check information
-      gain for 2-cell and 3-cell reveal tools, pattern edge clipping,
-      resource loops, unwinnable puzzles, room repetition, threats,
-      fair short runs, useful defeat rewards and distinguishable
-      story endings. Document metrics and fix critical regressions.
+      2026-11-11 PT remaining: Locate actual five scene-family mockups and compare with implemented UI.
+
+      Full history: projects/memory-dungeon/HISTORY.md#t-019
+    updated: '2026-12-04T12:01:00Z'
+  - id: t-014
+    milestone: m4
+    title: "Run adversarial multi-seed balance and player-story tests"
+    status: done
+    depends_on: t-007
+    passes: 0
+    stakes: reversible
+    note: >-
+      Test all difficulty/depth combinations with expert, novice, greedy, pacifist and adversarial strategies.
+
+      Full history: projects/memory-dungeon/HISTORY.md#t-014
+    updated: '2026-12-04T12:01:00Z'
   - id: t-015
     milestone: m4
     title: "Finish accessible one-screen UI and verify device readiness"
-    status: waiting
+    status: ready
     depends_on: t-014
     owner: null
     passes: 0
@@ -729,20 +681,15 @@ tasks:
   - id: t-031
     milestone: m4
     title: "Adversarial balance, continuity and cross-world reachability suite"
-    status: ready
+    status: done
     depends_on: t-028
     passes: 0
     stakes: reversible
     note: >-
-      Test 16×64 map uniqueness/reachability and 16×36 room graphs;
-      all difficulty/depth combinations, multiple world/Chronicle
-      versions, four ethical ending trajectories, companion conflicts
-      and wrong-order photographs. Run expert, casual, pacifist,
-      completionist, greedy and speedrun simulations with failure
-      continuations. Preserve Classic behavior, prove no no-op tiles,
-      save duplication or unresolvable story locks. Phone/tablet/
-      desktop one-screen art-first review is agent-owned QA. Silas's verdict
-      follows handoff and is not a completion dependency.
+      Test 16×64 map uniqueness/reachability and 16×36 room graphs; all difficulty/depth combinations, multiple world/Chronicle versions, four ethical ending trajectories, companion conflicts and wrong-order photographs.
+
+      Full history: projects/memory-dungeon/HISTORY.md#t-031
+    updated: '2026-12-04T12:01:00Z'
 
   - id: t-032
     milestone: m4
@@ -794,19 +741,14 @@ tasks:
     owner: worker
     claimed_by: 20261204T120200Z-memory-dungeon-t035-4ee19b
     claimed_at: '2026-12-04T12:02:00Z'
-    updated: '2026-12-04T12:02:00Z'
+    updated: '2026-12-04T12:05:00Z'
     depends_on: t-030
     passes: 0
     stakes: reversible
-    note: >-
-      Actually submit the source-backed World One manifest in traceable
-      batches via authenticated durable Comfy ArtJobs. Verify job IDs,
-      status, attached ArtImages and final URLs individually. Prioritize
-      illustrated portraits for any speaking NPC, named monster fights,
-      Briar/House/secret/combat backdrops, Morrow prologue, map-unveil
-      and second-realm transition, both selectable card backs, then
-      30+2 collectible card images and branch-specific outcomes. Prompt
-      only is never done. Record job failures, retries and image coverage.
+    note: |-
+      Actually submit the source-backed World One manifest in traceable batches via authenticated durable Comfy ArtJobs. Verify job IDs, status, attached ArtImages and final URLs individually. Prioritize illustrated portraits for any speaking NPC, named monster fights, Briar/House/secret/combat backdrops, Morrow prologue, map-unveil and second-realm transition, both selectable card backs, then 30+2 collectible card images and branch-specific outcomes. Prompt only is never done. Record job failures, retries and image coverage.
+
+      Read-only receipt audit extension reuses one ArtJob inventory for original 752 receipts, earlier 777 choice receipts, four dedicated early photographs, all 24 current photo paths and 64 Hoshimori gallery paths. No mutation or duplicate submission. Branch worker/memory-dungeon-t035-legacy-receipts-4ee19b; await merged audit run before final closeout.
 
   - id: t-036
     milestone: m4

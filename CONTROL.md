@@ -836,6 +836,8 @@ with persistent aquariums, a collectible monster-fish bestiary, and browsable pu
 
 **LATEST Last Call deck size (Silas, 2026-12-04 PT):** At least 48 distinct Last Call event entries in the finished game, not counting alternate outcomes. The workshop now contains 48 candidate entries (12 initial plus 36 additional). Preserve guaranteed base Plot Armor plus event, no extra Guts check except PvP, rare gear/recruitment, and character-first encounters. Implementation, editorial review, balance, art and QA remain required.
 
+**LATEST visual prototype art authorization (Silas, 2026-12-04 PT):** Prioritize a fully functional image-led prototype interface, layout, front end and icons; each visible card has art. Use one reusable filler front and unique back per card family, reuse one existing portrait for each of 48 characters, and supply a distinct role-board token for every character. Owner explicitly requests submitting Conductor YAML directly. Three private auto-submit Krea 2 ledgers in art/PROTOTYPE-*.yaml: 28 board/location/icon assets, 16 deck faces/backs, 48 reference-backed tokens (92 new subjects). Existing front-end renders and existing 48 portraits must be reused and bound. No mass bespoke card art or new character evolution portraits; full production gate t-010 remains. Actual ArtJob IDs, delivery, visual review, runtime binding and device verification required; queue intent is not completion.
+
 ### villain-tactics (software)
 
 **FINAL supersession (2026-12-03 PT):** Retired before completion; all active work is now `superfamous`, master #6475. Master #6389 is closed as superseded. The directions below are archival only, including the card-battler format, card evolution and art rounds.
