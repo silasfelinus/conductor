@@ -261,16 +261,16 @@ tasks:
   - id: t-023
     milestone: m2
     title: "Deliver photograph Chronicle, Earth timeline and ending spoiler gates"
-    status: ready
+    status: claimed
     depends_on: t-018
     passes: 0
     stakes: reversible
-    updated: '2026-11-20T06:00:00Z'
+    updated: '2026-12-04T08:36:01Z'
     note: |-
       Chronicle: 24 playable-world photo beats (two per world) plus preserve the retired 8 archival beats. Maintain Earth chronology independent of collection order, immutable reactions, once-only claims, replay-backed pickup routes and spoiler gates; never expose future totals or prematurely reveal Morrow's children. World 1 coordinates 2,5 and 8,6. #4861 (23fbe3ed, eight green workflows) made e08 earth-16 reachable via 5,7 → 6,7; earlier e08 earth-15 at 1,4 and other pickups remain. Audit live 24-beat coverage, remaining pickups, actual image delivery and ending validation using RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md and ASSESSMENT-2026-11-20.md. No old-save migration required by current alpha direction; don't delete old photos. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-023.
     owner: worker
-    claimed_by: null
-    claimed_at: null
+    claimed_by: 20261204T083601Z-memory-dungeon-t023-71d8c9bf
+    claimed_at: '2026-12-04T08:36:01Z'
   - id: t-030
     milestone: m3
     title: "Build scene-art production manifest and twelve-world coverage checks"
@@ -1763,18 +1763,17 @@ tasks:
   - id: t-080
     milestone: m4
     title: "After the art queue drains: verify every plate, re-run the device check, then report playtest readiness to Silas"
-    status: review
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-12-04T07:05:00Z'
+    updated: '2026-12-04T08:36:00Z'
     note: |-
       Follow-up for the agent who checks back when the Memory Dungeon art queue drains (Silas, 2026-11-20 PT: "assign another agent to check back when the queue is drained"). Full steps in projects/memory-dungeon/HANDOFF-2026-11-20.md. (1) kind_robots: npx tsx utils/scripts/exportMemoryArtRequests.ts /tmp/missing.json until it reports 0 still to paint; repair or resubmit failures; spot-check Rowan (grey cardigan), Morrow on Earth, Char and Scylla. (2) npm run memory:delivered-art and commit (status only). (3) Production device check at 390/820/1440: opening, an e03-e10 site, e11 + Well of Records, e12 Last Door to an ending. (4) Reconcile the open original roadmap scopes listed in the handoff against current evidence; finish all unmet build/art/QA work, then record the PLAYTEST-HANDOFF, set playtest/normal, flag and close kind_robots#4136. Human verdict follows handoff and is not required. No publication or deployment is authorized. At handoff 09:30 PT: 3,080 of 3,087 requests had ArtJob ids; fn-22..fn-28 (PART-6) were still pending for the next scheduled run.
 
       Scoped reconciliation and full-batch render receipt audit on worker/memory-dungeon-t080-reconcile-7e9d4c21. All 46 open scopes mapped to six lanes in RECONCILIATION-2026-12-03.md; t-033 unblocked and stale build descriptions corrected. Partial t-080 only: live render receipts and real remaining game work still need completion. Refs kind_robots#4136.
-    owner: worker
-    claimed_by: 20261204T070100Z-memory-dungeon-t080-7e9d4c21
-    claimed_at: '2026-12-04T07:01:00Z'
+
+      Reconciliation PR conductor#8416 merged 19e63bd7919dabe0c6e3a470399e9642c643f39b after all six exact-head workflows succeeded. Full-batch render receipt workflow run 47299057694 triggered; inspect evidence and continue finite acceptance. Partial, not done.
   - id: t-081
     milestone: m4
     title: "Adopt the shared save and the daily, weekly and evergreen quest board"
