@@ -1010,3 +1010,13 @@ ASSESSMENT-2026-11-20.md for this task's gap.
 
 Remaining met: conductor#8425 merged 2c24bb83f63d1caed0adf413961dc3c679335e9f after four exact-head workflows passed. Five active writer documents now match shipped twelve maps/dungeons, Vesper e07/e08, Rowan e09 with companion Pip, Char survival / Scylla loss e11. Evidence links to actual CI and rendered receipts; no runtime rewrite.
 <!-- note:end t-038 -->
+
+## t-078 — Verify the implemented 32 ending paintings and ending gallery
+
+<!-- note:begin t-078 -->
+2026-12-03 PT reconciliation: implementation and request submission are recorded; render receipts and applicable automated acceptance remain. Do not rebuild delivered code or duplicate submitted jobs. See RECONCILIATION-2026-12-03.md.
+2026-11-20 assessment: memoryCoreEnding()/memoryEndingConsequences() exist in reimaginerCampaign.ts but no component renders them and nothing reaches them until e12 exists. Build the ending sequence and endings gallery, commission one plate per ending, and test every ending is reachable by seeded route.
+2026-11-20 PT: ending screen built in #5405 (title, closing, epilogue); plate display wired in kind_robots#5407; 32 ending plates requested in EVENT-OUTCOME-REQUESTS-PART-4. Remaining: plate delivery.
+
+Remaining met: merged kind_robots#6519 a5f8a2afeceb43d18e62328a0c83e301b69eb139; all ten premerge workflows green on b6c842cab66e8da03c75bda7fdc39bc5d49eedc0; janitor passed. Persistent earned ending gallery accessible at launcher and finale; contract verifies 32 reachable earned paintings, replay-validated collection, round-trip and no duplicates/spoilers. All 32 painting receipts (71226–71257) verified in conductor audit 47327242132. General scrapbook and rendered device QA remain t-068/t-080.
+<!-- note:end t-078 -->
