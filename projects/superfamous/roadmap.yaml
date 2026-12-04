@@ -530,12 +530,14 @@ tasks:
   - id: t-033
     milestone: m7
     title: "Playable Versus build with quest and event decks"
-    status: review
-    owner: null
+    status: ready
     passes: 0
     stakes: reversible
-    note: >-
+    note: |-
       Table rebuild 2026-12-03 PT (evening): Silas on the first build: 'I definitely have issues with the artistry of the layout, this looks very much like a web app, not a video game digital board game'. The match presentation is rebuilt as a card table in kind_robots pull request 6498 (open, not merged): a scoped night theme, painted cards on a playmat, tokens and shields placed on cards, medallions, a Doom track, reveal stamps and a tabloid. Rules, decks, CPU and save unchanged. An agent played it in a headless browser at 1280, 768 and 390 px wide: full matches with three and four seats, placing and taking back pieces, a reload mid-match and a pass-and-play round. Silas has not yet seen it accepted or rejected; this task stays in review until he has. The first build (pull request 6477) merged 2026-12-03 PT. Earlier note: Owner-directed 2026-12-03 PT (16:53), not gated by t-010. Built in kind_robots pull request 6477. An agent played it in a headless browser at 1280 and 390 px wide: a three-seat match against two CPUs through all eight rounds with a reload in the middle, and the first round of a two-person pass-and-play match. Nothing scrolled sideways at 390 px. Versus on the Superfamous front end plays a full eight-round match on one device for two to four seats, each a person or a CPU. Quest deck of 30 from Prom of Doom, every card with existing art. Event deck of 38: 18 training, 9 role draws, 6 media, 5 market. Rules, the changes from rules v0.1 and the first simulation numbers are in DESIGN-BRIEF.md (The playable Versus build). Not in the build: online play, Legacy roles, the psychic read, scheme archetypes, written level 2 and 3 powers, the support market. Review should play it at two, three and four seats and on a phone-width screen.
+
+      Owner directs continued playable development in parallel with prototype art. Previous tabletop PR #6498 merged; user has not approved the visual result. Return implementation to ready for integrating the seven fixed activities and new resolver from merged #6510 into the existing local Versus lifecycle. Preserve existing saved matches and do not mark production approved.
+    updated: '2026-12-04T11:54:00Z'
   - id: t-034
     milestone: m7
     title: "Event deck art round: one plate per kind of event card"

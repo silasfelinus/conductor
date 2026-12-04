@@ -740,11 +740,8 @@ tasks:
   - id: t-035
     milestone: m3
     title: "Deliver World One Comfy portraits, monsters, backgrounds and card art"
-    status: review
-    owner: worker
-    claimed_by: 20261204T120200Z-memory-dungeon-t035-4ee19b
-    claimed_at: '2026-12-04T12:02:00Z'
-    updated: '2026-12-04T12:05:00Z'
+    status: ready
+    updated: '2026-12-04T12:20:00Z'
     depends_on: t-030
     passes: 0
     stakes: reversible
@@ -752,6 +749,8 @@ tasks:
       Actually submit the source-backed World One manifest in traceable batches via authenticated durable Comfy ArtJobs. Verify job IDs, status, attached ArtImages and final URLs individually. Prioritize illustrated portraits for any speaking NPC, named monster fights, Briar/House/secret/combat backdrops, Morrow prologue, map-unveil and second-realm transition, both selectable card backs, then 30+2 collectible card images and branch-specific outcomes. Prompt only is never done. Record job failures, retries and image coverage.
 
       Read-only receipt audit extension reuses one ArtJob inventory for original 752 receipts, earlier 777 choice receipts, four dedicated early photographs, all 24 current photo paths and 64 Hoshimori gallery paths. No mutation or duplicate submission. Branch worker/memory-dungeon-t035-legacy-receipts-4ee19b; await merged audit run before final closeout.
+
+      Merged conductor#8422; read-only audit 47327242132 job 145021450664 confirms all 752 historical receipts and 777 earlier choice plates have ArtImages, plus 3087 final batch, 4/24 photo paths and 16/64 Hoshimori gallery paths. Dark Briar 32 gallery receipts included in 752. Original World One dedicated realm-decks/world-01 faces/card-back proof remains to reconcile separately (not in 752). No duplicate jobs. Return ready for exact remaining original artwork verification.
 
   - id: t-036
     milestone: m4
