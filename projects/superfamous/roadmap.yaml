@@ -86,7 +86,7 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Build the deterministic sealed-bid rules engine"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -110,14 +110,15 @@ tasks:
       Partial: new version-2 fixed-location match state links sealed bid validation, six attributes, seeded PvP, persistent threats, round-end stat training, sign-based alignment, Last Call event grants, and private seat views. Added deterministic eight-round and two-to-four seat tests. Existing v1 saves untouched. NPC/gear/unknown/patrol/villain reward consumers, CPU and UI wiring, signature effects and production QA remain. Return to ready after merge, not done.
 
       Partial slice merged: kind_robots#6522 squash-merged at e0f30445 after all exact-head checks completed green (head b96ad7b8). Version-2 draft match lifecycle and its verifier are on main; v1 match and saves untouched. Per the PR, trusted access override is not yet assigned to a character and remaining rules scope continues. Returned to ready, not done. No deployment verified.
+
+      Partial: version-2 Social Networking reserves three distinct available NPCs per winner, Last Call reserves one, choices are owner-scoped, fixed compatible roles exclude active/reserved identities, and Rizz investments seal with bids and apply at round end (3/6 tier thresholds). Explicit trusted romance compatibility configuration, no assumed consent; authored roster compatibility and role-specific effects remain. Added regression tests. Return to ready after merge; remaining signature effects, villain, CPU and UI integration are not done.
     claimed_by: superfamous-rules-20261204T225554Z-2d6a
     claimed_at: '2026-12-04T22:55:54.051Z'
-    updated: '2026-12-04T22:55:54.051Z'
+    updated: '2026-12-04T22:59:54.779Z'
   - id: t-004
     milestone: m2
     title: "Author the experiment content as data"
-    status: review
-    owner: worker
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -133,9 +134,11 @@ tasks:
       Latest scope: sample complete three-tier native tracks with both alignment faces from SIGNATURE-EVOLUTION.md; no generic power pool. Choose mechanically diverse sample identities from the actual roster, use existing art, test before full expansion. Versus build 2026-12-03 PT (t-033): a quest deck of 30 and an event deck of 38 exist as data with existing art, and all 48 characters carry typed role effects for Sidekick, Love Interest and Nemesis. Still to do here: the power pool for levels 2 and 3, the support market, the scheme archetypes and award cards beyond the three in the build. Owner direction 2026-12-03 PT: the level 1 power is each character's existing signature power; the experiment needs a small pool for second and third powers. Data only, existing names and art: about 24 powers with attribute and morality requirements where each changes a rule instead of adding a number, 12 NPCs with one effect each for Sidekick, Love Interest and Nemesis, about 24 opportunity cards with heroic and ruthless resolutions adapted from Prom of Doom patrol and case text, 3 grand villain schemes with distinct global modifiers, about 12 support cards and 6 award cards. Love Interest availability follows the existing relationship data and consent contract.
 
       Partial: integrated 12 authored Unknown encounters, 24 illustrated patrol encounters, 12 gadget inventory entries, private Last Call previews and once-only gadget redemption directly into version-2 reward resolution. Tests cover card reservation, distinct capacity-two draws, choices, resource effects, ownership, previews and deferred stats. Signature discovery remains a typed request; active gadget abilities, NPC and villain rewards, UI and content balance remain. Return to ready after merge, not done.
-    claimed_by: superfamous-content-20261204T212432Z-7bd2
-    claimed_at: '2026-12-04T21:24:32.244Z'
-    updated: '2026-12-04T21:27:55.921Z'
+
+      KR #6527 merged at 6b183d0a575f6ad9c30e86e300133431734891c8; all 15 applicable exact-head checks passed on f7ddb6531c6f5bebb0a2ae0ab5cbdbfc44c42439, autofix skipped. Unknown, patrol and gadget reward decks integrated with v2 round resolution. Partial: active gadget abilities, NPC and villain rewards, signature discovery, UI/CPU integration, balance and QA remain. Production deployment unverified.
+
+      Kind Robots #6527 merged; exact-head TypeScript, contract shards, formatting and production build passed. Partial reward decks integrated; remaining active abilities, NPC and villain content remain.
+    updated: '2026-12-04T22:55:45.366Z'
   - id: t-005
     milestone: m2
     title: "Implement the psychic read protocol and prove it leaks nothing"
@@ -459,7 +462,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Generate the splash and front-end art"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     note: |-
@@ -478,10 +481,9 @@ tasks:
       board, location and icon images (285899-285926). None is bound in kind_robots yet. Watch
       the key mismatches against locations.ts: the ledger has fight-villain and night-patrol
       where the code has villain and patrol.
-    updated: '2026-12-04T22:01:06.263Z'
-    owner: worker
-    claimed_by: superfamous-launcher-20261204T215806Z-6c8a
-    claimed_at: '2026-12-04T21:58:06.813Z'
+
+      Kind Robots #6530 merged; exact-head TypeScript, contract shards, layout and navigation passed. Launcher and tutorial replaced; remaining rendered asset integration and device QA continue.
+    updated: '2026-12-04T22:55:45.366Z'
   - id: t-028
     milestone: m7
     title: "Build the admin NPC deck console"

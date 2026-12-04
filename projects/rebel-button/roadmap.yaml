@@ -36,10 +36,10 @@ tasks:
   - id: t-001
     milestone: m1
     title: "Write the design brief and start building"
-    status: needs-human
+    status: done
     claimed_by: 20261204T215000Z-rebel-button-t001-6d4e92
     claimed_at: '2026-12-04T21:50:00Z'
-    updated: '2026-12-04T21:51:00Z'
+    updated: '2026-12-04T22:51:00Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -48,28 +48,27 @@ tasks:
       Verified DESIGN-BRIEF.md dated 2026-10-27 against the original Todo 1324 and CONTROL direction. Build kickoff independently confirmed by merged kind_robots#4560 (32b973e3302dee47154985db05dec949e1cfeb0c), stage store and seeded encounter tests on main; remaining finale is tracked separately in t-005 / kind_robots#6529. This closes only the completed design and build-start task, not the scope approval or game handoff.
 
       AUTO-PARKED by process_task_events.py (conductor/t-112): this event's operation was 'done' and named silasfelinus/kind_robots#6529 as merged, but the GitHub API reports it is not merged yet. Re-queue a fresh 'done' event once the PR actually merges.
-    soft_gate: true
+
+      Re-queue after the earlier automated park. DESIGN-BRIEF.md dated 2026-10-27 matches the original directive and the stage implementation merged in kind_robots#4560 (32b973e3302dee47154985db05dec949e1cfeb0c). The later finale PR #6529 is now also merged, bfb9ec1ff13729b165d42c04fff4369836b193de. Design and initial implementation are verified complete; no subjective approval inferred.
   - id: t-002
     milestone: m1
     title: "Confirm scope with Silas"
-    status: needs-human
-    owner: null
+    status: done
     passes: 0
     stakes: reversible
     # AGENTS.md, "Hard vs soft needs-human": scope gates on NEW projects are soft
     # (Silas, 2026-07-04) -- the whole point of this task is that it runs in
     # parallel and blocks nothing. Without soft_gate, audit_human_gates.py
     # classifies it `[hard]` and it reports to Silas as a blocker every session.
-    soft_gate: true
     gate_reason: creative-approval
     gate_rechecked: '2026-11-15'
-    note: >
-      FOR SILAS: soft checkpoint, nothing is blocked on it. Read DESIGN-BRIEF.md
-      and confirm or redirect the scope. Development is already underway; if you
-      redirect, agents fold your correction into the roadmap and keep moving.
-      (Outward-facing/irreversible steps still hard-gate as always.)
-      Re-triaged 2026-11-15 PT (scheduled agent): still only Silas can confirm
-      the scope; no agent path exists, development is not blocked.
+    note: |-
+      FOR SILAS: soft checkpoint, nothing is blocked on it. Read DESIGN-BRIEF.md and confirm or redirect the scope. Development is already underway; if you redirect, agents fold your correction into the roadmap and keep moving. (Outward-facing/irreversible steps still hard-gate as always.) Re-triaged 2026-11-15 PT (scheduled agent): still only Silas can confirm the scope; no agent path exists, development is not blocked.
+
+
+      Explicit owner approval received in the current 2026-12-04 PT session: "grant approval. if the rebel button is done, close the github issue". Scope of the existing design brief confirmed; no separate publication or deployment approval inferred. The final implementation PR is merged (kind_robots#6529, bfb9ec1ff13729b165d42c04fff4369836b193de). Master issue #4878 is already closed as completed; live deployment and device playtesting have not been independently verified.
+    approved_by_human: true
+    updated: '2026-12-04T22:53:00Z'
 
   - id: t-003
     milestone: m2
@@ -101,11 +100,10 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Press-100 finale: keep pressing for high score, rate art, share fundraiser, or donate"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261204T212600Z-rebel-button-t005-c81f5e
     claimed_at: '2026-12-04T21:26:00Z'
-    updated: '2026-12-04T21:29:00Z'
+    updated: '2026-12-04T22:51:01Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -114,4 +112,6 @@ tasks:
 
 
       Implemented explicit press-100 finale, endless continuation, opt-in art review, user-controlled share copy and direct fundraiser link. Branch worker/rebel-button-t005-c81f5e. Source-level regression checks added; CI and device QA pending.
+
+      Merged silasfelinus/kind_robots#6529 at bfb9ec1ff13729b165d42c04fff4369836b193de. Exact head 34b638b2df39ad0db7a03b4479a417622f8a361a: all 14 completed applicable checks passed, one autofix skipped, including all contract shards, contract verifiers, TypeScript, formatting, layout and security. Re-read main: 100-press finale with explicit endless play, optional art review, visitor-controlled copyable fundraiser post and direct donation link; no automatic posting or payment. Original implementation scope complete. Deployment and live browser playtest not verified, and no subjective acceptance or publication claimed.
 

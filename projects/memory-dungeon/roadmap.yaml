@@ -175,12 +175,12 @@ tasks:
     claimed_at: '2026-10-24T20:57:00Z'
   - id: t-068
     title: 'Main-game standard: audit and close the gaps for Memory Dungeon'
-    status: claimed
+    status: review
     milestone: m4
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-12-04T22:46:00Z'
+    updated: '2026-12-04T22:48:00Z'
     note: |-
       Silas 2026-11-11 PT, in session: "Our games should all have a base standard of quality ... We want our main games to have 12 plus achievements." Standard: docs/agents/main-game-standard.md; CONTROL.md global overview.
 
@@ -227,6 +227,8 @@ tasks:
       focus rings), saved per device apart from the expedition; contract test
       verifyMemoryDisplaySettings.test.ts in CI. Volume (no audio yet) and full reset remain;
       plus title-screen settings entry, scrapbook and rendered-device QA. Return ready.
+
+      Shared title and in-game display controls with a single Pinia preference store, campaign-wide classes, and removal of the launcher SVG placeholder. Kind Robots branch worker/memory-dungeon-t-068-launcher-9f2b6e8c; CI pending. Partial only: audio, reset, complete scrapbook and remaining QA still open.
     owner: worker
     claimed_by: 2026-12-04T224600Z-memory-dungeon-t068-launcher-9f2b6e8c
     claimed_at: '2026-12-04T22:46:00Z'
