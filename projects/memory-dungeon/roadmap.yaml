@@ -18,6 +18,7 @@
 # 2026-11-10 PT: Old claimed/review states older than 90 minutes reset to ready
 # (or waiting where prerequisites are not done). Historical notes remain intact.
 # 2026-10-22 PT: Silas-directed evolution of the existing /play/memory game.
+# Current acceptance lanes: RECONCILIATION-2026-12-03.md (all open scopes mapped).
 project: memory-dungeon
 kind: software
 autonomous: true
@@ -857,12 +858,14 @@ tasks:
     updated: '2026-10-26T10:54:45Z'
   - id: t-033
     milestone: m3
-    title: "Produce and deliver 32-card collectible decks per realm"
-    status: waiting
-    depends_on: t-030
+    title: "Implement and verify all twelve 30+2 collectible realm decks and earned unlocks"
+    status: ready
+    depends_on: []
     passes: 0
     stakes: reversible
     note: >-
+      2026-12-03 PT reconciliation: realmGallery.ts, memoryDungeonDeckSource.ts, memoryWorldStore.ts and deck-selector.vue only implement World One. Author later registries and unlocks independently of the scene-plate receipt audit; reuse suitable existing art, request only actual gaps. See RECONCILIATION-2026-12-03.md.
+
       Each world must earn a unique 32-face matching image set through its
       characters, locations, events, artifacts, and monsters. Thirty locally
       authored pictures feed four reveal waves (6+7+8+9). Two collaboration
@@ -1161,7 +1164,7 @@ tasks:
       release and overall game verdict human-gated.
   - id: t-047
     milestone: m4
-    title: "Build e09-e12 four collision overworlds, 64 sites and dungeons each, with Pip/Morrow/Char/Vesper POV"
+    title: "Accept the implemented e09-e12 collision worlds, correct POVs and finale routes"
     status: ready
     updated: '2026-11-20T08:35:00Z'
     stakes: reversible
@@ -1675,13 +1678,15 @@ tasks:
     claimed_at: null
   - id: t-075
     milestone: m3
-    title: "Commission and wire scene plates for every e03-e12 overworld site (0 of 640 exist at catalog paths)"
+    title: "Verify e03-e12 scene and choice render receipts and runtime plate coverage"
     status: ready
     stakes: reversible
     passes: 0
     depends_on: []
     updated: '2026-11-20T08:35:00Z'
     note: >-
+      2026-12-03 PT reconciliation: implementation and request submission are recorded; render receipts and applicable automated acceptance remain. Do not rebuild delivered code or duplicate submitted jobs. See RECONCILIATION-2026-12-03.md.
+
       2026-11-20 assessment: no establishing-scene image exists at any e03-e12 catalog path (ranged GET, 0/640). Queue one plate per authored site through the art ledger, verify delivery, and surface it via t-074's manifest. e11/e12 plates follow their authored sites (t-047).
 
       2026-11-20 PT: every e03-e12 scene and choice plate that the media host does not serve
@@ -1691,13 +1696,15 @@ tasks:
       art.
   - id: t-076
     milestone: m3
-    title: "Illustrate Hoshimori (e07/e08) and the five later dungeons, which currently render text only"
+    title: "Verify Hoshimori and ten later dungeon room and choice render receipts"
     status: ready
     stakes: reversible
     passes: 0
     depends_on: []
     updated: '2026-11-20T08:35:00Z'
     note: >-
+      2026-12-03 PT reconciliation: implementation and request submission are recorded; render receipts and applicable automated acceptance remain. Do not rebuild delivered code or duplicate submitted jobs. See RECONCILIATION-2026-12-03.md.
+
       2026-11-20 assessment: memory-dungeon-hoshimori.vue, memory-dungeon-hoshimori-night.vue and memory-dungeon-sublevel.vue (Sublevel B, Drowned Archive, Breathing Works, Choking Works, Furnace of Names) render no images at all. Wire existing delivered Hoshimori art where it fits, commission room and choice plates for the rest, and add display contracts.
 
       2026-11-20 PT: kind_robots#5407 wires room and choice plates into all ten dungeons (Red
@@ -1705,13 +1712,15 @@ tasks:
       (rooms, 30) and PART-7 (dungeon choices, 20). Remaining: renders and delivery.
   - id: t-077
     milestone: m3
-    title: "Build dungeons for e09-e12 (none exist; catalog marks 6,2 and 3,6 as dungeon sites)"
+    title: "Accept the four implemented e09-e12 dungeons after art and automated QA"
     status: ready
     stakes: reversible
     passes: 0
     depends_on: []
     updated: '2026-11-20T08:35:00Z'
     note: >-
+      2026-12-03 PT reconciliation: implementation and request submission are recorded; render receipts and applicable automated acceptance remain. Do not rebuild delivered code or duplicate submitted jobs. See RECONCILIATION-2026-12-03.md.
+
       2026-11-20 assessment: e01-e08 each have a playable dungeon; e09, e10, e11 and e12 have none. Author and build one dungeon per collision world on the authoredDungeon engine, with an earned exit, consequences and art, linked from its overworld.
 
       2026-11-20 PT: kind_robots#5406 (merged) built the four late dungeons on the authored-
@@ -1721,13 +1730,15 @@ tasks:
       plates (PART-6/7).
   - id: t-078
     milestone: m3
-    title: "Final endings screen: show the ~32 core endings with paintings after e12"
+    title: "Verify the implemented 32 ending paintings and ending gallery"
     status: ready
     stakes: reversible
     passes: 0
     depends_on: []
     updated: '2026-11-20T08:35:00Z'
     note: >-
+      2026-12-03 PT reconciliation: implementation and request submission are recorded; render receipts and applicable automated acceptance remain. Do not rebuild delivered code or duplicate submitted jobs. See RECONCILIATION-2026-12-03.md.
+
       2026-11-20 assessment: memoryCoreEnding()/memoryEndingConsequences() exist in reimaginerCampaign.ts but no component renders them and nothing reaches them until e12 exists. Build the ending sequence and endings gallery, commission one plate per ending, and test every ending is reachable by seeded route.
 
       2026-11-20 PT: ending screen built in #5405 (title, closing, epilogue); plate display
@@ -1735,13 +1746,15 @@ tasks:
       Remaining: plate delivery.
   - id: t-079
     milestone: m3
-    title: "Full illustrated opening: replace the one-screen prologue with an illustrated intro sequence"
+    title: "Verify the implemented six-panel opening art and presentation"
     status: ready
     stakes: reversible
     passes: 0
     depends_on: []
     updated: '2026-11-20T08:35:00Z'
     note: >-
+      2026-12-03 PT reconciliation: implementation and request submission are recorded; render receipts and applicable automated acceptance remain. Do not rebuild delivered code or duplicate submitted jobs. See RECONCILIATION-2026-12-03.md.
+
       2026-11-20 assessment: the prologue is one background image, four paragraphs and one choice. Build a short illustrated intro (Rowan's life, Morrow's trade, arrival in Briar) with commissioned plates, skippable, saved, and accessible, leading into the existing prologue choice.
 
       2026-11-20 PT: kind_robots#5406 (merged) added the six-panel illustrated opening before
