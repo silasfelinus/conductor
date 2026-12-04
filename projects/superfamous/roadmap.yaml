@@ -1,11 +1,12 @@
 # Superfamous: successor to Villain Tactics (itself the merger of Prom of Doom and
 # Every Villain Tactics). Fresh task IDs; predecessor roadmaps stay intact in their
-# retired projects. Prove the fun first: nothing past t-010 starts without the owner.
+# retired projects. Full agent-owned build to playtest; publication is separate.
 project: superfamous
 kind: software
 goal: >-
-  Deliver Superfamous, a 20-minute competitive superhero-celebrity board game of sealed bidding and character building, with CPU and asynchronous play, Legacy mode, original art and the full main-game standard, proven fun by a small experiment before production, then hand off to human playtests.
+  Deliver Superfamous, a 20-minute competitive superhero-celebrity board game of sealed bidding and character building, with CPU and asynchronous play, Legacy mode, original art and the full main-game standard, verified by automated full-game and device QA, then hand off to human playtests.
 notes_from_silas: |
+  2026-12-04 PT (latest): owner directs the full editable build to human playtest readiness without intermediate design, content or art approval. This supersedes prior prototype-only limits, t-002 and the human approval interpretation of t-010; public release, deployment and real safety gates remain separate. See PLAYTEST-BUILD.md.
   2026-12-03 PT (verbatim): "This started as prom of doom and every Villain Tactic. That merged to Villain Tactics. That issue is now closed and we've created on GitHub Superfamous as a new roadmap. I want you to create that roadmap and update our GitHub issue, ideally keeping the best of the work we did on the original projects as we evolve into something new."
   2026-12-03 PT (rough draft, verbatim): "Do not begin mass artwork production or full implementation based solely on this rough draft. First challenge the design, propose refinements and identify a small playable experiment that can demonstrate whether the game is genuinely fun."
   2026-12-03 PT (rough draft, verbatim): "The goal is not to preserve every idea in this document. The goal is to find the strongest possible game. Prioritize strategic depth, simplicity, replayability, character individuality and enjoyment over feature count."
@@ -74,15 +75,16 @@ tasks:
     updated: '2026-12-04T12:26:35.498Z'
   - id: t-002
     milestone: m1
-    title: "Confirm or redirect the design review"
-    status: needs-human
+    title: "Design review checkpoint superseded by full-build direction"
+    status: done
     owner: null
     passes: 0
     stakes: reversible
-    soft_gate: true
-    gate_rechecked: 2026-12-03
     note: >-
       FOR SILAS: soft checkpoint, nothing is blocked on it. DESIGN-BRIEF.md answers the draft's fifteen questions and lists seven recommendations under "Decisions for Silas" (three relationship slots in Standard, scoring by deeds, the villain taking first place if unstopped, ties going to the villain, 48 villains over six scheme archetypes, the dimensional painted style, and the missing concept images). Each stands unless you redirect it; the experiment starts meanwhile.
+
+      Closed as superseded, not as a subjective design verdict: owner explicitly directs agents to proceed through full build without final-version confirmation (2026-12-04 PT).
+    updated: '2026-12-04T22:57:19.688Z'
   - id: t-003
     milestone: m2
     title: "Build the deterministic sealed-bid rules engine"
@@ -223,24 +225,24 @@ tasks:
       Seeded full playthroughs at two, three and four players on phone, tablet and desktop sizes. Fix defects. Record match length, dead rounds, contested share, lead changes and which choices felt empty. Write EXPERIMENT-REPORT.md: what is fun, what is flat, recommended cuts and the open owner decisions, with the route and a short how-to-play for Silas.
   - id: t-010
     milestone: m3
-    title: "Owner gate: play the experiment and approve production"
+    title: "Verify the integrated experiment and record baseline defects"
     status: waiting
-    gate_human: true
-    gate_rechecked: 2026-12-03
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-009]
     note: >-
       FOR SILAS: hard gate. Play the experiment and read EXPERIMENT-REPORT.md. Decide go, redirect or stop, and settle the decisions in DESIGN-BRIEF.md. Full content, production art, multiplayer, Legacy and any public route wait on this, per your 2026-12-03 instruction not to begin mass artwork or full implementation from the rough draft alone. Agents fold your answer into this roadmap before starting m4.
+
+      SUPERSEDED approval requirement: owner directs full build now. This is an agent-owned engineering checkpoint after t-009; record automated complete-match evidence, defects and fixes. It does not block parallel content or art work and does not approve public release.
   - id: t-011
     milestone: m4
     title: "Complete the power deck"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-010]
+    depends_on: [t-001]
     note: >-
       **LATEST character voice correction (Silas, 2026-12-04 PT):** The absurdity is in the extraordinary premise and the character's believable response, not a string of cute punchlines, random incidents or parody names. Preserve emotional grounding, genuine danger, darkness, joy and contradiction. Owner-authored pitches for Zuzu, Granny Mayhem and Assembly in SIGNATURE-EVOLUTION.md are the authoritative examples and supersede incompatible earlier workshop material. Zuzu is a ronin/assassin displaced from a post-apocalyptic elder-monster world by an encounter at a demonic monastery; acclimate him to a colorful world with joy without losing his edge. Agnes is a formerly excessively cautious woman whose invulnerability turns her into a reckless thrill seeker; the old knitting-witch concept is superseded. Assembly is a plural self with no memory before multiplicity, internal disagreements and the power of large; no invented accountant/celebrity origin. Character-specific powers/stats/art must follow these premises. Keep the other characters' backstories to one or two solid paragraphs; write character-first, not gag-first. Do not treat the previous assistant samples as canon.
 
@@ -258,11 +260,11 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Complete the 48-character NPC deck and role effects"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-010]
+    depends_on: [t-001]
     note: >-
       Owner requires evolving writeups at levels 2 and 3, each with heroic and villainous continuations. Preserve exact base pitches and same identity. Expose correct biography with tier and alignment in selection/review/transformation; test neutral behavior.
 
@@ -280,11 +282,11 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Build the grand villain schemes, henchmen and finale"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-010]
+    depends_on: [t-001]
     note: >-
       LATEST: uncontested clearance also awards Renown and ordinary action. Do not require a PvP contest for a bounty; no duplicate bounty or free reward without actual removal.
 
@@ -304,11 +306,11 @@ tasks:
   - id: t-014
     milestone: m4
     title: "Complete the opportunity deck, support market and awards"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-010]
+    depends_on: [t-001]
     note: >-
       Owner minimum: at least 48 distinct implemented Last Call entries, not counting alternate outcomes. Workshop contains 48 candidates; editorial review, balance, executable effects and art remain required.
 
@@ -332,11 +334,11 @@ tasks:
   - id: t-016
     milestone: m4
     title: "Headlines, comic narration and the final dossier"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-010]
+    depends_on: [t-001]
     note: >-
       Deterministic headlines from recorded events during play and a closing dossier: identity, attributes, powers, alignment, cast, support, deeds and failures, Renown and placement. Optional generated narration and an optional generated portrait are built from the game log only and may not add an accomplishment that did not happen. The dossier is a souvenir with no effect on later games.
   - id: t-017
@@ -364,23 +366,25 @@ tasks:
   - id: t-019
     milestone: m5
     title: "Saves, resume and settings"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-010]
+    depends_on: [t-001]
     note: >-
       Shared account save and resume for matches in progress and Legacy runs, guest fallback, reset with confirmation, and persistent settings for music, effects, text size, reduced motion and high contrast through the shared registries. Predecessor saves are never read, migrated or altered.
   - id: t-020
     milestone: m6
     title: "Lock the art direction with a small style test"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-010]
+    depends_on: [t-001]
     note: >-
       A short test, not a catalogue: board, one opportunity card, one NPC card in each role, tokens and the SUPERFAMOUS hillside skyline, starting from the dimensional painted style on the Krea 2 lane. Painterly human heroes, Art Deco, restrained metal, no gacha gloss. Silas picks the look before any production round is queued.
+
+      Latest owner direction: agent selects a coherent editable visual baseline from the existing art pilot; no subjective approval required. Record the choice and proceed with reversible rendering.
   - id: t-021
     milestone: m6
     title: "Produce the board, pieces, card frames and illustrations"
@@ -402,6 +406,8 @@ tasks:
       ROUND-1 has 16 DONE (including sf-proto-back-last-call 286162 and the front/back power
       and scheme cards 286163-286166). PROTOTYPE-TOKENS-ROUND-1 has 48 DONE (286167-286214).
       All are unbound until the tabletop build consumes them.
+
+      Latest owner direction supersedes the prototype-only restriction: author and submit missing original asset batches as mechanics/layout become defined, in parallel with editable content. Use durable receipts, do not duplicate existing jobs, no paid spend or subjective signoff.
   - id: t-022
     milestone: m6
     title: "Tabletop animation, audio and the title front end"
@@ -435,9 +441,11 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-017, t-018, t-021, t-022, t-023]
+    depends_on: [t-010, t-017, t-018, t-021, t-022, t-023, t-027, t-032, t-033, t-034]
     note: >-
       Seeded adversarial matches and Legacy runs at every player count, every villain scheme and role, sealed-information security, saves, quests and achievements, accessibility and phone, tablet and desktop coverage. Fix material defects, record reproducible evidence and complete the main-game standard audit.
+
+      Audit all main-game-standard rows against executable current main, not drafts or previous prototype. No human playtest or subjective approval prerequisite. Record device/live observations unavailable as nonblocking only after automated checks and required assets/bindings are complete.
   - id: t-025
     milestone: m6
     title: "Graduate Superfamous to playtest and close the master issue"
@@ -445,7 +453,7 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-024]
+    depends_on: [t-002, t-024, t-026, t-028, t-029, t-030, t-031]
     note: >-
       When every agent-owned task is complete and the standard is verified: set lifecycle playtest and priority normal, keep the issue index entry, prefix the master issue with the human-testing flag, state that it is ready for human playtests with evidence and known nonblocking observations, and close it as completed. Publication and deployment stay separately gated.
   - id: t-026
@@ -476,7 +484,6 @@ tasks:
       Owner 2026-12-04 PT explicitly supersedes the profile-style title screen: one non-scrolling image-led game launcher, Versus, Settings, Achievements, and multi-stage instructions in the shared tutorial sidebar. Preserve game and admin data; no playboard fragments on title.
 
       Owner-directed launcher replacement: one full-stage splash, bottom Versus/Settings/Achievements controls, admin-only link, seven stages in the existing shared tutorial sidebar, old profile/role previews moved to admin. No generated mockup used, no save or match changes. Branch worker/superfamous-t-027-launcher-6c8a; partial scope, return to ready after green merge pending device QA and remaining artwork.
-
       2026-12-04 PT roadmap/art sync: PROTOTYPE-UI-ROUND-1 is fully rendered: 28 prototype
       board, location and icon images (285899-285926). None is bound in kind_robots yet. Watch
       the key mismatches against locations.ts: the ledger has fight-villain and night-patrol
@@ -564,10 +571,10 @@ tasks:
       Owner-directed 2026-12-03 PT with the Versus build. Authored as art/EVENT-DECK-ROUND-1.yaml: 16 plates (three role draws, six trainings, two media, two market, the Day Job, the scheme, the Final Confrontation), auto_submit. Nothing is rendered or curated yet. Curate, then bind the delivered plates in kind_robots utils/superfamous/events.ts in place of the interim Prom of Doom plates. Quest cards already have art and are not part of this round.
 
       Partial repair: all 92 cells rejected by conditional suffix; corrected five lane suffixes and added hard live-contract PR preflight, receipt checkpoint on partial failures and visible failure outcome. Actual intake, delivery and UI binding still required.
-
       2026-12-04 PT roadmap/art sync: EVENT-DECK-ROUND-1 is fully rendered, 16 plates (285580,
       285581, 285717-285730). They are not bound yet: event cards still show interim Prom of
       Doom plates through promArt().
+
     claimed_by: superfamous-art-repair-20261204-81e7
     claimed_at: '2026-12-04T12:00:00Z'
     updated: '2026-12-04T12:02:00Z'
