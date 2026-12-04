@@ -1,3 +1,111 @@
+# Verified experiment selection (2026-12-04 PT)
+
+Verified against Kind Robots main 54f1b29b64a7ea168f77b94da79665dfad9e25b6 (seven-location resolver #6510). This section supersedes incompatible historical assumptions below.
+
+## Reuse decisions
+
+- Retain stable identity IDs from `utils/cometAcademy/identityArcs.json` (48 verified), and signature IDs from `specialPowers.json` (48 verified). Previous powers are inspiration, not finished 3-tier/2-face effects. Owner's Zuzu, Granny Mayhem and Assembly pitches take precedence. Use independent boss/henchman casting; do not inherit fixed pairings or romance meters.
+- Retain portrait and incident sources from `utils/cometAcademy/artManifest.ts` and `utils/everyVillainTactics/mapArt.ts`. Use one existing character portrait and distinct role tokens, family faces and backs. Existing source art requires visual/URL verification before final use.
+- Adapt existing local match files `utils/superfamous/{match,cpu,deck,quests,events}.ts`: 30 quests, 38 rotating events. New `locations.ts` resolver is merged but not wired into the old match loop. Use seven fixed activities and new card workshop rather than shipping the old rotating board as new rules.
+- `utils/cometAcademy/{nightCases,missionOffers,villainSigns,districtEncounters,cityMap,campaign}.ts` supply stories and art; the old campaign's the-architect, the-eclipse and the-static are scheme inspiration only. `relationships.ts` and `utils/everyVillainTactics/personalCasts.ts` are characterization/consent sources, not casting requirements.
+- Prior `utils/villainTactics/{battle,cpu}.ts` and `utils/everyVillainTactics/powers.ts` are patterns/vocabulary only. `utils/slimeCity/vsBoutSave.ts`, `storySave.ts`, `allianceTower.ts`, `towerEncounters.ts` exist; inspect actual challenge transport before implementing online play. Reuse server authorization and redacted view patterns, not combat.
+- Verified shared directories `utils/quests`, `utils/gameSaves`, `utils/achievements`, `utils/collectibles`, `utils/community`; verified scienceWingScript and personalScienceScenes under everyVillainTactics. Preserve older games, grid battles, card decks, campaigns, unlocks and saves. No delete or cancellation.
+
+## Experiment fixtures
+
+12 NPC identities (not a restriction on the full roster):
+
+| ID | Current alias |
+| --- | --- |
+| accident-genius | Eureka |
+| accident-discipline | The Second Hand |
+| mutant-earth | Groundswell |
+| mutant-social | Common Ground |
+| tech-genius | Dr. Frog |
+| tech-water | Lifeline |
+| magic-earth | Granny Mayhem |
+| magic-social | Curtain Call |
+| alien-discipline | Zuzu, Koala Assassin |
+| alien-social | Assembly |
+| psychic-birthright | Second Sight |
+| psychic-genius | Mindsight |
+
+24 source signature identities (names are inherited, not final Superfamous powers):
+
+| ID | Existing name |
+| --- | --- |
+| accident-genius | Overclock |
+| accident-discipline | Still Point |
+| mutant-earth | Seismic |
+| mutant-social | Rapport |
+| tech-genius | F.R.O.G. Leap Rig |
+| tech-water | Pressure Suit |
+| magic-earth | Granny's Rune Needles |
+| magic-social | Showstopper |
+| alien-discipline | Koala Blade Oath |
+| alien-social | Hivelink |
+| psychic-birthright | Prophecy |
+| psychic-genius | Total Recall |
+| accident-fire | Pilot Light |
+| accident-air | Updraft |
+| mutant-air | Murmuration |
+| mutant-water | Depth Charge |
+| tech-fire | Thermite Gauntlet |
+| tech-air | Jetstream Suit |
+| magic-fire | Salamander's Bargain |
+| magic-water | Scrying Pool |
+| alien-earth | Crystal Lattice |
+| alien-air | Cloudform |
+| psychic-fire | Mindflame |
+| psychic-air | Featherweight |
+
+24 illustrated encounter source IDs verified in quests.ts:
+
+- `stray-blade`
+- `museum`
+- `foundry`
+- `docks`
+- `arena`
+- `roof`
+- `broadcast`
+- `garden`
+- `hospital`
+- `dormitory`
+- `scholarship`
+- `flood`
+- `bloom`
+- `statue`
+- `chandelier`
+- `workshop`
+- `arcade`
+- `ethics`
+- `infirmary`
+- `monorail`
+- `skybridge`
+- `skyport`
+- `tram`
+- `bazaar`
+
+Three independent boss candidates (level-three villain face):
+
+- `tech-birthright`: Sterling
+- `magic-genius`: Theorem
+- `psychic-social`: The Confidante
+
+Henchmen independently drawn from other eligible identities at level two. New gear, Unknown and Last Call content comes from DECK-WORKSHOP.md. Training directly earns a stat point. No fixed crew pairings.
+
+## Previous art receipts
+
+All four predecessor ledgers recorded DONE for every submitted subject: CARDS-ROUND-1 (46, IDs 80683–80728), DIMENSIONAL-ROUND-2 (108, 80761–80868), DIMENSIONAL-ROUND-3 (31, 80912–80942), STYLE-TEST-ROUND-1 (18, 80731–80748). Total 203 recorded render receipts, not live queue/URL verification. No recorded queued jobs to cancel, keep all existing images. The 92 prototype subjects in merged #8421 are not verified accepted or delivered.
+
+## Integration
+
+Do not wait for art. Wire the merged resolver, actual rewards, CPU and local human matches; then shared server-owned asynchronous challenge flow. Full production gate and final artwork remain separate.
+
+---
+
+## Historical draft (superseded where inconsistent)
+
 # Superfamous: reuse audit (2026-12-03 PT)
 
 What carries forward from Prom of Doom (`comet-city-academy`), Every Villain Tactics (`every-villain-tactics`), Villain Tactics (`villain-tactics`) and Slime City.
