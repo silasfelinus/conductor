@@ -7,14 +7,9 @@ on:
     paths:
       - task-events/*.yaml
       - .github/workflows/process-task-events.yml
-  pull_request:
-    types:
-      - opened
-      - synchronize
-      - reopened
-  pull_request_target:
-    types:
-      - closed
+  # No pull_request/pull_request_target triggers (2026-12-04 lean audit): PR
+  # roadmap validation runs in ci.yml, and the merged-PR carrier had failed to
+  # start on every run since 2026-12-02 while push + schedule did the work.
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
@@ -24,23 +19,9 @@ permissions:
   actions: write
 
 jobs:
-  validate-pr:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Validate proposed roadmaps without touching main
-        run: |
-          python3 -m pip install --disable-pip-version-check --quiet pyyaml
-          python3 scripts/validate_roadmaps.py
-
   process:
-    if: >-
-      github.event_name != 'pull_request' &&
-      (github.event_name != 'pull_request_target' || github.event.pull_request.merged == true)
     runs-on: ubuntu-latest
-    # Only the writer is serialized. PR validation must not evict queued
-    # main/merge task-event processing during high-volume agent activity.
+    # Only the writer is serialized.
     concurrency:
       group: conductor-task-events
       cancel-in-progress: false
@@ -169,14 +150,13 @@ jobs:
   daily-digest-sentinel:
     # The dedicated daily-digest and retry schedules can both disappear without
     # GitHub creating a queued or failed run. Use this workflow's independent
-    # carriers too: task-event pushes and merged-PR close events still arrive
-    # when schedule delivery goes missing, so they can recover an overdue digest
+    # carriers too: task-event pushes arrive many times a day even when
+    # schedule delivery goes missing, so they can recover an overdue digest
     # without adding another push-triggered workflow.
     if: >-
       github.event_name == 'schedule' ||
       github.event_name == 'workflow_dispatch' ||
-      github.event_name == 'push' ||
-      (github.event_name == 'pull_request_target' && github.event.pull_request.merged == true)
+      github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Recover a missing daily digest invocation

@@ -15,6 +15,8 @@ on:
       - 'scripts/build_agent_context.py'
       - 'tests/test_build_agent_context.py'
       - 'scripts/check_talkback_kaizen.py'
+      - 'scripts/check_roadmap_task_id_reuse.py'
+      - 'tests/test_check_roadmap_task_id_reuse.py'
       - 'docs/AUDITOR-DUTIES.md'
       - 'docs/SELF-IMPROVING-STUDIO.md'
       - '.github/workflows/roadmap-audit.yml'
@@ -57,6 +59,17 @@ jobs:
       # (interface-vision/t-093).
       - name: Check every promised kaizen task was actually created
         run: python scripts/check_talkback_kaizen.py
+
+      # Advisory, never a merge gate (formerly its own workflow,
+      # roadmap-task-id-reuse.yml, which also used continue-on-error).
+      - name: Detect suspicious roadmap task id reuse
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: |
+          git fetch --quiet origin "${{ github.base_ref }}"
+          python scripts/check_roadmap_task_id_reuse.py \
+            --base "$(git merge-base "origin/${{ github.base_ref }}" HEAD)" \
+            --head HEAD --github-annotations
 
       - name: Generate portfolio audit
         run: python scripts/audit_roadmaps.py --json ROADMAP-AUDIT.json --markdown ROADMAP-AUDIT.md

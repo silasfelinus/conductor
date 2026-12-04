@@ -55,11 +55,10 @@ def test_digest_sentinel_recovers_from_non_schedule_conductor_activity():
     assert "github.event_name == 'schedule'" in sentinel
     assert "github.event_name == 'workflow_dispatch'" in sentinel
     assert "github.event_name == 'push'" in sentinel
-    assert "github.event_name == 'pull_request_target'" in sentinel
-    assert "github.event.pull_request.merged == true" in sentinel
     assert "github.event_name == 'pull_request'" not in sentinel
     assert "task-events/*.yaml" in workflow
-    assert "pull_request_target:" in workflow
+    # The merged-PR carrier never started after 2026-12-02; pushes suffice.
+    assert "pull_request_target:" not in workflow
     assert "scripts/ensure_daily_digest.sh?ref=main" in sentinel
     assert "bash /tmp/ensure_daily_digest.sh" in sentinel
 
