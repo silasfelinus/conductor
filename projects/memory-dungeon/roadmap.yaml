@@ -861,25 +861,19 @@ tasks:
   - id: t-033
     milestone: m3
     title: "Implement and verify all twelve 30+2 collectible realm decks and earned unlocks"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261204T093700Z-memory-dungeon-t033-9bce741a
     claimed_at: '2026-12-04T09:37:00Z'
-    updated: '2026-12-04T09:37:00Z'
+    updated: '2026-12-04T09:43:00Z'
     depends_on: []
     passes: 0
     stakes: reversible
-    note: >-
+    note: |-
       2026-12-03 PT reconciliation: realmGallery.ts, memoryDungeonDeckSource.ts, memoryWorldStore.ts and deck-selector.vue only implement World One. Author later registries and unlocks independently of the scene-plate receipt audit; reuse suitable existing art, request only actual gaps. See RECONCILIATION-2026-12-03.md.
+      Each world must earn a unique 32-face matching image set through its characters, locations, events, artifacts, and monsters. Thirty locally authored pictures feed four reveal waves (6+7+8+9). Two collaboration faces connect specific other worlds; keep these separate from the four reserved overworld seal coordinates. Reuse completed worlds' decks in later runs through unlockable selector. Require distinct scenes, fully delivered/verified Comfy images and accessibility. Commit per-world manifests and validators before mass-generating.
 
-      Each world must earn a unique 32-face matching image set through its
-      characters, locations, events, artifacts, and monsters. Thirty locally
-      authored pictures feed four reveal waves (6+7+8+9). Two collaboration
-      faces connect specific other worlds; keep these separate from the
-      four reserved overworld seal coordinates. Reuse completed worlds'
-      decks in later runs through unlockable selector. Require distinct
-      scenes, fully delivered/verified Comfy images and accessibility.
-      Commit per-world manifests and validators before mass-generating.
+      Partial realm deck slice: original Dark Briar 32 distinct gallery faces (ArtJobs 45815-45846) now use common registry, selector, real image loading and earned unlocks for completed playable realms. Preserve 16 scene plus 14 consequence artwork design; no re-render. Later e03-e12 registries and artwork remain. Branch worker/memory-dungeon-t033-realm-decks-9bce741a.
 
   - id: t-034
     milestone: m2
