@@ -86,6 +86,8 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      Owner approved 2026-12-03 evening: players must be able to acquire new powers, with the extent unresolved. Compare native evolution plus same-tier borrowing against a bounded flex-slot variant; do not treat native-only as the final design. Retain the 144 identities and both faces, no new generic pool.
+
       Latest scope: native three-tier tracks with two alignment faces only; bounded borrowing is a test variant, no generic pool, and never more than three active powers. Replace the generic dice pattern with typed signature effects. SIGNATURE-EVOLUTION.md. Versus build 2026-12-03 PT (t-033): a first deterministic, seeded engine exists in kind_robots utils/superfamous/match.ts (sealed bids, showdowns, Plot Armor, Grudges, Doom, schemes, the finale, forms, awards, save and resume). Still to do here: the psychic read, open powers, the scheme archetypes and the rules variants. Owner direction 2026-12-03 PT (late afternoon): a bid may put tokens on one of the bidder's own filled roles to reinforce it, once and for good. Draft cost two tokens, uncontested. The simulation reports how often bots reinforce and what it does to the contest rate. Owner correction 2026-12-03 PT (afternoon): a role is fixed once taken, with no ranking or swap cost, and a character nobody plays leaves their three powers open to take. Owner direction 2026-12-03 PT (DESIGN-BRIEF.md, Becoming someone): setup is the simultaneous power-and-affinity pick, and the engine models the three-form evolution track with the Power Row kept as a comparison variant. Pure seeded TypeScript in a new utils/superfamous namespace, sharing no code with the Villain Tactics or Slime City engines. Implement rules v0.1: origins, token curve, opportunity board, sealed bids with minimums, showdown formula, Plot Armor refund when uncontested, runner-up rewards, Grudges, tie to the villain, morality tiers, power row and eligibility, NPC draft and role effects, Doom, finale and scoring. Every rule variant in the brief is a switch. Unit tests and replay from a seed and command log.
   - id: t-004
     milestone: m2
@@ -96,6 +98,8 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      Owner approved the character redesign direction, all 48 concepts are the working creative brief. App catalogue preview is in kind_robots#6487; it is not an executable power engine. Implement the experiment subset with real effects and test acquisition choices.
+
       Latest scope: sample complete three-tier native tracks with both alignment faces from SIGNATURE-EVOLUTION.md; no generic power pool. Choose mechanically diverse sample identities from the actual roster, use existing art, test before full expansion. Versus build 2026-12-03 PT (t-033): a quest deck of 30 and an event deck of 38 exist as data with existing art, and all 48 characters carry typed role effects for Sidekick, Love Interest and Nemesis. Still to do here: the power pool for levels 2 and 3, the support market, the scheme archetypes and award cards beyond the three in the build. Owner direction 2026-12-03 PT: the level 1 power is each character's existing signature power; the experiment needs a small pool for second and third powers. Data only, existing names and art: about 24 powers with attribute and morality requirements where each changes a rule instead of adding a number, 12 NPCs with one effect each for Sidekick, Love Interest and Nemesis, about 24 opportunity cards with heroic and ruthless resolutions adapted from Prom of Doom patrol and case text, 3 grand villain schemes with distinct global modifiers, about 12 support cards and 6 award cards. Love Interest availability follows the existing relationship data and consent contract.
   - id: t-005
     milestone: m2
@@ -168,6 +172,8 @@ tasks:
     stakes: reversible
     depends_on: [t-010]
     note: >-
+      Owner explicitly approves the roster redesign direction, and requires some ability to gain new powers beyond the native track. Exact acquisition limits and numerical effects remain open. The previous three active slots are a prototype constraint to compare, not a final ban on extra slots. App catalogue review in kind_robots#6487 is partial progress only; do not close this task on written text.
+
       Owner correction 2026-12-03 PT (evening): exactly 48 character tracks with three signature power identities each, 144 identities total and 288 hero/villain effect faces. No additional origin, affinity or wild power pools. Implement distinct, coherent three-tier abilities using a bounded typed effect vocabulary; each tier changes a gameplay decision and both morality faces are strategically viable. The old 300-power target is superseded. SIGNATURE-EVOLUTION.md is the full draft roster matrix, visual editorial test and test contract, not approved final mechanics. Prior borrowing from unplayed characters is not expressly withdrawn; compare native tracks against same-tier borrowing within three active slots, no extra powers. Replace placeholder dice effects and ensure the actual play, power display, admin review and totals agree. Simulate both faces, tier progression, antihero, costs, timing, target availability and dominant builds. Full production remains gated by t-010.
   - id: t-012
     milestone: m4
@@ -268,6 +274,8 @@ tasks:
     stakes: reversible
     depends_on: [t-020]
     note: >-
+      The visual character redesign direction is approved; use the 48 concepts as the creative brief and preserve usable prior art. Distinctive anatomy and silhouettes are mandatory where called for, not just costume recolors. Full production gate t-010 remains; first curate the existing Backdraft pilot before commissioning mass renders.
+
       Latest scope: characterize silhouette and evolution before rendering; art for both faces at each tier is an option to test, not an automatic 288-image batch. Preserve strong existing art and gate t-010. Owner direction 2026-12-03 PT: five portraits per character (first form, second form, hero and villain third forms, partner). Forty-eight second-form portraits do not exist yet. Original art for everything on screen that existing art does not already cover: board and skyline, tokens, counters, markers, dice, card frames and backs, opportunity, power and support illustrations, and villain scheme plates. Reuse the roster portraits and predecessor paintings wherever they fit. No stock, placeholder or queued-only art counts as delivered.
   - id: t-022
     milestone: m6
