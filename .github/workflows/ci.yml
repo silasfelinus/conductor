@@ -49,6 +49,11 @@ jobs:
           print(f"OK: {len(files)} roadmap YAML files valid")
           EOF
 
+      # Full structural validation (moved from process-task-events.yml's
+      # per-PR validate-pr job so every PR does not start a second workflow).
+      - name: Validate roadmap structure and lifecycle
+        run: python scripts/validate_roadmaps.py
+
       - name: Enforce Memory Dungeon done-task acceptance
         run: python scripts/check_memory_dungeon_acceptance.py
 

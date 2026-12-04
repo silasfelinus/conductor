@@ -114,12 +114,12 @@ tasks:
       Full history: projects/shifting-desks/HISTORY.md#t-001
   - id: t-049
     title: 'Main-game standard: audit and close the gaps for Shifting Desks'
-    status: review
+    status: ready
     milestone: m5
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-11-18T05:51:40Z'
+    updated: '2026-12-04T22:27:20Z'
     note: |-
       Silas 2026-11-11 PT, in session: "Our games should all have a base standard of quality ... We want our main games to have 12 plus achievements." Standard: docs/agents/main-game-standard.md; CONTROL.md global overview.
 
@@ -154,9 +154,16 @@ tasks:
       Silas explicitly chose Downward Mobility as the player-facing title on 2026-11-17 PT. Scope this t-049 increment to rebranding visible UI, promotion and metadata while preserving route /play/shifting-desks, storage keys, game ids and existing art identifiers. Treat public publishing as a human gate; prepare a PR but do not deploy or silently publish.
 
       Scoped owner-approved new display title Downward Mobility in a Kind Robots worker branch. Updated game start plate, route metadata/nav, home highlights, Advert Studio poster copy, achievements, daily shares, Playbook gallery, screen-reader metadata, SVG title and social-preview SVG lettering. Preserved /play/shifting-desks, stable game ids, art slot slug and local save keys; added linked regression assertions. This is outward-facing branding, so final publication remains the real human gate: leave the PR open for Silas, do not auto-merge or deploy. t-049's broader main-game-standard acceptance remains unfinished.
+
+      2026-12-04 PT roadmap sync: returned from review to ready. The claim sat in review since
+      2026-11-18 with no open PR. Since the 2026-11-12 audit these merged: #5055 (17
+      achievements, t-050), #5115 (progress backup and restore), #5219 (save-slot resilience)
+      and #5111 (Personnel Archive). Re-run the STANDARD-AUDIT table against main and close
+      done or narrow to the real remaining gaps, including the 2026-12-02 shared save and
+      quest standard tracked in t-060. kind_robots#4150 reopened for this.
     owner: worker
-    claimed_by: 2026-11-18T054400Z-shifting-desks-t049-downward-mobility-f7c2
-    claimed_at: '2026-11-18T05:44:00Z'
+    claimed_by: null
+    claimed_at: null
   - id: t-050
     title: 'Shifting Desks achievement upgrade: 12 or more live achievements'
     status: done
@@ -760,6 +767,14 @@ tasks:
       earned ending + achievement. Keep no-gore PG-13 and distinct ending
       pictures instead of one generic backdrop.
 
+      2026-12-04 PT roadmap/art sync: The ending art already exists: all 11 /images/shifting-
+      desks/endings/<id>.webp files return 200 and are used by the ending screen, personnel
+      file, archive and print dossier. Still to do: per-ending achievement badges for the 8
+      endings that lack one (only Employee of the Month, The Kind Rewrite and Posthumous
+      Affairs have them, plus the first, three and all endings badges), and the subjective
+      check that every Employee of the Month elevator shows the identical portraits. Verify
+      those, then close done or narrow the task to that.
+
   - id: t-042
     milestone: m4
     title: 'End-of-run reward ceremony: achievement unlock, milestone progress and clear run summary'
@@ -821,7 +836,7 @@ tasks:
   - id: t-046
     milestone: m5
     title: 'Reward-layer adversarial QA across all eleven endings and screen shapes'
-    status: review
+    status: ready
     depends_on:
       - t-040
       - t-042
@@ -830,7 +845,7 @@ tasks:
       - t-045
     passes: 0
     stakes: reversible
-    updated: '2026-11-16T06:12:00Z'
+    updated: '2026-12-04T22:27:19Z'
     note: |-
       P2, independent of art delivery per Silas 2026-11-01 PT. Simulate at least 2000 seeded diverse styles; every reachable ending shows distinct payoff and a saved evidence card. Check replay rewards, correct lock/unlock progress, saved migrations, no duplicate accounts or achievements, true raw grade values, no four-Exceptional result, keyboard/screenreader, no forced page scroll at phone/tablet/desktop, and image fallback. Run mock reviews asking whether the ending and archive feel earned, funny and replayable. Do not override t-020 owner's subjective fun and promotion gate.
 
@@ -899,9 +914,16 @@ tasks:
       Recovered stale review claim 2026-11-13T161600Z-shifting-desks-t-046-p7q4: over two days old, no open Shifting Desks PR or t-046 branch in conductor/kind_robots. Prior reward QA and CI upload fix are merged; live deployed Cypress 390/768/1440, cross-device acceptance and adversarial editorial verification remain unfinished. Keep ready, not done, until actual browser evidence is checked.
 
       Added compact-phone and wide-tablet browser coverage and repeat-ending reward reload idempotence assertions in Kind Robots commit 9198bbb1. Awaiting exact-head CI and deployed browser execution; remaining art and human-device acceptance are not complete.
+
+      2026-12-04 PT roadmap sync: returned from review to ready. The claim sat in review for
+      18 days with no open PR. Related work already merged: #4605 (2,000 seeded campaigns plus
+      reward-archive QA), #4769 (Daily Memo filing and classified locked endings) and #5065
+      (keyboard-accessible tabs). Reconfirm against those first: if they cover the acceptance,
+      close done with evidence; otherwise do only the remaining checks. kind_robots#4150
+      reopened for this.
     owner: worker
-    claimed_by: 2026-11-16T060609Z-shifting-desks-t-046-g6k9
-    claimed_at: '2026-11-16T06:06:09Z'
+    claimed_by: null
+    claimed_at: null
 
   - id: t-047
     milestone: m5

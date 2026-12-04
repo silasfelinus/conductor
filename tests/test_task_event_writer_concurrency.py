@@ -15,7 +15,8 @@ def test_task_event_processing_serializes_only_writers():
     )
     assert "concurrency" not in doc, "workflow-level group allows PRs to starve writer"
     jobs = doc["jobs"]
-    assert "concurrency" not in jobs["validate-pr"]
+    # No PR trigger may run in this workflow; PR validation lives in ci.yml.
+    assert "validate-pr" not in jobs
     assert jobs["process"]["concurrency"] == {
         "group": "conductor-task-events",
         "cancel-in-progress": False,

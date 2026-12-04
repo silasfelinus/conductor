@@ -173,11 +173,11 @@ tasks:
   - id: t-011
     milestone: m4
     title: "Triple Threat: 1x3 simultaneous chess, minesweeper, WASD survival and global scores"
-    status: review
+    status: done
     owner: worker
     claimed_by: 20261123T065830Z-chessweeper-t011-8k5p
     claimed_at: '2026-11-23T06:58:30Z'
-    updated: '2026-11-23T07:16:50Z'
+    updated: '2026-12-04T22:27:01Z'
     playtest_iteration: true
     passes: 0
     stakes: reversible
@@ -187,3 +187,9 @@ tasks:
       Triple Threat 1x3 original playtest iteration implemented in kind_robots branch worker/chessweeper-t011-triple-threat-20261123-m8x2. Adds parallel chess, Minesweeper and real-time WASD disc survival on one clock, start-only title/settings, bottom HUD, Classic campaign access, and live global all-time/today rankings via the existing ArcadeScore API. Ranked Standard is fixed at 120 seconds for fairness; other durations are practice. Dedicated three-viewport Chromium test and workflow included. PR and CI pending; do not declare done until tests are green and code merged.
 
       2026-11-23 PT addendum: Silas requested Easy, Medium, Hard and Catastrophic. Each tier changes chess CPU, mine density, starting discs/speed/spawn rate, shared hearts, movement and invulnerability. Difficulty is chosen from the opening overlay, never on the three-panel stage. Every tier has its own 120-second global all-time/today ranking bracket.
+
+      2026-12-04 PT roadmap sync: closed done. The review had stalled since 2026-11-23, but
+      kind_robots#5647 (Triple Threat: 1x3 simultaneous play, four difficulties, global ranks)
+      merged 2026-11-23T08:34Z and the follow-up link-preview fix #6480 merged 2026-12-04.
+      Triple Threat is live on /play/chessweeper.
+    implementation_pr: 'silasfelinus/kind_robots#5647'

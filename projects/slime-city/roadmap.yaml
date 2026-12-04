@@ -1835,6 +1835,13 @@ tasks:
       into VS power links and descriptions in place of interim card art. Check
       small thumbnails and enlarged dialogs on mobile and desktop. No mechanics changes.
 
+      2026-12-04 PT roadmap/art sync: All six VS-SIGNATURE-POWERS-2026-12-03 renders are DONE,
+      and their bytes were confirmed: catgirls 285589, bloodfairies 285590, riot 285591,
+      undertow 285592, exchange 285593, and ironjaw 285716 (re-render, job 80970). None is
+      wired yet: components/slime-city-vs.vue still uses slimeArtId('cards', powerCards[team])
+      as interim art. Remaining work: curate, add a powers entry to artManifest, and bind the
+      VS button, dialog and crew select.
+
   - id: t-113
     milestone: m4
     title: 'Standalone Slime City install identity and direct launch'
@@ -1922,3 +1929,20 @@ tasks:
     note: >-
       Owner-directed 2026-12-04 PT. Provide internal artifact links, reproducible versioning, store metadata drafts, privacy/review checklist and exact remaining human signing/release gates. Do not publish or mark signed artifacts delivered without evidence.
       See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
+
+  - id: t-120
+    milestone: m4
+    title: Give five board-token moods their own portraits instead of badged card art
+    status: ready
+    stakes: reversible
+    passes: 0
+    playtest_iteration: true
+    updated: '2026-12-04T23:00:00Z'
+    note: >-
+      Found by the 2026-12-04 PT roadmap/art sync. SLIME_CITY_ART tokens has no entry for pipe-
+      seer/fierce, s3-bloodfairies-tour-bus/fierce, /guard and /hurt, or s3-undertow-quiet-
+      listener/fierce, so the board falls back to card art with a badge. SLIME-CITY-CURATION-REDO-2
+      rendered them (265521, 265528, 265529, 265530, 265537) but no curation verdict was recorded.
+      Curate and wire them. The quiet-listener card was redesigned (284222), so re-render that one if
+      265537 no longer matches. The redo's Ironjaw tokens were dropped on purpose for the lizard
+      rebrand.
