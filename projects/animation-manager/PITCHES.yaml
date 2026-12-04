@@ -3079,3 +3079,32 @@ pitches:
         verification:
           - headless Chromium harness render at 1280x800 for ~45 s with pointer sweep, gate and water clicks and unmount/remount, 390x844 with clicks, reduced-motion 800x500 single still frame, no page or console errors, 60 fps
           - eslint, prettier, audit:icons and test:animation-catalog (118 effects) clean locally; vue-tsc not run locally (out of memory), TypeScript passed in CI; registered in stores/animationCatalog.ts; 11 PR checks green and 1 skipped on head bb4c51e0
+  - id: glassblower-furnace
+    title: Glassblower's Furnace
+    status: shipped
+    priority: 99
+    surprise: A gaffer gathers, marvers and blows a vase, bowl or bottle by the glory hole while its glow cools from orange-white past the Draper point into its true cobalt, amber or ruby colour; the pointer is a cooling breath, click the glass to add frit, a shelf piece to ring it or the furnace for sparks.
+    builds:
+      - version: 1
+        status: shipped
+        component: components/screenfx/glassblower-furnace.vue
+        pull_request: silasfelinus/kind_robots#6480
+        merge_sha: f291c2d
+        released_at: '2026-12-03T14:00:00Z'
+        verification:
+          - recorded retroactively on 2026-12-04; it landed inside kind_robots#6480 (an unrelated arcade fix) and is registered in stores/animationCatalog.ts and renders in the same headless harness at 55 fps with no errors
+  - id: bamboo-grove-gusts
+    title: Bamboo Grove Gusts
+    status: shipped
+    priority: 99
+    surprise: A bamboo grove beside a stone lantern where each culm is a damped cantilever whose pitch falls with height; gust fronts roll across the grove with drag going as wind squared, leaves flip to pale undersides where it blows hardest so each gust reads as a silver band, clumped culms collide and trade momentum with a clack, stripped leaves fall and skitter along the path and dappled light shifts with the canopy; the pointer is a breeze, click a culm to knock it, the path to lift a leaf whirl or the canopy to send a gust.
+    builds:
+      - version: 1
+        status: shipped
+        component: components/screenfx/bamboo-grove-gusts.vue
+        pull_request: silasfelinus/kind_robots#6537
+        merge_sha: c047afc
+        released_at: '2026-12-04T14:00:00Z'
+        verification:
+          - headless Chromium harness render at 1280x800 for ~25 s with pointer sweep, culm, path and canopy clicks and unmount/remount, 390x844 with click, reduced-motion 800x500 single still frame, no page or console errors, 56-60 fps
+          - eslint, prettier, vue-tsc (no errors in changed files), audit:icons and test:animation-catalog (119 effects) clean; registered in stores/animationCatalog.ts; all checks green on head cc571ca
