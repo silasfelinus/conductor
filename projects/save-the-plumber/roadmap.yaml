@@ -683,7 +683,7 @@ tasks:
   - id: t-033
     milestone: m6
     title: "Gen-2 2-3: Glassboat Boneyard"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -703,10 +703,19 @@ tasks:
       Verified kind_robots#6438 merged at 405c037edb4bd7ddfc8973c2a065dc0b18f737bf; exact head c4cc0d9c4df9d7843a156c47857318e46585c474 had 18 successful completed checks and one skipped. Delivered the 2-3 Wildwater "Ghost Fleet Sails": the Wild Tap in the crow's nest refloats four ghost ships that sail east in a ship-to-ship auto-scroll (camera rail), each sinking in turn; the flagship carries her under the Wild Pearl (col 190 row 1). Missing the fleet ends Wildwater unspent and re-armable; a fall from it is not a death. New real-input regression verifyCabinetSavePlumberGhostFleet in the Save Plumber contract workflow. Same PR raised the achievements suite pilot budget to 240 s because #6425's longer 1-1 (124.6 s) had turned it red on main. Partial scope, back to ready. Remaining: course length toward 4.5 min, painted hull/nest/fleet art and device evidence. Production deployment unverified.
 
       Paired commits: Kind Robots 90a9fd6ffabc380946399e3c20ce9cd7ad4e681d, Conductor ecd4d35943d3e7a9fa36847682a9db90fb2adb2e; planned branch worker/save-the-plumber-t033-boneyard-art-84f2b. Adds three private original material requests for beached hull, crow's-nest wicker and spectral ship hull; runtime uses exact matching texture paths with existing geometry/high-contrast fallbacks. Tests assert path isolation and no unreviewed delivery keeper. Scoped diffs inspected; CI, render, review, delivery and device evidence pending. No new gameplay or completion claimed.
-    updated: '2026-12-04T04:25:00Z'
+
+      Recovered the stranded handoff 20261204T042200Z-plumber-boneyard-art-84f2b (its two
+      commits were on no branch and had no PR). kind_robots#6494 merged at
+      d3a81eba70eee140707ed27dc062c18b245c112c (exact head
+      743e710663425ef6e8a3172430760cc212af6469, a clean cherry-pick of 90a9fd6f: 18 success, 1
+      skipped): hull, crow's-nest and ghost-fleet texture hooks with code-fill fallbacks.
+      conductor#8410 merged at 65e7ed20f052d6ece6452c60fa7f3afa824d786b with art/GLASSBOAT-
+      BONEYARD.yaml (cherry-pick of ecd4d359; three auto-submit Krea 2 tiles, live contract
+      passes). No ArtJob IDs yet. Partial scope, back to ready. Remaining: render review and
+      delivery of the three textures, course length toward 4.5 min and device evidence.
+      Production deployment unverified.
+    updated: '2026-12-04T07:18:22Z'
     owner: worker
-    claimed_by: 20261204T042200Z-plumber-boneyard-art-84f2b
-    claimed_at: '2026-12-04T04:22:00Z'
   - id: t-034
     milestone: m6
     title: "Gen-2 2-h: The Lighthouse Hush"
