@@ -88,6 +88,8 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      LATEST owner reward correction: contested first-place winner clears/reduces existing threat for Renown AND receives the normal activity action. Do not double-pay second place at capacity two. Uncontested clearance and occupied-lane recovery semantics remain open; preserve access restrictions.
+
       Owner: some four-seat activities allow up to two successful visitors. Implement explicit activity reward capacity, oversubscription PvP and deterministic separate rewards; keep shared threat removal bounded, no duplicate rewards. Proposed capacities in DECK-WORKSHOP.md.
 
       LATEST threat correction: automatic +1 on locations receiving no valid bid from any player at round end, not manual threat allocation. Preserve prior accumulated tokens, clearing choice and bounded warning/destruction. No accrual during destroyed state; test bypass and recovery.
@@ -148,6 +150,8 @@ tasks:
     stakes: reversible
     depends_on: [t-003, t-004]
     note: >-
+      Test contested threat bounty plus ordinary action against neglected-lane incentives, farming and reward balance. Compare uncontested and capacity-two exactly-filled cases without assuming they are contests; verify second place receives only ordinary action, no duplicate threat bounty.
+
       Compare one- and two-capacity activities at four seats, two winners versus oversubscribed clashes, ties at cutoff, character progression and conflict density, shared threat reward fairness and coverage. Empty capacity is not neglect. Exact assignments provisional.
 
       Compare shared-table neglected-location accrual versus per-seat unused-slot accrual. Measure coverage at 2/3/4 seats, intentional neglect/clear farming, wide bidding and starvation of threats. Do not force exactly three globally neglected locations.
@@ -262,6 +266,8 @@ tasks:
     stakes: reversible
     depends_on: [t-010]
     note: >-
+      LATEST: first-place contested winner gets threat-clearing Renown plus action. One bounty per actual clearance; do not apply this to a destroyed lane without legitimate recovery or access.
+
       LATEST: neglect-generated tokens instead of manually assigned tokens; independent henchmen appear at occupation thresholds, no automatic Renown for generating threats. Threats persist on visits unless actually cleared.
 
       LATEST: player-distributed threat tokens accumulate on multiple locations, not random fixed single hazard. Use independent level-2 henchman overlays when locations become occupied; retain minor threats as alternatives, no fixed villain pair. Do not spawn a henchman per token. Keep Strength recovery selectable. Destruction follows warning and has bounded duration.
