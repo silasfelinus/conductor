@@ -88,6 +88,8 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      LATEST threat correction: automatic +1 on locations receiving no valid bid from any player at round end, not manual threat allocation. Preserve prior accumulated tokens, clearing choice and bounded warning/destruction. No accrual during destroyed state; test bypass and recovery.
+
       LATEST owner direction: implement shared player-distributed, persistent lane threat tokens; clear or reduce for Renown by visiting a space, escalate if ignored. Sealed threat placement applied after reward/clearing, visible counts and warned state changes at next round boundary. Prototype numerical thresholds in DECK-WORKSHOP.md; preserve access override powers and safe recovery.
 
       Owner power idea (2026-12-04 PT): "invisibility: can use occupied or destroyed draft locations as if they were available." Add an explicit typed activity-access override to the signature power experiment. An eligible invisible character may bid on the original activity and receive its ordinary reward despite occupation or destruction. Bypass does not clear the threat or repair the location for others. If multiple eligible players access the original activity, resolve their conflict with its fixed PvP attribute; no automatic victory, no hidden-bid information leakage, no extra reaction. Ordinary confrontation/repair remains available separately under the threat rules. Test occupied and destroyed cases, simultaneous eligible users, normal reward routing, save/replay, timing and CPU parity. Exact character assignment, tier, alignment faces and usage cap remain open; no generic additional power identity.
@@ -144,6 +146,8 @@ tasks:
     stakes: reversible
     depends_on: [t-003, t-004]
     note: >-
+      Compare shared-table neglected-location accrual versus per-seat unused-slot accrual. Measure coverage at 2/3/4 seats, intentional neglect/clear farming, wide bidding and starvation of threats. Do not force exactly three globally neglected locations.
+
       Compare one threat token per seat against fixed pool split across seats; test 2/3/4 seats, all-on-one placement, repeated targeting, threat clearing incentives, threat-farming, blocked/destroyed duration, snowball, viable recovery and optimal play. Measure Renown from clearing versus ordinary reward. Earlier one-threat cap is superseded as design assumption.
 
       Measure occupied/destroyed lane frequency and duration, player choices when their specialty is blocked, conflict rate, time to clear, payoff for clearing, and whether villain pressure can produce lockout or kingmaking. Compare one-threat cap with later escalation only after baseline fun.
@@ -252,6 +256,8 @@ tasks:
     stakes: reversible
     depends_on: [t-010]
     note: >-
+      LATEST: neglect-generated tokens instead of manually assigned tokens; independent henchmen appear at occupation thresholds, no automatic Renown for generating threats. Threats persist on visits unless actually cleared.
+
       LATEST: player-distributed threat tokens accumulate on multiple locations, not random fixed single hazard. Use independent level-2 henchman overlays when locations become occupied; retain minor threats as alternatives, no fixed villain pair. Do not spawn a henchman per token. Keep Strength recovery selectable. Destruction follows warning and has bounded duration.
 
       Owner clarification: henchmen are independent level-2 villain forms, Grand Villain level-3 villain. Mix and match from roster; no fixed mastermind-to-henchman mapping inherited from Villain Tactics. Minor threats independent. Existing crew imagery can inspire incidents only. See deck workshop.
