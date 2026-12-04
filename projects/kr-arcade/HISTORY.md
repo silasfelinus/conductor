@@ -1791,3 +1791,19 @@ worker/kr-arcade-t117-modes-d39e6 at f1cbd26c implements independent simultaneou
 
 kind_robots#6467 merged 22307003 at verified head c729cdb2, all substantive checks passed, actual Chromium job 144586976620 verified full-tour repeat, independent two seats, Classic Storm ending, daily determinism, persistent medals and 390/768/1440 captures. Catalog conductor#8395 merged 6f27e84d, all 22 latest checks passed. No deployment or physical playtest claimed.
 <!-- note:end t-117 -->
+
+## t-109 — Burrow Buddy depth slice 4: Together and endless
+
+<!-- note:begin t-109 -->
+CABINETS.md section 17, Burrow Buddy (Dig Dug riff), slice 4 of 4: Together and endless. The upgrade is "The Year Under the Garden". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug burrow-buddy). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Partial final slice on worker/kr-arcade-t109-coop-b719c at f8a1524b: independent two-seat input, shared terrain and resources, per-seat bubbles and objective movement, partner-safe turnip/slump warnings, second-seat collision checks and visual markers, registry maxPlayers, engine and Chromium coverage. Remaining co-op boss/escape scope audit, Deep Dig, Garden Time Trial, medals and final listing/catalog. Return to ready after green partial merge, not done. No local runtime or deployment verified.
+
+KR #6468 merged as 3322c734f8d378e1147b8409e3cfe34f008df5fa after all 11 exact-head workflows passed, including the continuous year replay and Chromium cabinet contract. Independent two-seat input and shared hazards landed. Partial t-109 remains open for co-op boss and Warm Deep audit, modes, medals and catalog acceptance; #6470 is a follow-on PR, not yet verified.
+
+Prior PRs #6468, #6470 and conductor#8396 verified merged green (18, 17 and 22 successful checks respectively). Final audit branch worker/kr-arcade-t109-acceptance-cc9e2 implements second-seat boss collisions, safe phase-reset handling, cooperative bubble state, shared-camera two-seat Warm Deep descent and escape, and focused tests for both-player exit/rumble, trial locks and medal persistence, plus Chromium screenshots. Requires exact-head green full solo campaign regression, engine and cabinet acceptance before done. No deployment or physical playtest verified.
+
+Final #6474 merged 7cd96d57 with 16 successful exact-head checks, no outstanding checks; all prior modes/catalog PRs green. Completed co-op finale and trial acceptance.
+
+KR #6474 merged 7cd96d57 after 16 exact-head successful checks (303aa683), completing two-seat finale, boss hazards, trial and medal acceptance. #6468, #6470 and conductor#8396 also merged green. Full solo replay and engine/cabinet checks green; no physical playtest or deployment claimed.
+<!-- note:end t-109 -->
