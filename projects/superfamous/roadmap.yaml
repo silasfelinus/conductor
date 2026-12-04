@@ -20,6 +20,8 @@ notes_from_silas: |
   Agent reading of the correction: "the no" is read as "the NPC". The friends list is a look only. A role is fixed once taken; no ranking, no cost for swapping, no reordering. Only a rare power, such as mind control, may swap roles. Every character has a level 1, 2 and 3 power. A character nobody plays leaves all three open for anyone to take. Target about 300 powers: 144 character powers plus about as many again. The earlier ranking and friend-dropping proposals are withdrawn.
   2026-12-03 PT (late afternoon, verbatim): "We should have a mechanic where allocating resources in draft to a friends role should upgrade it, and each npc should have an upgraded bonus if the role has been reinforced."
   Agent reading of the reinforcement message: a player may put Action Tokens from their bid on one of their own filled roles to reinforce it. Reinforcing is one permanent step, not a ladder of levels, and the role stays with the same character. Every character prints two lines per role: a base effect and a reinforced bonus that is a bigger version of the base. Draft cost is two tokens, uncontested like the Day Job. The Grand Villain slot cannot be reinforced. The cost and whether an uncontested token sink lowers the contest rate are for the simulation to settle.
+  2026-12-03 PT (16:53, verbatim): "Ok. So we need decks for the event draws. We need quests (which can come from prom of doom). All quests should have art. Decks should have things like drawing roles. I want a playable build of the vs mode. Can you make it happen?"
+  Agent reading of the decks and Versus message: the playable Versus build is owner-directed now and is built on one device: two to four seats, each a person or a CPU, with pass-and-play for several people. "Quests" is read as the quest cards players bid on, sourced from Prom of Doom, not the Daily Quests list. There is a quest deck of 30 cards, every one with existing Prom of Doom art, and an event deck of 38 cards: training, media, market and role draws (win one to draw three characters and keep one as that role). Event cards show interim existing plates; a 16-image event art round is authored and queues on merge. The match follows rules v0.1 with the changes the first simulation forced, listed in DESIGN-BRIEF.md. Online play, Legacy roles, the psychic read, the scheme archetypes and written level 2 and 3 powers are not in this build. The owner gate t-010 is unchanged: full content, production art and multiplayer still wait on Silas playing it.
   Agent reading: the design review is done (DESIGN-BRIEF.md) and the experiment is defined. Milestones m2 and m3 build that experiment with existing art only. t-010 is the hard owner gate; every production task waits on it and may be reshaped by it.
   Master issue: https://github.com/silasfelinus/kind_robots/issues/6475
   Design: DESIGN-BRIEF.md. Reuse: REUSE-AUDIT.md. First-filed draft: ISSUE-6475-ROUGH-DRAFT-2026-12-03.md.
@@ -49,7 +51,7 @@ milestones:
     weight: 20
     status: not-started
   - id: m7
-    title: "Front end, navigation and admin deck console (owner-directed 2026-12-03)"
+    title: "Front end, navigation, admin deck console and the playable Versus build (owner-directed 2026-12-03)"
     weight: 15
     status: in-progress
 tasks:
@@ -82,7 +84,7 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      Owner direction 2026-12-03 PT (late afternoon): a bid may put tokens on one of the bidder's own filled roles to reinforce it, once and for good. Draft cost two tokens, uncontested. The simulation reports how often bots reinforce and what it does to the contest rate. Owner correction 2026-12-03 PT (afternoon): a role is fixed once taken, with no ranking or swap cost, and a character nobody plays leaves their three powers open to take. Owner direction 2026-12-03 PT (DESIGN-BRIEF.md, Becoming someone): setup is the simultaneous power-and-affinity pick, and the engine models the three-form evolution track with the Power Row kept as a comparison variant. Pure seeded TypeScript in a new utils/superfamous namespace, sharing no code with the Villain Tactics or Slime City engines. Implement rules v0.1: origins, token curve, opportunity board, sealed bids with minimums, showdown formula, Plot Armor refund when uncontested, runner-up rewards, Grudges, tie to the villain, morality tiers, power row and eligibility, NPC draft and role effects, Doom, finale and scoring. Every rule variant in the brief is a switch. Unit tests and replay from a seed and command log.
+      Versus build 2026-12-03 PT (t-033): a first deterministic, seeded engine exists in kind_robots utils/superfamous/match.ts (sealed bids, showdowns, Plot Armor, Grudges, Doom, schemes, the finale, forms, awards, save and resume). Still to do here: the psychic read, open powers, the scheme archetypes and the rules variants. Owner direction 2026-12-03 PT (late afternoon): a bid may put tokens on one of the bidder's own filled roles to reinforce it, once and for good. Draft cost two tokens, uncontested. The simulation reports how often bots reinforce and what it does to the contest rate. Owner correction 2026-12-03 PT (afternoon): a role is fixed once taken, with no ranking or swap cost, and a character nobody plays leaves their three powers open to take. Owner direction 2026-12-03 PT (DESIGN-BRIEF.md, Becoming someone): setup is the simultaneous power-and-affinity pick, and the engine models the three-form evolution track with the Power Row kept as a comparison variant. Pure seeded TypeScript in a new utils/superfamous namespace, sharing no code with the Villain Tactics or Slime City engines. Implement rules v0.1: origins, token curve, opportunity board, sealed bids with minimums, showdown formula, Plot Armor refund when uncontested, runner-up rewards, Grudges, tie to the villain, morality tiers, power row and eligibility, NPC draft and role effects, Doom, finale and scoring. Every rule variant in the brief is a switch. Unit tests and replay from a seed and command log.
   - id: t-004
     milestone: m2
     title: "Author the experiment content as data"
@@ -92,7 +94,7 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      Owner direction 2026-12-03 PT: the level 1 power is each character's existing signature power; the experiment needs a small pool for second and third powers. Data only, existing names and art: about 24 powers with attribute and morality requirements where each changes a rule instead of adding a number, 12 NPCs with one effect each for Sidekick, Love Interest and Nemesis, about 24 opportunity cards with heroic and ruthless resolutions adapted from Prom of Doom patrol and case text, 3 grand villain schemes with distinct global modifiers, about 12 support cards and 6 award cards. Love Interest availability follows the existing relationship data and consent contract.
+      Versus build 2026-12-03 PT (t-033): a quest deck of 30 and an event deck of 38 exist as data with existing art, and all 48 characters carry typed role effects for Sidekick, Love Interest and Nemesis. Still to do here: the power pool for levels 2 and 3, the support market, the scheme archetypes and award cards beyond the three in the build. Owner direction 2026-12-03 PT: the level 1 power is each character's existing signature power; the experiment needs a small pool for second and third powers. Data only, existing names and art: about 24 powers with attribute and morality requirements where each changes a rule instead of adding a number, 12 NPCs with one effect each for Sidekick, Love Interest and Nemesis, about 24 opportunity cards with heroic and ruthless resolutions adapted from Prom of Doom patrol and case text, 3 grand villain schemes with distinct global modifiers, about 12 support cards and 6 award cards. Love Interest availability follows the existing relationship data and consent contract.
   - id: t-005
     milestone: m2
     title: "Implement the psychic read protocol and prove it leaks nothing"
@@ -112,7 +114,7 @@ tasks:
     stakes: reversible
     depends_on: [t-003, t-004]
     note: >-
-      Five bot styles (specialist, generalist, engine builder, fame rusher, villain hunter) and a harness for 10,000 seeded four-player games per variant, plus two- and three-player runs. Compare the variants named in the brief (Clash die, Plot Armor refund, tie rule, board size, Credits on or off, three slots or five). Tune toward the pass marks in the brief and write SIM-REPORT.md with the numbers, the chosen rules, what failed and what to cut. If no variant passes, say so plainly and propose the redesign before any interface work.
+      Versus build 2026-12-03 PT (t-033): first numbers exist from 150 games per seat count with one bot style (DESIGN-BRIEF.md, The playable Versus build). They are a smoke test, not this task: the five bot styles, the 10,000-game runs, the variants and SIM-REPORT.md are all still to do. Known miss to start from: antihero winners are near zero. Five bot styles (specialist, generalist, engine builder, fame rusher, villain hunter) and a harness for 10,000 seeded four-player games per variant, plus two- and three-player runs. Compare the variants named in the brief (Clash die, Plot Armor refund, tie rule, board size, Credits on or off, three slots or five). Tune toward the pass marks in the brief and write SIM-REPORT.md with the numbers, the chosen rules, what failed and what to cut. If no variant passes, say so plainly and propose the redesign before any interface work.
   - id: t-007
     milestone: m3
     title: "Design the one-screen tabletop for desktop, tablet and phone"
@@ -122,7 +124,7 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      Owner direction 2026-12-03 PT: lay the match out as a profile page (DESIGN-BRIEF.md, The profile page). The player's tableau is their profile, roles are the Top Friends list, headlines post as comments and the opportunity board is the bulletin space. Layout studies where the board is the interface: opportunity grid, own tableau (attribute badge, four powers, three roles, three support cards, four counters, morality dial), collapsed opponent strips, token placement, sealed reveal and showdown states. Must read at 390 px wide without sideways scrolling and need no menus during play. Uses the concept images once Silas attaches them to the master issue.
+      Versus build 2026-12-03 PT (t-033): the built match is a plain single-column board, not the profile-page tabletop this task designs. Owner direction 2026-12-03 PT: lay the match out as a profile page (DESIGN-BRIEF.md, The profile page). The player's tableau is their profile, roles are the Top Friends list, headlines post as comments and the opportunity board is the bulletin space. Layout studies where the board is the interface: opportunity grid, own tableau (attribute badge, four powers, three roles, three support cards, four counters, morality dial), collapsed opponent strips, token placement, sealed reveal and showdown states. Must read at 390 px wide without sideways scrolling and need no menus during play. Uses the concept images once Silas attaches them to the master issue.
   - id: t-008
     milestone: m3
     title: "Build the first playable CPU match on an unlisted route"
@@ -132,7 +134,7 @@ tasks:
     stakes: reversible
     depends_on: [t-005, t-006, t-007]
     note: >-
-      One human against one to three CPUs for a full eight rounds on a single screen, using the tuned rules and the experiment content. Tokens are picked up and placed, bids reveal together, showdowns play as a three-beat comic panel written from templates by what decided them, and the game ends in a text dossier of the finished hero built only from the game log. Existing verified art only; no new renders, no entry in public navigation, no change to any predecessor route or save.
+      Versus build 2026-12-03 PT (t-033): a playable match exists ahead of this task at the owner's direction, on the listed front end. This task remains the tuned version: token pick-up and placement, comic-panel showdowns and the text dossier are not built. One human against one to three CPUs for a full eight rounds on a single screen, using the tuned rules and the experiment content. Tokens are picked up and placed, bids reveal together, showdowns play as a three-beat comic panel written from templates by what decided them, and the game ends in a text dossier of the finished hero built only from the game log. Existing verified art only; no new renders, no entry in public navigation, no change to any predecessor route or save.
   - id: t-009
     milestone: m3
     title: "Play it adversarially and write the experiment report"
@@ -358,7 +360,7 @@ tasks:
     passes: 0
     stakes: reversible
     note: >-
-      Owner direction 2026-12-03 PT (afternoon): each form names its level of power, and other characters' powers show as open to grab. Owner-directed 2026-12-03 PT, not gated by t-010. In review: built in kind_robots pull request 6477 (open, not merged, not deployed). The profile deals a hand of three powers and two affinities; picking one of each makes the player that character, with their signature power at level 1 and draft starting attributes. A three-form strip previews Nobody, Rising Star and Superfamous by alignment using existing portraits; second-form portraits are marked as needed. Stat goals and attribute numbers are drafts until the simulation sets them. Not yet seen in a browser by an agent.
+      Seen in a browser 2026-12-03 PT: an agent saw the profile page render at 1280 px with the starter box and the Top 4 list; the pick on the profile was not clicked through. Owner direction 2026-12-03 PT (afternoon): each form names its level of power, and other characters' powers show as open to grab. Owner-directed 2026-12-03 PT, not gated by t-010. In review: built in kind_robots pull request 6477 (open, not merged, not deployed). The profile deals a hand of three powers and two affinities; picking one of each makes the player that character, with their signature power at level 1 and draft starting attributes. A three-form strip previews Nobody, Rising Star and Superfamous by alignment using existing portraits; second-form portraits are marked as needed. Stat goals and attribute numbers are drafts until the simulation sets them. Not yet seen in a browser by an agent.
   - id: t-032
     milestone: m7
     title: "Evolution art pilot: one character through three forms"
@@ -368,3 +370,21 @@ tasks:
     stakes: reversible
     note: >-
       Owner-directed 2026-12-03 PT. Authored as art/EVOLUTION-PILOT-ROUND-1.yaml: Backdraft in four portraits (first form, second form, hero and villain third forms), auto_submit. Nothing is rendered or curated yet. Curate, show Silas, and use the result to scope the full form art in t-021, which stays behind t-010.
+  - id: t-033
+    milestone: m7
+    title: "Playable Versus build with quest and event decks"
+    status: review
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Owner-directed 2026-12-03 PT (16:53), not gated by t-010. In review: built in kind_robots pull request 6477 (open, not merged, not deployed). An agent played it in a headless browser at 1280 and 390 px wide: a three-seat match against two CPUs through all eight rounds with a reload in the middle, and the first round of a two-person pass-and-play match. Nothing scrolled sideways at 390 px. Versus on the Superfamous front end plays a full eight-round match on one device for two to four seats, each a person or a CPU. Quest deck of 30 from Prom of Doom, every card with existing art. Event deck of 38: 18 training, 9 role draws, 6 media, 5 market. Rules, the changes from rules v0.1 and the first simulation numbers are in DESIGN-BRIEF.md (The playable Versus build). Not in the build: online play, Legacy roles, the psychic read, scheme archetypes, written level 2 and 3 powers, the support market. Review should play it at two, three and four seats and on a phone-width screen.
+  - id: t-034
+    milestone: m7
+    title: "Event deck art round: one plate per kind of event card"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Owner-directed 2026-12-03 PT with the Versus build. Authored as art/EVENT-DECK-ROUND-1.yaml: 16 plates (three role draws, six trainings, two media, two market, the Day Job, the scheme, the Final Confrontation), auto_submit. Nothing is rendered or curated yet. Curate, then bind the delivered plates in kind_robots utils/superfamous/events.ts in place of the interim Prom of Doom plates. Quest cards already have art and are not part of this round.

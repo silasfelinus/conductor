@@ -180,6 +180,68 @@ One caution, in the spirit of not overcomplicating: 300 powers must not be 300 r
 
 **Art.** Five portraits per character cover it: first form, second form, hero and villain third forms, and the existing partner portrait. Forms one and three mostly exist in the older style. The 48 second-form portraits do not exist (96 if the second form also splits by morality; recommendation: it does not, the first costume is the same whichever way you lean). Redrawing every form in the new style is 240 renders, which is mass art and stays behind t-010. A four-image pilot of one character (art/EVOLUTION-PILOT-ROUND-1.yaml) tests the look now.
 
+## The playable Versus build (owner direction, 2026-12-03)
+
+Silas, 2026-12-03 PT: "Ok. So we need decks for the event draws. We need quests (which can come from prom of doom). All quests should have art. Decks should have things like drawing roles. I want a playable build of the vs mode. Can you make it happen?"
+
+This is built now in Kind Robots (roadmap t-033) and does not replace the experiment: it is the first thing to play, and the simulation and the tuned playable (t-006, t-008) still follow. "Quests" is read as the quest cards players bid on. An agent played it in a headless browser at 1280 and 390 px wide: a three-seat match against two CPUs through all eight rounds with a reload in the middle, and the first round of a two-person pass-and-play match. Nothing scrolled sideways at 390 px.
+
+**The decks.**
+
+- Quest deck, 30 cards, five per attribute. Each has a title, a line of text, a Renown value of 2 or 3, a heroic and a ruthless ending, and its own existing Prom of Doom art (encounters, incidents and districts). No two quests share an image.
+- Event deck, 38 cards: 18 training (three per attribute), 9 role draws (three each for Sidekick, Love Interest and Nemesis), 6 media and 5 market. Event cards show interim existing plates until the event art round (t-034) is curated.
+- A role draw is an event card. Win it to draw three characters and keep one in that role; it needs at least two tokens. If the role is already filled the winner takes 1 Renown instead.
+- The scheme sits on the board every round and the Final Confrontation replaces it in round eight.
+
+**The match as built.** Two to four seats, each a person or a CPU, on one device; several people pass the device behind a cover screen. Each seat picks a starter from a hand of six. Eight rounds with 3, 3, 4, 4, 5, 5, 6, 6 tokens. Each round shows the scheme, two quests and one event per seat. A sealed bid is tokens per card, Plot Armor per card, Plot Armor bought at 2 Credits each and one optional reinforce for two tokens. Leftover tokens work the Day Job.
+
+**Where the build departs from rules v0.1, and why.**
+
+| Rules v0.1 | As built | Why |
+| --- | --- | --- |
+| Players + 3 opportunity cards | Seats + 2 cards (two quests, one event per seat), plus the scheme | With players + 3 only 19 to 34% of claimed cards were contested |
+| Origin cards at setup | The starter pick from a hand of six | Later owner direction (Becoming someone) |
+| One opportunity type with tags | Quests and events are two decks | Owner direction: quests have their own deck and art |
+| Training raises the printed attribute | The winner may raise the printed attribute or their own power's attribute | The Superfamous form was nearly out of reach otherwise |
+| Scheme threshold unspecified | Half the seats rounded up, plus one every three rounds | Schemes were thwarted only 20% of the time and Doom ran to 10 |
+| Finale threshold grows with Doom | Seats times (2 + half of Doom), Plot Armor counts 4 | Evens the stop rate across seat counts |
+| Role effects as free text | Eight typed effects by the character's attribute, each with a bigger reinforced version | The text on the card is generated from what the engine does |
+| Nemesis as a modifier | The Nemesis shows up once a round on a card of their attribute and must be beaten | Makes the role an event at the table, not a number |
+| Powers change a rule | One placeholder pattern: extra Clash dice by power level | The 300-power pool is not written yet |
+| Seats keep the player's name | Every seat is named for the character they picked, with a You or Player badge | Headlines read in the third person |
+| Discovery, support market, psychic read, scheme archetypes | Not in the build | Scope of a first playable |
+
+**First simulation numbers.** 150 CPU-only games per seat count, one bot style. This is a smoke test, not the t-006 simulation.
+
+| Measure | 2 seats | 3 seats | 4 seats | Brief's mark |
+| --- | --- | --- | --- | --- |
+| Claimed cards that were contested | 47% | 57% | 61% | 30 to 60% |
+| Winner was not leading after round five | 23% | 46% | 37% | at least 25% |
+| Hero-tier winners | 53% | 59% | 49% | at least 20% |
+| Villain-tier winners | 46% | 41% | 43% | at least 20% |
+| Antihero winners | about 1% | about 0% | about 8% | at least 20% |
+| Tied for first | 5% | 6% | 7% | |
+| Quests nobody bid on, per game | 1.8 | 1.3 | 1.1 | |
+| Doom at the end | 7.2 | 8.3 | 8.9 | |
+| Villain stopped | 54% | 58% | 62% | |
+| Schemes thwarted | 45% | 37% | 40% | |
+| Reinforces per seat | 0.86 | 0.90 | 0.97 | |
+| Roles filled per seat | 1.2 | 1.3 | 1.4 | |
+| Winner's Renown | 41.9 | 36.0 | 34.1 | |
+| Reached Rising Star | 95% | 94% | 94% | |
+| Reached Superfamous | 46% | 47% | 55% | |
+
+**What the numbers say.**
+
+- Antihero is a losing place to finish. The Paragon and Notorious awards and the finale both pay for an extreme, and nothing pays for the middle. This fails the brief's mark and is the first thing for t-006 to fix.
+- A seat fills only one or two of its three roles in a game, so the Top Friends list is rarely full. More role draws, or a cheaper one, is the obvious test.
+- Reinforcing happens about once per seat, so the two-token cost is neither ignored nor automatic.
+- The winner's Renown falls as seats rise while the spread between first and last grows.
+- Putting one token on every card beat the first CPU in 71% of two-seat games. The CPU now plays wide in about four rounds in ten. That removes the edge at three and four seats (23% and 21% of wins, level with the same seat using the CPU's own bids) and leaves some at two seats (55% against 35%). 300 games per case. Two-seat play is the weakest table and needs its own look.
+- Rising Star arrives in almost every game, often by round three. Any attribute at 3 may be too cheap a goal.
+- Two marks sit at the edge: the two-seat comeback rate is 23% against a mark of 25%, and four-seat contests are 61% against a ceiling of 60%. With 150 games each, both are within noise.
+- One bot style cannot say whether any strategy dominates. No claim is made about the bot-style marks or the attribute marks.
+
 ## Decisions for Silas
 
 Nothing below blocks the experiment; each is a recommendation that stands unless redirected.
@@ -196,6 +258,10 @@ Nothing below blocks the experiment; each is a recommendation that stands unless
 10. Powers are offered in a short face-up row per level; Discovery cards go, since forms now grant powers.
 11. The second form looks the same for heroes and villains; only the third form splits by morality.
 12. Reinforcing a role is one permanent step for two tokens, uncontested, and the Grand Villain slot is excluded. The simulation tunes the cost.
+13. The board is seats + 2 cards, not players + 3, on the first simulation's evidence.
+14. Quests and events are two decks, and a role draw is an event card.
+15. Antihero winners are near zero in the first simulation. Recommended: an award for the middle of the morality track, tested in t-006, before any other change.
+16. Two-seat games reward spreading one token everywhere. Recommended: a smaller board at two seats, tested in t-006.
 
 ## Baseline standard
 

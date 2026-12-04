@@ -18,7 +18,7 @@ Built in Kind Robots pull request 6477 (open, not merged, not deployed):
 | --- | --- | --- |
 | Title | `/play/superfamous` | Working. A profile page with a Top Friends list. Placeholder splash until the art round is curated. |
 | Standard Game | title menu | Placeholder showing the plan. |
-| Versus | title menu | Placeholder showing the plan. |
+| Versus | title menu | Playable on one device (t-033): two to four seats, each a person or a CPU, a full eight rounds with the quest and event decks. Online play is still planned. |
 | Legacy | title menu | Placeholder showing the plan. |
 | NPC Deck | title menu | Working preview: 48 NPC profiles, six roles each, draw three, add to Top Friends. |
 | Daily Quests | title menu | Placeholder showing the first quest list. |
@@ -78,6 +78,11 @@ are the existing 48-character identity art and need no new work.
 
 Evolution pilot: [art/EVOLUTION-PILOT-ROUND-1.yaml](art/EVOLUTION-PILOT-ROUND-1.yaml), four portraits of one
 character (Backdraft) through the three forms, to judge the look before the rest are drawn.
+
+Event deck round: [art/EVENT-DECK-ROUND-1.yaml](art/EVENT-DECK-ROUND-1.yaml), sixteen plates, one per kind of
+event card (three role draws, six trainings, two media, two market) plus the Day Job, the scheme and the
+Final Confrontation. Until they are curated and bound in `utils/superfamous/events.ts`, event cards show
+existing Prom of Doom plates. The thirty quest cards already use existing Prom of Doom art, one image each.
 
 Later art, all behind t-010: second-form portraits for the other 47 characters, any redraw of the existing forms, power cards, opportunity cards, scheme cards, comic
 covers for the dossier, achievement badges.
@@ -210,7 +215,8 @@ picks the task up and makes the change in a pull request.
 
 ## What comes next
 
-1. Curate the art round and bind the chosen images (t-027).
-2. Run the paper proof and the bot simulation (m2), then the first playable (m3).
-3. Owner gate t-010 on whether the game is fun enough to produce.
-4. After the gate: the audio layer, live quests and achievements, Versus, Legacy.
+1. Curate the art rounds and bind the chosen images (t-027, t-034).
+2. Play the Versus build (t-033) and fix what it shows.
+3. Run the paper proof and the bot simulation (m2), then the tuned first playable (m3).
+4. Owner gate t-010 on whether the game is fun enough to produce.
+5. After the gate: the audio layer, live quests and achievements, online Versus, Legacy.
