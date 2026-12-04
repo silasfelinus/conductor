@@ -50,8 +50,9 @@ process.stdout.write(JSON.stringify(out))
 """
 
 
-def rows(project: str | None) -> list[dict]:
-    data = yaml.safe_load((ROOT / "projects" / "art-prompts.yaml").read_text())
+def rows(project: str | None, data: dict | None = None) -> list[dict]:
+    if data is None:
+        data = yaml.safe_load((ROOT / "projects" / "art-prompts.yaml").read_text())
     found = []
     for row in data.get("requests") or []:
         if str(row.get("status", "pending")).strip().lower() not in ACTIVE:
