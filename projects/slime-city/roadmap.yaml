@@ -1801,3 +1801,36 @@ tasks:
       Owner playtest feedback 2026-12-03 PT: preserve the existing good tutorial, but deliver it through one recognizable existing Slime City character, preferably a mercenary or Meat Exchange character. Choose one whose personality suits the guide; give them consistent original portraits with several distinct emotions (neutral, pleased, concerned, surprised, for example) matched to tutorial beats and a characterful voice without losing mechanical clarity. Reuse suitable existing art or queue consistent variants through the approved Slime City art pipeline. Verify delivered assets and tutorial readability, accessibility, and single-screen presentation; queued art alone is not completion. No public release or deployment authorization.
 
       Auditor Prime Gilt narrates every tutorial step, reusing four existing original boss portraits (ArtImages 267988–267991, ArtJobs 67331–67334) with authored mood-specific lines. Existing instructions and lesson rules preserved. CI and rendered tutorial QA pending.
+
+  - id: t-111
+    milestone: m4
+    title: 'Separate the VS crew and CPU console from active games'
+    status: review
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    implementation_pr: 'silasfelinus/kind_robots#6479'
+    updated: '2026-12-04T01:30:00Z'
+    note: >-
+      Owner feedback 2026-12-03 PT. Six equal-width image-only faction buttons in one row;
+      separate Active Games view with actionable count; CPU action inside faction showcase;
+      retain shared deck, resume, challenges and lock semantics. Each power gets actual
+      rules, overcharge, tactical advice and a distinct interim illustration. PR #6479
+      is open; CI and rendered device QA pending. Dedicated art delivery is t-112.
+
+  - id: t-112
+    milestone: m4
+    title: 'Generate, curate and wire six unique signature power illustrations'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    updated: '2026-12-04T01:30:00Z'
+    note: >-
+      Owner feedback 2026-12-03 PT. Six original Krea 2 paintings requested in
+      projects/slime-city/art/VS-SIGNATURE-POWERS-2026-12-03.yaml; priority 1000, auto-submit.
+      Verify actual ArtJob and ArtImage delivery, curate all six, and wire them
+      into VS power links and descriptions in place of interim card art. Check
+      small thumbnails and enlarged dialogs on mobile and desktop. No mechanics changes.
