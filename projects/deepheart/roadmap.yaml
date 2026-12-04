@@ -8,8 +8,9 @@ goal: >-
   Deepheart: a saga-tier party dungeon crawler on the Playbook Kit in Kind Robots. Delve three layers with a hero and one to three companions from a 50-character preset roster; puzzle, treasure, combat, choice and campfire rooms; supports and romances that depend on the party; role and pair synergies with a party optimizer; multiple endings with painted plates; main-game standard (title screen, settings, save/load, 12+ achievements, scrapbook, customizable hero, replay hooks); every picture rendered; then playtest.
 notes_from_silas: |
   Silas, 2026-11-16 PT: New dungeon crawler project game. User can delve into a three layer dungeon with one or more companions. Traditional dungeon dwelling aesthetic. Romance options depending on party. Presets with romances and supports, romanceable or not, should encompass the majority of the variety, start with 50 or so players and companions, then try to optimize based on special combinations, roles, etc. include rooms based on puzzles, simple treasures, combats, choice rooms with special endings, etc. / To confirm and align: all our games should have a GitHub project issue, which functions as the roadmap, and this project will start on kind robots as high priority. The goal is to fully complete it, including art and everything, at which point it will be marked as ready for human testing, and then swapped to playtest mode on kind robots with normal priority. For now though, like all our games, we want: achievements, save load, art first design, front end, multiple endings, scrapbook like system, multiple characters, etc
-# Playtest-readiness requirements: docs/agents/main-game-standard.md (project acceptance ownership).
   2026-12-04 PT: Owner requested a multiplayer Dominion-like dungeon deckbuilder with hand combat, buying/evolving decks, deeper floors and loot/XP competition, plus a separate Slay the Spire-inspired solo run sharing card evolution. Keep the existing Classic Solo experience. Seed varied characters, monsters and events. Reuse the Space Couch shared multiplayer foundation. See MULTIPLAYER-BRIEF.md. New finite development phase; no removal of original progress.
+  Owner clarification (2026-12-04 PT): Asynchronous play with CPU and/or humans and strong art-first play design are core requirements, not optional polish. Every online match supports any valid mixture of human and CPU seats, including one human plus CPUs. Durable turn state and turn inbox distinguish your turn/waiting/finished; CPU turns advance without requiring another human online; save after every accepted action and resume across devices/days. Show a concise visual recap of missed actions, then the next legal choices; never require all participants online simultaneously. The first playable board is an art-led single-screen game, not a web-app layout. Use original delivered painted assets, large readable art-led game pieces and controls, no SVG art, clipping or page scroll; verify phone/tablet/desktop. Design and verify this from the first playable slice.
+# Playtest-readiness requirements: docs/agents/main-game-standard.md (project acceptance ownership).
 
 milestones:
   - id: m1
@@ -356,6 +357,8 @@ tasks:
     depends_on: [t-022, t-023]
     source: silas-2026-12-04
     note: >-
+      First playable board must be a polished art-led viewport experience with delivered art, no web-app or SVG art, no clipped cards or controls.
+
       Build full-screen art-first Classic Solo, Solo Delve, CPU versus, Online and menu; playable hand, market, enemies, depth and opponents, card details and tier previews. Admin content/art review; no placeholder sets in final.
 
   - id: t-025
@@ -367,6 +370,8 @@ tasks:
     depends_on: [t-020, t-022, t-024]
     source: silas-2026-12-04
     note: >-
+      Verify any valid mixed human/CPU seating asynchronously, CPU progression while humans offline, durable action resume, turn inbox and visual recap; no simultaneous human presence.
+
       Use game-of-captains/t-053 shared online service once merged; if pending, wait on that dependency and work independent tasks, do not implement duplicate. Validate invite/resume/rematch, hidden hands and markets, revisions, CPU parity and two authenticated players.
 
   - id: t-026
@@ -389,4 +394,6 @@ tasks:
     depends_on: [t-019, t-024, t-025, t-026]
     source: silas-2026-12-04
     note: >-
+      Require asynchronous mixed-seat tests and art-first viewport verification before playtest.
+
       Verify Classic Solo save compatibility, competitive CPU/human game and solo run, quests, achievements, sound, tutorials, resume and viewport layout. Return to playtest/normal and close master issue only after all production/QA tasks complete.
