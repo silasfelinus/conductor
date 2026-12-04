@@ -86,6 +86,8 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      Latest owner direction 22:48: replace action-token reinforcement with Rizz-funded role levels; lifetime budget = Rizz, level 2 at 1 point and level 3 at 3 total as prototype thresholds. Standard implementation in kind_robots#6495. Preserve sealed bids and old saves. Test before tuning.
+
       Owner approved 2026-12-03 evening: players must be able to acquire new powers, with the extent unresolved. Compare native evolution plus same-tier borrowing against a bounded flex-slot variant; do not treat native-only as the final design. Retain the 144 identities and both faces, no new generic pool.
 
       Latest scope: native three-tier tracks with two alignment faces only; bounded borrowing is a test variant, no generic pool, and never more than three active powers. Replace the generic dice pattern with typed signature effects. SIGNATURE-EVOLUTION.md. Versus build 2026-12-03 PT (t-033): a first deterministic, seeded engine exists in kind_robots utils/superfamous/match.ts (sealed bids, showdowns, Plot Armor, Grudges, Doom, schemes, the finale, forms, awards, save and resume). Still to do here: the psychic read, open powers, the scheme archetypes and the rules variants. Owner direction 2026-12-03 PT (late afternoon): a bid may put tokens on one of the bidder's own filled roles to reinforce it, once and for good. Draft cost two tokens, uncontested. The simulation reports how often bots reinforce and what it does to the contest rate. Owner correction 2026-12-03 PT (afternoon): a role is fixed once taken, with no ranking or swap cost, and a character nobody plays leaves their three powers open to take. Owner direction 2026-12-03 PT (DESIGN-BRIEF.md, Becoming someone): setup is the simultaneous power-and-affinity pick, and the engine models the three-form evolution track with the Power Row kept as a comparison variant. Pure seeded TypeScript in a new utils/superfamous namespace, sharing no code with the Villain Tactics or Slime City engines. Implement rules v0.1: origins, token curve, opportunity board, sealed bids with minimums, showdown formula, Plot Armor refund when uncontested, runner-up rewards, Grudges, tie to the villain, morality tiers, power row and eligibility, NPC draft and role effects, Doom, finale and scoring. Every rule variant in the brief is a switch. Unit tests and replay from a seed and command log.
@@ -120,6 +122,8 @@ tasks:
     stakes: reversible
     depends_on: [t-003, t-004]
     note: >-
+      Include relationship upgrade rate, Rizz-first win rate, role tier distribution, action contest rate and alternative thresholds in balance report. Compare lifetime budget against a bounded periodic version only if needed.
+
       Versus build 2026-12-03 PT (t-033): first numbers exist from 150 games per seat count with one bot style (DESIGN-BRIEF.md, The playable Versus build). They are a smoke test, not this task: the five bot styles, the 10,000-game runs, the variants and SIM-REPORT.md are all still to do. Known miss to start from: antihero winners are near zero. Five bot styles (specialist, generalist, engine builder, fame rusher, villain hunter) and a harness for 10,000 seeded four-player games per variant, plus two- and three-player runs. Compare the variants named in the brief (Clash die, Plot Armor refund, tie rule, board size, Credits on or off, three slots or five). Tune toward the pass marks in the brief and write SIM-REPORT.md with the numbers, the chosen rules, what failed and what to cut. If no variant passes, say so plainly and propose the redesign before any interface work.
   - id: t-007
     milestone: m3
@@ -184,6 +188,8 @@ tasks:
     stakes: reversible
     depends_on: [t-010]
     note: >-
+      Latest owner direction: three effect levels for each personal NPC role, funded by Rizz rather than Action Tokens. No Grand Villain upgrade. Standard pattern implementation in kind_robots#6495 is provisional; every character needs distinct authored role tiers, and approved Legacy roles need parity. No new relationship meter.
+
       Owner direction 2026-12-03 PT (late afternoon): every character prints a base effect and a reinforced bonus for each role. Thirty draft reinforced lines by attribute and role are in the Kind Robots deck as placeholders. Every roster character gets an effect for each approved role and a grand villain twist, with role labels that follow morality. Nemesis effects are symmetric, announced before bids and limited in use; each nemesis can be cashed in with a final showdown. Add the remaining roles if the owner approves them. Pair bonuses come from the authored rival and partner data. Consent and compatibility follow the narrator contract.
   - id: t-013
     milestone: m4
