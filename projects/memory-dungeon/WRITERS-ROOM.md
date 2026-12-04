@@ -1,6 +1,6 @@
 # Memory Dungeon · Writer's Room
 
-> **Current, 30 October 2026. Internal spoilers.** Start here, not in `roadmap.yaml`. Four paired character acts followed by four interlocking crossover worlds, **twelve overworlds total**. The game must never advertise the internal count to players. This page is a writing/navigation surface; links distinguish authored source from pitches.
+> **Current, 4 December 2026. Internal spoilers.** Start here, not in `roadmap.yaml`. Four paired character acts followed by four interlocking crossover worlds, **twelve overworlds total**. The game must never advertise the internal count to players. This page is a writing/navigation surface; links distinguish authored source from pitches.
 
 ## The thirty-second pitch
 
@@ -36,14 +36,13 @@ A researcher is tricked into swapping lives with fey changeling Morrow. In a dan
 | **Act III: Scylla** | e05 · Days before the sisters' landward escape | e06 · A rewritten mermaid kingdom |
 | **Act IV: Vesper** | e07 · Hoshimori, their childhood home | e08 · Recursive, grotesque yōkai nightmare |
 
-After Act IV, **e09–e12 are one connected finale**, not two more original/dark pairs: revisit Briar with **playable Pip**, Earth with Morrow, the sea with **playable Char**, and Hoshimori with Vesper. Scylla and the displaced researcher remain essential characters. Char's death in e04 is **conditional**; do not erase her witnessed death by casually switching viewpoint. She can be played in a branched future or time-displaced context with an explicit, authored causal explanation.
+After Act IV, **e09–e12 are one connected finale**, not two more original/dark pairs: revisit Briar with **playable Rowan**, Earth with Morrow, the sea with **Char if she survived e04, otherwise Scylla**, and Hoshimori with Vesper. Pip is a separate courier companion. Char's death in e04 is **conditional** and remains a real loss. The runtime `memoryLeadFor` chooses Scylla on the lost branch; younger Char's agency in e05/e06 does not retroactively undo that death.
 
 ## What's actually built?
 
-- **Implemented:** Briar and Dark Briar 64-site content, the paired House experiences, relevant story and Chronicle code; Hoshimori e07's **64-site warm map and 21 of 36 Red Oven rooms** in Kind Robots source. Art delivery and device QA have independent status.
-- **Partially written in source:** 12-world registry and branching/recovery logic are being revised; code PR and CI must verify before claiming merged.
-- **Pitch only:** e03–e06 full maps, e08 full dark playable map, and e09–e12 crossover maps; some e08 first-site briefs and several original scenes exist as **documents**, not runnable stages.
-- **Not complete:** 32 distinct complete endings, four full finale maps, 15 remaining warm Oven rooms, dark Oven, all new art media, adversarial end-to-end QA.
+- **Implemented and tested:** all twelve 64-site overworlds, twelve 36-room dungeons, six-panel opening, four connected finale stages, eight earned finale fragments and 32 reachable core ending identities. Merged Kind Robots PRs #5405–#5408 and #6504. Contract Tests run [47320124915](https://github.com/silasfelinus/kind_robots/actions/runs/47320124915) verified map graphs, dungeon routes, replay and all endings; browser run [47320124819](https://github.com/silasfelinus/kind_robots/actions/runs/47320124819) verified 56 seeded early-world journeys and interruption cases.
+- **Artwork:** read-only [audit 47327242132](https://github.com/silasfelinus/conductor/actions/runs/47327242132) verified ArtImage receipts for 752 historical, 777 early choice and 3,087 final-batch requests. Receipts are not fresh URL probes or visual curation.
+- **Remaining acceptance:** dedicated collectible deck/photograph coverage, optional writer-packet integration, main-game standard gaps and final integrated device review. Follow [roadmap.yaml](roadmap.yaml) and the [reconciliation index](RECONCILIATION-2026-12-03.md), not historical pitch counts. Master issue #4136 remains open.
 
 ## The source-of-truth rule
 
