@@ -1838,11 +1838,8 @@ tasks:
   - id: t-113
     milestone: m4
     title: 'Standalone Slime City install identity and direct launch'
-    status: review
-    owner: worker
-    claimed_by: 20261204-slime-city-t113-chat-6f32c91b
-    claimed_at: '2026-12-04T11:57:46.234Z'
-    updated: '2026-12-04T11:59:14.515Z'
+    status: ready
+    updated: '2026-12-04T22:02:27.986Z'
     stakes: reversible
     passes: 0
     depends_on: []
@@ -1851,6 +1848,8 @@ tasks:
       Owner-directed 2026-12-04 PT. Implement a distinct app manifest/identity, original raster icon and launch path using existing PWA infrastructure; preserve Kind Robots PWA and private-cache boundaries. Verify installability, direct launch, guest/account flow. See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
 
       Initial standalone identity implementation staged at kind_robots commit 933ad563cb2307c72b81ecdfe94e4cdf2da2dc78. Uses existing original preview artwork transformed through Nuxt IPX; live icon dimensions, install flow and app chrome remain to verify, so this is a partial slice of t-113.
+
+      Kind Robots #6513 merged at 89b478327b95df4440308d91f049788337e22d73; latest head checks all passed or skipped. Manifest foundation landed; standalone navigation, icon delivery and browser installation/account QA remain.
 
   - id: t-114
     milestone: m4
