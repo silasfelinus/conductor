@@ -1834,3 +1834,87 @@ tasks:
       Verify actual ArtJob and ArtImage delivery, curate all six, and wire them
       into VS power links and descriptions in place of interim card art. Check
       small thumbnails and enlarged dialogs on mobile and desktop. No mechanics changes.
+
+  - id: t-113
+    milestone: m4
+    title: 'Standalone Slime City install identity and direct launch'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-04 PT. Implement a distinct app manifest/identity, original raster icon and launch path using existing PWA infrastructure; preserve Kind Robots PWA and private-cache boundaries. Verify installability, direct launch, guest/account flow.
+      See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
+
+  - id: t-114
+    milestone: m4
+    title: 'Shared app-ready client and secure cross-platform session'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-113]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-04 PT. Audit SSR and API dependencies; prepare bundled client shell, shared account/save/PvP backend, native lifecycle, deep links, safe areas, touch and keyboard, auth and reconnect tests.
+      See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
+
+  - id: t-115
+    milestone: m4
+    title: 'Android APK and Google Play AAB build pipeline'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-114]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-04 PT. Deliver reproducible Android debug APK and AAB build configuration, emulator/install smoke evidence, app icon/splash and lifecycle. No signing secrets or Play submission.
+      See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
+
+  - id: t-116
+    milestone: m4
+    title: 'iOS and iPadOS native build and TestFlight preparation'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-114]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-04 PT. Deliver native iOS project, macOS CI simulator build and tests, app-specific functionality and signing/archive recipe. Physical signing and TestFlight upload remain owner-gated.
+      See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
+
+  - id: t-117
+    milestone: m4
+    title: 'Windows standalone MSIX package and install tests'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-113]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-04 PT. Package branded PWA as MSIX for Windows 10/11; verify installation, Start menu, resizing, full screen and uninstallation. No store submission or certificate purchase.
+      See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
+
+  - id: t-118
+    milestone: m4
+    title: 'Cross-platform end-to-end gameplay and account QA'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-115, t-116, t-117]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-04 PT. Verify account, cards, deck, Meat, Tower, CPU, PvP, cross-device reconnect, offline recovery, updates, security and device layouts across target platforms. Record real builds and test evidence.
+      See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
+
+  - id: t-119
+    milestone: m4
+    title: 'Private app distribution handoff and release readiness'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-118]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-04 PT. Provide internal artifact links, reproducible versioning, store metadata drafts, privacy/review checklist and exact remaining human signing/release gates. Do not publish or mark signed artifacts delivered without evidence.
+      See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
