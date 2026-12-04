@@ -175,3 +175,51 @@ Resolve the event after the ordinary armor reward (prototype +2). Draw one per s
 | last-call-argument / A Point of Principle | Two regulars are arguing about whether a villain can do something good without becoming a hero. One of them asks what you think. | Choose an answer for flavor only; no morality change for a declared opinion. Actual deeds determine alignment. |
 
 Keep Last Call distinct from Social Networking: NPC recruitment is rare, not a reliable replacement for the NPC deck. Keep it distinct from Explore the Unknown: uncanny atmosphere and human interactions, not routine power discovery. Limit high-value extra outcomes; if gear and recruiting make the bar dominant, reduce frequency or introduce voluntary opportunity costs without taking away the guaranteed armor. No mandatory minigames, extra dice or separate media location. No new art requested.
+
+
+## The Last Call expansion: 36 additional events
+
+**LATEST Last Call deck size (Silas, 2026-12-04 PT):** At least 48 distinct Last Call event entries in the finished game, not counting alternate outcomes. The workshop now contains 48 candidate entries (12 initial plus 36 additional). Preserve guaranteed base Plot Armor plus event, no extra Guts check except PvP, rare gear/recruitment, and character-first encounters. Implementation, editorial review, balance, art and QA remain required.
+
+Same seeded draw pile and resolution contract. Armor means Plot Armor. All outcomes are in addition to base recovery; no second check or mandatory drinking. Numbers provisional. Preview cards are private to the visitor; no hidden bid data. No effect if a target or deck is unavailable.
+
+| ID / title | Encounter | Proposed result |
+| --- | --- | --- |
+| last-call-retired / The Retired Villain | A woman with enormous hands brings photographs of her grandchildren. In the corner of one photograph is a ruined city. | Listen to her story; flavor. |
+| last-call-coat / Someone Else's Coat | A coat on the rack whispers a warning when you reach for it. Its owner is asleep beneath the table. | Wake its owner and return it: +1 morality; leave it alone: neutral. |
+| last-call-anniversary / Anniversary | A regular raises a glass to the day the world was supposed to end. Three people silently join in. | Join or sit quietly; flavor. |
+| last-call-small-hours / The Small Hours | A patron has shrunk to the size of a house key and is having trouble getting the bartender's attention. | Help them order: +1 morality; otherwise neutral. |
+| last-call-old-costume / The Old Costume | A retired hero brings in old photographs. Their first costume is almost unrecognizable beside the person across from you. | Share their story with consent: +1 Renown; otherwise listen. |
+| last-call-unwanted-gift / An Unwanted Gift | Someone received elaborate equipment from an admirer and has no idea what it does. | Accept if offered: draw one gadget; decline: neutral. |
+| last-call-no-reflection / No Reflection | A regular studies the mirror. Everyone is visible except the person they came with. | Ask if they want company or respect their privacy; flavor. |
+| last-call-bad-review / The Bad Review | A patron has spent the evening rereading a newspaper article about themselves. They cannot stop looking at the photograph. | Help write a public response with consent: +1 Renown; otherwise listen. |
+| last-call-night-shift / The Night Shift | An exhausted paramedic recognizes you and asks for help moving medical supplies out back. | Help: +1 morality; decline: neutral. |
+| last-call-coins / Foreign Currency | The bartender is sorting coins from countries that no longer exist. One is accepted by the till despite having no face. | Accept the offered change: +1 Credit. |
+| last-call-glass / A Glass of Water | A patron whose skin is burning asks for ordinary water. They are embarrassed that something so simple has become difficult. | Bring it: +1 morality; or ask the bartender to help, neutral. |
+| last-call-names / First Names | Two people who used to fight in costume are introducing themselves by first names for the first time. | Meet one eligible NPC; optional compatible recruitment; otherwise flavor. |
+| last-call-pigeon / A Familiar Pigeon | The same pigeon has sat outside the window for forty years. Tonight it brings a folded note. | Read it: privately preview next Night Patrol card; decline: neutral. |
+| last-call-hands / Hands That Shake | A regular whose power once leveled buildings struggles to assemble a tiny model ship. | Help: +1 Armor; otherwise neutral. |
+| last-call-birthday / The Birthday | Someone made a cake for a patron uncertain how old they are. The candles keep changing in number. | Join the celebration: +1 Armor. |
+| last-call-empty-pockets / Empty Pockets | A regular left their wallet in a universe that no longer exists. The bartender already has their tab written down. | Offer 1 Credit if affordable: +1 morality; decline: neutral. |
+| last-call-weather / Weather Inside | A small rainstorm follows a woman through the door. The bartender hands her a towel without looking up. | Offer a seat or keep yours; flavor. |
+| last-call-unfinished-letter / The Unfinished Letter | A regular tries to write an apology to somebody they hurt. They have crossed out every version. | Help find the words: +1 morality; otherwise neutral. |
+| last-call-ghost-tip / A Tip from the Dead | A transparent man leaves a tip. The bartender waits until he has gone before picking up the coins. | Accept offered extra change: +1 Credit. |
+| last-call-old-argument / An Old Argument | Two patrons have argued for twenty years about who saved the city that night. Both remember it differently. | Hear both accounts: privately preview next Last Call card. |
+| last-call-borrowed-face / A Borrowed Face | Someone wearing a familiar face explains that they sometimes need to remember what it feels like to be somebody else. | Talk if invited or respect privacy; flavor. |
+| last-call-frozen-clock / The Stopped Clock | The wall clock stopped at a terrible moment years ago. Tonight the second hand moves once. | Listen: privately preview next Last Call card. |
+| last-call-good-luck / Good Luck Tomorrow | A stranger recognizes that you have been having a difficult time. They don't know why, and they don't ask. | Accept encouragement: +1 Armor. |
+| last-call-wrong-number / Wrong Number | A payphone rings although its cable has been cut. Someone asks whether the bar still exists. | Answer: privately preview next Unknown card. |
+| last-call-rain-check / Rain Check | An acquaintance asks to meet another evening, somewhere ordinary, where nobody knows either of you. | Reveal one eligible NPC for optional compatible recruitment; otherwise flavor. |
+| last-call-broken-stool / The Broken Stool | A regular accidentally breaks their stool. They stare at the wreckage, mortified. The bartender sighs. | Help clean up: +1 morality; otherwise neutral. |
+| last-call-unclaimed / Unclaimed Winnings | An old game machine pays out tokens nobody recognizes. The bartender offers to exchange them. | Exchange for +1 Credit or keep as souvenir. |
+| last-call-night-window / The Night Window | Through the back window the city looks as it did before the first superpowered person appeared. The street beyond is deserted. | Watch or return to the room; flavor. |
+| last-call-photo / The Photograph | A photographer offers to publish a wonderful candid picture of you. Someone else is visible in the background. | Publish only with everyone's consent: +1 Renown; decline: neutral. |
+| last-call-regular / The Regular Who Knows | A regular greets you by a name you have never used here. They apologize when they realize their mistake. | Ask what they remember: privately preview next Night Patrol card. |
+| last-call-spare-key / The Spare Key | The bartender offers a key to a locker containing ordinary things people need after a hard night. | Accept supplies: +1 Armor. |
+| last-call-goodbye / Saying Goodbye | A regular is leaving the city and has come to say goodbye to the few people who know what they really look like. | See them off; flavor, no forced role change. |
+| last-call-open-mic / Open Mic | Someone who can alter the atmosphere with their voice reads a poem so quietly everyone leans in. | Participate if invited: +1 Renown; otherwise listen. |
+| last-call-second-chance / A Second Chance | A patron is ashamed of a recent choice. Another person offers them a chance to make it right. | Assist without claiming credit: +1 morality; decline: neutral. |
+| last-call-last-train / The Last Train | A regular needs to catch the last train home, but their boots are floating several feet above the floor. | Help them get their bearings: +1 Armor; otherwise neutral. |
+| last-call-closing / After Closing | The chairs are upside down. A few regulars remain because the bartender knows none of them is quite ready to go home. | Stay or leave; flavor. |
+
+Review repeated effects and ensure mechanical diversity before production. These are 48 distinct scenario drafts, not implemented cards.
