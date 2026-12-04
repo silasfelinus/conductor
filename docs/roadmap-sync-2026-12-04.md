@@ -45,12 +45,12 @@ About 33.5k ledger cells across 34 projects were checked. Each game was checked 
 
 - deepheart: the game is being rebuilt for multiplayer. The 41 private romance plates (275221-275261) may become a rare collectible (CONTROL.md). There is no unlock-screen gap.
 - New renders submitted for every missing slot, in follow-up ledgers dated 2026-12-04:
-  - Space Couch: the consequence outcomes that were never commissioned.
-  - Emperor: q-d42-cave-forage-failure, plus the 3 quests that never had art.
-  - Memory Dungeon: earth-10, earth-21 and earth-30.
-  - Zuzu Showdown: the coyote ending.
-  - Shifting Lands: the 9 outcomes rejected three times, with prompts rewritten so they don't drift.
-  - Downward Mobility: the 8 missing per-ending badges.
+  - Space Couch: the 51 consequence outcomes that were never commissioned (`game-of-captains/art/CONSEQUENCES-MISSING-2026-12-04.yaml`, jobs 81108-81162). Wiring is under t-048 and t-049.
+  - Emperor: q-d42-cave-forage-failure v4 (job 81087, ArtImage 286268; the hungry revolutionaries are still missing, so curate it), plus notice, success and failure plates for the 3 quests that never had art (jobs 81088-81096). Ledger: `emperor-of-dust/art/QUESTS-GAPS-2026-12-04.yaml`; export and wire under t-074.
+  - Memory Dungeon: earth-10, earth-21 and earth-30 (jobs 81097-81099), from the game's own chronicle.ts prompts. Ledger: `memory-dungeon/art/EARTH-CHRONICLE-GAPS-2026-12-04.yaml`; deliver them under t-023.
+  - Zuzu Showdown: the coyote ending, retaken from a head-and-shoulders crop so Kontext can't redraw the missing hand (jobs 81148, 81151, 81154 and 81157). Ledger: `zuzu-showdown/art/COYOTE-ENDINGS-2026-12-04.yaml`. To ship one, copy the keeper under its `coyote-ending-N` key in T021-ENDINGS.yaml.
+  - Shifting Lands: the 9 outcomes rejected three times, 2 takes each (jobs 81163-81180). The prompts were rewritten to name a few animals with their faces described, with bare unmarked surfaces so no lettering appears. Ledger: `zuzu-shifting-lands/art/OUTCOME-RETAKES-2026-12-04.yaml`, under t-044.
+  - Downward Mobility: the 8 missing per-ending badges (jobs 81100-81107). Ledger: `shifting-desks/art/ENDING-BADGES-2026-12-04.yaml`; wire them under t-041.
 - Cleared as spares, kept in the ledgers with no action owed:
   - Crystal Street arcade and week key art.
   - The 21 Zuzu Gamebook KEEP motifs.
