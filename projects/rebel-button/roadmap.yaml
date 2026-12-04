@@ -94,17 +94,17 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Press-100 finale: keep pressing for high score, rate art, share fundraiser, or donate"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261204T212600Z-rebel-button-t005-c81f5e
     claimed_at: '2026-12-04T21:26:00Z'
-    updated: '2026-12-04T21:26:00Z'
+    updated: '2026-12-04T21:29:00Z'
     passes: 0
     stakes: reversible
-    note: >
-      At 100 presses offer four choices: an endless high-score mode, the existing art-rating flow, a prepared
-      share post for the againstmalaria.com/amibot fundraiser that the visitor sends from their own account, and
-      the existing donation link. The site never posts on anyone's behalf.
-
+    note: |-
+      At 100 presses offer four choices: an endless high-score mode, the existing art-rating flow, a prepared share post for the againstmalaria.com/amibot fundraiser that the visitor sends from their own account, and the existing donation link. The site never posts on anyone's behalf.
       daily-delivery:2026-11-24/button-plain-description | PR: silasfelinus/kind_robots#5728 (merged 98ef87d) | First-visitor framing for the button page: /button's description ('For rebels and curious souls, each click delivers a surprise!') now matches the channel tab's plain one (told not to press it, each press changes the message, milestones unlock extras, leaderboard), and the tooltip typo 'an leadboard race' is fixed. Pinned in verifyFrontDoorPolish.test.ts section 7. The press-100 finale itself remains open.
+
+
+      Implemented explicit press-100 finale, endless continuation, opt-in art review, user-controlled share copy and direct fundraiser link. Branch worker/rebel-button-t005-c81f5e. Source-level regression checks added; CI and device QA pending.
 

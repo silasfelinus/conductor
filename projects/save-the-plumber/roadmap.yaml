@@ -608,10 +608,7 @@ tasks:
   - id: t-031
     milestone: m6
     title: "Gen-2 2-1: Floating Wharves"
-    status: review
-    owner: worker
-    claimed_by: 20261204T213000Z-plumber-wharves-6f8ac2
-    claimed_at: '2026-12-04T21:30:00Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -652,7 +649,9 @@ tasks:
       KR #6483 expansion and #6485 test coverage/minnow-phase repair merged (e9deb3a31b364a7b2e41fe58bde8fe60108c33c6); exact #6485 head 36470909f3f9c73b3aba6d18e6726eb61b2338de passed all 19 substantive checks, autofix skipped. Maker run 47265583022 proves buoy Gear, under-pier tunnel, sinking-pier no-hit crossing and deathless full route 127.6s. Meets revised medium expert allocation. Remaining market/barrel art delivery and actual-art device checks; not completed. No new construction needed merely to match superseded uniform duration.
 
       Conductor commit fb5b3ca8610bf368975246446e923ecdfb86168b adds a scoped read-only trusted-main dry run and hash-verified manual delivery workflow for the three already reviewed KEEP Wharves originals (80365/284029, 80366/284030, 80367/284031), matching existing pinned app keys. No duplicate rendering, no overwrite, no production write. CI and live preflight pending. Actual delivery requires scoped owner approval; original-art device verification remains. Course gameplay and 127.6s expert pacing already verified in #6485.
-    updated: '2026-12-04T21:33:00Z'
+
+      Conductor #8429 merged at c1a76ff64c08028db1bc09eef6533a2ac5639893 after all five exact-head workflows and 24 applicable checks passed on fb5b3ca8610bf368975246446e923ecdfb86168b. Read-only audit and explicitly gated delivery mechanism are installed. Partial: live preflight, scoped owner approval for media write, receipt verification and actual-art device evidence remain. No production media write authorized or executed.
+    updated: '2026-12-04T21:48:00Z'
   - id: t-032
     milestone: m6
     title: "Gen-2 2-2: Kelpglass Shallows"
@@ -801,7 +800,7 @@ tasks:
   - id: t-036
     milestone: m6
     title: "Gen-2 2-f: Barnacle Bulwark"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -818,10 +817,9 @@ tasks:
       KR #6520 merged at 42a440667373284abe468e46a489b31c6af4b609; exact head a7e82ecd961e93279437b88fb344254cdcb8e6ce had 18 successful checks and skipped autofix, including maker job 145076867443 with actual-input Bulwark contract green. Boss drain and crate fight delivered. Partial; shaft escape, pacing, original art and device acceptance remain. Production unverified.
 
       KR commit b1b6e71a0e43593cb3b9bb6c0b396c6671bbac95 on worker/save-the-plumber-t036-shaft-85ba3e adds mandatory rising-water rope shaft before the arena: one-second warning, progressively flooding cells, dry climb opens gate and drains water, idle drowning and death reset. Existing actual-input fortress route now includes shaft ascent before Bosun; separate idle/reset regression. Three-file diff inspected; runtime CI pending. Partial task: course pacing and original-art/device acceptance remain. Autopilot does not exercise runtime shaft.
-    updated: '2026-12-04T21:25:00Z'
-    owner: worker
-    claimed_by: 20261204T212200Z-plumber-shaft-85ba3e
-    claimed_at: '2026-12-04T21:22:00Z'
+
+      KR #6524 merged at 07f1f4d77580c1aa033c83dffcaa9abda87c89cd; 18 successful applicable exact-head checks on b1b6e71a0e43593cb3b9bb6c0b396c6671bbac95, one autofix skipped. Actual-input shaft ascent and drowning/reset covered. Partial: pacing, original art and actual-art device acceptance remain. Production deployment unverified.
+    updated: '2026-12-04T21:46:00Z'
   - id: t-037
     milestone: m6
     title: "Gen-2 2-castle: Tidal Drydock"
