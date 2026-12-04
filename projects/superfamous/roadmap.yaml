@@ -88,6 +88,8 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      Owner 2026-12-04 PT: every competitive drafting conflict uses the card's related attribute (e.g. Rizz social networking = flame war). Proposed fixed six competitive lanes, one per attribute; rotating quest/event cards, separate cooperative scheme. Compare up to three distinct selections with four; preserve token investments and sealed commitments, no mandatory quota until tested. See DESIGN-BRIEF.md latest draft experiment.
+
       Latest owner direction 22:48: replace action-token reinforcement with Rizz-funded role levels; lifetime budget = Rizz, level 2 at 1 point and level 3 at 3 total as prototype thresholds. Standard implementation in kind_robots#6495. Preserve sealed bids and old saves. Test before tuning.
 
       Owner approved 2026-12-03 evening: players must be able to acquire new powers, with the extent unresolved. Compare native evolution plus same-tier borrowing against a bounded flex-slot variant; do not treat native-only as the final design. Retain the 144 identities and both faces, no new generic pool.
@@ -124,6 +126,8 @@ tasks:
     stakes: reversible
     depends_on: [t-003, t-004]
     note: >-
+      Add fixed six-attribute board experiments with two/three/four seats and up-to-two/three/four distinct competitive selections, including exact-three and exact-four stress tests. Record no-conflict rounds, contests per round, uncontested claims, meaningful reward access by attribute, broad-versus-deep bidding, relationship progression, villain participation and duration. Uniform random estimates are baselines, not balance results. Preserve viable specialist and underdog play.
+
       Include relationship upgrade rate, Rizz-first win rate, role tier distribution, action contest rate and alternative thresholds in balance report. Compare lifetime budget against a bounded periodic version only if needed.
 
       Versus build 2026-12-03 PT (t-033): first numbers exist from 150 games per seat count with one bot style (DESIGN-BRIEF.md, The playable Versus build). They are a smoke test, not this task: the five bot styles, the 10,000-game runs, the variants and SIM-REPORT.md are all still to do. Known miss to start from: antihero winners are near zero. Five bot styles (specialist, generalist, engine builder, fame rusher, villain hunter) and a harness for 10,000 seeded four-player games per variant, plus two- and three-player runs. Compare the variants named in the brief (Clash die, Plot Armor refund, tie rule, board size, Credits on or off, three slots or five). Tune toward the pass marks in the brief and write SIM-REPORT.md with the numbers, the chosen rules, what failed and what to cut. If no variant passes, say so plainly and propose the redesign before any interface work.
@@ -136,6 +140,8 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      Design proposal: stable six attribute positions, with changing illustrated opportunities and visible attribute/showdown cues; shared villain scheme on a separate area of the table, not another competitive slot. Attribute-themed reveal animation, same underlying resolver. Preserve tactile pieces and phone fit.
+
       Table rebuild 2026-12-03 PT (evening): after Silas said the first build 'looks very much like a web app, not a video game digital board game', the match was rebuilt as a card table in kind_robots pull request 6498 (t-033). That table is a first answer to this task for phone, tablet and desktop: board of cards on a playmat, a player tray, seat medallions, a Doom track. Agent interpretation: the match table is a game board, and the profile page survives on it only as the Top Friends role slots and the tabloid news; the layout studies below should start from the built table. Still open here: the psychic read, the support market, Legacy roles and anything the experiment changes. Earlier note: Versus build 2026-12-03 PT (t-033): the first built match was a plain single-column board, not the profile-page tabletop this task designs. Owner direction 2026-12-03 PT: lay the match out as a profile page (DESIGN-BRIEF.md, The profile page). The player's tableau is their profile, roles are the Top Friends list, headlines post as comments and the opportunity board is the bulletin space. Layout studies where the board is the interface: opportunity grid, own tableau (attribute badge, four powers, three roles, three support cards, four counters, morality dial), collapsed opponent strips, token placement, sealed reveal and showdown states. Must read at 390 px wide without sideways scrolling and need no menus during play. Uses the concept images once Silas attaches them to the master issue.
   - id: t-008
     milestone: m3
