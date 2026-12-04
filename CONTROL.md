@@ -834,6 +834,8 @@ with persistent aquariums, a collectible monster-fish bestiary, and browsable pu
 
 **LATEST Last Call event deck (Silas, 2026-12-04 PT):** Every successful visit to The Last Call replenishes Plot Armor automatically AND draws a dedicated Last Call event card. No Guts check for an uncontested visit, and no second check for the reward; Guts is only the fixed PvP attribute if available places are oversubscribed. The bar is a weird place inhabited by weird people: personal, social, occasionally uncanny or tense encounters between heroes and villains off duty. No mandatory drinking or moral shift for visiting. Event consequences should be brief, optional choices where appropriate, and not revoke the base armor reward. Initial 12 event candidates in DECK-WORKSHOP.md. Proposed armor amount and event balance remain provisional.
 
+**LATEST Last Call deck size (Silas, 2026-12-04 PT):** At least 48 distinct Last Call event entries in the finished game, not counting alternate outcomes. The workshop now contains 48 candidate entries (12 initial plus 36 additional). Preserve guaranteed base Plot Armor plus event, no extra Guts check except PvP, rare gear/recruitment, and character-first encounters. Implementation, editorial review, balance, art and QA remain required.
+
 ### villain-tactics (software)
 
 **FINAL supersession (2026-12-03 PT):** Retired before completion; all active work is now `superfamous`, master #6475. Master #6389 is closed as superseded. The directions below are archival only, including the card-battler format, card evolution and art rounds.
