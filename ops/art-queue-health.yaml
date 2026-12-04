@@ -1,4 +1,28 @@
 # art-queue-health.yaml -- written by scripts/art_queue_health.py record at the
 # end of every Auto Art Generate run. Do not hand-edit: fix the cause (see
 # docs/agents/roles/art-medic.md) and the next run drops the entry.
-failures: []
+failures:
+- source: ledgers
+  target: projects/superfamous/art/PROTOTYPE-CARD-KIT-ROUND-1.yaml
+  kind: contract-rejected
+  rules:
+  - conditional-instruction
+  detail: 16 cell(s) skipped, e.g. sf-proto-front-npc [krea2-card], sf-proto-back-npc [krea2-back], sf-proto-front-gear
+    [krea2-card]
+  first_seen: '2026-12-04'
+- source: ledgers
+  target: projects/superfamous/art/PROTOTYPE-TOKENS-ROUND-1.yaml
+  kind: contract-rejected
+  rules:
+  - conditional-instruction
+  detail: 48 cell(s) skipped, e.g. sf-proto-token-accident-fire [krea2-token], sf-proto-token-accident-air
+    [krea2-token], sf-proto-token-accident-earth [krea2-token]
+  first_seen: '2026-12-04'
+- source: ledgers
+  target: projects/superfamous/art/PROTOTYPE-UI-ROUND-1.yaml
+  kind: contract-rejected
+  rules:
+  - conditional-instruction
+  detail: 28 cell(s) skipped, e.g. sf-proto-board [krea2-scene], sf-proto-location-networking [krea2-scene],
+    sf-proto-location-fight-villain [krea2-scene]
+  first_seen: '2026-12-04'
