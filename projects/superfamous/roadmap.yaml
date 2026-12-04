@@ -14,6 +14,8 @@ notes_from_silas: |
   Agent reading of the later message: the front end, navigation, splash art, settings and the admin NPC deck console are owner-directed now and do not wait on t-010 (milestone m7). Match rules, full content and production card art still follow the experiment and the gate.
   2026-12-03 PT (later again, verbatim): "Inspiration for the layout! I want it to be inspired by the old MySpace websites. The game is about reputation, we should lean into it: the MySpace friends list should be the model for the role assignments"
   Agent reading of the layout message: the front end and the match screen follow an old social profile page, and roles are a ranked friends list (Top 4 Standard, Top 8 Legacy). Inspiration only, no MySpace name, logo or assets. Rules ideas it suggests are proposals in DESIGN-BRIEF.md, tested in m2, not adopted.
+  2026-12-03 PT (evening, verbatim): "Another idea: the game starts with the user picking from a choice of power and affinity to get one of the starter npcs (each user gets a different set to choose from, so can choose at same time). Npcs that become players have starting stats and one superpower at level 1, which could be unique to them, or could be part of the pool. Then when they reach certain stat goals, they get a second power and then a third, entering their second and third variations (we'll need more exiting art for each version...and maybe a different one depending on morality)."
+  Agent reading of the starter message: players become one of the 48 by picking a power and an affinity from a hand no other seat shares, start with their signature power, and grow through three forms at stat goals. Proposals in DESIGN-BRIEF.md (Becoming someone), tested in m2. Full form art stays behind t-010; a four-image pilot is authored.
   Agent reading: the design review is done (DESIGN-BRIEF.md) and the experiment is defined. Milestones m2 and m3 build that experiment with existing art only. t-010 is the hard owner gate; every production task waits on it and may be reshaped by it.
   Master issue: https://github.com/silasfelinus/kind_robots/issues/6475
   Design: DESIGN-BRIEF.md. Reuse: REUSE-AUDIT.md. First-filed draft: ISSUE-6475-ROUGH-DRAFT-2026-12-03.md.
@@ -76,7 +78,7 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      Pure seeded TypeScript in a new utils/superfamous namespace, sharing no code with the Villain Tactics or Slime City engines. Implement rules v0.1: origins, token curve, opportunity board, sealed bids with minimums, showdown formula, Plot Armor refund when uncontested, runner-up rewards, Grudges, tie to the villain, morality tiers, power row and eligibility, NPC draft and role effects, Doom, finale and scoring. Every rule variant in the brief is a switch. Unit tests and replay from a seed and command log.
+      Owner direction 2026-12-03 PT (DESIGN-BRIEF.md, Becoming someone): setup is the simultaneous power-and-affinity pick, and the engine models the three-form evolution track with the Power Row kept as a comparison variant. Pure seeded TypeScript in a new utils/superfamous namespace, sharing no code with the Villain Tactics or Slime City engines. Implement rules v0.1: origins, token curve, opportunity board, sealed bids with minimums, showdown formula, Plot Armor refund when uncontested, runner-up rewards, Grudges, tie to the villain, morality tiers, power row and eligibility, NPC draft and role effects, Doom, finale and scoring. Every rule variant in the brief is a switch. Unit tests and replay from a seed and command log.
   - id: t-004
     milestone: m2
     title: "Author the experiment content as data"
@@ -86,7 +88,7 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      Data only, existing names and art: about 24 powers with attribute and morality requirements where each changes a rule instead of adding a number, 12 NPCs with one effect each for Sidekick, Love Interest and Nemesis, about 24 opportunity cards with heroic and ruthless resolutions adapted from Prom of Doom patrol and case text, 3 grand villain schemes with distinct global modifiers, about 12 support cards and 6 award cards. Love Interest availability follows the existing relationship data and consent contract.
+      Owner direction 2026-12-03 PT: the level 1 power is each character's existing signature power; the experiment needs a small pool for second and third powers. Data only, existing names and art: about 24 powers with attribute and morality requirements where each changes a rule instead of adding a number, 12 NPCs with one effect each for Sidekick, Love Interest and Nemesis, about 24 opportunity cards with heroic and ruthless resolutions adapted from Prom of Doom patrol and case text, 3 grand villain schemes with distinct global modifiers, about 12 support cards and 6 award cards. Love Interest availability follows the existing relationship data and consent contract.
   - id: t-005
     milestone: m2
     title: "Implement the psychic read protocol and prove it leaks nothing"
@@ -158,7 +160,7 @@ tasks:
     stakes: reversible
     depends_on: [t-010]
     note: >-
-      Extend to the full discoverable set drawn from the 48 signature powers: single-attribute, two-attribute and morality-gated powers, heroic and villainous faces where the fiction supports it, and one fame power per attribute so Rizz is not special. Each power changes how a rule works. Re-run the simulation for dominant pairs.
+      Owner direction 2026-12-03 PT: the 48 signature powers are the level 1 powers; this deck is the pool offered at the second and third forms. Extend to the full discoverable set drawn from the 48 signature powers: single-attribute, two-attribute and morality-gated powers, heroic and villainous faces where the fiction supports it, and one fame power per attribute so Rizz is not special. Each power changes how a rule works. Re-run the simulation for dominant pairs.
   - id: t-012
     milestone: m4
     title: "Complete the 48-character NPC deck and role effects"
@@ -258,7 +260,7 @@ tasks:
     stakes: reversible
     depends_on: [t-020]
     note: >-
-      Original art for everything on screen that existing art does not already cover: board and skyline, tokens, counters, markers, dice, card frames and backs, opportunity, power and support illustrations, and villain scheme plates. Reuse the roster portraits and predecessor paintings wherever they fit. No stock, placeholder or queued-only art counts as delivered.
+      Owner direction 2026-12-03 PT: five portraits per character (first form, second form, hero and villain third forms, partner). Forty-eight second-form portraits do not exist yet. Original art for everything on screen that existing art does not already cover: board and skyline, tokens, counters, markers, dice, card frames and backs, opportunity, power and support illustrations, and villain scheme plates. Reuse the roster portraits and predecessor paintings wherever they fit. No stock, placeholder or queued-only art counts as delivered.
   - id: t-022
     milestone: m6
     title: "Tabletop animation, audio and the title front end"
@@ -344,3 +346,21 @@ tasks:
     stakes: reversible
     note: >-
       Owner-directed 2026-12-03 PT, not gated by t-010. In review: built in kind_robots pull request 6477 (open, not merged, not deployed). The title screen is a profile page (link strip, profile block, details table, blurbs, Top Friends, friend comments). Top 4 is the Standard cast: Sidekick, Love Interest, Nemesis and the Grand Villain, who is in everyone's list. Top 8 adds the Nemesis's Partner and a three-person Super Team for Legacy. Each NPC has a profile with a contact box for adding them to a role; the choice is saved on the device. Inspiration only: no MySpace name, logo or copied assets. Not yet seen in a browser by an agent: CI typecheck and contracts are the only verification so far.
+  - id: t-031
+    milestone: m7
+    title: "Starter pick and three-form preview on the profile"
+    status: review
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Owner-directed 2026-12-03 PT, not gated by t-010. In review: built in kind_robots pull request 6477 (open, not merged, not deployed). The profile deals a hand of three powers and two affinities; picking one of each makes the player that character, with their signature power at level 1 and draft starting attributes. A three-form strip previews Nobody, Rising Star and Superfamous by alignment using existing portraits; second-form portraits are marked as needed. Stat goals and attribute numbers are drafts until the simulation sets them. Not yet seen in a browser by an agent.
+  - id: t-032
+    milestone: m7
+    title: "Evolution art pilot: one character through three forms"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Owner-directed 2026-12-03 PT. Authored as art/EVOLUTION-PILOT-ROUND-1.yaml: Backdraft in four portraits (first form, second form, hero and villain third forms), auto_submit. Nothing is rendered or curated yet. Curate, show Silas, and use the result to scope the full form art in t-021, which stays behind t-010.

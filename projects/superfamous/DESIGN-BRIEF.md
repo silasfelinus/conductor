@@ -124,6 +124,36 @@ Proposals for the experiment to test, not adopted rules:
 - **Rank matters.** The first slot gives its effect at full strength and later slots slightly less, so ordering the list is a decision. Likely too fiddly for Standard; test in Legacy only.
 - **Fans, not points.** Renown is displayed as a fan count that everyone can see rising. No rules change, only presentation.
 
+## Becoming someone: starter pick and three forms (owner direction, 2026-12-03)
+
+Silas, verbatim: "Another idea: the game starts with the user picking from a choice of power and affinity to get one of the starter npcs (each user gets a different set to choose from, so can choose at same time). Npcs that become players have starting stats and one superpower at level 1, which could be unique to them, or could be part of the pool. Then when they reach certain stat goals, they get a second power and then a third, entering their second and third variations (we'll need more exiting art for each version...and maybe a different one depending on morality)."
+
+**What already exists** (checked against kind_robots on 2026-12-03):
+
+- Six powers by eight affinities is 48, and that grid is the cast. One power plus one affinity always lands on exactly one character.
+- Every character already has a named signature power with a description and a cost. That is the level 1 power, and it is unique to them.
+- Portraits: a "before" portrait for 47 of the 48, a hero ending for 48 and a villain ending for 47. Only one or two characters have a middle portrait.
+
+**Proposed rules.** These replace the Origin cards in Setup and the Power Row in answer 8. They are for the experiment to test, not adopted.
+
+- **Deal.** Each seat gets two affinities that no other seat holds (eight affinities, up to four seats) and three of the six powers. That is six possible characters per seat, no clashes, and everyone picks at once.
+- **Start.** The character's signature power at level 1, their lead attribute at 2 and a second attribute at 1.
+- **Chosen characters leave the NPC deck.** The grand villain is drawn from the rest.
+- **Three forms.** Nobody (one power), Rising Star (two) and Superfamous (three). Draft goals: level 3 in any attribute, then level 5 in one or level 4 in two. E1 sets the real numbers, aiming for the second form around rounds three to four and the third around rounds six to seven for a typical player.
+- **Powers two and three.** On reaching a form, choose one of three offered from the shared pool, filtered by attributes and morality tier. Recommendation: the first power is unique, later powers are pooled. That gives individuality at the start and build variety later.
+- **Simpler board.** Discovery cards and the Power Row go. Training carries that weight, so there is one fewer card type and a clear goal every round.
+- **Morality shows in the last form.** The third form has a hero look and a villain look. An antihero takes whichever side of zero they are on.
+
+**Why it suits the game.** Character individuality from the first click, which the draft named as a priority. Setup with no waiting. Two big visible moments per game. And it reuses 48 identities, 48 signature powers and about 142 portraits.
+
+**Risks for the experiment to watch.**
+
+- *Snowballing.* Goals reward whoever trains fastest. The existing pass mark (the winner was not leading after round five in at least 25% of games) covers it. Add: every bot style reaches the second form in at least 90% of games, and the third in 40 to 70%.
+- *Sameness.* Three powers with a fixed first one is narrower than drafting four. The pooled choice at each form is the counter. E1 compares the evolution track against the Power Row.
+- *Never transforming.* A game where a player never changes form feels bad, so the second form must be close to certain.
+
+**Art.** Five portraits per character cover it: first form, second form, hero and villain third forms, and the existing partner portrait. Forms one and three mostly exist in the older style. The 48 second-form portraits do not exist (96 if the second form also splits by morality; recommendation: it does not, the first costume is the same whichever way you lean). Redrawing every form in the new style is 240 renders, which is mass art and stays behind t-010. A four-image pilot of one character (art/EVOLUTION-PILOT-ROUND-1.yaml) tests the look now.
+
 ## Decisions for Silas
 
 Nothing below blocks the experiment; each is a recommendation that stands unless redirected.
@@ -136,6 +166,9 @@ Nothing below blocks the experiment; each is a recommendation that stands unless
 6. Start from the dimensional painted style chosen for Villain Tactics on 2026-12-03, on the Krea 2 lane, and confirm it at the gate.
 7. The concept images named in the draft (Armello-style board, hillside sign) are not in either repo; t-007 needs them attached to #6475.
 8. Top 4 in Standard and Top 8 in Legacy, with the Grand Villain in everyone's list. The three rules ideas under The profile page are untested proposals.
+9. The level 1 power is the character's own signature power; powers two and three are chosen from a shared pool.
+10. The three-form track replaces the Power Row and Discovery cards. E1 compares both before this is settled.
+11. The second form looks the same for heroes and villains; only the third form splits by morality.
 
 ## Baseline standard
 

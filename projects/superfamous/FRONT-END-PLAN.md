@@ -50,6 +50,8 @@ The front end is laid out as an old social profile page. Inspiration only: no My
 
 Top Friends is the model for role assignment. Top 4 is Sidekick, Love Interest, Nemesis and the Grand Villain, who is in everyone's list and cannot be removed. Top 8 adds the Nemesis's Partner and three Super Team members. A person can hold only one slot. Each NPC has a profile of their own with a contact box: pick a role, read what they do in it, add them. The list is saved on the device.
 
+**Starter pick and three forms** (Silas, 2026-12-03 PT, evening). The profile block starts as "A Nobody". A "Who are you?" box deals three powers and two affinities; picking one of each makes the player that one of the 48 characters, and the profile takes their name, portrait, signature power and draft starting attributes. Each seat's two affinities are held by no other seat, so everyone can pick at once. After the pick the box becomes "Your Three Forms": Nobody, Rising Star and Superfamous, with a hero or villain preview. Second-form portraits are shown as "Art needed". A character cannot be added to their own Top Friends.
+
 The match screen (t-007) follows the same page: the player's tableau is their profile, rivals are collapsed profiles, and the opportunity board is the bulletin space.
 
 Not built yet: profile themes as cosmetic rewards, a profile song tied to the music setting, and live comments.
@@ -74,7 +76,10 @@ existing cast portraits with a "Placeholder art" badge, menu entries show icons,
 the menu card uses an existing Prom of Doom image of the same cast. NPC portraits
 are the existing 48-character identity art and need no new work.
 
-Later art, all behind t-010: power cards, opportunity cards, scheme cards, comic
+Evolution pilot: [art/EVOLUTION-PILOT-ROUND-1.yaml](art/EVOLUTION-PILOT-ROUND-1.yaml), four portraits of one
+character (Backdraft) through the three forms, to judge the look before the rest are drawn.
+
+Later art, all behind t-010: second-form portraits for the other 47 characters, any redraw of the existing forms, power cards, opportunity cards, scheme cards, comic
 covers for the dossier, achievement badges.
 
 ## Sound and music
