@@ -796,9 +796,8 @@ tasks:
   - id: t-036
     milestone: m6
     title: "Gen-2 2-f: Barnacle Bulwark"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
@@ -806,9 +805,9 @@ tasks:
       kind_robots#6469 merged at c2e14afabaffe2f96f0bdd1f91f317f53eae32a8 after all 18 applicable exact-head checks passed on 6fa7a24c9cc747512e93f8bf5ddf96c873656d8f (Prettier autofix skipped; repair session added the 2-f completion-fixture line). Delivered the first authored Barnacle Bulwark at map node 2-f (previously unbuilt; it now gates 2-castle): new StageDef.fortTide floods and drains three tide basins on a 10 s cycle (dry runners cross at low water; the optional Tidecoat on the bastion lookout swims them any time), powder-room midpoint checkpoint, two keyed locks, a sealed flooded magazine via a yard pipe, the Golden Gear in a cell under the yard sill that floods at high tide, and Bosun Brine named in the arena with clack-then-lunge taunts (existing world-2 boss behaviour). Real-input regression verifyCabinetSavePlumberBulwark added to maker-contract. Partial scope, back to ready. Remaining: Bosun Brine drain-plug/crate-pop mechanic, Barnacle Bloom Wildwater and Pearl, rising-water shaft Test, course length, original art and device evidence. Production deployment unverified.
 
       KR commit 48974f7bc1ac031ce6954a081f5cb16742d97f96 on worker/save-the-plumber-t036-bloom-f8c62d delivers Barnacle Bloom Wildwater: a dry bastion tap grows temporary climbable barnacle handholds, a high Wild Pearl, clean retract on Pearl/death and save whitelist. Existing Bulwark input regression extended for pre-tap, climb, collection, safe return, spent tap and reset. Three-file diff inspected; CI pending. Partial t-036; boss drain/crate mechanic, rising-water shaft, pacing, original art and device acceptance remain.
-    updated: '2026-12-04T11:59:00Z'
-    claimed_by: 20261204T115300Z-plumber-bulwark-f8c62d
-    claimed_at: '2026-12-04T11:53:00Z'
+
+      KR #6514 merged at a74f0ccd47a830c20a7bcb019530c9f1d9275ebb after 18 exact-head successes on d7bf18729cb2164278ddbd9836133bf887df794c and skipped autofix. Maker run 47331348443 logs confirm actual-input tap, climb, Pearl and safe return, with death reset and existing fort tide contracts passed. Partial scope: remaining boss drain/crate pop, rising-water shaft, pacing, original art and device acceptance. Production unverified.
+    updated: '2026-12-04T12:21:00Z'
   - id: t-037
     milestone: m6
     title: "Gen-2 2-castle: Tidal Drydock"
