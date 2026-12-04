@@ -745,7 +745,7 @@ jobs:
       # Persist accepted ArtJob receipts before any other slow submission lane.
       # A cancelled run must not forget ids and enqueue duplicate renders.
       - name: Checkpoint opted-in art ledger ArtJob receipts
-        if: ${{ steps.ledger_sweep.outcome == 'success' }}
+        if: ${{ always() && steps.ledger_sweep.outcome != 'skipped' && steps.krhealth.outputs.up == 'true' }}
         working-directory: conductor
         run: |
           bash scripts/checkpoint_art_state.sh "chore: checkpoint auto-submit ArtJob receipts [skip ci]"
@@ -962,3 +962,11 @@ jobs:
               echo "::warning::$name consume step did not fully succeed — the home render box may be offline, the direct media write may have failed, or some jobs timed out. Failed media writes remain retryable; verification fallbacks remain in projects/process/."
             fi
           done
+
+      # Preserve receipts and finish unrelated work first, but never report a
+      # rejected opted-in submission sweep as a successful workflow.
+      - name: Fail on opted-in ledger submission failures
+        if: ${{ always() && steps.ledger_sweep.outcome == 'failure' }}
+        run: |
+          echo "::error::Opted-in art ledger submission failed; inspect Sweep opted-in art ledgers."
+          exit 1
