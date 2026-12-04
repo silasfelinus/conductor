@@ -556,6 +556,15 @@ tasks:
 
       Conductor #8407 merged 94e11ce6d4dd85844aed29393605051bb1aaa0d4 from exact head 2ecf7a841d76701b91c612d0f2d30c8862e0cdc7, 23 successful and 2 skipped checks. Approved Foreman Flange installation run 47269553295 job 144828643864 succeeded: foremanIdle 77542/280876 written and verified, sha256 92bba38882f36b970c01decc127529ba6cd9507d2ec6384ca6242fc11607400a; foremanTell 77543/280877 written and verified, sha256 7fb7ac481dc536947167a047fcd01304d6215698f7ff14b91569661549c54f0c. Reviewer independently fetched both live WebP URLs (HTTP 200) and matched the same digests. Foreman sprite delivery is complete; no other production change. Partial t-024: remaining art-round scope stays open. t-021 not closed here, its other World 1 checkpoints were not verified in this review.
 
+      2026-12-04 PT roadmap/art sync: Kind Robots #6409 already references 12 Gen-2 keepers,
+      but none were delivered, so they return 404 on both kindrobots.org and the media host:
+      skies 3, 5, 6, 7 and 8 (ArtImage 251330, 251336, 251339, 251342, 251345) and vistas 2-8
+      (251328, 251331, 251334, 251337, 251340, 251343, 251346). Only the dry run ever ran; the
+      production write and curated step did not. The FIXES round (260693-260700: skies 2 and
+      4, Pip skid and hurt) is rendered but unreviewed, and GEN2_SKY_STAGES has no world 2 or
+      world 4 entry. The Upstream Sky keeper 251350 has no slot in the code. Deliver these
+      first: players are seeing missing backdrops now.
+
   - id: t-025
     milestone: m6
     title: "Gen-2 animation: pose-to-pose WAN sprite clips, atlases and animated cinematics"
@@ -577,6 +586,9 @@ tasks:
       App commit 5157715ea739210d8d9cb174ba11f188916ecc48, planned branch worker/save-the-plumber-t025-pip-runtime-7db9a2. Runtime accepts only reviewed Pip atlas manifests at /save-the-plumber/pip-motion.json paired with pip-motion.webp; validates pinned six source IDs, dimensions, contiguous ranges and 16fps clips. Idle/run/climb loop; jump and landing follow physics; retains existing painted/action fallback when absent, invalid, mounted, swinging, crouching or using specials. Regression checks manifest rejection, frame mapping and headless fallback. Source verified against Git blobs; CI pending. Actual art review, atlas export and delivery remain outstanding. Partial t-025.
 
       KR #6440 merged with 19 successful exact-head checks. Runtime support shipped; source curation, atlas delivery and other heroine/enemy animation remain. Head ecd1a7c9167e5ce4bee97f9401c08c35252b8926, merge 25ae8dca523b0ff1aa3e8e0928b218bd19d26532. Partial scope; production unverified.
+
+      2026-12-04 PT roadmap/art sync: GEN2-CLIPS-1 cutscene loops 251358-251361 are DONE but
+      no .webm was ever delivered. Only the maps call loopingVideo.
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
     status: ready
@@ -786,6 +798,10 @@ tasks:
       App commit e3a7a1391cac87e4f31941be0aeca2c84f5f1779; planned branch worker/save-the-plumber-t032-reef-84f2b. Expands Kelpglass from 250 to 790 columns with three reef passages, alternating current lanes, kelp gates and a drowned stone arcade. Existing bell, wreck, vents, Gear and Low Tide remain coordinate-stable. Shared real-input course route traverses all added gates; asserts minimum 90-second measured traversal as partial pacing improvement. CI pending. Three art jobs 80947/80948/80949 are DONE, awaiting actual review and delivery. No completion claimed.
 
       KR #6486 merged d0a84962e527df1419e5da8c15d4b265a7fd81d3; exact head 82ac308e930f540a196e945a7b78fe12770da9b1 all 19 substantive checks successful, autofix skipped. Maker run 47255668278 reports 6542 ticks / 109.0 s real-input clear with Gear (previously 54.5 s), 74.2 s shelf-to-goal, 12.8 s Low Tide dry segment. Three reef passages now verified in gameplay. Partial scope; remaining pacing allocation, original art delivery and actual-art device evidence. Production unverified.
+
+      2026-12-04 PT roadmap/art sync: KELPGLASS-SHALLOWS renders 285239-285241 are DONE. The
+      code already points at tiles/kelpglass-* and props/kelpglass-air-bell, but those return
+      404 until they are reviewed and delivered.
     updated: '2026-12-04T04:20:00Z'
   - id: t-033
     milestone: m6
@@ -825,6 +841,10 @@ tasks:
       KR 04c6f0197e772ae8cfb7000555c21288acdc6a93, planned branch worker/save-the-plumber-t033-wrecks-5e71b. Extends Glassboat Boneyard 357 to 1197 columns: two wreck decks with mirrored slope profiles, shelves and wind, central salvage yard belts, low beams and narrow water slips. Shifts final gull/raft and goal together; original hull, waterspout Gear and Ghost Fleet coordinates remain stable. Actual-input raft regression remains, adds full cold pilot timing assertion (minimum 120s) and shifted geometry. Scoped two-file diff checked, runtime CI and timing pending. Three textures 80990/285736, 80991/285737, 80992/285738 now DONE, review/delivery/device evidence outstanding. Partial scope, no completion claimed.
 
       KR #6503 merged ba6e372b1976c9aaf97cfb2805a6b8ab47786213 at exact head f0d7a479befb66a0c82c79f587e94e2243f7e0e1, 17 substantive checks successful, autofix skipped. Four wreck/salvage/rigging sectors extend 357 to 1477 columns. Maker run 47314774427 reports 145.9s zero-death cold predictive clear; real-input raft finale separately verified. Meets revised medium 2-3 minute allocation. Remaining original-art review/delivery and actual-art device acceptance; production unverified. Partial scope, not done.
+
+      2026-12-04 PT roadmap/art sync: GLASSBOAT-BONEYARD renders 285736-285738 are DONE. The
+      code already points at tiles/boneyard-*, which returns 404 until they are reviewed and
+      delivered.
     updated: '2026-12-04T10:52:00Z'
   - id: t-034
     milestone: m6

@@ -274,6 +274,13 @@ tasks:
       kind_robots#6504 merged after all ten premerge workflows passed on aa4572424e5608271fb093d8a24b2bbf1885185c. All eight finale pickups integrated, archive spoilers excluded. Partial: dedicated Chronicle photo art coverage remains to audit and close.
 
       Partial slice merged: kind_robots#6523 squash-merged at 6a3d2e26 after all exact-head checks completed green (head 66c0f2b1). Earth Chronicle trigger is reachable from launcher and all later stages with focus return. Still unmet: dedicated photo asset audit found 4/24 exact receipts; inspect existing hosted files before commissioning missing photos. Rendered device review remains t-080. Returned to ready, not done.
+
+      2026-12-04 PT roadmap/art sync: 25 Earth Chronicle photos from FORGE-WRITTEN-BACKLOG are
+      rendered (ArtImage 268232-268270, earth-05 through earth-32) but were never delivered.
+      images/memory-dungeon/earth-photographs/earth-NN.webp returns 404 on both the media host
+      and kindrobots.org, and the world-event validator requires every photo, so players see
+      broken images. earth-10, earth-21 and earth-30 have a game slot but no ledger anywhere;
+      queue them.
   - id: t-030
     milestone: m3
     title: "Build scene-art production manifest and twelve-world coverage checks"
@@ -896,6 +903,12 @@ tasks:
       2026-11-04 PT cleanup pass: stale review with an expired claim; the recorded slice landed (or was superseded) and the note itself lists remaining scope, so back to ready for the next slice rather than done.
 
       Submitted eight distinct Hoshimori e07/e08 gallery round-five requests from canonical briefs, four per world. Workflow submission and checkpoint wiring prepared in a focused PR. Accepted ArtJob IDs, ArtImages, media delivery and remaining 32 gallery faces require post-merge verification; keep task active.
+
+      2026-12-04 PT roadmap/art sync: 16 Hoshimori gallery faces from GALLERY-PILOT rounds 1-2
+      (ArtImage 260589-260604) are already bound in middleGalleryReceipts.json worlds 7 and 8,
+      but the files were never pushed to images/memory-
+      dungeon/hoshimori/e0{7,8}/gallery/*.webp, so they return 404. They are the only 16 of
+      the 192 middle-gallery receipts missing; the finale gallery is 128/128.
   - id: t-046
     milestone: m4
     title: "Hoshimori pair adversarial acceptance: complete routes, companions, art and accessibility"
@@ -1437,6 +1450,13 @@ tasks:
       Scoped reconciliation and full-batch render receipt audit on worker/memory-dungeon-t080-reconcile-7e9d4c21. All 46 open scopes mapped to six lanes in RECONCILIATION-2026-12-03.md; t-033 unblocked and stale build descriptions corrected. Partial t-080 only: live render receipts and real remaining game work still need completion. Refs kind_robots#4136.
 
       Reconciliation PR conductor#8416 merged 19e63bd7919dabe0c6e3a470399e9642c643f39b after all six exact-head workflows succeeded. Full-batch render receipt workflow run 47299057694 triggered; inspect evidence and continue finite acceptance. Partial, not done.
+
+      2026-12-04 PT roadmap/art sync: Delivery gaps found by HEAD checks against the media
+      host: 8 Briar side-quest plates from ART-ROUND-2 (ArtImage 257327-257334) should be at
+      images/memory-dungeon/briar/quests/<id>.webp, which quest-log.vue shows, and they return
+      404. The Earth photos (t-023) and Hoshimori gallery faces (t-045) are in the same state.
+      7 monster plates (257324-257326 and 268273-268281) have no slot because the combat board
+      shows no enemy art. A receipt id alone does not prove delivery; check with HEAD.
   - id: t-081
     milestone: m4
     title: "Adopt the shared save and the daily, weekly and evergreen quest board"

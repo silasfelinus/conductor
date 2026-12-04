@@ -828,11 +828,13 @@ overrides:
     status: playtest # 2026-11-22 PT: finite roadmap complete (art #5529, sound #5530); ready for human playtest, not publication
     priority: normal
     kind: software
+    keep_master_issue_open: true # 2026-12-04 PT roadmap sync, at Silas's request to reopen playtest roadmaps with work that fell by the wayside: t-074 (curating and wiring the 42 rerolled plates) has sat untouched since 2026-11-22. Lift once t-074 is done.
 
   - slug: shifting-desks
     status: playtest # Silas 2026-11-17 PT authorizes early public playtesting with known polish/QA gaps
     priority: normal
     kind: software
+    keep_master_issue_open: true # 2026-12-04 PT roadmap sync, at Silas's request to reopen playtest roadmaps with work that fell by the wayside: ending art t-041 untouched since 2026-11-22, and reviews t-046/t-049 stale since 2026-11-16/18. The early-playtest waiver still stands; this only keeps kind_robots#4150 open until they're reconfirmed or done.
     early_playtest_owner_waiver:
       approved_by: Silas
       approved_on: '2026-11-17'
@@ -872,9 +874,14 @@ overrides:
     status: playtest # 2026-11-22 PT playtest handoff (Silas-directed session): finite roadmap complete, t-001..t-046 done, t-012 moved post-roadmap by Silas; ready for human playtest, not publication
     priority: normal # 2026-11-24 PT intent audit: playtest graduation contract (docs/agents/hourly-playtest-advancement.md "Graduation") sets normal; the 11-22 handoff left high by omission
     kind: software
+    keep_master_issue_open: true # 2026-12-04 PT roadmap/art sync, at Silas's request to reopen playtest roadmaps with work that fell by the wayside: 216 finished renders were never curated or wired (t-048, t-049). Lift once both are done.
 
   - slug: playbook-kit
-    status: active
+    status: finished # Silas 2026-12-04 PT, in session: "kit should be closed and the nav link in admin
+    # moved to retired." Translates his 2026-11-12 PT close of kind_robots#4875 ("a regular thing ...
+    # elevated to a regular awareness ... it should be considered inactive"). The kit is the shared
+    # frame new story games are built on; its leftover adoption tasks stay as history, not pickup work.
+    # Reopening is cheap if he wants more kit work.
     priority: normal
     kind: software
 
@@ -912,6 +919,7 @@ overrides:
     status: playtest # Silas 2026-11-19 PT: ready for human playtesting; finite roadmap verified complete (PLAYTEST-HANDOFF-2026-11-19.md)
     priority: normal # Silas 2026-11-19 PT: "normal priority and set for 'playtest'" once all non-human tasks are handled
     kind: software
+    keep_master_issue_open: true # 2026-12-04 PT roadmap sync: Silas reopened kind_robots#4535 for playtest fixes and standalone apps (t-108..t-119), and the playtest sync re-closed it 14 minutes later because this hold had been removed. Lift it only when every open slime-city roadmap task is done.
 
   - slug: monstress-convention
     status: playtest # Silas, 2026-11-05 PT; internal only before release approval | 2026-12-02 PT graduated (t-013 verified handoff, PLAYTEST-HANDOFF-2026-12-02.md); public under Play per Silas 2026-12-02 PT ("We should be public and ready to go"; everyone, no promotion), kind_robots#6390
