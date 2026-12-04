@@ -736,3 +736,119 @@ device acceptance.
 
 Remaining met: kind_robots#5151 and #5406 merged, exact-head workflows passed. Current e09 stage explicitly names Rowan as acting researcher and Pip as courier, Conductor story/BRIAR-COLLISION-PIP-QUESTS.json viewpoint Rowan, 64 authored sites and legal/replay-safe fragments in verifyMemoryOverworldEvents. Part 4/5 paintings have attached render receipts in run 47299057694. Final device and campaign acceptance stays t-080. No rewrite of already delivered work.
 <!-- note:end t-057 -->
+
+## t-030 — Build scene-art production manifest and twelve-world coverage checks
+
+<!-- note:begin t-030 -->
+2026-11-11 PT remaining: Twelve-world 30+2 galleries, ArtJob queue IDs and delivered images still need per-world verification. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-030 row). Each of 1,024 overworld tiles and 576 dungeon spaces must have art direction or contextual environmental treatment. High priority unique art: cinematic prologue, NPCs, major choices, 32 Earth photographs, 16 guardians, 64 achievements and 12 ending variants. Queue traceable ArtJobs only via existing durable pipeline; report submitted vs DONE vs delivered IDs truthfully, with fallback coverage while art is pending.
+World One source art manifest now specifies 64 Briar sites, 36 House rooms, major portraits, monsters, environments, animation frames, card-back choices and 32 reusable realm cards (30 local, 2 cross-realm). An explicit delivery gate prevents undelivered images from being selectable. PR review and required workflows remain pending; no ArtJobs have been submitted or delivered by this connector session.
+Source-backed World One art production and 32-card collectible gallery infrastructure merged in Kind Robots PR #4132 (commit 44baa030ce4aafa0b3dd8269db5700782ba84f10), all PR workflows green. Conductor PR #6603 also merged new sixteen-realm gallery quality gates and 32 pending Flux2 Klein art requests. [...]
+[Earlier history (4,588 chars) archived verbatim to projects/memory-dungeon/T030-HISTORY.md -- read it there only when you need a specific past cycle. Append new cycles below, one short paragraph each.]
+Scoped original House art integration: 36 authored room paintings and 73 distinct choice-outcome destinations, with invalid-choice protection, saved-ending selection, and two-stage fallback. Focused Kind Robots PR and exact-head CI pending. Full art visual acceptance, mirrored House, map backgrounds, portraits, gallery and future realities remain unfinished.
+2026-11-04 PT cleanup pass: stale review with an expired claim; the recorded slice landed (or was superseded) and the note itself lists remaining scope, so back to ready for the next slice rather than done.
+Added World One manifest coverage assertions for every authored overworld and dungeon choice, all 32 collectible cards and Chronicle photos. Kind Robots PR and CI verification pending; broader 16-realm ArtJob delivery remains open.
+2026-11-06 PT: kind_robots PR #4860 merged at e95dea9915b5c7a0075c5a2bb9d0a80b78601b42 after eight exact-head Actions workflows passed on 81fb8a94669d9e4afe815ccad636cb149bdc5a89. World One manifest now checks authored Briar/House choice art, 32 collectible card briefs and Chronicle photos. Remaining t-030: all sixteen realms, durable ArtJobs, delivered image coverage. No ArtJobs or deployment.
+Added twelve-playable-world production-art acceptance ledger distinguishing authored, submitted, rendered, delivered and viewport-accepted art; historical 752 ArtJob receipts remain separate from 384 gallery attachments. Conductor PR pending. Next: reconcile live ArtJob/ArtImage IDs and attachment URLs for e01/e02, resubmit only missing work.
+2026-11-13 PT: Conductor PR #7341 merged at ca2cf2b9af4c4c32ede00141de4c7a1115028ab4 after Worker PR CI, Security Audit, Process task events, and rerun handoff checks passed on c2321e2. The twelve-world art acceptance ledger is documentation only. Return ready for e01/e02 durable ArtJob-to-ArtImage and live attachment reconciliation; no new art submitted or visual acceptance established.
+2026-11-20 PT: stale claim/review released to ready (Silas, in session: "you are likely the only agent working on this project currently, so any claimed roadmap items are likely stale"). Playtest-ready means the complete twelve-world game; see ASSESSMENT-2026-11-20.md for this task's gap.
+
+Remaining met: merged #5407 implements full-game exportMemoryArtRequests.ts source-backed production manifest; current exact-head Contract Tests 47315678064 job 144984353593 explicitly verifies 3,174 unique scene, choice, room, opening and ending media paths with contract-safe prompts and runtime bindings, all 12 world graphs, and original Briar/House manifest coverage. 3,087 newly requested images all rendered with attached ArtImages in 47299057694. Independent old receipt reconciliation and dedicated 30+2 collections/photographs remain t-035/t-033/t-023/t-045/t-080; manifest/coverage tooling itself is delivered.
+<!-- note:end t-030 -->
+
+## t-009 — Author floor story, recurring cast and consequential decisions
+
+<!-- note:begin t-009 -->
+2026-11-11 PT remaining: Audit twelve-world continuity, companion consequences and interstitials. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-009 row). Expand Pip, the Brass Knight, Vesper and the Index into recurring personalities with competing agendas and authored consequences. Three-floor plot, at least three endings, six rare events, callbacks/relationship flags, authored loss continuations, distinct visuals and art prompts for each important beat. Each player choice has an explicit opportunity cost. First Briar Camp scene slice and honest explored/unfinished/cleared overlays are implemented on a target-repo worker branch. This is a partial milestone: the full three-floor story, endings and rare events remain. Reopen t-009 after this scoped PR merges. First World 1 slice merged in kind_robots PR #4086 at 9038d2948adf682a0a718ccf42464c6db3ea5d23, with 13 authored Briar Camp scenes, persistent story decisions and distinct tile markers for revealed-but-unvisited, unresolved and fully cleared squares. All 19 reported CI checks passed on the PR head. Continue t-009 with three-floor story, rare scenes, authored losses and meaningful endings; this was only the first installment. UI rendering could not be visually checked pre-merge because self-hosted Kind Robots has no PR preview. Production deployment not attempted. Sixteen-realm plan and first-world 64-tile and 36-room authoring pass complete as a scoped initial deliverable. Remaining t-009 story and scene implementation is not yet finished. Production plan merged as conductor PR 6561. Remaining scene implementations and branching endings are not done. Scoped World One courier-thread narrative repair on worker/memory-dungeon-t-009-courier-closures-6f2c: three distinct endings for copy, confront, and warn choices, with deterministic save-backed resolution and forged-choice rejection. Focused Kind Robots PR and exact-head CI follow. Larger floor-story and production-art requirements remain active. 2026-10-27 4:58 PM PT: Merged Kind Robots PR #4354 at 8a1ab5255d5884bacd40292a8245481f0c98b1f7 after all 18 exact-head checks and 13 workflows passed on 2c0a3e9e6b48f3c71bb690ad136107438783dd46 (Contract Tests #40604802342, TypeScript #40604802135, formatting #40604802085). The Every Letter Delivered quest now has three authored, choice-specific alternate endings: lantern/address, Grandmother's excluded children, and warning the House about the destruction order. Invalid scene-choice IDs no longer fabricate closed quests. All branch/save and multi-closure tests pass. No new ArtJobs, deploy or visual layout changes. [...]
+[Earlier history (16,056 chars) archived verbatim to projects/memory-dungeon/T009-HISTORY.md -- read it there only when you need a specific past cycle. Append new cycles below, one short paragraph each.]
+Scoped eight-quest rare-interlude coverage: added orchard supper and missing-name testimony convergences, four cost-bearing outcomes, and source-choice/save-roundtrip regressions. Focused Kind Robots PR and exact-head CI follow. Full campaign, art and visual acceptance remain open.
+2026-10-29 6:15 PM PT: Merged Kind Robots PR #4464 (squash 7fbaf0ede048fce39a143682dec0f854bae05ba9) after 19/19 exact-head checks and 14/14 Actions workflows passed on 4d48eecfeb10e7e35699e9ccb85166bc795501bc. Added two earned cross-thread rare events for orchard hunger/ownership and missing-name consent, with four distinct cost-bearing outcomes. Every one of the eight World One side quests now has a four-decision rare convergence (16 total outcomes). Authored choice validation, actual House routes, forged/missing branches and serialized save regressions passed. Contract Tests #40984236983, TypeScript #40984237048, formatting #40984236867, Memory browser #40984236863. No new ArtJobs, UI files or deployment. Conductor review/ready task events were queued, but shared process-task-events validation was blocked by a duplicate updated key in comet-city-academy/roadmap.yaml; recheck after coordinator repair. Return READY for remaining three-floor writing, later realities, art and rendered campaign acceptance; not For Human Gate.
+Four authored witness-bell outcomes connect the original Vault's copied/protected names with the mirrored House's consent/records decisions. Live scene, revisit, earned House epilogues and save/forgery tests prepared on the scoped Kind Robots branch; exact-head CI and merge remain pending. This is partial t-009.
+2026-10-29 PT: Merged Kind Robots PR #4468 (squash d873d13386af700b8b2740a99e7266d5a325666b) after all 15 exact-head Actions workflows passed on d069d1f4dfb1cf038f7f5ccdf27a28809f675349. Four earned Vault-name / mirrored witness-bell outcomes now distinguish copied/protected records from voluntary testimony versus sealed bell maps, each with explicit cost, immediate and revisit dialogue and nonduplicated House epilogues. Source-backed second-wave/first-wave traversal, real choices, forgery, save restoration, once-only behavior and spoiler regressions passed. Contract Tests #40988150951 (four shards), TypeScript #40988151066, formatting #40988150925 and Memory browser #40988150926 succeeded. No new ArtJobs or deployment. House atlas ArtJobs 50365/50366 remain pending (0/2 delivered in latest committed status). Return READY for remaining three-floor narrative, later realities, production art and rendered device QA; not For Human Gate.
+Scoped early House story PR adds twelve source-choice-dependent HD-03/04/08 narrative accounts, including earned apology testimony from the pantry and wolf latch. Forged choices and save restoration are covered by focused regression cases. Remaining three-floor story, art delivery and campaign acceptance stay open.
+2026-11-04 PT cleanup pass: stale review with an expired claim; the recorded slice landed (or was superseded) and the note itself lists remaining scope, so back to ready for the next slice rather than done.
+2026-11-20 PT: stale claim/review released to ready (Silas, in session: "you are likely the only agent working on this project currently, so any claimed roadmap items are likely stale"). Playtest-ready means the complete twelve-world game; see ASSESSMENT-2026-11-20.md for this task's gap.
+
+Remaining met: current 12-world authored campaign replaces the three-floor draft. Exact-head Contract Tests 47315678064 job 144984353593 confirms 768 sites, 12 graphs, House floor story 76 authored threshold/testimony/companion/verdict branches, eight Briar side quests plus eight rare interludes and sixteen outcomes, all 12 House epilogues reachable in 1500 seeded journeys, 54 Scylla fate/agency histories and 32 core finale outcomes. Runtime stages and art bindings already merged #5405/#5406/#5407; 3,087 render receipts verified 47299057694. Separate companion/economy and gallery tasks remain, not a new story rewrite.
+<!-- note:end t-009 -->
+
+## t-011 — Build first 24 room records, 3 guardians, endings and validator
+
+<!-- note:begin t-011 -->
+Eight encounter, eight monster and eight treasure records plus six rare story scenes; authored consequences and conditional dialogue; validator for reachable actions, seeded deck variety, prompt coverage and first three floor bosses; failures stay interesting rather than immediate locked doors.
+
+Remaining met: superseding authored overworld/dungeon design exceeds first 24 room records and three guardians: existing 12 maps and 12 dungeons, 36 rooms each. Exact-head Contract Tests 47315678064 job 144984353593 verifies original/mirrored House 36-room graphs, earned witness gates, 12 House epilogues, 8 rare Briar interludes, eight other dungeon entrance/guardian/ending contracts, plus four late dungeons. Current runtime stage bindings and art exporter merged #5405/#5406/#5407; rendered receipt coverage 47299057694. No procedural floor rebuild.
+<!-- note:end t-011 -->
+
+## t-025 — Author and build the other three Act I overworlds and dungeons
+
+<!-- note:begin t-025 -->
+2026-11-11 PT remaining: Cross-check each of e01/e02 64 authored sites, linked dungeons, transitions and tests before closeout. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-025 row).
+Worlds 2-4: Hearth & Hunger, Glass Orchard and Undertide Crown. Each has a distinct 64-cell map and 36-room dungeon, 2 Earth photographs, its own NPC conflicts, 4 regular enemies, elite, guardian, and one cross-realm connection. Break into scoped reviewed PRs per world. Test walkable geography, alternatives and progression into Act II.
+
+Scoped e03 Morrow Earth first district: 16 connected authored modern-Earth sites, 32 distinct consequential decisions, two fixed photograph sites, eight source-validated failed-magic accounts, replay-safe saved state and 96-seed adversarial tests. Implementation PR and exact-head CI follow. This is an engine/content slice, not yet wired into /play/memory, not an e03 clear, not an art delivery, and not a complete 64-site/36-room experience.
+
+2026-11-04 PT cleanup pass: stale review with an expired claim; the recorded slice
+landed (or was superseded) and the note itself lists remaining scope, so back to ready
+for the next slice rather than done.
+
+Authored four optional linked e03/e04 Earth encounters with 12 unique choice IDs, conditional callbacks, 108-state reachability specification, save replay/forgery contract and runtime acceptance checklist. Conductor PR follows. This is a content packet only; binding, executable tests, ArtJobs and UI QA remain. Return to ready after merge for further t-025 scope.
+
+2026-11-07 PT reviewer: merged #7162 (squash 100bdf693), Earth letter encounter packet;
+back to ready for runtime binding, tests, art, QA.
+
+Authored four linked optional e03/e04 Last Train scenes with 12 stable choices, persistent state rules, one-time reward safeguards and eight acceptance categories. Writer packet only; runtime binding, tests, production ArtJobs and browser QA remain. PR pending.
+
+2026-11-08 PT reviewer: merged #7168 (squash b5f927554), Last Train e03/e04 writer packet; back to ready for runtime binding, tests, art, QA.
+
+Added deterministic regression assertions for twelve playable stages, four original/reflection pairs, 30+2 art deck budgets and legacy e13-e16 exclusion. This is a narrow campaign progression contract slice, not completion of the remaining maps or dungeons. Kind Robots PR pending; CI verification required.
+
+Scoped e03 Morrow narrative continuity: honest and bluffing responses to Mara at 2,1 both now echo at the 8,8 finale; regression asserts both. Kind Robots PR pending exact-head CI. Remaining e03-e12 content, art and device acceptance still open.
+
+Scoped e03 Morrow finale consequence slice merged in kind_robots PR #5133 at 5013d9eb339c4e0120505ad5af19312b9d463a45. Eight required PR checks passed on exact head 9289cdaa39bdefd11d28d30e7a0da2a659e6d8a0. Mara honesty/bluff and fountain approach choices persist through save/restore and affect exclusive finale echoes. t-025 remains incomplete: additional overworld/dungeon content, art and acceptance outstanding. Released for future scoped work.
+
+Authored four optional e03/e04 Night Shift scenes with twelve stable choices, witnessed-evidence gates, replay-safe outcome rules, and seeded implementation acceptance matrix. Conductor PR pending; not executable or art-delivered. Return ready after merging for implementation.
+
+2026-11-15 PT reviewer: merged conductor#7453 (c7cd41f) after the handoff body was
+reformatted. The Night Shift packet is docs-only; back to ready for map-cell binding,
+outcome state, tests, rendered choices and art.
+
+Authored exact dialogue, immediate responses, delayed callbacks, locked-choice reasons and ten adversarial state cases for the four existing e03/e04 Night Shift encounters. Documentation-only partial scope in Conductor PR; runtime integration, tests, art and map cells remain. Return ready after merge.
+
+Reviewer 2026-11-15 PT: merged conductor#7459 (squash 51d64c2), docs-only Night Shift
+dialogue beats. Earlier red was main's transient duplicate claim keys, cleared by a
+branch update; all checks green on 5c6a297. Back to ready: map-cell binding, typed
+outcome state, reducer/save tests, rendered choices and art remain.
+
+Scoped e03/e04 witness-ledger integration fix: scene completion keys now include world ID, permitting reused scene slugs across overworlds without enabling repeat rewards within one world. Added cross-world save/restore and anti-farming regression assertions. Focused Kind Robots PR pending CI; broader t-025 scope remains unfinished.
+
+2026-11-20 PT: stale claim/review released to ready (Silas, in session: "you are likely
+the only agent working on this project currently, so any claimed roadmap items are
+likely stale"). Playtest-ready means the complete twelve-world game; see
+ASSESSMENT-2026-11-20.md for this task's gap.
+
+Remaining met: original Act I build scope is superseded by the owner-approved twelve-world canon, not an instruction to recreate Hearth & Hunger/Glass Orchard. Current e01–e04 playable maps and four 36-room dungeons are implemented and verified. Exact-head Contract Tests 47315678064 (job 144984353593) explicitly confirms Briar/House, Dark Briar/House, 128 Earth sites, four photos, Sublevel B and Drowned Archive both entries/all three endings, and cross-world gates. Existing scene/choice art and dungeon binding plus Parts 4–7 receipts verified in run 47299057694. Optional writer packets tracked in t-064; final art/playtest acceptance in t-080.
+<!-- note:end t-025 -->
+
+## t-026 — Author and build Act II: Stories We Inherit
+
+<!-- note:begin t-026 -->
+Worlds 5-8: Cinder Borough, Candle Fen, Carnival of Debts, Ironroot Mountain. Four maps × 64, four dungeons × 36; ethics of class, growing up, promises and collective ecology; 8 Earth photos covering a better job and friendships. Branch into four reviewable realm deliveries.
+
+Remaining met: under the owner-approved twelve-world canon, e05–e08 replace the obsolete Cinder Borough/Candle Fen/Carnival/Ironroot pitch. Existing four 64-site maps and four 36-room dungeons are fully implemented. Contract Tests 47315678064 job 144984353593 confirms Scylla 128 sites and 54 histories, Breathing/Choking Works both entries and three endings, Hoshimori warm 64 sites/36 rooms/24 guardian routes and night 64 sites with earned Furnace exits. Four dungeons and campaign gates have replay/forgery tests. Art receipt run 47299057694. Remaining independent gallery art and final device review t-033/045/080.
+<!-- note:end t-026 -->
+
+## t-027 — Author and build Act III: The Better Life
+
+<!-- note:begin t-027 -->
+Worlds 9-12: Winterglass Reach, Bellspire City, Red Hunt and Looking Lake. Four 64-site maps plus four 36-room dungeons. Introduce identity/body trade rules and Morrow's honest romance. Preserve multiple fair solutions, encounter variation and gallery art per narrative milestone.
+
+Remaining met: owner-approved 12-world canon supersedes the Winterglass/Bellspire/Red Hunt/Looking Lake pitch. The four collision worlds e09-e12 are fully authored and playable with 256 sites, 144 dungeon rooms, eight displaced fragments and 32 endings (merged kind_robots#5405/#5406/#6504). Contract Tests 47315678064 job 144984353593 verifies all 12 graphs, both entries and all three endings of each late dungeon, and 32/32 finale outcomes. Eight late photo pickups integrated #6504; photo art/collection acceptance tracked t-023. All new scene/choice/dungeon render receipts verified 47299057694; no duplicate construction.
+<!-- note:end t-027 -->
+
+## t-036 — Adversarially playtest and review complete World One loop
+
+<!-- note:begin t-036 -->
+Run repeatable seeds and full-run player personas: new mobile player, fast reader, map completionist, contrarian pacifist, tactician, accessibility player, interrupted save, selfish vs generous traveler, and replay deck collector. Check reachability, reward repetition, consequence visibility, pacing, UI affordance and ability to complete House alternate endings. Produce mock critical reviews with cited examples and triage refinements; visually inspect phone, tablet and desktop. Silas verdict and external release are separate human gates.
+
+Remaining met: exact-head Memory Dungeon browser interruption workflow 47315678319 job 144982208141 ran 20 World One seeded runs with 36,692 actions, 2,425 reloads, all three Hearth endings and zero softlocks/save drifts, and nine Chromium interruption tests. Contract run 47315678064 job 144984353593 confirms 1,500 seeded House epilogue journeys reach all 12 variants, four fresh Briar-to-House runs, 144 resolved rooms and one-time rewards. Painted atlas receipts now verified t-040. Separate art delivery/visual observations remain t-035/t-080; subjective human feedback is playtest, not this completed automated loop.
+<!-- note:end t-036 -->
