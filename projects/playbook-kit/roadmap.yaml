@@ -146,6 +146,12 @@ tasks:
       faction emblems, portraits, endings and moments as durable ArtJobs, verify
       each delivered URL, then set src in utils/playbookKit/games/lanternFerry.ts so
       the console and trailer show real paintings. Generated art is pre-approved.
+
+      2026-12-04 PT roadmap/art sync: Not done. LANTERN-FERRY-FORGE-WRITTEN-BACKLOG rendered
+      all 19 cells (ArtImage 268283-268310: premise, 5 cast, 9 moments, 4 endings), but
+      utils/playbookKit/games/lanternFerry.ts has no src anywhere. The 2 faction-emblem briefs
+      were never put in a ledger. The project is finished (Silas, 2026-12-04 PT), so this
+      stays recorded history unless the kit is reopened.
   - id: t-010
     milestone: m4
     title: "Forge design: common core vs extras across every playbook, save/load, character creation, estimator model, AAA console spec"
@@ -261,6 +267,14 @@ tasks:
       --manifest-const PROM_ART, plus MAPS-AND-MASTERMINDS-ROUND-1 --only villains/). Portraits
       --max-edge 640, plates 1344. Open the kind_robots PR; the Forge ledger then reads them as
       delivered and the sections star.
+
+      2026-12-04 PT roadmap/art sync: Mostly delivered. Warp runtime beats 10/10, Capes 39/39,
+      the masterminds and Ecotone ART-STANDARD-ROUND-2 996/1008 are all committed. The 12
+      Ecotone gaps are the weekend-event slots green-ribbon, kinetic and quiet, in 4 styles
+      (zimage 255957-255959, krea2 255476-255478, arthemy 255988-255990, novacomic
+      255465-255467). They have no display spot yet: ecotone-board.vue never calls
+      eventArtKey(). The project is finished (Silas, 2026-12-04 PT), so this stays recorded
+      history.
   - id: t-018
     milestone: m4
     title: "One admin manager: Playbook Studio beats and the Kit console inside the Forge; library percent complete, sortable"
