@@ -852,3 +852,95 @@ Run repeatable seeds and full-run player personas: new mobile player, fast reade
 
 Remaining met: exact-head Memory Dungeon browser interruption workflow 47315678319 job 144982208141 ran 20 World One seeded runs with 36,692 actions, 2,425 reloads, all three Hearth endings and zero softlocks/save drifts, and nine Chromium interruption tests. Contract run 47315678064 job 144984353593 confirms 1,500 seeded House epilogue journeys reach all 12 variants, four fresh Briar-to-House runs, 144 resolved rooms and one-time rewards. Painted atlas receipts now verified t-040. Separate art delivery/visual observations remain t-035/t-080; subjective human feedback is playtest, not this completed automated loop.
 <!-- note:end t-036 -->
+
+## t-001 — Seeded expedition reducer, room schema and Classic adapter
+
+<!-- note:begin t-001 -->
+2026-11-11 PT remaining: Verify complete reducer, Classic adapter and all save/restore flows; simulator alone is insufficient. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-001 row).
+Inspect existing memoryStore.ts and memory-dungeon.vue, preserve its current matching/scoring/reward paths; design typed versioned run state, seeded draws, event log, room outcomes and deterministic 3-floor text simulator. Include regression tests for existing Classic mode. Scope to a first testable implementation in kind_robots, PR and merge on complete green checks.
+
+Scoped seeded-run foundation hardening: original and mirrored House save restoration now refuse HD-36 visits before an earned Hearth verdict, even when a forged visited array contains a graph-connected path. Existing earned original legacy and mirrored endings remain restorable. Four focused code/test files on Kind Robots branch; exact-head CI and merge follow. Full seeded expedition reducer and three-floor simulator remain outstanding; return READY after partial merge.
+
+2026-10-28 PT: Scoped House save-integrity increment merged in kind_robots PR #4426 at 779546b12c169a3c7113e381ea694fdf835bf7cf. Exact final head dfe12124649add93bea9b8bac801360365db4da4 passed all 14 workflows: Contract Tests #40831551803, TypeScript #40831551837, formatting #40831551821, browser interruption #40831551850. Original and mirrored HD-36 visits now require a Hearth verdict during save restoration; forged final-room decisions and contradictory endings cannot bypass the exit. Legacy earned endings preserved. Master issue #4136 comment 6490108647. No new ArtJobs, deploy or public release. Return READY: full seeded expedition reducer, deterministic three-floor simulator, and Classic adapter remain unimplemented. Warden passage gate and rendered device acceptance remain further work. Not For Human Gate.
+
+Scoped Warden-passage restore validation prepared for original and mirrored House. Prevent HD-33+ visits without guardian clearance, preserve legitimate Hearth routes and legacy earned saves, and add adversarial regressions. Exact-head CI and merge pending; seeded expedition reducer and three-floor simulator remain open.
+
+2026-11-04 PT cleanup pass: stale review with an expired claim; the recorded slice
+landed (or was superseded) and the note itself lists remaining scope, so back to ready
+for the next slice rather than done.
+
+2026-11-04 PT: Added a seeded Dark Briar (e02) and mirrored-House playtest to the
+simulator harness (base 16e1a4d5a9783209dd741d8827de13eeb7950466).
+utils/scripts/verifyMemoryDarkRealmPlaytest.test.mjs bundles the real Pinia
+memoryWorldStore and runs six personas through every action the Dark Briar and House
+stages offer: card rounds, roads, 60 encounters, 4 seals, 3 bouts, 36 chambers with
+trials, recalls, puzzles and clues, both Hearth verdicts and the HD-36 exit. The
+personas interrupt timers, reload and swap checkpoints. After every step it checks for
+softlocks, resource bounds and save round-trips, and a goal-directed rescuer must still
+be able to finish every run's last save. Totals: 36 runs, about 18.9k actions, 1.7k
+reloads, 0 findings, about 70 s. It is wired into the memory-world-browser workflow and
+`npm run test:memory-dark-realm-playtest`. The esbuild and fake-tab helpers moved into
+the shared memoryWorldPlaytestKit.mjs; the World One playtest still passes. Defect fixed
+with a pinned regression: a Dark Briar bout lost while the Briar traveller was in the
+original House, then reloaded before the retreat timer, put the traveller on the Briar
+map and left a stale duelReturn. hydrate() and loadCheckpoint() now return them to the
+House. Still open: the seeded expedition reducer and Classic adapter, a pure
+deterministic three-floor simulator independent of the store, extending the harness to
+e03+ (Morrow's Earth, Sublevel B) and minefield or Classic-room interplay with Dark
+bouts, and rendered device acceptance. The Chromium browser interruption test was not
+run locally and is left to CI.  Merged as kind_robots #4801; back to ready for the
+remaining scope.
+
+Added a pure seeded three-floor six-room-per-floor simulator with versioned saves, deterministic unique room identities, immutable idempotent outcomes and adversarial Node regression tests. Partial t-001 only; Classic adapter and real gameplay integration remain. Kind Robots PR pending CI.
+
+2026-11-20 PT: stale claim/review released to ready (Silas, in session: "you are likely
+the only agent working on this project currently, so any claimed roadmap items are
+likely stale"). Playtest-ready means the complete twelve-world game; see
+ASSESSMENT-2026-11-20.md for this task's gap.
+
+Remaining met: superseding authored 12-world campaign uses real seeded Pinia expedition reducers, versioned room/choice state and checkpoint recovery; Classic is retained as distinct mode sharing deck selection in memory-dungeon-launcher.vue. Merged #4801 seeded simulator and later runtime #5405/#5406. Exact-head Contract Tests 47320124915 verifies all 768 cells/12 graphs, replay and forged-save rejection; browser run 47320124819 exercised 56 real-store persona runs, 55,563 actions and 4,166 reloads with zero softlocks or save drifts. No obsolete procedural simulator rebuild needed.
+<!-- note:end t-001 -->
+
+## t-010 — Ship riddle and logic minigame framework plus authored puzzle pack
+
+<!-- note:begin t-010 -->
+Challenges beyond memory: sequence deduction, constrained path, pattern logic, liar/truth testimony, spatial rotations, visual clue assembly. Six authored, uniquely solvable puzzles with reasonable accessibility and fair failure continuations; callbacks to existing Kind Robots minigames only via their *own original shared mechanics*, without awkward page swaps.
+
+Remaining met: current authored campaign implements 5 Dark House deduction puzzles plus six evidence-match trials and a distinct guess-free Minefield vault (160 seeded 8x8/10x10 floors). Exact-head Contract Tests 47320124915 jobs 144997178731/144997178615 verify unique valid answers, resource hints, guardian gates, recovery, screen-reader clues without information leaks and exact disarms. Current dark-house-stage.vue exposes puzzle/trial controls. Broader authored worlds add choice-based riddles; no external minigame swaps or additional procedural puzzles required.
+<!-- note:end t-010 -->
+
+## t-012 — Save/resume, defeat/extract and cross-run Chronicle
+
+<!-- note:begin t-012 -->
+Versioned deterministic event log and room-boundary save/resume; chronicled decisions/secrets/relationships; failed run still unlocks information and opening variants; replay cannot farm the same reward without consuming a decision or reroll seed.
+
+Remaining met: versioned real Pinia local saves and manual checkpoints, replay-validated room decisions, defeat recovery and once-only rewards. Exact-head browser run 47320124819 verified 56 seeded store runs, 4,166 reloads and zero save drifts/softlocks, nine Chromium interruption cases and three Choking Works viewport restore cases; Contract Tests 47320124915 verified all late dungeon saves/forgery rejection, fixed photos, no duplicate rewards, Dark House verdicts and Classic/expedition contracts. Independent remaining dedicated photograph art/collection t-023, unified scrapbook t-068 and cross-device shared save t-081; do not reimplement the obsolete procedural extract loop.
+<!-- note:end t-012 -->
+
+## t-019 — Produce game-screen concept mockups for five scene families
+
+<!-- note:begin t-019 -->
+2026-11-11 PT remaining: Locate actual five scene-family mockups and compare with implemented UI. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-019 row).
+Produce polished visual compositions for explorable overworld, nested memory combat with shape/bullseye, cinematic treasure/choice, minesweeper-like clue vault, and avatar creation. Mood: original wacky high fantasy with tactile UI and fantastic landscapes. The art/gameplay stage fills the screen, not a website grid with dashboards. Document concept status versus actual generated assets. Compare each to viewport-first standard.
+2026-11-04 PT cleanup pass: released an expired claim (no activity since the claim, no open PR found for it); back to ready.
+
+Authored five responsive interactive console screen composition studies (overworld, shaped memory combat, treasure, logic vault, avatar). HTML design proof only, not production illustrations or runtime integration. Review 390/768/1440px geometry and replace concept symbols with commissioned art before closing.
+
+Remaining met: located actual five-screen composition studies at projects/memory-dungeon/docs/five-screen-composition-studies.html (five interactive tabs: overworld, combat, treasure, vault, avatar), and CONCEPT-SCREENS.md explicitly labels them concept only. Shipped painted overworld/choice/dungeon art and authored opening replace blockout concepts; #5405/#5406/#5407 and 3,087 render receipts verified in run 47299057694, source/layout and exact-head browser/contract runs 47320124819/47320124915. The avatar concept is not shipped as custom character creator; separate t-004 governs current protagonist design and settings. Do not replace mockup symbols with production art inside the historical concept file or claim fresh visual review.
+<!-- note:end t-019 -->
+
+## t-014 — Run adversarial multi-seed balance and player-story tests
+
+<!-- note:begin t-014 -->
+Test all difficulty/depth combinations with expert, novice, greedy, pacifist and adversarial strategies. Check information gain for 2-cell and 3-cell reveal tools, pattern edge clipping, resource loops, unwinnable puzzles, room repetition, threats, fair short runs, useful defeat rewards and distinguishable story endings. Document metrics and fix critical regressions.
+
+Remaining met: exact-head Contract Tests 47320124915 jobs 144997178731/144997178615 cover five combat player models × three board sizes × 200 seeds, 160 guess-free minefields with recoverable missteps, 1,500 seeded House epilogue journeys reaching 12/12, 54 Scylla histories and 32/32 finale endings. Browser run 47320124819 exercises 56 seeded real Pinia persona runs with 55,563 actions and 4,166 reloads, zero softlocks/save drifts. Current authored campaign supersedes obsolete depth-selector combinations. Additional device observation t-080, remaining distinct combat mechanic gaps t-007.
+<!-- note:end t-014 -->
+
+## t-031 — Adversarial balance, continuity and cross-world reachability suite
+
+<!-- note:begin t-031 -->
+Test 16×64 map uniqueness/reachability and 16×36 room graphs; all difficulty/depth combinations, multiple world/Chronicle versions, four ethical ending trajectories, companion conflicts and wrong-order photographs. Run expert, casual, pacifist, completionist, greedy and speedrun simulations with failure continuations. Preserve Classic behavior, prove no no-op tiles, save duplication or unresolvable story locks. Phone/tablet/ desktop one-screen art-first review is agent-owned QA. Silas's verdict follows handoff and is not a completion dependency.
+
+Remaining met: current twelve-world canon, 768 unique authored cells and 12 connected graphs, all 12 36-room dungeons, replay-gated eight finale fragments, 32/32 endings reachable, old save migration and fixed photographs verified by exact-head Contract Tests 47320124915 (jobs 144997178731/144997178615). Includes 54 Scylla histories, 64-site Hoshimori branches, all late dungeon entries/three endings and forge rejection, 1,500 House epilogue journeys and combat/minefield seed sweeps. Browser run 47320124819 verified 56 persona runs, 4,166 reloads, no softlocks or save drifts. Final integrated device observations and art audit remain t-080; no repeat of retired 16-world tests.
+<!-- note:end t-031 -->
