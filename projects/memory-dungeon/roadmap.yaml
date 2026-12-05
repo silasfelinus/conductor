@@ -401,8 +401,8 @@ tasks:
   - id: t-007
     milestone: m2
     title: "Integrate RPG combat masks and telegraphed enemies into match board"
-    status: claimed
-    updated: '2026-12-05T21:10:00Z'
+    status: review
+    updated: '2026-12-05T21:13:00Z'
     depends_on: t-006
     passes: 0
     stakes: reversible
@@ -430,6 +430,8 @@ tasks:
       Expanded HD-28 Twinned Guard to a 4x6 board and twelve image pairs with room-specific deck sizing and proportional grid layout. Preserved existing 4x4 Twinned Guard checkpoints; expanded seeded and adversarial regression coverage. Partial t-007: rescue and board mutation objectives still open. Branch worker/memory-dungeon-t-007-guard-4c6f92ab; CI pending.
 
       KR #6545 squash-merged as e64d91a0; all 10 latest-head workflows passed. Expanded combat board landed. Rescue and telegraphed board mutations remain; return ready.
+
+      Remaining two combat mechanics implemented: HD-22 Index Collector rescue six witnesses, with one binding per matched pair regardless of bullseye; HD-28 Twinned Guard announces a column and temporarily seals it against weapon masks after each attack, Scout remains legal and identities never move. UI shows rescue meter, seal countdown/coordinate, blocked masks and accessible tile labels. Replay validates new state and old saves remain compatible. Added rule-specific regression tests and included variants in existing seeded balance simulations. Branch worker/memory-dungeon-t007-objectives-a61f9c82. Close only after exact-head green and merge; live full-shell device audit remains t-015/t-080. No new art requests; existing encounter plates reused.
     owner: worker
     claimed_by: 2026-12-05T211000Z-memory-dungeon-t007-objectives-a61f9c82
     claimed_at: '2026-12-05T21:10:00Z'

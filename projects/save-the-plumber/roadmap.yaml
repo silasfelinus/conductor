@@ -991,7 +991,7 @@ tasks:
   - id: t-037
     milestone: m6
     title: "Gen-2 2-castle: Tidal Drydock"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 2026-12-05T210400Z-save-the-plumber-t037-8f2ad917
     claimed_at: '2026-12-05T21:04:00Z'
@@ -1012,7 +1012,9 @@ tasks:
       KR c253c88f6896403af7478988f7e7cd508488f339 implements Captain Barnaclejack's fixed-home anchor warning, raised ramp deck and westward drift in phase two, flooded eastern arena and renewable Tidecoat on the dry shelf in phase three, draining on victory. Actual-input wrench and recovery phase regression uses positional fixtures; not a continuous first-clear replay. Existing Hull Roll and Gear regressions retained. CI pending; remaining pacing, original art and actual-art device acceptance.
 
       KR #6581 merged e03f277b5da1c8282d9905b3fb0953712a54b7f5; all 13 exact-head workflows passed on 6aa804b0f1becba61ef05b29deb099890fd0ef6e. Maker job 145650972082 confirms anchor, tilted deck, flood, Hull Roll and under-keel Gear regressions. Partial: continuous first-clear timing, painted art and actual-art device evidence remain. No production deployment verified.
-    updated: '2026-12-05T21:04:00Z'
+
+      Kind Robots commit 682a3f7b449156c8b49f0943def8dc2db3a9beaf, planned worker/save-the-plumber-t037-decks-8f2ad917, extends Tidal Drydock by eight shipyard decks with different floor profiles, hoists, belts, two crawlways and two recovery checkpoints. Existing under-keel Gear and Hull Roll rooms stay fixed; captain arena coordinates are remapped. Adds actual-input deck traversal and cold predictive full-route timing assertions, retaining three-phase boss tests. Scoped three-file diff inspected; runtime CI pending. Partial t-037: continuous actual-input first clear and original art/device acceptance remain. No production writes.
+    updated: '2026-12-05T21:05:00Z'
   - id: t-038
     milestone: m6
     title: "Gen-2 Tideglass Marina: world integration and acceptance"

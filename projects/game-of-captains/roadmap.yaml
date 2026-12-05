@@ -870,19 +870,20 @@ tasks:
   - id: t-053
     milestone: m6
     title: "Shared authenticated online match service and reconnect"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261205T211000Z-couch-t053-d67a830e
     claimed_at: '2026-12-05T21:10:00Z'
-    updated: '2026-12-05T21:10:00Z'
+    updated: '2026-12-05T21:15:00Z'
     stakes: reversible
     passes: 0
     depends_on: [t-050]
     source: silas-2026-12-04
-    note: >-
+    note: |-
       Asynchronous-first, including any valid mixed human/CPU seating; durable CPU progression on server, turn inbox, visual catch-up and cross-device resume after every accepted action; no simultaneous human presence.
-
       Implement reusable invite/join/start/turn/resume/resign/rematch persistence, authenticated seat ownership, revision/idempotency and filtered views, using existing safe infrastructure. Add race, wrong-seat and hidden-state regression tests. Coordinate Deepheart online integration.
+
+      Partial increment: reusable server-only lobby/invite/accept/start/command/resign/rematch service and Prisma persistence with atomic member index, CAS revision writes, per-action durable CPU progression, filtered player views and reconnect/missed-action count. Real adapters registered for both games. Additive two-table migration, fake-store contract tests for authorization, concurrent retries and mixed CPU/human resume. Branch worker/game-of-captains-t-053-d67a830e at 589d0d6e. CI pending. HTTP ingress, invite policy, scheduled CPU continuation, DB and two-user end-to-end QA, and filtered visual recap remain. Return task ready after verified merge, not done.
 
   - id: t-054
     milestone: m6
