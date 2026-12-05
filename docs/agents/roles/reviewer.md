@@ -22,6 +22,10 @@ Read AGENTS.md (core) first; this playbook adds only what this role needs.
   already merged it — do not leave a safe PR open for Silas; merging safe work is the
   Reviewer's job too. Otherwise audit the result and append TALKBACK if useful. Either way the
   run ends with the work on `main` and no branch left behind.
+- **Pending worker PRs:** `select_role.py`'s `pending_worker_pr_count` is only real when
+  `pending_worker_pr_lookup` is `checked`. When it is `skipped-no-token` (the normal sandbox
+  state) or `skipped-api-error`, look up each candidate worker branch's open PR via GitHub MCP
+  or `gh api` before treating it as orphaned.
 - **CI interpretation:** evaluate the current/latest attempt of each check or
   workflow on the PR head. A superseded failed attempt followed by a successful
   rerun of the same check is historical evidence, not a current red gate. A

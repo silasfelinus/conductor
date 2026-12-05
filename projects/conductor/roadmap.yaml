@@ -3400,6 +3400,10 @@ tasks:
     and have the reviewer playbook tell sessions to look up the branch's PR via GitHub MCP when
     it is skipped. Pin both shapes with a test.
 
+    2026-12-04 PT worker: select_role now emits pending_worker_pr_lookup (checked / no-worker-branches /
+    skipped-no-token / skipped-api-error), kept in compact output; reviewer playbook says to look the PR up via
+    GitHub MCP or gh api when skipped. Tests pin the no-token and token shapes plus the pure state helper. PR pending.
+
     Merged conductor#8451 at fb13d6dd (22/22 latest-head checks green): select_role emits
     pending_worker_pr_lookup; reviewer playbook covers the skipped shapes.
   owner: worker
