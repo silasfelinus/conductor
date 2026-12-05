@@ -1708,11 +1708,8 @@ tasks:
   - id: t-104
     milestone: m8
     title: "Hedgehog Crossing depth slice 3: Legs 2 and 3, the Old Orchard and the endings"
-    status: review
-    owner: worker
-    claimed_by: 20261205T110400Z-krarcade-t104-a92e
-    claimed_at: '2026-12-05T11:04:00Z'
-    updated: '2026-12-05T11:08:00Z'
+    status: ready
+    updated: '2026-12-05T11:55:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-103
@@ -1720,6 +1717,8 @@ tasks:
       CABINETS.md section 16, Hedgehog Crossing (Frogger riff), slice 3 of 4: Legs 2 and 3, the Old Orchard and the endings. The upgrade is "The Long Way Home". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug hedgehog-crossing). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
 
       worker/kr-arcade-t104-country-a92e at 80d289d9 adds Railway and Canal and Farm Fields (crossings 11–20), eight new lane types with timed train, lock, swan and sprinkler behavior, sheep/duck/barge platforms, Signal Box and Round-up, Swing Bridge and Harvest scrolling fixtures, district backgrounds and four music loops. Tests include country board and phase contracts, full input-driven Big Crossing clears, and 390/768/1440 browser captures. Exact-head CI pending. Partial slice: Frozen Pond, River Gorge, Old Orchard, Hidden Meadow and Spring Return remain, as does original scope verification of country mechanics. Return ready after merge. No production deploy verified.
+
+      KR #6587 merged 7569a4bbf09adaeecc09b851a249743101aa241a; all eleven exact-head workflows and branch janitor succeeded on 4f5ed4f89b816ac416bc5c0f4bc74df505853c9f. Country district mechanics and browser cabinet regression passed. Partial: Frozen Pond, River Gorge, Old Orchard, Hidden Meadow, Spring Return and remaining scope verification. Production unverified.
 
   - id: t-105
     milestone: m8

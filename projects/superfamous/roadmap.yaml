@@ -88,7 +88,7 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Build the deterministic sealed-bid rules engine"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -118,10 +118,9 @@ tasks:
       KR #6541 squash-merged as 528ad33d; all 10 latest-head workflows passed. NPC recruitment and sealed relationship investments landed. Role effects, signature effects, CPU/UI integration and full scope remain; return ready.
 
       Partial: 12 native signature slots with 24 faces implemented as optional sealed bid marks. Supports attribute substitution, public rival stat borrowing, conditional credit-funded score bonuses, clash floors and one bounded reroll. One marked bid per round, ownership/tier/cost validation, no charge uncontested, private until reveal, neutral face retention. City Versus controls and CPU selection use same legal options; journal commands carry only stable power ID. Tests cover all faces, invalid bids, privacy, affordability, resolution and deterministic serialization. Pending CI; return ready after merge, not done. Psychic read phase, other powers, NPC effects and complete gameplay QA remain.
-    updated: '2026-12-05T11:19:33.992Z'
-    owner: worker
-    claimed_by: superfamous-bid-signatures-20261205T111629Z-a93e
-    claimed_at: '2026-12-05T11:16:29.796Z'
+
+      KR #6589 squash merged 723d42e32d9720045745ff585ff87637dd8f3547; exact-head 39148b50 contract shards, TypeScript, formatting and layout checks passed. Twelve sealed signature slots now executable. Psychic read and remaining scope continue.
+    updated: '2026-12-05T11:54:51.292Z'
   - id: t-004
     milestone: m2
     title: "Author the experiment content as data"

@@ -1048,3 +1048,35 @@ Replaced store-only Choking Works browser witness with actual compiled sea, dung
 
 KR #6566 merged 3da2bf574046d3e8c0d590b005d77c6bb04f2000; all nine exact-head workflows passed including Memory Dungeon browser interruption. Actual compiled Vue entrance click, grid geometry and reload/re-entry at 390/820/1440 are covered. Production QA separate.
 <!-- note:end t-063 -->
+
+## t-051 — Memory Dungeon: rebalance Briar's 64-tile pacing and House room variety
+
+<!-- note:begin t-051 -->
+2026-11-11 PT remaining: Independent 64-site/36-room pacing run, choice density and fun acceptance. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-051 row).
+FROM GITHUB ISSUE silasfelinus/kind_robots#4721 (https://github.com/silasfelinus/kind_robots/issues/4721), opened by @silasfelinus on 2026-11-03. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#4721`) so it closes on merge; the bridge closes it otherwise once this task is done.
+
+Silas-directed (2026-11-03 PT). Rewrite first overworld to reduce choice fatigue: preserve 64 authored coordinates and stable IDs, but mix instant flavor/consequence, real treasure, one-shot riddles, combat, and substantial story choices. First House dungeon should add meaningful shortcuts, treasure, rest/hazard/puzzle variety and route testing. Maintain save compatibility and once-only rewards. This is active implementation work, not a human gate. See master #4136 comments 6618231965 and 6618257813. Initial slice: rewrite low-stakes Briar scenes and validate state/choice compatibility, then tackle House separately.
+
+2026-11-04 PT cleanup pass: stale review with an expired claim; the recorded slice
+landed (or was superseded) and the note itself lists remaining scope, so back to ready
+for the next slice rather than done.
+
+Two low-stakes Briar sites now auto-resolve with their existing choice IDs, preserving old saves and reducing repeated dialogue prompts. Kind Robots PR #4783; CI pending. The full 64-tile pacing and House variety task remains open.
+
+Partial Briar pacing slice merged as kind_robots PR #4783, squash a13933a79d51aa06257f32e70356eb65d7df181c; eight CI checks green on head 7b69f15fc7d5b3ca2ccb33739a137778a13aaab3. Keep task ready for remaining 64-tile encounter mix and House room variety.
+
+House validator now accepts one-choice lore discoveries with a valid automatic choice ID, rejects missing automatic IDs, and has mutation-based regression coverage. Existing authored choices and save identifiers preserved. Remaining House room pacing and 64-tile variety remain open.
+
+Scoped three cross-realm clue discoveries to auto-resolve with existing choice IDs; alternate historical choices remain valid for saves. Kind Robots PR pending CI. Broader Briar and House pacing remains unfinished.
+
+Three additional Briar cross-realm clue auto-discoveries merged in kind_robots PR #5198, squash a51e2f8f95b275507da14ffdf92e0aa40da3f502; all eight PR-head Actions passed on fa6c4d1. Partial pacing increment only. Still needs independent 64-site and 36-room pacing playthrough, House shortcuts/treasure/room variety and UI acceptance.
+
+2026-11-20 PT: stale claim/review released to ready (Silas, in session: "you are likely
+the only agent working on this project currently, so any claimed roadmap items are
+likely stale"). Playtest-ready means the complete twelve-world game; see
+ASSESSMENT-2026-11-20.md for this task's gap.
+
+Five low-stakes scenery and activity discoveries auto-resolve without removing historical IDs or replacing treasure/rune gameplay. The servants' passage earns a bidirectional return shortcut once both ends are visited. Added a deterministic exhaustive real-store playthrough of all sixty walkable tiles, four reserved seals, all 36 House rooms, rewards, gates, shortcuts, and save restoration to the existing World One browser workflow alongside seeded adversarial personas. Branch worker/memory-dungeon-t051-pacing-b4e8ac92. Close t-051 after exact-head green and merge; device-wide QA remains t-015.
+
+Remaining met: KR #6586 merged bb8b9cd43a007898298cc5010ddeb9446e5eb10d; all ten exact-head workflows passed on 6c3e933f3793b3b079028a5527b38999bfb270a8 and branch janitor succeeded. Browser job 145654821589 explicitly logged 60 visited tiles, 4 seals, 36 House rooms, 12 automatic discoveries, both caches, rune, earned shortcuts and gate; 20 seeded runs, 36802 actions, 2449 reloads, zero softlocks or save drifts. Original scope met; device-wide QA remains t-015.
+<!-- note:end t-051 -->
