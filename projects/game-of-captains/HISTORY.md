@@ -908,3 +908,17 @@ Authored pure six-round expedition engine, seeded deck and captain draft, seat c
 
 KR #6548 squash-merged as eaa06dc4; all 11 exact-head workflows passed. Seeded expedition rules, captain draft, recruitment, seats, modules, encounters, fatigue, scoring, CPU and 90-match regression suite landed. Authored catalog integration, richer character content and persistence remain separate tasks.
 <!-- note:end t-051 -->
+
+## t-052 — Seeded encounter deck prototype and original character effects
+
+<!-- note:begin t-052 -->
+Author distinct captain, redshirt, crew, planet, casino, other encounter, hidden alien and couch upgrade decks; reuse existing assets and data, typed effects and stable IDs. Test reproducible variety and legal card effects.
+
+Authored 76 cards across all eight decks with stable IDs, typed prototype effects, readable faces and provenance; 26 shipped portrait paths, 40 existing filtered art slot references and 10 explicit attachment art gaps. Branch worker/game-of-captains-t-052-67d9b21e at d5604b81. Standalone catalog verifier wired into Playbook Kit CI; actual catalog-engine integration awaits t-051, and bespoke effects/art delivery remain t-056. CI pending.
+
+KR #6550 squash-merged as 43e1526a; all 13 PR workflows passed. 76-card catalog and typed effects verifier landed. Actual engine integration and reproducible legal-effect play with the authored cards remain; return ready.
+
+Actual 76-card catalog now bound to shared MatchRules adapter, with visible card-face lookup and 72 seeded complete mixed human/CPU match regression scenarios through shared host, retries, JSON resume, private views and replay. Branch worker/game-of-captains-t-052-7d1f0be4 at 616c6dec. CI pending. Remaining unique module artwork and richer balance are t-056; UI and durable server transport remain t-054/t-053.
+
+Verified KR PR #6559 merged and all 11 latest-head implementation workflows completed successfully; branch janitor succeeded. Scoped rules and regression suite landed. Final art, balance, UI and transport remain separate tasks.
+<!-- note:end t-052 -->

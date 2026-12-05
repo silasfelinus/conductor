@@ -75,7 +75,7 @@ milestones:
   - id: m5
     title: "Multiplayer foundation and expedition prototype"
     weight: 20
-    status: not-started
+    status: done
   - id: m6
     title: "Expedition content, online and illustrated board"
     weight: 25
@@ -854,23 +854,18 @@ tasks:
   - id: t-052
     milestone: m5
     title: "Seeded encounter deck prototype and original character effects"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261205T031000Z-couch-t052-7d1f0be4
     claimed_at: '2026-12-05T03:10:00Z'
-    updated: '2026-12-05T03:12:00Z'
+    updated: '2026-12-05T06:22:00Z'
     stakes: reversible
     passes: 0
     depends_on: []
     source: silas-2026-12-04
-    note: |-
-      Author distinct captain, redshirt, crew, planet, casino, other encounter, hidden alien and couch upgrade decks; reuse existing assets and data, typed effects and stable IDs. Test reproducible variety and legal card effects.
+    note: >-
+      Author distinct captain, redshirt, crew, planet, casino, other encounter, hidden alien and couch upgrade decks; reuse existing assets and data, typed effects and stable IDs.
 
-      Authored 76 cards across all eight decks with stable IDs, typed prototype effects, readable faces and provenance; 26 shipped portrait paths, 40 existing filtered art slot references and 10 explicit attachment art gaps. Branch worker/game-of-captains-t-052-67d9b21e at d5604b81. Standalone catalog verifier wired into Playbook Kit CI; actual catalog-engine integration awaits t-051, and bespoke effects/art delivery remain t-056. CI pending.
-
-      KR #6550 squash-merged as 43e1526a; all 13 PR workflows passed. 76-card catalog and typed effects verifier landed. Actual engine integration and reproducible legal-effect play with the authored cards remain; return ready.
-
-      Actual 76-card catalog now bound to shared MatchRules adapter, with visible card-face lookup and 72 seeded complete mixed human/CPU match regression scenarios through shared host, retries, JSON resume, private views and replay. Branch worker/game-of-captains-t-052-7d1f0be4 at 616c6dec. CI pending. Remaining unique module artwork and richer balance are t-056; UI and durable server transport remain t-054/t-053.
+      Full history: projects/game-of-captains/HISTORY.md#t-052
 
   - id: t-053
     milestone: m6
@@ -888,7 +883,7 @@ tasks:
   - id: t-054
     milestone: m6
     title: "Space Couch launcher, local CPU and illustrated expedition board"
-    status: waiting
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-050, t-051, t-052]

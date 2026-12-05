@@ -262,3 +262,13 @@ Authored independent shared card primitives for competitive and Solo Delve, thre
 
 Reviewed and squash-merged silasfelinus/kind_robots#6557 at expected head 48fb4b2049a7d52bd2fa68fc1471e30a63275cb6 as a2f21a36e348fb6503563553086c815805ac6997. All latest-head checks completed successfully (TypeScript, contract shards 1-4, verifiers, verify, Prettier, production image build). Scoped four-file diff: separate deckEngine primitives (families/instances, three tiers, seeded shuffle, zones, play/fight/buy/reward, per-copy XP evolution, removal tombstones, caps, immutable validated transitions), dedicated verifier wired into test:deepheart, short doc. Classic Solo untouched. Authored card families, enemy/market rules and mode wiring remain the subsequent tasks.
 <!-- note:end t-021 -->
+
+## t-022 — Competitive dungeon delve rules, seeded market, monsters and CPU
+
+<!-- note:begin t-022 -->
+Build a complete 2–4 seat CPU/hotseat match: play/draw/fight/buy, shared market, depth and bosses, loot/XP scoring, wounds and fair end rules. Use prototype content floor and simulate viable strategies.
+
+Authored competitive shared MatchRules adapter with six hero starts, 24 card families and 72 tier faces, twelve monsters, three bosses, eight rooms, seeded finite market, three depth bands, rotating initiative, loot/XP scoring, wounds, evolution and CPU. Added 36 full seeded mixed-seat replay tests to test:deepheart. Branch worker/deepheart-t-022-351d9a7c at 39ce55ec. CI pending; balance and art delivery remain later scope, Classic Solo unchanged.
+
+Verified KR PR #6561 merged and all 11 latest-head implementation workflows completed successfully; branch janitor succeeded. Scoped rules and regression suite landed. Final art, balance, UI and transport remain separate tasks.
+<!-- note:end t-022 -->
