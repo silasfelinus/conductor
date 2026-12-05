@@ -20113,3 +20113,23 @@ records:
   failure_category: null
   lesson: Pure engine primitives kept separate from an existing mode merge cleanly on first pass when
     the verifier ships in the same PR.
+- date: '2026-12-05'
+  project: conductor
+  task: t-210
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Supersession checks should compare only the branch's changed paths byte-for-byte and stay report-only;
+    a re-landed file that main later extended still needs a human decision.
+- date: '2026-12-05'
+  project: conductor
+  task: t-223
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: A zero count from a skipped lookup must carry an explicit checked/skipped state so callers do not read
+    "not checked" as "none".
