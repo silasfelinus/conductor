@@ -1962,31 +1962,22 @@ tasks:
   - id: t-120
     milestone: m8
     title: "Petal Post depth slice 3: Hilltop Heights, Snowdrop Village and the finale"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261205T001000Z-krarcade-t120-83af
     claimed_at: '2026-12-05T00:10:00Z'
-    updated: '2026-12-05T00:12:00Z'
+    updated: '2026-12-05T02:53:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-119
-    note: |-
-      CABINETS.md section 20, Petal Post (Paperboy riff), slice 3 of 4: Hilltop Heights, Snowdrop Village and the finale. The upgrade is "A Season in Blossom Valley". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug petal-post). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: >-
+      CABINETS.md section 20, Petal Post (Paperboy riff), slice 3 of 4: Hilltop Heights, Snowdrop Village and the finale.
 
-      Partial t-120: worker/kr-arcade-t120-late-8e21 at f6c48f3c adds 14 authored Hilltop and Snowdrop days, slope grades, ten new neighbour hazards, Hill Jump and Sledge Run, Big Wheel and Snow Plough Sunday events, ice steering and winter evening lighting. Engine tests and 28-day staged browser coverage added; exact-head CI required. Grand Delivery finale, season endings, complete late Sunday input acceptance, neighborhood-specific music and polish remain. Return to ready after merge, not done. No local execution or production deployment verified.
-
-      Partial slice merged: kind_robots#6521 squash-merged at 741f7f5c after all exact-head checks completed green (head c76cbe79). Hilltop Heights and Snowdrop Village days, hazards, bonus courses and Sunday events are on main. Still unmet from original scope: Grand Delivery finale, season endings, full late Sunday input acceptance, neighbourhood-specific music. Returned to ready, not done. No deployment verified.
-
-      worker/kr-arcade-t120-finale-19cf at f6248b97 adds Grand Delivery day 29 with all 64 houses and 23 hazard types, persistent four-week bloom archive and day-29 checkpoint, normal/true endings, missed-delivery failure, street-party bonus, four original district themes and finale/ending music, district house palettes, and separate cosmetic rng. Staged finale engine and cabinet tests added. Exact-head checks required. Late Sunday wins and uninterrupted Grand Delivery input acceptance still unverified; inspect actual CI evidence and remaining spec before done. No local execution or deployment verified.
-
-      KR #6528 merged as b0c35d549da4fc59d73f9608e885dddf0c11636c; all 16 applicable exact-head checks passed on b704c10ad2571e8241c150f35022ead7c355acb5, autofix skipped. Grand Delivery, bloom archive, endings and district music landed; staged finale and cabinet tests passed. Remaining late Sunday wins and continuous input-only Grand Delivery acceptance. Production deployment unverified.
-
-      worker/kr-arcade-t120-acceptance-83af at c1856fb3 replaces generic plough target with six fixed lamplit homes, snow walls with gaps, and square deadline; adds legal-input late Sunday clear assertions and full Grand Delivery true-ending pilot with all hazards intact. Fixed consumed packets erroneously continuing to mailbox collision, and expanded rendered boss captures. Require exact-head CI and inspect actual pilot outcome; not yet verified. No production deployment verified.
+      Full history: projects/kr-arcade/HISTORY.md#t-120
 
   - id: t-121
     milestone: m8
     title: "Petal Post depth slice 4: Co-op and the extra modes"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-120
@@ -2295,11 +2286,11 @@ tasks:
   - id: t-140
     milestone: m8
     title: "Seed Burst depth slice 5: The Flower Show"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261205T025200Z-krarcade-t140-ec83
     claimed_at: '2026-12-05T02:52:00Z'
-    updated: '2026-12-05T02:52:00Z'
+    updated: '2026-12-05T02:54:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-139
@@ -2309,6 +2300,8 @@ tasks:
       worker/kr-arcade-t140-flower-7fa2 at 750eac4d adds local 2–4 seat Flower Show, eight arena gimmicks, colored tile ownership, two-second rival stuns with dropped seed, all three transferable spore curses, two-minute regulation followed by shrinking Last Bloom tiebreaker and results podium/rematch. Tour checkpoint and ranked score isolated. Registry blurb/howTo updated. Deterministic matches for all arena/seat combinations and specific cabinet Chromium captures at 390/768/1440 added. Exact-head CI and screenshot artifact pending; Conductor games.yaml final metadata update required after verified merge. No local execution or production deployment verified.
 
       KR #6526 squash-merged as 0034c7ae; all 11 latest-head workflows passed, including Flower Show legal controls, all 8 arenas and 2-4 seats in real cabinet at 390/768/1440. Remaining acceptance closeout: verify original spec and update games.yaml metadata. Return ready until that is verified.
+
+      Verified #6526 final head 470729ff07e26863e89d7d58b8845e36d0ede3d9 merged 0034c7ae902684603239934655882fde968df7cd, all 11 implementation workflows and branch janitor green. Browser run 47453973939 job 145462615443 artifact 15904133754 verifies eight arenas, 2–4 seats, podium, stuns, curse handoff, save isolation and rendered cabinet at 390/768/1440. Original slice 5 acceptance and app registry verified. Final catalog metadata update on worker/kr-arcade-t140-catalog-ec83 at 2c3fe754; merge metadata PR then close. Continuous Tour pilot terminates; not a full Tour victory; physical playtest and production deployment unverified.
 
   - id: t-141
     milestone: m8
