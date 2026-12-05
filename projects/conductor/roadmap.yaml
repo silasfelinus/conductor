@@ -3386,11 +3386,11 @@ tasks:
 - id: t-223
   milestone: m1
   title: 'Make select_role report when the worker-PR lookup was skipped for lack of a GitHub token'
-  status: claimed
+  status: done
   stakes: reversible
   passes: 0
   depends_on: []
-  updated: '2026-12-05T04:48:45Z'
+  updated: '2026-12-05T04:52:43Z'
   note: >-
     Reviewer kaizen 2026-11-25 PT from ruler-hooked/t-045 (conductor#8011, kind_robots#5818).
     Second day running, select_role printed pending_worker_pr_count 0 while the worker branch
@@ -3399,9 +3399,13 @@ tasks:
     than "none open". Emit an explicit pending_worker_pr_lookup field (checked / skipped-no-token)
     and have the reviewer playbook tell sessions to look up the branch's PR via GitHub MCP when
     it is skipped. Pin both shapes with a test.
+
+    Merged conductor#8451 at fb13d6dd (22/22 latest-head checks green): select_role emits
+    pending_worker_pr_lookup; reviewer playbook covers the skipped shapes.
   owner: worker
   claimed_by: 20261205T050500Z-t223-5115
   claimed_at: '2026-12-05T04:48:45Z'
+  implementation_pr: 'silasfelinus/conductor#8451'
 goal: 'Keep Conductor a trustworthy coordination system of record: projects, priorities, task state, human gates, automation,
   and generated status must agree.'
 
