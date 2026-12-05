@@ -396,11 +396,8 @@ tasks:
   - id: t-026
     milestone: m7
     title: "Expand card families, hero/bestiary content, art and balance"
-    status: review
-    owner: worker
-    claimed_by: 20261205T210000Z-deepheart-t026-3e1b7a9c
-    claimed_at: '2026-12-05T21:00:00Z'
-    updated: '2026-12-05T21:04:00Z'
+    status: ready
+    updated: '2026-12-05T22:07:00Z'
     stakes: reversible
     passes: 0
     depends_on: [t-022, t-023]
@@ -413,6 +410,8 @@ tasks:
       Conductor #8461 merged 8711850bd7332ad92dcd4f6444c4c7244bc2f583 with all three checks passing. 74 private art requests authored; render receipts, delivery, runtime binding, expanded content and balance remain.
 
       Partial increment: all 74 completed unique art receipts verified in ledger (ArtJobs 81255–81328), mapped to existing guarded runtime delivery; all 72 tier faces and two deck backs, player reverse used in deck inspection. Catalog tests cover 74 distinct mappings, non-mature/active guards and prototype cast/bestiary art references. KR branch worker/deepheart-t-026-3e1b7a9c at b4dca82c. CI and actual browser delivery verification pending; encounter back use, expansion, balance and visual QA remain. Return task ready after verified merge, not done.
+
+      KR #6602 merged 91bd5f0ce8750f16b308cb7e326ac411c6a38d71; all nine exact-head workflows passed on da6394ede8bf5c000b8b162780a27a4f818c6c5b. All 74 art bindings landed; remaining encounter reverse usage, visual delivery, expansion and balance.
 
   - id: t-027
     milestone: m7

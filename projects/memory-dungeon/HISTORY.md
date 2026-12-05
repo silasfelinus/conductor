@@ -1127,3 +1127,40 @@ Eight optional encounters and 24 authored choices attached to compatible existin
 
 Complete: kind_robots#6575 merged at bb72b4a5 with all ten premerge workflows green on b66c27a841, including rendered Earth packet choices and reloads (run 47509246742, job 145640472546, step 11). Conductor#8463 merged at c769e7a4 with four successful workflows. EARTH-PACKET-REQUESTS.yaml blob eef1f66298 records all 32 destination-bound requests done, ArtJobs 81329-81360. Matched all 24 reducer choice IDs to the ledger paths and all eight scene paths; consumer marks media targets satisfied only after media HTTP success. Eight optional encounters, 24 immutable choices, replay and compaction, cross-world consequences, artwork bindings and rendered acceptance satisfied. Full production device sweep remains t-080, no new scope. No subjective art review or live full-shell acceptance claimed.
 <!-- note:end t-064 -->
+
+## t-023 — Deliver photograph Chronicle, Earth timeline and ending spoiler gates
+
+<!-- note:begin t-023 -->
+Chronicle: 24 playable-world photo beats (two per world) plus preserve the retired 8 archival beats. Maintain Earth chronology independent of collection order, immutable reactions, once-only claims, replay-backed pickup routes and spoiler gates; never expose future totals or prematurely reveal Morrow's children. World 1 coordinates 2,5 and 8,6. #4861 (23fbe3ed, eight green workflows) made e08 earth-16 reachable via 5,7 → 6,7; earlier e08 earth-15 at 1,4 and other pickups remain. Audit live 24-beat coverage, remaining pickups, actual image delivery and ending validation using RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md and ASSESSMENT-2026-11-20.md. No old-save migration required by current alpha direction; don't delete old photos. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-023.
+
+Added e09-e12 Chronicle pickups via replay-validated collision journal choices after existing campaign gates, preserved chronological immutable responses, excluded e13-e16 archive spoilers, and extended finale contract tests. Branch worker/memory-dungeon-t023-finale-photos-71d8c9bf. Remaining independent photo art receipt coverage and full acceptance; return ready if partial.
+
+kind_robots#6504 merged after all ten premerge workflows passed on aa4572424e5608271fb093d8a24b2bbf1885185c. All eight finale pickups integrated, archive spoilers excluded. Partial: dedicated Chronicle photo art coverage remains to audit and close.
+
+Partial slice merged: kind_robots#6523 squash-merged at 6a3d2e26 after all exact-head checks completed green (head 66c0f2b1). Earth Chronicle trigger is reachable from launcher and all later stages with focus return. Still unmet: dedicated photo asset audit found 4/24 exact receipts; inspect existing hosted files before commissioning missing photos. Rendered device review remains t-080. Returned to ready, not done.
+
+2026-12-04 PT roadmap/art sync: 25 Earth Chronicle photos from FORGE-WRITTEN-BACKLOG are
+rendered (ArtImage 268232-268270, earth-05 through earth-32) but were never delivered.
+images/memory-dungeon/earth-photographs/earth-NN.webp returns 404 on both the media host
+and kindrobots.org, and the world-event validator requires every photo, so players see
+broken images. earth-10, earth-21 and earth-30 have a game slot but no ledger anywhere;
+queue them.
+
+2026-12-05 PT art delivery: curated all 28 Earth photos, 28 keep, 0 reject (FORGE-WRITTEN-BACKLOG
+ArtImage 268232-268270 for earth-05..32 minus 10/21/30; EARTH-CHRONICLE-GAPS jobs 81097-81099 =
+ArtImage 286309-286311). Morrow on Earth is on model wherever shown (short dark hair, grey cardigan).
+Exported to public/memory-dungeon/earth-photographs/earth-NN.webp; chronicle.ts points earth-05..32
+there and keeps earth-01..04 on /images, where they already serve. Delivery route: the media share has
+no Memory Dungeon admin write route and round ledgers never send a destination, so the keepers ship as
+a static export (rendered WebP bytes, unmodified, the House epilogues convention) in kind_robots
+wt/memory commit 52d3a297. Paths are live once that merges and deploys; re-check them with a ranged
+GET then. A tsx check confirmed all 52 static paths the code now uses exist in public/. 46 of 48
+verifyMemory* tsx tests pass (same as before the change), plus PlaybookForge, Playbook,
+ArtArchiveScanMemory and GameAchievements. Not run: the 2 browser tests (they need a running server).
+eslint and prettier are clean. Still owed on t-023: full 24-beat acceptance and ending-validation
+review. Stays ready.
+
+Verified #6564 merged with all 14 premerge workflows green; 28 static WebP plates exist on main and first four media requests are done (jobs 50553-50556). Extended existing finale contract to cover all 24 registered photo encounters, both choices per photo, forged IDs, adjacent replay for e03-e06 and e09-e12, three complete pickup orders, immutable reactions, reload and eight archive spoiler gates; checks all 28 static WebP signatures and unearned ending exclusion alongside existing 32-ending acceptance. Branch worker/memory-dungeon-t023-chronicle-8e27c9a1. Close t-023 after exact-head green and merge; production full-shell device sweep and current live asset audit remain t-080. No new art or task scope.
+
+Remaining met: KR #6605 merged e0c07f6cc588bfeda7acb9b239fd48e10565d8e0 after all eight exact-head workflows passed on f560fe6a53549409df135b82ba4c41d8361556d8. Contract job 145831887228 explicitly confirms 24/24 playable photographs, 48 choice routes, three complete pickup orders, 28 static plates, eight archived photos hidden and 32 earned endings verified. Existing art delivery receipt #6564 and four media receipts retained. Full production device and live-asset sweep remains t-080.
+<!-- note:end t-023 -->
