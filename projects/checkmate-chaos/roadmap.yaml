@@ -85,7 +85,7 @@ tasks:
   - id: t-004
     milestone: m1
     title: "Implement variant rule and card resolution engine"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261205T222800Z-checkmate-chaos-t004-98c34dfa
     claimed_at: '2026-12-05T22:28:00Z'
@@ -99,6 +99,8 @@ tasks:
       Kind Robots head 2db3d9907e73be673dfa39ea2a22469b865c31e5 implements 13 reusable typed instant board-effect families, target validation, immutable board updates, castling/en-passant invalidation and pawn double-step tracking. Representative fixtures and CI wired; partial task. Ongoing slots, variant-aware movement/attacks, complete-turn enumeration, mandatory modifiers, terminal evaluation and individual card legality tests remain. Return ready after merge.
 
       KR #6603 merged 5bb38bc6943a9db74e5af113c7faa628f2ee65c6; nine premerge exact-head workflows green on 5e8e136211bfe67288022921348ff0e1d35f7d74 and branch janitor green. Thirteen typed instant board-effect families and representative tests delivered. Partial: effect slots, movement and attacks, full-turn enumeration, terminal evaluation and individual legality remain.
+
+      KR head 8149f26f08e802940debf614c872eabb58019650 adds two-slot install/replace/retire/expiry lifecycle, variant-aware normal move/attack rules, movement grants, pawn eligibility, scenario alternation and mandatory pawn placement, atomic board/rule turn transitions and CI fixtures. Partial scope: card-zone authority and complete-turn enumeration/terminal adjudication/seeded replay plus individual legality coverage remain. Return ready after merge; tests pending.
   - id: t-005
     milestone: m2
     title: "Author original balanced card catalog"
