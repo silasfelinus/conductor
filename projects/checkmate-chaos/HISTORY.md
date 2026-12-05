@@ -30,3 +30,17 @@ RULES.md v1 committed at 6942fb777a8d1acd925ae16ce174fa2d74e1f9ae; deterministic
 
 PR #8457 merged at 643a616849a55c75a1569b9ce34f43769f6ef691 after Worker PR CI, Security Audit and handoff template passed. RULES.md v1 covers the complete task scope. Runtime engine and fixtures remain downstream.
 <!-- note:end t-002 -->
+
+## t-005 — Author original balanced card catalog
+
+<!-- note:begin t-005 -->
+Design accessible one-sentence effects and clear targets with point costs, categories, stable IDs and original art briefs. Classify cards as instant or ongoing; disclose duration, target and slot use; favor simple instant effects over persistent exceptions. Include starter deck options, counters, avoid unavoidable instant wins; target 160 distinct original cards with meaningful tactical differences; use reusable effect families and maintain roughly 75% instant effects.
+
+Kind Robots commit e79cad3318a7eb407ca93c32cc55a8e3b307dc21 adds 24 original typed cards, art briefs, two starters costing 26 and 28 points, 30-card draft pool, rules mapping and catalog validation fixtures. Numeric balance provisional; simulation and actual effect execution belong to t-004/t-007. CI pending.
+
+PR #6580 merged with all latest-head checks green. Owner now explicitly requests a substantially larger card library; target 160 distinct originals with about 75% instant, unique art briefs and executable typed effect families. Keep t-005 ready for expansion rather than closing at 24 cards. Existing starter decks and 30-card draft offers must remain valid.
+
+Kind Robots commit 05b0fc41a89ee4b89c8225f02200bc5d240476cd expands typed catalog to 160 definitions (120 instant, 36 temporary, 4 continuous), preserving original 24 and fixed draft pool. 136 unique new effect descriptors and art briefs checked during generation. Catalog fixtures updated; CI pending. Variant execution, full-pool draft, individual legality, actual balance and art delivery remain downstream. Scope PR conductor#8467.
+
+PR #6590 merged 8fc2a58831aa075a7aa5fac7ffbc74bfafc53a93; all latest-head CI succeeded including catalog/engine, formatting and TypeScript. 160 original typed definitions and art briefs delivered. Actual effects, balance tests and artwork remain assigned to t-004/t-007/t-019/t-020; collection rarity and economy to t-023.
+<!-- note:end t-005 -->
