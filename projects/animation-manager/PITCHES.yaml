@@ -3108,3 +3108,18 @@ pitches:
         verification:
           - headless Chromium harness render at 1280x800 for ~25 s with pointer sweep, culm, path and canopy clicks and unmount/remount, 390x844 with click, reduced-motion 800x500 single still frame, no page or console errors, 56-60 fps
           - eslint, prettier, vue-tsc (no errors in changed files), audit:icons and test:animation-catalog (119 effects) clean; registered in stores/animationCatalog.ts; all checks green on head cc571ca
+  - id: coral-spawning-moon
+    title: Coral Spawning Moon
+    status: shipped
+    priority: 99
+    surprise: A fringing reef on a spawning night seen from inside the water; moonlight ribbons wobble down through a silvered surface, brain, staghorn and table corals set a bead in every polyp, then a chemical cue spreads outward colony by colony so the reef releases buoyant egg-and-sperm bundles that rise in wobbling columns, drift with the current and gather into a pink surface slick while small fish chase and eat bundles and plankton sparkles in their wake; the pointer is a gentle current, click a colony to spawn now (neighbours follow) or open water to stir a sparkle swirl.
+    builds:
+      - version: 1
+        status: shipped
+        component: components/screenfx/coral-spawning-moon.vue
+        pull_request: silasfelinus/kind_robots#6572
+        merge_sha: d334a30
+        released_at: '2026-12-05T14:00:00Z'
+        verification:
+          - headless Chromium harness render at 1280x800 and 390x844 with pointer move and click, reduced-motion 1024x768 single still frame, unmount clean, no page or console errors, ~60 fps
+          - strict tsc (noUncheckedIndexedAccess, noUnusedLocals) on the component script and prettier clean; registered in stores/animationCatalog.ts; all checks green on head 43b462fe
