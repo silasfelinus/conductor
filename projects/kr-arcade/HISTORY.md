@@ -1909,3 +1909,32 @@ worker/kr-arcade-t121-modes-9f4c at 1f12fdfa adds Double Round independent steer
 
 Kind Robots #6558 merged 1073d5d7 with all 11 workflows successful; browser job 145533249966 passed the two-seat modes and complete Grand Delivery (64 houses, 3 lives, 42450 points). Conductor #8462 merged 92aedee7eb70ea1df587396b49107f38bd7d43d5 with all three checks successful, updating final cabinet catalog. Scope complete; production and human playtest separate.
 <!-- note:end t-121 -->
+
+## t-103 — Hedgehog Crossing depth slice 2: Leg 1 and the scrolling engine
+
+<!-- note:begin t-103 -->
+CABINETS.md section 16, Hedgehog Crossing (Frogger riff), slice 2 of 4: Leg 1 and the scrolling engine. The upgrade is "The Long Way Home". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug hedgehog-crossing). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+2026-11-22 PT: partial Leg 1 implementation under worker/kr-arcade-t-103-market-crossings-j2q9. Park Lane levels 1-5 and Market Day levels 6-10 now have separate data-defined lane rosters; Market Day introduces shopper crowds, rolling barrels and floating canal crates with new visual silhouettes and collision contracts. Added seeded-layout and ride/bonk regression assertions to test:arcade-engine. Big Crossing vertical scrolling, special objectives, music transitions, pantry and saves are still unimplemented and this nonrecurring task must return to ready after merge.
+
+2026-11-26 PT, Silas-directed finite-roadmap clearing: verified
+https://github.com/silasfelinus/kind_robots/pull/5613 merged as partial scope. Big
+Crossing scrolling/checkpoints, special events, saves, visitors, Pantry and music
+remain. Returned to ready; no human approval or deployment inferred.
+
+Partial t-103: Ladybug Hunt five deliveries, Fruit Stall timed collection and sweeper retries, worm snack and magpie visitors, four region/half music loops, objective HUD and regression tests at 7222a2cc8fbd5b8f1c7a3eaf4c8f2124365a6159 on worker/kr-arcade-t103-leg-one-65b28e. Remaining Big Crossings vertical scrolling/checkpoints, pigeon flock, Burrow Pantry, region saves and rendered/full-run QA. Requeue after green merge; no human gate.
+
+Kind Robots #6304 merged f2e24a826be11f02612eba50517b8bfb74ee64d6; all final-head d282464e checks completed green (autofix skipped). Special objectives, visitors and music landed. Big Crossing scrolling, checkpoints, pigeon flock, Pantry, region saves and full QA remain. No human gate.
+
+Partial Market Day slice on worker/kr-arcade-t103-pigeons-b89c. Added the pigeon ruffle and scatter hazard with a safe wait and updated the attract pilot. Restored lost hoglet escorts on Market Day floating crates. Both Hedgehog contracts, targeted TypeScript and chromium at 390/768/1440 passed. Big Crossing scrolling/checkpoints, Pantry, region saves and full-run QA remain. Return to ready after verified partial merge.
+
+Kind Robots #6378 merged at eab8dc7230ad28af1906c17b281e0e6bb367f2cf. All 17 substantive final-head checks passed; optional autofix skipped. Market Day flock, safe warning and crate escorts landed. Big Crossings, Pantry, region saves and full run QA remain.
+
+worker/kr-arcade-t103-journey-28bc at 71ab50c2 implements 36-row continuous Ring Road and Fair using shared lane behaviours, two internal checkpoints, following hoglets, acorn currency, pantry purchases, versioned region-start saves and resume. Added real input checkpoint regression, pantry persistence and dedicated Chromium captures. Exact-head checks required. Distinct roundabout and carousel behavior, full pantry effects (lantern, sniffer and extra dash in regular crossings), and uninterrupted Big Crossing clear remain to verify or finish before done. No local runtime or production deploy verified. Return to ready if partial.
+
+Kind Robots #6532 merged at 6a529d674d3415be45bfd92b1300f20494793c75 (exact head 66e4fae279202c2dc13e4f5a148570af0ec7ad08: 17 success, 1 skipped). Ring Road and Fair Big Crossing, checkpoints, acorn pantry and region saves landed. 2026-12-05 intent audit: task had stayed in review after the merge; returned to ready. Remaining per the note above: distinct roundabout and carousel behavior, full pantry effects in regular crossings and an uninterrupted Big Crossing clear. Production deployment unverified.
+
+worker/kr-arcade-t103-acceptance-4b8e at 0911dedc adds circular Ring Road traffic, carousel seats with actual carry physics, oscillating bumper cars, extra dash reserve and cooldown, next turtle dive sniffer hint, and lantern-lit Fair/night boards. Time-expanded pilot plans legal hops against projected fixture and lane movement. Added input-only full-crossing victory tests with genuine hazards and screenshots of both fixtures, plus dash charge assertion. Exact-head CI and actual clear results required before done. No local runtime or production deployment verified.
+
+kind_robots#6577 merged squash 65bfc93ae46337fe8dfb653508cde4d40975f369 after all exact-head checks passed on 5afd44a4 (16 success, 1 skipped), including the Hedgehog Crossing contract with input-only full 36-row Ring Road and Fair clears against live hazards, and the Chromium cabinet job. This closes the remaining items recorded after #6532 - distinct roundabout and carousel behavior, extra dash, sniffer and lantern pantry effects, and uninterrupted Big Crossing clear. Physical playtest and production deployment unverified.
+<!-- note:end t-103 -->

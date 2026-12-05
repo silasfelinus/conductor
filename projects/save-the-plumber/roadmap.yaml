@@ -943,7 +943,7 @@ tasks:
   - id: t-036
     milestone: m6
     title: "Gen-2 2-f: Barnacle Bulwark"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -962,7 +962,9 @@ tasks:
       KR commit b1b6e71a0e43593cb3b9bb6c0b396c6671bbac95 on worker/save-the-plumber-t036-shaft-85ba3e adds mandatory rising-water rope shaft before the arena: one-second warning, progressively flooding cells, dry climb opens gate and drains water, idle drowning and death reset. Existing actual-input fortress route now includes shaft ascent before Bosun; separate idle/reset regression. Three-file diff inspected; runtime CI pending. Partial task: course pacing and original-art/device acceptance remain. Autopilot does not exercise runtime shaft.
 
       KR #6524 merged at 07f1f4d77580c1aa033c83dffcaa9abda87c89cd; 18 successful applicable exact-head checks on b1b6e71a0e43593cb3b9bb6c0b396c6671bbac95, one autofix skipped. Actual-input shaft ascent and drowning/reset covered. Partial: pacing, original art and actual-art device acceptance remain. Production deployment unverified.
-    updated: '2026-12-05T10:30:00Z'
+
+      KR 4a999d4fff69a545d039dc4bc118dd8df72cfb30 on worker/save-the-plumber-t036-fortress-b9e72f extends the fort from 200 to 1280 columns with six authored rampart wings, stepped floors, conveyors, two crouch corridors, moving decks, optional token shelves and an intermediate recovery checkpoint. Existing basins, Gear, powder room and magazine stay fixed; shaft and arena move east with their shared constants. Full real-input regression now requires every wing, both crawls, checkpoint, shaft and boss clear, no deaths, and records elapsed time. CI pending; no local runtime. Partial scope: pacing measurement, art and device acceptance remain.
+    updated: '2026-12-05T10:33:00Z'
     owner: worker
     claimed_by: 20261205T103000Z-plumber-fortress-b9e72f
     claimed_at: '2026-12-05T10:30:00Z'
