@@ -11,6 +11,7 @@ notes_from_silas: |-
   2026-12-04 PT: Chess variant with classic and 960, main deckbuilder or optional draft inspired by Nightmare Chess but simpler for a young chess player. Every card has deckbuilding point value; each round play one of three or discard any, then draw to three. Solo escalating deckbuilding run with earned cards, opponents with different conditions, story positions and best-move puzzles. Variant examples: alternate square colors, place a pawn on an open position after moving. CPU must understand these rules. Repurpose Chessweeper themes/story/art without destructive changes. Asynchronous CPU/friend play, optional dashboard icon, art for every card, single-screen splash and launch options, settings, admin card feedback to Todos. All new main games inherit the shared game standard.
   Owner confirmed title Checkmate Chaos; normal priority remains the default. Master issue: kind_robots#6555.
   Owner direction: limit active ongoing effects per player to minimize rule complexity. Instant swaps and permanent ordinary-piece transformations resolve into board state and occupy no active slot. Temporary and continuous modifiers occupy visible slots; initial playtest cap two per player, one independent scenario modifier, configurable. Explicit replacement at cap, no duplicate rule stacking, deterministic expiry.
+  Owner direction (2026-12-05 PT): expand the 24-card starter set to a substantial original library; initial target 160 distinct cards, approximately 75% instant, each with original art, typed effect, cost and individual legality coverage. No copied Nightmare Chess text/art. Keep ongoing caps and starter/draft legality.
 milestones:
   - id: m1
     title: "Reuse and rules foundation"
@@ -100,7 +101,7 @@ tasks:
     stakes: reversible
     depends_on: [t-002]
     note: |-
-      Design accessible one-sentence effects and clear targets with point costs, categories, stable IDs and original art briefs. Classify cards as instant or ongoing; disclose duration, target and slot use; favor simple instant effects over persistent exceptions. Include starter deck options, counters, avoid unavoidable instant wins; initial content count based on balancing and breadth rather than arbitrary minimum.
+      Design accessible one-sentence effects and clear targets with point costs, categories, stable IDs and original art briefs. Classify cards as instant or ongoing; disclose duration, target and slot use; favor simple instant effects over persistent exceptions. Include starter deck options, counters, avoid unavoidable instant wins; target 160 distinct original cards, with meaningful tactical differences rather than cosmetic duplicates; use reusable effect families and maintain roughly 75% instant effects.
 
       Kind Robots commit e79cad3318a7eb407ca93c32cc55a8e3b307dc21 adds 24 original typed cards, art briefs, two starters costing 26 and 28 points, 30-card draft pool, rules mapping and catalog validation fixtures. Numeric balance provisional; simulation and actual effect execution belong to t-004/t-007. CI pending.
   - id: t-006
@@ -120,7 +121,7 @@ tasks:
     stakes: reversible
     depends_on: [t-006]
     note: >-
-      Every card has legal/illegal effect fixtures; test discard any, refill to three, no card option, deck exhaustion, invalid targeting, simultaneous modifier effects, slot limits, replacement, expiry, duplicate rejection, permanent transformations, replay and point-budget abuse. Simulate deck archetypes and tune costs.
+      All 160 target cards have legal/illegal effect fixtures; test discard any, refill to three, no card option, deck exhaustion, invalid targeting, simultaneous modifier effects, slot limits, replacement, expiry, duplicate rejection, permanent transformations, replay and point-budget abuse. Simulate deck archetypes and tune costs.
   - id: t-008
     milestone: m3
     title: "Implement variant-aware CPU"
