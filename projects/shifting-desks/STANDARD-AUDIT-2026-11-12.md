@@ -70,3 +70,5 @@ Against `docs/agents/main-game-standard.md` items 1-12 as they read today.
 | 10 | Generated art and icons | Met | Classic round 20 KEEPs, ending plates, badges above. UI glyphs are the site-wide kind-icon set | none |
 | 11 | Sound and music | **Missing** | No audio anywhere in `components/shifting-desks`, `stores/shiftingDesksStore.ts` or the page | t-049: score, cues and live volume/mute |
 | 12 | Gameplay + adversarial QA | Met | 3000-run contract, 2000-seed/10-strategy release QA with 600 reward replays, 750-run adversarial, balance, clue chains: all pass on wt/downward | none |
+
+2026-12-05 PT item 11 follow-up: **Met** (and item 2's volume sliders now control audio). Original WebAudio score (six loops, crossfaded) and 24 gameplay/UI cues in `utils/shiftingDesks/sound.ts` via the shared arcade kit; persisted mute plus live music/effects volume in `shifting-desks-settings.vue`; gesture unlock, hidden-tab pause, reduced-motion softening; `verifyShiftingDesksSound.test.ts`. kind_robots 28161d5a on wt/sound. t-049 done.

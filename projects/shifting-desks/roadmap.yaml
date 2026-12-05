@@ -114,12 +114,12 @@ tasks:
       Full history: projects/shifting-desks/HISTORY.md#t-001
   - id: t-049
     title: 'Main-game standard: audit and close the gaps for Shifting Desks'
-    status: ready
+    status: done
     milestone: m5
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-12-05T12:00:00Z'
+    updated: '2026-12-05T20:00:00Z'
     note: |-
       Silas 2026-11-11 PT, in session: "Our games should all have a base standard of quality ... We want our main games to have 12 plus achievements." Standard: docs/agents/main-game-standard.md; CONTROL.md global overview.
 
@@ -171,6 +171,23 @@ tasks:
       nothing. Narrowed to that: add an original score and UI/gameplay cues through the existing
       site audio approach, wire the existing volume settings to live volume and mute, gesture
       unlock, and a test. Covered by the 2026-11-17 early-playtest waiver.
+
+      2026-12-05 PT DONE (item 11, sound and music): kind_robots commit 28161d5a on local
+      branch wt/sound (lead merges and opens the PR). utils/shiftingDesks/sound.ts plays six
+      original WebAudio loops through the shared arcade kit (utils/arcade/sound.ts): lobby hold
+      music, fluorescent-hum shift theme, elevator muzak, Sub-Level Zero drone, performance-
+      review theme and a celebratory-but-ominous severance ending. Mood changes crossfade. 24
+      office cues (typewriter, drawers, paper, stamps, dice, elevator ding, commendation chime,
+      incident klaxon, suspicion/composure/forms/Successor cues, three ending stings, milestone
+      fanfare) come from a pure run-state diff, so rules and replays stay silent. The settings
+      panel's music and effects sliders now drive live levels, and a new persisted mute switch
+      sits beside them in the same settings record and backup. Reduced motion lowers the score.
+      Audio starts on the first tap or key press, never while muted, pauses on a hidden tab,
+      and is a no-op without AudioContext. Evidence: new verifyShiftingDesksSound.test.ts
+      (settings persistence through the live store, mute/volume, crossfade, cue mapping over
+      160 real runs, no-throw without AudioContext), added to the gameplay workflow; all ten
+      Shifting Desks suites, eslint and prettier pass on the changed files. No gameplay rule
+      changes. Listening on a deployed build is post-gate playtest feedback, not a blocker.
     owner: worker
     claimed_by: null
     claimed_at: null
@@ -830,7 +847,7 @@ tasks:
   - id: t-046
     milestone: m5
     title: 'Reward-layer adversarial QA across all eleven endings and screen shapes'
-    status: ready
+    status: done
     depends_on:
       - t-040
       - t-042
@@ -839,7 +856,7 @@ tasks:
       - t-045
     passes: 0
     stakes: reversible
-    updated: '2026-12-05T14:00:00Z'
+    updated: '2026-12-05T07:40:00Z'
     note: |-
       P2, independent of art delivery per Silas 2026-11-01 PT. Simulate at least 2000 seeded diverse styles; every reachable ending shows distinct payoff and a saved evidence card. Check replay rewards, correct lock/unlock progress, saved migrations, no duplicate accounts or achievements, true raw grade values, no four-Exceptional result, keyboard/screenreader, no forced page scroll at phone/tablet/desktop, and image fallback. Run mock reviews asking whether the ending and archive feel earned, funny and replayable. Do not override t-020 owner's subjective fun and promotion gate.
 
@@ -944,6 +961,24 @@ tasks:
       run the browser-contract workflow against the deploy after kind_robots#6564 merges, and add
       scrollIntoView to the phone be.visible assertions if they fail only for that reason. Covered
       by the 2026-11-17 early-playtest waiver, so this does not hold kind_robots#4150 open.
+
+      2026-12-05 PT browser contract: DONE. cypress/public/shifting-desks-endings.cy.ts before:
+      48/81 passing against kindrobots.org (first full run, deployed main with #6564). After
+      kind_robots wt/qa 916d0980: 81/81 passing, 0 retries, against a local nuxt dev server of
+      that branch (no DB; /images 404ed by a proxy). The art-dependent tests (keyboard/archive
+      at all five shapes incl. the Art Files tab, rejected Classic illustration withheld,
+      art-failure fallback, saved-run reload, settings/identity at all five shapes, erase
+      confirmation) also pass 14/14 against kindrobots.org with real art. App fixes: below
+      640px the folder is the single scroll owner (the 160px verdict pane nested inside the
+      scrolling folder hid the epilogue behind a second scroll at 375x667); portrait tablets
+      take the compact headline, growing the epilogue window at 768x1024 from ~115px to
+      ~237px. Test fixes (explained in the commit): epilogue scrollIntoView plus a new
+      page-never-scrolls assertion; first ending card and art header instead of whole
+      collections taller than the screen (Cypress centre-point check in the fixed dialog);
+      scrollIntoView for the discovered file in the art gallery; CDP cache disabled for the
+      art-failure test (memory cache bypassed the 404 intercept); /^\s*Hire on as / because
+      Cypress does not trim regex text. All nine Shifting Desks tsx suites pass. Not pushed;
+      the lead merges. Screen-reader/device and comedy review stay playtest observations.
     owner: worker
     claimed_by: null
     claimed_at: null

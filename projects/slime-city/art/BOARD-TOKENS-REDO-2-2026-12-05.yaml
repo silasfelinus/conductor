@@ -1,0 +1,145 @@
+# Slime City board-token redo 2 (2026-12-05 PT, slime-city/t-120). Second attempt at the three moods still
+# missing after BOARD-TOKENS-REDO-2026-12-05.yaml. Tour Bus Swarm guard (286379) and hurt (286380) were rejected
+# because the fairy driver read as a famous film fairy: this round shows the bus itself as the character, with no
+# fairies or people anywhere, matching the kept fierce token 265528 (front-on purple bus, rusted chrome, pink-lit
+# cab, twin round headlights, orange marker lamps on the roof). Two takes each. Quiet Room Listener fierce
+# (286381) was on-model to the redesigned card 284222 but smiled gently instead of raging: one more take with
+# the anger pushed. Same krea2 token lane and art direction. Curate before wiring keepers into
+# SLIME_CITY_ART.tokens in kind_robots utils/slimeCity/artManifest.ts.
+round: slime-city-board-tokens-redo-2-2026-12-05
+project_slug: slime-city
+designer: Slime City board token redo 2 (t-120 curation rejects)
+is_public: true
+is_mature: false
+cast_loras: false
+priority: 1000
+auto_submit: true
+lanes:
+- key: krea2-token
+  label: Krea 2 Slime City reaction-face board tokens
+  engine: krea2
+  prompt: prose
+  suffix: Western adult-animation gouache painting, crisp thick black ink contours, vibrant high-contrast shading,
+    a single character head-and-shoulders portrait filling the whole square canvas edge to edge, face large and
+    readable at small sizes, dark vignette background bleeding off every side, saturated colored rim-lighting, every
+    surface bare and unmarked.
+subjects:
+- key: slime-tr2-2026-12-05-s3-bloodfairies-tour-bus-guard-a
+  lane: krea2-token
+  entity: token-art
+  title: Tour Bus Swarm (guard, take A)
+  asset: slime-city/tokens/s3-bloodfairies-tour-bus/guard
+  size: 1024x1024
+  seed: 1812521
+  prompt_prose: 'Portrait of Tour Bus Swarm, a living battered purple tour bus seen head-on, the bus itself is the
+    whole character: rust-scabbed purple paint, dented chrome bumper with plain colored stickers, twin round headlights
+    on each side, a row of orange marker lamps along the roof, a wide split windshield glowing empty hot pink from
+    inside with only bare seats visible. Expression: defensive and braced, the whole bus hunkered low on squashed
+    tires like a crouching boxer, its front bumper raised like a guard, a steel plate bolted across the grille as
+    a shield, headlights narrowed to wary slits, side mirrors folded in tight. The painting runs full-bleed to every
+    edge over a dark night street, with one continuous scene.'
+  negative: person, people, fairy, fairies, wings, driver, passenger, face in window, girl, woman, man, child, white
+    border, frame, text, letters
+  jobs:
+    krea2-token: 81194
+  art:
+    krea2-token:
+      status: DONE
+      art_image_id: 286433
+  verdict: 'reject (2026-12-05, t-120 round 2): on-model bus with no fairies or people, but nothing braced or shielded;
+    reads as the neutral fierce bus, so the guard mood does not read'
+- key: slime-tr2-2026-12-05-s3-bloodfairies-tour-bus-guard-b
+  lane: krea2-token
+  entity: token-art
+  title: Tour Bus Swarm (guard, take B)
+  asset: slime-city/tokens/s3-bloodfairies-tour-bus/guard
+  size: 1024x1024
+  seed: 1812522
+  prompt_prose: 'Portrait of Tour Bus Swarm, a living battered purple tour bus seen head-on, the bus itself is the
+    whole character: rust-scabbed purple paint, chrome bumper with plain colored stickers, twin round headlights
+    on each side, orange marker lamps along the roof, a wide split windshield glowing empty hot pink with no one
+    inside. Expression: on guard, metal security shutters rolled halfway down over the windshield like heavy eyelids,
+    headlights glaring suspiciously from under them, the bus leaning back on its rear wheels with the bumper tucked
+    in, spiked steel guards bolted over the headlights. The painting runs full-bleed to every edge over a dark night
+    street, with one continuous scene.'
+  negative: person, people, fairy, fairies, wings, driver, passenger, face in window, girl, woman, man, child, white
+    border, frame, text, letters
+  jobs:
+    krea2-token: 81195
+  art:
+    krea2-token:
+      status: DONE
+      art_image_id: 286434
+  verdict: 'reject (2026-12-05, t-120 round 2): on-model bus, no people; flat pink windshield and no shutters, plate
+    or hunkered stance, so the guard mood does not read'
+- key: slime-tr2-2026-12-05-s3-bloodfairies-tour-bus-hurt-a
+  lane: krea2-token
+  entity: token-art
+  title: Tour Bus Swarm (hurt, take A)
+  asset: slime-city/tokens/s3-bloodfairies-tour-bus/hurt
+  size: 1024x1024
+  seed: 1812523
+  prompt_prose: 'Portrait of Tour Bus Swarm, a living battered purple tour bus seen head-on, the bus itself is the
+    whole character: rust-scabbed purple paint, chrome bumper with plain colored stickers, twin round headlights
+    on each side, orange marker lamps along the roof, a wide split windshield with a dim empty pink cab and no one
+    inside. Expression: badly hurt, the windshield smashed into a white spiderweb of cracks, the front panel caved
+    in with deep dents, one headlight shattered and dark, the bumper hanging off at one corner, thick grey steam
+    hissing out of the crumpled grille, the whole bus sagging on a flat front tire. The painting runs full-bleed
+    to every edge over a dark night street, with one continuous scene.'
+  negative: person, people, fairy, fairies, wings, driver, passenger, face in window, girl, woman, man, child, bandage,
+    smile, white border, frame, text, letters
+  jobs:
+    krea2-token: 81196
+  art:
+    krea2-token:
+      status: DONE
+      art_image_id: 286435
+  verdict: 'reject (2026-12-05, t-120 round 2): on-model bus, no people; only faint glare streaks on the glass and
+    a crumpled bumper the fierce token already has; no cracks, steam or dead headlight, so hurt does not read'
+- key: slime-tr2-2026-12-05-s3-bloodfairies-tour-bus-hurt-b
+  lane: krea2-token
+  entity: token-art
+  title: Tour Bus Swarm (hurt, take B)
+  asset: slime-city/tokens/s3-bloodfairies-tour-bus/hurt
+  size: 1024x1024
+  seed: 1812524
+  prompt_prose: 'Portrait of Tour Bus Swarm, a living battered purple tour bus seen head-on, the bus itself is the
+    whole character: rust-scabbed purple paint, chrome bumper with plain colored stickers, twin round headlights
+    on each side, orange marker lamps along the roof, a wide split windshield over an empty flickering pink cab.
+    Expression: dazed and wrecked, a long crack running across the windshield, the hood buckled up into a crease,
+    both headlights flickering weakly, one roof lamp knocked loose and dangling on a wire, steam and black smoke
+    pouring from under the hood, dripping oil like tears below the headlights. The painting runs full-bleed to every
+    edge over a dark night street, with one continuous scene.'
+  negative: person, people, fairy, fairies, wings, driver, passenger, face in window, girl, woman, man, child, bandage,
+    smile, white border, frame, text, letters
+  jobs:
+    krea2-token: 81197
+  art:
+    krea2-token:
+      status: DONE
+      art_image_id: 286436
+  verdict: 'reject (2026-12-05, t-120 round 2): on-model bus, no people, but intact; hurt does not read'
+- key: slime-tr2-2026-12-05-s3-undertow-quiet-listener-fierce
+  lane: krea2-token
+  entity: token-art
+  title: Quiet Room Listener (fierce)
+  asset: slime-city/tokens/s3-undertow-quiet-listener/fierce
+  size: 1024x1024
+  seed: 1812525
+  prompt_prose: 'Head-and-shoulders portrait of Quiet Room Listener, an adult salamander woman with smooth grey
+    skin and large glossy black eyes, a dark olive hoodie pulled up over her head, big silver over-ear headphones
+    on top of the hood with a cable trailing down, quilted soundproof wall panels and reel-to-reel tape spools behind
+    her. Expression: enraged, a furious hissing snarl with her wide mouth gaping open showing rows of small sharp
+    teeth and a forked pink tongue, heavy brow ridges crushed down into a deep scowl over narrowed eyes, she yanks
+    one headphone away from her head with a clawed hand, cyan monitor light flaring in her eyes, the hood flared
+    out around her face like a frill. The painting runs full-bleed to every edge over a dark backdrop with one continuous
+    scene.'
+  negative: smile, smiling, calm, cute, child, kawaii, white border, frame, text
+  jobs:
+    krea2-token: 81198
+  art:
+    krea2-token:
+      status: DONE
+      art_image_id: 286437
+  verdict: 'reject (2026-12-05, t-120 round 2): on-model to card 284222 but smiles again while holding a headphone;
+    second krea2 take in a row to ignore the furious expression, so fierce does not read'
