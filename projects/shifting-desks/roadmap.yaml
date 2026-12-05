@@ -114,12 +114,12 @@ tasks:
       Full history: projects/shifting-desks/HISTORY.md#t-001
   - id: t-049
     title: 'Main-game standard: audit and close the gaps for Shifting Desks'
-    status: ready
+    status: done
     milestone: m5
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-12-05T12:00:00Z'
+    updated: '2026-12-05T20:00:00Z'
     note: |-
       Silas 2026-11-11 PT, in session: "Our games should all have a base standard of quality ... We want our main games to have 12 plus achievements." Standard: docs/agents/main-game-standard.md; CONTROL.md global overview.
 
@@ -171,6 +171,23 @@ tasks:
       nothing. Narrowed to that: add an original score and UI/gameplay cues through the existing
       site audio approach, wire the existing volume settings to live volume and mute, gesture
       unlock, and a test. Covered by the 2026-11-17 early-playtest waiver.
+
+      2026-12-05 PT DONE (item 11, sound and music): kind_robots commit 28161d5a on local
+      branch wt/sound (lead merges and opens the PR). utils/shiftingDesks/sound.ts plays six
+      original WebAudio loops through the shared arcade kit (utils/arcade/sound.ts): lobby hold
+      music, fluorescent-hum shift theme, elevator muzak, Sub-Level Zero drone, performance-
+      review theme and a celebratory-but-ominous severance ending. Mood changes crossfade. 24
+      office cues (typewriter, drawers, paper, stamps, dice, elevator ding, commendation chime,
+      incident klaxon, suspicion/composure/forms/Successor cues, three ending stings, milestone
+      fanfare) come from a pure run-state diff, so rules and replays stay silent. The settings
+      panel's music and effects sliders now drive live levels, and a new persisted mute switch
+      sits beside them in the same settings record and backup. Reduced motion lowers the score.
+      Audio starts on the first tap or key press, never while muted, pauses on a hidden tab,
+      and is a no-op without AudioContext. Evidence: new verifyShiftingDesksSound.test.ts
+      (settings persistence through the live store, mute/volume, crossfade, cue mapping over
+      160 real runs, no-throw without AudioContext), added to the gameplay workflow; all ten
+      Shifting Desks suites, eslint and prettier pass on the changed files. No gameplay rule
+      changes. Listening on a deployed build is post-gate playtest feedback, not a blocker.
     owner: worker
     claimed_by: null
     claimed_at: null
