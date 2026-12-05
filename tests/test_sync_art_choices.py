@@ -142,6 +142,28 @@ def test_prose_about_a_render_is_not_wiring(tmp_path):
     assert _sort(_row(), notes) == {"state": "pending", "kind": "deliver"}
 
 
+def test_a_test_file_wires_nothing(tmp_path):
+    # Space Couch's verifier lists the ArtJobs of the renders it rejected. That is not the game
+    # showing them: the job map names the chosen render's job, so the choice is in use.
+    couch = _repo(tmp_path, {
+        "utils/gameOfCaptains/alienArtJobs.ts": "  'aliens/welder': 81234,\n",
+        "utils/scripts/verifyAlienArtJobs.test.ts": "const rejectedJobs = new Set([80111, 80112])\n",
+    })
+    assert _sort(_row(), couch) == {"state": "in_use", "evidence": "utils/gameOfCaptains/alienArtJobs.ts:1"}
+    # A test naming the chosen render is not the game showing it either.
+    pinned = _repo(tmp_path / "b", {"tests/art.spec.ts": "expect(art.welder).toBe(284866) // ArtImage\n"})
+    assert _sort(_row(), pinned) == {"state": "pending", "kind": "deliver"}
+    # When a manifest does wire the other render, the test pinning it is listed after it.
+    both = _repo(tmp_path / "c", {
+        "utils/slimeCity/towerArt.ts": "export const ART = { welder: 283508 }\n",
+        "utils/scripts/verifyTowerArt.test.ts": "assert.equal(ART.welder, 283508) // ArtImage\n",
+    })
+    assert _sort(_row(), both)["wired"] == [{
+        "art_image_id": 283508,
+        "where": ["utils/slimeCity/towerArt.ts:1", "utils/scripts/verifyTowerArt.test.ts:1"],
+    }]
+
+
 def test_image_file_names_count_as_wiring(tmp_path):
     repo = _repo(tmp_path, {"utils/x/art.ts": "const src = '/images/generated/artimage-284866-ab12.webp'\n"})
     assert _sort(_row(), repo)["state"] == "in_use"

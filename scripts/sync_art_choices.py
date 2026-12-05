@@ -33,7 +33,9 @@ Evidence that a render is in use, strongest first:
      the word "job" (Space Couch wires jobs; old ArtImage ids share the job number range, so a
      bare number is not proof).
 A file that names another render of the slot without naming the chosen one still wires the other
-render: that is a swap. A file listing every render of the slot proves nothing either way.
+render: that is a swap. A file listing every render of the slot proves nothing either way, and
+neither does a test: tests pin and list renders (Space Couch's verifier lists the jobs it
+rejected) without showing any, so a test is named only beside the file whose wiring it pins.
 
     python scripts/sync_art_choices.py --kind-robots ../kind_robots          # dry run: prints the sort
     python scripts/sync_art_choices.py --apply --kind-robots ../kind_robots  # also writes the report
@@ -142,6 +144,14 @@ def find_references(repo: Path | None, numbers: set[int]) -> dict[int, list[dict
     return found
 
 
+TEST_FILE = re.compile(r"(^|/)(tests?|__tests__|e2e)/|\.(test|spec)\.[a-z]+$")
+
+
+def is_test_file(path: str) -> bool:
+    """A test pins or lists renders (Space Couch's verifier lists its rejected jobs); it wires none."""
+    return bool(TEST_FILE.search(path))
+
+
 def render_files(render: dict, refs: dict[int, list[dict]]) -> dict[str, str]:
     """{path: first 'path:line'} of the files that wire this render (see the evidence rules above)."""
     files: dict[str, str] = {}
@@ -214,12 +224,16 @@ def classify(row: dict, refs: dict[int, list[dict]], requests: dict[str, dict], 
     wired = []
     for other in row.get("others") or []:
         stray = {path: where for path, where in render_files(other, refs).items() if path not in chosen_files}
-        if stray:
-            wired.append({"art_image_id": other.get("artImageId"), "where": sorted(stray.values())[:MAX_WHERE]})
+        live = sorted(where for path, where in stray.items() if not is_test_file(path))
+        if live:
+            # The tests that pin the old render follow the files that wire it: the swap edits both.
+            pins = sorted(where for path, where in stray.items() if is_test_file(path))
+            wired.append({"art_image_id": other.get("artImageId"), "where": (live + pins)[:MAX_WHERE]})
     if wired:
         return {"state": "pending", "kind": "swap", "wired": wired}
-    if chosen_files:
-        return {"state": "in_use", "evidence": sorted(chosen_files.values())[0]}
+    live = sorted(where for path, where in chosen_files.items() if not is_test_file(path))
+    if live:
+        return {"state": "in_use", "evidence": live[0]}
     return {"state": "pending", "kind": "deliver"}
 
 
