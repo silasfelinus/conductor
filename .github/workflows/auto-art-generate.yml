@@ -315,7 +315,8 @@ jobs:
           KR_MEDIA_ORIGIN: https://media.acrocatranch.com
         run: |
           for queue in projects/memory-dungeon/art/EVENT-OUTCOME-REQUESTS-PART-*.yaml \
-            projects/memory-dungeon/art/CARD-GAP-REQUESTS.yaml; do
+            projects/memory-dungeon/art/CARD-GAP-REQUESTS.yaml \
+            projects/memory-dungeon/art/EARTH-PACKET-REQUESTS.yaml; do
             python scripts/consume_art_requests_to_media.py --live --submit-only --limit 0 \
               --queue-file "$queue" --id-prefix memory-dungeon-saturate- \
               2>&1 | tee -a "$RUNNER_TEMP/art-memory-dungeon-choice-outcomes.log"
@@ -363,7 +364,7 @@ jobs:
           git config user.email "conductor-bot@users.noreply.github.com"
           git add projects/art-prompts.yaml projects/memory-dungeon/art/KNOWN-ART-REQUESTS.yaml projects/memory-dungeon/art/HOUSE-ATLAS-REQUESTS.yaml projects/memory-dungeon/art/EARTH-PHOTO-REQUESTS.yaml projects/memory-dungeon/art/HOSHIMORI-WARM-STYLE-PROOFS.yaml projects/memory-dungeon/art/HOSHIMORI-HORROR-STYLE-PROOFS.yaml
           git add projects/memory-dungeon/art/EVENT-OUTCOME-REQUESTS-PART-*.yaml projects/memory-dungeon/art/CARD-GAP-REQUESTS.yaml
-          git add projects/memory-dungeon/art/HOSHIMORI-GALLERY-BOUND-ROUND-5.yaml
+          git add projects/memory-dungeon/art/HOSHIMORI-GALLERY-BOUND-ROUND-5.yaml projects/memory-dungeon/art/EARTH-PACKET-REQUESTS.yaml
           if git diff --staged --quiet; then
             echo "Memory Dungeon ledgers already match submitted ArtJobs."
           else
