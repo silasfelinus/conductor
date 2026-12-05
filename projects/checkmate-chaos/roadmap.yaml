@@ -53,7 +53,10 @@ tasks:
   - id: t-002
     milestone: m1
     title: "Define original rules and simple card timing"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261205T061000Z-checkmate-chaos-t002-72c9fe40
+    claimed_at: '2026-12-05T06:10:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -61,7 +64,7 @@ tasks:
       Specify deterministic turn phases, play at most one of three OR discard any number, refill to three, reshuffle/exhaustion, chess move interaction, check/mate/draw, card point budget and draft fairness. Defaults adjustable in data; no opponent-turn reaction stack. Use age-friendly original names and text; distinguish playtest tuning from final requirements. Define instant versus ongoing/temporary effect types, explicit replacement and expiry, visible per-player slots (default two) and independent scenario modifier cap (default one). Permanent swaps/transforms into standard chess pieces consume no ongoing slot.
 
       t-001 is done. Onboarding incorrectly used blocked instead of waiting for dependency-only tasks; resolve_deps.py only releases waiting tasks. No other gate or blocker exists for t-002.
-    updated: '2026-12-05T06:07:08Z'
+    updated: '2026-12-05T06:10:00Z'
   - id: t-003
     milestone: m1
     title: "Implement standard chess and Chess960"
