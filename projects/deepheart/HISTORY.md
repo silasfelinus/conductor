@@ -252,3 +252,13 @@ pre-anthro plate. All 35 support plates, full-party repaint and scrapbook moment
 already wired and live-verified. Minor nit, not a gate: one queue figure in the Gilded
 plate reads as human.
 <!-- note:end t-018 -->
+
+## t-021 — Deterministic deckbuilding and per-copy three-tier evolution engine
+
+<!-- note:begin t-021 -->
+Pure card family/instance types, draw/discard/shuffle, actions/buys, typed effects, XP upgrades and card conservation. Build tests for all zones, duplicate prevention, caps and replay; retain original engine/saves.
+
+Authored independent shared card primitives for competitive and Solo Delve, three-tier per-copy XP evolution in all active zones, deterministic shuffle, immutable action/attack/guard/buy accounting, stable instance IDs and conservation, removal tombstones, JSON save/replay, resource and deck caps. Tests wired to Deepheart CI; branch worker/deepheart-t-021-82c9e5af at dea1ce55. CI pending. Actual authored families, enemy/market rules and solo mode are subsequent tasks. Classic Solo unchanged.
+
+Reviewed and squash-merged silasfelinus/kind_robots#6557 at expected head 48fb4b2049a7d52bd2fa68fc1471e30a63275cb6 as a2f21a36e348fb6503563553086c815805ac6997. All latest-head checks completed successfully (TypeScript, contract shards 1-4, verifiers, verify, Prettier, production image build). Scoped four-file diff: separate deckEngine primitives (families/instances, three tiers, seeded shuffle, zones, play/fight/buy/reward, per-copy XP evolution, removal tombstones, caps, immutable validated transitions), dedicated verifier wired into test:deepheart, short doc. Classic Solo untouched. Authored card families, enemy/market rules and mode wiring remain the subsequent tasks.
+<!-- note:end t-021 -->
