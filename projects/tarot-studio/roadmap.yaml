@@ -381,11 +381,11 @@ tasks:
   - id: t-023
     milestone: m3
     title: 'Render, curate and deliver the approved cosmic Kind Tarot interface art'
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     playtest_iteration: true
-    updated: '2026-12-05T22:08:00Z'
+    updated: '2026-12-05T22:44:00Z'
     note: |-
       Silas approved the cosmic concept screenshots on 2026-12-04 PT: mysterious and esoteric, horoscopes and rainbow wonder, not floral or tea-cozy. art/COSMIC-1.yaml requests 50 original assets through auto_submit: eight scenes, three canonical reader portraits, seven navigation emblems, three spread choices, twelve zodiac signs, eight moon phases, three Big Three emblems and six ornaments. Verify every ArtJob delivery URL, reject lettering and incorrect moon phases, preserve private deck boundaries and retain old art.
 
@@ -398,9 +398,8 @@ tasks:
       Kind Robots #6604 merged f5f8263450e8033f5e2d7c7c672356b512b24560 after all latest-head checks passed on 6b819cfa. Cosmic composition and read-only 50-asset admin gallery shipped to main. Conductor confirms all 50 completed with distinct ArtImage IDs. Remaining authenticated image-load/pixel inspection and device verification; no closure or public visibility change.
 
       All 50 ArtJobs are DONE; #6604 is merged and latest-head checks green. Branch worker/tarot-cosmic-delivery-check-20261205-2205-baf825 commit 66d284e386ed3eabcf19af48602f553dae2522ba checks all delivered URLs in bounded three-image batches with timeout, missing-URL counts and unmount cancellation. Production DNS resolution fails and KR_API_TOKEN is absent. Responsive audit 47567971340 finished with five passing route shards, one cancelled shard and a separate WebKit rotation failure; no Tarot-specific result established. No visibility or database changes. Do not close t-023 until authenticated delivery/pixel verification is evidenced.
-    owner: worker
-    claimed_by: 2026-12-05T220500Z-tarot-studio-t-023-baf825
-    claimed_at: '2026-12-05T22:05:00Z'
+
+      Kind Robots #6611 merged 9c64a3d4ba8e41aca4c5bb7748d46440966bfc19 on latest head 64663cc9, 13 passing checks and one skipped autofix. Entire 50-image delivery verification is now implemented in the admin Cosmic art gallery. Authenticated live load counts and pixel curation still outstanding; return to ready, not done. No privacy changes.
 
 
   - id: t-024
