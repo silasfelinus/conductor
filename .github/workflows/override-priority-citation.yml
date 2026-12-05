@@ -1,0 +1,36 @@
+name: Override priority citation
+
+# conductor/t-219: a priority change in project-overrides.yaml must cite Silas's direction
+# (quote plus date, or an issue/PR/comment link) in the stanza comment or the PR body.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+    paths:
+      - "project-overrides.yaml"
+      - "scripts/check_override_priority_citation.py"
+      - ".github/workflows/override-priority-citation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  cite-priority-change:
+    name: Override priority citation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Fetch base branch
+        run: git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+      - name: Require a cited direction for each changed priority
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr-body.md"
+          python scripts/check_override_priority_citation.py \
+            --base-ref FETCH_HEAD --body-file "$RUNNER_TEMP/pr-body.md"
