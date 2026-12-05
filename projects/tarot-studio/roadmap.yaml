@@ -372,3 +372,40 @@ tasks:
     stakes: reversible
     note: >-
       Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests. Non-arcade games..." (the message ended there). Not a handoff blocker: it rides as playtest iteration. Shared layer shipped in kind_robots#6361: quest books register in kind_robots utils/quests/registry.ts, games report metrics through stores/questStore.ts `record`, and `<kr-quest-board game="<slug>">` shows today, this week and any time with claimable quest stars. Days and weeks reset at midnight Pacific, weeks on Monday. Prom of Doom and Every Villain Tactics are the reference adoptions. This game already keeps an account save through its own route, so the shared save does not apply; moving that route onto server/utils/gameSaves.ts is optional tidy-up, not part of this task. Quests: write a book of at least four daily, four weekly and five evergreen quests in the game's own voice, report each metric from a real player action exactly once, make sure the quest progress key is carried by the game's account save, mount the board on the front screen and add the game to verifyQuests. Kind Tarot already has a daily claim and three once-a-day tasks through the collectible wallet; it is missing weekly and evergreen quests. Keep the wallet as the reward path there.
+
+  - id: t-023
+    milestone: m3
+    title: 'Render, curate and deliver the approved cosmic Kind Tarot interface art'
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    playtest_iteration: true
+    updated: '2026-12-05T06:22:00Z'
+    note: >-
+      Silas approved the cosmic concept screenshots on 2026-12-04 PT: mysterious and esoteric,
+      horoscopes and rainbow wonder, not floral or tea-cozy. art/COSMIC-1.yaml requests 50
+      original assets through auto_submit: eight scenes, three canonical reader portraits,
+      seven navigation emblems, three spread choices, twelve zodiac signs, eight moon phases,
+      three Big Three emblems and six ornaments. Verify every ArtJob delivery URL, reject
+      lettering and incorrect moon phases, preserve private deck boundaries and retain old art.
+
+  - id: t-024
+    milestone: m3
+    title: 'Implement the approved cosmic sanctuary, reading chamber and star map'
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    playtest_iteration: true
+    depends_on: t-023
+    updated: '2026-12-05T06:22:00Z'
+    note: >-
+      Match the approved cosmic mockups using delivered assets, not flattened screenshots.
+      Make the welcome hero and illustrated destinations inviting, use art-led one/three/five
+      spread selection and full height-aware cards, present the real chart geometry over the
+      celestial backdrop, add illustrated Sun/Moon/Rising and current moon phase panels.
+      Preserve all existing reading mechanics, reader identities, accessible contrast/motion,
+      journal, collection, settings, profile data and private decks. Check the sanctuary
+      container-width grid, actual phone/tablet/desktop geometry and the layout contract.
+      No release or print-commerce approval implied.
