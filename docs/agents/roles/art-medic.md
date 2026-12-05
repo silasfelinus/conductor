@@ -97,10 +97,14 @@ One PR per project's batch in each repo; merge when green. Rules that keep this 
 - **A person's choice outranks an agent's pick.** Never re-select or re-wire a slot away from an
   approved choice. If the chosen render is off-brief, say so on the project's task and leave the
   choice alone; Silas re-chooses in Art Slots.
-- **Only approved choices are delivered.** The sync counts and skips selections nobody approved
-  (the candidate sync's own default for a request's recorded job, an agent's API selection, "Use"
-  without a like), slots a newer render put back in the review queue, and choices whose render was
-  recycled. They are in the report's `totals`, not in `pending`.
+- **Only a person's choices are delivered.** One click on the Art Slots page, in Review or Browse,
+  selects a render and approves it together (Silas, 2026-12-04 PT: *"one choice, one decision,
+  that's all that's needed"*; kind_robots#6553). The sync counts and skips selections no person
+  made (the candidate sync's own default for a request's recorded job, an agent's API selection),
+  slots a newer render put back in the review queue, and choices whose render was recycled. They
+  are in the report's `totals`, not in `pending`, and Kind Robots keeps those slots in Silas's
+  review queue. **Never approve for him:** an agent never sends `approve` to the select route and
+  never marks a candidate liked.
 - **Do not hand-edit `ops/art-choices.yaml`.** If an entry is wrong (a `swap` whose `wired` line is
   a changelog or a history list, not live wiring), a receipt settles it.
 - **Report older than 6h** or **endpoint unavailable for 48h** (`GET /api/art/slots/choices`,

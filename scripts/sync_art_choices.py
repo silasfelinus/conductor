@@ -15,13 +15,16 @@ Each run reads every chosen slot (GET /api/art/slots/choices, kind_robots#6540) 
               swap     kind_robots names another render of the slot where it should name this one
               request  the art-prompts.yaml request still records another job
               deliver  kind_robots names no render of the slot: the game takes the file by its key
-  held      not delivered, on purpose: nobody approved it (a machine or agent selection, or "Use"
-            without a like), a newer render reopened the slot for review, or the chosen render
-            was recycled or rejected afterwards.
+  held      not delivered, on purpose: nobody approved it (a machine or agent selection), a
+            newer render reopened the slot for review, or the chosen render was recycled or
+            rejected afterwards.
 
-Only an approved choice is delivered because a selection alone is often a default: the candidate
-sync selects a request's recorded job when a slot is empty, and a later redo must not be
-overwritten by that older default.
+A person's choice on the Art Slots page is one click and is the whole decision: it selects the
+render and approves it together (Silas, 2026-12-04 PT: "one choice, one decision, that's all
+that's needed"; kind_robots#6553). So "approved" means a person chose it. A selection without
+approval is a machine's default: the candidate sync selects a request's recorded job when a slot
+is empty, and a later redo must not be overwritten by that older default. Kind Robots keeps such
+a slot in the review queue until a person chooses.
 
 Evidence that a render is in use, strongest first:
   1. a delivery receipt in ops/art-choices-delivered/<project>.yaml naming that ArtImage;
