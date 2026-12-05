@@ -44,3 +44,17 @@ Kind Robots commit 05b0fc41a89ee4b89c8225f02200bc5d240476cd expands typed catalo
 
 PR #6590 merged 8fc2a58831aa075a7aa5fac7ffbc74bfafc53a93; all latest-head CI succeeded including catalog/engine, formatting and TypeScript. 160 original typed definitions and art briefs delivered. Actual effects, balance tests and artwork remain assigned to t-004/t-007/t-019/t-020; collection rarity and economy to t-023.
 <!-- note:end t-005 -->
+
+## t-003 — Implement standard chess and Chess960
+
+<!-- note:begin t-003 -->
+Pure seeded engine with legal moves, promotion, castling including Chess960, en passant, repetition and draw rules; FEN/start-state fixtures, tests and deterministic replay; cards disabled in classic modes.
+
+Kind Robots commit 9f52f9f9a9b064f58bc38f8a56c8c241d09675d0 implements separate orthodox/960 position and move engine, FEN, castling rights, seeded starts, terminal rules, test fixtures. Local runtime tests not run; CI pending. Review full scope including dead-position semantics and replay.
+
+PR #6573 merged c3f0ff3555f8c23e6a49b06655476794b5e67df7; all latest-head checks passed including engine workflow 47503166664 and Chessweeper regression. Remaining scope: explicit deterministic command replay fixtures and broader dead-position handling beyond conservative insufficient-material detection. Do not count full task done yet.
+
+Kind Robots commit a2f78f13ba8adf3a164f7e5b8411aa6947d82b7e adds versioned deterministic command replay, legal king-only graph proof for closed pawn positions, replay/draw/locked-wall fixtures and documented limitations. Standard material cases covered; arbitrary mixed-material dead positions are not solved by this proof. CI pending.
+
+Merged kind_robots#6592 squash d69786d790712e80f60a0fb024ac1af975dd99fe after all latest-head checks on 0b45efea passed (shard 3 transient live-API 502 re-run green). Completes the two remaining items from #6573: versioned deterministic command replay fixtures and closed pawn-wall dead-position proof alongside insufficient material. Documented limitation: arbitrary mixed-material FIDE dead positions are conservatively not detected.
+<!-- note:end t-003 -->
