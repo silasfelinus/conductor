@@ -273,7 +273,7 @@ tasks:
   - id: t-023
     milestone: m2
     title: "Implement collection, rarity, booster packs and duplicate sales"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261205T121500Z-checkmate-chaos-t023-9cf37b21
     claimed_at: '2026-12-05T12:15:00Z'
@@ -281,8 +281,10 @@ tasks:
     passes: 0
     stakes: reversible
     depends_on: [t-005]
-    note: >-
+    note: |-
       Add editable explicit rarity for every catalog ID (Common, Uncommon, Rare, Epic provisional), starter grant, pack eligibility, duplicate sale values, and collection/deck ownership metadata. Grant each account starter copies sufficient for legal beginner decks once, not every login; collection browsing by rarity/owned count with card art. Server-authoritative soft currency, quest/achievement rewards, five-card booster opening with disclosed versioned odds and idempotent transaction, owned counts and duplicate selling at lower value than pack acquisition. Never remove last copy or reduce below max copies needed by saved legal decks or protected starter grant; sale cannot mint currency via a pack/sell loop. Starter cards excluded from initial booster pool unless explicitly configured. No paid purchases, billing, or real-money cash-out. Integrate account saves without trusting uploaded balances, add packs and collection screens, deterministic test fixtures for grants, pack odds, roll boundaries, races, sale guards, retries and unauthorized actions.
+
+      Kind Robots commit d6f5920eba7c8aa6786977df134606c7b2730091 adds explicit rarity for all 160 cards, 48 starter copies, immutable pack/duplicate-sale transitions, owned-deck checks, configurable economy and CI fixtures. Partial implementation: authenticated durable account transactions, idempotent reward integration and collection/Packs screens remain. Return ready after merge, not done.
   - id: t-024
     milestone: m2
     title: "Implement shared public three-card format"
