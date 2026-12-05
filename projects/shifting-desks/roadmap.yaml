@@ -878,7 +878,7 @@ tasks:
   - id: t-046
     milestone: m5
     title: 'Reward-layer adversarial QA across all eleven endings and screen shapes'
-    status: done
+    status: ready
     depends_on:
       - t-040
       - t-042
@@ -887,7 +887,7 @@ tasks:
       - t-045
     passes: 0
     stakes: reversible
-    updated: '2026-12-05T12:00:00Z'
+    updated: '2026-12-05T14:00:00Z'
     note: |-
       P2, independent of art delivery per Silas 2026-11-01 PT. Simulate at least 2000 seeded diverse styles; every reachable ending shows distinct payoff and a saved evidence card. Check replay rewards, correct lock/unlock progress, saved migrations, no duplicate accounts or achievements, true raw grade values, no four-Exceptional result, keyboard/screenreader, no forced page scroll at phone/tablet/desktop, and image fallback. Run mock reviews asking whether the ending and archive feel earned, funny and replayable. Do not override t-020 owner's subjective fun and promotion gate.
 
@@ -982,6 +982,16 @@ tasks:
       assertions may still need a scrollIntoView. Handoff note per the 2026-11-27 owner
       direction: rerun the browser-contract workflow after deploy; screen-reader/device and
       comedy review stay playtest observations. t-020 untouched.
+
+      2026-12-05 PT lead check: back to ready, not done. Ran the endings Cypress contract against
+      a local nuxt dev server of this branch; with no database the page never fires its load
+      event, so all 7 tests timed out before any assertion (not evidence either way). Instead
+      measured with Playwright on the same build: the Epilogue article renders at 390, 768 and
+      1440, and at 1440 it is visible below the reward panel without scrolling. At 390x844 it
+      sits below the verdict inside the folder's scroll area and needs a scroll to read. Remaining:
+      run the browser-contract workflow against the deploy after kind_robots#6564 merges, and add
+      scrollIntoView to the phone be.visible assertions if they fail only for that reason. Covered
+      by the 2026-11-17 early-playtest waiver, so this does not hold kind_robots#4150 open.
     owner: worker
     claimed_by: null
     claimed_at: null
