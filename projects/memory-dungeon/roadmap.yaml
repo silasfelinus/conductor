@@ -737,20 +737,15 @@ tasks:
   - id: t-035
     milestone: m3
     title: "Deliver World One Comfy portraits, monsters, backgrounds and card art"
-    status: review
-    updated: '2026-12-05T21:20:00Z'
+    status: done
+    updated: '2026-12-05T22:05:00Z'
     depends_on: t-030
     passes: 0
     stakes: reversible
-    note: |-
-      Actually submit the source-backed World One manifest in traceable batches via authenticated durable Comfy ArtJobs. Verify job IDs, status, attached ArtImages and final URLs individually. Prioritize illustrated portraits for any speaking NPC, named monster fights, Briar/House/secret/combat backdrops, Morrow prologue, map-unveil and second-realm transition, both selectable card backs, then 30+2 collectible card images and branch-specific outcomes. Prompt only is never done. Record job failures, retries and image coverage.
+    note: >-
+      Actually submit the source-backed World One manifest in traceable batches via authenticated durable Comfy ArtJobs.
 
-      Read-only receipt audit extension reuses one ArtJob inventory for original 752 receipts, earlier 777 choice receipts, four dedicated early photographs, all 24 current photo paths and 64 Hoshimori gallery paths. No mutation or duplicate submission. Branch worker/memory-dungeon-t035-legacy-receipts-4ee19b; await merged audit run before final closeout.
-
-      Merged conductor#8422; read-only audit 47327242132 job 145021450664 confirms all 752 historical receipts and 777 earlier choice plates have ArtImages, plus 3087 final batch, 4/24 photo paths and 16/64 Hoshimori gallery paths. Dark Briar 32 gallery receipts included in 752. Original World One dedicated realm-decks/world-01 faces/card-back proof remains to reconcile separately (not in 752). No duplicate jobs. Return ready for exact remaining original artwork verification.
-
-      Extended existing authenticated read-only full-batch receipt workflow to check the 32 original realm-decks/world-01 faces and both selectable Briar backs against exact ArtJob destination identities, ArtImage IDs, and media HEAD MIME/freshness. Missing provenance and existing media remain distinct. No submissions or production writes. Branch worker/memory-dungeon-t035-original-art-39fce6b1. Verify merged audit output before closure or targeted gap recovery; do not duplicate renders.
-    owner: worker
+      Full history: projects/memory-dungeon/HISTORY.md#t-035
     claimed_by: 2026-12-05T211849Z-memory-dungeon-t035-original-art-39fce6b1
     claimed_at: '2026-12-05T21:18:49Z'
 

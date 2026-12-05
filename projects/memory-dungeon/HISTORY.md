@@ -1164,3 +1164,17 @@ Verified #6564 merged with all 14 premerge workflows green; 28 static WebP plate
 
 Remaining met: KR #6605 merged e0c07f6cc588bfeda7acb9b239fd48e10565d8e0 after all eight exact-head workflows passed on f560fe6a53549409df135b82ba4c41d8361556d8. Contract job 145831887228 explicitly confirms 24/24 playable photographs, 48 choice routes, three complete pickup orders, 28 static plates, eight archived photos hidden and 32 earned endings verified. Existing art delivery receipt #6564 and four media receipts retained. Full production device and live-asset sweep remains t-080.
 <!-- note:end t-023 -->
+
+## t-035 — Deliver World One Comfy portraits, monsters, backgrounds and card art
+
+<!-- note:begin t-035 -->
+Actually submit the source-backed World One manifest in traceable batches via authenticated durable Comfy ArtJobs. Verify job IDs, status, attached ArtImages and final URLs individually. Prioritize illustrated portraits for any speaking NPC, named monster fights, Briar/House/secret/combat backdrops, Morrow prologue, map-unveil and second-realm transition, both selectable card backs, then 30+2 collectible card images and branch-specific outcomes. Prompt only is never done. Record job failures, retries and image coverage.
+
+Read-only receipt audit extension reuses one ArtJob inventory for original 752 receipts, earlier 777 choice receipts, four dedicated early photographs, all 24 current photo paths and 64 Hoshimori gallery paths. No mutation or duplicate submission. Branch worker/memory-dungeon-t035-legacy-receipts-4ee19b; await merged audit run before final closeout.
+
+Merged conductor#8422; read-only audit 47327242132 job 145021450664 confirms all 752 historical receipts and 777 earlier choice plates have ArtImages, plus 3087 final batch, 4/24 photo paths and 16/64 Hoshimori gallery paths. Dark Briar 32 gallery receipts included in 752. Original World One dedicated realm-decks/world-01 faces/card-back proof remains to reconcile separately (not in 752). No duplicate jobs. Return ready for exact remaining original artwork verification.
+
+Extended existing authenticated read-only full-batch receipt workflow to check the 32 original realm-decks/world-01 faces and both selectable Briar backs against exact ArtJob destination identities, ArtImage IDs, and media HEAD MIME/freshness. Missing provenance and existing media remain distinct. No submissions or production writes. Branch worker/memory-dungeon-t035-original-art-39fce6b1. Verify merged audit output before closure or targeted gap recovery; do not duplicate renders.
+
+Remaining met: reviewed and merged conductor#8474 (squash 708d7ac18c0721de48c2335a5f6e69d8d2fbc784, all 21 head checks green on 5631f837). Post-merge read-only audit run 47573558573 job 145841656402 reports originalBriarDeck 34/34 delivered: all 32 realm-decks/world-01 faces and both selectable card backs (briar-default ArtJob 44928/ArtImage 253001, briar-arcane 44929/253002) match exact ArtJob destination identities with ArtImages and fresh image/webp media. Same run reconfirms 3087 final batch, 752 historical and 777 earlier choice receipts rendered. This was the last outstanding t-035 item per prior note; no new art jobs or duplicate renders. Production device sweep remains t-080.
+<!-- note:end t-035 -->
