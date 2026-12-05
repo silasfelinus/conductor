@@ -5,6 +5,10 @@ on:
     branches: [main]
     types: [opened, edited, synchronize, reopened]
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   validate-worker-handoff:
     name: Validate Worker PR handoff
@@ -18,4 +22,29 @@ jobs:
       - name: Validate required AGENTS.md handoff sections
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
-        run: printf '%s' "$PR_BODY" | python scripts/check_pr_handoff_template.py --head-ref "${{ github.head_ref }}"
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          printf '%s' "$PR_BODY" | python scripts/check_pr_handoff_template.py \
+            --head-ref "$HEAD_REF" --skeleton-out "$RUNNER_TEMP/handoff-skeleton.md"
+      # One skeleton comment per PR, refreshed in place on later failures, so a
+      # connector-only Worker can copy the headings without a Reviewer rewrite.
+      # The PR description itself is never edited.
+      - name: Post handoff skeleton comment
+        if: failure() && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          skeleton="$RUNNER_TEMP/handoff-skeleton.md"
+          [ -s "$skeleton" ] || { echo "No skeleton produced; nothing to post."; exit 0; }
+          existing="$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" \
+            --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- worker-handoff-skeleton -->")))][0].id // empty')"
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$existing" -F "body=@$skeleton" > /dev/null
+            echo "Updated handoff skeleton comment $existing."
+          else
+            gh api -X POST "repos/$REPO/issues/$PR/comments" -F "body=@$skeleton" > /dev/null
+            echo "Posted handoff skeleton comment."
+          fi
