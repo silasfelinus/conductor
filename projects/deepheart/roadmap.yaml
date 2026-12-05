@@ -366,19 +366,20 @@ tasks:
   - id: t-024
     milestone: m6
     title: "Illustrated launcher, deckbuilding table, solo board and admin deck review"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261205T110800Z-deepheart-t024-e70dbf39
     claimed_at: '2026-12-05T11:08:00Z'
-    updated: '2026-12-05T11:08:00Z'
+    updated: '2026-12-05T11:12:00Z'
     stakes: reversible
     passes: 0
     depends_on: [t-022, t-023]
     source: silas-2026-12-04
-    note: >-
+    note: |-
       First playable board must be a polished art-led viewport experience with delivered art, no web-app or SVG art, no clipped cards or controls.
-
       Build full-screen art-first Classic Solo, Solo Delve, CPU versus, Online and menu; playable hand, market, enemies, depth and opponents, card details and tier previews. Admin content/art review; no placeholder sets in final.
+
+      Partial increment: new illustrated local mode board connects Solo Delve and CPU match engines to the existing title menu, phase-specific choices, hero/monster/room art, card tier inspection, separate local saves and CPU replay. Bound first three completed strike tier ArtImages 286529–286531 through existing public non-mature allowlist; other renders explicitly pending. Branch worker/deepheart-t-024-e70dbf39 at be2d333a. CI and visual verification pending; remaining art binding, online mode, admin review, account backup and parity features require further work. Return t-024 ready after verified merge, not done.
 
   - id: t-025
     milestone: m6

@@ -91,11 +91,8 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Author original balanced card catalog"
-    status: review
-    owner: worker
-    claimed_by: 20261205T094406Z-checkmate-chaos-t005-e4d712ab
-    claimed_at: '2026-12-05T09:44:06Z'
-    updated: '2026-12-05T09:44:06Z'
+    status: ready
+    updated: '2026-12-05T11:11:08Z'
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -103,6 +100,9 @@ tasks:
       Design accessible one-sentence effects and clear targets with point costs, categories, stable IDs and original art briefs. Classify cards as instant or ongoing; disclose duration, target and slot use; favor simple instant effects over persistent exceptions. Include starter deck options, counters, avoid unavoidable instant wins; initial content count based on balancing and breadth rather than arbitrary minimum.
 
       Kind Robots commit e79cad3318a7eb407ca93c32cc55a8e3b307dc21 adds 24 original typed cards, art briefs, two starters costing 26 and 28 points, 30-card draft pool, rules mapping and catalog validation fixtures. Numeric balance provisional; simulation and actual effect execution belong to t-004/t-007. CI pending.
+
+      PR #6580 merged with all latest-head checks green. Owner now explicitly requests a substantially larger card library; target 160 distinct originals with about 75% instant, unique art briefs and executable typed effect families. Keep t-005 ready for expansion rather than closing at 24 cards. Existing starter decks and 30-card draft offers must remain valid.
+    implementation_pr: 'silasfelinus/kind_robots#6580'
   - id: t-006
     milestone: m2
     title: "Build deck builder and optional draft"
