@@ -47,8 +47,8 @@ BACKDROPS = {
 }
 
 
-def runtime_path(key):
-    return "/images/arcade/save-the-plumber/" + BACKDROPS[key][1] + ".webp"
+def runtime_path(key, table=BACKDROPS):
+    return "/images/arcade/save-the-plumber/" + table[key][1] + ".webp"
 
 
 def lane_kept(subject):
@@ -75,26 +75,26 @@ def load_subjects(ledgers=LEDGERS):
     return subjects
 
 
-def checked_keys(ledgers=LEDGERS, write=False, approval=""):
+def checked_keys(ledgers=LEDGERS, write=False, approval="", table=BACKDROPS):
     if write and approval != APPROVAL:
         raise ValueError("Explicit curated delivery approval required")
     subjects = load_subjects(ledgers)
-    for name, _path, job, image in BACKDROPS.values():
+    for name, _path, job, image in table.values():
         subject = subjects.get(name)
         if subject is None:
-            raise ValueError("Missing Gen-2 backdrop subject " + name)
+            raise ValueError("Missing pinned art subject " + name)
         art = (subject.get("art") or {}).get(LANE) or {}
         if ((subject.get("jobs") or {}).get(LANE) != job or art.get("art_image_id") != image
                 or art.get("status") != "DONE"):
-            raise ValueError("Original Gen-2 backdrop source identity changed: " + name)
+            raise ValueError("Original pinned art source identity changed: " + name)
         if write and not lane_kept(subject):
-            raise ValueError("Every backdrop requires a recorded krea2 KEEP verdict: " + name)
-    return list(BACKDROPS)
+            raise ValueError("Every pinned source requires a recorded krea2 KEEP verdict: " + name)
+    return list(table)
 
 
 def export_receipts(write, approval, ledgers=LEDGERS, request=core.http_json,
-                    opener=urllib.request.urlopen):
-    keys = checked_keys(ledgers, write, approval)
+                    opener=urllib.request.urlopen, table=BACKDROPS):
+    keys = checked_keys(ledgers, write, approval, table)
     body = {"keys": keys, "write": write}
     if write:
         body["curated"] = True
@@ -107,8 +107,8 @@ def export_receipts(write, approval, ledgers=LEDGERS, request=core.http_json,
     results = []
     for row in rows:
         key = row["key"]
-        _name, _path, job, image = BACKDROPS[key]
-        path = runtime_path(key)
+        _name, _path, job, image = table[key]
+        path = runtime_path(key, table)
         if (row.get("artJobId"), row.get("artImageId"), row.get("url")) != (job, image, path):
             raise ValueError("Export receipt identity mismatch: " + key)
         digest = row.get("sha256")
@@ -134,16 +134,17 @@ def export_receipts(write, approval, ledgers=LEDGERS, request=core.http_json,
             "complete": complete, "preflightOk": preflight_ok}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None, table=BACKDROPS, ledgers=LEDGERS, description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if not os.environ.get("KR_API_TOKEN"):
         print("Art delivery credential unavailable.")
         return 2
     try:
-        report = export_receipts(args.write, os.environ.get("DELIVERY_APPROVAL", ""))
+        report = export_receipts(args.write, os.environ.get("DELIVERY_APPROVAL", ""),
+                                 ledgers=ledgers, table=table)
     except ValueError as exc:
         print(str(exc))
         return 2
