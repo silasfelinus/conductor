@@ -3164,11 +3164,11 @@ tasks:
   implementation_pr: 'silasfelinus/conductor#7262'
 - id: t-210
   title: "branch_janitor.py should auto-classify a stranded branch as superseded when its diff against main is empty, so branch-medic doesn't decide it by hand"
-  status: review
+  status: done
   stakes: reversible
   owner: worker
   passes: 0
-  updated: '2026-12-05T05:00:00Z'
+  updated: '2026-12-05T04:52:00Z'
   note: >-
     Reviewer kaizen 2026-11-13 PT from conductor#7346 (branch-medic): kind_robots
     worker/shifting-desks-t032-quarantine-western-skin-z7r4 was flagged STRANDED although its three files were
@@ -3178,8 +3178,13 @@ tasks:
     2026-12-04 PT worker: branch_janitor.py gains a SUPERSEDED tier for stale unmerged branches whose every changed
     path (since merge base) is byte-identical to origin/main. Report-only (superseded_reported), never auto-deleted;
     fails closed when the merge base is unresolvable. Classifier and real-git tests added. PR pending.
+
+    Merged conductor#8450 at 4f9159ff (all latest-head checks green): branch_janitor.py
+    reports stale branches whose changed paths are byte-identical to main as superseded
+    (report-only).
   claimed_by: 20261205T044652Z-t210-21842
   claimed_at: '2026-12-05T04:46:53Z'
+  implementation_pr: 'silasfelinus/conductor#8450'
 - id: t-211
   title: "playtest handoff should fail closed when a roadmap's top level is not a mapping or its tasks key is not a list"
   status: done
