@@ -1,0 +1,220 @@
+# Checkmate Chaos — rules contract v1
+
+Task checkmate-chaos/t-002. Rules and numeric defaults are initial playtest
+values, not balance signoff. See REUSE-AUDIT.md for source assets and integration.
+
+## What a player needs to know
+
+Make a chess move every turn. Before moving, either play one card, discard any
+number of cards, or keep your hand. After moving, draw until you have three.
+Your king must be safe. You may keep two ongoing card effects in play; when
+playing a third, choose which one to retire. A swap or permanent transformation
+is just a change to the board. No reactions during the opponent's turn.
+
+Classic and Chess960 use orthodox chess, no decks or card effects. Deck Battle
+and Draft use the same card rules; either can use a standard or Chess960
+starting board. Campaign and puzzles use this engine with authored positions
+and one optional scenario rule.
+
+## Initial configuration
+
+| Parameter | Default |
+| --- | --- |
+| Hand size | 3 |
+| Cards playable per turn | 1 |
+| Constructed deck size | 15 |
+| Total deck point budget | 30 |
+| Copies per card ID | 2 |
+| Card point range | 1–4 |
+| Ongoing slots per player | 2 |
+| Scenario rule slots | 1 |
+| Desired instant / ongoing catalog mix | approximately 75% / 25% |
+
+All values are versioned configuration, frozen when a match starts. Campaigns
+may specify different deck budgets or sizes before an encounter starts. Cards
+never cost mana; deck points are only a construction constraint.
+
+## Complete turn
+
+1. At the turn boundary expire effects whose expiry is this player's start.
+   The authoritative position and resulting active effects determine whether
+   there is any legal complete turn. A terminal game cannot accept a card.
+2. Choose exactly one card action: keep; discard a subset of distinct hand
+   instance IDs (including the entire hand); or play one card with explicit
+   targets and, if necessary, the ID of an effect to replace. No further card
+   action this turn. A player who discards cannot play a drawn card this turn.
+3. Apply the instant operation or install the ongoing effect in a scratch
+   state. Validate targets, unique rule keys, slot cap and effect compatibility.
+   A retired effect stops immediately. Neither player gets a response window.
+4. Make one legal chess move, including promotion choice or explicit
+   kingside/queenside castling. After card resolution and before the move, an
+   existing check against the acting king may remain only if the chosen move
+   resolves it. A card cannot introduce a new check on the acting king or
+   create an illegal position with both kings checked. No king capture,
+   removal, swap, transformation or placement by cards.
+5. Resolve mandatory after-move rules in fixed order: scenario, then acting
+   player slots oldest first, then opposing slots oldest first (only rules
+   explicitly applicable to this turn). Targets are supplied in the command.
+   A mandatory effect with no eligible target is a no-op; if eligible targets
+   exist, choose one. Do not use a later effect to excuse an otherwise illegal
+   chess move. Validate final king safety, castling rights and board invariants.
+6. Move played/discarded cards to the appropriate zone, refill acting hand up
+   to three, then expire end-of-turn effects. Ongoing cards in play do not
+   enter discard until retired or expired. Increment ply, advance side to move,
+   process new side's start expiry, and evaluate terminal outcome. Do not
+   expose any opponent hand or future draw to the acting player.
+
+The entire turn is one authoritative command, submitted only after local
+preview. Cancellation or invalid target leaves the board, hand, RNG, expiry
+and match revision unchanged. Draft and draw happen before any new turn is
+committed, not as interruptible reaction windows. The UI may offer several
+local clicks to assemble the single command. Pass is not a legal chess move.
+
+## Card lifecycle and rule slots
+
+Card definition: stable ID, version, title, one-sentence rules text, point
+cost, timing class, typed effect and target descriptor, duration for ongoing,
+rule key for ongoing, original art reference. Card instances carry unique IDs
+within a match. Card text describes engine behavior; never execute text as code.
+
+- Instant: resolve once, then discard. Swaps, ordinary-piece transformations
+  and pawn placement leave their ordinary board result; they use no slot.
+- Temporary: install in one visible slot, expire at a specified owner's
+  start or end turn (default temporary duration: until start of owner's next
+  turn). Never infer duration from real-world time.
+- Continuous: occupy a slot until explicitly replaced or removed by a card.
+  No stacking multiple copies of a rule key on the same affected scope.
+- Scenario: fixed, public rule selected before the game, not a card or player
+  slot. It cannot be replaced or dispelled by a player.
+
+Slots belong to the card's controller even if a rule affects the opponent.
+A card that would duplicate an active rule key on overlapping scope must
+replace the duplicate if it belongs to the controller, or is illegal if it
+belongs to another controller or the scenario. Compatible disjoint scopes
+may coexist. When full, choose exactly one owned slot to retire; a replacement
+is atomic and cannot be used merely to discard an existing effect. Reject
+multiple after-move pawn-spawn effects on the same player; one spawn maximum
+per turn. Use predicates and explicit applicability, not card-specific timing
+exceptions. Ongoing effects that refer to a piece must follow its stable
+identity and retire when that identity is captured or transformed, unless
+the rule explicitly targets a square instead. No per-piece ongoing powers
+in the initial catalog unless their slot and visible marker are unambiguous.
+
+## Concrete variant semantics
+
+- **Light, Dark, Repeat:** track each affected player's previous chess move's
+  destination square color independently. First move unrestricted; next move
+  must end on the other color. Castling counts the king destination; card
+  swaps, transformations and pawn placements do not change the tracker.
+  No eligible complete turn is adjudicated using the terminal rules below.
+- **Pawn Garden:** after the controller's legal chess move, place one pawn on
+  an empty square in that player's own second through fourth ranks (mirror
+  for Black). The spawned pawn cannot double-step; no automatic promotion.
+  The move plus placement must leave the acting king safe. If no eligible
+  placement exists, skip. A scenario version applies to both sides.
+- **Switcheroo:** swap two friendly non-king pieces on distinct squares,
+  neither resulting pawn on the first or eighth rank. Both moved pieces
+  lose any original-rook castling rights or pawn double-step eligibility.
+  The card does not count as the turn's chess move.
+- **Change of Plans:** change a friendly non-king, non-pawn piece into a
+  specified ordinary knight or bishop, excluding its current type. The new
+  piece has ordinary movement, not a special ongoing status. Retire any
+  effect linked to the old identity and clear any original-rook castling right.
+
+General card operations never create a second king, remove a king, restore
+lost castling rights or leave invalid pawn ranks. Preserve en-passant only
+while the eligible pawn and target remain valid; any ordinary chess move
+consumes it. Pawn double-step eligibility is explicit in variant positions,
+not inferred solely from rank. Use a single movement/capture/attack model;
+capture restrictions must participate in attack detection so check, mate and
+CPU evaluation agree.
+
+## Cards, decks, and draft
+
+Each deck contains exactly 15 cards totaling at most 30 points and at most
+two instances per definition ID. Validate eligibility, counts and point
+budget server-side against the frozen catalog. A new deck is independently
+seed-shuffled per player; draw three before White's first turn. No opening
+mulligan in v1. Deck order and hand are private; hand/deck counts, discard
+pile and active effects are public. Draw from deck head. If exhausted,
+deterministically shuffle the discard pile into the deck when another draw
+is needed; leave active cards out. If both piles are empty, leave hand below
+three without penalty. No RNG use for rejected commands or UI previews.
+
+Draft default: identical 30-card offered pools for each player, shuffled with
+a separate deterministic draft seed, comprising balanced cost bands and
+at least one legal 15-card completion. Each player privately selects 15
+under the same budget and copy cap; picks do not consume the other player's
+pool. Reveal neither picks nor deck order to the opponent. The draft ends
+only when both decks validate. Require a feasible remaining completion after
+each pick (or allow undo before final lock); CPU uses the same options,
+constraints and public information. This is a small simultaneous sealed-style
+draft, not a competitive shared-pool auction. A future shared-pool draft can
+be added only if explicitly scoped; the first playable version is simpler.
+
+## Chess terminal outcomes
+
+Classic/960: orthodox checkmate, stalemate, dead position, draw agreement,
+resignation, threefold/fifty-move claim and automatic fivefold/75-move draw.
+Checkmate takes precedence over automatic draw on the final move. Chess960
+uses original rook-origin castling rights and final king/rook squares g/f
+or c/d; allow stationary king/rook and crossing paths when otherwise legal.
+Use a validated FEN representation with explicit rook-origin rights; never
+derive Chess960 castling from orthodox two-square king displacement.
+
+Card modes: no legal complete turn and king in check means checkmate; if not
+in check, stalemate. A legal card rescue prevents premature mate/stalemate.
+Only the authoritative engine knows whether a private hand contains a legal
+rescue; do not expose possible opponent cards in the result explanation.
+Draw agreement and resignation remain. No ordinary board-only repetition
+or insufficient-material draw in card modes: cards can change material and
+available moves. Use automatic fivefold recurrence only of full rule-relevant
+state (board, side, rights, hand/deck/discard order, slots, expiry relative to
+current ply, modifier history and RNG state), and an initial 200-ply hard
+draw cap after checking mate and authored objectives. Avoid leaking private
+state in draw messages. Campaign scenario may set an explicit shorter move
+limit and objective; this is shown before play. Authored wins/losses resolve
+after legal turn completion and cannot authorize king capture.
+
+## Deterministic contract and test obligations
+
+Server snapshot: versioned mode/config, board and rights, side, ply, distinct
+piece/card instances, card zones, per-seat ongoing slots and expiry,
+scenario state, draw RNG states, history/repetition bookkeeping, outcome.
+Pure transition receives an immutable snapshot and canonical command:
+card action with instance IDs and target(s), move with optional promotion or
+castling side, ordered mandatory target choices. Sort discard IDs for
+canonicalization; reject duplicates, unexpected fields, unknown IDs and
+irrelevant targets. No floating random/time dependency. Use stable action
+ordering and seeded tie breaks. All moves, cards and mandatory targets are
+generated by the same engine for preview, CPU and server. Enumerate legal
+complete turns lazily/bounded for CPU search without silently dropping legal
+rescue paths from terminal detection. Player projection hides opponent hand,
+future draw order, RNG, raw events and private draft picks.
+
+Required fixtures for t-003/t-004/t-007:
+- Classic perft opening depths 1–3 (20, 400, 8902); promotion, en passant pin,
+  castling through check, Chess960 stationary/crossing cases, all 960 unique
+  legal starts, mate/stalemate/draw and replay.
+- A full hand can play one or discard 0–3, never both; draw after move, no
+  extra play after drawing, empty deck and discard reshuffle, active card
+  excluded from recycle, invalid command changes no state.
+- Two slots accepted, third requires explicit valid replacement, no duplicate
+  overlapping rule, expiry exactly at declared turn boundary; retired effect
+  no longer changes legal moves. Scenario never consumes player slot.
+- Swap/transform permanent and slot-free, king targets invalid, original rook
+  rights and pawn eligibility lost correctly. No new own-check from card;
+  legal card-assisted escape from existing check; invalid final position
+  rejects atomically.
+- Alternate destination color tracked per seat, spawn at most one on eligible
+  square, no legal square skip, required target cannot be omitted, simultaneous
+  modifiers deterministic and no legal complete turn adjudicated correctly.
+- Draft choices always retain legal completion; same budget for both seats,
+  private picks and deterministic order. Identical seed/commands replay
+  identically; opponent view/CPU has no hidden state.
+
+UI: show the scenario banner and two persistent art-card slots beside each
+player, including remaining duration and replacement preview. Keep instant
+effects on the board/history only, no clutter in slots. All cards display
+their point cost and timing icon. This contract defines behavior, not
+implementation or runtime verification.
