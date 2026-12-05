@@ -11,6 +11,10 @@ Two tiers, deliberately conservative (mirrors AGENTS.md "rescue stranded work"):
   - MERGED   — a strict ancestor of origin/main (fully merged, nothing unique) → delete.
   - FORCE    — named explicitly via --force-delete (one-shot removal of branches an
                operator has already verified superseded) → delete.
+  - SUPERSEDED — has unique commits, older than --stale-hours, but every file it
+               changed is byte-identical to origin/main (its work already landed, e.g.
+               via a squash or rescue PR) → REPORT ONLY as safe for --force-delete /
+               force_delete_branches; never auto-deleted.
   - STRANDED — has unique commits, older than --stale-hours → REPORT ONLY, never
                auto-deleted (could be real un-PR'd work; a human/session rescues it).
   - ACTIVE   — has unique commits, recent → leave alone.
@@ -42,6 +46,7 @@ RETIREMENTS_FILE = REPO_ROOT / 'ops' / 'branch-retirements.json'
 
 MERGED = "merged"
 FORCE = "force"
+SUPERSEDED = "superseded"
 STRANDED = "stranded"
 ACTIVE = "active"
 
@@ -96,6 +101,33 @@ def is_merged(branch: str, base: str = "origin/main") -> bool:
     return rc == 0
 
 
+def is_superseded(branch: str, base: str = "origin/main") -> bool:
+    """True if every path the branch changed since its merge base matches base exactly.
+
+    Such a branch has unique commits (so is_merged is False) but contributes no
+    content main lacks: its work landed under another SHA. Fails closed (False)
+    when the merge base cannot be resolved, e.g. in a too-shallow clone.
+    """
+    ref = f"origin/{branch}"
+    merge_base = git("merge-base", base, ref)
+    if not re.fullmatch(r"[0-9a-f]{40}", merge_base):
+        return False
+    changed = subprocess.run(
+        ["git", "diff", "--name-only", "-z", merge_base, ref],
+        cwd=REPO_ROOT, capture_output=True, text=True, check=False,
+    )
+    if changed.returncode != 0:
+        return False
+    paths = [p for p in changed.stdout.split("\0") if p]
+    if not paths:
+        return True  # Commits with no net tree change.
+    rc = subprocess.run(
+        ["git", "diff", "--quiet", base, ref, "--", *paths],
+        cwd=REPO_ROOT, capture_output=True, text=True, check=False,
+    ).returncode
+    return rc == 0
+
+
 def branch_age_hours(branch: str, now: datetime | None = None) -> float:
     ts = git("log", "-1", "--format=%ct", f"origin/{branch}")
     if not ts:
@@ -112,19 +144,23 @@ def classify(
     age_fn,
     force_set: set[str],
     stale_hours: float,
+    is_superseded_fn=lambda _branch: False,
 ) -> dict[str, list[str]]:
     """Pure classifier — inject is_merged_fn(branch)->bool and age_fn(branch)->hours.
 
-    Precedence: FORCE (explicit operator intent) > MERGED > STRANDED > ACTIVE.
+    Precedence: FORCE (explicit operator intent) > MERGED > SUPERSEDED > STRANDED > ACTIVE.
+    is_superseded_fn is only consulted for stale unmerged branches.
     """
-    result: dict[str, list[str]] = {MERGED: [], FORCE: [], STRANDED: [], ACTIVE: []}
+    result: dict[str, list[str]] = {
+        MERGED: [], FORCE: [], SUPERSEDED: [], STRANDED: [], ACTIVE: [],
+    }
     for b in branches:
         if b in force_set:
             result[FORCE].append(b)
         elif is_merged_fn(b):
             result[MERGED].append(b)
         elif age_fn(b) >= stale_hours:
-            result[STRANDED].append(b)
+            result[SUPERSEDED if is_superseded_fn(b) else STRANDED].append(b)
         else:
             result[ACTIVE].append(b)
     return result
@@ -264,6 +300,7 @@ def main(argv=None) -> int:
         age_fn=branch_age_hours,
         force_set=force_set,
         stale_hours=args.stale_hours,
+        is_superseded_fn=is_superseded,
     )
 
     deleted, failed = [], []
@@ -275,6 +312,7 @@ def main(argv=None) -> int:
         "deleted": deleted,
         "delete_failed": failed,
         "stranded_reported": plan[STRANDED],
+        "superseded_reported": plan[SUPERSEDED],
         "active_left": plan[ACTIVE],
         "retirements_skipped": skipped,
         "dry_run": args.dry_run,
@@ -288,6 +326,9 @@ def main(argv=None) -> int:
         print(f"{verb} (merged/forced): {', '.join(deleted) or '(none)'}")
         if failed:
             print(f"Delete FAILED (perms?): {', '.join(failed)}")
+        if plan[SUPERSEDED]:
+            print(f"Superseded (content already on main — safe for --force-delete, NOT deleted): "
+                  f"{', '.join(plan[SUPERSEDED])}")
         if plan[STRANDED]:
             print(f"Stranded (unmerged, >{args.stale_hours}h — review, NOT deleted): "
                   f"{', '.join(plan[STRANDED])}")
