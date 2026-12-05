@@ -1020,3 +1020,31 @@ Remaining met: conductor#8425 merged 2c24bb83f63d1caed0adf413961dc3c679335e9f af
 
 Remaining met: merged kind_robots#6519 a5f8a2afeceb43d18e62328a0c83e301b69eb139; all ten premerge workflows green on b6c842cab66e8da03c75bda7fdc39bc5d49eedc0; janitor passed. Persistent earned ending gallery accessible at launcher and finale; contract verifies 32 reachable earned paintings, replay-validated collection, round-trip and no duplicates/spoilers. All 32 painting receipts (71226–71257) verified in conductor audit 47327242132. General scrapbook and rendered device QA remain t-068/t-080.
 <!-- note:end t-078 -->
+
+## t-063 — Browser-test the Enter the Choking Works button at e06 4,6 at 390, 820 and 1440 widths, including save/restore mid-dungeon
+
+<!-- note:begin t-063 -->
+2026-11-11 PT remaining: Actual rendered button click, measured layout at 390/820/1440, mid-dungeon save/restore still required. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-063 row).
+Kaizen from t-062 review: CI covers the store and verifier, but nothing exercises the new sea-stage button, the choking mode in memory-dungeon.vue, or the shared stage's dungeon="choking" prop in a real browser. Add a Playwright interruption/layout check mirroring the Breathing Works one, and confirm a reload mid-dungeon restores room and flags.
+
+Partial t-063: added real Chromium Pinia Choking Works entry and mid-dungeon reload regression at 390, 820 and 1440px, wired to memory-world-browser CI. Rendered Vue button/layout coverage still outstanding; PR and CI pending.
+
+2026-11-05 PT: kind_robots PR #4843 merged at 95805208 (exact head f82faf5b: all 7 workflows green). Chromium Pinia e06 Choking Works 4,6 entry and save/reload regression at 390/820/1440 widths shipped. Remaining t-063: rendered Vue entrance button and actual layout geometry coverage. No ArtJobs or deployment.
+
+Added Vue source-contract checks to the existing Choking Works Chromium interruption regression: e06 choice-gated entrance, parent event transition, choking dungeon prop/store and bounded mobile grid. Browser store persistence at 390/820/1440 remains covered. Rendered Vue geometry remains outstanding; scoped PR and CI pending.
+
+2026-11-05 PT: kind_robots PR #4846 merged (4a012749); all seven exact-head CI workflows passed on 3b225e4c628741df22eb8ba318570dc8d5d9b942. Vue source-contract coverage for e06 Choking Works button, parent transition, dungeon binding and mobile grid shipped. Actual rendered button click and DOM geometry Playwright checks still required; return to ready. No ArtJobs or deployment.
+
+Added an adversarial Choking Works browser regression proving arrival at e06 4,6 alone does not unlock the dungeon: the choice must be resolved first at all three viewports. Rendered Vue component and geometry coverage remain outstanding.
+
+2026-11-06 PT: Merged kind_robots#4847 (849cc7cb) after all seven workflows passed on exact head 9529b3db. Choking Works e06 4,6 cannot unlock by arrival alone; encounter decision is required at 390/820/1440. Remaining: rendered Vue button click and measured DOM geometry at those widths. No ArtJobs or deployment.
+
+2026-11-20 PT: stale claim/review released to ready (Silas, in session: "you are likely
+the only agent working on this project currently, so any claimed roadmap items are
+likely stale"). Playtest-ready means the complete twelve-world game; see
+ASSESSMENT-2026-11-20.md for this task's gap.
+
+Replaced store-only Choking Works browser witness with actual compiled sea, dungeon, shared choice hand and header teleport components, real Tailwind layout and button clicks at 390/820/1440 widths, 36-tile geometry and persisted room/choice replay after reload and re-entry. Account/nav services and unrelated Chronicle modal isolated. Branch worker/memory-dungeon-t-063-render-8ea54b17. Close t-063 only after exact-head Chromium acceptance succeeds and PR merges.
+
+KR #6566 merged 3da2bf574046d3e8c0d590b005d77c6bb04f2000; all nine exact-head workflows passed including Memory Dungeon browser interruption. Actual compiled Vue entrance click, grid geometry and reload/re-entry at 390/820/1440 are covered. Production QA separate.
+<!-- note:end t-063 -->

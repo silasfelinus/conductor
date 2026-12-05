@@ -350,24 +350,23 @@ tasks:
   - id: t-023
     milestone: m6
     title: "Solo Delve roguelike run using shared evolving cards"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261205T062200Z-deepheart-t023-fc29a471
     claimed_at: '2026-12-05T06:22:00Z'
-    updated: '2026-12-05T06:26:00Z'
+    updated: '2026-12-05T09:04:08Z'
     stakes: reversible
     passes: 0
     depends_on: [t-021]
     source: silas-2026-12-04
-    note: |-
-      Separate branch-based solo run with enemy intents, HP/guard, rewards, shop, card removal/upgrades, camps and bosses. Versioned save/resume and seeded CPU adversarial playthrough, no change to Classic Solo.
+    note: >-
+      Separate branch-based solo run with enemy intents, HP/guard, rewards, shop, card removal/upgrades, camps and bosses.
 
-      Authored separate Solo Delve engine using shared catalog and deck primitives. Three layers, 15 branching stops, persistent HP, energy, enemy intent, combat rewards, shops, removal, camp evolution, puzzle/treasure and relics. Added 60 seeded complete CPU/reckless replay traces and versioned local snapshot restore tests to test:deepheart. Branch worker/deepheart-t-023-fc29a471 at 7015deb5. CI pending; illustrated UI, account save wiring and final art/balance remain subsequent work.
+      Full history: projects/deepheart/HISTORY.md#t-023
 
   - id: t-024
     milestone: m6
     title: "Illustrated launcher, deckbuilding table, solo board and admin deck review"
-    status: waiting
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-022, t-023]
@@ -393,7 +392,7 @@ tasks:
   - id: t-026
     milestone: m7
     title: "Expand card families, hero/bestiary content, art and balance"
-    status: waiting
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-022, t-023]

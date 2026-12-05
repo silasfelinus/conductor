@@ -272,3 +272,13 @@ Authored competitive shared MatchRules adapter with six hero starts, 24 card fam
 
 Verified KR PR #6561 merged and all 11 latest-head implementation workflows completed successfully; branch janitor succeeded. Scoped rules and regression suite landed. Final art, balance, UI and transport remain separate tasks.
 <!-- note:end t-022 -->
+
+## t-023 — Solo Delve roguelike run using shared evolving cards
+
+<!-- note:begin t-023 -->
+Separate branch-based solo run with enemy intents, HP/guard, rewards, shop, card removal/upgrades, camps and bosses. Versioned save/resume and seeded CPU adversarial playthrough, no change to Classic Solo.
+
+Authored separate Solo Delve engine using shared catalog and deck primitives. Three layers, 15 branching stops, persistent HP, energy, enemy intent, combat rewards, shops, removal, camp evolution, puzzle/treasure and relics. Added 60 seeded complete CPU/reckless replay traces and versioned local snapshot restore tests to test:deepheart. Branch worker/deepheart-t-023-fc29a471 at 7015deb5. CI pending; illustrated UI, account save wiring and final art/balance remain subsequent work.
+
+KR #6567 merged 4e7b96af77a13e65f82b88a4eca13cf0bafd752c; all eleven exact-head workflows passed, including seeded Solo Delve engine and replay/save tests. UI/account integration and art remain separate.
+<!-- note:end t-023 -->
