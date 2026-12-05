@@ -591,3 +591,201 @@ verifyShiftingDesksArtStyles now fails when an available style has more than hal
 reviewed renders REDO, or a suspended style has none; checked both failure messages by
 editing the counts. Western Cartoon can come back when its REDO count reaches 0.
 <!-- note:end t-052 -->
+
+## t-049 — Main-game standard: audit and close the gaps for Shifting Desks
+
+<!-- note:begin t-049 -->
+Silas 2026-11-11 PT, in session: "Our games should all have a base standard of quality ... We want our main games to have 12 plus achievements." Standard: docs/agents/main-game-standard.md; CONTROL.md global overview.
+
+AUDIT DONE 2026-11-12: projects/shifting-desks/STANDARD-AUDIT-2026-11-12.md holds the Met/Partial/Missing table, a proposed achievement list with award points, character-fit notes and the three smallest next PRs. Start there.
+
+Start with the audit table from docs/agents/main-game-standard.md (title screen; settings menu; save/load and persistent progress; 12+ achievements; scrapbook; multiple endings with painted plates; customizable characters; 3+ replay hooks), marking each Met / Partial / Missing with evidence (file, route, live record). Put the table in this note and the first PR. Then close each gap in small CI-tested PRs; queue any needed ending, scrapbook or portrait art in an auto_submit ledger.
+
+Item 7 (customizable characters) applies "in most cases": if this genre makes it a poor fit, say so in the audit with the reason and leave it for Silas rather than skipping silently.
+
+Achievements are tracked by their own task; this one covers everything else.
+
+Shifting Desks settings and employee customization implementation: front desk and in-play settings console; persistent text size, flip speed, contrast, reduced motion, audio-volume preferences, art style; explicit confirmed reset; per-run name, pronouns and badge-photo treatment; v5-to-v6 save migration, receipt/print/archive identity, and regression coverage. Opening a Kind Robots PR for full CI. No art, API, schema, deployment or human gate changes.
+
+2026-11-12 PT: Silas-requested settings and employee customization merged as Kind Robots #5095, squash b23e42613e3749c69fd27a9fed81cb5c036374a2. All eight PR CI workflows completed success (Shifting Desks gameplay including migration/receipt tests, TypeScript, layout, formatting, contract shards, schema parity, architecture, Ecotone). Public front desk + in-play settings: persistent text/transition speed, contrast, reduced motion, art style and future audio volumes, explicit confirmed local reset. Per-hire name/pronouns/four badge-photo variants with stat-based jobs, v1-v5 migration to save v6, named Board dossier, Archive and print receipts, historical fingerprint preservation, Cypress scenarios at 390/768/1440. Self-hosted deploy and real browser screenshots not claimed. Remaining t-049 standard gap: richer scrapbook character/art discovery collection and any follow-up account save design; do not close complete standard until evaluated. No playtest transition, art or human t-020 gate cleared.
+
+Opened Kind Robots PR #5111 for a saved-receipt-backed former-employee gallery in the Personnel Archive. CI pending. t-049 remains unfinished pending verification and account-save design evaluation.
+
+Kind Robots PR #5111 merged at c91347a976dd0de2a7942995c3cd6d44ab821e8c after all seven exact-head checks passed on 2d447504f1dd60bf88a6e268de09c1c40699b2b2. Personnel Archive now shows saved former-employee dossiers. This is a partial standard increment: account-save design, complete browser playthrough, production deployment, and subjective handoff remain unverified. Return t-049 to ready, not done.
+
+Scoped portable browser progress backup/restore implemented in kind_robots branch worker/shifting-desks-t-049-backup-c8d1. Review and CI pending; broader main-game standard remains incomplete.
+
+Reconciled stale 2026-11-13 review: Kind Robots PRs #5111, #5115 and #5123 are merged; no open Shifting Desks PR was found. Portable backup/restore landed, but full store recovery regression coverage and browser/account-backed acceptance remain open. Return t-049 to ready for the next independent verified implementation slice.
+
+Shifting Desks t-049 independent recovery QA slice: guarded store hydration against one localStorage getItem failure without clearing valid run, and retained existing slots without write-through on incomplete reads. Added live Pinia store regression coverage for five individually blocked keys, malformed imports, failed-write rollback and portable backup restoration. Kind Robots branch worker/shifting-desks-t-049-recovery-guard-e6c2; PR and exact-head CI pending. This does not complete account-backed saves, browser/device acceptance or art readiness, so keep t-049 open after landing.
+
+2026-11-15 PT: Kind Robots PR #5219 merged as 047e0abcea2371fd735fe75978b9d96e3df9d7bf. Exact head 6ae3f28de77afdda25be4c0f1a17f9492d2a67b5: Shifting Desks gameplay, TypeScript, changed-file formatting, layout, schema-parity, architecture and repository contracts all completed success. Saved runs now survive unreadable neighboring browser storage without rewriting partially reconstructed records; live Pinia tests cover blocked slots, guarded backup import and rollback. Return to ready: account-backed save decision, full deployed browser/device acceptance and remaining main-game standard items are NOT verified. Art t-032/t-041 and reward t-046 remain separate blockers.
+
+Scoped Personnel Archive Art Files gallery: show earned job, society and mutation artwork with classified locked entries; preserve validated art-unlock keys across receipt rotation and legacy saves. Kind Robots branch worker/shifting-desks-t-049-archive-art-gallery-c7e9 with test and CI integration. t-049 remains unfinished beyond this slice: account-backed save decision and deployed browser/device acceptance. Independent Shifting Desks art task t-032 remains claimed, with 14 Classic REDO paints awaiting actual correction.
+
+Kind Robots #5227 merged on verified exact head 51f2834b9cd3aa7b16a71d8d5b28ec8665ac18d3 (all eight GitHub checks completed successful), merge ea74d2f43a30b7843637a61c8c22e441a1c98505. Art Files archive discovery/gallery, permanent unlocks, and rejected-mutation image withholding shipped to main. Further t-049 work includes account-backed save evaluation and deployed-browser acceptance; do not mark the full standard finished or claim production deploy.
+
+Silas explicitly chose Downward Mobility as the player-facing title on 2026-11-17 PT. Scope this t-049 increment to rebranding visible UI, promotion and metadata while preserving route /play/shifting-desks, storage keys, game ids and existing art identifiers. Treat public publishing as a human gate; prepare a PR but do not deploy or silently publish.
+
+Scoped owner-approved new display title Downward Mobility in a Kind Robots worker branch. Updated game start plate, route metadata/nav, home highlights, Advert Studio poster copy, achievements, daily shares, Playbook gallery, screen-reader metadata, SVG title and social-preview SVG lettering. Preserved /play/shifting-desks, stable game ids, art slot slug and local save keys; added linked regression assertions. This is outward-facing branding, so final publication remains the real human gate: leave the PR open for Silas, do not auto-merge or deploy. t-049's broader main-game-standard acceptance remains unfinished.
+
+2026-12-04 PT roadmap sync: returned from review to ready. The claim sat in review since
+2026-11-18 with no open PR. Since the 2026-11-12 audit these merged: #5055 (17
+achievements, t-050), #5115 (progress backup and restore), #5219 (save-slot resilience)
+and #5111 (Personnel Archive). Re-run the STANDARD-AUDIT table against main and close
+done or narrow to the real remaining gaps, including the 2026-12-02 shared save and
+quest standard tracked in t-060. kind_robots#4150 reopened for this.
+
+2026-12-05 PT reconfirmation: re-ran the audit table against current main (STANDARD-
+AUDIT-2026-11-12.md, section 'Re-run 2026-12-05'). Met: title screen, achievements (25
+with art once wt/downward merges), scrapbook, endings and plates, characters, replay
+hooks, console (after the t-046 fix), generated art, gameplay QA. Shared account save and
+quests are t-060 (playtest_iteration). The one real remaining gap is item 11, sound and
+music: there is no audio anywhere in the game, and the settings volume sliders control
+nothing. Narrowed to that: add an original score and UI/gameplay cues through the existing
+site audio approach, wire the existing volume settings to live volume and mute, gesture
+unlock, and a test. Covered by the 2026-11-17 early-playtest waiver.
+
+2026-12-05 PT DONE (item 11, sound and music): kind_robots commit 28161d5a on local
+branch wt/sound (lead merges and opens the PR). utils/shiftingDesks/sound.ts plays six
+original WebAudio loops through the shared arcade kit (utils/arcade/sound.ts): lobby hold
+music, fluorescent-hum shift theme, elevator muzak, Sub-Level Zero drone, performance-
+review theme and a celebratory-but-ominous severance ending. Mood changes crossfade. 24
+office cues (typewriter, drawers, paper, stamps, dice, elevator ding, commendation chime,
+incident klaxon, suspicion/composure/forms/Successor cues, three ending stings, milestone
+fanfare) come from a pure run-state diff, so rules and replays stay silent. The settings
+panel's music and effects sliders now drive live levels, and a new persisted mute switch
+sits beside them in the same settings record and backup. Reduced motion lowers the score.
+Audio starts on the first tap or key press, never while muted, pauses on a hidden tab,
+and is a no-op without AudioContext. Evidence: new verifyShiftingDesksSound.test.ts
+(settings persistence through the live store, mute/volume, crossfade, cue mapping over
+160 real runs, no-throw without AudioContext), added to the gameplay workflow; all ten
+Shifting Desks suites, eslint and prettier pass on the changed files. No gameplay rule
+changes. Listening on a deployed build is post-gate playtest feedback, not a blocker.
+<!-- note:end t-049 -->
+
+## t-046 — Reward-layer adversarial QA across all eleven endings and screen shapes
+
+<!-- note:begin t-046 -->
+P2, independent of art delivery per Silas 2026-11-01 PT. Simulate at least 2000 seeded diverse styles; every reachable ending shows distinct payoff and a saved evidence card. Check replay rewards, correct lock/unlock progress, saved migrations, no duplicate accounts or achievements, true raw grade values, no four-Exceptional result, keyboard/screenreader, no forced page scroll at phone/tablet/desktop, and image fallback. Run mock reviews asking whether the ending and archive feel earned, funny and replayable. Do not override t-020 owner's subjective fun and promotion gate.
+
+2026-11-01 PT: Identified an impossible first-floor secret and improbable Dale callback. Shipped candidate code: signed exit form gives policy evidence and red stapler later offers costly opt-out; prior Dale choices favor eligible future encounters, while closures still work. Added chronology/replay tests and canonical source plus quality/fun audit. Awaiting fresh PR CI and browser signoff; do not claim entire gated final acceptance.
+
+2026-11-01 PT: Finished this review slice. Kind Robots PR #4610 merged after 14 green checks (earned chronological policy secret, Dale scenes, natural seeded tests); Conductor PR #6931 merged after full green CI (canonical clue and flag-map parity, quality/fun audit). Historical 2000-seed and 600-reward QA passes, but live Cypress showed repeated failures before timeout; browser validation and final reward/visual review remain agent-owned work independent of art. Released review claim for follow-up; t-020 human approval remains untouched.
+
+2026-11-03 PT: Completed a scoped adversarial persistence repair candidate for Shifting Desks reward archives: distinct authored ending IDs, resilient corrupt companion keys, valid deduplicated receipts and targeted regression assertions. Kind Robots worker branch has three changed files; implementation PR and CI remain to be verified. Full browser/visual acceptance is still open.
+
+2026-11-03 PT: Merged Kind Robots PR #4716 at 59066f604b5268904ecc76d023f11bb7913350e0 with all eight GitHub Actions workflows completed green, including gameplay QA, TypeScript, formatting, layout and contract tests. Reward/archive recovery and duplicate gallery integrity repaired with regression coverage. Remaining t-046 browser screen-width/accessibility and independent creative acceptance still require agent work; release claim for the next session, not done.
+
+2026-11-05 PT: Adversarial reward-layer slice, art-independent. Finding: receipt IDs
+were seed:ending, and every Daily Memo replay shares one seed, so a second completion
+reaching the same ending was never filed, announced nothing, and the Personnel File and
+Print/Save PDF showed the earlier run's receipt (75 seeded daily completions over three
+days collapsed into 14 receipts). Kind Robots PR #4769 fingerprints receipts by job and
+choices played, keeps legacy seed:ending receipts matching their own run (no double-
+file, no award replay), routes the Personnel File and print dossier through
+filedReceiptFor/sameCompletion, stops locked endings in the Personnel Archive from
+loading their art under the lock overlay (spoiler leak once t-041 lands), and gives
+archive progress bars progressbar semantics. Release QA also pins at most one
+Exceptional label and raw grade values across 600 reward runs. All six Shifting Desks
+tsx suites pass locally; vue-tsc/ESLint left to CI. Still open for t-046: browser
+390/768/1440 viewport, keyboard and screen-reader acceptance, and mock
+earned/funny/replayable reviews. t-020 untouched.
+
+2026-11-04 PT: reward-layer slice merged as kind_robots #4769 (squash 9c14fef): Daily
+Memo receipt collision fixed, locked endings no longer load art, archive progress bars
+announced. Back to ready for the browser half: endings contract at 390/768/1440,
+keyboard/screen reader, the h-52 reward panel clipping suspicion at 390px, and an
+ending-specific repeat ceremony award.
+
+2026-11-04 PT: Repeat-ceremony and reward-panel slice (patch against kind_robots
+816009ae). After the first run, the Personnel File ceremony always showed "A Permanent
+Position · Previously filed distinction". Now each of the eleven endings files its own
+authored commendation via rewards.ts ENDING_COMMENDATIONS/ceremonyAwardFor: a first-
+filing line, then a counted repeat line ("Refiled · 3rd time"). A newly earned milestone
+still takes precedence, and the count comes from the receipt's archive position so a
+reload never escalates it. The ending reward panel moved from a fixed h-52/sm:h-56 to
+min-h-*. A headless render at 390px showed the fixed height had squeezed the "Next:"
+milestone line to zero height; with the new line it grows to about 312px with nothing
+clipped at 390/768/1440. ReleaseQA pins the ceremony for all 600 reward runs, all 11
+natural ending saves filed three times, the fallbacks, icons and ordinals, plus a markup
+guard against fixed panel heights. The dispatch-only Cypress endings contract gained an
+archive-button-inside-panel check at all three widths and 11 repeat-commendation tests.
+All six Shifting Desks tsx suites pass. vue-tsc on the Personnel File shows no Shifting
+Desks errors. Still open for t-046: running that Cypress contract against a deploy,
+real-device keyboard/screen-reader acceptance, and an independent funny/earned review of
+the commendation copy. t-020 untouched.  Merged as kind_robots #4791. Back to ready for
+the remaining scope.
+
+Keyboard accessibility QA slice: shared ArrowLeft/ArrowRight/Home/End tab handler, roving focus, and labeled ARIA tabpanels in the Personnel File and Personnel Archive. Regressions added to the 3000-run Shifting Desks contract suite. Browser-device and independent humor acceptance remain open; no achievement work was changed.
+
+2026-11-11 PT: Non-achievement keyboard accessibility QA slice MERGED as Kind Robots PR #5065 (830599d0). Personnel File and Personnel Archive tabs support ArrowLeft/ArrowRight/Home/End, roving focus and ARIA panel references, with contract regressions; all 8/8 PR workflows completed green including full Shifting Desks game suite and repository-wide lint, type, layout and contract tests. Still open: browser device-size and screen-reader acceptance, independent earned/funny/replayable writing review; t-020 human fun verdict remains untouched. Released t-046 for the next slice.
+
+Non-achievement QA slice: archive run cards gain a direct Print / Save PDF action using the exact filed receipt; the printable dossier lists only milestones recorded by that run's completion, not medals from future runs. Regression tests cover receipt chronology, repeated print affordance and print-render timing. Other browser/accessibility checks and final human fun verdict remain open.
+
+2026-11-12 PT: Non-achievement historical archive QA merged as Kind Robots PR #5067 (squash ff2467e03529). Completed run cards can Print / Save PDF using their own saved receipt; printable dossiers omit milestones earned after that run. Added regression contracts for historic chronology, print action and render synchronization. All 8/8 CI workflows completed green, including Shifting Desks gameplay, TypeScript, Prettier, ESLint and four-shard Contracts. The final 390/768/1440 browser review, screen-reader audit, and independent comedy/fun assessment remain agent-owned work; final t-020 human acceptance and publication stay gated. Return t-046 to ready for remaining QA.
+
+Accessibility QA slice: all four Personnel File tab panels and the Archive panel are keyboard-focusable. Added a Cypress browser contract at 390/768/1440 for roving arrow/Home/End keyboard focus, named panels, locked ending art and archive dialog dismissal, plus release-QA template assertions. Scoped Kind Robots PR and CI to follow. Actual browser/device and human humor acceptance remain open; do not close t-046 or promote playtest.
+
+Shifting Desks keyboard accessibility QA slice merged as Kind Robots #5094 (16689e15addf7f19b64e6365006f97bce1c276de), with all seven PR workflows completed successfully including the 2000-seed gameplay/reward QA, TypeScript, layout and contracts. Four Personnel File tab panels plus the Archive panel are keyboard-focusable, with new Cypress assertions for arrow/Home/End, archive modal and locked endings at 390/768/1440. The dispatched browser Cypress suite was NOT run against a deployed build; screen-reader/device acceptance and editorial funny/earned/replayable evaluation remain open. This task returns to ready for remaining QA. Human t-020 gate untouched; not playtest-ready yet.
+
+Scoped CI evidence repair: correct the Actions upload-artifact multiline path so the 2000-seed release QA report and adversarial report are both retained; missing files now fail the upload. Browser and creative acceptance remain unfinished.
+
+Recovered stale review claim 2026-11-13T161600Z-shifting-desks-t-046-p7q4: over two days old, no open Shifting Desks PR or t-046 branch in conductor/kind_robots. Prior reward QA and CI upload fix are merged; live deployed Cypress 390/768/1440, cross-device acceptance and adversarial editorial verification remain unfinished. Keep ready, not done, until actual browser evidence is checked.
+
+Added compact-phone and wide-tablet browser coverage and repeat-ending reward reload idempotence assertions in Kind Robots commit 9198bbb1. Awaiting exact-head CI and deployed browser execution; remaining art and human-device acceptance are not complete.
+
+2026-12-04 PT roadmap sync: returned from review to ready. The claim sat in review for
+18 days with no open PR. Related work already merged: #4605 (2,000 seeded campaigns plus
+reward-archive QA), #4769 (Daily Memo filing and classified locked endings) and #5065
+(keyboard-accessible tabs). Reconfirm against those first: if they cover the acceptance,
+close done with evidence; otherwise do only the remaining checks. kind_robots#4150
+reopened for this.
+
+2026-12-05 PT reconfirmation: DONE, with a fix pending merge. Automated evidence on
+kind_robots a2f21a36 + wt/downward: 3000-run contract (11/11 endings), release QA (2000
+seeded campaigns over 10 strategies, 600 reward replays, 11/11 reward endings, 600
+receipts verified, 0 invariant findings, at most one Exceptional), 750-run adversarial (0
+violations), backup, art discovery, achievements and clue chains all pass. First-ever run
+of the dispatch-only endings browser contract against kindrobots.org (Cypress 15 /
+Electron, 2026-12-05): 1 pass, every ending/keyboard/repeat-commendation test failed
+because the Epilogue was never visible. Measured cause in headless Chromium: the
+PlaybookRunReview panel sat beside the Personnel File and took ~330px (verdict pane 0px at
+390/768/1440), and below 640px the reward art's frame w-full overrode w-[38%], growing the
+reward panel to 700-770px. Fixed on kind_robots wt/downward 52b33d6f: review moved into
+the verdict pane via a slot, art keeps its column, phone folder may scroll with a 10rem
+pane; Release QA pins the markup. Simulated on the deployed DOM the reward panel drops to
+301px at 390 and the verdict pane is 93-203px at 390/768/1440 with no page scroll; 375x667
+reaches the epilogue by scrolling the folder, so the contract's compact-phone be.visible
+assertions may still need a scrollIntoView. Handoff note per the 2026-11-27 owner
+direction: rerun the browser-contract workflow after deploy; screen-reader/device and
+comedy review stay playtest observations. t-020 untouched.
+
+2026-12-05 PT lead check: back to ready, not done. Ran the endings Cypress contract against
+a local nuxt dev server of this branch; with no database the page never fires its load
+event, so all 7 tests timed out before any assertion (not evidence either way). Instead
+measured with Playwright on the same build: the Epilogue article renders at 390, 768 and
+1440, and at 1440 it is visible below the reward panel without scrolling. At 390x844 it
+sits below the verdict inside the folder's scroll area and needs a scroll to read. Remaining:
+run the browser-contract workflow against the deploy after kind_robots#6564 merges, and add
+scrollIntoView to the phone be.visible assertions if they fail only for that reason. Covered
+by the 2026-11-17 early-playtest waiver, so this does not hold kind_robots#4150 open.
+
+2026-12-05 PT browser contract: DONE. cypress/public/shifting-desks-endings.cy.ts before:
+48/81 passing against kindrobots.org (first full run, deployed main with #6564). After
+kind_robots wt/qa 916d0980: 81/81 passing, 0 retries, against a local nuxt dev server of
+that branch (no DB; /images 404ed by a proxy). The art-dependent tests (keyboard/archive
+at all five shapes incl. the Art Files tab, rejected Classic illustration withheld,
+art-failure fallback, saved-run reload, settings/identity at all five shapes, erase
+confirmation) also pass 14/14 against kindrobots.org with real art. App fixes: below
+640px the folder is the single scroll owner (the 160px verdict pane nested inside the
+scrolling folder hid the epilogue behind a second scroll at 375x667); portrait tablets
+take the compact headline, growing the epilogue window at 768x1024 from ~115px to
+~237px. Test fixes (explained in the commit): epilogue scrollIntoView plus a new
+page-never-scrolls assertion; first ending card and art header instead of whole
+collections taller than the screen (Cypress centre-point check in the fixed dialog);
+scrollIntoView for the discovered file in the art gallery; CDP cache disabled for the
+art-failure test (memory cache bypassed the 404 intercept); /^\s*Hire on as / because
+Cypress does not trim regex text. All nine Shifting Desks tsx suites pass. Not pushed;
+the lead merges. Screen-reader/device and comedy review stay playtest observations.
+<!-- note:end t-046 -->

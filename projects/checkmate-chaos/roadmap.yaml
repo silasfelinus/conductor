@@ -67,7 +67,7 @@ tasks:
   - id: t-003
     milestone: m1
     title: "Implement standard chess and Chess960"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261205T090700Z-checkmate-chaos-t003-c812de40
     claimed_at: '2026-12-05T09:07:00Z'
@@ -75,8 +75,10 @@ tasks:
     passes: 0
     stakes: reversible
     depends_on: [t-002]
-    note: >-
+    note: |-
       Pure seeded engine with legal moves, promotion, castling including Chess960, en passant, repetition and draw rules; FEN/start-state fixtures, tests and deterministic replay; cards disabled in classic modes.
+
+      Kind Robots commit 9f52f9f9a9b064f58bc38f8a56c8c241d09675d0 implements separate orthodox/960 position and move engine, FEN, castling rights, seeded starts, terminal rules, test fixtures. Local runtime tests not run; CI pending. Review full scope including dead-position semantics and replay.
   - id: t-004
     milestone: m1
     title: "Implement variant rule and card resolution engine"
