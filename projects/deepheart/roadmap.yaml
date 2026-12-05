@@ -318,17 +318,19 @@ tasks:
   - id: t-021
     milestone: m5
     title: "Deterministic deckbuilding and per-copy three-tier evolution engine"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261205T021000Z-deepheart-t021-82c9e5af
     claimed_at: '2026-12-05T02:10:00Z'
-    updated: '2026-12-05T02:10:00Z'
+    updated: '2026-12-05T02:12:00Z'
     stakes: reversible
     passes: 0
     depends_on: []
     source: silas-2026-12-04
-    note: >-
+    note: |-
       Pure card family/instance types, draw/discard/shuffle, actions/buys, typed effects, XP upgrades and card conservation. Build tests for all zones, duplicate prevention, caps and replay; retain original engine/saves.
+
+      Authored independent shared card primitives for competitive and Solo Delve, three-tier per-copy XP evolution in all active zones, deterministic shuffle, immutable action/attack/guard/buy accounting, stable instance IDs and conservation, removal tombstones, JSON save/replay, resource and deck caps. Tests wired to Deepheart CI; branch worker/deepheart-t-021-82c9e5af at dea1ce55. CI pending. Actual authored families, enemy/market rules and solo mode are subsequent tasks. Classic Solo unchanged.
 
   - id: t-022
     milestone: m5
