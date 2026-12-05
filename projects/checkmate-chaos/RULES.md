@@ -1,4 +1,4 @@
-# Checkmate Chaos — rules contract v1
+# Checkmate Chaos — rules contract v1 with v2 owner addendum
 
 Task checkmate-chaos/t-002. Rules and numeric defaults are initial playtest
 values, not balance signoff. See REUSE-AUDIT.md for source assets and integration.
@@ -11,9 +11,10 @@ Your king must be safe. You may keep two ongoing card effects in play; when
 playing a third, choose which one to retire. A swap or permanent transformation
 is just a change to the board. No reactions during the opponent's turn.
 
-Classic and Chess960 use orthodox chess, no decks or card effects. Deck Battle
-and Draft use the same card rules; either can use a standard or Chess960
-starting board. Campaign and puzzles use this engine with authored positions
+Classic and Chess960 use orthodox chess, no decks or card effects.
+Constructed and Shared are the two primary card formats; optional draft is a
+Constructed setup. Either can use a standard or Chess960 starting board.
+The v2 addendum below supersedes private-hand timing for Shared only. Campaign and puzzles use this engine with authored positions
 and one optional scenario rule.
 
 ## Initial configuration
@@ -218,3 +219,77 @@ player, including remaining duration and replacement preview. Keep instant
 effects on the board/history only, no clutter in slots. All cards display
 their point cost and timing icon. This contract defines behavior, not
 implementation or runtime verification.
+
+## v2 owner addendum: card formats, local and live play (2026-12-05 PT)
+
+This addendum supersedes earlier mode/collection assumptions. Match format
+and opponent/session type are independent choices, not separate game engines.
+
+| Format | Hand | Availability |
+| --- | --- | --- |
+| Classic / Chess960 | None | Everyone |
+| Constructed | Three private cards per seat | Owned cards; starter access for everyone |
+| Shared | One public ordered row of three cards | Everyone, irrespective of collection |
+
+Constructed defaults remain 15 cards, 30 points, two copies per definition;
+these are tunable, not final owner-specified numbers. Validate owned-copy
+counts in addition to budget and deck size. Draft is an optional setup using
+a separately frozen legal pool, not a third principal card format.
+
+Shared uses a curated common deck, deterministic order and three public
+stable instances in fixed slots. At most one card may be played before a
+normal legal chess move, or skip; no private discard. Refill just the played
+slot as part of successful turn commit, and hand both remaining unchanged
+slots plus the replacement to the opponent. Skip preserves all three.
+Failed commands, previews and retries cannot reveal or draw new cards.
+Ongoing cards leave the row and occupy the controller's existing active
+slots until retired; they do not recycle while active. Refill from seeded
+discard shuffle if needed; if neither deck nor discard can supply a card,
+leave that slot empty. The shared row and its ordering, deck/discard state,
+RNG and active effects participate in repetition and replay. Both players and
+CPU see the public row, never the unseen deck order.
+
+### Opponents and session presentation
+
+All four formats support CPU, local pass-and-play, live synchronous
+head-to-head and asynchronous friend play. Live and async use the same
+authoritative match ID, revisioned command protocol and seat projections.
+The player only submits a complete legal turn, never intermediate previews.
+Live displays both names/colors, both effect lanes, current turn and board;
+each viewer sees their own side at bottom by default, their private hand in
+Constructed or the identical public row in Shared. Both clients update
+without manual refresh after commit; reconnect obtains the latest
+authoritative revision. Presence is advisory, not game state. Do not enforce
+a timer or forfeiture on disconnect by default.
+
+Local mode supports two human seats on one device, including guests. After
+turn commit show a clear handoff screen and conceal constructed card art,
+text and previews until the incoming seat confirms. Optionally rotate the
+board to incoming player; fixed orientation and tabletop presentation are
+settings. Shared cards are public and need no secrecy curtain. Persist local
+match state and handoff phase; back/reload must not expose an outgoing or
+opponent hand. Local privacy is presentation-level only, not a claim that
+device owners cannot inspect local storage. Do not award ranked or
+farmable online rewards from unverified local matches.
+
+### Collection and packs
+
+All accounts get a one-time starter grant sufficient for legal starter
+decks; guest mode uses starter cards. The remainder of the 160-card
+collection comes through earned boosters. Use explicit rarity metadata
+(Common, Uncommon, Rare, Epic as provisional tiers), unique art, owned copy
+counts, a rarity/ownership filter and a dedicated Packs section. Start with
+five-card boosters and soft currency earned from quests/achievements;
+disclose versioned rarity odds before opening. Opening, reward grants and
+duplicate sales are server-authoritative, atomic and idempotent. Sell only
+spare copies for lower value than acquisition; protect last copy, starter
+grant and copies needed by saved legal decks. Never promise a cash-out,
+paid random packs or billing integration; those are not authorized.
+Numeric economy values and rarity distributions must be simulation-tested
+and editable before human playtests. Every card must have an individual
+generated image and verified runtime asset, not only an art prompt.
+
+QA must verify both formats in local and live sessions, state equality
+after each accepted turn, all privacy boundaries, shared-row replacement
+and no-refresh updates, reload/handoff and reconnect, legal deck ownership,
+pack odds, reward/sale deduplication and device layout before closure.
