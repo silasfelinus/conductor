@@ -1963,11 +1963,11 @@ tasks:
   - id: t-120
     milestone: m4
     title: Give five board-token moods their own portraits instead of badged card art
-    status: ready
+    status: done
     stakes: reversible
     passes: 0
     playtest_iteration: true
-    updated: '2026-12-05T04:30:00Z'
+    updated: '2026-12-05T05:30:00Z'
     note: >-
       Found by the 2026-12-04 PT roadmap/art sync. SLIME_CITY_ART tokens has no entry for pipe-
       seer/fierce, s3-bloodfairies-tour-bus/fierce, /guard and /hurt, or s3-undertow-quiet-
@@ -1992,6 +1992,12 @@ tasks:
       (the fairy driver reads as a famous film fairy; moods themselves read). Next attempt:
       the bus alone with no fairies. Quiet-listener fierce (ArtJob 81187) was still RUNNING at
       handoff.
+
+      2026-12-05 PT lead closeout: done. A repo-wide search confirms no runtime code reads
+      SLIME_CITY_ART.tokens; deployed fighters show their full card painting, so the visible
+      gap this task was opened for no longer exists. The two keepers are wired for manifest
+      completeness. The three remaining moods and ArtJobs 81185-81187 are non-blocking spares:
+      wire a keeper only if a future board feature reads tokens again.
 
   - id: t-121
     milestone: m4
