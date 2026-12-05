@@ -1912,7 +1912,7 @@ tasks:
     status: waiting
     stakes: reversible
     passes: 0
-    depends_on: [t-115, t-116, t-117]
+    depends_on: [t-115, t-116, t-117, t-125]
     playtest_iteration: true
     note: >-
       Owner-directed 2026-12-04 PT. Verify account, cards, deck, Meat, Tower, CPU, PvP, cross-device reconnect, offline recovery, updates, security and device layouts across target platforms. Record real builds and test evidence.
@@ -1946,3 +1946,63 @@ tasks:
       Curate and wire them. The quiet-listener card was redesigned (284222), so re-render that one if
       265537 no longer matches. The redo's Ironjaw tokens were dropped on purpose for the lizard
       rebrand.
+
+  - id: t-121
+    milestone: m4
+    title: 'Meat purchase catalog and transactional receipt ledger'
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-04 PT. Audit current pack price and earned Meat economy; propose fixed tier amounts and localized SKU mappings. Implement disabled-by-default, sandbox-only server receipt ledger with atomic idempotent crediting, verified account binding and refund/revocation reconciliation; no live billing or production schema deployment.
+      See projects/slime-city/MEAT-PURCHASES-2026-12-04.md.
+
+  - id: t-122
+    milestone: m4
+    title: 'Sandbox Apple StoreKit and Google Play Billing consumable adapters'
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-121, t-115, t-116]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-04 PT. Implement platform-native consumable purchases, receipt validation and verified fulfillment; pending/cancelled/duplicate/retry/restore behavior, Apple signed transactions, Google token verification/consume, sandbox tests only.
+      See projects/slime-city/MEAT-PURCHASES-2026-12-04.md.
+
+  - id: t-123
+    milestone: m4
+    title: 'Sandbox Microsoft Store and direct web/Windows Stripe purchase adapters'
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-121, t-117]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-04 PT. Build Microsoft Store compliant game purchase integration and separate direct Windows/web Stripe test-mode checkout; audit existing signed webhook handling and distinguish Meat from Kind Robots tokens. No live account/product creation.
+      See projects/slime-city/MEAT-PURCHASES-2026-12-04.md.
+
+  - id: t-124
+    milestone: m4
+    title: 'Illustrated Meat Market and transparent card-pack odds'
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-121]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-04 PT. Art-first Meat Market inside Collection/Meat balance, distinct bundle illustrations, localized store price and quantity, optional purchases, free play retained, odds disclosure before purchasing randomized packs and currency-to-pack cost; no fake scarcity, no cash-out.
+      See projects/slime-city/MEAT-PURCHASES-2026-12-04.md.
+
+  - id: t-125
+    milestone: m4
+    title: 'Cross-platform payment verification, reconciliation and abuse QA'
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-122, t-123, t-124]
+    playtest_iteration: true
+    note: >-
+      Owner-directed 2026-12-04 PT. Test native sandbox, web mock/test checkout, exact-once and concurrent fulfillment, forged receipts, account swaps, refunds, interrupted transactions, purchase history/support, shared wallet across devices, no paid gating or cross-game transfers. Record evidence; live monetization requires explicit owner approval.
+      See projects/slime-city/MEAT-PURCHASES-2026-12-04.md.
