@@ -1,6 +1,7 @@
 # Glassboat Boneyard t-033: original painted hull, nest and Ghost Fleet materials.
 # Runtime destinations: /images/arcade/save-the-plumber/tiles/<key>.webp.
-# All three retain their existing geometric fallback; no keeper or delivery claimed.
+# Reviewed 2026-12-05 PT: hull planks KEEP (pinned in kind_robots#6599, media delivery pending);
+# nest wicker and ghost hull REDO below. Rejected cells keep the code-fill fallback.
 round: save-the-plumber-glassboat-boneyard
 project_slug: save-the-plumber
 designer: Save the Plumber art bay
@@ -24,6 +25,8 @@ subjects:
   prompt_prose: Seamless square tile texture, weathered ochre and driftwood-brown horizontal ship hull boards, copper
     nails, restrained sea-glass green paint flakes and salt bleaching, original warm hand-painted storybook platformer
     style, flat orthographic view, no single focal point, edge-to-edge and wraps cleanly.
+  review:
+    krea2: 'KEEP: warm ochre and driftwood-brown boards, copper nails, sea-glass flakes, wraps cleanly in a 2x2 tile; pinned for delivery to /images/arcade/save-the-plumber/tiles/boneyard-hull-planks.webp (kind_robots#6599)'
   jobs:
     krea2: 80990
   art:
@@ -39,6 +42,8 @@ subjects:
   prompt_prose: Seamless square tile texture of tightly woven amber and honey-brown willow wicker with occasional
     dark rope binding, hand-painted original storybook platformer, flat orthographic edge-to-edge repeating weave,
     readable at tiny scale, restrained contrast, no single focal point.
+  review:
+    krea2: 'REDO: photoreal rather than hand-painted, and a hard half-row seam at the horizontal wrap; see boneyard-nest-wicker-redo'
   jobs:
     krea2: 80991
   art:
@@ -54,9 +59,35 @@ subjects:
   prompt_prose: Seamless square tile texture of spectral sea-glass teal ship planks, translucent-looking painted
     turquoise wood grain and pale mint luminous seams, small dark emerald nail marks, no actual transparency, flat
     orthographic edge-to-edge texture for a ghost ship hull, original hand-painted animation style.
+  review:
+    krea2: 'REDO: reads as a grid of square glass tiles, not ship planks; see boneyard-ghost-hull-redo'
   jobs:
     krea2: 80992
   art:
     krea2:
       status: DONE
       art_image_id: 285738
+- key: boneyard-nest-wicker-redo
+  entity: tile
+  title: Glassboat Boneyard crow's nest wicker (redo)
+  size: 512x512
+  seed: 83234
+  negative: text, letters, watermark, logo, people, whole basket, perspective, horizon, visible seams, photograph,
+    photorealistic, macro photo, fine detail noise
+  prompt_prose: Seamless square tile texture of chunky hand-painted willow wicker for an original storybook platformer,
+    broad simplified amber and honey-brown reeds woven over and under in an even basket weave, soft painted shading
+    with clean dark outlines, an occasional dark rope binding, flat orthographic edge-to-edge pattern whose rows line
+    up across every edge so it repeats without a seam, readable at tiny scale, restrained contrast, no single focal
+    point.
+- key: boneyard-ghost-hull-redo
+  entity: tile
+  title: Glassboat Boneyard spectral ship hull (redo)
+  size: 512x512
+  seed: 83235
+  negative: text, letters, watermark, logo, people, whole ship, perspective, horizon, visible seams, square tiles,
+    grid, mosaic, bathroom tiles
+  prompt_prose: Seamless square tile texture of long horizontal spectral ship hull planks running the full width,
+    staggered plank joints, translucent-looking painted sea-glass teal and turquoise wood grain, pale mint luminous
+    seams between the boards, small dark emerald nail marks along each plank end, no actual transparency, flat
+    orthographic edge-to-edge texture for a ghost ship hull, original hand-painted storybook animation style, no single
+    focal point.
