@@ -67,7 +67,7 @@ tasks:
   - id: t-003
     milestone: m1
     title: "Implement standard chess and Chess960"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261205T114309Z-checkmate-chaos-t003-f3c861ad
     claimed_at: '2026-12-05T11:43:09Z'
@@ -81,6 +81,8 @@ tasks:
       Kind Robots commit 9f52f9f9a9b064f58bc38f8a56c8c241d09675d0 implements separate orthodox/960 position and move engine, FEN, castling rights, seeded starts, terminal rules, test fixtures. Local runtime tests not run; CI pending. Review full scope including dead-position semantics and replay.
 
       PR #6573 merged c3f0ff3555f8c23e6a49b06655476794b5e67df7; all latest-head checks passed including engine workflow 47503166664 and Chessweeper regression. Remaining scope: explicit deterministic command replay fixtures and broader dead-position handling beyond conservative insufficient-material detection. Do not count full task done yet.
+
+      Kind Robots commit a2f78f13ba8adf3a164f7e5b8411aa6947d82b7e adds versioned deterministic command replay, legal king-only graph proof for closed pawn positions, replay/draw/locked-wall fixtures and documented limitations. Standard material cases covered; arbitrary mixed-material dead positions are not solved by this proof. CI pending.
     implementation_pr: 'silasfelinus/kind_robots#6573'
   - id: t-004
     milestone: m1
