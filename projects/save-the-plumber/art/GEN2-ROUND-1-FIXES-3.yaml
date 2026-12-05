@@ -1,0 +1,59 @@
+# Save the Plumber Gen-2 round 1 fixes, third pass (save-the-plumber t-024 / t-025, 2026-12-05 PT review of
+# GEN2-ROUND-1-FIXES-2). Two Krea 2 passes kept painting Pip's skid as a smiling walking stride and her hurt as an
+# upright smiling float with a palm pushed forward. This pass adds the Z-Image lane (it won Hush House and Valve
+# Chapel) beside Krea 2, and reframes each pose around a familiar physical analogy (a water-skier leaning back on
+# the rope; a cartoon tumble after a pillow hit) with the expression stated first. Two subjects x two lanes = four
+# cells. auto_submit: true. Private. Keepers replace the stand-ins in GEN2-ROUND-1 and feed t-025 clips.
+round: save-the-plumber-gen2-1-fixes-3
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2 (house look of the 2026-10-13 plates)
+  engine: krea2
+  prompt: prose
+- key: zimage
+  label: Z-Image Turbo (painted alternate)
+  engine: zimage
+  prompt: prose
+subjects:
+- key: gen2-pip-pose-skid-fix-3
+  entity: heroine-pose
+  title: 'Pip key pose: skid (fix 3)'
+  size: 1024x1024
+  seed: 82161
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background
+    scenery, photorealistic, 3d render, blurry, deformed, walking, stepping, mid-stride, one foot raised, knee lifted,
+    running, upright torso, leaning forward, smiling, calm expression, hands behind back
+  prompt_prose: 'Cartoon game character sprite of a hard skid to a stop, like a water-skier leaning back on the
+    rope: a startled wide-eyed face with gritted teeth, the torso tilted back about forty-five degrees, both knees
+    bent low, both boot soles flat on the ground and pushed forward together, the heels digging in, arms flung up
+    and backwards for balance. Full body side view facing right. The character is Pip, a young adult woman with
+    pale freckled skin and a bright magenta bob haircut, brass goggles on her forehead, mustard yellow overalls over
+    a lavender shirt, a white scarf, navy boots and a small wrench on her belt; hair and scarf swing forward past
+    her face from the sudden stop. A spray of tan dust clouds and two short skid marks in front of the boot toes.
+    Single character centred on a flat pure white background with generous margin, original storybook platformer
+    game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours,
+    consistent proportions'
+- key: gen2-pip-pose-hurt-fix-3
+  entity: heroine-pose
+  title: 'Pip key pose: hurt (fix 3)'
+  size: 1024x1024
+  seed: 82171
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background
+    scenery, photorealistic, 3d render, blurry, deformed, upright, kneeling, smiling, calm expression, eyes open,
+    palm pushing forward, arm reaching forward, walking, standing
+  prompt_prose: 'Cartoon game character sprite of a classic platformer hurt frame, a dizzy tumble backwards after
+    a bonk: dazed face with both eyes drawn as swirly spirals, mouth open in an "ow" yelp, a little sweat drop
+    flying off. The body is tilted far back and off balance, tipping over to the left, feet kicked up and off the
+    ground in front, arms flailing loosely up above the head. Full body side view facing right. The character is
+    Pip, a young adult woman with pale freckled skin and a bright magenta bob haircut, brass goggles knocked crooked
+    on her forehead, mustard yellow overalls over a lavender shirt, a white scarf, navy boots and a small wrench
+    on her belt. A small white impact star near her chest and a ring of tiny yellow cartoon stars circling her head.
+    Single character centred on a flat pure white background with generous margin, original storybook platformer
+    game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours,
+    consistent proportions'
