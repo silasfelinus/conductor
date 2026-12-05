@@ -1049,6 +1049,23 @@ def find_unrecorded_art_items() -> list[str]:
         return []
 
 
+def find_art_choice_items() -> list[str]:
+    """Chosen renders their game does not show yet, from ops/art-choices.yaml
+    (scripts/sync_art_choices.py).
+
+    Silas, 2026-12-04 PT, on /admin/art-slots: "Will my clicking these things do
+    something?" and then "Yes on the conductor step that reads my choices". The hourly
+    workflow reads every approved choice back and lists the ones kind_robots does not
+    wire yet; delivering them is agent work. Local file only, no API.
+    """
+    try:
+        import scripts.sync_art_choices as art_choices
+        return art_choices.actionable(art_choices.load_report())
+    except Exception as error:  # noqa: BLE001 - a bad file must not break role selection
+        print(f'[select-role] art choices report unreadable: {error}', file=sys.stderr)
+        return []
+
+
 def find_gate_triage_findings() -> list[dict]:
     """needs-human gates that are really agent work (check_gate_legitimacy.py).
 
@@ -1134,6 +1151,7 @@ def select_role(
     gate_findings = find_gate_triage_findings()
     art_failures = find_art_queue_failures()
     unrecorded_art = find_unrecorded_art_items()
+    art_choices = find_art_choice_items()
 
     if review_branches or reviewable_prs:
         role = 'reviewer'
@@ -1177,6 +1195,14 @@ def select_role(
         reason = (
             f'{len(unrecorded_art)} unrecorded-art item(s): {unrecorded_art[0]}; '
             'see ops/unrecorded-art.yaml and docs/agents/roles/art-medic.md "Unrecorded art"'
+        )
+    elif art_choices:
+        # Renders Silas chose in Art Slots that their game still does not show (2026-12-04 PT).
+        # Same tier as the other art sweeps: a choice nobody delivers is a click that did nothing.
+        role = 'art-medic'
+        reason = (
+            f'{len(art_choices)} art-choice item(s): {art_choices[0]}; '
+            'see ops/art-choices.yaml and docs/agents/roles/art-medic.md "Chosen renders"'
         )
     elif stranded:
         role = 'branch-medic'
@@ -1296,6 +1322,7 @@ def select_role(
         'art_queue_failure_count': len(art_failures),
         'art_queue_failures': art_failures,
         'unrecorded_art': unrecorded_art,
+        'art_choices': art_choices,
         'stranded_branch_count': len(stranded),
         'stranded_branches': stranded,
         'semantic_intent_review_due': bool(semantic_intent.get('due')),

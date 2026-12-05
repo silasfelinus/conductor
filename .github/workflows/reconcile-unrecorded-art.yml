@@ -104,6 +104,24 @@ jobs:
             python scripts/sync_art_candidates.py --apply
           fi
 
+      # The other direction: every render a person chose in Art Slots is checked against what
+      # kind_robots wires, and the ones a game does not show yet are listed in ops/art-choices.yaml
+      # for the art-medic rotation (Silas 2026-12-04 PT: "Will my clicking these things do
+      # something?" ... "Yes on the conductor step that reads my choices"). See
+      # scripts/sync_art_choices.py. Needs the kind_robots checkout above.
+      - name: Sync art choices
+        continue-on-error: true
+        working-directory: conductor
+        env:
+          KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+        run: |
+          set +e
+          python scripts/sync_art_choices.py --apply --kind-robots ../kind_robots
+          code=$?
+          set -e
+          echo "art choices exit $code (0 synced, 2 could not read Kind Robots)"
+          if [ "$code" = "2" ]; then echo "::warning::Could not read art choices from Kind Robots this run."; fi
+
       - name: Commit recovered ids
         working-directory: conductor
         run: |
@@ -112,4 +130,6 @@ jobs:
       - name: Summarize
         if: always()
         working-directory: conductor
-        run: python scripts/reconcile_unrecorded_art.py --check --report ops/unrecorded-art.yaml || true
+        run: |
+          python scripts/reconcile_unrecorded_art.py --check --report ops/unrecorded-art.yaml || true
+          python scripts/sync_art_choices.py --check || true

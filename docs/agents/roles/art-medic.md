@@ -58,6 +58,54 @@ Recover by hand at any time (a session that knows it was cut off, or a report fr
 --backfill-days 3 --strays-days 2`, then commit the touched ledgers, `projects/art-prompts.yaml` and
 the report. Never re-submit a cell to "fix" a missing id: the render already exists.
 
+### Chosen renders: deliver them
+
+Silas, 2026-12-04 PT, on finding `/admin/art-slots`: *"is this still useful and being tracked? Will
+my clicking these things do something?"* It mostly did not: candidates went to Kind Robots and no
+choice came back. He then said: *"Yes on the conductor step that reads my choices."*
+`scripts/sync_art_choices.py` (hourly, in the Reconcile Unrecorded Art workflow) reads every chosen
+slot back and writes `ops/art-choices.yaml`: the renders a person approved that their game does not
+show yet, by project. `select_role.py` names this role when
+`python scripts/sync_art_choices.py --check` (sweep line `art_choices`) lists work.
+
+Each entry has the `slot`, the chosen `art_image_id` and `art_job_id`, the ledger cell or request it
+came from (`source`) and a `kind`:
+
+- **`swap`**: kind_robots still names another render of the slot. `wired` gives that render's id
+  and the file and line. Replace it with the chosen id there (a manifest, a receipt map, a job
+  map; use `art_job_id` where the file holds jobs). If the game also ships a file for the slot,
+  re-export it from the chosen ArtImage. Update a test that pins the old id in the same PR. The
+  entry clears itself on the next run once main names the chosen render in that file.
+- **`request`**: the slot belongs to a `requests:` row of `projects/art-prompts.yaml` (`request`)
+  that records another job (`recorded_job`). Edit that row in place: `last_art_job_id` to the
+  entry's `art_job_id`, `status: pending`, `force: true`. The next Auto Art Generate run adopts the
+  chosen render into the request's `image_path` without rendering anything
+  (`consume_art_requests.py`). The entry clears when the row records the chosen job.
+- **`deliver`**: kind_robots names no render of the slot, so the game takes the file by its key
+  (media host, `public/<game>/`) or never wired it. Write the chosen ArtImage to the slot's
+  runtime path the way that game's exporter does. `export_round_art.py` picks a subject's first
+  finished lane, not the chosen one, so pass the id yourself:
+  `fit(load_image(<art_image_id>), 1344).save(target(kind_robots, prefix, asset), "WEBP", quality=82, method=6)`
+  with `load_image` from `export_shifting_lands_cards.py` and the rest from `export_round_art.py`.
+  HEAD-check a media-host path afterwards. Nothing in kind_robots can prove this delivery, so
+  record a receipt in `ops/art-choices-delivered/<project>.yaml`, one row per slot:
+  `<slot>: {art_image_id: <id>, where: <kind_robots PR or media path>}`. A receipt stops counting
+  when the slot's choice changes.
+
+One PR per project's batch in each repo; merge when green. Rules that keep this honest:
+
+- **A person's choice outranks an agent's pick.** Never re-select or re-wire a slot away from an
+  approved choice. If the chosen render is off-brief, say so on the project's task and leave the
+  choice alone; Silas re-chooses in Art Slots.
+- **Only approved choices are delivered.** The sync counts and skips selections nobody approved
+  (the candidate sync's own default for a request's recorded job, an agent's API selection, "Use"
+  without a like), slots a newer render put back in the review queue, and choices whose render was
+  recycled. They are in the report's `totals`, not in `pending`.
+- **Do not hand-edit `ops/art-choices.yaml`.** If an entry is wrong (a `swap` whose `wired` line is
+  a changelog or a history list, not live wiring), a receipt settles it.
+- **Report older than 6h** or **endpoint unavailable for 48h** (`GET /api/art/slots/choices`,
+  kind_robots#6540): fix the workflow or check the deploy, as for unrecorded art.
+
 ### If you're fixing a failed art queue
 
 `select_role.py` recommended `art-medic`: `ops/art-queue-health.yaml` lists art
