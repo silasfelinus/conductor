@@ -801,7 +801,7 @@ tasks:
   - id: t-032
     milestone: m6
     title: "Gen-2 2-2: Kelpglass Shallows"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -835,7 +835,9 @@ tasks:
       404 until they are reviewed and delivered.
 
       2026-12-05 PT: Reviewed KELPGLASS-SHALLOWS originals at full size and at the 32px runtime tile scale: glass kelp 80947/285239, wreck planks 80948/285240 and air bell 80949/285241 all KEEP (verdicts in the ledger). kind_robots#6601 pins them as opt-in art-deliver keys (kelpglassKelp, kelpglassWreckPlanks, kelpglassAirBell) on the exact KELPGLASS_ART paths. Remaining: approved production art-deliver of those keys with live hash receipts, course pacing toward the 4 min target, device evidence. No media written; partial t-032.
-    updated: '2026-12-05T22:47:25Z'
+
+      Conductor commit 3694582d7aacecc69120153dff8e46ca2aa29256, branch worker/save-the-plumber-t032-kelp-delivery-x4q9. Adds approval-gated export path for the three reviewed KEEP Kelpglass cues (jobs 80947/80948/80949, images 285239/285240/285241) pinned in kind_robots KELPGLASS_DELIVERY_ART; read-only preflight on main, write only by manual dispatch with APPROVED_CURATED_ART_DELIVERY, independent live hash check. Reuses Gen-2 backdrop checks via a table parameter. Local live preflight: all three would-write with source SHA-256. No production write. Partial t-032: approved delivery, live receipts and device evidence remain.
+    updated: '2026-12-05T23:15:00Z'
     owner: worker
     claimed_by: 2026-12-05T23:05:00Z-kelpdeliv-x4q9
     claimed_at: '2026-12-05T22:47:25Z'
