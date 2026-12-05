@@ -55,6 +55,9 @@ CHECKS: list[tuple[str, list[str], bool, bool]] = [
     ("auto_art_receipts", ["scripts/check_auto_art_receipts.py"], False, False),
     # Rendered art main never recorded (Silas, 2026-11-11: "requested and made but not linked").
     ("unrecorded_art", ["scripts/reconcile_unrecorded_art.py", "--check"], False, False),
+    # Renders a person chose in Art Slots that their game does not show yet (Silas, 2026-12-04:
+    # "Will my clicking these things do something?").
+    ("art_choices", ["scripts/sync_art_choices.py", "--check"], False, False),
     # Written art nobody queued (Silas, 2026-11-02: "if it's written, it should be in the queue").
     ("scan_written_art", ["scripts/scan_written_art.py"], True, False),
     ("check_relay_version_drift", ["scripts/check_relay_version_drift.py"], True, False),

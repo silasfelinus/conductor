@@ -171,6 +171,17 @@ flags something and you need to know why it exists or how to fix it.
      strays: `scripts/sync_art_candidates.py` registers them as candidates for their slot in
      Kind Robots (`/admin/art-slots`) and clears only true same-seed duplicates. All of it is `art-medic` work
      (`docs/agents/roles/art-medic.md` "Unrecorded art"). Exit 2: no report yet.
+   - `python scripts/sync_art_choices.py --check` (sweep name `art_choices`) — renders a person
+     chose in Kind Robots' Art Slots that their game does not show yet. Silas, 2026-12-04 PT:
+     *"Will my clicking these things do something?"* and then *"Yes on the conductor step that
+     reads my choices."* The hourly **Reconcile Unrecorded Art** workflow reads every chosen slot
+     back (`GET /api/art/slots/choices`, kind_robots#6540) and keeps the approved ones whose render
+     kind_robots does not wire: another render of the slot is named instead (`swap`), the request
+     row records another job (`request`), or no render of the slot is named at all (`deliver`).
+     Selections nobody approved, slots a newer render reopened and recycled renders are counted,
+     not listed. The check is offline: it reads `ops/art-choices.yaml`. Exit 1 lists pending
+     deliveries by project, a report older than 6h, or the endpoint unavailable for 48h. All of it
+     is `art-medic` work (`docs/agents/roles/art-medic.md` "Chosen renders"). Exit 2: no report yet.
    - `python scripts/scan_written_art.py` (sweep name `scan_written_art`) — art that is written
      but neither queued nor delivered. Silas, 2026-11-02 PT: *"we spent about 12 hours today not
      making art, if it's written, it should be in the queue."* It reads the authored prompts in a

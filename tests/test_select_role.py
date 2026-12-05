@@ -114,9 +114,11 @@ def _patched(
 def _no_live_art_queue_health():
     # ops/art-queue-health.yaml is rewritten by every art run; never let its live
     # contents decide a role in a test that is about some other signal.
-    # Same for ops/unrecorded-art.yaml and the RECOVERED-<date>.yaml ledgers on main.
+    # Same for ops/unrecorded-art.yaml and the RECOVERED-<date>.yaml ledgers on main,
+    # and for ops/art-choices.yaml.
     with mock.patch.object(select_role, "find_art_queue_failures", return_value=[]), \
-            mock.patch.object(select_role, "find_unrecorded_art_items", return_value=[]):
+            mock.patch.object(select_role, "find_unrecorded_art_items", return_value=[]), \
+            mock.patch.object(select_role, "find_art_choice_items", return_value=[]):
         yield
 
 
@@ -1751,6 +1753,19 @@ def test_unrecorded_art_routes_to_art_medic():
     assert result["role"] == "art-medic"
     assert result["unrecorded_art"]
     assert "unrecorded-art" in result["reason"] and "RECOVERED" in result["reason"]
+    assert result["playbook"] == "docs/agents/roles/art-medic.md"
+
+
+def test_undelivered_art_choices_route_to_art_medic():
+    # Silas, 2026-12-04 PT: "Yes on the conductor step that reads my choices".
+    with _apply(_patched(queue_summary=SOME_READY_TASK)), mock.patch.object(
+        select_role, "find_art_choice_items",
+        return_value=["deliver 12 chosen render(s) for slime-city (9 swap, 3 deliver)"],
+    ):
+        result = select_role.select_role(github_token="fake-token")
+    assert result["role"] == "art-medic"
+    assert result["art_choices"]
+    assert "art-choice" in result["reason"] and "slime-city" in result["reason"]
     assert result["playbook"] == "docs/agents/roles/art-medic.md"
 
 
