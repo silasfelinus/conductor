@@ -1693,7 +1693,7 @@ tasks:
   - id: t-103
     milestone: m8
     title: "Hedgehog Crossing depth slice 2: Leg 1 and the scrolling engine"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261205T093700Z-krarcade-t103-4b8e
     claimed_at: '2026-12-05T09:37:00Z'
@@ -1721,7 +1721,9 @@ tasks:
       worker/kr-arcade-t103-journey-28bc at 71ab50c2 implements 36-row continuous Ring Road and Fair using shared lane behaviours, two internal checkpoints, following hoglets, acorn currency, pantry purchases, versioned region-start saves and resume. Added real input checkpoint regression, pantry persistence and dedicated Chromium captures. Exact-head checks required. Distinct roundabout and carousel behavior, full pantry effects (lantern, sniffer and extra dash in regular crossings), and uninterrupted Big Crossing clear remain to verify or finish before done. No local runtime or production deploy verified. Return to ready if partial.
 
       Kind Robots #6532 merged at 6a529d674d3415be45bfd92b1300f20494793c75 (exact head 66e4fae279202c2dc13e4f5a148570af0ec7ad08: 17 success, 1 skipped). Ring Road and Fair Big Crossing, checkpoints, acorn pantry and region saves landed. 2026-12-05 intent audit: task had stayed in review after the merge; returned to ready. Remaining per the note above: distinct roundabout and carousel behavior, full pantry effects in regular crossings and an uninterrupted Big Crossing clear. Production deployment unverified.
-    updated: '2026-12-05T09:37:00Z'
+
+      worker/kr-arcade-t103-acceptance-4b8e at 0911dedc adds circular Ring Road traffic, carousel seats with actual carry physics, oscillating bumper cars, extra dash reserve and cooldown, next turtle dive sniffer hint, and lantern-lit Fair/night boards. Time-expanded pilot plans legal hops against projected fixture and lane movement. Added input-only full-crossing victory tests with genuine hazards and screenshots of both fixtures, plus dash charge assertion. Exact-head CI and actual clear results required before done. No local runtime or production deployment verified.
+    updated: '2026-12-05T09:40:00Z'
 
   - id: t-104
     milestone: m8
