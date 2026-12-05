@@ -3,13 +3,14 @@ project: checkmate-chaos
 kind: software
 autonomous: true
 goal: >-
-  Deliver the original chess/card deckbuilder Checkmate & Chaos (working title), with
+  Deliver the original chess/card deckbuilder Checkmate Chaos, with
   classic/Chess960, constructed and drafted decks, CPU and asynchronous friend play,
   solo roguelite and story puzzles, all original art and shared main-game features,
   then verified human-playtest readiness. Publication and deployment are separate.
 notes_from_silas: |-
   2026-12-04 PT: Chess variant with classic and 960, main deckbuilder or optional draft inspired by Nightmare Chess but simpler for a young chess player. Every card has deckbuilding point value; each round play one of three or discard any, then draw to three. Solo escalating deckbuilding run with earned cards, opponents with different conditions, story positions and best-move puzzles. Variant examples: alternate square colors, place a pawn on an open position after moving. CPU must understand these rules. Repurpose Chessweeper themes/story/art without destructive changes. Asynchronous CPU/friend play, optional dashboard icon, art for every card, single-screen splash and launch options, settings, admin card feedback to Todos. All new main games inherit the shared game standard.
-  Working name and normal priority are agent defaults, not owner-confirmed final branding or elevation. Master issue: kind_robots#6555.
+  Owner confirmed title Checkmate Chaos; normal priority remains the default. Master issue: kind_robots#6555.
+  Owner direction: limit active ongoing effects per player to minimize rule complexity. Instant swaps and permanent ordinary-piece transformations resolve into board state and occupy no active slot. Temporary and continuous modifiers occupy visible slots; initial playtest cap two per player, one independent scenario modifier, configurable. Explicit replacement at cap, no duplicate rule stacking, deterministic expiry.
 milestones:
   - id: m1
     title: "Reuse and rules foundation"
@@ -57,7 +58,7 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      Specify deterministic turn phases, play at most one of three OR discard any number, refill to three, reshuffle/exhaustion, chess move interaction, check/mate/draw, card point budget and draft fairness. Defaults adjustable in data; no opponent-turn reaction stack. Use age-friendly original names and text; distinguish playtest tuning from final requirements.
+      Specify deterministic turn phases, play at most one of three OR discard any number, refill to three, reshuffle/exhaustion, chess move interaction, check/mate/draw, card point budget and draft fairness. Defaults adjustable in data; no opponent-turn reaction stack. Use age-friendly original names and text; distinguish playtest tuning from final requirements. Define instant versus ongoing/temporary effect types, explicit replacement and expiry, visible per-player slots (default two) and independent scenario modifier cap (default one). Permanent swaps/transforms into standard chess pieces consume no ongoing slot.
   - id: t-003
     milestone: m1
     title: "Implement standard chess and Chess960"
@@ -75,7 +76,7 @@ tasks:
     stakes: reversible
     depends_on: [t-003]
     note: >-
-      Typed composable effects, destination color alternation, pawn placement after moves, explicit eligible squares, king safety, no-legal-move handling, conflict precedence, deterministic seeded commands and legal outcome validation. Support authored starting positions and modifiers.
+      Typed composable effects, destination color alternation, pawn placement after moves, explicit eligible squares, king safety, no-legal-move handling, conflict precedence, deterministic seeded commands and legal outcome validation. Support authored starting positions and modifiers. Enforce effect-slot limits, nonstacking rule keys, explicit replacement and expiry, and validate castling/en-passant rights when board-altering effects change pieces.
   - id: t-005
     milestone: m2
     title: "Author original balanced card catalog"
@@ -84,7 +85,7 @@ tasks:
     stakes: reversible
     depends_on: [t-002]
     note: >-
-      Design accessible one-sentence effects and clear targets with point costs, categories, stable IDs and original art briefs. Include starter deck options, counters, avoid unavoidable instant wins; initial content count based on balancing and breadth rather than arbitrary minimum.
+      Design accessible one-sentence effects and clear targets with point costs, categories, stable IDs and original art briefs. Classify cards as instant or ongoing; disclose duration, target and slot use; favor simple instant effects over persistent exceptions. Include starter deck options, counters, avoid unavoidable instant wins; initial content count based on balancing and breadth rather than arbitrary minimum.
   - id: t-006
     milestone: m2
     title: "Build deck builder and optional draft"
@@ -102,7 +103,7 @@ tasks:
     stakes: reversible
     depends_on: [t-006]
     note: >-
-      Every card has legal/illegal effect fixtures; test discard any, refill to three, no card option, deck exhaustion, invalid targeting, simultaneous modifier effects, replay and point-budget abuse. Simulate deck archetypes and tune costs.
+      Every card has legal/illegal effect fixtures; test discard any, refill to three, no card option, deck exhaustion, invalid targeting, simultaneous modifier effects, slot limits, replacement, expiry, duplicate rejection, permanent transformations, replay and point-budget abuse. Simulate deck archetypes and tune costs.
   - id: t-008
     milestone: m3
     title: "Implement variant-aware CPU"
@@ -174,7 +175,7 @@ tasks:
     stakes: reversible
     depends_on: [t-004, t-006, t-014]
     note: >-
-      Board dominant, three visible cards with full art/text on selection, discard and skip controls, legal targets and effects preview, CPU/friend status, history and accessible keyboard/touch input. No scrolling primary play; phone portrait/landscape, tablet, desktop and XL.
+      Board dominant, three visible cards with full art/text on selection, discard and skip controls, legal targets and effects preview, CPU/friend status, history and accessible keyboard/touch input. Display both players' active effect slots, duration and explicit replacement choice; scenario rule shown separately. No scrolling primary play; phone portrait/landscape, tablet, desktop and XL.
   - id: t-016
     milestone: m5
     title: "Implement card review admin and Todo loop"
