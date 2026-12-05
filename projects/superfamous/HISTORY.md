@@ -56,3 +56,10 @@ Verified current source paths and explicit experiment IDs, recorded old art rece
 
 Conductor #8424 merged; 21 successful and 2 skipped latest-head checks verified. Canonical REUSE-AUDIT.md contains the exact source paths and experiment IDs (12 NPCs, 24 signatures, 24 encounters, 3 independent boss candidates). All 203 predecessor ledger receipts are DONE; no recorded queued jobs to cancel. Live queue and final URL verification unavailable here and remain with the art delivery tasks; no cancellation or deletion performed.
 <!-- note:end t-001 -->
+
+## t-002 — Design review checkpoint superseded by full-build direction
+
+<!-- note:begin t-002 -->
+FOR SILAS: soft checkpoint, nothing is blocked on it. DESIGN-BRIEF.md answers the draft's fifteen questions and lists seven recommendations under "Decisions for Silas" (three relationship slots in Standard, scoring by deeds, the villain taking first place if unstopped, ties going to the villain, 48 villains over six scheme archetypes, the dimensional painted style, and the missing concept images). Each stands unless you redirect it; the experiment starts meanwhile.
+Closed as superseded, not as a subjective design verdict: owner explicitly directs agents to proceed through full build without final-version confirmation (2026-12-04 PT).
+<!-- note:end t-002 -->
