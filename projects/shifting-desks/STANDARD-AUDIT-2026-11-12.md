@@ -51,3 +51,22 @@ The Personnel Archive is the most complete scrapbook of the four: locked slots, 
   - **Title console:** `components/monstrexx/monstrexx-front.vue` (New / Continue / settings / scrapbook panels; the standard's reference). It could be generalized into a `game-title-console` that takes a game slug and its art.
   - **Save:** Emperor's `saves.ts` for slots and rewind; Slime City's `SlimeCityAccount` + story GET/POST to generalize into a `GameSave` model for account-backed saves.
   - **Achievements:** `game-achievement-strip.vue` plus `achievementsForGame()`. Each game needs an `ACHIEVEMENT_SECTIONS` entry.
+
+## Re-run 2026-12-05 PT (kind_robots a2f21a36 + local branch wt/downward)
+
+Against `docs/agents/main-game-standard.md` items 1-12 as they read today.
+
+| # | Item | Status | Evidence | Owner / next action |
+|---|---|---|---|---|
+| 1 | Title screen | Met | Front desk in `pages/play/shifting-desks.vue`: Return to your desk (Continue), New game, Personnel Archive (scrapbook), Achievements folder, Settings, Daily Memo | none |
+| 2 | Settings | Partial | `components/shifting-desks/shifting-desks-settings.vue` from the front desk and in play: text size, flip speed, contrast, reduced motion, art style, confirmed reset (kind_robots #5095). Volume sliders exist but there is no audio to control | t-049 (sound, item 11) |
+| 3 | Save/load | Met locally; account save open | Autosave on every action, save v6 with v1-v5 migration, permanent reward archive, portable backup/restore (#5115), blocked-storage resilience (#5219). Not in `utils/gameSaves/registry.ts` | t-060 (playtest_iteration) |
+| 4 | Achievements 12+ | Met | 25 catalog achievements (17 from t-050 plus eight per-ending badges from t-041 on wt/downward); awarded in `stores/shiftingDesksStore.ts`, shown by the workspace sheet's game strip and the Archive's Cabinet of Distinctions; every badge has generated art (ArtImages 247438-247440, 270376-270389, 286293-286300) | none once wt/downward merges and the catalog seed runs |
+| 5 | Scrapbook | Met | Personnel Archive: milestones, endings (locked, X/11), Art Files gallery with locked entries (#5227), former-employee dossiers (#5111), run receipts with print | none |
+| 6 | Endings + plates | Met | 11 endings, each with its own plate at `/images/shifting-desks/endings/<id>.webp` (200), all reached by the 2000-seed release QA | none |
+| 7 | Characters | Met | Five job titles with stats and perks; per-hire name, pronouns and four badge-photo variants carried into the Board dossier, receipts and print (#5095) | none |
+| 8 | Replay hooks | Met | Daily Memo seed, jobs, six societies, eight mutations, endings and art collections, milestones, Successors | none |
+| 9 | Single-screen console | Met after fix | Deployed browser run 2026-12-05 found the ending screen clipping its epilogue at every width; fixed on wt/downward (t-046) | rerun the dispatch browser contract after deploy (handoff note) |
+| 10 | Generated art and icons | Met | Classic round 20 KEEPs, ending plates, badges above. UI glyphs are the site-wide kind-icon set | none |
+| 11 | Sound and music | **Missing** | No audio anywhere in `components/shifting-desks`, `stores/shiftingDesksStore.ts` or the page | t-049: score, cues and live volume/mute |
+| 12 | Gameplay + adversarial QA | Met | 3000-run contract, 2000-seed/10-strategy release QA with 600 reward replays, 750-run adversarial, balance, clue chains: all pass on wt/downward | none |
