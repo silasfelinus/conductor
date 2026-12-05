@@ -161,3 +161,72 @@ def test_delete_uses_exact_remote_head_lease(monkeypatch):
     assert bj.delete_branch("close/old", False)
     argv = calls[0][0]
     assert "--force-with-lease=refs/heads/close/old:" + "a" * 40 in argv
+
+
+def test_stale_superseded_branch_reported_separately_not_deleted():
+    plan = bj.classify(
+        ["worker/landed", "worker/real"],
+        is_merged_fn=lambda b: False,
+        age_fn=lambda b: 48.0,
+        force_set=set(),
+        stale_hours=12.0,
+        is_superseded_fn=lambda b: b == "worker/landed",
+    )
+    assert plan[bj.SUPERSEDED] == ["worker/landed"]
+    assert plan[bj.STRANDED] == ["worker/real"]
+    assert plan[bj.MERGED] == [] and plan[bj.FORCE] == []
+
+
+def test_recent_branch_never_checked_for_supersession():
+    checked = []
+    plan = bj.classify(
+        ["worker/new"],
+        is_merged_fn=lambda b: False,
+        age_fn=lambda b: 1.0,
+        force_set=set(),
+        stale_hours=12.0,
+        is_superseded_fn=lambda b: checked.append(b) or True,
+    )
+    assert plan[bj.ACTIVE] == ["worker/new"] and checked == []
+
+
+def _git(cwd, *args):
+    import subprocess
+
+    subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
+
+
+def _superseded_repo(tmp_path):
+    """origin/main has re-landed one branch's file under another SHA; another branch differs."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-q", "-b", "main")
+    _git(repo, "config", "user.email", "t@example.com")
+    _git(repo, "config", "user.name", "t")
+    (repo / "a.txt").write_text("base\n")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-q", "-m", "base")
+    _git(repo, "checkout", "-q", "-b", "landed")
+    (repo / "a.txt").write_text("landed\n")
+    _git(repo, "commit", "-qam", "landed work")
+    _git(repo, "checkout", "-q", "main")
+    _git(repo, "checkout", "-q", "-b", "real")
+    (repo / "b.txt").write_text("unique\n")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-q", "-m", "real work")
+    _git(repo, "checkout", "-q", "main")
+    (repo / "a.txt").write_text("landed\n")  # squash/rescue re-landing, new SHA
+    (repo / "c.txt").write_text("later main work\n")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-q", "-m", "rescue landed work plus unrelated change")
+    for ref in ("main", "landed", "real"):
+        _git(repo, "update-ref", f"refs/remotes/origin/{ref}", ref)
+    return repo
+
+
+def test_is_superseded_against_real_git(tmp_path, monkeypatch):
+    monkeypatch.setattr(bj, "REPO_ROOT", _superseded_repo(tmp_path))
+    assert not bj.is_merged("landed")
+    assert bj.is_superseded("landed")
+    assert not bj.is_superseded("real")
+    assert not bj.is_superseded("missing")  # unresolvable ref fails closed
