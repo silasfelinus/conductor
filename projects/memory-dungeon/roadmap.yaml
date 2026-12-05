@@ -271,7 +271,7 @@ tasks:
     depends_on: t-018
     passes: 0
     stakes: reversible
-    updated: '2026-12-04 20:50:00+00:00'
+    updated: '2026-12-05T19:30:00Z'
     note: |-
       Chronicle: 24 playable-world photo beats (two per world) plus preserve the retired 8 archival beats. Maintain Earth chronology independent of collection order, immutable reactions, once-only claims, replay-backed pickup routes and spoiler gates; never expose future totals or prematurely reveal Morrow's children. World 1 coordinates 2,5 and 8,6. #4861 (23fbe3ed, eight green workflows) made e08 earth-16 reachable via 5,7 → 6,7; earlier e08 earth-15 at 1,4 and other pickups remain. Audit live 24-beat coverage, remaining pickups, actual image delivery and ending validation using RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md and ASSESSMENT-2026-11-20.md. No old-save migration required by current alpha direction; don't delete old photos. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-023.
 
@@ -287,6 +287,20 @@ tasks:
       and kindrobots.org, and the world-event validator requires every photo, so players see
       broken images. earth-10, earth-21 and earth-30 have a game slot but no ledger anywhere;
       queue them.
+
+      2026-12-05 PT art delivery: curated all 28 Earth photos, 28 keep, 0 reject (FORGE-WRITTEN-BACKLOG
+      ArtImage 268232-268270 for earth-05..32 minus 10/21/30; EARTH-CHRONICLE-GAPS jobs 81097-81099 =
+      ArtImage 286309-286311). Morrow on Earth is on model wherever shown (short dark hair, grey cardigan).
+      Exported to public/memory-dungeon/earth-photographs/earth-NN.webp; chronicle.ts points earth-05..32
+      there and keeps earth-01..04 on /images, where they already serve. Delivery route: the media share has
+      no Memory Dungeon admin write route and round ledgers never send a destination, so the keepers ship as
+      a static export (rendered WebP bytes, unmodified, the House epilogues convention) in kind_robots
+      wt/memory commit 52d3a297. Paths are live once that merges and deploys; re-check them with a ranged
+      GET then. A tsx check confirmed all 52 static paths the code now uses exist in public/. 46 of 48
+      verifyMemory* tsx tests pass (same as before the change), plus PlaybookForge, Playbook,
+      ArtArchiveScanMemory and GameAchievements. Not run: the 2 browser tests (they need a running server).
+      eslint and prettier are clean. Still owed on t-023: full 24-beat acceptance and ending-validation
+      review. Stays ready.
   - id: t-030
     milestone: m3
     title: "Build scene-art production manifest and twelve-world coverage checks"
@@ -887,7 +901,7 @@ tasks:
     milestone: m3
     title: "Hoshimori e07/e08 art: style proofs, map/oven atlases and two 30+2 collectible galleries"
     status: ready
-    updated: '2026-11-08T13:57:00Z'
+    updated: '2026-12-05T19:30:00Z'
     depends_on:
       - t-041
       - t-043
@@ -916,6 +930,19 @@ tasks:
       but the files were never pushed to images/memory-
       dungeon/hoshimori/e0{7,8}/gallery/*.webp, so they return 404. They are the only 16 of
       the 192 middle-gallery receipts missing; the finale gallery is 128/128.
+
+      2026-12-05 PT art delivery: curated the 16 bound faces (GALLERY-PILOT-1/2, ArtImage 260589-260604,
+      jobs 52443-52450 and 52514-52521), 16 keep, 0 reject; Vesper, Pip, the kitsune clerks and Scylla match
+      across e07/e08. Exported to public/memory-dungeon/hoshimori/e0{7,8}/gallery/*.webp and the 16
+      middleGalleryReceipts.json artPaths repointed. Delivery route: the media share has no Memory Dungeon
+      admin write route and round ledgers never send a destination, so the keepers ship as a static export
+      (rendered WebP bytes, unmodified, the House epilogues convention) in kind_robots wt/memory commit
+      52d3a297. Paths are live once that merges and deploys; re-check them with a ranged GET then. A tsx
+      check confirmed all 52 static paths the code now uses exist in public/. 46 of 48 verifyMemory* tsx
+      tests pass (same as before the change), plus PlaybookForge, Playbook, ArtArchiveScanMemory and
+      GameAchievements. Not run: the 2 browser tests (they need a running server). eslint and prettier are
+      clean. The other t-045 scope (style samples, map/Oven geometry, unlock integration) is as noted above.
+      Stays ready.
   - id: t-046
     milestone: m4
     title: "Hoshimori pair adversarial acceptance: complete routes, companions, art and accessibility"
@@ -1450,7 +1477,7 @@ tasks:
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-12-04T08:36:00Z'
+    updated: '2026-12-05T19:30:00Z'
     note: |-
       Follow-up for the agent who checks back when the Memory Dungeon art queue drains (Silas, 2026-11-20 PT: "assign another agent to check back when the queue is drained"). Full steps in projects/memory-dungeon/HANDOFF-2026-11-20.md. (1) kind_robots: npx tsx utils/scripts/exportMemoryArtRequests.ts /tmp/missing.json until it reports 0 still to paint; repair or resubmit failures; spot-check Rowan (grey cardigan), Morrow on Earth, Char and Scylla. (2) npm run memory:delivered-art and commit (status only). (3) Production device check at 390/820/1440: opening, an e03-e10 site, e11 + Well of Records, e12 Last Door to an ending. (4) Reconcile the open original roadmap scopes listed in the handoff against current evidence; finish all unmet build/art/QA work, then record the PLAYTEST-HANDOFF, set playtest/normal, flag and close kind_robots#4136. Human verdict follows handoff and is not required. No publication or deployment is authorized. At handoff 09:30 PT: 3,080 of 3,087 requests had ArtJob ids; fn-22..fn-28 (PART-6) were still pending for the next scheduled run.
 
@@ -1464,6 +1491,21 @@ tasks:
       404. The Earth photos (t-023) and Hoshimori gallery faces (t-045) are in the same state.
       7 monster plates (257324-257326 and 268273-268281) have no slot because the combat board
       shows no enemy art. A receipt id alone does not prove delivery; check with HEAD.
+
+      2026-12-05 PT art delivery: curated the 8 Briar side-quest plates (ART-ROUND-2, ArtImage
+      257327-257334), 8 keep, 0 reject; the Char and Scylla plate keeps canon (faces alike, skin
+      contrasting). Exported to public/memory-dungeon/briar/quests/<id>.webp; briarQuests.ts ROOT repointed.
+      Delivery route: the media share has no Memory Dungeon admin write route and round ledgers never send a
+      destination, so the keepers ship as a static export (rendered WebP bytes, unmodified, the House
+      epilogues convention) in kind_robots wt/memory commit 52d3a297. Paths are live once that merges and
+      deploys; re-check them with a ranged GET then. A tsx check confirmed all 52 static paths the code now
+      uses exist in public/. 46 of 48 verifyMemory* tsx tests pass (same as before the change), plus
+      PlaybookForge, Playbook, ArtArchiveScanMemory and GameAchievements. Not run: the 2 browser tests (they
+      need a running server). eslint and prettier are clean. Monster plates (257324-257326 and the
+      268273-268281 set) have no slot because the combat board shows no enemy art. Recorded only; no combat-
+      art feature was started. audit_memory_dungeon_art_delivery.py --live: 752/752 saturate receipts
+      delivered. Remaining t-080 scope (device check at 390/820/1440, scope reconciliation, PLAYTEST-
+      HANDOFF) is unchanged. Stays ready.
   - id: t-081
     milestone: m4
     title: "Adopt the shared save and the daily, weekly and evergreen quest board"
