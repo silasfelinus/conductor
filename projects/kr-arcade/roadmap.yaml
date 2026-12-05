@@ -1708,11 +1708,11 @@ tasks:
   - id: t-104
     milestone: m8
     title: "Hedgehog Crossing depth slice 3: Legs 2 and 3, the Old Orchard and the endings"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261205T211600Z-krarcade-t104-storm-58d1
     claimed_at: '2026-12-05T21:16:00Z'
-    updated: '2026-12-05T21:16:00Z'
+    updated: '2026-12-05T21:22:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-103
@@ -1722,6 +1722,8 @@ tasks:
       worker/kr-arcade-t104-country-a92e at 80d289d9 adds Railway and Canal and Farm Fields (crossings 11–20), eight new lane types with timed train, lock, swan and sprinkler behavior, sheep/duck/barge platforms, Signal Box and Round-up, Swing Bridge and Harvest scrolling fixtures, district backgrounds and four music loops. Tests include country board and phase contracts, full input-driven Big Crossing clears, and 390/768/1440 browser captures. Exact-head CI pending. Partial slice: Frozen Pond, River Gorge, Old Orchard, Hidden Meadow and Spring Return remain, as does original scope verification of country mechanics. Return ready after merge. No production deploy verified.
 
       KR #6587 merged 7569a4bbf09adaeecc09b851a249743101aa241a; all eleven exact-head workflows and branch janitor succeeded on 4f5ed4f89b816ac416bc5c0f4bc74df505853c9f. Country district mechanics and browser cabinet regression passed. Partial: Frozen Pond, River Gorge, Old Orchard, Hidden Meadow, Spring Return and remaining scope verification. Production unverified.
+
+      worker/kr-arcade-t104-storm-58d1 at 7a41db87 adds Frozen Pond and River Gorge, eight storm lane types, Lantern Walk and Rescue, scrolling Thaw and Flood, district music and palettes, Old Orchard with timed burrows, prowling fox and shared snow deadline, six-acorn Hidden Meadow, normal/true credits and persistent Spring Return reverse-region route. Added deterministic storm input-win and finale state-transition assertions and three-size rendered states. Exact-head CI pending. Full original scope verification still needed: actual storm clear results, special objective gameplay, all-acorn collection and uninterrupted Orchard/Meadow acceptance; rope sway and skater weaving presently visual only and snowplough banks move with vehicle. Do not close before acceptance and any gaps are addressed. No production deployment verified.
 
   - id: t-105
     milestone: m8
