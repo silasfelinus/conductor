@@ -3320,12 +3320,12 @@ tasks:
 - id: t-219
   milestone: m1
   title: 'Flag project-overrides.yaml priority changes that lack a dated Silas quote or source link'
-  status: ready
+  status: done
   stakes: reversible
   owner: null
   passes: 0
   depends_on: []
-  updated: '2026-11-19T00:00:00Z'
+  updated: '2026-12-05T16:00:00Z'
   note: >-
     Reviewer kaizen 2026-11-19 PT from conductor#7598 (chessweeper normal to high). The PR
     body said "Silas's explicit high-priority full art direction" but carried no quote, link or
@@ -3334,6 +3334,12 @@ tasks:
     Add a PR check, with a unit test, that compares each override's priority against
     origin/main and asks the PR to cite the direction (quote plus PT date, or issue/comment
     link) in the stanza comment or PR body when a priority changes.
+    Done 2026-12-05 PT: scripts/check_override_priority_citation.py compares each override's
+    priority with the base branch and fails a PR when a changed priority has no citation (a
+    quote plus date, or an issue/PR/comment link) in newly added stanza comments or in a PR-body
+    paragraph naming the slug; pre-existing comments never count. Runs as the "Override
+    priority citation" workflow on PRs touching project-overrides.yaml;
+    tests/test_check_override_priority_citation.py covers 12 cases. Full scope.
 - id: t-220
   milestone: m1
   title: 'Route worker PRs whose CI never starts (zero check runs) to reviewer after a grace period'
