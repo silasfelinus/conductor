@@ -735,10 +735,7 @@ tasks:
   - id: t-031
     milestone: m6
     title: "Gen-2 2-1: Floating Wharves"
-    status: review
-    owner: worker
-    claimed_by: 20261205T000900Z-plumber-wharves-4f91a2
-    claimed_at: '2026-12-05T00:09:00Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -787,7 +784,9 @@ tasks:
       KR #6531 merged at a916811bd6efcdd86d6c5853b0055b2d0e47eb52 after 15 applicable exact-head checks passed on 69115deff47ed082b2f7a1b1a9c6929524d8470d. Credential-free synthetic browser check passed. Read-only original-art trusted-main check installed; actual original-art result, scoped delivery approval and independent live hash receipts remain. No production media write authorized or executed.
 
       Trusted-main original-art workflow 47445494993 failed on the authenticated file route redirect; handler intentionally sends offloaded originals to versioned media paths. KR 0cacbda5a7357f583c57f967850aaaf772ed6e87 follows bounded same-origin /images/ redirects only, refuses external hosts, login paths and downgrade, tests redirects and loop behavior, preserves pinned DONE IDs and private read-only workflow. CI pending. No production write or new art. Remaining real-art audit and scoped installation approval/hash receipt.
-    updated: '2026-12-05T00:11:00Z'
+
+      KR #6542 squash-merged as 422acee0; all nine PR workflows passed. Safe same-origin redirect handling landed; trusted-main original-art cabinet workflow 47460776264 queued. Live original verification and approved delivery remain; return ready.
+    updated: '2026-12-05T01:19:00Z'
   - id: t-032
     milestone: m6
     title: "Gen-2 2-2: Kelpglass Shallows"

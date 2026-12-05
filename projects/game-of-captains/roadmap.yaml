@@ -838,28 +838,24 @@ tasks:
   - id: t-051
     milestone: m5
     title: "Headless couch expedition rules, seats, upgrades and CPU"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261204T234600Z-couch-t051-a9f621d3
     claimed_at: '2026-12-04T23:46:00Z'
-    updated: '2026-12-04T23:50:00Z'
+    updated: '2026-12-05T01:19:30Z'
     stakes: reversible
     passes: 0
     depends_on: []
     source: silas-2026-12-04
-    note: |-
-      Build a pure seeded game engine and CPU with occupied-seat limits, recruitment, modules, costs, encounter resolution, rewards and end scoring. Test complete games and competing strategies; use MULTIPLAYER-BRIEF.md prototype parameters.
+    note: >-
+      Build a pure seeded game engine and CPU with occupied-seat limits, recruitment, modules, costs, encounter resolution, rewards and end scoring.
 
-      Authored pure six-round expedition engine, seeded deck and captain draft, seat capacity, crew fatigue, upgrades, encounter and casino resolution, hidden alien clues, scoring, CPU strategy, and 90-game regression suite. Branch worker/game-of-captains-t-051-a9f621d3 at 5cd07702. Synthetic content for verifier only; authored decks remain t-052. CI pending; verify and merge before close. Richer redshirt rescue and personality effects remain content work.
+      Full history: projects/game-of-captains/HISTORY.md#t-051
 
   - id: t-052
     milestone: m5
     title: "Seeded encounter deck prototype and original character effects"
-    status: review
-    owner: worker
-    claimed_by: 20261205T002800Z-couch-t052-67d9b21e
-    claimed_at: '2026-12-05T00:28:00Z'
-    updated: '2026-12-05T00:31:00Z'
+    status: ready
+    updated: '2026-12-05T01:19:00Z'
     stakes: reversible
     passes: 0
     depends_on: []
@@ -868,6 +864,8 @@ tasks:
       Author distinct captain, redshirt, crew, planet, casino, other encounter, hidden alien and couch upgrade decks; reuse existing assets and data, typed effects and stable IDs. Test reproducible variety and legal card effects.
 
       Authored 76 cards across all eight decks with stable IDs, typed prototype effects, readable faces and provenance; 26 shipped portrait paths, 40 existing filtered art slot references and 10 explicit attachment art gaps. Branch worker/game-of-captains-t-052-67d9b21e at d5604b81. Standalone catalog verifier wired into Playbook Kit CI; actual catalog-engine integration awaits t-051, and bespoke effects/art delivery remain t-056. CI pending.
+
+      KR #6550 squash-merged as 43e1526a; all 13 PR workflows passed. 76-card catalog and typed effects verifier landed. Actual engine integration and reproducible legal-effect play with the authored cards remain; return ready.
 
   - id: t-053
     milestone: m6

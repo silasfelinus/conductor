@@ -898,3 +898,13 @@ Shared pure match adapter, authenticated-seat command boundary, deterministic re
 
 KR #6544 squash-merged as 080f521b; all 11 latest-head workflows passed. Shared seeded adapter and transport reuse audit complete. Server persistence remains t-053.
 <!-- note:end t-050 -->
+
+## t-051 — Headless couch expedition rules, seats, upgrades and CPU
+
+<!-- note:begin t-051 -->
+Build a pure seeded game engine and CPU with occupied-seat limits, recruitment, modules, costs, encounter resolution, rewards and end scoring. Test complete games and competing strategies; use MULTIPLAYER-BRIEF.md prototype parameters.
+
+Authored pure six-round expedition engine, seeded deck and captain draft, seat capacity, crew fatigue, upgrades, encounter and casino resolution, hidden alien clues, scoring, CPU strategy, and 90-game regression suite. Branch worker/game-of-captains-t-051-a9f621d3 at 5cd07702. Synthetic content for verifier only; authored decks remain t-052. CI pending; verify and merge before close. Richer redshirt rescue and personality effects remain content work.
+
+KR #6548 squash-merged as eaa06dc4; all 11 exact-head workflows passed. Seeded expedition rules, captain draft, recruitment, seats, modules, encounters, fatigue, scoring, CPU and 90-match regression suite landed. Authored catalog integration, richer character content and persistence remain separate tasks.
+<!-- note:end t-051 -->
