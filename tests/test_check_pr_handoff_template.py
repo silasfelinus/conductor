@@ -71,3 +71,57 @@ def test_repo_pull_request_template_satisfies_the_handoff_check():
 
     template = Path(__file__).resolve().parents[1] / ".github" / "pull_request_template.md"
     assert missing_sections(template.read_text(encoding="utf-8")) == []
+
+
+def test_skeleton_keeps_existing_sections_and_fills_missing():
+    from scripts.check_pr_handoff_template import (
+        SKELETON_MARKER,
+        build_skeleton_comment,
+    )
+
+    body = "### Task\nconductor/t-1\n\n### How I verified\npytest passed\n"
+    comment = build_skeleton_comment(body)
+
+    assert comment.startswith(SKELETON_MARKER)
+    for heading in REQUIRED_SECTIONS:
+        assert heading in comment
+    assert "conductor/t-1" in comment
+    assert "pytest passed" in comment
+    assert "`### Stakes`" in comment
+    assert "`### Task`" not in comment.split("````")[0]
+    block = comment.split("````markdown\n")[1].split("\n````")[0]
+    assert missing_sections(block) == []
+
+
+def test_skeleton_moves_free_form_body_into_task():
+    from scripts.check_pr_handoff_template import build_skeleton_comment
+
+    comment = build_skeleton_comment("Fixed the thing.\n\n### Stakes\nreversible")
+    block = comment.split("````markdown\n")[1]
+    assert block.startswith("### Task\nFixed the thing.")
+    assert "### Stakes\nreversible" in block
+    assert "### Kaizen suggestion\nNone" in block
+
+
+def test_main_writes_skeleton_on_failure(monkeypatch, tmp_path):
+    out = tmp_path / "skeleton.md"
+    monkeypatch.setattr(
+        "sys.argv",
+        ["check_pr_handoff_template.py", "--head-ref", "worker/demo-t-001", "--skeleton-out", str(out)],
+    )
+    monkeypatch.setattr("sys.stdin", io.StringIO("just a note"))
+
+    assert main() == 1
+    assert "### Notes for reviewer" in out.read_text()
+
+
+def test_main_does_not_write_skeleton_on_success(monkeypatch, tmp_path):
+    out = tmp_path / "skeleton.md"
+    monkeypatch.setattr(
+        "sys.argv",
+        ["check_pr_handoff_template.py", "--head-ref", "worker/demo-t-001", "--skeleton-out", str(out)],
+    )
+    monkeypatch.setattr("sys.stdin", io.StringIO(complete_body()))
+
+    assert main() == 0
+    assert not out.exists()
