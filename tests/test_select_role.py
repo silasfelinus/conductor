@@ -1779,3 +1779,26 @@ def test_specialist_playbooks_preserve_dispatch_and_exception_priority():
     assert select_role.assigned_playbook("daily-creative") == "docs/agents/roles/daily-creative.md"
     assert select_role.assigned_playbook("reviewer-uncertain", {"role_hint": "art"}) == "docs/agents/roles/reviewer.md"
     assert select_role.assigned_playbook("worker", {"role_hint": "unknown"}) == "docs/agents/roles/worker.md"
+
+
+def test_pending_worker_pr_lookup_reports_skipped_without_token():
+    """conductor/t-223: a zero pending count without a token means 'not checked'."""
+    with _apply(_patched(remote_worker_branches=[{"branch": "worker/inflight"}])):
+        result = select_role.select_role()
+    assert result["pending_worker_pr_count"] == 0
+    assert result["pending_worker_pr_lookup"] == select_role.PENDING_PR_LOOKUP_NO_TOKEN
+    assert select_role.compact_result(result)["pending_worker_pr_lookup"] == "skipped-no-token"
+
+
+def test_pending_worker_pr_lookup_reports_checked_with_token():
+    with _apply(_patched(remote_worker_branches=[{"branch": "worker/inflight"}])):
+        result = select_role.select_role(github_token="fake-token")
+    assert result["pending_worker_pr_lookup"] == select_role.PENDING_PR_LOOKUP_CHECKED
+
+
+def test_pending_worker_pr_lookup_state_shapes():
+    branches = [{"branch": "worker/a"}]
+    assert select_role.pending_worker_pr_lookup_state([], "", False) == "no-worker-branches"
+    assert select_role.pending_worker_pr_lookup_state(branches, "", False) == "skipped-no-token"
+    assert select_role.pending_worker_pr_lookup_state(branches, "t", True) == "skipped-api-error"
+    assert select_role.pending_worker_pr_lookup_state(branches, "t", False) == "checked"

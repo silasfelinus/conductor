@@ -456,6 +456,29 @@ def split_pending_worker_reviews(
     return actionable, pending
 
 
+PENDING_PR_LOOKUP_CHECKED = 'checked'
+PENDING_PR_LOOKUP_NO_BRANCHES = 'no-worker-branches'
+PENDING_PR_LOOKUP_NO_TOKEN = 'skipped-no-token'
+PENDING_PR_LOOKUP_API_ERROR = 'skipped-api-error'
+
+
+def pending_worker_pr_lookup_state(branches: list[dict], token: str, api_failed: bool) -> str:
+    """conductor/t-223: say whether pending_worker_pr_count is real.
+
+    split_pending_worker_reviews returns early without a token (the normal
+    sandbox state) or on an API failure, so a count of 0 can mean "not
+    checked" rather than "no open PR". Callers must look the branch's PR up
+    some other way (GitHub MCP / gh api) when this is not 'checked'.
+    """
+    if not branches:
+        return PENDING_PR_LOOKUP_NO_BRANCHES
+    if not token:
+        return PENDING_PR_LOOKUP_NO_TOKEN
+    if api_failed:
+        return PENDING_PR_LOOKUP_API_ERROR
+    return PENDING_PR_LOOKUP_CHECKED
+
+
 def _pending_ci_is_stale(pr: dict, now: datetime, stale_minutes: float) -> bool:
     updated_at = pr.get('updated_at')
     try:
@@ -1128,8 +1151,14 @@ def select_role(
         print(f'[select-role] remote refresh warning: {error}', file=sys.stderr)
 
     all_review_branches = run_reviewer.remote_worker_branches()
+    errors_before_pending_lookup = len(_unreachable_urls)
     review_branches, pending_worker_prs = split_pending_worker_reviews(
         all_review_branches, LOCAL_REPO, github_token
+    )
+    pending_worker_pr_lookup = pending_worker_pr_lookup_state(
+        all_review_branches,
+        github_token,
+        len(_unreachable_urls) != errors_before_pending_lookup,
     )
     reviewable_prs = find_reviewable_claude_prs(LOCAL_REPO, github_token, grace_minutes=pr_grace_minutes)
     failing_workflows = find_failing_scheduled_workflows(
@@ -1313,6 +1342,7 @@ def select_role(
         'candidate_worker_branches': review_branches,
         'pending_worker_pr_count': len(pending_worker_prs),
         'pending_worker_prs': pending_worker_prs,
+        'pending_worker_pr_lookup': pending_worker_pr_lookup,
         'candidate_reviewable_pr_count': len(reviewable_prs),
         'candidate_reviewable_prs': reviewable_prs,
         'failing_scheduled_workflow_count': len(failing_workflows),
