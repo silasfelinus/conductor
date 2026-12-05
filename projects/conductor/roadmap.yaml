@@ -3214,11 +3214,11 @@ tasks:
 - id: t-213
   milestone: m1
   title: 'Have the Worker PR handoff workflow post the missing-heading skeleton as a PR comment so connector-only Workers can fix the body without a Reviewer rewrite'
-  status: review
+  status: done
   stakes: reversible
   passes: 0
   depends_on: []
-  updated: '2026-12-05T05:55:00Z'
+  updated: '2026-12-05T06:22:08Z'
   note: >-
     Reviewer kaizen 2026-11-15 PT from conductor#7461/#7464 (shifting-desks/t-055, t-056). The
     handoff check failed on four connector-opened worker PRs today (shifting-desks TALKBACK) and
@@ -3230,9 +3230,14 @@ tasks:
     skeleton (present sections kept, free-form preamble moved into Task, TODO placeholders),
     and pr-handoff-template.yml posts it once per same-repo PR, editing that comment in place
     on later failures; the PR body is never edited. 4 new tests; YAML parses. PR pending.
+
+    conductor#8453 merged at e431d181768d4f3763db15c764218e455651f81a; all exact-head checks
+    on 4e0b25cc3 succeeded (handoff validation skipped on claude/* branch). Skeleton comment
+    step goes live on the next failing worker PR.
   owner: worker
   claimed_by: 20261205T054824Z-handoff-skel-18019
   claimed_at: '2026-12-05T05:48:25Z'
+  implementation_pr: 'silasfelinus/conductor#8453'
 - id: t-214
   milestone: m1
   title: 'set_task_field / close_task --set should write a flow-list value like [t-037, t-051] as a YAML list, not a quoted string'

@@ -20133,3 +20133,13 @@ records:
   failure_category: null
   lesson: A zero count from a skipped lookup must carry an explicit checked/skipped state so callers do not read
     "not checked" as "none".
+- date: '2026-12-05'
+  project: conductor
+  task: t-213
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: CI that fails on a missing PR-body format should hand back a filled, copyable fix (one marked comment,
+    edited in place) rather than only an error, so connector-only authors can self-correct.
