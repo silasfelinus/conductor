@@ -90,7 +90,7 @@ milestones:
   - id: m3
     title: "CONTENT & ART — five departments, five reviews, endings, illustrated card faces"
     weight: 35
-    status: in-progress
+    status: done
   - id: m4
     title: "EXPERIENCE — comic timing, journal, personnel file, accessibility"
     weight: 15
@@ -765,57 +765,9 @@ tasks:
     stakes: reversible
     updated: '2026-12-05T12:00:00Z'
     note: >-
-      P1 ART DELIVERY. Eleven authored endings already have art_prompt in
-      canonical/runtime endings; don't re-request existing confirmed ArtJobs.
-      Audit job/media evidence per ending ID, submit only truly missing internal
-      art using the existing durable queue and style system, review image against
-      ending punchline, attach accepted hero render. Employee of the Month must
-      visibly show the identical portraits in every elevator. Design matching
-      achievement stamps/badges with real art or honest branded fallback,
-      never claim generated image until verified. Ending screen must display
-      a large, unmissable image on phone/tablet/desktop and visually celebrate
-      earned ending + achievement. Keep no-gore PG-13 and distinct ending
-      pictures instead of one generic backdrop.
+      P1 ART DELIVERY.
 
-      2026-12-04 PT roadmap/art sync: The ending art already exists: all 11 /images/shifting-
-      desks/endings/<id>.webp files return 200 and are used by the ending screen, personnel
-      file, archive and print dossier. Still to do: per-ending achievement badges for the 8
-      endings that lack one (only Employee of the Month, The Kind Rewrite and Posthumous
-      Affairs have them, plus the first, three and all endings badges), and the subjective
-      check that every Employee of the Month elevator shows the identical portraits. Verify
-      those, then close done or narrow the task to that.
-
-      2026-12-04 PT: the 8 missing per-ending badges were submitted in art/ENDING-
-      BADGES-2026-12-04.yaml (jobs 81100-81107: promoted-to-management, escape-through-the-
-      ducts, roach-union-general-strike, society-coup, whistleblower, early-retirement,
-      position-eliminated, permanent-adjournment). They copy the live badge settings from
-      kind_robots scripts/generate_achievement_art.ts (krea2, 1024x1024, steps 8, no
-      lettering). To wire them: (1) add 8 tier-3 entries keyed by ending id to
-      utils/achievements/catalog/main/shifting-desks.ts, which makes 25 achievements; (2) add
-      the ids to ENDING_ACHIEVEMENTS in utils/shiftingDesks/achievements.ts; (3) attach each
-      curated keeper to its achievement record before achievement-catalog-maintenance runs
-      generate:achievement-art, or it will queue duplicates; (4) update verifyGameAchievements
-      and the verifyShiftingDesks* tests. Close t-041 once they're wired and the Employee of
-      the Month elevator check passes.
-
-      2026-12-05 PT: DONE. Curated the eight per-ending badges in art/ENDING-
-      BADGES-2026-12-04.yaml: 8/8 KEEP (ArtImages 286293-286300, verdicts and review notes in
-      the ledger). Delivered by making each ArtImage public; anonymous GET
-      /api/art/images/<id>/file returns 302 to /images/generated/2026/12/artimage-<id>-*.webp,
-      which returns 200 image/webp (57-119 KB) for all eight. Wired on kind_robots branch
-      wt/downward (b7acfd5d): eight tier-3 entries keyed by ending id in
-      utils/achievements/catalog/main/shifting-desks.ts (25 achievements), added to
-      ENDING_ACHIEVEMENTS, each with artImageId; scripts/seed_achievements.ts curatedArtFor
-      attaches the keeper (imagePath /api/art/images/<id>/file) only to a row with no art, so
-      the catalog-maintenance seed fills the badge before generate:achievement-art and no
-      duplicate is queued. verifyShiftingDesksAchievements (every ending has exactly one badge,
-      eight keepers), verifyGameAchievements (seed guard), verifyAchievementArtPromptContract
-      and the full Shifting Desks suite pass. Employee of the Month check: the Classic hero
-      /images/shifting-desks/endings/employee-of-the-month.webp shows the same smiling grey-suit
-      portrait in every frame on all three elevator walls (identical); the opt-in Noir plate
-      shows the same man in its three frames with slight face drift, acceptable. After merge,
-      the achievement-catalog-maintenance workflow must run seed_achievements --write for the
-      eight rows to exist; that is the normal post-merge step.
+      Full history: projects/shifting-desks/HISTORY.md#t-041
 
   - id: t-042
     milestone: m4
@@ -1071,16 +1023,10 @@ tasks:
     passes: 0
     depends_on: []
     updated: '2026-12-05T12:00:00Z'
-    note: |-
-      Kaizen from the t-032 review (kind_robots#5089). Western Cartoon stayed selectable until a hand edit set phase: suspended, after 170 of 196 renders were rejected. Export the per-style KEEP/REDO counts from the conductor verdict ledger into a small kind_robots data file and make verifyShiftingDesksArtStyles.test.ts fail when a style is phase: available with more than half its reviewed renders REDO, and when a style is suspended with none. That also tells the next session when Western Cartoon can come back. Reversible; no ArtJobs, no deploy.
+    note: >-
+      Kaizen from the t-032 review (kind_robots#5089).
 
-      2026-12-05 PT: DONE on kind_robots wt/downward b7acfd5d. Conductor projects/shifting-
-      desks/art/export_style_verdicts.py counts KEEP/REDO per style from the latest row per
-      destination across art/ROUND-*.yaml (Classic 195/0, Western Cartoon 26/170; Noir has no
-      ledger verdicts) and writes kind_robots utils/shiftingDesks/artStyleVerdicts.json.
-      verifyShiftingDesksArtStyles now fails when an available style has more than half its
-      reviewed renders REDO, or a suspended style has none; checked both failure messages by
-      editing the counts. Western Cartoon can come back when its REDO count reaches 0.
+      Full history: projects/shifting-desks/HISTORY.md#t-052
   - id: t-053
     title: 'Install Pillow in the ci.yml pytest-suite job so PIL-dependent shifting-desks art tests run instead of skipping'
     status: done

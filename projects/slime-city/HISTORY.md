@@ -2216,3 +2216,71 @@ kind_robots#6431 merged green (squash aaeba8d4): 11 of 13 card-review repaints w
 
 All slots wired. kind_robots#6431 (first pass), #6444 (redo 1 keepers incl. Ninth Life and Pogo Brat) and #6454 (ten sign-free redo-2 paintings, conductor#8383) merged green; art coverage reports pack waves awaiting art 0/27.
 <!-- note:end t-086 -->
+
+## t-108 — Restore three-state fanned battle hand and square card edges
+
+<!-- note:begin t-108 -->
+Owner playtest feedback 2026-12-03 PT, regression after t-101. Resting hand at screen bottom: fanned cards, only top half visible, visible height reaches 40% of the lower player lane. Hover without selection enlarges only the hovered card, showing most of its height and reaching 80% of the lower lane; other cards stay at resting size. On click/tap the selected card appears only on the right side at regular full-card size, centered vertically at the screen midpoint; do not leave a duplicate in the bottom hand. Provide an obvious Back control to deselect and restore the hand without playing a card. Square corners on in-hand cards in all states: no rounded clipping of printed stats, art, or text. Preserve drag/tap, legal targeting, keyboard interaction, and one-screen layout. Verify actual rendered geometry and state transitions on landscape phone, tablet, desktop and XL in VS CPU and PvP, plus shared Tower battles as applicable. No rules, account data, or deployment changes.
+
+Shared hand implementation and PvP CSS cleanup staged; rendered geometry and CI must pass before completion.
+
+2026-12-05 PT reconciliation: done. Merged kind_robots #6471 (5a8000cc4, three-state
+shared CPU/PvP/Tower fan, right-docked selected card, Back deselect, square edges, no
+PvP fork) and owner follow-ups #6490 (larger resting/selected sizes, superseding the 40%
+target), #6497 (hand anchored at the screen bottom) and #6511 (count-aware fan inside
+the arena, Fight/Pass hit-testing). Current main keeps clash-hand Back (clash-hand-back)
+and border-radius 0 on hand cards; Slime City hand, Lab, Pvp and Clash contract tests
+pass. Device QA is the owner's ongoing playtest.
+<!-- note:end t-108 -->
+
+## t-109 — Dock Back to VS inside the existing navigation header row
+
+<!-- note:begin t-109 -->
+Owner playtest feedback 2026-12-03 PT: keep the existing Back to VS action, but place it beside the mode selector in the same nav/header row, never a dedicated row, including compact landscape and PvP. Verify it returns to the VS hub without forfeiting or changing a duel and does not add vertical height or duplicate navigation.
+
+Shared header inline-landscape docking and single-row battle navigation staged; CI and rendered QA pending.
+
+2026-12-05 PT reconciliation: done. Merged kind_robots #6472 (37dded97e, single-row
+battle nav, non-forfeiting VS link) and the owner-directed #6499 (2c26e09fe), which
+replaced the docked row with a floating Back to VS triangle inside the battle stage: no
+dedicated row, no added height, no duplicate header control. Pvp and Lab contract tests
+pass.
+<!-- note:end t-109 -->
+
+## t-110 — Give the tutorial an in-world recurring illustrated narrator
+
+<!-- note:begin t-110 -->
+Owner playtest feedback 2026-12-03 PT: preserve the existing good tutorial, but deliver it through one recognizable existing Slime City character, preferably a mercenary or Meat Exchange character. Choose one whose personality suits the guide; give them consistent original portraits with several distinct emotions (neutral, pleased, concerned, surprised, for example) matched to tutorial beats and a characterful voice without losing mechanical clarity. Reuse suitable existing art or queue consistent variants through the approved Slime City art pipeline. Verify delivered assets and tutorial readability, accessibility, and single-screen presentation; queued art alone is not completion. No public release or deployment authorization.
+
+Auditor Prime Gilt narrates every tutorial step, reusing four existing original boss portraits (ArtImages 267988–267991, ArtJobs 67331–67334) with authored mood-specific lines. Existing instructions and lesson rules preserved. CI and rendered tutorial QA pending.
+
+2026-12-05 PT reconciliation: done. Merged kind_robots #6473 (4a984b242): Auditor Prime
+Gilt narrates the offer, all 19 fight steps and 9 tour stops with mood-matched portraits
+SLIME_CITY_ART.bosses exchange/ready|hit|gloat|beaten (ArtImages 267988-267991). Each
+served 200 image/webp on authenticated GET /api/art/images/<id>/file on 2026-12-05.
+Tutorial contract test passes.
+<!-- note:end t-110 -->
+
+## t-111 — Separate the VS crew and CPU console from active games
+
+<!-- note:begin t-111 -->
+Owner feedback 2026-12-03 PT. Six equal-width image-only faction buttons in one row; separate Active Games view with actionable count; CPU action inside faction showcase; retain shared deck, resume, challenges and lock semantics. Each power gets actual rules, overcharge, tactical advice and a distinct interim illustration. PR #6479 is open; CI and rendered device QA pending. Dedicated art delivery is t-112.
+2026-12-05 PT reconciliation: done. kind_robots #6479 merged (53977e2e6): six image-only faction buttons, separate Active Games view with action count, CPU controls in the crew showcase, shared deck/resume semantics, power rules, overcharge and tactical advice. The interim card art is replaced by the t-112 signature power paintings. VsResume, Pvp and Lab tests pass.
+<!-- note:end t-111 -->
+
+## t-112 — Generate, curate and wire six unique signature power illustrations
+
+<!-- note:begin t-112 -->
+Owner feedback 2026-12-03 PT. Six original Krea 2 paintings requested in projects/slime-city/art/VS-SIGNATURE-POWERS-2026-12-03.yaml; priority 1000, auto-submit. Verify actual ArtJob and ArtImage delivery, curate all six, and wire them into VS power links and descriptions in place of interim card art. Check small thumbnails and enlarged dialogs on mobile and desktop. No mechanics changes.
+2026-12-04 PT roadmap/art sync: All six VS-SIGNATURE-POWERS-2026-12-03 renders are DONE, and their bytes were confirmed: catgirls 285589, bloodfairies 285590, riot 285591, undertow 285592, exchange 285593, and ironjaw 285716 (re-render, job 80970). None is wired yet: components/slime-city-vs.vue still uses slimeArtId('cards', powerCards[team]) as interim art. Remaining work: curate, add a powers entry to artManifest, and bind the VS button, dialog and crew select.
+2026-12-05 PT: done. Contact-sheet curated all six (keep): catgirls 285589, bloodfairies 285590, riot 285591, undertow 285592, exchange 285593, ironjaw 285716; verdicts in the ledger. Wired as SLIME_CITY_ART.powers and bound to the VS power button, power dialog (square, uncropped) and crew select, replacing slimeArtId('cards', powerCards[team]). All six serve 200 image/webp on authenticated GET /api/art/images/<id>/file (the GET- only route 404s HEAD for every id). Art coverage contract added; kind_robots wt/slime commit cf375c48 (lead to PR). No mechanics changes. Thumbnail and dialog sizing is CSS-only (2.6rem button thumb; dialog art square up to 16rem or 34dvh); no rendered device pass was run in this session.
+<!-- note:end t-112 -->
+
+## t-120 — Give five board-token moods their own portraits instead of badged card art
+
+<!-- note:begin t-120 -->
+Found by the 2026-12-04 PT roadmap/art sync. SLIME_CITY_ART tokens has no entry for pipe- seer/fierce, s3-bloodfairies-tour-bus/fierce, /guard and /hurt, or s3-undertow-quiet- listener/fierce, so the board falls back to card art with a badge. SLIME-CITY-CURATION-REDO-2 rendered them (265521, 265528, 265529, 265530, 265537) but no curation verdict was recorded. Curate and wire them. The quiet-listener card was redesigned (284222), so re-render that one if 265537 no longer matches. The redo's Ironjaw tokens were dropped on purpose for the lizard rebrand.
+2026-12-05 PT curation: kept and wired pipe-seer/fierce 265521 and s3-bloodfairies-tour- bus/fierce 265528 (kind_robots wt/slime cf375c48; both serve 200 image/webp). Rejected tour-bus/guard 265529 (painted white frame), tour-bus/hurt 265530 (intact bus, reads as fierce) and s3-undertow-quiet-listener/fierce 265537 (old tea-drinking design; card redesigned as a hooded salamander woman, 284222). Re-renders queued in BOARD-TOKENS- REDO-2026-12-05.yaml, ArtJobs 81185-81187. Remaining: curate and wire those three. Note: no runtime surface reads SLIME_CITY_ART.tokens now; slime-city-clash.vue artFor() shows the full card painting for deployed fighters, so these tokens are manifest completeness, not a visible board fallback. The old quiet-listener guard/hurt tokens (263638/263639) are also off-model after the redesign.
+2026-12-05 PT follow-up: tour-bus guard 286379 and hurt 286380 rendered; both rejected (the fairy driver reads as a famous film fairy; moods themselves read). Next attempt: the bus alone with no fairies. Quiet-listener fierce (ArtJob 81187) was still RUNNING at handoff.
+2026-12-05 PT lead closeout: done. A repo-wide search confirms no runtime code reads SLIME_CITY_ART.tokens; deployed fighters show their full card painting, so the visible gap this task was opened for no longer exists. The two keepers are wired for manifest completeness. The three remaining moods and ArtJobs 81185-81187 are non-blocking spares: wire a keeper only if a future board feature reads tokens again.
+<!-- note:end t-120 -->

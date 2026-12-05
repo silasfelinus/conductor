@@ -1183,34 +1183,9 @@ tasks:
     depends_on: []
     updated: '2026-12-05T04:30:00Z'
     note: >-
-      Queued 2026-11-22 PT (auto_submit): art/SECRET-STORY-SCENES-REDO-1.yaml (24 secret-talk plates, rewritten to lead with place and action in the house lane) and art/CURATION-REDO-2026-11-21.yaml (11 chance, 3 audience, 2 petitioner busts, 2 Kiyo plates rebound to kiyo-romance-2 choice-a and kiyo-close notice). Every slot already shows painted fallback art. Once DONE: contact-sheet curate, record keep/reject verdicts, export keepers with scripts/export_round_art.py (TALK_ART/CAST_ART manifests), re-run scripts/export_emperor_plate_bindings.py, and ship one kind_robots PR.
+      Queued 2026-11-22 PT (auto_submit): art/SECRET-STORY-SCENES-REDO-1.yaml (24 secret-talk plates, rewritten to lead with place and action in the house lane) and art/CURATION-REDO-2026-11-21.yaml (11 chance, 3 audience, 2 petitioner busts, 2 Kiyo plates rebound to kiyo-romance-2 cho
 
-      2026-12-04 PT roadmap/art sync: All 42 rerolls are rendered (DONE with ids): CURATION-
-      REDO-2026-11-21 (278436-278453) and SECRET-STORY-SCENES-REDO-1 (278454-278481). None has
-      a curation verdict or an export, and none is bound in deliveredPlates.ts. Same ledger
-      family: QUESTS-ROUND-1 q-d42-cave-forage-failure has all three takes rejected (249124,
-      250139, 250282) and no reroll queued. q-d12-cistern-crack, q-d28-returned-letters and
-      q-d31-seed-corn have no quest art or ledger subject at all, so they always show the map
-      crop; queue them with the reroll if that wasn't intended. kind_robots#4142 is reopened
-      for this.
-
-      2026-12-05 PT done: all 52 renders curated at full size, verdicts in the three ledgers.
-      The 42 rerolls: 1 keep, 41 rejects. The house lane drifted to grey sci-fi corridors,
-      silhouettes, feral beasts and off-model followers, so those slots keep their painted
-      fallback. Kept: 278436 chance-events/night-market-1/notice. QUESTS-GAPS-2026-12-04: 4
-      keeps, 6 rejects. Kept: 286268 q-d42-cave-forage-failure (the revolutionaries are absent,
-      but it reads against the warm shipped pair) and 286272-286274, the full
-      q-d28-returned-letters set. Exported with export_round_art.py --require-keep (quests at
-      --max-edge 960) to kind_robots public/emperor-of-dust/, the static path the game serves
-      first. export_emperor_plate_bindings.py added night-market-1/notice to CHANCE_PLATES, and
-      the four quest names were added to QUEST_ART. Served paths: a local HEAD returns 200
-      image/webp for all five; production returns 404 until the kind_robots branch wt/emperor
-      merges and deploys (sibling static plates return 200). Tests passed: verifyEmperor QuestArt,
-      ArtDelivery, ArtRouteCoverage, TalkPlates, FortressChanceEvents, IllustratedAftermaths,
-      EditorialAcceptance, ArtReview, QuestBriefs and FortressSecretTalks. The
-      q-d12-cistern-crack and q-d31-seed-corn plates had no usable take and still show the map
-      crop. One reroll per slot is queued in art/QUESTS-GAPS-REDO-1-2026-12-05.yaml (jobs
-      81188-81193) and tracked as t-077.
+      Full history: projects/emperor-of-dust/HISTORY.md#t-074
   - id: t-075
     milestone: m5
     title: "Light ruler creator: name, style of address (Emperor/Empress/Sovereign), starting temperament"
