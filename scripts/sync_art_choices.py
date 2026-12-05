@@ -67,8 +67,9 @@ MAX_WHERE = 3
 REPORT_STALE_HOURS = 6
 UNAVAILABLE_GRACE_HOURS = 48
 REQUEST_REF = "art-prompts.yaml#"
-# Generated or vendored text whose numbers are not art wiring.
-EVIDENCE_PATHS = (".", ":!package-lock.json", ":!prisma/generated", ":!stats.html", ":!artifacts")
+# Left out of the search: generated or vendored text whose numbers are not art wiring, and prose,
+# which records where a render came from but shows nothing to a player.
+EVIDENCE_PATHS = (".", ":!package-lock.json", ":!prisma/generated", ":!stats.html", ":!artifacts", ":!*.md")
 KINDS = ("swap", "request", "deliver")
 HELD = ("unapproved", "awaiting_review", "unavailable")
 REPORT_HEADER = (

@@ -132,6 +132,16 @@ def test_a_bare_number_is_not_a_job_but_a_job_map_is(tmp_path):
     assert _sort(_row(), clash) == {"state": "pending", "kind": "deliver"}
 
 
+def test_prose_about_a_render_is_not_wiring(tmp_path):
+    repo = _repo(tmp_path, {
+        "docs/slime-city-art.md": "Round 1 shipped ArtImage 284866; 283508 was the first pass.\n",
+        "utils/slimeCity/artManifest.ts": "export const ART = { welder: 283508 }\n",
+    })
+    assert _sort(_row(), repo)["kind"] == "swap"
+    notes = _repo(tmp_path / "notes", {"docs/slime-city-art.md": "Round 1 shipped ArtImage 284866.\n"})
+    assert _sort(_row(), notes) == {"state": "pending", "kind": "deliver"}
+
+
 def test_image_file_names_count_as_wiring(tmp_path):
     repo = _repo(tmp_path, {"utils/x/art.ts": "const src = '/images/generated/artimage-284866-ab12.webp'\n"})
     assert _sort(_row(), repo)["state"] == "in_use"
