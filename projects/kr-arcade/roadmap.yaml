@@ -1977,21 +1977,18 @@ tasks:
   - id: t-121
     milestone: m8
     title: "Petal Post depth slice 4: Co-op and the extra modes"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261205T025500Z-krarcade-t121-9f4c
     claimed_at: '2026-12-05T02:55:00Z'
-    updated: '2026-12-05T02:55:00Z'
+    updated: '2026-12-05T02:59:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-120
-    note: >-
-      CABINETS.md section 20, Petal Post (Paperboy riff), slice 4 of 4: Co-op and the extra modes. The upgrade
-      is "A Season in Blossom Valley". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's
-      section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the
-      top applies. Code: kind_robots utils/arcade/games/ (registry slug petal-post). Silas, 2026-10-11: "I
-      need an assessment done of the other arcade games. I want the same level of quality improvements, they
-      should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: |-
+      CABINETS.md section 20, Petal Post (Paperboy riff), slice 4 of 4: Co-op and the extra modes. The upgrade is "A Season in Blossom Valley". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug petal-post). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+      worker/kr-arcade-t121-modes-9f4c at 1f12fdfa adds Double Round independent steering and tosses, shared satchel/route/lives, difficulty selection and persistence, ranked Rush Hour repeated hazard routes, post-clear Course Challenge, four-week stamp navigation, registry maxPlayers and updated blurb. Deterministic mode tests and real two-seat browser keyboard/screenshot tests at 390/768/1440 added. Exact-head CI and original scope verification required. Final catalog update after accepted merge; do not close before then. No local runtime or production deploy verified.
 
   - id: t-122
     milestone: m8
@@ -2290,22 +2287,17 @@ tasks:
   - id: t-140
     milestone: m8
     title: "Seed Burst depth slice 5: The Flower Show"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261205T025200Z-krarcade-t140-ec83
     claimed_at: '2026-12-05T02:52:00Z'
-    updated: '2026-12-05T02:54:00Z'
+    updated: '2026-12-05T02:58:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-139
-    note: |-
-      CABINETS.md section 24, Seed Burst (Bomberman riff), slice 5 of 5: The Flower Show. The upgrade is "The Four Seasons Allotment". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug seed-burst). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: >-
+      CABINETS.md section 24, Seed Burst (Bomberman riff), slice 5 of 5: The Flower Show.
 
-      worker/kr-arcade-t140-flower-7fa2 at 750eac4d adds local 2–4 seat Flower Show, eight arena gimmicks, colored tile ownership, two-second rival stuns with dropped seed, all three transferable spore curses, two-minute regulation followed by shrinking Last Bloom tiebreaker and results podium/rematch. Tour checkpoint and ranked score isolated. Registry blurb/howTo updated. Deterministic matches for all arena/seat combinations and specific cabinet Chromium captures at 390/768/1440 added. Exact-head CI and screenshot artifact pending; Conductor games.yaml final metadata update required after verified merge. No local execution or production deployment verified.
-
-      KR #6526 squash-merged as 0034c7ae; all 11 latest-head workflows passed, including Flower Show legal controls, all 8 arenas and 2-4 seats in real cabinet at 390/768/1440. Remaining acceptance closeout: verify original spec and update games.yaml metadata. Return ready until that is verified.
-
-      Verified #6526 final head 470729ff07e26863e89d7d58b8845e36d0ede3d9 merged 0034c7ae902684603239934655882fde968df7cd, all 11 implementation workflows and branch janitor green. Browser run 47453973939 job 145462615443 artifact 15904133754 verifies eight arenas, 2–4 seats, podium, stuns, curse handoff, save isolation and rendered cabinet at 390/768/1440. Original slice 5 acceptance and app registry verified. Final catalog metadata update on worker/kr-arcade-t140-catalog-ec83 at 2c3fe754; merge metadata PR then close. Continuous Tour pilot terminates; not a full Tour victory; physical playtest and production deployment unverified.
+      Full history: projects/kr-arcade/HISTORY.md#t-140
 
   - id: t-141
     milestone: m8
