@@ -1,0 +1,256 @@
+# Emperor of Dust quest art gaps (2026-12-04 PT, Silas: "submit new art" for missing slots; roadmap 2026-12-04
+# art sync note under t-061/kind_robots#4142). Two gaps in the QUESTS-ROUND-1 family:
+# 1. q-d42-cave-forage-failure: all three takes rejected (249124 a crow on a cliff ledge; 250139 a pot on a bare
+#    slope with no cave and no people; 250282 a cave, but a warm bright fire and full baskets read as plenty). This
+#    v4 keeps the v3 cave framing that won the notice and success, and stages hunger with things that cannot read as
+#    plenty: cold grey ash where the fire was, one cracked empty pot, a few dry roots, the boar cook measuring
+#    portions with a string. Fire, flames, baskets, bread and food piles go in the negative.
+# 2. q-d12-cistern-crack, q-d28-returned-letters and q-d31-seed-corn (t-061 audience quests) never had a ledger
+#    subject, so the board and dawn report fall back to the painted-map crop. Each gets the full QUEST_ART set:
+#    notice, success, failure (triumph shows success, partial shows failure). Prompts come from the quest text
+#    on kind_robots main f2349327 (actTwo/actThree/actFour.ts), staged one location per plate as the
+#    QUESTS-MISSING-REDO rounds learned. Named cast species from the cast ledgers: Foreman Dunmore Ash is a boar,
+#    Hester Plowright a hen, Keeper Abelard Vellum a three-toed sloth.
+# Same house lane, size and asset paths as QUESTS-ROUND-1; fresh seeds 97000+. Curate at full size, export keepers
+# with scripts/export_round_art.py --only per asset, add new names to QUEST_ART (questArt.ts). auto_submit.
+round: emperor-quests-gaps-2026-12-04
+project_slug: emperor-of-dust
+designer: Comic Studio
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: arthemy-house
+  label: Arthemy Western Art v3.0 (house, author settings)
+  engine: comfy
+  checkpoint: Illustrious/arthemyWesternArt_v30.safetensors
+  prompt: tags
+  prefix: masterpiece, best quality, amazing quality, absurdres, very aesthetic, toon (style), western comics (style),
+    weathered, dramatic lighting, painterly, wide shot
+  suffix: kiln ochre, deep crimson and tarnished brass palette, ash-grey sky, salvage, dusty wasteland, every surface
+    bare and unmarked
+  steps: 30
+  cfg: 5
+  sampler: euler_ancestral
+subjects:
+- key: eodqg-q-d42-cave-forage-failure-v4
+  lane: arthemy-house
+  title: 'Forage for the Cave (failure, v4: cold ash, empty pot)'
+  quest: q-d42-cave-forage
+  variant: failure
+  asset: quests/q-d42-cave-forage-failure
+  size: 1344x768
+  seed: 97000
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views,
+    crow, raven, bird, campfire, fire, flames, bright fire, glowing embers, warm light, orange glow, basket, baskets,
+    bread, loaves, feast, food pile, sacks of grain, full pot, steam
+  prompt_tags: 'story illustration, grim aftermath, anthro animal folk, (cold blue-grey light:1.3), Forage for the
+    Cave: (cave:1.3), (inside a mountain cave:1.2), rough rock walls and a low rock ceiling framing the scene, the
+    cave mouth opening onto storm-grey mountains and falling sleet, (a ring of cold grey ash:1.2) where the fire
+    was, thin ragged anthro animal revolutionaries wrapped in threadbare blankets huddled against the rock wall,
+    hollow cheeks, (a single cracked empty cooking pot:1.3) on the cold stones, three dry twisted roots on a bare
+    flat rock, a heavy anthro boar cook in a flour-dusted apron measuring tomorrow''s portions with a length of
+    string, frost on the cave floor'
+  jobs:
+    arthemy-house: 81087
+  art:
+    arthemy-house:
+      status: DONE
+      art_image_id: 286268
+- key: eodqg-q-d12-cistern-crack-notice
+  lane: arthemy-house
+  title: Thirty-One Feet Down (notice)
+  quest: q-d12-cistern-crack
+  variant: notice
+  asset: quests/q-d12-cistern-crack
+  size: 1344x768
+  seed: 97001
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views
+  prompt_tags: 'story illustration, establishing scene, a few small anthro animal folk figures at a distance, Thirty-One
+    Feet Down: (deep rock-cut cistern shaft:1.3) inside a stone fortress, looking down a round well of wet carved
+    rock into dark brown water far below, a heavy anthro boar foreman in a flour-dusted apron bracing a coiled rope
+    at the rim beside a wooden windlass, a small anthro mole volunteer with a lit oil lamp and a clay bag on a rope
+    seat being lowered into the dark, a wooden bucket of murky brown water at the rim, old tunnel galleries glimpsed
+    through cracks in the shaft wall'
+  jobs:
+    arthemy-house: 81088
+  art:
+    arthemy-house:
+      status: DONE
+      art_image_id: 286269
+- key: eodqg-q-d12-cistern-crack-success
+  lane: arthemy-house
+  title: Thirty-One Feet Down (success)
+  quest: q-d12-cistern-crack
+  variant: success
+  asset: quests/q-d12-cistern-crack-success
+  size: 1344x768
+  seed: 97002
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views
+  prompt_tags: 'story illustration, the moment it went right, anthro animal folk, warm oven light, Thirty-One Feet
+    Down: a stone fortress bakehouse at dawn, a brass spigot running clear bright water into a wooden tub, a heavy
+    anthro boar baker in a flour-dusted apron lifting a tray of fresh white loaves out of a brick oven, a tired
+    rope crew of anthro animals (mole, badger, goat) still damp and smeared with grey clay sitting on a bench and
+    sharing the second loaf, coiled wet rope and a lamp on the floor'
+  jobs:
+    arthemy-house: 81089
+  art:
+    arthemy-house:
+      status: DONE
+      art_image_id: 286270
+- key: eodqg-q-d12-cistern-crack-failure
+  lane: arthemy-house
+  title: Thirty-One Feet Down (failure)
+  quest: q-d12-cistern-crack
+  variant: failure
+  asset: quests/q-d12-cistern-crack-failure
+  size: 1344x768
+  seed: 97003
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views,
+    gore, blood
+  prompt_tags: 'story illustration, grim aftermath, anthro animal folk, cold dim light, Thirty-One Feet Down: the
+    rim of a deep rock-cut cistern shaft inside a stone fortress, a heavy anthro boar foreman in an apron hauling
+    a slack wet rope up hand over hand, two soaked shaking anthro animal climbers (mole, badger) slumped on the
+    wet stones at the rim, wrapped in sacking, a dark shaft dropping into black water behind them, the lamp gone,
+    only the empty lamp hook on the rope'
+  jobs:
+    arthemy-house: 81090
+  art:
+    arthemy-house:
+      status: DONE
+      art_image_id: 286271
+- key: eodqg-q-d28-returned-letters-notice
+  lane: arthemy-house
+  title: Ninety-One Letters (notice)
+  quest: q-d28-returned-letters
+  variant: notice
+  asset: quests/q-d28-returned-letters
+  size: 1344x768
+  seed: 97004
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views,
+    handwriting, script, open letter, readable page
+  prompt_tags: 'story illustration, establishing scene, a few small anthro animal folk figures at a distance, Ninety-One
+    Letters: a candlelit archive of tall wooden shelves and scroll racks, a slow shaggy anthro three-toed sloth
+    keeper with a faint green tint to his fur handing a bulging canvas mail sack to a small party of anthro animal
+    couriers (fox, goat, hare), folded sealed envelopes with plain wax seals spilling from the sack mouth, an open
+    archive door onto a dusty pilgrim road climbing toward a cliffside abbey with a silent bell tower'
+  jobs:
+    arthemy-house: 81091
+  art:
+    arthemy-house:
+      status: DONE
+      art_image_id: 286272
+- key: eodqg-q-d28-returned-letters-success
+  lane: arthemy-house
+  title: Ninety-One Letters (success)
+  quest: q-d28-returned-letters
+  variant: success
+  asset: quests/q-d28-returned-letters-success
+  size: 1344x768
+  seed: 97005
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views,
+    handwriting, script, open letter, readable page
+  prompt_tags: 'story illustration, the moment it went right, anthro animal folk, warm evening light, Ninety-One
+    Letters: a stone cottage doorstep on a dusty mission road at sunset, an anthro animal courier with a canvas
+    mail sack placing a folded sealed envelope into the paws of an anthro rabbit mother on her step, she holds it
+    to her chest, a lamp lit in the window behind her, an anthro badger father further up the road waving the couriers
+    toward his supper table, the cliffside abbey bell tower far off on the ridge'
+  jobs:
+    arthemy-house: 81092
+  art:
+    arthemy-house:
+      status: DONE
+      art_image_id: 286273
+- key: eodqg-q-d28-returned-letters-failure
+  lane: arthemy-house
+  title: Ninety-One Letters (failure)
+  quest: q-d28-returned-letters
+  variant: failure
+  asset: quests/q-d28-returned-letters-failure
+  size: 1344x768
+  seed: 97006
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views,
+    handwriting, script, open letter, readable page
+  prompt_tags: 'story illustration, grim aftermath, anthro animal folk, cold dusk light, drifting dust, Ninety-One
+    Letters: a weathered roadside post-house on the dusty mission road, two serene anthro animal sisters in plain
+    grey hooded habits (white goat, grey owl) walking away down the road carrying the bulging canvas mail sack between
+    them, the small party of anthro animal couriers left standing empty-pawed in the post-house doorway, blank dazed
+    faces, a cliffside abbey with a silent bell tower on the ridge ahead of the sisters'
+  jobs:
+    arthemy-house: 81093
+  art:
+    arthemy-house:
+      status: DONE
+      art_image_id: 286274
+- key: eodqg-q-d31-seed-corn-notice
+  lane: arthemy-house
+  title: The Carts in the Cut (notice)
+  quest: q-d31-seed-corn
+  variant: notice
+  asset: quests/q-d31-seed-corn
+  size: 1344x768
+  seed: 97007
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views
+  prompt_tags: 'story illustration, establishing scene, a few small anthro animal folk figures at a distance, The
+    Carts in the Cut: a narrow road cut between steep red clay banks below a hilltop farmstead, a line of six ox-drawn
+    farm carts piled with bulging burlap seed sacks waiting in the cut, a skinny young anthro goat on the lead cart
+    gripping a long whip, black smoke rising from burning fields beyond the far rise, a shallow river ford with
+    stone arch bridges, freehold farmsteads and windmills'
+  jobs:
+    arthemy-house: 81094
+  art:
+    arthemy-house:
+      status: PENDING
+      art_image_id: null
+- key: eodqg-q-d31-seed-corn-success
+  lane: arthemy-house
+  title: The Carts in the Cut (success)
+  quest: q-d31-seed-corn
+  variant: success
+  asset: quests/q-d31-seed-corn-success
+  size: 1344x768
+  seed: 97008
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views
+  prompt_tags: 'story illustration, the moment it went right, anthro animal folk, warm dusk light, The Carts in
+    the Cut: ox-drawn farm carts piled with burlap seed sacks rolling through an open fortress postern gate at dusk,
+    a skinny young anthro goat sitting on the lead cart, a broad speckled brown anthro hen reeve in a mud-hemmed
+    skirt counting sacks as they pass, anthro animal escorts (badger, fox) walking beside the oxen, a stone granary
+    door open behind the gate'
+  jobs:
+    arthemy-house: 81095
+  art:
+    arthemy-house:
+      status: PENDING
+      art_image_id: null
+- key: eodqg-q-d31-seed-corn-failure
+  lane: arthemy-house
+  title: The Carts in the Cut (failure)
+  quest: q-d31-seed-corn
+  variant: failure
+  asset: quests/q-d31-seed-corn-failure
+  size: 1344x768
+  seed: 97009
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views,
+    gore, blood
+  prompt_tags: 'story illustration, grim aftermath, anthro animal folk, cold dusk light, drifting dust and smoke,
+    The Carts in the Cut: farm carts burning in a narrow road cut between steep red clay banks, tall flames and
+    black smoke, scattered seed corn spilled across the road, a skinny young anthro goat sitting in the roadside
+    ditch with soot on his face and a long whip still in his hand, the party of anthro animal rescuers kneeling
+    beside him, distant riders in plum coats turning back over the far rise'
+  jobs:
+    arthemy-house: 81096
+  art:
+    arthemy-house:
+      status: PENDING
+      art_image_id: null

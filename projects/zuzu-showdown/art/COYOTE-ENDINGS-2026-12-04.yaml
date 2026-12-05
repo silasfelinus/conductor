@@ -1,0 +1,120 @@
+# zuzu-showdown t-030 (split from t-021): the Coyote's two arcade ending stills, coyote-ending-1 and coyote-ending-2
+# (kind_robots utils/zuzuShowdown/arcade.ts ENDINGS: "He tells everyone he shut the door himself." / "Nobody
+# listens. He found his old gun, though."). Silas 2026-12-04 PT: "submit new art" for missing slots; the project is
+# paused but still wanted. Same kontext-endings lane, size and wording as T021-ENDINGS.yaml, which shipped the
+# other 16 stills.
+# Why T021 jobs 36907/36908 (and the three rounds before them) were REJECTED: every take drew his right hand whole
+# (rule: the hand is gone, a knife lashed to the stump). Root cause (roadmap t-030): the reference 242401 shows two
+# fists and Kontext keeps any hand that is anywhere in the source frame; asking it to remove or replace a hand, or
+# naming the knife, makes it draw a hand gripping the knife (even the T010 arm-stump part 242882 has fingers).
+# This round asks for no hand edit at all: the source is cropped to his head and shoulders (source_crop, no hands
+# in the reference), and both stills are composed so neither hand can show (a firelit close-up cut off at the
+# chest; a back view walking away with both forearms buried in his coat pockets). Two seeds per still.
+# Keys carry -r5a/-r5b; the keeper is copied back under the T021-ENDINGS key (coyote-ending-1/2, the file name
+# arcade.ts loads) and shipped with tools/endings.py. Generated art is pre-approved. auto_submit. Private.
+series: zuzu-showdown
+project_slug: zuzu-showdown
+designer: Zuzu Showdown
+is_public: false
+is_mature: false
+auto_submit: true
+lanes:
+- key: kontext-endings
+  label: Flux Kontext dev (fp8), ending stills from the locked reference
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: coyote-ending-1-r5a
+  entity: coyote-vagrant
+  title: 'the Coyote ending: still 1 (round 5, close-up)'
+  asset: coyote-ending-1
+  size: 1216x832
+  source_image_id: 242401
+  source_crop:
+  - 0.12
+  - 0.0
+  - 0.88
+  - 0.44
+  seed: 210521
+  prompt_prose: Show a close-up of his head and shoulders at night beside a campfire in the desert, only from the
+    chest up. He leans toward the viewer mid-boast, mouth open in a cocky grin, his one eye half shut, warm orange
+    firelight on one side of his face, a starry sky and dark hills behind him, a small unimpressed green frog sitting
+    on a rock just behind his shoulder. Keep the same mangy one-eyed coyote with the eyepatch, the same tattered
+    green riding coat and crushed brown hat, and the same comic art style. Every surface bare and unmarked.
+  jobs:
+    kontext-endings: 81148
+  art:
+    kontext-endings:
+      status: PENDING
+      art_image_id: null
+- key: coyote-ending-1-r5b
+  entity: coyote-vagrant
+  title: 'the Coyote ending: still 1 (round 5, close-up, second seed)'
+  asset: coyote-ending-1
+  size: 1216x832
+  source_image_id: 242401
+  source_crop:
+  - 0.12
+  - 0.0
+  - 0.88
+  - 0.44
+  seed: 210522
+  prompt_prose: Show a close-up of his head and shoulders at night beside a campfire in the desert, only from the
+    chest up. He leans toward the viewer mid-boast, mouth open in a cocky grin, his one eye half shut, warm orange
+    firelight on one side of his face, a starry sky and dark hills behind him, a small unimpressed green frog sitting
+    on a rock just behind his shoulder. Keep the same mangy one-eyed coyote with the eyepatch, the same tattered
+    green riding coat and crushed brown hat, and the same comic art style. Every surface bare and unmarked.
+  jobs:
+    kontext-endings: 81151
+  art:
+    kontext-endings:
+      status: PENDING
+      art_image_id: null
+- key: coyote-ending-2-r5a
+  entity: coyote-vagrant
+  title: 'the Coyote ending: still 2 (round 5, back view)'
+  asset: coyote-ending-2
+  size: 1216x832
+  source_image_id: 242401
+  source_crop:
+  - 0.12
+  - 0.0
+  - 0.88
+  - 0.44
+  seed: 210523
+  prompt_prose: Show him from behind, a small figure walking away alone down a dusty desert trail at dawn toward
+    far blue hills, both forearms pushed deep into the pockets of his long coat, an old long-barrelled revolver
+    back in the worn holster on his hip catching the first light, his long shadow stretching back toward the viewer.
+    Wide shot under a pale gold sky. Keep the same mangy coyote, the same tattered long green riding coat and crushed
+    brown hat, and the same comic art style. Every surface bare and unmarked.
+  jobs:
+    kontext-endings: 81154
+  art:
+    kontext-endings:
+      status: PENDING
+      art_image_id: null
+- key: coyote-ending-2-r5b
+  entity: coyote-vagrant
+  title: 'the Coyote ending: still 2 (round 5, back view, second seed)'
+  asset: coyote-ending-2
+  size: 1216x832
+  source_image_id: 242401
+  source_crop:
+  - 0.12
+  - 0.0
+  - 0.88
+  - 0.44
+  seed: 210524
+  prompt_prose: Show him from behind, a small figure walking away alone down a dusty desert trail at dawn toward
+    far blue hills, both forearms pushed deep into the pockets of his long coat, an old long-barrelled revolver
+    back in the worn holster on his hip catching the first light, his long shadow stretching back toward the viewer.
+    Wide shot under a pale gold sky. Keep the same mangy coyote, the same tattered long green riding coat and crushed
+    brown hat, and the same comic art style. Every surface bare and unmarked.
+  jobs:
+    kontext-endings: 81157
+  art:
+    kontext-endings:
+      status: PENDING
+      art_image_id: null

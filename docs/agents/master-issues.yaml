@@ -8,11 +8,8 @@
 # At a verified playtest handoff, prefix [FLAGGED FOR HUMAN TESTING] and close
 # the issue as completed to remove it from the open roadmap backlog. Preserve
 # the indexed URL and the separate needs-human acceptance/release gates.
-# Continuous projects keep a closed issue of record (Silas, 2026-12-04 PT: "they are continuous,
-# not inactive. inactive means no development. continuous means that they met a standard of
-# development, and are now likely getting incremental improvements via the daily dream system").
-# A playtest game with real agent work in flight sets keep_master_issue_open in project-overrides.yaml
-# so the playtest sync does not re-close a reopened issue (docs/roadmap-sync-2026-12-04.md).
+# Continuous projects (met their standard; daily-dream increments) keep a closed issue of record.
+# keep_master_issue_open in project-overrides.yaml stops the playtest sync re-closing a reopen.
 # Conductor remains authoritative for tasks, dependencies, status and gates.
 master_issues:
   animation-manager: https://github.com/silasfelinus/kind_robots/issues/4877

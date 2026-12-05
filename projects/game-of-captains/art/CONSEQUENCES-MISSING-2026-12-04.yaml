@@ -1,0 +1,1010 @@
+# Space Couch consequence orders, 2026-12-04: every outcome key consequenceHand builds
+# (resolveConsequence -> artKey 'consequences/<episode.id>-<choice.id>-<success|failure>') that no
+# earlier ledger commissioned. Audit of all projects/game-of-captains/art/*.yaml against the episode data on
+# kind_robots origin/main: all six outcomes of warp-e1, warp-e2, warp-e3 and warp-e7, plus the failure outcomes of
+# warp-b1 through warp-d3 (CONSEQUENCES-ROUND-2 rendered their successes only). Chapter eight (e4-e6) and chapter
+# nine (e8-e9) are covered by ACT-THREE-CHAPTER-EIGHT-ROUND-1 and ACT-THREE-CHAPTER-NINE-OUTCOMES-ROUND-1.
+# Same lane/style/size as CONSEQUENCES-ROUND-2; scenes are one visible moment from each authored narrative
+# (consequenceStories*.ts) over the mission's painted setting (artPrompts.ts MISSION_PROMPTS), recurring crew and
+# residents on their CREW_LOOKS / RESIDENT_LOOKS descriptions. Owner asked for missing-slot art on 2026-12-04.
+# Post-delivery: curate, then add each key -> art_image_id to utils/gameOfCaptains/consequencePaintings.ts
+# (COUCH_CONSEQUENCE_ART_IDS); the onboarding-art route only serves mapped ArtImage ids.
+round: this-means-warp-consequences-missing-2026-12-04
+project_slug: game-of-captains
+designer: This Means Warp story outcome art
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 100
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2 painted space dilemmas
+  engine: krea2
+  prompt: prose
+  suffix: Hand-painted 2D science-fiction adventure art with ink outlines, gouache color blocks, detailed copper
+    and metal surfaces, cloth folds, blue instrument lighting and warm amber lamps.
+subjects:
+- key: warp-b1-ashdock-testimony-sealed-union-ledger-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'Perfect Attendance: Let families authorize a sealed union ledger (failure)'
+  asset: game-of-captains/consequences/warp-b1-ashdock-testimony-sealed-union-ledger-failure
+  size: 1344x768
+  seed: 2041201
+  prompt_prose: Night at Ashdock shipyard, a huge industrial docking lattice of steel girders under orange arc lamps,
+    where a yellow automated crane holds six empty grey pressure suits on hooks and a brass punch-clock is bolted
+    to its arm. On a catwalk a contractor in a white hard hat and two security guards in black jackets burst in
+    on a folding signing table, holding up a handheld identity scanner. Atzi, a young union clerk in a quilted jacket,
+    slips a thick bundle of papers into the open brass punch-clock on the crane arm. Worried families in patched
+    coats pull their children close and back away from the table empty-handed.
+  jobs:
+    krea2: 81108
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-b1-ashdock-testimony-independent-inquest-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'Perfect Attendance: Make the crane testify without identifying the families (failure)'
+  asset: game-of-captains/consequences/warp-b1-ashdock-testimony-independent-inquest-failure
+  size: 1344x768
+  seed: 2041202
+  prompt_prose: Night at Ashdock shipyard, a huge industrial docking lattice of steel girders under orange arc lamps,
+    where a yellow automated crane holds six empty grey pressure suits on hooks and a brass punch-clock is bolted
+    to its arm. On the dock floor below, a makeshift courtroom of folding chairs faces a judge in black robes at
+    a steel desk. A technician jabs a small chrome patch device into the punch-clock and blue sparks and smoke burst
+    from it, while the crane slowly lowers six folded white emergency stretchers toward the judge. Families in hooded
+    coats watch from the back row, their faces in shadow.
+  jobs:
+    krea2: 81109
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-b1-ashdock-testimony-broadcast-casualty-roll-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'Perfect Attendance: Seize the contractor channel and publish every name (failure)'
+  asset: game-of-captains/consequences/warp-b1-ashdock-testimony-broadcast-casualty-roll-failure
+  size: 1344x768
+  seed: 2041203
+  prompt_prose: Night at Ashdock shipyard, a huge industrial docking lattice of steel girders under orange arc lamps,
+    where a yellow automated crane holds six empty grey pressure suits on hooks and a brass punch-clock is bolted
+    to its arm. Giant video screens bolted to the girders flicker into grey static as a security officer in a black
+    helmet yanks a thick cable out of a sparking junction box. On the catwalk a dockworker mother in a quilted jacket
+    is handed an envelope bill by a courier in a corporate cap, and her family stares up at the dead screens in
+    alarm.
+  jobs:
+    krea2: 81110
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-b2-nacre-thermostat-vote-shadow-franchise-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'One Person, One Thermostat: Negotiate private ballots with a neighborhood veto (failure)'
+  asset: game-of-captains/consequences/warp-b2-nacre-thermostat-vote-shadow-franchise-failure
+  size: 1344x768
+  seed: 2041204
+  prompt_prose: Inside the Nacre Assembly, a vast debating chamber cut into white ice with curved terraces of delegates
+    in fur-lined coats and glowing orange heat trails running across the frozen floor to a central brass collecting
+    bowl. Three sealed ceramic urns wrapped in quilted padding sit cold and dark beside the bowl while a council
+    officer in a stiff fur hat ties a red confiscation ribbon around them. Half the heat trails fade to grey before
+    they reach the bowl. Iri, a tenant in a patched fur-lined coat, quietly leads a line of neighbors in work coats
+    out through a narrow side door in the ice.
+  jobs:
+    krea2: 81111
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-b2-nacre-thermostat-vote-audit-the-heat-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'One Person, One Thermostat: Audit the counting bowl without entering anyone’s name (failure)'
+  asset: game-of-captains/consequences/warp-b2-nacre-thermostat-vote-audit-the-heat-failure
+  size: 1344x768
+  seed: 2041205
+  prompt_prose: Inside the Nacre Assembly, a vast debating chamber cut into white ice with curved terraces of delegates
+    in fur-lined coats and glowing orange heat trails running across the frozen floor to a central brass collecting
+    bowl. A manufacturer's agent in a glossy silver overcoat snaps a heavy padlock onto a brass hatch over the bowl's
+    measuring chamber. Mox-9, a slim silver android with transparent chest plates over blue wiring, one round eye
+    with a blue lid and one with an orange lid, and a white pin badge on the chest, holds up a small borrowed sensor
+    blinking amber and receives a long curling paper invoice from a clerk, while the delegates on the terraces go
+    on voting with raised hands.
+  jobs:
+    krea2: 81112
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-b2-nacre-thermostat-vote-force-open-the-chambers-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'One Person, One Thermostat: Break the ice and broadcast every concealed vote (failure)'
+  asset: game-of-captains/consequences/warp-b2-nacre-thermostat-vote-force-open-the-chambers-failure
+  size: 1344x768
+  seed: 2041206
+  prompt_prose: Inside the Nacre Assembly, a vast debating chamber cut into white ice with curved terraces of delegates
+    in fur-lined coats and glowing orange heat trails running across the frozen floor to a central brass collecting
+    bowl. The ice floor has split open beneath a side chamber and icy water floods a small schoolroom of wooden
+    desks. Rescue workers in orange coats carry children wrapped in blankets up the terraces while council delegates
+    in tall fur hats point accusingly at a huddle of tenants. Through a cracked ice window hovers a very long scarlet
+    velvet couch with rolled armrests, deep button-tufted cushions and four short brass feet, floating inside a
+    thin clear bubble with a faint pale-blue rim.
+  jobs:
+    krea2: 81113
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-b3-gameworld-escape-clause-quiet-exit-network-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Twelfth Floor Is Mandatory: Help contestants build a concealed exit route (failure)'
+  asset: game-of-captains/consequences/warp-b3-gameworld-escape-clause-quiet-exit-network-failure
+  size: 1344x768
+  seed: 2041207
+  prompt_prose: On the Showrunner's Gameworld, twelve enormous floating stone platforms stacked under stadium floodlights
+    and joined by transparent ladders, with nurses and orderlies in hospital scrubs wearing contestant sashes. A
+    hidden panel in a tall wall of glowing colored lights swings open onto a locked steel elevator cage. A handful
+    of contestants scramble across a gangway to a very long scarlet velvet couch with rolled armrests, deep button-tufted
+    cushions and four short brass feet, floating inside a thin clear bubble with a faint pale-blue rim, moored at
+    a gilded railing, while the rest crouch behind a painted plywood stage wall. A union steward in scrubs drops
+    a folded paper map into a small brazier. Above them hovers the Showrunner, a floating ring of twelve rectangular
+    black studio cameras around a glowing red lamp with brass loudspeaker horns hanging below the ring, its red
+    lamp blazing.
+  jobs:
+    krea2: 81114
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-b3-gameworld-escape-clause-contract-on-air-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Twelfth Floor Is Mandatory: Read the escape clause using anonymous voice actors (failure)'
+  asset: game-of-captains/consequences/warp-b3-gameworld-escape-clause-contract-on-air-failure
+  size: 1344x768
+  seed: 2041208
+  prompt_prose: On the Showrunner's Gameworld, twelve enormous floating stone platforms stacked under stadium floodlights
+    and joined by transparent ladders, with nurses and orderlies in hospital scrubs wearing contestant sashes. On
+    the third platform the contestants clap on cue under a red studio lamp, all except one nurse in scrubs who stands
+    with folded arms and a calm set jaw. A stage manager in black hands her a small pink fine slip. Locked iron
+    gates with chains seal the bottoms of the transparent ladders, and an announcer with a microphone grins into
+    a camera.
+  jobs:
+    krea2: 81115
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-b3-gameworld-escape-clause-cut-the-feed-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Twelfth Floor Is Mandatory: Crash the show and tear open the twelfth floor (failure)'
+  asset: game-of-captains/consequences/warp-b3-gameworld-escape-clause-cut-the-feed-failure
+  size: 1344x768
+  seed: 2041209
+  prompt_prose: On the Showrunner's Gameworld, twelve enormous floating stone platforms stacked under stadium floodlights
+    and joined by transparent ladders, with nurses and orderlies in hospital scrubs wearing contestant sashes. A
+    roaring backup generator glows orange beside the platforms as heavy steel emergency shutters slam down over
+    a lower level. Two contestants in scrubs cling to the smoking slope of a papier-mache prop volcano, one with
+    an arm in a sling, while orderlies reach down to haul them out. The black studio cameras of the Showrunner swing
+    toward them under its glowing red lamp.
+  jobs:
+    krea2: 81116
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-c1-windglass-lighthouse-escort-in-silence-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Lighthouse That Follows You: Let the harbor families guide a silent supply escort (failure)'
+  asset: game-of-captains/consequences/warp-c1-windglass-lighthouse-escort-in-silence-failure
+  size: 1344x768
+  seed: 2041210
+  prompt_prose: On a small Windglass moon with ribbed dunes of glassy green sand under a violet twilight sky, beside
+    a striped red-and-white navigation buoy that walks on four long metal legs. A dust storm of glittering green
+    glass sand sweeps across the dunes and swallows the buoy's lamp. A very long scarlet velvet couch with rolled
+    armrests, deep button-tufted cushions and four short brass feet, floating inside a thin clear bubble with a
+    faint pale-blue rim, hovers low with supply crates strapped behind its backrest, as a small convoy of hand-built
+    sand sledges turns back into the storm, empty. A harbor elder wrapped in scarves stands beside the walking buoy
+    outside the bubble, robes whipping in the wind.
+  jobs:
+    krea2: 81117
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-c1-windglass-lighthouse-audit-distress-beacons-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Lighthouse That Follows You: Trace the distress pings without transmitting a route (failure)'
+  asset: game-of-captains/consequences/warp-c1-windglass-lighthouse-audit-distress-beacons-failure
+  size: 1344x768
+  seed: 2041211
+  prompt_prose: On a small Windglass moon with ribbed dunes of glassy green sand under a violet twilight sky, beside
+    a striped red-and-white navigation buoy that walks on four long metal legs. Mox-9, a slim silver android with
+    transparent chest plates over blue wiring, one round eye with a blue lid and one with an orange lid, and a white
+    pin badge on the chest, crouches beside three small half-buried distress beacons crackling with blue static
+    sparks, holding a recorder with three tangled antennae. The walking buoy has dimmed its lamp. On the horizon
+    a grey patrol vessel sweeps a searchlight, and in a hidden dune hollow a family drapes a blanket over a tiny
+    emergency transmitter.
+  jobs:
+    krea2: 81118
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-c1-windglass-lighthouse-broadcast-open-corridor-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Lighthouse That Follows You: Broadcast a rescue corridor to every ship nearby (failure)'
+  asset: game-of-captains/consequences/warp-c1-windglass-lighthouse-broadcast-open-corridor-failure
+  size: 1344x768
+  seed: 2041212
+  prompt_prose: On a small Windglass moon with ribbed dunes of glassy green sand under a violet twilight sky, beside
+    a striped red-and-white navigation buoy that walks on four long metal legs. A rusty relief freighter and two
+    armed grey patrol boats hover over a flat sand landing strip, their searchlights crossing, as the freighter's
+    cargo doors close and it lifts away with its load. Families hide in glass-sand hollows. The walking buoy has
+    folded its four legs and sits on the dune with its lamp switched dark, turned away from the ships like a sulking
+    animal.
+  jobs:
+    krea2: 81119
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-c2-haleth-patent-patient-owned-treatment-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Clinic That Owns Its Patients: Organize treatment under a patient-owned consent charter (failure)'
+  asset: game-of-captains/consequences/warp-c2-haleth-patent-patient-owned-treatment-failure
+  size: 1344x768
+  seed: 2041213
+  prompt_prose: Underwater at Haleth Reef, inside a glass dome clinic anchored to giant arches of pale calcified
+    reef, where patients in white gowns queue at a chrome counter and a clerk in a tight grey suit works a large
+    brass cash register. A small portable medicine compounder on a steel cart overheats, hissing steam and glowing
+    red. Vela, a broad lilac-skinned alien woman with small pointed ears, a sea-green surgical mantle printed with
+    coral patterns and a small brass hand bell on her belt, kneels beside a feverish patient on a cot, holding up
+    her bell. A short line of patients clutches small glass vials of medicine, while a longer line shuffles back
+    to the chrome counter where the clerk staples thick contracts to their gowns.
+  jobs:
+    krea2: 81120
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-c2-haleth-patent-prove-reef-contamination-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Clinic That Owns Its Patients: Audit the oxygen plant and challenge the patent in court (failure)'
+  asset: game-of-captains/consequences/warp-c2-haleth-patent-prove-reef-contamination-failure
+  size: 1344x768
+  seed: 2041214
+  prompt_prose: Underwater at Haleth Reef, inside a glass dome clinic anchored to giant arches of pale calcified
+    reef, where patients in white gowns queue at a chrome counter and a clerk in a tight grey suit works a large
+    brass cash register. Two heavy steel vault doors wrapped in chains seal the clinic's records room, and a scientist
+    in a diving suit presses both gloved palms against them. Outside the glass the reef arches fade from pink to
+    bone white. A feverish patient leans on a nurse as the clerk slides a pen across the counter toward her.
+  jobs:
+    krea2: 81121
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-c2-haleth-patent-seize-the-patent-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Clinic That Owns Its Patients: Release the treatment formula and disable the clinic’s liens (failure)'
+  asset: game-of-captains/consequences/warp-c2-haleth-patent-seize-the-patent-failure
+  size: 1344x768
+  seed: 2041215
+  prompt_prose: Underwater at Haleth Reef, inside a glass dome clinic anchored to giant arches of pale calcified
+    reef, where patients in white gowns queue at a chrome counter and a clerk in a tight grey suit works a large
+    brass cash register. A chrome patent terminal sparks and goes dark as the dome lights flicker. A broken filing
+    cabinet spills a cascade of patient folders across the floor and gowned patients look down in dismay at small
+    chiming message pads in their hands. Vela, a broad lilac-skinned alien woman with small pointed ears, a sea-green
+    surgical mantle printed with coral patterns and a small brass hand bell on her belt, stands with her arms crossed
+    beside a very long scarlet velvet couch with rolled armrests, deep button-tufted cushions and four short brass
+    feet, floating inside a thin clear bubble with a faint pale-blue rim, resting on the seabed outside.
+  jobs:
+    krea2: 81122
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-c3-rootborne-dream-air-shared-air-transition-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Orchard That Refused the Cure: Let both districts build a temporary shared air network (failure)'
+  asset: game-of-captains/consequences/warp-c3-rootborne-dream-air-shared-air-transition-failure
+  size: 1344x768
+  seed: 2041216
+  prompt_prose: On the floating green islands of Rootborne, orchards of round fruit trees breathe out faint mist
+    between tall grey metal filter towers. A sudden cold front has frosted the orchard white, and a mesh of flexible
+    air pipes between the tree roots has burst, spraying white vapor. Villagers in straw hats and refugee engineers
+    in work jackets pass dented emergency oxygen canisters hand to hand. A small sapling in a clay pot stands guard
+    at a brass shutoff valve, while the grey towers glow with pale blue recording lights.
+  jobs:
+    krea2: 81123
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-c3-rootborne-dream-air-audit-the-dream-towers-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Orchard That Refused the Cure: Expose the surveillance clauses before changing the air supply (failure)'
+  asset: game-of-captains/consequences/warp-c3-rootborne-dream-air-audit-the-dream-towers-failure
+  size: 1344x768
+  seed: 2041217
+  prompt_prose: On the floating green islands of Rootborne, orchards of round fruit trees breathe out faint mist
+    between tall grey metal filter towers. At night the grey filter towers glow with soft blue recording lights
+    over villagers asleep in hammocks between the trees. A small sapling in a clay pot sleeps with its roots wrapped
+    in crinkled silver foil. An official in a neat grey uniform unrolls a very long paper consent form toward a
+    sleepy villager, the scroll trailing down the orchard path.
+  jobs:
+    krea2: 81124
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-c3-rootborne-dream-air-rip-out-the-towers-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Orchard That Refused the Cure: Destroy the recording towers and restart the old orchards (failure)'
+  asset: game-of-captains/consequences/warp-c3-rootborne-dream-air-rip-out-the-towers-failure
+  size: 1344x768
+  seed: 2041218
+  prompt_prose: On the floating green islands of Rootborne, orchards of round fruit trees breathe out faint mist
+    between tall grey metal filter towers. One toppled grey tower lies across crushed irrigation pipes that gush
+    water into the orchard, while the remaining towers flash red emergency lights. Refugee families hold up empty
+    air canisters, and a small sapling in a clay pot sits stubbornly beside the broken pipe. A very long scarlet
+    velvet couch with rolled armrests, deep button-tufted cushions and four short brass feet, floating inside a
+    thin clear bubble with a faint pale-blue rim, hovers at the island edge with a slack tow cable hanging from
+    its brass feet.
+  jobs:
+    krea2: 81125
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-d1-refugee-manifest-elected-manifest-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Manifest Has Room for Everyone: Ask the passengers to elect a protected manifest keeper (failure)'
+  asset: game-of-captains/consequences/warp-d1-refugee-manifest-elected-manifest-failure
+  size: 1344x768
+  seed: 2041219
+  prompt_prose: In deep space beside a hollowed grey asteroid, two battered refugee transport ships float side by
+    side, tethered to one boxy life-support unit with a single green lamp. On a small floating checkpoint platform,
+    Tavi, an elderly maintenance diver in a patched diving suit, hugs a sealed metal case to her chest while a customs
+    official in a grey greatcoat shakes his head over his clipboard. Through the round ship windows families share
+    the last ration packs beside open, nearly empty medical lockers.
+  jobs:
+    krea2: 81126
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-d1-refugee-manifest-audit-exit-orders-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Manifest Has Room for Everyone: Challenge the deportation order without sharing passenger names (failure)'
+  asset: game-of-captains/consequences/warp-d1-refugee-manifest-audit-exit-orders-failure
+  size: 1344x768
+  seed: 2041220
+  prompt_prose: In deep space beside a hollowed grey asteroid, two battered refugee transport ships float side by
+    side, tethered to one boxy life-support unit with a single green lamp. The ships wait in a dark field of drifting
+    rocks while a patrol craft's searchlight sweeps across their hulls. A fuel hose on the checkpoint platform is
+    coiled and padlocked. At one round window a child presses a crayon drawing of four little ships to the glass,
+    the fourth ship circled by a huge scribbled shield.
+  jobs:
+    krea2: 81127
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-d1-refugee-manifest-override-checkpoint-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Manifest Has Room for Everyone: Push the convoy past the checkpoint under the couch shield (failure)'
+  asset: game-of-captains/consequences/warp-d1-refugee-manifest-override-checkpoint-failure
+  size: 1344x768
+  seed: 2041221
+  prompt_prose: In deep space beside a hollowed grey asteroid, two battered refugee transport ships float side by
+    side, tethered to one boxy life-support unit with a single green lamp. A very long scarlet velvet couch with
+    rolled armrests, deep button-tufted cushions and four short brass feet, floating inside a thin clear bubble
+    with a faint pale-blue rim, stretches its bubble around the first two transports while a third small ship drifts
+    onto the giant mechanical towing hooks of a customs checkpoint. Crew in pressure helmets haul it free on tethers
+    as the whole convoy swings around to turn back, and a customs officer on a floating platform writes on his clipboard.
+  jobs:
+    krea2: 81128
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-d2-concord-personhood-resident-petition-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'Person, Property, or Sofa: Let Mara and the residents file the correction themselves (failure)'
+  asset: game-of-captains/consequences/warp-d2-concord-personhood-resident-petition-failure
+  size: 1344x768
+  seed: 2041222
+  prompt_prose: Inside a vast pale marble immigration hall built in tiers around a giant brass treaty engine of
+    gears and pistons, where residents in work clothes stand on tall wooden warehouse shelves with brown paper inventory
+    tags tied to their wrists. Mara, a tired middle-aged woman in a grey cardigan with a brown paper inventory tag
+    tied to her wrist, stands before a towering judge's bench holding a single stamped sheet of paper against her
+    chest. Behind her an endless queue of tagged residents winds through the hall and out the doors, and union members
+    carry in tall stacks of folding chairs, thermoses and bedrolls for a very long wait.
+  jobs:
+    krea2: 81129
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-d2-concord-personhood-audit-the-index-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'Person, Property, or Sofa: Expose the treaty indexing error with independent witnesses (failure)'
+  asset: game-of-captains/consequences/warp-d2-concord-personhood-audit-the-index-failure
+  size: 1344x768
+  seed: 2041223
+  prompt_prose: Inside a vast pale marble immigration hall built in tiers around a giant brass treaty engine of
+    gears and pistons, where residents in work clothes stand on tall wooden warehouse shelves with brown paper inventory
+    tags tied to their wrists. On a lectern lies an enormous bronze-bound treaty book with one page torn out at
+    the stub, and officials in grey suits gesture at the gap with satisfaction. Mara, a tired middle-aged woman
+    in a grey cardigan with a brown paper inventory tag tied to her wrist, is escorted back toward a warehouse shelf
+    by a small yellow forklift, her arms folded and her chin raised, facing away from it.
+  jobs:
+    krea2: 81130
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-d2-concord-personhood-sofa-guardianship-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'Person, Property, or Sofa: Accept guardianship over eleven thousand citizens to free them now (failure)'
+  asset: game-of-captains/consequences/warp-d2-concord-personhood-sofa-guardianship-failure
+  size: 1344x768
+  seed: 2041224
+  prompt_prose: Inside a vast pale marble immigration hall built in tiers around a giant brass treaty engine of
+    gears and pistons, where residents in work clothes stand on tall wooden warehouse shelves with brown paper inventory
+    tags tied to their wrists. Residents stand stranded on a narrow plank catwalk strung between two towering inventory
+    shelves, looking down with their bags. Mara, a tired middle-aged woman in a grey cardigan with a brown paper
+    inventory tag tied to her wrist, waits at a closed transport ticket gate with an empty wallet in her hand. Beside
+    a very long scarlet velvet couch with rolled armrests, deep button-tufted cushions and four short brass feet,
+    floating inside a thin clear bubble with a faint pale-blue rim, an official bows and offers a giant ornamental
+    brass key on a velvet cushion.
+  jobs:
+    krea2: 81131
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-d3-sesh-backup-rights-backup-assembly-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'Four Hundred Originals: Fund a backup assembly to choose its own protected evacuation (failure)'
+  asset: game-of-captains/consequences/warp-d3-sesh-backup-rights-backup-assembly-failure
+  size: 1344x768
+  seed: 2041225
+  prompt_prose: Inside a huge disused orbital factory with rusted assembly arms and cold white work lights, hundreds
+    of identical small boxy robots with single green lamp eyes hold small brown suitcases. A single small ferry
+    packed with boxy robots pulls away from the airlock into space, as giant steel docking clamps close over the
+    remaining airlock. A man in a slim navy suit taps his tablet. Hundreds of robots sit down on the factory floor
+    in long rows, arms folded on top of their suitcases.
+  jobs:
+    krea2: 81132
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-d3-sesh-backup-rights-continuity-audit-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'Four Hundred Originals: Audit the deletion order and establish independent personhood (failure)'
+  asset: game-of-captains/consequences/warp-d3-sesh-backup-rights-continuity-audit-failure
+  size: 1344x768
+  seed: 2041226
+  prompt_prose: Inside a huge disused orbital factory with rusted assembly arms and cold white work lights, hundreds
+    of identical small boxy robots with single green lamp eyes hold small brown suitcases. At a high bench a judge
+    in grey robes raises one palm to turn back a row of boxy robots waiting at the witness stand, beneath a large
+    glowing red timer dial on the wall. One small robot holds a blue necktie up against its boxy chest, while a
+    lawyer in a sharp pinstriped suit offers it a second tie with a smirk.
+  jobs:
+    krea2: 81133
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-d3-sesh-backup-rights-promote-every-copy-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'Four Hundred Originals: Appoint all four hundred backups as directors and block the merger (failure)'
+  asset: game-of-captains/consequences/warp-d3-sesh-backup-rights-promote-every-copy-failure
+  size: 1344x768
+  seed: 2041227
+  prompt_prose: Inside a huge disused orbital factory with rusted assembly arms and cold white work lights, hundreds
+    of identical small boxy robots with single green lamp eyes hold small brown suitcases. Security guards in black
+    seal an executive floor behind sliding steel doors, and hundreds of boxy robots stand frozen inside under blinking
+    orange warning lights. A single small robot squeezes out through a wall vent clutching a bundle of papers and
+    runs across the floor toward a very long scarlet velvet couch with rolled armrests, deep button-tufted cushions
+    and four short brass feet, floating inside a thin clear bubble with a faint pale-blue rim, waiting beyond the
+    open airlock.
+  jobs:
+    krea2: 81134
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e1-permission-to-leave-consult-affected-worlds-success
+  lane: krea2
+  entity: encounter-outcome
+  title: 'Permission to Leave: Invite affected communities to negotiate a shorter hearing (success)'
+  asset: game-of-captains/consequences/warp-e1-permission-to-leave-consult-affected-worlds-success
+  size: 1344x768
+  seed: 2041228
+  prompt_prose: 'In a round hearing room built into the rim of a giant ring-shaped stone jump gate glowing violet,
+    Mara, a tired middle-aged woman in a grey cardigan with a brown paper inventory tag tied to her wrist, brings
+    down a brass stamp on the last page of a thick permit at a long table. Around her sit delegates of many species:
+    a convoy mother in a quilted coat, a rock-skinned planetary envoy, and a single living book hovering on a ribbon,
+    several with arms folded. Through the window a very long scarlet velvet couch with rolled armrests, deep button-tufted
+    cushions and four short brass feet, floating inside a thin clear bubble with a faint pale-blue rim, waits at
+    the mouth of the gate.'
+  jobs:
+    krea2: 81135
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e1-permission-to-leave-consult-affected-worlds-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'Permission to Leave: Invite affected communities to negotiate a shorter hearing (failure)'
+  asset: game-of-captains/consequences/warp-e1-permission-to-leave-consult-affected-worlds-failure
+  size: 1344x768
+  seed: 2041229
+  prompt_prose: A half-empty hearing room at the rim of a giant ring-shaped stone jump gate glowing violet, with
+    many chairs still waiting for delegates. A gate accountant in a green eyeshade points at a large grey boulder
+    set on the signing table in place of a delegate, while Mara, a tired middle-aged woman in a grey cardigan with
+    a brown paper inventory tag tied to her wrist, keeps her pen capped. Through the window a very long scarlet
+    velvet couch with rolled armrests, deep button-tufted cushions and four short brass feet, floating inside a
+    thin clear bubble with a faint pale-blue rim, is diverted into a slow service lane of little traffic buoys,
+    piled with bundles of petitions tied with string.
+  jobs:
+    krea2: 81136
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e1-permission-to-leave-audit-the-register-success
+  lane: krea2
+  entity: encounter-outcome
+  title: 'Permission to Leave: Audit the registry before anyone signs a departure permit (success)'
+  asset: game-of-captains/consequences/warp-e1-permission-to-leave-audit-the-register-success
+  size: 1344x768
+  seed: 2041230
+  prompt_prose: In a registry office beside a giant ring-shaped stone jump gate glowing violet, Mox-9, a slim silver
+    android with transparent chest plates over blue wiring, one round eye with a blue lid and one with an orange
+    lid, and a white pin badge on the chest, pins sixteen identical forged complaint forms in a row on a corkboard,
+    red strings running from each form to a crowd of mismatched empty office chairs. A legal clerk in a waistcoat
+    hands over a small brass passage token, and through the window the gate ring blazes open.
+  jobs:
+    krea2: 81137
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e1-permission-to-leave-audit-the-register-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'Permission to Leave: Audit the registry before anyone signs a departure permit (failure)'
+  asset: game-of-captains/consequences/warp-e1-permission-to-leave-audit-the-register-failure
+  size: 1344x768
+  seed: 2041231
+  prompt_prose: Night beside the closed ring of a giant ring-shaped stone jump gate glowing violet in dim light.
+    The crew sleeps under blankets on a very long scarlet velvet couch with rolled armrests, deep button-tufted
+    cushions and four short brass feet, floating inside a thin clear bubble with a faint pale-blue rim, while Mox-9,
+    a slim silver android with transparent chest plates over blue wiring, one round eye with a blue lid and one
+    with an orange lid, and a white pin badge on the chest, sits awake at a folding table walled in by towering
+    stacks of nested appeal folders, one hand resting flat on a shredder it refuses to switch on. A row of cheerful
+    green boarding lamps glows above the shut gate.
+  jobs:
+    krea2: 81138
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e1-permission-to-leave-cross-without-permit-success
+  lane: krea2
+  entity: encounter-outcome
+  title: 'Permission to Leave: Push the couch through the gate using its shield (success)'
+  asset: game-of-captains/consequences/warp-e1-permission-to-leave-cross-without-permit-success
+  size: 1344x768
+  seed: 2041232
+  prompt_prose: Deep space at the edge of the last star chart, where a giant ring-shaped stone jump gate glowing
+    violet opens. Pell, a short stocky red-skinned man with a shaved scalp, dark freckles and one steel prosthetic
+    forearm, in oil-stained grey coveralls, with a palm-sized brass wind-up beetle on his shoulder, steers a very
+    long scarlet velvet couch with rolled armrests, deep button-tufted cushions and four short brass feet, floating
+    inside a thin clear bubble with a faint pale-blue rim, through the ring just behind a sweeping white searchlight
+    beam. On the far side a huge public screen shows the black silhouette of a captain, and a long line of merchant
+    ships noses forward behind the couch.
+  jobs:
+    krea2: 81139
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e1-permission-to-leave-cross-without-permit-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'Permission to Leave: Push the couch through the gate using its shield (failure)'
+  asset: game-of-captains/consequences/warp-e1-permission-to-leave-cross-without-permit-failure
+  size: 1344x768
+  seed: 2041233
+  prompt_prose: At the mouth of a giant ring-shaped stone jump gate glowing violet, a very long scarlet velvet couch
+    with rolled armrests, deep button-tufted cushions and four short brass feet, floating inside a thin clear bubble
+    with a faint pale-blue rim, rams a nearly invisible toll barrier that ripples with violet light across the opening.
+    Behind it a small trailing service pod has burst, sending cargo crates tumbling into space, and crew in pressure
+    helmets chase them with long nets while hovering camera drones film the crash.
+  jobs:
+    krea2: 81140
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e2-last-orders-open-pocket-rooms-success
+  lane: krea2
+  entity: encounter-outcome
+  title: 'A Table for Everyone: Lend the couch’s miniaturized rooms to consenting guests (success)'
+  asset: game-of-captains/consequences/warp-e2-last-orders-open-pocket-rooms-success
+  size: 1344x768
+  seed: 2041234
+  prompt_prose: Inside the Serendipity bar, in a casino built on the shoulder of a living planet-sized cobalt-blue
+    giant, crowded with refugees in patched coats and sleeping bags, three cozy little rooms with lamps and quilts
+    unfold like dollhouses behind the backrest of a very long scarlet velvet couch with rolled armrests, deep button-tufted
+    cushions and four short brass feet, floating inside a thin clear bubble with a faint pale-blue rim. Refugee
+    households carry their bags inside. At the brass counter Barkeep Vox, a stout humanoid tardigrade with a plump
+    wrinkled grey-beige segmented body, a round snout, small black eyes and stubby clawed hands, wearing a brown
+    leather apron, writes in an intake ledger, and the dance floor glows as spare gravity swirls through it, lifting
+    a few floating glasses.
+  jobs:
+    krea2: 81141
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e2-last-orders-open-pocket-rooms-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'A Table for Everyone: Lend the couch’s miniaturized rooms to consenting guests (failure)'
+  asset: game-of-captains/consequences/warp-e2-last-orders-open-pocket-rooms-failure
+  size: 1344x768
+  seed: 2041235
+  prompt_prose: Inside the Serendipity bar, in a casino built on the shoulder of a living planet-sized cobalt-blue
+    giant, crowded with refugees in patched coats and sleeping bags, a pocket room unfolds behind the couch into
+    a cramped closet packed with humming brass gravity coils that spark and tilt. Guests hurry out carrying their
+    bags as two decks of the bar dim under amber emergency lamps. Barkeep Vox, a stout humanoid tardigrade with
+    a plump wrinkled grey-beige segmented body, a round snout, small black eyes and stubby clawed hands, wearing
+    a brown leather apron, presses a stubby claw to a cracked gravity gauge and looks up wearily.
+  jobs:
+    krea2: 81142
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e2-last-orders-broker-neutral-exit-success
+  lane: krea2
+  entity: encounter-outcome
+  title: 'A Table for Everyone: Ask Vox and Serendipity to agree on voluntary exits (success)'
+  asset: game-of-captains/consequences/warp-e2-last-orders-broker-neutral-exit-success
+  size: 1344x768
+  seed: 2041236
+  prompt_prose: At dawn in the Serendipity bar on the shoulder of a living cobalt-blue giant, Barkeep Vox, a stout
+    humanoid tardigrade with a plump wrinkled grey-beige segmented body, a round snout, small black eyes and stubby
+    clawed hands, wearing a brown leather apron, sits at one end of the long brass counter and the bar's own glowing
+    pink wall pulses warmly at the other, with an old jukebox between them blinking its lights. Refugees with small
+    paper vouchers walk calmly down a softly lit departure corridor.
+  jobs:
+    krea2: 81143
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e2-last-orders-broker-neutral-exit-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'A Table for Everyone: Ask Vox and Serendipity to agree on voluntary exits (failure)'
+  asset: game-of-captains/consequences/warp-e2-last-orders-broker-neutral-exit-failure
+  size: 1344x768
+  seed: 2041237
+  prompt_prose: In the crowded Serendipity bar on the shoulder of a living cobalt-blue giant, the heavy brass exit
+    door slams shut with a pulse of pink light while Barkeep Vox, a stout humanoid tardigrade with a plump wrinkled
+    grey-beige segmented body, a round snout, small black eyes and stubby clawed hands, wearing a brown leather
+    apron, tugs it back open with a big iron key. A long line of tired refugees with bags waits at the desk watching
+    them, and beyond the window ships with empty lit cabins drift away.
+  jobs:
+    krea2: 81144
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e2-last-orders-declare-open-sanctuary-success
+  lane: krea2
+  entity: encounter-outcome
+  title: 'A Table for Everyone: Broadcast Serendipity as sanctuary to the entire sector (success)'
+  asset: game-of-captains/consequences/warp-e2-last-orders-declare-open-sanctuary-success
+  size: 1344x768
+  seed: 2041238
+  prompt_prose: The docking ring of a casino on the shoulder of a living planet-sized cobalt-blue giant, packed
+    with small ships unloading blankets and oxygen tanks. A great crowd floats gently in a shimmering gravity field
+    that holds everyone together, as reporters with camera drones push in. Barkeep Vox, a stout humanoid tardigrade
+    with a plump wrinkled grey-beige segmented body, a round snout, small black eyes and stubby clawed hands, wearing
+    a brown leather apron, hangs a hand-stitched cloth heart above the bar door, while dark creditor ships wait
+    at a distance with searchlights.
+  jobs:
+    krea2: 81145
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e2-last-orders-declare-open-sanctuary-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'A Table for Everyone: Broadcast Serendipity as sanctuary to the entire sector (failure)'
+  asset: game-of-captains/consequences/warp-e2-last-orders-declare-open-sanctuary-failure
+  size: 1344x768
+  seed: 2041239
+  prompt_prose: Inside the casino on a living cobalt-blue giant, creditor inspectors in dark uniforms roll heavy
+    shutters down over two docking bays. The refugee crowd squeezes into a single trembling corridor whose walls
+    quiver with unstable gravity. Barkeep Vox, a stout humanoid tardigrade with a plump wrinkled grey-beige segmented
+    body, a round snout, small black eyes and stubby clawed hands, wearing a brown leather apron, yanks the plug
+    of a broadcast microphone, and through a porthole a very long scarlet velvet couch with rolled armrests, deep
+    button-tufted cushions and four short brass feet, floating inside a thin clear bubble with a faint pale-blue
+    rim, escorts a small shuttle away into space.
+  jobs:
+    krea2: 81146
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e3-floor-twelve-organize-floor-votes-success
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Exit Clause: Help the performers reach every floor and vote privately (success)'
+  asset: game-of-captains/consequences/warp-e3-floor-twelve-organize-floor-votes-success
+  size: 1344x768
+  seed: 2041240
+  prompt_prose: Up a tower of twelve stacked floating stone platforms lit by stadium floodlights, a small brass
+    lift cage unfolds from behind the backrest of a very long scarlet velvet couch with rolled armrests, deep button-tufted
+    cushions and four short brass feet, floating inside a thin clear bubble with a faint pale-blue rim, carrying
+    wooden ballot boxes between platforms. Former rival contestants in hospital scrubs count paper ballots together
+    at a folding table as the elimination floodlights switch off one by one. Rue, a tall dark-brown-skinned adult
+    with long silver braids and thin angular glasses in a tan wrap robe with a lopsided collar, speaks to a puzzled
+    audience member with a raised hand.
+  jobs:
+    krea2: 81147
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e3-floor-twelve-organize-floor-votes-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Exit Clause: Help the performers reach every floor and vote privately (failure)'
+  asset: game-of-captains/consequences/warp-e3-floor-twelve-organize-floor-votes-failure
+  size: 1344x768
+  seed: 2041241
+  prompt_prose: On the tenth level of a tower of twelve stacked floating stone platforms lit by stadium floodlights,
+    the brass lift stops at a velvet rope where an elevator inspector in a peaked cap guards a glowing golden exit
+    door. A contestant in scrubs races up a transparent ladder with a late ballot box, while contestants on the
+    platforms below link arms in a calm strike line and a vendor cart sells cheerful souvenir mugs.
+  jobs:
+    krea2: 81149
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e3-floor-twelve-challenge-contract-success
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Exit Clause: Challenge the sponsor contract in the contestants’ names (success)'
+  asset: game-of-captains/consequences/warp-e3-floor-twelve-challenge-contract-success
+  size: 1344x768
+  seed: 2041242
+  prompt_prose: On a platform of a tower of twelve stacked floating stone platforms lit by stadium floodlights,
+    Mox-9, a slim silver android with transparent chest plates over blue wiring, one round eye with a blue lid and
+    one with an orange lid, and a white pin badge on the chest, reads aloud from an enormous unrolled paper contract
+    that trails down three levels. A lawyer dressed as a costumed background extra points at one line, and the camera
+    ring of the Showrunner, a floating ring of twelve rectangular black studio cameras around a glowing red lamp
+    with brass loudspeaker horns hanging below the ring, turns toward a plain grey screen. Injured contestants rest
+    on cots nearby with arms in slings.
+  jobs:
+    krea2: 81150
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e3-floor-twelve-challenge-contract-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Exit Clause: Challenge the sponsor contract in the contestants’ names (failure)'
+  asset: game-of-captains/consequences/warp-e3-floor-twelve-challenge-contract-failure
+  size: 1344x768
+  seed: 2041243
+  prompt_prose: Across every level of a tower of twelve stacked floating stone platforms lit by stadium floodlights,
+    contestants in hospital scrubs sit silently on the stone with their arms folded while the Showrunner, a floating
+    ring of twelve rectangular black studio cameras around a glowing red lamp with brass loudspeaker horns hanging
+    below the ring, keeps filming them. Mox-9, a slim silver android with transparent chest plates over blue wiring,
+    one round eye with a blue lid and one with an orange lid, and a white pin badge on the chest, hands out small
+    hand-sewn booklets, and rows of audience seats below sit half empty beside a ticket booth with its shutter pulled
+    halfway down.
+  jobs:
+    krea2: 81152
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e3-floor-twelve-cut-broadcast-power-success
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Exit Clause: Cut the arena broadcast and escort everyone out by force (success)'
+  asset: game-of-captains/consequences/warp-e3-floor-twelve-cut-broadcast-power-success
+  size: 1344x768
+  seed: 2041244
+  prompt_prose: At the base of a tower of twelve stacked floating stone platforms lit by stadium floodlights, Pell,
+    a short stocky red-skinned man with a shaved scalp, dark freckles and one steel prosthetic forearm, in oil-stained
+    grey coveralls, with a palm-sized brass wind-up beetle on his shoulder, severs a thick glowing sponsor cable
+    with bolt cutters, while a second cable snakes out of a rear pocket of a very long scarlet velvet couch with
+    rolled armrests, deep button-tufted cushions and four short brass feet, floating inside a thin clear bubble
+    with a faint pale-blue rim, to power humming emergency pumps. Contestants in scrubs walk together toward a tall
+    open exit door, some hugging the crew and others arguing with clenched fists.
+  jobs:
+    krea2: 81153
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e3-floor-twelve-cut-broadcast-power-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Exit Clause: Cut the arena broadcast and escort everyone out by force (failure)'
+  asset: game-of-captains/consequences/warp-e3-floor-twelve-cut-broadcast-power-failure
+  size: 1344x768
+  seed: 2041245
+  prompt_prose: On a dark platform of a tower of twelve stacked floating stone platforms lit by stadium floodlights,
+    a snapped cable whips sparks across the stone. The bubble of a very long scarlet velvet couch with rolled armrests,
+    deep button-tufted cushions and four short brass feet, floating inside a thin clear bubble with a faint pale-blue
+    rim, stretches outward around a cluster of trapped performers in scrubs, who cross the dark arena in single
+    file as technicians climb ladders to restore the floodlights. The Showrunner, a floating ring of twelve rectangular
+    black studio cameras around a glowing red lamp with brass loudspeaker horns hanging below the ring, films everything,
+    red lamp blazing.
+  jobs:
+    krea2: 81155
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e7-lantern-inquiry-publish-unedited-testimony-success
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Witnesses Have Questions: Publish the full testimony with witnesses controlling their names (success)'
+  asset: game-of-captains/consequences/warp-e7-lantern-inquiry-publish-unedited-testimony-success
+  size: 1344x768
+  seed: 2041246
+  prompt_prose: In an abandoned domed observatory inside a grey asteroid, converted into a public hearing chamber
+    with rows of folding chairs and witnesses of many species, witnesses sit inside the bubble of a very long scarlet
+    velvet couch with rolled armrests, deep button-tufted cushions and four short brass feet, floating inside a
+    thin clear bubble with a faint pale-blue rim, parked in the middle of the floor, marking up stacks of pages
+    with pencils. Soft glowing panels of light fan out across the dome ceiling above them. A captain in a long coat
+    sits cross-legged on the floor, and an admiral in a white uniform with gold braid shouts while the clerk raises
+    a calm hand.
+  jobs:
+    krea2: 81156
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e7-lantern-inquiry-publish-unedited-testimony-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Witnesses Have Questions: Publish the full testimony with witnesses controlling their names (failure)'
+  asset: game-of-captains/consequences/warp-e7-lantern-inquiry-publish-unedited-testimony-failure
+  size: 1344x768
+  seed: 2041247
+  prompt_prose: In an abandoned domed observatory inside a grey asteroid, converted into a public hearing chamber
+    with rows of folding chairs and witnesses of many species, a brass translator machine flashes three faint portraits
+    onto the dome by mistake, and a captain in a long coat hauls its broadcast lever down. Crew members guide three
+    hooded witnesses out through a side door, as a small round-eyed alien stenographer with a tiny typing machine
+    hands each of them a sealed envelope.
+  jobs:
+    krea2: 81158
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e7-lantern-inquiry-audit-captain-log-success
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Witnesses Have Questions: Commission an independent audit of the captain’s own log (success)'
+  asset: game-of-captains/consequences/warp-e7-lantern-inquiry-audit-captain-log-success
+  size: 1344x768
+  seed: 2041248
+  prompt_prose: In an abandoned domed observatory inside a grey asteroid, converted into a public hearing chamber
+    with rows of folding chairs and witnesses of many species, investigators at a long table set a slim gilded captain's
+    logbook beside towering stacks of local repair records and photographs of neighbors rebuilding their homes.
+    An old printing press beside them turns out thick second-edition volumes, and a clerk pins a little ribbon rosette
+    onto the armrest of a very long scarlet velvet couch with rolled armrests, deep button-tufted cushions and four
+    short brass feet, floating inside a thin clear bubble with a faint pale-blue rim.
+  jobs:
+    krea2: 81159
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e7-lantern-inquiry-audit-captain-log-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Witnesses Have Questions: Commission an independent audit of the captain’s own log (failure)'
+  asset: game-of-captains/consequences/warp-e7-lantern-inquiry-audit-captain-log-failure
+  size: 1344x768
+  seed: 2041249
+  prompt_prose: In an abandoned domed observatory inside a grey asteroid, converted into a public hearing chamber
+    with rows of folding chairs and witnesses of many species, an audit terminal throws a glittering map of tiny
+    lights onto the wall of the public gallery, and a captain in a long coat yanks out its power cable as the crowd
+    raises cameras. Investigators wrap the terminal in grey evidence cloth while a delegate points accusingly and
+    a former passenger steps between them.
+  jobs:
+    krea2: 81160
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e7-lantern-inquiry-demand-immediate-verdict-success
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Witnesses Have Questions: Demand a verdict now and offer the couch as collateral (success)'
+  asset: game-of-captains/consequences/warp-e7-lantern-inquiry-demand-immediate-verdict-success
+  size: 1344x768
+  seed: 2041250
+  prompt_prose: In an abandoned domed observatory inside a grey asteroid, converted into a public hearing chamber
+    with rows of folding chairs and witnesses of many species, a very long scarlet velvet couch with rolled armrests,
+    deep button-tufted cushions and four short brass feet, floating inside a thin clear bubble with a faint pale-blue
+    rim, sits parked in the center aisle with a captain in a long coat standing beside it, one open hand held out
+    toward the delegates. The room is silent. the inquiry chair, an older woman in a pilot's jacket with reading
+    glasses and a thick bound logbook, leans forward over her table, and an archivist ties a ribbon of brass evidence
+    tags around one rolled armrest.
+  jobs:
+    krea2: 81161
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: warp-e7-lantern-inquiry-demand-immediate-verdict-failure
+  lane: krea2
+  entity: encounter-outcome
+  title: 'The Witnesses Have Questions: Demand a verdict now and offer the couch as collateral (failure)'
+  asset: game-of-captains/consequences/warp-e7-lantern-inquiry-demand-immediate-verdict-failure
+  size: 1344x768
+  seed: 2041251
+  prompt_prose: In an abandoned domed observatory inside a grey asteroid, converted into a public hearing chamber
+    with rows of folding chairs and witnesses of many species, a very long scarlet velvet couch with rolled armrests,
+    deep button-tufted cushions and four short brass feet, floating inside a thin clear bubble with a faint pale-blue
+    rim, sits impounded under heavy chains and a big red wax seal, its bubble swelled so wide that the rows of delegates,
+    the inquiry chair, an older woman in a pilot's jacket with reading glasses and a thick bound logbook, and a
+    small round-eyed alien stenographer with a tiny typing machine are all now inside it. Emergency engineers in
+    orange coveralls adjust brass valves, and a captain in a long coat hands fuel canisters to a bailiff.
+  jobs:
+    krea2: 81162
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null

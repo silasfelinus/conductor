@@ -1,0 +1,199 @@
+# Downward Mobility (shifting-desks) per-ending achievement badges, roadmap t-041 ("unique illustrated ending hero
+# artwork and linked achievement badges for all endings"). Silas, 2026-12-04: "submit new art" for missing slots.
+# Generated internal art is pre-approved (docs/agents/project-art.md).
+#
+# GAP (kind_robots origin/main f2349327): 11 endings in utils/shiftingDesks/endings.json, all with ending hero art.
+# Only three have a per-ending achievement in utils/achievements/catalog/main/shifting-desks.ts:
+# employee-of-the-month (milestone), the-kind-rewrite and posthumous-affairs (ENDING_ACHIEVEMENTS in
+# utils/shiftingDesks/achievements.ts). The eight below have no badge.
+#
+# CONVENTIONS copied from the live badge art (ArtImages 247438-247440, 270376-270389, designer achievement-catalog,
+# rendered by kind_robots scripts/generate_achievement_art.ts, not by a Conductor ledger): Krea 2, 1024x1024 square, steps 8, cfg 1,
+# per-subject negative "readable text, caption, watermark, signature, logo, UI, frame, border", prompt = one specific scene that
+# lands the ending's punchline + the catalog's shared STYLE sentence (verbatim below as the lane suffix, which ends
+# "centered emblem composition, every surface bare and unmarked"). No lettering: the live badges carry none.
+# Each prompt is the ending's epilogue punchline as a physical moment, distinct from that ending's hero art.
+#
+# WIRING (not done here; code change in kind_robots): add eight catalog entries (key = ending id, tier 3 like the
+# other ending badges) with artPrompt = the prose below + STYLE, add the eight ending ids to ENDING_ACHIEVEMENTS, then
+# attach the keeper ArtImage of each row to its Achievement record (imagePath/artImageId) before
+# generate:achievement-art runs, or that script will queue its own render for every new row without an image.
+# Private until wired.
+round: shifting-desks-ending-badges-2026-12-04
+project_slug: shifting-desks
+designer: Shifting Desks ending badges (t-041)
+task: t-041
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2, Downward Mobility achievement badge
+  engine: krea2
+  prompt: prose
+  steps: 8
+  cfg: 1
+  suffix: Mid-century corporate safety-manual illustration crossed with a retro-futurist beige office, screen-printed
+    gouache with halftone grain, flat confident shapes and crisp silhouettes, limited palette of manila, carbon-paper
+    blue, safety orange, fluorescent-tube green and oxblood, centered emblem composition, every surface bare and
+    unmarked.
+subjects:
+- key: badge-promoted-to-management
+  lane: krea2
+  entity: achievement
+  title: Promoted to Management
+  asset: shifting-desks/achievements/promoted-to-management
+  achievement_code: shifting-desks-promoted-to-management
+  source_ref: kind_robots utils/shiftingDesks/endings.json endings[promoted-to-management].epilogue
+  size: 1024x1024
+  seed: 4120401
+  negative: readable text, caption, watermark, signature, logo, UI, frame, border
+  prompt_prose: A newly promoted supervisor in a crisp grey three-piece suit and rimless glasses sits at the head
+    of a long oxblood review table under one hanging lamp, smiling a polite smile that stops just short of the eyes,
+    while across the table sits a nervous new hire in a beige uniform who is the supervisor's exact younger double,
+    both holding identical thick manila folders.
+  jobs:
+    krea2: 81100
+  art:
+    krea2:
+      status: HTTP502
+      art_image_id: null
+- key: badge-escape-through-the-ducts
+  lane: krea2
+  entity: achievement
+  title: Escape Through the Ducts
+  asset: shifting-desks/achievements/escape-through-the-ducts
+  achievement_code: shifting-desks-escape-through-the-ducts
+  source_ref: kind_robots utils/shiftingDesks/endings.json endings[escape-through-the-ducts].epilogue
+  size: 1024x1024
+  seed: 4120402
+  negative: readable text, caption, watermark, signature, logo, UI, frame, border
+  prompt_prose: A dusty office worker in damp beige socks hauls themself up out of a round storm drain at the edge
+    of a parking lot at dawn in gentle rain, one hand gripping a pair of polished office shoes, the lifted iron
+    drain cover tipped beside them, a lone bus stop shelter glowing warm just ahead.
+  jobs:
+    krea2: 81101
+  art:
+    krea2:
+      status: HTTP502
+      art_image_id: null
+- key: badge-roach-union-general-strike
+  lane: krea2
+  entity: achievement
+  title: Roach Union General Strike
+  asset: shifting-desks/achievements/roach-union-general-strike
+  achievement_code: shifting-desks-roach-union-general-strike
+  source_ref: kind_robots utils/shiftingDesks/endings.json endings[roach-union-general-strike].epilogue
+  size: 1024x1024
+  seed: 4120403
+  negative: readable text, caption, watermark, signature, logo, UI, frame, border
+  prompt_prose: A seven-foot cockroach in a cable-knit cardigan and reading glasses presses one careful claw print
+    onto a long contract at a folding table, a ring of small cockroaches marching around him in a tidy picket circle
+    with tiny blank picket signs, and in a mouse hole in the baseboard a small cockroach sits in a miniature dentist's
+    chair under a tiny lamp, beaming.
+  jobs:
+    krea2: 81102
+  art:
+    krea2:
+      status: HTTP502
+      art_image_id: null
+- key: badge-society-coup
+  lane: krea2
+  entity: achievement
+  title: Society Coup
+  asset: shifting-desks/achievements/society-coup
+  achievement_code: shifting-desks-society-coup
+  source_ref: kind_robots utils/shiftingDesks/endings.json endings[society-coup].epilogue
+  size: 1024x1024
+  seed: 4120404
+  negative: readable text, caption, watermark, signature, logo, UI, frame, border
+  prompt_prose: Seen from directly above, a perfectly round boardroom with a dark round table where mismatched people
+    in cardigans, lab coats and a janitor's coverall all raise their hands in a vote, a red stapler and an old chrome
+    coffee machine set like trophies at the table's center, and one puzzled new member squeezed into a chair against
+    the smoothly curved wall, looking around for a corner.
+  jobs:
+    krea2: 81103
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: badge-whistleblower
+  lane: krea2
+  entity: achievement
+  title: Whistleblower
+  asset: shifting-desks/achievements/whistleblower
+  achievement_code: shifting-desks-whistleblower
+  source_ref: kind_robots utils/shiftingDesks/endings.json endings[whistleblower].epilogue
+  size: 1024x1024
+  seed: 4120405
+  negative: readable text, caption, watermark, signature, logo, UI, frame, border
+  prompt_prose: A calm Black office worker stands on the curb outside the campus gate at dusk hugging a dented round
+    film tin to their chest, a loose curl of film spilling from it, two apologetic security guards behind them tipping
+    their caps, and every break-room window of the modernist building beyond flickering with the same pale projector
+    glow.
+  jobs:
+    krea2: 81104
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: badge-early-retirement
+  lane: krea2
+  entity: achievement
+  title: Early Retirement
+  asset: shifting-desks/achievements/early-retirement
+  achievement_code: shifting-desks-early-retirement
+  source_ref: kind_robots utils/shiftingDesks/endings.json endings[early-retirement].epilogue
+  size: 1024x1024
+  seed: 4120406
+  negative: readable text, caption, watermark, signature, logo, UI, frame, border
+  prompt_prose: A contented older retiree in a wide sunhat and a beige cardigan reclines in a striped deck chair
+    facing a wall painted with a tropical island at sunset, a bow-tied steward offering a drink with a tiny paper
+    umbrella, and set right into the painted sea a pair of closed brass elevator doors with a single round call
+    button glowing.
+  jobs:
+    krea2: 81105
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: badge-position-eliminated
+  lane: krea2
+  entity: achievement
+  title: Position Eliminated
+  asset: shifting-desks/achievements/position-eliminated
+  achievement_code: shifting-desks-position-eliminated
+  source_ref: kind_robots utils/shiftingDesks/endings.json endings[position-eliminated].epilogue
+  size: 1024x1024
+  seed: 4120407
+  negative: readable text, caption, watermark, signature, logo, UI, frame, border
+  prompt_prose: Close on a wire tray at the end of a long marble security desk at dawn, holding a single employee
+    badge whose photo has been scribbled over in dark pencil, three soft curls of warm steam rising from it, a new
+    hire's hand in a crisp cuff reaching in to pick it up, and far behind two cheerful movers rolling away a bare
+    empty desk.
+  jobs:
+    krea2: 81106
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
+- key: badge-permanent-adjournment
+  lane: krea2
+  entity: achievement
+  title: Permanently Adjourned
+  asset: shifting-desks/achievements/permanent-adjournment
+  achievement_code: shifting-desks-permanent-adjournment
+  source_ref: kind_robots utils/shiftingDesks/endings.json endings[permanent-adjournment].epilogue
+  size: 1024x1024
+  seed: 4120408
+  negative: readable text, caption, watermark, signature, logo, UI, frame, border
+  prompt_prose: A cutaway of a brass elevator shaft with the car hanging halfway between two lit floors, inside
+    it a small patient employee sits alone in a single waiting-room chair with hands folded on their knees, an enormous
+    stopped brass clock filling the shaft wall above them with both hands frozen just before the top.
+  jobs:
+    krea2: 81107
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null
