@@ -1693,10 +1693,7 @@ tasks:
   - id: t-103
     milestone: m8
     title: "Hedgehog Crossing depth slice 2: Leg 1 and the scrolling engine"
-    status: review
-    owner: worker
-    claimed_by: 20261204T214900Z-krarcade-t103-28bc
-    claimed_at: '2026-12-04T21:49:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-102
@@ -1719,7 +1716,9 @@ tasks:
       Kind Robots #6378 merged at eab8dc7230ad28af1906c17b281e0e6bb367f2cf. All 17 substantive final-head checks passed; optional autofix skipped. Market Day flock, safe warning and crate escorts landed. Big Crossings, Pantry, region saves and full run QA remain.
 
       worker/kr-arcade-t103-journey-28bc at 71ab50c2 implements 36-row continuous Ring Road and Fair using shared lane behaviours, two internal checkpoints, following hoglets, acorn currency, pantry purchases, versioned region-start saves and resume. Added real input checkpoint regression, pantry persistence and dedicated Chromium captures. Exact-head checks required. Distinct roundabout and carousel behavior, full pantry effects (lantern, sniffer and extra dash in regular crossings), and uninterrupted Big Crossing clear remain to verify or finish before done. No local runtime or production deploy verified. Return to ready if partial.
-    updated: '2026-12-04T21:52:00Z'
+
+      Kind Robots #6532 merged at 6a529d674d3415be45bfd92b1300f20494793c75 (exact head 66e4fae279202c2dc13e4f5a148570af0ec7ad08: 17 success, 1 skipped). Ring Road and Fair Big Crossing, checkpoints, acorn pantry and region saves landed. 2026-12-05 intent audit: task had stayed in review after the merge; returned to ready. Remaining per the note above: distinct roundabout and carousel behavior, full pantry effects in regular crossings and an uninterrupted Big Crossing clear. Production deployment unverified.
+    updated: '2026-12-05T01:58:00Z'
 
   - id: t-104
     milestone: m8
