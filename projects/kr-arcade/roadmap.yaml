@@ -2296,11 +2296,8 @@ tasks:
   - id: t-140
     milestone: m8
     title: "Seed Burst depth slice 5: The Flower Show"
-    status: review
-    owner: worker
-    claimed_by: 20261204T212300Z-krarcade-t140-7fa2
-    claimed_at: '2026-12-04T21:23:00Z'
-    updated: '2026-12-04T21:25:00Z'
+    status: ready
+    updated: '2026-12-05T01:17:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-139
@@ -2308,6 +2305,8 @@ tasks:
       CABINETS.md section 24, Seed Burst (Bomberman riff), slice 5 of 5: The Flower Show. The upgrade is "The Four Seasons Allotment". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug seed-burst). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
 
       worker/kr-arcade-t140-flower-7fa2 at 750eac4d adds local 2–4 seat Flower Show, eight arena gimmicks, colored tile ownership, two-second rival stuns with dropped seed, all three transferable spore curses, two-minute regulation followed by shrinking Last Bloom tiebreaker and results podium/rematch. Tour checkpoint and ranked score isolated. Registry blurb/howTo updated. Deterministic matches for all arena/seat combinations and specific cabinet Chromium captures at 390/768/1440 added. Exact-head CI and screenshot artifact pending; Conductor games.yaml final metadata update required after verified merge. No local execution or production deployment verified.
+
+      KR #6526 squash-merged as 0034c7ae; all 11 latest-head workflows passed, including Flower Show legal controls, all 8 arenas and 2-4 seats in real cabinet at 390/768/1440. Remaining acceptance closeout: verify original spec and update games.yaml metadata. Return ready until that is verified.
 
   - id: t-141
     milestone: m8

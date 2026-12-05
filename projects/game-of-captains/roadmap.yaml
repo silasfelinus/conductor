@@ -822,19 +822,18 @@ tasks:
   - id: t-050
     milestone: m5
     title: "Shared seeded multiplayer adapter and transport audit"
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     depends_on: []
     source: silas-2026-12-04
-    note: |-
-      Own the shared foundation in MULTIPLAYER-FOUNDATION.md. Audit Slime City PvP and Superfamous private views; ship a small reusable deterministic command/seat/view adapter and test fake games, hidden information, revisions and legal CPU actions. Share actual interface with Deepheart/t-020. No classic route or save changes.
+    note: >-
+      Own the shared foundation in MULTIPLAYER-FOUNDATION.md.
 
-      Shared pure match adapter, authenticated-seat command boundary, deterministic replay, idempotency, private views and mixed CPU/human test authored in kind_robots branch worker/game-of-captains-t-050-4fcab927 (c2f5c649). Transport reuse audit in docs/shared-multiplayer.md. CI required; database, inbox and server scheduling remain t-053 scope.
-    owner: worker
+      Full history: projects/game-of-captains/HISTORY.md#t-050
     claimed_by: 20261204T234000Z-couch-t050-4fcab927
     claimed_at: '2026-12-04T23:40:00Z'
-    updated: '2026-12-04T23:43:00Z'
+    updated: '2026-12-05T01:17:00Z'
 
   - id: t-051
     milestone: m5

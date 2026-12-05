@@ -888,3 +888,13 @@ the master switch; silent until a gesture; pauses when hidden.
 verifySpaceCouchSound.test.ts (9 checks) and a headless Chromium analyser probe (signal
 in every mood, mute and suspend) passed.
 <!-- note:end t-046 -->
+
+## t-050 — Shared seeded multiplayer adapter and transport audit
+
+<!-- note:begin t-050 -->
+Own the shared foundation in MULTIPLAYER-FOUNDATION.md. Audit Slime City PvP and Superfamous private views; ship a small reusable deterministic command/seat/view adapter and test fake games, hidden information, revisions and legal CPU actions. Share actual interface with Deepheart/t-020. No classic route or save changes.
+
+Shared pure match adapter, authenticated-seat command boundary, deterministic replay, idempotency, private views and mixed CPU/human test authored in kind_robots branch worker/game-of-captains-t-050-4fcab927 (c2f5c649). Transport reuse audit in docs/shared-multiplayer.md. CI required; database, inbox and server scheduling remain t-053 scope.
+
+KR #6544 squash-merged as 080f521b; all 11 latest-head workflows passed. Shared seeded adapter and transport reuse audit complete. Server persistence remains t-053.
+<!-- note:end t-050 -->
