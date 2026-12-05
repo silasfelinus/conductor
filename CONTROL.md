@@ -35,6 +35,12 @@ playtesting is the next phase, not a roadmap task; publication and creative sign
 separate approvals. Later fixes use `playtest_iteration: true`; never relabel unfinished build
 work.
 
+**New main-game defaults (2026-12-04 PT):** All newly requested full-length games inherit the
+[default new main-game roadmap contract](docs/agents/main-game-standard.md), including asynchronous
+multiplayer, CPU/friends, notifications, art-first single-screen launcher, Play nav, optional dashboard
+icon, launcher-linked admin feedback, tutorial, skins, audio, achievements, quests, scrapbook and global saves.
+Do not open retrofits for older completed games on this directive alone.
+
 **Completion (2026-11-26 PT):** Done means done. Completed tasks retain compact receipts and stable IDs; completed milestones collapse out of active work. Original directives and resolved feedback remain retrievable history, not routine TALKBACK or new tasks. Apply [completion lifecycle](docs/agents/completion-lifecycle.md) to all current roadmaps and future closes. Genuine gates and evidenced regressions remain actionable.
 
 **Creative focus portfolio (2026-10-21):** Weird Humboldt, Emperor of Dust, Zuzu Gamebook, Zuzu
@@ -62,6 +68,18 @@ product-types.yaml (pitch instead); when unsure, do less and escalate to needs-h
 ---
 
 ## Per-project direction  ← agents read the block for the project they're working on
+
+
+### checkmate-chaos  (software)
+
+**Direction (2026-12-04 PT):** New original chess/card deckbuilder, working title Checkmate & Chaos.
+Classic chess and Chess960, constructed point-budget decks and optional draft; three-card hand,
+play at most one or discard any, refill to three. Simple inviting effects for a young chess player.
+CPU and asynchronous friends; solo escalating roguelite with card rewards, authored asymmetric
+positions, puzzle and unusual rules. Reuse Chessweeper's three worlds and suitable assets without
+altering its game/saves. Variant-aware CPU must reason about extra rules rather than blindly use
+Stockfish. Apply full new main-game defaults, including card art and card-specific admin feedback.
+Master issue: kind_robots#6555. Full finite build to playtest; release remains separate.
 
 
 ### tzaddik-gallery  (software)
