@@ -37,6 +37,7 @@ Silas, 2026-11-11 PT, in session:
 - MONSTRIQUE (`monstress-convention`)
 - Deepheart (`deepheart`)
 - Bespoke Abode (`bespoke-abode`; a decorating sandbox, so themed contests, the collection book and photo album stand in for story endings and branching)
+- Checkmate & Chaos (working title, `checkmate-chaos`)
 - Kind Tarot (the public `tarot-studio` reader at `/play/tarot`; Silas, 2026-11-27 PT. The admin studio stays a non-game tool.)
 
 A new full-length game joins this list when it's created. Paused or finished main games
@@ -73,6 +74,33 @@ registering, not forking:
 Prom of Doom and Every Villain Tactics are the reference adoptions (kind_robots#6361). Slime City
 already has all three quest tiers and an account save. Every other main game carries one adoption
 task in its own roadmap, marked `playtest_iteration` so it never blocks a playtest handoff.
+
+## Default new main-game roadmap contract (2026-12-04 PT)
+
+Owner direction: these requirements are assumed for every new full-length Kind Robots game.
+Include finite tasks and acceptance evidence from the first roadmap, even when a request
+does not repeat them. This extends the earlier main-game standard; it is not a retrofit
+order for completed, retired, or already-in-playtest games and does not apply wholesale
+to small arcade cabinets or non-game tools.
+
+- Asynchronous multiplayer with friend invites, CPU opponents where applicable, resumable
+  sessions, turn notifications, privacy, server validation and rematches. For a genuinely
+  solo-only design, record the explicit owner-approved exception rather than silently omit it.
+- Art-first, single-screen title/launcher and main gameplay; original splash, cards, icons
+  and other visuals; all promised modes reachable from the launcher; Play navigation,
+  one Kind Robots Project record, optional dashboard icon toggle in persistent Settings.
+- Owner/admin-only launcher link to a review surface for game content and artwork, with
+  per-item comments, stable IDs, submit-and-continue, actionable deduplicated Conductor
+  Todos and review status. Reuse the Slime City workflow; enforce authorization server-side.
+- Tutorial mode, multiple selectable visual skins, original/rights-safe music and sound,
+  accessible settings, 12+ achievements, daily/weekly/evergreen quests, collectible scrapbook,
+  shared global account saves, cross-device resume and notifications.
+- Use shared registries and services rather than project-specific forks. Story games use
+  the existing Playbook Kit where appropriate. Reuse suitable generated art; no SVG art.
+- Full original gameplay/content/art integration and adversarial automated QA for all modes,
+  CPU, asynchronous matches, account isolation, and responsive layouts precede playtest/normal.
+  No intermediate subjective signoff or prototype-only graduation. Publication/deployment
+  and genuine human safety gates remain separate.
 
 ## The standard
 
