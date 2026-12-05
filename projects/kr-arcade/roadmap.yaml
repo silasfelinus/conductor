@@ -1963,11 +1963,11 @@ tasks:
   - id: t-120
     milestone: m8
     title: "Petal Post depth slice 3: Hilltop Heights, Snowdrop Village and the finale"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261205T001000Z-krarcade-t120-83af
     claimed_at: '2026-12-05T00:10:00Z'
-    updated: '2026-12-05T00:10:00Z'
+    updated: '2026-12-05T00:12:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-119
@@ -1981,6 +1981,8 @@ tasks:
       worker/kr-arcade-t120-finale-19cf at f6248b97 adds Grand Delivery day 29 with all 64 houses and 23 hazard types, persistent four-week bloom archive and day-29 checkpoint, normal/true endings, missed-delivery failure, street-party bonus, four original district themes and finale/ending music, district house palettes, and separate cosmetic rng. Staged finale engine and cabinet tests added. Exact-head checks required. Late Sunday wins and uninterrupted Grand Delivery input acceptance still unverified; inspect actual CI evidence and remaining spec before done. No local execution or deployment verified.
 
       KR #6528 merged as b0c35d549da4fc59d73f9608e885dddf0c11636c; all 16 applicable exact-head checks passed on b704c10ad2571e8241c150f35022ead7c355acb5, autofix skipped. Grand Delivery, bloom archive, endings and district music landed; staged finale and cabinet tests passed. Remaining late Sunday wins and continuous input-only Grand Delivery acceptance. Production deployment unverified.
+
+      worker/kr-arcade-t120-acceptance-83af at c1856fb3 replaces generic plough target with six fixed lamplit homes, snow walls with gaps, and square deadline; adds legal-input late Sunday clear assertions and full Grand Delivery true-ending pilot with all hazards intact. Fixed consumed packets erroneously continuing to mailbox collision, and expanded rendered boss captures. Require exact-head CI and inspect actual pilot outcome; not yet verified. No production deployment verified.
 
   - id: t-121
     milestone: m8
