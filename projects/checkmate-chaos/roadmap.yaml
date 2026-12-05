@@ -4,7 +4,8 @@ kind: software
 autonomous: true
 goal: >-
   Deliver the original chess/card deckbuilder Checkmate Chaos, with
-  classic/Chess960, constructed and drafted decks, CPU and asynchronous friend play,
+  classic/Chess960, constructed and shared cards, collection and boosters,
+  CPU, local pass-and-play, live head-to-head and asynchronous friend play,
   solo roguelite and story puzzles, all original art and shared main-game features,
   then verified human-playtest readiness. Publication and deployment are separate.
 notes_from_silas: |-
@@ -12,17 +13,18 @@ notes_from_silas: |-
   Owner confirmed title Checkmate Chaos; normal priority remains the default. Master issue: kind_robots#6555.
   Owner direction: limit active ongoing effects per player to minimize rule complexity. Instant swaps and permanent ordinary-piece transformations resolve into board state and occupy no active slot. Temporary and continuous modifiers occupy visible slots; initial playtest cap two per player, one independent scenario modifier, configurable. Explicit replacement at cap, no duplicate rule stacking, deterministic expiry.
   Owner direction (2026-12-05 PT): expand the 24-card starter set to a substantial original library; initial target 160 distinct cards, approximately 75% instant, each with original art, typed effect, cost and individual legality coverage. No copied Nightmare Chess text/art. Keep ongoing caps and starter/draft legality.
+  Owner direction (2026-12-05 PT): two primary card formats: Constructed (owned-copy point-budget decks) and Shared (public three-card row; play one or skip, replace only played slot on commit, opponent inherits remaining options). Starter cards for everyone, collect others through rarity-based boosters, quest rewards and duplicate sales; every card receives unique art. Both local pass-and-play on one device and synchronous head-to-head on separate devices are required alongside existing CPU and asynchronous play. See RULES.md v2 addendum.
 milestones:
   - id: m1
     title: "Reuse and rules foundation"
     weight: 20
     status: not-started
   - id: m2
-    title: "Card catalog, decks and draft"
+    title: "Card catalog, decks, shared play and collection"
     weight: 15
     status: not-started
   - id: m3
-    title: "CPU and asynchronous multiplayer"
+    title: "CPU, local, live and asynchronous multiplayer"
     weight: 20
     status: not-started
   - id: m4
@@ -106,49 +108,49 @@ tasks:
       Kind Robots commit e79cad3318a7eb407ca93c32cc55a8e3b307dc21 adds 24 original typed cards, art briefs, two starters costing 26 and 28 points, 30-card draft pool, rules mapping and catalog validation fixtures. Numeric balance provisional; simulation and actual effect execution belong to t-004/t-007. CI pending.
   - id: t-006
     milestone: m2
-    title: "Build deck builder and optional draft"
+    title: "Build constructed deck builder and optional draft"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-004, t-005]
+    depends_on: [t-004, t-005, t-023]
     note: >-
-      Enforce point caps and deck constraints, saved deck presets, fair seeded draft with CPU or friend, validation on server, hand/discard/refill interactions, deck previews and accessible targeting.
+      Enforce owned-copy counts, configurable point budget and copy caps (initial 30 points, 15 cards, two copies), deck constraints, saved deck presets, fair seeded draft with CPU or friend, validation on server, hand/discard/refill interactions, deck previews and accessible targeting.
   - id: t-007
     milestone: m2
     title: "Test card mechanics and deck balance"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-006]
+    depends_on: [t-006, t-024]
     note: >-
-      All 160 target cards have legal/illegal effect fixtures; test discard any, refill to three, no card option, deck exhaustion, invalid targeting, simultaneous modifier effects, slot limits, replacement, expiry, duplicate rejection, permanent transformations, replay and point-budget abuse. Simulate deck archetypes and tune costs.
+      All 160 target cards have legal/illegal effect fixtures; test discard any, refill to three, no card option, deck exhaustion, invalid targeting, simultaneous modifier effects, slot limits, replacement, expiry, duplicate rejection, permanent transformations, replay and point-budget abuse. Simulate constructed deck archetypes and shared-pool strategies; test public row replacement and skip, and tune costs.
   - id: t-008
     milestone: m3
     title: "Implement variant-aware CPU"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-004, t-005]
+    depends_on: [t-004, t-005, t-024]
     note: >-
-      Stockfish only for compatible orthodox/960 positions; use authoritative variant legal-action generator and bounded search/evaluation over chess moves plus card use, discard and mandatory effects. Difficulty levels; CPU never gets private opponent information or illegal privileges.
+      Stockfish only for compatible orthodox/960 positions; use authoritative variant legal-action generator and bounded search/evaluation over chess moves plus card use, discard and mandatory effects. Difficulty levels; CPU supports constructed and shared card formats, never gets private opponent information, unseen draw order or illegal privileges.
   - id: t-009
     milestone: m3
     title: "Implement asynchronous friend matches"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-006]
+    depends_on: [t-006, t-024]
     note: >-
-      Reuse existing match/invite service where appropriate; authoritative server commands, versioned turns, private hands/decks, retries/idempotency, reconnect, resign/draw, rematch, notifications, account isolation and replay. CPU and friend modes support classic, 960 and card play.
+      Reuse existing match/invite service where appropriate; authoritative server commands, versioned turns, private hands/decks, retries/idempotency, reconnect, resign/draw, rematch, notifications, account isolation and replay. CPU and friend modes support Classic, Chess960, Constructed and Shared; reuse the same revisioned session protocol for live play.
   - id: t-010
     milestone: m3
     title: "Validate multiplayer, CPU and notification parity"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-007, t-008, t-009]
+    depends_on: [t-007, t-008, t-009, t-025, t-026]
     note: >-
-      Automated two-account tests, stale and duplicate commands, hidden state, turn notification deduplication, concurrent sessions, illegal moves/cards, full matches and resume.
+      Automated two-account tests, stale and duplicate commands, hidden state, turn notification deduplication, concurrent sessions, illegal moves/cards, full matches and resume. Verify live and asynchronous state parity, both head-to-head displays, local handoff privacy, device rotation, reconnect during pending command, and shared-row continuity.
   - id: t-011
     milestone: m4
     title: "Design and author three themed story campaigns"
@@ -184,16 +186,16 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      Create one-screen image-first splash with Classic, Chess960, Deck Battle, Draft, Campaign, Puzzles, Continue, settings and scrapbook/achievements. Play link, Project row via approved bootstrap, generated icon/highlight art, optional dashboard icon preference, role-protected admin button; no public release without approval.
+      Create one-screen image-first splash with Classic, Chess960, Constructed, Shared, Campaign, Puzzles, Continue, Collection, Decks, Packs, settings and scrapbook/achievements. Opponent picker: CPU, Pass and Play, Live Head-to-Head, Async Friends; optional draft is a constructed setup. Play link, Project row via approved bootstrap, generated icon/highlight art, optional dashboard icon preference, role-protected admin button; no public release without approval.
   - id: t-015
     milestone: m5
     title: "Build responsive art-led board and card console"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-004, t-006, t-014]
+    depends_on: [t-004, t-006, t-014, t-024]
     note: >-
-      Board dominant, three visible cards with full art/text on selection, discard and skip controls, legal targets and effects preview, CPU/friend status, history and accessible keyboard/touch input. Display both players' active effect slots, duration and explicit replacement choice; scenario rule shown separately. No scrolling primary play; phone portrait/landscape, tablet, desktop and XL.
+      Board dominant, three visible cards with full art/text on selection, discard and skip controls, legal targets and effects preview, CPU/friend status, history and accessible keyboard/touch input. Display both players' active effect slots, duration and explicit replacement choice; scenario rule shown separately. Constructed hand private; shared row public and persistent across turns. Head-to-head display with both seat identities, turn, both active effect lanes, board oriented to viewer; compact local handoff screen and optional automatic board flip. No scrolling primary play; phone portrait/landscape, tablet, desktop and XL.
   - id: t-016
     milestone: m5
     title: "Implement card review admin and Todo loop"
@@ -202,7 +204,7 @@ tasks:
     stakes: reversible
     depends_on: [t-005, t-014]
     note: >-
-      Admin-only linked from launcher, catalog with art, rules, point values, filter reviewed/unreviewed, per-card and general comments, submit-and-continue. Use existing feedback/Todo workflow with stable card ID, deduplication, status and authorized server writes; test owner and non-admin.
+      Admin-only linked from launcher, catalog with art, rules, point values, rarity, owned/starter/pack eligibility metadata, filter reviewed/unreviewed, per-card and general comments, submit-and-continue. Use existing feedback/Todo workflow with stable card ID, deduplication, status and authorized server writes; test owner and non-admin.
   - id: t-017
     milestone: m5
     title: "Integrate shared global saves and skins/settings"
@@ -211,7 +213,7 @@ tasks:
     stakes: reversible
     depends_on: [t-012, t-013, t-015]
     note: >-
-      Versioned account saves across devices, guest fallback, progress/collection/decks/settings separation, conflict choice, autosave, continue, reset confirmation. Multiple selectable board/piece/UI skins using suitable original Chessweeper assets; settings with sound/music and accessibility.
+      Versioned account saves across devices, guest fallback, progress/collection/decks/settings separation, server-authoritative ownership and currency (never trust client save for economy), local two-seat match resume, conflict choice, autosave, continue, reset confirmation. Multiple selectable board/piece/UI skins using suitable original Chessweeper assets; settings with sound/music and accessibility.
   - id: t-018
     milestone: m5
     title: "Implement tutorial and shared engagement"
@@ -220,7 +222,7 @@ tasks:
     stakes: reversible
     depends_on: [t-015, t-017]
     note: >-
-      Interactive tutorial introducing chess/card play and draft, variant rules and puzzles in approachable language; 12+ live achievements with original badges, daily/weekly/evergreen quests, collectible scrapbook (cards, skins, story/ending plates and run history), shared registries, award deduplication.
+      Interactive tutorial introducing constructed and shared card play, pass-and-play, live head-to-head and optional draft, variant rules and puzzles in approachable language; 12+ live achievements with original badges, daily/weekly/evergreen quests, collectible scrapbook (cards, skins, story/ending plates and run history), shared registries, award deduplication, quest and achievement rewards connected to the server-authoritative booster/currency economy.
   - id: t-019
     milestone: m6
     title: "Queue original art and audio production"
@@ -229,7 +231,7 @@ tasks:
     stakes: reversible
     depends_on: [t-001, t-005, t-011]
     note: >-
-      Durable art ledger for each card, three skins, boards/pieces, splash, icons, portraits, encounters, endings and achievements; reuse verified suitable assets and queue missing ones through existing ArtJobs. Original or approved soundtrack and sound cues; no SVG or unlicensed art.
+      Durable art ledger for all 160 distinct card faces, rarity treatment, card backs, booster packs and opening art, plus, three skins, boards/pieces, splash, icons, portraits, encounters, endings and achievements; reuse verified suitable assets and queue missing ones through existing ArtJobs. Original or approved soundtrack and sound cues; no SVG or unlicensed art.
   - id: t-020
     milestone: m6
     title: "Deliver and bind all art and audio"
@@ -245,9 +247,9 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-010, t-012, t-013, t-016, t-018, t-020]
+    depends_on: [t-010, t-012, t-013, t-016, t-018, t-020, t-023]
     note: >-
-      Exercise complete classic/960, card battles, draft, async and all story/roguelite runs to outcomes; puzzles, skins, card catalog, admin comments, saves, notifications, awards, device input and accessibility. Fix material defects and record actual automated/device evidence; no subjective approval gate.
+      Exercise complete Classic/960, Constructed, Shared, optional draft, CPU, pass-and-play, live head-to-head and async matches and all story/roguelite runs to outcomes; collection ownership, pack odds, duplicate sale, guest/account boundaries and reward idempotency; puzzles, skins, card catalog, admin comments, saves, notifications, awards, device input and accessibility. Fix material defects and record actual automated/device evidence; no subjective approval gate.
   - id: t-022
     milestone: m6
     title: "Reconcile project and graduate to human playtesting"
@@ -257,3 +259,39 @@ tasks:
     depends_on: [t-021]
     note: >-
       Audit all applicable main-game standard rows, full content/art/QA and projection. Set playtest/normal and flag/close issue #6555 only after verified finite completion; separate publication/deployment and genuine gates.
+  - id: t-023
+    milestone: m2
+    title: "Implement collection, rarity, booster packs and duplicate sales"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005]
+    note: >-
+      Add editable explicit rarity for every catalog ID (Common, Uncommon, Rare, Epic provisional), starter grant, pack eligibility, duplicate sale values, and collection/deck ownership metadata. Grant each account starter copies sufficient for legal beginner decks once, not every login; collection browsing by rarity/owned count with card art. Server-authoritative soft currency, quest/achievement rewards, five-card booster opening with disclosed versioned odds and idempotent transaction, owned counts and duplicate selling at lower value than pack acquisition. Never remove last copy or reduce below max copies needed by saved legal decks or protected starter grant; sale cannot mint currency via a pack/sell loop. Starter cards excluded from initial booster pool unless explicitly configured. No paid purchases, billing, or real-money cash-out. Integrate account saves without trusting uploaded balances, add packs and collection screens, deterministic test fixtures for grants, pack odds, roll boundaries, races, sale guards, retries and unauthorized actions.
+  - id: t-024
+    milestone: m2
+    title: "Implement shared public three-card format"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-005]
+    note: >-
+      Shared uses a single versioned curated deck and visible ordered row of three stable card instances, independent of ownership. Active seat may play at most one card before its required normal chess move, or skip; no private discard action. After legal turn commit replace only played slot with next seeded draw and keep both unplayed instances and positions unchanged for opponent. Skip leaves row unchanged. Active effects move out of draw/discard until retired, recycle discard deterministically when needed, empty slot if no card available. Public row, counts and active effects but never expose future deck order/RNG; illegal or stale turn never consumes a card or reveals next draw. Shared state, terminal detection, replay, AI legal action enumeration and server projections reuse variant engine, not a second rules implementation. Test same card IDs in different instances, persistent slots, both colors, expiry, deck exhaustion, replay, invalid plays and hidden future order.
+  - id: t-025
+    milestone: m3
+    title: "Build local pass-and-play on one device"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-006, t-024, t-015]
+    note: >-
+      Two local human seats with guest-friendly setup for Classic, Chess960, Constructed and Shared. Use same pure legal-turn transition and versioned save/replay as other formats. After commit conceal constructed hand and previews, show explicit Pass to White/Black confirmation, then reveal only incoming seat hand and optionally auto-rotate board 180 degrees; public shared row stays available across handoff. Provide both players' labels/effects and turn indicator, optional fixed board or tabletop orientation, local resume/undo policy (no undo after hidden draw or handoff), resign/rematch. Do not grant ranked or farmable online rewards to anonymous local play. Guest decks use permitted starter inventory, not another account's collection. Test privacy in rendered UI, focus, back navigation, reload at handoff, touchscreen and landscape/portrait on phone/tablet/desktop.
+  - id: t-026
+    milestone: m3
+    title: "Build synchronous head-to-head friend play"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009, t-024, t-015]
+    note: >-
+      Live two-device match lobby with invite/join and ready status, both player identities and colors, board oriented to each viewer, public turn/effects/status, private own constructed hand or public shared row. Push committed revisions promptly using existing safe realtime transport or bounded polling with reconnect fallback, never require manual refresh. Only active seat can submit a complete move; do not reveal local previews or next draw. Atomic compare-and-swap and idempotent commands, duplicate/out-of-order event handling, stale rejection, reconnect/resume same match ID, optional continue asynchronously, rematch/resign/draw and clear presence/disconnection status. No mandatory chess clock in v1; optional timed play is backlog unless requested. Two-browser tests must assert mirrored board, same revision and result, hidden hands, shared replacement, disconnect/reconnect, race behavior and complete game; verify both head-to-head layouts on mobile/tablet/desktop.
