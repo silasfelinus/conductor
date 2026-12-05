@@ -4,7 +4,7 @@ This is a one-time reconciliation record, requested by Silas in session on 2026-
 
 ## Owner decisions this session
 
-- **Rebel Button stays `active`, and its issue stays closed.** #4878 was reopened by mistake and closed again the same day. Silas's 2026-11-12 "doesn't need to be an issue" stands; the exception is recorded in `master-issues.yaml`.
+- **Rebel Button is `finished`, and its issue stays closed.** #4878 was briefly reopened by mistake; the subsequent 2026-12-04 owner approval closed t-002 and the project, as recorded in `project-overrides.yaml`.
 - **Playbook Kit is `finished`** ("kit should be closed"). This translates his 2026-11-12 close of #4875. Its admin nav link was already under Retired.
 - **Continuous projects keep their closed issues.** That covers animation-manager, dream-cycle, interface-vision and dead-air. His words: "they are continuous, not inactive. inactive means no development. continuous means that they met a standard of development, and are now likely getting incremental improvements via the daily dream system."
 - **Admin nav cleanup.** Tzaddikim, Slime City Review and Radio, Superfamous Deck, Memory Encounter Atlas, Capes Bible and Monstrique Studio move under Retired. Each is reached from its game's own admin link instead (kind_robots#6533). That PR also adds the missing admin links for Memory Dungeon and Monstrique.
@@ -19,7 +19,7 @@ This is a one-time reconciliation record, requested by Silas in session on 2026-
 | game-of-captains | 216 finished renders never curated or wired | New t-048 and t-049; hold added; #4182 reopened |
 | chessweeper | t-011 sat in review for 11 days, but kind_robots#5647 had merged on 2026-11-23 | t-011 done with PR evidence |
 | playbook-kit | Conductor still showed `active` after Silas's 2026-11-12 close | Set to `finished`; removed from priority.yaml |
-| rebel-button | Issue closed while the project is `active` | Owner exception: the issue stays closed (briefly reopened in error) |
+| rebel-button | Issue closed while the project is `active` | Issue stays closed; subsequent owner approval set the project to `finished` |
 
 All other indexed projects already agreed: active ones are open, and playtest ones are flagged and closed with only `playtest_iteration` quest-board work open, per Silas's 2026-12-03 rule. Paused and retired projects keep their closed issue of record.
 
@@ -49,7 +49,7 @@ About 33.5k ledger cells across 34 projects were checked. Each game was checked 
   - Emperor: q-d42-cave-forage-failure v4 (job 81087, ArtImage 286268; the hungry revolutionaries are still missing, so curate it), plus notice, success and failure plates for the 3 quests that never had art (jobs 81088-81096). Ledger: `emperor-of-dust/art/QUESTS-GAPS-2026-12-04.yaml`; export and wire under t-074.
   - Memory Dungeon: earth-10, earth-21 and earth-30 (jobs 81097-81099), from the game's own chronicle.ts prompts. Ledger: `memory-dungeon/art/EARTH-CHRONICLE-GAPS-2026-12-04.yaml`; deliver them under t-023.
   - Zuzu Showdown: the coyote ending, retaken from a head-and-shoulders crop so Kontext can't redraw the missing hand (jobs 81148, 81151, 81154 and 81157). Ledger: `zuzu-showdown/art/COYOTE-ENDINGS-2026-12-04.yaml`. To ship one, copy the keeper under its `coyote-ending-N` key in T021-ENDINGS.yaml.
-  - Shifting Lands: the 9 outcomes rejected three times, 2 takes each (jobs 81163-81180). The prompts were rewritten to name a few animals with their faces described, with bare unmarked surfaces so no lettering appears. Ledger: `zuzu-shifting-lands/art/OUTCOME-RETAKES-2026-12-04.yaml`, under t-044.
+  - Shifting Lands: the 9 outcomes rejected three times, 2 takes each (jobs 81163-81180). The prompts were rewritten to name a few animals with their faces described, with bare unmarked surfaces so no lettering appears. Ledger: `zuzu-shifting-lands/art/OUTCOME-RETAKES-2026-12-04.yaml`, under t-055.
   - Downward Mobility: the 8 missing per-ending badges (jobs 81100-81107). Ledger: `shifting-desks/art/ENDING-BADGES-2026-12-04.yaml`; wire them under t-041.
 - Cleared as spares, kept in the ledgers with no action owed:
   - Crystal Street arcade and week key art.
