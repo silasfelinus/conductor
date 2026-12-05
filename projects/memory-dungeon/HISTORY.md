@@ -1080,3 +1080,50 @@ Five low-stakes scenery and activity discoveries auto-resolve without removing h
 
 Remaining met: KR #6586 merged bb8b9cd43a007898298cc5010ddeb9446e5eb10d; all ten exact-head workflows passed on 6c3e933f3793b3b079028a5527b38999bfb270a8 and branch janitor succeeded. Browser job 145654821589 explicitly logged 60 visited tiles, 4 seals, 36 House rooms, 12 automatic discoveries, both caches, rune, earned shortcuts and gate; 20 seeded runs, 36802 actions, 2449 reloads, zero softlocks or save drifts. Original scope met; device-wide QA remains t-015.
 <!-- note:end t-051 -->
+
+## t-064 — Bind the Earth letter and Last Train e03/e04 packets into the encounter registry with executable reducer tests
+
+<!-- note:begin t-064 -->
+2026-11-11 PT remaining: **Highest-value immediate code gap:** bind Last Train to actual e03/e04 encounters and replay-validated reachability; reject forged/out-of-order saved decisions. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-064 row).
+Kaizen from t-025 Last Train review (conductor#7168): two writer packets (Earth letters, Last Train) now specify 24 choices and state rules but neither is wired in. Audit occupied e03/e04 cells, bind scene IDs into the registry and Pinia persistence, and implement each packet's acceptance matrix as executable tests (replay, forged-choice, missing-state fallbacks) before any more prose packets.
+
+Partial t-064: isolated Unsent Letters choice ledger, strict restore validation, idempotent replay and 108 combination assertions. Runtime registry binding, Last Train, art and browser QA remain. Kind Robots PR pending.
+
+Scoped Unsent Letters save-validation hardening rejects extra top-level fields, non-JSON objects, and explicit undefined decisions; added adversarial partial-save and cross-scene tests. Implementation PR pending CI. Registry and Last Train remain incomplete.
+
+2026-11-09 PT: Merged focused Unsent Letters save-validation hardening in kind_robots PR #4941 (squash afb25f2781c484d61abd3ec6fc75aac8441922bf). All eight workflows passed on exact head dd6f65d67dd63fede5be7fe4cca2f99ff400e35d. Remaining t-064 scope: e03/e04 encounter registry and Pinia binding, Last Train reducer and acceptance tests. Return to ready for next session; no art jobs in this increment.
+
+Adversarial reducer-boundary regression: reject new letter choices when caller supplies forged prior history; focused Kind Robots PR and exact-head CI pending. Registry and Last Train remain unfinished.
+
+2026-11-09 PT: Merged focused forged-history reducer guard in kind_robots PR #4947 (merge 3aeb03bdb8ba88d772c5e68a8f5d0a84706b48dd), after all eight exact-head workflows passed at 0322e2b11f2d310f5957ddb4cb1bdeab0637718e. No art jobs. Remaining t-064: e03/e04 registry, Pinia persistence, Last Train scenes and acceptance tests; continue as ready, not done.
+
+Partial runtime integration: project existing e03/e04 library choices into the Unsent Letters ledger from replay-validated Earth Pinia records, with 16 adversarial mapping combinations. Unauthored packet branches and Last Train remain open; Kind Robots PR pending CI.
+
+2026-11-10 PT: Merged kind_robots PR #4957 (49bb51edea30a698f4e0b341c8ac44ed3cefed79), replay-backed Earth letter Pinia integration, after eight completed successful workflows on e6c2281f9c232bd0ca73124d139d3d77549a1404. Remaining: Last Train binding, remaining letter branches, art and device QA. No ArtJobs this increment.
+
+Implemented Last Train versioned reducer with 12 stable packet choices, independent scene completion, strict save restoration, immutable replay, derived one-time rewards, and 256 combination regression matrix plus forged-save tests. Focused Kind Robots PR and CI verification pending. Encounter registry, Pinia binding, four production ArtJobs and rendered QA remain.
+
+Added replay-derived Last Train encounter projection and strict restore against verified e03/e04 encounter records, plus adversarial forged/partial/world-mismatch regression assertions. Runtime registry and Pinia wiring still outstanding; this is a scoped partial increment, not task completion.
+
+2026-11-12 PT reconcile: kind_robots#4957 and #4971 merged, both partial slices.
+Released the expired 2026-11-11T02:46Z claim back to ready, not done: runtime encounter
+registry + Pinia wiring for Last Train, the remaining letter branches, art and device QA
+are still open per the notes above.
+
+Partial Last Train replay chronology hardening in kind_robots PR #5142, head 6ebf4a221c4a31b235370de746cbf09d62a730fd. Added adversarial e04/e03/e04 test preventing retroactive e03 token minting and forged save acceptance. CI pending; not merged. Remaining registry/Pinia wiring, letter branches, production ArtJobs, rendered QA. No art or deployment.
+
+CI recovery increment on Kind Robots PR #5142: fixed exact Prettier diff at 222ec420; prior Contract Tests and Fast Changed-File Formatting failed on formatting. New exact-head workflows queued, not yet green. Keep task ready for encounter registry and Pinia wiring, art and browser acceptance. No deployment or ArtJobs.
+
+Focused adversarial Last Train malformed e04 boundary fix in kind_robots PR #5147. CI pending; runtime registry and Pinia wiring still outstanding.
+
+2026-11-20 PT: stale claim/review released to ready (Silas, in session: "you are likely
+the only agent working on this project currently, so any claimed roadmap items are
+likely stale"). Playtest-ready means the complete twelve-world game; see
+ASSESSMENT-2026-11-20.md for this task's gap.
+
+Eight optional encounters and 24 authored choices attached to compatible existing Earth locations without displacing any of the 128 primary scenes. Replay-validated packet actions, journal compaction, immutable decisions, letter/train callbacks and derived rewards, Earth stage choice cards and route/forgery regression tests. Branch worker/memory-dungeon-t-064-packets-7f2d9b3a. Code acceptance pending CI; dedicated packet illustrations and rendered device QA remain. Do not close until remaining acceptance scope is verified.
+
+2026-12-05 PT: Merged kind_robots PR #6575 (squash bb72b4a55702c3441c275890124c7305b396035d) after every check completed successfully on exact head b66c27a841. Eight optional Earth packet encounters, 24 stable choices, replay-validated decisions, compaction preservation and rendered packet browser test now on main. Partial, not done: dedicated packet illustrations and rendered phone/tablet/desktop acceptance remain. Expired worker claim released to ready.
+
+Complete: kind_robots#6575 merged at bb72b4a5 with all ten premerge workflows green on b66c27a841, including rendered Earth packet choices and reloads (run 47509246742, job 145640472546, step 11). Conductor#8463 merged at c769e7a4 with four successful workflows. EARTH-PACKET-REQUESTS.yaml blob eef1f66298 records all 32 destination-bound requests done, ArtJobs 81329-81360. Matched all 24 reducer choice IDs to the ledger paths and all eight scene paths; consumer marks media targets satisfied only after media HTTP success. Eight optional encounters, 24 immutable choices, replay and compaction, cross-world consequences, artwork bindings and rendered acceptance satisfied. Full production device sweep remains t-080, no new scope. No subjective art review or live full-shell acceptance claimed.
+<!-- note:end t-064 -->
