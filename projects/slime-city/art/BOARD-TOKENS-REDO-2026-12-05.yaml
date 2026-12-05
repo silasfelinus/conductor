@@ -1,0 +1,67 @@
+# Slime City board-token redo (2026-12-05 PT, slime-city/t-120). Re-renders the three
+# SLIME-CITY-CURATION-REDO-2 token moods rejected at curation: Tour Bus Swarm guard (265529, painted white
+# frame) and hurt (265530, intact bus that reads the same as fierce), and Quiet Room Listener fierce
+# (265537, the old tea-drinking listener; the card was redesigned as a hooded salamander woman, ArtImage
+# 284222). One render per slot under the standing Slime City art direction (priority 1000). Curate before
+# wiring keepers into SLIME_CITY_ART.tokens in kind_robots utils/slimeCity/artManifest.ts.
+round: slime-city-board-tokens-redo-2026-12-05
+project_slug: slime-city
+designer: Slime City board token redo (t-120 curation rejects)
+is_public: true
+is_mature: false
+cast_loras: false
+priority: 1000
+auto_submit: true
+lanes:
+- key: krea2-token
+  label: Krea 2 Slime City reaction-face board tokens
+  engine: krea2
+  prompt: prose
+  suffix: Western adult-animation gouache painting, crisp thick black ink contours, vibrant high-contrast shading,
+    a single character head-and-shoulders portrait filling the whole square canvas edge to edge, face large and
+    readable at small sizes, dark vignette background bleeding off every side, saturated colored rim-lighting, every
+    surface bare and unmarked.
+subjects:
+- key: slime-tr-2026-12-05-s3-bloodfairies-tour-bus-guard
+  lane: krea2-token
+  entity: token-art
+  title: Tour Bus Swarm (guard)
+  asset: slime-city/tokens/s3-bloodfairies-tour-bus/guard
+  size: 1024x1024
+  seed: 1812411
+  prompt_prose: 'Head-and-shoulders portrait of Tour Bus Swarm, the front of a battered purple tour bus seen head-on,
+    rust-scabbed chrome bumper with plain colored stickers, its windshield glowing magenta from inside. Expression:
+    braced for impact, a dented steel plate bolted across the grille like a riot shield, headlights narrowed to
+    wary slits, adult winged punk fairies crouched behind the dashboard peeking over it. The painting runs full-bleed
+    to every edge over a dark backdrop, with one continuous scene.'
+  jobs:
+    krea2-token: 81185
+- key: slime-tr-2026-12-05-s3-bloodfairies-tour-bus-hurt
+  lane: krea2-token
+  entity: token-art
+  title: Tour Bus Swarm (hurt)
+  asset: slime-city/tokens/s3-bloodfairies-tour-bus/hurt
+  size: 1024x1024
+  seed: 1812412
+  prompt_prose: 'Head-and-shoulders portrait of Tour Bus Swarm, the front of a battered purple tour bus seen head-on,
+    rust-scabbed chrome bumper with plain colored stickers. Expression: badly wrecked, its windshield smashed into
+    a white spiderweb of cracks, one headlight shattered and dark, the grille crumpled inward with grey steam pouring
+    out, strips of bandage tape across the dents, dazed adult winged punk fairies slumped behind the broken glass.
+    The painting runs full-bleed to every edge over a dark backdrop, with one continuous scene.'
+  jobs:
+    krea2-token: 81186
+- key: slime-tr-2026-12-05-s3-undertow-quiet-listener-fierce
+  lane: krea2-token
+  entity: token-art
+  title: Quiet Room Listener (fierce)
+  asset: slime-city/tokens/s3-undertow-quiet-listener/fierce
+  size: 1024x1024
+  seed: 1812413
+  prompt_prose: 'Head-and-shoulders portrait of Quiet Room Listener, an adult salamander woman with smooth grey
+    skin and huge glossy black eyes, a dark olive hoodie pulled up over her head, big silver over-ear headphones
+    on top of the hood with a cable trailing down, quilted soundproof wall panels and reel-to-reel tape spools behind
+    her. Expression: furious, she has pushed one headphone off her ear and bares her teeth in a hissing shout, tiny
+    cyan monitor lights blazing in her black eyes. The painting runs full-bleed to every edge over a dark backdrop
+    with one continuous scene.'
+  jobs:
+    krea2-token: 81187
