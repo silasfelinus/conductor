@@ -1206,10 +1206,10 @@ tasks:
   - id: t-064
     milestone: m3
     title: "Bind the Earth letter and Last Train e03/e04 packets into the encounter registry with executable reducer tests"
-    status: ready
+    status: claimed
     stakes: reversible
     passes: 0
-    updated: '2026-12-05T10:48:00Z'
+    updated: '2026-12-05T21:02:00Z'
     note: |-
       2026-11-11 PT remaining: **Highest-value immediate code gap:** bind Last Train to actual e03/e04 encounters and replay-validated reachability; reject forged/out-of-order saved decisions. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-064 row).
       Kaizen from t-025 Last Train review (conductor#7168): two writer packets (Earth letters, Last Train) now specify 24 choices and state rules but neither is wired in. Audit occupied e03/e04 cells, bind scene IDs into the registry and Pinia persistence, and implement each packet's acceptance matrix as executable tests (replay, forged-choice, missing-state fallbacks) before any more prose packets.
@@ -1251,6 +1251,10 @@ tasks:
       Eight optional encounters and 24 authored choices attached to compatible existing Earth locations without displacing any of the 128 primary scenes. Replay-validated packet actions, journal compaction, immutable decisions, letter/train callbacks and derived rewards, Earth stage choice cards and route/forgery regression tests. Branch worker/memory-dungeon-t-064-packets-7f2d9b3a. Code acceptance pending CI; dedicated packet illustrations and rendered device QA remain. Do not close until remaining acceptance scope is verified.
 
       2026-12-05 PT: Merged kind_robots PR #6575 (squash bb72b4a55702c3441c275890124c7305b396035d) after every check completed successfully on exact head b66c27a841. Eight optional Earth packet encounters, 24 stable choices, replay-validated decisions, compaction preservation and rendered packet browser test now on main. Partial, not done: dedicated packet illustrations and rendered phone/tablet/desktop acceptance remain. Expired worker claim released to ready.
+    owner: worker
+    claimed_by: 2026-12-05T210200Z-memory-dungeon-t064-close-c9f7d641
+    claimed_at: '2026-12-05T21:02:00Z'
+
   - id: t-065
     milestone: m4
     title: "Audit merged PRs for each task released in the 2026-11-10 twelve-world reset and close only proven-complete scope"
