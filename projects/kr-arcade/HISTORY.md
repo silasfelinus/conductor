@@ -1899,3 +1899,13 @@ Verified #6526 final head 470729ff07e26863e89d7d58b8845e36d0ede3d9 merged 0034c7
 
 Completed original Flower Show scope: kind_robots#6526 merged 0034c7ae902684603239934655882fde968df7cd at final head 470729ff07e26863e89d7d58b8845e36d0ede3d9, all 11 implementation workflows and branch janitor passed. Browser run 47453973939 job 145462615443 artifact 15904133754 validates eight arenas, all 2/3/4 seats, results, two-second stuns, curse handoff, save isolation, and rendered cabinet at 390/768/1440. App registry verified; Conductor #8445 catalog metadata merged 006306a333847433fa476f4c54590d1e759fec5f after all three workflows green. Continuous Tour pilot terminates; not a Tour victory. Physical playtest, first-clear duration, and production deployment unverified. Seed Burst finite depth pass complete.
 <!-- note:end t-140 -->
+
+## t-121 — Petal Post depth slice 4: Co-op and the extra modes
+
+<!-- note:begin t-121 -->
+CABINETS.md section 20, Petal Post (Paperboy riff), slice 4 of 4: Co-op and the extra modes. The upgrade is "A Season in Blossom Valley". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug petal-post). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+worker/kr-arcade-t121-modes-9f4c at 1f12fdfa adds Double Round independent steering and tosses, shared satchel/route/lives, difficulty selection and persistence, ranked Rush Hour repeated hazard routes, post-clear Course Challenge, four-week stamp navigation, registry maxPlayers and updated blurb. Deterministic mode tests and real two-seat browser keyboard/screenshot tests at 390/768/1440 added. Exact-head CI and original scope verification required. Final catalog update after accepted merge; do not close before then. No local runtime or production deploy verified.
+
+Kind Robots #6558 merged 1073d5d7 with all 11 workflows successful; browser job 145533249966 passed the two-seat modes and complete Grand Delivery (64 houses, 3 lives, 42450 points). Conductor #8462 merged 92aedee7eb70ea1df587396b49107f38bd7d43d5 with all three checks successful, updating final cabinet catalog. Scope complete; production and human playtest separate.
+<!-- note:end t-121 -->
