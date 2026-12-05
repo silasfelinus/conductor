@@ -88,7 +88,7 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Build the deterministic sealed-bid rules engine"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -116,7 +116,9 @@ tasks:
       Partial: version-2 Social Networking reserves three distinct available NPCs per winner, Last Call reserves one, choices are owner-scoped, fixed compatible roles exclude active/reserved identities, and Rizz investments seal with bids and apply at round end (3/6 tier thresholds). Explicit trusted romance compatibility configuration, no assumed consent; authored roster compatibility and role-specific effects remain. Added regression tests. Return to ready after merge; remaining signature effects, villain, CPU and UI integration are not done.
 
       KR #6541 squash-merged as 528ad33d; all 10 latest-head workflows passed. NPC recruitment and sealed relationship investments landed. Role effects, signature effects, CPU/UI integration and full scope remain; return ready.
-    updated: '2026-12-05T11:16:29.796Z'
+
+      Partial: 12 native signature slots with 24 faces implemented as optional sealed bid marks. Supports attribute substitution, public rival stat borrowing, conditional credit-funded score bonuses, clash floors and one bounded reroll. One marked bid per round, ownership/tier/cost validation, no charge uncontested, private until reveal, neutral face retention. City Versus controls and CPU selection use same legal options; journal commands carry only stable power ID. Tests cover all faces, invalid bids, privacy, affordability, resolution and deterministic serialization. Pending CI; return ready after merge, not done. Psychic read phase, other powers, NPC effects and complete gameplay QA remain.
+    updated: '2026-12-05T11:19:33.992Z'
     owner: worker
     claimed_by: superfamous-bid-signatures-20261205T111629Z-a93e
     claimed_at: '2026-12-05T11:16:29.796Z'
