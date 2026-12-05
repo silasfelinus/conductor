@@ -119,7 +119,7 @@ tasks:
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-12-04T22:27:20Z'
+    updated: '2026-12-05T12:00:00Z'
     note: |-
       Silas 2026-11-11 PT, in session: "Our games should all have a base standard of quality ... We want our main games to have 12 plus achievements." Standard: docs/agents/main-game-standard.md; CONTROL.md global overview.
 
@@ -161,6 +161,16 @@ tasks:
       and #5111 (Personnel Archive). Re-run the STANDARD-AUDIT table against main and close
       done or narrow to the real remaining gaps, including the 2026-12-02 shared save and
       quest standard tracked in t-060. kind_robots#4150 reopened for this.
+
+      2026-12-05 PT reconfirmation: re-ran the audit table against current main (STANDARD-
+      AUDIT-2026-11-12.md, section 'Re-run 2026-12-05'). Met: title screen, achievements (25
+      with art once wt/downward merges), scrapbook, endings and plates, characters, replay
+      hooks, console (after the t-046 fix), generated art, gameplay QA. Shared account save and
+      quests are t-060 (playtest_iteration). The one real remaining gap is item 11, sound and
+      music: there is no audio anywhere in the game, and the settings volume sliders control
+      nothing. Narrowed to that: add an original score and UI/gameplay cues through the existing
+      site audio approach, wire the existing volume settings to live volume and mute, gesture
+      unlock, and a test. Covered by the 2026-11-17 early-playtest waiver.
     owner: worker
     claimed_by: null
     claimed_at: null
@@ -749,11 +759,11 @@ tasks:
   - id: t-041
     milestone: m3
     title: 'Deliver unique illustrated ending hero artwork and linked achievement badges for all endings'
-    status: ready
+    status: done
     depends_on: t-032
     passes: 0
     stakes: reversible
-    updated: '2026-11-22T00:17:12Z'
+    updated: '2026-12-05T12:00:00Z'
     note: >-
       P1 ART DELIVERY. Eleven authored endings already have art_prompt in
       canonical/runtime endings; don't re-request existing confirmed ArtJobs.
@@ -787,6 +797,25 @@ tasks:
       generate:achievement-art, or it will queue duplicates; (4) update verifyGameAchievements
       and the verifyShiftingDesks* tests. Close t-041 once they're wired and the Employee of
       the Month elevator check passes.
+
+      2026-12-05 PT: DONE. Curated the eight per-ending badges in art/ENDING-
+      BADGES-2026-12-04.yaml: 8/8 KEEP (ArtImages 286293-286300, verdicts and review notes in
+      the ledger). Delivered by making each ArtImage public; anonymous GET
+      /api/art/images/<id>/file returns 302 to /images/generated/2026/12/artimage-<id>-*.webp,
+      which returns 200 image/webp (57-119 KB) for all eight. Wired on kind_robots branch
+      wt/downward (b7acfd5d): eight tier-3 entries keyed by ending id in
+      utils/achievements/catalog/main/shifting-desks.ts (25 achievements), added to
+      ENDING_ACHIEVEMENTS, each with artImageId; scripts/seed_achievements.ts curatedArtFor
+      attaches the keeper (imagePath /api/art/images/<id>/file) only to a row with no art, so
+      the catalog-maintenance seed fills the badge before generate:achievement-art and no
+      duplicate is queued. verifyShiftingDesksAchievements (every ending has exactly one badge,
+      eight keepers), verifyGameAchievements (seed guard), verifyAchievementArtPromptContract
+      and the full Shifting Desks suite pass. Employee of the Month check: the Classic hero
+      /images/shifting-desks/endings/employee-of-the-month.webp shows the same smiling grey-suit
+      portrait in every frame on all three elevator walls (identical); the opt-in Noir plate
+      shows the same man in its three frames with slight face drift, acceptable. After merge,
+      the achievement-catalog-maintenance workflow must run seed_achievements --write for the
+      eight rows to exist; that is the normal post-merge step.
 
   - id: t-042
     milestone: m4
@@ -858,7 +887,7 @@ tasks:
       - t-045
     passes: 0
     stakes: reversible
-    updated: '2026-12-04T22:27:19Z'
+    updated: '2026-12-05T14:00:00Z'
     note: |-
       P2, independent of art delivery per Silas 2026-11-01 PT. Simulate at least 2000 seeded diverse styles; every reachable ending shows distinct payoff and a saved evidence card. Check replay rewards, correct lock/unlock progress, saved migrations, no duplicate accounts or achievements, true raw grade values, no four-Exceptional result, keyboard/screenreader, no forced page scroll at phone/tablet/desktop, and image fallback. Run mock reviews asking whether the ending and archive feel earned, funny and replayable. Do not override t-020 owner's subjective fun and promotion gate.
 
@@ -934,6 +963,35 @@ tasks:
       (keyboard-accessible tabs). Reconfirm against those first: if they cover the acceptance,
       close done with evidence; otherwise do only the remaining checks. kind_robots#4150
       reopened for this.
+
+      2026-12-05 PT reconfirmation: DONE, with a fix pending merge. Automated evidence on
+      kind_robots a2f21a36 + wt/downward: 3000-run contract (11/11 endings), release QA (2000
+      seeded campaigns over 10 strategies, 600 reward replays, 11/11 reward endings, 600
+      receipts verified, 0 invariant findings, at most one Exceptional), 750-run adversarial (0
+      violations), backup, art discovery, achievements and clue chains all pass. First-ever run
+      of the dispatch-only endings browser contract against kindrobots.org (Cypress 15 /
+      Electron, 2026-12-05): 1 pass, every ending/keyboard/repeat-commendation test failed
+      because the Epilogue was never visible. Measured cause in headless Chromium: the
+      PlaybookRunReview panel sat beside the Personnel File and took ~330px (verdict pane 0px at
+      390/768/1440), and below 640px the reward art's frame w-full overrode w-[38%], growing the
+      reward panel to 700-770px. Fixed on kind_robots wt/downward 52b33d6f: review moved into
+      the verdict pane via a slot, art keeps its column, phone folder may scroll with a 10rem
+      pane; Release QA pins the markup. Simulated on the deployed DOM the reward panel drops to
+      301px at 390 and the verdict pane is 93-203px at 390/768/1440 with no page scroll; 375x667
+      reaches the epilogue by scrolling the folder, so the contract's compact-phone be.visible
+      assertions may still need a scrollIntoView. Handoff note per the 2026-11-27 owner
+      direction: rerun the browser-contract workflow after deploy; screen-reader/device and
+      comedy review stay playtest observations. t-020 untouched.
+
+      2026-12-05 PT lead check: back to ready, not done. Ran the endings Cypress contract against
+      a local nuxt dev server of this branch; with no database the page never fires its load
+      event, so all 7 tests timed out before any assertion (not evidence either way). Instead
+      measured with Playwright on the same build: the Epilogue article renders at 390, 768 and
+      1440, and at 1440 it is visible below the reward panel without scrolling. At 390x844 it
+      sits below the verdict inside the folder's scroll area and needs a scroll to read. Remaining:
+      run the browser-contract workflow against the deploy after kind_robots#6564 merges, and add
+      scrollIntoView to the phone be.visible assertions if they fail only for that reason. Covered
+      by the 2026-11-17 early-playtest waiver, so this does not hold kind_robots#4150 open.
     owner: worker
     claimed_by: null
     claimed_at: null
@@ -1007,14 +1065,22 @@ tasks:
     claimed_at: '2026-11-17T02:23:55Z'
   - id: t-052
     title: 'Fail verifyShiftingDesksArtStyles when a style is available while most of its reviewed renders are REDO'
-    status: ready
+    status: done
     milestone: m3
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-11-22T00:17:12Z'
+    updated: '2026-12-05T12:00:00Z'
     note: |-
       Kaizen from the t-032 review (kind_robots#5089). Western Cartoon stayed selectable until a hand edit set phase: suspended, after 170 of 196 renders were rejected. Export the per-style KEEP/REDO counts from the conductor verdict ledger into a small kind_robots data file and make verifyShiftingDesksArtStyles.test.ts fail when a style is phase: available with more than half its reviewed renders REDO, and when a style is suspended with none. That also tells the next session when Western Cartoon can come back. Reversible; no ArtJobs, no deploy.
+
+      2026-12-05 PT: DONE on kind_robots wt/downward b7acfd5d. Conductor projects/shifting-
+      desks/art/export_style_verdicts.py counts KEEP/REDO per style from the latest row per
+      destination across art/ROUND-*.yaml (Classic 195/0, Western Cartoon 26/170; Noir has no
+      ledger verdicts) and writes kind_robots utils/shiftingDesks/artStyleVerdicts.json.
+      verifyShiftingDesksArtStyles now fails when an available style has more than half its
+      reviewed renders REDO, or a suspended style has none; checked both failure messages by
+      editing the counts. Western Cartoon can come back when its REDO count reaches 0.
   - id: t-053
     title: 'Install Pillow in the ci.yml pytest-suite job so PIL-dependent shifting-desks art tests run instead of skipping'
     status: done
