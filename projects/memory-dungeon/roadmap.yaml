@@ -271,7 +271,7 @@ tasks:
     depends_on: t-018
     passes: 0
     stakes: reversible
-    updated: '2026-12-04 20:50:00+00:00'
+    updated: '2026-12-05T18:00:00Z'
     note: |-
       Chronicle: 24 playable-world photo beats (two per world) plus preserve the retired 8 archival beats. Maintain Earth chronology independent of collection order, immutable reactions, once-only claims, replay-backed pickup routes and spoiler gates; never expose future totals or prematurely reveal Morrow's children. World 1 coordinates 2,5 and 8,6. #4861 (23fbe3ed, eight green workflows) made e08 earth-16 reachable via 5,7 → 6,7; earlier e08 earth-15 at 1,4 and other pickups remain. Audit live 24-beat coverage, remaining pickups, actual image delivery and ending validation using RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md and ASSESSMENT-2026-11-20.md. No old-save migration required by current alpha direction; don't delete old photos. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-023.
 
@@ -287,6 +287,30 @@ tasks:
       and kindrobots.org, and the world-event validator requires every photo, so players see
       broken images. earth-10, earth-21 and earth-30 have a game slot but no ledger anywhere;
       queue them.
+
+      2026-12-05 PT art delivery pass: curated all 28 Earth photos from contact sheets, 28 keep, 0 reject
+      (FORGE-WRITTEN-BACKLOG ArtImage 268232-268270 for earth-05..32 minus 10/21/30, plus EARTH-CHRONICLE-
+      GAPS jobs 81097-81099 = ArtImage 286309-286311 for earth-10/21/30). Morrow on Earth is on model
+      wherever shown (short dark hair, grey cardigan: earth-05, 10, 11, 12, 13, 17, 19, 21, 30, 31, 32).
+      Verdicts are in both ledgers. A ranged GET on 2026-12-05 still returns 404 for all 28 images/memory-
+      dungeon/earth-photographs/earth-NN.webp on both hosts (controls dismissal.webp and an e07 event plate
+      serve). Delivery is blocked, not curation: the media share (Unraid, served at media.acrocatranch.com
+      and kindrobots.org /images) is written only by the home relay when a render's ArtJob carries a
+      destination, by a filesystem writer on the home network, or by a per-game admin route (only emperor-
+      of-dust and save-the-plumber art-deliver exist, each limited to its own project). Round ledgers
+      (FORGE-WRITTEN-BACKLOG, EARTH-CHRONICLE-GAPS, HOSHIMORI-GALLERY-PILOT-1/2, ART-ROUND-2) never send a
+      destination, so these renders stayed private ArtImages. No authenticated route from a cloud session
+      exists; nothing was written. Plan: (1) kind_robots adds server/api/admin/memory-dungeon/art-
+      deliver.post.ts, a copy of the Emperor route with projectSlug memory-dungeon, a server-owned keeper
+      map in utils/memoryDungeon/artDelivery.ts (asset -> ArtImage id, the 52 keep verdicts), dry-run by
+      default, curated:true to write, no-clobber link into IMAGES_PATH. Merge and self-hosted deploy. (2)
+      conductor adds scripts/deliver_memory_dungeon_art_to_media.py (model: deliver_emperor_art_to_media.py)
+      that reads the keep verdicts, dry-runs, then writes. (3) Check each path with a ranged GET on both
+      hosts (the media host can 404 HEAD for served files; buildMemoryDeliveredEventArt.ts notes this), then
+      npm run memory:delivered-art. Fallback if no new route is wanted: export_round_art.py static export to
+      kind_robots public/memory-dungeon/... (4.6 MB, the house epilogues pattern) and point chronicle.ts,
+      the 16 middleGalleryReceipts artPaths and briarQuests.ts ROOT at it. Still owed on t-023 after
+      delivery: full 24-beat acceptance and ending-validation review. Stays ready.
   - id: t-030
     milestone: m3
     title: "Build scene-art production manifest and twelve-world coverage checks"
@@ -887,7 +911,7 @@ tasks:
     milestone: m3
     title: "Hoshimori e07/e08 art: style proofs, map/oven atlases and two 30+2 collectible galleries"
     status: ready
-    updated: '2026-11-08T13:57:00Z'
+    updated: '2026-12-05T18:00:00Z'
     depends_on:
       - t-041
       - t-043
@@ -916,6 +940,28 @@ tasks:
       but the files were never pushed to images/memory-
       dungeon/hoshimori/e0{7,8}/gallery/*.webp, so they return 404. They are the only 16 of
       the 192 middle-gallery receipts missing; the finale gallery is 128/128.
+
+      2026-12-05 PT art delivery pass: curated the 16 bound faces (GALLERY-PILOT-1/2, ArtImage
+      260589-260604, jobs 52443-52450 and 52514-52521), 16 keep, 0 reject. Recurring Vesper (moth, patched
+      indigo coat), Pip, the kitsune clerks and Scylla match across e07/e08. All 16 receipt artPaths match
+      the ledger assets exactly. Ranged GET on 2026-12-05: all 16 still 404 on both hosts. Delivery is
+      blocked, not curation: the media share (Unraid, served at media.acrocatranch.com and kindrobots.org
+      /images) is written only by the home relay when a render's ArtJob carries a destination, by a
+      filesystem writer on the home network, or by a per-game admin route (only emperor-of-dust and save-
+      the-plumber art-deliver exist, each limited to its own project). Round ledgers (FORGE-WRITTEN-BACKLOG,
+      EARTH-CHRONICLE-GAPS, HOSHIMORI-GALLERY-PILOT-1/2, ART-ROUND-2) never send a destination, so these
+      renders stayed private ArtImages. No authenticated route from a cloud session exists; nothing was
+      written. Plan: (1) kind_robots adds server/api/admin/memory-dungeon/art-deliver.post.ts, a copy of the
+      Emperor route with projectSlug memory-dungeon, a server-owned keeper map in
+      utils/memoryDungeon/artDelivery.ts (asset -> ArtImage id, the 52 keep verdicts), dry-run by default,
+      curated:true to write, no-clobber link into IMAGES_PATH. Merge and self-hosted deploy. (2) conductor
+      adds scripts/deliver_memory_dungeon_art_to_media.py (model: deliver_emperor_art_to_media.py) that
+      reads the keep verdicts, dry-runs, then writes. (3) Check each path with a ranged GET on both hosts
+      (the media host can 404 HEAD for served files; buildMemoryDeliveredEventArt.ts notes this), then npm
+      run memory:delivered-art. Fallback if no new route is wanted: export_round_art.py static export to
+      kind_robots public/memory-dungeon/... (4.6 MB, the house epilogues pattern) and point chronicle.ts,
+      the 16 middleGalleryReceipts artPaths and briarQuests.ts ROOT at it. Stays ready until the 16 files
+      serve; the other t-045 scope (style samples, map/Oven geometry, unlock integration) is as noted above.
   - id: t-046
     milestone: m4
     title: "Hoshimori pair adversarial acceptance: complete routes, companions, art and accessibility"
@@ -1450,7 +1496,7 @@ tasks:
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-12-04T08:36:00Z'
+    updated: '2026-12-05T18:00:00Z'
     note: |-
       Follow-up for the agent who checks back when the Memory Dungeon art queue drains (Silas, 2026-11-20 PT: "assign another agent to check back when the queue is drained"). Full steps in projects/memory-dungeon/HANDOFF-2026-11-20.md. (1) kind_robots: npx tsx utils/scripts/exportMemoryArtRequests.ts /tmp/missing.json until it reports 0 still to paint; repair or resubmit failures; spot-check Rowan (grey cardigan), Morrow on Earth, Char and Scylla. (2) npm run memory:delivered-art and commit (status only). (3) Production device check at 390/820/1440: opening, an e03-e10 site, e11 + Well of Records, e12 Last Door to an ending. (4) Reconcile the open original roadmap scopes listed in the handoff against current evidence; finish all unmet build/art/QA work, then record the PLAYTEST-HANDOFF, set playtest/normal, flag and close kind_robots#4136. Human verdict follows handoff and is not required. No publication or deployment is authorized. At handoff 09:30 PT: 3,080 of 3,087 requests had ArtJob ids; fn-22..fn-28 (PART-6) were still pending for the next scheduled run.
 
@@ -1464,6 +1510,31 @@ tasks:
       404. The Earth photos (t-023) and Hoshimori gallery faces (t-045) are in the same state.
       7 monster plates (257324-257326 and 268273-268281) have no slot because the combat board
       shows no enemy art. A receipt id alone does not prove delivery; check with HEAD.
+
+      2026-12-05 PT art delivery pass: curated the 8 Briar side-quest plates (ART-ROUND-2, ArtImage
+      257327-257334), 8 keep, 0 reject; ids match briarQuests.ts. The Char and Scylla plate keeps canon
+      (faces alike, skin contrasting). Ranged GET on 2026-12-05: all 8 images/memory-
+      dungeon/briar/quests/<id>.webp still 404 on both hosts. Delivery is blocked, not curation: the media
+      share (Unraid, served at media.acrocatranch.com and kindrobots.org /images) is written only by the
+      home relay when a render's ArtJob carries a destination, by a filesystem writer on the home network,
+      or by a per-game admin route (only emperor-of-dust and save-the-plumber art-deliver exist, each
+      limited to its own project). Round ledgers (FORGE-WRITTEN-BACKLOG, EARTH-CHRONICLE-GAPS, HOSHIMORI-
+      GALLERY-PILOT-1/2, ART-ROUND-2) never send a destination, so these renders stayed private ArtImages.
+      No authenticated route from a cloud session exists; nothing was written. Plan: (1) kind_robots adds
+      server/api/admin/memory-dungeon/art-deliver.post.ts, a copy of the Emperor route with projectSlug
+      memory-dungeon, a server-owned keeper map in utils/memoryDungeon/artDelivery.ts (asset -> ArtImage id,
+      the 52 keep verdicts), dry-run by default, curated:true to write, no-clobber link into IMAGES_PATH.
+      Merge and self-hosted deploy. (2) conductor adds scripts/deliver_memory_dungeon_art_to_media.py
+      (model: deliver_emperor_art_to_media.py) that reads the keep verdicts, dry-runs, then writes. (3)
+      Check each path with a ranged GET on both hosts (the media host can 404 HEAD for served files;
+      buildMemoryDeliveredEventArt.ts notes this), then npm run memory:delivered-art. Fallback if no new
+      route is wanted: export_round_art.py static export to kind_robots public/memory-dungeon/... (4.6 MB,
+      the house epilogues pattern) and point chronicle.ts, the 16 middleGalleryReceipts artPaths and
+      briarQuests.ts ROOT at it. Monster plates (257324-257326 and the 268273-268281 set) have no slot
+      because the combat board shows no enemy art. Recorded only; no combat-art feature was started. The
+      live delivery audit (audit_memory_dungeon_art_delivery.py --live) shows 752/752 saturate receipts
+      delivered. Remaining t-080 scope (device check, scope reconciliation, PLAYTEST-HANDOFF) is unchanged.
+      Stays ready.
   - id: t-081
     milestone: m4
     title: "Adopt the shared save and the daily, weekly and evergreen quest board"
