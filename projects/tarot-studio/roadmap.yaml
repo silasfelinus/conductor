@@ -381,11 +381,11 @@ tasks:
   - id: t-023
     milestone: m3
     title: 'Render, curate and deliver the approved cosmic Kind Tarot interface art'
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     playtest_iteration: true
-    updated: '2026-12-05T22:50:00Z'
+    updated: '2026-12-05T22:53:00Z'
     note: |-
       Silas approved the cosmic concept screenshots on 2026-12-04 PT: mysterious and esoteric, horoscopes and rainbow wonder, not floral or tea-cozy. art/COSMIC-1.yaml requests 50 original assets through auto_submit: eight scenes, three canonical reader portraits, seven navigation emblems, three spread choices, twelve zodiac signs, eight moon phases, three Big Three emblems and six ornaments. Verify every ArtJob delivery URL, reject lettering and incorrect moon phases, preserve private deck boundaries and retain old art.
 
@@ -400,6 +400,8 @@ tasks:
       All 50 ArtJobs are DONE; #6604 is merged and latest-head checks green. Branch worker/tarot-cosmic-delivery-check-20261205-2205-baf825 commit 66d284e386ed3eabcf19af48602f553dae2522ba checks all delivered URLs in bounded three-image batches with timeout, missing-URL counts and unmount cancellation. Production DNS resolution fails and KR_API_TOKEN is absent. Responsive audit 47567971340 finished with five passing route shards, one cancelled shard and a separate WebKit rotation failure; no Tarot-specific result established. No visibility or database changes. Do not close t-023 until authenticated delivery/pixel verification is evidenced.
 
       Kind Robots #6611 merged 9c64a3d4ba8e41aca4c5bb7748d46440966bfc19 on latest head 64663cc9, 13 passing checks and one skipped autofix. Entire 50-image delivery verification is now implemented in the admin Cosmic art gallery. Authenticated live load counts and pixel curation still outstanding; return to ready, not done. No privacy changes.
+
+      Found a concrete cosmic interface delivery defect: Full Moon phase was resolving to nonexistent moon-full-moon instead of moon-full. Branch worker/tarot-moon-art-20261205-2250-4e91ac commit e29884a282d7e51af1fe06eb3a83488e7bdd090f fixes the key and tests every calculated phase against the 50-job manifest. Reattempted production HTTPS; DNS resolution failed (curl 6), KR_API_TOKEN absent. No art privacy changes or new jobs; actual pixel inspection remains outstanding.
     owner: worker
     claimed_by: 2026-12-05T225000Z-tarot-studio-t-023-4e91ac
     claimed_at: '2026-12-05T22:50:00Z'
