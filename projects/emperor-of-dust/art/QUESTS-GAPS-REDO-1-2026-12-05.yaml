@@ -1,0 +1,142 @@
+# Emperor of Dust quest art gaps, redo 1 (2026-12-05 PT, emperor-of-dust/t-074 follow-up). Curating
+# QUESTS-GAPS-2026-12-04 kept q-d42-cave-forage-failure and all three q-d28-returned-letters plates, and
+# rejected all six q-d12-cistern-crack and q-d31-seed-corn plates: the house lane drew the boar, goat and badger
+# as feral beasts on all fours (a boar lying at a tunnel, a goat inside a kiln, a badger crouched on a cart), lost
+# the cistern shaft, and painted a demonic goat-satyr. One reroll per slot: every figure is named upright,
+# bipedal and clothed, feral posture and demon cues go in the negative, the oxen become hand-pulled carts (a feral
+# draft animal invites the same drift), and each plate leads with the place. Same lane, size and asset paths;
+# fresh seeds 97100+. Until a keeper ships these two quests keep the painted-map crop. Curate at full size,
+# export keepers with scripts/export_round_art.py --require-keep --max-edge 960, add them to QUEST_ART.
+round: emperor-quests-gaps-redo-1-2026-12-05
+project_slug: emperor-of-dust
+designer: Comic Studio
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: arthemy-house
+  label: Arthemy Western Art v3.0 (house, author settings)
+  engine: comfy
+  checkpoint: Illustrious/arthemyWesternArt_v30.safetensors
+  prompt: tags
+  prefix: masterpiece, best quality, amazing quality, absurdres, very aesthetic, toon (style), western comics (style),
+    weathered, dramatic lighting, painterly, wide shot
+  suffix: kiln ochre, deep crimson and tarnished brass palette, ash-grey sky, salvage, dusty wasteland, every surface
+    bare and unmarked
+  steps: 30
+  cfg: 5
+  sampler: euler_ancestral
+subjects:
+- key: eodqg-redo1-q-d12-cistern-crack-notice
+  lane: arthemy-house
+  title: Thirty-One Feet Down (notice, redo 1)
+  quest: q-d12-cistern-crack
+  variant: notice
+  asset: quests/q-d12-cistern-crack
+  size: 1344x768
+  seed: 97101
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views,
+    feral, quadruped, on all fours, animal lying down, naked animal, tunnel mouth, open desert, outdoor landscape
+  prompt_tags: story illustration, establishing scene, (looking straight down a deep round rock-cut cistern shaft:1.4)
+    inside a stone fortress courtyard, wet carved stone walls spiralling down to dark brown water far below, a wooden
+    windlass and coiled rope at the stone rim, (upright bipedal clothed anthropomorphic boar foreman:1.2) in a flour-dusted
+    apron and work shirt standing at the rim gripping the windlass handle, a small upright clothed anthropomorphic
+    mole volunteer in a leather cap sitting on a rope seat halfway down the shaft holding a lit oil lamp, a bucket
+    of murky water beside the rim
+  jobs:
+    arthemy-house: 81188
+- key: eodqg-redo1-q-d12-cistern-crack-success
+  lane: arthemy-house
+  title: Thirty-One Feet Down (success, redo 1)
+  quest: q-d12-cistern-crack
+  variant: success
+  asset: quests/q-d12-cistern-crack-success
+  size: 1344x768
+  seed: 97102
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views,
+    feral, quadruped, on all fours, animal on a roof, naked animal, open desert, outdoor landscape
+  prompt_tags: story illustration, the moment it went right, warm oven light, (interior of a stone fortress bakehouse
+    at dawn:1.3), a brick bread oven glowing at the back wall, a brass spigot pouring clear water into a wooden
+    tub, (upright bipedal clothed anthropomorphic boar baker:1.2) in a flour-dusted apron lifting a tray of fresh
+    round loaves from the oven, three upright clothed anthropomorphic rope workers (mole, badger, goat) in damp
+    clay-smeared work clothes sitting together on a wooden bench sharing a loaf, coiled wet rope on the flagstones
+  jobs:
+    arthemy-house: 81189
+- key: eodqg-redo1-q-d12-cistern-crack-failure
+  lane: arthemy-house
+  title: Thirty-One Feet Down (failure, redo 1)
+  quest: q-d12-cistern-crack
+  variant: failure
+  asset: quests/q-d12-cistern-crack-failure
+  size: 1344x768
+  seed: 97103
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views,
+    gore, blood, feral, quadruped, on all fours, naked animal, lit lamp, lantern, mountains, open desert, outdoor
+    landscape
+  prompt_tags: story illustration, grim aftermath, cold dim light, (the stone rim of a deep round cistern shaft
+    inside a fortress courtyard:1.3), wet flagstones, the black shaft opening in the foreground, (upright bipedal
+    clothed anthropomorphic boar foreman:1.2) in a work apron hauling a slack wet rope up hand over hand, two soaked
+    shivering upright clothed anthropomorphic climbers (mole, badger) sitting slumped on the wet stones wrapped
+    in sacking, an empty iron lamp hook dangling from the rope end
+  jobs:
+    arthemy-house: 81190
+- key: eodqg-redo1-q-d31-seed-corn-notice
+  lane: arthemy-house
+  title: The Carts in the Cut (notice, redo 1)
+  quest: q-d31-seed-corn
+  variant: notice
+  asset: quests/q-d31-seed-corn
+  size: 1344x768
+  seed: 97104
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views,
+    feral, quadruped, on all fours, naked animal, ox, oxen, horse, draft animal, kiln, furnace, oven, stone arch
+  prompt_tags: story illustration, establishing scene, (a narrow dirt road cut between steep red clay banks:1.3),
+    a line of six wooden two-wheeled hand carts piled with bulging burlap seed sacks waiting nose to tail in the
+    cut, (upright bipedal clothed young anthropomorphic goat:1.2) in a patched shirt and trousers standing on the
+    lead cart holding a long whip, small upright clothed anthro haulers leaning on the cart shafts, black smoke
+    rising from burning fields beyond the far rise, a hilltop farmstead with a windmill above the cut
+  jobs:
+    arthemy-house: 81191
+- key: eodqg-redo1-q-d31-seed-corn-success
+  lane: arthemy-house
+  title: The Carts in the Cut (success, redo 1)
+  quest: q-d31-seed-corn
+  variant: success
+  asset: quests/q-d31-seed-corn-success
+  size: 1344x768
+  seed: 97105
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views,
+    feral, quadruped, on all fours, naked animal, ox, oxen, horse, draft animal, lone animal on a cart
+  prompt_tags: story illustration, the moment it went right, warm dusk light, (an open fortress postern gate in
+    a stone wall at dusk:1.3), wooden hand carts piled with burlap seed sacks rolling through the gate, (upright
+    bipedal clothed young anthropomorphic goat:1.2) in a patched shirt pulling the lead cart, a broad speckled brown
+    upright anthropomorphic hen reeve in a mud-hemmed skirt and shawl counting sacks at the gate with one raised
+    wing-hand, upright clothed anthro escorts (badger, fox) pushing the carts, a stone granary door open behind
+    the gate
+  jobs:
+    arthemy-house: 81192
+- key: eodqg-redo1-q-d31-seed-corn-failure
+  lane: arthemy-house
+  title: The Carts in the Cut (failure, redo 1)
+  quest: q-d31-seed-corn
+  variant: failure
+  asset: quests/q-d31-seed-corn-failure
+  size: 1344x768
+  seed: 97106
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, human face, multiple views,
+    gore, blood, feral, quadruped, on all fours, naked animal, demon, satyr, devil, glowing eyes, muscular beast,
+    ox, oxen, horse, campfire
+  prompt_tags: story illustration, grim aftermath, cold dusk light, drifting smoke, (wooden hand carts burning in
+    a narrow road cut between steep red clay banks:1.3), black smoke, seed corn spilled across the dirt road, (upright
+    bipedal clothed skinny young anthropomorphic goat boy:1.2) in a patched shirt sitting in the roadside ditch
+    with soot on his cheeks and a long whip across his knees, upright clothed anthro rescuers (badger, fox) kneeling
+    beside him with a water skin, distant riders in plum coats turning away over the far rise
+  jobs:
+    arthemy-house: 81193
