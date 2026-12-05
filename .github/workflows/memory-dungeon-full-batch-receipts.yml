@@ -103,6 +103,51 @@ jobs:
               if len(set(gallery_paths)) != 64:
                   raise RuntimeError("Expected 64 unique Hoshimori gallery destinations")
               report["hoshimoriGalleries"] = inspect_paths(gallery_paths)
+              # Original Briar deck and selectable backs are not in the 752
+              # historical receipt ledger. Check exact runtime destinations,
+              # not similarly titled renders. Keep missing provenance separate
+              # from media availability, and do not enqueue from this audit.
+              from audit_memory_dungeon_art_delivery import probe_media
+              from concurrent.futures import ThreadPoolExecutor
+              import urllib.request
+              import urllib.error
+
+              def head_image(path):
+                  url = "https://media.acrocatranch.com/" + path.removeprefix("public/")
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=12) as response:
+                          mime = response.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+                          size = response.headers.get("Content-Length")
+                          return "image_present" if 200 <= response.status < 300 and mime == "image/webp" and (size is None or int(size) > 0) else "not_webp"
+                  except (OSError, ValueError, urllib.error.URLError):
+                      return "unreachable"
+
+              original_paths = [
+                  f"public/images/memory-dungeon/realm-decks/world-01/{n:02}.webp"
+                  for n in range(1, 33)
+              ] + [
+                  "public/images/memory-dungeon/card-backs/briar-default.webp",
+                  "public/images/memory-dungeon/card-backs/briar-arcane.webp",
+              ]
+              original = inspect_paths(original_paths)
+              by_id = {job["id"]: job for job in jobs if "id" in job}
+              def verify_original(row):
+                  row = dict(row)
+                  row["mediaStatus"] = head_image(row["imagePath"])
+                  if row["status"] == "rendered":
+                      job = by_id[row["jobId"]]
+                      row["deliveryStatus"] = probe_media(row["imagePath"], job.get("createdAt"))
+                  else:
+                      row["deliveryStatus"] = "unproven_provenance"
+                  return row
+              with ThreadPoolExecutor(max_workers=8) as pool:
+                  original_rows = list(pool.map(verify_original, original["results"]))
+              report["originalBriarDeck"] = {
+                  "total": len(original_rows),
+                  "counts": dict(Counter(row["deliveryStatus"] for row in original_rows)),
+                  "mediaCounts": dict(Counter(row["mediaStatus"] for row in original_rows)),
+                  "results": original_rows,
+              }
           else:
               print("::warning::KR_API_TOKEN unavailable; render status unknown")
           output = Path(os.environ["RUNNER_TEMP"]) / "memory-dungeon-full-batch.json"
@@ -110,6 +155,8 @@ jobs:
           summary = {key: ({"total": value["total"], "counts": value["counts"]} if isinstance(value, dict) and "results" in value else value)
                      for key, value in report.items() if key != "results"}
           print(json.dumps(summary, sort_keys=True))
+          for row in report.get("originalBriarDeck", {}).get("results", []):
+              print(json.dumps(row, sort_keys=True))
           PY
       - name: Retain read-only evidence
         if: always()
