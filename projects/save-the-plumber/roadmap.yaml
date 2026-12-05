@@ -945,7 +945,7 @@ tasks:
   - id: t-036
     milestone: m6
     title: "Gen-2 2-f: Barnacle Bulwark"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -966,17 +966,13 @@ tasks:
       KR #6524 merged at 07f1f4d77580c1aa033c83dffcaa9abda87c89cd; 18 successful applicable exact-head checks on b1b6e71a0e43593cb3b9bb6c0b396c6671bbac95, one autofix skipped. Actual-input shaft ascent and drowning/reset covered. Partial: pacing, original art and actual-art device acceptance remain. Production deployment unverified.
 
       KR 4a999d4fff69a545d039dc4bc118dd8df72cfb30 on worker/save-the-plumber-t036-fortress-b9e72f extends the fort from 200 to 1280 columns with six authored rampart wings, stepped floors, conveyors, two crouch corridors, moving decks, optional token shelves and an intermediate recovery checkpoint. Existing basins, Gear, powder room and magazine stay fixed; shaft and arena move east with their shared constants. Full real-input regression now requires every wing, both crawls, checkpoint, shaft and boss clear, no deaths, and records elapsed time. CI pending; no local runtime. Partial scope: pacing measurement, art and device acceptance remain.
-    updated: '2026-12-05T10:33:00Z'
-    owner: worker
-    claimed_by: 20261205T103000Z-plumber-fortress-b9e72f
-    claimed_at: '2026-12-05T10:30:00Z'
+
+      KR #6582 merged 4db304be2141aee23d4732593eaab59ce6b4edd5; all 12 exact-head workflows and branch janitor passed on 4c4273f13801e2f80df6d5eb52ac1801acba85d5. Full input route 163.7s in maker contract run 47510671117, shaft and boss verified. Partial: authored pacing target, original painted art and actual-art device acceptance remain.
+    updated: '2026-12-05T11:33:00Z'
   - id: t-037
     milestone: m6
     title: "Gen-2 2-castle: Tidal Drydock"
-    status: review
-    owner: worker
-    claimed_by: 20261205T100300Z-plumber-captain-73a9fd
-    claimed_at: '2026-12-05T10:03:00Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -992,7 +988,9 @@ tasks:
       KR #6570 merged 1b523864512e6bf8b5576c29233c0f359f8a3dd1; thirteen exact-head workflows passed. Hull Roll chamber and real-input regression shipped; full boss phases, pacing, original art and device acceptance remain.
 
       KR c253c88f6896403af7478988f7e7cd508488f339 implements Captain Barnaclejack's fixed-home anchor warning, raised ramp deck and westward drift in phase two, flooded eastern arena and renewable Tidecoat on the dry shelf in phase three, draining on victory. Actual-input wrench and recovery phase regression uses positional fixtures; not a continuous first-clear replay. Existing Hull Roll and Gear regressions retained. CI pending; remaining pacing, original art and actual-art device acceptance.
-    updated: '2026-12-05T10:07:00Z'
+
+      KR #6581 merged e03f277b5da1c8282d9905b3fb0953712a54b7f5; all 13 exact-head workflows passed on 6aa804b0f1becba61ef05b29deb099890fd0ef6e. Maker job 145650972082 confirms anchor, tilted deck, flood, Hull Roll and under-keel Gear regressions. Partial: continuous first-clear timing, painted art and actual-art device evidence remain. No production deployment verified.
+    updated: '2026-12-05T11:29:00Z'
   - id: t-038
     milestone: m6
     title: "Gen-2 Tideglass Marina: world integration and acceptance"

@@ -1828,8 +1828,8 @@ tasks:
   - id: t-113
     milestone: m4
     title: 'Standalone Slime City install identity and direct launch'
-    status: review
-    updated: '2026-12-05T09:40:16.914Z'
+    status: ready
+    updated: '2026-12-05T11:33:00Z'
     stakes: reversible
     passes: 0
     depends_on: []
@@ -1842,9 +1842,8 @@ tasks:
       Kind Robots #6513 merged at 89b478327b95df4440308d91f049788337e22d73; latest head checks all passed or skipped. Manifest foundation landed; standalone navigation, icon delivery and browser installation/account QA remain.
 
       Focused app launch slice staged at kind_robots 4f8d24640a19f7f177a3b9f154a81fe269f939c4. Explicit install launch marker, tab-scoped app session, focused shared header and account controls, preserved local login return including duel deep links, filtered game notifications, no site hand reservation. Browser/device installation and icons remain unverified; partial t-113.
-    owner: worker
-    claimed_by: 20261205-slime-city-t113-chat-79b2f0e4
-    claimed_at: '2026-12-05T09:37:53.471Z'
+
+      KR #6578 merged e2b805d4b95e9563d2cbd40b74151dc9003cf80d; 12 exact-head checks plus branch janitor passed on 9b1208e4dde4579370ae598bfadd91229b96c87d. Focused standalone shell, login return, game-filtered notifications and giftshop regression verified. Partial: icon dimensions, actual installed browser behavior, authentication/device and visual QA remain.
 
   - id: t-114
     milestone: m4
