@@ -196,7 +196,7 @@ tasks:
   - id: t-014
     milestone: m5
     title: "Build designed launcher and register project surfaces"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261205T224926Z-checkmate-chaos-t014-43ef9bca
     claimed_at: '2026-12-05T22:49:26Z'
@@ -204,8 +204,10 @@ tasks:
     passes: 0
     stakes: reversible
     depends_on: [t-001]
-    note: >-
+    note: |-
       Create one-screen image-first splash with Classic, Chess960, Constructed, Shared, Campaign, Puzzles, Continue, Collection, Decks, Packs, settings and scrapbook/achievements. Opponent picker: CPU, Pass and Play, Live Head-to-Head, Async Friends; optional draft is a constructed setup. Play link, Project row via approved bootstrap, generated icon/highlight art, optional dashboard icon preference, role-protected admin button; no public release without approval.
+
+      KR commit 46171cbe5f974e299ae6b5610f92299c5a512a3e adds admin-only image-led launcher, local Classic/960 playable board preview, handoff/rotation, in-memory resume, 160-card filterable gallery and shared choice-hand contract coverage. Partial: final art, all modes, Play/project registration, dashboard pin, persistent saves and device verification remain. Return ready after merge. No public release.
   - id: t-015
     milestone: m5
     title: "Build responsive art-led board and card console"
