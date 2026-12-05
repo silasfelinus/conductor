@@ -3377,7 +3377,7 @@ tasks:
 - id: t-223
   milestone: m1
   title: 'Make select_role report when the worker-PR lookup was skipped for lack of a GitHub token'
-  status: claimed
+  status: review
   stakes: reversible
   passes: 0
   depends_on: []
@@ -3390,6 +3390,10 @@ tasks:
     than "none open". Emit an explicit pending_worker_pr_lookup field (checked / skipped-no-token)
     and have the reviewer playbook tell sessions to look up the branch's PR via GitHub MCP when
     it is skipped. Pin both shapes with a test.
+
+    2026-12-04 PT worker: select_role now emits pending_worker_pr_lookup (checked / no-worker-branches /
+    skipped-no-token / skipped-api-error), kept in compact output; reviewer playbook says to look the PR up via
+    GitHub MCP or gh api when skipped. Tests pin the no-token and token shapes plus the pure state helper. PR pending.
   owner: worker
   claimed_by: 20261205T050500Z-t223-5115
   claimed_at: '2026-12-05T04:48:45Z'
