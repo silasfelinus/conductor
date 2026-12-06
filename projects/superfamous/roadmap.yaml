@@ -126,13 +126,16 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Implement the psychic read protocol and prove it leaks nothing"
-    status: ready
-    owner: null
+    status: claimed
+    owner: worker
+    claimed_by: 20261206T2251Z-superfamous-t005-31f9c2
+    claimed_at: '2026-12-06T22:51:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003]
     note: >-
       Two-phase commit per DESIGN-BRIEF.md: everyone seals in phase A, readers see one opponent's sealed tokens and adjust at once in phase B from the same snapshot, a timeout keeps the phase A bid. Adversarial tests: an ordinary player never receives hidden data, a reader never sees another reader's adjustment or any Plot Armor, several psychics resolve in one extra step, and rounds without a read stay single-step.
+    updated: '2026-12-06T22:51:00Z'
   - id: t-006
     milestone: m2
     title: "Run the bot simulation, tune and report"
