@@ -1708,11 +1708,11 @@ tasks:
   - id: t-104
     milestone: m8
     title: "Hedgehog Crossing depth slice 3: Legs 2 and 3, the Old Orchard and the endings"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T014200Z-krarcade-t104-finale-d671
     claimed_at: '2026-12-06T01:42:00Z'
-    updated: '2026-12-06T01:42:00Z'
+    updated: '2026-12-06T01:44:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-103
@@ -1730,6 +1730,8 @@ tasks:
       KR #6608 merged 543785ab at exact head eec2d14d with all eleven workflows and branch janitor green. New branch worker/kr-arcade-t104-accept-92c4 at e257a3ff makes rope bridge sway affect riders and projected landings, skating bots collide across lanes, snowplough banks persist and expire independently of vehicle position, Orchard apples have a shadow and impact clock, and train warning sound fires on the warning phase. Bumped Big Crossing followers can be recollected. Added physical/projection regression assertions and explicit lane-suite execution in browser workflow. Exact-head CI pending. Full uninterrupted Orchard/Meadow victories and special objectives still need verification, and original scope gaps should be resolved before done. No local execution or production deployment verified.
 
       KR #6623 merged 39c14074cd8a14edd5b486edcf74e5c09fb38f19 on exact head 550cf94d3a6e367f65a82a80fe1dcb4619d5ec89, all eleven workflows green. Browser contract 47589376301 verifies all six full input-driven Big Crossing clears, each with four lives: 555, 671, 640, 526, 676, 620 ticks respectively. Physical sway, skater collisions, persistent snowbanks and apples verified. Full special-objective and orchard/meadow input acceptance remains; golden parade acquisition and remaining original-scope gaps still need verification. Production unverified.
+
+      worker/kr-arcade-t104-finale-d671 at 8d03efe7 adds a goal-aware legal-input pilot with time-expanded traffic and platform forecasts; acceptance drives all four country/storm special crossings and uninterrupted normal and true finale from region-start save fixtures, no direct progress mutations during play. Restores railway snapping log and renders regional guests at true ending. Exact-head CI required; actual victory results not yet verified. Six-acorn save is a fixture, not proof of earning all six in live play. Remaining original scope must be checked before done. No production deployment verified.
 
   - id: t-105
     milestone: m8
