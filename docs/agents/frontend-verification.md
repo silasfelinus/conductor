@@ -158,6 +158,16 @@ with the page, what drifted and the fix:
    shared Kind Robots components. Flag one-off styles, mixed heading
    treatments, and pages that skip shared bespoke components the site already has.
 
+**File findings as Conductor tasks, not just in the report** (Silas, 2026-12-06:
+"things that you report here may get lost in the void"). For each real error or
+design-fidelity finding, check that the owning project's `roadmap.yaml` doesn't
+already have a matching open task, then add a `ready`, `stakes: reversible` task with
+the page, the problem and the fix. Use the game's own project when there is one,
+otherwise `global-ui`. Use the next unused `t-###`. Cite the audit date and this
+section in the note. Push on the session branch, and list the new task ids in the
+notification. If a finding already has a task, add the new evidence to that task's
+note.
+
 Utility screens (privacy, admin, diagnostics, account settings) are exempt
 from rules 1, 5 and 8, but not from 4 or 9. Report design-fidelity findings in their
 own section, separate from hard errors. Notify Silas about **new or worsened**
