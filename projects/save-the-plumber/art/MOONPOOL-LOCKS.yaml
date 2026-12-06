@@ -1,0 +1,39 @@
+# Moonpool Locks t-035: original lock masonry and wheel art.
+# Runtime: tiles/moonpool-lock-masonry.webp and props/moonpool-lock-wheel.webp.
+# Existing moon plates, timed lock numbers, water bands and state cues remain live.
+round: save-the-plumber-moonpool-locks
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 100
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: moonpool-lock-masonry
+  entity: tile
+  title: Moonpool Locks canal masonry
+  size: 512x512
+  seed: 83351
+  negative: text, letters, logo, watermark, interface, characters, whole building, perspective, horizon, visible seams,
+    photorealism, brick grid with excessive detail
+  prompt_prose: Seamless square tile texture of broad weathered blue-green canal lock stone blocks, warm pale
+    limestone edges, muted copper mineral staining and sparse moss at the mortar, original hand-painted storybook
+    platformer, simplified broad shapes readable at sixteen pixels, flat orthographic edge to edge, wraps cleanly,
+    subdued midtone palette to separate solid masonry from bright blue animated water.
+- key: moonpool-lock-wheel
+  entity: prop
+  title: Moonpool Locks brass valve wheel
+  size: 512x512
+  seed: 83352
+  negative: text, numbers, letters, watermark, interface, people, moon symbols, background scenery, cast shadow,
+    photorealism, cropped, white background
+  prompt_prose: Single isolated original hand-painted storybook platformer valve prop, broad circular weathered
+    copper and brass wheel with four chunky spokes and squat dark teal mounting post, clear silhouette at tiny
+    scale, full object centered with padding on perfectly flat vivid magenta chroma-key background, front view,
+    no shadow or text. Moon symbols, lock numbers and open-state highlights will be drawn by the game.
