@@ -1,0 +1,39 @@
+# Tidal Drydock t-037: two new painted cues for the under-keel and Hull Roll rooms.
+# Reuse existing stage and Captain Barnaclejack jobs 38624, 38661, 38662, 38961;
+# do not regenerate the captain or replace the existing stage plate.
+# New runtime paths: tiles/drydock-hull-timbers.webp and props/drydock-hull-roll-interior.webp.
+round: save-the-plumber-tidal-drydock
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 100
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: drydock-hull-timbers
+  entity: tile
+  title: Tidal Drydock hull timbers
+  size: 512x512
+  seed: 83371
+  negative: text, letters, logo, watermark, interface, characters, whole ship, perspective, horizon, visible seams,
+    photorealism, tiny grain detail
+  prompt_prose: Seamless square tile texture of broad dark honey-brown ship hull timbers with aged brass rivets,
+    sea-green mineral stains and pale salt-worn edges, original hand-painted storybook platformer, flat orthographic
+    edge to edge, repeatable broad shapes with clear contrast at sixteen pixels, no foreground object or shadow.
+- key: drydock-hull-roll-interior
+  entity: prop
+  title: Tidal Drydock Hull Roll chamber interior
+  size: 768x768
+  seed: 83372
+  negative: text, letters, numbers, watermark, logo, interface, people, creatures, foreground obstacles, collage,
+    border, photorealism
+  prompt_prose: Empty side-on painted background inside a sealed ship cabin, weathered amber oak ribs and
+    sea-green copper fittings, round portholes and evenly spaced brass braces, original warm storybook platformer
+    art. Symmetrical composition with restrained contrast behind playable sprites, no painted doors or platforms.
+    The game rotates this entire backdrop when gravity reverses, so avoid directional arrows, text or floor objects.
