@@ -844,7 +844,7 @@ tasks:
   - id: t-033
     milestone: m6
     title: "Gen-2 2-3: Glassboat Boneyard"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -891,7 +891,9 @@ tasks:
       boneyard-ghost-hull-redo queued in GLASSBOAT-BONEYARD.yaml. Remaining: render review of
       the two redos, media delivery after deploy and actual-art device acceptance. Partial
       scope; production unverified.
-    updated: '2026-12-05T23:46:14Z'
+
+      Conductor commit e7a9dece279800763186dbfb197f80d200d0b3cd, branch worker/save-the-plumber-t033-hull-delivery-k7q2. Adds read-only preflight and approval-gated export path for the one reviewed KEEP Boneyard hull tile (job 80990 / ArtImage 285736), pinned in kind_robots BONEYARD_DELIVERY_ART (#6599); shares Gen-2 backdrop checks (krea2 KEEP, exact identity, no overwrite, independent live hash). Nest wicker and ghost hull REDOs are not deliverable. 11 synthetic tests pass locally. No production write. CI pending; partial t-033.
+    updated: '2026-12-06T00:04:16+00:00'
     owner: worker
     claimed_by: 20261205T2320Z-boneyard-hull-delivery-k7q2
     claimed_at: '2026-12-05T23:46:14Z'
