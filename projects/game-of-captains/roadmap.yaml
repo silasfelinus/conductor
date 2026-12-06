@@ -866,11 +866,8 @@ tasks:
   - id: t-053
     milestone: m6
     title: "Shared authenticated online match service and reconnect"
-    status: review
-    updated: '2026-12-06T03:53:00Z'
-    owner: worker
-    claimed_by: 20261206T034900Z-couch-t053-7c4a18d2
-    claimed_at: '2026-12-06T03:49:00Z'
+    status: ready
+    updated: '2026-12-06T05:01:51.953Z'
     stakes: reversible
     passes: 0
     depends_on: [t-050]
@@ -888,6 +885,8 @@ tasks:
       Verified KR #6613 merged; all 13 latest-head implementation workflows and branch janitor completed success. Authenticated endpoint, friend policy and CPU recovery code are on main. Real two-user DB/HTTP integration, filtered visual recap, deletion handling and runtime recovery verification remain; return ready.
 
       Implemented bounded public reconnect timeline (latest 12 actions, older count, since revision), with Space Couch public outcomes and revealed art IDs replayed from accepted actions. Non-opted-in adapters expose only seat/revision; never raw commands, seed or private draws. Tests cover both adapters, same public recap across seats, revision cursor, complete match and truncation. Branch worker/game-of-captains-t-053-7c4a18d2 at abfa0a4c. Also implemented account-member removal in the existing purge transaction: revision guard, terminal cancellation of live matches, anonymized shared history retained, sole-owner match deleted only during authorized account purge. Added service regression tests. CI pending; UI integration, actual MariaDB deletion/two-user HTTP integration and runtime recovery remain. Return ready after verified merge, not done.
+
+      KR #6649 merged 8ce2ba4bab4f8ecdd962a9ae1ddcd0cf861a3119 after twelve successful exact-head workflows. Bounded public reconnect recap and existing authorized account-purge member removal delivered. Actual two-user DB/HTTP, concurrency and client/runtime acceptance remain; return ready.
 
   - id: t-054
     milestone: m6
