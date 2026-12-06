@@ -1,31 +1,31 @@
 {
-  "generated_at": "2026-12-06T07:47:32.993560+00:00",
+  "generated_at": "2026-12-06T20:42:22.979942+00:00",
   "summary": {
-    "status": "semantic-review-upcoming",
+    "status": "clean",
     "roadmap_errors": 0,
-    "roadmap_warnings": 30,
+    "roadmap_warnings": 23,
     "project_forward_drift": 0,
     "project_reverse_orphans": 0,
     "project_unresolved": null,
     "openai_scheduled_agent_overdue": true,
     "openai_scheduled_agent_authoritative": false,
     "intent_review_due": false,
-    "intent_review_upcoming": true
+    "intent_review_upcoming": false
   },
   "openai_scheduled_agent": {
     "overdue": true,
-    "last_activity": "2026-10-25T01:09:44+00:00",
-    "hours_since": 1014.63,
+    "last_activity": "2026-12-06T10:01:07+00:00",
+    "hours_since": 10.69,
     "stale_hours": 6.0,
     "marker": "openai-scheduled-",
     "note": "Legacy git diagnostic only: OPENAI-SCHEDULED-HEARTBEAT.json and coordination markers do not determine ChatGPT scheduler health. Native ChatGPT task metadata is authoritative for scheduler liveness."
   },
   "intent_review": {
     "due": false,
-    "upcoming": true,
-    "last_report": "INTENT-AUDIT-2026-12-04.md",
-    "days_since": 2,
-    "days_until_due": 1.0,
+    "upcoming": false,
+    "last_report": "INTENT-AUDIT-2026-12-06.md",
+    "days_since": 0,
+    "days_until_due": 3.0,
     "stale_days": 3.0,
     "failed_attempt": null
   },
@@ -35,52 +35,24 @@
     "unresolved": null
   },
   "roadmap_audit": {
-    "generated_at": "2026-12-06T07:47:32.993568+00:00",
+    "generated_at": "2026-12-06T20:42:22.979947+00:00",
     "summary": {
       "roadmaps": 103,
       "active_projects": 7,
       "continuous_projects": 15,
       "playtest_projects": 16,
       "tasks": 3538,
-      "ready": 215,
-      "waiting": 153,
-      "needs_human": 32,
-      "in_progress": 21,
-      "done": 2942,
+      "ready": 218,
+      "waiting": 142,
+      "needs_human": 33,
+      "in_progress": 13,
+      "done": 2957,
       "errors": 0,
-      "warnings": 30,
-      "info": 134
+      "warnings": 23,
+      "info": 135
     },
     "errors": [],
     "warnings": [
-      {
-        "severity": "warning",
-        "code": "STALE_CLAIM_FIELDS",
-        "project": "animation-manager",
-        "task": "t-022",
-        "message": "status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed."
-      },
-      {
-        "severity": "warning",
-        "code": "STALE_CLAIM_FIELDS",
-        "project": "art-archive",
-        "task": "t-033",
-        "message": "status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed."
-      },
-      {
-        "severity": "warning",
-        "code": "STALE_CLAIM_FIELDS",
-        "project": "art-archive",
-        "task": "t-044",
-        "message": "status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed."
-      },
-      {
-        "severity": "warning",
-        "code": "STALE_CLAIM_FIELDS",
-        "project": "coloring-book",
-        "task": "t-058",
-        "message": "status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed."
-      },
       {
         "severity": "warning",
         "code": "POSSIBLY_UNNECESSARY_GATE",
@@ -114,7 +86,7 @@
         "code": "STALE_IN_PROGRESS",
         "project": "interface-vision",
         "task": "t-105",
-        "message": "Task has remained review for 23 days."
+        "message": "Task has remained review for 24 days."
       },
       {
         "severity": "warning",
@@ -128,14 +100,14 @@
         "code": "STALE_IN_PROGRESS",
         "project": "interface-vision",
         "task": "t-145",
-        "message": "Task has remained review for 20 days."
+        "message": "Task has remained review for 21 days."
       },
       {
         "severity": "warning",
         "code": "STALE_IN_PROGRESS",
         "project": "interface-vision",
         "task": "t-149",
-        "message": "Task has remained review for 46 days."
+        "message": "Task has remained review for 47 days."
       },
       {
         "severity": "warning",
@@ -143,13 +115,6 @@
         "project": "interface-vision",
         "task": "t-156",
         "message": "Task has remained review for 18 days."
-      },
-      {
-        "severity": "warning",
-        "code": "STALE_CLAIM_FIELDS",
-        "project": "kind-economy",
-        "task": "t-011",
-        "message": "status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed."
       },
       {
         "severity": "warning",
@@ -195,24 +160,10 @@
       },
       {
         "severity": "warning",
-        "code": "STALE_CLAIM_FIELDS",
-        "project": "kr-arcade",
-        "task": "t-009",
-        "message": "status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed."
-      },
-      {
-        "severity": "warning",
-        "code": "STALE_CLAIM_FIELDS",
-        "project": "mandarin-tutor",
-        "task": "t-030",
-        "message": "status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed."
-      },
-      {
-        "severity": "warning",
-        "code": "STALE_CLAIM_FIELDS",
-        "project": "memory-dungeon",
-        "task": "t-029",
-        "message": "status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed."
+        "code": "SOFT_NEEDS_HUMAN",
+        "project": "save-the-plumber",
+        "task": "t-024",
+        "message": "needs-human has no obvious hard-gate marker; consider returning it to ready, setting soft_gate: true, or documenting the actual gate."
       },
       {
         "severity": "warning",
