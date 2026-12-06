@@ -201,8 +201,8 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Implement story and puzzle play"
-    status: claimed
-    updated: '2026-12-06T23:45:00Z'
+    status: review
+    updated: '2026-12-06T23:46:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-008, t-011]
@@ -216,6 +216,8 @@ tasks:
       KR commit f016ad332e2423731115bbcee1ab5c975627a235 wires three worlds, six pact choices and twelve tactical puzzles into private launcher, real legal board turns, card targets, promotion, mandatory placement, hints, free retry, ending plates and separate in-memory resume. Existing cancellable CPU worker extended for scenario-only replies. Shared choice-hand contract updated; CI, full scenario completion and rendered QA remain. No production deployment or persistent rewards.
 
       KR #6707 merged 2d2614a161dfb9a121be4ee81615471b61b8e88b after all ten exact-head workflows passed. Private campaign/puzzle console now integrated. Full scenario battle completion tests and device verification remain.
+
+      KR commit e0590a8b8d3d6acac8ff1d750de99f4e40ebb804 extends the existing engine CI fixture through terminal outcomes for all nine authored checkmate battles, checks authoritative result, replay, ply progression, immutable history and rejection of post-terminal turns. Uses actual authored CPU opening reply and bounded easy play thereafter; not a proof of victory or rendered/device QA. Partial t-013, return ready after green merge. No deployment.
     implementation_pr: 'silasfelinus/kind_robots#6707'
     owner: worker
     claimed_by: 20261206T234500Z-checkmate-chaos-t013-b92d7fa4
