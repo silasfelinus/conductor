@@ -3271,12 +3271,12 @@ tasks:
 - id: t-216
   milestone: m1
   title: 'One-time reconciliation: clear stale claimed_by/claimed_at from every ready task that still carries them, and add a sweep check so it cannot recur'
-  status: claimed
+  status: review
   stakes: reversible
   owner: worker
   passes: 0
   depends_on: []
-  updated: '2026-12-06T09:51:38Z'
+  updated: '2026-12-06T10:15:00Z'
   note: >-
     Reviewer kaizen 2026-11-18 from conductor#7561 (weird-humboldt/t-070 close-out). The same
     session's PR fixes close_task.py so a status=ready close drops claimed_by/claimed_at
@@ -3284,6 +3284,13 @@ tasks:
     carry a claim (emperor-of-dust x9, comet-city-academy x7, game-of-captains x3, and others).
     Clear them with one task-events batch, then add a session_sweep check that flags
     status=ready with claimed_by set.
+
+    2026-12-06 PT, branch worker/conductor-t216-stale-claims-c9q2: main now carries 8 (not 38+) ready
+    tasks with leftover claimed_by/claimed_at: animation-manager t-022, art-archive t-033/t-044,
+    coloring-book t-058, kind-economy t-011, kr-arcade t-009, mandarin-tutor t-030, memory-dungeon t-029.
+    The PR removes only those two fields on those eight ready tasks; status and notes unchanged. The
+    recurrence check already exists: audit_roadmaps.py STALE_CLAIM_FIELDS warns on any ready task with
+    claimed_by/claimed_at in the scheduled roadmap-audit workflow, so no second detector is added. Review pending.
   claimed_by: 2026-12-06T101000Z-t216-c9q2
   claimed_at: '2026-12-06T09:51:38Z'
 - id: t-217
