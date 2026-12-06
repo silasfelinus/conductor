@@ -133,7 +133,7 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Implement variant-aware CPU"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T134636Z-checkmate-chaos-t008-e61a2f37
     claimed_at: '2026-12-06T13:46:36Z'
@@ -151,6 +151,8 @@ tasks:
       KR commit fb2abf56eb8be4653a509ecc233f95baa90cb50b wires CPU selection into all four private preview formats via cancellable dedicated worker with seat-filtered requests, guarded authoritative commit, retry and 30-second deadline; Shared uses the existing board and preserves public slots without discard or concealed handoff. Verify CI and worker bundling/runtime, performance and difficulty calibration before task closure. No deployment.
 
       KR #6679 merged c6c5e7510ab323a143a876ff15f28732fe347eaf with all seven exact-head workflows passed and branch janitor success. All four private modes now wired to CPU worker. Full-match performance and difficulty verification remain; return ready.
+
+      KR commit ad424cb2242ef0a025e3d097079df52e09f2a8b0 adds complete seeded CPU-vs-CPU simulations in all four formats, hard/normal opening plies, easy continuation, terminal assertions, per-turn 30s deadline check, card conservation, stable Shared slots and full replay assertions. Verify actual CI outcomes and timings; no claim of runtime or device acceptance yet.
     implementation_pr: 'silasfelinus/kind_robots#6679'
   - id: t-009
     milestone: m3
