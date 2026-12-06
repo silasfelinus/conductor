@@ -354,3 +354,37 @@ Extended actual authenticated HTTP + migrated disposable MariaDB integration tes
 
 KR #6713 merged 27baf686288862f72d49d2779b7b85635ab6b91d after all nine exact-head checks on 6f830eec passed. Shared Online Match Database run 47713221572/job 146283625859 confirms complete 2/3/4-seat authenticated Deepheart games, CPU recovery, replay, private hands, revision/idempotency, quest outcomes and rematch on disposable MariaDB. Existing Chromium recap and inbox coverage green. Close t-025; production integrated handoff remains t-027.
 <!-- note:end t-025 -->
+
+## t-026 — Expand card families, hero/bestiary content, art and balance
+
+<!-- note:begin t-026 -->
+Broaden seeded market, hero options, monsters, events and evolution effects with existing roster and forty-enemy bestiary. Render missing card tiers, backs, boss/room images; verify in-game delivery. Test infinite loops, runaway economy, card conservation, seed variety and fair scoring.
+
+Partial increment: authored all 72 unique card tier prompts against merged runtime catalog plus two distinct deck backs in private auto-submit ledger DELVE-CARD-FACES-2026-12-05.yaml. Prompt specificity audit passed locally in connector JavaScript, no jobs claimed. Recorded owner directive to keep issue #5256 open until t-027. Branch worker/deepheart-t-026-914baf32 at 7bcf0b59. CI pending. After merge return t-026 ready for render receipts, actual delivery/binding, expansion and balance; do not close on prompt submission alone.
+
+Conductor #8461 merged 8711850bd7332ad92dcd4f6444c4c7244bc2f583 with all three checks passing. 74 private art requests authored; render receipts, delivery, runtime binding, expanded content and balance remain.
+
+Partial increment: all 74 completed unique art receipts verified in ledger (ArtJobs 81255–81328), mapped to existing guarded runtime delivery; all 72 tier faces and two deck backs, player reverse used in deck inspection. Catalog tests cover 74 distinct mappings, non-mature/active guards and prototype cast/bestiary art references. KR branch worker/deepheart-t-026-3e1b7a9c at b4dca82c. CI and actual browser delivery verification pending; encounter back use, expansion, balance and visual QA remain. Return task ready after verified merge, not done.
+
+KR #6602 merged 91bd5f0ce8750f16b308cb7e326ac411c6a38d71; all nine exact-head workflows passed on da6394ede8bf5c000b8b162780a27a4f818c6c5b. All 74 art bindings landed; remaining encounter reverse usage, visual delivery, expansion and balance.
+
+Partial increment: double Solo Delve hero roster from 6 to 12, with distinct ten-card decks and six existing non-mature cast paintings. Competitive-1 explicitly retains original six heroes in original order for seed/replay compatibility; existing solo hero starters unchanged. Current solo picker already reads expanded catalog. Added 72-run trace coverage and economy/conservation checks. KR branch worker/deepheart-t-026-a7c492e1 at 314b3ede. CI and browser QA pending. Return ready after verified merge; further competitive expansion, content, art and balance remain.
+
+Kind Robots #6644 merged as 4453fd8ac1bd737c18a9c77dad78feab5abf4a13 after all nine PR workflows passed on 6b43c1e81ad0806bda000a4d764e0367ac3bd657. Solo Delve now has twelve heroes and 39 monsters with expanded economy regression coverage. Competitive content and remaining art, cards and balance stay in scope.
+
+Partial increment: new server-created competitive online matches select delve-competitive-2, 12 heroes and 39 existing illustrated monsters. Shared resolver dispatches saved content version, preserving legacy delve-1. Added 12 expanded 2-4 seat simulations and compatibility assertions alongside 36 legacy traces. KR branch worker/deepheart-t-026-c58ab731 at b6164eef. CI pending; local CPU content resolver, card/encounter expansion and rendered QA remain. Return ready after verified merge.
+
+Kind Robots #6673 merged as b412cb42688376feb00c72b04aaa0f4a7703a254 after all eleven final-head workflows passed. Competitive online hero and monster pools are versioned for deterministic replay. Local CPU migration, remaining cards/events and rendered acceptance remain.
+
+Partial increment: local Versus CPU new matches select expanded 12-hero/39-monster catalog, saved matches select exact rules/content for replay, board, legal moves and CPU actions. Added resolver compatibility regression. KR branch worker/deepheart-t-026-6e2c4b91 at 693950e3. CI pending; additional cards/events and rendered acceptance remain. Return ready after verified merge.
+
+Kind Robots #6678 merged a6dbe1f64a6407042a5cacabed99f84e4f4657ca. All eleven exact-head workflows passed on 5c2decef, including Chromium. Expanded local CPU matches now use the same content as online; old saves preserved. Further cards/events and delivery checks remain. Branch ref verified deleted.
+
+Existing live media audit run 47575161844 failed because it expected authenticated-only art after the approved normal artwork became public; new deck art returned 404 at that time. Corrected audit to verify actual anonymous binary/redirect delivery for all mapped images and explicit 404 for excluded mature/unapproved IDs. No secrets needed, bounded rollout probe before full live audit. Mock tests enforce image signatures, missing delivery, same-origin redirects and excluded IDs. KR branch worker/deepheart-t-026-0d7a19e4 at ed631130; CI and post-merge live media audit pending. Return ready if content/acceptance remains.
+
+KR #6706 merged bd0f2c07d2fd446070076dca14b80b7744fa221c after nine successful workflows and fifteen green or legitimately skipped checks. Public media audit corrected to validate anonymous image delivery and excluded-ID denial. Post-merge live audit, further cards/events and rendered acceptance remain. Return ready.
+
+Final catalog expansion: 27 families (81 faces), 23 market families, 14 competitive encounters; nine new tier faces and six event scenes intentionally reuse existing delivered bestiary/classic illustrations. New competitive-3 and solo-3 content versions retain both previous versions' pools and replays. Added 18 full seeded competitive simulations, economy/conservation and winner/room/market variety assertions; existing solo traces and art guard checks updated. Live media audit 47709381848 verified 331/331 public images and 2/2 excluded IDs denied. KR branch worker/deepheart-t-026-4a3e71c9 at 4d49b24f. Fresh CI pending; close t-026 after successful acceptance and merge if no additional issue is found.
+
+KR #6715 merged 399b755bdb0051482e14a148c98a0eb3ff3d93c3 after all twelve exact-head workflows passed on 36501a08; branch janitor succeeded. Delivered 27 families, 81 faces, 23 market families, 14 encounters, 12 heroes and 39 monsters with preserved prior catalog versions. Playbook Kit run 47714407211 verified 66 competitive and 78 solo complete traces, conservation and variety. Browser and authenticated MariaDB acceptance passed. Live public art audit 47709381848 verified 331/331 mapped images and 2/2 excluded IDs; expanded catalog reuses verified illustrations. Close t-026; final integrated handoff remains t-027.
+<!-- note:end t-026 -->
