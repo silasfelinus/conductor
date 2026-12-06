@@ -3271,52 +3271,31 @@ tasks:
 - id: t-216
   milestone: m1
   title: 'One-time reconciliation: clear stale claimed_by/claimed_at from every ready task that still carries them, and add a sweep check so it cannot recur'
-  status: review
+  status: done
   stakes: reversible
-  owner: worker
   passes: 0
   depends_on: []
-  updated: '2026-12-06T10:15:00Z'
-  note: >-
-    Reviewer kaizen 2026-11-18 from conductor#7561 (weird-humboldt/t-070 close-out). The same
-    session's PR fixes close_task.py so a status=ready close drops claimed_by/claimed_at
-    (matching process_task_events.compute_transition_ops). On origin/main 38+ ready tasks still
-    carry a claim (emperor-of-dust x9, comet-city-academy x7, game-of-captains x3, and others).
-    Clear them with one task-events batch, then add a session_sweep check that flags
-    status=ready with claimed_by set.
+  updated: '2026-12-06T10:04:57+00:00'
+  note: |-
+    Reviewer kaizen 2026-11-18 from conductor#7561 (weird-humboldt/t-070 close-out). The same session's PR fixes close_task.py so a status=ready close drops claimed_by/claimed_at (matching process_task_events.compute_transition_ops). On origin/main 38+ ready tasks still carry a claim (emperor-of-dust x9, comet-city-academy x7, game-of-captains x3, and others). Clear them with one task-events batch, then add a session_sweep check that flags status=ready with claimed_by set.
+    2026-12-06 PT, branch worker/conductor-t216-stale-claims-c9q2: main now carries 8 (not 38+) ready tasks with leftover claimed_by/claimed_at: animation-manager t-022, art-archive t-033/t-044, coloring-book t-058, kind-economy t-011, kr-arcade t-009, mandarin-tutor t-030, memory-dungeon t-029. The PR removes only those two fields on those eight ready tasks; status and notes unchanged. The recurrence check already exists: audit_roadmaps.py STALE_CLAIM_FIELDS warns on any ready task with claimed_by/claimed_at in the scheduled roadmap-audit workflow, so no second detector is added. Review pending.
 
-    2026-12-06 PT, branch worker/conductor-t216-stale-claims-c9q2: main now carries 8 (not 38+) ready
-    tasks with leftover claimed_by/claimed_at: animation-manager t-022, art-archive t-033/t-044,
-    coloring-book t-058, kind-economy t-011, kr-arcade t-009, mandarin-tutor t-030, memory-dungeon t-029.
-    The PR removes only those two fields on those eight ready tasks; status and notes unchanged. The
-    recurrence check already exists: audit_roadmaps.py STALE_CLAIM_FIELDS warns on any ready task with
-    claimed_by/claimed_at in the scheduled roadmap-audit workflow, so no second detector is added. Review pending.
+    conductor#8498 merged 0c59ee924afa40a8c34c97af1843fdc424eab1bd from exact head 8744cba0 after 19/19 checks succeeded. Cleared claimed_by/claimed_at on the eight ready tasks still carrying them; audit_roadmaps STALE_CLAIM_FIELDS (scheduled roadmap-audit workflow) already guards recurrence and reports 0 after the change. Full scope delivered.
   claimed_by: 2026-12-06T101000Z-t216-c9q2
   claimed_at: '2026-12-06T09:51:38Z'
 - id: t-217
   milestone: m1
   title: 'Validate Worker PR handoff should fail when a worker branch rolls a roadmap task status back relative to origin/main'
-  status: review
+  status: done
   stakes: reversible
-  owner: worker
   passes: 0
   depends_on: []
-  updated: '2026-12-06T10:00:00Z'
-  note: >-
-    Reviewer kaizen 2026-11-18 PT from conductor#7589/#7590 (t-211). The worker branch was cut
-    before task-events moved t-211 to review, and its roadmap.yaml diff would have put the task
-    back to claimed and dropped its note. CI passed that part silently. Add a PR check, with a
-    unit test, that compares each task's status and note in the PR head against origin/main and
-    flags a backward transition, such as review to claimed or done to ready, that the PR does not
-    explain with a task-event.
+  updated: '2026-12-06T10:04:58+00:00'
+  note: |-
+    Reviewer kaizen 2026-11-18 PT from conductor#7589/#7590 (t-211). The worker branch was cut before task-events moved t-211 to review, and its roadmap.yaml diff would have put the task back to claimed and dropped its note. CI passed that part silently. Add a PR check, with a unit test, that compares each task's status and note in the PR head against origin/main and flags a backward transition, such as review to claimed or done to ready, that the PR does not explain with a task-event.
+    2026-12-06 PT, branch worker/conductor-t217-status-rollback-rb3k: scripts/check_roadmap_status_rollback.py runs in Worker PR CI (Validate roadmap YAML, --base HEAD^1, the merge commit's own base) and fails on a backward lifecycle move (review/claimed to earlier, done/cancelled to anything open) in any changed roadmap when the task's note is main's note or an older piece of it (the stale-copy signature), naming dropped note text. A same-PR task-event or new note text explains the move, so deliberate close-outs pass. Nine unit tests; replay of 289 non-event roadmap commits on main since 2026-11-22: 0 flagged (an earlier stricter draft flagged 6 legitimate partial close-outs). Review pending.
 
-    2026-12-06 PT, branch worker/conductor-t217-status-rollback-rb3k: scripts/check_roadmap_status_rollback.py
-    runs in Worker PR CI (Validate roadmap YAML, --base HEAD^1, the merge commit's own base) and fails on a
-    backward lifecycle move (review/claimed to earlier, done/cancelled to anything open) in any changed
-    roadmap when the task's note is main's note or an older piece of it (the stale-copy signature), naming
-    dropped note text. A same-PR task-event or new note text explains the move, so deliberate close-outs
-    pass. Nine unit tests; replay of 289 non-event roadmap commits on main since 2026-11-22: 0 flagged
-    (an earlier stricter draft flagged 6 legitimate partial close-outs). Review pending.
+    conductor#8497 merged fe746bcc300a5d9ee357af4003fd8a5b9304bf2c from exact head c05886f2 after 22/22 checks succeeded (including the new "Reject unexplained roadmap task status rollbacks" step in Validate roadmap YAML). scripts/check_roadmap_status_rollback.py fails a PR whose roadmap moves a task backward while carrying only main's note or an older piece of it; a same-PR task-event or new note text explains a deliberate move. Nine unit tests; 0 false positives on 289 recent main roadmap commits. Full scope delivered.
   claimed_by: 2026-12-06T094900Z-t217-rb3k
   claimed_at: '2026-12-06T09:46:00Z'
 - id: t-218
