@@ -85,7 +85,7 @@ tasks:
   - id: t-004
     milestone: m1
     title: "Implement variant rule and card resolution engine"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T001707Z-checkmate-chaos-t004-e23ab741
     claimed_at: '2026-12-06T00:17:07Z'
@@ -103,6 +103,8 @@ tasks:
       KR head 8149f26f08e802940debf614c872eabb58019650 adds two-slot install/replace/retire/expiry lifecycle, variant-aware normal move/attack rules, movement grants, pawn eligibility, scenario alternation and mandatory pawn placement, atomic board/rule turn transitions and CI fixtures. Partial scope: card-zone authority and complete-turn enumeration/terminal adjudication/seeded replay plus individual legality coverage remain. Return ready after merge; tests pending.
 
       KR #6612 merged cb343dad9852c0c8c08a1e23304dbe1ed1f4257a. Ongoing slots and atomic board turns merged; nine checks green. Complete-turn enumeration and terminal evaluation remain.
+
+      KR commit 115d119f9cd7122e7d5880e3584d8991b63d5bec adds lazy complete-turn enumeration of supplied card instances and mandatory placements, variant mate/stalemate and 200-ply cap, and fixtures including card rescue from stalemate. Card zones, full-state repetition, seeded replay and per-card exhaustive tests remain. Return ready after green merge.
     implementation_pr: 'silasfelinus/kind_robots#6612'
   - id: t-005
     milestone: m2
