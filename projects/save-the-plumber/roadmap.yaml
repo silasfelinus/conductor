@@ -508,10 +508,10 @@ tasks:
   - id: t-024
     milestone: m6
     title: "Gen-2 art round 1: overworld maps, far skies, arrival vistas, level types, Pip key poses"
-    status: ready
+    status: needs-human
     passes: 0
     stakes: reversible
-    updated: '2026-12-06T14:12:06Z'
+    updated: '2026-12-06T17:30:00Z'
     note: |-
       art/GEN2-ROUND-1.yaml (36 subjects x krea2/zimage = 72 cells) submitted 2026-10-22 through scripts/sweep_art_ledgers.py (auto_submit). Done when every cell is DONE, reviewed in the ledger (keep/reroll with a reason) and the keepers are exported to the media host for t-011/t-021.
       2026-10-22 review of the first 14 renders: the Z-Image overworld maps are excellent (SMB3-style painted maps with empty clearings, a fortress, cottage and waterfall trail); far skies and arrival vistas also keep. Next: when the round is DONE, review the rest in the ledger, export keepers to the media host, and author per-map node coordinates matched to each plate's clearings so savePlumberOverworld.ts draws the painted map instead of the code-drawn land.
@@ -599,7 +599,10 @@ tasks:
       backdrop keepers, Upstream Sky 251350 slot. Partial t-024.
 
       KR #6690 squash-merged d36e14c04d1e76d00d2c36a3967f34fe724f907e from exact head 42088ae5a77f02c174801b13e75c711ed533bcd2; 17 checks succeeded, Prettier autofix skipped, and the non-required Chromium cabinet job was cancelled when the PR merged. The Upstream Sky keeper (Krea 2 job 43441 / ArtImage 251350) is now pinned as the opt-in delivery key upstreamSky at /images/arcade/save-the-plumber/level-types/upstream-sky.webp. It is also the special world 9 overworld map plate, and the code-drawn land shows until it loads. Local tsx verifySavePlumberArt and verifySavePlumberOverworld passed. Nothing was delivered or written to production, so the path returns 404 until an approved art-deliver run includes upstreamSky. Still needed: the approved delivery of the 14 backdrop keepers plus upstreamSky. Partial t-024.
+
+      2026-12-06 PT: every remaining in-repo step of t-024 is done (FIXES-3 skid/hurt keepers reviewed, sky2/sky4 wired by KR #6552, Upstream Sky 251350 slot by KR #6690). The only remaining scope is the production write of fourteen reviewed KEEP backdrops onto the live media share. Latest trusted-main read-only preflight (run 47579937734, head faabb21e) reports all fourteen as would-write with pinned job/image IDs and source SHA-256: sky2 53866/260697, sky3 43401/251330, sky4 53863/260694, sky5 43413/251336, sky6 43419/251339, sky7 43425/251342, sky8 43431/251345, vista2-8 43397/251328, 43403/251331, 43409/251334, 43415/251337, 43421/251340, 43427/251343, 43433/251346. Worlds 2-8 still draw the fallback backdrop. Owner decision needed, by the same pattern as the Foreman Flange install (kind_robots#4873 comment 7401264830): do you approve installing exactly these fourteen existing reviewed images (no new renders, no overwrite, no public launch)? On a Yes, dispatch "Save the Plumber Gen-2 backdrop media acceptance" with mode=deliver and approval=APPROVED_CURATED_ART_DELIVERY (or add a dated approval receipt like 2026-12-03-foreman-flange.json), verify the destination hashes, then close t-024 if the Upstream Sky key is delivered too. No approval inferred; no production write performed.
     implementation_pr: 'silasfelinus/kind_robots#6690'
+    soft_gate: false
 
   - id: t-025
     milestone: m6
