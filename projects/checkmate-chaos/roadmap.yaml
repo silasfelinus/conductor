@@ -115,11 +115,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Build constructed deck builder and optional draft"
-    status: review
-    owner: worker
-    claimed_by: 20261206T223516Z-checkmate-chaos-t006-60c9ea1b
-    claimed_at: '2026-12-06T22:35:16Z'
-    updated: '2026-12-06T22:35:16Z'
+    status: ready
+    updated: '2026-12-06T23:51:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -132,7 +129,8 @@ tasks:
       Owned-card deck builder, named presets and White deck setup merged d3d798cc3bb1d2007895dc77dbc82d7f0b61da2b; nine premerge checks and cleanup passed. Optional draft and both-seat setup remain.
 
       KR commit 8f6646bc3b6ee4390c2d2dbc654e93ce06cd40dd implements the RULES.md identical private 30-card draft pools, feasibility checks on every pick, deterministic CPU selection, stale pick guards, private local handoff, four-card paged art hand, legal match setup and both local seat saved presets. Added seeded expensive-pick, privacy, determinism and legal completion tests. Online authorization/validation, configurable limits and device verification remain; no production release.
-    implementation_pr: 'silasfelinus/kind_robots#6695'
+
+      KR #6710 merged 4a9183a0c3e08b7baa2775539831a435ad49f51d after ten exact-head workflows and branch janitor passed. Fair seeded draft and both local seat presets delivered. Configurable limits and rendered device QA remain; online authorization and server validation are also required for network integration. Return ready rather than closing unverified scope.
   - id: t-007
     milestone: m2
     title: "Test card mechanics and deck balance"
@@ -225,11 +223,8 @@ tasks:
   - id: t-014
     milestone: m5
     title: "Build designed launcher and register project surfaces"
-    status: review
-    owner: worker
-    claimed_by: 20261206T230359Z-checkmate-chaos-t014-62b8e3f1
-    claimed_at: '2026-12-06T23:03:59Z'
-    updated: '2026-12-06T23:03:59Z'
+    status: ready
+    updated: '2026-12-06T23:50:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -249,7 +244,8 @@ tasks:
       Private artwork receipt binding merged 471a016bf3727e7d88546a4b2b2e3e656fc0b962 after twelve latest-head checks passed. Remaining launcher modes, project registration and device QA.
 
       KR commit 06630a1d3925013590697d6c7a56d03a93434806 binds original splash and mode artwork via existing private art lookup, separates Battles/Adventures choice hands, improves responsive layout, adds settings for existing board rotation and artwork refresh, and updates stale admin guide. Partial t-014: project registration, online launch modes, dashboard pin, full asset/device QA remain. Verify CI before merge; no publication or production mutation.
-    implementation_pr: 'silasfelinus/kind_robots#6701'
+
+      KR #6716 merged 6b8648947056908f623a9a1fd24b806868accbd6 after seven exact-head workflows passed; draft cleared after verified review handoff. Original launcher art, grouped mode choices and rotation settings merged. Project registration, online launch, dashboard pin and rendered QA remain.
   - id: t-015
     milestone: m5
     title: "Build responsive art-led board and card console"
@@ -331,8 +327,8 @@ tasks:
   - id: t-023
     milestone: m2
     title: "Implement collection, rarity, booster packs and duplicate sales"
-    status: ready
-    updated: '2026-12-06T13:11:16.306Z'
+    status: claimed
+    updated: '2026-12-06T23:49:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
@@ -358,6 +354,9 @@ tasks:
       KR commit 1f0c80f3df5c645012c4694bd5fde874dc68311f adds two actual collection-backed achievement grants, server-computed amounts, durable one-time award ledger independent of receipt eviction, CAS/race/unauthorized/unearned tests and UI claims with recovery. Quest and match reward sources must follow trusted authoritative gameplay, not client assertions. t-023/t-006/t-015/t-018 have a logical reward dependency cycle; after CI and core account QA, reconcile scope so gameplay reward source integration remains t-018 without blocking deck construction. No deployment.
 
       KR #6682 merged 536362a05e7441198cebf704b9cefafd09365994. Ten exact-head workflows passed; one-time server-verified collection awards delivered. Gameplay and quest reward integration and authenticated rendered QA remain. Return ready.
+    owner: worker
+    claimed_by: 20261206T234900Z-checkmate-chaos-t023-f3d9c821
+    claimed_at: '2026-12-06T23:49:00Z'
   - id: t-024
     milestone: m2
     title: "Implement shared public three-card format"

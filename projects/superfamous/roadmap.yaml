@@ -130,40 +130,30 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Run the bot simulation, tune and report"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T2349Z-superfamous-t006-83ce51
     claimed_at: '2026-12-06T23:49:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
-    note: >-
+    note: |-
       Compare Last Call reward plus event to other draft activities. Test automatic uncontested reward, capacity-two distinct draws, oversubscription, depleted deck and armor snowball.
-
       Test gear liquidation versus activation, armor conservation and spending, bar opportunity cost, capacity and reward; evaluate seven-location baseline and optional eighth. Compare proposed values before locking them.
-
       Compare six, seven and eight locations holding bid count constant. Measure neglect, threat accumulation, conflicts and reward access; include Media Spotlight and either Headquarters or separate second Night Patrol. Do not assume extra activities are approved final scope.
-
       Verify identical ordinary-action-plus-threat-bounty semantics for solo and contested first-place winners. Test bounty allocation for two successful unranked visitors, ties, actual token removal and incentives to neglect then clear.
-
       Test contested threat bounty plus ordinary action against neglected-lane incentives, farming and reward balance. Compare uncontested and capacity-two exactly-filled cases without assuming they are contests; verify second place receives only ordinary action, no duplicate threat bounty.
-
       Compare one- and two-capacity activities at four seats, two winners versus oversubscribed clashes, ties at cutoff, character progression and conflict density, shared threat reward fairness and coverage. Empty capacity is not neglect. Exact assignments provisional.
-
       Compare shared-table neglected-location accrual versus per-seat unused-slot accrual. Measure coverage at 2/3/4 seats, intentional neglect/clear farming, wide bidding and starvation of threats. Do not force exactly three globally neglected locations.
-
       Compare one threat token per seat against fixed pool split across seats; test 2/3/4 seats, all-on-one placement, repeated targeting, threat clearing incentives, threat-farming, blocked/destroyed duration, snowball, viable recovery and optimal play. Measure Renown from clearing versus ordinary reward. Earlier one-threat cap is superseded as design assumption.
-
       Measure occupied/destroyed lane frequency and duration, player choices when their specialty is blocked, conflict rate, time to clear, payoff for clearing, and whether villain pressure can produce lockout or kingmaking. Compare one-threat cap with later escalation only after baseline fun.
-
       LATEST: simulate sign-based alignment (-1 villain/+1 hero/0 neutral), transition frequency, neutral behavior, role consistency, attainable 3/6 relationship levels (old cap 5 incompatible with lifetime budget), end-round growth and villain pressure. Stat cap and universal free stat grants not settled.
-
       Add fixed six-attribute board experiments with two/three/four seats and up-to-two/three/four distinct competitive selections, including exact-three and exact-four stress tests. Record no-conflict rounds, contests per round, uncontested claims, meaningful reward access by attribute, broad-versus-deep bidding, relationship progression, villain participation and duration. Uniform random estimates are baselines, not balance results. Preserve viable specialist and underdog play.
-
       Include relationship upgrade rate, Rizz-first win rate, role tier distribution, action contest rate and alternative thresholds in balance report. Compare lifetime budget against a bounded periodic version only if needed.
-
       Versus build 2026-12-03 PT (t-033): first numbers exist from 150 games per seat count with one bot style (DESIGN-BRIEF.md, The playable Versus build). They are a smoke test, not this task: the five bot styles, the 10,000-game runs, the variants and SIM-REPORT.md are all still to do. Known miss to start from: antihero winners are near zero. Five bot styles (specialist, generalist, engine builder, fame rusher, villain hunter) and a harness for 10,000 seeded four-player games per variant, plus two- and three-player runs. Compare the variants named in the brief (Clash die, Plot Armor refund, tie rule, board size, Credits on or off, three slots or five). Tune toward the pass marks in the brief and write SIM-REPORT.md with the numbers, the chosen rules, what failed and what to cut. If no variant passes, say so plainly and propose the redesign before any interface work.
-    updated: '2026-12-06T23:49:00Z'
+
+      Partial KR worker/superfamous-t-006-83ce51 head a16e379e. Five seat-view-only policies (specialist/generalist/engine builder/fame rusher/villain hunter) drive actual eight-round city engine, deterministic starter deal, balanced style rotations, rewards/powers/psychic windows/gadget activation. Nine existing rule variants and 2/3/4-seat CLI, default 10,000 four-seat games per variant with 1,000 two-/three-seat each. Counts expose raw denominators: top-player style and alignment, highest attribute fractional ties, comeback, form, threat/occupation/destruction, coverage/contests/ordinary claims, net-zero progress, role tiers, armor spend/retention, credits and gadget use. Added deterministic small contract smoke across all variants. No large sample results or balance tuning claimed: checkout DNS unavailable here. Remaining actual 10k runs, unsupported board-size/full-credit-off/role-slot experiments, detailed comparisons and SIM-REPORT.md. Return ready after green merge.
+    updated: '2026-12-06T23:53:00Z'
   - id: t-007
     milestone: m3
     title: "Design the one-screen tabletop for desktop, tablet and phone"

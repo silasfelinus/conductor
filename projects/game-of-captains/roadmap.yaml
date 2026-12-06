@@ -865,11 +865,8 @@ tasks:
   - id: t-053
     milestone: m6
     title: "Shared authenticated online match service and reconnect"
-    status: review
-    owner: worker
-    claimed_by: 20261206T224800Z-couch-t053-d3c76b19
-    claimed_at: '2026-12-06T22:48:00Z'
-    updated: '2026-12-06T22:50:00Z'
+    status: ready
+    updated: '2026-12-06T23:49:00Z'
     stakes: reversible
     passes: 0
     depends_on: [t-050]
@@ -900,10 +897,12 @@ tasks:
 
       Added reusable account-scoped Pinia client for both games: inbox, friends, lobby actions, filtered resume with recap cursor, revision-bound choices, same-ID retry after uncertain transport, synchronous account-switch privacy reset and stale-response rejection. Client command/projection regression tests join existing shared multiplayer suite. Branch worker/game-of-captains-t-053-d3c76b19 at adb8db5fccffdbb6be6941d4c41d3161cd025891. CI pending; actual game UI and rendered acceptance remain.
 
+      KR #6714 merged 26a47708e3337512d3c61353f71bbdafadb2ffee, all ten implementation workflows green at c5b96dd3. Branch janitor cancelled but branch independently absent. Shared client delivered; game-specific and rendered acceptance remain.
+
   - id: t-054
     milestone: m6
     title: "Space Couch launcher, local CPU and illustrated expedition board"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T234900Z-couch-t054-fac7e291
     claimed_at: '2026-12-06T23:49:00Z'
@@ -926,7 +925,9 @@ tasks:
       Kind Robots #6683 at 7ad63e66: admin-only expedition deck inspector with all eight decks, rules/art/provenance, filters, local per-account review markers, and authenticated per-card/art/general Conductor Todo submissions. Canonical target validation contract tests added. Conductor #8500 at f5da0917: ten exact module art requests, private candidates, no render receipts claimed. Both PRs pending CI; promote after canonical review. Actual curation, runtime module art and rendered acceptance remain; return ready after verified merges, not done.
 
       Verified Kind Robots #6683 merged 72e1383755ac35957df484a6d5ed1e10ffbf435f with all 17 exact-head workflows green including branch janitor, and Conductor #8500 merged b5aeeae3062235285d4a2c5b9e34d33d5b067c16 with all three workflows green. Admin expedition review and ten module art requests delivered; actual module art curation, wiring and rendered acceptance remain. Return ready.
-    updated: '2026-12-06T23:49:00Z'
+
+      Reused the illustrated local expedition board for online play with CPU/friend seating, turn inbox, invitations, ready/start, revision-bound action dispatch, refresh, retry, public art-led recap, resign and rematch. Classic/local mode retained. Added projection regression tests for game and seat boundaries and invalid commands. Branch worker/game-of-captains-t-054-fac7e291 at 395c5e9dd87f59a38191788bdf59edbf353e36e9. CI pending; rendered device and authenticated client acceptance and module art curation remain.
+    updated: '2026-12-06T23:52:00Z'
 
   - id: t-055
     milestone: m6
