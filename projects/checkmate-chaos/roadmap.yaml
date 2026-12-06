@@ -139,26 +139,17 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Implement variant-aware CPU"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261206T134636Z-checkmate-chaos-t008-e61a2f37
     claimed_at: '2026-12-06T13:46:36Z'
-    updated: '2026-12-06T13:46:36Z'
+    updated: '2026-12-06T20:05:24Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005, t-024]
-    note: |-
-      Stockfish only for compatible orthodox/960 positions; use authoritative variant legal-action generator and bounded search/evaluation over chess moves plus card use, discard and mandatory effects. Difficulty levels; CPU supports constructed and shared card formats, never gets private opponent information, unseen draw order or illegal privileges.
+    note: >-
+      Stockfish only for compatible orthodox/960 positions; use authoritative variant legal-action generator and bounded search/evaluation over chess moves plus card use, discard and mandatory effects.
 
-      KR commit 53bc3d768018d1f47509c8ec2a2b27321a269270 adds three CPU levels for Classic/960, Constructed and Shared. Uses authoritative complete turns, per-card bounded target sampling, material/effect evaluation, reply beam, mandatory placement and exact rescue fallback. Projected own hand/public row only; hidden-state invariance and legal-turn fixtures added. Partial pending actual CI, full-match performance, difficulty balance and UI/transport integration. Return ready after green merge.
-
-      Kind Robots #6672 merged as 84d34ba87a95404511d6fcc0991ed57ff43a232c after all nine final-head workflows passed. Variant-aware CPU selection supports all four formats. Full-match performance, difficulty calibration and runtime integration remain.
-
-      KR commit fb2abf56eb8be4653a509ecc233f95baa90cb50b wires CPU selection into all four private preview formats via cancellable dedicated worker with seat-filtered requests, guarded authoritative commit, retry and 30-second deadline; Shared uses the existing board and preserves public slots without discard or concealed handoff. Verify CI and worker bundling/runtime, performance and difficulty calibration before task closure. No deployment.
-
-      KR #6679 merged c6c5e7510ab323a143a876ff15f28732fe347eaf with all seven exact-head workflows passed and branch janitor success. All four private modes now wired to CPU worker. Full-match performance and difficulty verification remain; return ready.
-
-      KR commit ad424cb2242ef0a025e3d097079df52e09f2a8b0 adds complete seeded CPU-vs-CPU simulations in all four formats, hard/normal opening plies, easy continuation, terminal assertions, per-turn 30s deadline check, card conservation, stable Shared slots and full replay assertions. Verify actual CI outcomes and timings; no claim of runtime or device acceptance yet.
+      Full history: projects/checkmate-chaos/HISTORY.md#t-008
     implementation_pr: 'silasfelinus/kind_robots#6679'
   - id: t-009
     milestone: m3
@@ -204,7 +195,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Implement story and puzzle play"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-008, t-011]

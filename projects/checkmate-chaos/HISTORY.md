@@ -124,3 +124,21 @@ Conductor #8487 merged fc66299e4aae51c6eb333d5014fea278fd2def14 after all three 
 
 Verified all three merged art ledgers: 160/160 card faces, 21/21 ending/interface, 34/34 encounter/portrait/achievement/project images have ArtJob receipts and DONE render status. All 215 requests rendered. Six original Chessweeper audio loops and three board/piece skins inventoried; remaining delivery, image attachment, sound cue integration and runtime verification explicitly belong to t-020. Conductor #8478 and #8487 merged with green CI. Queue production complete; no claim of deployed assets.
 <!-- note:end t-019 -->
+
+## t-008 — Implement variant-aware CPU
+
+<!-- note:begin t-008 -->
+Stockfish only for compatible orthodox/960 positions; use authoritative variant legal-action generator and bounded search/evaluation over chess moves plus card use, discard and mandatory effects. Difficulty levels; CPU supports constructed and shared card formats, never gets private opponent information, unseen draw order or illegal privileges.
+
+KR commit 53bc3d768018d1f47509c8ec2a2b27321a269270 adds three CPU levels for Classic/960, Constructed and Shared. Uses authoritative complete turns, per-card bounded target sampling, material/effect evaluation, reply beam, mandatory placement and exact rescue fallback. Projected own hand/public row only; hidden-state invariance and legal-turn fixtures added. Partial pending actual CI, full-match performance, difficulty balance and UI/transport integration. Return ready after green merge.
+
+Kind Robots #6672 merged as 84d34ba87a95404511d6fcc0991ed57ff43a232c after all nine final-head workflows passed. Variant-aware CPU selection supports all four formats. Full-match performance, difficulty calibration and runtime integration remain.
+
+KR commit fb2abf56eb8be4653a509ecc233f95baa90cb50b wires CPU selection into all four private preview formats via cancellable dedicated worker with seat-filtered requests, guarded authoritative commit, retry and 30-second deadline; Shared uses the existing board and preserves public slots without discard or concealed handoff. Verify CI and worker bundling/runtime, performance and difficulty calibration before task closure. No deployment.
+
+KR #6679 merged c6c5e7510ab323a143a876ff15f28732fe347eaf with all seven exact-head workflows passed and branch janitor success. All four private modes now wired to CPU worker. Full-match performance and difficulty verification remain; return ready.
+
+KR commit ad424cb2242ef0a025e3d097079df52e09f2a8b0 adds complete seeded CPU-vs-CPU simulations in all four formats, hard/normal opening plies, easy continuation, terminal assertions, per-turn 30s deadline check, card conservation, stable Shared slots and full replay assertions. Verify actual CI outcomes and timings; no claim of runtime or device acceptance yet.
+
+KR #6687 merged dd94342474dce4b605763efa102fd27e99cf57f0 after nine premerge workflows and branch cleanup succeeded. Actual engine run 47658403867 completed four full games in 3621ms (Classic 67 ply, 960 21, Constructed 61, Shared 109; peak CPU decision 252ms). All four modes and three difficulty levels use legal moves, seat-filtered inputs and worker integration (#6672/#6679); replay/conservation passed. CPU implementation scope complete; statistical balance, browser worker/device and multiplayer parity remain in t-007/t-010/t-021. No deployment claim.
+<!-- note:end t-008 -->

@@ -2284,3 +2284,47 @@ Found by the 2026-12-04 PT roadmap/art sync. SLIME_CITY_ART tokens has no entry 
 2026-12-05 PT follow-up: tour-bus guard 286379 and hurt 286380 rendered; both rejected (the fairy driver reads as a famous film fairy; moods themselves read). Next attempt: the bus alone with no fairies. Quiet-listener fierce (ArtJob 81187) was still RUNNING at handoff.
 2026-12-05 PT lead closeout: done. A repo-wide search confirms no runtime code reads SLIME_CITY_ART.tokens; deployed fighters show their full card painting, so the visible gap this task was opened for no longer exists. The two keepers are wired for manifest completeness. The three remaining moods and ArtJobs 81185-81187 are non-blocking spares: wire a keeper only if a future board feature reads tokens again.
 <!-- note:end t-120 -->
+
+## t-113 — Standalone Slime City install identity and direct launch
+
+<!-- note:begin t-113 -->
+Owner-directed 2026-12-04 PT. Implement a distinct app manifest/identity, original raster icon and launch path using existing PWA infrastructure; preserve Kind Robots PWA and private-cache boundaries. Verify installability, direct launch, guest/account flow. See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
+
+Initial standalone identity implementation staged at kind_robots commit 933ad563cb2307c72b81ecdfe94e4cdf2da2dc78. Uses existing original preview artwork transformed through Nuxt IPX; live icon dimensions, install flow and app chrome remain to verify, so this is a partial slice of t-113.
+
+Kind Robots #6513 merged at 89b478327b95df4440308d91f049788337e22d73; latest head checks all passed or skipped. Manifest foundation landed; standalone navigation, icon delivery and browser installation/account QA remain.
+
+Focused app launch slice staged at kind_robots 4f8d24640a19f7f177a3b9f154a81fe269f939c4. Explicit install launch marker, tab-scoped app session, focused shared header and account controls, preserved local login return including duel deep links, filtered game notifications, no site hand reservation. Browser/device installation and icons remain unverified; partial t-113.
+
+KR #6578 merged e2b805d4b95e9563d2cbd40b74151dc9003cf80d; 12 exact-head checks plus branch janitor passed on 9b1208e4dde4579370ae598bfadd91229b96c87d. Focused standalone shell, login return, game-filtered notifications and giftshop regression verified. Partial: icon dimensions, actual installed browser behavior, authentication/device and visual QA remain.
+
+KR #6634 merged 2026-12-06 as 54fdaa9222 after all 21 final-head checks passed on 198ee187. Original square PNG icons (192, 512, maskable 512, Apple touch 180) from title key art ArtImage 272640; manifest lists them; precache budget check verifies real PNG dimensions. Chromium installability: no manifest/installability errors. Agent scope complete; real-phone install is carried by t-118 physical-device QA.
+<!-- note:end t-113 -->
+
+## t-114 — Shared app-ready client and secure cross-platform session
+
+<!-- note:begin t-114 -->
+Owner-directed 2026-12-04 PT. Audit SSR and API dependencies; prepare bundled client shell, shared account/save/PvP backend, native lifecycle, deep links, safe areas, touch and keyboard, auth and reconnect tests. See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
+KR #6634 merged 2026-12-06 as 54fdaa9222 after all 21 final-head checks passed on 198ee187. Client-only bundle (KR_APP_BUILD=slime-city, ~10 MB, no service worker) with API/images rewritten to kindrobots.org; CORS allows only capacitor://localhost and https://localhost, Bearer auth. Native back, background audio pause, duel refresh on resume, slimecity:// deep links, safe areas, offline sign. verifySlimeCityAppShell plus Playwright boot at https://localhost. Known limit for t-118: Google sign-in returns to the website; password sign-in works in-app.
+<!-- note:end t-114 -->
+
+## t-115 — Android APK and Google Play AAB build pipeline
+
+<!-- note:begin t-115 -->
+Owner-directed 2026-12-04 PT. Deliver reproducible Android debug APK and AAB build configuration, emulator/install smoke evidence, app icon/splash and lifecycle. No signing secrets or Play submission. See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
+KR #6634 merged 2026-12-06 as 54fdaa9222 after all 21 final-head checks passed on 198ee187. Capacitor 9 Android project builds debug APK and unsigned release AAB in CI; adaptive icons, splash, intent filter, allowBackup false. API 34 emulator smoke green: install, cold launch, slimecity:// duel deep link, home/resume, no FATAL. Owner gates outside scope: Play upload key, Play Console, physical phone.
+<!-- note:end t-115 -->
+
+## t-116 — iOS and iPadOS native build and TestFlight preparation
+
+<!-- note:begin t-116 -->
+Owner-directed 2026-12-04 PT. Deliver native iOS project, macOS CI simulator build and tests, app-specific functionality and signing/archive recipe. Physical signing and TestFlight upload remain owner-gated. See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
+KR #6634 merged 2026-12-06 as 54fdaa9222 after all 21 final-head checks passed on 198ee187. Capacitor 9 iOS project (org.kindrobots.slimecity, SPM, slimecity scheme). macos-15 CI unsigned simulator build with iPhone and iPad launch and deep-link smoke. Owner gates: Apple Developer team, signing, archive, TestFlight, physical devices; PrivacyInfo.xcprivacy tracked in the t-119 checklist.
+<!-- note:end t-116 -->
+
+## t-117 — Windows standalone MSIX package and install tests
+
+<!-- note:begin t-117 -->
+Owner-directed 2026-12-04 PT. Package branded PWA as MSIX for Windows 10/11; verify installation, Start menu, resizing, full screen and uninstallation. No store submission or certificate purchase. See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
+KR #6634 merged 2026-12-06 as 54fdaa9222 after all 21 final-head checks passed on 198ee187. .NET 8 WebView2 host, MSIX KindRobots.SlimeCity 1.0.0.0 test-signed in CI plus portable zip. Windows runner: install, Start menu, launch, resize, F11 full screen, protocol launch, clean uninstall. Owner gates: code-signing certificate or Store association, real Windows 10/11 desktops.
+<!-- note:end t-117 -->
