@@ -865,8 +865,8 @@ tasks:
   - id: t-053
     milestone: m6
     title: "Shared authenticated online match service and reconnect"
-    status: ready
-    updated: '2026-12-06T05:01:51.953Z'
+    status: claimed
+    updated: '2026-12-06T07:12:00Z'
     stakes: reversible
     passes: 0
     depends_on: [t-050]
@@ -886,11 +886,14 @@ tasks:
       Implemented bounded public reconnect timeline (latest 12 actions, older count, since revision), with Space Couch public outcomes and revealed art IDs replayed from accepted actions. Non-opted-in adapters expose only seat/revision; never raw commands, seed or private draws. Tests cover both adapters, same public recap across seats, revision cursor, complete match and truncation. Branch worker/game-of-captains-t-053-7c4a18d2 at abfa0a4c. Also implemented account-member removal in the existing purge transaction: revision guard, terminal cancellation of live matches, anonymized shared history retained, sole-owner match deleted only during authorized account purge. Added service regression tests. CI pending; UI integration, actual MariaDB deletion/two-user HTTP integration and runtime recovery remain. Return ready after verified merge, not done.
 
       KR #6649 merged 8ce2ba4bab4f8ecdd962a9ae1ddcd0cf861a3119 after twelve successful exact-head workflows. Bounded public reconnect recap and existing authorized account-purge member removal delivered. Actual two-user DB/HTTP, concurrency and client/runtime acceptance remain; return ready.
+    owner: worker
+    claimed_by: 20261206T071200Z-couch-t053-e83b7a91
+    claimed_at: '2026-12-06T07:12:00Z'
 
   - id: t-054
     milestone: m6
     title: "Space Couch launcher, local CPU and illustrated expedition board"
-    status: review
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-050, t-051, t-052]
@@ -900,10 +903,9 @@ tasks:
       Keep Classic Solo route and save; add CPU and hotseat match choices, tutorial, settings and achievements. Render the couch with occupied seats, actual attached modules, encounter decks and rival couches. Add deck admin review and art requests; no scrolling page.
 
       First local playable increment: launcher, two-to-four couch CPU and hotseat matches, shared rules adapter, private handoff, deterministic saved event replay, crew seats, attachment labels, rival summaries and art-led legal action hand. Added full match replay tests for both modes and all seat counts. Branch worker/game-of-captains-t-054-c8a16e42 at 9aacfa1f. CI, viewport checks, richer module artwork, tutorial/settings/achievements and deck admin remain. Return ready after verified merge; not done.
-    owner: worker
-    claimed_by: 20261206T022700Z-couch-t054-c8a16e42
-    claimed_at: '2026-12-06T02:27:00Z'
-    updated: '2026-12-06T02:46:00Z'
+
+      KR #6643 merged as 6c47b402b21216f8f4ae622407377c3a40175905. All twelve implementation checks completed success, including TypeScript, layout, contract tests and full voyages; branch janitor run cancelled, branch cleanup must be checked independently. Local CPU/hotseat, persistence and illustrated board delivered. Remaining tutorial/settings/achievements, deck review, unique module art and rendered acceptance; return ready, not done.
+    updated: '2026-12-06T07:12:00Z'
 
   - id: t-055
     milestone: m6
