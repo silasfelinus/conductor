@@ -387,8 +387,11 @@ tasks:
   - id: t-024
     milestone: m6
     title: "Illustrated launcher, deckbuilding table, solo board and admin deck review"
-    status: ready
-    updated: '2026-12-06T12:13:41.091Z'
+    status: review
+    owner: worker
+    claimed_by: 20261206T134600Z-deepheart-t024-7d3b91c2
+    claimed_at: '2026-12-06T13:46:00Z'
+    updated: '2026-12-06T13:47:45Z'
     stakes: reversible
     passes: 0
     depends_on: [t-022, t-023]
@@ -404,6 +407,8 @@ tasks:
       Partial increment: integrated Online Delve launcher, accepted-friend/CPU invitations, inbox, accept/start/resume/resign/rematch and shared illustrated board with server-owned legal actions. Added reusable online client with account scoping, stale-response suppression and command idempotency. Branch worker/deepheart-t-024-c13a8b72 at dc6b0355. CI and browser verification pending; full visual recap, actual two-account testing, admin review and viewport QA remain. Return ready after verified merge, not done.
 
       Kind Robots #6621 merged as 3d9290ab6898c3c06a60b01e08ded2143825be82 after all 11 final-head workflows passed. Online inbox, board and recap landed. Four viewport Chromium acceptance passed; live two-account auth, production art and broader board/admin polish remain.
+
+      Added title-linked administrator-only deck review for 24 families, side-by-side tiers, type and visit review filters, general and per-family notes, private validated Conductor Todo submission and receipt. KR branch worker/deepheart-t-024-7d3b91c2 at 6ad3d848. CI and rendered QA pending; review tracking is visit-local. Return ready after verified merge; remaining account backup and broader viewport/art delivery acceptance.
 
   - id: t-025
     milestone: m6

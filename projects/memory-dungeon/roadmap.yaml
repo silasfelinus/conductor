@@ -893,22 +893,22 @@ tasks:
   - id: t-046
     milestone: m4
     title: "Hoshimori pair adversarial acceptance: complete routes, companions, art and accessibility"
-    status: ready
+    status: review
     depends_on:
       - t-042
       - t-044
       - t-045
     passes: 0
     stakes: reversible
-    note: >-
-      Run 6+ reproducible seeds/personas across both complete 8x8 and 6x6
-      worlds, photo/Chronicle order, happy/refusal/compromise endings,
-      repeatable vs unique rewards, gallery unlocks, cross-world memory
-      and interrupted save. Inspect live gameplay at 390, 768, 1440 and
-      landscape tablet, including keyboard, reduced motion, map overlay
-      topology, actual artwork and readability. Record defects with
-      reproduction, fix them, retain Classic Match, and keep final public
-      release and overall game verdict human-gated.
+    note: |-
+      Run 6+ reproducible seeds/personas across both complete 8x8 and 6x6 worlds, photo/Chronicle order, happy/refusal/compromise endings, repeatable vs unique rewards, gallery unlocks, cross-world memory and interrupted save. Inspect live gameplay at 390, 768, 1440 and landscape tablet, including keyboard, reduced motion, map overlay topology, actual artwork and readability. Record defects with reproduction, fix them, retain Classic Match, and keep final public release and overall game verdict human-gated.
+
+      Found concrete gap: concludeHoshimoriNight accepted a supplied Furnace completed flag without replaying dungeon choices. Now requires replayed completion, matching entry from bakery choice, guardian and exit, outcome, resources and decisions. Expanded acceptance to six night seeds, both entry routes, three endings, all 36 rooms, interrupted journal reloads and forged completion/entry/resources/history rejection. Branch worker/memory-dungeon-t046-exit-8a619cf2. CI pending. Partial t-046, return ready if remaining integrated warm/night acceptance.
+    updated: '2026-12-06T13:49:00Z'
+    owner: worker
+    claimed_by: 2026-12-06T134700Z-memory-dungeon-t046-exit-8a619cf2
+    claimed_at: '2026-12-06T13:47:00Z'
+
   - id: t-047
     milestone: m4
     title: "Accept the implemented e09-e12 collision worlds, correct POVs and finale routes"
