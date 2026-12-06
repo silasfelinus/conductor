@@ -130,8 +130,10 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Run the bot simulation, tune and report"
-    status: ready
-    owner: null
+    status: claimed
+    owner: worker
+    claimed_by: 20261206T2349Z-superfamous-t006-83ce51
+    claimed_at: '2026-12-06T23:49:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
@@ -161,6 +163,7 @@ tasks:
       Include relationship upgrade rate, Rizz-first win rate, role tier distribution, action contest rate and alternative thresholds in balance report. Compare lifetime budget against a bounded periodic version only if needed.
 
       Versus build 2026-12-03 PT (t-033): first numbers exist from 150 games per seat count with one bot style (DESIGN-BRIEF.md, The playable Versus build). They are a smoke test, not this task: the five bot styles, the 10,000-game runs, the variants and SIM-REPORT.md are all still to do. Known miss to start from: antihero winners are near zero. Five bot styles (specialist, generalist, engine builder, fame rusher, villain hunter) and a harness for 10,000 seeded four-player games per variant, plus two- and three-player runs. Compare the variants named in the brief (Clash die, Plot Armor refund, tie rule, board size, Credits on or off, three slots or five). Tune toward the pass marks in the brief and write SIM-REPORT.md with the numbers, the chosen rules, what failed and what to cut. If no variant passes, say so plainly and propose the redesign before any interface work.
+    updated: '2026-12-06T23:49:00Z'
   - id: t-007
     milestone: m3
     title: "Design the one-screen tabletop for desktop, tablet and phone"
