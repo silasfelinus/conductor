@@ -1,0 +1,12 @@
+version: 1
+project: deepheart
+task: t-020
+operation: done
+session: 20261206T023000Z-deepheart-t020-7fc31da2
+updated: '2026-12-06T03:47:00Z'
+note: >-
+  KR #6636 merged bb2ef6e790a34ad678baee475b15de81ddd0b918 after all eight latest-head PR workflows passed on bbabd725. Actual shared adapter and transport adoption verified against merged #6606/#6613 and existing green Playbook Kit evidence. New adapter regression source and version boundary audit landed; the test-only PR did not trigger Playbook Kit, addressed by #6644's workflow filter. Live HTTP/DB integration and viewport verification remain t-025/t-024, not this audit.
+learning:
+  kind: software
+  stakes: reversible
+  lesson: Verify actual shared service registration and preserve versioned content pools before expanding seeded games.
