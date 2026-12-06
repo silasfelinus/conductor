@@ -343,3 +343,14 @@ Added optional Solo Delve and local CPU state to existing account archive. Prese
 
 KR #6699 merged 31b0ec8bcc377699dbf3057aa21f5af689b0c43f after all 13 final-head workflows on 6ce9fe24 passed. Chromium run 47705240277 passed actual title, solo and CPU resume, online board, ledger and admin review across four viewport sizes (artifact 16010981948); #6688 delivered admin feedback. #6706 merged bd0f2c07d2fd446070076dca14b80b7744fa221c, live media run 47709381848/job 146271340191 verified 331/331 public images and 2/2 excluded IDs denied. Branch refs deleted. Original illustrated interface and admin review acceptance satisfied, new-mode archive delivered. Close t-024; live two-account integration belongs to t-025 and final integrated production playtest QA to t-027.
 <!-- note:end t-024 -->
+
+## t-025 — Deepheart online integration via shared match service
+
+<!-- note:begin t-025 -->
+Verify any valid mixed human/CPU seating asynchronously, CPU progression while humans offline, durable action resume, turn inbox and visual recap; no simultaneous human presence.
+Use game-of-captains/t-053 shared online service once merged; if pending, wait on that dependency and work independent tasks, do not implement duplicate. Validate invite/resume/rematch, hidden hands and markets, revisions, CPU parity and two authenticated players.
+
+Extended actual authenticated HTTP + migrated disposable MariaDB integration test to finish Deepheart 2/3/4-seat matches with two independent authenticated fixture users, CPU recovery after interrupted persisted draft, idempotency, revision conflicts, hidden opponent hands/queues, deterministic replay, inbox outcome credit and rematch. KR branch worker/deepheart-t-025-3f8a71c2 at f3abacc8. CI pending. Existing browser recap acceptance already green. If exact-head CI and merge pass, close t-025; live production human playtest remains t-027.
+
+KR #6713 merged 27baf686288862f72d49d2779b7b85635ab6b91d after all nine exact-head checks on 6f830eec passed. Shared Online Match Database run 47713221572/job 146283625859 confirms complete 2/3/4-seat authenticated Deepheart games, CPU recovery, replay, private hands, revision/idempotency, quest outcomes and rematch on disposable MariaDB. Existing Chromium recap and inbox coverage green. Close t-025; production integrated handoff remains t-027.
+<!-- note:end t-025 -->
