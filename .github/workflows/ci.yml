@@ -54,6 +54,10 @@ jobs:
       - name: Validate roadmap structure and lifecycle
         run: python scripts/validate_roadmaps.py
 
+      # conductor/t-217: HEAD^1 is the base the PR merge commit was built on.
+      - name: Reject unexplained roadmap task status rollbacks
+        run: python scripts/check_roadmap_status_rollback.py --base HEAD^1
+
       - name: Enforce Memory Dungeon done-task acceptance
         run: python scripts/check_memory_dungeon_acceptance.py
 
