@@ -56,7 +56,7 @@ Exchange ones fare best: the candlelit style survives a wide shot.)
 | Rubber Drysuit | L1, L2 | White backdrop (L1), flat magenta backdrop (L2) |
 | Velvet Scalpel Captain | L1 | Armored figure on an empty backdrop, no scene |
 | Wiretap Restraining Order | L1-L3 | Large garbled document lettering ("CHPESTAN", "WARRAINT NOTICE") |
-| Clinic Calico | L1-L3 | A recurring catgirl drawn as an armored human in a blue suit; her board tokens are a calico-furred medic |
+| Clinic Calico | L1-L3 | A recurring catgirl drawn as an armored human in a blue suit, with no cat features at all; her board tokens are a calico-furred medic |
 
 ## Adults-only check (figures that read as children)
 
@@ -65,14 +65,16 @@ child's proportions), Jury-Rigged Radar L2 (small figure at the bottom), Lunchbo
 helmet), Odd-Sock Nell L1 (round-faced figure in a jester hat), Neon Lynx L2 (a recurring catgirl drawn as a
 teen). Borderline: Unofficial Detour L3, Unsupervised Demolition L3, Cursed Detour Sign L1.
 
-## Gene Riot Catgirls: cat people or catgirls?
+## Gene Riot Catgirls: variety is canon
 
-The crew is written as adult women with cat ears and tails, but many cards paint fully furred anthropomorphic
-cats or plain cats: Reknit Serum, Tess Tanglewhisker, Secondhand Life, Vexa Gauge, Emergency Molt, Lab Escape
-Atlas, Noodle Cart Veterinarian, Counterfeit Heart, Sidewalk Stitches, Velvet Scalpel Captain, Patent Shredder,
-Splice Runner, Laser Pointer, Mutual Aid Serum, Catnip Overdrive, Climb the Fire Escape. Stolen Bone Saw is a
-rubber-hose cartoon cat, far from the house style. **Question for Silas:** keep the furry cat-people as part of the
-crew, or bring these back to catgirls?
+Silas, 2026-12-06 PT: "Cat girl squad has genetically engineered cat girls of all types. The repeated cloned girls
+with cat ears are a specific style that I don't like as much." So the fully furred cat-people (Reknit Serum,
+Emergency Molt, Lab Escape Atlas, Noodle Cart Veterinarian, Counterfeit Heart and others) are on-model and stay.
+The weak spot is the opposite: line-ups of identical girls with cat ears. The old crew hero (258339) is the
+clearest case, five near-identical faces in matching coats; its redo asks for a mix of cat types. The
+clone look also shows up on Madame Chimera L2/L3, Hush Marlowe, Gutterglass Scout, Juniper Two-Leap and Pip
+Stitchwhisker (all design-pass cards, so the redo above covers them). Still off-style: Stolen Bone Saw is a
+rubber-hose cartoon cat, outside the house style.
 
 ## Palette drift (daytime or pastel skies in a night-neon city)
 
