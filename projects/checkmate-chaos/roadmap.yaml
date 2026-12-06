@@ -118,8 +118,10 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-004, t-005, t-023]
+    depends_on: [t-004, t-005]
     note: >-
+      The authoritative owned-card and saved-deck APIs are already merged (Kind Robots #6614, #6637, #6653, #6682). Deck construction can use them now; t-023 remains required at final QA, and t-018 must still integrate trusted gameplay and quest awards. This removes only the premature whole-task dependency, not the collection or reward acceptance criteria.
+
       Enforce owned-copy counts, configurable point budget and copy caps (initial 30 points, 15 cards, two copies), deck constraints, saved deck presets, fair seeded draft with CPU or friend, validation on server, hand/discard/refill interactions, deck previews and accessible targeting.
   - id: t-007
     milestone: m2
