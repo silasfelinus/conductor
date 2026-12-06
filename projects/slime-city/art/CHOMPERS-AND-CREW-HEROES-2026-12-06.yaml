@@ -1,0 +1,361 @@
+# Slime City: Grandmaw Chompers art set and VS crew hero redo (2026-12-06 PT). Silas, 2026-12-06 PT, on the live
+# card modal and the VS crew picker: "Grandma Chompers is such an evocative card, she needs a better art set" and
+# "the three selected faction hero's can use more ooomph" (Gene Riot Catgirls, Queen Pin & the Bloodfairies,
+# Anarkiss). Review of the current art: the DESIGN-PASS-CHARACTERS-ROUND-1 Chompers paintings (284377-284379)
+# never rendered her denture gimmick, so she reads as a generic granny small in the frame, and L1/L2 carry garbled
+# neon lettering; the crew posters (258339, 258340, 267977) are static line-ups of small, near-identical figures,
+# and the Anarkiss poster predates the round 3 goth glam cirque redesign. Three different compositions per slot,
+# krea2 (Silas's preferred character lane). Keepers replace SLIME_CITY_ART.cards['merc-colossus-denture-desk'],
+# evolutions['merc-colossus-denture-desk@2'/'@3'] and crews.catgirls / .bloodfairies / .riot in kind_robots
+# utils/slimeCity/artManifest.ts; a slot with no keeper keeps its current painting. Original crews, no borrowed
+# characters or names. Adults only. auto_submit.
+round: slime-city-chompers-and-crew-heroes-2026-12-06
+project_slug: slime-city
+designer: Slime City Grandmaw Chompers art set and VS crew hero redo
+is_public: true
+is_mature: false
+cast_loras: false
+priority: 1000
+auto_submit: true
+lanes:
+- key: krea2-chompers
+  label: Krea 2 Grandmaw Chompers card and evolution paintings
+  engine: krea2
+  prompt: prose
+  suffix: 'Slime City: grimy neon-punk comic illustration, rain-slick city at night, toxic green slime accents,
+    bold black inks, gouache texture, dramatic magenta and lime rim light, tall portrait framing with one continuous
+    full-bleed vertical scene, the camera close, her face and grin high in the scene. Every character is a clearly
+    adult grown-up. Walls, floors and props are bare textured brick, tin, glass and wood.'
+- key: krea2-crew-hero
+  label: Krea 2 VS crew hero posters
+  engine: krea2
+  prompt: prose
+  suffix: 'Slime City: grimy neon-punk comic illustration of a ruined megacity at night, thick black inks, gouache
+    textures, distressed halftone, explosive dramatic rim light, low camera, cinematic widescreen framing with the
+    heroes large and centered, one continuous full-bleed scene reaching every edge. Every character is a clearly
+    adult grown-up. Walls, floors and props are bare textured brick, steel, glass and wood.'
+subjects:
+- key: slime-chomp-l1-a
+  lane: krea2-chompers
+  entity: card-art
+  title: Grandmaw Chompers (L1, candidate a)
+  asset: slime-city/cards/merc-colossus-denture-desk
+  size: 832x1216
+  seed: 2612061
+  prompt_prose: Grandmaw Chompers, a tiny wiry grown woman in her eighties with a silver beehive skewered by a pencil,
+    cat-eye glasses on a beaded chain, a green celluloid visor, a lilac cardigan and a pearl necklace strung with
+    gleaming false teeth, grins a huge mismatched set of gold, steel and porcelain dentures. She leans across a
+    cluttered claims counter straight at the viewer and clacks a spare pair of dentures in her raised fist like
+    castanets, daring you to reach for your lost property. Jars of sorted dentures glow under a swinging desk lamp.
+  jobs:
+    krea2-chompers: 81612
+  art:
+    krea2-chompers:
+      status: DONE
+      art_image_id: 287352
+- key: slime-chomp-l1-b
+  lane: krea2-chompers
+  entity: card-art
+  title: Grandmaw Chompers (L1, candidate b)
+  asset: slime-city/cards/merc-colossus-denture-desk
+  size: 832x1216
+  seed: 2612062
+  prompt_prose: Grandmaw Chompers, a tiny wiry grown woman in her eighties with a silver beehive skewered by a pencil,
+    cat-eye glasses on a beaded chain, a green celluloid visor, a lilac cardigan and a pearl necklace strung with
+    gleaming false teeth, grins a huge mismatched set of gold, steel and porcelain dentures. Perched on a stool
+    behind her counter she winds a brass key, and a dozen wind-up chattering teeth toys go hopping off the counter
+    toward a startled grown-up thug in a dripping raincoat, nipping at his boots.
+  jobs:
+    krea2-chompers: 81613
+  art:
+    krea2-chompers:
+      status: RUNNING
+      art_image_id: null
+- key: slime-chomp-l1-c
+  lane: krea2-chompers
+  entity: card-art
+  title: Grandmaw Chompers (L1, candidate c)
+  asset: slime-city/cards/merc-colossus-denture-desk
+  size: 832x1216
+  seed: 2612063
+  prompt_prose: Grandmaw Chompers, a tiny wiry grown woman in her eighties with a silver beehive skewered by a pencil,
+    cat-eye glasses on a beaded chain, a green celluloid visor, a lilac cardigan and a pearl necklace strung with
+    gleaming false teeth, grins a huge mismatched set of gold, steel and porcelain dentures. Seen from a low angle,
+    she vaults up onto the claims counter with her cardigan flaring, a snapping set of steel dentures clamped over
+    each fist like brass knuckles, slime rain spattering off her visor.
+  jobs:
+    krea2-chompers: 81614
+  art:
+    krea2-chompers:
+      status: PENDING
+      art_image_id: null
+- key: slime-chomp-l2-a
+  lane: krea2-chompers
+  entity: card-art
+  title: Gnash (L2, candidate a)
+  asset: slime-city/evolutions/merc-colossus-denture-desk@2
+  size: 832x1216
+  seed: 2612064
+  prompt_prose: Grandmaw Chompers, a tiny wiry grown woman in her eighties with a silver beehive skewered by a pencil,
+    cat-eye glasses on a beaded chain, a green celluloid visor, a lilac cardigan and a pearl necklace strung with
+    gleaming false teeth, grins a huge mismatched set of gold, steel and porcelain dentures. Now her dentures have
+    grown into a jagged mouthful of shark-sharp steel fangs, and she launches over the counter at a hulking green
+    ogre bruiser three times her size, biting clean through his iron pipe as sparks fly.
+  jobs:
+    krea2-chompers: 81615
+  art:
+    krea2-chompers:
+      status: PENDING
+      art_image_id: null
+- key: slime-chomp-l2-b
+  lane: krea2-chompers
+  entity: card-art
+  title: Gnash (L2, candidate b)
+  asset: slime-city/evolutions/merc-colossus-denture-desk@2
+  size: 832x1216
+  seed: 2612065
+  prompt_prose: Grandmaw Chompers, a tiny wiry grown woman in her eighties with a silver beehive skewered by a pencil,
+    cat-eye glasses on a beaded chain, a green celluloid visor, a lilac cardigan and a pearl necklace strung with
+    gleaming false teeth, grins a huge mismatched set of gold, steel and porcelain dentures. She clings to the back
+    of a towering grown-up brute in a spiked leather jacket, her steel fangs locked onto his shoulder pad, while
+    a swarm of wind-up chattering teeth climbs his legs and her glasses flash white in the lightning.
+  jobs:
+    krea2-chompers: 81616
+  art:
+    krea2-chompers:
+      status: PENDING
+      art_image_id: null
+- key: slime-chomp-l2-c
+  lane: krea2-chompers
+  entity: card-art
+  title: Gnash (L2, candidate c)
+  asset: slime-city/evolutions/merc-colossus-denture-desk@2
+  size: 832x1216
+  seed: 2612066
+  prompt_prose: Grandmaw Chompers, a tiny wiry grown woman in her eighties with a silver beehive skewered by a pencil,
+    cat-eye glasses on a beaded chain, a green celluloid visor, a lilac cardigan and a pearl necklace strung with
+    gleaming false teeth, grins a huge mismatched set of gold, steel and porcelain dentures. Close on her face,
+    she gnashes a wide open snarl of sharpened steel teeth inches from the viewer, a bent crowbar in her bony hand
+    with a bite taken out of it, broken teeth of a rival scattering through the green rain.
+  jobs:
+    krea2-chompers: 81617
+  art:
+    krea2-chompers:
+      status: PENDING
+      art_image_id: null
+- key: slime-chomp-l3-a
+  lane: krea2-chompers
+  entity: card-art
+  title: Full Set (L3, candidate a)
+  asset: slime-city/evolutions/merc-colossus-denture-desk@3
+  size: 832x1216
+  seed: 2612067
+  prompt_prose: Grandmaw Chompers, a tiny wiry grown woman in her eighties with a silver beehive skewered by a pencil,
+    cat-eye glasses on a beaded chain, a green celluloid visor, a lilac cardigan and a pearl necklace strung with
+    gleaming false teeth, grins a huge mismatched set of gold, steel and porcelain dentures. Crowned in a halo of
+    a hundred floating golden dentures, she stands triumphant on the claims counter raising a jar of teeth like
+    a trophy, while an army of wind-up chattering teeth floods the floor around her, glowing gold.
+  jobs:
+    krea2-chompers: 81618
+  art:
+    krea2-chompers:
+      status: PENDING
+      art_image_id: null
+- key: slime-chomp-l3-b
+  lane: krea2-chompers
+  entity: card-art
+  title: Full Set (L3, candidate b)
+  asset: slime-city/evolutions/merc-colossus-denture-desk@3
+  size: 832x1216
+  seed: 2612068
+  prompt_prose: Grandmaw Chompers, a tiny wiry grown woman in her eighties with a silver beehive skewered by a pencil,
+    cat-eye glasses on a beaded chain, a green celluloid visor, a lilac cardigan and a pearl necklace strung with
+    gleaming false teeth, grins a huge mismatched set of gold, steel and porcelain dentures. She rides at the front
+    of a towering heap of a thousand chattering dentures that rears up like a giant golden jaw, pointing her pencil
+    at the enemy as the four other grown-up lost-and-found clerks charge behind her, cheering.
+  jobs:
+    krea2-chompers: 81619
+  art:
+    krea2-chompers:
+      status: PENDING
+      art_image_id: null
+- key: slime-chomp-l3-c
+  lane: krea2-chompers
+  entity: card-art
+  title: Full Set (L3, candidate c)
+  asset: slime-city/evolutions/merc-colossus-denture-desk@3
+  size: 832x1216
+  seed: 2612069
+  prompt_prose: 'Grandmaw Chompers, a tiny wiry grown woman in her eighties with a silver beehive skewered by a
+    pencil, cat-eye glasses on a beaded chain, a green celluloid visor, a lilac cardigan and a pearl necklace strung
+    with gleaming false teeth, grins a huge mismatched set of gold, steel and porcelain dentures. A heroic low-angle
+    portrait: she flashes a dazzling full set of solid gold teeth that blaze like a lighthouse beam, her cardigan
+    whipping in the storm, a bandolier of snapping dentures across her chest and lightning splitting the sky behind.'
+  jobs:
+    krea2-chompers: 81620
+  art:
+    krea2-chompers:
+      status: PENDING
+      art_image_id: null
+- key: slime-crew-catgirls-a
+  lane: krea2-crew-hero
+  entity: crew-hero
+  title: Gene Riot Catgirls crew hero (candidate a)
+  asset: slime-city/crews/catgirls
+  size: 1344x768
+  seed: 2612070
+  prompt_prose: 'A biolab jailbreak in full swing: grown-up gene-spliced catgirl fighters in patched cobalt-blue
+    lab coats burst outward through a shattering glass wall straight toward the viewer. Leading the charge, a lean
+    lynx catgirl with tufted ears and a glowing blue visor pushed up leaps with claws out; beside her a muscular
+    spotted catgirl with a shaved undercut and oversized chrome claws smashes the window apart, and a calico street
+    medic with bandaged forearms carries a freed white lab rabbit. Glass shards, red alarm strobes and teal healing
+    light swirl around them.'
+  jobs:
+    krea2-crew-hero: 81621
+  art:
+    krea2-crew-hero:
+      status: PENDING
+      art_image_id: null
+- key: slime-crew-catgirls-b
+  lane: krea2-crew-hero
+  entity: crew-hero
+  title: Gene Riot Catgirls crew hero (candidate b)
+  asset: slime-city/crews/catgirls
+  size: 1344x768
+  seed: 2612071
+  prompt_prose: Five grown-up catgirl fighters, each a different cat (tufted lynx, spotted Egyptian Mau, patchwork
+    calico, sleek black, striped tabby), pounce from a rain-slick rooftop greenhouse onto a squad of armored lab
+    security goons in the street below. Patched cobalt-blue lab coats flare like capes, claws gleam, eyes glow green,
+    tails lash, and torn security tape and potted herbs tumble through the air. The lynx catgirl is mid-air in the
+    center, landing a flying kick.
+  jobs:
+    krea2-crew-hero: 81622
+  art:
+    krea2-crew-hero:
+      status: PENDING
+      art_image_id: null
+- key: slime-crew-catgirls-c
+  lane: krea2-crew-hero
+  entity: crew-hero
+  title: Gene Riot Catgirls crew hero (candidate c)
+  asset: slime-city/crews/catgirls
+  size: 1344x768
+  seed: 2612072
+  prompt_prose: The grown-up Gene Riot Catgirls stand their ground in the doorway of the old genetics lab they turned
+    into a rooftop sanctuary. A battle-scarred calico medic in a patched cobalt-blue lab coat rises from a crouch
+    as glowing teal threads knit a gash on her arm shut; around her a lynx scout, a chrome-clawed Mau bruiser and
+    a black-furred sniper with a slingshot hiss and bare their fangs at the viewer, ears flat, backs arched, while
+    broken specimen tanks spill green light behind them.
+  jobs:
+    krea2-crew-hero: 81623
+  art:
+    krea2-crew-hero:
+      status: PENDING
+      art_image_id: null
+- key: slime-crew-bloodfairies-a
+  lane: krea2-crew-hero
+  entity: crew-hero
+  title: Queen Pin & the Bloodfairies crew hero (candidate a)
+  asset: slime-city/crews/bloodfairies
+  size: 1344x768
+  seed: 2612073
+  prompt_prose: Queen Safety Pin, a fierce grown-up bloodfairy frontwoman with a towering magenta mohawk, a crown
+    of bent safety pins, torn violet dragonfly wings and a patch-covered black leather jacket, screams into a microphone
+    at the edge of a rooftop stage, and her voice blasts out as a shockwave of crimson blood magic that shatters
+    the rain. Behind her a razor-winged fairy guitarist windmills a guitar spraying red sparks, and a tornado of
+    grown-up punk fairies with grown-woman and grown-man proportions spirals up from the mosh pit around her.
+  jobs:
+    krea2-crew-hero: 81624
+  art:
+    krea2-crew-hero:
+      status: PENDING
+      art_image_id: null
+- key: slime-crew-bloodfairies-b
+  lane: krea2-crew-hero
+  entity: crew-hero
+  title: Queen Pin & the Bloodfairies crew hero (candidate b)
+  asset: slime-city/crews/bloodfairies
+  size: 1344x768
+  seed: 2612074
+  prompt_prose: Queen Safety Pin, a fierce grown-up bloodfairy frontwoman with a towering magenta mohawk, a crown
+    of bent safety pins and torn violet dragonfly wings, stage-dives off a stack of speaker cabinets straight at
+    the viewer, microphone cable whipping, arms spread wide, as her band of grown-up punk fairies thrashes behind
+    her under a cracked purple moon. Crimson sparks and spilled stage light pour off her wings; a sea of raised
+    fists and safety-pinned jackets rises to catch her.
+  jobs:
+    krea2-crew-hero: 81625
+  art:
+    krea2-crew-hero:
+      status: PENDING
+      art_image_id: null
+- key: slime-crew-bloodfairies-c
+  lane: krea2-crew-hero
+  entity: crew-hero
+  title: Queen Pin & the Bloodfairies crew hero (candidate c)
+  asset: slime-city/crews/bloodfairies
+  size: 1344x768
+  seed: 2612075
+  prompt_prose: A punk war band of grown-up bloodfairies dive-bombs a dark alley like a squadron of fighter jets,
+    torn dragonfly wings blurred, hooked needle-knives drawn, leaving trails of glowing crimson. At the point of
+    the formation flies Queen Safety Pin, a fierce grown woman with a towering magenta mohawk and a crown of bent
+    safety pins, swinging a microphone on its cable like a flail, mouth open in a war cry, her patch-covered leather
+    jacket flapping.
+  jobs:
+    krea2-crew-hero: 81626
+  art:
+    krea2-crew-hero:
+      status: PENDING
+      art_image_id: null
+- key: slime-crew-anarkiss-a
+  lane: krea2-crew-hero
+  entity: crew-hero
+  title: ANARKISS crew hero (candidate a)
+  asset: slime-city/crews/riot
+  size: 1344x768
+  seed: 2612076
+  prompt_prose: 'An anarchy goth glam cirque troupe takes the ruins by storm: at the center a grown-up emcee in
+    a black velvet tailcoat, bone-white butoh greasepaint and oxblood lips blows a kiss that bursts into a giant
+    hot-magenta firework, while grown-up performers in black lace corsets, torn fishnets and platform boots kick
+    in a chorus line across a stage built on wrecked cars. A sequined human cannonball streaks overhead trailing
+    pink flame and a fire-eater spits a jet of violet fire.'
+  jobs:
+    krea2-crew-hero: 81627
+  art:
+    krea2-crew-hero:
+      status: PENDING
+      art_image_id: null
+- key: slime-crew-anarkiss-b
+  lane: krea2-crew-hero
+  entity: crew-hero
+  title: ANARKISS crew hero (candidate b)
+  asset: slime-city/crews/riot
+  size: 1344x768
+  seed: 2612077
+  prompt_prose: A grown-up goth glam cirque aerialist with bone-white butoh greasepaint, blackwork moth tattoos
+    and smudged kohl swings upside down from a burning trapeze toward the viewer, a lit stick of dynamite in each
+    hand tied with magenta ribbon, while beneath her the black velvet big top of her anarchy troupe blows apart
+    into magenta and tarnished gold fireworks over a ruined megacity and a costumed midnight crowd roars.
+  jobs:
+    krea2-crew-hero: 81628
+  art:
+    krea2-crew-hero:
+      status: PENDING
+      art_image_id: null
+- key: slime-crew-anarkiss-c
+  lane: krea2-crew-hero
+  entity: crew-hero
+  title: ANARKISS crew hero (candidate c)
+  asset: slime-city/crews/riot
+  size: 1344x768
+  seed: 2612078
+  prompt_prose: 'The anarchy cirque troupe strides out of a wall of fire and stage fog toward the viewer like a
+    rock band walking away from an explosion: a grown-up ringmistress in a black lace corset, patent leather and
+    a tarnished gold top hat leads in the center, flanked by a tattooed strongman, a butoh-painted knife thrower
+    and a fishnet showgirl with a feather boa, as a wrecked carousel detonates behind them in hot-magenta flame
+    and glitter.'
+  jobs:
+    krea2-crew-hero: 81629
+  art:
+    krea2-crew-hero:
+      status: PENDING
+      art_image_id: null
