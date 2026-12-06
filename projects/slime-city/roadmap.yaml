@@ -1880,7 +1880,7 @@ tasks:
   - id: t-115
     milestone: m4
     title: 'Android APK and Google Play AAB build pipeline'
-    status: waiting
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-114]
@@ -1895,7 +1895,15 @@ tasks:
       cold in the API 34 emulator, then the emulator itself died under the WebView with the
       default 2.5 GB RAM; fe219053 raises it to 4 GB/4 cores and streams logcat. Result
       pending at this note.
-    updated: '2026-12-06T04:41:55Z'
+
+      2026-12-06 PT: emulator smoke green on kind_robots 0a77f066 (run 47610036596) after
+      switching the emulator to -gpu guest without Vulkan (host gfxstream/SwiftShader crashed
+      when the WebView drew) and a Pixel 6 profile: install, cold launch to the tutorial,
+      slimecity://play/slime-city-pvp deep link to the duel screen, home and resume, one
+      process throughout, no FATAL in logcat; screenshots in slime-city-android-smoke. Art and
+      API calls from the app need PR #6634 deployed to kindrobots.org (CORS). Remaining owner
+      gates: Play upload key / App Signing, Play Console, physical phone.
+    updated: '2026-12-06T05:06:23Z'
 
   - id: t-116
     milestone: m4
