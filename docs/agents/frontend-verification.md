@@ -122,3 +122,44 @@ pre-Force-Update. The old Vercel MCP connector flow
 kind-robots Vercel project) is retired for kind_robots verification purposes — its data
 now describes decommissioned infrastructure, not anything a merge or preview affects.
 
+
+## Scheduled kindrobots.org visual audit — design-fidelity lens (Silas, 2026-12-06)
+
+The recurring kindrobots.org visual audit covers **design fidelity** as well as
+visual errors (status, console, failed requests, broken images, overflow).
+Silas flagged design drift as a recurring problem. Every run must check each
+page it screenshots against these rules and report any departure as a finding,
+with the page, what drifted and the fix:
+
+1. **Front-page splash for projects.** Each project/game opens on its own
+   splash or title screen with key art, not a form, settings panel or text intro.
+2. **Minimal explanatory text.** Don't put how-to paragraphs, rules, caveats or
+   policy text on the main screen. Move them to the tutorial sidebar.
+3. **Use the bespoke tutorial sidebar.** Use the shared help/tutorial sidebar.
+   No inline instruction blocks and no one-off help modals.
+4. **Menu built into the header.** Navigation lives in the shared header.
+   No second persistent nav bar, separate tab strip or page-level menu row,
+   unless it is part of the game's own art.
+5. **Art first.** Illustrated art leads every choice. Character/game/entity art
+   is the main element, not a thumbnail beside a text row.
+6. **No SVG/icon stand-ins where illustrated art should be.** Flag generic line
+   icons (heart, cart, gift, rocket, gear, star, clock) and emoji or glyphs
+   standing in for art, wherever a generated illustration or a bespoke
+   Kind Robots item belongs.
+7. **No webpage scrolling in game experiences.** Games and new projects
+   are one composed screen at 390/768/1440 widths. Only bounded internal panes
+   may scroll. Any page that reads like a long scrolling document is a finding,
+   above all for new projects.
+8. **Game-console menus, not mouse-and-keyboard forms.** Menus should feel like
+   a smart, elegant video-game interface: big illustrated choice tiles, decks,
+   carousels and focusable console-style options. Flag native `<select>`
+   dropdowns, stacked form fields, small text buttons and settings-panel layouts.
+9. **Consistency.** Fonts, button styles, card radii and colours should match the
+   shared Kind Robots components. Flag one-off styles, mixed heading
+   treatments, and pages that skip shared bespoke components the site already has.
+
+Utility screens (privacy, admin, diagnostics, account settings) are exempt
+from rules 1, 5 and 8, but not from 4 or 9. Report design-fidelity findings in their
+own section, separate from hard errors. Notify Silas about **new or worsened**
+drift, not the same standing list every run. The full standard is in
+kind_robots `docs/ui-surface-standards.md` and `docs/agents/main-game-standard.md` §9.

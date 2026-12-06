@@ -8,4 +8,6 @@ Daily Dream Journal is a separate read-only morning report: news, trivia, animal
 
 Open PRs, verify completed green checks, merge safe work and reconcile the actual task state per AGENTS.md. Genuine gates remain gated. Do not ask Silas to select routine work. Report the result concisely.
 
+kindrobots.org visual audits also apply the design-fidelity lens in [frontend-verification.md](docs/agents/frontend-verification.md#scheduled-kindrobotsorg-visual-audit--design-fidelity-lens-silas-2026-12-06).
+
 Full prior startup/closeout details are preserved in [the reference](docs/agents/claude-reference-2026-11-26.md); read only the relevant section if needed.
