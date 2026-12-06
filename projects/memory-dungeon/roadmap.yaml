@@ -373,49 +373,22 @@ tasks:
   - id: t-007
     milestone: m2
     title: "Integrate RPG combat masks and telegraphed enemies into match board"
-    status: review
-    updated: '2026-12-06T00:34:00Z'
+    status: done
+    updated: '2026-12-06T01:35:17.115Z'
     depends_on: t-006
     passes: 0
     stakes: reversible
-    note: |-
-      2026-11-11 PT remaining: Verify live combat-mask UI, enemy telegraphs and player-facing behavior; test coverage is not full acceptance. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-007 row).
-      Apply selected geometry to same existing match board, with shape preview and consistent reveal/match/strike rules. Never shuffle a matched pair or obscure card values unfairly; preserve Classic matching; tune misses/tempo/streaks/Focus. Implement varied monster, rescue, guardian objectives.
+    note: >-
+      2026-11-11 PT remaining: Verify live combat-mask UI, enemy telegraphs and player-facing behavior; test coverage is not full acceptance.
 
-      Weapon combat in the Briar Camp rooms: kind_robots#4055 (Warden and both duels on the t-006 engine, accessible board, saves).
-
-      First slice merged in kind_robots#4055: the Rootbound Warden and both forest duels fight on the t-006 engine on a 4x4 board of the chosen deck, with telegraphed enemy, weapon bar (Focus/cooldowns), pivot-aimed previews with rotation, keyboard grid, spoken labels, live narration and in-save fights; Echo Chamber stays Classic. Per-room balance (200 seeds): memory 100%, blind 2-12%, spray 10-34%. Remaining for done: a rescue objective room, telegraphed board mutations (e.g. sealing a column), and a larger board for a set-piece fight.
-
-      Adversarial combat-coordinate integrity slice: reject off-board, fractional and non-finite Scout/Strike inputs before flattened card lookup or action costs. 72 seeded 4x4/4x6/6x6 regression witnesses added. Focused Kind Robots PR and exact-head CI follow; rescue objective, enemy board mutations and large set-piece remain open.
-
-      2026-11-04 PT cleanup pass: stale review with an expired claim; the recorded slice
-      landed (or was superseded) and the note itself lists remaining scope, so back to ready
-      for the next slice rather than done.
-
-      Added 640 deterministic perfect-memory combat playthroughs across ten authored rooms, restoring checkpoints after every action. Kind Robots commit a05badda; exact-head CI pending. Remaining t-007 rescue objective, enemy board mutation and larger set-piece.
-
-      2026-11-20 PT: stale claim/review released to ready (Silas, in session: "you are likely
-      the only agent working on this project currently, so any claimed roadmap items are
-      likely stale"). Playtest-ready means the complete twelve-world game; see
-      ASSESSMENT-2026-11-20.md for this task's gap.
-
-      Expanded HD-28 Twinned Guard to a 4x6 board and twelve image pairs with room-specific deck sizing and proportional grid layout. Preserved existing 4x4 Twinned Guard checkpoints; expanded seeded and adversarial regression coverage. Partial t-007: rescue and board mutation objectives still open. Branch worker/memory-dungeon-t-007-guard-4c6f92ab; CI pending.
-
-      KR #6545 squash-merged as e64d91a0; all 10 latest-head workflows passed. Expanded combat board landed. Rescue and telegraphed board mutations remain; return ready.
-
-      Remaining two combat mechanics implemented: HD-22 Index Collector rescue six witnesses, with one binding per matched pair regardless of bullseye; HD-28 Twinned Guard announces a column and temporarily seals it against weapon masks after each attack, Scout remains legal and identities never move. UI shows rescue meter, seal countdown/coordinate, blocked masks and accessible tile labels. Replay validates new state and old saves remain compatible. Added rule-specific regression tests and included variants in existing seeded balance simulations. Branch worker/memory-dungeon-t007-objectives-a61f9c82. Close only after exact-head green and merge; live full-shell device audit remains t-015/t-080. No new art requests; existing encounter plates reused.
-
-      KR #6607 merged 6689be87b637b743c91549cdf3656c21ceef0e0d after all ten exact-head workflows passed on 60a531753b4fbcbfefd799afcd98daa6b603ef64, including browser interruption. Rescue six witnesses and temporary telegraphed column seals implemented with targeted combat and room regressions. Return ready pending explicit rendered acceptance of these new player-facing mechanics; original acceptance note requires live UI verification.
-
-      Final acceptance slice: actual Vue combat board and real Pinia store in Chromium, Collector and Twinned Guard at phone portrait, tablet, short landscape and desktop sizes. Verify visible rescue count and victory, seal announcement and actual column labels, blocked weapon refusal, legal Scout and strike, keyboard aiming/rotation, bounded grid, save/reload and no unexpected commits from previews. Added explicit confirm strike and spoken mask coordinates per COMBAT-PATTERNS.md. Branch worker/memory-dungeon-t007-render-8b42fd91. Close t-007 after exact-head green and merge, then unblock t-008; full production shell and media acceptance remains t-015/t-080. No new tasks or art.
-    owner: worker
+      Full history: projects/memory-dungeon/HISTORY.md#t-007
     claimed_by: 2026-12-06T003100Z-memory-dungeon-t007-render-8b42fd91
     claimed_at: '2026-12-06T00:31:00Z'
 
   - id: t-008
     milestone: m2
     title: "Recruit companions and unlock skills, relic synergies and levels"
-    status: waiting
+    status: ready
     depends_on: t-007
     owner: null
     passes: 0
