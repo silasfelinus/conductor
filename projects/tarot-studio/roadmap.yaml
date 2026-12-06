@@ -365,27 +365,26 @@ tasks:
   - id: t-022
     milestone: m3
     title: "Add daily, weekly and evergreen quests through the shared quest board"
-    status: review
-    updated: '2026-12-05T22:06:00Z'
+    status: done
+    updated: '2026-12-06T00:13:08Z'
     playtest_iteration: true
     passes: 0
     stakes: reversible
-    note: |-
-      Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests. Non-arcade games..." (the message ended there). Not a handoff blocker: it rides as playtest iteration. Shared layer shipped in kind_robots#6361: quest books register in kind_robots utils/quests/registry.ts, games report metrics through stores/questStore.ts `record`, and `<kr-quest-board game="<slug>">` shows today, this week and any time with claimable quest stars. Days and weeks reset at midnight Pacific, weeks on Monday. Prom of Doom and Every Villain Tactics are the reference adoptions. This game already keeps an account save through its own route, so the shared save does not apply; moving that route onto server/utils/gameSaves.ts is optional tidy-up, not part of this task. Quests: write a book of at least four daily, four weekly and five evergreen quests in the game's own voice, report each metric from a real player action exactly once, make sure the quest progress key is carried by the game's account save, mount the board on the front screen and add the game to verifyQuests. Kind Tarot already has a daily claim and three once-a-day tasks through the collectible wallet; it is missing weekly and evergreen quests. Keep the wallet as the reward path there.
+    note: >-
+      Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests.
 
-      Implemented 4 daily, 4 weekly, 5 evergreen quests, action metrics, shared board and claimable badge, and quest state carried in the existing validated tarot account save. Existing Moonbeam daily rewards and collectible economy unchanged; quest stars are shared-board progress, not a new spendable currency. Kind Robots worker/tarot-studio-t-022-20261205-2204-7e3c90 tip f9afee2234af37a918bbc93cab5df5e06f389a49. Added registry/metric and account-save regression coverage; CI pending.
-    owner: worker
+      Full history: projects/tarot-studio/HISTORY.md#t-022
     claimed_by: 2026-12-05T220400Z-tarot-studio-t-022-7e3c90
     claimed_at: '2026-12-05T22:04:00Z'
 
   - id: t-023
     milestone: m3
     title: 'Render, curate and deliver the approved cosmic Kind Tarot interface art'
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     playtest_iteration: true
-    updated: '2026-12-05T22:53:00Z'
+    updated: '2026-12-06T00:13:08Z'
     note: |-
       Silas approved the cosmic concept screenshots on 2026-12-04 PT: mysterious and esoteric, horoscopes and rainbow wonder, not floral or tea-cozy. art/COSMIC-1.yaml requests 50 original assets through auto_submit: eight scenes, three canonical reader portraits, seven navigation emblems, three spread choices, twelve zodiac signs, eight moon phases, three Big Three emblems and six ornaments. Verify every ArtJob delivery URL, reject lettering and incorrect moon phases, preserve private deck boundaries and retain old art.
 
@@ -402,9 +401,8 @@ tasks:
       Kind Robots #6611 merged 9c64a3d4ba8e41aca4c5bb7748d46440966bfc19 on latest head 64663cc9, 13 passing checks and one skipped autofix. Entire 50-image delivery verification is now implemented in the admin Cosmic art gallery. Authenticated live load counts and pixel curation still outstanding; return to ready, not done. No privacy changes.
 
       Found a concrete cosmic interface delivery defect: Full Moon phase was resolving to nonexistent moon-full-moon instead of moon-full. Branch worker/tarot-moon-art-20261205-2250-4e91ac commit e29884a282d7e51af1fe06eb3a83488e7bdd090f fixes the key and tests every calculated phase against the 50-job manifest. Reattempted production HTTPS; DNS resolution failed (curl 6), KR_API_TOKEN absent. No art privacy changes or new jobs; actual pixel inspection remains outstanding.
-    owner: worker
-    claimed_by: 2026-12-05T225000Z-tarot-studio-t-023-4e91ac
-    claimed_at: '2026-12-05T22:50:00Z'
+
+      Kind Robots #6616 merged as 5326eb7733a4b3dbd33b6da411636c88d205b975, all substantive checks green and branch prune successful. All eight phase keys resolve to actual ArtJobs. Fresh direct production attempt still fails DNS (curl 6); KR_API_TOKEN absent. All 50 renders and integration complete; authenticated image loading and curation remain outstanding. No visibility changes.
 
 
   - id: t-024
