@@ -1,0 +1,8 @@
+version: 1
+project: superfamous
+task: t-005
+operation: review
+session: 20261206T2251Z-superfamous-t005-31f9c2
+updated: '2026-12-06T22:54:00Z'
+note: >-
+  KR worker/superfamous-t-005-31f9c2 head 4b31535a. Host-issued round-and-seat-bound read-timeout journal event equals explicit keep-original, preserves already staged responses, rejects late/duplicate/nonreader timeouts. Local 60-second countdown starts only when private read is exposed, resets on reload or hotseat handoff, cleans up on view change. Added simultaneous-reader equality, original Armor and token conservation, stale/duplicate command rejection, and natural starter-hand-to-form-2 journal replay fixtures. Existing ordinary/Checkmate/Fateweaver privacy tests and no-read one-step behavior retained. Async server authentication/deadline and device QA explicitly remain t-017/t-024. Assess t-005 closure after green merge; no live deployment or browser QA claimed.
