@@ -115,7 +115,7 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Build constructed deck builder and optional draft"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T223516Z-checkmate-chaos-t006-60c9ea1b
     claimed_at: '2026-12-06T22:35:16Z'
@@ -130,6 +130,8 @@ tasks:
       KR commit 8129780d177c0fdfa892d1906aab2400d827075f adds owned-card deck editor, live 15-card/30-point/two-copy limits, named preset save/edit/remove and durable recovery, saved White deck selection in local/CPU Constructed, and deterministic validation fixtures. Partial t-006: seeded draft, expanded seat setup, targeting/performance and rendered QA remain. Verify CI before merge; no production release.
 
       Owned-card deck builder, named presets and White deck setup merged d3d798cc3bb1d2007895dc77dbc82d7f0b61da2b; nine premerge checks and cleanup passed. Optional draft and both-seat setup remain.
+
+      KR commit 8f6646bc3b6ee4390c2d2dbc654e93ce06cd40dd implements the RULES.md identical private 30-card draft pools, feasibility checks on every pick, deterministic CPU selection, stale pick guards, private local handoff, four-card paged art hand, legal match setup and both local seat saved presets. Added seeded expensive-pick, privacy, determinism and legal completion tests. Online authorization/validation, configurable limits and device verification remain; no production release.
     implementation_pr: 'silasfelinus/kind_robots#6695'
   - id: t-007
     milestone: m2
