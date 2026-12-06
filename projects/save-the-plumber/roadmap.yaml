@@ -801,7 +801,7 @@ tasks:
   - id: t-032
     milestone: m6
     title: "Gen-2 2-2: Kelpglass Shallows"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -837,14 +837,13 @@ tasks:
       2026-12-05 PT: Reviewed KELPGLASS-SHALLOWS originals at full size and at the 32px runtime tile scale: glass kelp 80947/285239, wreck planks 80948/285240 and air bell 80949/285241 all KEEP (verdicts in the ledger). kind_robots#6601 pins them as opt-in art-deliver keys (kelpglassKelp, kelpglassWreckPlanks, kelpglassAirBell) on the exact KELPGLASS_ART paths. Remaining: approved production art-deliver of those keys with live hash receipts, course pacing toward the 4 min target, device evidence. No media written; partial t-032.
 
       Conductor commit 3694582d7aacecc69120153dff8e46ca2aa29256, branch worker/save-the-plumber-t032-kelp-delivery-x4q9. Adds approval-gated export path for the three reviewed KEEP Kelpglass cues (jobs 80947/80948/80949, images 285239/285240/285241) pinned in kind_robots KELPGLASS_DELIVERY_ART; read-only preflight on main, write only by manual dispatch with APPROVED_CURATED_ART_DELIVERY, independent live hash check. Reuses Gen-2 backdrop checks via a table parameter. Local live preflight: all three would-write with source SHA-256. No production write. Partial t-032: approved delivery, live receipts and device evidence remain.
-    updated: '2026-12-05T23:15:00Z'
-    owner: worker
-    claimed_by: 2026-12-05T23:05:00Z-kelpdeliv-x4q9
-    claimed_at: '2026-12-05T22:47:25Z'
+
+      Conductor #8476 merged faabb21edc4061859395e3124abb28df3171d1e5; all six exact-head workflows passed on 3694582d7aacecc69120153dff8e46ca2aa29256. Read-only preflight and approval-gated delivery workflow installed; actual installation, live hashes and actual-art device QA remain.
+    updated: '2026-12-06T02:06:00Z'
   - id: t-033
     milestone: m6
     title: "Gen-2 2-3: Glassboat Boneyard"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -893,14 +892,13 @@ tasks:
       scope; production unverified.
 
       Conductor commit e7a9dece279800763186dbfb197f80d200d0b3cd, branch worker/save-the-plumber-t033-hull-delivery-k7q2. Adds read-only preflight and approval-gated export path for the one reviewed KEEP Boneyard hull tile (job 80990 / ArtImage 285736), pinned in kind_robots BONEYARD_DELIVERY_ART (#6599); shares Gen-2 backdrop checks (krea2 KEEP, exact identity, no overwrite, independent live hash). Nest wicker and ghost hull REDOs are not deliverable. 11 synthetic tests pass locally. No production write. CI pending; partial t-033.
-    updated: '2026-12-06T00:04:16+00:00'
-    owner: worker
-    claimed_by: 20261205T2320Z-boneyard-hull-delivery-k7q2
-    claimed_at: '2026-12-05T23:46:14Z'
+
+      Conductor #8477 merged 28e988fd37714e0f455b56e89036decff05dc9cc; all five exact-head workflows passed on e7a9dece279800763186dbfb197f80d200d0b3cd. Hull keeper delivery path installed; ledger now shows both replacement renders DONE (81362/286618 and 81363/286619), awaiting visual review. Delivery and actual-art device QA remain.
+    updated: '2026-12-06T02:06:00Z'
   - id: t-034
     milestone: m6
     title: "Gen-2 2-h: The Lighthouse Hush"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 2026-12-06T020300Z-lighthouse-art-c7e19b
     claimed_at: '2026-12-06T02:03:00Z'
@@ -929,7 +927,9 @@ tasks:
       KR 8a44baf0388bef987780d54e3b6df5144e2ffc2c, planned branch worker/save-the-plumber-t034-lighthouse-6fa1. Expands Lighthouse Hush 120 to 800 columns, inserts Fresnel Workshop eastbound and Stormwatch Passage westbound wings with mandatory furniture hops and optional different-height token shelves. Preserves the four original rooms, cellar, Lamp Out, timed staircase and third-turn secret coordinates; updates hatch/stair room indices. Actual-input normal and secret routes now use width-aware doors and obstacle traversal, report scripted duration and assert meaningful wing traversal. Scoped two-file diff inspected; CI/timing pending. Partial t-034; original art and actual-art device acceptance remain.
 
       KR #6502 merged as f4188e0c2e46bb94788ccd849a0b1aa1f534d92d after all 12 applicable exact-head workflows passed on 2c7445e0bf31b217e7a18c6a1388d180a520e0c3, including maker gameplay and Chromium cabinet coverage. Expanded lens galleries and width-aware normal and secret input routes landed. Partial t-034 remains ready for original art and actual-art device acceptance; deployment unverified.
-    updated: '2026-12-06T02:03:00Z'
+
+      Original Lighthouse Hush art pass: Conductor commit 5c3bc9523dd7f3c9a9a09ec1fd3034864a87d789 adds private auto-submit Krea 2 request for painted lighthouse interior and Fresnel lens, runtime paths props/lighthouse-hush-interior.webp and props/lighthouse-fresnel-lens.webp. Kind Robots commit b14c1e9748c88e7d3abc529bc2f1cca8f1741b10 adds course-scoped backdrop and keyed lens hooks, preserving live beam, darkness, high contrast and missing-art fallback; tests verify paths and scope. Planned paired branch worker/save-the-plumber-t034-art-c7e19b. Scoped diff inspected; CI, render, keeper review, delivery and actual-art device QA pending. Partial task only, no production writes.
+    updated: '2026-12-06T02:04:00Z'
   - id: t-035
     milestone: m6
     title: "Gen-2 2-4: Moonpool Locks"
