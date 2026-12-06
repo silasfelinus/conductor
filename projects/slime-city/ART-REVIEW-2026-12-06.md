@@ -58,12 +58,18 @@ Exchange ones fare best: the candlelit style survives a wide shot.)
 | Wiretap Restraining Order | L1-L3 | Large garbled document lettering ("CHPESTAN", "WARRAINT NOTICE") |
 | Clinic Calico | L1-L3 | A recurring catgirl drawn as an armored human in a blue suit, with no cat features at all; her board tokens are a calico-furred medic |
 
-## Adults-only check (figures that read as children)
+## Consistency between paintings (no age rule)
 
-Supervised Demolition L2 (small hard-hat figures around the foreman), Glitterglass Flood L1 (a bald fairy with a
-child's proportions), Jury-Rigged Radar L2 (small figure at the bottom), Lunchbox Lark L1 (bike rider in a yellow
-helmet), Odd-Sock Nell L1 (round-faced figure in a jester hat), Neon Lynx L2 (a recurring catgirl drawn as a
-teen). Borderline: Unofficial Detour L3, Unsupervised Demolition L3, Cursed Detour Sign L1.
+Silas, 2026-12-06 PT: "The no children rule is unnecessary. We just want consistency between cards. A child could
+be a really fun, creepy, or intimidating fighter." Young-looking figures are fine. What matters is that a character
+looks like the same person on every painting:
+
+- Neon Lynx L2 draws a recurring scout as a wide-eyed teen; her L1, L3 and board tokens are a lean grown woman.
+- Odd-Sock Nell L1 is a round-faced figure in a jester hat; L2 and L3 show a different old woman.
+- Queen Safety Pin's card (red hair) does not match her board tokens (magenta mohawk, safety-pin crown).
+- Clinic Calico's card is an armored human; her tokens are a calico-furred medic.
+- Lockjaw Lou appears on L1 only; L2 and L3 are crowd shots without him.
+- Hettie Forelock L2 swaps the rider for a photo-like man's face.
 
 ## Gene Riot Catgirls: variety is canon
 
