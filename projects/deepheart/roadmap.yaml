@@ -409,11 +409,11 @@ tasks:
   - id: t-026
     milestone: m7
     title: "Expand card families, hero/bestiary content, art and balance"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T225900Z-deepheart-t026-4a3e71c9
     claimed_at: '2026-12-06T22:59:00Z'
-    updated: '2026-12-06T22:59:00Z'
+    updated: undefined
     stakes: reversible
     passes: 0
     depends_on: [t-022, t-023]
@@ -444,6 +444,8 @@ tasks:
       Existing live media audit run 47575161844 failed because it expected authenticated-only art after the approved normal artwork became public; new deck art returned 404 at that time. Corrected audit to verify actual anonymous binary/redirect delivery for all mapped images and explicit 404 for excluded mature/unapproved IDs. No secrets needed, bounded rollout probe before full live audit. Mock tests enforce image signatures, missing delivery, same-origin redirects and excluded IDs. KR branch worker/deepheart-t-026-0d7a19e4 at ed631130; CI and post-merge live media audit pending. Return ready if content/acceptance remains.
 
       KR #6706 merged bd0f2c07d2fd446070076dca14b80b7744fa221c after nine successful workflows and fifteen green or legitimately skipped checks. Public media audit corrected to validate anonymous image delivery and excluded-ID denial. Post-merge live audit, further cards/events and rendered acceptance remain. Return ready.
+
+      Final catalog expansion: 27 families (81 faces), 23 market families, 14 competitive encounters; nine new tier faces and six event scenes intentionally reuse existing delivered bestiary/classic illustrations. New competitive-3 and solo-3 content versions retain both previous versions' pools and replays. Added 18 full seeded competitive simulations, economy/conservation and winner/room/market variety assertions; existing solo traces and art guard checks updated. Live media audit 47709381848 verified 331/331 public images and 2/2 excluded IDs denied. KR branch worker/deepheart-t-026-4a3e71c9 at 4d49b24f. Fresh CI pending; close t-026 after successful acceptance and merge if no additional issue is found.
 
   - id: t-027
     milestone: m7
