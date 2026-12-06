@@ -289,11 +289,8 @@ tasks:
   - id: t-023
     milestone: m2
     title: "Implement collection, rarity, booster packs and duplicate sales"
-    status: review
-    owner: worker
-    claimed_by: 20261206T044418Z-checkmate-chaos-t023-9ca741de
-    claimed_at: '2026-12-06T04:44:18Z'
-    updated: '2026-12-06T04:44:18Z'
+    status: ready
+    updated: '2026-12-06T07:11:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
@@ -313,7 +310,9 @@ tasks:
       KR #6637 merged 1b4a6ef8ede6559bf4ca230d4407e34795c6594b; all six exact-head workflows and branch janitor passed. Collection and Packs UI merged. Server reward grants, durable pending receipt recovery and rendered verification remain.
 
       KR commit 5f6a2b74b936f774cfc6c281d66f805d007390ac persists account-scoped pending request IDs/revisions/commands before posting, restores explicit retry after reload, clears matching receipts and fails closed when storage is unavailable. Added deterministic recovery fixtures and CI. Server CAS remains authoritative; storage is not a cross-tab lock. Partial: verified rewards and rendered/authenticated route QA remain. Return ready after green merge.
-    implementation_pr: 'silasfelinus/kind_robots#6637'
+
+      KR #6653 merged a45afa20d72e522085d9df56ee4c3a5028314243 after all nine workflows passed on 5591fb8885695b39e6e8c62dc17e7b2e5316c50d. Durable transaction recovery delivered; server reward grants and authenticated rendered QA remain.
+    implementation_pr: 'silasfelinus/kind_robots#6653'
   - id: t-024
     milestone: m2
     title: "Implement shared public three-card format"
