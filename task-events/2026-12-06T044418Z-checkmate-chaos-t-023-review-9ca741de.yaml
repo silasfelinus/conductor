@@ -1,8 +1,0 @@
-version: 1
-project: checkmate-chaos
-task: t-023
-operation: review
-session: 20261206T044418Z-checkmate-chaos-t023-9ca741de
-updated: '2026-12-06T04:44:18Z'
-note: >-
-  KR commit 5f6a2b74b936f774cfc6c281d66f805d007390ac persists account-scoped pending request IDs/revisions/commands before posting, restores explicit retry after reload, clears matching receipts and fails closed when storage is unavailable. Added deterministic recovery fixtures and CI. Server CAS remains authoritative; storage is not a cross-tab lock. Partial: verified rewards and rendered/authenticated route QA remain. Return ready after green merge.

@@ -1214,3 +1214,22 @@ Final acceptance slice: actual Vue combat board and real Pinia store in Chromium
 
 KR #6625 merged 21f17f85248e05dcf0f85506189134d4a52d7e77; latest-head CI passed. Rendered Chromium combat acceptance passed across rescue/seal rooms and four viewport sizes, with explicit aim/confirm, keyboard rotation and reload. Corrected test to preserve pivot rotation and off-board rejection.
 <!-- note:end t-007 -->
+
+## t-033 — Implement and verify all twelve 30+2 collectible realm decks and earned unlocks
+
+<!-- note:begin t-033 -->
+2026-12-03 PT reconciliation: realmGallery.ts, memoryDungeonDeckSource.ts, memoryWorldStore.ts and deck-selector.vue only implement World One. Author later registries and unlocks independently of the scene-plate receipt audit; reuse suitable existing art, request only actual gaps. See RECONCILIATION-2026-12-03.md.
+Each world must earn a unique 32-face matching image set through its characters, locations, events, artifacts, and monsters. Thirty locally authored pictures feed four reveal waves (6+7+8+9). Two collaboration faces connect specific other worlds; keep these separate from the four reserved overworld seal coordinates. Reuse completed worlds' decks in later runs through unlockable selector. Require distinct scenes, fully delivered/verified Comfy images and accessibility. Commit per-world manifests and validators before mass-generating.
+
+Partial realm deck slice: original Dark Briar 32 distinct gallery faces (ArtJobs 45815-45846) now use common registry, selector, real image loading and earned unlocks for completed playable realms. Preserve 16 scene plus 14 consequence artwork design; no re-render. Later e03-e12 registries and artwork remain. Branch worker/memory-dungeon-t033-realm-decks-9bce741a.
+
+kind_robots#6506 merged on fde1eb9166c6f4552abb2ba62ec3e9a6462d4f56 after all ten premerge workflows green; branch janitor also passed. Two realm decks registered, actual image probes and campaign-earned unlocks shared. Remaining e03-e12 collection registries, reuse verified art, reconcile dedicated Hoshimori briefs before commission. No duplicate render requests.
+
+Merged kind_robots#6512 6dc840ac1ced52a9d9c0dece7c36336477ee7b5a; all ten exact-head checks and janitor passed. Six of twelve registries on main. Remaining e03–e08. Ready event repaired; direct CAS fallback because processor lost concurrent main pushes.
+
+KR #6525 merged at 073b548ae5cd7eda603c1d8f9a8adaf4ea80b3ec after 16 applicable exact-head checks passed on d4642c5a28f905f855d60b52faf12dd275fc029e; autofix skipped. All 12 registries with 384 distinct images and earned unlocks implemented. Original world-one receipt/media reconciliation and rendered device acceptance remain; preserve distinct t-035, t-045 and t-080 scope. No duplicate art jobs or production writes.
+
+Real Vue selector, Pinia and realm image resolver Chromium acceptance at four viewport sizes, all twelve deck choices, missing-face refusal and recovery, four unique waves, reload and restart. Static exports load real bytes; remote media uses fixtures. Narrow selector layout and incomplete-gallery status corrected. Branch worker/memory-dungeon-t033-decks-c7e13f82. Close only after exact-head green merge and required provenance; live media acceptance remains t-045/t-080. No new art.
+
+Remaining met: kind_robots#6642 squash-merged a9158b4bfb6891778dd0874cee204bb0748bfc17; all nine exact-head workflows succeeded on d25663bd6cd0c0044f8d0ac61a4b5921c4c9399c. Chromium run 47606387890 step 13 explicitly passed rendered realm gallery unlocks and deck reuse at four device sizes, 12 deck selections, missing-face refusal/recovery and 6/7/8/9 unique waves plus new expedition. All 384 manifests previously shipped #6506/#6512/#6525; render receipts verified 47327242132 and 47573558573 (original 34/34 fresh media, Dark Briar 32 in historical batch). Missing 16 Hoshimori images exported in merged #6564 using original ArtImages 260589-260604; registry binds their static bytes. Browser fixtures do not certify remote production availability; final live media and atlas acceptance remains t-045/t-080. No duplicate renders.
+<!-- note:end t-033 -->
