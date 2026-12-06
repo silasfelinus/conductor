@@ -104,6 +104,7 @@ Rules:
 
 - Quote free-form scalar text or use a YAML block scalar. An unquoted `: ` can make the event invalid.
 - Include `soft_gate`, `owner`, `note`, or `learning` only when applicable.
+- On `needs-human`, include `gate_reason` (one of the [human-gates](agents/human-gates.md) categories, e.g. `irreversible`, `publish`, `creative-approval`) so `check_gate_legitimacy.py` does not flag the gate `NO_GATE_BASIS`. It is rejected on other operations.
 - An event may include `approved_by_human: true` or `approved_by_human: false` on any
   operation to record Silas's decision on a `gate_human: true` task — the connector-only
   equivalent of `scripts/set_task_field.py <project> <task-id> approved_by_human true`.
