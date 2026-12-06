@@ -1024,10 +1024,7 @@ tasks:
   - id: t-037
     milestone: m6
     title: "Gen-2 2-castle: Tidal Drydock"
-    status: review
-    owner: worker
-    claimed_by: 2026-12-06T072500Z-save-the-plumber-t037-e512a7
-    claimed_at: '2026-12-06T07:25:00Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1055,7 +1052,9 @@ tasks:
       Kind Robots #6657 merged as 41fb0d670ca7cdc8bcab81f41e922756c825fe33 after the final-head PR workflows passed. The Drydock artwork hooks preserve Moonpool and Lighthouse integrations. Original art delivery, device acceptance and continuous first-clear replay remain.
 
       KR commit 507e99c7776898c7880316bcd0d5d79bdc9ddeab planned worker/save-the-plumber-t037-first-visit-e512a7 adds continuous real-input first-visit Drydock replay from normal campaign spawn with traveling Gurgle. Autopilot and demo disabled; predictive input generation on the approach and phase-aware captain controller feed ordinary input frames without teleportation, immunity or direct boss damage. Asserts clear, all four phase values, Tidecoat acquired during flood and final checkpoint. Reports ticks, deaths, furthest/final coordinates and phase evidence. Existing local fixture tests preserved. Scoped one-file diff inspected; runtime CI pending, no measured continuous result yet. Partial t-037; original artwork review, delivery and device evidence remain.
-    updated: '2026-12-06T07:27:00Z'
+
+      Kind Robots #6670 merged as 0e559967230b61a18bcff79e12135eec73f664a0 after all nine final-head workflows passed. Continuous Tidal Drydock campaign replay is covered by the green contract suite. Original-art keeper review, installation and device acceptance remain.
+    updated: '2026-12-06T10:11:47.266Z'
   - id: t-038
     milestone: m6
     title: "Gen-2 Tideglass Marina: world integration and acceptance"
