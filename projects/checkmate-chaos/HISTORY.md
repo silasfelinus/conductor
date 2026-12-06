@@ -108,3 +108,19 @@ KR commit a00fa409c08a558ccf1c1483089fe7a799c62597 adds versioned curated 36-ins
 
 Kind Robots #6658 merged as 3cc2d1b7858b430d485e770446a1181b75ee632e after all nine final-head workflows passed. Shared's seeded public row, exact slot replacement, legal-turn enumeration, hidden deck, expiry, terminal state and replay contracts are implemented. CPU, UI and transport remain downstream.
 <!-- note:end t-024 -->
+
+## t-019 — Queue original art and audio production
+
+<!-- note:begin t-019 -->
+Durable art ledger for all 160 distinct card faces, rarity treatment, card backs, booster packs and opening art, plus three skins, boards/pieces, splash, icons, portraits, encounters, endings and achievements; reuse verified suitable assets and queue missing ones through existing ArtJobs. Original or approved soundtrack and sound cues; no SVG or unlicensed art.
+
+Conductor commit e2ac357ed0d8f13258b97f8ae15c53792715460c adds opt-in automatic art ledgers for 160 catalog faces, 12 endings and nine interface assets. Card IDs, target paths, and prompts distinct; mirrored shared-word threshold check passed on card ledger. Actual enqueue receipts and delivery not yet verified. Partial t-019: achievement art, additional encounter/portrait inventory and audio still outstanding; return ready after green merge and reconcile submission receipts.
+
+Conductor PR #8478 merged ddcfb0c097fd544a82975ba146cc11e81b575e27; all three PR workflows green. 181 private original art requests on main with auto_submit enabled. No ArtJob receipt observed yet; reconcile auto-art intake and delivery, then achievement/encounter/portrait inventory and audio remain.
+
+Conductor commit 4bdc32882a0eaea3caa4b5bffdf77c2b25fd96b7 adds 34 original art requests, 15 encounter IDs matching authored content, six portraits, twelve provisional achievement medallions and project portrait; documented source-verified six original Chessweeper WAV loops and delivery/rarity/sound cue mapping. Round one 181 ArtJobs recorded, nine DONE at inspection. Round two preflight authoring checks pass; actual submission receipts and delivery remain unverified. Return ready pending complete queue receipts.
+
+Conductor #8487 merged fc66299e4aae51c6eb333d5014fea278fd2def14 after all three premerge CI workflows passed. 34 additional art requests and audio inventory on main. Confirm new ArtJob receipts and close queue-production task when scope met; actual delivery and binding downstream.
+
+Verified all three merged art ledgers: 160/160 card faces, 21/21 ending/interface, 34/34 encounter/portrait/achievement/project images have ArtJob receipts and DONE render status. All 215 requests rendered. Six original Chessweeper audio loops and three board/piece skins inventoried; remaining delivery, image attachment, sound cue integration and runtime verification explicitly belong to t-020. Conductor #8478 and #8487 merged with green CI. Queue production complete; no claim of deployed assets.
+<!-- note:end t-019 -->
