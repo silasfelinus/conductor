@@ -1,0 +1,9 @@
+version: 1
+project: deepheart
+task: t-026
+operation: review
+owner: worker
+session: 20261206T214500Z-deepheart-t026-0d7a19e4
+updated: '2026-12-06T21:46:50Z'
+note: >-
+  Existing live media audit run 47575161844 failed because it expected authenticated-only art after the approved normal artwork became public; new deck art returned 404 at that time. Corrected audit to verify actual anonymous binary/redirect delivery for all mapped images and explicit 404 for excluded mature/unapproved IDs. No secrets needed, bounded rollout probe before full live audit. Mock tests enforce image signatures, missing delivery, same-origin redirects and excluded IDs. KR branch worker/deepheart-t-026-0d7a19e4 at ed631130; CI and post-merge live media audit pending. Return ready if content/acceptance remains.
