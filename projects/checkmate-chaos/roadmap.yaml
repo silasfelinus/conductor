@@ -115,11 +115,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Build constructed deck builder and optional draft"
-    status: review
-    owner: worker
-    claimed_by: 20261206T200439Z-checkmate-chaos-t006-b72e94c1
-    claimed_at: '2026-12-06T20:04:39Z'
-    updated: '2026-12-06T20:04:39Z'
+    status: ready
+    updated: '2026-12-06T21:44:47Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -128,6 +125,9 @@ tasks:
       Enforce owned-copy counts, configurable point budget and copy caps (initial 30 points, 15 cards, two copies), deck constraints, saved deck presets, fair seeded draft with CPU or friend, validation on server, hand/discard/refill interactions, deck previews and accessible targeting.
 
       KR commit 8129780d177c0fdfa892d1906aab2400d827075f adds owned-card deck editor, live 15-card/30-point/two-copy limits, named preset save/edit/remove and durable recovery, saved White deck selection in local/CPU Constructed, and deterministic validation fixtures. Partial t-006: seeded draft, expanded seat setup, targeting/performance and rendered QA remain. Verify CI before merge; no production release.
+
+      Owned-card deck builder, named presets and White deck setup merged d3d798cc3bb1d2007895dc77dbc82d7f0b61da2b; nine premerge checks and cleanup passed. Optional draft and both-seat setup remain.
+    implementation_pr: 'silasfelinus/kind_robots#6695'
   - id: t-007
     milestone: m2
     title: "Test card mechanics and deck balance"
@@ -198,9 +198,9 @@ tasks:
     title: "Implement story and puzzle play"
     status: review
     owner: worker
-    claimed_by: 20261206T204423Z-checkmate-chaos-t013-45a9c2d1
-    claimed_at: '2026-12-06T20:44:23Z'
-    updated: '2026-12-06T20:44:23Z'
+    claimed_by: 20261206T214531Z-checkmate-chaos-t013-91bc5a7d
+    claimed_at: '2026-12-06T21:45:31Z'
+    updated: '2026-12-06T21:45:31Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-008, t-011]
@@ -208,11 +208,16 @@ tasks:
       Validated best-move or multi-solution objectives, partial positions, custom win conditions, narrative pacing, clear tutorials and hints, no assumption of full starting board. Test each authored encounter.
 
       KR commit b942c587a34067d14bd8a6d42417c1bfcede2d51 implements authoritative objective resolution for 15 authored encounters and six extra card puzzles, legal solution hints, CPU turns, replay, pact branches and four ending states. Added CI for 12 puzzle solutions, all 15 encounter openings and six routes. Partial t-013: graphical story/puzzle console, all full battle completions and rendered QA remain. No production release.
+
+      Story and puzzle adapter merged afb86cbb27865b321548d9c40ec7758133f5576f; nine premerge checks passed. Narrative console and full scenario battle testing remain.
+
+      KR commit f016ad332e2423731115bbcee1ab5c975627a235 wires three worlds, six pact choices and twelve tactical puzzles into private launcher, real legal board turns, card targets, promotion, mandatory placement, hints, free retry, ending plates and separate in-memory resume. Existing cancellable CPU worker extended for scenario-only replies. Shared choice-hand contract updated; CI, full scenario completion and rendered QA remain. No production deployment or persistent rewards.
+    implementation_pr: 'silasfelinus/kind_robots#6697'
   - id: t-014
     milestone: m5
     title: "Build designed launcher and register project surfaces"
     status: ready
-    updated: '2026-12-06T09:41:00Z'
+    updated: '2026-12-06T21:44:47Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -226,7 +231,11 @@ tasks:
       KR commit fe9979292e720df29d26b44c719920c8cd02b618 enables a private playable local Constructed starter-deck match from the launcher, with legal card choices and board preview, private handoff, discard/skip, promotion and placement, rotation and in-memory resume. Tests extend constructed fixtures. Partial launcher scope: remaining modes and options, final artwork, public/project registration and device verification remain. Return ready after green merge.
 
       KR #6666 merged e350941f1685d74f4737c3f07969d34e95c2f21d after all nine latest-head checks passed and branch janitor succeeded. Starter Constructed graphical local preview delivered. Other modes, final art and project registration, device QA remain.
-    implementation_pr: 'silasfelinus/kind_robots#6666'
+
+      KR commit 8fc1cb1b35e64224906dc240bedfc6b9b097720e maps all 215 DONE ArtJob/ArtImage receipts to exact runtime paths, adds admin-only fixed-ID preview thumbnail lookup reusing existing signed gallery capabilities, and binds collection/booster art to that lookup with static fallback. Unique ID/path and catalog/ending/encounter mapping tests added. Partial launcher task: final launcher and board bindings, full-resolution delivery, project registration and rendered QA remain. No production request or public visibility change.
+
+      Private artwork receipt binding merged 471a016bf3727e7d88546a4b2b2e3e656fc0b962 after twelve latest-head checks passed. Remaining launcher modes, project registration and device QA.
+    implementation_pr: 'silasfelinus/kind_robots#6701'
   - id: t-015
     milestone: m5
     title: "Build responsive art-led board and card console"

@@ -296,34 +296,17 @@ tasks:
   - id: t-019
     milestone: m4
     title: "Add daily, weekly and evergreen quests through the shared quest board"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261206T200600Z-deepheart-t019-2c761eaf
     claimed_at: '2026-12-06T20:06:00Z'
-    updated: '2026-12-06T20:07:39Z'
+    updated: '2026-12-06T20:55:43Z'
     playtest_iteration: true
     passes: 0
     stakes: reversible
-    note: |-
-      Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests. Non-arcade games..." (the message ended there). Not a handoff blocker: it rides as playtest iteration. Shared layer shipped in kind_robots#6361: quest books register in kind_robots utils/quests/registry.ts, games report metrics through stores/questStore.ts `record`, and `<kr-quest-board game="<slug>">` shows today, this week and any time with claimable quest stars. Days and weeks reset at midnight Pacific, weeks on Monday. Prom of Doom and Every Villain Tactics are the reference adoptions. This game already keeps an account save through its own route, so the shared save does not apply; moving that route onto server/utils/gameSaves.ts is optional tidy-up, not part of this task. Quests: write a book of at least four daily, four weekly and five evergreen quests in the game's own voice, report each metric from a real player action exactly once, make sure the quest progress key is carried by the game's account save, mount the board on the front screen and add the game to verifyQuests.
+    note: >-
+      Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests.
 
-      Partial increment: 13 Classic Solo quests (4 daily, 4 weekly, 5 evergreen), registered shared book, action-delta counters and optional backward-compatible quest payload in account archive. Shared quest verification covers registry, metric names and snapshot/restore wiring. KR branch worker/deepheart-t-019-49f2c7d1 at fd74f7db; CI pending. Front-screen board deliberately deferred to avoid conflict with open KR #6621; new-mode metrics and UI/QA remain. Return ready after verified merge, not done.
-
-      KR #6630 merged 4436f25fb0ce2d8a1da92518ab17b24f7a796319 after nine exact-head workflows passed. Shared Classic Solo quest progress and optional account archive integration delivered; title-screen quest board, new-mode metrics and QA remain.
-
-      Partial increment: title-screen Quests button opens Lantern Ledger with shared kr-quest-board, native accessible bounded dialog, explicit Close/Escape and internal scrolling only. Existing 13 Classic Solo quests and claimable stars now reachable; static wiring assertions added to verifyQuests. Minimal independent title insertion avoids online draft overlap. KR branch worker/deepheart-t-019-90d3af61 at fc18a8d1; CI and real viewport QA pending. Return ready after verified merge; new-mode quest coverage remains.
-
-      Kind Robots #6648 merged as e96c6332818598283ab697e72241bb9fcab731d2; all 9 PR workflows passed on 5df6e6118e3d4029ecfed450fe74436eb1df2d9d. Classic Solo quest board is reachable from the title screen. New-mode quests and rendered viewport QA remain.
-
-      Partial increment: six new quests for Solo Delve and Versus CPU, persisted forward-transition fight/victory/completion counters, no duplicate credit on unchanged saves/replay/resume, and shared quest board copy update. Existing 13 quests preserved. KR branch worker/deepheart-t-019-5c71b8f2 at 265b86a6. CI pending. Online match quest attribution and rendered QA remain; return ready after verified merge.
-
-      Kind Robots #6663 merged as 2660650e754c4956ca0298399df67554a6dcac6d after all 9 final-head workflows passed. Solo Delve and Versus CPU quest credit landed. Online attribution and rendered QA remain.
-
-      Added two evergreen online quests, authenticated completed-match outcome summaries and once-only persisted receipt accounting when the Lantern Ledger opens. Historical wins never credit today's/this week's counters. Receipts survive shared quest snapshots, account archive restore and cadence rolls; no claim for resignations. Tests cover loss, win, repeat and day roll. KR branch worker/deepheart-t-019-98d4c7a2 at 14bce2d1. CI pending; recent 100-match inbox and device/account archive scope are intentional limitations. After verified merge, evaluate t-019 completion against original scope and rendered ledger check.
-
-      Kind Robots #6685 merged ad090010a58f6730f6b1979e719106eaf5b5bd5a. All twelve exact-head workflows passed on d31f55c7. All four modes now have quest credit and 21 quests. Remaining rendered ledger verification; return ready. Branch ref verified deleted.
-
-      Final acceptance increment: extend existing Chromium matrix with real Lantern Ledger, shared quest board/store and receipt validation. Exercise opening, claiming, Escape/close, repeated sync and browser reload at 390/768/1440/1920; confirm three wins count once, resignation ignored, no historical daily credit, and stars persist. Auth and server responses are isolated fixtures. KR branch worker/deepheart-t-019-2c761eaf at c4088012. After verified green merge close t-019; broader live account and production art QA remains t-027.
+      Full history: projects/deepheart/HISTORY.md#t-019
 
   - id: t-020
     milestone: m5
@@ -392,11 +375,11 @@ tasks:
   - id: t-024
     milestone: m6
     title: "Illustrated launcher, deckbuilding table, solo board and admin deck review"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T205700Z-deepheart-t024-5b981c3e
     claimed_at: '2026-12-06T20:57:00Z'
-    updated: '2026-12-06T20:57:00Z'
+    updated: '2026-12-06T20:57:42Z'
     stakes: reversible
     passes: 0
     depends_on: [t-022, t-023]
@@ -417,6 +400,8 @@ tasks:
 
       KR #6688 merged 4ad199a16adcf34f8f676e794c3cbc06a03345f1 after all twelve final-head workflows passed on 59ee50d7. Admin deck review and private Conductor feedback are on main. Account backup and broader visual/art delivery verification remain.
 
+      Added optional Solo Delve and local CPU state to existing account archive. Preserve omitted legacy fields, validate solo state, rebuild both CPU versions from bounded event history, reject foreign owners and online records at authenticated GET/PUT and client. Restore does not award quest credit. Regression coverage for legacy archive, both catalogs, ownership and tampered snapshot/revision. KR branch worker/deepheart-t-024-5b981c3e at 3b0ab7d5. CI pending; remaining rendered interface and production art acceptance.
+
   - id: t-025
     milestone: m6
     title: "Deepheart online integration via shared match service"
@@ -433,8 +418,11 @@ tasks:
   - id: t-026
     milestone: m7
     title: "Expand card families, hero/bestiary content, art and balance"
-    status: ready
-    updated: '2026-12-06T13:45:00Z'
+    status: review
+    owner: worker
+    claimed_by: 20261206T214500Z-deepheart-t026-0d7a19e4
+    claimed_at: '2026-12-06T21:45:00Z'
+    updated: '2026-12-06T21:46:50Z'
     stakes: reversible
     passes: 0
     depends_on: [t-022, t-023]
@@ -461,6 +449,8 @@ tasks:
       Partial increment: local Versus CPU new matches select expanded 12-hero/39-monster catalog, saved matches select exact rules/content for replay, board, legal moves and CPU actions. Added resolver compatibility regression. KR branch worker/deepheart-t-026-6e2c4b91 at 693950e3. CI pending; additional cards/events and rendered acceptance remain. Return ready after verified merge.
 
       Kind Robots #6678 merged a6dbe1f64a6407042a5cacabed99f84e4f4657ca. All eleven exact-head workflows passed on 5c2decef, including Chromium. Expanded local CPU matches now use the same content as online; old saves preserved. Further cards/events and delivery checks remain. Branch ref verified deleted.
+
+      Existing live media audit run 47575161844 failed because it expected authenticated-only art after the approved normal artwork became public; new deck art returned 404 at that time. Corrected audit to verify actual anonymous binary/redirect delivery for all mapped images and explicit 404 for excluded mature/unapproved IDs. No secrets needed, bounded rollout probe before full live audit. Mock tests enforce image signatures, missing delivery, same-origin redirects and excluded IDs. KR branch worker/deepheart-t-026-0d7a19e4 at ed631130; CI and post-merge live media audit pending. Return ready if content/acceptance remains.
 
   - id: t-027
     milestone: m7
