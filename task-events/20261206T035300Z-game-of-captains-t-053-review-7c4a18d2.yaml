@@ -1,8 +1,0 @@
-version: 1
-project: game-of-captains
-task: t-053
-operation: review
-session: 20261206T034900Z-couch-t053-7c4a18d2
-updated: '2026-12-06T03:53:00Z'
-note: >-
-  Implemented bounded public reconnect timeline (latest 12 actions, older count, since revision), with Space Couch public outcomes and revealed art IDs replayed from accepted actions. Non-opted-in adapters expose only seat/revision; never raw commands, seed or private draws. Tests cover both adapters, same public recap across seats, revision cursor, complete match and truncation. Branch worker/game-of-captains-t-053-7c4a18d2 at abfa0a4c. Also implemented account-member removal in the existing purge transaction: revision guard, terminal cancellation of live matches, anonymized shared history retained, sole-owner match deleted only during authorized account purge. Added service regression tests. CI pending; UI integration, actual MariaDB deletion/two-user HTTP integration and runtime recovery remain. Return ready after verified merge, not done.

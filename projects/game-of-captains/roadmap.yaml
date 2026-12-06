@@ -875,8 +875,8 @@ tasks:
   - id: t-053
     milestone: m6
     title: "Shared authenticated online match service and reconnect"
-    status: claimed
-    updated: '2026-12-06T03:49:00Z'
+    status: review
+    updated: '2026-12-06T03:53:00Z'
     owner: worker
     claimed_by: 20261206T034900Z-couch-t053-7c4a18d2
     claimed_at: '2026-12-06T03:49:00Z'
@@ -895,6 +895,8 @@ tasks:
       Partial increment: authenticated online-match GET/POST and friends endpoints, strict request validation, server-generated IDs/seeds, accepted-friend/block/restriction checks, serialized active-match cap and production-only bounded CPU recovery loop. Branch worker/game-of-captains-t-053-97c02a61 at eda08b53. Added transport boundary regression tests. CI pending; real DB/authenticated two-user tests, safe recap, deletion handling and UI integration remain. Return t-053 ready after verified merge, not done.
 
       Verified KR #6613 merged; all 13 latest-head implementation workflows and branch janitor completed success. Authenticated endpoint, friend policy and CPU recovery code are on main. Real two-user DB/HTTP integration, filtered visual recap, deletion handling and runtime recovery verification remain; return ready.
+
+      Implemented bounded public reconnect timeline (latest 12 actions, older count, since revision), with Space Couch public outcomes and revealed art IDs replayed from accepted actions. Non-opted-in adapters expose only seat/revision; never raw commands, seed or private draws. Tests cover both adapters, same public recap across seats, revision cursor, complete match and truncation. Branch worker/game-of-captains-t-053-7c4a18d2 at abfa0a4c. Also implemented account-member removal in the existing purge transaction: revision guard, terminal cancellation of live matches, anonymized shared history retained, sole-owner match deleted only during authorized account purge. Added service regression tests. CI pending; UI integration, actual MariaDB deletion/two-user HTTP integration and runtime recovery remain. Return ready after verified merge, not done.
 
   - id: t-054
     milestone: m6

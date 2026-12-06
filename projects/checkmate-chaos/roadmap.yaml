@@ -85,7 +85,7 @@ tasks:
   - id: t-004
     milestone: m1
     title: "Implement variant rule and card resolution engine"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T035308Z-checkmate-chaos-t004-6f934eba
     claimed_at: '2026-12-06T03:53:08Z'
@@ -111,6 +111,8 @@ tasks:
       KR commit 575ee0fd23f628a41ae9959ae3bfac1b419ff31a adds stable private card instances, deterministic shuffled zones, hand ownership validation, discard/refill, retired-effect recycling, full-state recurrence, player projection and accepted-turn replay with CI fixtures. Partial: per-card coverage and performance, Shared adapter and authenticated multiplayer integration remain. Return ready after verified green merge; no deployment.
 
       KR PR #6628 merged dbce0bc90e793d5b92b0f8102e95b141a44f0b58 after nine exact-head workflows green on d3b9d924840a0f0cd090ea90b0891947a460e4aa. Private seeded card zones, replay, recurrence and filtered projections now on main. Remaining t-004 scope is per-card legal coverage and performance/edge-case validation; Shared and multiplayer belong to downstream tasks.
+
+      KR commit 368a94f5665740e2e2775bf5e29513a8bc4ed620 adds CI fixtures seeking complete legal turns for all 160 catalog cards for both colors, with deterministic execution, invalid-command rollback and king safety checks. Engine task may close after actual green checks and acceptance review; broad balance/performance QA and multiplayer protocol remain downstream. No runtime execution claimed yet.
     implementation_pr: 'silasfelinus/kind_robots#6628'
   - id: t-005
     milestone: m2
@@ -258,11 +260,8 @@ tasks:
   - id: t-019
     milestone: m6
     title: "Queue original art and audio production"
-    status: review
-    owner: worker
-    claimed_by: 20261206T030337Z-checkmate-chaos-t019-f3a6d902
-    claimed_at: '2026-12-06T03:03:37Z'
-    updated: '2026-12-06T03:03:37Z'
+    status: ready
+    updated: '2026-12-06T03:53:08Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-005, t-011]
@@ -274,7 +273,9 @@ tasks:
       Conductor PR #8478 merged ddcfb0c097fd544a82975ba146cc11e81b575e27; all three PR workflows green. 181 private original art requests on main with auto_submit enabled. No ArtJob receipt observed yet; reconcile auto-art intake and delivery, then achievement/encounter/portrait inventory and audio remain.
 
       Conductor commit 4bdc32882a0eaea3caa4b5bffdf77c2b25fd96b7 adds 34 original art requests, 15 encounter IDs matching authored content, six portraits, twelve provisional achievement medallions and project portrait; documented source-verified six original Chessweeper WAV loops and delivery/rarity/sound cue mapping. Round one 181 ArtJobs recorded, nine DONE at inspection. Round two preflight authoring checks pass; actual submission receipts and delivery remain unverified. Return ready pending complete queue receipts.
-    implementation_pr: 'silasfelinus/conductor#8478'
+
+      Conductor #8487 merged fc66299e4aae51c6eb333d5014fea278fd2def14 after all three premerge CI workflows passed. 34 additional art requests and audio inventory on main. Confirm new ArtJob receipts and close queue-production task when scope met; actual delivery and binding downstream.
+    implementation_pr: 'silasfelinus/conductor#8487'
   - id: t-020
     milestone: m6
     title: "Deliver and bind all art and audio"
