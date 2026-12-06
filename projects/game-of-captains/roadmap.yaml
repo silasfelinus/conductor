@@ -775,26 +775,15 @@ tasks:
   - id: t-048
     milestone: m4
     title: Curate and wire the 86 finished Space Couch renders whose game slots already exist
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     playtest_iteration: true
-    updated: '2026-12-06T04:16:00Z'
-    note: >-
-      The 2026-12-04 PT roadmap/art sync found these rendered (DONE, with ArtImage ids) but never
-      curated or wired, even though the runtime slots exist. (1) CONSEQUENCES-ROUND-2 (27, ids
-      268996-269119), ACT-THREE-CHAPTER-EIGHT-ROUND-1 (18, 277822-277869) and ACT-THREE-CHAPTER-NINE-
-      OUTCOMES-ROUND-1 (12, 278333-278344), keyed consequences/warp-*: these go in
-      COUCH_CONSEQUENCE_ART_IDS (consequencePaintings.ts). verifyGameOfCaptainsConvoyActTwo and
-      verifyGameOfCaptainsActThreeOpening currently assert they are absent; flip those assertions. (2)
-      CASINO-ART-GAPS-ROUND-2 (25, 277103-277128) goes in casinoEpisodePaintings.ts;
-      verifyGameOfCaptainsEpisode.test.ts:262 still expects all-you-can-eat-ask-success undefined. (3)
-      ENDINGS-STANDARD-ROUND-1: endings/the-union-cancellation 270456 and the-witness-coalition 270457
-      are live endings with no webp; export them with export_round_art.py. (4) WILD-BREAK-REDO-1:
-      nothing-in-particular 271441 and the-long-way-round 271440 go in onboardingArt.ts, and the
-      WILD_REDO test needs updating. Curate each image first and reroll any rejects. The serendipity-
-      haunt-2 document-failure plate and the planet-union override-success plate were redo verdicts
-      and need new renders, not wiring. kind_robots#4182 is reopened for this.
+    updated: '2026-12-06T04:22:00Z'
+    note: |-
+      The 2026-12-04 PT roadmap/art sync found these rendered (DONE, with ArtImage ids) but never curated or wired, even though the runtime slots exist. (1) CONSEQUENCES-ROUND-2 (27, ids 268996-269119), ACT-THREE-CHAPTER-EIGHT-ROUND-1 (18, 277822-277869) and ACT-THREE-CHAPTER-NINE- OUTCOMES-ROUND-1 (12, 278333-278344), keyed consequences/warp-*: these go in COUCH_CONSEQUENCE_ART_IDS (consequencePaintings.ts). verifyGameOfCaptainsConvoyActTwo and verifyGameOfCaptainsActThreeOpening currently assert they are absent; flip those assertions. (2) CASINO-ART-GAPS-ROUND-2 (25, 277103-277128) goes in casinoEpisodePaintings.ts; verifyGameOfCaptainsEpisode.test.ts:262 still expects all-you-can-eat-ask-success undefined. (3) ENDINGS-STANDARD-ROUND-1: endings/the-union-cancellation 270456 and the-witness-coalition 270457 are live endings with no webp; export them with export_round_art.py. (4) WILD-BREAK-REDO-1: nothing-in-particular 271441 and the-long-way-round 271440 go in onboardingArt.ts, and the WILD_REDO test needs updating. Curate each image first and reroll any rejects. The serendipity- haunt-2 document-failure plate and the planet-union override-success plate were redo verdicts and need new renders, not wiring. kind_robots#4182 is reopened for this.
+
+      Verified 86 unique missing runtime keys and matching ArtImage IDs across six source ledgers; frozen candidate roster, read-only keep-only plan generator and regression tests committed on worker/game-of-captains-t-048-4d196cb2 at f56bb8ee. No visual verdicts fabricated. KR_API_TOKEN absent and direct kindrobots.org DNS resolution failed in current runtime. Existing contact-sheet/export workflow documented for authorized visual review. CI pending; return ready after verified merge, not done. Actual curation, rerolls and runtime mapping/export remain.
     owner: worker
     claimed_by: 20261206T041600Z-couch-t048-4d196cb2
     claimed_at: '2026-12-06T04:16:00Z'
