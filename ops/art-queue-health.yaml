@@ -1,4 +1,15 @@
 # art-queue-health.yaml -- written by scripts/art_queue_health.py record at the
 # end of every Auto Art Generate run. Do not hand-edit: fix the cause (see
 # docs/agents/roles/art-medic.md) and the next run drops the entry.
-failures: []
+failures:
+- source: ledgers
+  target: projects/checkmate-chaos/art/CARD-FACES-ROUND-1.yaml
+  kind: error
+  detail: 19 cell(s) skipped, e.g. rook-holiday [card-face], rook-truce [card-face], rook-daylight [card-face]
+  first_seen: '2026-12-06'
+- source: ledgers
+  target: projects/checkmate-chaos/art/ENDING-AND-INTERFACE-ROUND-1.yaml
+  kind: error
+  detail: 17 cell(s) skipped, e.g. sugarbomb-kingdom-victory [scene], sugarbomb-kingdom-objective [scene],
+    sugarbomb-kingdom-retry [scene]
+  first_seen: '2026-12-06'
