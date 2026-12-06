@@ -190,3 +190,25 @@ Kind Robots #6616 merged as 5326eb7733a4b3dbd33b6da411636c88d205b975, all substa
 
 Silas explicitly reported art verified on Dec 5 PT, with live tablet screenshots confirming the cosmic sanctuary, reading choices, oracle portrait and reading mat. All 50 completed ArtJobs integrated via #6595, #6604, #6611 and #6616. Owner's art verification closes this task; remaining welcome layout, compact navigation and card detail interaction belong to t-024. No blanket public visibility changes authorized.
 <!-- note:end t-023 -->
+
+## t-024 — Implement the approved cosmic sanctuary, reading chamber and star map
+
+<!-- note:begin t-024 -->
+Match the approved cosmic mockups using delivered assets, not flattened screenshots. Make the welcome hero and illustrated destinations inviting, use art-led one/three/five spread selection and full height-aware cards, present the real chart geometry over the celestial backdrop, add illustrated Sun/Moon/Rising and current moon phase panels. Preserve all existing reading mechanics, reader identities, accessible contrast/motion, journal, collection, settings, profile data and private decks. Check the sanctuary container-width grid, actual phone/tablet/desktop geometry and the layout contract. No release or print-commerce approval implied.
+
+Silas supplied live iPad screenshots and verified art, then requested single-screen welcome, dropdown navigation when width is tight, and closeable per-card detail with reader interpretation and traditional meaning. Branch worker/tarot-tablet-playtest-20261206-0020-8f4c2 commit 2bdede43626d08b96324388e3dd9f5d471695636 implements responsive height-constrained welcome and compact portrait selector, container-width header dropdown, deck selection in settings, scroll reset for new readings, keyboard-accessible native card detail dialog and 78 original conventional RWS upright/reversed summaries mapped to canonical oracle IDs. Added structural and card coverage tests. Audit: three existing authored tones (gentle, cosmic optimist, comic); no dark or countercultural voice. No extra personas added because owner asked about current support rather than commissioning new ones. CI and updated device acceptance pending; do not infer public art visibility permission.
+
+KR #6622 merged 5888450e3a479e4839df975f52676777b4b38bcb after all eight workflows passed. Updated sanctuary layout, navigation and card detail, plus five reader personalities. Final device rendering and portrait delivery remain unverified.
+
+All requested interface changes merged in Kind Robots #6622 (5888450e3a479e4839df975f52676777b4b38bcb); all latest-head checks passed. Prior owner tablet screenshots confirm cosmic art; final responsive welcome, compact navigation, reading card details and five voices implemented. As specified by t-020, signed-in device observations and subjective acceptance transfer to the human playtest; no new live visual evidence claimed. Owner requested final wrap-up. No known critical or high defects.
+<!-- note:end t-024 -->
+
+## t-025 — Add Nocturne and the Cosmic Rebel, then final voice and playtest sweep
+
+<!-- note:begin t-025 -->
+Owner approved both original new reader voices on Dec 5 PT: Gothic introspection and surreal irreverent cosmic counterculture. Implement distinct card meanings, all positions and orientations, spread openings and closings, pair text, questions, saved reader identity and journal replay for all 78 cards. Commission and wire two original cosmic portraits from art/COSMIC-READERS-2.yaml without changing private deck visibility. Fit all five readers in the single-screen picker. Verify existing and new voices, reading details, navigation, saved preferences, art delivery and latest-head CI; final subjective and public release decisions remain separate.
+
+KR #6622 merged with all substantive checks green, including complete five-reader voice coverage, saved preferences and tablet UI changes. Conductor #8479 merged with art preflight green. COSMIC-READERS-2.yaml now records ArtJobs 81369 (Nocturne) and 81370 (Cosmic Rebel); no completed ArtImage receipts yet. KR branch worker/tarot-final-portraits-20261206-0201-92c4ea commit f65d16ca33bc78a18903ab8a047ca12decc11a3f connects both to the existing DONE-only permission-aware resolver, updates all-five-reader coverage and 52-image gallery counts, and preserves fallbacks. No new art jobs or visibility changes. CI and actual portrait delivery pending; do not close on queued art.
+
+Five complete authored voices shipped in #6622; final portrait integration #6629 merged 60fd5c2f4ffc53d72fa8c43d52f2e3ae49c685b6 with all substantive checks passed. COSMIC-READERS-2.yaml confirms ArtJobs 81369 and 81370 DONE, ArtImages 286899 and 286900. All 52 cosmic assets mapped to existing permission-aware runtime resolver. No queued-only art or outstanding implementation. Signed-in image delivery/appearance on devices remains part of t-020 human playtest, not a new implementation task. Private visibility unchanged.
+<!-- note:end t-025 -->
