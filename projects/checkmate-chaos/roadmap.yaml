@@ -85,11 +85,8 @@ tasks:
   - id: t-004
     milestone: m1
     title: "Implement variant rule and card resolution engine"
-    status: review
-    owner: worker
-    claimed_by: 20261206T001707Z-checkmate-chaos-t004-e23ab741
-    claimed_at: '2026-12-06T00:17:07Z'
-    updated: '2026-12-06T00:17:07Z'
+    status: ready
+    updated: '2026-12-06T00:51:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003]
@@ -105,7 +102,8 @@ tasks:
       KR #6612 merged cb343dad9852c0c8c08a1e23304dbe1ed1f4257a. Ongoing slots and atomic board turns merged; nine checks green. Complete-turn enumeration and terminal evaluation remain.
 
       KR commit 115d119f9cd7122e7d5880e3584d8991b63d5bec adds lazy complete-turn enumeration of supplied card instances and mandatory placements, variant mate/stalemate and 200-ply cap, and fixtures including card rescue from stalemate. Card zones, full-state repetition, seeded replay and per-card exhaustive tests remain. Return ready after green merge.
-    implementation_pr: 'silasfelinus/kind_robots#6612'
+
+      KR #6619 merged 582e7bd7f9ea7d1b9152b9d333a5c21bb3ab910b; all exact-head workflows and applicable checks passed. Complete-turn enumeration and variant outcome fixtures merged; card zones, recurrence, seeded replay and individual card coverage remain.
   - id: t-005
     milestone: m2
     title: "Author original balanced card catalog"
