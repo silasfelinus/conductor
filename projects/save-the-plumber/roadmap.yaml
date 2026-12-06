@@ -1014,7 +1014,10 @@ tasks:
   - id: t-037
     milestone: m6
     title: "Gen-2 2-castle: Tidal Drydock"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 2026-12-06T025000Z-drydock-art-a1c7e9
+    claimed_at: '2026-12-06T02:50:00Z'
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1036,7 +1039,7 @@ tasks:
       Kind Robots commit 682a3f7b449156c8b49f0943def8dc2db3a9beaf, planned worker/save-the-plumber-t037-decks-8f2ad917, extends Tidal Drydock by eight shipyard decks with different floor profiles, hoists, belts, two crawlways and two recovery checkpoints. Existing under-keel Gear and Hull Roll rooms stay fixed; captain arena coordinates are remapped. Adds actual-input deck traversal and cold predictive full-route timing assertions, retaining three-phase boss tests. Scoped three-file diff inspected; runtime CI pending. Partial t-037: continuous actual-input first clear and original art/device acceptance remain. No production writes.
 
       KR #6620 merged b00130fc97853fcfee11460ddb7996063d0d9d28; all exact-head workflows and applicable checks passed. Eight-deck approach and input replay merged; continuous first-clear, original art and device acceptance remain.
-    updated: '2026-12-06T00:51:00Z'
+    updated: '2026-12-06T02:50:00Z'
   - id: t-038
     milestone: m6
     title: "Gen-2 Tideglass Marina: world integration and acceptance"
