@@ -3301,12 +3301,12 @@ tasks:
 - id: t-218
   milestone: m1
   title: 'Playtest readiness check should verify main-game-standard surfaces (tutorial sidebar registration, delivered art, authored endings, persisted progress) before a game can hand off'
-  status: ready
+  status: claimed
   stakes: reversible
-  owner: null
+  owner: worker
   passes: 0
   depends_on: []
-  updated: '2026-11-18T23:50:00Z'
+  updated: '2026-12-06T22:48:45Z'
   note: >-
     Reviewer kaizen 2026-11-18 PT from conductor#7592 (chessweeper game-standard scope
     clarification). Roadmaps now spell out the main-game standard in prose, but
@@ -3315,6 +3315,8 @@ tasks:
     `game_standard:` evidence block (sidebar entry path, delivered image URLs, ending count,
     achievement count, save-store key) that the readiness check validates, with unit tests;
     report missing evidence as a per-project blocker rather than failing the whole sync.
+  claimed_by: 20261206T225200Z-conductor-t218-4ywg68
+  claimed_at: '2026-12-06T22:48:45Z'
 - id: t-219
   milestone: m1
   title: 'Flag project-overrides.yaml priority changes that lack a dated Silas quote or source link'
