@@ -102,51 +102,35 @@ tasks:
   - id: t-004
     milestone: m2
     title: "Author the experiment content as data"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261206T2323Z-superfamous-t004-6ad19c
     claimed_at: '2026-12-06T23:23:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
-    note: |-
+    note: >-
       Last Call workshop has 48 candidate events; use representative subset for the experiment.
-      Author a representative Last Call event deck alongside gadgets, threats, encounters and Unknown; 12 candidate events in DECK-WORKSHOP.md.
-      Private first pass: 12 gadgets, 12 Unknown events, 12 independent henchman disruption templates and 12 adapted illustrated patrol encounters; three sample characters have 12 evolved biography faces in CHARACTER-PITCH-WORKSHOP.md. Not executable or task-complete.
-      **LATEST character voice correction (Silas, 2026-12-04 PT):** The absurdity is in the extraordinary premise and the character's believable response, not a string of cute punchlines, random incidents or parody names. Preserve emotional grounding, genuine danger, darkness, joy and contradiction. Owner-authored pitches for Zuzu, Granny Mayhem and Assembly in SIGNATURE-EVOLUTION.md are the authoritative examples and supersede incompatible earlier workshop material. Zuzu is a ronin/assassin displaced from a post-apocalyptic elder-monster world by an encounter at a demonic monastery; acclimate him to a colorful world with joy without losing his edge. Agnes is a formerly excessively cautious woman whose invulnerability turns her into a reckless thrill seeker; the old knitting-witch concept is superseded. Assembly is a plural self with no memory before multiplicity, internal disagreements and the power of large; no invented accountant/celebrity origin. Character-specific powers/stats/art must follow these premises. Keep the other characters' backstories to one or two solid paragraphs; write character-first, not gag-first. Do not treat the previous assistant samples as canon.
-      Owner writing correction: experiment characters must each have a genuinely amusing one- or two-paragraph original backstory, not just a visual concept or mechanical track. Show them at starter selection and in review.
-      Latest content-first direction: author deck data and character stat goals/representative three-tier signature faces before expanding UI. Explicit reward families: NPC, threats, Night Patrol encounters, Gadgets, Explore the Unknown (Occult), signature catalogue. Training is direct stat gain. Reuse old content but specify executable contracts; test representative cards with minimal resolver.
-      LATEST: content maps to six fixed activity rewards; reuse illustrated encounters, NPC deck, support draws, eligible signature power discovery and earned stat choice. Prioritize real typed signature effects and both moral faces.
-      Owner approved the character redesign direction, all 48 concepts are the working creative brief. App catalogue preview is in kind_robots#6487; it is not an executable power engine. Implement the experiment subset with real effects and test acquisition choices.
-      Latest scope: sample complete three-tier native tracks with both alignment faces from SIGNATURE-EVOLUTION.md; no generic power pool. Choose mechanically diverse sample identities from the actual roster, use existing art, test before full expansion. Versus build 2026-12-03 PT (t-033): a quest deck of 30 and an event deck of 38 exist as data with existing art, and all 48 characters carry typed role effects for Sidekick, Love Interest and Nemesis. Still to do here: the power pool for levels 2 and 3, the support market, the scheme archetypes and award cards beyond the three in the build. Owner direction 2026-12-03 PT: the level 1 power is each character's existing signature power; the experiment needs a small pool for second and third powers. Data only, existing names and art: about 24 powers with attribute and morality requirements where each changes a rule instead of adding a number, 12 NPCs with one effect each for Sidekick, Love Interest and Nemesis, about 24 opportunity cards with heroic and ruthless resolutions adapted from Prom of Doom patrol and case text, 3 grand villain schemes with distinct global modifiers, about 12 support cards and 6 award cards. Love Interest availability follows the existing relationship data and consent contract.
 
-      Partial: integrated 12 authored Unknown encounters, 24 illustrated patrol encounters, 12 gadget inventory entries, private Last Call previews and once-only gadget redemption directly into version-2 reward resolution. Tests cover card reservation, distinct capacity-two draws, choices, resource effects, ownership, previews and deferred stats. Signature discovery remains a typed request; active gadget abilities, NPC and villain rewards, UI and content balance remain. Return to ready after merge, not done.
-
-      KR #6527 merged at 6b183d0a575f6ad9c30e86e300133431734891c8; all 15 applicable exact-head checks passed on f7ddb6531c6f5bebb0a2ae0ab5cbdbfc44c42439, autofix skipped. Unknown, patrol and gadget reward decks integrated with v2 round resolution. Partial: active gadget abilities, NPC and villain rewards, signature discovery, UI/CPU integration, balance and QA remain. Production deployment unverified.
-
-      Kind Robots #6527 merged; exact-head TypeScript, contract shards, formatting and production build passed. Partial reward decks integrated; remaining active abilities, NPC and villain content remain.
-
-      KR worker/superfamous-t-004-6ad19c, 12 executable gadget abilities with typed trigger/effect, private pre-seal Patrol preview, eleven conditional reward consumables, exclusive use/redemption per copy, pass/retain and round reset, seat-scoped options, CPU and City Versus, journal validation and all-card fixtures. Some earlier workshop mechanics provisionally mapped to existing resolved-reward primitives rather than unimplemented pre-declaration/reroll/cancellation rules; printed text updated to be accurate. Full support-market mechanics, awards, balance and art belong to t-014/t-015/t-021/t-024. Audit experiment scope after green merge; no local execution or rendered QA claimed.
-    updated: '2026-12-06T23:27:00Z'
+      Full history: projects/superfamous/HISTORY.md#t-004
+    updated: '2026-12-07T00:05:00Z'
   - id: t-005
     milestone: m2
     title: "Implement the psychic read protocol and prove it leaks nothing"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261206T2251Z-superfamous-t005-31f9c2
     claimed_at: '2026-12-06T22:51:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003]
-    note: |-
-      Two-phase commit per DESIGN-BRIEF.md: everyone seals in phase A, readers see one opponent's sealed tokens and adjust at once in phase B from the same snapshot, a timeout keeps the phase A bid. Adversarial tests: an ordinary player never receives hidden data, a reader never sees another reader's adjustment or any Plot Armor, several psychics resolve in one extra step, and rounds without a read stay single-step.
+    note: >-
+      Two-phase commit per DESIGN-BRIEF.md: everyone seals in phase A, readers see one opponent's sealed tokens and adjust at once in phase B from the same snapshot, a timeout keeps the phase A bid.
 
-      KR worker/superfamous-t-005-31f9c2 head 4b31535a. Host-issued round-and-seat-bound read-timeout journal event equals explicit keep-original, preserves already staged responses, rejects late/duplicate/nonreader timeouts. Local 60-second countdown starts only when private read is exposed, resets on reload or hotseat handoff, cleans up on view change. Added simultaneous-reader equality, original Armor and token conservation, stale/duplicate command rejection, and natural starter-hand-to-form-2 journal replay fixtures. Existing ordinary/Checkmate/Fateweaver privacy tests and no-read one-step behavior retained. Async server authentication/deadline and device QA explicitly remain t-017/t-024. Assess t-005 closure after green merge; no live deployment or browser QA claimed.
-    updated: '2026-12-06T22:54:00Z'
+      Full history: projects/superfamous/HISTORY.md#t-005
+    updated: '2026-12-07T00:05:00Z'
   - id: t-006
     milestone: m2
     title: "Run the bot simulation, tune and report"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible

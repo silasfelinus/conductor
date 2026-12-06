@@ -423,16 +423,17 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Deepheart new-mode playtest handoff"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T235500Z-deepheart-t027-a4f98c61
     claimed_at: '2026-12-06T23:46:03Z'
-    updated: '2026-12-06T23:46:03Z'
+    updated: '2026-12-06T23:47:53Z'
     stakes: reversible
     passes: 0
     depends_on: [t-019, t-024, t-025, t-026]
     source: silas-2026-12-04
-    note: >-
+    note: |-
       Require asynchronous mixed-seat tests and art-first viewport verification before playtest.
-
       Verify Classic Solo save compatibility, competitive CPU/human game and solo run, quests, achievements, sound, tutorials, resume and viewport layout. Return to playtest/normal and close master issue only after all production/QA tasks complete.
+
+      New mode audit found title music continued through new modes and no contextual guide. Integrated public board/solo mood and action cues into existing shared sound controller, added native modal mode-specific help, pure cue assertions and Chromium help open/close acceptance. KR branch worker/deepheart-t-027-a4f98c61 at 6404daa4. CI pending. Final handoff must confirm all checks, production deployment, achievements and tutorial/save compatibility; do not close master issue before acceptance.
