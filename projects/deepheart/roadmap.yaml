@@ -391,19 +391,20 @@ tasks:
   - id: t-025
     milestone: m6
     title: "Deepheart online integration via shared match service"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T224300Z-deepheart-t025-3f8a71c2
     claimed_at: '2026-12-06T22:43:00Z'
-    updated: '2026-12-06T22:43:00Z'
+    updated: '2026-12-06T22:50:35Z'
     stakes: reversible
     passes: 0
     depends_on: [t-020, t-022, t-024]
     source: silas-2026-12-04
-    note: >-
+    note: |-
       Verify any valid mixed human/CPU seating asynchronously, CPU progression while humans offline, durable action resume, turn inbox and visual recap; no simultaneous human presence.
-
       Use game-of-captains/t-053 shared online service once merged; if pending, wait on that dependency and work independent tasks, do not implement duplicate. Validate invite/resume/rematch, hidden hands and markets, revisions, CPU parity and two authenticated players.
+
+      Extended actual authenticated HTTP + migrated disposable MariaDB integration test to finish Deepheart 2/3/4-seat matches with two independent authenticated fixture users, CPU recovery after interrupted persisted draft, idempotency, revision conflicts, hidden opponent hands/queues, deterministic replay, inbox outcome credit and rematch. KR branch worker/deepheart-t-025-3f8a71c2 at f3abacc8. CI pending. Existing browser recap acceptance already green. If exact-head CI and merge pass, close t-025; live production human playtest remains t-027.
 
   - id: t-026
     milestone: m7
