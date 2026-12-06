@@ -870,11 +870,8 @@ tasks:
   - id: t-053
     milestone: m6
     title: "Shared authenticated online match service and reconnect"
-    status: review
-    owner: worker
-    claimed_by: 20261205T223000Z-couch-t053-97c02a61
-    claimed_at: '2026-12-05T22:30:00Z'
-    updated: '2026-12-05T22:33:00Z'
+    status: ready
+    updated: '2026-12-06T00:20:00Z'
     stakes: reversible
     passes: 0
     depends_on: [t-050]
@@ -888,6 +885,8 @@ tasks:
       KR #6606 squash-merged as 106061b738703ab9cd81e1e97f31f560d8e8c15e; all 15 latest-head workflows completed success including MariaDB migration replay. HTTP ingress, invite policy, scheduled CPU recovery and two-user integration remain.
 
       Partial increment: authenticated online-match GET/POST and friends endpoints, strict request validation, server-generated IDs/seeds, accepted-friend/block/restriction checks, serialized active-match cap and production-only bounded CPU recovery loop. Branch worker/game-of-captains-t-053-97c02a61 at eda08b53. Added transport boundary regression tests. CI pending; real DB/authenticated two-user tests, safe recap, deletion handling and UI integration remain. Return t-053 ready after verified merge, not done.
+
+      Verified KR #6613 merged; all 13 latest-head implementation workflows and branch janitor completed success. Authenticated endpoint, friend policy and CPU recovery code are on main. Real two-user DB/HTTP integration, filtered visual recap, deletion handling and runtime recovery verification remain; return ready.
 
   - id: t-054
     milestone: m6
