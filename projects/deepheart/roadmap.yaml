@@ -418,11 +418,11 @@ tasks:
   - id: t-026
     milestone: m7
     title: "Expand card families, hero/bestiary content, art and balance"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T114300Z-deepheart-t026-6e2c4b91
     claimed_at: '2026-12-06T11:43:00Z'
-    updated: '2026-12-06T11:43:00Z'
+    updated: '2026-12-06T11:44:57Z'
     stakes: reversible
     passes: 0
     depends_on: [t-022, t-023]
@@ -445,6 +445,8 @@ tasks:
       Partial increment: new server-created competitive online matches select delve-competitive-2, 12 heroes and 39 existing illustrated monsters. Shared resolver dispatches saved content version, preserving legacy delve-1. Added 12 expanded 2-4 seat simulations and compatibility assertions alongside 36 legacy traces. KR branch worker/deepheart-t-026-c58ab731 at b6164eef. CI pending; local CPU content resolver, card/encounter expansion and rendered QA remain. Return ready after verified merge.
 
       Kind Robots #6673 merged as b412cb42688376feb00c72b04aaa0f4a7703a254 after all eleven final-head workflows passed. Competitive online hero and monster pools are versioned for deterministic replay. Local CPU migration, remaining cards/events and rendered acceptance remain.
+
+      Partial increment: local Versus CPU new matches select expanded 12-hero/39-monster catalog, saved matches select exact rules/content for replay, board, legal moves and CPU actions. Added resolver compatibility regression. KR branch worker/deepheart-t-026-6e2c4b91 at 693950e3. CI pending; additional cards/events and rendered acceptance remain. Return ready after verified merge.
 
   - id: t-027
     milestone: m7

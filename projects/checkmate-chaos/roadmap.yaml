@@ -133,7 +133,7 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Implement variant-aware CPU"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T114240Z-checkmate-chaos-t008-7f2a19b6
     claimed_at: '2026-12-06T11:42:40Z'
@@ -147,6 +147,8 @@ tasks:
       KR commit 53bc3d768018d1f47509c8ec2a2b27321a269270 adds three CPU levels for Classic/960, Constructed and Shared. Uses authoritative complete turns, per-card bounded target sampling, material/effect evaluation, reply beam, mandatory placement and exact rescue fallback. Projected own hand/public row only; hidden-state invariance and legal-turn fixtures added. Partial pending actual CI, full-match performance, difficulty balance and UI/transport integration. Return ready after green merge.
 
       Kind Robots #6672 merged as 84d34ba87a95404511d6fcc0991ed57ff43a232c after all nine final-head workflows passed. Variant-aware CPU selection supports all four formats. Full-match performance, difficulty calibration and runtime integration remain.
+
+      KR commit fb2abf56eb8be4653a509ecc233f95baa90cb50b wires CPU selection into all four private preview formats via cancellable dedicated worker with seat-filtered requests, guarded authoritative commit, retry and 30-second deadline; Shared uses the existing board and preserves public slots without discard or concealed handoff. Verify CI and worker bundling/runtime, performance and difficulty calibration before task closure. No deployment.
   - id: t-009
     milestone: m3
     title: "Implement asynchronous friend matches"

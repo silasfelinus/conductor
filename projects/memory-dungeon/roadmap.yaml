@@ -175,12 +175,12 @@ tasks:
     claimed_at: '2026-10-24T20:57:00Z'
   - id: t-068
     title: 'Main-game standard: audit and close the gaps for Memory Dungeon'
-    status: claimed
+    status: review
     milestone: m4
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-12-06T11:42:00Z'
+    updated: '2026-12-06T11:45:00Z'
     note: |-
       Silas 2026-11-11 PT, in session: "Our games should all have a base standard of quality ... We want our main games to have 12 plus achievements." Standard: docs/agents/main-game-standard.md; CONTROL.md global overview.
 
@@ -249,6 +249,8 @@ tasks:
       Full local reset control in launcher settings, requiring explicit typed RESET. Inventoried 30 exact campaign, checkpoint, collection, dungeon, and Classic high-score keys; preserve display/audio, unrelated games and account achievements. Snapshot prior values, rollback on storage failure, reload on success. Added simulated storage confirmation, isolation, rollback, failure and key inventory regressions in existing display contract. No actual user data erased. Branch worker/memory-dungeon-t068-reset-41cb8a7e. CI pending; rendered scrapbook/settings/reset acceptance remains before closure.
 
       Kind Robots #6671 merged as 2b0e31e9c47f93f0ed416113aadc76be9c467c6b after all ten final-head workflows passed. Confirmed local progress reset uses a key allowlist with failure and rollback coverage. Rendered scrapbook, settings and reset acceptance remain.
+
+      Added actual launcher, scrapbook, settings, reset and native later-stage settings Chromium acceptance at five viewport sizes including XL. Real Pinia and storage; seeded earned collection/checkpoint fixtures. Verify all six collection views, concealed unearned content, dialog focus and bounds, persisted audio/comfort preferences, wrong reset phrase and cancel safety, confirmed isolated reset and preservation of unrelated keys. Fixed teleported scrapbook inheriting accessibility classes. Existing artwork fixtures; unrelated Classic difficulty and account achievement strip stubbed. Branch worker/memory-dungeon-t068-render-76f3a9d2. Close t-068 only after exact-head green merge and original scope reconciliation; full production shell/device and media acceptance remains t-015/t-080.
     owner: worker
     claimed_by: 2026-12-06T114200Z-memory-dungeon-t068-render-76f3a9d2
     claimed_at: '2026-12-06T11:42:00Z'
