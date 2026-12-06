@@ -312,17 +312,19 @@ tasks:
   - id: t-020
     milestone: m5
     title: "Shared multiplayer contract adoption and card engine reuse audit"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: []
     source: silas-2026-12-04
-    note: >-
+    note: |-
       Audit current Deepheart types, engine, roster and art; coordinate with game-of-captains/t-050 and adopt its actual shared interface. Define Deepheart adapter boundary, content IDs and compatibility; no second multiplayer service. Can audit before shared PR, but do not mark done until actual interface verified.
+
+      Audited actual merged shared MatchRules adapter and trusted server registry (KR #6606 and #6613, completed green). Verified competitive/solo deck primitive reuse, version boundaries and catalog IDs, separate Classic Solo saves. Added regression coverage for version rejection, mixed human/CPU draft across serialized snapshots, private collections and replay plus adapter documentation. KR branch worker/deepheart-t-020-7fc31da2 at a7de9d9d; CI pending. Complete t-020 only after verified merge; live transport QA remains t-025.
     owner: worker
     claimed_by: 20261206T023000Z-deepheart-t020-7fc31da2
     claimed_at: '2026-12-06T02:30:00Z'
-    updated: '2026-12-06T02:30:00Z'
+    updated: '2026-12-06T02:31:59Z'
 
   - id: t-021
     milestone: m5
