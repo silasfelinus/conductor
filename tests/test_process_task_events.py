@@ -830,6 +830,45 @@ class TaskEventProcessorTests(unittest.TestCase):
         self.assertEqual(task["status"], "needs-human")
         self.assertIs(task["soft_gate"], True)
 
+    def test_needs_human_records_gate_reason(self):
+        event = self.write_event(
+            "gate-reason.yaml",
+            {
+                "version": 1,
+                "project": "demo",
+                "task": "t-001",
+                "operation": "needs-human",
+                "session": "sess-gate",
+                "gate_reason": "Irreversible",
+            },
+        )
+
+        MODULE.process(event, dry_run=False)
+
+        task = self.roadmap()["tasks"][0]
+        self.assertEqual(task["status"], "needs-human")
+        self.assertEqual(task["gate_reason"], "irreversible")
+
+    def test_needs_human_rejects_unknown_gate_reason(self):
+        event = self.write_event(
+            "gate-bad.yaml",
+            {
+                "version": 1,
+                "project": "demo",
+                "task": "t-001",
+                "operation": "needs-human",
+                "session": "sess-gate",
+                "gate_reason": "waiting-on-ci",
+            },
+        )
+        before = (self.root / "projects" / "demo" / "roadmap.yaml").read_text(encoding="utf-8")
+
+        with self.assertRaises(ValueError):
+            MODULE.process(event, dry_run=False)
+
+        after = (self.root / "projects" / "demo" / "roadmap.yaml").read_text(encoding="utf-8")
+        self.assertEqual(before, after)
+
     def test_later_done_from_owning_session_applies(self):
         claim = self.write_event(
             "claim.yaml",

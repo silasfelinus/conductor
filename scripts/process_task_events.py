@@ -35,6 +35,7 @@ from bump_continuous_improvement import (  # noqa: E402
 )
 from roadmap_claims import claim_is_stale, parse_timestamp  # noqa: E402
 from roadmap_text_patch import apply_task_field_ops  # noqa: E402
+from check_gate_legitimacy import GATE_REASONS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 EVENT_DIR = ROOT / "task-events"
@@ -437,6 +438,17 @@ def compute_transition_ops(
 
     if operation == "needs-human":
         ops.append(("set", "soft_gate", "true" if event.get("soft_gate") else "false"))
+        # A connector-parked gate must be able to say why it needs a human;
+        # otherwise check_gate_legitimacy flags it NO_GATE_BASIS (docs/agents/human-gates.md).
+        if "gate_reason" in event:
+            gate_reason = str(event["gate_reason"] or "").strip().lower()
+            if gate_reason not in GATE_REASONS:
+                raise ValueError(
+                    f"gate_reason must be one of {sorted(GATE_REASONS)}, got {event['gate_reason']!r}"
+                )
+            ops.append(("set", "gate_reason", gate_reason))
+    elif "gate_reason" in event:
+        raise ValueError("gate_reason is only valid on needs-human events")
     elif operation in {"ready", "claim", "done", "blocked", "rearm"}:
         ops.append(("unset", "soft_gate", None))
 
