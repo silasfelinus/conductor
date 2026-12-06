@@ -282,3 +282,15 @@ Authored separate Solo Delve engine using shared catalog and deck primitives. Th
 
 KR #6567 merged 4e7b96af77a13e65f82b88a4eca13cf0bafd752c; all eleven exact-head workflows passed, including seeded Solo Delve engine and replay/save tests. UI/account integration and art remain separate.
 <!-- note:end t-023 -->
+
+## t-020 — Shared multiplayer contract adoption and card engine reuse audit
+
+<!-- note:begin t-020 -->
+Audit current Deepheart types, engine, roster and art; coordinate with game-of-captains/t-050 and adopt its actual shared interface. Define Deepheart adapter boundary, content IDs and compatibility; no second multiplayer service. Can audit before shared PR, but do not mark done until actual interface verified.
+
+Audited actual merged shared MatchRules adapter and trusted server registry (KR #6606 and #6613, completed green). Verified competitive/solo deck primitive reuse, version boundaries and catalog IDs, separate Classic Solo saves. Added regression coverage for version rejection, mixed human/CPU draft across serialized snapshots, private collections and replay plus adapter documentation. KR branch worker/deepheart-t-020-7fc31da2 at a7de9d9d; CI pending. Complete t-020 only after verified merge; live transport QA remains t-025.
+
+KR #6636 merged bb2ef6e790a34ad678baee475b15de81ddd0b918 after eight exact-head workflows passed. Actual merged shared MatchRules adapter, registry, card reuse and compatibility verified, with mixed-seat serialized resume, private projection and replay regression coverage. Live transport and viewport QA remain separate t-025/t-024.
+
+KR #6636 merged bb2ef6e790a34ad678baee475b15de81ddd0b918 after all eight latest-head PR workflows passed on bbabd725. Actual shared adapter and transport adoption verified against merged #6606/#6613 and existing green Playbook Kit evidence. New adapter regression source and version boundary audit landed; the test-only PR did not trigger Playbook Kit, addressed by #6644's workflow filter. Live HTTP/DB integration and viewport verification remain t-025/t-024, not this audit.
+<!-- note:end t-020 -->
