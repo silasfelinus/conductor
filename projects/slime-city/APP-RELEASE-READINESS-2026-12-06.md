@@ -8,8 +8,8 @@ Developer detail lives in kind_robots `docs/slime-city-native-apps.md`. Implemen
 
 Silas, 2026-12-06 PT: "a final completion is a tab on slime city webpage on kind robots that leads to links to download files in each version. Later we can work on uploading to the various stores."
 
-- The APPS tab in the Slime City header (website only) links the Android APK and the portable Windows zip from the public `slime-city-apps` GitHub release, and shows Add to Home Screen steps for iPhone and iPad.
-- Silas approved auto-publish on merge: when PR #6634 (or later app changes) merges to main, the "Slime City apps" workflow's publish job refreshes that release from the smoke-tested builds. Until then the tab says the downloads are not out yet.
+- Game Settings > GET THE APP (website only; Silas moved it out of a dedicated header tab) links the Android APK and the portable Windows zip from the public `slime-city-apps` GitHub release, and shows Add to Home Screen steps for iPhone and iPad.
+- Silas approved auto-publish on merge: when PR #6634 (or later app changes) merges to main, the "Slime City apps" workflow's publish job refreshes that release from the smoke-tested builds. Until then the pane says the downloads are not out yet.
 - An installable iOS file is impossible without an Apple Developer account, so iPhone and iPad use the installable web app for now.
 
 ## Build matrix
