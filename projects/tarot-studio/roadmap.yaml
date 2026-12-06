@@ -394,16 +394,15 @@ tasks:
   - id: t-024
     milestone: m3
     title: 'Implement the approved cosmic sanctuary, reading chamber and star map'
-    status: review
-    owner: worker
+    status: ready
     passes: 0
     stakes: reversible
     playtest_iteration: true
     depends_on: t-023
-    updated: '2026-12-06T00:23:00Z'
+    updated: '2026-12-06T01:35:54.877Z'
     note: |-
       Match the approved cosmic mockups using delivered assets, not flattened screenshots. Make the welcome hero and illustrated destinations inviting, use art-led one/three/five spread selection and full height-aware cards, present the real chart geometry over the celestial backdrop, add illustrated Sun/Moon/Rising and current moon phase panels. Preserve all existing reading mechanics, reader identities, accessible contrast/motion, journal, collection, settings, profile data and private decks. Check the sanctuary container-width grid, actual phone/tablet/desktop geometry and the layout contract. No release or print-commerce approval implied.
 
       Silas supplied live iPad screenshots and verified art, then requested single-screen welcome, dropdown navigation when width is tight, and closeable per-card detail with reader interpretation and traditional meaning. Branch worker/tarot-tablet-playtest-20261206-0020-8f4c2 commit 2bdede43626d08b96324388e3dd9f5d471695636 implements responsive height-constrained welcome and compact portrait selector, container-width header dropdown, deck selection in settings, scroll reset for new readings, keyboard-accessible native card detail dialog and 78 original conventional RWS upright/reversed summaries mapped to canonical oracle IDs. Added structural and card coverage tests. Audit: three existing authored tones (gentle, cosmic optimist, comic); no dark or countercultural voice. No extra personas added because owner asked about current support rather than commissioning new ones. CI and updated device acceptance pending; do not infer public art visibility permission.
-    claimed_by: 2026-12-06T002000Z-tarot-studio-t-024-8f4c2
-    claimed_at: '2026-12-06T00:20:00Z'
+
+      KR #6622 merged 5888450e3a479e4839df975f52676777b4b38bcb after all eight workflows passed. Updated sanctuary layout, navigation and card detail, plus five reader personalities. Final device rendering and portrait delivery remain unverified.
