@@ -85,11 +85,8 @@ tasks:
   - id: t-004
     milestone: m1
     title: "Implement variant rule and card resolution engine"
-    status: review
-    owner: worker
-    claimed_by: 20261205T222800Z-checkmate-chaos-t004-98c34dfa
-    claimed_at: '2026-12-05T22:28:00Z'
-    updated: '2026-12-05T22:28:00Z'
+    status: ready
+    updated: '2026-12-06T00:15:08Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003]
@@ -101,6 +98,9 @@ tasks:
       KR #6603 merged 5bb38bc6943a9db74e5af113c7faa628f2ee65c6; nine premerge exact-head workflows green on 5e8e136211bfe67288022921348ff0e1d35f7d74 and branch janitor green. Thirteen typed instant board-effect families and representative tests delivered. Partial: effect slots, movement and attacks, full-turn enumeration, terminal evaluation and individual legality remain.
 
       KR head 8149f26f08e802940debf614c872eabb58019650 adds two-slot install/replace/retire/expiry lifecycle, variant-aware normal move/attack rules, movement grants, pawn eligibility, scenario alternation and mandatory pawn placement, atomic board/rule turn transitions and CI fixtures. Partial scope: card-zone authority and complete-turn enumeration/terminal adjudication/seeded replay plus individual legality coverage remain. Return ready after merge; tests pending.
+
+      KR #6612 merged cb343dad9852c0c8c08a1e23304dbe1ed1f4257a. Ongoing slots and atomic board turns merged; nine checks green. Complete-turn enumeration and terminal evaluation remain.
+    implementation_pr: 'silasfelinus/kind_robots#6612'
   - id: t-005
     milestone: m2
     title: "Author original balanced card catalog"
@@ -164,22 +164,17 @@ tasks:
   - id: t-011
     milestone: m4
     title: "Design and author three themed story campaigns"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261205T225804Z-checkmate-chaos-t011-6e0c58fa
     claimed_at: '2026-12-05T22:58:04Z'
-    updated: '2026-12-05T22:58:04Z'
+    updated: '2026-12-06T00:15:08Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-002]
-    note: |-
-      Adapt Sugarbomb Kingdom, Ashen Checkmate and Jackpot Apocalypse, using original Chessweeper world/story material where appropriate. Author escalating encounters, branching outcomes and illustrated endings; puzzle scenarios including best-move, asymmetric FENs and unusual rules.
+    note: >-
+      Adapt Sugarbomb Kingdom, Ashen Checkmate and Jackpot Apocalypse, using original Chessweeper world/story material where appropriate.
 
-      Kind Robots commit e385a2328e94865208acd431d8d377d4335e1b23 authors three themed campaigns, 15 encounter records, six tactical puzzles, branching pacts and ending texts; adds FEN, objective, reward and route fixtures to CI. Art paths are references, not verified delivery; campaign execution and final art remain downstream.
-
-      Partial merged: kind_robots#6596 squash d697c210f3aca534c6da9398de11421f6f8324eb after all latest-head checks on f457c17a passed. Three adapted worlds, 15 encounters, six tactical puzzles, 12 ending texts and validated content fixtures. Scenario execution, full routes, balance, quest awards, illustrated endings and UI remain.
-
-      KR commit e9ef6af3e5cca86b4b636ba3275210ae55258077 adds six authored card-essential tactical puzzles (12 total), validates card-and-move witnesses and absence of bare capture solutions, and specifies 12 distinct ending illustrations with exact paths. Authored content scope complete subject to green CI; actual illustrated assets, full campaign/puzzle play and QA belong to t-019/t-020 and t-012/t-013. No artwork delivered by this commit.
+      Full history: projects/checkmate-chaos/HISTORY.md#t-011
   - id: t-012
     milestone: m4
     title: "Build solo roguelite progression"
@@ -201,11 +196,8 @@ tasks:
   - id: t-014
     milestone: m5
     title: "Build designed launcher and register project surfaces"
-    status: review
-    owner: worker
-    claimed_by: 20261205T224926Z-checkmate-chaos-t014-43ef9bca
-    claimed_at: '2026-12-05T22:49:26Z'
-    updated: '2026-12-05T22:49:26Z'
+    status: ready
+    updated: '2026-12-06T00:15:08Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -213,6 +205,9 @@ tasks:
       Create one-screen image-first splash with Classic, Chess960, Constructed, Shared, Campaign, Puzzles, Continue, Collection, Decks, Packs, settings and scrapbook/achievements. Opponent picker: CPU, Pass and Play, Live Head-to-Head, Async Friends; optional draft is a constructed setup. Play link, Project row via approved bootstrap, generated icon/highlight art, optional dashboard icon preference, role-protected admin button; no public release without approval.
 
       KR commit 46171cbe5f974e299ae6b5610f92299c5a512a3e adds admin-only image-led launcher, local Classic/960 playable board preview, handoff/rotation, in-memory resume, 160-card filterable gallery and shared choice-hand contract coverage. Partial: final art, all modes, Play/project registration, dashboard pin, persistent saves and device verification remain. Return ready after merge. No public release.
+
+      KR #6615 merged a0a4a1ac15a47feff96d78894a4b1e9929a3602b. Private launcher and local preview merged; ten premerge checks green. Final art, mode wiring, project registration and rendered QA remain.
+    implementation_pr: 'silasfelinus/kind_robots#6615'
   - id: t-015
     milestone: m5
     title: "Build responsive art-led board and card console"
@@ -252,7 +247,7 @@ tasks:
   - id: t-019
     milestone: m6
     title: "Queue original art and audio production"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-005, t-011]
@@ -288,11 +283,8 @@ tasks:
   - id: t-023
     milestone: m2
     title: "Implement collection, rarity, booster packs and duplicate sales"
-    status: review
-    owner: worker
-    claimed_by: 20261205T224548Z-checkmate-chaos-t023-62bc90fa
-    claimed_at: '2026-12-05T22:45:48Z'
-    updated: '2026-12-05T22:45:48Z'
+    status: ready
+    updated: '2026-12-06T00:15:08Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
@@ -304,7 +296,9 @@ tasks:
       PR #6597 merged d69f122730a7f09046dee0e1fa26ab0c1183eb18 after all nine latest-head checks succeeded. Pure collection and pack engine, rarity and starter data complete; authenticated persistence, reward receipts and collection/Packs UI remain.
 
       KR commit 1548b45cf80b808a405c9324c6ad37f5a0d9ad69 adds authenticated collection GET/POST, atomic existing account-save CAS, trusted RNG, retained request receipts, saved-deck ownership validation, protected sales and race fixtures. No schema change. Partial: verified reward integration, collection/Packs UI and end-to-end route QA remain. Return ready after verified merge.
-    implementation_pr: 'silasfelinus/kind_robots#6597'
+
+      KR #6614 merged 854567b60a2f178e89c95f7d3de4917e8a98ba40. Authenticated collection and decks merged; twelve premerge checks green. Reward integration and Packs/Collection UI remain.
+    implementation_pr: 'silasfelinus/kind_robots#6614'
   - id: t-024
     milestone: m2
     title: "Implement shared public three-card format"

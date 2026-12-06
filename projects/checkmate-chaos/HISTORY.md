@@ -58,3 +58,17 @@ Kind Robots commit a2f78f13ba8adf3a164f7e5b8411aa6947d82b7e adds versioned deter
 
 Merged kind_robots#6592 squash d69786d790712e80f60a0fb024ac1af975dd99fe after all latest-head checks on 0b45efea passed (shard 3 transient live-API 502 re-run green). Completes the two remaining items from #6573: versioned deterministic command replay fixtures and closed pawn-wall dead-position proof alongside insufficient material. Documented limitation: arbitrary mixed-material FIDE dead positions are conservatively not detected.
 <!-- note:end t-003 -->
+
+## t-011 — Design and author three themed story campaigns
+
+<!-- note:begin t-011 -->
+Adapt Sugarbomb Kingdom, Ashen Checkmate and Jackpot Apocalypse, using original Chessweeper world/story material where appropriate. Author escalating encounters, branching outcomes and illustrated endings; puzzle scenarios including best-move, asymmetric FENs and unusual rules.
+
+Kind Robots commit e385a2328e94865208acd431d8d377d4335e1b23 authors three themed campaigns, 15 encounter records, six tactical puzzles, branching pacts and ending texts; adds FEN, objective, reward and route fixtures to CI. Art paths are references, not verified delivery; campaign execution and final art remain downstream.
+
+Partial merged: kind_robots#6596 squash d697c210f3aca534c6da9398de11421f6f8324eb after all latest-head checks on f457c17a passed. Three adapted worlds, 15 encounters, six tactical puzzles, 12 ending texts and validated content fixtures. Scenario execution, full routes, balance, quest awards, illustrated endings and UI remain.
+
+KR commit e9ef6af3e5cca86b4b636ba3275210ae55258077 adds six authored card-essential tactical puzzles (12 total), validates card-and-move witnesses and absence of bare capture solutions, and specifies 12 distinct ending illustrations with exact paths. Authored content scope complete subject to green CI; actual illustrated assets, full campaign/puzzle play and QA belong to t-019/t-020 and t-012/t-013. No artwork delivered by this commit.
+
+KR #6617 merged 0e5e023f1d4a903d17e7356f33909c21f46c8567. Authored three worlds, fifteen encounters, twelve puzzles, six pacts, twelve ending texts and art briefs. Nine checks green. Actual art and runtime belong to downstream tasks.
+<!-- note:end t-011 -->
