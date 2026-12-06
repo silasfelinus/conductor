@@ -1,0 +1,397 @@
+# Slime City Lost and Found clerks redo (2026-12-06 PT). Silas, 2026-12-06 PT, after the new Grandmaw Chompers
+# set went live (kind_robots#6709): "Sprouts it, love the art changes to front end!" in answer to redoing the rest
+# of her Kin set. The DESIGN-PASS-CHARACTERS-ROUND-1 paintings of the other four clerks and their fused form drew
+# tiny figures in wide neon streets under garbled "LOST & FOUND" signs, and never painted the gimmicks (umbrella
+# wings, key claw, sock body, leash tail); see ART-REVIEW-2026-12-06.md. Same method as CHOMPERS-AND-CREW-HEROES:
+# krea2 with a fixed look anchor in every prompt so each clerk stays on-model across L1/L2/L3, camera close,
+# gimmick first; Kontext edits only where a gimmick drops out. Distinct silhouettes so the five read apart: tall
+# gaunt Brolly, gangly Jangles, huge round Nell, burly Tug, tiny Chompers. Two candidates per stage, three for
+# the fused form. Keepers replace SLIME_CITY_ART.cards / evolutions for merc-colossus-umbrella-desk, -key-desk,
+# -sock-desk, -leash-desk (and @2/@3) and cards['merc-colossus-unclaimed'] in kind_robots
+# utils/slimeCity/artManifest.ts. Original characters. auto_submit.
+round: slime-city-lost-and-found-clerks-2026-12-06
+project_slug: slime-city
+designer: Slime City Lost and Found clerks redo
+is_public: true
+is_mature: false
+cast_loras: false
+priority: 1000
+auto_submit: true
+lanes:
+- key: krea2-clerks
+  label: Krea 2 Lost and Found clerk card and evolution paintings
+  engine: krea2
+  prompt: prose
+  suffix: 'Slime City: grimy neon-punk comic illustration, a rain-soaked megacity at night, toxic green slime accents,
+    bold black inks, gouache texture, dramatic magenta and lime rim light, tall portrait framing with one continuous
+    full-bleed vertical scene, the camera close and the character large and high in the scene. Walls, floors and
+    props are bare textured brick, tin, glass and wood.'
+- key: krea2-unclaimed
+  label: Krea 2 The Unclaimed fused-form panorama
+  engine: krea2
+  prompt: prose
+  suffix: 'Slime City: grimy neon-punk comic illustration of a ruined megacity at night in a storm, thick black
+    inks, gouache textures, explosive rim light, low camera, cinematic panoramic framing with the creature huge
+    and centered, one continuous full-bleed scene reaching every edge. Walls, floors and props are bare textured
+    brick, steel, glass and wood.'
+subjects:
+- key: slime-lf-umbrella-l1-a
+  lane: krea2-clerks
+  entity: card-art
+  title: Brolly Marchetti (L1, candidate a)
+  asset: slime-city/cards/merc-colossus-umbrella-desk
+  size: 832x1216
+  seed: 2612101
+  prompt_prose: Brolly Marchetti, a tall gaunt woman in her sixties with a severe black bob, a long sharp nose,
+    a rain-dark mustard cardigan and a disapproving scowl, from whose shoulder blades spread two great bat wings
+    built from dozens of mismatched open umbrellas, their ribs like wing bones. She looms over the claims counter
+    of a cramped back office, umbrella wings half folded, stamping a claim ticket with a furious thump while a soaked
+    grown-up thug begs for his umbrella back.
+  jobs:
+    krea2-clerks: 81636
+- key: slime-lf-umbrella-l1-b
+  lane: krea2-clerks
+  entity: card-art
+  title: Brolly Marchetti (L1, candidate b)
+  asset: slime-city/cards/merc-colossus-umbrella-desk
+  size: 832x1216
+  seed: 2612102
+  prompt_prose: Brolly Marchetti, a tall gaunt woman in her sixties with a severe black bob, a long sharp nose,
+    a rain-dark mustard cardigan and a disapproving scowl, from whose shoulder blades spread two great bat wings
+    built from dozens of mismatched open umbrellas, their ribs like wing bones. She stands on the claims counter
+    with her umbrella wings flared wide like a cornered bat, glaring down at the viewer, pointing one bony finger
+    at a rack of a thousand unreturned umbrellas.
+  jobs:
+    krea2-clerks: 81637
+- key: slime-lf-umbrella-l2-a
+  lane: krea2-clerks
+  entity: card-art
+  title: Rainy Day Fund (L2, candidate a)
+  asset: slime-city/evolutions/merc-colossus-umbrella-desk@2
+  size: 832x1216
+  seed: 2612103
+  prompt_prose: Brolly Marchetti, a tall gaunt woman in her sixties with a severe black bob, a long sharp nose,
+    a rain-dark mustard cardigan and a disapproving scowl, from whose shoulder blades spread two great bat wings
+    built from dozens of mismatched open umbrellas, their ribs like wing bones. She spreads her umbrella wings over
+    two battered allies like a shield as a storm of glowing green slime rain hammers down, droplets exploding off
+    the canopy, her scowl daring the sky to try harder.
+  jobs:
+    krea2-clerks: 81638
+- key: slime-lf-umbrella-l2-b
+  lane: krea2-clerks
+  entity: card-art
+  title: Rainy Day Fund (L2, candidate b)
+  asset: slime-city/evolutions/merc-colossus-umbrella-desk@2
+  size: 832x1216
+  seed: 2612104
+  prompt_prose: Brolly Marchetti, a tall gaunt woman in her sixties with a severe black bob, a long sharp nose,
+    a rain-dark mustard cardigan and a disapproving scowl, from whose shoulder blades spread two great bat wings
+    built from dozens of mismatched open umbrellas, their ribs like wing bones. Wings outstretched, she turns side-on
+    to shelter a huddled crowd of rain-soaked fighters while slime rain sizzles on the umbrellas, the ribs straining,
+    her cardigan whipping in the wind.
+  jobs:
+    krea2-clerks: 81639
+- key: slime-lf-umbrella-l3-a
+  lane: krea2-clerks
+  entity: card-art
+  title: Every Umbrella at Once (L3, candidate a)
+  asset: slime-city/evolutions/merc-colossus-umbrella-desk@3
+  size: 832x1216
+  seed: 2612105
+  prompt_prose: Brolly Marchetti, a tall gaunt woman in her sixties with a severe black bob, a long sharp nose,
+    a rain-dark mustard cardigan and a disapproving scowl, from whose shoulder blades spread two great bat wings
+    built from dozens of mismatched open umbrellas, their ribs like wing bones. Every umbrella snaps open at once
+    into a vast cathedral canopy of a hundred colors that blots out the storm, and she rises above the alley on
+    it like a storm queen, lightning silhouetting the wing bones.
+  jobs:
+    krea2-clerks: 81640
+- key: slime-lf-umbrella-l3-b
+  lane: krea2-clerks
+  entity: card-art
+  title: Every Umbrella at Once (L3, candidate b)
+  asset: slime-city/evolutions/merc-colossus-umbrella-desk@3
+  size: 832x1216
+  seed: 2612106
+  prompt_prose: Brolly Marchetti, a tall gaunt woman in her sixties with a severe black bob, a long sharp nose,
+    a rain-dark mustard cardigan and a disapproving scowl, from whose shoulder blades spread two great bat wings
+    built from dozens of mismatched open umbrellas, their ribs like wing bones. She hurls her umbrellas outward
+    in a spinning cyclone of open umbrellas that slices through the rain and scatters a gang of rivals, her hair
+    whipping, wings now enormous behind her.
+  jobs:
+    krea2-clerks: 81641
+- key: slime-lf-key-l1-a
+  lane: krea2-clerks
+  entity: card-art
+  title: Jangles Abernathy (L1, candidate a)
+  asset: slime-city/cards/merc-colossus-key-desk
+  size: 832x1216
+  seed: 2612107
+  prompt_prose: Jangles Abernathy, a gangly man with slicked ginger hair, sleeve garters, a gap-toothed grin with
+    a brass key clenched in his teeth, whose right arm ends in a huge clanking claw made of thousands of lost keys
+    on iron rings. He leans across a wire-cage key cabinet straight at the viewer, the key claw raised and jangling,
+    flicking one long skeleton key between its prongs like a magician with a coin.
+  jobs:
+    krea2-clerks: 81642
+- key: slime-lf-key-l1-b
+  lane: krea2-clerks
+  entity: card-art
+  title: Jangles Abernathy (L1, candidate b)
+  asset: slime-city/cards/merc-colossus-key-desk
+  size: 832x1216
+  seed: 2612108
+  prompt_prose: Jangles Abernathy, a gangly man with slicked ginger hair, sleeve garters, a gap-toothed grin with
+    a brass key clenched in his teeth, whose right arm ends in a huge clanking claw made of thousands of lost keys
+    on iron rings. Crouched on top of the key cabinet like a gargoyle, he flexes the enormous key claw so thousands
+    of keys chime and glint brass and teal, grinning around the key in his teeth.
+  jobs:
+    krea2-clerks: 81643
+- key: slime-lf-key-l2-a
+  lane: krea2-clerks
+  entity: card-art
+  title: Master Ring (L2, candidate a)
+  asset: slime-city/evolutions/merc-colossus-key-desk@2
+  size: 832x1216
+  seed: 2612109
+  prompt_prose: Jangles Abernathy, a gangly man with slicked ginger hair, sleeve garters, a gap-toothed grin with
+    a brass key clenched in his teeth, whose right arm ends in a huge clanking claw made of thousands of lost keys
+    on iron rings. He slides one long key from his claw into the keyhole of a hulking rival's iron breastplate and
+    the armor bursts open in a shower of rivets and springs, while chains fall off his allies behind him.
+  jobs:
+    krea2-clerks: 81644
+- key: slime-lf-key-l2-b
+  lane: krea2-clerks
+  entity: card-art
+  title: Master Ring (L2, candidate b)
+  asset: slime-city/evolutions/merc-colossus-key-desk@2
+  size: 832x1216
+  seed: 2612110
+  prompt_prose: Jangles Abernathy, a gangly man with slicked ginger hair, sleeve garters, a gap-toothed grin with
+    a brass key clenched in his teeth, whose right arm ends in a huge clanking claw made of thousands of lost keys
+    on iron rings. He spins a padlocked rival around and picks every lock on her chained armor at once, the claw's
+    keys fanning out like lockpicks, sparks and snapped shackles flying.
+  jobs:
+    krea2-clerks: 81645
+- key: slime-lf-key-l3-a
+  lane: krea2-clerks
+  entity: card-art
+  title: Keys to the City (L3, candidate a)
+  asset: slime-city/evolutions/merc-colossus-key-desk@3
+  size: 832x1216
+  seed: 2612111
+  prompt_prose: Jangles Abernathy, a gangly man with slicked ginger hair, sleeve garters, a gap-toothed grin with
+    a brass key clenched in his teeth, whose right arm ends in a huge clanking claw made of thousands of lost keys
+    on iron rings. His key claw has grown into a colossal keyring the size of a car, and he swings it through the
+    alley in a glittering brass arc that smashes rivals aside, keys blazing like a comet tail.
+  jobs:
+    krea2-clerks: 81646
+- key: slime-lf-key-l3-b
+  lane: krea2-clerks
+  entity: card-art
+  title: Keys to the City (L3, candidate b)
+  asset: slime-city/evolutions/merc-colossus-key-desk@3
+  size: 832x1216
+  seed: 2612112
+  prompt_prose: Jangles Abernathy, a gangly man with slicked ginger hair, sleeve garters, a gap-toothed grin with
+    a brass key clenched in his teeth, whose right arm ends in a huge clanking claw made of thousands of lost keys
+    on iron rings. Standing in a storm of hovering keys that orbit him like a swarm of brass bees, he holds up a
+    giant glowing master key as every door in the alley behind him bursts open.
+  jobs:
+    krea2-clerks: 81647
+- key: slime-lf-sock-l1-a
+  lane: krea2-clerks
+  entity: card-art
+  title: Odd-Sock Nell (L1, candidate a)
+  asset: slime-city/cards/merc-colossus-sock-desk
+  size: 832x1216
+  seed: 2612113
+  prompt_prose: Odd-Sock Nell, a huge round woman with rosy cheeks, half-moon spectacles and a bun of yarn stuck
+    with knitting needles, whose whole body is a soft mound of mismatched striped socks with a warm heart-shaped
+    glow pulsing through the wool of her chest. She rocks in a creaking rocking chair surrounded by towering bins
+    of lone socks, knitting a long striped scarf, her heart glow lighting the whole cramped office amber as she
+    smiles at the viewer.
+  jobs:
+    krea2-clerks: 81648
+- key: slime-lf-sock-l1-b
+  lane: krea2-clerks
+  entity: card-art
+  title: Odd-Sock Nell (L1, candidate b)
+  asset: slime-city/cards/merc-colossus-sock-desk
+  size: 832x1216
+  seed: 2612114
+  prompt_prose: Odd-Sock Nell, a huge round woman with rosy cheeks, half-moon spectacles and a bun of yarn stuck
+    with knitting needles, whose whole body is a soft mound of mismatched striped socks with a warm heart-shaped
+    glow pulsing through the wool of her chest. She looks up from her knitting with a warm knowing smile, a single
+    lost sock held out to the viewer in her knitted hand, her heart glow pulsing through her chest, sock bins piled
+    to the ceiling behind her.
+  jobs:
+    krea2-clerks: 81649
+- key: slime-lf-sock-l2-a
+  lane: krea2-clerks
+  entity: card-art
+  title: Darning Circle (L2, candidate a)
+  asset: slime-city/evolutions/merc-colossus-sock-desk@2
+  size: 832x1216
+  seed: 2612115
+  prompt_prose: Odd-Sock Nell, a huge round woman with rosy cheeks, half-moon spectacles and a bun of yarn stuck
+    with knitting needles, whose whole body is a soft mound of mismatched striped socks with a warm heart-shaped
+    glow pulsing through the wool of her chest. Fighters slump around her rocking chair in a cozy amber circle while
+    her knitting needles fly, darning glowing woolen stitches straight into their wounds, her heart glow pulsing
+    brighter.
+  jobs:
+    krea2-clerks: 81650
+- key: slime-lf-sock-l2-b
+  lane: krea2-clerks
+  entity: card-art
+  title: Darning Circle (L2, candidate b)
+  asset: slime-city/evolutions/merc-colossus-sock-desk@2
+  size: 832x1216
+  seed: 2612116
+  prompt_prose: Odd-Sock Nell, a huge round woman with rosy cheeks, half-moon spectacles and a bun of yarn stuck
+    with knitting needles, whose whole body is a soft mound of mismatched striped socks with a warm heart-shaped
+    glow pulsing through the wool of her chest. She hugs a battered grown-up fighter against her soft sock body
+    and the wool glows golden where his cuts knit closed, stray yarn threads stitching through the air around them.
+  jobs:
+    krea2-clerks: 81651
+- key: slime-lf-sock-l3-a
+  lane: krea2-clerks
+  entity: card-art
+  title: Heart of Lint (L3, candidate a)
+  asset: slime-city/evolutions/merc-colossus-sock-desk@3
+  size: 832x1216
+  seed: 2612117
+  prompt_prose: Odd-Sock Nell, a huge round woman with rosy cheeks, half-moon spectacles and a bun of yarn stuck
+    with knitting needles, whose whole body is a soft mound of mismatched striped socks with a warm heart-shaped
+    glow pulsing through the wool of her chest. Her heart blazes like a roaring hearth through the socks of her
+    chest and a wave of golden warmth rolls out across the rainy alley, healing every ally in reach as the rain
+    turns to steam.
+  jobs:
+    krea2-clerks: 81652
+- key: slime-lf-sock-l3-b
+  lane: krea2-clerks
+  entity: card-art
+  title: Heart of Lint (L3, candidate b)
+  asset: slime-city/evolutions/merc-colossus-sock-desk@3
+  size: 832x1216
+  seed: 2612118
+  prompt_prose: Odd-Sock Nell, a huge round woman with rosy cheeks, half-moon spectacles and a bun of yarn stuck
+    with knitting needles, whose whole body is a soft mound of mismatched striped socks with a warm heart-shaped
+    glow pulsing through the wool of her chest. She has swollen into a towering mountain of glowing socks with a
+    blazing heart of light at her center, and her allies shelter in the warm folds while rivals shield their eyes.
+  jobs:
+    krea2-clerks: 81653
+- key: slime-lf-leash-l1-a
+  lane: krea2-clerks
+  entity: card-art
+  title: Tug Valdez (L1, candidate a)
+  asset: slime-city/cards/merc-colossus-leash-desk
+  size: 832x1216
+  seed: 2612119
+  prompt_prose: Tug Valdez, a burly bald man with a thick black mustache, tattooed forearms and a sleeveless denim
+    vest, with a long whipping tail of braided lost leashes, collars and jingling dog tags trailing from his belt.
+    He snaps his braided leash tail around a rival's ankles in a rain-slick alley outside a battered door, yanking
+    the man off his feet, a dozen dog tags jingling, his mustache bristling with glee.
+  jobs:
+    krea2-clerks: 81654
+- key: slime-lf-leash-l1-b
+  lane: krea2-clerks
+  entity: card-art
+  title: Tug Valdez (L1, candidate b)
+  asset: slime-city/cards/merc-colossus-leash-desk
+  size: 832x1216
+  seed: 2612120
+  prompt_prose: Tug Valdez, a burly bald man with a thick black mustache, tattooed forearms and a sleeveless denim
+    vest, with a long whipping tail of braided lost leashes, collars and jingling dog tags trailing from his belt.
+    He stands in the doorway of the Lost and Found back room with his leash tail coiled like a lasso above his head,
+    a squad of rescued stray dogs at his heels, grinning at the viewer.
+  jobs:
+    krea2-clerks: 81655
+- key: slime-lf-leash-l2-a
+  lane: krea2-clerks
+  entity: card-art
+  title: Walkies (L2, candidate a)
+  asset: slime-city/evolutions/merc-colossus-leash-desk@2
+  size: 832x1216
+  seed: 2612121
+  prompt_prose: Tug Valdez, a burly bald man with a thick black mustache, tattooed forearms and a sleeveless denim
+    vest, with a long whipping tail of braided lost leashes, collars and jingling dog tags trailing from his belt.
+    His leash tail lashes across the whole alley in a huge whipping loop that catches four rivals at once and binds
+    them back to back, collars cinching tight, tags flying.
+  jobs:
+    krea2-clerks: 81656
+- key: slime-lf-leash-l2-b
+  lane: krea2-clerks
+  entity: card-art
+  title: Walkies (L2, candidate b)
+  asset: slime-city/evolutions/merc-colossus-leash-desk@2
+  size: 832x1216
+  seed: 2612122
+  prompt_prose: Tug Valdez, a burly bald man with a thick black mustache, tattooed forearms and a sleeveless denim
+    vest, with a long whipping tail of braided lost leashes, collars and jingling dog tags trailing from his belt.
+    He drags a tangle of rivals hog-tied in braided leashes down the alley behind him like a dog walker with a pack,
+    whistling, a lost poodle riding on his shoulder.
+  jobs:
+    krea2-clerks: 81657
+- key: slime-lf-leash-l3-a
+  lane: krea2-clerks
+  entity: card-art
+  title: Retractable Mile (L3, candidate a)
+  asset: slime-city/evolutions/merc-colossus-leash-desk@3
+  size: 832x1216
+  seed: 2612123
+  prompt_prose: Tug Valdez, a burly bald man with a thick black mustache, tattooed forearms and a sleeveless denim
+    vest, with a long whipping tail of braided lost leashes, collars and jingling dog tags trailing from his belt.
+    He reels a struggling rival back down a mile of braided leash that stretches out of sight into the storm, hauling
+    hand over hand with veins bulging, dog tags blazing like sparks.
+  jobs:
+    krea2-clerks: 81658
+- key: slime-lf-leash-l3-b
+  lane: krea2-clerks
+  entity: card-art
+  title: Retractable Mile (L3, candidate b)
+  asset: slime-city/evolutions/merc-colossus-leash-desk@3
+  size: 832x1216
+  seed: 2612124
+  prompt_prose: Tug Valdez, a burly bald man with a thick black mustache, tattooed forearms and a sleeveless denim
+    vest, with a long whipping tail of braided lost leashes, collars and jingling dog tags trailing from his belt.
+    His leash tail has grown into a colossal braided serpent of leashes and collars that coils around him in the
+    rain, its tip snapping a rival out of the air while he flexes in the middle.
+  jobs:
+    krea2-clerks: 81659
+- key: slime-lf-unclaimed-a
+  lane: krea2-unclaimed
+  entity: card-art
+  title: The Unclaimed (fused form, candidate a)
+  asset: slime-city/cards/merc-colossus-unclaimed
+  size: 2048x896
+  seed: 2612125
+  prompt_prose: 'The Unclaimed, a colossal leviathan of lost property sprawled across five flooded alleys: a left
+    wing of a hundred open umbrellas, a giant clanking claw of keys, a chest of knotted socks with a glowing heart,
+    a towering snapping head made of gleaming gold, steel and porcelain dentures, and a whipping tail of braided
+    leashes and collars. It rears up and roars at the storm while rivals flee down every alley.'
+  jobs:
+    krea2-unclaimed: 81660
+- key: slime-lf-unclaimed-b
+  lane: krea2-unclaimed
+  entity: card-art
+  title: The Unclaimed (fused form, candidate b)
+  asset: slime-city/cards/merc-colossus-unclaimed
+  size: 2048x896
+  seed: 2612126
+  prompt_prose: 'Seen from street level, the five Lost and Found clerks have merged into one towering patchwork
+    giant of lost things: umbrella bat wings spread across the skyline, a claw of keys raised to strike, a heart
+    of socks glowing through its ribs, a jaw of a thousand chattering dentures and a leash tail lashing a tram off
+    its rails, lit by lightning and magenta neon.'
+  jobs:
+    krea2-unclaimed: 81661
+- key: slime-lf-unclaimed-c
+  lane: krea2-unclaimed
+  entity: card-art
+  title: The Unclaimed (fused form, candidate c)
+  asset: slime-city/cards/merc-colossus-unclaimed
+  size: 2048x896
+  seed: 2612127
+  prompt_prose: A monstrous lost-property dragon made of umbrellas, keys, socks, dentures and braided leashes crashes
+    through the roof of a flooded market hall, its denture jaws wide open, its umbrella wings blotting out the storm,
+    its sock heart blazing, while a lone rival raises a claim ticket in terror below.
+  jobs:
+    krea2-unclaimed: 81662
