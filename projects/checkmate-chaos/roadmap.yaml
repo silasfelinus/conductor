@@ -133,7 +133,7 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Implement variant-aware CPU"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T094237Z-checkmate-chaos-t008-b50cf63a
     claimed_at: '2026-12-06T09:42:37Z'
@@ -141,8 +141,10 @@ tasks:
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005, t-024]
-    note: >-
+    note: |-
       Stockfish only for compatible orthodox/960 positions; use authoritative variant legal-action generator and bounded search/evaluation over chess moves plus card use, discard and mandatory effects. Difficulty levels; CPU supports constructed and shared card formats, never gets private opponent information, unseen draw order or illegal privileges.
+
+      KR commit 53bc3d768018d1f47509c8ec2a2b27321a269270 adds three CPU levels for Classic/960, Constructed and Shared. Uses authoritative complete turns, per-card bounded target sampling, material/effect evaluation, reply beam, mandatory placement and exact rescue fallback. Projected own hand/public row only; hidden-state invariance and legal-turn fixtures added. Partial pending actual CI, full-match performance, difficulty balance and UI/transport integration. Return ready after green merge.
   - id: t-009
     milestone: m3
     title: "Implement asynchronous friend matches"

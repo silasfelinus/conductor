@@ -906,7 +906,7 @@ tasks:
   - id: t-034
     milestone: m6
     title: "Gen-2 2-h: The Lighthouse Hush"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -936,7 +936,9 @@ tasks:
       Original Lighthouse Hush art pass: Conductor commit 5c3bc9523dd7f3c9a9a09ec1fd3034864a87d789 adds private auto-submit Krea 2 request for painted lighthouse interior and Fresnel lens, runtime paths props/lighthouse-hush-interior.webp and props/lighthouse-fresnel-lens.webp. Kind Robots commit b14c1e9748c88e7d3abc529bc2f1cca8f1741b10 adds course-scoped backdrop and keyed lens hooks, preserving live beam, darkness, high contrast and missing-art fallback; tests verify paths and scope. Planned paired branch worker/save-the-plumber-t034-art-c7e19b. Scoped diff inspected; CI, render, keeper review, delivery and actual-art device QA pending. Partial task only, no production writes.
 
       Conductor #8484 merged ef9faa526f261931589aa031644ec35299ade82b after 17 green checks; original ArtJobs 81552 and 81553 now PENDING. KR #6631 merged e408a5a96ee596a437f6db532c9491f00c37e501 via another worker; exact head 40a18d45545dc7a6f98f858dfa867b99ac08ca0b passed maker gameplay, TypeScript, viewport and contract tests, but shared Arcade Cabinet Browser Contracts run 47597462814 failed Hedgehog Crossing special crossing 13. Branch janitor passed. Do not claim all CI green or course complete. Remaining art renders, keeper review, delivered art/device verification and shared cabinet retest. No production writes.
-    updated: '2026-12-06T09:44:00Z'
+
+      KR commit 9d5e2b3bf4f1ad51fe516a39dd9245991014e987 planned worker/save-the-plumber-t034-devices-b712d9 adds read-only Lighthouse original-art cabinet acceptance. Fetches existing DONE candidates 81552/286963 and 81553/286964 only; traces direct backdrop and keyed Fresnel lens visible canvas draws at 390/768/1440. Credential-free synthetic PR smoke and trusted-main originals; scoped three-file diff inspected, runtime CI pending. No keeper verdict, new renders or production writes. Partial t-034; visual review and approved delivery/live hash receipts remain.
+    updated: '2026-12-06T09:46:00Z'
     owner: worker
     claimed_by: 2026-12-06T094400Z-save-the-plumber-t034-b712d9
     claimed_at: '2026-12-06T09:44:00Z'

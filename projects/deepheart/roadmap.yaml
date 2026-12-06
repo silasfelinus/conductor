@@ -418,11 +418,11 @@ tasks:
   - id: t-026
     milestone: m7
     title: "Expand card families, hero/bestiary content, art and balance"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T094500Z-deepheart-t026-c58ab731
     claimed_at: '2026-12-06T09:45:00Z'
-    updated: '2026-12-06T09:45:00Z'
+    updated: '2026-12-06T09:46:00Z'
     stakes: reversible
     passes: 0
     depends_on: [t-022, t-023]
@@ -441,6 +441,8 @@ tasks:
       Partial increment: double Solo Delve hero roster from 6 to 12, with distinct ten-card decks and six existing non-mature cast paintings. Competitive-1 explicitly retains original six heroes in original order for seed/replay compatibility; existing solo hero starters unchanged. Current solo picker already reads expanded catalog. Added 72-run trace coverage and economy/conservation checks. KR branch worker/deepheart-t-026-a7c492e1 at 314b3ede. CI and browser QA pending. Return ready after verified merge; further competitive expansion, content, art and balance remain.
 
       Kind Robots #6644 merged as 4453fd8ac1bd737c18a9c77dad78feab5abf4a13 after all nine PR workflows passed on 6b43c1e81ad0806bda000a4d764e0367ac3bd657. Solo Delve now has twelve heroes and 39 monsters with expanded economy regression coverage. Competitive content and remaining art, cards and balance stay in scope.
+
+      Partial increment: new server-created competitive online matches select delve-competitive-2, 12 heroes and 39 existing illustrated monsters. Shared resolver dispatches saved content version, preserving legacy delve-1. Added 12 expanded 2-4 seat simulations and compatibility assertions alongside 36 legacy traces. KR branch worker/deepheart-t-026-c58ab731 at b6164eef. CI pending; local CPU content resolver, card/encounter expansion and rendered QA remain. Return ready after verified merge.
 
   - id: t-027
     milestone: m7
