@@ -389,6 +389,73 @@ tasks:
   updated: '2026-09-08T02:31:10Z'
   implementation_pr: 'silasfelinus/kind_robots#2505'
 
+- id: t-027
+  milestone: m5
+  title: 'Fix SSR hydration mismatches on shared shell pages'
+  status: ready
+  owner: null
+  passes: 0
+  stakes: reversible
+  note: >-
+    Source: scheduled kindrobots.org visual audit 2026-12-06 (design-fidelity lens, docs/agents/frontend-verification.md). Console logs 'Hydration completed but contains mismatches.' on /, /about, /giving, /sanctuary, /navigation, /register, /cart, /privacy and /play/memory at 390 and 1440 widths. Likely shared shell/header state that differs between server and client (auth/user avatar, time, random). Find the cause, wrap client-only parts in <ClientOnly> or defer them to onMounted, and verify in the browser console that the warning is gone.
+  claimed_by: null
+  updated: '2026-12-06T00:00:00Z'
+- id: t-028
+  milestone: m5
+  title: "Shorten 3-7s 'Building Kind Robots' loader on direct page loads"
+  status: ready
+  owner: null
+  passes: 0
+  stakes: reversible
+  note: >-
+    Source: scheduled kindrobots.org visual audit 2026-12-06 (design-fidelity lens, docs/agents/frontend-verification.md). Every direct load shows the full-screen loader for 3-5s (/play/aquarium is about 7s) before content appears. This was measured through the sandbox proxy, so confirm the real-world time first. Render the shell and page splash immediately and hydrate heavy stores in the background, or dismiss the loader when the first meaningful paint is ready.
+  claimed_by: null
+  updated: '2026-12-06T00:00:00Z'
+- id: t-029
+  milestone: m5
+  title: 'Design-fidelity pass: replace generic line icons with illustrated art on Giving, Cart and Navigation'
+  status: ready
+  owner: null
+  passes: 0
+  stakes: reversible
+  note: >-
+    Source: scheduled kindrobots.org visual audit 2026-12-06 (design-fidelity lens, docs/agents/frontend-verification.md). /giving uses generic line icons (heart, cart, gift, rocket) over text-heavy cards. The empty /cart state uses a small cart icon. /navigation tiles overlay small glyph badges on the art. Replace them with bespoke illustrated art or remove them. Cut /giving's explanatory copy down and move the detail into the tutorial sidebar.
+  claimed_by: null
+  updated: '2026-12-06T00:00:00Z'
+- id: t-030
+  milestone: m5
+  title: 'Design-fidelity pass: game-console menus for Chessweeper setup and Register'
+  status: ready
+  owner: null
+  passes: 0
+  stakes: reversible
+  note: >-
+    Source: scheduled kindrobots.org visual audit 2026-12-06 (design-fidelity lens, docs/agents/frontend-verification.md). The /play/chessweeper setup is a column of native <select> dropdowns plus a rules paragraph, which reads as a web form rather than a game menu. Replace it with illustrated, focusable console-style choice tiles and move the rules into the tutorial sidebar. /register has a mismatched 'Pick a / username.' heading (mixed size and weight) and plain form buttons; restyle it as a splash with an art-led choice.
+  claimed_by: null
+  updated: '2026-12-06T00:00:00Z'
+- id: t-031
+  milestone: m5
+  title: 'Design-fidelity pass: home and Mandarin Tutor read as scrolling webpages'
+  status: ready
+  owner: null
+  passes: 0
+  stakes: reversible
+  note: >-
+    Source: scheduled kindrobots.org visual audit 2026-12-06 (design-fidelity lens, docs/agents/frontend-verification.md). The home page is a long scrolling card feed, and Mandarin Tutor's landing is text cards with no splash art. Give each a composed one-screen art-first splash with the menu in the header, keeping only bounded internal panes scrollable. Check 390, 768 and 1440 widths.
+  claimed_by: null
+  updated: '2026-12-06T00:00:00Z'
+- id: t-032
+  milestone: m5
+  title: 'Add per-game <title> for Bespoke Abode and Superfamous'
+  status: ready
+  owner: null
+  passes: 0
+  stakes: reversible
+  note: >-
+    Source: scheduled kindrobots.org visual audit 2026-12-06 (design-fidelity lens, docs/agents/frontend-verification.md). /play/bespoke-abode and /play/superfamous fall back to the generic 'Kind Robots' tab title, unlike the other games. Add useHead titles to both.
+  claimed_by: null
+  updated: '2026-12-06T00:00:00Z'
+
 milestones:
 - id: m1
   title: Task language + presentation model
