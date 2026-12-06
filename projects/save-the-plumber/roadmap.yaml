@@ -1020,7 +1020,7 @@ tasks:
   - id: t-037
     milestone: m6
     title: "Gen-2 2-castle: Tidal Drydock"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 2026-12-06T072500Z-save-the-plumber-t037-e512a7
     claimed_at: '2026-12-06T07:25:00Z'
@@ -1049,7 +1049,9 @@ tasks:
       Conductor commit e3075393fb3335b6766f64e0ce3815fc451e7f0f requests hull timber texture and Hull Roll cabin interior. Existing stage and Captain Barnaclejack jobs 38624, 38661, 38662, 38961 are already marked done in art-prompts; do not regenerate. KR commit c77592aa0317f12c31784f3e02dc57347c7ac2d1 scopes hull texture to the two secret rooms and rotates the cabin backdrop with actual gravity reversal, preserves fallback and high contrast, tests exact room bounds and art paths. Planned paired worker/save-the-plumber-t037-art-a1c7e9 branch. Scoped diff inspected; runtime CI, render review/delivery, actual-art device QA and continuous first-clear replay remain. Partial t-037, no production write.
 
       Kind Robots #6657 merged as 41fb0d670ca7cdc8bcab81f41e922756c825fe33 after the final-head PR workflows passed. The Drydock artwork hooks preserve Moonpool and Lighthouse integrations. Original art delivery, device acceptance and continuous first-clear replay remain.
-    updated: '2026-12-06T07:25:00Z'
+
+      KR commit 507e99c7776898c7880316bcd0d5d79bdc9ddeab planned worker/save-the-plumber-t037-first-visit-e512a7 adds continuous real-input first-visit Drydock replay from normal campaign spawn with traveling Gurgle. Autopilot and demo disabled; predictive input generation on the approach and phase-aware captain controller feed ordinary input frames without teleportation, immunity or direct boss damage. Asserts clear, all four phase values, Tidecoat acquired during flood and final checkpoint. Reports ticks, deaths, furthest/final coordinates and phase evidence. Existing local fixture tests preserved. Scoped one-file diff inspected; runtime CI pending, no measured continuous result yet. Partial t-037; original artwork review, delivery and device evidence remain.
+    updated: '2026-12-06T07:27:00Z'
   - id: t-038
     milestone: m6
     title: "Gen-2 Tideglass Marina: world integration and acceptance"

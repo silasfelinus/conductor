@@ -192,7 +192,7 @@ tasks:
   - id: t-014
     milestone: m5
     title: "Build designed launcher and register project surfaces"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T072943Z-checkmate-chaos-t014-2f93be41
     claimed_at: '2026-12-06T07:29:43Z'
@@ -206,6 +206,8 @@ tasks:
       KR commit 46171cbe5f974e299ae6b5610f92299c5a512a3e adds admin-only image-led launcher, local Classic/960 playable board preview, handoff/rotation, in-memory resume, 160-card filterable gallery and shared choice-hand contract coverage. Partial: final art, all modes, Play/project registration, dashboard pin, persistent saves and device verification remain. Return ready after merge. No public release.
 
       KR #6615 merged a0a4a1ac15a47feff96d78894a4b1e9929a3602b. Private launcher and local preview merged; ten premerge checks green. Final art, mode wiring, project registration and rendered QA remain.
+
+      KR commit fe9979292e720df29d26b44c719920c8cd02b618 enables a private playable local Constructed starter-deck match from the launcher, with legal card choices and board preview, private handoff, discard/skip, promotion and placement, rotation and in-memory resume. Tests extend constructed fixtures. Partial launcher scope: remaining modes and options, final artwork, public/project registration and device verification remain. Return ready after green merge.
     implementation_pr: 'silasfelinus/kind_robots#6615'
   - id: t-015
     milestone: m5

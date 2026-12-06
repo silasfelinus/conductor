@@ -296,11 +296,11 @@ tasks:
   - id: t-019
     milestone: m4
     title: "Add daily, weekly and evergreen quests through the shared quest board"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T072800Z-deepheart-t019-5c71b8f2
     claimed_at: '2026-12-06T07:28:00Z'
-    updated: '2026-12-06T07:28:00Z'
+    updated: '2026-12-06T07:29:33Z'
     playtest_iteration: true
     passes: 0
     stakes: reversible
@@ -314,6 +314,8 @@ tasks:
       Partial increment: title-screen Quests button opens Lantern Ledger with shared kr-quest-board, native accessible bounded dialog, explicit Close/Escape and internal scrolling only. Existing 13 Classic Solo quests and claimable stars now reachable; static wiring assertions added to verifyQuests. Minimal independent title insertion avoids online draft overlap. KR branch worker/deepheart-t-019-90d3af61 at fc18a8d1; CI and real viewport QA pending. Return ready after verified merge; new-mode quest coverage remains.
 
       Kind Robots #6648 merged as e96c6332818598283ab697e72241bb9fcab731d2; all 9 PR workflows passed on 5df6e6118e3d4029ecfed450fe74436eb1df2d9d. Classic Solo quest board is reachable from the title screen. New-mode quests and rendered viewport QA remain.
+
+      Partial increment: six new quests for Solo Delve and Versus CPU, persisted forward-transition fight/victory/completion counters, no duplicate credit on unchanged saves/replay/resume, and shared quest board copy update. Existing 13 quests preserved. KR branch worker/deepheart-t-019-5c71b8f2 at 265b86a6. CI pending. Online match quest attribution and rendered QA remain; return ready after verified merge.
 
   - id: t-020
     milestone: m5
