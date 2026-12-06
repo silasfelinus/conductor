@@ -865,11 +865,11 @@ tasks:
   - id: t-053
     milestone: m6
     title: "Shared authenticated online match service and reconnect"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T205900Z-couch-t053-6e7b42d9
     claimed_at: '2026-12-06T20:59:00Z'
-    updated: '2026-12-06T20:59:00Z'
+    updated: '2026-12-06T21:02:00Z'
     stakes: reversible
     passes: 0
     depends_on: [t-050]
@@ -893,6 +893,8 @@ tasks:
       Added isolated MariaDB CI workflow replaying migrations and exercising actual Prisma match persistence with distinct fixture accounts, friend policy, duplicate concurrent commands, hidden-state projection, stale revisions, persisted CPU interruption/recovery, rematch and account purge. Exact scratch DSN guard prevents production execution. Fixed invitation/deletion race by locking all participant accounts in stable order. Branch worker/game-of-captains-t-053-e83b7a91 at 32a7bc0c. CI pending; HTTP authenticated integration and rendered client acceptance remain. Return ready after verified merge, not done.
 
       Kind Robots #6662 merged as b4791d190b43835cab588cfaee3ba14bc0c80a4c after all 10 final-head workflows passed. Disposable MariaDB match lifecycle and participant locks passed. Authenticated HTTP and rendered acceptance remain.
+
+      Added loopback H3 integration using actual online-match HTTP handlers, real signed fixture JWTs and disposable MariaDB; anonymous, outsider, forged identity, friend policy, mixed seats, duplicate requests, stale revisions, filtered reconnect and inbox, resign and rematch. Expanded CI triggers and added workflow step. Kind Robots branch worker/game-of-captains-t-053-6e7b42d9 at 06be611f80a0830b7b4edc6e8a942b7d8489dc21. CI and deployed client acceptance remain; return ready after verified merge unless scope fully verified.
 
   - id: t-054
     milestone: m6

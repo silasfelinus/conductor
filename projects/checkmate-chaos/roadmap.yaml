@@ -211,7 +211,7 @@ tasks:
   - id: t-014
     milestone: m5
     title: "Build designed launcher and register project surfaces"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T205928Z-checkmate-chaos-t014-8af37c19
     claimed_at: '2026-12-06T20:59:28Z'
@@ -229,6 +229,8 @@ tasks:
       KR commit fe9979292e720df29d26b44c719920c8cd02b618 enables a private playable local Constructed starter-deck match from the launcher, with legal card choices and board preview, private handoff, discard/skip, promotion and placement, rotation and in-memory resume. Tests extend constructed fixtures. Partial launcher scope: remaining modes and options, final artwork, public/project registration and device verification remain. Return ready after green merge.
 
       KR #6666 merged e350941f1685d74f4737c3f07969d34e95c2f21d after all nine latest-head checks passed and branch janitor succeeded. Starter Constructed graphical local preview delivered. Other modes, final art and project registration, device QA remain.
+
+      KR commit 8fc1cb1b35e64224906dc240bedfc6b9b097720e maps all 215 DONE ArtJob/ArtImage receipts to exact runtime paths, adds admin-only fixed-ID preview thumbnail lookup reusing existing signed gallery capabilities, and binds collection/booster art to that lookup with static fallback. Unique ID/path and catalog/ending/encounter mapping tests added. Partial launcher task: final launcher and board bindings, full-resolution delivery, project registration and rendered QA remain. No production request or public visibility change.
     implementation_pr: 'silasfelinus/kind_robots#6666'
   - id: t-015
     milestone: m5
