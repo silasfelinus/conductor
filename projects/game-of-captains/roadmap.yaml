@@ -865,11 +865,8 @@ tasks:
   - id: t-053
     milestone: m6
     title: "Shared authenticated online match service and reconnect"
-    status: review
-    owner: worker
-    claimed_by: 20261206T205900Z-couch-t053-6e7b42d9
-    claimed_at: '2026-12-06T20:59:00Z'
-    updated: '2026-12-06T21:02:00Z'
+    status: ready
+    updated: '2026-12-06T21:16:00Z'
     stakes: reversible
     passes: 0
     depends_on: [t-050]
@@ -896,13 +893,12 @@ tasks:
 
       Added loopback H3 integration using actual online-match HTTP handlers, real signed fixture JWTs and disposable MariaDB; anonymous, outsider, forged identity, friend policy, mixed seats, duplicate requests, stale revisions, filtered reconnect and inbox, resign and rematch. Expanded CI triggers and added workflow step. Kind Robots branch worker/game-of-captains-t-053-6e7b42d9 at 06be611f80a0830b7b4edc6e8a942b7d8489dc21. CI and deployed client acceptance remain; return ready after verified merge unless scope fully verified.
 
+      Kind Robots #6700 merged as 85b1b175ef273ed44a071533e4ea6bb2c4b87b51 after all nine exact-head workflows passed, including real MariaDB authenticated HTTP routes. Deployed client acceptance remains; return ready per handoff.
+
   - id: t-054
     milestone: m6
     title: "Space Couch launcher, local CPU and illustrated expedition board"
-    status: review
-    owner: worker
-    claimed_by: 20261206T115800Z-couch-t054-b2f83a91
-    claimed_at: '2026-12-06T11:58:00Z'
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-050, t-051, t-052]
@@ -920,7 +916,9 @@ tasks:
       Kind Robots #6664 merged as 5a101b153a9fe80928766b6e02f5ce9a2807a82b after all twelve final-head workflows passed, including full adversarial voyages. Tutorial, comfort controls and achievements are implemented. Deck review, module art and rendered acceptance remain.
 
       Kind Robots #6683 at 7ad63e66: admin-only expedition deck inspector with all eight decks, rules/art/provenance, filters, local per-account review markers, and authenticated per-card/art/general Conductor Todo submissions. Canonical target validation contract tests added. Conductor #8500 at f5da0917: ten exact module art requests, private candidates, no render receipts claimed. Both PRs pending CI; promote after canonical review. Actual curation, runtime module art and rendered acceptance remain; return ready after verified merges, not done.
-    updated: '2026-12-06T12:04:00Z'
+
+      Verified Kind Robots #6683 merged 72e1383755ac35957df484a6d5ed1e10ffbf435f with all 17 exact-head workflows green including branch janitor, and Conductor #8500 merged b5aeeae3062235285d4a2c5b9e34d33d5b067c16 with all three workflows green. Admin expedition review and ten module art requests delivered; actual module art curation, wiring and rendered acceptance remain. Return ready.
+    updated: '2026-12-06T21:17:00Z'
 
   - id: t-055
     milestone: m6
