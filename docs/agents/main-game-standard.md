@@ -172,6 +172,8 @@ Audit each applicable row once against actual main/runtime evidence: Met, Partia
 
 Handoff requires all applicable rows verified, finite original build/art/content/QA resolved, no missing required render receipts or runtime bindings, or known critical/high defects, and inspectable automated run evidence. Include available device evidence; unavailable live or physical-device observations transfer to playtest. Then use the existing playtest/normal and master-issue procedure. Do not require a human verdict first. Do not deploy/publish automatically. Preserve explicit prior owner waivers; no new exceptions without owner approval. Do not automatically reopen projects already in playtest.
 
+Optional machine-checked evidence: a roadmap may declare a top-level `game_standard:` block with `sidebar_entry` (tutorial sidebar registration path), `delivered_art` (delivered raster image URLs/paths, never SVG), `endings` (authored count, at least 1), `achievements` (at least 12; a documented owner exception goes in `achievements_exception`) and `save_store_key` (persisted progress key). When present, `scripts/playtest_readiness.py` validates it; gaps hold only that project's master-issue handoff and are reported by `validate_roadmaps.py` and `sync_playtest_master_issues.py` without failing the whole sync. Absent blocks keep today's task-state check.
+
 ## Active project acceptance ownership
 
 Existing scopes to reconcile, not another task ledger. Live roadmaps own task state, dependencies and claims.

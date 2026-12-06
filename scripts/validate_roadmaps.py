@@ -50,11 +50,11 @@ import yaml
 
 try:
     from project_lifecycle import PROJECT_LIFECYCLE_STATUSES, load_project_overrides
-    from playtest_readiness import playtest_readiness_errors
+    from playtest_readiness import game_standard_errors, playtest_readiness_errors
     from sync_playtest_master_issues import explicitly_waived_owner_playtest
 except ModuleNotFoundError:  # imported as scripts.validate_roadmaps in pytest
     from scripts.project_lifecycle import PROJECT_LIFECYCLE_STATUSES, load_project_overrides
-    from scripts.playtest_readiness import playtest_readiness_errors
+    from scripts.playtest_readiness import game_standard_errors, playtest_readiness_errors
     from scripts.sync_playtest_master_issues import explicitly_waived_owner_playtest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -164,6 +164,9 @@ def main() -> int:
             for problem in readiness_errors:
                 print(f"playtest readiness failed for {slug}: {problem}", file=sys.stderr)
                 ok = False
+            # Opt-in evidence gaps hold only this project's handoff; report, don't fail CI.
+            for gap in game_standard_errors(data):
+                print(f"warning: playtest handoff held for {slug}: {gap}", file=sys.stderr)
 
         raw_kind = override.get("kind") or data.get("kind")
         if raw_kind is not None and str(raw_kind) not in VALID_PROJECT_KINDS:
