@@ -1,0 +1,14 @@
+version: 1
+project: conductor
+task: t-217
+operation: done
+owner: worker
+session: 2026-12-06T094900Z-t217-rb3k
+verify_pr: silasfelinus/conductor#8497
+note: >-
+  conductor#8497 merged fe746bcc300a5d9ee357af4003fd8a5b9304bf2c from exact head c05886f2 after
+  22/22 checks succeeded (including the new "Reject unexplained roadmap task status rollbacks"
+  step in Validate roadmap YAML). scripts/check_roadmap_status_rollback.py fails a PR whose roadmap
+  moves a task backward while carrying only main's note or an older piece of it; a same-PR
+  task-event or new note text explains a deliberate move. Nine unit tests; 0 false positives on
+  289 recent main roadmap commits. Full scope delivered.
