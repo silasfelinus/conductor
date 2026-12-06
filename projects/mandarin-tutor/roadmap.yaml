@@ -644,11 +644,12 @@ tasks:
   - id: t-032
     milestone: m5
     title: "Fix missing v2 card image (404) and guest 401 on /api/mandarin/points"
-    status: ready
-    owner: null
+    status: claimed
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
       Source: scheduled kindrobots.org visual audit 2026-12-06 (design-fidelity lens, docs/agents/frontend-verification.md). Production /play/mandarin requests /images/mandarin-tutor/cards/v2/1f4435266e40f0d51afd89c2.webp (HSK1 的 card, art-manifest.json) and gets 404. The file isn't in the kind_robots repo either. Re-render/upload it or drop the entry from the manifest until it exists. For signed-out visitors the page also calls /api/mandarin/points, which returns 401 and logs a console error. Skip the call for guests, or return an empty result.
-    claimed_by: null
-    updated: '2026-12-06T00:00:00Z'
+    claimed_by: 2026-12-06T145200Z-mandarin-t032-g0gn
+    updated: '2026-12-06T14:46:40Z'
+    claimed_at: '2026-12-06T14:46:40Z'
