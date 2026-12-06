@@ -133,7 +133,7 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Implement variant-aware CPU"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005, t-024]
@@ -321,18 +321,17 @@ tasks:
   - id: t-024
     milestone: m2
     title: "Implement shared public three-card format"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261206T071238Z-checkmate-chaos-t024-bfd8e4c9
     claimed_at: '2026-12-06T07:12:38Z'
-    updated: '2026-12-06T07:12:38Z'
+    updated: '2026-12-06T08:05:00.971Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
-    note: |-
-      Shared uses a single versioned curated deck and visible ordered row of three stable card instances, independent of ownership. Active seat may play at most one card before its required normal chess move, or skip; no private discard action. After legal turn commit replace only played slot with next seeded draw and keep both unplayed instances and positions unchanged for opponent. Skip leaves row unchanged. Active effects move out of draw/discard until retired, recycle discard deterministically when needed, empty slot if no card available. Public row, counts and active effects but never expose future deck order/RNG; illegal or stale turn never consumes a card or reveals next draw. Shared state, terminal detection, replay, AI legal action enumeration and server projections reuse variant engine, not a second rules implementation. Test same card IDs in different instances, persistent slots, both colors, expiry, deck exhaustion, replay, invalid plays and hidden future order.
+    note: >-
+      Shared uses a single versioned curated deck and visible ordered row of three stable card instances, independent of ownership.
 
-      KR commit a00fa409c08a558ccf1c1483089fe7a799c62597 adds versioned curated 36-instance shared pool, stable public row, exact played-slot replacement, atomic stale-ply/ownership rejection, deterministic discard recycling and active effect expiry, full-state adjudication and replay, filtered public projection and CI fixtures. Verify all latest-head checks and scope before closure; CPU, graphical console and transport integration are downstream. No deployment.
+      Full history: projects/checkmate-chaos/HISTORY.md#t-024
   - id: t-025
     milestone: m3
     title: "Build local pass-and-play on one device"

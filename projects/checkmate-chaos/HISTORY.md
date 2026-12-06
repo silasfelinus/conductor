@@ -98,3 +98,13 @@ KR commit 368a94f5665740e2e2775bf5e29513a8bc4ed620 adds CI fixtures seeking comp
 
 Kind Robots #6650 merged as 00a0faba691c3749261d51eb5f59a72115c970c5; all 9 PR workflows passed on adbb7b55c181ab57e71aed70903e9584b60bd830. Complete variant-engine catalog coverage passed for 160 cards in both colors, including legal completion, rollback, king safety and deterministic replay. Shared and broad balance/performance remain downstream.
 <!-- note:end t-004 -->
+
+## t-024 — Implement shared public three-card format
+
+<!-- note:begin t-024 -->
+Shared uses a single versioned curated deck and visible ordered row of three stable card instances, independent of ownership. Active seat may play at most one card before its required normal chess move, or skip; no private discard action. After legal turn commit replace only played slot with next seeded draw and keep both unplayed instances and positions unchanged for opponent. Skip leaves row unchanged. Active effects move out of draw/discard until retired, recycle discard deterministically when needed, empty slot if no card available. Public row, counts and active effects but never expose future deck order/RNG; illegal or stale turn never consumes a card or reveals next draw. Shared state, terminal detection, replay, AI legal action enumeration and server projections reuse variant engine, not a second rules implementation. Test same card IDs in different instances, persistent slots, both colors, expiry, deck exhaustion, replay, invalid plays and hidden future order.
+
+KR commit a00fa409c08a558ccf1c1483089fe7a799c62597 adds versioned curated 36-instance shared pool, stable public row, exact played-slot replacement, atomic stale-ply/ownership rejection, deterministic discard recycling and active effect expiry, full-state adjudication and replay, filtered public projection and CI fixtures. Verify all latest-head checks and scope before closure; CPU, graphical console and transport integration are downstream. No deployment.
+
+Kind Robots #6658 merged as 3cc2d1b7858b430d485e770446a1181b75ee632e after all nine final-head workflows passed. Shared's seeded public row, exact slot replacement, legal-turn enumeration, hidden deck, expiry, terminal state and replay contracts are implemented. CPU, UI and transport remain downstream.
+<!-- note:end t-024 -->
