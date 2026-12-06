@@ -1,31 +1,31 @@
 {
-  "generated_at": "2026-12-05T20:40:39.807050+00:00",
+  "generated_at": "2026-12-06T07:47:32.993560+00:00",
   "summary": {
-    "status": "clean",
+    "status": "semantic-review-upcoming",
     "roadmap_errors": 0,
-    "roadmap_warnings": 31,
+    "roadmap_warnings": 30,
     "project_forward_drift": 0,
     "project_reverse_orphans": 0,
     "project_unresolved": null,
     "openai_scheduled_agent_overdue": true,
     "openai_scheduled_agent_authoritative": false,
     "intent_review_due": false,
-    "intent_review_upcoming": false
+    "intent_review_upcoming": true
   },
   "openai_scheduled_agent": {
     "overdue": true,
     "last_activity": "2026-10-25T01:09:44+00:00",
-    "hours_since": 1003.52,
+    "hours_since": 1014.63,
     "stale_hours": 6.0,
     "marker": "openai-scheduled-",
     "note": "Legacy git diagnostic only: OPENAI-SCHEDULED-HEARTBEAT.json and coordination markers do not determine ChatGPT scheduler health. Native ChatGPT task metadata is authoritative for scheduler liveness."
   },
   "intent_review": {
     "due": false,
-    "upcoming": false,
+    "upcoming": true,
     "last_report": "INTENT-AUDIT-2026-12-04.md",
-    "days_since": 1,
-    "days_until_due": 2.0,
+    "days_since": 2,
+    "days_until_due": 1.0,
     "stale_days": 3.0,
     "failed_attempt": null
   },
@@ -35,21 +35,21 @@
     "unresolved": null
   },
   "roadmap_audit": {
-    "generated_at": "2026-12-05T20:40:39.807054+00:00",
+    "generated_at": "2026-12-06T07:47:32.993568+00:00",
     "summary": {
       "roadmaps": 103,
       "active_projects": 7,
       "continuous_projects": 15,
       "playtest_projects": 16,
-      "tasks": 3530,
-      "ready": 232,
-      "waiting": 157,
+      "tasks": 3538,
+      "ready": 215,
+      "waiting": 153,
       "needs_human": 32,
-      "in_progress": 8,
-      "done": 2927,
+      "in_progress": 21,
+      "done": 2942,
       "errors": 0,
-      "warnings": 31,
-      "info": 133
+      "warnings": 30,
+      "info": 134
     },
     "errors": [],
     "warnings": [
@@ -93,7 +93,7 @@
         "code": "STALE_IN_PROGRESS",
         "project": "dead-air",
         "task": "t-003",
-        "message": "Task has remained review for 20 days."
+        "message": "Task has remained review for 21 days."
       },
       {
         "severity": "warning",
@@ -121,7 +121,7 @@
         "code": "STALE_IN_PROGRESS",
         "project": "interface-vision",
         "task": "t-143",
-        "message": "Task has remained review for 7 days."
+        "message": "Task has remained review for 8 days."
       },
       {
         "severity": "warning",
@@ -142,7 +142,7 @@
         "code": "STALE_IN_PROGRESS",
         "project": "interface-vision",
         "task": "t-156",
-        "message": "Task has remained review for 17 days."
+        "message": "Task has remained review for 18 days."
       },
       {
         "severity": "warning",
@@ -213,13 +213,6 @@
         "project": "memory-dungeon",
         "task": "t-029",
         "message": "status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed."
-      },
-      {
-        "severity": "warning",
-        "code": "IN_PROGRESS_WITHOUT_TIMESTAMP",
-        "project": "playbook-kit",
-        "task": "t-026",
-        "message": "Claimed/review task has no parseable updated timestamp."
       },
       {
         "severity": "warning",
