@@ -20,10 +20,10 @@ import yaml
 
 try:
     from project_lifecycle import load_project_overrides
-    from playtest_readiness import playtest_readiness_errors, pending_agent_owned_task_ids
+    from playtest_readiness import game_standard_errors, playtest_readiness_errors, pending_agent_owned_task_ids
 except ModuleNotFoundError:
     from scripts.project_lifecycle import load_project_overrides
-    from scripts.playtest_readiness import playtest_readiness_errors, pending_agent_owned_task_ids
+    from scripts.playtest_readiness import game_standard_errors, playtest_readiness_errors, pending_agent_owned_task_ids
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "[FLAGGED FOR HUMAN TESTING] "
@@ -90,6 +90,13 @@ def eligible_issues(overrides: dict, masters: dict, roadmaps_dir: Path) -> tuple
             errors = []
         for problem in errors:
             problems.append(f"{slug}: {problem}")
+        # Opt-in main-game-standard evidence is a per-project blocker: hold this
+        # handoff without failing the whole sync (conductor/t-218).
+        evidence_gaps = game_standard_errors(roadmap)
+        for gap in evidence_gaps:
+            print(f"PLAYTEST HANDOFF HELD {slug}: {gap}", file=sys.stderr)
+        if evidence_gaps:
+            continue
         if not any(problem.startswith(f"{slug}:") for problem in problems):
             changes.append((slug, int(match.group(1))))
     return changes, problems
