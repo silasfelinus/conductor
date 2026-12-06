@@ -922,3 +922,13 @@ Actual 76-card catalog now bound to shared MatchRules adapter, with visible card
 
 Verified KR PR #6559 merged and all 11 latest-head implementation workflows completed successfully; branch janitor succeeded. Scoped rules and regression suite landed. Final art, balance, UI and transport remain separate tasks.
 <!-- note:end t-052 -->
+
+## t-047 — Add daily, weekly and evergreen quests through the shared quest board
+
+<!-- note:begin t-047 -->
+Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests. Non-arcade games..." (the message ended there). Not a handoff blocker: it rides as playtest iteration. Shared layer shipped in kind_robots#6361: quest books register in kind_robots utils/quests/registry.ts, games report metrics through stores/questStore.ts `record`, and `<kr-quest-board game="<slug>">` shows today, this week and any time with claimable quest stars. Days and weeks reset at midnight Pacific, weeks on Monday. Prom of Doom and Every Villain Tactics are the reference adoptions. This game already keeps an account save through its own route, so the shared save does not apply; moving that route onto server/utils/gameSaves.ts is optional tidy-up, not part of this task. Quests: write a book of at least four daily, four weekly and five evergreen quests in the game's own voice, report each metric from a real player action exactly once, make sure the quest progress key is carried by the game's account save, mount the board on the front screen and add the game to verifyQuests.
+
+Implemented 13 shared quests, guarded Classic Solo action metrics, bounded launcher quest board, and optional quest snapshots in the revision-guarded account and portable backup. Legacy backups preserve device quest progress. Added shared quest verification. Branch worker/game-of-captains-t-047-91d4e7b2 at b8e89a68; CI and viewport verification pending. Do not close before review.
+
+KR #6633 squash-merged as 8af775b7f9f83e0c87e20840f598506ba99e44c4. All 11 latest-head implementation workflows completed success (including TypeScript, layout, contract tests, adversarial voyages), plus successful branch janitor. Thirteen quest definitions, action metrics, board and portable/account progress backup delivered. No pre-merge visual preview exists on self-hosted production; final rendered verification belongs to t-057. No deployment claimed. Learning: shared quest board must not add a second scroll owner; layout contract caught this and repair passed.
+<!-- note:end t-047 -->
