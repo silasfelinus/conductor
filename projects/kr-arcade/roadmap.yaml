@@ -1721,21 +1721,18 @@ tasks:
   - id: t-105
     milestone: m8
     title: "Hedgehog Crossing depth slice 4: Endless and together"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T210300Z-kr-arcade-t105-36fba927
     claimed_at: '2026-12-06T21:03:00Z'
-    updated: '2026-12-06T21:03:00Z'
+    updated: '2026-12-06T21:08:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-104
-    note: >-
-      CABINETS.md section 16, Hedgehog Crossing (Frogger riff), slice 4 of 4: Endless and together. The
-      upgrade is "The Long Way Home". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's
-      section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the
-      top applies. Code: kind_robots utils/arcade/games/ (registry slug hedgehog-crossing). Silas, 2026-10-11:
-      "I need an assessment done of the other arcade games. I want the same level of quality improvements,
-      they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: |-
+      CABINETS.md section 16, Hedgehog Crossing (Frogger riff), slice 4 of 4: Endless and together. The upgrade is "The Long Way Home". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug hedgehog-crossing). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+      KR worker/kr-arcade-t105-modes-36fba927 at 1630166a implements Endless Hedgerow from seeded mixed 36-row sections, date-seeded Daily with separate board key via existing score APIs, Classic board, shared-world 2–4 seat co-op with separate parade/hop state, persistent per-crossing medals and regional medal UI. Registry maxPlayers and description updated. Added deterministic daily, save isolation and independent seat input assertions. Exact-head checks and actual browser acceptance still needed; full-run mode QA, regional medal validation, games.yaml update and any remaining mechanics must be verified before done. No deployment performed.
 
   - id: t-106
     milestone: m8
