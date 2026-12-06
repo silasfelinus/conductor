@@ -126,16 +126,18 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Implement the psychic read protocol and prove it leaks nothing"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261206T2251Z-superfamous-t005-31f9c2
     claimed_at: '2026-12-06T22:51:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003]
-    note: >-
+    note: |-
       Two-phase commit per DESIGN-BRIEF.md: everyone seals in phase A, readers see one opponent's sealed tokens and adjust at once in phase B from the same snapshot, a timeout keeps the phase A bid. Adversarial tests: an ordinary player never receives hidden data, a reader never sees another reader's adjustment or any Plot Armor, several psychics resolve in one extra step, and rounds without a read stay single-step.
-    updated: '2026-12-06T22:51:00Z'
+
+      KR worker/superfamous-t-005-31f9c2 head 4b31535a. Host-issued round-and-seat-bound read-timeout journal event equals explicit keep-original, preserves already staged responses, rejects late/duplicate/nonreader timeouts. Local 60-second countdown starts only when private read is exposed, resets on reload or hotseat handoff, cleans up on view change. Added simultaneous-reader equality, original Armor and token conservation, stale/duplicate command rejection, and natural starter-hand-to-form-2 journal replay fixtures. Existing ordinary/Checkmate/Fateweaver privacy tests and no-read one-step behavior retained. Async server authentication/deadline and device QA explicitly remain t-017/t-024. Assess t-005 closure after green merge; no live deployment or browser QA claimed.
+    updated: '2026-12-06T22:54:00Z'
   - id: t-006
     milestone: m2
     title: "Run the bot simulation, tune and report"
