@@ -1,0 +1,42 @@
+# Lighthouse Hush t-034: painted interior and Fresnel lens for the existing course.
+# Runtime: /images/arcade/save-the-plumber/props/<key>.webp (LIGHTHOUSE_ART).
+# Existing beam, timed steps, darkness and high-contrast fallbacks stay authoritative.
+# No renders, keeper verdicts or media installation claimed.
+round: save-the-plumber-lighthouse-hush
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 100
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: lighthouse-hush-interior
+  entity: prop
+  title: Lighthouse Hush painted interior
+  size: 1344x768
+  seed: 83341
+  negative: text, letters, logo, watermark, interface, people, characters, creatures, foreground obstacles, beam
+    overlays, photorealism, collage, panels, border
+  prompt_prose: Wide hand-painted storybook platformer backdrop inside an old seaside lighthouse at blue hour.
+    Curved salt-weathered pale stone walls, copper pipes, distant amber oil lamps, brass lens workshop details,
+    small windows with a dark turquoise sea beyond, gently eerie and inviting. Flat side-on stage composition,
+    no foreground collision geometry, low contrast in the center where the heroine and live beam cues appear,
+    warm amber and muted teal palette, clean readable shapes, original painted animation background.
+- key: lighthouse-fresnel-lens
+  entity: prop
+  title: Lighthouse Hush Fresnel lens
+  size: 512x512
+  seed: 83342
+  negative: text, letters, logo, watermark, interface, people, full lighthouse, scenery, cast shadow, beam of light,
+    border, photographic detail, white background
+  prompt_prose: Single isolated original storybook platformer prop, a chunky brass-framed circular Fresnel
+    lighthouse lens with concentric pale aqua glass rings, tiny warm golden central light and squat copper base.
+    Side-on readable silhouette, broad hand-painted shapes and gentle shading, centered fully visible with
+    generous padding on perfectly flat vivid magenta chroma-key background. No light beam or cast shadow because
+    gameplay draws the moving beam independently.
