@@ -3296,12 +3296,12 @@ tasks:
 - id: t-217
   milestone: m1
   title: 'Validate Worker PR handoff should fail when a worker branch rolls a roadmap task status back relative to origin/main'
-  status: claimed
+  status: review
   stakes: reversible
   owner: worker
   passes: 0
   depends_on: []
-  updated: '2026-12-06T09:46:00Z'
+  updated: '2026-12-06T10:00:00Z'
   note: >-
     Reviewer kaizen 2026-11-18 PT from conductor#7589/#7590 (t-211). The worker branch was cut
     before task-events moved t-211 to review, and its roadmap.yaml diff would have put the task
@@ -3309,6 +3309,14 @@ tasks:
     unit test, that compares each task's status and note in the PR head against origin/main and
     flags a backward transition, such as review to claimed or done to ready, that the PR does not
     explain with a task-event.
+
+    2026-12-06 PT, branch worker/conductor-t217-status-rollback-rb3k: scripts/check_roadmap_status_rollback.py
+    runs in Worker PR CI (Validate roadmap YAML, --base HEAD^1, the merge commit's own base) and fails on a
+    backward lifecycle move (review/claimed to earlier, done/cancelled to anything open) in any changed
+    roadmap when the task's note is main's note or an older piece of it (the stale-copy signature), naming
+    dropped note text. A same-PR task-event or new note text explains the move, so deliberate close-outs
+    pass. Nine unit tests; replay of 289 non-event roadmap commits on main since 2026-11-22: 0 flagged
+    (an earlier stricter draft flagged 6 legitimate partial close-outs). Review pending.
   claimed_by: 2026-12-06T094900Z-t217-rb3k
   claimed_at: '2026-12-06T09:46:00Z'
 - id: t-218
