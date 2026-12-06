@@ -320,3 +320,26 @@ Final acceptance increment: extend existing Chromium matrix with real Lantern Le
 
 KR #6696 merged 5a206aba6df6b1af3dc3c92241bb396c6e04337d after all nine exact-head workflows passed on 9c26b664. Chromium job 146230398816 verified four viewport sizes, claim/reload, receipt deduplication and screenshots artifact 16006443761. All original quest requirements delivered: 6 daily, 6 weekly, 9 evergreen, real action counters, shared account archive, title-screen board and verifyQuests. Close t-019. Broader live production QA remains t-027.
 <!-- note:end t-019 -->
+
+## t-024 — Illustrated launcher, deckbuilding table, solo board and admin deck review
+
+<!-- note:begin t-024 -->
+First playable board must be a polished art-led viewport experience with delivered art, no web-app or SVG art, no clipped cards or controls.
+Build full-screen art-first Classic Solo, Solo Delve, CPU versus, Online and menu; playable hand, market, enemies, depth and opponents, card details and tier previews. Admin content/art review; no placeholder sets in final.
+
+Partial increment: new illustrated local mode board connects Solo Delve and CPU match engines to the existing title menu, phase-specific choices, hero/monster/room art, card tier inspection, separate local saves and CPU replay. Bound first three completed strike tier ArtImages 286529–286531 through existing public non-mature allowlist; other renders explicitly pending. Branch worker/deepheart-t-024-e70dbf39 at be2d333a. CI and visual verification pending; remaining art binding, online mode, admin review, account backup and parity features require further work. Return t-024 ready after verified merge, not done.
+
+Partial merged: kind_robots#6588 squash 7dcb786a0a5c5843b4e727b8467679323d83495f after all latest-head checks on b62e5d9c passed. Illustrated local Solo Delve and CPU versus board with first three strike tier art bindings. Remaining art binding, online mode, admin review, account backup, parity and rendered viewport verification remain.
+
+Partial increment: integrated Online Delve launcher, accepted-friend/CPU invitations, inbox, accept/start/resume/resign/rematch and shared illustrated board with server-owned legal actions. Added reusable online client with account scoping, stale-response suppression and command idempotency. Branch worker/deepheart-t-024-c13a8b72 at dc6b0355. CI and browser verification pending; full visual recap, actual two-account testing, admin review and viewport QA remain. Return ready after verified merge, not done.
+
+Kind Robots #6621 merged as 3d9290ab6898c3c06a60b01e08ded2143825be82 after all 11 final-head workflows passed. Online inbox, board and recap landed. Four viewport Chromium acceptance passed; live two-account auth, production art and broader board/admin polish remain.
+
+Added title-linked administrator-only deck review for 24 families, side-by-side tiers, type and visit review filters, general and per-family notes, private validated Conductor Todo submission and receipt. KR branch worker/deepheart-t-024-7d3b91c2 at 6ad3d848. CI and rendered QA pending; review tracking is visit-local. Return ready after verified merge; remaining account backup and broader viewport/art delivery acceptance.
+
+KR #6688 merged 4ad199a16adcf34f8f676e794c3cbc06a03345f1 after all twelve final-head workflows passed on 59ee50d7. Admin deck review and private Conductor feedback are on main. Account backup and broader visual/art delivery verification remain.
+
+Added optional Solo Delve and local CPU state to existing account archive. Preserve omitted legacy fields, validate solo state, rebuild both CPU versions from bounded event history, reject foreign owners and online records at authenticated GET/PUT and client. Restore does not award quest credit. Regression coverage for legacy archive, both catalogs, ownership and tampered snapshot/revision. KR branch worker/deepheart-t-024-5b981c3e at 3b0ab7d5. CI pending; remaining rendered interface and production art acceptance.
+
+KR #6699 merged 31b0ec8bcc377699dbf3057aa21f5af689b0c43f after all 13 final-head workflows on 6ce9fe24 passed. Chromium run 47705240277 passed actual title, solo and CPU resume, online board, ledger and admin review across four viewport sizes (artifact 16010981948); #6688 delivered admin feedback. #6706 merged bd0f2c07d2fd446070076dca14b80b7744fa221c, live media run 47709381848/job 146271340191 verified 331/331 public images and 2/2 excluded IDs denied. Branch refs deleted. Original illustrated interface and admin review acceptance satisfied, new-mode archive delivered. Close t-024; live two-account integration belongs to t-025 and final integrated production playtest QA to t-027.
+<!-- note:end t-024 -->
