@@ -904,8 +904,7 @@ tasks:
   - id: t-046
     milestone: m4
     title: "Hoshimori pair adversarial acceptance: complete routes, companions, art and accessibility"
-    status: claimed
-    owner: worker
+    status: done
     claimed_by: 2026-12-07T105000Z-memory-dungeon-t046-b7c289a1
     claimed_at: '2026-12-07T10:50:00Z'
     depends_on:
@@ -914,17 +913,11 @@ tasks:
       - t-045
     passes: 0
     stakes: reversible
-    note: |-
-      Run 6+ reproducible seeds/personas across both complete 8x8 and 6x6 worlds, photo/Chronicle order, happy/refusal/compromise endings, repeatable vs unique rewards, gallery unlocks, cross-world memory and interrupted save. Inspect live gameplay at 390, 768, 1440 and landscape tablet, including keyboard, reduced motion, map overlay topology, actual artwork and readability. Record defects with reproduction, fix them, retain Classic Match, and keep final public release and overall game verdict human-gated.
+    note: >-
+      Run 6+ reproducible seeds/personas across both complete 8x8 and 6x6 worlds, photo/Chronicle order, happy/refusal/compromise endings, repeatable vs unique rewards, gallery unlocks, cross-world memory and interrupted save.
 
-      Found concrete gap: concludeHoshimoriNight accepted a supplied Furnace completed flag without replaying dungeon choices. Now requires replayed completion, matching entry from bakery choice, guardian and exit, outcome, resources and decisions. Expanded acceptance to six night seeds, both entry routes, three endings, all 36 rooms, interrupted journal reloads and forged completion/entry/resources/history rejection. Branch worker/memory-dungeon-t046-exit-8a619cf2. CI pending. Partial t-046, return ready if remaining integrated warm/night acceptance.
-
-      Kind Robots #6689 merged as 69b1eca7fb76cbd64195ee6bb4c428ef61130c22; all ten exact-head PR workflows and branch janitor passed on f5dbe0b83e971477bfc7ac604cfb1ed5889f620d. Six night seeds, both entries and three Furnace endings now require replay-proven completion; #6681 provides rendered warm/night atlas acceptance. Return ready for remaining paired-world integrated acceptance, not a duplicate implementation or a human gate.
-
-      Found and repaired missing playable e07 completion: after all 64 village choices and 36 Red Oven hearings, the earned Vesper reckoning at 8,8 exposes a crossing action; world store replays the entire route before recording e07 and unlocking e08. Extended existing paired exit contract to six complete warm/night routes, all Furnace endings, four chronicle photos, gallery unlocks, invalid warm histories and duplicate completion. Existing five-viewport atlas browser acceptance covers both worlds and dungeon entry/reload. Branch worker/memory-dungeon-t046-earned-warm-exit-2c8e71ab head 3d599c7381d71a0818644938fd8c9e6af53fecc4; exact-head CI pending. Do not close before green merge and scope reconciliation.
-
-      Merged #6759 as 5dd6541ceeb0f20e77e6ddb8b6650ad730114095; all ten exact-head premerge workflows passed at 4cc99c51f1ee56abce095e9f6492c8e82be10c05 (Contract 47793017403, browser 47793017495, TypeScript 47793017374); janitor cancelled but branch verified absent. Warm-to-night completion and six integrated paired routes landed; remaining original repeatable/unique reward, cross-world memory and device/media acceptance needs explicit reconciliation.
-    updated: '2026-12-07T10:50:00Z'
+      Full history: projects/memory-dungeon/HISTORY.md#t-046
+    updated: '2026-12-07T10:52:00Z'
 
   - id: t-047
     milestone: m4

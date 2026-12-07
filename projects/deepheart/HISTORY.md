@@ -425,3 +425,9 @@ FOR SILAS: soft checkpoint, nothing is blocked on it. Three calls in MULTIPLAYER
 Gate re-triage 2026-12-07: re-checked MULTIPLAYER-BRIEF.md one-coherent-delve rules (crew of two, gold-bought evolution, renown tokens). Proposal is written and reversible, posed 2026-12-06, so the 7-day default-recommendation window has not elapsed; t-029 is ready and proceeds meanwhile. If no answer by 2026-12-13, adopt the proposal and return this to done.
 Answered by Silas in session 2026-12-07 PT: (1) no Solo on the same table; kill Solo Delve, single matches only for now; (2) drop XP; (3) renown comes from cards you gain and keep, and those cards must also do something when played: a defeated monster adds a card worth renown with a play benefit, so fighting stays the main loop. Recorded as t-035 and t-036.
 <!-- note:end t-034 -->
+
+## t-036 — Trophy cards and renown: each defeated monster joins the deck as a card worth renown that also plays; drop XP
+
+<!-- note:begin t-036 -->
+Silas 2026-12-07 PT rulings (verbatim in notes_from_silas; MULTIPLAYER-BRIEF.md "Owner rulings"). Defeating a monster adds that monster's trophy card to the victor's discard pile. Each trophy has a renown value and a real play effect (attack, guard, gold or draw scaled to its layer), so it is never a dead card. Final score is the renown on every trophy card the player owns at the end: hand, deck, draw and discard. Remove the loot+XP score and XP entirely. Card upgrades: paid for with gold as a buy, and certain monsters award a free upgrade as their prize. Fights are automatic by the numbers: a monster can be fought only when the hand's attack meets its strength, and then it is simply defeated; no partial damage, failed attacks, wounds or wound cards. New content version; older versions replay. CPU values renown and effects; simulations check that fighting outscores buying alone.
+<!-- note:end t-036 -->
