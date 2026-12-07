@@ -2326,11 +2326,11 @@ tasks:
   - id: t-143
     milestone: m8
     title: "Station Sweep depth slice 3: The living station"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261207T091430Z-kr-arcade-t143-8f2bc4d1
     claimed_at: '2026-12-07T09:14:30Z'
-    updated: '2026-12-07T09:14:30Z'
+    updated: '2026-12-07T09:17:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-142
@@ -2352,6 +2352,8 @@ tasks:
       Contract shards. One-way cargo crate platforms shipped. Partial t-143: new critter
       families, both Queens, full infestation map and acceptance remain. Production
       unverified.
+
+      KR worker/kr-arcade-t143-map-8f2bc4d1 at 91752d4f6168bdce6f53eeb19ccb4737e6c30dc8 adds the station cross-section to the radar and a larger per-player ride map with deck, room, lift, vent, goo and clean-percentage markers. Regression assertions added; CI not yet run. Partial t-143: four new enemy families, both Queens and full acceptance remain. Return ready after green merge.
     implementation_pr: 'silasfelinus/kind_robots#6748'
 
   - id: t-144
