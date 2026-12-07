@@ -1,0 +1,11 @@
+version: 1
+project: save-the-plumber
+task: t-025
+operation: ready
+session: 2026-12-07T03:47:00Z-pip-atlas-k3v
+note: |-
+  2026-12-06 PT: Reviewed all six Pip WAN clips 279510-279515 frame by frame. Accepted idle, run (279511+279512), jump and landing. Rejected climb 279515: a rope prop is baked into the frames and white gaps between body and rope can't be matted.
+  KR #6736 merged d473c94ad5d2960a4d2036e920192f3f2fc64250 (head 5b9ead6d, checks green, auto-merge). It delivers public/save-the-plumber/pip-motion.{json,webp}: a reviewed 1920x1440 atlas, 96 frames at 16 fps. The runtime now accepts a reviewed atlas that omits non-idle clips, and an omitted climb falls back to the painted art.
+  Conductor #8513 merged ff0deb25 (all checks green). The exporter gains --omit and --reviewed.
+  Deploy was pending at close (404 shortly after the merge), so production and phone/tablet/desktop are unverified.
+  Remaining: a climb source without the rope (new Krea climb pose with no prop, then WAN), skid/hurt, a production check of the atlas in play, then the other seven heroines, the enemy families and delivery of the GEN2-CLIPS-1 cutscene .webm files. Partial t-025.
