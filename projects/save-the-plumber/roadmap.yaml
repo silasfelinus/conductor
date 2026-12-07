@@ -760,7 +760,7 @@ tasks:
   - id: t-031
     milestone: m6
     title: "Gen-2 2-1: Floating Wharves"
-    status: ready
+    status: blocked
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -813,7 +813,9 @@ tasks:
       KR #6542 squash-merged as 422acee0; all nine PR workflows passed. Safe same-origin redirect handling landed; trusted-main original-art cabinet workflow 47460776264 queued. Live original verification and approved delivery remain; return ready.
 
       Reconciled KR trusted-main original-art cabinet run 47460776264, job 145485497477, completed success. Authenticated read-only fetch verified originals 80365/284029 (1024x512), 80366/284030 and 80367/284031 (512x512). Chromium drew the original stall, full barrel and mirrored empty barrel at 390x844, 768x1024 and 1440x900. Existing Conductor preflight run 47431929722 was SHA-verified would-write for all three. Device evidence is now verified against the actual original bytes, not placeholders. Remaining explicit production media delivery approval, execution and live hash receipts; no production write or publication performed. Do not rerender or repeat the completed original-art cabinet audit.
-    updated: '2026-12-05T10:36:00Z'
+
+      STOP repeated development: authored gameplay, 127.6s expert route, original-art cabinet checks and exact media preflight are complete. Remaining only production media installation of the three reviewed KEEP originals and served hash receipts; no authorization for write in this session. Blocked, not done. Resume only when scoped delivery is authorized/available; do not rerender or create more substitute checks.
+    updated: '2026-12-07T03:40:00Z'
   - id: t-032
     milestone: m6
     title: "Gen-2 2-2: Kelpglass Shallows"
@@ -872,7 +874,7 @@ tasks:
   - id: t-033
     milestone: m6
     title: "Gen-2 2-3: Glassboat Boneyard"
-    status: ready
+    status: blocked
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -929,11 +931,13 @@ tasks:
       Kind Robots #6661 merged as a313e02c8dd1a5e155631f8106f3d0f5377eb229 after all ten final-head workflows passed. Glassboat Boneyard device acceptance harness landed. Original-byte trusted-main evidence, candidate review and approved installation/hash receipts remain.
 
       Reconciled trusted-main run 47626758255 job 146009877301: original hull KEEP 80990/285736 and replacement candidates 81362/286618, 81363/286619 drawn at all three cabinet sizes. Candidate visual review and approved delivery/live hashes remain.
-    updated: '2026-12-06T22:50:00Z'
+
+      STOP repeated development: 145.9s cold expert clear and original-byte device rendering are recorded. Remaining visual review of replacement candidates 81362/286618 and 81363/286619, then scoped delivery/live hashes. Private pixels unavailable to this connector session. Blocked, not done; resume on actual review/delivery availability, no duplicate renders or substitute checks.
+    updated: '2026-12-07T03:40:00Z'
   - id: t-034
     milestone: m6
     title: "Gen-2 2-h: The Lighthouse Hush"
-    status: ready
+    status: blocked
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -969,16 +973,18 @@ tasks:
       KR #6705 merged 694a6f2731951bb55efa6908d4f039e5b63cd42d; all ten final-head workflows passed on e25a6f781a0ace5f777a5f05cad60f0c2520c581. Branch absence verified. Trusted-main original-art run 47711130006 job 146276795640 success: exact candidates 81552/286963 (1344x768) and 81553/286964 (512x512) visibly drawn at 390x844, 768x1024, 1440x900. Partial: visual keeper verdict and approved delivery/live hashes remain.
 
       Maker run 47634849471 job 146035660704 measured Lighthouse Hush scripted clear with cellar 99.4s, wings 64.7s. This supports the short-course allocation; no human timing claimed.
-    updated: '2026-12-06T23:52:00Z'
+
+      STOP repeated development: scripted clear 99.4s and original-byte device rendering already recorded. Remaining actual visual review of 81552/286963 and 81553/286964, then scoped delivery/live hashes. Private pixels unavailable to this connector session. Blocked, not done; resume on actual review/delivery availability.
+    updated: '2026-12-07T03:40:00Z'
   - id: t-035
     milestone: m6
     title: "Gen-2 2-4: Moonpool Locks"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 2026-12-07T034200Z-save-the-plumber-t035-4d8a9c
     claimed_at: '2026-12-07T03:42:00Z'
     depends_on: [t-002, t-011, t-020]
-    updated: '2026-12-07T03:42:00Z'
+    updated: '2026-12-07T03:45:00Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -1027,10 +1033,12 @@ tasks:
       KR #6712 merged de6808693a310e886554ee8e96ec34cc142bf11b after ten successful workflows and sixteen completed checks. Synthetic device smoke and trusted-main read-only original art verification delivered. Actual original-byte audit, keeper review and approved delivery remain. Return ready.
 
       Trusted-main run 47719513094 job 146303635403 success: actual candidates 81554/286965 and 81555/286966 (512x512 each), visible original masonry plus both ordered and timed valve wheels at 390x844, 768x1024, 1440x900. No production delivery or keeper verdict. Remaining keeper review, approved delivery/live hashes and continuous first-visit proof.
+
+      KR 041c0ea3892746ef6585313376c72c0520cc710d adds continuous player-physics route from normal spawn to final checkpoint and three live timed gates, using the existing pilot solely for input generation and existing wheel sequence without position fixtures. Asserts clear, no deaths and all gates opened before timeout, reports elapsed seconds. Scoped one-file diff verified; runtime CI pending. Planned branch worker/save-the-plumber-t035-first-visit-4d8a9c. Partial scope; art review/delivery remains blocked, do not add substitute art checks.
   - id: t-036
     milestone: m6
     title: "Gen-2 2-f: Barnacle Bulwark"
-    status: review
+    status: blocked
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1069,14 +1077,15 @@ tasks:
       CONTROL 2026-12-02 supersedes uniform five-minute expert floor; Moonpool is the long centerpiece and Drydock the four-minute finale. Barnacle Bulwark actual-input full fort route 163.7s with no deaths (maker run 47510671117), including all rampart wings and shaft/boss, fits medium 2–3min allocation. Do not pad to five minutes. Approved art delivery/live hashes remain.
 
       Conductor c9dfbbcfb5863f4dd734449518dd641738dd38e9 adds four exact reviewed Bulwark media pins, shared non-mutating preflight, KEEP and explicit approval-gated manual delivery, and live hash verification tests. Matches existing KR #6676 pins and ledger. Planned branch worker/save-the-plumber-t036-media-9bf1d2; scoped diff inspected, CI and read-only preflight pending. No production writes or new art; actual approved installation and live receipts remain.
-    updated: '2026-12-07T01:10:00Z'
-    owner: worker
+
+      Conductor #8510 merged 75514ed0f12a3a1a43de1c735bd664d2d0c34d98 with all five substantive workflows green and branch absence verified. Trusted-main preflight 47728837020 job 146333260074 passed 10 tests, HTTP 200, exact four reviewed sources would-write with SHA-256 receipts. Gameplay, medium pacing and original-art device checks already complete. STOP duplicate development: remaining only scoped approved installation and served hash receipts. Blocked, not done; resume on delivery authorization/availability.
+    updated: '2026-12-07T03:40:00Z'
     claimed_by: 2026-12-07T010800Z-save-the-plumber-t036-9bf1d2
     claimed_at: '2026-12-07T01:08:00Z'
   - id: t-037
     milestone: m6
     title: "Gen-2 2-castle: Tidal Drydock"
-    status: ready
+    status: blocked
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1110,7 +1119,9 @@ tasks:
       KR cd026470c27ef2f3ae7ba45f9a42a0836469deab adds credential-free PR smoke and trusted-main read-only cabinet verification of DONE Drydock candidates 81594/286971 and 81595/286972, tracing visible hull timber pattern and cabin backdrop upright and inverted during Hull Roll at 390/768/1440. Scoped diff inspected; runtime CI pending. Planned branch worker/save-the-plumber-t037-devices-c718f09a. No keeper verdict or production writes; partial scope.
 
       KR #6721 merged f9b237cf99e2b34e1040dd5f225431d8a76df712 after all ten final-head workflows passed on 3c631ec3cffca15dd27c9ab6191d3c5e45ca2e5d; branch absence verified. Trusted-main run 47723652095 job 146316829412 success: original candidates 81594/286971 (512x512) and 81595/286972 (768x768) visibly drawn upright and inverted at all three cabinet sizes. Maker run 47634849471 job 146035660704 independently confirms continuous actual-input first visit 243.8s, zero deaths, all four phases, Tidecoat during flood, clear; expert pilot 246s, meets revised four-minute finale. Partial: keeper review and approved delivery/live hashes remain.
-    updated: '2026-12-07T01:06:00Z'
+
+      STOP repeated development: continuous 243.8s zero-death clear with all four boss phases and original-byte upright/inverted device rendering verified. Remaining actual visual review of 81594/286971 and 81595/286972, then scoped delivery/live hashes. Private pixels unavailable to this connector session. Blocked, not done; resume when actual review/delivery is available.
+    updated: '2026-12-07T03:40:00Z'
   - id: t-038
     milestone: m6
     title: "Gen-2 Tideglass Marina: world integration and acceptance"
