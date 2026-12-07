@@ -1293,11 +1293,14 @@ tasks:
   - id: t-080
     milestone: m4
     title: "After the art queue drains: verify every plate, re-run the device check, then report playtest readiness to Silas"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 2026-12-07T125800Z-memory-dungeon-t080-88a24fc1
+    claimed_at: '2026-12-07T12:58:00Z'
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-12-07T12:46:00Z'
+    updated: '2026-12-07T12:58:00Z'
     note: |-
       Follow-up for the agent who checks back when the Memory Dungeon art queue drains (Silas, 2026-11-20 PT: "assign another agent to check back when the queue is drained"). Full steps in projects/memory-dungeon/HANDOFF-2026-11-20.md. (1) kind_robots: npx tsx utils/scripts/exportMemoryArtRequests.ts /tmp/missing.json until it reports 0 still to paint; repair or resubmit failures; spot-check Rowan (grey cardigan), Morrow on Earth, Char and Scylla. (2) npm run memory:delivered-art and commit (status only). (3) Production device check at 390/820/1440: opening, an e03-e10 site, e11 + Well of Records, e12 Last Door to an ending. (4) Reconcile the open original roadmap scopes listed in the handoff against current evidence; finish all unmet build/art/QA work, then record the PLAYTEST-HANDOFF, set playtest/normal, flag and close kind_robots#4136. Human verdict follows handoff and is not required. No publication or deployment is authorized. At handoff 09:30 PT: 3,080 of 3,087 requests had ArtJob ids; fn-22..fn-28 (PART-6) were still pending for the next scheduled run.
 
