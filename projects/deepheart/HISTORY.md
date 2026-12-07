@@ -388,3 +388,18 @@ Final catalog expansion: 27 families (81 faces), 23 market families, 14 competit
 
 KR #6715 merged 399b755bdb0051482e14a148c98a0eb3ff3d93c3 after all twelve exact-head workflows passed on 36501a08; branch janitor succeeded. Delivered 27 families, 81 faces, 23 market families, 14 encounters, 12 heroes and 39 monsters with preserved prior catalog versions. Playbook Kit run 47714407211 verified 66 competitive and 78 solo complete traces, conservation and variety. Browser and authenticated MariaDB acceptance passed. Live public art audit 47709381848 verified 331/331 mapped images and 2/2 excluded IDs; expanded catalog reuses verified illustrations. Close t-026; final integrated handoff remains t-027.
 <!-- note:end t-026 -->
+
+## t-027 — Deepheart new-mode playtest handoff
+
+<!-- note:begin t-027 -->
+Require asynchronous mixed-seat tests and art-first viewport verification before playtest.
+Verify Classic Solo save compatibility, competitive CPU/human game and solo run, quests, achievements, sound, tutorials, resume and viewport layout. Return to playtest/normal and close master issue only after all production/QA tasks complete.
+
+New mode audit found title music continued through new modes and no contextual guide. Integrated public board/solo mood and action cues into existing shared sound controller, added native modal mode-specific help, pure cue assertions and Chromium help open/close acceptance. KR branch worker/deepheart-t-027-a4f98c61 at 6404daa4. CI pending. Final handoff must confirm all checks, production deployment, achievements and tutorial/save compatibility; do not close master issue before acceptance.
+
+KR #6720 merged 582ff7121679882bf26c888635e291703d0e2a33 after all ten final-head checks on a948ce1c passed. New mode audio and contextual guides landed. Final review identified Classic Solo's 20 achievements are covered but new modes have no dedicated victory achievements. Return ready for that small integration, production deploy verification and final closure.
+
+Added dedicated Solo Delve, Versus CPU and Online Delve victory achievements through the existing site reward path, using forward local quest deltas and authenticated completed-match outcome credit. Three existing verified illustrations reused as curated badge art, 23 achievements total; tests cover catalog/art/rule matching and no award on losses or invalid deltas. KR branch worker/deepheart-t-027-86a2d14c at 4ba29d20. Fresh CI pending. After merge verify catalog maintenance and final deploy, then complete handoff and master issue/lifecycle.
+
+Final KR #6727 merged c529ed4dd0035b28e428c99aae478849ba1b0f6b after all ten final-head workflows on 10ba997c passed; janitor succeeded. All five post-merge workflows passed. Catalog maintenance 47730112008/job 146337288103 explicitly reconciled all three new victory achievements; production container publish 47730111913 succeeded; live media 47730111962/job 146337287769 verified 334/334 public mappings and 2/2 excluded IDs denied. #6720 sound/help acceptance green, 60 Classic traces all nine endings reachable, 66 competitive/78 solo traces, real authenticated 2/3/4-seat disposable MariaDB completion, account archives, quests and four viewport acceptance verified. Ready for human playtesting, not a claim of human playtest completion. Set project playtest/normal and close #5256 per owner direction.
+<!-- note:end t-027 -->
