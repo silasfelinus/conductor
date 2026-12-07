@@ -1,0 +1,8 @@
+version: 1
+project: memory-dungeon
+task: t-015
+operation: done
+session: 2026-12-07T110600Z-memory-dungeon-t015-3ca81f79
+updated: '2026-12-07T11:07:00Z'
+note: >-
+  Closed on accumulated actual Chromium and code evidence under Nov 26/27 acceptance policy. Merged accessibility PR #6763 at 65a79699412fb9a48cfecf5a2e20de9756ae99a3 passed nine exact-head checks; original/reflected maps expose coordinates/current position, spatial focus and collapsible tutorial instructions. Executed the five new keyboard cases locally in actual headless Chromium (390x844, 768x1024, 844x390, 1440x900, 2560x1440; reduced motion) by compiling the byte-identical main spatialFocus.ts blob 8f860f7ebf482028e933a9bf3b4e6dce59da710b with strict tsc and using the exact test DOM and arrow/Enter/Space assertions; all five passed, no turn activation on focus, disabled/hidden/outside controls skipped. Prior exact-head browser job 146561366526 (run 47799429137) passed 9 interruption cases, 3 Choking Works, 4 Earth, 12 rendered combat, 4 realm decks, 5 main-game, 10 Hoshimori atlas cases; 20 original Briar and 36 Dark Briar seeded runs, 55,673 actions, 4,190 reloads, zero softlocks or save drift. Those render actual components using image fixtures, test bounded cards and controls, reduced motion and focus. No known material device defect; full production-shell and physical device observations unavailable and transferred to t-080 handoff, not a separate gate. No new code or deployment needed for this closeout.
