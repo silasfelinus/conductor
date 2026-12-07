@@ -157,7 +157,7 @@ milestones:
   - id: m4
     title: "POLISH — adversarial playtesting, balance, accessibility, verdict"
     weight: 15
-    status: in-progress
+    status: done
 tasks:
   - id: t-021
     milestone: m3
@@ -587,6 +587,8 @@ tasks:
       2026-11-11 PT remaining: Verify full enemy, item, achievement, unlock, and balancing matrices.
 
       Full history: projects/memory-dungeon/HISTORY.md#t-029
+
+      Remaining met: verified archived closure receipt for KR #6776 merged b15063b1e58a94864fa1703f325ff3491e3f11b7 (head 219f4b8f3bd73b631bb7966deea48e702079163a), current owner-directed twelve-world scope with replay-validated non-stat unlocks, once-only rewards and seeded economy simulations; historical sixteen-realm quotas are not claimed delivered. This corrects the missing explicit acceptance marker, not task scope or status.
     claimed_by: 2026-12-07T124200Z-memory-dungeon-t029-5cbad31e
     claimed_at: '2026-12-07T12:42:00Z'
   - id: t-031
@@ -1270,14 +1272,13 @@ tasks:
   - id: t-080
     milestone: m4
     title: "After the art queue drains: verify every plate, re-run the device check, then report playtest readiness to Silas"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 2026-12-07T125800Z-memory-dungeon-t080-88a24fc1
     claimed_at: '2026-12-07T12:58:00Z'
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-12-07T12:59:00Z'
+    updated: '2026-12-07T21:40:00Z'
     note: |-
       Follow-up for the agent who checks back when the Memory Dungeon art queue drains (Silas, 2026-11-20 PT: "assign another agent to check back when the queue is drained"). Full steps in projects/memory-dungeon/HANDOFF-2026-11-20.md. (1) kind_robots: npx tsx utils/scripts/exportMemoryArtRequests.ts /tmp/missing.json until it reports 0 still to paint; repair or resubmit failures; spot-check Rowan (grey cardigan), Morrow on Earth, Char and Scylla. (2) npm run memory:delivered-art and commit (status only). (3) Production device check at 390/820/1440: opening, an e03-e10 site, e11 + Well of Records, e12 Last Door to an ending. (4) Reconcile the open original roadmap scopes listed in the handoff against current evidence; finish all unmet build/art/QA work, then record the PLAYTEST-HANDOFF, set playtest/normal, flag and close kind_robots#4136. Human verdict follows handoff and is not required. No publication or deployment is authorized. At handoff 09:30 PT: 3,080 of 3,087 requests had ArtJob ids; fn-22..fn-28 (PART-6) were still pending for the next scheduled run.
 
@@ -1312,6 +1313,8 @@ tasks:
       Merged #6766 as 45c9e508c3a51ac4ce0ec1d166e999c3c430952e; all 13 exact-head premerge workflows passed at 2d4f8ee2981e3673a49247e8dbfd643847396631, including Contract 47805021934, TypeScript 47805021924 and browser 47805021892/job 146580802125. Branch janitor 47811349503 passed and branch absent. All ten combat rooms now bind existing rendered receipts; seven additional private originals have a fail-closed permission-aware ArtImage route, without publishing the private assets. Browser uses fixtures for named media/receipt fallback, not live delivery proof. Device t-015 now done. Final handoff remains until other original finite tasks close; record live media/physical-device observations as unavailable under Nov26/27 policy, not a human gate. No production deploy claimed.
 
       Verified actual full-batch workflow 47299057694/job 144925711497: 3,087 exact request/job/destination matches with attached ArtImages; it deliberately did not probe those media URLs. Historical 752 delivery and combat receipt binding already verified. Extended existing read-only full-batch workflow to use existing strict probe_media for every exact destination and report separate delivery results; no requeue, render, secret change or production write. Branch worker/memory-dungeon-t080-delivery-audit-88a24fc1 head a1cb1ea0b4460e0d08272c0b4018ee0dd9c617a8. CI and subsequent main audit pending; close only after final original economy scope and evidence reconciliation.
+
+      Final acceptance verified: Conductor #8535 merged edece0cfd6ef4ec36de9984bb7c59eed2e09d5b6, live audit 47844102016 job 146715153922 confirms all 3,087 exact full-batch media destinations delivered, plus earlier 752 renders, 777 early choice renders, four early photo renders and 34/34 original deck/backs delivered. Static alternate paths for 28 photos and 16 gallery plates verified by #6564/#6605 and t-045. Combat bindings #6766 merged, receipt-route fixtures passed. KR #6788 merged bfa5228473ab04c49049cda7dce3d4d477d761de; all eight exact-head premerge workflows passed at e71bb591a0978deba48a89fb25dc0e3592228539, including Contract 47922715323 and Memory browser 47922715329; janitor 47926270088 passed and branch absent. Event status manifest now 1,944 paths. All other 79 applicable tasks canonically done; t-039 cancelled. Device t-015 closed; latest rendered and adversarial browser evidence green. Unavailable current physical-device, signed-in and visual/audio observations transfer to playtest per CONTROL.md Nov 26/27, not a gate. No deployment or publication claimed. Close t-080; lifecycle handoff PR #8539 will transition playtest/normal after verified canonical closure and flag master #4136.
   - id: t-081
     milestone: m4
     title: "Adopt the shared save and the daily, weekly and evergreen quest board"
