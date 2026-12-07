@@ -423,11 +423,11 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Deepheart new-mode playtest handoff"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261207T010700Z-deepheart-t027-86a2d14c
     claimed_at: '2026-12-07T01:06:30Z'
-    updated: '2026-12-07T01:06:30Z'
+    updated: '2026-12-07T01:07:43Z'
     stakes: reversible
     passes: 0
     depends_on: [t-019, t-024, t-025, t-026]
@@ -439,3 +439,5 @@ tasks:
       New mode audit found title music continued through new modes and no contextual guide. Integrated public board/solo mood and action cues into existing shared sound controller, added native modal mode-specific help, pure cue assertions and Chromium help open/close acceptance. KR branch worker/deepheart-t-027-a4f98c61 at 6404daa4. CI pending. Final handoff must confirm all checks, production deployment, achievements and tutorial/save compatibility; do not close master issue before acceptance.
 
       KR #6720 merged 582ff7121679882bf26c888635e291703d0e2a33 after all ten final-head checks on a948ce1c passed. New mode audio and contextual guides landed. Final review identified Classic Solo's 20 achievements are covered but new modes have no dedicated victory achievements. Return ready for that small integration, production deploy verification and final closure.
+
+      Added dedicated Solo Delve, Versus CPU and Online Delve victory achievements through the existing site reward path, using forward local quest deltas and authenticated completed-match outcome credit. Three existing verified illustrations reused as curated badge art, 23 achievements total; tests cover catalog/art/rule matching and no award on losses or invalid deltas. KR branch worker/deepheart-t-027-86a2d14c at 4ba29d20. Fresh CI pending. After merge verify catalog maintenance and final deploy, then complete handoff and master issue/lifecycle.

@@ -865,11 +865,11 @@ tasks:
   - id: t-053
     milestone: m6
     title: "Shared authenticated online match service and reconnect"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261207T010500Z-couch-t053-71fc8a29
     claimed_at: '2026-12-07T01:05:00Z'
-    updated: '2026-12-07T01:05:00Z'
+    updated: '2026-12-07T01:08:00Z'
     stakes: reversible
     passes: 0
     depends_on: [t-050]
@@ -901,6 +901,8 @@ tasks:
       Added reusable account-scoped Pinia client for both games: inbox, friends, lobby actions, filtered resume with recap cursor, revision-bound choices, same-ID retry after uncertain transport, synchronous account-switch privacy reset and stale-response rejection. Client command/projection regression tests join existing shared multiplayer suite. Branch worker/game-of-captains-t-053-d3c76b19 at adb8db5fccffdbb6be6941d4c41d3161cd025891. CI pending; actual game UI and rendered acceptance remain.
 
       KR #6714 merged 26a47708e3337512d3c61353f71bbdafadb2ffee, all ten implementation workflows green at c5b96dd3. Branch janitor cancelled but branch independently absent. Shared client delivered; game-specific and rendered acceptance remain.
+
+      Extracted the actual shared session state into an injectable Vue helper, retained the Pinia wrapper, guarded unresolved command against cross-match navigation, purged forbidden/missing match projections, and added executable regression tests for retry identity, reconnect cursor, account-switch races and logout. Branch worker/game-of-captains-t-053-71fc8a29 at 5f7a3bd9c8be121bce4122ec9fb1be3cc9306c3a. CI pending. Shared service/session verification only; rendered game acceptance remains separate.
 
   - id: t-054
     milestone: m6
