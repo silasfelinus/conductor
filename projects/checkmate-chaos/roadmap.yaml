@@ -115,11 +115,11 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Build constructed deck builder and optional draft"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261207T214400Z-checkmate-chaos-t006-c7e92f31
     claimed_at: '2026-12-07T21:44:00Z'
-    updated: '2026-12-07T21:44:00Z'
+    updated: '2026-12-07T21:47:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -146,6 +146,8 @@ tasks:
       KR commit f35489c940b3940ce793d237b61f2a4ea4423 registers Standard and Compact two-seat draft adapters with shared persistent online match service, admin-only creation, accepted friend/CPU opponents, private draft projections, revisioned picks and automatic transition to Constructed battle. CI fixtures exercise invite, duplicate CAS, forged seat, reconnect, replay, hidden hands, first battle move and CPU draft. Private API implementation only; no live requests, public release or deployment. Online saved preset lobby UI, rendered QA and all other network modes remain. Return ready after verified merge.
 
       KR #6770 merged 6563183ab532a21d1e8d0a3847f2c12b37f5c46d after thirteen successful exact-head workflows. Persistent private online standard and compact draft adapters, revisioned picks, invitations, CPU and replay regression coverage delivered. Online board/lobby and saved preset selection, other network modes and rendered QA remain; return ready.
+
+      KR commit 498677756b601620993b81a775d6329350837c80 wires private online Standard and Compact draft lobby, match inbox, invitation lifecycle, art-led private draft picks, server-projected board and card hand, effect/target and discard selection, move confirmation, resign/rematch and polling into admin launcher. Existing server canonical legal actions remain authoritative. Follow-up KR commit 4189456d8f805d89ded49aef3a5fa774c645f186 adds an unlisted, authenticated membership-verified invitation route, copyable invite link, account-switch invalidation and stable move selection across same-revision polling. Partial t-006; CI, rendered QA, saved preset network lobby and invited-player artwork verification remain. No deployment or public release. Return ready after verified merge.
   - id: t-007
     milestone: m2
     title: "Test card mechanics and deck balance"
