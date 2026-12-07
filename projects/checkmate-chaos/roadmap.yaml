@@ -216,8 +216,8 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Implement story and puzzle play"
-    status: claimed
-    updated: '2026-12-07T22:12:00Z'
+    status: ready
+    updated: '2026-12-07T22:16:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-008, t-011]
@@ -239,9 +239,8 @@ tasks:
       KR commit 806d4b9292b469ef4813087e031e9bc0060bbb01 adds campaign battle move suggestions, remaining half-move limits, cardless battle CPU terminal-aware scoring and correct resumed world identity. Tests exercise legal advice for all nine battles and mate-in-one across three CPU difficulties. Puzzle hints remain exact; battle advice explicitly heuristic. No change to hidden-hand CPU evaluation. Victory-route proof and rendered QA remain; return ready after green merge.
 
       KR #6756 merged b4fd7d51df465e1c15d9c8ee74e110252da9bd30. Nine workflows passed; campaign suggestions, correct resume and cardless mate-aware CPU delivered. Victory-route proof and rendered QA remain.
-    owner: worker
-    claimed_by: 20261207T221200Z-checkmate-chaos-t013-8f4c71ad
-    claimed_at: '2026-12-07T22:12:00Z'
+
+      Reviewed engine CI job 146524479127 from run 47788465595: all nine authored battle smoke simulations ended in failure (eight ply-limit outcomes and one draw). This establishes legal terminal/replay coverage, not victory reachability against the authored CPU. No story code changed in this session; retain victory-route proof and rendered device QA. Repaired the independent t-006 invitation route CI failure in KR #6792 instead; returning this claim to ready.
   - id: t-014
     milestone: m5
     title: "Build designed launcher and register project surfaces"
