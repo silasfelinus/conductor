@@ -115,11 +115,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Build constructed deck builder and optional draft"
-    status: review
-    owner: worker
-    claimed_by: 20261207T054800Z-checkmate-chaos-t006-8c7e12d4
-    claimed_at: '2026-12-07T05:48:00Z'
-    updated: '2026-12-07T05:51:00Z'
+    status: ready
+    updated: '2026-12-07T08:31:25.867Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -136,6 +133,8 @@ tasks:
       KR #6710 merged 4a9183a0c3e08b7baa2775539831a435ad49f51d after ten exact-head workflows and branch janitor passed. Fair seeded draft and both local seat presets delivered. Configurable limits and rendered device QA remain; online authorization and server validation are also required for network integration. Return ready rather than closing unverified scope.
 
       KR commit e254e82519969aa2f98f8a29367f2a6177c58f08 adds selectable Standard and Compact local draft formats, shared validated deck size/points/copy constraints, feasibility checks, CPU drafting, format-aware match/replay, UI counters and deterministic fixtures. Compact is provisional 12 cards/24 points/singleton. Saved owned decks retain standard constraints. Partial t-006; online validation and rendered QA remain. Verify CI before merge.
+
+      KR #6741 merged 2bdaf3c168c075c2d972a1a0d86ad004e871500c after nine successful workflows and fifteen completed green or legitimately skipped checks. Standard and Compact draft formats implemented with shared deck limits, deterministic feasibility and replay fixtures. Online validation and rendered QA remain; return ready.
   - id: t-007
     milestone: m2
     title: "Test card mechanics and deck balance"
