@@ -403,3 +403,10 @@ Added dedicated Solo Delve, Versus CPU and Online Delve victory achievements thr
 
 Final KR #6727 merged c529ed4dd0035b28e428c99aae478849ba1b0f6b after all ten final-head workflows on 10ba997c passed; janitor succeeded. All five post-merge workflows passed. Catalog maintenance 47730112008/job 146337288103 explicitly reconciled all three new victory achievements; production container publish 47730111913 succeeded; live media 47730111962/job 146337287769 verified 334/334 public mappings and 2/2 excluded IDs denied. #6720 sound/help acceptance green, 60 Classic traces all nine endings reachable, 66 competitive/78 solo traces, real authenticated 2/3/4-seat disposable MariaDB completion, account archives, quests and four viewport acceptance verified. Ready for human playtesting, not a claim of human playtest completion. Set project playtest/normal and close #5256 per owner direction.
 <!-- note:end t-027 -->
+
+## t-029 — Crew of two: draft two delvers, five role-shaped starter cards each, as the 10-card starting deck
+
+<!-- note:begin t-029 -->
+Replace the single-hero 10-card starter (today 3 strike, 2 ward, 3 coin plus two cards, so delvers differ by two cards) with a two-delver crew draft; each delver contributes five cards shaped by role with one signature card. New content version; keep old versions replayable. CPU drafts legally; Versus delvers stay unique. Draft screen shows each delver's five cards, faces uncropped. Rules: MULTIPLAYER-BRIEF.md "Owner direction: one coherent delve".
+Done 2026-12-07: kind_robots#6738 merged (c93636fa). Versus content delve-competitive-4: snake draft of two unique delvers per seat; each of 12 delvers brings four role-shaped cards plus a signature card (existing art); older content versions replay unchanged; CPU drafts legally, preferring a partner of a different role; draft cards list the delver's five cards. Solo Delve unchanged (t-031).
+<!-- note:end t-029 -->
