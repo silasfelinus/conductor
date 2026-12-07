@@ -1160,9 +1160,9 @@ tasks:
   - id: t-039
     milestone: m6
     title: "Gen-2 3-1: Apricot Slope"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    updated: '2026-12-07T07:45:13Z'
+    updated: '2026-12-07T08:34:17Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -1203,10 +1203,25 @@ tasks:
       three; 3-1-only gears flood passes; autopilot 34.8 s unchanged. CI runs gears only with
       --secret-exits-only, so full-campaign flood is not CI-covered. Partial scope, still
       ready: avalanche, cliff replay, length, art, device acceptance.
+
+      kind_robots#6745 squash-merged via auto-merge as
+      aacae6cf68202edd478ef2368b7c8713af6905de from exact head
+      29342512e114d493c836f45acbf55155558e9053; required TypeScript, Contract verifiers and
+      verify plus maker-contract, contract shards 1-4, layout/cabinet-viewport succeeded
+      (Prettier autofix skipped; non-required Chromium Seats/menus cabinet job cancelled at
+      its limit). Delivered the 3-1 Test: spring-hare bounce chain up a cliff
+      (APRICOT_HARE_CLIFF, cols 235-255): gap checkpoint (236,17), basin, floor doorway into a
+      six-wide shaft, floor hare -> one-way ledge (+9) -> ledge hare -> cliff top (+9) with
+      three coins. Each tier ~1.5 tiles past a Springstep jump. Engine: StageDef.hareHutch
+      keeps shaft hares in the shaft; a sprung rising heroine stuns a hare instead of taking a
+      hit; autopilot-only pilotLedges (tide-lock precedent). New
+      verifyCabinetSavePlumberHareCliff real-input replay (in maker-contract CI) covers
+      Springstep shortfall per tier, chain with and without Springstep at 0 deaths/3 hearts,
+      checkpoint, hutch containment and autopilot clear 36.1 s (was 34.8). Partial scope, back
+      to ready. Remaining: course-wide avalanche, course length, painted art and device
+      acceptance. Production deployment unverified.
     owner: worker
-    implementation_pr: 'silasfelinus/kind_robots#6744'
-    claimed_by: 2026-12-07T0800-t039-hare
-    claimed_at: '2026-12-07T07:45:13Z'
+    implementation_pr: 'silasfelinus/kind_robots#6745'
   - id: t-040
     milestone: m6
     title: "Gen-2 3-2: Rootcellar"
