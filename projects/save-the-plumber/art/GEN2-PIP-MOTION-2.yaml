@@ -1,0 +1,52 @@
+# Save the Plumber, t-025: second Pip sprite-motion source round (2026-12-07 PT).
+# Uses the reviewed Krea 2 keepers from GEN2-ROUND-1-FIXES-3 (2026-12-06 PT review): skid 286759 and hurt 286760,
+# animated out of the accepted run-contact 251352 and idle 251351 poses so each clip starts on a frame the
+# shipped atlas already uses. The prop-free climb comes later from GEN2-ROUND-1-FIXES-4 keepers.
+# Private motion sources only; not an exported sprite atlas or a delivered game animation.
+# Sequence: render WAN 14B first+last; review frames; matte white; align foot pivots; re-export pip-motion atlas
+# with scripts/export_plumber_pip_atlas.py --reviewed; runtime wiring for skid/hurt clips.
+round: save-the-plumber-gen2-pip-motion-2
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, morphing, face drift, off-model hair, outfit
+    change, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo, 3d render,
+    blur, background scenery, heavy shadow, cropping
+subjects:
+- key: gen2-pip-motion-skid
+  entity: heroine-animation
+  title: Pip skid, run-contact into a hard stop
+  size: 640x640
+  seed: 82611
+  source_image_id: 251352
+  last_image_id: 286759
+  duration: 1
+  loop: false
+  prompt_prose: Pip runs toward the right in side view on a flat white background, then slams on the brakes. Her
+    torso tips back, both knees bend low, both navy boots plant forward with the heels digging in, her arms fling
+    up and backwards for balance and a puff of tan dust bursts in front of her toes. Her magenta bob and white scarf
+    swing forward from the sudden stop and her face turns startled. The body stays centred and the ground contact
+    stays at one height. Camera and white background do not move.
+- key: gen2-pip-motion-hurt
+  entity: heroine-animation
+  title: Pip hurt, knocked back into a tumble
+  size: 640x640
+  seed: 82612
+  source_image_id: 251351
+  last_image_id: 286760
+  duration: 1
+  loop: false
+  prompt_prose: Pip stands facing right in side view on a flat white background, then gets bumped hard from the
+    front. She flinches, her body tips backward off her feet, her navy boots kick up and her arms flail as she tumbles
+    back into the air with a dazed cartoon expression. Her magenta bob, brass goggles, mustard overalls, lavender
+    shirt and white scarf keep their exact appearance. Complete body stays visible, camera and white background
+    do not move.
