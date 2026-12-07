@@ -825,8 +825,7 @@ tasks:
   - id: t-032
     milestone: m6
     title: "Gen-2 2-2: Kelpglass Shallows"
-    status: review
-    owner: worker
+    status: blocked
     claimed_by: 2026-12-07T011200Z-save-the-plumber-t032-6c81fe
     claimed_at: '2026-12-07T01:12:00Z'
     depends_on: [t-002, t-011, t-020]
@@ -876,7 +875,9 @@ tasks:
       Pacing reconciliation against CONTROL 2026-12-02: maker run 47255668278 measured actual-input 109.0s including Gear, not a clean expert main-route time. Fits the short-course allocation provisionally; do not expand toward superseded uniform four-minute floor. Record clean expert time separately before closure.
 
       KR ed689935f0e362705ec50cfee8910cf82c8da1bd adds a separate continuous real-input clean main-road replay from fresh course spawn, retaining air-bell and shelf checkpoints, vent and reef crossings, asserting no deaths, Gear or Pearl and reporting total ticks/seconds independently of the existing completionist route. No geometry or gameplay modifications. Scoped one-file diff inspected; runtime timing pending. Planned branch worker/save-the-plumber-t032-clean-route-6c81fe. Partial scope; approved original-art delivery/live hashes remain.
-    updated: '2026-12-07T01:15:00Z'
+
+      KR #6734 merged 44194e6d148ce1dadfb980ff33a9626ea665ab06 after all nine substantive final-head workflows passed. Maker run 47744644454 job 146383678031 clean actual-input main route 5981 ticks / 99.7s, zero deaths, no Gear or Pearl. Branch absence verified. Gameplay timing complete. Blocked solely on approved media installation and served hash receipts; do not repeat tests.
+    updated: '2026-12-07T05:48:00Z'
   - id: t-033
     milestone: m6
     title: "Gen-2 2-3: Glassboat Boneyard"
@@ -985,12 +986,11 @@ tasks:
   - id: t-035
     milestone: m6
     title: "Gen-2 2-4: Moonpool Locks"
-    status: review
-    owner: worker
+    status: blocked
     claimed_by: 2026-12-07T034200Z-save-the-plumber-t035-4d8a9c
     claimed_at: '2026-12-07T03:42:00Z'
     depends_on: [t-002, t-011, t-020]
-    updated: '2026-12-07T03:45:00Z'
+    updated: '2026-12-07T05:48:00Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -1041,6 +1041,8 @@ tasks:
       Trusted-main run 47719513094 job 146303635403 success: actual candidates 81554/286965 and 81555/286966 (512x512 each), visible original masonry plus both ordered and timed valve wheels at 390x844, 768x1024, 1440x900. No production delivery or keeper verdict. Remaining keeper review, approved delivery/live hashes and continuous first-visit proof.
 
       KR 041c0ea3892746ef6585313376c72c0520cc710d adds continuous player-physics route from normal spawn to final checkpoint and three live timed gates, using the existing pilot solely for input generation and existing wheel sequence without position fixtures. Asserts clear, no deaths and all gates opened before timeout, reports elapsed seconds. Scoped one-file diff verified; runtime CI pending. Planned branch worker/save-the-plumber-t035-first-visit-4d8a9c. Partial scope; art review/delivery remains blocked, do not add substitute art checks.
+
+      KR #6735 merged e65b32d68b11b6754d5a89e478aa3efe854fe466 after all nine substantive final-head workflows passed. Maker run 47746151382 job 146388318003 continuous actual-input clear 283s, zero deaths, 267 tide ticks, all three gates opened; expert pilot 272.9s. Branch absence verified. Gameplay timing complete. Blocked on actual keeper review of 81554/286965 and 81555/286966 plus approved installation/live hashes; no more substitute verification.
   - id: t-036
     milestone: m6
     title: "Gen-2 2-f: Barnacle Bulwark"

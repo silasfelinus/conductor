@@ -865,11 +865,11 @@ tasks:
   - id: t-053
     milestone: m6
     title: "Shared authenticated online match service and reconnect"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261207T054800Z-couch-t053-9a52e6d1
     claimed_at: '2026-12-07T05:48:00Z'
-    updated: '2026-12-07T05:48:00Z'
+    updated: '2026-12-07T05:50:00Z'
     stakes: reversible
     passes: 0
     depends_on: [t-050]
@@ -905,6 +905,8 @@ tasks:
       Extracted the actual shared session state into an injectable Vue helper, retained the Pinia wrapper, guarded unresolved command against cross-match navigation, purged forbidden/missing match projections, and added executable regression tests for retry identity, reconnect cursor, account-switch races and logout. Branch worker/game-of-captains-t-053-71fc8a29 at 5f7a3bd9c8be121bce4122ec9fb1be3cc9306c3a. CI pending. Shared service/session verification only; rendered game acceptance remains separate.
 
       KR #6726 merged 80544efa22fc667c3acdcaf6acb506040833ceb8, eight exact-head workflows passed and worker branch independently absent. Audit found test:shared-multiplayer exists in package.json but not the generic CI workflow; actual new session tests not seen in contract logs. Return ready for dedicated shared contract CI wiring and execution before closure.
+
+      Wired npm run test:shared-multiplayer into the existing disposable MariaDB workflow before migration/HTTP integration, with PR path triggers covering both adapters, session store, helper, tests and package manifests. Updated shared service documentation. Branch worker/game-of-captains-t-053-9a52e6d1 at 5a4dd15c0f5799788b54958511c19b8c15d1e309. CI pending; if this suite and existing DB/HTTP checks pass and merge, evaluate shared infrastructure task for done, leaving game-specific rendered acceptance in t-054/t-055.
 
   - id: t-054
     milestone: m6
