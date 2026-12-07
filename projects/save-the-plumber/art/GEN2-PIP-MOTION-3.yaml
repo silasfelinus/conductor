@@ -1,0 +1,53 @@
+# Save the Plumber, t-025: third Pip sprite-motion source round, prop-free climb (2026-12-07 PT).
+# 2026-12-07 PT frame review of GEN2-ROUND-1-FIXES-4 kept the two Krea 2 climb poses, right hand high 287679 and
+# left hand high 287807: both hold nothing, face right, and share scale, outline and palette. The Z-Image
+# alternates 287810/287811 were not used because the face, scarf and head angle drift between them.
+# Two half-cycles, right->left then left->right, play back to back as one climb loop, the same way the run clip
+# pairs 279511+279512. Private motion sources only; not an exported atlas or a delivered game animation.
+# Sequence: render WAN 14B first+last; review frames; matte white; align foot pivots; re-export pip-motion atlas
+# with scripts/export_plumber_pip_atlas.py --reviewed; the runtime climb clip replaces the painted fallback.
+round: save-the-plumber-gen2-pip-motion-3
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, morphing, face drift, off-model hair, outfit
+    change, missing limb, extra limb, extra fingers, duplicated body, ladder, rope, rail, pole, rung, vine, held
+    object, text, letters, watermark, photo, 3d render, blur, background scenery, heavy shadow, cropping
+subjects:
+- key: gen2-pip-motion-climb-a
+  entity: heroine-animation
+  title: Pip climb half-cycle, right hand high to left hand high
+  size: 640x640
+  seed: 82613
+  source_image_id: 287679
+  last_image_id: 287807
+  duration: 1
+  loop: false
+  prompt_prose: Pip climbs straight up an invisible ladder in right-facing side view on a flat white background. Her
+    raised right fist pulls down to her chest while her left fist reaches up overhead, and her left knee lowers as
+    her right knee lifts. She holds nothing, her hands close on empty air. Her magenta bob, brass goggles, mustard
+    overalls, lavender shirt and white scarf keep their exact appearance. Her body stays centred at one height.
+    Camera and white background do not move.
+- key: gen2-pip-motion-climb-b
+  entity: heroine-animation
+  title: Pip climb half-cycle, left hand high to right hand high
+  size: 640x640
+  seed: 82614
+  source_image_id: 287807
+  last_image_id: 287679
+  duration: 1
+  loop: false
+  prompt_prose: Pip climbs straight up an invisible ladder in right-facing side view on a flat white background. Her
+    raised left fist pulls down to her chest while her right fist reaches up overhead, and her right knee lowers as
+    her left knee lifts. She holds nothing, her hands close on empty air. Her magenta bob, brass goggles, mustard
+    overalls, lavender shirt and white scarf keep their exact appearance. Her body stays centred at one height.
+    Camera and white background do not move.
