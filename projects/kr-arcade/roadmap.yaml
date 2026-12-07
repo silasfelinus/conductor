@@ -2144,54 +2144,22 @@ tasks:
   - id: t-133
     milestone: m8
     title: "Gloom Invaders depth slice 2: Spring and Summer"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261207T125030Z-kr-arcade-t133-6da84f72
     claimed_at: '2026-12-07T12:50:30Z'
-    updated: '2026-12-07T12:53:00Z'
+    updated: '2026-12-07T21:33:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-132
-    note: |-
-      CABINETS.md section 23, Gloom Invaders (Space Invaders riff), slice 2 of 4: Spring and Summer. The upgrade is "A Year of Weather". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug gloom-invaders). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: >-
+      CABINETS.md section 23, Gloom Invaders (Space Invaders riff), slice 2 of 4: Spring and Summer.
 
-      2026-11-21 PT: Spring/Summer calendar foundation under review: six authored months, three fronts each, playable calendar select, two season-start checkpoints, and deterministic regression assertions. The Spring and Summer bosses, special-front goal mechanics, courier powers and Seed Shed remain to do; do not close t-133 as complete when this first slice merges.
-
-      2026-11-21 PT: Kind Robots PR #5531 (Spring/Summer calendar foundation) merged after
-      reviewer fix 59e2c235 widened the verifier's Game type to GloomMode (vue-tsc TS2345 on
-      chooseMode('calendar')). Partial slice: returned to ready. Remaining: April Shower
-      Mother and Cumulonimbus Rex bosses, special-front objective effects, May wind sock/kite
-      courier power-ups, between-season Seed Shed, full half-year QA/pacing.
-
-      Partial Spring/Summer slice: implemented the Paper Plane courier in Calendar mode with five collectible power-ups, extra-beam and prism firing, umbrella repair, slowed rain, solar flare, HUD feedback, and a deterministic cabinet verifier. Branch worker/kr-arcade-t-133-20261122T060900Z-a47c. Remaining t-133 scope includes both bosses, special-front objective effects, Wind Sock, Seed Shed, and campaign QA; task must return to ready after this PR merges, not be marked done.
-
-      Paper Plane courier and five buffs merged as partial Spring/Summer increment; remaining April Shower Mother and Cumulonimbus Rex, special-front mechanics, Wind Sock, Seed Shed and campaign QA.
-
-      April Rainbow Hour now awards a prism shot every fourth cheered cloud during its special front; the counter resets on each front. Partial slice, with bosses, Seed Shed and other objectives remaining.
-
-      2026-11-26 PT, Silas-directed finite-roadmap clearing: verified
-      https://github.com/silasfelinus/kind_robots/pull/5669 merged as partial scope. Season
-      bosses, remaining objectives, Wind Sock, Seed Shed and half-year QA remain. Returned to
-      ready; no human approval or deployment inferred.
-
-      Kind Robots branch worker/kr-arcade-t133-kite-4f92ab8e at 38e206ef4 implements May Kite Festival with three separately hittable moving kites and independent mystery prizes; preserves ordinary single-kite behavior. Regression assertions cover individual hits, scores, movement, front resets and classic behavior. CI not yet run. Partial t-133; bosses, Wind Sock, remaining special fronts, Seed Shed and half-year QA still outstanding. Return ready after verified merge.
-
-      Kind Robots #6660 merged as 6bf6a35594a77f23faac3d4312a628047c4e084b after all eleven final-head PR workflows passed. May's three-kite festival is implemented and regression-tested. Seasonal bosses, remaining special fronts and spring/summer acceptance remain.
-
-      Kind Robots branch worker/kr-arcade-t133-bosses-a83e6b4d at 7113cfce adds both seasonal encounters with three phases, spout targets, splitter shower, timed sunflower sunburst, walking lightning, diver gusts and shielded hail heart. Existing front numbering and save checkpoints retained; deterministic phase and transition tests added. CI not yet run. Partial t-133: Wind Sock, Picnic, Heat Haze, Seed Shed, season presentation and half-year acceptance remain. Return ready after verified merge.
-
-      KR #6722 merged as 044d8eb3dc4d1410a3a08502bf9ae2363fc3bd54; all eleven exact-head PR workflows and branch janitor passed at 571473b4d99c2c06be2111185bb2e00719d59510, including Arcade Cabinet Browser Contracts 47723785986. Both seasonal bosses delivered. Partial task: Wind Sock, Picnic, Heat Haze, Seed Shed, season presentation and half-year acceptance remain. Production deployment not verified.
-
-      KR worker/kr-arcade-t133-season-fronts-b73e1a90 at 753ac8fc187cdefcd5f2ceb64d2dce4da73a903c adds the May Wind Sock with telegraphed lateral gusts, July Picnic health and bonus, August Heat Haze shimmer and seasonal sky/music. Deterministic test assertions added; CI not yet run. Partial t-133: Seed Shed and full half-year acceptance/pacing remain. Return ready after green merge.
-
-      KR #6754 merged 50c541f8560e1f3c6d96898c2fad9d4b9cb3bc07, exact head ca258d198b1a3916c25df962a43464820e67f9da; all eleven PR workflows passed including Contract Tests 47793780678 and Chromium 47793780662. Branch absent. Seasonal fronts and Seed Shed shipped. Remaining: dedicated Gloom device-render and continuous half-year acceptance, since general Chromium workflow lacks Gloom-specific step. Production unverified.
-
-      KR worker/kr-arcade-t133-acceptance-6da84f72 at f657af8cf43f8f5f69bfe27714e4b952fcfe813d corrects Rainbow Hour to a visible, time-limited beam-through arc, adds summer ground palette, continuous deterministic pilot replay and dedicated real-cabinet Chromium coverage of 18 fronts, six boss phases and Seed Shed purchase at three viewport sizes. CI not yet run. Close only after scope and latest-head checks verified; staged screenshots are not a full campaign win. Inspect continuous pilot outcome and remaining pacing evidence honestly.
+      Full history: projects/kr-arcade/HISTORY.md#t-133
 
   - id: t-134
     milestone: m8
     title: "Gloom Invaders depth slice 3: Autumn, Winter and the Gloom Front"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-133
@@ -2332,9 +2300,9 @@ tasks:
     title: "Station Sweep depth slice 3: The living station"
     status: review
     owner: worker
-    claimed_by: 20261207T125600Z-kr-arcade-t143-9c74e1f2
-    claimed_at: '2026-12-07T12:56:00Z'
-    updated: '2026-12-07T13:01:00Z'
+    claimed_by: 20261207T213500Z-kr-arcade-t143-2d91c7a4
+    claimed_at: '2026-12-07T21:35:00Z'
+    updated: '2026-12-07T21:37:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-142
@@ -2362,6 +2330,10 @@ tasks:
       KR #6758 merged 3179033b39447a86d576da07819a48c604b851d5, exact head ac4576ec41773e3246978307dd0ce91c119ef549; all eleven PR workflows passed including Chromium 47791335369; map implementation branch absent. Partial: four critter families, two Queens and full acceptance remain. A different queens branch exists; do not overwrite its work. Production unverified.
 
       Rescued stranded KR worker/kr-arcade-t143-queens-91d37ac2 (old 90a8c08a) by non-force merge e32ef7593f6e51b4b91180869d9677977a76af27 preserving main's cargo platforms, map and existing regression tests. Adds lamp moth, hopper, vent eel, bin raider, Professor Puff and Cargo Crab phases and authored station placement, phase tests, steam replenishment, telescope alignment, and prevents decorative boss crates from blocking the three-crate inventory job. CI not yet executed; verify all original t-143 phase/behavior requirements before closure.
+
+      KR #6780 merged 00cac430c94bb8238255b984f6555bec624bc676 at exact head 6798030232a43b0ce671d433a8bc5b5aa7978e2c; all eleven pre-merge workflows and branch janitor passed. Four critters and two Queens delivered. Audit found verifyCabinetStationSweepRooms.test.ts not invoked by package test:arcade-engine or cabinet Chromium workflow. Remaining t-143 acceptance: execute actual deterministic goo/queen tests and dedicated Chromium screenshots/pilot before marking done. Branch absent; production unverified.
+
+      KR worker/kr-arcade-t143-acceptance-2d91c7a4 at 2d3dc187db60439ab9d8e35f5e49e63c0105863f wires the previously uninvoked growth and room/Queen verifiers into Chromium CI, adds deterministic behavior tests for all four critters and actual browser snapshots of all Observatory/Cargo decks, six Queen phases and lift maps at three widths including three seats. CI not yet run; close only after genuine acceptance logs and green exact head.
 
   - id: t-144
     milestone: m8
