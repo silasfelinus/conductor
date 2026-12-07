@@ -62,3 +62,104 @@ On the first match screen (crew draft over the monster row): "This first screen 
 - **Magic items.** A defeated boss offers a choice of two magic items, game-changing cards such as a blade that plays your next weapon twice or a lantern that draws an extra card every turn. Magic items appear rarely in the merchant and in encounters.
 - **End.** The match ends when the Hollow King falls, when the dungeon is empty, or at the round cap. Renown from trophies, kept gear and magic items decides the winner.
 - **Screens.** The Versus setup is a four-way split with one large quadrant per seat (t-037). The crew draft is its own full-screen step with four class columns, before any dungeon is shown. The table labels its areas ("Dungeon: beat with attack", "Merchant: buy with gold") so the monster row explains itself (t-030).
+
+### Owner direction: full rules assessment, game over, records and fun (Silas, 2026-12-07 PT)
+"We need a full assessment of rules, everything added to the tutorial sidebar with images and section breaks. We need clear choices: if defeating the third boss triggers the end game accounting? Do we have a good game over screen? Are we properly tracking wins and losses. Do we have a leaderboard? Is the layout of turns making sense, and how we display the other turns? We'll need playests once we're got the game loop planned. The crew powers, how many cards are given, etc, plus merchant, costs. And overall strengths and values of monsters and treasure will all need a lot of tweaking, and since this all just got planned, I doubt all the cards are even written yet. Not all crewmembers need to contribute 5 cards. I do think a 15 card deck is about as high as we want to go. But we need to test out different cpu playstyles and crew formats. And also, is it fun? Are there interesting choices, so it is'r just buy the biggest gear and fight the biggest monster you can take every turn. Interesting choices are important."
+
+#### Rules assessment (agent, 2026-12-07; live content delve-competitive-5, kind_robots#6761 and #6767)
+**The rules as they stand.** The tutorial sidebar and the in-game How to play panel now carry them as eleven illustrated sections (kind_robots `utils/deepheart/rulesGuide.ts`, `content/channels/arcade/deepheart.md`):
+- **Setup:** 2 to 4 seats. A snake draft gives each seat a crew of two delvers, and each delver brings 5 cards (4 basics plus a signature), so everyone starts with 10 cards.
+- **Turn order is fixed:** play, then fight, then shop.
+  - You start the turn with 1 action and 1 buy. Treasure and trophies play free.
+  - You can fight any monster whose attack meets its strength; there is no partial damage.
+  - Guard opens rooms for gold, and some rooms grant a free upgrade.
+  - Shopping is one buy from the market (costs 2 to 6), or an upgrade for 3 or 5 gold plus the buy.
+- **Dungeon and scoring:**
+  - There are 9 rounds; a new layer opens every 3 rounds and replaces the monster row, rooms and market.
+  - Bosses have strength 10, 15 and 20 and are worth 3, 5 and 7 renown. Ordinary monsters are worth 1, 2 or 3 renown by layer.
+  - The deck cap is 60.
+
+**Answers to the direct questions.**
+1. **Does the third boss trigger end-game accounting? Yes.** The Hollow King falling ends the match at the end of that round, so every seat gets the same number of turns. Otherwise the match ends after round 9. In 3,000 simulated matches the King fell in 32%. Proposal: keep this rule, but make it a real decision.
+   - The CPU should weigh whether it is ahead before ending the game.
+   - The results screen should say how the match ended.
+2. **Is the game over screen good? No.** Today it is a heading ("Victory" or "The rivals prevail") and one line of scores. The proposal (t-042) is a results screen with:
+   - a podium of crew portraits;
+   - a per-player renown breakdown by layer and by boss, plus gear and magic items in v6;
+   - how the match ended, the three biggest moments, and the win/loss record change;
+   - Play again (CPU), Rematch (online) and Back.
+3. **Are wins and losses tracked properly? Partly.**
+   - Local CPU matches feed quests and one-time achievements, but no running win/loss count is kept.
+   - Online matches store each player's outcome on the server, but no record is shown.
+   - The proposal (t-043) is a record per player, kept separately for CPU matches (by seat count) and online matches, with best renown and boss kills. It would show in Collections and on the results screen.
+4. **Is there a leaderboard? No.** The Arcade has a precedent (the aquarium species leaderboard). Proposal (t-044, after t-043):
+   - The leaderboard ranks online results only (wins, win rate over a minimum number of matches, best renown), with a friends view and a global view.
+   - CPU results stay as personal bests, since the server cannot verify a local match.
+5. **Does the turn layout make sense, and are other turns shown? Not yet.**
+   - The rival strip shows only a portrait and a score.
+   - CPU turns resolve instantly, with no record of what was killed or bought.
+   - Online has a Catch up recap, but local play has nothing comparable.
+   - Proposal (t-045):
+     - A turn ribbon shows the round (x of 9), the layer and whose turn it is.
+     - Each rival's turn plays back as a short feed, for example "Corvin defeated the Skeleton Footman (+1 renown), bought Cleave". The feed uses the same recap data as online Catch up.
+     - Tapping a rival opens their trophies and crew.
+     - v6 also frees the turn order (t-039).
+
+**Is it fun? Playtest harness evidence.** kind_robots `npm run playtest:deepheart` played 3,000 two-seat matches, 100 per pairing, with seats alternated. The playstyles:
+- **cpu:** the house CPU.
+- **biggest:** fights the strongest monster it can and buys the priciest card.
+- **buyer:** never fights.
+- **engine:** buys draw, actions and gold for three rounds.
+- **thin:** upgrades instead of buying cheap cards.
+- **random.**
+
+| vs the field | cpu | biggest | thin | engine | random | buyer |
+|---|---|---|---|---|---|---|
+| overall win rate | 74% | 69% | 67% | 66% | 16% | 8% |
+
+Findings:
+- **"Biggest" is nearly optimal.** The plain maximiser wins 52% head to head against the tuned house CPU and is even with the engine and thin styles. This confirms your worry: buying the biggest card and fighting the biggest monster is about as good as any plan.
+- **Renown has only one source.** It comes only from monsters, so a player who never fights wins 0 to 5% against any sensible style. Buying is never a scoring choice in its own right.
+- **Games snowball.** There are 0.68 lead changes per match, and the mean winning margin is 8.5 renown against a mean score of about 10. Whoever leads early usually wins.
+- **There are dead turns.** 28% of fight steps offer no fight or room at all, and only 59% offer two or more options.
+- **Most matches run to the cap.** 68% end on the round cap; the King's 7 renown is rarely in reach.
+
+**What would create interesting choices** (proposals to build into v6 and test with the harness; t-047):
+- **A second route to renown.** Gear stacks, burns for gold now, or is kept for renown at the end (your idea). The tension between scoring now and having a stronger deck is the Dominion green-card tension, which trophies lack today because they always play.
+- **Monsters ripen.** A monster nobody takes in a round gains +1 renown, up to +2. The choice is to take a small monster now or let it ripen and risk a rival taking it.
+- **A 15-card deck cap, with trash and burn to make room.** Every buy becomes a slot decision, and thin and fat decks become different plans.
+- **Boss choices.** A defeated boss offers a choice of 2 magic items (already proposed). The King ends the match, so a trailing player should hold back.
+- **Rooms that trade, not just pay:**
+  - a shrine that trashes a card;
+  - a library that upgrades a card;
+  - a travelling merchant that sells one magic item at a premium;
+  - a gamble room that draws a curse or a treasure.
+- **Light interaction.** Wildcard delvers can claim a monster (a rival must beat strength +2 to take it next turn) or steal 1 gold. Curses already exist as a card kind.
+- **Catch-up.** The player furthest behind picks first in each layer's merchant refresh.
+
+**Targets for the harness before human playtests** (any style vs the field):
+- No playstyle wins more than about 60%.
+- "Biggest" is not the best style.
+- A never-fight gear plan wins at least 30%.
+- At least 1.5 lead changes per match.
+- Mean winning margin under 25% of the winner's renown.
+- Fewer than 15% of fight steps are dead.
+- At least 70% of turns offer two or more meaningful options.
+- The King falls in 50 to 70% of matches, and match length stays under 15 minutes against CPUs.
+
+**Crew formats to compare** (t-046, after t-038). The deck cap is 15, and not every delver brings 5 cards:
+- **A:** 4 delvers × 3 cards = a 12-card start.
+- **B:** 4 delvers bringing 4 (Muscle), 3 (Support), 3 (Magic) and 2 (Wildcard) cards = a 12-card start.
+- **C:** 2 delvers × 5 cards = a 10-card start (today's format, as a control).
+- **D:** 3 delvers × 4 cards = a 12-card start.
+- Hand size is 5 in every format. Each format is measured on the targets above, on starting-hand dead rate (no attack or no gold) and on the first-buy turn.
+
+**Content still to write (t-048).** The v6 card list does not exist yet:
+- 4 class staple cards (one per class);
+- a signature card and a crew passive for each draftable delver (12 delvers today; up to 50 cast);
+- about 20 merchant cards across weapons, coins, spells and gear, with burn values and renown values;
+- 6 to 10 magic items;
+- encounter rooms, including the trading rooms above;
+- monster strength and renown tables for three piles per layer.
+
+Human playtests (t-049) come after the harness meets the targets. They are the post-gate playtest, with you and the kids playing full matches.
