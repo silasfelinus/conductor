@@ -27,7 +27,7 @@ All values are percentages except pass count. Style order: specialist / generali
 | no-unused-token-credit (e3) | 11.16 / 29.49 / 4.04 / 17.11 / 38.20 | 21.50 | 31.67 | 0.071 | 2/8 |
 | spend-uncontested-armor (e3) | 12.39 / 23.27 / 4.69 / 25.20 / 34.45 | 21.09 | 26.65 | 0.072 | 2/8 |
 
-Pass thresholds: each style 15–35% of wins; contested claims 30–60%; comeback at least 25%; each top attribute 10–25%; each winning alignment at least 20%; empty player-rounds below 10%; form two at least 90% per style; form three 40–70% per style. No configuration passes more than two marks. Two-location cap fails even comeback. Four-location cap approaches the showdown target at 29.11% but worsens strategy disparity and villain wins (alignment). This changes bid breadth, **not board size**.
+Pass thresholds: each style 15–35% of wins; contested claims 30–60%; comeback at least 25%; each top attribute 10–25%; each winning alignment at least 20%; empty player-rounds below 10%; form two at least 90% per style; form three 40–70% per style. No configuration passes more than two marks. Two-location cap fails even comeback. Four-location cap approaches the showdown target at 29.11% but worsens strategy disparity and reduces villain-aligned winners. This changes bid breadth, **not board size**.
 
 ## Baseline by seat count
 
@@ -41,7 +41,7 @@ The baseline four-seat winner alignment is hero 66.86%, neutral 16.03%, villain 
 
 ### Progression and economy
 
-Four-seat baseline form two / form three reached per style: specialist 16.40% / 4.14%; generalist 1.41% / 0%; engine-builder 100% / 100%; fame-rusher 0% / 0%; villain-hunter 47.31% / 18.99%. Training is near exclusively monopolized by the engine-builder in this policy mixture; the policy has almost no winning payoff for achieving the final form. This is a severe progression/utility mismatch, not evidence that every individual signature is weak.
+Four-seat baseline form two / form three reached per style: specialist 16.40% / 4.14%; generalist 1.41% / 0%; engine-builder 100% / 100%; fame-rusher 0% / 0%; villain-hunter 47.31% / 18.99%. The engine-builder policy reliably reaches the final form while the other policies rarely do; its training priority has almost no winning payoff in this policy mixture. Style-specific training claims were not counted, so monopolization is a hypothesis rather than a measured result. This is a severe progression/utility mismatch, not evidence that every individual signature is weak.
 
 Average player end-state: 6.48 Plot Armor, 12.07 Credits, 19.47 Renown. Spending Armor on uncontested activities instead reduces final Armor to 2.60 and raises armor spent from 1.69 to 6.36, while fame-rusher win share increases to 25.20% and villain-hunter falls to 34.45%. Specialist and engine-builder remain below target. Runner-up compensation increases final Credits from 9.61 to 12.07 while win share barely changes and zero-progress rounds drop from 0.411% to 0.070%; retain for now. Awards (edition 3 without runner-up vs edition 2 baseline) improve comeback from 25.20% to 31.74% and neutral wins from 12.61% to 16.04%, but do not achieve the alignment target. Edition 2 versus full edition 3 bundles awards and compensation, so the no-runner-up cell is the cleaner awards comparison. Neither turning off unused-token conversion nor removing runner-up Credits is equivalent to removing all Credits.
 
