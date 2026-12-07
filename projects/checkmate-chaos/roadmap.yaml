@@ -115,11 +115,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Build constructed deck builder and optional draft"
-    status: review
-    owner: worker
-    claimed_by: 20261207T090800Z-checkmate-chaos-t006-3b7a6f9d
-    claimed_at: '2026-12-07T09:08:00Z'
-    updated: '2026-12-07T09:10:00Z'
+    status: ready
+    updated: '2026-12-07T10:05:06.470Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -140,6 +137,8 @@ tasks:
       KR #6741 merged 2bdaf3c168c075c2d972a1a0d86ad004e871500c after nine successful workflows and fifteen completed green or legitimately skipped checks. Standard and Compact draft formats implemented with shared deck limits, deterministic feasibility and replay fixtures. Online validation and rendered QA remain; return ready.
 
       KR commit 349d122c3ea71c21762913b4187a0873c7252fed adds server-owned account preset resolution, independent secure seeds, participant-bound draft views and picks, and authoritative match configuration. Fixtures cover cross-account preset rejection, forged seat, stale picks, outsiders and both completed compact decks. Network routes must use server-owned participants and CAS; adapter alone is not online multiplayer. Return ready after green merge; rendered QA and network integration remain.
+
+      KR #6753 merged fb633a8d686ac7ccff59df96895fbd71ac6d3d4d. Ten workflows passed; server-owned account deck and draft validation delivered. Network integration and rendered QA remain.
   - id: t-007
     milestone: m2
     title: "Test card mechanics and deck balance"
@@ -208,11 +207,8 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Implement story and puzzle play"
-    status: review
-    owner: worker
-    claimed_by: 20261207T091600Z-checkmate-chaos-t013-4fe7b902
-    claimed_at: '2026-12-07T09:16:00Z'
-    updated: '2026-12-07T09:18:00Z'
+    status: ready
+    updated: '2026-12-07T10:05:04.158Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-008, t-011]
@@ -232,6 +228,8 @@ tasks:
       KR #6719 merged 35ed3ce29d1ac24d6aa9786460214abdfdbd313b after all nine exact-head workflows and branch janitor passed. Nine full authored battles reach verified terminal outcomes and replay. Victory-route proof and rendered device QA remain.
 
       KR commit 806d4b9292b469ef4813087e031e9bc0060bbb01 adds campaign battle move suggestions, remaining half-move limits, cardless battle CPU terminal-aware scoring and correct resumed world identity. Tests exercise legal advice for all nine battles and mate-in-one across three CPU difficulties. Puzzle hints remain exact; battle advice explicitly heuristic. No change to hidden-hand CPU evaluation. Victory-route proof and rendered QA remain; return ready after green merge.
+
+      KR #6756 merged b4fd7d51df465e1c15d9c8ee74e110252da9bd30. Nine workflows passed; campaign suggestions, correct resume and cardless mate-aware CPU delivered. Victory-route proof and rendered QA remain.
   - id: t-014
     milestone: m5
     title: "Build designed launcher and register project surfaces"
