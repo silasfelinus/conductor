@@ -1978,3 +1978,44 @@ KR worker/kr-arcade-t105-modes-36fba927 at 1630166a implements Endless Hedgerow 
 
 All original slice 4 modes implemented and merged at 3943337f421f8bee52d4a32ba1832aeec49d35fc. Exact-head d673b82d0ac8c4a101826ae3c1ac5fc347b98c7b passed 12 workflows, including cabinet browser contracts 47707830449 and branch janitor 47711138055. Legal-input Endless probe reached section 3 with 11000 points; all six Golden Acorn crossings and both finales passed independently; deterministic Daily, save isolation, co-op controls and medals covered by regression tests. Registry and catalog updated; companion conductor PR #8506 merged at 97be13fe61eca9985f66a5024301c13c73036fca after all 3 checks passed. Browser checks at three sizes passed. Uninterrupted full 36-stage campaign and live deployment not claimed; original slice acceptance is complete.
 <!-- note:end t-105 -->
+
+## t-133 — Gloom Invaders depth slice 2: Spring and Summer
+
+<!-- note:begin t-133 -->
+CABINETS.md section 23, Gloom Invaders (Space Invaders riff), slice 2 of 4: Spring and Summer. The upgrade is "A Year of Weather". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug gloom-invaders). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+2026-11-21 PT: Spring/Summer calendar foundation under review: six authored months, three fronts each, playable calendar select, two season-start checkpoints, and deterministic regression assertions. The Spring and Summer bosses, special-front goal mechanics, courier powers and Seed Shed remain to do; do not close t-133 as complete when this first slice merges.
+
+2026-11-21 PT: Kind Robots PR #5531 (Spring/Summer calendar foundation) merged after
+reviewer fix 59e2c235 widened the verifier's Game type to GloomMode (vue-tsc TS2345 on
+chooseMode('calendar')). Partial slice: returned to ready. Remaining: April Shower
+Mother and Cumulonimbus Rex bosses, special-front objective effects, May wind sock/kite
+courier power-ups, between-season Seed Shed, full half-year QA/pacing.
+
+Partial Spring/Summer slice: implemented the Paper Plane courier in Calendar mode with five collectible power-ups, extra-beam and prism firing, umbrella repair, slowed rain, solar flare, HUD feedback, and a deterministic cabinet verifier. Branch worker/kr-arcade-t-133-20261122T060900Z-a47c. Remaining t-133 scope includes both bosses, special-front objective effects, Wind Sock, Seed Shed, and campaign QA; task must return to ready after this PR merges, not be marked done.
+
+Paper Plane courier and five buffs merged as partial Spring/Summer increment; remaining April Shower Mother and Cumulonimbus Rex, special-front mechanics, Wind Sock, Seed Shed and campaign QA.
+
+April Rainbow Hour now awards a prism shot every fourth cheered cloud during its special front; the counter resets on each front. Partial slice, with bosses, Seed Shed and other objectives remaining.
+
+2026-11-26 PT, Silas-directed finite-roadmap clearing: verified
+https://github.com/silasfelinus/kind_robots/pull/5669 merged as partial scope. Season
+bosses, remaining objectives, Wind Sock, Seed Shed and half-year QA remain. Returned to
+ready; no human approval or deployment inferred.
+
+Kind Robots branch worker/kr-arcade-t133-kite-4f92ab8e at 38e206ef4 implements May Kite Festival with three separately hittable moving kites and independent mystery prizes; preserves ordinary single-kite behavior. Regression assertions cover individual hits, scores, movement, front resets and classic behavior. CI not yet run. Partial t-133; bosses, Wind Sock, remaining special fronts, Seed Shed and half-year QA still outstanding. Return ready after verified merge.
+
+Kind Robots #6660 merged as 6bf6a35594a77f23faac3d4312a628047c4e084b after all eleven final-head PR workflows passed. May's three-kite festival is implemented and regression-tested. Seasonal bosses, remaining special fronts and spring/summer acceptance remain.
+
+Kind Robots branch worker/kr-arcade-t133-bosses-a83e6b4d at 7113cfce adds both seasonal encounters with three phases, spout targets, splitter shower, timed sunflower sunburst, walking lightning, diver gusts and shielded hail heart. Existing front numbering and save checkpoints retained; deterministic phase and transition tests added. CI not yet run. Partial t-133: Wind Sock, Picnic, Heat Haze, Seed Shed, season presentation and half-year acceptance remain. Return ready after verified merge.
+
+KR #6722 merged as 044d8eb3dc4d1410a3a08502bf9ae2363fc3bd54; all eleven exact-head PR workflows and branch janitor passed at 571473b4d99c2c06be2111185bb2e00719d59510, including Arcade Cabinet Browser Contracts 47723785986. Both seasonal bosses delivered. Partial task: Wind Sock, Picnic, Heat Haze, Seed Shed, season presentation and half-year acceptance remain. Production deployment not verified.
+
+KR worker/kr-arcade-t133-season-fronts-b73e1a90 at 753ac8fc187cdefcd5f2ceb64d2dce4da73a903c adds the May Wind Sock with telegraphed lateral gusts, July Picnic health and bonus, August Heat Haze shimmer and seasonal sky/music. Deterministic test assertions added; CI not yet run. Partial t-133: Seed Shed and full half-year acceptance/pacing remain. Return ready after green merge.
+
+KR #6754 merged 50c541f8560e1f3c6d96898c2fad9d4b9cb3bc07, exact head ca258d198b1a3916c25df962a43464820e67f9da; all eleven PR workflows passed including Contract Tests 47793780678 and Chromium 47793780662. Branch absent. Seasonal fronts and Seed Shed shipped. Remaining: dedicated Gloom device-render and continuous half-year acceptance, since general Chromium workflow lacks Gloom-specific step. Production unverified.
+
+KR worker/kr-arcade-t133-acceptance-6da84f72 at f657af8cf43f8f5f69bfe27714e4b952fcfe813d corrects Rainbow Hour to a visible, time-limited beam-through arc, adds summer ground palette, continuous deterministic pilot replay and dedicated real-cabinet Chromium coverage of 18 fronts, six boss phases and Seed Shed purchase at three viewport sizes. CI not yet run. Close only after scope and latest-head checks verified; staged screenshots are not a full campaign win. Inspect continuous pilot outcome and remaining pacing evidence honestly.
+
+KR #6778 merged 4db9c77d9236f7be96a954312787b778d031d05d; exact head 3f3c6aeea0fdeaf4ad9212d72592df4e7c97edd3, eleven pre-merge workflows and branch janitor passed. Gloom-specific Chromium workflow 47868748623 job 146802097137 step 47 passed all 18 authored front states, six boss phases, Seed Shed purchase at 390/768/1440, weather and courier verifiers; screenshot artifact preserved. Calendar pilot recorded deterministic loss on front 4 at 10420 ticks, score 6420, satisfying original CABINETS.md per-slice requirement that a pilot run ends. No continuous half-year victory or measured first-clear pacing claimed; full campaign victory/ending and pacing remain part of final campaign acceptance in existing t-134/t-135, not additional tasks. All slice-2 gameplay systems delivered, branch absent. Production deployment unverified.
+<!-- note:end t-133 -->
