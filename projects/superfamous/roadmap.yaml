@@ -130,7 +130,7 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Run the bot simulation, tune and report"
-    status: ready
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
@@ -152,7 +152,12 @@ tasks:
       Partial KR worker/superfamous-t-006-83ce51 head a16e379e. Five seat-view-only policies (specialist/generalist/engine builder/fame rusher/villain hunter) drive actual eight-round city engine, deterministic starter deal, balanced style rotations, rewards/powers/psychic windows/gadget activation. Nine existing rule variants and 2/3/4-seat CLI, default 10,000 four-seat games per variant with 1,000 two-/three-seat each. Counts expose raw denominators: top-player style and alignment, highest attribute fractional ties, comeback, form, threat/occupation/destruction, coverage/contests/ordinary claims, net-zero progress, role tiers, armor spend/retention, credits and gadget use. Added deterministic small contract smoke across all variants. No large sample results or balance tuning claimed: checkout DNS unavailable here. Remaining actual 10k runs, unsupported board-size/full-credit-off/role-slot experiments, detailed comparisons and SIM-REPORT.md. Return ready after green merge.
 
       KR #6765 merged dc298086a6051b6cb720b20eb9b0502000dd6003; all eight latest-head 0f1ebd01 CI workflows and branch janitor passed. Five-style harness restored and edition 2 supported. Actual large samples, structural comparisons and report remain.
-    updated: '2026-12-07T11:00:00Z'
+
+      KR worker/superfamous-t-006-3f9c21 head 03aa18c6: support edition 3, add no-runner-up comparison, targeted standard-runner workflow for nine edition-3 variants plus edition-2 baseline, 10000 four-seat and 1000 each two/three-seat games per case, JSONL artifacts and commit provenance. Added edition-3 smoke tests. No measured results or tuning claimed until workflow receipts. Return ready pending result analysis and remaining structural comparisons.
+    updated: '2026-12-07T12:46:00Z'
+    owner: worker
+    claimed_by: 20261207T1243Z-superfamous-t006-3f9c21
+    claimed_at: '2026-12-07T12:43:00Z'
   - id: t-007
     milestone: m3
     title: "Design the one-screen tabletop for desktop, tablet and phone"
@@ -535,12 +540,17 @@ tasks:
   - id: t-032
     milestone: m7
     title: "Evolution art pilot: one character through three forms"
-    status: ready
-    owner: null
+    status: review
+    owner: worker
+    claimed_by: 20261207T1312Z-superfamous-t032-d67a9e
+    claimed_at: '2026-12-07T13:12:00Z'
+    updated: '2026-12-07T13:15:00Z'
     passes: 0
     stakes: reversible
-    note: >-
+    note: |-
       Owner-directed 2026-12-03 PT. Authored as art/EVOLUTION-PILOT-ROUND-1.yaml: Backdraft in four portraits (first form, second form, hero and villain third forms), auto_submit. Nothing is rendered or curated yet. Curate, show Silas, and use the result to scope the full form art in t-021, which stays behind t-010.
+
+      KR worker/superfamous-t-032-d67a9e head 14f0ff57: bind all four completed private Backdraft pilot art receipts 285731–285734 (jobs 80985–80988) through authenticated image store; actual loaded portraits override legacy reference art in character review, starter/evolution and City Versus biography and seat views. Shared first/second forms; distinct hero/villain third form, retain current active moral face on neutral. Tests for unique receipt mappings and surface wiring. No additional art jobs, no visibility change. Return ready if authenticated delivery/visual curation remains unverified; do not claim pixels viewed merely from DONE receipts.
   - id: t-033
     milestone: m7
     title: "Playable Versus build with quest and event decks"

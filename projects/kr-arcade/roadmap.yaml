@@ -2144,8 +2144,11 @@ tasks:
   - id: t-133
     milestone: m8
     title: "Gloom Invaders depth slice 2: Spring and Summer"
-    status: ready
-    updated: '2026-12-07T11:01:00Z'
+    status: review
+    owner: worker
+    claimed_by: 20261207T125030Z-kr-arcade-t133-6da84f72
+    claimed_at: '2026-12-07T12:50:30Z'
+    updated: '2026-12-07T12:53:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-132
@@ -2182,6 +2185,8 @@ tasks:
       KR worker/kr-arcade-t133-season-fronts-b73e1a90 at 753ac8fc187cdefcd5f2ceb64d2dce4da73a903c adds the May Wind Sock with telegraphed lateral gusts, July Picnic health and bonus, August Heat Haze shimmer and seasonal sky/music. Deterministic test assertions added; CI not yet run. Partial t-133: Seed Shed and full half-year acceptance/pacing remain. Return ready after green merge.
 
       KR #6754 merged 50c541f8560e1f3c6d96898c2fad9d4b9cb3bc07, exact head ca258d198b1a3916c25df962a43464820e67f9da; all eleven PR workflows passed including Contract Tests 47793780678 and Chromium 47793780662. Branch absent. Seasonal fronts and Seed Shed shipped. Remaining: dedicated Gloom device-render and continuous half-year acceptance, since general Chromium workflow lacks Gloom-specific step. Production unverified.
+
+      KR worker/kr-arcade-t133-acceptance-6da84f72 at f657af8cf43f8f5f69bfe27714e4b952fcfe813d corrects Rainbow Hour to a visible, time-limited beam-through arc, adds summer ground palette, continuous deterministic pilot replay and dedicated real-cabinet Chromium coverage of 18 fronts, six boss phases and Seed Shed purchase at three viewport sizes. CI not yet run. Close only after scope and latest-head checks verified; staged screenshots are not a full campaign win. Inspect continuous pilot outcome and remaining pacing evidence honestly.
 
   - id: t-134
     milestone: m8
@@ -2325,8 +2330,11 @@ tasks:
   - id: t-143
     milestone: m8
     title: "Station Sweep depth slice 3: The living station"
-    status: ready
-    updated: '2026-12-07T11:01:00Z'
+    status: review
+    owner: worker
+    claimed_by: 20261207T125600Z-kr-arcade-t143-9c74e1f2
+    claimed_at: '2026-12-07T12:56:00Z'
+    updated: '2026-12-07T13:01:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-142
@@ -2352,6 +2360,8 @@ tasks:
       KR worker/kr-arcade-t143-map-8f2bc4d1 at 91752d4f6168bdce6f53eeb19ccb4737e6c30dc8 adds the station cross-section to the radar and a larger per-player ride map with deck, room, lift, vent, goo and clean-percentage markers. Regression assertions added; CI not yet run. Partial t-143: four new enemy families, both Queens and full acceptance remain. Return ready after green merge.
 
       KR #6758 merged 3179033b39447a86d576da07819a48c604b851d5, exact head ac4576ec41773e3246978307dd0ce91c119ef549; all eleven PR workflows passed including Chromium 47791335369; map implementation branch absent. Partial: four critter families, two Queens and full acceptance remain. A different queens branch exists; do not overwrite its work. Production unverified.
+
+      Rescued stranded KR worker/kr-arcade-t143-queens-91d37ac2 (old 90a8c08a) by non-force merge e32ef7593f6e51b4b91180869d9677977a76af27 preserving main's cargo platforms, map and existing regression tests. Adds lamp moth, hopper, vent eel, bin raider, Professor Puff and Cargo Crab phases and authored station placement, phase tests, steam replenishment, telescope alignment, and prevents decorative boss crates from blocking the three-crate inventory job. CI not yet executed; verify all original t-143 phase/behavior requirements before closure.
 
   - id: t-144
     milestone: m8

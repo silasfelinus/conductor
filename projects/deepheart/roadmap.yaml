@@ -13,6 +13,7 @@ notes_from_silas: |
   2026-12-06 PT (after the playtest handoff, verbatim): "The entire gameplay loop is confused. This is supposed to be a dominion style drafting game, but I think the memo changed. We should be picking a crew which gives us a starting deck, but we started with 4 crew and I think 2 is sharper. Then each crew members gets five starter cards. Then there should be a collection of cards to purchase to upgrade your deck, and monsters to fight to get treasure. And renown, Cards are added to the deck as you progress, with increasingly difficult challenges. Help make this all make sense!" Also: "We can ditch the classic solo. Versus delve and online are the same, you can choose humans or cpus, the next screen should handle that, the vs mode should be first link. Then solo delve, then collections" ; "the settings button should be among the icons at top. None of the bottom two lines of text should exist" ; "Forget progress in settings doesn't work. Character selection is odd, and character images are cut off." ; "Art bible should be a conditional link to admin, only shown if I am admin. It should include more than art portal though." Rules proposal and diagnosis: MULTIPLAYER-BRIEF.md, "Owner direction: one coherent delve". Reopened for milestone m8.
   2026-12-07 PT rulings on t-034 (verbatim): "We should just kill solo delve . The closest we should have is the game vs cpus. But in general, we shall just work on single matches for now. We might make the slay the spire style single player when we have a fully tight game. I say drop xp. I think renown should be earned from cards you've gained and kept in hand, but unlike d9minion, cards that earn renown also should do things for your deck. So a monster defeated adds a new card to your deck. That card is worth renown, but also has some sort of benefit when played, so they aren't dead in the water. Also, defeating monsters is meant to be the main gameplay loop, so we can't just disincentivize it right away." Rules: MULTIPLAYER-BRIEF.md "Owner rulings (2026-12-07 PT)".
   2026-12-07 PT follow-up (verbatim): "Sure, pay upgrade, or upgrade should happen automatically with certain monsters defeated as a prize. Yes I meant hand/deck/draw/discard. No wounds. Monster fights should be automatic based on numbers. No fails as it shou,d just work or they can't fight them"
+  2026-12-07 PT assessment request (verbatim in MULTIPLAYER-BRIEF.md "full rules assessment"): full rules assessment; everything in the tutorial sidebar with images and section breaks; clear answers on whether the third boss triggers end-game accounting, the game over screen, win/loss tracking, a leaderboard, and how turns and other players' turns are shown. Playtests once the loop is planned; crew powers, card counts, merchant costs, monster and treasure values need tuning; not every crew member needs 5 cards; 15 cards is about the most a deck should hold; test CPU playstyles and crew formats; "Interesting choices are important."
 # Playtest-readiness requirements: docs/agents/main-game-standard.md (project acceptance ownership).
 
 milestones:
@@ -519,9 +520,8 @@ tasks:
     source: silas-2026-12-06
     note: >-
       20 of 23 Deepheart achievements and 13 of 21 quests are earned only in Classic Solo, which is now reachable only from Admin.
-      Give each an equivalent deckbuilder trigger (crew pairs, bosses, renown, layers, collections) keeping codes and earned records,
-      or retire it with Silas's say-so. Keep Classic code and saves for reference. Since Solo Delve is retired (2026-12-07), its
-      victory achievement and two quests are in scope too.
+
+      Full history: projects/deepheart/HISTORY.md#t-032
     owner: worker
     claimed_by: 20261207T101500Z-deepheart-t-032-sleepy-davinci
     claimed_at: '2026-12-07T09:47:42Z'
@@ -569,11 +569,9 @@ tasks:
     source: silas-2026-12-07
     updated: '2026-12-07T12:10:00Z'
     note: >-
-      Silas 2026-12-07 PT: kill Solo Delve; single matches against CPUs or friends. Partial: KR #6739 removes the title entry and the
-      channel copy. Remaining after merge: remove the Solo board paths, mode help and device save (with a one-line notice for an old
-      save), and its quests/achievement via t-032. Return ready after the merge, not done.
+      Silas 2026-12-07 PT: kill Solo Delve; single matches against CPUs or friends.
 
-      KR #6739 merged: Solo Delve is off the title and channel copy. Remaining: Solo board paths, mode help, device save and its quests/achievement (t-032).
+      Full history: projects/deepheart/HISTORY.md#t-035
     owner: worker
     claimed_by: 20261207T101500Z-deepheart-t-035-sleepy-davinci
     claimed_at: '2026-12-07T09:47:44Z'
@@ -606,11 +604,9 @@ tasks:
     depends_on: []
     source: silas-2026-12-07
     note: >-
-      Silas 2026-12-07 PT on the seat chips screen: "This screen needs to be much better designed. Come on. Four way screen split.
-      Large, easy to read. Whole space. Friend avatars and or some coy filler images." Replace the chip row with four quadrants filling
-      the stage: You (your avatar), and three rival seats that cycle Empty / CPU / Friend with large art: friend avatar, a CPU delver
-      portrait, or a coy filler painting for an empty seat. The start button and continue/inbox stay large. No daisyUI chips or
-      selects on the surface. Verify at 390/768/1440 px.
+      Silas 2026-12-07 PT on the seat chips screen: "This screen needs to be much better designed.
+
+      Full history: projects/deepheart/HISTORY.md#t-037
     owner: worker
     claimed_by: 20261207T091500Z-deepheart-t036-sleepy-davinci
     claimed_at: '2026-12-07T11:30:00Z'
@@ -630,7 +626,7 @@ tasks:
       delver brings their own cards so starter decks always have money and attacks. Proposal: classes by role (Muscle 15, Magic 13,
       Support 12, Wildcard 10 delvers); private offers of up to four per class; three starter cards per delver (two class staples,
       one personal signature) for a 12-card deck and hand of 5; one crew passive per delver. New content version
-      delve-competitive-6; older versions replay. The draft is its own full-screen step with four class columns.
+      delve-competitive-6; older versions replay. The draft is its own full-screen step with four class columns. Silas 2026-12-07 PT: not every delver needs 5 cards and 15 is about the most a deck should hold; set MAX_DECK_SIZE 15 and keep the per-delver card count data-driven so t-046 can compare crew formats.
 
   - id: t-039
     milestone: m8
@@ -677,3 +673,95 @@ tasks:
       the proposal meanwhile.
     gate_rechecked: '2026-12-07'
     note: '2026-12-07 gate-triage re-check: opened today from Silas''s own message; the delve-competitive-6 proposal is at MULTIPLAYER-BRIEF.md line 55. Only Silas can confirm his rules, and nothing waits on it. With no answer by 2026-12-14, adopt the proposal under the default-recommendation rule.'
+
+  - id: t-042
+    milestone: m8
+    title: "Results screen: podium, renown breakdown, how the match ended, record change, play again"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    source: silas-2026-12-07
+    note: >-
+      Silas 2026-12-07 PT: "Do we have a good game over screen?" Today it is a heading and one line of scores. Build an art-led results screen: crew portraits on a podium, per-player renown by layer and boss (gear and magic items once v6 lands), how the match ended (Hollow King fell in round N, or round cap), the three biggest moments, win/loss record change, and Play again (CPU) / Rematch (online) / Back. Assessment: MULTIPLAYER-BRIEF.md "Rules assessment". Verify at 390/768/1440 px.
+
+  - id: t-043
+    milestone: m8
+    title: "Win/loss record: CPU (by seat count) and online, best renown and boss kills, shown in Collections and results"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    source: silas-2026-12-07
+    note: >-
+      Silas 2026-12-07 PT: "Are we properly tracking wins and losses." Today local CPU matches feed quests and one-off achievements but keep no running record, and online outcomes are stored per user on the server but never shown. Keep a per-player record (wins, losses, ties by seat count for CPU; online separately), best renown and boss kills; restored or replayed saves never count twice; account backup carries it.
+
+  - id: t-044
+    milestone: m8
+    title: "Leaderboard: online wins, win rate and best renown, friends and global views; CPU stays personal best"
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-043]
+    source: silas-2026-12-07
+    note: >-
+      Silas 2026-12-07 PT: "Do we have a leaderboard?" No. Follow the Arcade precedent (aquarium leaderboard endpoint, display names only). Rank verified online results only; local CPU results cannot be verified server-side, so they stay personal bests.
+
+  - id: t-045
+    milestone: m8
+    title: "Turn ribbon and rival-turn feed: round, layer and whose turn; each rival turn plays back as a short feed"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    source: silas-2026-12-07
+    note: >-
+      Silas 2026-12-07 PT: "Is the layout of turns making sense, and how we display the other turns?" Today the rival strip shows portrait and score only and CPU turns resolve invisibly. Add a turn ribbon (round x of 9, layer, active seat) and a short rival-turn feed ("Corvin defeated Skeleton Footman, +1 renown; bought Cleave") from the same public recap data online Catch up uses; tapping a rival shows their trophies and crew. Art-led, no web-app chrome.
+
+  - id: t-046
+    milestone: m8
+    title: "Playtest harness for v6: CPU playstyles and crew formats against fun targets"
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-038]
+    source: silas-2026-12-07
+    note: >-
+      Silas 2026-12-07 PT: "we need to test out different cpu playstyles and crew formats. And also, is it fun?" Extend kind_robots utils/scripts/deepheartPlaytest.ts (v5 baseline: maximiser 52% vs house CPU, 0.68 lead changes, 28% dead fight steps) to v6 content and the four crew formats in MULTIPLAYER-BRIEF.md (15-card cap; not every delver brings 5 cards). Report against the brief's targets: no style above ~60% vs the field, maximiser not best, a gear plan at least 30%, lead changes at least 1.5, dead fight steps under 15%, King falls 50 to 70%.
+
+  - id: t-047
+    milestone: m8
+    title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
+    status: waiting
+    stakes: reversible
+    passes: 0
+    depends_on: [t-039, t-040]
+    source: silas-2026-12-07
+    note: >-
+      Silas 2026-12-07 PT: "Are there interesting choices, so it isn't just buy the biggest gear and fight the biggest monster you can take every turn." The v5 harness confirms the maximiser is near optimal and renown has one source. Implement and tune the brief's choice proposals (second route to renown, ripening monsters, cap with trash/burn, trading rooms, light Wildcard interaction, catch-up) until t-046 targets hold; CPU weighs ending the match on the King only when ahead.
+
+  - id: t-048
+    milestone: m8
+    title: "Write the v6 card list: class staples, delver signatures and passives, merchant deck, gear, spells, magic items, encounters"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    source: silas-2026-12-07
+    note: >-
+      Silas 2026-12-07 PT: "since this all just got planned, I doubt all the cards are even written yet." They are not. Write the full delve-competitive-6 card list as data with names, costs, effects, burn and renown values and art keys: four class staples, a signature and crew passive per draftable delver, ~20 merchant cards across weapons/coins/spells/gear, 6 to 10 magic items, encounter rooms including trading rooms, and monster strength/renown per pile. Feeds t-038 to t-040; tuned by t-046/t-047.
+
+  - id: t-049
+    milestone: m8
+    title: "Silas: human playtest of the v6 loop once the harness meets its targets"
+    status: needs-human
+    stakes: reversible
+    passes: 0
+    depends_on: [t-046, t-047]
+    source: silas-2026-12-07
+    soft_gate: true
+    owner: null
+    gate_reason: >-
+      FOR SILAS: playtest the v6 loop once t-046 reports the fun targets met; say what felt flat or confusing.
+    note: >-
+      Post-gate playtest (Silas and family play full Versus matches against CPUs and each other) once the harness meets the fun targets. Nothing is blocked on it before then.

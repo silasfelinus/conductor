@@ -175,93 +175,18 @@ tasks:
     claimed_at: '2026-10-24T20:57:00Z'
   - id: t-068
     title: 'Main-game standard: audit and close the gaps for Memory Dungeon'
-    status: review
-    owner: worker
+    status: done
     claimed_by: 2026-12-07T105000Z-memory-dungeon-t068-a3f591bc
     claimed_at: '2026-12-07T10:50:00Z'
     milestone: m4
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-12-07T10:55:00Z'
-    note: |-
-      Silas 2026-11-11 PT, in session: "Our games should all have a base standard of quality ... We want our main games to have 12 plus achievements." Standard: docs/agents/main-game-standard.md; CONTROL.md global overview.
+    updated: '2026-12-07T12:50:00Z'
+    note: >-
+      Silas 2026-11-11 PT, in session: "Our games should all have a base standard of quality ...
 
-      AUDIT DONE 2026-11-12: projects/memory-dungeon/STANDARD-AUDIT-2026-11-12.md holds the Met/Partial/Missing table, a proposed achievement list with award points, character-fit notes and the three smallest next PRs. Start there.
-
-      Start with the audit table from docs/agents/main-game-standard.md (title screen; settings menu; save/load and persistent progress; 12+ achievements; scrapbook; multiple endings with painted plates; customizable characters; 3+ replay hooks), marking each Met / Partial / Missing with evidence (file, route, live record). Put the table in this note and the first PR. Then close each gap in small CI-tested PRs; queue any needed ending, scrapbook or portrait art in an auto_submit ledger.
-
-      Item 7 (customizable characters) applies "in most cases": if this genre makes it a poor fit, say so in the audit with the reason and leave it for Silas rather than skipping silently.
-
-      Achievements are tracked by their own task; this one covers everything else.
-
-      Completed evidence-based eight-category main-game standard audit in Conductor PR (worker/memory-dungeon-t-068-audit-c82e); gap closures, live achievements, art delivery, and browser QA remain. Return READY after merging audit because t-068 is a multi-increment umbrella.
-
-      REVIEW 2026-11-11 PT (reviewer): worker branch worker/memory-dungeon-t-068-audit-c82e
-      (docs/t-068-main-game-standard-audit-2026-11-11.md) closed unmerged as SUPERSEDED, not a
-      quality failure, no pass spent. It landed 10 seconds after conductor#7276 merged the
-      fuller STANDARD-AUDIT-2026-11-12.md, which has line-level evidence, live-record checks
-      and a 16-code achievement map; two conflicting audits would mislead the next cycle (they
-      disagree on replay hooks and on whether character customization is a Silas call). Next:
-      start from STANDARD-AUDIT-2026-11-12.md and ship the smallest gap PR (export the 12
-      House epilogue plates that 404 live, or the settings additions).
-
-      Corrected the launcher that publicly displayed obsolete World 1 of 16 text; added a source regression to the existing memory-world contract suite. This is one small t-068 title-screen quality increment; settings, scrapbook, art export and visual QA remain.
-
-      2026-11-12 PT: Launcher canon subtitle and regression merged in kind_robots PR #5081 as 985fb13ac3339f0bb968b38f66860a249b017caf. All six exact-head GitHub Actions workflows passed. Broader main-game-standard t-068 remains incomplete: settings, scrapbook, ending art and rendered-device acceptance. Return ready for next gap closure.
-
-      2026-11-20 PT: stale claim/review released to ready (Silas, in session: "you are likely
-      the only agent working on this project currently, so any claimed roadmap items are
-      likely stale"). Playtest-ready means the complete twelve-world game; see
-      ASSESSMENT-2026-11-20.md for this task's gap.
-
-      daily-delivery:2026-11-21/memory-light-share-card | PR: silasfelinus/kind_robots#5513
-      (merged d142dd9) | Memory Dungeon shares a light title card. Live og:image measured at
-      643088 bytes before; verifySharePreview.test.ts pins a 250 KB budget for committed share
-      cards and forbids the media-volume fallback for this route.
-
-      daily-delivery:2026-11-22/memory-plain-description | PR: silasfelinus/kind_robots#5580
-      (merged de1be6c) | Memory Dungeon says what it is in one line: the 250-char share
-      pitch ending in 'the prompt and art modeller' became a short free/no-account line;
-      verifyFrontDoorPolish.test.ts caps it at 160 chars and forbids the jargon.
-
-      2026-11-26 PT: Settings gap (audit row 2) partly closed in kind_robots#5924 (merged 73c084ef, all 14 checks green): Reading and
-      comfort fieldset (three text sizes, in-game reduced motion, high-contrast captions and
-      focus rings), saved per device apart from the expedition; contract test
-      verifyMemoryDisplaySettings.test.ts in CI. Volume (no audio yet) and full reset remain;
-      plus title-screen settings entry, scrapbook and rendered-device QA. Return ready.
-
-      Shared title and in-game display controls with a single Pinia preference store, campaign-wide classes, and removal of the launcher SVG placeholder. Kind Robots branch worker/memory-dungeon-t-068-launcher-9f2b6e8c; CI pending. Partial only: audio, reset, complete scrapbook and remaining QA still open.
-
-      Kind Robots #6536 merged at f2349327ef0d2657d3c56df809e6d59ccde865c6. All nine premerge workflow runs succeeded on final head 69f08d58, and branch janitor passed. Shared launcher and campaign reading settings, persistent Pinia preferences and painted launcher backdrop shipped. Partial: audio/music, reset, remaining scrapbook and QA still open.
-
-      Implemented six original looping WebAudio themes, match/miss/turn/victory cues, persistent independent music/effects volumes and mute, gesture unlock and lifecycle cleanup. Extended the existing CI display contract with a fake AudioContext test. Branch worker/memory-dungeon-t-068-audio-52e6bd1c. Partial t-068: reset, full scrapbook, later-stage settings access and QA remain.
-
-      KR #6547 squash-merged as 27343922; all nine PR workflows passed. Original audio and settings landed; reset, scrapbook, later-stage settings access and QA remain; return ready.
-
-      Partial t-068: shared reading, accessibility and sound settings in all later campaign headers and shared dungeon stages. Focused settings and audio contract passed locally. Implementation commit bc862be7ba81d1e4e162ab6223d7eec2c7b60ef8; rendered checks and broader scrapbook/reset scope remain.
-
-      KR #6646 merged 00fb075b3f5858e030323d459efb09fac6ed8974 after nine exact-head workflows completed successfully. Later chapter settings modal delivered. Scrapbook, reset and rendered QA remain; return ready.
-
-      Kind Robots #6646 merged as 00fb075b3f5858e030323d459efb09fac6ed8974. Campaign settings now remain accessible in later chapters and dungeons. Scrapbook, reset and rendered device verification remain in t-068.
-
-      Unified scrapbook accessible from launcher and overworld, with six counted collections: journey/checkpoints, earned companions, realm cards, photographs, endings and medals. Reads existing evidence and reveals only earned content, preserves separate Chronicle reflection and checkpoint controls. Focus trap, Escape and return focus, responsive bounded dialog, unavailable image fallback. Source regression added. Branch worker/memory-dungeon-t068-scrapbook-01a7f5c9. Partial t-068, return ready after green merge for full reset and rendered acceptance. No production mutations or art requests.
-
-      Kind Robots #6665 merged as 0c0d75f9330498d9842be690f8b26658e338e24f after all nine final-head workflows passed, including Memory Dungeon browser interruption. Unified earned-memory scrapbook is implemented. Reset flow and broader rendered acceptance remain.
-
-      Full local reset control in launcher settings, requiring explicit typed RESET. Inventoried 30 exact campaign, checkpoint, collection, dungeon, and Classic high-score keys; preserve display/audio, unrelated games and account achievements. Snapshot prior values, rollback on storage failure, reload on success. Added simulated storage confirmation, isolation, rollback, failure and key inventory regressions in existing display contract. No actual user data erased. Branch worker/memory-dungeon-t068-reset-41cb8a7e. CI pending; rendered scrapbook/settings/reset acceptance remains before closure.
-
-      Kind Robots #6671 merged as 2b0e31e9c47f93f0ed416113aadc76be9c467c6b after all ten final-head workflows passed. Confirmed local progress reset uses a key allowlist with failure and rollback coverage. Rendered scrapbook, settings and reset acceptance remain.
-
-      Added actual launcher, scrapbook, settings, reset and native later-stage settings Chromium acceptance at five viewport sizes including XL. Real Pinia and storage; seeded earned collection/checkpoint fixtures. Verify all six collection views, concealed unearned content, dialog focus and bounds, persisted audio/comfort preferences, wrong reset phrase and cancel safety, confirmed isolated reset and preservation of unrelated keys. Fixed teleported scrapbook inheriting accessibility classes. Existing artwork fixtures; unrelated Classic difficulty and account achievement strip stubbed. Branch worker/memory-dungeon-t068-render-76f3a9d2. Close t-068 only after exact-head green merge and original scope reconciliation; full production shell/device and media acceptance remains t-015/t-080.
-
-      Kind Robots #6677 merged as a09ef51113f814d13305f6d8a900036cff6fa2d7 after all nine final-head workflows passed, including five-viewport launcher, scrapbook, settings and reset Chromium acceptance. Remaining original audit scope requires reconciliation before closure; full shell/device and media acceptance remain t-015/t-080.
-
-      Reconciled original standard audit: 12 House epilogue WebPs are committed at their runtime paths; t-069 records 20 seeded live achievements; prior merged PRs cover original audio, comfort settings, reset and unified scrapbook plus five-view browser tests. Added missing persistent manual/relaxed/steady/quick opening reading pace with cancellable automatic page advance, and a direct Achievements entry into the existing scrapbook medals panel with focus restoration. Extended display and five-viewport rendered acceptance. Branch worker/memory-dungeon-t068-reading-achievements-4b9d32fe head fb091f5b332186f55a5b46727ce021f1fb82d92e, CI pending. Fixed identity is canon, prologue provides meaningful starting customization; no new character exception assumed. Finished-run history currently distinct earned endings and checkpoints, not every run; reconcile that scope before closure. Shared saves t-081, device t-015, art t-080 remain separate.
-
-      Merged #6760 as 7c8e93164e01d41e8229a04efd36fcbe3d9132ad; all ten exact-head premerge workflows passed at 37907c47165f47356b438c9d73d20ceb99663f42 (Contract 47799429234, browser 47799429137, TypeScript 47799429256); branch absent despite cancelled janitor. Reading pace and direct achievements access landed. Remaining standard issue: completed expedition history and meaningful customization reconciliation. Shared save adoption merged separately.
-
-      Added versioned finished expedition pages to the shared save key inventory and Journeys scrapbook. Campaign e12 completion records the validated ending, pair decisions, opening choice and known Briar statistics; Classic defeat, retirement and deck exhaustion record floor, score, deck and actual lost hearts once per run. Existing unique earned endings migrate without inventing dates or statistics. Rewinds do not replace history; confirmed full reset removes it. Added deduplication, malformed-history, persistence and source hookup contracts. Branch worker/memory-dungeon-t068-finished-pages-a3f591bc head 45e43e9322597dff37de1171ac72f5ce70d2ce39. CI pending. Fixed story identities preserved; meaningful starting choice already shipped. No deployment claimed.
+      Full history: projects/memory-dungeon/HISTORY.md#t-068
 
   - id: t-069
     title: 'Memory Dungeon achievement upgrade: 12 or more live achievements'
@@ -653,8 +578,8 @@ tasks:
   - id: t-029
     milestone: m3
     title: "Establish full enemy, item, achievements and unlock economy"
-    status: ready
-    updated: '2026-12-07T10:45:00Z'
+    status: review
+    updated: '2026-12-07T12:45:00Z'
     depends_on: t-021
     passes: 0
     stakes: reversible
@@ -682,6 +607,11 @@ tasks:
       Unclaimed Letter current-campaign increment: witnessed sealed-envelope return to lost property earns a third response to Kofi in the changed city, completing the courier encounter without supplies, trust, evidence or danger changes. The optional response is mutually exclusive with the existing two choices, reuses the scene plate, and is replay/compaction/reload safe. Pair validation rejects restored use without an earned source for all three consumable/optional Earth unlocks. Contract and four-width browser tests added. Branch worker/memory-dungeon-t029-unclaimed-letter-9bd27c51 head 922002ede13457591d770e299779032578282e43; exact-head CI pending. Two other Earth unlocks, permanent persistence and broader economy acceptance remain open.
 
       Merged #6752 as 26b5557d45b5ebcf8b3980f87edab14984ed724e; all ten exact-head premerge workflows passed at 155982ae1a4f41897a6ef9326d6ba732018d13dd (Contract 47796204335, browser 47796204430, TypeScript 47796204327), branch absent. Unclaimed Letter and cross-journal validation integrated. Last Light, Borrowed Name, permanent persistence and broader economy acceptance remain.
+
+      Last Light: explicit optional journaled lantern donation after the original Kofi care response, then a no-payment lit corridor detour with Bea in changed city. Borrowed Name: original Gate Six refusal to use Rowan's name earns a single nonviolent verification challenge; evidence is required, failure preserves ordinary choices, and neither result increases resources. Both use existing scene art, retain source/use through compaction, reject forged cross-world uses, and add contract regressions. Branch worker/memory-dungeon-t029-last-light-borrowed-name-5cbad31e head e6b8d6dd91b572ee679d88e4452bee3037b63680; CI pending. All six authored Earth effects now have implementations after merge; permanent Chronicle persistence and full economy scope still require reconciliation.
+    owner: worker
+    claimed_by: 2026-12-07T124200Z-memory-dungeon-t029-5cbad31e
+    claimed_at: '2026-12-07T12:42:00Z'
   - id: t-031
     milestone: m4
     title: "Adversarial balance, continuity and cross-world reachability suite"
@@ -1365,12 +1295,12 @@ tasks:
     title: "After the art queue drains: verify every plate, re-run the device check, then report playtest readiness to Silas"
     status: review
     owner: worker
-    claimed_by: 2026-12-07T102200Z-memory-dungeon-t080-claim-6e21c9bf
-    claimed_at: '2026-12-07T10:22:00Z'
+    claimed_by: 2026-12-07T125800Z-memory-dungeon-t080-88a24fc1
+    claimed_at: '2026-12-07T12:58:00Z'
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-12-07T10:25:00Z'
+    updated: '2026-12-07T12:59:00Z'
     note: |-
       Follow-up for the agent who checks back when the Memory Dungeon art queue drains (Silas, 2026-11-20 PT: "assign another agent to check back when the queue is drained"). Full steps in projects/memory-dungeon/HANDOFF-2026-11-20.md. (1) kind_robots: npx tsx utils/scripts/exportMemoryArtRequests.ts /tmp/missing.json until it reports 0 still to paint; repair or resubmit failures; spot-check Rowan (grey cardigan), Morrow on Earth, Char and Scylla. (2) npm run memory:delivered-art and commit (status only). (3) Production device check at 390/820/1440: opening, an e03-e10 site, e11 + Well of Records, e12 Last Door to an ending. (4) Reconcile the open original roadmap scopes listed in the handoff against current evidence; finish all unmet build/art/QA work, then record the PLAYTEST-HANDOFF, set playtest/normal, flag and close kind_robots#4136. Human verdict follows handoff and is not required. No publication or deployment is authorized. At handoff 09:30 PT: 3,080 of 3,087 requests had ArtJob ids; fn-22..fn-28 (PART-6) were still pending for the next scheduled run.
 
@@ -1401,6 +1331,10 @@ tasks:
       HANDOFF) is unchanged. Stays ready.
 
       Combat art slot now binds all ten authored duel rooms using exact ledger slugs and receipt IDs (older ArtJobs 46128-46130; 49906-49908 / ArtImages 257324-257326; 56906-56909 / ArtImages 268273,268276,268279,268281). Seven round-ledger plates use static WebP first and media fallback; older delivered destination-tracked plates use media first. Missing art never blocks combat. Added receipt coverage and four-viewport combat browser fallback tests. Branch worker/memory-dungeon-t080-combat-art-6e21c9bf head 7037c4dc89a7ab0561907332b967e8e611dd8de8, CI pending. KR_API_TOKEN absent and shell DNS to kindrobots.org failed; cannot retrieve the private original bytes in this harness. No media or production writes made. Existing conductor export_round_art.py can export the seven exact ledger subjects outside /images; bytes and live render delivery still need verification. Do not close final art/handoff scope on slot binding alone.
+
+      Merged #6766 as 45c9e508c3a51ac4ce0ec1d166e999c3c430952e; all 13 exact-head premerge workflows passed at 2d4f8ee2981e3673a49247e8dbfd643847396631, including Contract 47805021934, TypeScript 47805021924 and browser 47805021892/job 146580802125. Branch janitor 47811349503 passed and branch absent. All ten combat rooms now bind existing rendered receipts; seven additional private originals have a fail-closed permission-aware ArtImage route, without publishing the private assets. Browser uses fixtures for named media/receipt fallback, not live delivery proof. Device t-015 now done. Final handoff remains until other original finite tasks close; record live media/physical-device observations as unavailable under Nov26/27 policy, not a human gate. No production deploy claimed.
+
+      Verified actual full-batch workflow 47299057694/job 144925711497: 3,087 exact request/job/destination matches with attached ArtImages; it deliberately did not probe those media URLs. Historical 752 delivery and combat receipt binding already verified. Extended existing read-only full-batch workflow to use existing strict probe_media for every exact destination and report separate delivery results; no requeue, render, secret change or production write. Branch worker/memory-dungeon-t080-delivery-audit-88a24fc1 head a1cb1ea0b4460e0d08272c0b4018ee0dd9c617a8. CI and subsequent main audit pending; close only after final original economy scope and evidence reconciliation.
   - id: t-081
     milestone: m4
     title: "Adopt the shared save and the daily, weekly and evergreen quest board"

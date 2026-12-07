@@ -115,11 +115,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Build constructed deck builder and optional draft"
-    status: review
-    owner: worker
-    claimed_by: 20261207T110300Z-checkmate-chaos-t006-1f50b8ce
-    claimed_at: '2026-12-07T11:03:00Z'
-    updated: '2026-12-07T11:06:00Z'
+    status: ready
+    updated: '2026-12-07T11:39:19.120Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -144,6 +141,8 @@ tasks:
       KR #6753 merged fb633a8d686ac7ccff59df96895fbd71ac6d3d4d. Ten workflows passed; server-owned account deck and draft validation delivered. Network integration and rendered QA remain.
 
       KR commit f35489c940b3940ce793d237b61f2a4ea4423 registers Standard and Compact two-seat draft adapters with shared persistent online match service, admin-only creation, accepted friend/CPU opponents, private draft projections, revisioned picks and automatic transition to Constructed battle. CI fixtures exercise invite, duplicate CAS, forged seat, reconnect, replay, hidden hands, first battle move and CPU draft. Private API implementation only; no live requests, public release or deployment. Online saved preset lobby UI, rendered QA and all other network modes remain. Return ready after verified merge.
+
+      KR #6770 merged 6563183ab532a21d1e8d0a3847f2c12b37f5c46d after thirteen successful exact-head workflows. Persistent private online standard and compact draft adapters, revisioned picks, invitations, CPU and replay regression coverage delivered. Online board/lobby and saved preset selection, other network modes and rendered QA remain; return ready.
   - id: t-007
     milestone: m2
     title: "Test card mechanics and deck balance"
