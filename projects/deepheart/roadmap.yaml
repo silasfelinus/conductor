@@ -491,6 +491,9 @@ tasks:
       buttons; the market is invisible outside the buy phase. Build the table: monster row and rooms in the dungeon, market row
       always visible, player hand at the bottom, rival crews and renown along the side, deck/discard piles. Replace loot+XP points with
       renown (rules in t-036). Art-led, no paging or page scroll, verified at 390/768/1440 px. Single matches only (Silas 2026-12-07).
+      Silas 2026-12-07 PT on the first match screen: "This first screen is unclear. What do the top monsters do?" Label every area
+      (Dungeon: beat with attack; Merchant: buy with gold), keep the crew draft off the table (t-038), and follow the four-class crew,
+      merchant and dungeon piles of t-038..t-040.
 
   - id: t-031
     milestone: m8
@@ -595,3 +598,77 @@ tasks:
     claimed_by: 20261207T091500Z-deepheart-t036-sleepy-davinci
     claimed_at: '2026-12-07T09:29:21Z'
     updated: '2026-12-07T09:29:21Z'
+
+  - id: t-037
+    milestone: m8
+    title: "Versus setup as a four-way split: one large quadrant per seat, friend avatars and coy filler art"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    source: silas-2026-12-07
+    note: >-
+      Silas 2026-12-07 PT on the seat chips screen: "This screen needs to be much better designed. Come on. Four way screen split.
+      Large, easy to read. Whole space. Friend avatars and or some coy filler images." Replace the chip row with four quadrants filling
+      the stage: You (your avatar), and three rival seats that cycle Empty / CPU / Friend with large art: friend avatar, a CPU delver
+      portrait, or a coy filler painting for an empty seat. The start button and continue/inbox stay large. No daisyUI chips or
+      selects on the surface. Verify at 390/768/1440 px.
+
+  - id: t-038
+    milestone: m8
+    title: "Crew of four by class: Muscle, Magic, Support, Wildcard; each delver brings their own cards and a crew passive"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-036]
+    source: silas-2026-12-07
+    note: >-
+      Silas 2026-12-07 PT (verbatim in MULTIPLAYER-BRIEF.md "crew of four"): choose one delver per class from a set of four; each
+      delver brings their own cards so starter decks always have money and attacks. Proposal: classes by role (Muscle 15, Magic 13,
+      Support 12, Wildcard 10 delvers); private offers of up to four per class; three starter cards per delver (two class staples,
+      one personal signature) for a 12-card deck and hand of 5; one crew passive per delver. New content version
+      delve-competitive-6; older versions replay. The draft is its own full-screen step with four class columns.
+
+  - id: t-039
+    milestone: m8
+    title: "Merchant and card kinds: seeded five-slot shop, spells, stackable gear that burns for gold or scores renown, trash"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-038]
+    source: silas-2026-12-07
+    note: >-
+      Dominion-inspired card kinds: weapons (attack), coins (gold), spells (action: draw, +actions, +buys, trash, play-twice), gear
+      (free, stacks; burn from hand for its gold value, or keep for end-game renown). Five merchant slots seeded per match from a larger
+      merchant deck, plus always-available basics; trash a card for 1 gold once per turn; one buy per turn plus card bonuses; free turn
+      order (play, fight and shop in any order). CPU and simulations updated.
+
+  - id: t-040
+    milestone: m8
+    title: "Dungeon piles: three monster piles per layer with bosses buried, encounters mixed in, magic items from bosses"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-038]
+    source: silas-2026-12-07
+    note: >-
+      Three face-up monster piles; each layer's deck is seeded at setup with its boss shuffled into the lower half and rooms or
+      encounters mixed in; the next layer opens when a layer runs dry. A defeated boss offers a choice of two magic items
+      (game-changing cards); magic items appear rarely in the merchant and in encounters. End: Hollow King falls, dungeon empty or
+      round cap; renown from trophies, kept gear and magic items.
+
+  - id: t-041
+    milestone: m8
+    title: "Silas: confirm or redirect the crew-of-four, merchant and dungeon rules"
+    status: needs-human
+    soft_gate: true
+    owner: null
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    source: silas-2026-12-07
+    gate_reason: >-
+      FOR SILAS: soft checkpoint, nothing is blocked on it. MULTIPLAYER-BRIEF.md "Proposed rules, content version
+      delve-competitive-6" answers the questions in your 2026-12-07 message (free turn order, one buy plus bonuses, gear stacks and
+      burns for gold or scores renown, trash at the merchant, four classes of crew). Say which numbers to change; work proceeds on
+      the proposal meanwhile.
