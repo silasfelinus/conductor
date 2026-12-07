@@ -1293,14 +1293,14 @@ tasks:
   - id: t-080
     milestone: m4
     title: "After the art queue drains: verify every plate, re-run the device check, then report playtest readiness to Silas"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 2026-12-07T125800Z-memory-dungeon-t080-88a24fc1
     claimed_at: '2026-12-07T12:58:00Z'
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-12-07T12:58:00Z'
+    updated: '2026-12-07T12:59:00Z'
     note: |-
       Follow-up for the agent who checks back when the Memory Dungeon art queue drains (Silas, 2026-11-20 PT: "assign another agent to check back when the queue is drained"). Full steps in projects/memory-dungeon/HANDOFF-2026-11-20.md. (1) kind_robots: npx tsx utils/scripts/exportMemoryArtRequests.ts /tmp/missing.json until it reports 0 still to paint; repair or resubmit failures; spot-check Rowan (grey cardigan), Morrow on Earth, Char and Scylla. (2) npm run memory:delivered-art and commit (status only). (3) Production device check at 390/820/1440: opening, an e03-e10 site, e11 + Well of Records, e12 Last Door to an ending. (4) Reconcile the open original roadmap scopes listed in the handoff against current evidence; finish all unmet build/art/QA work, then record the PLAYTEST-HANDOFF, set playtest/normal, flag and close kind_robots#4136. Human verdict follows handoff and is not required. No publication or deployment is authorized. At handoff 09:30 PT: 3,080 of 3,087 requests had ArtJob ids; fn-22..fn-28 (PART-6) were still pending for the next scheduled run.
 
@@ -1333,6 +1333,8 @@ tasks:
       Combat art slot now binds all ten authored duel rooms using exact ledger slugs and receipt IDs (older ArtJobs 46128-46130; 49906-49908 / ArtImages 257324-257326; 56906-56909 / ArtImages 268273,268276,268279,268281). Seven round-ledger plates use static WebP first and media fallback; older delivered destination-tracked plates use media first. Missing art never blocks combat. Added receipt coverage and four-viewport combat browser fallback tests. Branch worker/memory-dungeon-t080-combat-art-6e21c9bf head 7037c4dc89a7ab0561907332b967e8e611dd8de8, CI pending. KR_API_TOKEN absent and shell DNS to kindrobots.org failed; cannot retrieve the private original bytes in this harness. No media or production writes made. Existing conductor export_round_art.py can export the seven exact ledger subjects outside /images; bytes and live render delivery still need verification. Do not close final art/handoff scope on slot binding alone.
 
       Merged #6766 as 45c9e508c3a51ac4ce0ec1d166e999c3c430952e; all 13 exact-head premerge workflows passed at 2d4f8ee2981e3673a49247e8dbfd643847396631, including Contract 47805021934, TypeScript 47805021924 and browser 47805021892/job 146580802125. Branch janitor 47811349503 passed and branch absent. All ten combat rooms now bind existing rendered receipts; seven additional private originals have a fail-closed permission-aware ArtImage route, without publishing the private assets. Browser uses fixtures for named media/receipt fallback, not live delivery proof. Device t-015 now done. Final handoff remains until other original finite tasks close; record live media/physical-device observations as unavailable under Nov26/27 policy, not a human gate. No production deploy claimed.
+
+      Verified actual full-batch workflow 47299057694/job 144925711497: 3,087 exact request/job/destination matches with attached ArtImages; it deliberately did not probe those media URLs. Historical 752 delivery and combat receipt binding already verified. Extended existing read-only full-batch workflow to use existing strict probe_media for every exact destination and report separate delivery results; no requeue, render, secret change or production write. Branch worker/memory-dungeon-t080-delivery-audit-88a24fc1 head a1cb1ea0b4460e0d08272c0b4018ee0dd9c617a8. CI and subsequent main audit pending; close only after final original economy scope and evidence reconciliation.
   - id: t-081
     milestone: m4
     title: "Adopt the shared save and the daily, weekly and evergreen quest board"
