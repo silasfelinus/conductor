@@ -30,17 +30,19 @@ def _receipts(status, digest="a" * 64):
     ]}}
 
 
-def test_committed_ledger_authorizes_only_the_kept_hull():
+def test_committed_ledger_authorizes_the_three_kept_tiles():
     assert delivery.checked_keys(delivery.LEDGERS, True, delivery.APPROVAL) == KEYS
-    assert KEYS == ["boneyardHull"]
+    assert KEYS == ["boneyardHull", "boneyardNest", "boneyardGhostHull"]
 
 
-def test_redo_subjects_are_not_deliverable():
+def test_rejected_first_renders_are_never_sources():
     subjects = delivery.base.load_subjects(delivery.LEDGERS)
     for key in ("boneyard-nest-wicker", "boneyard-ghost-hull"):
         assert not delivery.base.lane_kept(subjects[key])
     pinned = {subject for subject, *_ in delivery.BONEYARD.values()}
-    assert pinned == {"boneyard-hull-planks"}
+    assert pinned == {"boneyard-hull-planks", "boneyard-nest-wicker-redo",
+                      "boneyard-ghost-hull-redo"}
+    assert not {job for *_, job, _image in delivery.BONEYARD.values()} & {80991, 80992}
 
 
 def test_write_requires_explicit_approval():
@@ -111,6 +113,8 @@ def test_failed_endpoint_is_not_preflight_ok():
 def test_runtime_paths_match_kind_robots_pins():
     assert [delivery.runtime_path(k) for k in KEYS] == [
         "/images/arcade/save-the-plumber/tiles/boneyard-hull-planks.webp",
+        "/images/arcade/save-the-plumber/tiles/boneyard-nest-wicker.webp",
+        "/images/arcade/save-the-plumber/tiles/boneyard-ghost-hull.webp",
     ]
 
 
