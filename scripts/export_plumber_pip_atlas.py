@@ -4,6 +4,10 @@ Place the original animated WebPs in INPUT as <ArtImage id>.webp.
 Run: python scripts/export_plumber_pip_atlas.py INPUT NEW_OUTPUT
 No network, credentials, source changes or media-share writes. The output is
 a candidate for visual review, not a shipped game asset.
+
+After an actual frame review, rerun with --omit for any rejected clip and
+--reviewed "<who/when: note>" to mark the manifest reviewed. Omitted clips
+fall back to the game's painted art at runtime.
 """
 
 from __future__ import annotations
@@ -108,12 +112,22 @@ def pack_frames(frames: list[Image.Image]) -> Image.Image:
     return atlas
 
 
-def export(input_dir: Path, output_dir: Path) -> dict:
+def export(
+    input_dir: Path,
+    output_dir: Path,
+    omit: tuple[str, ...] = (),
+    reviewed: str | None = None,
+) -> dict:
     if output_dir.exists():
         raise FileExistsError("Use a new output directory; never overwrite a review")
+    unknown = set(omit) - set(CLIPS)
+    if unknown or set(omit) >= set(CLIPS) or "idle" in omit:
+        raise ValueError(f"Cannot omit {sorted(omit)}; idle and one clip are required")
     cells = []
     clips = {}
     for name, ids in CLIPS.items():
+        if name in omit:
+            continue
         first = len(cells)
         for image_id in ids:
             cells.extend(sample_clip(input_dir / f"{image_id}.webp"))
@@ -126,7 +140,7 @@ def export(input_dir: Path, output_dir: Path) -> dict:
         }
     atlas = pack_frames(cells)
     manifest = {
-        "status": "unreviewed",
+        "status": "reviewed" if reviewed else "unreviewed",
         "asset": "pip-motion.webp",
         "cell": CELL,
         "cols": COLS,
@@ -134,6 +148,8 @@ def export(input_dir: Path, output_dir: Path) -> dict:
         "pivot": list(PIVOT),
         "clips": clips,
     }
+    if reviewed:
+        manifest["review"] = {"note": reviewed, "omitted": sorted(omit)}
     output_dir.mkdir(parents=True, exist_ok=False)
     atlas.save(output_dir / "pip-motion.webp", "WEBP", lossless=True)
     (output_dir / "pip-motion.json").write_text(
@@ -146,9 +162,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--omit", action="append", default=[], choices=sorted(CLIPS))
+    parser.add_argument("--reviewed", help="Reviewer and note; marks the manifest reviewed")
     args = parser.parse_args()
-    result = export(args.input, args.output)
-    print(f"Unreviewed Pip candidate: {result['rows']} atlas rows")
+    result = export(args.input, args.output, tuple(args.omit), args.reviewed)
+    print(f"{result['status'].title()} Pip atlas: {result['rows']} atlas rows")
     return 0
 
 
