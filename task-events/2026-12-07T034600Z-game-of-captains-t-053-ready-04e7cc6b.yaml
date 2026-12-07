@@ -1,0 +1,8 @@
+version: 1
+project: game-of-captains
+task: t-053
+operation: ready
+session: 20261207T010500Z-couch-t053-71fc8a29
+updated: '2026-12-07T03:46:00Z'
+note: >-
+  KR #6726 merged 80544efa22fc667c3acdcaf6acb506040833ceb8, eight exact-head workflows passed and worker branch independently absent. Audit found test:shared-multiplayer exists in package.json but not the generic CI workflow; actual new session tests not seen in contract logs. Return ready for dedicated shared contract CI wiring and execution before closure.
