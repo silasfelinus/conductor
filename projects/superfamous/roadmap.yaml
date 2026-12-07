@@ -130,7 +130,7 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Run the bot simulation, tune and report"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
@@ -154,10 +154,9 @@ tasks:
       KR #6765 merged dc298086a6051b6cb720b20eb9b0502000dd6003; all eight latest-head 0f1ebd01 CI workflows and branch janitor passed. Five-style harness restored and edition 2 supported. Actual large samples, structural comparisons and report remain.
 
       KR worker/superfamous-t-006-3f9c21 head 03aa18c6: support edition 3, add no-runner-up comparison, targeted standard-runner workflow for nine edition-3 variants plus edition-2 baseline, 10000 four-seat and 1000 each two/three-seat games per case, JSONL artifacts and commit provenance. Added edition-3 smoke tests. No measured results or tuning claimed until workflow receipts. Return ready pending result analysis and remaining structural comparisons.
-    updated: '2026-12-07T12:46:00Z'
-    owner: worker
-    claimed_by: 20261207T1243Z-superfamous-t006-3f9c21
-    claimed_at: '2026-12-07T12:43:00Z'
+
+      KR #6781 merged b90e0962; final workflow 47831838635 all ten jobs passed, 120000 actual games, nine PR workflows green and branch janitor passed. Conductor #8540 merged 645b57fe after all three workflows passed; SIM-REPORT.md and SIM-EVIDENCE-2026-12-07.jsonl preserve 30 verified aggregate cells. No configuration meets all eight marks. Retain seven locations as latest owner-directed provisional board; report identifies remaining structural comparisons and proposes progression/threat redesign, not a taste gate. Full-content tuning belongs to t-015; keep t-006 ready for remaining experimental comparisons rather than treating a passing simulation runner as balance success. Branches deleted.
+    updated: '2026-12-07T22:41:00Z'
   - id: t-007
     milestone: m3
     title: "Design the one-screen tabletop for desktop, tablet and phone"
@@ -225,7 +224,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Complete the 48-character NPC deck and role effects"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261207T2245Z-superfamous-t012-c97fa2
     claimed_at: '2026-12-07T22:45:00Z'
@@ -260,7 +259,9 @@ tasks:
       KR worker/superfamous-t-012-b394ad head 1afcc7b3. Final 21 base profiles and 84 alignment-specific evolution passages, covering all remaining magic, alien and psychic characters. Verified 48 stable identity IDs, 240 distinct texts, owner pitches preserved, and tests now require every profile. Existing story surfaces automatically consume registry. Romance compatibility, nemesis/showdown and Legacy role scope plus art/QA remain. Return ready after green merge unless further acceptance audit warrants closure.
 
       KR #6711 merged d8e2df77855ddc17ddac393bbb322d2ef01dda03; all eight exact-head workflows and branch janitor passed. All 48 base profiles and 192 evolving heroic/villainous passages are implemented. Remaining romance eligibility, showdown, Legacy roles, artwork and QA. Return ready, not done.
-    updated: '2026-12-07T22:45:00Z'
+
+      KR worker/superfamous-t-012-c97fa2 head 00a0ff4a: authored 48 reciprocal fictional compatibility pairs (two alternatives per identity, 96 directed entries) with explicit mutual consent and character-specific reason/title/one-resource bonus on valid love-role activation; private recruitment choices show compatibility reason; no coercion or additional meter. Edition 4 journals enable live compatibility; editions 1–3 and simulation replay preserved. Added roster, exclusivity, eligibility, once-per-round bonus, privacy and 2/3/4-seat edition replay assertions. CI pending. Return ready if remaining nemesis cash-in/Legacy scope remains; full content balance and device/art QA separately owned. No new tasks or art requests.
+    updated: '2026-12-07T22:48:00Z'
   - id: t-013
     milestone: m4
     title: "Build the grand villain schemes, henchmen and finale"
