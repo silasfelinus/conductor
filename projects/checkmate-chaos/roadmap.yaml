@@ -352,8 +352,8 @@ tasks:
   - id: t-023
     milestone: m2
     title: "Implement collection, rarity, booster packs and duplicate sales"
-    status: ready
-    updated: '2026-12-07T05:49:00Z'
+    status: claimed
+    updated: '2026-12-07T22:23:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
@@ -383,6 +383,9 @@ tasks:
       KR commit 193a5e77b94892153d48501b1c463863d7e7f42e extends the existing CI fixture with competing distinct pack purchases, cross-account receipt-ID isolation, ignored client-supplied identity and currency, concurrent sale/deck writes, protected sale rollback and guest write rejection. Partial t-023; authenticated rendered route QA and downstream trusted gameplay rewards remain. Return ready after green merge.
 
       KR #6728 merged 8ec118f607e0b62cf2d34f3620b4e0c1d9eed097 after nine exact-head workflows passed. Collection concurrency, account isolation and protected write tests delivered. Authenticated rendered QA and trusted gameplay rewards remain.
+    owner: worker
+    claimed_by: 20261207T222300Z-checkmate-chaos-t023-f3a9127c
+    claimed_at: '2026-12-07T22:23:00Z'
   - id: t-024
     milestone: m2
     title: "Implement shared public three-card format"
