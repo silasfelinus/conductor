@@ -1156,9 +1156,9 @@ tasks:
   - id: t-039
     milestone: m6
     title: "Gen-2 3-1: Apricot Slope"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    updated: '2026-12-07T05:44:56Z'
+    updated: '2026-12-07T06:19:38Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -1173,9 +1173,22 @@ tasks:
       Verified kind_robots#6308 merged at 6acc9ad70f2fb741d34f9c5e677571c298032e72; exact head d55abe86f558978c98ccc2d89dd32f0458618c76 has 19 successful checks and one skipped. Harvest Wind chute, repeating fruit wave and bounce-gated Pearl delivered. Partial scope, back to ready; course-wide avalanche, picker ladder/checkpoint, canopy Gear chain, cliff replay, duration, artwork and device acceptance remain. Production unverified.
 
       kind_robots#6694 squash-merged as 76b9032e155f6d9be09fa68b156978abd467e88e from exact head 109d47d2933eeb86a188d06e3f2042d53bd9bf8e; 16 checks succeeded incl. required TypeScript, Contract verifiers and verify, Prettier autofix skipped, and the non-required Chromium cabinet job was cancelled at its time limit after every step passed. Delivered the 3-1 "Mid: the picker's ladder": a rope ladder (col 120, rows 6-15) rises from the orchard step beside the mid checkpoint to a canopy shelf with three one-visit apricot tokens that drops onto the hilltop. Real-input regression in verifyCabinetSavePlumberSpringfruit covers the checkpoint hop, shelf out of plain-jump reach, ladder climb, tokens once, hilltop landing, no farming and zero deaths. Autopilot clear 34.8 s unchanged. Partial scope, back to ready. Remaining: canopy Gear via a chain of three thrown springfruit, course-wide avalanche, spring-hare cliff replay, course length, painted art and device acceptance. Production deployment unverified.
+
+      kind_robots#6743 squash-merged as 6adfc7873fe2df4ad6a53e5bd1d0e5cd814b458e via auto-
+      merge from exact head 74c4744fc3661fa2e75305dfbbf2799373798697; required TypeScript,
+      Contract verifiers and verify plus maker-contract, contract shards and cabinet checks
+      succeeded (Prettier autofix skipped). Delivered the 3-1 secret: a hilltop stump pipe
+      (150,17) leads to a sealed canopy crown past the flag whose Golden Gear is reached only
+      by a chain of three springfruit (throw one under the low branch, carry one up to it,
+      carry the third up two bounces to the high branch). Old ledge-top Gear became a coin;
+      canopyGear flag proves it out of plain reach. Real-input regression in
+      verifyCabinetSavePlumberSpringfruit covers entry, plain-jump shortfall, the full chain,
+      two-fruit shortfall, gear pickup, zero deaths and pipe return. Autopilot clear 34.8 s
+      unchanged. Partial scope, back to ready. Remaining: course-wide avalanche, spring-hare
+      cliff replay, course length, painted art and device acceptance. Production deployment
+      unverified.
     owner: worker
-    claimed_by: 2026-12-07T054455-t039-gear
-    claimed_at: '2026-12-07T05:44:56Z'
+    implementation_pr: 'silasfelinus/kind_robots#6743'
   - id: t-040
     milestone: m6
     title: "Gen-2 3-2: Rootcellar"
