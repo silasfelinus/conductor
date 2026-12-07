@@ -1,0 +1,64 @@
+name: Save the Plumber World 2 Lighthouse, Moonpool and Drydock media acceptance
+
+on:
+  pull_request:
+    paths:
+      - "scripts/deliver_plumber_world2_finish.py"
+      - "scripts/deliver_plumber_gen2_backdrops.py"
+      - "tests/test_deliver_plumber_world2_finish.py"
+      - ".github/workflows/save-plumber-world2-finish-media.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/deliver_plumber_world2_finish.py"
+      - "scripts/deliver_plumber_gen2_backdrops.py"
+      - ".github/workflows/save-plumber-world2-finish-media.yml"
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [audit, deliver]
+        default: audit
+      approval:
+        description: "Delivery only: APPROVED_CURATED_ART_DELIVERY"
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: save-plumber-world2-finish-media
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml pillow pytest
+      - run: python -m pytest -q tests/test_deliver_plumber_world2_finish.py
+      - name: Read-only preflight of exact reviewed original art
+        if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.mode != 'deliver')
+        env:
+          KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+          KR_BASE_URL: https://kindrobots.org
+        run: python scripts/deliver_plumber_world2_finish.py --report "$RUNNER_TEMP/world2-finish-receipts.json"
+      - name: Deliver only the six reviewed Lighthouse, Moonpool and Drydock cues and verify their hashes
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'deliver'
+        env:
+          KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+          KR_BASE_URL: https://kindrobots.org
+          DELIVERY_APPROVAL: ${{ inputs.approval }}
+        run: python scripts/deliver_plumber_world2_finish.py --write --report "$RUNNER_TEMP/world2-finish-receipts.json"
+      - uses: actions/upload-artifact@v4
+        if: always() && github.ref == 'refs/heads/main'
+        with:
+          name: world2-finish-media-receipts
+          path: ${{ runner.temp }}/world2-finish-receipts.json
+          if-no-files-found: warn
+          retention-days: 14

@@ -48,7 +48,7 @@ jobs:
           KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
           KR_BASE_URL: https://kindrobots.org
         run: python scripts/deliver_plumber_boneyard.py --report "$RUNNER_TEMP/boneyard-receipts.json"
-      - name: Deliver only the reviewed Boneyard hull tile and verify its hash
+      - name: Deliver only the three reviewed Boneyard tiles and verify their hashes
         if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'deliver'
         env:
           KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}

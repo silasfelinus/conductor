@@ -1,8 +1,10 @@
-"""Export the reviewed Glassboat Boneyard (2-3) hull planks tile via the pinned API.
+"""Export the three reviewed Glassboat Boneyard (2-3) tiles via the pinned API.
 
-Kind Robots pins this keeper in BONEYARD_DELIVERY_ART (kind_robots#6599) and the
-course draws it from the media host, falling back to a code fill while it 404s. Only
-the hull planks were kept; the nest wicker and ghost hull redos stay unpinned.
+Kind Robots pins these keepers in BONEYARD_DELIVERY_ART (kind_robots#6599 for the
+hull planks; the nest wicker and ghost hull redos, kept 2026-12-07 PT, land on the
+original nest and ghost hull runtime slots). The course draws them from the media
+host, falling back to code fills while they 404. The rejected first renders
+80991/80992 are never sources.
 Default mode is a non-mutating export preflight. Write mode requires a recorded krea2
 KEEP verdict for the exact existing source and explicit delivery approval. No new
 ArtJobs, overwrites or visibility changes. Shares the Gen-2 backdrop export checks.
@@ -18,6 +20,8 @@ ENDPOINT = base.ENDPOINT
 # BONEYARD_DELIVERY_ART in kind_robots utils/arcade/games/savePlumberArtDelivery.ts.
 BONEYARD = {
     "boneyardHull": ("boneyard-hull-planks", "tiles/boneyard-hull-planks", 80990, 285736),
+    "boneyardNest": ("boneyard-nest-wicker-redo", "tiles/boneyard-nest-wicker", 81362, 286618),
+    "boneyardGhostHull": ("boneyard-ghost-hull-redo", "tiles/boneyard-ghost-hull", 81363, 286619),
 }
 
 
