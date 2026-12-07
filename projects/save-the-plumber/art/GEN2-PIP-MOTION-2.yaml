@@ -5,6 +5,13 @@
 # Private motion sources only; not an exported sprite atlas or a delivered game animation.
 # Sequence: render WAN 14B first+last; review frames; matte white; align foot pivots; re-export pip-motion atlas
 # with scripts/export_plumber_pip_atlas.py --reviewed; runtime wiring for skid/hurt clips.
+# 2026-12-07 PT frame review (all 17 frames of each clip, background stays >=245 white so matting is safe):
+#   skid 287808: frames 0-1 run, 2-4 pass through an arms-up jump pose with a scale jump and motion-blurred
+#   boots, frames 5-16 are a clean braced skid with tan dust. Not usable whole; usable only as frames 5-16.
+#   hurt 287809: frames 0-7 are unchanged idle, frame 8 flinch, frames 9-16 a clean backward tumble with dizzy
+#   stars (light white smear in 9-10). Not usable whole; usable only as frames 8-16.
+#   The atlas exporter has no per-clip frame trim and the runtime manifest pins six source IDs, so neither clip
+#   ships until the exporter gains trimmed skid/hurt ranges and the runtime wires those clips.
 round: save-the-plumber-gen2-pip-motion-2
 project_slug: save-the-plumber
 designer: Save the Plumber art bay
