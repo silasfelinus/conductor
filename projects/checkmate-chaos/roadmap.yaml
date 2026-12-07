@@ -115,11 +115,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Build constructed deck builder and optional draft"
-    status: review
-    owner: worker
-    claimed_by: 20261207T214400Z-checkmate-chaos-t006-c7e92f31
-    claimed_at: '2026-12-07T21:44:00Z'
-    updated: '2026-12-07T21:47:00Z'
+    status: ready
+    updated: '2026-12-07T22:40:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -148,6 +145,8 @@ tasks:
       KR #6770 merged 6563183ab532a21d1e8d0a3847f2c12b37f5c46d after thirteen successful exact-head workflows. Persistent private online standard and compact draft adapters, revisioned picks, invitations, CPU and replay regression coverage delivered. Online board/lobby and saved preset selection, other network modes and rendered QA remain; return ready.
 
       KR commit 498677756b601620993b81a775d6329350837c80 wires private online Standard and Compact draft lobby, match inbox, invitation lifecycle, art-led private draft picks, server-projected board and card hand, effect/target and discard selection, move confirmation, resign/rematch and polling into admin launcher. Existing server canonical legal actions remain authoritative. Follow-up KR commit 4189456d8f805d89ded49aef3a5fa774c645f186 adds an unlisted, authenticated membership-verified invitation route, copyable invite link, account-switch invalidation and stable move selection across same-revision polling. Partial t-006; CI, rendered QA, saved preset network lobby and invited-player artwork verification remain. No deployment or public release. Return ready after verified merge.
+
+      KR #6792 merged 031077409e08240fbbb4d68dccd43918a2ca8540; six exact-head workflows plus branch janitor completed successfully. Private online draft and battle console and dynamic authenticated invitation route delivered. Online saved preset setup, invited-player artwork and rendered QA remain; return ready.
   - id: t-007
     milestone: m2
     title: "Test card mechanics and deck balance"
@@ -249,8 +248,8 @@ tasks:
   - id: t-014
     milestone: m5
     title: "Build designed launcher and register project surfaces"
-    status: ready
-    updated: '2026-12-07T09:08:00Z'
+    status: claimed
+    updated: '2026-12-07T22:41:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -276,6 +275,9 @@ tasks:
       KR commit 466f8f40560992f47e10d75ce40f242710cc7bde separates Classic/960 setup from the illustrated launcher, provides explicit start/replace and resume actions, hides irrelevant 960 controls in Classic, and makes interrupted draft sessions resumable from home. Partial launcher; network modes, project/Play registration, dashboard pin and rendered QA remain. No public release. Return ready after verified merge.
 
       KR #6746 merged d8f07a83328bf84356aa4048d5e385955fa8ca70 after six exact-head workflows passed. Explicit Classic/960 setup and in-memory draft resume delivered; network modes, registration, dashboard pin and device QA remain.
+    owner: worker
+    claimed_by: 20261207T224100Z-checkmate-chaos-t014-19e6a2bf
+    claimed_at: '2026-12-07T22:41:00Z'
   - id: t-015
     milestone: m5
     title: "Build responsive art-led board and card console"

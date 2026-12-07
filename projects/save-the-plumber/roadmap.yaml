@@ -1192,7 +1192,7 @@ tasks:
   - id: t-106
     milestone: m6
     title: "Gen-2 Tideglass Marina: connected saved-adventure gameplay replay"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020, t-021, t-105]
     passes: 0
     stakes: reversible
@@ -1206,7 +1206,10 @@ tasks:
       KR 70c33d984b032c43028613115d33891240101ded connects all seven normal-route courses from a World 1-completed save via actual map inputs, actual-input course drivers, earned boss clears, save reloads and World 3 warp. Extracts existing Lighthouse and Bulwark drivers, adds dedicated Maker CI step. No stage-clear injection or teleport in integrated replay. Runtime acceptance is unverified; fix actual replay failures before closing. Planned branch worker/save-the-plumber-t106-connected-87cf25. No roadmap expansion or art delivery.
 
       KR #6794 merged 09be7e9be65dd1c2916c978b224a78f444ec082b at 22:21:58Z before Maker run 47931416565 job 147020928692 failed at 22:23:01Z. Connected replay failed 2-3 at col 1394, exactly raftRide.from (274 + BONEYARD_WRECK_LENGTH 1120). Generic predictive pilot cannot wait aboard moving raft; cold autopilot substitutes fixed piers. Reuse the real-input raft crossing controls in verifyCabinetSavePlumberRaftRide.test.ts for the connected live run, entering naturally from the approach, keeping actual moving raft and enemies, no teleport, fixture, or clear injection. Do not close until connected Maker workflow passes. Auto-merge allowed an unverified gameplay workflow; required protection endpoint returned 403, do not enable on repair until all relevant checks pass. No art delivery performed.
-    updated: '2026-12-07T22:28:29.898Z'
+    updated: '2026-12-07T23:01:39Z'
+    owner: worker
+    claimed_by: 2026-12-07T230500Z-plumber-t106-raft-e4c2
+    claimed_at: '2026-12-07T23:01:39Z'
   - id: t-038
     milestone: m6
     title: "Gen-2 Tideglass Marina: world integration and acceptance"
