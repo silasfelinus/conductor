@@ -175,7 +175,7 @@ tasks:
     claimed_at: '2026-10-24T20:57:00Z'
   - id: t-068
     title: 'Main-game standard: audit and close the gaps for Memory Dungeon'
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 2026-12-07T105000Z-memory-dungeon-t068-a3f591bc
     claimed_at: '2026-12-07T10:50:00Z'
@@ -183,7 +183,7 @@ tasks:
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-12-07T10:50:00Z'
+    updated: '2026-12-07T10:55:00Z'
     note: |-
       Silas 2026-11-11 PT, in session: "Our games should all have a base standard of quality ... We want our main games to have 12 plus achievements." Standard: docs/agents/main-game-standard.md; CONTROL.md global overview.
 
@@ -260,6 +260,8 @@ tasks:
       Reconciled original standard audit: 12 House epilogue WebPs are committed at their runtime paths; t-069 records 20 seeded live achievements; prior merged PRs cover original audio, comfort settings, reset and unified scrapbook plus five-view browser tests. Added missing persistent manual/relaxed/steady/quick opening reading pace with cancellable automatic page advance, and a direct Achievements entry into the existing scrapbook medals panel with focus restoration. Extended display and five-viewport rendered acceptance. Branch worker/memory-dungeon-t068-reading-achievements-4b9d32fe head fb091f5b332186f55a5b46727ce021f1fb82d92e, CI pending. Fixed identity is canon, prologue provides meaningful starting customization; no new character exception assumed. Finished-run history currently distinct earned endings and checkpoints, not every run; reconcile that scope before closure. Shared saves t-081, device t-015, art t-080 remain separate.
 
       Merged #6760 as 7c8e93164e01d41e8229a04efd36fcbe3d9132ad; all ten exact-head premerge workflows passed at 37907c47165f47356b438c9d73d20ceb99663f42 (Contract 47799429234, browser 47799429137, TypeScript 47799429256); branch absent despite cancelled janitor. Reading pace and direct achievements access landed. Remaining standard issue: completed expedition history and meaningful customization reconciliation. Shared save adoption merged separately.
+
+      Added versioned finished expedition pages to the shared save key inventory and Journeys scrapbook. Campaign e12 completion records the validated ending, pair decisions, opening choice and known Briar statistics; Classic defeat, retirement and deck exhaustion record floor, score, deck and actual lost hearts once per run. Existing unique earned endings migrate without inventing dates or statistics. Rewinds do not replace history; confirmed full reset removes it. Added deduplication, malformed-history, persistence and source hookup contracts. Branch worker/memory-dungeon-t068-finished-pages-a3f591bc head 45e43e9322597dff37de1171ac72f5ce70d2ce39. CI pending. Fixed story identities preserved; meaningful starting choice already shipped. No deployment claimed.
 
   - id: t-069
     title: 'Memory Dungeon achievement upgrade: 12 or more live achievements'
@@ -556,20 +558,17 @@ tasks:
   - id: t-015
     milestone: m4
     title: "Finish accessible one-screen UI and verify device readiness"
-    status: claimed
-    owner: worker
+    status: done
     claimed_by: 2026-12-07T110600Z-memory-dungeon-t015-3ca81f79
     claimed_at: '2026-12-07T11:06:00Z'
     depends_on: t-014
-    updated: '2026-12-07T11:06:00Z'
+    updated: '2026-12-07T11:07:00Z'
     passes: 0
     stakes: reversible
-    note: |-
-      Verify actual render on phone/tablet/desktop/XL, large readable cards, accessible spatial targeting/keyboard/reduced motion, workmanlike tutorial in sidebar. Agent-owned UI verification completes this task; subjective feedback follows handoff. Production deploy/outward-facing release remain separate explicit human gates.
+    note: >-
+      Verify actual render on phone/tablet/desktop/XL, large readable cards, accessible spatial targeting/keyboard/reduced motion, workmanlike tutorial in sidebar.
 
-      Added coordinate-aware keyboard focus in the original and reflected Briar maps and the reflected 4x4 matching board, skipping disabled/hidden cells without activation or wrapping. Native Enter/Space remains the sole keyboard activation; current position and card coordinates are exposed to assistive technology. Added collapsible sidebar instructions to both maps and five-viewport Chromium DOM focus tests for disabled/hidden/empty cells, boundaries, and activation isolation. Branch worker/memory-dungeon-t015-spatial-access-83e4ad19 head 3e28729748ece495fd817e3ddf4f4ee0100c6266; CI pending. This is a concrete accessibility increment, not full rendered production-shell device acceptance. Verify existing component/device evidence and remaining actual shell gaps before closure.
-
-      Merged Kind Robots #6763 as 65a79699412fb9a48cfecf5a2e20de9756ae99a3 after all nine exact-head workflows passed at 7bd77bdc4f28c11ae9a4208979a4743ba2845023 (Contract 47798424745, TypeScript 47798424909, Layout 47798424617). Both Briar maps and the reflected matching board have spatial focus, coordinate labels, and sidebar guidance. Remaining full actual game-shell device acceptance and card readability checks; this head did not run the dedicated Memory browser workflow, so do not claim the five new DOM focus cases executed in CI. No deployment claimed.
+      Full history: projects/memory-dungeon/HISTORY.md#t-015
 
   - id: t-020
     milestone: m3

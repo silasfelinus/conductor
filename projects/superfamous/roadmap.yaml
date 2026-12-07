@@ -130,10 +130,7 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Run the bot simulation, tune and report"
-    status: review
-    owner: worker
-    claimed_by: 20261206T2349Z-superfamous-t006-83ce51
-    claimed_at: '2026-12-06T23:49:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
@@ -153,7 +150,9 @@ tasks:
       Versus build 2026-12-03 PT (t-033): first numbers exist from 150 games per seat count with one bot style (DESIGN-BRIEF.md, The playable Versus build). They are a smoke test, not this task: the five bot styles, the 10,000-game runs, the variants and SIM-REPORT.md are all still to do. Known miss to start from: antihero winners are near zero. Five bot styles (specialist, generalist, engine builder, fame rusher, villain hunter) and a harness for 10,000 seeded four-player games per variant, plus two- and three-player runs. Compare the variants named in the brief (Clash die, Plot Armor refund, tie rule, board size, Credits on or off, three slots or five). Tune toward the pass marks in the brief and write SIM-REPORT.md with the numbers, the chosen rules, what failed and what to cut. If no variant passes, say so plainly and propose the redesign before any interface work.
 
       Partial KR worker/superfamous-t-006-83ce51 head a16e379e. Five seat-view-only policies (specialist/generalist/engine builder/fame rusher/villain hunter) drive actual eight-round city engine, deterministic starter deal, balanced style rotations, rewards/powers/psychic windows/gadget activation. Nine existing rule variants and 2/3/4-seat CLI, default 10,000 four-seat games per variant with 1,000 two-/three-seat each. Counts expose raw denominators: top-player style and alignment, highest attribute fractional ties, comeback, form, threat/occupation/destruction, coverage/contests/ordinary claims, net-zero progress, role tiers, armor spend/retention, credits and gadget use. Added deterministic small contract smoke across all variants. No large sample results or balance tuning claimed: checkout DNS unavailable here. Remaining actual 10k runs, unsupported board-size/full-credit-off/role-slot experiments, detailed comparisons and SIM-REPORT.md. Return ready after green merge.
-    updated: '2026-12-06T23:53:00Z'
+
+      KR #6765 merged dc298086a6051b6cb720b20eb9b0502000dd6003; all eight latest-head 0f1ebd01 CI workflows and branch janitor passed. Five-style harness restored and edition 2 supported. Actual large samples, structural comparisons and report remain.
+    updated: '2026-12-07T11:00:00Z'
   - id: t-007
     milestone: m3
     title: "Design the one-screen tabletop for desktop, tablet and phone"
@@ -207,48 +206,15 @@ tasks:
   - id: t-011
     milestone: m4
     title: "Complete the power deck"
-    status: claimed
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-001]
-    note: |-
-      **LATEST character voice correction (Silas, 2026-12-04 PT):** The absurdity is in the extraordinary premise and the character's believable response, not a string of cute punchlines, random incidents or parody names. Preserve emotional grounding, genuine danger, darkness, joy and contradiction. Owner-authored pitches for Zuzu, Granny Mayhem and Assembly in SIGNATURE-EVOLUTION.md are the authoritative examples and supersede incompatible earlier workshop material. Zuzu is a ronin/assassin displaced from a post-apocalyptic elder-monster world by an encounter at a demonic monastery; acclimate him to a colorful world with joy without losing his edge. Agnes is a formerly excessively cautious woman whose invulnerability turns her into a reckless thrill seeker; the old knitting-witch concept is superseded. Assembly is a plural self with no memory before multiplicity, internal disagreements and the power of large; no invented accountant/celebrity origin. Character-specific powers/stats/art must follow these premises. Keep the other characters' backstories to one or two solid paragraphs; write character-first, not gag-first. Do not treat the previous assistant samples as canon.
-      Content-first: finish the character signature power catalogue (3 tiers x 2 moral faces for 48 characters, no generic extra pool), precise triggers/costs/targets/effects/timing. Explore the Unknown can award eligible existing signature powers. Avoid duplicated mechanics. Validate representative effects early; no mass art until mechanics/layout stable.
-      Owner clarification (2026-12-04 PT): Reality Manipulation (restore a destroyed draft location for everyone) and Mind Control (redirect a henchman to another eligible location) are approved power concepts alongside Invisibility. Intangibility and Technopathy are explicitly rejected as functional powers for this game; do not add them as separate access-override mechanics. Distinguish private access, public restoration and threat relocation. Preserve sealed bids; resolve public location changes before the next draft, never invalidate commitments. Assign these within existing signature tracks, not an extra generic pool; tier, cost, timing and alignment details remain open.
-      Owner power idea (2026-12-04 PT): "invisibility: can use occupied or destroyed draft locations as if they were available." Add an explicit typed activity-access override to the signature power experiment. An eligible invisible character may bid on the original activity and receive its ordinary reward despite occupation or destruction. Bypass does not clear the threat or repair the location for others. If multiple eligible players access the original activity, resolve their conflict with its fixed PvP attribute; no automatic victory, no hidden-bid information leakage, no extra reaction. Ordinary confrontation/repair remains available separately under the threat rules. Test occupied and destroyed cases, simultaneous eligible users, normal reward routing, save/replay, timing and CPU parity. Exact character assignment, tier, alignment faces and usage cap remain open; no generic additional power identity.
-      LATEST: actual typed signature effects with hero and villain faces; sign-based alignment at round boundary, no extra once-per-game activation when switching. Neutral face handling is a test question. Mind covers psychic and invention aptitude; Occult discovery.
-      Owner explicitly approves the roster redesign direction, and requires some ability to gain new powers beyond the native track. Exact acquisition limits and numerical effects remain open. The previous three active slots are a prototype constraint to compare, not a final ban on extra slots. App catalogue review in kind_robots#6487 is partial progress only; do not close this task on written text.
-      Owner correction 2026-12-03 PT (evening): exactly 48 character tracks with three signature power identities each, 144 identities total and 288 hero/villain effect faces. No additional origin, affinity or wild power pools. Implement distinct, coherent three-tier abilities using a bounded typed effect vocabulary; each tier changes a gameplay decision and both morality faces are strategically viable. The old 300-power target is superseded. SIGNATURE-EVOLUTION.md is the full draft roster matrix, visual editorial test and test contract, not approved final mechanics. Prior borrowing from unplayed characters is not expressly withdrawn; compare native tracks against same-tier borrowing within three active slots, no extra powers. Replace placeholder dice effects and ensure the actual play, power display, admin review and totals agree. Simulate both faces, tier progression, antihero, costs, timing, target availability and dominant builds. Full production remains gated by t-010.
+    note: >-
+      **LATEST character voice correction (Silas, 2026-12-04 PT):** The absurdity is in the extraordinary premise and the character's believable response, not a string of cute punchlines, random incidents or parody names.
 
-      Partial: four native signature slots executable with both alignment faces: Invisibility (alien-air tier 2), Reality Manipulation (magic-social tier 3), Mind Control (psychic-social tier 3), Salamander's Bargain (magic-fire tier 1). Scoped commands, limits/costs, neutral retains last face, public board changes between drafts, CPU and visible options, explicit journal replay. Updated three existing catalog entries, no extra identities. Remaining 140 identities, acquisition, role effects, psychic read, full art and QA remain. Return ready after merge, not done.
-
-      Partial merged: kind_robots#6579 squash a563685792168c0e0b93cd6440c688fca3856ad8 after all exact-head checks passed on 8ce443d3 (14 success, 1 skipped). Four signature slots executable (Invisibility, Reality Manipulation, Mind Control, Salamander's Bargain) with journal replay and CPU use. Remaining 140 identities, acquisition, role effects, psychic read, full art and QA. Production deployment unverified.
-
-      Partial: 20 more native signature identities, 40 faces, implemented with bounded outcome triggers and explicit journaled activation; catalogue matches actual effects. 24/144 identities total after this merge. Includes Agnes's Reckless Leap, Zuzu's Blade Oath, Assembly's Hivelink, contested loss/armor refund, multi-lane rewards, training, unused tokens, villain choices and contribution capstones. Existing commands unchanged; added both-face/affordability/timing/ownership/final-round/replay tests. Remaining 120 identities, acquisition, role powers, psychic reads, art and QA. Return ready after green merge, not done.
-
-      Partial merged: kind_robots#6585 squash c313d87659a6affdc3a9838df337c56573fe236e after all latest-head checks on e7bac1a1 passed. 20 more executable signature slots (40 faces); 24/144 identities executable. Remaining 120 identities, acquisition, tuning, art and QA.
-
-      Partial: 24 additional executable native outcome signatures and matching printed faces; 65 of 144 slots across the three registries after merge. Extend acquisition to five psychic slots and resolve borrowed reads by active tier owner, retaining native precedence and shared read usage cap. Expand all-face fixtures and add borrowed psychic privacy test. Remaining 79 identities, differentiated mechanics, balance, full art and QA. Return ready after green merge.
-
-      KR #6618 merged after latest-head 476b5d5f contract shards, TypeScript, formatting and layout passed. 65 of 144 native signatures executable, borrowed psychic reads integrated. Remaining 79, balance, art and QA.
-
-      Partial: 24 further native signature slots, 48 alignment faces. New sealed-bid effects reward lean or concentrated bids, armor investment, threat count, crowded contests, strongest own attribute, and bounded best-of-two Clash rolls. Updated printed rules and CPU choices, existing acquisition/journal routing. Expanded both-face, negative trigger, privacy, uncontested cost and deterministic resolution fixtures. 89/144 after merge; remaining 55, deeper differentiation, balance, art and QA. Return ready after green merge.
-
-      KR #6632 merged 9fabba2665186fd2e89dc7060cc0de6e5af6a60e after eight exact-head workflows passed. 24 more tactical signature slots and 48 moral faces; 89 of 144 executable slots, 55 remain. Return ready for remaining mechanics and QA.
-
-      Partial: 18 new native tier-three signature slots, 36 moral faces, with explicit once-per-game public board restoration, threat clearing/escalation, Doom adjustment, global armor grants, capped global next-round token bonus, conditional armor recovery and deferred training. Existing historical outcomes remain immutable; no changes after bids seal. Extended owner/phase/cost/target/non-stacking and all-face fixtures. 107/144 slots after merge; 37 remain, plus differentiation, balance, art and QA. Return ready after green merge.
-
-      KR #6641 merged 5b4faa23c5ff94a08dbdef9ab689d7102e9e87d7 after eight exact-head workflows passed. 18 board-changing capstones delivered; 107 of 144 native slots executable, 37 remain, plus tuning and QA.
-
-      Partial: KR worker/superfamous-t-011-73ac81 head 65e1394b, nineteen more native signature slots (38 faces), 126/144 after merge. Five additional trigger families: recruited role, split bid, unarmored ordinary reward, retained gadget, consecutive ordinary reward using resolved news. Printed descriptions and both-face positive/negative fixtures updated. Existing rules and journal commands reused, provisional numerical balance. Remaining 18 signatures, full tuning, art and QA. Return ready after green merge.
-
-      Kind Robots #6674 merged as 0daf013d6298f58858728e937ca266b304324bd5 after eight final-head PR workflows passed. Nineteen signature abilities landed. Remaining abilities, tuning, artwork and device QA stay open.
-
-      Partial: KR worker/superfamous-t-011-27b4e9 head 4601f9e0. Final 18 executable signature identities (36 faces), 144/144 coverage after merge. Role recruitment/reinforcement and cross-lane ordinary reward triggers, sealed role/armor/split-bid modifiers, four board-changing capstones. Checkmate and Fateweaver use explicit bounded private original-token snapshots, separate once-match usage, active-tier ownership and sealed target validation, UI/CPU and journal integration. All-slot uniqueness, both-face and privacy fixtures added. Numerical effects remain provisional; balance, differentiation, art and device QA stay open. Return ready after green merge, not done.
-
-      Kind Robots #6686 merged 161e2ddaedf7188c3d2e632cedd240c53f0cfd6b; all eight exact-head PR workflows and branch janitor passed. 144 unique executable signature slots and all 288 faces landed; differentiated balance, device and art QA remain.
-    updated: '2026-12-07T11:02:00Z'
-    owner: worker
+      Full history: projects/superfamous/HISTORY.md#t-011
+    updated: '2026-12-07T11:03:00Z'
     claimed_by: 20261207T1102Z-superfamous-t011-7f11a2
     claimed_at: '2026-12-07T11:02:00Z'
   - id: t-012
@@ -315,7 +281,7 @@ tasks:
   - id: t-014
     milestone: m4
     title: "Complete the opportunity deck, support market and awards"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -335,10 +301,9 @@ tasks:
       KR #6749 merged as 5a9b4bf9e8faef5483d9d1f5cb961ee5e604b369. Latest head 93901161 required checks and seven of eight PR workflows passed; optional Brick Bloom workflow 47780415927 failed with zero jobs, no test failure log. Branch deleted. 72 encounters and versioned replay implemented. Awards, runner-up reward balance and artwork remain.
 
       KR worker/superfamous-t-014-c8a91f head 9d698773: twelve public fame awards, three independently seeded per edition-3 match, unique positive leaders only; final scoring and dossier receipts, neutral/antihero award, enabled existing unique runner-up Credit rule and news receipts, unchanged edition-1/2 gameplay replay, all three editions tested at 2/3/4 seats. Provisional awards and one-credit consolation; return ready after green merge, pending balance simulations, original artwork and QA.
-    updated: '2026-12-07T09:22:00Z'
-    owner: worker
-    claimed_by: 20261207T0916Z-superfamous-t014-c8a91f
-    claimed_at: '2026-12-07T09:16:00Z'
+
+      KR #6764 merged cc0245565ed2f95b657bad7b6082108f3d003e31; all eight latest-head 8995f414 CI workflows and branch janitor passed. Twelve public awards and unique runner-up Credit integrated. Balance and final artwork remain.
+    updated: '2026-12-07T11:00:00Z'
   - id: t-015
     milestone: m4
     title: "CPU personalities, difficulty and full-content balance"
