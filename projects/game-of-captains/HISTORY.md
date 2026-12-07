@@ -998,3 +998,14 @@ Added Chromium fixture harness compiling actual board and shared hand, real Pini
 
 KR #6747 merged 605db401cd842397c2b3576bcdb850bcf35e635a after all nine exact-head workflows passed at 286c8eae. Browser run 47782212040 job 146503659062 passed actual board and choice hand at four screen sizes, local CPU save/reload, private hotseat and online lifecycle; screenshot artifact 16042079500 uploaded. Branch independently absent. Original t-054 scope is playable illustrated launcher/local board using existing delivered art, occupied couch/attachment state, tutorial/settings/achievements, deck admin and art requests, all implemented and verified. Ten module renders exist as private uncurated candidates (jobs 81601-81610); unique module art curation and wiring remain explicitly required by existing t-056, not waived or represented as shipped. Full asynchronous mixed-human browser lifecycle remains in t-055. Do not close t-056 or final playtest handoff without those receipts.
 <!-- note:end t-054 -->
+
+## t-055 — Space Couch online integration and complete match lifecycle
+
+<!-- note:begin t-055 -->
+Verify mixed human/CPU asynchronous play over disconnect/reload with humans never online together, CPU progression, turn inbox and visual recap.
+Use shared server adapter with human and CPU seats, private alien draws, lobby, resume, rematch, saves and result handling. Exercise two authenticated seats and CPU parity.
+
+Retry review reconciliation: prior event 2a3ebe09 is absent while original claim remains. KR #6757 is open at 56316d75 with authenticated HTTP/MariaDB and mixed-human Chromium workflows successful; final Contract Tests not yet confirmed. Verify logs and latest head before merging.
+
+KR #6757 merged 94948f7433b3ed0d1972d1ca3098b20c12f4b4f1 after all ten implementation workflows succeeded at 56316d75. Chromium run 47790117009 job 146530206322 explicitly passed 26 isolated human turns and 39 total moves plus rematch; DB run 47790117208 job 146530210763 verified complete authenticated 2/3/4-seat matches, CPU parity, private projections, reconnect, results and rematch. Shared infrastructure and rendered online lifecycle delivered. Artwork remains in t-048/049/056 and final handoff in t-057.
+<!-- note:end t-055 -->
