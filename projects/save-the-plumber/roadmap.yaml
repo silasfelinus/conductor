@@ -1154,18 +1154,29 @@ tasks:
     claimed_by: 2026-12-07T081400Z-save-the-plumber-t105-d7a3e9
     claimed_at: '2026-12-07T08:14:00Z'
     updated: '2026-12-07T11:03:00Z'
+  - id: t-106
+    milestone: m6
+    title: "Gen-2 Tideglass Marina: connected saved-adventure gameplay replay"
+    status: ready
+    depends_on: [t-002, t-011, t-020, t-021, t-105]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Extract the existing full-world gameplay replay requirement from t-038; no new scope. All seven World 2 courses have merged gameplay and measured course-level evidence; their remaining blockers are artwork review/delivery. There is no connected World 2 actual-input adventure comparable to the existing World 1 replay in verifySavePlumberOverworld.test.ts.
+      Reuse the proven course input routes as callable drivers; begin from a legitimate World 1-completed save at Harbour Steps, walk the real connected map, earn every normal exit in order, verify each newly unlocked path and persisted progress, visit Chandler's Shop if useful without requiring it, clear Bosun Brine and Captain Barnaclejack, and walk the real warp to World 3. Verify normal route requires no secret or optional shop, reload/revisit retains progress, and measure elapsed gameplay per course and total. Do not invoke clear internals, teleport, inject completion flags during the replay, or repeat isolated course QA.
+      This is a gameplay-only acceptance slice: existing art/fallbacks suffice. Preserve t-031 through t-037 and t-038 requirements; no art generation, delivery, publication or duplicate device audits. Final acceptance still depends on all course art receipts and the delivered-build check in t-038.
   - id: t-038
     milestone: m6
     title: "Gen-2 Tideglass Marina: world integration and acceptance"
     status: waiting
-    depends_on: [t-031, t-032, t-033, t-034, t-035, t-036, t-037, t-021, t-105]
+    depends_on: [t-031, t-032, t-033, t-034, t-035, t-036, t-037, t-021, t-105, t-106]
     owner: null
     passes: 0
     stakes: reversible
     note: >-
       Verify every Tideglass Marina course task and the full connected map; verify the completed Chandler's Shop implementation from t-105, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
       Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
-      Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
+      Verify the integrated real-input replay and full-world timing from t-106 against the final delivered build; record phone/tablet/desktop captures and art delivery receipts; no human approval gate.
   - id: t-039
     milestone: m6
     title: "Gen-2 3-1: Apricot Slope"
