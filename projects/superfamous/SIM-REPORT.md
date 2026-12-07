@@ -1,0 +1,58 @@
+# Superfamous simulation report: measured baseline, 2026-12-07
+
+**Decision: no tested configuration passes the full acceptance bar.** Retain the seven-location board, three-location bid cap, Clash die, runner-up consolation and public awards as provisional playtest defaults; do not represent these as tuned rules. The armor-spending alternative deserves a controlled follow-up, not immediate promotion. The prototype engine is executable and deterministic; balance remains a substantive design defect, not a broken CI run.
+
+## Provenance and method
+
+- Kind Robots [PR #6781](https://github.com/silasfelinus/kind_robots/pull/6781), final head `2996e7fba3479892fffa657231ba4c4e06f61b3e`, squash `b90e0962ff060266d8214c27f5ebedaa2ac89ce9`.
+- [Final-head workflow 47831838635](https://github.com/silasfelinus/kind_robots/actions/runs/47831838635): ten successful jobs. All nine final-head PR workflows and branch janitor passed. Earlier run 47827783346 is not counted again.
+- 10 configurations, each 1,000 two-seat, 1,000 three-seat and 10,000 four-seat eight-round seeded games: 120,000 games, 30 distinct variant/edition/seat cells, 450,000 player-games. Five seat-view-only deterministic CPU policies rotated through seats. Same start seed, 1, per sample; these are paired design experiments, not independent human observations.
+- The complete aggregate JSONL records copied from the final job logs, with source job IDs, are preserved in [SIM-EVIDENCE-2026-12-07.jsonl](SIM-EVIDENCE-2026-12-07.jsonl). Each record includes raw counts and denominators, lane-level totals, style/attribute/alignment shares, and pass marks. The temporary workflow artifacts have a 14-day retention; this file preserves the actual aggregate evidence.
+- Reproduction: check out the tested head and run `npx tsx utils/scripts/simulateSuperfamous.ts 10000 <variant> <edition>`. This is an engine simulation, not browser QA, not a human preference estimate, and not an exhaustive search for optimal strategies.
+
+## Four-player comparison
+
+All values are percentages except pass count. Style order: specialist / generalist / engine-builder / fame-rusher / villain-hunter. Showdown = contested ordinary claims divided by all ordinary claims, **not** fraction of contested rounds.
+
+| Configuration | Style win shares | Showdown | Comeback | Empty player-round | Marks passed |
+| --- | --- | ---: | ---: | ---: | ---: |
+| baseline (e3) | 11.15 / 29.49 / 4.04 / 17.11 / 38.21 | 21.50 | 31.67 | 0.070 | 2/8 |
+| baseline (e2) | 12.67 / 23.65 / 3.39 / 18.76 / 41.53 | 21.50 | 25.20 | 0.417 | 2/8 |
+| no-clash-die (e3) | 11.62 / 32.92 / 3.59 / 15.78 / 36.09 | 20.80 | 31.66 | 0.067 | 2/8 |
+| grudges (e3) | 11.06 / 28.72 / 4.01 / 16.90 / 39.31 | 21.37 | 31.35 | 0.076 | 2/8 |
+| seeded-ties (e3) | 11.13 / 29.61 / 3.70 / 16.74 / 38.82 | 23.49 | 31.50 | 0.003 | 2/8 |
+| two-locations (e3) | 19.00 / 10.52 / 1.03 / 42.73 / 26.72 | 9.46 | 23.94 | 0.016 | 1/8 |
+| four-locations (e3) | 7.62 / 34.61 / 10.52 / 6.26 / 40.99 | 29.11 | 33.76 | 0.113 | 2/8 |
+| no-runner-up-credit (e3) | 11.16 / 29.55 / 4.06 / 17.04 / 38.19 | 21.50 | 31.74 | 0.411 | 2/8 |
+| no-unused-token-credit (e3) | 11.16 / 29.49 / 4.04 / 17.11 / 38.20 | 21.50 | 31.67 | 0.071 | 2/8 |
+| spend-uncontested-armor (e3) | 12.39 / 23.27 / 4.69 / 25.20 / 34.45 | 21.09 | 26.65 | 0.072 | 2/8 |
+
+Pass thresholds: each style 15–35% of wins; contested claims 30–60%; comeback at least 25%; each top attribute 10–25%; each winning alignment at least 20%; empty player-rounds below 10%; form two at least 90% per style; form three 40–70% per style. No configuration passes more than two marks. Two-location cap fails even comeback. Four-location cap approaches the showdown target at 29.11% but worsens strategy disparity and reduces villain-aligned winners. This changes bid breadth, **not board size**.
+
+## Baseline by seat count
+
+| Seats | Games | Contested claims % | No-contest rounds % | Comeback % | Grand Villain first % | Occupied lane-rounds | Destroyed lane-rounds |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 1000 | 11.22 | 49.44 | 11.40 | 6.40 | 2756 | 16 |
+| 3 | 1000 | 31.63 | 0.60 | 29.60 | 0.00 | 23 | 0 |
+| 4 | 10000 | 21.50 | 4.66 | 31.67 | 0.00 | 0 | 0 |
+
+The baseline four-seat winner alignment is hero 66.86%, neutral 16.03%, villain 17.11%. Highest-attribute shares (fractional ties) are strength 25.62%, agility 25.55%, guts 5.80%, mind 14.65%, occult 10.70%, rizz 17.69%. Reinforced relationships: 6.18% of final occupied roles have at least 3 points; 1.02% have 6. These are role shares, not player shares. The four-seat baseline shows zero observed occupied/destroyed lane-rounds after resolution; this is not proof there was never pre-resolution occupation. Grand Villain wins zero out of 10,000 four-seat games (also zero in all three-seat samples); two-seat baseline is 6.4%.
+
+### Progression and economy
+
+Four-seat baseline form two / form three reached per style: specialist 16.40% / 4.14%; generalist 1.41% / 0%; engine-builder 100% / 100%; fame-rusher 0% / 0%; villain-hunter 47.31% / 18.99%. The engine-builder policy reliably reaches the final form while the other policies rarely do; its training priority has almost no winning payoff in this policy mixture. Style-specific training claims were not counted, so monopolization is a hypothesis rather than a measured result. This is a severe progression/utility mismatch, not evidence that every individual signature is weak.
+
+Average player end-state: 6.48 Plot Armor, 12.07 Credits, 19.47 Renown. Spending Armor on uncontested activities instead reduces final Armor to 2.60 and raises armor spent from 1.69 to 6.36, while fame-rusher win share increases to 25.20% and villain-hunter falls to 34.45%. Specialist and engine-builder remain below target. Runner-up compensation increases final Credits from 9.61 to 12.07 while win share barely changes and zero-progress rounds drop from 0.411% to 0.070%; retain for now. Awards (edition 3 without runner-up vs edition 2 baseline) improve comeback from 25.20% to 31.74% and neutral wins from 12.61% to 16.04%, but do not achieve the alignment target. Edition 2 versus full edition 3 bundles awards and compensation, so the no-runner-up cell is the cleaner awards comparison. Neither turning off unused-token conversion nor removing runner-up Credits is equivalent to removing all Credits.
+
+## Proposed redesign and next test
+
+1. Fix the progression bottleneck before tuning individual powers: test a capped, meaningful advancement opportunity on a successful ordinary activity, with training still the strongest advancement route. Compare against baseline with per-seat growth, form-two/three and actual use of tier powers. Avoid automatic universal stat grants until measured. Teach bots to value attainable evolution rather than monopolizing training for its own sake, and make advancement pay off in fame.
+2. Test a smaller threat bounty and/or escalating Doom on unresolved threats, with an always-available recovery action; record **pre- and post-resolution** threat occupation/duration, source-specific Renown, and villain contributions. Current four-seat policies cover most lanes and neutralize the villain too easily. Do not increase permanent lockout or allow a trailing player to hold the table hostage.
+3. Preserve three-location cap as provisional; neither tested alternative meets the full bar. Do not expand board or enable grudges by default. Try an armor expenditure variant alongside the progression change, keeping separate single-factor cells. Use targeted 1,000-game smoke tests before the full 10,000-game paired confirmation. Keep current save editions immutable; proposed changes require new edition or explicit experiment-only rules.
+4. Improve bot policy diversity and reduce deterministic seed/style correlation: independent seat permutations and a second seed block; give fame-rushers and generalists a rational route to training and advancement; collect role opportunity, spend, advancement and ability-use counts. Human enjoyment and fairness still need playtests.
+5. Keep awards and runner-up compensation provisional. Test positive vs neutral vs negative alignment trajectories and role incentives. Neutral and villain outcomes are underrepresented even with awards.
+
+## Remaining experimental acceptance
+
+Not evaluated: six/eight-location board shape, complete Credits removal, five personal role slots, Rizz-first head-to-head, alternative threat allocation/budgets and relationship reinforcement thresholds, explicit liquidation versus activation policy, exact-three/four stress, per-card reward distributions, alignment transitions and pre-resolution occupation durations. The aggregate metrics cannot substitute for these. Keep t-006 open for the required structural comparisons and follow-up confirmation; full-content tuning and CPU difficulty are t-015, device/adversarial QA t-009/t-024. No new tasks needed. No claim of human approval, final art or playtest readiness.

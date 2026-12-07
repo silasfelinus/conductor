@@ -1465,3 +1465,43 @@ Last Light: explicit optional journaled lantern donation after the original Kofi
 
 KR #6776 merged b15063b1e58a94864fa1703f325ff3491e3f11b7, ten exact-head workflows passed on 219f4b8f3bd73b631bb7966deea48e702079163a; branch janitor 47844129331 passed and branch absent. Contract 47832902200 shard job 146676157838 explicitly reports 768 sites, 384 seeded routes, 24,576 decisions, 64 unique Chronicle medals, 384 distinct gallery faces (33 creature and 67 relic portraits, not equipment counts). All six authored Earth-pair non-stat unlocks now replay-validated, permanent witnessed proof archive with per-expedition opt-out, resource invariance, duplicate and incomplete source rejection, shared save/reset integration. Earlier #4429/#4436/#4888 prove once-only combat and treasure awards, corruption rejection and seeded replay; party skills, spatial weapons, bounded authored rewards and gallery reuse shipped. Reconcile against current owner-directed twelve-world authored overworld/dungeon economy and December 3 acceptance index, not the historical sixteen-realm procedural inventory targets (96 enemies/128 gear/64 unlocks are not claimed delivered). Existing current-scope encounters, items, achievements, tradeoffs and unlocks tested; no artificial quota expansion. No production deployment claimed. Close current-scope t-029.
 <!-- note:end t-029 -->
+
+## t-080 — After the art queue drains: verify every plate, re-run the device check, then report playtest readiness to Silas
+
+<!-- note:begin t-080 -->
+Follow-up for the agent who checks back when the Memory Dungeon art queue drains (Silas, 2026-11-20 PT: "assign another agent to check back when the queue is drained"). Full steps in projects/memory-dungeon/HANDOFF-2026-11-20.md. (1) kind_robots: npx tsx utils/scripts/exportMemoryArtRequests.ts /tmp/missing.json until it reports 0 still to paint; repair or resubmit failures; spot-check Rowan (grey cardigan), Morrow on Earth, Char and Scylla. (2) npm run memory:delivered-art and commit (status only). (3) Production device check at 390/820/1440: opening, an e03-e10 site, e11 + Well of Records, e12 Last Door to an ending. (4) Reconcile the open original roadmap scopes listed in the handoff against current evidence; finish all unmet build/art/QA work, then record the PLAYTEST-HANDOFF, set playtest/normal, flag and close kind_robots#4136. Human verdict follows handoff and is not required. No publication or deployment is authorized. At handoff 09:30 PT: 3,080 of 3,087 requests had ArtJob ids; fn-22..fn-28 (PART-6) were still pending for the next scheduled run.
+
+Scoped reconciliation and full-batch render receipt audit on worker/memory-dungeon-t080-reconcile-7e9d4c21. All 46 open scopes mapped to six lanes in RECONCILIATION-2026-12-03.md; t-033 unblocked and stale build descriptions corrected. Partial t-080 only: live render receipts and real remaining game work still need completion. Refs kind_robots#4136.
+
+Reconciliation PR conductor#8416 merged 19e63bd7919dabe0c6e3a470399e9642c643f39b after all six exact-head workflows succeeded. Full-batch render receipt workflow run 47299057694 triggered; inspect evidence and continue finite acceptance. Partial, not done.
+
+2026-12-04 PT roadmap/art sync: Delivery gaps found by HEAD checks against the media
+host: 8 Briar side-quest plates from ART-ROUND-2 (ArtImage 257327-257334) should be at
+images/memory-dungeon/briar/quests/<id>.webp, which quest-log.vue shows, and they return
+404. The Earth photos (t-023) and Hoshimori gallery faces (t-045) are in the same state.
+7 monster plates (257324-257326 and 268273-268281) have no slot because the combat board
+shows no enemy art. A receipt id alone does not prove delivery; check with HEAD.
+
+2026-12-05 PT art delivery: curated the 8 Briar side-quest plates (ART-ROUND-2, ArtImage
+257327-257334), 8 keep, 0 reject; the Char and Scylla plate keeps canon (faces alike, skin
+contrasting). Exported to public/memory-dungeon/briar/quests/<id>.webp; briarQuests.ts ROOT repointed.
+Delivery route: the media share has no Memory Dungeon admin write route and round ledgers never send a
+destination, so the keepers ship as a static export (rendered WebP bytes, unmodified, the House
+epilogues convention) in kind_robots wt/memory commit 52d3a297. Paths are live once that merges and
+deploys; re-check them with a ranged GET then. A tsx check confirmed all 52 static paths the code now
+uses exist in public/. 46 of 48 verifyMemory* tsx tests pass (same as before the change), plus
+PlaybookForge, Playbook, ArtArchiveScanMemory and GameAchievements. Not run: the 2 browser tests (they
+need a running server). eslint and prettier are clean. Monster plates (257324-257326 and the
+268273-268281 set) have no slot because the combat board shows no enemy art. Recorded only; no combat-
+art feature was started. audit_memory_dungeon_art_delivery.py --live: 752/752 saturate receipts
+delivered. Remaining t-080 scope (device check at 390/820/1440, scope reconciliation, PLAYTEST-
+HANDOFF) is unchanged. Stays ready.
+
+Combat art slot now binds all ten authored duel rooms using exact ledger slugs and receipt IDs (older ArtJobs 46128-46130; 49906-49908 / ArtImages 257324-257326; 56906-56909 / ArtImages 268273,268276,268279,268281). Seven round-ledger plates use static WebP first and media fallback; older delivered destination-tracked plates use media first. Missing art never blocks combat. Added receipt coverage and four-viewport combat browser fallback tests. Branch worker/memory-dungeon-t080-combat-art-6e21c9bf head 7037c4dc89a7ab0561907332b967e8e611dd8de8, CI pending. KR_API_TOKEN absent and shell DNS to kindrobots.org failed; cannot retrieve the private original bytes in this harness. No media or production writes made. Existing conductor export_round_art.py can export the seven exact ledger subjects outside /images; bytes and live render delivery still need verification. Do not close final art/handoff scope on slot binding alone.
+
+Merged #6766 as 45c9e508c3a51ac4ce0ec1d166e999c3c430952e; all 13 exact-head premerge workflows passed at 2d4f8ee2981e3673a49247e8dbfd643847396631, including Contract 47805021934, TypeScript 47805021924 and browser 47805021892/job 146580802125. Branch janitor 47811349503 passed and branch absent. All ten combat rooms now bind existing rendered receipts; seven additional private originals have a fail-closed permission-aware ArtImage route, without publishing the private assets. Browser uses fixtures for named media/receipt fallback, not live delivery proof. Device t-015 now done. Final handoff remains until other original finite tasks close; record live media/physical-device observations as unavailable under Nov26/27 policy, not a human gate. No production deploy claimed.
+
+Verified actual full-batch workflow 47299057694/job 144925711497: 3,087 exact request/job/destination matches with attached ArtImages; it deliberately did not probe those media URLs. Historical 752 delivery and combat receipt binding already verified. Extended existing read-only full-batch workflow to use existing strict probe_media for every exact destination and report separate delivery results; no requeue, render, secret change or production write. Branch worker/memory-dungeon-t080-delivery-audit-88a24fc1 head a1cb1ea0b4460e0d08272c0b4018ee0dd9c617a8. CI and subsequent main audit pending; close only after final original economy scope and evidence reconciliation.
+
+Final acceptance verified: Conductor #8535 merged edece0cfd6ef4ec36de9984bb7c59eed2e09d5b6, live audit 47844102016 job 146715153922 confirms all 3,087 exact full-batch media destinations delivered, plus earlier 752 renders, 777 early choice renders, four early photo renders and 34/34 original deck/backs delivered. Static alternate paths for 28 photos and 16 gallery plates verified by #6564/#6605 and t-045. Combat bindings #6766 merged, receipt-route fixtures passed. KR #6788 merged bfa5228473ab04c49049cda7dce3d4d477d761de; all eight exact-head premerge workflows passed at e71bb591a0978deba48a89fb25dc0e3592228539, including Contract 47922715323 and Memory browser 47922715329; janitor 47926270088 passed and branch absent. Event status manifest now 1,944 paths. All other 79 applicable tasks canonically done; t-039 cancelled. Device t-015 closed; latest rendered and adversarial browser evidence green. Unavailable current physical-device, signed-in and visual/audio observations transfer to playtest per CONTROL.md Nov 26/27, not a gate. No deployment or publication claimed. Close t-080; lifecycle handoff PR #8539 will transition playtest/normal after verified canonical closure and flag master #4136.
+<!-- note:end t-080 -->

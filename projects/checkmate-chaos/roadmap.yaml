@@ -115,11 +115,11 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Build constructed deck builder and optional draft"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261207T214400Z-checkmate-chaos-t006-c7e92f31
     claimed_at: '2026-12-07T21:44:00Z'
-    updated: '2026-12-07T21:44:00Z'
+    updated: '2026-12-07T21:47:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -146,6 +146,8 @@ tasks:
       KR commit f35489c940b3940ce793d237b61f2a4ea4423 registers Standard and Compact two-seat draft adapters with shared persistent online match service, admin-only creation, accepted friend/CPU opponents, private draft projections, revisioned picks and automatic transition to Constructed battle. CI fixtures exercise invite, duplicate CAS, forged seat, reconnect, replay, hidden hands, first battle move and CPU draft. Private API implementation only; no live requests, public release or deployment. Online saved preset lobby UI, rendered QA and all other network modes remain. Return ready after verified merge.
 
       KR #6770 merged 6563183ab532a21d1e8d0a3847f2c12b37f5c46d after thirteen successful exact-head workflows. Persistent private online standard and compact draft adapters, revisioned picks, invitations, CPU and replay regression coverage delivered. Online board/lobby and saved preset selection, other network modes and rendered QA remain; return ready.
+
+      KR commit 498677756b601620993b81a775d6329350837c80 wires private online Standard and Compact draft lobby, match inbox, invitation lifecycle, art-led private draft picks, server-projected board and card hand, effect/target and discard selection, move confirmation, resign/rematch and polling into admin launcher. Existing server canonical legal actions remain authoritative. Follow-up KR commit 4189456d8f805d89ded49aef3a5fa774c645f186 adds an unlisted, authenticated membership-verified invitation route, copyable invite link, account-switch invalidation and stable move selection across same-revision polling. Partial t-006; CI, rendered QA, saved preset network lobby and invited-player artwork verification remain. No deployment or public release. Return ready after verified merge.
   - id: t-007
     milestone: m2
     title: "Test card mechanics and deck balance"
@@ -214,8 +216,11 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Implement story and puzzle play"
-    status: ready
-    updated: '2026-12-07T10:05:04.158Z'
+    status: review
+    owner: worker
+    claimed_by: 20261207T222700Z-checkmate-chaos-t013-6acb7e19
+    claimed_at: '2026-12-07T22:27:00Z'
+    updated: '2026-12-07T22:30:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-008, t-011]
@@ -237,6 +242,10 @@ tasks:
       KR commit 806d4b9292b469ef4813087e031e9bc0060bbb01 adds campaign battle move suggestions, remaining half-move limits, cardless battle CPU terminal-aware scoring and correct resumed world identity. Tests exercise legal advice for all nine battles and mate-in-one across three CPU difficulties. Puzzle hints remain exact; battle advice explicitly heuristic. No change to hidden-hand CPU evaluation. Victory-route proof and rendered QA remain; return ready after green merge.
 
       KR #6756 merged b4fd7d51df465e1c15d9c8ee74e110252da9bd30. Nine workflows passed; campaign suggestions, correct resume and cardless mate-aware CPU delivered. Victory-route proof and rendered QA remain.
+
+      Reviewed engine CI job 146524479127 from run 47788465595: all nine authored battle smoke simulations ended in failure (eight ply-limit outcomes and one draw). This establishes legal terminal/replay coverage, not victory reachability against the authored CPU. No story code changed in this session; retain victory-route proof and rendered device QA. Repaired the independent t-006 invitation route CI failure in KR #6792 instead; returning this claim to ready.
+
+      KR commit 200ea1652068848a8e3213a636bc66d272bb27af adds a Chromium workflow mounting the real story console and shared choice hand, actual store/engine, synthetic artwork bytes only, exercising all twelve puzzle solutions and entering all six campaign branches via visible controls at four viewport sizes. Captures screenshots and result matrix. CI has not run; no full-battle victory or delivered artwork proof. Partial t-013; return ready after verified merge.
   - id: t-014
     milestone: m5
     title: "Build designed launcher and register project surfaces"
@@ -348,8 +357,8 @@ tasks:
   - id: t-023
     milestone: m2
     title: "Implement collection, rarity, booster packs and duplicate sales"
-    status: ready
-    updated: '2026-12-07T05:49:00Z'
+    status: review
+    updated: '2026-12-07T22:26:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
@@ -379,6 +388,11 @@ tasks:
       KR commit 193a5e77b94892153d48501b1c463863d7e7f42e extends the existing CI fixture with competing distinct pack purchases, cross-account receipt-ID isolation, ignored client-supplied identity and currency, concurrent sale/deck writes, protected sale rollback and guest write rejection. Partial t-023; authenticated rendered route QA and downstream trusted gameplay rewards remain. Return ready after green merge.
 
       KR #6728 merged 8ec118f607e0b62cf2d34f3620b4e0c1d9eed097 after nine exact-head workflows passed. Collection concurrency, account isolation and protected write tests delivered. Authenticated rendered QA and trusted gameplay rewards remain.
+
+      KR commit 0160698a7b8fae7912e66955e8352f3e7422dd86 records first-acquisition flags at each booster draw in the atomic receipt; marks new cards and duplicates accurately even when recovered after other purchases or sales, preserves the reveal across unrelated actions, opens Packs after recovery, and clears account-specific results on account switch. Legacy receipts show neutral reveals. Added engine and CAS receipt replay fixtures. Partial t-023: trusted engagement rewards and authenticated rendered QA remain; return ready after green merge.
+    owner: worker
+    claimed_by: 20261207T222300Z-checkmate-chaos-t023-f3a9127c
+    claimed_at: '2026-12-07T22:23:00Z'
   - id: t-024
     milestone: m2
     title: "Implement shared public three-card format"

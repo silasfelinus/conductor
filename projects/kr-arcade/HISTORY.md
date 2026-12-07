@@ -2019,3 +2019,37 @@ KR worker/kr-arcade-t133-acceptance-6da84f72 at f657af8cf43f8f5f69bfe27714e4b952
 
 KR #6778 merged 4db9c77d9236f7be96a954312787b778d031d05d; exact head 3f3c6aeea0fdeaf4ad9212d72592df4e7c97edd3, eleven pre-merge workflows and branch janitor passed. Gloom-specific Chromium workflow 47868748623 job 146802097137 step 47 passed all 18 authored front states, six boss phases, Seed Shed purchase at 390/768/1440, weather and courier verifiers; screenshot artifact preserved. Calendar pilot recorded deterministic loss on front 4 at 10420 ticks, score 6420, satisfying original CABINETS.md per-slice requirement that a pilot run ends. No continuous half-year victory or measured first-clear pacing claimed; full campaign victory/ending and pacing remain part of final campaign acceptance in existing t-134/t-135, not additional tasks. All slice-2 gameplay systems delivered, branch absent. Production deployment unverified.
 <!-- note:end t-133 -->
+
+## t-143 — Station Sweep depth slice 3: The living station
+
+<!-- note:begin t-143 -->
+CABINETS.md section 25, Station Sweep (Xenophobe riff), slice 3 of 5: The living station. The upgrade is "The Orbit Line". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug station-sweep). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Kind Robots branch worker/kr-arcade-t143-goo-9c4d1b7a at 112d2f64 implements a first live infestation layer from station three: deterministic goo spreading from sacs and between linked rooms/decks, one additional nest per saturated room, crouch-sweep cleaning, floor/radar visibility and a clean-percentage bonus. Existing first two stations retain their balance. Added regression assertions; CI not yet run. Partial t-143, return ready after green merge. Authored stations, full cross-section map, new families, bosses and full acceptance remain.
+
+KR #6667 merged at 52bab203f96216237f3dc64b508e09c620f4389a. All eleven exact-head workflows and branch janitor passed at b4099b35acc9ffbd6f819d542caad50c26f82ba5, including Arcade Cabinet Browser Contracts 47624568723. Partial living infestation foundation delivered; Observatory/Cargo authored stations, new families and bosses, full map and acceptance remain. No production deployment verified.
+
+KR worker/kr-arcade-t143-orbit-f12a93bc at 587ed188 adds authored Observatory and Cargo Dock layouts, per-deck lights, lamp toggle, telescope illumination, airlock pull and crouch resistance, crane hooks and three escortable crates. Both jobs have regression assertions. Partial slice: new critter families, both Queens, full infestation map, crate platform physics and acceptance remain. Return ready after verified merge.
+
+KR #6733 merged as a9aa80cd689b5d70c150e9ead86223288377101c. Exact head 9aa5fdb6: browser, type, contract and formatting checks passed, branch janitor succeeded; Schema Migration Parity run 47744721675 failed with zero jobs recorded (no schema files changed). This was already merged before reconciliation; no all-green claim. Observatory/Cargo layouts and jobs shipped; remaining enemies, Queens, crate platforms, map and acceptance. Production unverified.
+
+KR worker/kr-arcade-t143-cargo-platform-5e19ad8c at 45371b3a897913c9f43224fefe5cad0494a53a32 adds one-way cargo crate platforms, occupied-crate stability, floor-only escort and doorway/lift interaction, plus landing/jump/step-off/escort regression assertions. CI has not run. Partial t-143; new critter families, Queens, full infestation map and acceptance remain. Return ready after verified merge.
+
+KR #6748 merged as c6c7845d99a9becce961c76735279e3ec2d8bc2d. Exact head 45371b3a: all 17
+check runs and 11 workflows passed, including Arcade Cabinet Browser Contracts and
+Contract shards. One-way cargo crate platforms shipped. Partial t-143: new critter
+families, both Queens, full infestation map and acceptance remain. Production
+unverified.
+
+KR worker/kr-arcade-t143-map-8f2bc4d1 at 91752d4f6168bdce6f53eeb19ccb4737e6c30dc8 adds the station cross-section to the radar and a larger per-player ride map with deck, room, lift, vent, goo and clean-percentage markers. Regression assertions added; CI not yet run. Partial t-143: four new enemy families, both Queens and full acceptance remain. Return ready after green merge.
+
+KR #6758 merged 3179033b39447a86d576da07819a48c604b851d5, exact head ac4576ec41773e3246978307dd0ce91c119ef549; all eleven PR workflows passed including Chromium 47791335369; map implementation branch absent. Partial: four critter families, two Queens and full acceptance remain. A different queens branch exists; do not overwrite its work. Production unverified.
+
+Rescued stranded KR worker/kr-arcade-t143-queens-91d37ac2 (old 90a8c08a) by non-force merge e32ef7593f6e51b4b91180869d9677977a76af27 preserving main's cargo platforms, map and existing regression tests. Adds lamp moth, hopper, vent eel, bin raider, Professor Puff and Cargo Crab phases and authored station placement, phase tests, steam replenishment, telescope alignment, and prevents decorative boss crates from blocking the three-crate inventory job. CI not yet executed; verify all original t-143 phase/behavior requirements before closure.
+
+KR #6780 merged 00cac430c94bb8238255b984f6555bec624bc676 at exact head 6798030232a43b0ce671d433a8bc5b5aa7978e2c; all eleven pre-merge workflows and branch janitor passed. Four critters and two Queens delivered. Audit found verifyCabinetStationSweepRooms.test.ts not invoked by package test:arcade-engine or cabinet Chromium workflow. Remaining t-143 acceptance: execute actual deterministic goo/queen tests and dedicated Chromium screenshots/pilot before marking done. Branch absent; production unverified.
+
+KR worker/kr-arcade-t143-acceptance-2d91c7a4 at 2d3dc187db60439ab9d8e35f5e49e63c0105863f wires the previously uninvoked growth and room/Queen verifiers into Chromium CI, adds deterministic behavior tests for all four critters and actual browser snapshots of all Observatory/Cargo decks, six Queen phases and lift maps at three widths including three seats. CI not yet run; close only after genuine acceptance logs and green exact head.
+
+KR #6790 merged c201c35b6d1e47cdf8fc98a949f5ec6bc06a7536 at exact head 30a395b94cffe927bc47330d5d018f4c40511cbd. All eight triggered workflows and all applicable check runs passed; formatting autofix skipped normally. Dedicated Chromium workflow 47925233237 job 147002170510 step 48 passed both growth/rooms verifiers, all four new critter behaviors, both Queens, goo, authored Observatory and Cargo decks, cargo physics, and ride maps at three widths including three-seat mode. Pilot reached station 5 before game over; second probe station 4 after 12 min; idle runs terminated. Screenshot preservation passed. Earlier gameplay merges #6667 #6733 #6748 #6758 #6780 complete living-station scope. Production deployment not verified. Full Orbit Line ending belongs to t-144 and modes to t-145.
+<!-- note:end t-143 -->
