@@ -1,0 +1,2187 @@
+# Slime City ANARKISS, round 5: per-card palettes for the round 3 goth glam cirque redesign (2026-12-07 PT).
+# Silas, 2026-12-07 PT: "I like the new anarkiss art, but there is an unfortunate sameness with the color pallete.
+# It's much less pronounced in the other factions. They can't all look like they're from the same five minute dance
+# number." The 2026-12-06 art review had flagged the same thing: purple spotlights over white-faced crowds on nearly
+# every card. Round 3 put "black velvet big top at midnight, cold violet spotlight shafts, magenta and violet
+# rim-lighting" in every prompt's suffix and named magenta in 98 and gold in 108 of its 122 prompts. This round keeps
+# every round 3 prompt (concept, action, look anchor, costume, greasepaint, tattoos) and changes only colour and
+# light: the suffix drops the shared palette and big top, each card gets one of 13 palettes (ember firelight,
+# icebound moonlight, sodium streetlamps, film noir, sunset, cobalt and tangerine, sepia projector, absinthe gas
+# lamps, scarlet darkroom, pearly dawn, vanity-mirror rose, jade lanterns, and the crew's own violet and magenta
+# for three cards), shared by its L1, L2 and L3 so a performer reads the same across levels. Crew accent words
+# are swapped per palette (palette key on each subject). current_image_id is the round 3 painting each cell would
+# replace; curation compares per slot. Teal with candle gold (Meat Exchange) and toxic neon green (design-pass
+# streets) are avoided. Same runtime assets; wire keepers into kind_robots utils/slimeCity/artManifest.ts.
+# Priority 750, as round 3. Adults only. auto_submit.
+round: slime-city-anarkiss-palette-5
+project_slug: slime-city
+designer: Slime City ANARKISS per-card palettes, round 5
+is_public: true
+is_mature: false
+cast_loras: false
+priority: 750
+auto_submit: true
+lanes:
+- key: krea2-card
+  label: Krea 2 Anarkiss goth glam cirque, per-card palette card paintings
+  engine: krea2
+  prompt: prose
+  suffix: Grown-up goth glam dark-carnival cirque performers of an anarchy troupe in black velvet, black lace, torn
+    fishnets, corsetry and patent leather, bone-white butoh greasepaint, smudged kohl and oxblood lips, ornate blackwork
+    tattoos of moths, roses, serpents, flames and filigree, among the ruins of a megacity. Western adult-animation
+    gouache painting, theatrical and eerie with a wicked glamour, crisp thick black ink contours, high-contrast
+    chiaroscuro gouache shading, the card's own palette and light filling the whole scene, tall portrait framing
+    with one continuous full-bleed vertical scene. Every character is a clearly adult grown-up. Walls, curtains
+    and props carry plain unlettered surfaces; tattoos are purely pictorial ink designs.
+- key: krea-evolution
+  label: Krea 2 Anarkiss goth glam cirque, per-card palette evolution stages, escalating per card
+  engine: krea2
+  prompt: prose
+  suffix: Grown-up goth glam dark-carnival cirque performers of an anarchy troupe in black velvet, black lace, torn
+    fishnets, corsetry and patent leather, bone-white butoh greasepaint, smudged kohl and oxblood lips, ornate blackwork
+    tattoos of moths, roses, serpents, flames and filigree, among the ruins of a megacity. Western adult-animation
+    gouache painting, theatrical and eerie with a wicked glamour, crisp thick black ink contours, high-contrast
+    chiaroscuro gouache shading, the card's own palette and light filling the whole scene, tall portrait framing
+    with one continuous full-bleed vertical scene. Every character is a clearly adult grown-up. Walls, curtains
+    and props carry plain unlettered surfaces; tattoos are purely pictorial ink designs.
+subjects:
+- key: slime-anarkiss5-card-s1-mime-fuse
+  lane: krea2-card
+  entity: card-art
+  title: Greasepaint Fuse Mime
+  asset: slime-city/cards/s1-mime-fuse
+  size: 832x1216
+  seed: 1703001
+  palette: ember
+  current_image_id: 283362
+  prompt_prose: 'A tall gaunt androgynous butoh mime with a shaved head and body caked in bone-white rice powder,
+    black-painted lips and eyes rimmed in oxblood, blackwork moth tattoos showing through the powder on throat and
+    scalp, wears a torn black velvet harlequin bodysuit stitched with copper fuse cord along every seam. In a slow
+    contorted crouch under one cold smoky amber spotlight, the mime blows a silent kiss toward the dark rows and
+    pinches an invisible match to a long fuse that fizzes ember-orange sparks up its own sleeve, while a front-row
+    couple in mourning lace grip each other, spellbound. Palette for this card: ember orange, copper and soot black,
+    lit by roaring firelight and drifting sparks, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81684
+- key: slime-anarkiss5-evo-s1-mime-fuse-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Greasepaint Fuse Mime L2: Silent Fuse'
+  asset: slime-city/evolutions/s1-mime-fuse@2
+  size: 832x1216
+  seed: 1703002
+  palette: ember
+  current_image_id: 283363
+  prompt_prose: 'A tall gaunt androgynous butoh mime with a shaved head and body caked in bone-white rice powder,
+    black-painted lips and eyes rimmed in oxblood, blackwork moth tattoos showing through the powder on throat and
+    scalp, wears a torn black velvet harlequin bodysuit stitched with copper fuse cord along every seam. Seen from
+    far below, the mime looms through stage fog with one clawed finger pressed to its lips, a matchstick as tall
+    as a lamppost balanced across its shoulders, the match head a crackling ember-orange fireball throwing long
+    shadows across a tattered velvet curtain. Palette for this card: ember orange, copper and soot black, lit by
+    roaring firelight and drifting sparks, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81685
+- key: slime-anarkiss5-evo-s1-mime-fuse-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Greasepaint Fuse Mime L3: Lights Every Fuse'
+  asset: slime-city/evolutions/s1-mime-fuse@3
+  size: 832x1216
+  seed: 1703003
+  palette: ember
+  current_image_id: 283364
+  prompt_prose: 'A tall gaunt androgynous butoh mime with a shaved head and body caked in bone-white rice powder,
+    black-painted lips and eyes rimmed in oxblood, blackwork moth tattoos showing through the powder on throat and
+    scalp, wears a torn black velvet harlequin bodysuit stitched with copper fuse cord along every seam. Now colossal,
+    the mime stands atop the black big top''s peak with arms spread like a silent conductor, a hundred glowing fuses
+    running from its fingertips like puppet strings down to every performer in the troupe below, all of them igniting
+    at once in ember-orange and copper bursts as the midnight crowd gasps in a sea of upturned pale faces. Palette
+    for this card: ember orange, copper and soot black, lit by roaring firelight and drifting sparks, no violet
+    or magenta anywhere.'
+  jobs:
+    krea-evolution: 81686
+- key: slime-anarkiss5-card-s1-fuse-alley
+  lane: krea2-card
+  entity: card-art
+  title: Thunder Sheet
+  asset: slime-city/cards/s1-fuse-alley
+  size: 832x1216
+  seed: 1703004
+  palette: icebound
+  current_image_id: 283365
+  prompt_prose: 'A huge black iron thunder sheet hanging on rusted chains in a candlelit backstage, its surface
+    etched with tarnished silver filigree of serpents and moths, a coiled fuse wired behind it. As a sneaking rival
+    in a slick grey suit brushes past, the sheet cracks out a forked bolt of frost-silver lightning that hurls him
+    backward into a rack of black feathered and rhinestone costumes, smoke curling past a dusty candelabra and a
+    cracked dressing mirror ringed with bulbs. Palette for this card: ice blue, frost silver and black, lit by cold
+    blue moonlight on snow and frost with breath steaming in the air, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81687
+- key: slime-anarkiss5-evo-s1-fuse-alley-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Thunder Sheet L2: Rumble Cue'
+  asset: slime-city/evolutions/s1-fuse-alley@2
+  size: 832x1216
+  seed: 1703005
+  palette: icebound
+  current_image_id: 283366
+  prompt_prose: 'A huge black iron thunder sheet hanging on rusted chains in a candlelit backstage, its surface
+    etched with tarnished silver filigree of serpents and moths, a coiled fuse wired behind it. Viewed from the
+    floorboards looking straight up, the sheet towers overhead and shudders on its chains, rolling waves of frost-silver
+    lightning crawling across the boards toward a startled intruder, while a butoh-painted stagehand with a tattooed
+    scalp hauls the rope in the wings, mouth open in a silent howl. Palette for this card: ice blue, frost silver
+    and black, lit by cold blue moonlight on snow and frost with breath steaming in the air, no violet or magenta
+    anywhere.'
+  jobs:
+    krea-evolution: 81688
+- key: slime-anarkiss5-evo-s1-fuse-alley-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Thunder Sheet L3: Thunderclap'
+  asset: slime-city/evolutions/s1-fuse-alley@3
+  size: 832x1216
+  seed: 1703006
+  palette: icebound
+  current_image_id: 283367
+  prompt_prose: 'A huge black iron thunder sheet hanging on rusted chains in a candlelit backstage, its surface
+    etched with tarnished silver filigree of serpents and moths, a coiled fuse wired behind it. Now it has torn
+    free of the backstage and hangs over the ruined city like a black storm cloud, unleashing one colossal thunderclap
+    that splits the midnight sky with forked ice-blue and frost-silver lightning, rival crews and goth stagehands
+    alike blown off their feet across the rooftops, ravens scattering through the glare. Palette for this card:
+    ice blue, frost silver and black, lit by cold blue moonlight on snow and frost with breath steaming in the air,
+    no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81689
+- key: slime-anarkiss5-card-s3-riot-alley-prophet
+  lane: krea2-card
+  entity: card-art
+  title: Fortune-Teller of Sparks
+  asset: slime-city/cards/s3-riot-alley-prophet
+  size: 832x1216
+  seed: 1703007
+  palette: sodium
+  current_image_id: 283368
+  prompt_prose: 'A broad, round, grey-haired grown-up fortune-teller with deep brown skin, heavy kohl and oxblood
+    lips, a black mourning veil pinned with silver filigree moths, neo-traditional tattoos of roses and all-seeing
+    eyes covering both plump forearms, rings on every finger, and a crystal ball swirling with tiny fireworks. In
+    a sideshow tent of moth-eaten burgundy velvet lit by candles and a hanging tarot deck spread on the table, she
+    leans over the ball as miniature explosions bloom inside it, smiling knowingly at a nervous client in a top
+    hat. Palette for this card: sodium orange, mustard yellow and umber, lit by harsh sodium-vapour streetlamps
+    in a rain-dark street, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81690
+- key: slime-anarkiss5-evo-s3-riot-alley-prophet-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Fortune-Teller of Sparks L2: Palm Reading'
+  asset: slime-city/evolutions/s3-riot-alley-prophet@2
+  size: 832x1216
+  seed: 1703008
+  palette: sodium
+  current_image_id: 283369
+  prompt_prose: 'A broad, round, grey-haired grown-up fortune-teller with deep brown skin, heavy kohl and oxblood
+    lips, a black mourning veil pinned with silver filigree moths, neo-traditional tattoos of roses and all-seeing
+    eyes covering both plump forearms, rings on every finger, and a crystal ball swirling with tiny fireworks. She
+    rises tall over the candlelit table, seen from below, gripping a rival''s open palm as sodium-orange sparks
+    leap from its lines like burning threads, her veil lifting in a hot updraft and the tarot cards fanning into
+    the air around her. Palette for this card: sodium orange, mustard yellow and umber, lit by harsh sodium-vapour
+    streetlamps in a rain-dark street, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81691
+- key: slime-anarkiss5-evo-s3-riot-alley-prophet-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Fortune-Teller of Sparks L3: Fire Foretold'
+  asset: slime-city/evolutions/s3-riot-alley-prophet@3
+  size: 832x1216
+  seed: 1703009
+  palette: sodium
+  current_image_id: 283370
+  prompt_prose: 'A broad, round, grey-haired grown-up fortune-teller with deep brown skin, heavy kohl and oxblood
+    lips, a black mourning veil pinned with silver filigree moths, neo-traditional tattoos of roses and all-seeing
+    eyes covering both plump forearms, rings on every finger, and a crystal ball swirling with tiny fireworks. Now
+    enormous above the ruined skyline, she raises both tattooed arms beneath a crystal ball grown as large as the
+    moon, a gigantic sodium-orange and amber firework future blooming inside it and spilling sparks over the rooftops
+    while crowds below stare upward in awe. Palette for this card: sodium orange, mustard yellow and umber, lit
+    by harsh sodium-vapour streetlamps in a rain-dark street, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81692
+- key: slime-anarkiss5-card-s3-riot-low-budget-grenade
+  lane: krea2-card
+  entity: card-art
+  title: Pocket Squib
+  asset: slime-city/cards/s3-riot-low-budget-grenade
+  size: 832x1216
+  seed: 1703010
+  palette: noir
+  current_image_id: 283385
+  prompt_prose: 'A stocky bearded grown-up special-effects artist with a shaved undercut, gauged ears, a black leather
+    apron over a corset vest, and dense blackwork tattoos of daggers and anatomical hearts on both arms, holds up
+    a tiny matchbox-sized stage-blood squib wired to a tarnished pewter trigger. With one tap the squib pops, and
+    a rival under a cold spotlight bursts with a theatrical spray of glossy crimson stage blood, staggering in an
+    operatic swoon as velvet curtains frame the scene. Palette for this card: nearly monochrome black, white and
+    silver-grey film-noir light with a single scarlet accent, hard venetian-blind shadows, no violet or magenta
+    anywhere.'
+  jobs:
+    krea2-card: 81693
+- key: slime-anarkiss5-evo-s3-riot-low-budget-grenade-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Pocket Squib L2: Extra Blood Pack'
+  asset: slime-city/evolutions/s3-riot-low-budget-grenade@2
+  size: 832x1216
+  seed: 1703011
+  palette: noir
+  current_image_id: 283386
+  prompt_prose: 'A stocky bearded grown-up special-effects artist with a shaved undercut, gauged ears, a black leather
+    apron over a corset vest, and dense blackwork tattoos of daggers and anatomical hearts on both arms, now wears
+    a bandolier of matchbox squibs across the chest. A worm''s-eye hero view: the artist grins through the fog and
+    fires the whole bandolier, glossy crimson stage blood fanning across two chorus lines of goth dancers in black
+    lace who collapse in perfectly choreographed death poses. Palette for this card: nearly monochrome black, white
+    and silver-grey film-noir light with a single scarlet accent, hard venetian-blind shadows, no violet or magenta
+    anywhere.'
+  jobs:
+    krea-evolution: 81694
+- key: slime-anarkiss5-evo-s3-riot-low-budget-grenade-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Pocket Squib L3: Fire Marshal''s Special'
+  asset: slime-city/evolutions/s3-riot-low-budget-grenade@3
+  size: 832x1216
+  seed: 1703012
+  palette: noir
+  current_image_id: 283387
+  prompt_prose: 'A stocky bearded grown-up special-effects artist with a shaved undercut, gauged ears, a black leather
+    apron over a corset vest, and dense blackwork tattoos of daggers and anatomical hearts on both arms, presents
+    one gilded squib on a velvet cushion to a towering stern fire marshal in a black and scarlet rhinestone uniform.
+    The marshal''s single precise charge knocks a giant armored brute flat in a geyser of crimson and pewter, the
+    whole midnight audience on its feet beneath a raining storm of black and scarlet confetti. Palette for this
+    card: nearly monochrome black, white and silver-grey film-noir light with a single scarlet accent, hard venetian-blind
+    shadows, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81695
+- key: slime-anarkiss5-card-s3-riot-night-market-rocket
+  lane: krea2-card
+  entity: card-art
+  title: Late Show Rocket
+  asset: slime-city/cards/s3-riot-night-market-rocket
+  size: 832x1216
+  seed: 1703013
+  palette: sunset
+  current_image_id: 283389
+  prompt_prose: 'A slim black lacquered rocket trimmed with tarnished burnished gold fins hides beneath a moth-eaten
+    oxblood velvet seat in a ruined gothic picture palace turned midnight venue, cobwebbed gilt balconies and a
+    flickering projector beam overhead. As a rival in a sharp suit sits down, the rocket blasts out from under him,
+    flinging him into the aisle on a plume of tangerine smoke while goth patrons in veils and corsets turn in their
+    seats with delight. Palette for this card: tangerine, dusky rose and burnished gold, lit by a low blood-orange
+    sunset raking across the ruins with long shadows, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81696
+- key: slime-anarkiss5-evo-s3-riot-night-market-rocket-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Late Show Rocket L2: Smoke Trail'
+  asset: slime-city/evolutions/s3-riot-night-market-rocket@2
+  size: 832x1216
+  seed: 1703014
+  palette: sunset
+  current_image_id: 283390
+  prompt_prose: 'A slim black lacquered rocket trimmed with tarnished burnished gold fins, launched from a moth-eaten
+    oxblood velvet seat in a ruined gothic picture palace, bursts up through the shattered dome, its long curling
+    trail of tangerine smoke arcing over the moonlit ruins of the city toward a rival boss''s distant tower, ravens
+    wheeling out of its path. Steep upward view from the empty seat. Palette for this card: tangerine, dusky rose
+    and burnished gold, lit by a low blood-orange sunset raking across the ruins with long shadows, no violet or
+    magenta anywhere.'
+  jobs:
+    krea-evolution: 81697
+- key: slime-anarkiss5-evo-s3-riot-night-market-rocket-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Late Show Rocket L3: Late Show Barrage'
+  asset: slime-city/evolutions/s3-riot-night-market-rocket@3
+  size: 832x1216
+  seed: 1703015
+  palette: sunset
+  current_image_id: 283396
+  prompt_prose: 'Slim black lacquered rockets trimmed with tarnished burnished gold fins burst from every moth-eaten
+    oxblood velvet seat of a ruined gothic picture palace at once, hundreds of them tearing through the collapsed
+    roof in a barrage of tangerine and burnished gold streaks across the midnight sky over the city, goth patrons
+    in veils and top hats saluting from the balconies as the whole district glows. Palette for this card: tangerine,
+    dusky rose and burnished gold, lit by a low blood-orange sunset raking across the ruins with long shadows, no
+    violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81698
+- key: slime-anarkiss5-card-s2-riot-fuse-lit-bicycle-courier
+  lane: krea2-card
+  entity: card-art
+  title: Unicycle Fuse Runner
+  asset: slime-city/cards/s2-riot-fuse-lit-bicycle-courier
+  size: 832x1216
+  seed: 1703016
+  palette: cobalt
+  current_image_id: 283428
+  prompt_prose: 'A wiry grown-up unicyclist with dark brown skin, a shaved head crowned with a blackwork scalp tattoo
+    of a spreading moth, silver lightning-bolt glam makeup across one eye, a black patent corset over torn fishnets
+    and mirrorball platform boots, rides a tall chrome unicycle with a ticking black velvet gift box tied in a hot
+    tangerine bow balanced on her head. She weaves at full speed through a crowd of swaying goth dancers under a
+    mirrorball, the box''s fuse fizzing brass sparks. Palette for this card: electric cobalt and ultramarine blue
+    night with hot tangerine stage lamps, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81699
+- key: slime-anarkiss5-evo-s2-riot-fuse-lit-bicycle-courier-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Unicycle Fuse Runner L2: Signature Required'
+  asset: slime-city/evolutions/s2-riot-fuse-lit-bicycle-courier@2
+  size: 832x1216
+  seed: 1703017
+  palette: cobalt
+  current_image_id: 283429
+  prompt_prose: 'A wiry grown-up unicyclist with dark brown skin, a shaved head crowned with a blackwork scalp tattoo
+    of a spreading moth, silver lightning-bolt glam makeup across one eye, a black patent corset over torn fishnets
+    and mirrorball platform boots, skids her chrome unicycle to a halt at a rival boss''s iron gate. Seen from below,
+    she hoists overhead a black velvet gift box the size of an armchair, its tangerine bow glowing and fuse hissing,
+    with a wicked painted grin. Palette for this card: electric cobalt and ultramarine blue night with hot tangerine
+    stage lamps, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81700
+- key: slime-anarkiss5-evo-s2-riot-fuse-lit-bicycle-courier-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Unicycle Fuse Runner L3: Final Delivery'
+  asset: slime-city/evolutions/s2-riot-fuse-lit-bicycle-courier@3
+  size: 832x1216
+  seed: 1703018
+  palette: cobalt
+  current_image_id: 283430
+  prompt_prose: 'A wiry grown-up unicyclist with dark brown skin, a shaved head crowned with a blackwork scalp tattoo
+    of a spreading moth, silver lightning-bolt glam makeup across one eye, a black patent corset over torn fishnets
+    and mirrorball platform boots, glides away down the avenue on her chrome unicycle, blowing a kiss over her shoulder.
+    Behind her a gigantic black velvet gift box towers on the steps of a rival fortress, its enormous hot tangerine
+    bow glowing and fuse spitting brass, as guards in every window scramble backward. Palette for this card: electric
+    cobalt and ultramarine blue night with hot tangerine stage lamps, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81701
+- key: slime-anarkiss5-card-s2-riot-fusebox-fireworks
+  lane: krea2-card
+  entity: card-art
+  title: Footlight Fireworks
+  asset: slime-city/cards/s2-riot-fusebox-fireworks
+  size: 832x1216
+  seed: 1703019
+  palette: sepia
+  current_image_id: 283431
+  prompt_prose: 'A row of tarnished brass footlights shaped like gaping lilies runs along the lip of a black-lacquered
+    stage under a velvet proscenium, each bowl packed with antique brass powder. As a rival in a grey trench coat
+    steps onto the boards, they erupt in tall fountains of antique brass and sepia sparks that pin her boots in
+    place, her face lit from below in chiaroscuro, while masked acrobats hang upside down from aerial silks above.
+    Palette for this card: warm sepia, tobacco brown and antique brass, lit by the dusty beam of an old film projector,
+    no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81702
+- key: slime-anarkiss5-evo-s2-riot-fusebox-fireworks-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Footlight Fireworks L2: Chain Fuse'
+  asset: slime-city/evolutions/s2-riot-fusebox-fireworks@2
+  size: 832x1216
+  seed: 1703020
+  palette: sepia
+  current_image_id: 283432
+  prompt_prose: 'A row of tarnished brass footlights shaped like gaping lilies runs along the lip of a black-lacquered
+    stage, now joined by one glowing sepia fuse that races from lamp to lamp. A low view skimming the boards along
+    the burning row: each lily bursts in turn into a antique brass spark fountain, the chain vanishing into stage
+    fog toward a butoh dancer frozen mid-contortion at the far end. Palette for this card: warm sepia, tobacco brown
+    and antique brass, lit by the dusty beam of an old film projector, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81703
+- key: slime-anarkiss5-evo-s2-riot-fusebox-fireworks-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Footlight Fireworks L3: Grand Footlight Show'
+  asset: slime-city/evolutions/s2-riot-fusebox-fireworks@3
+  size: 832x1216
+  seed: 1703021
+  palette: sepia
+  current_image_id: 283433
+  prompt_prose: 'Tarnished brass footlights shaped like gaping lilies have spread along every rooftop, balcony and
+    ruined facade of the district, a city-wide cascade of antique brass and sepia spark fountains raining over the
+    streets, rivals shielding their faces and goth performers dancing in the downpour, the black velvet big top
+    glowing at the center like a lantern. Palette for this card: warm sepia, tobacco brown and antique brass, lit
+    by the dusty beam of an old film projector, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81704
+- key: slime-anarkiss5-card-firebrand
+  lane: krea2-card
+  entity: card-art
+  title: Firebrand Dolly
+  asset: slime-city/cards/firebrand
+  size: 832x1216
+  seed: 1703022
+  palette: violet
+  current_image_id: 283434
+  prompt_prose: 'Firebrand Dolly, a curvy grown-up goth pyro-showgirl with a towering jet-black beehive streaked
+    with hot magenta, porcelain-pale skin, oxblood lipstick and winged kohl, neo-traditional flame and swallow tattoos
+    sweeping over both shoulders and down her arms, a black velvet corset, torn fishnets and long tarnished gold
+    opera gloves, tilts her head back under a cold spotlight and breathes a roaring magenta fireball over the footlights,
+    six lit torches fanned in her other hand like a funeral bouquet, smoke curling into the dark rafters. Palette
+    for this card: the crew colours, hot magenta and tarnished gold under cold violet spotlight shafts through stage
+    fog.'
+  jobs:
+    krea2-card: 81705
+- key: slime-anarkiss5-evo-firebrand-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Firebrand Dolly L2: Double Fire'
+  asset: slime-city/evolutions/firebrand@2
+  size: 832x1216
+  seed: 1703023
+  palette: violet
+  current_image_id: 283435
+  prompt_prose: 'Firebrand Dolly, a curvy grown-up goth pyro-showgirl with a towering jet-black beehive streaked
+    with hot magenta, porcelain-pale skin, oxblood lipstick and winged kohl, neo-traditional flame and swallow tattoos
+    sweeping over both shoulders and down her arms, a black velvet corset, torn fishnets and long tarnished gold
+    opera gloves, now wields twin silver torches shaped like vintage microphones. Low hero angle: she fills the
+    view, spitting two roaring magenta fire streams, one blasting a rival backward through a velvet curtain, the
+    other curling past his ear in a ribbon of flame. Palette for this card: the crew colours, hot magenta and tarnished
+    gold under cold violet spotlight shafts through stage fog.'
+  jobs:
+    krea-evolution: 81706
+- key: slime-anarkiss5-evo-firebrand-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Firebrand Dolly L3: Phoenix Matinee'
+  asset: slime-city/evolutions/firebrand@3
+  size: 832x1216
+  seed: 1703024
+  palette: violet
+  current_image_id: 283436
+  prompt_prose: 'Firebrand Dolly, a curvy grown-up goth pyro-showgirl with a towering jet-black beehive streaked
+    with hot magenta, porcelain-pale skin, oxblood lipstick and winged kohl, neo-traditional flame and swallow tattoos
+    sweeping over both shoulders and down her arms, a black velvet corset, torn fishnets and long tarnished gold
+    opera gloves, rises as a giant phoenix showgirl taller than the big top, black-feathered magenta flame wings
+    unfurling behind her, breathing a river of fire down the avenue as a rival crew dives into a fountain and the
+    whole midnight district blazes like a finale. Palette for this card: the crew colours, hot magenta and tarnished
+    gold under cold violet spotlight shafts through stage fog.'
+  jobs:
+    krea-evolution: 81707
+- key: slime-anarkiss5-card-badluck
+  lane: krea2-card
+  entity: card-art
+  title: Trapdoor Surprise
+  asset: slime-city/cards/badluck
+  size: 832x1216
+  seed: 1703025
+  palette: absinthe
+  current_image_id: 283437
+  prompt_prose: 'A black-lacquered stage trapdoor in a candlelit sideshow theater springs open beneath a strutting
+    rival in a pinstripe suit, revealing a lit black grenade resting on an oxblood velvet cushion as brass sparks
+    shoot upward and his bowler hat flies off. In the wings, a muscular bald grown-up stagehand with a full blackwork
+    tattooed torso under a lace mesh shirt, black lipstick and a silver septum ring, smirks with a hand on a brass
+    lever. Palette for this card: absinthe green, bottle green and brass, lit by flickering green-glass gas lamps
+    in a smoky backstage bar, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81708
+- key: slime-anarkiss5-evo-badluck-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Trapdoor Surprise L2: Double Trouble'
+  asset: slime-city/evolutions/badluck@2
+  size: 832x1216
+  seed: 1703026
+  palette: absinthe
+  current_image_id: 283438
+  prompt_prose: 'A muscular bald grown-up stagehand with a full blackwork tattooed torso under a lace mesh shirt,
+    black lipstick and a silver septum ring, stands tall in a low stage-floor view, yanking a brass lever with both
+    hands. Two black-lacquered trapdoors gape open side by side: one rival in a pinstripe suit drops into a burst
+    of brass sparks while a second lit grenade on a velvet cushion bounces toward the rival beside him, bowler hats
+    spinning through the candlelight. Palette for this card: absinthe green, bottle green and brass, lit by flickering
+    green-glass gas lamps in a smoky backstage bar, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81709
+- key: slime-anarkiss5-evo-badluck-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Trapdoor Surprise L3: Floor Show Collapse'
+  asset: slime-city/evolutions/badluck@3
+  size: 832x1216
+  seed: 1703027
+  palette: absinthe
+  current_image_id: 283439
+  prompt_prose: 'A muscular bald grown-up stagehand with a full blackwork tattooed torso under a lace mesh shirt,
+    black lipstick and a silver septum ring, now towers giant on a gilded balcony, conducting with a lit match.
+    Below, the whole stage is a black and oxblood checkerboard of trapdoors flipping open at once, black grenades
+    springing up like jack-in-the-boxes in brass explosions, rival fighters tumbling every direction while the midnight
+    crowd roars. Palette for this card: absinthe green, bottle green and brass, lit by flickering green-glass gas
+    lamps in a smoky backstage bar, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81710
+- key: slime-anarkiss5-card-drink
+  lane: krea2-card
+  entity: card-art
+  title: Hold My Sequins
+  asset: slime-city/cards/drink
+  size: 832x1216
+  seed: 1703028
+  palette: scarlet
+  current_image_id: 283440
+  prompt_prose: 'A lean grown-up East Asian glam-rock stuntman with a black shag mullet, glittering scarlet lightning-bolt
+    eye makeup, a tattooed chest of serpents and peonies under an open black lamé shirt, and towering silver platform
+    boots, flings his rhinestone jacket to a laughing tattooed friend in a mourning veil mid-run and launches a
+    black chrome motorbike off a ramp through a ring of scarlet fire, a mirrorball scattering light across the smoky
+    dark. Palette for this card: scarlet, crimson and ink black, drenched in red darkroom light with inky shadows,
+    no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81711
+- key: slime-anarkiss5-evo-drink-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Hold My Sequins L2: Coin Flip Jump'
+  asset: slime-city/evolutions/drink@2
+  size: 832x1216
+  seed: 1703029
+  palette: scarlet
+  current_image_id: 283441
+  prompt_prose: 'A lean grown-up East Asian glam-rock stuntman with a black shag mullet, glittering scarlet lightning-bolt
+    eye makeup, a tattooed chest of serpents and peonies under an open black lamé shirt, and towering silver platform
+    boots, now rides a black chrome motorbike sprouting brass rocket boosters. From far below he fills the view
+    mid-air through a double ring of fire, half triumph and half disaster, one platform boot smoking, his veiled
+    friend clutching the rhinestone jacket and shrieking with laughter beneath. Palette for this card: scarlet,
+    crimson and ink black, drenched in red darkroom light with inky shadows, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81712
+- key: slime-anarkiss5-evo-drink-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Hold My Sequins L3: Stunt of the Century'
+  asset: slime-city/evolutions/drink@3
+  size: 832x1216
+  seed: 1703030
+  palette: scarlet
+  current_image_id: 283442
+  prompt_prose: 'A lean grown-up East Asian glam-rock stuntman with a black shag mullet, glittering scarlet lightning-bolt
+    eye makeup, a tattooed chest of serpents and peonies under an open black lamé shirt, and towering silver platform
+    boots, soars on a rocket motorbike over the entire moonlit district in one blazing arc, clearing a row of rival
+    trucks, a canal and a rival boss''s mansion, rhinestones streaming behind him like a comet''s tail while crowds
+    on every rooftop hold their breath in scarlet and brass glare. Palette for this card: scarlet, crimson and ink
+    black, drenched in red darkroom light with inky shadows, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81713
+- key: slime-anarkiss5-card-s1-blast-radius
+  lane: krea2-card
+  entity: card-art
+  title: Madame Blast Radius
+  asset: slime-city/cards/s1-blast-radius
+  size: 832x1216
+  seed: 1703101
+  palette: dawn
+  current_image_id: 283443
+  prompt_prose: 'Madame Blast Radius, a statuesque grown-up demolition choreographer in her sixties with deep brown
+    skin, a towering silver-streaked pompadour pinned with jet hairpins, smudged black kohl and oxblood lips, blackwork
+    moth tattoos across her collarbones, a high-necked black lace mourning gown with a tarnished pale gold bustle,
+    and a long silver conductor''s baton tipped with a pale peach spark. She conducts the slow collapse of a tower
+    of rusted carousel horses and scaffolding to the downbeat, baton raised, rings of pale peach and pale gold blast
+    waves rolling outward through the fog while bone-white butoh dancers contort in the dust at her feet. Palette
+    for this card: pale peach, dove grey and pale gold, lit by soft pearly dawn mist after an all-night show, no
+    violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81714
+- key: slime-anarkiss5-evo-s1-blast-radius-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Madame Blast Radius L2: Field Test'
+  asset: slime-city/evolutions/s1-blast-radius@2
+  size: 832x1216
+  seed: 1703102
+  palette: dawn
+  current_image_id: 283444
+  prompt_prose: 'Madame Blast Radius, a statuesque grown-up demolition choreographer in her sixties with deep brown
+    skin, a towering silver-streaked pompadour pinned with jet hairpins, smudged black kohl and oxblood lips, blackwork
+    moth tattoos across her collarbones, a high-necked black lace mourning gown with a tarnished pale gold bustle,
+    and a long silver conductor''s baton tipped with a pale peach spark. Low-angle hero shot: she strides out of
+    a fresh smoking crater under a cold lavender-grey spotlight, gown singed at the hem, baton high as pale gold
+    shock rings ripple through a toppled rival stage of splintered velvet seats. Palette for this card: pale peach,
+    dove grey and pale gold, lit by soft pearly dawn mist after an all-night show, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81715
+- key: slime-anarkiss5-evo-s1-blast-radius-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Madame Blast Radius L3: Grand Unified Blast'
+  asset: slime-city/evolutions/s1-blast-radius@3
+  size: 832x1216
+  seed: 1703103
+  palette: dawn
+  current_image_id: 283445
+  prompt_prose: 'Madame Blast Radius, a statuesque grown-up demolition choreographer in her sixties with deep brown
+    skin, a towering silver-streaked pompadour pinned with jet hairpins, smudged black kohl and oxblood lips, blackwork
+    moth tattoos across her collarbones, a high-necked black lace mourning gown with a tarnished pale gold bustle,
+    and a long silver conductor''s baton tipped with a pale peach spark. She floats high above the ruined city at
+    the heart of a perfect sphere of pale peach and pale gold fire, whole streets folding outward around her like
+    a choreographed chorus line, the midnight crowds on every rooftop raising candles, finale palette of black,
+    pale peach and pale gold. Palette for this card: pale peach, dove grey and pale gold, lit by soft pearly dawn
+    mist after an all-night show, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81716
+- key: slime-anarkiss5-card-s1-volunteer-vest
+  lane: krea2-card
+  entity: card-art
+  title: Audience Volunteer Sash
+  asset: slime-city/cards/s1-volunteer-vest
+  size: 832x1216
+  seed: 1703104
+  palette: rose
+  current_image_id: 283446
+  prompt_prose: 'A black velvet mourning sash trimmed with tarnished champagne gold fringe and a row of small blush-rose
+    sparklers sizzling along its edge. It drapes over a nervous, thrilled audience volunteer, a heavyset middle-aged
+    man in a plain grey cardigan, just pulled on stage by a tattooed butoh performer in bone-white paint with clawed
+    fingers, the sparklers spitting champagne gold as a cold spotlight lands on them. Palette for this card: blush
+    rose, wine red and champagne gold, lit by the warm bulbs of a backstage vanity mirror, no violet anywhere.'
+  jobs:
+    krea2-card: 81717
+- key: slime-anarkiss5-evo-s1-volunteer-vest-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Audience Volunteer Sash L2: Usher Captain'
+  asset: slime-city/evolutions/s1-volunteer-vest@2
+  size: 832x1216
+  seed: 1703105
+  palette: rose
+  current_image_id: 283447
+  prompt_prose: 'A black velvet mourning sash trimmed with tarnished champagne gold fringe and a row of small blush-rose
+    sparklers sizzling along its edge. Low-angle hero shot: the sash now belongs to a proud usher captain, a tall
+    androgynous grown-up in a black velvet tailcoat with champagne gold epaulettes and glam glitter eyeliner, holding
+    a lit silver candelabra high and leading a column of cheering goth fans down the aisle. Palette for this card:
+    blush rose, wine red and champagne gold, lit by the warm bulbs of a backstage vanity mirror, no violet anywhere.'
+  jobs:
+    krea-evolution: 81718
+- key: slime-anarkiss5-evo-s1-volunteer-vest-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Audience Volunteer Sash L3: Whole House Volunteers'
+  asset: slime-city/evolutions/s1-volunteer-vest@3
+  size: 832x1216
+  seed: 1703106
+  palette: rose
+  current_image_id: 283448
+  prompt_prose: 'A black velvet mourning sash trimmed with tarnished champagne gold fringe and a row of small blush-rose
+    sparklers sizzling along its edge. The whole audience now wears it: hundreds of grown-up fans in kohl and lace,
+    each in a sparkling black sash, flood the ring in a joyful wave, their sparklers a sea of candlelight as blush-rose
+    and champagne gold fireworks bloom under the big top''s black canvas. Palette for this card: blush rose, wine
+    red and champagne gold, lit by the warm bulbs of a backstage vanity mirror, no violet anywhere.'
+  jobs:
+    krea-evolution: 81719
+- key: slime-anarkiss5-card-s3-riot-firework-bishop
+  lane: krea2-card
+  entity: card-art
+  title: Fireworks Strongman
+  asset: slime-city/cards/s3-riot-firework-bishop
+  size: 832x1216
+  seed: 1703107
+  palette: jade
+  current_image_id: 283529
+  prompt_prose: 'A massive grown-up strongman with olive skin, a shaved scalp covered in blackwork serpent and flame
+    tattoos, a waxed curled black moustache, kohl-rimmed eyes, a black velvet singlet with tarnished gold leaf buckles,
+    a tattered black lace cape, and a brass fireworks launcher bolted across his shoulders like a pipe organ. He
+    flexes at center ring in drifting fog while his launcher fires vermilion and gold leaf rockets overhead, a cluster
+    of masked acrobats in black lace crowded close around his ankles, their faces lit by the sparks raining down.
+    Palette for this card: jade green, vermilion and black lacquer, lit by paper lanterns swaying overhead, no violet
+    or magenta anywhere.'
+  jobs:
+    krea2-card: 81720
+- key: slime-anarkiss5-evo-s3-riot-firework-bishop-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Fireworks Strongman L2: Strongman Parade'
+  asset: slime-city/evolutions/s3-riot-firework-bishop@2
+  size: 832x1216
+  seed: 1703108
+  palette: jade
+  current_image_id: 283530
+  prompt_prose: 'A massive grown-up strongman with olive skin, a shaved scalp covered in blackwork serpent and flame
+    tattoos, a waxed curled black moustache, kohl-rimmed eyes, a black velvet singlet with tarnished gold leaf buckles,
+    a tattered black lace cape, and a brass fireworks launcher bolted across his shoulders like a pipe organ. Low-angle
+    hero shot: he lifts a rusted carousel horse high over his head as he leads a candlelit procession of contortionists,
+    stilt walkers and butoh dancers marching proudly in the glow of his launcher. Palette for this card: jade green,
+    vermilion and black lacquer, lit by paper lanterns swaying overhead, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81721
+- key: slime-anarkiss5-evo-s3-riot-firework-bishop-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Fireworks Strongman L3: The Finale'
+  asset: slime-city/evolutions/s3-riot-firework-bishop@3
+  size: 832x1216
+  seed: 1703109
+  palette: jade
+  current_image_id: 283531
+  prompt_prose: 'A massive grown-up strongman with olive skin, a shaved scalp covered in blackwork serpent and flame
+    tattoos, a waxed curled black moustache, kohl-rimmed eyes, a black velvet singlet with tarnished gold leaf buckles,
+    a tattered black lace cape, and a brass fireworks launcher bolted across his shoulders like a pipe organ. He
+    stands colossal against a sky-filling finale of fireworks above the ruined city, his launcher unleashing a hundred
+    rockets of vermilion and gold leaf, his own troupe bowled over at his feet in a tumble of lace and feathers.
+    Palette for this card: jade green, vermilion and black lacquer, lit by paper lanterns swaying overhead, no violet
+    or magenta anywhere.'
+  jobs:
+    krea-evolution: 81722
+- key: slime-anarkiss5-card-s3-riot-wrong-side-of-blast
+  lane: krea2-card
+  entity: card-art
+  title: Wrong Side of the Curtain
+  asset: slime-city/cards/s3-riot-wrong-side-of-blast
+  size: 832x1216
+  seed: 1703110
+  palette: ember
+  current_image_id: 283532
+  prompt_prose: 'A towering moth-eaten black velvet stage curtain with heavy tarnished copper tassels and fringe,
+    hanging in a smoky midnight big top. It billows as the cast, already bowed and tucked behind it, peeks out from
+    the folds, a glam tattooed contortionist and two butoh dancers in white paint grinning wickedly at a ember-orange
+    blast tearing through the rival side of the stage. Palette for this card: ember orange, copper and soot black,
+    lit by roaring firelight and drifting sparks, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81723
+- key: slime-anarkiss5-evo-s3-riot-wrong-side-of-blast-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Wrong Side of the Curtain L2: Blast Shadow'
+  asset: slime-city/evolutions/s3-riot-wrong-side-of-blast@2
+  size: 832x1216
+  seed: 1703111
+  palette: ember
+  current_image_id: 283533
+  prompt_prose: 'A towering moth-eaten black velvet stage curtain with heavy tarnished copper tassels and fringe,
+    hanging in a smoky midnight big top. Low-angle shot of the curtain towering into the dark: a shadow-shaped blast
+    of black smoke and ember-orange sparks slides along its folds like a living thing and finds a lone straggling
+    rival bruiser frozen in a cold spotlight. Palette for this card: ember orange, copper and soot black, lit by
+    roaring firelight and drifting sparks, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81724
+- key: slime-anarkiss5-evo-s3-riot-wrong-side-of-blast-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Wrong Side of the Curtain L3: Already Bowed'
+  asset: slime-city/evolutions/s3-riot-wrong-side-of-blast@3
+  size: 832x1216
+  seed: 1703112
+  palette: ember
+  current_image_id: 283534
+  prompt_prose: 'A towering moth-eaten black velvet stage curtain with heavy tarnished copper tassels and fringe,
+    hanging in a smoky midnight big top. It shelters the bowing cast safe in the wings while a colossal shockwave
+    of ember-orange and copper fire rolls across the whole stage, every rival hurled into the smoke, the midnight
+    audience on its feet in the gloom. Palette for this card: ember orange, copper and soot black, lit by roaring
+    firelight and drifting sparks, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81725
+- key: slime-anarkiss5-card-s3-riot-confession-booth
+  lane: krea2-card
+  entity: card-art
+  title: Booby-Trapped Dressing Room
+  asset: slime-city/cards/s3-riot-confession-booth
+  size: 832x1216
+  seed: 1703113
+  palette: icebound
+  current_image_id: 283567
+  prompt_prose: 'A cramped candlelit goth dressing room crowded with black marabou boas, beaded mourning gowns,
+    white porcelain masks on hooks and a cracked bulb-lit vanity mirror draped in black lace. It bursts with frost-silver
+    face powder and glitter as a snooping rival bruiser in a leather jacket opens the door, a collapsing rack of
+    beaded gowns pinning him to the floor while ice-blue sparks pop from the powder puffs. Palette for this card:
+    ice blue, frost silver and black, lit by cold blue moonlight on snow and frost with breath steaming in the air,
+    no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81726
+- key: slime-anarkiss5-evo-s3-riot-confession-booth-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Booby-Trapped Dressing Room L2: Who Goes Backstage'
+  asset: slime-city/evolutions/s3-riot-confession-booth@2
+  size: 832x1216
+  seed: 1703114
+  palette: icebound
+  current_image_id: 283568
+  prompt_prose: 'A cramped candlelit goth dressing room crowded with black marabou boas, beaded mourning gowns,
+    white porcelain masks on hooks and a cracked bulb-lit vanity mirror draped in black lace. Low-angle shot: the
+    biggest rival kneels pinned under a heap of black boas and lace, while a butoh performer in bone-white paint
+    rises slowly from behind the vanity, clawed fingers spread, mouth open in a silent laugh. Palette for this card:
+    ice blue, frost silver and black, lit by cold blue moonlight on snow and frost with breath steaming in the air,
+    no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81727
+- key: slime-anarkiss5-evo-s3-riot-confession-booth-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Booby-Trapped Dressing Room L3: Places, Please'
+  asset: slime-city/evolutions/s3-riot-confession-booth@3
+  size: 832x1216
+  seed: 1703115
+  palette: icebound
+  current_image_id: 283569
+  prompt_prose: 'A cramped candlelit goth dressing room crowded with black marabou boas, beaded mourning gowns,
+    white porcelain masks on hooks and a cracked bulb-lit vanity mirror draped in black lace. It resets itself by
+    candlelight, the gowns rehanging on their own, the porcelain masks turning their heads, fresh charges glowing
+    ice-blue inside the powder puffs, as the long shadow of the next intruder falls across the doorway. Palette
+    for this card: ice blue, frost silver and black, lit by cold blue moonlight on snow and frost with breath steaming
+    in the air, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81728
+- key: slime-anarkiss5-card-s2-riot-radioactive-parade-float
+  lane: krea2-card
+  entity: card-art
+  title: Glowing Showboat Float
+  asset: slime-city/cards/s2-riot-radioactive-parade-float
+  size: 832x1216
+  seed: 1703116
+  palette: sodium
+  current_image_id: 283570
+  prompt_prose: 'A huge midnight parade float shaped like a gothic paddle-wheel showboat, black lacquered decks,
+    tarnished amber filigree railings and candelabra smokestacks, glowing an eerie sodium-orange and mustard-yellow,
+    crewed by grown-up singers in black lace veils, glam platform boots and bone-white butoh greasepaint. It rolls
+    down a ruined boulevard at midnight, the singers belting open-mouthed from its decks with arms flung wide, cobblestones
+    cracking under its paddle wheels and mustard-yellow light pouring across the broken storefronts. Palette for
+    this card: sodium orange, mustard yellow and umber, lit by harsh sodium-vapour streetlamps in a rain-dark street,
+    no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81729
+- key: slime-anarkiss5-evo-s2-riot-radioactive-parade-float-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Glowing Showboat Float L2: Glowing Procession'
+  asset: slime-city/evolutions/s2-riot-radioactive-parade-float@2
+  size: 832x1216
+  seed: 1703117
+  palette: sodium
+  current_image_id: 283571
+  prompt_prose: 'A huge midnight parade float shaped like a gothic paddle-wheel showboat, black lacquered decks,
+    tarnished amber filigree railings and candelabra smokestacks, glowing an eerie sodium-orange and mustard-yellow,
+    crewed by grown-up singers in black lace veils, glam platform boots and bone-white butoh greasepaint. Low-angle
+    hero shot of its towering prow: it blazes like a mustard-yellow sun as it rolls, singeing the iron lampposts
+    on both sides of the street, the white-painted singers leaning from the railings in slow butoh poses. Palette
+    for this card: sodium orange, mustard yellow and umber, lit by harsh sodium-vapour streetlamps in a rain-dark
+    street, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81730
+- key: slime-anarkiss5-evo-s2-riot-radioactive-parade-float-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Glowing Showboat Float L3: The Parade Ate the City'
+  asset: slime-city/evolutions/s2-riot-radioactive-parade-float@3
+  size: 832x1216
+  seed: 1703118
+  palette: sodium
+  current_image_id: 283572
+  prompt_prose: 'A huge midnight parade float shaped like a gothic paddle-wheel showboat, black lacquered decks,
+    tarnished amber filigree railings and candelabra smokestacks, glowing an eerie sodium-orange and mustard-yellow,
+    crewed by grown-up singers in black lace veils, glam platform boots and bone-white butoh greasepaint. It has
+    grown colossal, rolling over the rooftops and swallowing whole city blocks into its glowing paddle wheels, while
+    the singers wave from the top deck against a finale sky of sodium-orange, mustard-yellow and amber. Palette
+    for this card: sodium orange, mustard yellow and umber, lit by harsh sodium-vapour streetlamps in a rain-dark
+    street, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81731
+- key: slime-anarkiss5-card-spark-diver
+  lane: krea2-card
+  entity: card-art
+  title: Flaming High Diver
+  asset: slime-city/cards/spark-diver
+  size: 832x1216
+  seed: 1703119
+  palette: noir
+  current_image_id: 283573
+  prompt_prose: 'A daring grown-up high diver with tawny brown skin, a slicked black bob, glam silver lightning-bolt
+    eye makeup, swallow and flame tattoos sleeving both arms, a black lame swimsuit with a rhinestone collar, a
+    tattered black lace cape and tarnished pewter goggles, fireworks clipped to her belt. She swan-dives from the
+    peak of a black velvet big top through a single cold spotlight toward a small tub of burning scarlet glitter
+    far below, sparks trailing behind her as the candlelit crowd gasps. Palette for this card: nearly monochrome
+    black, white and silver-grey film-noir light with a single scarlet accent, hard venetian-blind shadows, no violet
+    or magenta anywhere.'
+  jobs:
+    krea2-card: 81732
+- key: slime-anarkiss5-evo-spark-diver-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Flaming High Diver L2: Countdown Briefing'
+  asset: slime-city/evolutions/spark-diver@2
+  size: 832x1216
+  seed: 1703120
+  palette: noir
+  current_image_id: 283574
+  prompt_prose: 'A daring grown-up high diver with tawny brown skin, a slicked black bob, glam silver lightning-bolt
+    eye makeup, swallow and flame tattoos sleeving both arms, a black lame swimsuit with a rhinestone collar, a
+    tattered black lace cape and tarnished pewter goggles, fireworks clipped to her belt. Low-angle hero shot: she
+    salutes from the tip of a wobbling high-dive board above a packed midnight crowd, the fuse on her harness now
+    as thick as a fire hose and roaring down her back, singed teammates small on the ladder below. Palette for this
+    card: nearly monochrome black, white and silver-grey film-noir light with a single scarlet accent, hard venetian-blind
+    shadows, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81733
+- key: slime-anarkiss5-evo-spark-diver-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Flaming High Diver L3: Human Firework'
+  asset: slime-city/evolutions/spark-diver@3
+  size: 832x1216
+  seed: 1703121
+  palette: noir
+  current_image_id: 283575
+  prompt_prose: 'A daring grown-up high diver with tawny brown skin, a slicked black bob, glam silver lightning-bolt
+    eye makeup, swallow and flame tattoos sleeving both arms, a black lame swimsuit with a rhinestone collar, a
+    tattered black lace cape and tarnished pewter goggles, fireworks clipped to her belt. She has become the firework
+    itself, her body crackling scarlet and pewter with a comet tail streaming behind her, colossal mid-dive across
+    the night sky over the ruined city, a firework bloom opening behind her as rooftop crowds cheer. Palette for
+    this card: nearly monochrome black, white and silver-grey film-noir light with a single scarlet accent, hard
+    venetian-blind shadows, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81734
+- key: slime-anarkiss5-card-kaboom
+  lane: krea2-card
+  entity: card-art
+  title: Jackhammer Kaboom
+  asset: slime-city/cards/kaboom
+  size: 832x1216
+  seed: 1703122
+  palette: sunset
+  current_image_id: 283576
+  prompt_prose: 'Jackhammer Kaboom, a broad-shouldered grown-up demolition diva with a shaved head tattooed with
+    a blackwork crown of roses, burnished gold glitter eyeliner winged to her temples, oxblood lips, a black lace
+    bodysuit under a studded hot tangerine leather jacket, and a chrome jackhammer engraved with silver filigree.
+    She blows a kiss to a crumbling brick wall a heartbeat before her jackhammer punches straight through it, bricks
+    and loose sequins bursting outward into a cold dusky-rose spotlight and curling black smoke. Palette for this
+    card: tangerine, dusky rose and burnished gold, lit by a low blood-orange sunset raking across the ruins with
+    long shadows, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81735
+- key: slime-anarkiss5-evo-kaboom-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Jackhammer Kaboom L2: Encore Charge'
+  asset: slime-city/evolutions/kaboom@2
+  size: 832x1216
+  seed: 1703123
+  palette: sunset
+  current_image_id: 283577
+  prompt_prose: 'Jackhammer Kaboom, a broad-shouldered grown-up demolition diva with a shaved head tattooed with
+    a blackwork crown of roses, burnished gold glitter eyeliner winged to her temples, oxblood lips, a black lace
+    bodysuit under a studded hot tangerine leather jacket, and a chrome jackhammer engraved with silver filigree.
+    Her jackhammer is now a double-barreled chrome drill glowing red-hot. Low-angle hero shot: she fills the view,
+    blowing a tearful kiss toward a puff of exploding glitter where a fallen bandmate stood, then driving her drill
+    clean through a rival''s riveted armor plate. Palette for this card: tangerine, dusky rose and burnished gold,
+    lit by a low blood-orange sunset raking across the ruins with long shadows, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81736
+- key: slime-anarkiss5-evo-kaboom-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Jackhammer Kaboom L3: Brings Down the House'
+  asset: slime-city/evolutions/kaboom@3
+  size: 832x1216
+  seed: 1703124
+  palette: sunset
+  current_image_id: 283578
+  prompt_prose: 'Jackhammer Kaboom, a broad-shouldered grown-up demolition diva with a shaved head tattooed with
+    a blackwork crown of roses, burnished gold glitter eyeliner winged to her temples, oxblood lips, a black lace
+    bodysuit under a studded hot tangerine leather jacket, and a chrome jackhammer engraved with silver filigree.
+    Now she is as tall as a tenement, her drill a spinning tower of chrome, burrowing through three walls and a
+    rival line to burst up beneath a gilded throne, bricks and sequins erupting skyward as the whole block crumbles
+    in a wave of black confetti and tangerine fire. Palette for this card: tangerine, dusky rose and burnished gold,
+    lit by a low blood-orange sunset raking across the ruins with long shadows, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81737
+- key: slime-anarkiss5-card-fuse
+  lane: krea2-card
+  entity: card-art
+  title: Cannonball Booster
+  asset: slime-city/cards/fuse
+  size: 832x1216
+  seed: 1703125
+  palette: cobalt
+  current_image_id: 283579
+  prompt_prose: 'A chunky tarnished brass human-cannonball booster rocket with tail fins, lacquered black with tangerine
+    flame filigree, strapped on backwards with cracked leather harness straps to a stocky grown-up nonbinary acrobat
+    with bone-white butoh greasepaint, a shaved head, blackwork moth tattoos and a black lace unitard. The acrobat
+    rockets backwards across the dark big top on a tangerine exhaust plume, arms flailing and mouth wide in a silent
+    butoh scream, the whole candlelit crowd turning its heads to follow. Palette for this card: electric cobalt
+    and ultramarine blue night with hot tangerine stage lamps, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81738
+- key: slime-anarkiss5-evo-fuse-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Cannonball Booster L2: Overpowered Thrust'
+  asset: slime-city/evolutions/fuse@2
+  size: 832x1216
+  seed: 1703126
+  palette: cobalt
+  current_image_id: 283580
+  prompt_prose: 'A chunky tarnished brass human-cannonball booster rocket with tail fins, lacquered black with tangerine
+    flame filigree, strapped on backwards with cracked leather harness straps to a stocky grown-up nonbinary acrobat
+    with bone-white butoh greasepaint, a shaved head, blackwork moth tattoos and a black lace unitard. The booster
+    is now a triple-barreled rocket roaring with tangerine exhaust. Low-angle hero shot: the acrobat fills the view,
+    rocketing fists-first through the fog with smoke curling off the white greasepaint and the harness straps singeing
+    their shoulders, grin fierce. Palette for this card: electric cobalt and ultramarine blue night with hot tangerine
+    stage lamps, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81739
+- key: slime-anarkiss5-evo-fuse-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Cannonball Booster L3: Human Comet'
+  asset: slime-city/evolutions/fuse@3
+  size: 832x1216
+  seed: 1703127
+  palette: cobalt
+  current_image_id: 283581
+  prompt_prose: 'A chunky tarnished brass human-cannonball booster rocket with tail fins, lacquered black with tangerine
+    flame filigree, strapped on backwards with cracked leather harness straps to a stocky grown-up nonbinary acrobat
+    with bone-white butoh greasepaint, a shaved head, blackwork moth tattoos and a black lace unitard. The acrobat
+    is a blazing comet streaking across the night sky above the whole district, the booster now a cathedral-sized
+    rocket, a wincing bandmate dangling from one ankle as they slam fist-first into a rival line, rooftop fans pointing
+    skyward in a tangerine and brass finale. Palette for this card: electric cobalt and ultramarine blue night with
+    hot tangerine stage lamps, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81740
+- key: slime-anarkiss5-card-s2-riot-last-stand-matchbook
+  lane: krea2-card
+  entity: card-art
+  title: Fire-Eater's Last Torch
+  asset: slime-city/cards/s2-riot-last-stand-matchbook
+  size: 832x1216
+  seed: 1703128
+  palette: sepia
+  current_image_id: 283582
+  prompt_prose: 'A long flaming fire-eater''s torch with a tarnished antique brass grip wrapped in black lace, held
+    by a plus-size grown-up fire-eater with a tobacco-brown undercut, smudged kohl eyes, a blackwork serpent tattoo
+    coiling up her throat and a rhinestone-studded black corset. She tips her head back, swallows the torch''s flame,
+    then breathes a roaring sepia and antique brass plume across the fog-filled ring, sparks raining like glitter
+    onto the front row. Palette for this card: warm sepia, tobacco brown and antique brass, lit by the dusty beam
+    of an old film projector, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81741
+- key: slime-anarkiss5-evo-s2-riot-last-stand-matchbook-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Fire-Eater''s Last Torch L2: Torch Juggler'
+  asset: slime-city/evolutions/s2-riot-last-stand-matchbook@2
+  size: 832x1216
+  seed: 1703129
+  palette: sepia
+  current_image_id: 283583
+  prompt_prose: 'A long flaming fire-eater''s torch with a tarnished antique brass grip wrapped in black lace, held
+    by a plus-size grown-up fire-eater with a tobacco-brown undercut, smudged kohl eyes, a blackwork serpent tattoo
+    coiling up her throat and a rhinestone-studded black corset. Low-angle hero shot: it is one of five blazing
+    torches she juggles at once in a ring of fire, every arc flinging sepia flame onto the rivals staggering back
+    around her through the smoke. Palette for this card: warm sepia, tobacco brown and antique brass, lit by the
+    dusty beam of an old film projector, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81742
+- key: slime-anarkiss5-evo-s2-riot-last-stand-matchbook-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Fire-Eater''s Last Torch L3: Last Stand'
+  asset: slime-city/evolutions/s2-riot-last-stand-matchbook@3
+  size: 832x1216
+  seed: 1703130
+  palette: sepia
+  current_image_id: 283584
+  prompt_prose: 'A long flaming fire-eater''s torch with a tarnished antique brass grip wrapped in black lace, held
+    by a plus-size grown-up fire-eater with a tobacco-brown undercut, smudged kohl eyes, a blackwork serpent tattoo
+    coiling up her throat and a rhinestone-studded black corset. It explodes in her raised hand into a colossal
+    pillar of sepia and antique brass flame that lights the whole black sky over the ruined city, her silhouette
+    defiant at its base as the crowds on the rooftops shield their eyes. Palette for this card: warm sepia, tobacco
+    brown and antique brass, lit by the dusty beam of an old film projector, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81743
+- key: slime-anarkiss5-card-s1-no-witnesses
+  lane: krea2-card
+  entity: card-art
+  title: Front Row Splash Zone
+  asset: slime-city/cards/s1-no-witnesses
+  size: 832x1216
+  seed: 1703201
+  palette: violet
+  current_image_id: 283585
+  prompt_prose: 'The front row of a smoky black velvet sideshow tent at midnight, grown-up goth fans in mourning
+    veils, tattooed shoulders, smudged kohl and clear plastic rain ponchos over black lace, packed shoulder to shoulder
+    on candlelit velvet seats. A butoh performer in bone-white body paint crouches at the stage lip with clawed
+    fingers spread as a magenta fireball bursts right in front of the seats, splashing glitter, sparks and theatrical
+    stage blood over a rival on stage and over the shrieking, delighted front row alike. Palette for this card:
+    the crew colours, hot magenta and tarnished gold under cold violet spotlight shafts through stage fog.'
+  jobs:
+    krea2-card: 81744
+- key: slime-anarkiss5-evo-s1-no-witnesses-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Front Row Splash Zone L2: Including Us'
+  asset: slime-city/evolutions/s1-no-witnesses@2
+  size: 832x1216
+  seed: 1703202
+  palette: violet
+  current_image_id: 283586
+  prompt_prose: 'The front row of a smoky black velvet sideshow tent at midnight, grown-up goth fans in mourning
+    veils, tattooed shoulders, smudged kohl and clear plastic rain ponchos over black lace, packed shoulder to shoulder
+    on candlelit velvet seats. A towering magenta fireball now sweeps the stage and the first three rows at once,
+    the Anarkiss performers on stage tumbling backward in their corsets laughing, ponchos billowing in the blast.
+    Low-angle shot from the stage floor looking up into the fire and smoke. Palette for this card: the crew colours,
+    hot magenta and tarnished gold under cold violet spotlight shafts through stage fog.'
+  jobs:
+    krea-evolution: 81745
+- key: slime-anarkiss5-evo-s1-no-witnesses-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Front Row Splash Zone L3: Especially Us'
+  asset: slime-city/evolutions/s1-no-witnesses@3
+  size: 832x1216
+  seed: 1703203
+  palette: violet
+  current_image_id: 283587
+  prompt_prose: 'The front row of a smoky black velvet sideshow tent at midnight, grown-up goth fans in mourning
+    veils, tattooed shoulders, smudged kohl and clear plastic rain ponchos over black lace, packed shoulder to shoulder
+    on candlelit velvet seats. A colossal crashing wave of gold glitter and dark crimson stage blood rolls across
+    the entire tent, every velvet seat drenched, the chandeliers swinging, the whole midnight house frozen mid-scream
+    in ecstatic shock, finale palette of magenta, gold and black. Palette for this card: the crew colours, hot magenta
+    and tarnished gold under cold violet spotlight shafts through stage fog.'
+  jobs:
+    krea-evolution: 81746
+- key: slime-anarkiss5-card-s3-riot-bottle-rocket
+  lane: krea2-card
+  entity: card-art
+  title: Rocket-Skate Showgirl
+  asset: slime-city/cards/s3-riot-bottle-rocket
+  size: 832x1216
+  seed: 1703204
+  palette: absinthe
+  current_image_id: 283588
+  prompt_prose: 'A tall grown-up Black roller-skate showgirl with a shaved head painted bone-white, absinthe-green
+    lightning-bolt glam eye makeup, blackwork tattoos of swallows and flames down both arms, a black velvet corset
+    with tarnished brass rhinestones and torn fishnets, brass bottle rockets strapped to her black patent roller
+    skates. She whips around a banked black lacquer roller ring under a single bottle-green spotlight, sparks streaming
+    from her heels through the fog, one arm flung back in a slow cirque arabesque as she blows a kiss mid-turn.
+    Palette for this card: absinthe green, bottle green and brass, lit by flickering green-glass gas lamps in a
+    smoky backstage bar, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81747
+- key: slime-anarkiss5-evo-s3-riot-bottle-rocket-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Rocket-Skate Showgirl L2: First Spark'
+  asset: slime-city/evolutions/s3-riot-bottle-rocket@2
+  size: 832x1216
+  seed: 1703205
+  palette: absinthe
+  current_image_id: 283589
+  prompt_prose: 'A tall grown-up Black roller-skate showgirl with a shaved head painted bone-white, absinthe-green
+    lightning-bolt glam eye makeup, blackwork tattoos of swallows and flames down both arms, a black velvet corset
+    with tarnished brass rhinestones and torn fishnets, brass bottle rockets strapped to her black patent roller
+    skates. A rocket at her heel fires off on its own toward a startled rival, trailing absinthe-green sparks, as
+    she spins on one skate. Low-angle hero shot of her mid-spin filling the frame, glitter raining around her. Palette
+    for this card: absinthe green, bottle green and brass, lit by flickering green-glass gas lamps in a smoky backstage
+    bar, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81748
+- key: slime-anarkiss5-evo-s3-riot-bottle-rocket-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Rocket-Skate Showgirl L3: Curtain Launch'
+  asset: slime-city/evolutions/s3-riot-bottle-rocket@3
+  size: 832x1216
+  seed: 1703206
+  palette: absinthe
+  current_image_id: 283590
+  prompt_prose: 'A tall grown-up Black roller-skate showgirl with a shaved head painted bone-white, absinthe-green
+    lightning-bolt glam eye makeup, blackwork tattoos of swallows and flames down both arms, a black velvet corset
+    with tarnished brass rhinestones and torn fishnets, brass bottle rockets strapped to her black patent roller
+    skates. She rides a full-size brass rocket straight up through the torn black velvet canopy into the midnight
+    sky, brass sparks trailing below her, aimed at a rival boss on a distant ruined rooftop, finale palette of absinthe-green,
+    brass and black. Palette for this card: absinthe green, bottle green and brass, lit by flickering green-glass
+    gas lamps in a smoky backstage bar, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81749
+- key: slime-anarkiss5-card-s3-riot-riot-bike-messenger
+  lane: krea2-card
+  entity: card-art
+  title: Wall-of-Death Rider
+  asset: slime-city/cards/s3-riot-riot-bike-messenger
+  size: 832x1216
+  seed: 1703207
+  palette: scarlet
+  current_image_id: 283591
+  prompt_prose: 'A broad-shouldered grown-up East Asian stunt rider with a slicked black pompadour, tarnished brass
+    aviator goggles, a blackwork dragon-and-peony tattoo climbing his neck and a black patent leather racing suit
+    embroidered with scarlet rhinestone moths, on a matte black motorbike with a brass skull headlamp. He races
+    sideways around the inside of a towering wooden wall-of-death drum hung with tattered velvet and candle sconces,
+    while goth spectators in veils lean over the rim above him. Palette for this card: scarlet, crimson and ink
+    black, drenched in red darkroom light with inky shadows, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81750
+- key: slime-anarkiss5-evo-s3-riot-riot-bike-messenger-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Wall-of-Death Rider L2: Open Lane'
+  asset: slime-city/evolutions/s3-riot-riot-bike-messenger@2
+  size: 832x1216
+  seed: 1703208
+  palette: scarlet
+  current_image_id: 283592
+  prompt_prose: 'A broad-shouldered grown-up East Asian stunt rider with a slicked black pompadour, tarnished brass
+    aviator goggles, a blackwork dragon-and-peony tattoo climbing his neck and a black patent leather racing suit
+    embroidered with scarlet rhinestone moths, on a matte black motorbike with a brass skull headlamp. He bursts
+    out of the wall-of-death through a gap in the planks onto a fog-filled ruined street, front wheel high, headlamp
+    blazing crimson. Low-angle hero shot with the bike filling the frame. Palette for this card: scarlet, crimson
+    and ink black, drenched in red darkroom light with inky shadows, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81751
+- key: slime-anarkiss5-evo-s3-riot-riot-bike-messenger-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Wall-of-Death Rider L3: Hit and Run'
+  asset: slime-city/evolutions/s3-riot-riot-bike-messenger@3
+  size: 832x1216
+  seed: 1703209
+  palette: scarlet
+  current_image_id: 283593
+  prompt_prose: 'A broad-shouldered grown-up East Asian stunt rider with a slicked black pompadour, tarnished brass
+    aviator goggles, a blackwork dragon-and-peony tattoo climbing his neck and a black patent leather racing suit
+    embroidered with scarlet rhinestone moths, on a matte black motorbike with a brass skull headlamp. He has become
+    a streak of scarlet light ripping through the midnight district, clipping a rival off their feet and already
+    gone, ghostly afterimages of rider and bike strung across the ruined skyline, finale palette of scarlet, brass
+    and black. Palette for this card: scarlet, crimson and ink black, drenched in red darkroom light with inky shadows,
+    no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81752
+- key: slime-anarkiss5-card-s3-riot-final-benediction
+  lane: krea2-card
+  entity: card-art
+  title: Grand Finale Kiss
+  asset: slime-city/cards/s3-riot-final-benediction
+  size: 832x1216
+  seed: 1703210
+  palette: dawn
+  current_image_id: 283594
+  prompt_prose: 'Two grown-up glam performers sharing a dramatic dip-kiss at center ring: a tall androgynous performer
+    in a black velvet tailcoat with a bone-white butoh face and oxblood lips dips a fat curvy performer in a tarnished
+    pale gold sequin gown and black mourning veil, both with rose-and-dagger blackwork tattoos across their shoulders.
+    A five-story pale peach and pale gold firework explodes behind them in the smoky dark of the big top, the blast
+    knocking a rival champion flat and blowing back the nearest velvet seats in a storm of glitter. Palette for
+    this card: pale peach, dove grey and pale gold, lit by soft pearly dawn mist after an all-night show, no violet
+    or magenta anywhere.'
+  jobs:
+    krea2-card: 81753
+- key: slime-anarkiss5-evo-s3-riot-final-benediction-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Grand Finale Kiss L2: Ember Overture'
+  asset: slime-city/evolutions/s3-riot-final-benediction@2
+  size: 832x1216
+  seed: 1703211
+  palette: dawn
+  current_image_id: 283595
+  prompt_prose: 'Two grown-up glam performers sharing a dramatic dip-kiss at center ring: a tall androgynous performer
+    in a black velvet tailcoat with a bone-white butoh face and oxblood lips dips a fat curvy performer in a tarnished
+    pale gold sequin gown and black mourning veil, both with rose-and-dagger blackwork tattoos across their shoulders.
+    A swirling spiral of embers and black rose petals wraps around them and flings the rivals beside them backward.
+    Low-angle hero shot of the kiss lit from below by the burning ring. Palette for this card: pale peach, dove
+    grey and pale gold, lit by soft pearly dawn mist after an all-night show, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81754
+- key: slime-anarkiss5-evo-s3-riot-final-benediction-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Grand Finale Kiss L3: Standing Ovation'
+  asset: slime-city/evolutions/s3-riot-final-benediction@3
+  size: 832x1216
+  seed: 1703212
+  palette: dawn
+  current_image_id: 283596
+  prompt_prose: 'Two grown-up glam performers sharing a dramatic dip-kiss at center ring: a tall androgynous performer
+    in a black velvet tailcoat with a bone-white butoh face and oxblood lips dips a fat curvy performer in a tarnished
+    pale gold sequin gown and black mourning veil, both with rose-and-dagger blackwork tattoos across their shoulders.
+    They stand at the front of the whole troupe, contortionists, aerialists and fire-eaters rising behind them in
+    a blazing standing ovation, fists raised, glitter and pale gold sparks raining from the rigging, finale palette
+    of pale peach, pale gold and black. Palette for this card: pale peach, dove grey and pale gold, lit by soft
+    pearly dawn mist after an all-night show, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81755
+- key: slime-anarkiss5-evo-s3-riot-final-benediction-l3b
+  lane: krea-evolution
+  entity: card-art
+  title: 'Grand Finale Kiss L3B: Bring Down the House'
+  asset: slime-city/evolutions/s3-riot-final-benediction@3b
+  size: 832x1216
+  seed: 1703213
+  palette: dawn
+  current_image_id: 283597
+  prompt_prose: 'Two grown-up glam performers sharing a dramatic dip-kiss at center ring: a tall androgynous performer
+    in a black velvet tailcoat with a bone-white butoh face and oxblood lips dips a fat curvy performer in a tarnished
+    pale gold sequin gown and black mourning veil, both with rose-and-dagger blackwork tattoos across their shoulders.
+    They hold the kiss in a pool of white spotlight as pale peach fire rains on every rival and the black velvet
+    big top burns and collapses around them in a gorgeous blaze of falling embers and ash. Palette for this card:
+    pale peach, dove grey and pale gold, lit by soft pearly dawn mist after an all-night show, no violet or magenta
+    anywhere.'
+  jobs:
+    krea-evolution: 81756
+- key: slime-anarkiss5-card-s3-riot-charred-sneakers
+  lane: krea2-card
+  entity: card-art
+  title: Scorched Platform Boots
+  asset: slime-city/cards/s3-riot-charred-sneakers
+  size: 832x1216
+  seed: 1703214
+  palette: rose
+  current_image_id: 283598
+  prompt_prose: 'A pair of towering fireproof platform boots in black patent leather, studded with tarnished champagne
+    gold rhinestones, fastened with silver filigree buckles and painted with blush-rose flame designs, thick champagne
+    gold soles smoking, worn by a lanky grown-up glam runner in a black mesh catsuit with moth tattoos on the thighs.
+    The boots carry the runner sprinting across a fog-wreathed black stage, each step leaving a burning blush-rose
+    footprint, close low view with the boots large in the foreground under a cold spotlight. Palette for this card:
+    blush rose, wine red and champagne gold, lit by the warm bulbs of a backstage vanity mirror, no violet anywhere.'
+  jobs:
+    krea2-card: 81757
+- key: slime-anarkiss5-evo-s3-riot-charred-sneakers-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Scorched Platform Boots L2: Hot Feet'
+  asset: slime-city/evolutions/s3-riot-charred-sneakers@2
+  size: 832x1216
+  seed: 1703215
+  palette: rose
+  current_image_id: 283599
+  prompt_prose: 'A pair of towering fireproof platform boots in black patent leather, studded with tarnished champagne
+    gold rhinestones, fastened with silver filigree buckles and painted with blush-rose flame designs, thick champagne
+    gold soles smoking, worn by a lanky grown-up glam runner in a black mesh catsuit with moth tattoos on the thighs.
+    The boots stomp down as flames race up the heels and champagne gold sparks scatter, the runner charging forward
+    with arms thrown wide. Low-angle hero shot with the boots filling the frame. Palette for this card: blush rose,
+    wine red and champagne gold, lit by the warm bulbs of a backstage vanity mirror, no violet anywhere.'
+  jobs:
+    krea-evolution: 81758
+- key: slime-anarkiss5-evo-s3-riot-charred-sneakers-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Scorched Platform Boots L3: Extra Lap'
+  asset: slime-city/evolutions/s3-riot-charred-sneakers@3
+  size: 832x1216
+  seed: 1703216
+  palette: rose
+  current_image_id: 283600
+  prompt_prose: 'A pair of towering fireproof platform boots in black patent leather, studded with tarnished champagne
+    gold rhinestones, fastened with silver filigree buckles and painted with blush-rose flame designs, thick champagne
+    gold soles smoking, worn by a lanky grown-up glam runner in a black mesh catsuit with moth tattoos on the thighs.
+    The boots blur as the runner laps the whole midnight big top inside a roaring ring of blush-rose fire, then
+    plants one giant smoking boot on a rival sprawled across the ring, finale palette of blush-rose, champagne gold
+    and black. Palette for this card: blush rose, wine red and champagne gold, lit by the warm bulbs of a backstage
+    vanity mirror, no violet anywhere.'
+  jobs:
+    krea-evolution: 81759
+- key: slime-anarkiss5-card-s2-riot-friendly-fire-rehearsal
+  lane: krea2-card
+  entity: card-art
+  title: Dress Rehearsal Pyro
+  asset: slime-city/cards/s2-riot-friendly-fire-rehearsal
+  size: 832x1216
+  seed: 1703217
+  palette: jade
+  current_image_id: 283601
+  prompt_prose: 'An Anarkiss dress rehearsal on a bare black stage, grown-up performers half in costume, corsets
+    laced over tattooed torsos, half-applied bone-white butoh greasepaint, black lace and gold leaf sequins worn
+    over hair rollers, a dusty work light glowing among velvet drapes. A flash pot goes off three times bigger than
+    planned, a vermilion fireball blasting a rival up into the rigging while the half-dressed chorus beside it tumbles
+    over in a heap of feather boas and smoke. Palette for this card: jade green, vermilion and black lacquer, lit
+    by paper lanterns swaying overhead, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81760
+- key: slime-anarkiss5-evo-s2-riot-friendly-fire-rehearsal-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Dress Rehearsal Pyro L2: Live-Fire Drill'
+  asset: slime-city/evolutions/s2-riot-friendly-fire-rehearsal@2
+  size: 832x1216
+  seed: 1703218
+  palette: jade
+  current_image_id: 283602
+  prompt_prose: 'An Anarkiss dress rehearsal on a bare black stage, grown-up performers half in costume, corsets
+    laced over tattooed torsos, half-applied bone-white butoh greasepaint, black lace and gold leaf sequins worn
+    over hair rollers, a dusty work light glowing among velvet drapes. A director in a black velvet frock coat and
+    tarnished gold leaf monocle bellows through a brass megaphone as performers sprint through jets of vermilion
+    fire, scorched and grinning. Low-angle hero shot of the director in front of the flames. Palette for this card:
+    jade green, vermilion and black lacquer, lit by paper lanterns swaying overhead, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81761
+- key: slime-anarkiss5-evo-s2-riot-friendly-fire-rehearsal-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Dress Rehearsal Pyro L3: No Safety Officer'
+  asset: slime-city/evolutions/s2-riot-friendly-fire-rehearsal@3
+  size: 832x1216
+  seed: 1703219
+  palette: jade
+  current_image_id: 283603
+  prompt_prose: 'An Anarkiss dress rehearsal on a bare black stage, grown-up performers half in costume, corsets
+    laced over tattooed torsos, half-applied bone-white butoh greasepaint, black lace and gold leaf sequins worn
+    over hair rollers, a dusty work light glowing among velvet drapes. The whole rehearsal has become a jubilant
+    inferno of pyrotechnics, every performer singed, smoking and twice as fierce, striking one final contorted group
+    pose against a towering wall of gold leaf flame, finale palette of vermilion, gold leaf and black. Palette for
+    this card: jade green, vermilion and black lacquer, lit by paper lanterns swaying overhead, no violet or magenta
+    anywhere.'
+  jobs:
+    krea-evolution: 81762
+- key: slime-anarkiss5-card-firebreak-parade
+  lane: krea2-card
+  entity: card-art
+  title: Torchlight Conga
+  asset: slime-city/cards/firebreak-parade
+  size: 832x1216
+  seed: 1703220
+  palette: ember
+  current_image_id: 283604
+  prompt_prose: 'A conga line of grown-up Anarkiss performers in mourning veils, black lace corsets, torn fishnets
+    and tattered velvet capes, tattoos glowing in the firelight, each holding a brass roman candle, led by a stout
+    bearded performer in a copper sequin bodice and white butoh face paint. The line snakes through a dense fog-filled
+    midnight crowd firing ember-orange and copper balls of flame over the heads of rivals, the line parting neatly
+    around its own friends. Palette for this card: ember orange, copper and soot black, lit by roaring firelight
+    and drifting sparks, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81763
+- key: slime-anarkiss5-evo-firebreak-parade-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Torchlight Conga L2: Paint the Line Red'
+  asset: slime-city/evolutions/firebreak-parade@2
+  size: 832x1216
+  seed: 1703221
+  palette: ember
+  current_image_id: 283605
+  prompt_prose: 'A conga line of grown-up Anarkiss performers in mourning veils, black lace corsets, torn fishnets
+    and tattered velvet capes, tattoos glowing in the firelight, each holding a brass roman candle, led by a stout
+    bearded performer in a copper sequin bodice and white butoh face paint. The leader paints a glowing crimson
+    line of fire across a ruined street with one sweep of the roman candle, and the marchers behind charge forward
+    with fists raised and candles blazing. Low-angle hero shot of the leader. Palette for this card: ember orange,
+    copper and soot black, lit by roaring firelight and drifting sparks, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81764
+- key: slime-anarkiss5-evo-firebreak-parade-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Torchlight Conga L3: Grand Parade'
+  asset: slime-city/evolutions/firebreak-parade@3
+  size: 832x1216
+  seed: 1703222
+  palette: ember
+  current_image_id: 283606
+  prompt_prose: 'A conga line of grown-up Anarkiss performers in mourning veils, black lace corsets, torn fishnets
+    and tattered velvet capes, tattoos glowing in the firelight, each holding a brass roman candle, led by a stout
+    bearded performer in a copper sequin bodice and white butoh face paint. The line has become a candlelit funeral-carnival
+    procession a mile long winding through the whole ruined city, thousands of marchers firing roman candles into
+    the sky at once, every rooftop lit ember-orange and copper, finale palette of ember-orange, copper and black.
+    Palette for this card: ember orange, copper and soot black, lit by roaring firelight and drifting sparks, no
+    violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81765
+- key: slime-anarkiss5-card-bomber
+  lane: krea2-card
+  entity: card-art
+  title: Big Top Detonator
+  asset: slime-city/cards/bomber
+  size: 832x1216
+  seed: 1703223
+  palette: icebound
+  current_image_id: 283607
+  prompt_prose: 'A towering grown-up drummer with a silver-glittered black beard, bone-white butoh face paint, blackwork
+    serpent tattoo sleeves and a black velvet tailcoat with tarnished silver epaulettes, a car-sized bass drum with
+    one enormous coiled fuse strapped to his chest. He takes a slow, deep theatrical bow at center ring in a single
+    cold spotlight while the fuse burns down to its last inch, the smoky big top trembling and the veiled audience
+    diving behind velvet seats with delighted screams. Palette for this card: ice blue, frost silver and black,
+    lit by cold blue moonlight on snow and frost with breath steaming in the air, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81766
+- key: slime-anarkiss5-evo-bomber-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Big Top Detonator L2: Shrapnel Bow'
+  asset: slime-city/evolutions/bomber@2
+  size: 832x1216
+  seed: 1703224
+  palette: icebound
+  current_image_id: 283608
+  prompt_prose: 'A towering grown-up drummer with a silver-glittered black beard, bone-white butoh face paint, blackwork
+    serpent tattoo sleeves and a black velvet tailcoat with tarnished silver epaulettes, a car-sized bass drum with
+    one enormous coiled fuse strapped to his chest. His drum now bristles with brass sparklers and silver spikes,
+    the fuse burned to a spark. Low-angle hero shot: he fills the view mid-bow as the drum bursts in a glittering
+    ring of silver shrapnel that sends rival fighters on either side flying. Palette for this card: ice blue, frost
+    silver and black, lit by cold blue moonlight on snow and frost with breath steaming in the air, no violet or
+    magenta anywhere.'
+  jobs:
+    krea-evolution: 81767
+- key: slime-anarkiss5-evo-bomber-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Big Top Detonator L3: Curtain Call Kaboom'
+  asset: slime-city/evolutions/bomber@3
+  size: 832x1216
+  seed: 1703225
+  palette: icebound
+  current_image_id: 283609
+  prompt_prose: 'A towering grown-up drummer with a silver-glittered black beard, bone-white butoh face paint, blackwork
+    serpent tattoo sleeves and a black velvet tailcoat with tarnished silver epaulettes, a car-sized bass drum with
+    one enormous coiled fuse strapped to his chest. The drum explodes into a mushroom cloud of silver glitter and
+    black smoke as tall as the big top, flattening every rival across the ruins, as his pale glittering ghost takes
+    one last colossal bow in the smoke, finale palette of ice-blue, silver and black. Palette for this card: ice
+    blue, frost silver and black, lit by cold blue moonlight on snow and frost with breath steaming in the air,
+    no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81768
+- key: slime-anarkiss5-card-confetti
+  lane: krea2-card
+  entity: card-art
+  title: Glitter Cannon
+  asset: slime-city/cards/confetti
+  size: 832x1216
+  seed: 1703226
+  palette: sodium
+  current_image_id: 283610
+  prompt_prose: 'A battered antique circus cannon lacquered black with tarnished amber filigree and a carved raven
+    figurehead, its barrel crammed with sodium-orange glitter and sparks, manned by two grown-up tattooed goth gunners
+    in corsets, veiled top hats and platform boots. It fires a roaring blast of amber glitter and sparks across
+    a smoky stage into a rival trio, the burst also sweeping two Anarkiss dancers beside it off their platform heels,
+    everyone coated head to toe in glitter. Palette for this card: sodium orange, mustard yellow and umber, lit
+    by harsh sodium-vapour streetlamps in a rain-dark street, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81769
+- key: slime-anarkiss5-evo-confetti-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Glitter Cannon L2: Wider Spread'
+  asset: slime-city/evolutions/confetti@2
+  size: 832x1216
+  seed: 1703227
+  palette: sodium
+  current_image_id: 283611
+  prompt_prose: 'A battered antique circus cannon lacquered black with tarnished amber filigree and a carved raven
+    figurehead, its barrel crammed with sodium-orange glitter and sparks, manned by two grown-up tattooed goth gunners
+    in corsets, veiled top hats and platform boots. The cannon is now a triple-barreled glitter cannon on rusted
+    carousel wheels. Low-angle hero shot: it fills the view, blasting a roaring cone of glitter into a rival trio
+    while two dancers beside it get knocked off their heels. Palette for this card: sodium orange, mustard yellow
+    and umber, lit by harsh sodium-vapour streetlamps in a rain-dark street, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81770
+- key: slime-anarkiss5-evo-confetti-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Glitter Cannon L3: Glitter Apocalypse'
+  asset: slime-city/evolutions/confetti@3
+  size: 832x1216
+  seed: 1703228
+  palette: sodium
+  current_image_id: 283612
+  prompt_prose: 'A battered antique circus cannon lacquered black with tarnished amber filigree and a carved raven
+    figurehead, its barrel crammed with sodium-orange glitter and sparks, manned by two grown-up tattooed goth gunners
+    in corsets, veiled top hats and platform boots. The cannon is now as big as a battleship turret on the peak
+    of the big top, firing a glitter tsunami that buries the whole rival row and far-off foes in amber sparkle,
+    the whole district glittering like a midnight snow globe, finale palette of sodium-orange, amber and black.
+    Palette for this card: sodium orange, mustard yellow and umber, lit by harsh sodium-vapour streetlamps in a
+    rain-dark street, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81771
+- key: slime-anarkiss5-card-s3-riot-horrible-idea
+  lane: krea2-card
+  entity: card-art
+  title: Let's Do It Live
+  asset: slime-city/cards/s3-riot-horrible-idea
+  size: 832x1216
+  seed: 1703229
+  palette: noir
+  current_image_id: 283613
+  prompt_prose: 'A reckless grown-up stage manager, a wiry older nonbinary performer with a silver undercut, smudged
+    kohl, a pewter sequin headset microphone, black lace gloves, a black velvet waistcoat and a moth tattoo across
+    the throat, clutching a single lit sparkler. They shrug and toss the sparkler at a rival in front of a packed
+    candlelit house while the performers peering from the velvet wings gasp, a cold spotlight catching the falling
+    sparks. Palette for this card: nearly monochrome black, white and silver-grey film-noir light with a single
+    scarlet accent, hard venetian-blind shadows, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81772
+- key: slime-anarkiss5-evo-s3-riot-horrible-idea-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Let''s Do It Live L2: Double Down'
+  asset: slime-city/evolutions/s3-riot-horrible-idea@2
+  size: 832x1216
+  seed: 1703230
+  palette: noir
+  current_image_id: 283614
+  prompt_prose: 'A reckless grown-up stage manager, a wiry older nonbinary performer with a silver undercut, smudged
+    kohl, a pewter sequin headset microphone, black lace gloves, a black velvet waistcoat and a moth tattoo across
+    the throat, clutching a single lit sparkler. They light a second sparkler from the first and hurl both with
+    a manic grin, trails of scarlet sparks curving through the stage fog. Low-angle hero shot filling the frame.
+    Palette for this card: nearly monochrome black, white and silver-grey film-noir light with a single scarlet
+    accent, hard venetian-blind shadows, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81773
+- key: slime-anarkiss5-evo-s3-riot-horrible-idea-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Let''s Do It Live L3: It Actually Worked'
+  asset: slime-city/evolutions/s3-riot-horrible-idea@3
+  size: 832x1216
+  seed: 1703231
+  palette: noir
+  current_image_id: 283615
+  prompt_prose: 'A reckless grown-up stage manager, a wiry older nonbinary performer with a silver undercut, smudged
+    kohl, a pewter sequin headset microphone, black lace gloves, a black velvet waistcoat and a moth tattoo across
+    the throat, clutching a single lit sparkler. They stare in disbelief as a gigantic scarlet and pewter firework
+    blooms over a rival boss''s ruined tower, a few stagehands behind them smoldering gently, the whole midnight
+    crowd roaring, finale palette of scarlet, pewter and black. Palette for this card: nearly monochrome black,
+    white and silver-grey film-noir light with a single scarlet accent, hard venetian-blind shadows, no violet or
+    magenta anywhere.'
+  jobs:
+    krea-evolution: 81774
+- key: slime-anarkiss5-card-s1-chaos-firecracker
+  lane: krea2-card
+  entity: card-art
+  title: Mystery Glitter Bomb
+  asset: slime-city/cards/s1-chaos-firecracker
+  size: 832x1216
+  seed: 1703301
+  palette: sunset
+  current_image_id: 283616
+  prompt_prose: 'A round black velvet glitter bomb wrapped in black lace and tied with a hot tangerine silk bow,
+    its short fuse fizzing burnished gold, thrown by a willowy androgynous grown-up butoh mime with bone-white rice-powder
+    skin, a shaved scalp tattooed with blackwork moths, smudged black lips and a mirrored rhinestone collar. The
+    mime flings it from a slow crouch with clawed fingers splayed, mouth open in a silent delighted scream, and
+    it bursts midair over a rival into a swirling cloud of glitter in a color still deciding itself, while the shadowy
+    midnight crowd squints through the stage fog. Palette for this card: tangerine, dusky rose and burnished gold,
+    lit by a low blood-orange sunset raking across the ruins with long shadows, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81775
+- key: slime-anarkiss5-evo-s1-chaos-firecracker-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Mystery Glitter Bomb L2: Pink Surprise'
+  asset: slime-city/evolutions/s1-chaos-firecracker@2
+  size: 832x1216
+  seed: 1703302
+  palette: sunset
+  current_image_id: 283617
+  prompt_prose: 'A round black velvet glitter bomb wrapped in black lace and tied with a hot tangerine silk bow,
+    its short fuse fizzing burnished gold, thrown by a willowy androgynous grown-up butoh mime with bone-white rice-powder
+    skin, a shaved scalp tattooed with blackwork moths, smudged black lips and a mirrored rhinestone collar. Low-angle
+    hero shot: the bomb hangs huge in the foreground mid-explosion as it bursts into a stinging cloud of hot pink
+    glitter, a rival reeling backward with glitter stars circling his head, the mime folded behind it in a contorted
+    butoh pose under one cold dusky-rose spotlight. Palette for this card: tangerine, dusky rose and burnished gold,
+    lit by a low blood-orange sunset raking across the ruins with long shadows, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81776
+- key: slime-anarkiss5-evo-s1-chaos-firecracker-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Mystery Glitter Bomb L3: Every Color at Once'
+  asset: slime-city/evolutions/s1-chaos-firecracker@3
+  size: 832x1216
+  seed: 1703303
+  palette: sunset
+  current_image_id: 283618
+  prompt_prose: 'A round black velvet glitter bomb wrapped in black lace and tied with a hot tangerine silk bow,
+    its short fuse fizzing burnished gold, thrown by a willowy androgynous grown-up butoh mime with bone-white rice-powder
+    skin, a shaved scalp tattooed with blackwork moths, smudged black lips and a mirrored rhinestone collar. The
+    bomb erupts into a sky-filling fountain of every color of glitter at once, a rainbow geyser taller than the
+    black velvet big top, raining over the whole ruined district while rival crews scatter in every direction and
+    the mime stands at its base with arms raised like a conductor. Palette for this card: tangerine, dusky rose
+    and burnished gold, lit by a low blood-orange sunset raking across the ruins with long shadows, no violet or
+    magenta anywhere.'
+  jobs:
+    krea-evolution: 81777
+- key: slime-anarkiss5-card-s3-riot-detonation-deacon
+  lane: krea2-card
+  entity: card-art
+  title: Detonation Drum Major
+  asset: slime-city/cards/s3-riot-detonation-deacon
+  size: 832x1216
+  seed: 1703304
+  palette: cobalt
+  current_image_id: 283619
+  prompt_prose: 'A towering heavyset grown-up drum major with deep brown skin, a black velvet frock coat with tarnished
+    brass frogging, a tall black feather busby crowned with a silver moth, kohl-rimmed eyes, neo-traditional rose-and-dagger
+    tattoos up his thick neck, and a bass drum chased with brass filigree and stuffed with fireworks strapped to
+    his chest. He leads a funereal midnight marching band of veiled goth musicians in mourning lace out of a fog-filled
+    alley ambush, candle lanterns swinging, tangerine sparks spitting from the drum with every slow heavy beat.
+    Palette for this card: electric cobalt and ultramarine blue night with hot tangerine stage lamps, no violet
+    or magenta anywhere.'
+  jobs:
+    krea2-card: 81778
+- key: slime-anarkiss5-evo-s3-riot-detonation-deacon-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Detonation Drum Major L2: Midnight Drumroll'
+  asset: slime-city/evolutions/s3-riot-detonation-deacon@2
+  size: 832x1216
+  seed: 1703305
+  palette: cobalt
+  current_image_id: 283620
+  prompt_prose: 'A towering heavyset grown-up drum major with deep brown skin, a black velvet frock coat with tarnished
+    brass frogging, a tall black feather busby crowned with a silver moth, kohl-rimmed eyes, neo-traditional rose-and-dagger
+    tattoos up his thick neck, and a bass drum chased with brass filigree and stuffed with fireworks strapped to
+    his chest. Low-angle hero shot: he fills the view at the stroke of midnight, twin silver mallets wreathed in
+    tangerine flame, a cape of raven feathers flaring behind him, pounding a thunderous drumroll that fires a spark
+    across the cobbled street with every beat. Palette for this card: electric cobalt and ultramarine blue night
+    with hot tangerine stage lamps, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81779
+- key: slime-anarkiss5-evo-s3-riot-detonation-deacon-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Detonation Drum Major L3: Deafening Crash'
+  asset: slime-city/evolutions/s3-riot-detonation-deacon@3
+  size: 832x1216
+  seed: 1703306
+  palette: cobalt
+  current_image_id: 283621
+  prompt_prose: 'A towering heavyset grown-up drum major with deep brown skin, a black velvet frock coat with tarnished
+    brass frogging, a tall black feather busby crowned with a silver moth, kohl-rimmed eyes, neo-traditional rose-and-dagger
+    tattoos up his thick neck, and a bass drum chased with brass filigree and stuffed with fireworks strapped to
+    his chest. He lands a colossal cymbal crash on two brass cymbals as wide as cart wheels, and it rolls out as
+    a ring-shaped tangerine shockwave that flattens rivals on both sides while every window across the ruined district
+    rattles, the veiled band kneeling around him in a finale of tangerine, brass and black. Palette for this card:
+    electric cobalt and ultramarine blue night with hot tangerine stage lamps, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81780
+- key: slime-anarkiss5-card-s3-riot-thermite-archangel
+  lane: krea2-card
+  entity: card-art
+  title: Thermite Trapeze Star
+  asset: slime-city/cards/s3-riot-thermite-archangel
+  size: 832x1216
+  seed: 1703307
+  palette: sepia
+  current_image_id: 283622
+  prompt_prose: 'A lithe grown-up aerialist with sharp cheekbones, a slicked platinum bob, bone-white greasepaint
+    and black winged eyeliner, a black lace and jet-bead leotard, blackwork serpent tattoos coiling both arms, and
+    huge black-feathered wings dipped in burning thermite. She hangs from a trapeze high in the smoky black velvet
+    big top in a slow arched cirque backbend, wings ablaze in white-antique brass fire, then dives through a shaft
+    of cold tobacco-brown spotlight toward a rival far below, sparks trailing like a comet tail. Palette for this
+    card: warm sepia, tobacco brown and antique brass, lit by the dusty beam of an old film projector, no violet
+    or magenta anywhere.'
+  jobs:
+    krea2-card: 81781
+- key: slime-anarkiss5-evo-s3-riot-thermite-archangel-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Thermite Trapeze Star L2: Burns Through'
+  asset: slime-city/evolutions/s3-riot-thermite-archangel@2
+  size: 832x1216
+  seed: 1703308
+  palette: sepia
+  current_image_id: 283623
+  prompt_prose: 'A lithe grown-up aerialist with sharp cheekbones, a slicked platinum bob, bone-white greasepaint
+    and black winged eyeliner, a black lace and jet-bead leotard, blackwork serpent tattoos coiling both arms, and
+    huge black-feathered wings dipped in burning thermite. Low-angle hero shot: she fills the frame wearing new
+    silver claw gauntlets, slicing her burning wings straight through a rival''s iron shield, molten antique brass
+    sparks spraying both ways across the dark ring. Palette for this card: warm sepia, tobacco brown and antique
+    brass, lit by the dusty beam of an old film projector, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81782
+- key: slime-anarkiss5-evo-s3-riot-thermite-archangel-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Thermite Trapeze Star L3: Fallen Star'
+  asset: slime-city/evolutions/s3-riot-thermite-archangel@3
+  size: 832x1216
+  seed: 1703309
+  palette: sepia
+  current_image_id: 283624
+  prompt_prose: 'A lithe grown-up aerialist with sharp cheekbones, a slicked platinum bob, bone-white greasepaint
+    and black winged eyeliner, a black lace and jet-bead leotard, blackwork serpent tattoos coiling both arms, and
+    huge black-feathered wings dipped in burning thermite. She plummets like a meteor into the ruined megacity with
+    her wings burned down to glowing skeletal frames, the impact blooming into a glowing crater three streets wide,
+    crowds on the rooftops lifting candles in awe, a finale palette of sepia, molten antique brass and black smoke.
+    Palette for this card: warm sepia, tobacco brown and antique brass, lit by the dusty beam of an old film projector,
+    no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81783
+- key: slime-anarkiss5-card-s3-riot-fusewire
+  lane: krea2-card
+  entity: card-art
+  title: Fishnet Fusewire
+  asset: slime-city/cards/s3-riot-fusewire
+  size: 832x1216
+  seed: 1703310
+  palette: violet
+  current_image_id: 283625
+  prompt_prose: 'A giant black fishnet web strung across a narrow candlelit alley behind the black velvet big top,
+    threaded with a tiny glowing magenta fuse and hung with jet beads and silver moth charms, tended by a spidery
+    grown-up contortionist in a black mesh catsuit with blackwork spiderweb tattoos across her elbows and throat.
+    A sprinting rival crashes face-first into the net and tangles, sparks crackling along the strands, while the
+    contortionist hangs folded upside down at the corner of the web, chin resting on her own heels, grinning. Palette
+    for this card: the crew colours, hot magenta and tarnished gold under cold violet spotlight shafts through stage
+    fog.'
+  jobs:
+    krea2-card: 81784
+- key: slime-anarkiss5-evo-s3-riot-fusewire-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Fishnet Fusewire L2: Caught in Fishnet'
+  asset: slime-city/evolutions/s3-riot-fusewire@2
+  size: 832x1216
+  seed: 1703311
+  palette: violet
+  current_image_id: 283626
+  prompt_prose: 'A giant black fishnet web strung across a narrow candlelit alley behind the black velvet big top,
+    threaded with a tiny glowing magenta fuse and hung with jet beads and silver moth charms, tended by a spidery
+    grown-up contortionist in a black mesh catsuit with blackwork spiderweb tattoos across her elbows and throat.
+    Low-angle shot of the net bulging toward the viewer as it wraps two rivals at once in glowing magenta strands,
+    the contortionist crawling across the mesh above them in a slow butoh crouch, candle smoke curling. Palette
+    for this card: the crew colours, hot magenta and tarnished gold under cold violet spotlight shafts through stage
+    fog.'
+  jobs:
+    krea-evolution: 81785
+- key: slime-anarkiss5-evo-s3-riot-fusewire-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Fishnet Fusewire L3: Hail of Sequins'
+  asset: slime-city/evolutions/s3-riot-fusewire@3
+  size: 832x1216
+  seed: 1703312
+  palette: violet
+  current_image_id: 283627
+  prompt_prose: 'A giant black fishnet web strung across a narrow candlelit alley behind the black velvet big top,
+    threaded with a tiny glowing magenta fuse and hung with jet beads and silver moth charms, tended by a spidery
+    grown-up contortionist in a black mesh catsuit with blackwork spiderweb tattoos across her elbows and throat.
+    The web now spans the alley like a cathedral window, and the fuse reaches its heart: the sky above bursts into
+    a hail of burning gold sequins raining down on every rival, the contortionist poised at the center of the glowing
+    net like a queen spider. Palette for this card: the crew colours, hot magenta and tarnished gold under cold
+    violet spotlight shafts through stage fog.'
+  jobs:
+    krea-evolution: 81786
+- key: slime-anarkiss5-card-s3-riot-posthumous-saint
+  lane: krea2-card
+  entity: card-art
+  title: Curtain-Call Medal
+  asset: slime-city/cards/s3-riot-posthumous-saint
+  size: 832x1216
+  seed: 1703313
+  palette: absinthe
+  current_image_id: 283628
+  prompt_prose: 'A heavy tarnished brass star-shaped medal on an oxblood and hot absinthe-green velvet ribbon, pinned
+    to the lapel of a silver-haired grown-up veteran showman in his seventies with weathered tan skin, a black velvet
+    tailcoat over a lace jabot, faded blackwork swallow tattoos on his knuckles and throat, and a dramatic smudge
+    of kohl. The medal glows as he takes a deep final bow under a single cold spotlight, black roses landing at
+    his feet, the heavy oxblood velvet curtain beginning to close behind him. Palette for this card: absinthe green,
+    bottle green and brass, lit by flickering green-glass gas lamps in a smoky backstage bar, no violet or magenta
+    anywhere.'
+  jobs:
+    krea2-card: 81787
+- key: slime-anarkiss5-evo-s3-riot-posthumous-saint-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Curtain-Call Medal L2: Burning Ribbon'
+  asset: slime-city/evolutions/s3-riot-posthumous-saint@2
+  size: 832x1216
+  seed: 1703314
+  palette: absinthe
+  current_image_id: 283629
+  prompt_prose: 'A heavy tarnished brass star-shaped medal on an oxblood and hot absinthe-green velvet ribbon, pinned
+    to the lapel of a silver-haired grown-up veteran showman in his seventies with weathered tan skin, a black velvet
+    tailcoat over a lace jabot, faded blackwork swallow tattoos on his knuckles and throat, and a dramatic smudge
+    of kohl. Low-angle hero shot: the medal catches absinthe-green fire as he sinks into a grand theatrical swoon,
+    one arm flung back, flames licking up the ribbon and across the rivals beside him. Palette for this card: absinthe
+    green, bottle green and brass, lit by flickering green-glass gas lamps in a smoky backstage bar, no violet or
+    magenta anywhere.'
+  jobs:
+    krea-evolution: 81788
+- key: slime-anarkiss5-evo-s3-riot-posthumous-saint-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Curtain-Call Medal L3: Legend of the Big Top'
+  asset: slime-city/evolutions/s3-riot-posthumous-saint@3
+  size: 832x1216
+  seed: 1703315
+  palette: absinthe
+  current_image_id: 283630
+  prompt_prose: 'A heavy tarnished brass star-shaped medal on an oxblood and hot absinthe-green velvet ribbon, pinned
+    to the lapel of a silver-haired grown-up veteran showman in his seventies with weathered tan skin, a black velvet
+    tailcoat over a lace jabot, faded blackwork swallow tattoos on his knuckles and throat, and a dramatic smudge
+    of kohl. The medal floats enormous and glowing over the black velvet big top like a second moon, and the whole
+    crew rises behind it in a burst of absinthe-green and brass fire, his silhouette taking one last bow at its
+    center as the midnight crowd below throws black roses. Palette for this card: absinthe green, bottle green and
+    brass, lit by flickering green-glass gas lamps in a smoky backstage bar, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81789
+- key: slime-anarkiss5-card-s2-riot-homemade-bottle-rocket
+  lane: krea2-card
+  entity: card-art
+  title: Fire the Cannonball
+  asset: slime-city/cards/s2-riot-homemade-bottle-rocket
+  size: 832x1216
+  seed: 1703316
+  palette: scarlet
+  current_image_id: 283631
+  prompt_prose: 'A broad-shouldered muscular grown-up human cannonball with brown skin and a shaved head tattooed
+    with a blackwork sunburst, a brass lame jumpsuit cut with black lace panels, black lipstick, glam lightning-bolt
+    eye makeup, and a black patent helmet ringed with rhinestones. She shoots out of a battered black cannon chased
+    with brass filigree before the drumroll ends, fists forward, streaking across the smoky big top at a single
+    rival, a tiny safety net glimmering far in the background under one spotlight. Palette for this card: scarlet,
+    crimson and ink black, drenched in red darkroom light with inky shadows, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81790
+- key: slime-anarkiss5-evo-s2-riot-homemade-bottle-rocket-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Fire the Cannonball L2: Second Barrel'
+  asset: slime-city/evolutions/s2-riot-homemade-bottle-rocket@2
+  size: 832x1216
+  seed: 1703317
+  palette: scarlet
+  current_image_id: 283632
+  prompt_prose: 'A broad-shouldered muscular grown-up human cannonball with brown skin and a shaved head tattooed
+    with a blackwork sunburst, a brass lame jumpsuit cut with black lace panels, black lipstick, glam lightning-bolt
+    eye makeup, and a black patent helmet ringed with rhinestones. Low-angle hero shot: a second, larger cannon
+    shaped like a coiled iron serpent fires behind the first, and she flies twice as far over the ruined megacity
+    on a long scarlet smoke trail, grinning into the wind. Palette for this card: scarlet, crimson and ink black,
+    drenched in red darkroom light with inky shadows, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81791
+- key: slime-anarkiss5-evo-s2-riot-homemade-bottle-rocket-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Fire the Cannonball L3: Over the Net'
+  asset: slime-city/evolutions/s2-riot-homemade-bottle-rocket@3
+  size: 832x1216
+  seed: 1703318
+  palette: scarlet
+  current_image_id: 283633
+  prompt_prose: 'A broad-shouldered muscular grown-up human cannonball with brown skin and a shaved head tattooed
+    with a blackwork sunburst, a brass lame jumpsuit cut with black lace panels, black lipstick, glam lightning-bolt
+    eye makeup, and a black patent helmet ringed with rhinestones. She overshoots the net completely, a brass comet
+    arcing over the moonlit ruined skyline toward a rival boss''s tower, while the serpent cannon''s mouth glows
+    and smokes far below and crowds on every rooftop crane their necks to follow her. Palette for this card: scarlet,
+    crimson and ink black, drenched in red darkroom light with inky shadows, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81792
+- key: slime-anarkiss5-card-rat
+  lane: krea2-card
+  entity: card-art
+  title: Glitter Rat
+  asset: slime-city/cards/rat
+  size: 832x1216
+  seed: 1703319
+  palette: dawn
+  current_image_id: 283634
+  prompt_prose: 'A scrappy grown-up sewer rat performer standing upright, sleek black fur dusted with pale gold
+    glitter, a bone-white greasepainted face with smudged black kohl eyes, tiny blackwork moth tattoos on its bare
+    pink ears, a hot pale peach sequin vest over a torn black lace ruff, and a long tail lit like a fuse. It crowd-surfs
+    over a roaring midnight audience of goths in velvet and lace on a sea of raised hands, cheeks puffed around
+    two fizzing pale gold sparklers and every tooth bared in a grin. Palette for this card: pale peach, dove grey
+    and pale gold, lit by soft pearly dawn mist after an all-night show, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81793
+- key: slime-anarkiss5-evo-rat-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Glitter Rat L2: Chorus of Rats'
+  asset: slime-city/evolutions/rat@2
+  size: 832x1216
+  seed: 1703320
+  palette: dawn
+  current_image_id: 283635
+  prompt_prose: 'A scrappy grown-up sewer rat performer standing upright, sleek black fur dusted with pale gold
+    glitter, a bone-white greasepainted face with smudged black kohl eyes, tiny blackwork moth tattoos on its bare
+    pink ears, a hot pale peach sequin vest over a torn black lace ruff, and a long tail lit like a fuse. Low-angle
+    hero shot: he fills the view on the front-row railing, sparklers blazing, leading a slinking procession of three
+    glitter rats in black lace ruffs, each bigger and more sequined than the last, as the rat behind him pops in
+    a puff of pale gold glitter and the crowd shrieks. Palette for this card: pale peach, dove grey and pale gold,
+    lit by soft pearly dawn mist after an all-night show, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81794
+- key: slime-anarkiss5-evo-rat-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Glitter Rat L3: Rat King Finale'
+  asset: slime-city/evolutions/rat@3
+  size: 832x1216
+  seed: 1703321
+  palette: dawn
+  current_image_id: 283636
+  prompt_prose: 'A scrappy grown-up sewer rat performer standing upright, sleek black fur dusted with pale gold
+    glitter, a bone-white greasepainted face with smudged black kohl eyes, tiny blackwork moth tattoos on its bare
+    pink ears, a hot pale peach sequin vest over a torn black lace ruff, and a long tail lit like a fuse. He is
+    now a towering rat king made of a hundred glittering ruffed rats stacked shoulder to shoulder, all crowned in
+    sparklers, taller than the big top''s center pole, pale gold firework bursts blasting from his flanks into a
+    line of rival fighters tumbling back across the stage while the whole district roars. Palette for this card:
+    pale peach, dove grey and pale gold, lit by soft pearly dawn mist after an all-night show, no violet or magenta
+    anywhere.'
+  jobs:
+    krea-evolution: 81795
+- key: slime-anarkiss5-card-firestorm
+  lane: krea2-card
+  entity: card-art
+  title: Unrehearsed Pyro Cue
+  asset: slime-city/cards/firestorm
+  size: 832x1216
+  seed: 1703322
+  palette: rose
+  current_image_id: 283637
+  prompt_prose: 'A frantic plus-size grown-up lighting technician with pale freckled skin, a towering teased black
+    deathrock mohawk, a black lace crop top and fingerless velvet gloves, blackwork rose-and-flame sleeves on both
+    arms, and a champagne gold rhinestone headset, at a battered brass lighting desk crowded with dripping candles.
+    They slam the wrong lever and set off blush-rose and wine-red flame columns at random across the stage; a line
+    of butoh dancers in white body paint arches backward mid-pose, one dancer''s black feather boa smokes, and the
+    technician beams as though it were planned. Palette for this card: blush rose, wine red and champagne gold,
+    lit by the warm bulbs of a backstage vanity mirror, no violet anywhere.'
+  jobs:
+    krea2-card: 81796
+- key: slime-anarkiss5-evo-firestorm-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Unrehearsed Pyro Cue L2: Second Take'
+  asset: slime-city/evolutions/firestorm@2
+  size: 832x1216
+  seed: 1703323
+  palette: rose
+  current_image_id: 283638
+  prompt_prose: 'A frantic plus-size grown-up lighting technician with pale freckled skin, a towering teased black
+    deathrock mohawk, a black lace crop top and fingerless velvet gloves, blackwork rose-and-flame sleeves on both
+    arms, and a champagne gold rhinestone headset, at a battered brass lighting desk crowded with dripping candles.
+    Low-angle hero shot: the desk is now a towering gothic brass console with two giant levers, and the technician
+    yanks the second lever after a fizzled first try, a roaring blush-rose flame column bursting right under a rival''s
+    boots while a sputtering wine-red puff dies beside it. Palette for this card: blush rose, wine red and champagne
+    gold, lit by the warm bulbs of a backstage vanity mirror, no violet anywhere.'
+  jobs:
+    krea-evolution: 81797
+- key: slime-anarkiss5-evo-firestorm-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Unrehearsed Pyro Cue L3: Whole Rig Goes Up'
+  asset: slime-city/evolutions/firestorm@3
+  size: 832x1216
+  seed: 1703324
+  palette: rose
+  current_image_id: 283639
+  prompt_prose: 'A frantic plus-size grown-up lighting technician with pale freckled skin, a towering teased black
+    deathrock mohawk, a black lace crop top and fingerless velvet gloves, blackwork rose-and-flame sleeves on both
+    arms, and a champagne gold rhinestone headset, at a battered brass lighting desk crowded with dripping candles.
+    The entire stage rig erupts: a hundred flame columns roar skyward in a crown of blush-rose and champagne gold
+    around the technician, who now stands giant atop the console, flames scorching the rival crew and singeing the
+    butoh dancers'' boas, the ruined skyline glowing behind like a midnight festival. Palette for this card: blush
+    rose, wine red and champagne gold, lit by the warm bulbs of a backstage vanity mirror, no violet anywhere.'
+  jobs:
+    krea-evolution: 81798
+- key: slime-anarkiss5-card-fusevest
+  lane: krea2-card
+  entity: card-art
+  title: Sparkler Corset
+  asset: slime-city/cards/fusevest
+  size: 832x1216
+  seed: 1703325
+  palette: jade
+  current_image_id: 283640
+  prompt_prose: 'A black lace and velvet corset with tarnished gold leaf sequin panels and forty lit sparklers sewn
+    into its boning like a crown of fire, worn by a tall broad-shouldered curvy grown-up glam diva with deep brown
+    skin, a shaved head, black lightning-bolt eye makeup, oxblood lipstick and ornamental blackwork filigree tattoos
+    across her shoulders and collarbones. She strikes a hip-out pose in the candlelit wings, every sparkler hissing
+    gold leaf, while fellow performers in white greasepaint and mourning veils lean back in admiration and alarm.
+    Palette for this card: jade green, vermilion and black lacquer, lit by paper lanterns swaying overhead, no violet
+    or magenta anywhere.'
+  jobs:
+    krea2-card: 81799
+- key: slime-anarkiss5-evo-fusevest-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Sparkler Corset L2: Short Fuse'
+  asset: slime-city/evolutions/fusevest@2
+  size: 832x1216
+  seed: 1703326
+  palette: jade
+  current_image_id: 283641
+  prompt_prose: 'A black lace and velvet corset with tarnished gold leaf sequin panels and forty lit sparklers sewn
+    into its boning like a crown of fire, worn by a tall broad-shouldered curvy grown-up glam diva with deep brown
+    skin, a shaved head, black lightning-bolt eye makeup, oxblood lipstick and ornamental blackwork filigree tattoos
+    across her shoulders and collarbones. Low-angle hero shot: she fills the view mid-strut toward the rivals in
+    towering black platform boots, the sparklers spitting long gold leaf sparks in every direction, as a rival beside
+    her leaps back with his coat tails smoking. Palette for this card: jade green, vermilion and black lacquer,
+    lit by paper lanterns swaying overhead, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81800
+- key: slime-anarkiss5-evo-fusevest-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Sparkler Corset L3: Grand Finale Corset'
+  asset: slime-city/evolutions/fusevest@3
+  size: 832x1216
+  seed: 1703327
+  palette: jade
+  current_image_id: 283642
+  prompt_prose: 'A black lace and velvet corset with tarnished gold leaf sequin panels and forty lit sparklers sewn
+    into its boning like a crown of fire, worn by a tall broad-shouldered curvy grown-up glam diva with deep brown
+    skin, a shaved head, black lightning-bolt eye makeup, oxblood lipstick and ornamental blackwork filigree tattoos
+    across her shoulders and collarbones. The corset erupts into a towering fountain of gold leaf sparks taller
+    than the black velvet big top, the diva at its heart striking her final pose, glittering embers raining onto
+    every rival and singeing her cheering bandmates'' black feather boas while the whole ruined district lights
+    up below. Palette for this card: jade green, vermilion and black lacquer, lit by paper lanterns swaying overhead,
+    no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81801
+- key: slime-anarkiss5-card-s3-riot-stolen-detonator
+  lane: krea2-card
+  entity: card-art
+  title: Ringmaster's Plunger
+  asset: slime-city/cards/s3-riot-stolen-detonator
+  size: 832x1216
+  seed: 1703328
+  palette: ember
+  current_image_id: 283643
+  prompt_prose: 'An ornate brass detonator plunger box chased with copper filigree moths and fitted with a black
+    lace garter strap, in the hands of a sly grown-up sideshow pickpocket with olive skin, a long black velvet coat,
+    a veiled black top hat and blackwork serpent tattoos curling down both hands. Mid-number, the pickpocket slips
+    the plunger off the garter of a tall corseted goth ringmistress in a mourning veil, then straps a ticking charge
+    onto a grinning tattooed teammate, all of it caught in one smoky spotlight. Palette for this card: ember orange,
+    copper and soot black, lit by roaring firelight and drifting sparks, no violet or magenta anywhere.'
+  jobs:
+    krea2-card: 81802
+- key: slime-anarkiss5-evo-s3-riot-stolen-detonator-l2
+  lane: krea-evolution
+  entity: card-art
+  title: 'Ringmaster''s Plunger L2: Hot-Wired'
+  asset: slime-city/evolutions/s3-riot-stolen-detonator@2
+  size: 832x1216
+  seed: 1703329
+  palette: ember
+  current_image_id: 283644
+  prompt_prose: 'An ornate brass detonator plunger box chased with copper filigree moths and fitted with a black
+    lace garter strap, in the hands of a sly grown-up sideshow pickpocket with olive skin, a long black velvet coat,
+    a veiled black top hat and blackwork serpent tattoos curling down both hands. Low-angle hero shot: the plunger
+    crackles with smoky amber cables hot-wired into it, coiling up to a teammate whose blackwork tattoos now glow
+    ember-orange with stolen power, the pickpocket''s grin lit from below. Palette for this card: ember orange,
+    copper and soot black, lit by roaring firelight and drifting sparks, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81803
+- key: slime-anarkiss5-evo-s3-riot-stolen-detonator-l3
+  lane: krea-evolution
+  entity: card-art
+  title: 'Ringmaster''s Plunger L3: Strap One On Everyone'
+  asset: slime-city/evolutions/s3-riot-stolen-detonator@3
+  size: 832x1216
+  seed: 1703330
+  palette: ember
+  current_image_id: 283645
+  prompt_prose: 'An ornate brass detonator plunger box chased with copper filigree moths and fitted with a black
+    lace garter strap, in the hands of a sly grown-up sideshow pickpocket with olive skin, a long black velvet coat,
+    a veiled black top hat and blackwork serpent tattoos curling down both hands. The plunger is wired to the whole
+    troupe lined up in a row across the ring, a butoh dancer, an aerialist, a strongwoman and a contortionist, each
+    grinning with a glowing charge strapped on, every cable converging into the pickpocket''s hands in a finale
+    glow of ember-orange and copper. Palette for this card: ember orange, copper and soot black, lit by roaring
+    firelight and drifting sparks, no violet or magenta anywhere.'
+  jobs:
+    krea-evolution: 81804
+- key: slime-anarkiss5-evo-s3-riot-stolen-detonator-l3b
+  lane: krea-evolution
+  entity: card-art
+  title: 'Ringmaster''s Plunger L3B: Press the Plunger'
+  asset: slime-city/evolutions/s3-riot-stolen-detonator@3b
+  size: 832x1216
+  seed: 1703331
+  palette: ember
+  current_image_id: 283646
+  prompt_prose: 'An ornate brass detonator plunger box chased with copper filigree moths and fitted with a black
+    lace garter strap, in the hands of a sly grown-up sideshow pickpocket with olive skin, a long black velvet coat,
+    a veiled black top hat and blackwork serpent tattoos curling down both hands. The pickpocket slams the plunger
+    down with both tattooed hands, and a column of ember-orange fire blasts straight down the ruined street ahead,
+    black smoke rolling, rivals hurled into the air, the veiled top hat flying off in the shockwave. Palette for
+    this card: ember orange, copper and soot black, lit by roaring firelight and drifting sparks, no violet or magenta
+    anywhere.'
+  jobs:
+    krea-evolution: 81805
