@@ -115,8 +115,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Build constructed deck builder and optional draft"
-    status: ready
-    updated: '2026-12-07T22:40:00Z'
+    status: claimed
+    updated: '2026-12-07T23:35:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -147,6 +147,9 @@ tasks:
       KR commit 498677756b601620993b81a775d6329350837c80 wires private online Standard and Compact draft lobby, match inbox, invitation lifecycle, art-led private draft picks, server-projected board and card hand, effect/target and discard selection, move confirmation, resign/rematch and polling into admin launcher. Existing server canonical legal actions remain authoritative. Follow-up KR commit 4189456d8f805d89ded49aef3a5fa774c645f186 adds an unlisted, authenticated membership-verified invitation route, copyable invite link, account-switch invalidation and stable move selection across same-revision polling. Partial t-006; CI, rendered QA, saved preset network lobby and invited-player artwork verification remain. No deployment or public release. Return ready after verified merge.
 
       KR #6792 merged 031077409e08240fbbb4d68dccd43918a2ca8540; six exact-head workflows plus branch janitor completed successfully. Private online draft and battle console and dynamic authenticated invitation route delivered. Online saved preset setup, invited-player artwork and rendered QA remain; return ready.
+    owner: worker
+    claimed_by: 20261207T233500Z-checkmate-chaos-t006-7c2d8e4a
+    claimed_at: '2026-12-07T23:35:00Z'
   - id: t-007
     milestone: m2
     title: "Test card mechanics and deck balance"

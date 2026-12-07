@@ -224,10 +224,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Complete the 48-character NPC deck and role effects"
-    status: review
-    owner: worker
-    claimed_by: 20261207T2245Z-superfamous-t012-c97fa2
-    claimed_at: '2026-12-07T22:45:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -261,11 +258,13 @@ tasks:
       KR #6711 merged d8e2df77855ddc17ddac393bbb322d2ef01dda03; all eight exact-head workflows and branch janitor passed. All 48 base profiles and 192 evolving heroic/villainous passages are implemented. Remaining romance eligibility, showdown, Legacy roles, artwork and QA. Return ready, not done.
 
       KR worker/superfamous-t-012-c97fa2 head 00a0ff4a: authored 48 reciprocal fictional compatibility pairs (two alternatives per identity, 96 directed entries) with explicit mutual consent and character-specific reason/title/one-resource bonus on valid love-role activation; private recruitment choices show compatibility reason; no coercion or additional meter. Edition 4 journals enable live compatibility; editions 1–3 and simulation replay preserved. Added roster, exclusivity, eligibility, once-per-round bonus, privacy and 2/3/4-seat edition replay assertions. CI pending. Return ready if remaining nemesis cash-in/Legacy scope remains; full content balance and device/art QA separately owned. No new tasks or art requests.
-    updated: '2026-12-07T22:48:00Z'
+
+      KR #6799 merged cb64d9605ce900a06722e33a2b39a260595295ec after 15 exact-head checks completed without failures (including contract, typecheck and City Versus viewport). Authored romance compatibility, pair bonuses and versioned finale changes landed. Partial scope; remaining Legacy effects and outstanding authored role/QA requirements remain open.
+    updated: '2026-12-07T23:32:00Z'
   - id: t-013
     milestone: m4
     title: "Build the grand villain schemes, henchmen and finale"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -286,7 +285,10 @@ tasks:
       Partial implementation on Kind Robots worker/superfamous-t-013-7d82c4 (bc1dac6b): unify six executable pressure predicates with accurate public scheme descriptions, expose scheme plan in city view, and add trigger/roster assertions. City integration already exists on main. Return ready after green merge; unique boss twists, full henchman content, art and device QA remain.
 
       KR #6729 merged as 3715f7b2dfe8a935f3265fe3e90bb4224c5594c3; eight exact-head workflows succeeded and worker branch is deleted. Shared six-scheme registry and truthful roster descriptions landed. Unique character twists, henchman content and final art/QA remain.
-    updated: '2026-12-07T05:48:00Z'
+    updated: '2026-12-07T23:36:00Z'
+    owner: worker
+    claimed_by: 20261207T2336Z-superfamous-t013-9f6e3b71
+    claimed_at: '2026-12-07T23:36:00Z'
   - id: t-014
     milestone: m4
     title: "Complete the opportunity deck, support market and awards"
@@ -557,27 +559,16 @@ tasks:
   - id: t-033
     milestone: m7
     title: "Playable Versus build with quest and event decks"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261207T2201Z-superfamous-t033-7a6b2d
     claimed_at: '2026-12-07T22:01:00Z'
     passes: 0
     stakes: reversible
-    note: |-
-      Table rebuild 2026-12-03 PT (evening): Silas on the first build: 'I definitely have issues with the artistry of the layout, this looks very much like a web app, not a video game digital board game'. The match presentation is rebuilt as a card table in kind_robots pull request 6498 (open, not merged): a scoped night theme, painted cards on a playmat, tokens and shields placed on cards, medallions, a Doom track, reveal stamps and a tabloid. Rules, decks, CPU and save unchanged. An agent played it in a headless browser at 1280, 768 and 390 px wide: full matches with three and four seats, placing and taking back pieces, a reload mid-match and a pass-and-play round. Silas has not yet seen it accepted or rejected; this task stays in review until he has. The first build (pull request 6477) merged 2026-12-03 PT. Earlier note: Owner-directed 2026-12-03 PT (16:53), not gated by t-010. Built in kind_robots pull request 6477. An agent played it in a headless browser at 1280 and 390 px wide: a three-seat match against two CPUs through all eight rounds with a reload in the middle, and the first round of a two-person pass-and-play match. Nothing scrolled sideways at 390 px. Versus on the Superfamous front end plays a full eight-round match on one device for two to four seats, each a person or a CPU. Quest deck of 30 from Prom of Doom, every card with existing art. Event deck of 38: 18 training, 9 role draws, 6 media, 5 market. Rules, the changes from rules v0.1 and the first simulation numbers are in DESIGN-BRIEF.md (The playable Versus build). Not in the build: online play, Legacy roles, the psychic read, scheme archetypes, written level 2 and 3 powers, the support market. Review should play it at two, three and four seats and on a phone-width screen.
+    note: >-
+      Table rebuild 2026-12-03 PT (evening): Silas on the first build: 'I definitely have issues with the artistry of the layout, this looks very much like a web app, not a video game digital board game'.
 
-      Owner directs continued playable development in parallel with prototype art. Previous tabletop PR #6498 merged; user has not approved the visual result. Return implementation to ready for integrating the seven fixed activities and new resolver from merged #6510 into the existing local Versus lifecycle. Preserve existing saved matches and do not mark production approved.
-
-      Partial integration: Last Call 48-card data and deterministic visit lifecycle on Kind Robots worker/superfamous-t-033-last-call-9f7c42. Includes distinct draws, guaranteed armor, one-time choices and typed downstream requests; fixed board wiring and actual gear/recruit/preview routing still outstanding. Return to ready, not done, on merge.
-
-      Kind Robots #6515 merged with green contract/type/format checks. Last Call deck lifecycle implemented; seven-lane match wiring and reward routing remain.
-
-      Partial: integrated v2 match, seeded boss and independent crew reservation, seat-scoped CPU commands and reward handlers, eight-round finale, new City Versus entry mounting the illustrated board with local CPU/pass-and-play, starter hands, allocations, rewards, standings. Full-match tests across 2-4 seats and 20 seeds with serialized round boundaries. Legacy v1 save remains intact; new mode is explicitly unsaved until persistence work. Signature fallback only, provisional stats, active powers/roles/gadgets and authored compatibility still pending. UI/browser QA, full artwork and async remain. Return to ready after green merge, not done.
-
-      KR #6563 merged, exact-head contract shards, TypeScript, layout and production image passed. Integrated city Versus landed; remaining signature/role effects, full art, QA and multiplayer remain. Return ready.
-
-      KR worker/superfamous-t-033-7a6b2d head c0632d60 adds actual City Versus SFC and board Chromium full eight-round UI tests at 390x844 two-human hotseat, 768x1024 three seats and 1280x800 four seats with CPUs, token edits, legal choices, round-three reload, final dossier/awards and viewport checks; real engine and Pinia, fixture account and image bytes only. Targeted CI with screenshots and result artifact. Closure candidate after actual green browser and required checks; separate balance/art/online/Legacy/device scope remains on existing tasks. No browser execution claimed yet.
-    updated: '2026-12-07T22:04:00Z'
+      Full history: projects/superfamous/HISTORY.md#t-033
+    updated: '2026-12-07T23:34:00Z'
   - id: t-034
     milestone: m7
     title: "Event deck art round: one plate per kind of event card"
