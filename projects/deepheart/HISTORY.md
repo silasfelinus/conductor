@@ -410,3 +410,18 @@ Final KR #6727 merged c529ed4dd0035b28e428c99aae478849ba1b0f6b after all ten fin
 Replace the single-hero 10-card starter (today 3 strike, 2 ward, 3 coin plus two cards, so delvers differ by two cards) with a two-delver crew draft; each delver contributes five cards shaped by role with one signature card. New content version; keep old versions replayable. CPU drafts legally; Versus delvers stay unique. Draft screen shows each delver's five cards, faces uncropped. Rules: MULTIPLAYER-BRIEF.md "Owner direction: one coherent delve".
 Done 2026-12-07: kind_robots#6738 merged (c93636fa). Versus content delve-competitive-4: snake draft of two unique delvers per seat; each of 12 delvers brings four role-shaped cards plus a signature card (existing art); older content versions replay unchanged; CPU drafts legally, preferring a partner of a different role; draft cards list the delver's five cards. Solo Delve unchanged (t-031).
 <!-- note:end t-029 -->
+
+## t-028 — Minimal front door: title art header, Versus / Solo Delve / Collections, admin hub, working Forget progress
+
+<!-- note:begin t-028 -->
+Silas 2026-12-06 PT opening-screen notes. KR #6737: header wordmark (titleArt) opens nav, settings gear in header tools, Playbook Kit minimal-chrome (no Classic meters or pane tabs), title is Versus / Solo Delve / Collections, Versus seat screen merges CPU and online, Collections screen, admin-only hub (deck review, art bible, art slots, art queue, retired Classic), Forget progress clears chronicle/slots/mode saves, delver portraits crop to the face. Close after verified merge.
+KR #6737 merged bdf82f9c0b8256d087d8491e59a9fb4fd095b190 with auto-merge after required checks. Solo Delve then left the title per Silas 2026-12-07 (t-035).
+<!-- note:end t-028 -->
+
+## t-034 — Silas: confirm or redirect the one-loop rules
+
+<!-- note:begin t-034 -->
+FOR SILAS: soft checkpoint, nothing is blocked on it. Three calls in MULTIPLAYER-BRIEF.md "Owner direction: one coherent delve": (1) Solo Delve becomes the same table with no rivals, replacing the Slay the Spire route; (2) XP is dropped and evolving a card is bought with gold; (3) renown is kept as tokens, not deck-clogging cards. t-029 and t-030 proceed meanwhile.
+Gate re-triage 2026-12-07: re-checked MULTIPLAYER-BRIEF.md one-coherent-delve rules (crew of two, gold-bought evolution, renown tokens). Proposal is written and reversible, posed 2026-12-06, so the 7-day default-recommendation window has not elapsed; t-029 is ready and proceeds meanwhile. If no answer by 2026-12-13, adopt the proposal and return this to done.
+Answered by Silas in session 2026-12-07 PT: (1) no Solo on the same table; kill Solo Delve, single matches only for now; (2) drop XP; (3) renown comes from cards you gain and keep, and those cards must also do something when played: a defeated monster adds a card worth renown with a play benefit, so fighting stays the main loop. Recorded as t-035 and t-036.
+<!-- note:end t-034 -->
