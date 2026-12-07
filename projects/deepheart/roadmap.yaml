@@ -10,6 +10,7 @@ notes_from_silas: |
   Silas, 2026-11-16 PT: New dungeon crawler project game. User can delve into a three layer dungeon with one or more companions. Traditional dungeon dwelling aesthetic. Romance options depending on party. Presets with romances and supports, romanceable or not, should encompass the majority of the variety, start with 50 or so players and companions, then try to optimize based on special combinations, roles, etc. include rooms based on puzzles, simple treasures, combats, choice rooms with special endings, etc. / To confirm and align: all our games should have a GitHub project issue, which functions as the roadmap, and this project will start on kind robots as high priority. The goal is to fully complete it, including art and everything, at which point it will be marked as ready for human testing, and then swapped to playtest mode on kind robots with normal priority. For now though, like all our games, we want: achievements, save load, art first design, front end, multiple endings, scrapbook like system, multiple characters, etc
   2026-12-04 PT: Owner requested a multiplayer Dominion-like dungeon deckbuilder with hand combat, buying/evolving decks, deeper floors and loot/XP competition, plus a separate Slay the Spire-inspired solo run sharing card evolution. Keep the existing Classic Solo experience. Seed varied characters, monsters and events. Reuse the Space Couch shared multiplayer foundation. See MULTIPLAYER-BRIEF.md. New finite development phase; no removal of original progress.
   Owner clarification (2026-12-04 PT): Asynchronous play with CPU and/or humans and strong art-first play design are core requirements, not optional polish. Every online match supports any valid mixture of human and CPU seats, including one human plus CPUs. Durable turn state and turn inbox distinguish your turn/waiting/finished; CPU turns advance without requiring another human online; save after every accepted action and resume across devices/days. Show a concise visual recap of missed actions, then the next legal choices; never require all participants online simultaneously. The first playable board is an art-led single-screen game, not a web-app layout. Use original delivered painted assets, large readable art-led game pieces and controls, no SVG art, clipping or page scroll; verify phone/tablet/desktop. Design and verify this from the first playable slice.
+  2026-12-06 PT (after the playtest handoff, verbatim): "The entire gameplay loop is confused. This is supposed to be a dominion style drafting game, but I think the memo changed. We should be picking a crew which gives us a starting deck, but we started with 4 crew and I think 2 is sharper. Then each crew members gets five starter cards. Then there should be a collection of cards to purchase to upgrade your deck, and monsters to fight to get treasure. And renown, Cards are added to the deck as you progress, with increasingly difficult challenges. Help make this all make sense!" Also: "We can ditch the classic solo. Versus delve and online are the same, you can choose humans or cpus, the next screen should handle that, the vs mode should be first link. Then solo delve, then collections" ; "the settings button should be among the icons at top. None of the bottom two lines of text should exist" ; "Forget progress in settings doesn't work. Character selection is odd, and character images are cut off." ; "Art bible should be a conditional link to admin, only shown if I am admin. It should include more than art portal though." Rules proposal and diagnosis: MULTIPLAYER-BRIEF.md, "Owner direction: one coherent delve". Reopened for milestone m8.
 # Playtest-readiness requirements: docs/agents/main-game-standard.md (project acceptance ownership).
 
 milestones:
@@ -41,6 +42,10 @@ milestones:
     title: "Content, balance and playtest readiness"
     weight: 15
     status: done
+  - id: m8
+    title: "One coherent delve: crew draft, one Dominion table, Versus and Solo on the same rules"
+    weight: 25
+    status: active
 tasks:
   - id: t-001
     milestone: m1
@@ -435,3 +440,103 @@ tasks:
       Require asynchronous mixed-seat tests and art-first viewport verification before playtest.
 
       Full history: projects/deepheart/HISTORY.md#t-027
+
+  - id: t-028
+    milestone: m8
+    title: "Minimal front door: title art header, Versus / Solo Delve / Collections, admin hub, working Forget progress"
+    status: review
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    source: silas-2026-12-06
+    implementation_pr: 'silasfelinus/kind_robots#6737'
+    claimed_by: 20261207T050000Z-deepheart-t028-sleepy-davinci
+    claimed_at: '2026-12-07T05:00:00Z'
+    updated: '2026-12-07T06:30:00Z'
+    note: >-
+      Silas 2026-12-06 PT opening-screen notes. KR #6737: header wordmark (titleArt) opens nav, settings gear in header tools,
+      Playbook Kit minimal-chrome (no Classic meters or pane tabs), title is Versus / Solo Delve / Collections, Versus seat screen
+      merges CPU and online, Collections screen, admin-only hub (deck review, art bible, art slots, art queue, retired Classic),
+      Forget progress clears chronicle/slots/mode saves, delver portraits crop to the face. Close after verified merge.
+
+  - id: t-029
+    milestone: m8
+    title: "Crew of two: draft two delvers, five role-shaped starter cards each, as the 10-card starting deck"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    source: silas-2026-12-06
+    note: >-
+      Replace the single-hero 10-card starter (today 3 strike, 2 ward, 3 coin plus two cards, so delvers differ by two cards) with a
+      two-delver crew draft; each delver contributes five cards shaped by role with one signature card. New content version; keep old
+      versions replayable. CPU drafts legally; Versus delvers stay unique. Draft screen shows each delver's five cards, faces uncropped.
+      Rules: MULTIPLAYER-BRIEF.md "Owner direction: one coherent delve".
+
+  - id: t-030
+    milestone: m8
+    title: "One Dominion table: hand, market row, monster row and rivals on one screen, renown as the score"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-029]
+    source: silas-2026-12-06
+    note: >-
+      The current board lists hand, market, monsters and rooms as one paged strip of five choices with text meters and daisyUI
+      buttons; the market is invisible outside the buy phase. Build the table: monster row and rooms in the dungeon, market row
+      always visible, player hand at the bottom, rival crews and renown along the side, deck/discard piles. Replace loot+XP points with
+      renown; evolution is bought with gold (one currency). Art-led, no paging or page scroll, verified at 390/768/1440 px.
+
+  - id: t-031
+    milestone: m8
+    title: "Solo Delve on the same table: you against the dungeon, Hollow King before the lanterns run out"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-030]
+    source: silas-2026-12-06
+    note: >-
+      Replace the Slay the Spire route map with the shared table and rules, no rivals, a round cap and renown score. Keep the old
+      solo saves resumable or retire them with a clear message. If t-034 redirects, follow Silas's answer.
+
+  - id: t-032
+    milestone: m8
+    title: "Re-home Classic-only achievements and quests to the deckbuilder; retire Classic Solo from player paths"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-029]
+    source: silas-2026-12-06
+    note: >-
+      20 of 23 Deepheart achievements and 13 of 21 quests are earned only in Classic Solo, which is now reachable only from Admin.
+      Give each an equivalent deckbuilder trigger (crew pairs, bosses, renown, layers, collections) keeping codes and earned records,
+      or retire it with Silas's say-so. Keep Classic code and saves for reference.
+
+  - id: t-033
+    milestone: m8
+    title: "Art canon audit: replace remaining human-style scrapbook and moment paintings with anthro Krea 2 art"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    source: silas-2026-12-06
+    note: >-
+      Found while building Collections: moment:campfire, moment:first-fight and moment:duo still show pre-anthro human delvers,
+      although t-018 closed as canon-consistent. Audit every moment, scene and support plate in renderedArt.ts against the anthro
+      canon, queue Krea 2 replacements in a ledger, verify delivery and rebind.
+
+  - id: t-034
+    milestone: m8
+    title: "Silas: confirm or redirect the one-loop rules"
+    status: needs-human
+    soft_gate: true
+    owner: null
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    source: silas-2026-12-06
+    note: >-
+      FOR SILAS: soft checkpoint, nothing is blocked on it. Three calls in MULTIPLAYER-BRIEF.md "Owner direction: one coherent delve":
+      (1) Solo Delve becomes the same table with no rivals, replacing the Slay the Spire route; (2) XP is dropped and evolving a card
+      is bought with gold; (3) renown is kept as tokens, not deck-clogging cards. t-029 and t-030 proceed meanwhile.
+
