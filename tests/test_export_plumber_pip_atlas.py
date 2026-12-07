@@ -58,6 +58,32 @@ def test_export_pins_sources_and_common_foot_anchor(tmp_path):
         exporter.export(tmp_path, output)
 
 
+def test_reviewed_export_omits_rejected_clip(tmp_path):
+    for ids in exporter.CLIPS.values():
+        for image_id in ids:
+            frames = [frame(i % 3) for i in range(16)]
+            frames[0].save(
+                tmp_path / f"{image_id}.webp",
+                save_all=True,
+                append_images=frames[1:],
+                duration=63,
+                lossless=True,
+                loop=0,
+            )
+    manifest = exporter.export(
+        tmp_path, tmp_path / "out", omit=("climb",), reviewed="test review"
+    )
+    assert manifest["status"] == "reviewed"
+    assert "climb" not in manifest["clips"]
+    assert manifest["review"] == {"note": "test review", "omitted": ["climb"]}
+    assert manifest["clips"]["idle"]["first"] == 0
+    total = sum(c["count"] for c in manifest["clips"].values())
+    assert manifest["rows"] == -(-total // exporter.COLS)
+    for bad in (("idle",), ("nope",), tuple(exporter.CLIPS)):
+        with pytest.raises(ValueError):
+            exporter.export(tmp_path, tmp_path / "bad", omit=bad)
+
+
 def test_reject_still_source(tmp_path):
     path = tmp_path / "still.webp"
     frame().save(path, lossless=True)
