@@ -2321,11 +2321,11 @@ tasks:
   - id: t-143
     milestone: m8
     title: "Station Sweep depth slice 3: The living station"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261207T081300Z-kr-arcade-t143-5e19ad8c
     claimed_at: '2026-12-07T08:13:00Z'
-    updated: '2026-12-07T08:13:00Z'
+    updated: '2026-12-07T08:15:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-142
@@ -2339,6 +2339,8 @@ tasks:
       KR worker/kr-arcade-t143-orbit-f12a93bc at 587ed188 adds authored Observatory and Cargo Dock layouts, per-deck lights, lamp toggle, telescope illumination, airlock pull and crouch resistance, crane hooks and three escortable crates. Both jobs have regression assertions. Partial slice: new critter families, both Queens, full infestation map, crate platform physics and acceptance remain. Return ready after verified merge.
 
       KR #6733 merged as a9aa80cd689b5d70c150e9ead86223288377101c. Exact head 9aa5fdb6: browser, type, contract and formatting checks passed, branch janitor succeeded; Schema Migration Parity run 47744721675 failed with zero jobs recorded (no schema files changed). This was already merged before reconciliation; no all-green claim. Observatory/Cargo layouts and jobs shipped; remaining enemies, Queens, crate platforms, map and acceptance. Production unverified.
+
+      KR worker/kr-arcade-t143-cargo-platform-5e19ad8c at 45371b3a897913c9f43224fefe5cad0494a53a32 adds one-way cargo crate platforms, occupied-crate stability, floor-only escort and doorway/lift interaction, plus landing/jump/step-off/escort regression assertions. CI has not run. Partial t-143; new critter families, Queens, full infestation map and acceptance remain. Return ready after verified merge.
 
   - id: t-144
     milestone: m8

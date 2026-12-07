@@ -226,11 +226,11 @@ tasks:
   - id: t-014
     milestone: m5
     title: "Build designed launcher and register project surfaces"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261207T081300Z-checkmate-chaos-t014-9da7b5e2
     claimed_at: '2026-12-07T08:13:00Z'
-    updated: '2026-12-07T08:13:00Z'
+    updated: '2026-12-07T08:15:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -252,6 +252,8 @@ tasks:
       KR commit 06630a1d3925013590697d6c7a56d03a93434806 binds original splash and mode artwork via existing private art lookup, separates Battles/Adventures choice hands, improves responsive layout, adds settings for existing board rotation and artwork refresh, and updates stale admin guide. Partial t-014: project registration, online launch modes, dashboard pin, full asset/device QA remain. Verify CI before merge; no publication or production mutation.
 
       KR #6716 merged 6b8648947056908f623a9a1fd24b806868accbd6 after seven exact-head workflows passed; draft cleared after verified review handoff. Original launcher art, grouped mode choices and rotation settings merged. Project registration, online launch, dashboard pin and rendered QA remain.
+
+      KR commit 466f8f40560992f47e10d75ce40f242710cc7bde separates Classic/960 setup from the illustrated launcher, provides explicit start/replace and resume actions, hides irrelevant 960 controls in Classic, and makes interrupted draft sessions resumable from home. Partial launcher; network modes, project/Play registration, dashboard pin and rendered QA remain. No public release. Return ready after verified merge.
   - id: t-015
     milestone: m5
     title: "Build responsive art-led board and card console"
