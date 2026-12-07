@@ -2322,11 +2322,11 @@ tasks:
   - id: t-143
     milestone: m8
     title: "Station Sweep depth slice 3: The living station"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261207T034100Z-kr-arcade-t143-f12a93bd
     claimed_at: '2026-12-07T03:41:00Z'
-    updated: '2026-12-07T03:41:00Z'
+    updated: '2026-12-07T03:41:30Z'
     passes: 0
     stakes: reversible
     depends_on: t-142
@@ -2336,6 +2336,8 @@ tasks:
       Kind Robots branch worker/kr-arcade-t143-goo-9c4d1b7a at 112d2f64 implements a first live infestation layer from station three: deterministic goo spreading from sacs and between linked rooms/decks, one additional nest per saturated room, crouch-sweep cleaning, floor/radar visibility and a clean-percentage bonus. Existing first two stations retain their balance. Added regression assertions; CI not yet run. Partial t-143, return ready after green merge. Authored stations, full cross-section map, new families, bosses and full acceptance remain.
 
       KR #6667 merged at 52bab203f96216237f3dc64b508e09c620f4389a. All eleven exact-head workflows and branch janitor passed at b4099b35acc9ffbd6f819d542caad50c26f82ba5, including Arcade Cabinet Browser Contracts 47624568723. Partial living infestation foundation delivered; Observatory/Cargo authored stations, new families and bosses, full map and acceptance remain. No production deployment verified.
+
+      KR worker/kr-arcade-t143-orbit-f12a93bc at 587ed188 adds authored Observatory and Cargo Dock layouts, per-deck lights, lamp toggle, telescope illumination, airlock pull and crouch resistance, crane hooks and three escortable crates. Both jobs have regression assertions. Partial slice: new critter families, both Queens, full infestation map, crate platform physics and acceptance remain. Return ready after verified merge.
 
   - id: t-144
     milestone: m8
