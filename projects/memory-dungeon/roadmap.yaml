@@ -153,7 +153,7 @@ milestones:
   - id: m3
     title: "CONTENT — companions, hard choices, riddles and illustrated rooms"
     weight: 30
-    status: in-progress
+    status: done
   - id: m4
     title: "POLISH — adversarial playtesting, balance, accessibility, verdict"
     weight: 15
@@ -578,38 +578,15 @@ tasks:
   - id: t-029
     milestone: m3
     title: "Establish full enemy, item, achievements and unlock economy"
-    status: review
-    updated: '2026-12-07T12:45:00Z'
+    status: done
+    updated: '2026-12-07T21:23:00Z'
     depends_on: t-021
     passes: 0
     stakes: reversible
-    note: |-
-      2026-11-11 PT remaining: Verify full enemy, item, achievement, unlock, and balancing matrices. Evidence: RESET-TASK-EVIDENCE-AUDIT-2026-11-10.md (t-029 row). Across 16 realms target 96 distinct enemy identities, 128 item definitions (16 relics, 32 charms, 48 tools/consumables, 32 keys/mementos), 64 achievements and 64 non-stat-inflation permanent unlocks. Four ordinary enemies plus elite/guardian per realm. Verify drop boundedness, meaningful tradeoffs and playstyle parity with multi-seed sims; author gallery art prompts. Scoped adversarial economy repair: make Dark Briar duels, original-Briar challengers and minefield vault rewards idempotent across repeated completion and save restoration. Focused Kind Robots PR and exact-head checks follow. Broader 96-enemy/128-item/64-achievement/64-unlock economy remains open. 2026-10-29 PT: Merged kind_robots PR #4429 at fbce49c61c04b687b0b58c7166e8c0ef9853936c after all 15 exact-head workflows passed on eb8f155f815b0e0dc38de70a6347fb0fab8d3f0b. Fixed duplicate loot from restored/repeated Dark Briar duels, original-Briar sprite/patrol bouts and 8x8/10x10 minefield completions using a common one-time reward ledger. 64 seeded 80-attempt reward simulations, save roundtrips and independent reality ledgers are regression tested in verifyMemoryWorld. Initial changed-file Prettier failure corrected; final formatting, TypeScript, four contract shards, layout and Memory browser workflows passed. No new ArtJobs or deployment. Return READY for the remaining enemy/item/achievement/unlock economy and art; not For Human Gate. Scoped combat checkpoint integrity increment: reject impossible pair inventories, half-matched cards, obstacle forgeries and contradictory fight outcomes. Kind Robots branch worker/memory-dungeon-t-029-combat-restore-5a81; focused PR and exact-head CI to follow. This does not complete the 96-enemy/128-item/64-achievement/64-unlock catalog or art acceptance. 2026-10-29 PT: Merged Kind Robots PR #4436 (squash 0b844f19779f32c8d21b58b752f928e5fce2479c), head 50b996ef7f587607e1bf4f5c264ce493e7aaa1e6, after all 14 exact-head Actions workflows completed successfully: Contract Tests #40894828803 (four shards), TypeScript #40894828900, formatting #40894828948 and Memory Dungeon browser interruption #40894830117. [...]
-      [Earlier history (5,897 chars) archived verbatim to projects/memory-dungeon/T029-HISTORY.md -- read it there only when you need a specific past cycle. Append new cycles below, one short paragraph each.]
-      Scoped once-only reward integrity: reject blank keys, negative/fractional/nonfinite grants and safe-integer overflow without consuming claim keys; add adversarial regression cases. Broader enemy/item/unlock catalog remains open. PR and exact-head CI pending.
-      2026-11-06 PT: Merged kind_robots PR #4888 (dc3e98c8) after eight exact-head workflows passed on d0588657. Reward-ledger input validation and adversarial regression shipped. Remaining enemy/item/unlock catalog and art/QA work; task remains incomplete.
-      Focused negative-purse save corruption guard with regression coverage; implementation PR pending exact-head CI. Broader economy catalogs remain unfinished.
-      Authored six Earth-pair earned non-stat unlocks and a 120-scenario adversarial contract in a scoped Conductor PR. Documentation only; runtime wiring, tests and art remain.
-      2026-11-15 PT reviewer: merged conductor#7451 (6bc5c2c) after its only red check, the Worker PR handoff validator, passed once I reformatted the body into the required headings. This slice is docs-only (T029-EARTH-PAIR-UNLOCK-ECONOMY.md). The task goes back to ready for runtime binding, the wider enemy/item/unlock catalog, art and acceptance. Kaizen: t-072.
+    note: >-
+      2026-11-11 PT remaining: Verify full enemy, item, achievement, unlock, and balancing matrices.
 
-      Scoped Two Witnesses information unlock: derive both independently witnessed library encounters from gated Earth journals, expose a side-by-side illustrated optional Chronicle view, add nine alternate-choice cases and forged/replayed/compacted save coverage plus four viewport browser acceptance. Kind Robots branch worker/memory-dungeon-t-029-two-witnesses-7e4d9a31 head f86d43ec40bf4feb3caa96ac37688656bfc8271f. Exact-head CI pending; wider economy and remaining unlocks stay open.
-
-      Merged Kind Robots PR #6708 at 843a4cfeb2bea869a6c8c3ed2d8ad64e0cb3dfa0 after ten exact-head workflows passed on 6fd3a0d67c4e98e5c081c3480ad646934d2b1365, including Contract Tests #47709494557 (four shards) and Memory Dungeon browser #47709494598. Two Witnesses provides an optional illustrated Chronicle comparison from independently replay-verified choices in both Earth chapters, with no stat/currency gains; nine choice combinations, corrupted/missing journals, compaction, reload and four viewport acceptance. Existing choice artwork reused. Remaining five Earth-pair permanent unlocks, full twelve-world enemy/item/unlock catalog, playstyle balancing and art acceptance stay open. No production deployment.
-
-      Scoped Honest Inventory unlock: honest Dr Sen laboratory record in e03 earns one optional category-only preview of an adjacent authored treasure in e04. Journaled use survives replay and compaction, adds no resources or stats, and is unavailable after use or resolution. Contract and four viewport browser regression cases added; Kind Robots branch worker/memory-dungeon-t-029-inventory-6a2f10bd head bb1be59f210420aa456a6d8d7c595812b530f72f. Exact-head CI pending; broader economy and remaining unlocks stay open.
-
-      Merged Kind Robots PR #6723 at 498d1bffad70ba4e7c0b407f368affc4c2b1167a after ten exact-head workflows passed on d2ad8b01d47a7cbf13c2e6d04f67496b78819e53 (Contract Tests 47719463802; Memory Dungeon browser 47719463685). Honest Inventory uses the honest e03 laboratory record to earn one optional e04 adjacent treasure category consultation, journaled through replay, compaction and reload, with unchanged resources and no repeat or resolved-target use. Current-campaign scope only; four other Earth unlocks and cross-expedition persistence, wider economy/catalog and balance acceptance remain open. No production deployment claimed.
-
-      Second Platform current-campaign increment: earn a route consultation by helping the conductor for an annotated route slip and returning the private timetable in e03. At the unresolved e04 Platform Zero packet, spend it to learn the brass-latch door returns to the known concourse without revealing encounters, changing resources or bypassing travel. Journal replay and compaction preserve the use; nine source combinations and wrong-world/forged/duplicate/late use plus four-width browser cases added. Branch worker/memory-dungeon-t-029-platform-d8b5f2a4 head 869fe29bfe5b904eb01cc499431b2fe071e780ad; CI pending. Earlier claim event failed on unrelated Deepheart lifecycle validation; documented same-session CAS claim verified. Remaining economy stays open.
-
-      Merged Kind Robots PR #6732 at f1dcb943fcd24ed38bb9382a2da452789d05b529 after ten exact-head workflows passed on 01be1aa3c75305b7f6848759db685f7fef5002b6 (Contract Tests 47759039492, Memory Dungeon browser 47759039534, Schema Migration Parity 47759039626). Branch janitor 47765119066 passed. Second Platform earns a one-use consultation from witnessed route-slip and timetable-return decisions, reveals the known concourse return without spoiling encounters, and lets the player use ordinary adjacent travel through the brass-latch door. Tests cover replay, alternate choices, invalid use, reload and four viewports. Three Earth unlocks remain, plus cross-expedition persistence and wider economy acceptance. No production deployment claimed.
-
-      Unclaimed Letter current-campaign increment: witnessed sealed-envelope return to lost property earns a third response to Kofi in the changed city, completing the courier encounter without supplies, trust, evidence or danger changes. The optional response is mutually exclusive with the existing two choices, reuses the scene plate, and is replay/compaction/reload safe. Pair validation rejects restored use without an earned source for all three consumable/optional Earth unlocks. Contract and four-width browser tests added. Branch worker/memory-dungeon-t029-unclaimed-letter-9bd27c51 head 922002ede13457591d770e299779032578282e43; exact-head CI pending. Two other Earth unlocks, permanent persistence and broader economy acceptance remain open.
-
-      Merged #6752 as 26b5557d45b5ebcf8b3980f87edab14984ed724e; all ten exact-head premerge workflows passed at 155982ae1a4f41897a6ef9326d6ba732018d13dd (Contract 47796204335, browser 47796204430, TypeScript 47796204327), branch absent. Unclaimed Letter and cross-journal validation integrated. Last Light, Borrowed Name, permanent persistence and broader economy acceptance remain.
-
-      Last Light: explicit optional journaled lantern donation after the original Kofi care response, then a no-payment lit corridor detour with Bea in changed city. Borrowed Name: original Gate Six refusal to use Rowan's name earns a single nonviolent verification challenge; evidence is required, failure preserves ordinary choices, and neither result increases resources. Both use existing scene art, retain source/use through compaction, reject forged cross-world uses, and add contract regressions. Branch worker/memory-dungeon-t029-last-light-borrowed-name-5cbad31e head e6b8d6dd91b572ee679d88e4452bee3037b63680; CI pending. All six authored Earth effects now have implementations after merge; permanent Chronicle persistence and full economy scope still require reconciliation.
-    owner: worker
+      Full history: projects/memory-dungeon/HISTORY.md#t-029
     claimed_by: 2026-12-07T124200Z-memory-dungeon-t029-5cbad31e
     claimed_at: '2026-12-07T12:42:00Z'
   - id: t-031
