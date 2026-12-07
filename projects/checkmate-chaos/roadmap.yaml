@@ -248,8 +248,8 @@ tasks:
   - id: t-014
     milestone: m5
     title: "Build designed launcher and register project surfaces"
-    status: claimed
-    updated: '2026-12-07T22:41:00Z'
+    status: review
+    updated: '2026-12-07T23:30:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -275,6 +275,8 @@ tasks:
       KR commit 466f8f40560992f47e10d75ce40f242710cc7bde separates Classic/960 setup from the illustrated launcher, provides explicit start/replace and resume actions, hides irrelevant 960 controls in Classic, and makes interrupted draft sessions resumable from home. Partial launcher; network modes, project/Play registration, dashboard pin and rendered QA remain. No public release. Return ready after verified merge.
 
       KR #6746 merged d8f07a83328bf84356aa4048d5e385955fa8ca70 after six exact-head workflows passed. Explicit Classic/960 setup and in-memory draft resume delivered; network modes, registration, dashboard pin and device QA remain.
+
+      KR commit 6d0882c1f1595d3a4d6fe060aa3f5d8732f603e2 registers canonical private project placement, adds the existing optional header pin in settings and role-filtered navigation eligibility, promotes Online Draft into the illustrated Battles choice hand, updates tutorial copy, and adds pin persistence and access regression assertions. Partial t-014: remaining network modes, Play promotion, approved Project row bootstrap and rendered device QA remain. No release or production writes. Return ready after verified merge.
     owner: worker
     claimed_by: 20261207T224100Z-checkmate-chaos-t014-19e6a2bf
     claimed_at: '2026-12-07T22:41:00Z'
@@ -359,8 +361,8 @@ tasks:
   - id: t-023
     milestone: m2
     title: "Implement collection, rarity, booster packs and duplicate sales"
-    status: review
-    updated: '2026-12-07T22:26:00Z'
+    status: ready
+    updated: '2026-12-07T23:28:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
@@ -392,9 +394,8 @@ tasks:
       KR #6728 merged 8ec118f607e0b62cf2d34f3620b4e0c1d9eed097 after nine exact-head workflows passed. Collection concurrency, account isolation and protected write tests delivered. Authenticated rendered QA and trusted gameplay rewards remain.
 
       KR commit 0160698a7b8fae7912e66955e8352f3e7422dd86 records first-acquisition flags at each booster draw in the atomic receipt; marks new cards and duplicates accurately even when recovered after other purchases or sales, preserves the reveal across unrelated actions, opens Packs after recovery, and clears account-specific results on account switch. Legacy receipts show neutral reveals. Added engine and CAS receipt replay fixtures. Partial t-023: trusted engagement rewards and authenticated rendered QA remain; return ready after green merge.
-    owner: worker
-    claimed_by: 20261207T222300Z-checkmate-chaos-t023-f3a9127c
-    claimed_at: '2026-12-07T22:23:00Z'
+
+      KR #6797 merged 780d85a6f3155c9b17d4d120a7d9fc1dc5bb6c4a after ten exact-head workflows and branch janitor passed. Booster reveal flags and recovery delivered; trusted engagement rewards and authenticated rendered QA remain. Return ready.
   - id: t-024
     milestone: m2
     title: "Implement shared public three-card format"
