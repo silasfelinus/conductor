@@ -787,6 +787,8 @@ tasks:
 
       Reviewer merged silasfelinus/conductor#8490 (squash c8490b4b) after all latest-head checks passed: frozen 86-candidate roster, read-only keep-only delivery planner and tests. Partial scope only; returned ready. Remaining: authorized visual curation of each render (KR art credential), rerolls for rejects, then runtime map wiring in kind_robots utils/gameOfCaptains/ and static ending export, with contract test flips.
 
+      2026-12-07 PT visual curation of all 86 on labelled contact sheets (verdict per subject in each ledger): 75 keep / 11 reject. CONSEQUENCES-ROUND-2 27/0, Chapter 8 16/2, Chapter 9 outcomes 9/3, Casino 20/5 (all five gift-shop plates have garbled signage), Endings 2/0 (exported to public/game-of-captains/endings/*.webp), Wild-break 1/1 (nothing-in-particular paints a canopy throne, not the couch). Keepers wired on KR branch claude/nice-knuth-omc3cj (PR #6802): COUCH_CONSEQUENCE_ART_IDS now 120 keys, casinoEpisodePaintings +20, onboardingArt +1; rejected keys listed in COUCH_CONSEQUENCE_ART_AWAITING_REDO. Rejects plus the two earlier redo verdicts rerolled as art/CURATION-REDO-3.yaml jobs 81818-81830 (81828 is the nothing-in-particular wild ending), rendering at 2026-12-07 23:30 UTC. Remaining: curate and wire those 13 rerolls; stay ready until then.
+
   - id: t-049
     milestone: m4
     title: Give the 130 orphaned Space Couch renders a runtime slot, or retire them on record
@@ -943,6 +945,8 @@ tasks:
 
       Reviewer merged KR #6791 at 2a0f61ae5390ce61d1f458b1caa7a4ee9da89dbe after verifying all 15 latest-head workflows and 19 jobs green. Admin private candidate inventory is on main. Remaining scope is actual visual curation, rerolls if needed, approved runtime mapping and final URLs for twenty expedition slots. Silas directed credentialed agent verification rather than another tooling-only loop; proceed with exact ledger and admin/API review on an authorized host. No new subjective human gate and no art approval inferred.
 
+      2026-12-07 PT (Silas: complete and transition Space Couch back to playtest ready). Audit found the versus engine was a shell: cards had names but no powers, every casino was Nerve and the board read as a web form. Replaced for new matches by Grand Tour (rulesVersion expedition-3, contentVersion grand-tour-1) in KR PR #6802: typed powers for every captain, crew, redshirt, attachment and alien (expeditionPowers.ts; faces print engine text); planets Claim/Aid, casinos Cash out/Wager/Hustle with rotating skills, hazards exhaust and strand, rescue, upkeep, behaviour-revealed aliens. 240 seeded CI matches: captain win index 0.89-1.29 (bound 0.7-1.5), aliens revealed 366/720 couches, passes 231/9360, 21 rescues. expedition-1/2 frozen for replay. Board rewritten art-first; draft and market on KrChoiceHand; sound cues. Expedition card art: 18 keep / 2 reject (captain Pip blank silhouette, crew Lumen), keepers wired via expeditionPaintings.ts; Pip and Lumen rerolled as jobs 81836/81837. Remaining: curate and wire those two. Full audit: COHESION-AUDIT-2026-12-07.md.
+
   - id: t-057
     milestone: m7
     title: "Space Couch new-mode playtest handoff"
@@ -955,3 +959,5 @@ tasks:
       Require asynchronous mixed-seat tests and art-first viewport verification before playtest.
 
       Verify classic compatibility, full CPU/human game, quests, achievements, sound, tutorial and viewport layout. Confirm no missing assets or open agent work; return to playtest/normal and close master issue only after evidence.
+
+      2026-12-07 PT evidence toward handoff (KR PR #6802): browser acceptance at 390x844, 768x1024, 1024x768 and 1440x900 plays a CPU Grand Tour to the podium, save/reload, private hotseat handoff, online create/launch/resign/rematch, and a 3-couch 2-human + CPU online match over 26 isolated human turns. Sound cues and away mood wired; achievements already emitted by the expedition store; "?" guide on the board. Classic compatibility: all Game of Captains and Space Couch suites pass. Blocking before handoff: t-048/t-049/t-056 reroll curation, and Silas's publication decision on serving curated Space Couch art to non-owner players (production returns 0 painted images to anonymous viewers, 1,314 to admin). See COHESION-AUDIT-2026-12-07.md.
