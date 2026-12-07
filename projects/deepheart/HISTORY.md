@@ -431,3 +431,22 @@ Answered by Silas in session 2026-12-07 PT: (1) no Solo on the same table; kill 
 <!-- note:begin t-036 -->
 Silas 2026-12-07 PT rulings (verbatim in notes_from_silas; MULTIPLAYER-BRIEF.md "Owner rulings"). Defeating a monster adds that monster's trophy card to the victor's discard pile. Each trophy has a renown value and a real play effect (attack, guard, gold or draw scaled to its layer), so it is never a dead card. Final score is the renown on every trophy card the player owns at the end: hand, deck, draw and discard. Remove the loot+XP score and XP entirely. Card upgrades: paid for with gold as a buy, and certain monsters award a free upgrade as their prize. Fights are automatic by the numbers: a monster can be fought only when the hand's attack meets its strength, and then it is simply defeated; no partial damage, failed attacks, wounds or wound cards. New content version; older versions replay. CPU values renown and effects; simulations check that fighting outscores buying alone.
 <!-- note:end t-036 -->
+
+## t-032 — Re-home Classic-only achievements and quests to the deckbuilder; retire Classic Solo from player paths
+
+<!-- note:begin t-032 -->
+20 of 23 Deepheart achievements and 13 of 21 quests are earned only in Classic Solo, which is now reachable only from Admin. Give each an equivalent deckbuilder trigger (crew pairs, bosses, renown, layers, collections) keeping codes and earned records, or retire it with Silas's say-so. Keep Classic code and saves for reference. Since Solo Delve is retired (2026-12-07), its victory achievement and two quests are in scope too.
+<!-- note:end t-032 -->
+
+## t-035 — Retire Solo Delve: title entry, then engine paths, saves and help
+
+<!-- note:begin t-035 -->
+Silas 2026-12-07 PT: kill Solo Delve; single matches against CPUs or friends. Partial: KR #6739 removes the title entry and the channel copy. Remaining after merge: remove the Solo board paths, mode help and device save (with a one-line notice for an old save), and its quests/achievement via t-032. Return ready after the merge, not done.
+KR #6739 merged: Solo Delve is off the title and channel copy. Remaining: Solo board paths, mode help, device save and its quests/achievement (t-032).
+<!-- note:end t-035 -->
+
+## t-037 — Versus setup as a four-way split: one large quadrant per seat, friend avatars and coy filler art
+
+<!-- note:begin t-037 -->
+Silas 2026-12-07 PT on the seat chips screen: "This screen needs to be much better designed. Come on. Four way screen split. Large, easy to read. Whole space. Friend avatars and or some coy filler images." Replace the chip row with four quadrants filling the stage: You (your avatar), and three rival seats that cycle Empty / CPU / Friend with large art: friend avatar, a CPU delver portrait, or a coy filler painting for an empty seat. The start button and continue/inbox stay large. No daisyUI chips or selects on the surface. Verify at 390/768/1440 px.
+<!-- note:end t-037 -->
