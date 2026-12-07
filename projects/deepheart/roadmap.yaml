@@ -11,6 +11,7 @@ notes_from_silas: |
   2026-12-04 PT: Owner requested a multiplayer Dominion-like dungeon deckbuilder with hand combat, buying/evolving decks, deeper floors and loot/XP competition, plus a separate Slay the Spire-inspired solo run sharing card evolution. Keep the existing Classic Solo experience. Seed varied characters, monsters and events. Reuse the Space Couch shared multiplayer foundation. See MULTIPLAYER-BRIEF.md. New finite development phase; no removal of original progress.
   Owner clarification (2026-12-04 PT): Asynchronous play with CPU and/or humans and strong art-first play design are core requirements, not optional polish. Every online match supports any valid mixture of human and CPU seats, including one human plus CPUs. Durable turn state and turn inbox distinguish your turn/waiting/finished; CPU turns advance without requiring another human online; save after every accepted action and resume across devices/days. Show a concise visual recap of missed actions, then the next legal choices; never require all participants online simultaneously. The first playable board is an art-led single-screen game, not a web-app layout. Use original delivered painted assets, large readable art-led game pieces and controls, no SVG art, clipping or page scroll; verify phone/tablet/desktop. Design and verify this from the first playable slice.
   2026-12-06 PT (after the playtest handoff, verbatim): "The entire gameplay loop is confused. This is supposed to be a dominion style drafting game, but I think the memo changed. We should be picking a crew which gives us a starting deck, but we started with 4 crew and I think 2 is sharper. Then each crew members gets five starter cards. Then there should be a collection of cards to purchase to upgrade your deck, and monsters to fight to get treasure. And renown, Cards are added to the deck as you progress, with increasingly difficult challenges. Help make this all make sense!" Also: "We can ditch the classic solo. Versus delve and online are the same, you can choose humans or cpus, the next screen should handle that, the vs mode should be first link. Then solo delve, then collections" ; "the settings button should be among the icons at top. None of the bottom two lines of text should exist" ; "Forget progress in settings doesn't work. Character selection is odd, and character images are cut off." ; "Art bible should be a conditional link to admin, only shown if I am admin. It should include more than art portal though." Rules proposal and diagnosis: MULTIPLAYER-BRIEF.md, "Owner direction: one coherent delve". Reopened for milestone m8.
+  2026-12-07 PT rulings on t-034 (verbatim): "We should just kill solo delve . The closest we should have is the game vs cpus. But in general, we shall just work on single matches for now. We might make the slay the spire style single player when we have a fully tight game. I say drop xp. I think renown should be earned from cards you've gained and kept in hand, but unlike d9minion, cards that earn renown also should do things for your deck. So a monster defeated adds a new card to your deck. That card is worth renown, but also has some sort of benefit when played, so they aren't dead in the water. Also, defeating monsters is meant to be the main gameplay loop, so we can't just disincentivize it right away." Rules: MULTIPLAYER-BRIEF.md "Owner rulings (2026-12-07 PT)".
 # Playtest-readiness requirements: docs/agents/main-game-standard.md (project acceptance ownership).
 
 milestones:
@@ -444,7 +445,7 @@ tasks:
   - id: t-028
     milestone: m8
     title: "Minimal front door: title art header, Versus / Solo Delve / Collections, admin hub, working Forget progress"
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     depends_on: []
@@ -452,12 +453,14 @@ tasks:
     implementation_pr: 'silasfelinus/kind_robots#6737'
     claimed_by: 20261207T050000Z-deepheart-t028-sleepy-davinci
     claimed_at: '2026-12-07T05:00:00Z'
-    updated: '2026-12-07T06:30:00Z'
+    updated: '2026-12-07T07:40:00Z'
     note: >-
       Silas 2026-12-06 PT opening-screen notes. KR #6737: header wordmark (titleArt) opens nav, settings gear in header tools,
       Playbook Kit minimal-chrome (no Classic meters or pane tabs), title is Versus / Solo Delve / Collections, Versus seat screen
       merges CPU and online, Collections screen, admin-only hub (deck review, art bible, art slots, art queue, retired Classic),
       Forget progress clears chronicle/slots/mode saves, delver portraits crop to the face. Close after verified merge.
+
+      KR #6737 merged bdf82f9c0b8256d087d8491e59a9fb4fd095b190 with auto-merge after required checks. Solo Delve then left the title per Silas 2026-12-07 (t-035).
 
   - id: t-029
     milestone: m8
@@ -489,12 +492,12 @@ tasks:
       The current board lists hand, market, monsters and rooms as one paged strip of five choices with text meters and daisyUI
       buttons; the market is invisible outside the buy phase. Build the table: monster row and rooms in the dungeon, market row
       always visible, player hand at the bottom, rival crews and renown along the side, deck/discard piles. Replace loot+XP points with
-      renown; evolution is bought with gold (one currency). Art-led, no paging or page scroll, verified at 390/768/1440 px.
+      renown (rules in t-036). Art-led, no paging or page scroll, verified at 390/768/1440 px. Single matches only (Silas 2026-12-07).
 
   - id: t-031
     milestone: m8
     title: "Solo Delve on the same table: you against the dungeon, Hollow King before the lanterns run out"
-    status: waiting
+    status: cancelled
     stakes: reversible
     passes: 0
     depends_on: [t-030]
@@ -502,6 +505,8 @@ tasks:
     note: >-
       Replace the Slay the Spire route map with the shared table and rules, no rivals, a round cap and renown score. Keep the old
       solo saves resumable or retire them with a clear message. If t-034 redirects, follow Silas's answer.
+
+      Cancelled by Silas 2026-12-07 PT: "We should just kill solo delve ... we shall just work on single matches for now. We might make the slay the spire style single player when we have a fully tight game." Retirement is t-035.
 
   - id: t-032
     milestone: m8
@@ -514,7 +519,8 @@ tasks:
     note: >-
       20 of 23 Deepheart achievements and 13 of 21 quests are earned only in Classic Solo, which is now reachable only from Admin.
       Give each an equivalent deckbuilder trigger (crew pairs, bosses, renown, layers, collections) keeping codes and earned records,
-      or retire it with Silas's say-so. Keep Classic code and saves for reference.
+      or retire it with Silas's say-so. Keep Classic code and saves for reference. Since Solo Delve is retired (2026-12-07), its
+      victory achievement and two quests are in scope too.
 
   - id: t-033
     milestone: m8
@@ -532,7 +538,8 @@ tasks:
   - id: t-034
     milestone: m8
     title: "Silas: confirm or redirect the one-loop rules"
-    status: needs-human
+    status: done
+    approved_by_human: true
     soft_gate: true
     owner: null
     stakes: reversible
@@ -549,6 +556,42 @@ tasks:
       posed 2026-12-06, so the 7-day default-recommendation window has not elapsed; t-029 is
       ready and proceeds meanwhile. If no answer by 2026-12-13, adopt the proposal and return
       this to done.
+
+      Answered by Silas in session 2026-12-07 PT: (1) no Solo on the same table; kill Solo Delve, single matches only for now;
+      (2) drop XP; (3) renown comes from cards you gain and keep, and those cards must also do something when played: a defeated
+      monster adds a card worth renown with a play benefit, so fighting stays the main loop. Recorded as t-035 and t-036.
     gate_reason: creative-approval
     gate_rechecked: '2026-12-07'
 
+  - id: t-035
+    milestone: m8
+    title: "Retire Solo Delve: title entry, then engine paths, saves and help"
+    status: review
+    stakes: reversible
+    passes: 0
+    depends_on: []
+    source: silas-2026-12-07
+    implementation_pr: 'silasfelinus/kind_robots#6739'
+    claimed_by: 20261207T074000Z-deepheart-t035-sleepy-davinci
+    claimed_at: '2026-12-07T07:40:00Z'
+    updated: '2026-12-07T07:40:00Z'
+    note: >-
+      Silas 2026-12-07 PT: kill Solo Delve; single matches against CPUs or friends. Partial: KR #6739 removes the title entry and the
+      channel copy. Remaining after merge: remove the Solo board paths, mode help and device save (with a one-line notice for an old
+      save), and its quests/achievement via t-032. Return ready after the merge, not done.
+
+  - id: t-036
+    milestone: m8
+    title: "Trophy cards and renown: each defeated monster joins the deck as a card worth renown that also plays; drop XP"
+    status: ready
+    stakes: reversible
+    passes: 0
+    depends_on: [t-029]
+    source: silas-2026-12-07
+    note: >-
+      Silas 2026-12-07 PT rulings (verbatim in notes_from_silas). Defeating a monster adds that monster's trophy card to the
+      victor's discard pile. Each trophy has a renown value and a real play effect (attack, guard, gold or draw scaled to its
+      layer), so it is never a dead card. Final score is the renown on trophy cards you own at the end; remove the loot+XP score and
+      XP entirely, and give card evolution a non-XP trigger (proposal: bought with gold instead of a card). Keep fighting the best
+      move: no penalty card for a failed attack in this first version. Trophy faces reuse the delivered bestiary art. New content
+      version; older versions replay. CPU values renown and effects; simulations check that fighting outscores buying alone.
