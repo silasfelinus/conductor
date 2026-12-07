@@ -865,48 +865,18 @@ tasks:
   - id: t-053
     milestone: m6
     title: "Shared authenticated online match service and reconnect"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261207T054800Z-couch-t053-9a52e6d1
     claimed_at: '2026-12-07T05:48:00Z'
-    updated: '2026-12-07T05:50:00Z'
+    updated: '2026-12-07T08:13:00Z'
     stakes: reversible
     passes: 0
     depends_on: [t-050]
     source: silas-2026-12-04
-    note: |-
+    note: >-
       Asynchronous-first, including any valid mixed human/CPU seating; durable CPU progression on server, turn inbox, visual catch-up and cross-device resume after every accepted action; no simultaneous human presence.
-      Implement reusable invite/join/start/turn/resume/resign/rematch persistence, authenticated seat ownership, revision/idempotency and filtered views, using existing safe infrastructure. Add race, wrong-seat and hidden-state regression tests. Coordinate Deepheart online integration.
 
-      Partial increment: reusable server-only lobby/invite/accept/start/command/resign/rematch service and Prisma persistence with atomic member index, CAS revision writes, per-action durable CPU progression, filtered player views and reconnect/missed-action count. Real adapters registered for both games. Additive two-table migration, fake-store contract tests for authorization, concurrent retries and mixed CPU/human resume. Branch worker/game-of-captains-t-053-d67a830e at 589d0d6e. CI pending. HTTP ingress, invite policy, scheduled CPU continuation, DB and two-user end-to-end QA, and filtered visual recap remain. Return task ready after verified merge, not done.
-
-      KR #6606 squash-merged as 106061b738703ab9cd81e1e97f31f560d8e8c15e; all 15 latest-head workflows completed success including MariaDB migration replay. HTTP ingress, invite policy, scheduled CPU recovery and two-user integration remain.
-
-      Partial increment: authenticated online-match GET/POST and friends endpoints, strict request validation, server-generated IDs/seeds, accepted-friend/block/restriction checks, serialized active-match cap and production-only bounded CPU recovery loop. Branch worker/game-of-captains-t-053-97c02a61 at eda08b53. Added transport boundary regression tests. CI pending; real DB/authenticated two-user tests, safe recap, deletion handling and UI integration remain. Return t-053 ready after verified merge, not done.
-
-      Verified KR #6613 merged; all 13 latest-head implementation workflows and branch janitor completed success. Authenticated endpoint, friend policy and CPU recovery code are on main. Real two-user DB/HTTP integration, filtered visual recap, deletion handling and runtime recovery verification remain; return ready.
-
-      Implemented bounded public reconnect timeline (latest 12 actions, older count, since revision), with Space Couch public outcomes and revealed art IDs replayed from accepted actions. Non-opted-in adapters expose only seat/revision; never raw commands, seed or private draws. Tests cover both adapters, same public recap across seats, revision cursor, complete match and truncation. Branch worker/game-of-captains-t-053-7c4a18d2 at abfa0a4c. Also implemented account-member removal in the existing purge transaction: revision guard, terminal cancellation of live matches, anonymized shared history retained, sole-owner match deleted only during authorized account purge. Added service regression tests. CI pending; UI integration, actual MariaDB deletion/two-user HTTP integration and runtime recovery remain. Return ready after verified merge, not done.
-
-      KR #6649 merged 8ce2ba4bab4f8ecdd962a9ae1ddcd0cf861a3119 after twelve successful exact-head workflows. Bounded public reconnect recap and existing authorized account-purge member removal delivered. Actual two-user DB/HTTP, concurrency and client/runtime acceptance remain; return ready.
-
-      Added isolated MariaDB CI workflow replaying migrations and exercising actual Prisma match persistence with distinct fixture accounts, friend policy, duplicate concurrent commands, hidden-state projection, stale revisions, persisted CPU interruption/recovery, rematch and account purge. Exact scratch DSN guard prevents production execution. Fixed invitation/deletion race by locking all participant accounts in stable order. Branch worker/game-of-captains-t-053-e83b7a91 at 32a7bc0c. CI pending; HTTP authenticated integration and rendered client acceptance remain. Return ready after verified merge, not done.
-
-      Kind Robots #6662 merged as b4791d190b43835cab588cfaee3ba14bc0c80a4c after all 10 final-head workflows passed. Disposable MariaDB match lifecycle and participant locks passed. Authenticated HTTP and rendered acceptance remain.
-
-      Added loopback H3 integration using actual online-match HTTP handlers, real signed fixture JWTs and disposable MariaDB; anonymous, outsider, forged identity, friend policy, mixed seats, duplicate requests, stale revisions, filtered reconnect and inbox, resign and rematch. Expanded CI triggers and added workflow step. Kind Robots branch worker/game-of-captains-t-053-6e7b42d9 at 06be611f80a0830b7b4edc6e8a942b7d8489dc21. CI and deployed client acceptance remain; return ready after verified merge unless scope fully verified.
-
-      Kind Robots #6700 merged as 85b1b175ef273ed44a071533e4ea6bb2c4b87b51 after all nine exact-head workflows passed, including real MariaDB authenticated HTTP routes. Deployed client acceptance remains; return ready per handoff.
-
-      Added reusable account-scoped Pinia client for both games: inbox, friends, lobby actions, filtered resume with recap cursor, revision-bound choices, same-ID retry after uncertain transport, synchronous account-switch privacy reset and stale-response rejection. Client command/projection regression tests join existing shared multiplayer suite. Branch worker/game-of-captains-t-053-d3c76b19 at adb8db5fccffdbb6be6941d4c41d3161cd025891. CI pending; actual game UI and rendered acceptance remain.
-
-      KR #6714 merged 26a47708e3337512d3c61353f71bbdafadb2ffee, all ten implementation workflows green at c5b96dd3. Branch janitor cancelled but branch independently absent. Shared client delivered; game-specific and rendered acceptance remain.
-
-      Extracted the actual shared session state into an injectable Vue helper, retained the Pinia wrapper, guarded unresolved command against cross-match navigation, purged forbidden/missing match projections, and added executable regression tests for retry identity, reconnect cursor, account-switch races and logout. Branch worker/game-of-captains-t-053-71fc8a29 at 5f7a3bd9c8be121bce4122ec9fb1be3cc9306c3a. CI pending. Shared service/session verification only; rendered game acceptance remains separate.
-
-      KR #6726 merged 80544efa22fc667c3acdcaf6acb506040833ceb8, eight exact-head workflows passed and worker branch independently absent. Audit found test:shared-multiplayer exists in package.json but not the generic CI workflow; actual new session tests not seen in contract logs. Return ready for dedicated shared contract CI wiring and execution before closure.
-
-      Wired npm run test:shared-multiplayer into the existing disposable MariaDB workflow before migration/HTTP integration, with PR path triggers covering both adapters, session store, helper, tests and package manifests. Updated shared service documentation. Branch worker/game-of-captains-t-053-9a52e6d1 at 5a4dd15c0f5799788b54958511c19b8c15d1e309. CI pending; if this suite and existing DB/HTTP checks pass and merge, evaluate shared infrastructure task for done, leaving game-specific rendered acceptance in t-054/t-055.
+      Full history: projects/game-of-captains/HISTORY.md#t-053
 
   - id: t-054
     milestone: m6

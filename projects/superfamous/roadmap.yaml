@@ -312,7 +312,7 @@ tasks:
   - id: t-014
     milestone: m4
     title: "Complete the opportunity deck, support market and awards"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -326,7 +326,10 @@ tasks:
       Partial: Explore the Unknown signature rewards now offer executable eligible same-tier signatures from uncast identities, with optional printed fallback. One replacement per reached tier, exclusive claims, next-round activation, public active slots and seat-scoped pending details. Integrated current live and sealed-bid registries, CPU selection, City Versus, and journal validation. Prior fallback commands unchanged. Psychic registry integration follows its pending PR; flex slot experiment, full catalogue/decks, gadget effects, art and QA remain. Return ready after green merge, not done.
 
       Partial merged: kind_robots#6598 squash 6f43533881e816b6c9363b38ee870bfc4cad8cd3 after all latest-head checks on bb76da6c passed (reviewer merged main after #6585/#6593 and fixed the discovery fixture to borrow a bid-phase power). Explore the Unknown same-tier borrowing wired to live/bid power registries, UI, CPU and journal. Remaining: psychicRead.ts uses native identity instead of sfSlotOwner (borrowed psychic slots), flex-slot comparison, tuning and QA.
-    updated: '2026-12-05T13:45:00Z'
+    updated: '2026-12-07T08:12:00Z'
+    owner: worker
+    claimed_by: 20261207T0812Z-superfamous-t014-b9f372
+    claimed_at: '2026-12-07T08:12:00Z'
   - id: t-015
     milestone: m4
     title: "CPU personalities, difficulty and full-content balance"
@@ -586,7 +589,7 @@ tasks:
   - id: t-034
     milestone: m7
     title: "Event deck art round: one plate per kind of event card"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     note: |-
@@ -602,7 +605,6 @@ tasks:
 
       KR worker/superfamous-t-034-4ef82b head 68710a48: bind all 16 existing rendered event plates by ArtImage ID via authenticated decode-verified loader. All 38 original Versus events map to their 13 family plates; scheme/finale/Day Job use distinct plates, fallback imagery remains intact. Added registry and mapping contract tests. Return ready after green merge; live URL/curation/device QA and remaining prototype card/token art still required.
 
-    updated: '2026-12-07T05:53:00Z'
-    owner: worker
-    claimed_by: 20261207T0550Z-superfamous-t034-4ef82b
-    claimed_at: '2026-12-07T05:50:00Z'
+      KR #6742 merged as 5c26e7d590021ba7687a6750a1f00137314e38c1; all eight exact-head CI workflows passed and branch janitor removed worker branch. Event art binding implemented. Live curation/delivery and device QA plus other prototype card/token art remain.
+
+    updated: '2026-12-07T08:12:00Z'

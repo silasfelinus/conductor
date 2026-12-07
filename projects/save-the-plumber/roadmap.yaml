@@ -1133,7 +1133,7 @@ tasks:
   - id: t-105
     milestone: m6
     title: "Gen-2 2-s: Chandler's Shop gameplay and persistence"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020, t-021]
     passes: 0
     stakes: reversible
@@ -1141,6 +1141,10 @@ tasks:
       Extract the already-required Chandler's Shop implementation from t-038 so it can proceed independently of course art delivery. GEN2-WORLDS.md defines token purchases of Tidecoat, Springstep, Gurgle Whistle and Spare Heart; Captain Barnaclejack keeps the till after clearing 2-castle.
       Implement a real visitable shop at existing node 2-s with readable prices, affordable and unaffordable purchase outcomes, persistent token and reward changes, post-castle NPC replacement, and safe return to the map. Test actual input, revisits and save restoration; preserve all existing course unlocks and do not require shop visits for the main route.
       Use existing art/fallbacks; no new art requests, production media writes or publication. This task is gameplay implementation only. Final world integration, art receipts and complete device acceptance stay in t-038.
+    owner: worker
+    claimed_by: 2026-12-07T081400Z-save-the-plumber-t105-d7a3e9
+    claimed_at: '2026-12-07T08:14:00Z'
+    updated: '2026-12-07T08:14:00Z'
   - id: t-038
     milestone: m6
     title: "Gen-2 Tideglass Marina: world integration and acceptance"
