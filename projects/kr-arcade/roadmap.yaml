@@ -2321,11 +2321,11 @@ tasks:
   - id: t-143
     milestone: m8
     title: "Station Sweep depth slice 3: The living station"
-    status: review
+    status: ready
     owner: worker
-    claimed_by: 20261207T081300Z-kr-arcade-t143-5e19ad8c
-    claimed_at: '2026-12-07T08:13:00Z'
-    updated: '2026-12-07T08:15:00Z'
+    claimed_by: ''
+    claimed_at: ''
+    updated: '2026-12-07T08:45:54Z'
     passes: 0
     stakes: reversible
     depends_on: t-142
@@ -2341,6 +2341,13 @@ tasks:
       KR #6733 merged as a9aa80cd689b5d70c150e9ead86223288377101c. Exact head 9aa5fdb6: browser, type, contract and formatting checks passed, branch janitor succeeded; Schema Migration Parity run 47744721675 failed with zero jobs recorded (no schema files changed). This was already merged before reconciliation; no all-green claim. Observatory/Cargo layouts and jobs shipped; remaining enemies, Queens, crate platforms, map and acceptance. Production unverified.
 
       KR worker/kr-arcade-t143-cargo-platform-5e19ad8c at 45371b3a897913c9f43224fefe5cad0494a53a32 adds one-way cargo crate platforms, occupied-crate stability, floor-only escort and doorway/lift interaction, plus landing/jump/step-off/escort regression assertions. CI has not run. Partial t-143; new critter families, Queens, full infestation map and acceptance remain. Return ready after verified merge.
+
+      KR #6748 merged as c6c7845d99a9becce961c76735279e3ec2d8bc2d. Exact head 45371b3a: all 17
+      check runs and 11 workflows passed, including Arcade Cabinet Browser Contracts and
+      Contract shards. One-way cargo crate platforms shipped. Partial t-143: new critter
+      families, both Queens, full infestation map and acceptance remain. Production
+      unverified.
+    implementation_pr: 'silasfelinus/kind_robots#6748'
 
   - id: t-144
     milestone: m8
