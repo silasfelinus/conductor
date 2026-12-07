@@ -285,6 +285,41 @@ def test_main_multiple_unblocks_in_one_file_each_touch_only_their_own_line(tmp_p
     assert len(diff) == 2
 
 
+def test_main_releases_human_only_gate_to_needs_human(tmp_path: Path):
+    # deepheart/t-049 shape: a Silas playtest parked as waiting on agent work
+    # (SHOULD_BE_WAITING) must not become agent-claimable when released.
+    roadmap = {
+        "project": "demo",
+        "tasks": [
+            {"id": "t-001", "title": "Harness", "status": "done"},
+            {
+                "id": "t-002",
+                "title": "Silas: playtest",
+                "status": "waiting",
+                "depends_on": ["t-001"],
+                "soft_gate": True,
+                "gate_reason": "FOR SILAS: playtest once the harness is green.",
+            },
+            {
+                "id": "t-003",
+                "title": "Agent work with approval at the end",
+                "status": "waiting",
+                "depends_on": ["t-001"],
+                "gate_human": True,
+                "gate_reason": "publish",
+            },
+        ],
+    }
+    path = write_roadmap(tmp_path, "demo", roadmap)
+
+    result = run_cli(tmp_path)
+    assert "unblocked t-002, t-003" in result.stdout
+
+    statuses = {t["id"]: t["status"] for t in yaml.safe_load(path.read_text())["tasks"]}
+    assert statuses["t-002"] == "needs-human"
+    assert statuses["t-003"] == "ready"
+
+
 def test_main_skips_template_project(tmp_path: Path):
     roadmap = {
         "project": "_template",
