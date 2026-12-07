@@ -2159,18 +2159,18 @@ tasks:
   - id: t-134
     milestone: m8
     title: "Gloom Invaders depth slice 3: Autumn, Winter and the Gloom Front"
-    status: ready
+    status: review
+    owner: worker
+    claimed_by: 20261207T214000Z-kr-arcade-t134-ea72c91b
+    claimed_at: '2026-12-07T21:40:00Z'
+    updated: '2026-12-07T21:43:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-133
-    note: >-
-      CABINETS.md section 23, Gloom Invaders (Space Invaders riff), slice 3 of 4: Autumn, Winter and the Gloom
-      Front. The upgrade is "A Year of Weather". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the
-      game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice'
-      at the top applies. Code: kind_robots utils/arcade/games/ (registry slug gloom-invaders). Silas,
-      2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality
-      improvements, they should not just be thin veneers of the old games. But newer, better, even more
-      awesome."
+    note: |-
+      CABINETS.md section 23, Gloom Invaders (Space Invaders riff), slice 3 of 4: Autumn, Winter and the Gloom Front. The upgrade is "A Year of Weather". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug gloom-invaders). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+      KR worker/kr-arcade-t134-late-weather-ea72c91b at ef968153da01136b30714c2a30fe4b5ac6361eee extends calendar to 36 fronts, adds autumn/winter formations, fog reveal, tractor capture/release, sleet, snow accumulation and melting, moon lighting, scarecrow, Long Night, Lantern Night presentation, Thaw bonus, seasonal ground/sky/music and winter checkpoint. Authored-front simulations added; CI not yet run. Partial t-134: Leaf Twister and Gloom Front bosses, ending, charms, Rainbow Day, Leap Year, full campaign/device acceptance remain. Return ready after verified merge.
 
   - id: t-135
     milestone: m8
@@ -2298,11 +2298,11 @@ tasks:
   - id: t-143
     milestone: m8
     title: "Station Sweep depth slice 3: The living station"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261207T213500Z-kr-arcade-t143-2d91c7a4
     claimed_at: '2026-12-07T21:35:00Z'
-    updated: '2026-12-07T21:35:00Z'
+    updated: '2026-12-07T21:37:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-142
@@ -2332,6 +2332,8 @@ tasks:
       Rescued stranded KR worker/kr-arcade-t143-queens-91d37ac2 (old 90a8c08a) by non-force merge e32ef7593f6e51b4b91180869d9677977a76af27 preserving main's cargo platforms, map and existing regression tests. Adds lamp moth, hopper, vent eel, bin raider, Professor Puff and Cargo Crab phases and authored station placement, phase tests, steam replenishment, telescope alignment, and prevents decorative boss crates from blocking the three-crate inventory job. CI not yet executed; verify all original t-143 phase/behavior requirements before closure.
 
       KR #6780 merged 00cac430c94bb8238255b984f6555bec624bc676 at exact head 6798030232a43b0ce671d433a8bc5b5aa7978e2c; all eleven pre-merge workflows and branch janitor passed. Four critters and two Queens delivered. Audit found verifyCabinetStationSweepRooms.test.ts not invoked by package test:arcade-engine or cabinet Chromium workflow. Remaining t-143 acceptance: execute actual deterministic goo/queen tests and dedicated Chromium screenshots/pilot before marking done. Branch absent; production unverified.
+
+      KR worker/kr-arcade-t143-acceptance-2d91c7a4 at 2d3dc187db60439ab9d8e35f5e49e63c0105863f wires the previously uninvoked growth and room/Queen verifiers into Chromium CI, adds deterministic behavior tests for all four critters and actual browser snapshots of all Observatory/Cargo decks, six Queen phases and lift maps at three widths including three seats. CI not yet run; close only after genuine acceptance logs and green exact head.
 
   - id: t-144
     milestone: m8
