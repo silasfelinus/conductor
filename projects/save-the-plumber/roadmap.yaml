@@ -1130,16 +1130,27 @@ tasks:
 
       STOP repeated development: continuous 243.8s zero-death clear with all four boss phases and original-byte upright/inverted device rendering verified. Remaining actual visual review of 81594/286971 and 81595/286972, then scoped delivery/live hashes. Private pixels unavailable to this connector session. Blocked, not done; resume when actual review/delivery is available.
     updated: '2026-12-07T03:40:00Z'
+  - id: t-105
+    milestone: m6
+    title: "Gen-2 2-s: Chandler's Shop gameplay and persistence"
+    status: ready
+    depends_on: [t-002, t-011, t-020, t-021]
+    passes: 0
+    stakes: reversible
+    note: >-
+      Extract the already-required Chandler's Shop implementation from t-038 so it can proceed independently of course art delivery. GEN2-WORLDS.md defines token purchases of Tidecoat, Springstep, Gurgle Whistle and Spare Heart; Captain Barnaclejack keeps the till after clearing 2-castle.
+      Implement a real visitable shop at existing node 2-s with readable prices, affordable and unaffordable purchase outcomes, persistent token and reward changes, post-castle NPC replacement, and safe return to the map. Test actual input, revisits and save restoration; preserve all existing course unlocks and do not require shop visits for the main route.
+      Use existing art/fallbacks; no new art requests, production media writes or publication. This task is gameplay implementation only. Final world integration, art receipts and complete device acceptance stay in t-038.
   - id: t-038
     milestone: m6
     title: "Gen-2 Tideglass Marina: world integration and acceptance"
     status: waiting
-    depends_on: [t-031, t-032, t-033, t-034, t-035, t-036, t-037, t-021]
+    depends_on: [t-031, t-032, t-033, t-034, t-035, t-036, t-037, t-021, t-105]
     owner: null
     passes: 0
     stakes: reversible
     note: >-
-      Verify every Tideglass Marina course task and the full connected map; finish hub nodes 2-s Chandler's Shop, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
+      Verify every Tideglass Marina course task and the full connected map; verify the completed Chandler's Shop implementation from t-105, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
       Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
       Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
   - id: t-039
