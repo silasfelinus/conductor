@@ -115,11 +115,11 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Build constructed deck builder and optional draft"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261207T090800Z-checkmate-chaos-t006-3b7a6f9d
     claimed_at: '2026-12-07T09:08:00Z'
-    updated: '2026-12-07T09:08:00Z'
+    updated: '2026-12-07T09:10:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -138,6 +138,8 @@ tasks:
       KR commit e254e82519969aa2f98f8a29367f2a6177c58f08 adds selectable Standard and Compact local draft formats, shared validated deck size/points/copy constraints, feasibility checks, CPU drafting, format-aware match/replay, UI counters and deterministic fixtures. Compact is provisional 12 cards/24 points/singleton. Saved owned decks retain standard constraints. Partial t-006; online validation and rendered QA remain. Verify CI before merge.
 
       KR #6741 merged 2bdaf3c168c075c2d972a1a0d86ad004e871500c after nine successful workflows and fifteen completed green or legitimately skipped checks. Standard and Compact draft formats implemented with shared deck limits, deterministic feasibility and replay fixtures. Online validation and rendered QA remain; return ready.
+
+      KR commit 349d122c3ea71c21762913b4187a0873c7252fed adds server-owned account preset resolution, independent secure seeds, participant-bound draft views and picks, and authoritative match configuration. Fixtures cover cross-account preset rejection, forged seat, stale picks, outsiders and both completed compact decks. Network routes must use server-owned participants and CAS; adapter alone is not online multiplayer. Return ready after green merge; rendered QA and network integration remain.
   - id: t-007
     milestone: m2
     title: "Test card mechanics and deck balance"
@@ -228,11 +230,8 @@ tasks:
   - id: t-014
     milestone: m5
     title: "Build designed launcher and register project surfaces"
-    status: review
-    owner: worker
-    claimed_by: 20261207T081300Z-checkmate-chaos-t014-9da7b5e2
-    claimed_at: '2026-12-07T08:13:00Z'
-    updated: '2026-12-07T08:15:00Z'
+    status: ready
+    updated: '2026-12-07T09:08:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -256,6 +255,8 @@ tasks:
       KR #6716 merged 6b8648947056908f623a9a1fd24b806868accbd6 after seven exact-head workflows passed; draft cleared after verified review handoff. Original launcher art, grouped mode choices and rotation settings merged. Project registration, online launch, dashboard pin and rendered QA remain.
 
       KR commit 466f8f40560992f47e10d75ce40f242710cc7bde separates Classic/960 setup from the illustrated launcher, provides explicit start/replace and resume actions, hides irrelevant 960 controls in Classic, and makes interrupted draft sessions resumable from home. Partial launcher; network modes, project/Play registration, dashboard pin and rendered QA remain. No public release. Return ready after verified merge.
+
+      KR #6746 merged d8f07a83328bf84356aa4048d5e385955fa8ca70 after six exact-head workflows passed. Explicit Classic/960 setup and in-memory draft resume delivered; network modes, registration, dashboard pin and device QA remain.
   - id: t-015
     milestone: m5
     title: "Build responsive art-led board and card console"
