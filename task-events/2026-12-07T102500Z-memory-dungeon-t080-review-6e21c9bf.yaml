@@ -1,0 +1,8 @@
+version: 1
+project: memory-dungeon
+task: t-080
+operation: review
+session: 2026-12-07T102200Z-memory-dungeon-t080-claim-6e21c9bf
+updated: '2026-12-07T10:25:00Z'
+note: >-
+  Combat art slot now binds all ten authored duel rooms using exact ledger slugs and receipt IDs (older ArtJobs 46128-46130; 49906-49908 / ArtImages 257324-257326; 56906-56909 / ArtImages 268273,268276,268279,268281). Seven round-ledger plates use static WebP first and media fallback; older delivered destination-tracked plates use media first. Missing art never blocks combat. Added receipt coverage and four-viewport combat browser fallback tests. Branch worker/memory-dungeon-t080-combat-art-6e21c9bf head 7037c4dc89a7ab0561907332b967e8e611dd8de8, CI pending. KR_API_TOKEN absent and shell DNS to kindrobots.org failed; cannot retrieve the private original bytes in this harness. No media or production writes made. Existing conductor export_round_art.py can export the seven exact ledger subjects outside /images; bytes and live render delivery still need verification. Do not close final art/handoff scope on slot binding alone.
