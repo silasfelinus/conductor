@@ -1157,7 +1157,7 @@ tasks:
   - id: t-106
     milestone: m6
     title: "Gen-2 Tideglass Marina: connected saved-adventure gameplay replay"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020, t-021, t-105]
     passes: 0
     stakes: reversible
@@ -1165,6 +1165,10 @@ tasks:
       Extract the existing full-world gameplay replay requirement from t-038; no new scope. All seven World 2 courses have merged gameplay and measured course-level evidence; their remaining blockers are artwork review/delivery. There is no connected World 2 actual-input adventure comparable to the existing World 1 replay in verifySavePlumberOverworld.test.ts.
       Reuse the proven course input routes as callable drivers; begin from a legitimate World 1-completed save at Harbour Steps, walk the real connected map, earn every normal exit in order, verify each newly unlocked path and persisted progress, visit Chandler's Shop if useful without requiring it, clear Bosun Brine and Captain Barnaclejack, and walk the real warp to World 3. Verify normal route requires no secret or optional shop, reload/revisit retains progress, and measure elapsed gameplay per course and total. Do not invoke clear internals, teleport, inject completion flags during the replay, or repeat isolated course QA.
       This is a gameplay-only acceptance slice: existing art/fallbacks suffice. Preserve t-031 through t-037 and t-038 requirements; no art generation, delivery, publication or duplicate device audits. Final acceptance still depends on all course art receipts and the delivered-build check in t-038.
+    owner: worker
+    claimed_by: 2026-12-07T125300Z-save-the-plumber-t106-a9e5c2
+    claimed_at: '2026-12-07T12:53:00Z'
+    updated: '2026-12-07T12:53:00Z'
   - id: t-038
     milestone: m6
     title: "Gen-2 Tideglass Marina: world integration and acceptance"
