@@ -553,18 +553,17 @@ tasks:
   - id: t-015
     milestone: m4
     title: "Finish accessible one-screen UI and verify device readiness"
-    status: review
+    status: ready
     depends_on: t-014
-    owner: worker
-    claimed_by: 2026-12-07T101600Z-memory-dungeon-t015-83e4ad19
-    claimed_at: '2026-12-07T10:16:00Z'
-    updated: '2026-12-07T10:19:00Z'
+    updated: '2026-12-07T10:47:00Z'
     passes: 0
     stakes: reversible
     note: |-
       Verify actual render on phone/tablet/desktop/XL, large readable cards, accessible spatial targeting/keyboard/reduced motion, workmanlike tutorial in sidebar. Agent-owned UI verification completes this task; subjective feedback follows handoff. Production deploy/outward-facing release remain separate explicit human gates.
 
       Added coordinate-aware keyboard focus in the original and reflected Briar maps and the reflected 4x4 matching board, skipping disabled/hidden cells without activation or wrapping. Native Enter/Space remains the sole keyboard activation; current position and card coordinates are exposed to assistive technology. Added collapsible sidebar instructions to both maps and five-viewport Chromium DOM focus tests for disabled/hidden/empty cells, boundaries, and activation isolation. Branch worker/memory-dungeon-t015-spatial-access-83e4ad19 head 3e28729748ece495fd817e3ddf4f4ee0100c6266; CI pending. This is a concrete accessibility increment, not full rendered production-shell device acceptance. Verify existing component/device evidence and remaining actual shell gaps before closure.
+
+      Merged Kind Robots #6763 as 65a79699412fb9a48cfecf5a2e20de9756ae99a3 after all nine exact-head workflows passed at 7bd77bdc4f28c11ae9a4208979a4743ba2845023 (Contract 47798424745, TypeScript 47798424909, Layout 47798424617). Both Briar maps and the reflected matching board have spatial focus, coordinate labels, and sidebar guidance. Remaining full actual game-shell device acceptance and card readability checks; this head did not run the dedicated Memory browser workflow, so do not claim the five new DOM focus cases executed in CI. No deployment claimed.
 
   - id: t-020
     milestone: m3
