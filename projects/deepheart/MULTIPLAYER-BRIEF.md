@@ -35,3 +35,12 @@ One ruleset and one table for both seatings. Versus seats one to three rivals, C
 - **Escalation:** three layers. Market and monster rows draw from the current layer; defeating the layer boss opens the next layer with stronger cards, tougher monsters and bigger renown.
 - **End:** Versus ends when the Hollow King falls or the round cap is reached; most renown wins, with ties shared. Solo wins by defeating the Hollow King before the lanterns run out (round cap), and renown is the run's score for replay.
 - **Kept from the old modes:** the 50-delver roster as crew, the bestiary as monsters, encounter and room art as rooms, the fairy court and romance plates as collectibles (mature gating unchanged). Classic Solo code, saves and achievements are retained but reachable only from Admin.
+
+### Owner rulings (2026-12-07 PT)
+Verbatim: "We should just kill solo delve . The closest we should have is the game vs cpus. But in general, we shall just work on single matches for now. We might make the slay the spire style single player when we have a fully tight game. I say drop xp. I think renown should be earned from cards you've gained and kept in hand, but unlike d9minion, cards that earn renown also should do things for your deck. So a monster defeated adds a new card to your deck. That card is worth renown, but also has some sort of benefit when played, so they aren't dead in the water. Also, defeating monsters is meant to be the main gameplay loop, so we can't just disincentivize it right away."
+
+These replace the matching lines of the proposal above:
+- **Modes:** single Versus matches only, against CPUs and/or friends. Solo Delve is retired; a Slay the Spire-style solo may return once the match game is tight.
+- **No XP.** Evolving a card needs another trigger (agent proposal: bought with gold in place of a new card).
+- **Trophies are renown:** defeating a monster adds its trophy card to your deck. The card is worth renown and also plays (attack, guard, gold or draw for its layer), so it never clogs the deck the way Dominion victory cards do. Agent reading of "kept": renown counts trophy cards you own at the end, wherever they are in your deck.
+- **Fighting stays the main loop:** no wound card for a failed attack in the first version.
