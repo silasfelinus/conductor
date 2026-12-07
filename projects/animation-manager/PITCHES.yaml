@@ -3138,3 +3138,18 @@ pitches:
         verification:
           - headless Chromium harness render at 1280x800 and 390x844 with pointer sweep, water, fall, bear and sky clicks and unmount, reduced-motion 1024x768 single still frame, no page or console errors, ~60 fps
           - strict tsc (noUncheckedIndexedAccess, noUnusedLocals) on the component script, prettier and audit:icons clean; registered in stores/animationCatalog.ts; 10 checks green and 1 skipped on head b161f5d2
+  - id: penguin-huddle-blizzard
+    title: Penguin Huddle Blizzard
+    status: shipped
+    priority: 99
+    surprise: An emperor penguin colony rides out a polar-twilight blizzard on the sea ice in one tight huddle that behaves like a real one; frosted birds on the windward rim lose heat, peel off, waddle round the outside and press back in on the sheltered lee side so the mass keeps rotating, warm backs steam, grey chicks peek from their parents' feet, and snow streaks and spindrift snake past on the gusts under faint aurora; hover makes birds look up, click the sky to swing the wind and reverse the rotation, the huddle to make everyone shuffle, or open ice to send a straggler tobogganing in on its belly.
+    builds:
+      - version: 1
+        status: shipped
+        component: components/screenfx/penguin-huddle-blizzard.vue
+        pull_request: silasfelinus/kind_robots#6750
+        merge_sha: '6b641c1'
+        released_at: '2026-12-07T14:00:00Z'
+        verification:
+          - headless Chromium harness render at 1440x900, 1280x800 and 390x844 with sky, huddle and open-ice clicks over a 20 s run and unmount, reduced-motion single still frame, no page or console errors
+          - strict tsc (noUncheckedIndexedAccess, noUnusedLocals) on the component script, prettier and audit:icons clean; registered in stores/animationCatalog.ts; 11 checks green and 1 skipped on head 8664fe99
