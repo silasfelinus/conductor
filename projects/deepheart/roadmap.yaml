@@ -754,7 +754,7 @@ tasks:
   - id: t-049
     milestone: m8
     title: "Silas: human playtest of the v6 loop once the harness meets its targets"
-    status: needs-human
+    status: waiting
     stakes: reversible
     passes: 0
     depends_on: [t-046, t-047]
@@ -765,3 +765,7 @@ tasks:
       FOR SILAS: playtest the v6 loop once t-046 reports the fun targets met; say what felt flat or confusing.
     note: >-
       Post-gate playtest (Silas and family play full Versus matches against CPUs and each other) once the harness meets the fun targets. Nothing is blocked on it before then.
+
+      2026-12-07 gate triage: t-046 and t-047 are not done, so this is a dependency wait, not a live human gate (check_gate_legitimacy SHOULD_BE_WAITING). Parked as waiting; resolve_deps.py returns it to needs-human (gate_reason without gate_human) once both are done.
+    gate_rechecked: '2026-12-07'
+    updated: '2026-12-07T17:05:00Z'
