@@ -175,15 +175,12 @@ tasks:
     claimed_at: '2026-10-24T20:57:00Z'
   - id: t-068
     title: 'Main-game standard: audit and close the gaps for Memory Dungeon'
-    status: review
-    owner: worker
-    claimed_by: 2026-12-07T094000Z-memory-dungeon-t068-4b9d32fe
-    claimed_at: '2026-12-07T09:40:00Z'
+    status: ready
     milestone: m4
     stakes: reversible
     passes: 0
     depends_on: []
-    updated: '2026-12-07T09:43:00Z'
+    updated: '2026-12-07T10:45:00Z'
     note: |-
       Silas 2026-11-11 PT, in session: "Our games should all have a base standard of quality ... We want our main games to have 12 plus achievements." Standard: docs/agents/main-game-standard.md; CONTROL.md global overview.
 
@@ -258,6 +255,8 @@ tasks:
       Kind Robots #6677 merged as a09ef51113f814d13305f6d8a900036cff6fa2d7 after all nine final-head workflows passed, including five-viewport launcher, scrapbook, settings and reset Chromium acceptance. Remaining original audit scope requires reconciliation before closure; full shell/device and media acceptance remain t-015/t-080.
 
       Reconciled original standard audit: 12 House epilogue WebPs are committed at their runtime paths; t-069 records 20 seeded live achievements; prior merged PRs cover original audio, comfort settings, reset and unified scrapbook plus five-view browser tests. Added missing persistent manual/relaxed/steady/quick opening reading pace with cancellable automatic page advance, and a direct Achievements entry into the existing scrapbook medals panel with focus restoration. Extended display and five-viewport rendered acceptance. Branch worker/memory-dungeon-t068-reading-achievements-4b9d32fe head fb091f5b332186f55a5b46727ce021f1fb82d92e, CI pending. Fixed identity is canon, prologue provides meaningful starting customization; no new character exception assumed. Finished-run history currently distinct earned endings and checkpoints, not every run; reconcile that scope before closure. Shared saves t-081, device t-015, art t-080 remain separate.
+
+      Merged #6760 as 7c8e93164e01d41e8229a04efd36fcbe3d9132ad; all ten exact-head premerge workflows passed at 37907c47165f47356b438c9d73d20ceb99663f42 (Contract 47799429234, browser 47799429137, TypeScript 47799429256); branch absent despite cancelled janitor. Reading pace and direct achievements access landed. Remaining standard issue: completed expedition history and meaningful customization reconciliation. Shared save adoption merged separately.
 
   - id: t-069
     title: 'Memory Dungeon achievement upgrade: 12 or more live achievements'
@@ -650,8 +649,8 @@ tasks:
   - id: t-029
     milestone: m3
     title: "Establish full enemy, item, achievements and unlock economy"
-    status: review
-    updated: '2026-12-07T08:22:00Z'
+    status: ready
+    updated: '2026-12-07T10:45:00Z'
     depends_on: t-021
     passes: 0
     stakes: reversible
@@ -677,9 +676,8 @@ tasks:
       Merged Kind Robots PR #6732 at f1dcb943fcd24ed38bb9382a2da452789d05b529 after ten exact-head workflows passed on 01be1aa3c75305b7f6848759db685f7fef5002b6 (Contract Tests 47759039492, Memory Dungeon browser 47759039534, Schema Migration Parity 47759039626). Branch janitor 47765119066 passed. Second Platform earns a one-use consultation from witnessed route-slip and timetable-return decisions, reveals the known concourse return without spoiling encounters, and lets the player use ordinary adjacent travel through the brass-latch door. Tests cover replay, alternate choices, invalid use, reload and four viewports. Three Earth unlocks remain, plus cross-expedition persistence and wider economy acceptance. No production deployment claimed.
 
       Unclaimed Letter current-campaign increment: witnessed sealed-envelope return to lost property earns a third response to Kofi in the changed city, completing the courier encounter without supplies, trust, evidence or danger changes. The optional response is mutually exclusive with the existing two choices, reuses the scene plate, and is replay/compaction/reload safe. Pair validation rejects restored use without an earned source for all three consumable/optional Earth unlocks. Contract and four-width browser tests added. Branch worker/memory-dungeon-t029-unclaimed-letter-9bd27c51 head 922002ede13457591d770e299779032578282e43; exact-head CI pending. Two other Earth unlocks, permanent persistence and broader economy acceptance remain open.
-    owner: worker
-    claimed_by: 2026-12-07T081900Z-memory-dungeon-t029-9bd27c51
-    claimed_at: '2026-12-07T08:19:00Z'
+
+      Merged #6752 as 26b5557d45b5ebcf8b3980f87edab14984ed724e; all ten exact-head premerge workflows passed at 155982ae1a4f41897a6ef9326d6ba732018d13dd (Contract 47796204335, browser 47796204430, TypeScript 47796204327), branch absent. Unclaimed Letter and cross-journal validation integrated. Last Light, Borrowed Name, permanent persistence and broader economy acceptance remain.
   - id: t-031
     milestone: m4
     title: "Adversarial balance, continuity and cross-world reachability suite"
@@ -904,10 +902,7 @@ tasks:
   - id: t-046
     milestone: m4
     title: "Hoshimori pair adversarial acceptance: complete routes, companions, art and accessibility"
-    status: review
-    owner: worker
-    claimed_by: 2026-12-07T093500Z-memory-dungeon-t046-2c8e71ab
-    claimed_at: '2026-12-07T09:35:00Z'
+    status: ready
     depends_on:
       - t-042
       - t-044
@@ -922,7 +917,9 @@ tasks:
       Kind Robots #6689 merged as 69b1eca7fb76cbd64195ee6bb4c428ef61130c22; all ten exact-head PR workflows and branch janitor passed on f5dbe0b83e971477bfc7ac604cfb1ed5889f620d. Six night seeds, both entries and three Furnace endings now require replay-proven completion; #6681 provides rendered warm/night atlas acceptance. Return ready for remaining paired-world integrated acceptance, not a duplicate implementation or a human gate.
 
       Found and repaired missing playable e07 completion: after all 64 village choices and 36 Red Oven hearings, the earned Vesper reckoning at 8,8 exposes a crossing action; world store replays the entire route before recording e07 and unlocking e08. Extended existing paired exit contract to six complete warm/night routes, all Furnace endings, four chronicle photos, gallery unlocks, invalid warm histories and duplicate completion. Existing five-viewport atlas browser acceptance covers both worlds and dungeon entry/reload. Branch worker/memory-dungeon-t046-earned-warm-exit-2c8e71ab head 3d599c7381d71a0818644938fd8c9e6af53fecc4; exact-head CI pending. Do not close before green merge and scope reconciliation.
-    updated: '2026-12-07T09:38:00Z'
+
+      Merged #6759 as 5dd6541ceeb0f20e77e6ddb8b6650ad730114095; all ten exact-head premerge workflows passed at 4cc99c51f1ee56abce095e9f6492c8e82be10c05 (Contract 47793017403, browser 47793017495, TypeScript 47793017374); janitor cancelled but branch verified absent. Warm-to-night completion and six integrated paired routes landed; remaining original repeatable/unique reward, cross-world memory and device/media acceptance needs explicit reconciliation.
+    updated: '2026-12-07T10:45:00Z'
 
   - id: t-047
     milestone: m4
@@ -1407,15 +1404,14 @@ tasks:
   - id: t-081
     milestone: m4
     title: "Adopt the shared save and the daily, weekly and evergreen quest board"
-    status: review
-    updated: '2026-12-07T08:43:00Z'
+    status: done
+    updated: '2026-12-07T10:45:00Z'
     playtest_iteration: true
     passes: 0
     stakes: reversible
-    note: |-
-      Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests. Non-arcade games..." (the message ended there). Not a handoff blocker: it rides as playtest iteration. Shared layer shipped in kind_robots#6361: quest books register in kind_robots utils/quests/registry.ts, games report metrics through stores/questStore.ts `record`, and `<kr-quest-board game="<slug>">` shows today, this week and any time with claimable quest stars. Days and weeks reset at midnight Pacific, weeks on Monday. Prom of Doom and Every Villain Tactics are the reference adoptions. This game's progress lives only in the browser today. Save: list every storage key that holds its progress in utils/gameSaves/registry.ts, call the game save store's `prepare` before the game store loads and `watch` after, and mount `<kr-save-panel>` in its settings; then test a save on one device and a load on another, the device-or-account choice and a backup restore. Quests: write a book of at least four daily, four weekly and five evergreen quests in the game's own voice, report each metric from a real player action exactly once, mount the board on the front screen and add the game to verifyGameSaves and verifyQuests.
+    note: >-
+      Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests.
 
-      Registered all 30 owned campaign/Classic progress keys plus shared quest state in account saves, gated initial chapter mount until prepare, wired watch/unwatch and shared save panels, added four daily/four weekly/five evergreen quests with real Classic action hooks and durable distinct realm receipts, and added focus-managed launcher quest board. Cross-device restore/conflict/backup isolation and quest receipt/claim regressions in existing shared tests. Local reset retains account backup and quest stars. Branch worker/memory-dungeon-t081-shared-progress-97cb1f35 head fa6679ed8a2cd569f577e4c17fd250a993b9c257; CI pending. Verify before closure; no live account mutation or deployment.
-    owner: worker
+      Full history: projects/memory-dungeon/HISTORY.md#t-081
     claimed_by: 2026-12-07T084000Z-memory-dungeon-t081-97cb1f35
     claimed_at: '2026-12-07T08:40:00Z'
