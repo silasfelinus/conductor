@@ -1247,7 +1247,7 @@ tasks:
   - id: t-040
     milestone: m6
     title: "Gen-2 3-2: Rootcellar"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1257,10 +1257,21 @@ tasks:
       App branch worker/save-the-plumber-t-040-root-tunnels-d4be73 at b259d7ae adds two enclosed root tunnels, low arches and a two-tier root-ledge ascent, six optional tokens and real-input paired entry, traversal, return and revisit regressions. Preserves existing weight-gated tunnel. Geometry and scoped diff inspected; runtime CI pending. Partial t-040: carryable lantern, cider-barrel checkpoint, light-revealed Bypass Valve and Gear, Wildwater, duration, art and device acceptance remain.
 
       Verified merged kind_robots#6239 at 2f5903c8; exact head 755d51cc has 18 successful checks and skipped autofix, including maker-contract and branch prune. Two root tunnels delivered; carryable lantern, checkpoint, secret/Gear, Wildwater, art and duration remain. Partial, return to ready.
-    updated: '2026-12-07T11:45:58Z'
+
+      kind_robots#6773 (head 0feb53bf) adds the carryable moss lantern ({ glyph):
+      lift/toss/set/plate weight/regrow like springfruit, 64px resting and 132px carried
+      light, no bounce, lanternLit() hook for the Bypass Valve reveal, Maker tile, code-drawn
+      fallback with keyed props/carry-lantern slot. 3-2 places one at (6,20); real-input
+      regression carries it down the weight-gated root tunnel onto the plate. 3-2 autopilot
+      39.3 s unchanged. Merge in kind_robots was refused by this session's permission policy,
+      so it needs a merge by a session or person allowed to. Remaining: cider-barrel
+      checkpoint room, light-revealed Bypass Valve, hare-sound Gear, Roots Wake, lantern
+      crumbling-root Test, length, painted art and device acceptance. Partial t-040.
+    updated: '2026-12-07T12:13:08Z'
     owner: worker
     claimed_by: 2026-12-07T11:48:00Z-stp-t040-rootcellar-a9f3
     claimed_at: '2026-12-07T11:45:58Z'
+    implementation_pr: 'silasfelinus/kind_robots#6773'
   - id: t-041
     milestone: m6
     title: "Gen-2 3-c: Brass Chapel"
