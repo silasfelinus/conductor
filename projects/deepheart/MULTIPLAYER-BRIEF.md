@@ -41,6 +41,8 @@ Verbatim: "We should just kill solo delve . The closest we should have is the ga
 
 These replace the matching lines of the proposal above:
 - **Modes:** single Versus matches only, against CPUs and/or friends. Solo Delve is retired; a Slay the Spire-style solo may return once the match game is tight.
-- **No XP.** Evolving a card needs another trigger (agent proposal: bought with gold in place of a new card).
-- **Trophies are renown:** defeating a monster adds its trophy card to your deck. The card is worth renown and also plays (attack, guard, gold or draw for its layer), so it never clogs the deck the way Dominion victory cards do. Agent reading of "kept": renown counts trophy cards you own at the end, wherever they are in your deck.
-- **Fighting stays the main loop:** no wound card for a failed attack in the first version.
+- **No XP.** Upgrades are paid for with gold as a buy, and certain monsters award a free upgrade as their prize.
+- **Trophies are renown:** defeating a monster adds its trophy card to your deck. The card is worth renown and also plays (attack, guard, gold or draw for its layer), so it never clogs the deck the way Dominion victory cards do. Renown counts every trophy card you own at the end: hand, deck, draw and discard (confirmed).
+- **Fighting stays the main loop. Fights are automatic by the numbers:** you can fight a monster only when your hand's attack meets its strength, and then it is defeated. No partial damage, no failed attacks, no wounds.
+
+Follow-up verbatim (2026-12-07 PT): "Sure, pay upgrade, or upgrade should happen automatically with certain monsters defeated as a prize. Yes I meant hand/deck/draw/discard. No wounds. Monster fights should be automatic based on numbers. No fails as it shou,d just work or they can't fight them"

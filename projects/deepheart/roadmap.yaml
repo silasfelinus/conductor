@@ -12,6 +12,7 @@ notes_from_silas: |
   Owner clarification (2026-12-04 PT): Asynchronous play with CPU and/or humans and strong art-first play design are core requirements, not optional polish. Every online match supports any valid mixture of human and CPU seats, including one human plus CPUs. Durable turn state and turn inbox distinguish your turn/waiting/finished; CPU turns advance without requiring another human online; save after every accepted action and resume across devices/days. Show a concise visual recap of missed actions, then the next legal choices; never require all participants online simultaneously. The first playable board is an art-led single-screen game, not a web-app layout. Use original delivered painted assets, large readable art-led game pieces and controls, no SVG art, clipping or page scroll; verify phone/tablet/desktop. Design and verify this from the first playable slice.
   2026-12-06 PT (after the playtest handoff, verbatim): "The entire gameplay loop is confused. This is supposed to be a dominion style drafting game, but I think the memo changed. We should be picking a crew which gives us a starting deck, but we started with 4 crew and I think 2 is sharper. Then each crew members gets five starter cards. Then there should be a collection of cards to purchase to upgrade your deck, and monsters to fight to get treasure. And renown, Cards are added to the deck as you progress, with increasingly difficult challenges. Help make this all make sense!" Also: "We can ditch the classic solo. Versus delve and online are the same, you can choose humans or cpus, the next screen should handle that, the vs mode should be first link. Then solo delve, then collections" ; "the settings button should be among the icons at top. None of the bottom two lines of text should exist" ; "Forget progress in settings doesn't work. Character selection is odd, and character images are cut off." ; "Art bible should be a conditional link to admin, only shown if I am admin. It should include more than art portal though." Rules proposal and diagnosis: MULTIPLAYER-BRIEF.md, "Owner direction: one coherent delve". Reopened for milestone m8.
   2026-12-07 PT rulings on t-034 (verbatim): "We should just kill solo delve . The closest we should have is the game vs cpus. But in general, we shall just work on single matches for now. We might make the slay the spire style single player when we have a fully tight game. I say drop xp. I think renown should be earned from cards you've gained and kept in hand, but unlike d9minion, cards that earn renown also should do things for your deck. So a monster defeated adds a new card to your deck. That card is worth renown, but also has some sort of benefit when played, so they aren't dead in the water. Also, defeating monsters is meant to be the main gameplay loop, so we can't just disincentivize it right away." Rules: MULTIPLAYER-BRIEF.md "Owner rulings (2026-12-07 PT)".
+  2026-12-07 PT follow-up (verbatim): "Sure, pay upgrade, or upgrade should happen automatically with certain monsters defeated as a prize. Yes I meant hand/deck/draw/discard. No wounds. Monster fights should be automatic based on numbers. No fails as it shou,d just work or they can't fight them"
 # Playtest-readiness requirements: docs/agents/main-game-standard.md (project acceptance ownership).
 
 milestones:
@@ -553,19 +554,18 @@ tasks:
   - id: t-035
     milestone: m8
     title: "Retire Solo Delve: title entry, then engine paths, saves and help"
-    status: review
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: []
     source: silas-2026-12-07
-    implementation_pr: 'silasfelinus/kind_robots#6739'
-    claimed_by: 20261207T074000Z-deepheart-t035-sleepy-davinci
-    claimed_at: '2026-12-07T07:40:00Z'
-    updated: '2026-12-07T07:40:00Z'
+    updated: '2026-12-07T08:30:00Z'
     note: >-
       Silas 2026-12-07 PT: kill Solo Delve; single matches against CPUs or friends. Partial: KR #6739 removes the title entry and the
       channel copy. Remaining after merge: remove the Solo board paths, mode help and device save (with a one-line notice for an old
       save), and its quests/achievement via t-032. Return ready after the merge, not done.
+
+      KR #6739 merged: Solo Delve is off the title and channel copy. Remaining: Solo board paths, mode help, device save and its quests/achievement (t-032).
 
   - id: t-036
     milestone: m8
@@ -576,9 +576,11 @@ tasks:
     depends_on: [t-029]
     source: silas-2026-12-07
     note: >-
-      Silas 2026-12-07 PT rulings (verbatim in notes_from_silas). Defeating a monster adds that monster's trophy card to the
-      victor's discard pile. Each trophy has a renown value and a real play effect (attack, guard, gold or draw scaled to its
-      layer), so it is never a dead card. Final score is the renown on trophy cards you own at the end; remove the loot+XP score and
-      XP entirely, and give card evolution a non-XP trigger (proposal: bought with gold instead of a card). Keep fighting the best
-      move: no penalty card for a failed attack in this first version. Trophy faces reuse the delivered bestiary art. New content
-      version; older versions replay. CPU values renown and effects; simulations check that fighting outscores buying alone.
+      Silas 2026-12-07 PT rulings (verbatim in notes_from_silas; MULTIPLAYER-BRIEF.md "Owner rulings"). Defeating a monster
+      adds that monster's trophy card to the victor's discard pile. Each trophy has a renown value and a real play effect (attack,
+      guard, gold or draw scaled to its layer), so it is never a dead card. Final score is the renown on every trophy card the player
+      owns at the end: hand, deck, draw and discard. Remove the loot+XP score and XP entirely. Card upgrades: paid for with gold as a
+      buy, and certain monsters award a free upgrade as their prize. Fights are automatic by the numbers: a monster can be fought
+      only when the hand's attack meets its strength, and then it is simply defeated; no partial damage, failed attacks, wounds or
+      wound cards. New content version; older versions replay. CPU values renown and effects; simulations check that fighting
+      outscores buying alone.
