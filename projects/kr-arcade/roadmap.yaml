@@ -2068,18 +2068,15 @@ tasks:
   - id: t-128
     milestone: m8
     title: "Quilt Quest depth slice 2: Patchwork Parlour and Hoop Studio"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: t-127
-    note: >-
-      CABINETS.md section 22, Quilt Quest (Qix riff), slice 2 of 5: Patchwork Parlour and Hoop Studio. The
-      upgrade is "The Heirloom Quilt". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's
-      section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the
-      top applies. Code: kind_robots utils/arcade/games/ (registry slug quilt-quest). Silas, 2026-10-11: "I
-      need an assessment done of the other arcade games. I want the same level of quality improvements, they
-      should not just be thin veneers of the old games. But newer, better, even more awesome."
-    updated: '2026-12-08T00:45:00Z'
+    note: |-
+      CABINETS.md section 22, Quilt Quest (Qix riff), slice 2 of 5: Patchwork Parlour and Hoop Studio. The upgrade is "The Heirloom Quilt". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug quilt-quest). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+      KR worker/kr-arcade-t128-heirloom-f6a31c9e at 738eab189a5a8aa6f77ea8f2b5b57f8a68c0673c adds 12 authored picture blocks, first two circle progression, golden thimbles, gallery, validated circle checkpoint and resume, bobbin/pincushion foes and Mama Tangle/Hoop Wyrm phases with engine regression coverage. Fresh CI, actual boss capture playthroughs and rendered device QA remain; do not close until verified.
+    updated: '2026-12-08T01:00:00Z'
     owner: worker
     claimed_by: 20261208T0045Z-kr-arcade-t128-f6a31c9e
     claimed_at: '2026-12-08T00:45:00Z'
@@ -2600,19 +2597,17 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: per-user save slots on the server for long campaigns"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261208T0052Z-kr-arcade-t163-52e9b4d7
     claimed_at: '2026-12-08T00:52:00Z'
     passes: 0
     stakes: reversible
-    updated: '2026-12-08T00:52:00Z'
-    note: >-
-      GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device.
-      Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot,
-      validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow
-      a signed-in player between devices, with the local save as the offline fallback and
-      last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
+    updated: '2026-12-08T00:57:00Z'
+    note: |-
+      GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
+
+      Kind Robots worker/kr-arcade-t163-save-slots-52e9b4d7 at 5597619689775b1dc24b48ca903ca2167ac58732 extends existing account save endpoints to allowlisted Rainbow and Ghost Trail slot keys, with cabinet parsers and regression checks. No migration needed for existing per-user keyed storage. Partial scope: client sync, offline reconciliation and erase semantics remain; return ready after green merge.
 
   - id: t-164
     milestone: m10
