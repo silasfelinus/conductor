@@ -2563,18 +2563,18 @@ tasks:
   - id: t-160
     milestone: m9
     title: "Ghost Trail Gen-2 overworld and save slots (reuse the Save the Plumber overworld module)"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261208T0833Z-kr-arcade-t160-2b4e8d9c
     claimed_at: '2026-12-08T08:33:00Z'
     depends_on: [t-158]
     passes: 0
     stakes: reversible
-    updated: '2026-12-08T08:33:00Z'
-    note: >-
-      Reuse the pure overworld/save-slot module built for save-the-plumber/t-011 (generalize it into
-      utils/arcade/ rather than copying). Bell Road map screen, three save slots, per-level clear and
-      secret flags, relics, subweapons, deaths/time, migration from the current Ghost Trail save.
+    updated: '2026-12-08T08:35:00Z'
+    note: |-
+      Reuse the pure overworld/save-slot module built for save-the-plumber/t-011 (generalize it into utils/arcade/ rather than copying). Bell Road map screen, three save slots, per-level clear and secret flags, relics, subweapons, deaths/time, migration from the current Ghost Trail save.
+
+      Kind Robots worker/kr-arcade-t160-overworld-2b4e8d9c extracts Plumber path traversal into a shared graph, constructs Bell Road over the existing authored acts, and migrates Ghost checkpoint saves with per-act clear ledger and death/time counters. Adds graph and migration assertions to existing campaign contract. Partial scope: playable map, selection/revisits, three slot UI and actual secret-exit routes remain. Fresh CI required.
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
