@@ -103,11 +103,11 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Fold the Slime City in-game dial into Kind Radio"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 2026-12-08T215200Z-kind-radio-t006-0c27e8
     claimed_at: '2026-12-08T21:52:00Z'
-    updated: '2026-12-08T21:52:00Z'
+    updated: '2026-12-08T21:57:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003]
@@ -117,6 +117,8 @@ tasks:
       Partial implementation in kind_robots worker/kind-radio-t-006-4d7a6b: migrate valid saved Slime City tuning once without overriding newer family choices, preserve standalone legacy storage, cancel stale global playback loads on pause, and test migration. After merge return to ready for shared player controls and standalone QA; do not mark done.
 
       PR silasfelinus/kind_robots#6892 merged with all recorded checks green. One-time preference migration and stale playback cancellation landed; requeue for unified controls and standalone compatibility.
+
+      Shared player implementation removes the second HTML audio engine and claim handoff. Website uses the global dial with local mute, chiptunes, off and effects; standalone controls delegate to the same player. Preserve temporary now-playing card, route continuity and native background pause/resume. Contract assertions added. Await CI and preview/device verification before closure.
   - id: t-007
     milestone: m2
     lane: art

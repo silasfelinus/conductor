@@ -298,16 +298,18 @@ tasks:
   - id: t-017
     milestone: m5
     title: "Asynchronous sealed multiplayer"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261208-superfamous-t017-91c5f2b7
     claimed_at: '2026-12-08T22:04:17.127Z'
-    updated: '2026-12-08T22:04:17.127Z'
+    updated: '2026-12-08T22:06:52.020Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015]
-    note: >-
+    note: |-
       Server-owned sealed bids and resolution, account isolation, the live psychic protocol, turn timers with a default bid, reconnect, forfeit and rematch, and friend or open challenges following the Slime City challenge pattern without refactoring Slime City. Security tests that no client can read another player's sealed bid.
+
+      KR worker/superfamous-t-017-91c5f2b7 head 1fc790b438db3e5f9f370396857bab49e8525358 adds server-only account-scoped immutable journal transitions, revision checks, sealed views (including psychic credit masking), automatic resolution and server deadlines/defaults, reward readiness and resume replay. Existing contract test extended with account isolation, stale revision, private bid twin comparisons, real psychic read timeout, serialization and full-game timeout progression. No actual DB/CAS repository, routes, challenges, notifications, forfeit/rematch or multiplayer UI yet; return ready after green merge. CI not run locally.
   - id: t-018
     milestone: m5
     title: "Legacy mode"
