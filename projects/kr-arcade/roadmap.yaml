@@ -2178,11 +2178,11 @@ tasks:
   - id: t-135
     milestone: m8
     title: "Gloom Invaders depth slice 4: Forecasts and company"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261208T0512Z-kr-arcade-t135-6e93baf1
     claimed_at: '2026-12-08T05:12:00Z'
-    updated: '2026-12-08T05:12:00Z'
+    updated: '2026-12-08T05:15:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-134
@@ -2196,6 +2196,8 @@ tasks:
       Kind Robots worker/kr-arcade-t135-forecast-finish-e19f6d43 at 951567e1b792786045d784f8fb45740b75d4159c fixes lost forecast medals on reload, invasion wrongly awarding Dry Feet, and stale run counters on mode selection; pilot now purchases earned Seed Shed upgrades, targets nearby low clouds consistently and uses piercing lances through cover. Regression coverage added. Inspect actual latest-head pilot results and Chromium acceptance before closure; no claimed full-run victory.
 
       KR #6821 merged 862ca8953021b5e36e8b49c11417a4bb0fc75cc7 after 17 completed non-failing checks. Browser run 47973589860 verifies 36 fronts, 12 boss phases, both endings, forecasts, co-op and medals at three sizes; continuous pilot died at level 5, late starts ended at 19 and 29. Full-run pacing/balance remains; return ready.
+
+      Kind Robots worker/kr-arcade-t135-pacing-6e93baf1 at 90314bede52aa6fa70714373dce6d2e2b2453823 separates the 36-front story pressure curve from ranked modes (monthly increments and a less frantic last cloud), adds predictive rain and moving-formation intercept decisions, and records actual pilot life-loss locations and reasons. Regression cases preserve ranked march behavior. Await actual CI and pacing evidence; do not mark complete solely on green checks.
 
   - id: t-136
     milestone: m8
