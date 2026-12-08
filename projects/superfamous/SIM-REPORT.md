@@ -73,3 +73,37 @@ Evidence: [Kind Robots #6832](https://github.com/silasfelinus/kind_robots/pull/6
 No configuration meets more than three of eight marks. Per-seat neglect improves engine-builder win share from 4.72% to 26.98%, and winner alignment meets its target (47.07% hero, 20.98% neutral, 31.95% villain). However specialist falls to 9.18%, contested claims to 19.43%, and four-seat Grand Villain still wins none. It is an experimental stress condition, not a live recommendation. Single-capacity improves contested claims to 52.75% but engine-builder win share collapses to 1.76%, with seven Grand Villain-first outcomes. Double-capacity yields 14.04% contested claims and 36.28% no-conflict rounds, against 4.70% baseline. Four-location bidding brings contested claims to 29.56% but villain hunter takes 40.96%, and two-location bidding makes engine-builder almost noncompetitive (0.19%). Retain mixed capacity and three selections pending more useful progression tuning. Baseline four-seat Grand Villain-first remains zero; two-seat baseline falls to 3.8%. Edition 8 includes multiple bundled content/rule changes and is not a single-factor comparison against edition 3.
 
 Next: distinguish CPU policy quality from game-rule quality. Expose readable personalities and difficulty, preserve sealed information, then test advancement opportunity and antagonist pressure with paired seeds. Remaining six/eight-location board shape, complete Credits removal, five personal role slots and other structural comparisons are still not evaluated. Do not close t-006 solely on these successful runs; t-015 owns live opponent implementation and full-content tuning.
+
+## Shipped CPU policies and progression experiment (2026-12-08)
+
+Evidence: [KR #6845](https://github.com/silasfelinus/kind_robots/pull/6845), [Actions run 48011717435](https://github.com/silasfelinus/kind_robots/actions/runs/48011717435), exact final head `13c2e776151b4176739705eac51683835a93be52`. Six jobs successful; 72,000 games across 18 cells, same seat counts and seed blocks as previous report. Raw output preserved in SIM-EVIDENCE-2026-12-08-LIVE-CPU.jsonl. New policy-driven results are not directly comparable to old experimental policy mixtures as a single-rule intervention.
+
+| Variant / difficulty | Specialist / generalist / engine builder / fame rusher / villain hunter win share % | Contested claims % | Comeback % | Marks |
+| --- | --- | ---: | ---: | ---: |
+| baseline / hard | 8.16 / 24.80 / 9.78 / 36.70 / 20.56 | 37.60 | 25.50 | 3/8 |
+| growth-and-training-fame / normal | 0.84 / 48.74 / 2.05 / 30.03 / 18.34 | 29.20 | 25.29 | 2/8 |
+| training-fame / normal | 0.68 / 54.62 / 2.05 / 24.38 / 18.27 | 29.45 | 26.54 | 2/8 |
+| baseline / easy | 7.70 / 16.16 / 1.98 / 52.92 / 21.24 | 13.92 | 24.31 | 1/8 |
+| earned-growth / normal | 1.53 / 29.44 / 2.57 / 45.24 / 21.22 | 29.20 | 23.00 | 1/8 |
+| baseline / normal | 1.19 / 36.29 / 2.46 / 39.30 / 20.76 | 29.45 | 27.59 | 2/8 |
+
+No configuration meets more than three of eight marks. Normal baseline Generalist form two 2.94%, form three zero; it chooses its weakest attribute every time. Earned growth increases form three attainment to nearly 100% in the other four policies without addressing the Generalist (still zero). Normal baseline Specialist win share 1.19%, Engine Builder 2.46%, and neutral winner share 0.03%. Extra Training fame increases the already-dominant Generalist's win share to 54.62% and does not fix evolution. Combined growth and fame further reduce Specialist to 0.84%. Do not enable either experimental rule by default. Hard baseline yields 37.60% contested claims and 25.50% comebacks, meeting three marks; Easy 13.92% contested claims. The Grand Villain never finishes first in any four-seat cell. Same-difficulty mixtures do not establish relative difficulty in direct competition.
+
+### Gadget use, four-seat Normal baseline (10,000 matches)
+
+| Card | Acquired | Activated | Redeemed |
+| --- | ---: | ---: | ---: |
+| gadget-backup-suit | 6213 | 0 | 0 |
+| gadget-climbing-line | 6240 | 1005 | 0 |
+| gadget-dead-drop | 6181 | 4701 | 0 |
+| gadget-dummy-camera | 6213 | 6213 | 0 |
+| gadget-emergency-battery | 6211 | 5775 | 0 |
+| gadget-field-medic | 6212 | 273 | 0 |
+| gadget-impact-recorder | 6164 | 143 | 0 |
+| gadget-locked-case | 6196 | 373 | 0 |
+| gadget-press-pass | 6168 | 3076 | 0 |
+| gadget-rescue-harness | 6226 | 2405 | 0 |
+| gadget-spare-parts | 6195 | 6014 | 0 |
+| gadget-telemetry-visor | 6182 | 0 | 0 |
+
+Telemetry Visor and Backup Suit have zero observed uses and redemptions despite thousands of acquisitions. This demonstrates policy omissions (no pre-bid gadget/merchandise choices; Normal armor cap of one), not inherently unusable cards. Other gadgets have useful observed activation, and none was redeemed. Every observed encounter choice pair has at least 5% use for each branch in this cell; this does not establish equal utility. Next policy pass [KR #6851](https://github.com/silasfelinus/kind_robots/pull/6851) targets attainable evolution before diversification, competitive bid breadth, fame after evolution, neutral trajectories, and actual gear use/redemption. Matched original/tuned comparisons at seeds 1 and 10001 distinguish reproducible changes from seed effects; keep t-015 open for evaluation, further tuning, and per-card analysis. No final balance, live deployment, or human approval claim.
