@@ -21,14 +21,14 @@ classic retro looking style, stylish arcade cabinet frames, and playable in brow
 Anyone who visits kindrobots.org, including kids (Silas's are 11 and 14) and the retro-arcade crowd. It
 works on a phone in portrait with touch controls, on a tablet, and on a desktop with keyboard or gamepad.
 
-## The two phases
+## Finite scope (updated 2026-12-08 PT)
 
 1. **Launch (finite, `active`):** the Arcade tab, the cabinet front end, the shared engine kit, the
    leaderboard, and **two** launch games. This is milestone m2.
-2. **Game factory (`continuous`):** once launch ships, the project flips to `continuous`. Building the next
-   cabinet becomes standing fallback work, the same way animation-manager ships screensavers: an agent
-   with no other task picks the next game from `games.yaml` and ships it (milestone m3, recurring task).
-   Daily pitches can add new arcade games to that queue (see "Daily pitches" below).
+2. **Finish the existing cabinets (finite):** complete the authored campaigns, art, audio, saves and
+   agent-owned QA on the roadmap, then move to human playtesting. The former recurring game factory
+   (m3/t-009) is retired by Silas as of 2026-12-08. Do not add unsolicited cabinets or replace it with
+   another recurring expansion task. New cabinets require explicit new owner direction and a bounded roadmap.
 
 ## Look and feel — the cabinet
 
@@ -103,8 +103,8 @@ shows all of the following:
 - **Crisp in both render styles.** Sprites are always drawn nearest-filtered, so they stay crisp in HD as
   well as Pixel.
 
-The upgrade is render-only. Gameplay, difficulty curves, scores and the seeded rng do not change. t-021
-upgrades one cabinet per cycle, ahead of new games (t-009). New cabinets ship at this bar.
+The original t-021 upgrade was render-only: gameplay, difficulty curves, scores and the seeded rng
+were preserved. Existing cabinets must meet this visual bar; the recurring new-game lane is retired.
 
 ## Leaderboard (t-005)
 
@@ -123,10 +123,10 @@ upgrades one cabinet per cycle, ahead of new games (t-009). New cabinets ship at
 
 ## Game catalog
 
-The queue lives in `games.yaml`, which agents edit. Names and art are original Kind Robots creations; the
+The existing cabinet catalog lives in `games.yaml`. Names and art are original Kind Robots creations; the
 riffs borrow *mechanics* from the classics, never names, sprites, sounds or level layouts.
 
-| # | Game | Riffs on | Effort | Phase |
+| # | Game | Riffs on | Effort | Original phase (historical) |
 |---|------|----------|--------|-------|
 | 0 | Butterfly Blaster | Asteroids (Silas's addition, 2026-10-06: rainbow butterflies vs mosquitoes, AMI tie-in) | small | launch |
 | 1 | Battery Maze | Pac-Man | medium | launch |
@@ -157,15 +157,13 @@ weird-west trail. The fighting game is `zuzu-showdown`, a separate project.
 
 The launch games are the most achievable of the set (Butterfly Blaster, Silas's own addition, builds first): both use a fixed screen, simple collision and
 well-understood enemy AI. Together they prove the engine kit for both maze/tile games and free-movement
-arena games. Pinball and Gauntlet are deliberately last and get built in slices across several factory
-cycles.
+arena games. Pinball and Gauntlet were originally planned last, in multiple factory slices.
 
 ## Daily pitches
 
-The daily pitch docket (`scripts/daily_pitches.py`, five pitches a day) may include Kind Robots arcade
-games. A pitch with `target: kr-arcade` is a cabinet for this arcade, not a new project. When Silas
-approves one, the next session appends it to `games.yaml` (`source: pitches/<stem>.md`), ahead of the
-remaining catalog games. It does not scaffold a project with `intake.py`.
+Historical only: the former daily pitch docket could suggest new Arcade cabinets. That recurring
+scope is retired. Do not append or build new cabinets from old or unsolicited pitches; a new cabinet
+requires explicit current owner direction and a finite roadmap with acceptance criteria.
 
 ## Out of scope / guardrails
 
