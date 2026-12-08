@@ -195,7 +195,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Build solo roguelite progression"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-008, t-011]
@@ -213,7 +213,9 @@ tasks:
       KR head b4a033ee57ea38e8cbc3aff7e3d25be1c096b7c7 adds versioned command-log checkpoints scoped to the signed-in device account, shared account-save registry and explicit cross-device save/restore via existing revision CAS endpoint, generation checks and conflict handling; preserves other envelope keys and never trusts uploaded board/economy. Pure replay/invalid-save fixtures. All nine story victories and six endings now mandatory regressions. CI pending; full roguelite boss/rendered acceptance remains. No production writes. Return ready after verified merge.
 
       Kind Robots #6854 merged at da7ddd921df41958a61e29ada495e9a5e50f5391 with the engine, campaign victory, story and online browser checks and all four contract shards and the verifier green. Durable account-scoped run saves and victory regression gates are in main. Full roguelite boss and browser acceptance remain.
-    updated: '2026-12-08T12:58:00Z'
+
+      KR head 95bea9ee8f07adf88f6ba7184045c47e35f6a6bf extends the real launcher browser fixture through local reload, account save and restore without local checkpoint, stale revision rejection via actual shared CAS helper, and account isolation. New six-route matrix plays actual card-aware CPU through terminal outcome, rewards and bosses where reachable, verifies command replay/checkpoints/retry; outcomes diagnostic until victories demonstrated. CI pending; no production writes or new victory claim. Return ready if any route or rendered acceptance remains.
+    updated: '2026-12-08T13:03:00Z'
     owner: worker
     claimed_by: 20261208T125800Z-checkmate-chaos-t012-5e9b72c4
     claimed_at: '2026-12-08T12:58:00Z'
@@ -234,8 +236,8 @@ tasks:
   - id: t-014
     milestone: m5
     title: "Build designed launcher and register project surfaces"
-    status: ready
-    updated: '2026-12-08T11:05:16Z'
+    status: review
+    updated: '2026-12-08T13:12:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -269,6 +271,11 @@ tasks:
       KR head 1a199ed49ca882b1741a6a44dcc618ecfae47c11 adds a four-viewport Chromium fixture mounting the actual private launcher and child consoles, checking eight mode entries, six online options, local handoff and resume, collection/packs/decks/settings, solo opening mate and reward/route resume, and non-admin denial. Corrects obsolete online copy and duplicate Continue label, hides unavailable classic Continue and uses distinct art. CI pending; no publication or production mutation. Public Play promotion and live assets remain separate release/QA concerns.
 
       Kind Robots #6859 merged at 03d785cbbd527a6e90c27c967441928baf1a78f3 after all nine exact-head workflows passed. Four-viewport private launcher coverage and the solo move journal fix are in main. Public registration and live device and artwork acceptance remain.
+
+      KR head 2c8c60a8820e7e72842b7ecac4c291625d5cb3e5 gives Classic/960/Constructed/Shared setup direct friend-lobby entry preserving the selected draft format, without replacing a local match or sending an invite. Updates tutorial and documents private-launcher evidence and outstanding downstream feature and release obligations. CI pending. No public registration or production writes. Live presentation, scrapbook, complete saves/skins and final release/QA remain; do not infer completion or approval.
+    owner: worker
+    claimed_by: 20261208T130800Z-checkmate-chaos-t014-c18f7a65
+    claimed_at: '2026-12-08T13:08:00Z'
   - id: t-015
     milestone: m5
     title: "Build responsive art-led board and card console"

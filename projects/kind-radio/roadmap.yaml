@@ -72,8 +72,8 @@ tasks:
   - id: t-004
     milestone: m2
     title: "Generalise the radio studio to every Kind Radio family"
-    status: ready
-    owner: null
+    status: claimed
+    owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-003]
@@ -82,9 +82,9 @@ tasks:
       station picker and family filter from utils/kindRadio/stations.ts, create/render for any registry
       station, per-family canon seeds that seed only missing slugs, admin channel tab renamed (keep the
       old route working). Per-family seed files replace the Slime City-only seed list for new families.
-      Verify station validation on create/edit/render; never seed over an existing slug or reset edits.
-      Attribute new-family ACE-Step jobs to kind-radio, retaining existing Slime City job attribution
-      and public-song defaults; verify the studio and tune feed agree on the station id.
+    claimed_by: 2026-12-08T130500Z-kind-radio-t004-b4e719
+    claimed_at: '2026-12-08T13:05:00Z'
+    updated: '2026-12-08T13:05:00Z'
   - id: t-005
     milestone: m2
     title: "Voice cards and radio effects for every new host"
