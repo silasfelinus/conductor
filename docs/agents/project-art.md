@@ -39,3 +39,11 @@ secrets/DNS/billing, or bypass any unrelated human gate.
 its image file is committed to `projects/images/`. Agents may also generate and commit those
 assets directly through the auto art pipeline when a scoped task requests it; no separate
 Silas approval is required for the image generation itself.
+
+**Deliberate re-renders (`supersedes_round:`)** (conductor/t-215): a ledger that re-renders
+assets an earlier round already rendered DONE (a repaint, reskin or new style direction) names
+that round at the top level, `supersedes_round: <round>` or a list of rounds. PR CI
+(`check_changed_art_contract.py` via `scripts/art_resubmission.py`) rejects unsubmitted cells
+whose `asset:` already has a DONE render in another round of the same project unless the
+ledger names it, and rejects a marker naming an unknown round. Keep the earlier round's job
+ids; never delete history to clear the check.
