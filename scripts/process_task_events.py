@@ -36,6 +36,7 @@ from bump_continuous_improvement import (  # noqa: E402
 from roadmap_claims import claim_is_stale, parse_timestamp  # noqa: E402
 from roadmap_text_patch import apply_task_field_ops  # noqa: E402
 from check_gate_legitimacy import GATE_REASONS  # noqa: E402
+from project_lifecycle import load_project_overrides  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 EVENT_DIR = ROOT / "task-events"
@@ -663,6 +664,28 @@ def quarantine_event(path: Path, reason: str) -> Path:
     return target
 
 
+def project_lifecycle_status(project: str) -> str:
+    overrides = load_project_overrides(ROOT / "project-overrides.yaml")
+    return str(overrides.get(project, {}).get("status", "active"))
+
+
+def playtest_reopen_ops(task: dict[str, Any], project: str, operation: str) -> list[tuple[str, str, Any]]:
+    """A `ready` reopen of a closed, non-recurring task in a project already in
+    `playtest` lifecycle is post-handoff iteration work (CONTROL: later fixes are
+    `playtest_iteration` tasks). Tag it so playtest readiness validation does not
+    fail every processor run and strand all unrelated queued events
+    (game-of-captains/t-056 owner reopen, 2026-12-08: 5+ red runs)."""
+    if (
+        operation == "ready"
+        and task.get("status") in ("done", "cancelled")
+        and not task.get("recurring")
+        and not task.get("playtest_iteration")
+        and project_lifecycle_status(project) == "playtest"
+    ):
+        return [("set", "playtest_iteration", "true")]
+    return []
+
+
 def process(path: Path, dry_run: bool) -> str:
     try:
         event, project, task_id, operation = parse_event_shape(path)
@@ -773,6 +796,7 @@ def process(path: Path, dry_run: bool) -> str:
         if not dry_run:
             path.unlink()
         return f"{project}/{task_id}: {collision}"
+    ops = ops + playtest_reopen_ops(task, project, effective_operation)
 
     learning_record = prepare_learning(
         effective_event, project, task_id, effective_operation, task=task, roadmap=roadmap

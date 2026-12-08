@@ -99,6 +99,8 @@ ALLOWED_FIELDS = {
     "rest_until",
     "max_rest_hours",
     "min_rest_hours",
+    # process_task_events.py: owner reopen of a closed task in a playtest project.
+    "playtest_iteration",
 }
 # Bare words YAML 1.1 parsers read as booleans; quote them so the value stays a string.
 YAML11_BOOL_WORDS = {"yes", "no", "on", "off", "y", "n"}

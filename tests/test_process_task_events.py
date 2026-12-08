@@ -103,6 +103,34 @@ class TaskEventProcessorTests(unittest.TestCase):
         self.assertIn("claimed_at", task)
         self.assertFalse(event.exists())
 
+    def _add_done_task(self, lifecycle):
+        path = self.root / "projects" / "demo" / "roadmap.yaml"
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data["tasks"].append({"id": "t-005", "title": "Shipped", "status": "done"})
+        path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+        (self.root / "project-overrides.yaml").write_text(
+            yaml.safe_dump({"overrides": [{"slug": "demo", "status": lifecycle}]}),
+            encoding="utf-8",
+        )
+        return self.write_event(
+            "reopen.yaml",
+            {"version": 1, "project": "demo", "task": "t-005", "operation": "ready", "session": "s"},
+        )
+
+    def test_playtest_reopen_marks_playtest_iteration(self):
+        event = self._add_done_task("playtest")
+        self.assertEqual(MODULE.process(event, dry_run=False), "demo/t-005: ready")
+        task = self.roadmap()["tasks"][-1]
+        self.assertEqual(task["status"], "ready")
+        self.assertIs(task["playtest_iteration"], True)
+
+    def test_active_reopen_does_not_mark_playtest_iteration(self):
+        event = self._add_done_task("active")
+        MODULE.process(event, dry_run=False)
+        task = self.roadmap()["tasks"][-1]
+        self.assertEqual(task["status"], "ready")
+        self.assertNotIn("playtest_iteration", task)
+
     def test_claim_requires_session_field(self):
         # conductor/#1036: a claim with no session can't be told apart from a rival
         # concurrent claim, so the processor refuses it (surfaced for diagnosis).
