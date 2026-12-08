@@ -2596,13 +2596,10 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
-    status: review
-    owner: worker
-    claimed_by: 20261208T0928Z-kr-arcade-t163-9c5e41b2
-    claimed_at: '2026-12-08T09:28:00Z'
+    status: ready
     passes: 0
     stakes: reversible
-    updated: '2026-12-08T09:31:00Z'
+    updated: '2026-12-08T12:57:00Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
@@ -2617,6 +2614,8 @@ tasks:
       KR worker/kr-arcade-t163-rainbow-ghost-9c5e41b2 at 8413e5be3cbf02587cdecd8e3fc86aface13e9c9 integrates account-scoped per-slot Rainbow Hangar keys and Ghost Trail slot selection in the shared cabinet, with revisioned save and erase tests. Existing unscoped Hangar preferences remain guest-only; no database migration. Fresh CI required. Full catalog-wide acceptance remains after this slice.
 
       OWNER SCOPE 2026-12-08 PT: cross-device saves are mandatory for all games, including every existing Arcade cabinet. Extend this task, not the recurring cabinet factory. Audit the fixed existing catalog against server codecs, account cache ownership, save/restore bindings and persistent progress keys; adopt the existing shared account infrastructure for missing coverage, not a new parallel save service. Include campaign checkpoints/slots, permanent unlocks, collections/mastery and saved settings where applicable, with explicit guest/offline fallback and account isolation. Score-only cabinets need account-backed earned records/preferences, not invented campaigns. Existing special-case routes for Plumber, Spectrum, Rainbow and Ghost are reusable; Rainbow Hangar metadata and Ghost slot selection remain actionable. Verify cross-device restore, revision conflicts, reconnect, explicit reset and account switching in automated tests, then close on finite catalog coverage. No automatic deployment or production data changes.
+
+      KR #6865 merged 8925013bbe21e10f2ced4d37bc2f74417d3c0f66 at 11:37 UTC; final head 115c09b0773dc249e89f6da9d0816bb95a02ffac passed 22 checks (one skipped), all 16 substantive PR workflows and branch janitor. Verified deleted branch. Rainbow per-slot Hangar progress and Ghost three-slot selection delivered; #8569 now requires finite catalog-wide account saves, so return ready for remaining cabinet audit and adoption. No production deployment or live account restore verified.
 
   - id: t-164
     milestone: m10
