@@ -2174,11 +2174,8 @@ tasks:
   - id: t-135
     milestone: m8
     title: "Gloom Invaders depth slice 4: Forecasts and company"
-    status: review
-    owner: worker
-    claimed_by: 20261207T233200Z-kr-arcade-t135-8f2c7d19
-    claimed_at: '2026-12-07T23:32:00Z'
-    updated: '2026-12-07T23:38:00Z'
+    status: ready
+    updated: '2026-12-08T01:50:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-134
@@ -2186,6 +2183,8 @@ tasks:
       CABINETS.md section 23, Gloom Invaders (Space Invaders riff), slice 4 of 4: Forecasts and company. The upgrade is "A Year of Weather". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug gloom-invaders). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
 
       KR worker/kr-arcade-t135-forecasts-8f2c7d19 at 926f3833f9315be96ef7fdf0a700eeb177055f27 implements Endless Forecast, UTC-seeded Daily Forecast and separate board key validation, two-seat Sunnys with independent player inputs and beams, shared lives/cover/garden and split plot credit, three medals per front and four season board pages, bounded optional campaign medal save and registry metadata. Engine regressions added. Fresh CI and mode/device acceptance, balance and continuous campaign pilot still required; do not close until verified.
+
+      Kind Robots #6807 merged fccb90edceaa39d485ff1bafb74e91900e7cbe33 and Conductor #8546 merged. All eleven gameplay workflows passed on final head 40ac00f498cd945b829e265968350a5503ca1825; browser job 147113774592 verified 36 fronts, 12 boss phases, both endings, forecasts, co-op and medals at three sizes. Branch janitor passed. Continuous pilot actually died at level 4 (10420 ticks); late-season pilots died at 20 and 28. Original full-run pacing/balance acceptance remains unverified; keep the existing task actionable and do not manufacture another task.
 
   - id: t-136
     milestone: m8
