@@ -1,10 +1,10 @@
 # Kind Robots Arcade -- scaffolded 2026-10-06 via intake.py from Silas's in-session brief.
 # Scope came straight from Silas, so there is no separate "confirm scope" gate: the
-# design brief records his direction verbatim. Two phases: a finite launch (m1+m2,
-# project status `active`), then a continuous game factory (m3) once launch ships.
+# design brief records his direction verbatim. The former continuous game factory
+# was retired by Silas on 2026-12-08; the remaining scope is finite.
 project: kr-arcade
 kind: software
-goal: "A free in-browser Kind Robots arcade on its own Arcade tab in the Projects channel: classic-cabinet front end, attract-mode intro splashes, three-initial leaderboards, and original Kind Robots games riffing on golden-age classics with rising difficulty, then a standing game factory that keeps adding cabinets."
+goal: "A free in-browser Kind Robots arcade on its own Arcade tab in the Projects channel: classic-cabinet front end, attract-mode intro splashes, three-initial leaderboards, and original Kind Robots games riffing on golden-age classics with rising difficulty; finish the existing cabinet campaigns and agent-owned acceptance for human playtesting."
 
 notes_from_silas: |
   Silas, 2026-10-06 (verbatim): "new project for conductor, that will fit into our daily
@@ -20,8 +20,10 @@ notes_from_silas: |
   project). create the project, submit initial art job requests to make it (our cabinet
   should evoke classic cabinets, but also reminiscent of our logo style)."
 
+  Silas, 2026-12-08 PT: retire the recurring game factory to keep the scope achievable and prevent endless bloat. New cabinets require explicit new direction; finish existing finite work.
+
   Agents: DESIGN-BRIEF.md is the spec (cabinet look, engine-kit contract, leaderboard,
-  per-game checklist). games.yaml is the build queue. Riff on mechanics only -- never the
+  per-game checklist). games.yaml records the existing cabinet catalog. Riff on mechanics only -- never the
   original games' names, sprites, sounds or level layouts.
 
 # Playtest-readiness requirements: docs/agents/main-game-standard.md (project acceptance ownership).
@@ -229,14 +231,15 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Build the next arcade cabinet (recurring game factory)"
-    status: ready
-    updated: '2026-11-23T03:13:57Z'
+    status: cancelled
+    updated: '2026-12-08T09:16:00Z'
     passes: 0
     stakes: reversible
-    recurring: true
     depends_on:
       - t-008
     note: >-
+      RETIRED BY SILAS 2026-12-08 PT: eliminate the recurring cabinet factory to keep achievable finite scope and prevent endless bloat. No further cycles, replacement recurring task, or unsolicited cabinet additions. The history below is retained, not active direction.
+
       PRIORITY (Silas, 2026-10-10): 16-bit style upgrades (t-021) come first. Build a new cabinet here only for an approved arcade pitch (source: pitches/...), and ship it at the DESIGN-BRIEF.md "16-bit style bar" (`style: snes`). While any cabinet is still `classic`, do not queue catalog games or write new arcade pitches from this task. Never rebuild a `retired` game (Timber Bot was retired 2026-10-10 on ethics grounds). STANDING CONTRACT (Silas, 2026-10-06): this is fallback work, picked when no finite task is claimable, the same lane as animation-manager's screensavers. Each cycle ships one new cabinet, or one slice of a `large` one. Take the first games.yaml entry with status `queued`; approved arcade pitches (source: pitches/...) sit ahead of the catalog. [...]
 
       [Earlier history (4,136 chars) archived verbatim to projects/kr-arcade/T009-HISTORY.md -- read it there only when you need a specific past cycle. Append new cycles below, one short paragraph each.]
@@ -245,7 +248,6 @@ tasks:
 
       RAN 2026-10-21: queue still empty, so extended a shipped cabinet: Crate Stack Shuffle gains a sixth warehouse bay, Candy Dock (pink sky and beams), in silasfelinus/kind_robots#3966 (auto-merge on green). Cabinet test asserts six distinct bays. Next cycle: pitch or upgrade another cabinet.
     implementation_pr: 'silasfelinus/kind_robots#3966'
-    owner: worker
 
   - id: t-010
     milestone: m2
