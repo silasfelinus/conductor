@@ -153,6 +153,12 @@ to small arcade cabinets or non-game tools.
 11. **Sound and music.** Original or approved rights-safe soundtrack, gameplay and UI cues, working volume/mute controls, looping/transitions, browser gesture unlock and persistent settings. Verify playback and controls with automated tests and review; collect audible observations on the accessible build when available. Existing completed Prom/Tactics audio is sufficient until human testing; do not reopen merely for subjective taste.
 12. **Complete gameplay and adversarial testing.** All promised stages, enemies/bosses, encounters, routes, choices and endings are playable. Test from New Game through real conclusions, alternate/adverse decisions, losses, retry/reload, resource extremes, device input and accessibility. Record reproducible seeds, screenshots and defects. Fix critical/high failures and material art/UX gaps, rerun tests. A prototype, single vertical slice, green CI, metadata count or drained art queue is not full readiness.
 
+## Card and gameplay art delivery verification
+
+Owner direction (2026-12-08 PT, Space Couch missing-card regression): a populated art ID, a manifest count, or one successful sampled image does not establish complete delivery. For each playable art-bearing catalog entry, resolve its actual runtime source and verify that the image loads and decodes at its intended surface. Report missing manifest keys, failed requests, and undecodable images by stable card/asset ID. Cover every catalog entry, not just the randomized opening hand. Preserve access and maturity gates; repair delivery rather than bypassing them.
+
+Fixture-based browser tests may verify layout and gameplay with clearly identified test images, but cannot establish actual delivered art. A delivery audit must use the real runtime manifest and raster bytes, without substituting fixture pixels or silently accepting absent image elements. For live-dependent assets, record the actual audit result separately from CI and never describe an unavailable check as passed. A demonstrated missing asset remains actionable until repaired and rechecked; do not close it on the basis of metadata alone. Apply this standard to existing game art regression work and future playtest handoffs; do not manufacture unrelated retrofit tasks.
+
 ## Character exceptions and decisions (Silas, 2026-11-11 PT)
 
 - **Zuzu Gamebook keeps its fixed protagonist, Zuzu.** No character customization. Every other
