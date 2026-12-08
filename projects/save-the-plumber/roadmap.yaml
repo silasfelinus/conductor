@@ -911,7 +911,7 @@ tasks:
   - id: t-040
     milestone: m6
     title: "Gen-2 3-2: Rootcellar"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -939,7 +939,9 @@ tasks:
       2026-12-08 PT: kind_robots#6869 OPEN (branch claude/plumber-w3-rootcellar-1796719627, head 75c0626c0ed4b95c14dcb7dc9e8776cf36cd04cd; CI queued at handoff, unchecked). Reports every remaining 3-2 beat built and proven by real input from the map node: lantern-only root curtains; shelf ferry plate lock; Mid cider-barrel room with checkpoint (687,20) and vat death/respawn with locks reset; Gear in a sealed pitch-black alcove found by hare thumps whose volume follows distance (render proves nothing drawn over the dark); Test of flickering lantern over crumbling roots (arrives with 35% burn, crumble death respawns at Test checkpoint); damp lab; Wildwater "Roots Wake" Pearl (roots grow in her light, withdraw in the dark). Course extends east to col 1120; old spine Gear (214,4) became a token. Measured expert real-input clear 180.1 s, 0 deaths (target 170-200); autopilot 109.3 s. New verifyCabinetSavePlumberRootcellar.test.ts + savePlumberRootcellarRoute.ts in maker-contract CI. Engine fields rootCurtains, plateLocks, crumblingRoots, lanternFlicker, hareAlcove, ciderBarrels, WildwaterDef.rootsWake (3-2 only); solidAt now asks sluiceOpenAt(col). 3-2-only Gears flood passed; full flood not completed locally. Next agent: watch CI, fix/rerun, merge (expect conflicts with the other World 3 PRs in savePlumberLevels/Preview and the maker-contract workflow: merge main, never rebase), then art/device in t-047.
 
       Kind Robots #6869 merged at a88d9fc4579b9eb106c6665c7a975c23ca9d001a with all 13 exact-head PR workflows green. The Rootcellar real-input clear measured 180.1 seconds. Painted art and device evidence remain in World 3 acceptance.
-    updated: '2026-12-08T13:05:04.023Z'
+
+      Kind Robots branch worker/save-the-plumber-t040-root-art-b61f8d at 0016a05bdda1568c27667c33a780b5254834f746 wires rendered Rootcellar root bridge texture into lit, grown Roots Wake cells only, keeping the contact highlight, existing fallback, high contrast and custom routes. Existing root growth render test now also asserts unlit cells do not draw solid roots. Scoped diff verified; CI pending. ArtJob 81952 / ArtImage 288171 is DONE but review, media delivery and device evidence remain. Partial task only.
+    updated: '2026-12-08T13:06:15.455Z'
     owner: worker
     claimed_by: 2026-12-08T130500Z-plumber-t040-root-art-b61f8d
     claimed_at: '2026-12-08T13:05:04.023Z'
