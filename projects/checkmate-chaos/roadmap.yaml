@@ -153,16 +153,18 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Implement asynchronous friend matches"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-024]
-    note: >-
+    note: |-
       Reuse existing match/invite service where appropriate; authoritative server commands, versioned turns, private hands/decks, retries/idempotency, reconnect, resign/draw, rematch, notifications, account isolation and replay. CPU and friend modes support Classic, Chess960, Constructed and Shared; reuse the same revisioned session protocol for live play.
+
+      KR head cfd1730ad5ae8f213f373a75b8fbcca37c29a751 adds authoritative Classic, Chess960 and Shared online modes, orthodox draw claims, shared public row with hidden future draws, common friend/CPU lobby and invitation console. Tests cover each format lifecycle, wrong seat, duplicates, private projection, replay, rematch and CPU response. CI and rendered acceptance pending. Draw agreement, notifications and remaining parity work remain; return ready after verified merge.
     owner: worker
     claimed_by: 20261208T033800Z-checkmate-chaos-t009-c37a9e12
     claimed_at: '2026-12-08T03:38:00Z'
-    updated: '2026-12-08T03:38:00Z'
+    updated: '2026-12-08T03:43:00Z'
   - id: t-010
     milestone: m3
     title: "Validate multiplayer, CPU and notification parity"
