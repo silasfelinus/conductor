@@ -130,10 +130,7 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Run the bot simulation, tune and report"
-    status: review
-    owner: worker
-    claimed_by: 20261208T0501Z-superfamous-t006-cc67f9a2
-    claimed_at: '2026-12-08T05:01:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
@@ -161,7 +158,9 @@ tasks:
       KR #6781 merged b90e0962; final workflow 47831838635 all ten jobs passed, 120000 actual games, nine PR workflows green and branch janitor passed. Conductor #8540 merged 645b57fe after all three workflows passed; SIM-REPORT.md and SIM-EVIDENCE-2026-12-07.jsonl preserve 30 verified aggregate cells. No configuration meets all eight marks. Retain seven locations as latest owner-directed provisional board; report identifies remaining structural comparisons and proposes progression/threat redesign, not a taste gate. Full-content tuning belongs to t-015; keep t-006 ready for remaining experimental comparisons rather than treating a passing simulation runner as balance success. Branches deleted.
 
       KR worker/superfamous-t-006-cc67f9a2 head 27e70934 adds optional headless single-capacity, double-capacity-at-four and per-seat neglect comparisons through the authoritative resolver; omitted options preserve all live rules. Added capacity, single-bounty, actual neglect and bounded recovery fixtures. Targeted evidence workflow now schedules edition 8 baseline and five comparisons, 10000 four-seat and 1000 each two/three-seat games per variant (72000 total planned). No measured result claimed before artifacts. Return ready after green merge and evidence review if remaining board-size/credit/slot comparisons are open.
-    updated: '2026-12-08T05:05:00Z'
+
+      KR #6832 merged b0c1133a and Conductor #8555 merged cf1c511d. 72000 games in 18 aggregate cells; all six evidence jobs succeeded. SIM-REPORT.md and raw edition-8 JSONL present. None meets more than three marks. Retain mixed capacity and three bid locations provisionally. Remaining structural comparisons and actual tuning open; return ready.
+    updated: '2026-12-08T07:21:00Z'
   - id: t-007
     milestone: m3
     title: "Design the one-screen tabletop for desktop, tablet and phone"
@@ -271,8 +270,7 @@ tasks:
   - id: t-015
     milestone: m4
     title: "CPU personalities, difficulty and full-content balance"
-    status: review
-    owner: worker
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-011, t-012, t-013, t-014]
@@ -280,9 +278,12 @@ tasks:
       CPU opponents with readable temperaments and three difficulty levels that never see hidden bids. Re-run the simulation across the full content at two, three and four players, fix runaway builds and dead cards, and update SIM-REPORT.md.
 
       KR worker/superfamous-t-015-5a1f8c47 head 00a6eb86 adds five readable CPU temperaments, easy/normal/hard difficulty selected before starter picks, persistent validated optional journal configuration with historical classic fallback, and seat-view-only decisions. Hard evaluates public rival stats, threats and Doom incidents; no hidden bid, deck or RNG access. Added 45 complete 2/3/4-seat personality/difficulty match fixtures, paired differing hidden bid assertion, journal validation, and current browser fixture. No local execution claimed; CI pending. Return ready after merge for live-policy simulation and actual rule tuning; no balance success claimed.
-    claimed_by: 20261208T0610Z-superfamous-t015-5a1f8c47
-    claimed_at: '2026-12-08T06:10:00Z'
-    updated: '2026-12-08T06:18:00Z'
+
+      KR #6839 merged f634beff29e6e4c9cd18c0f6abf1a71524860a12 after all nine exact-head b3ca227f workflows passed. Five live CPU temperaments, three selectable difficulties, persistent validated configuration, 45 complete-match fixtures and hidden-bid invariance landed. Return ready for full-content policy and progression tuning; no balance pass claimed.
+    updated: '2026-12-08T07:22:00Z'
+    owner: worker
+    claimed_by: 20261208T0722Z-superfamous-t015-d2a96c81
+    claimed_at: '2026-12-08T07:22:00Z'
   - id: t-016
     milestone: m4
     title: "Headlines, comic narration and the final dossier"

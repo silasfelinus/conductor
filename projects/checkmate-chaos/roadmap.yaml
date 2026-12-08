@@ -214,8 +214,8 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Implement story and puzzle play"
-    status: claimed
-    updated: '2026-12-08T07:20:00Z'
+    status: review
+    updated: '2026-12-08T07:25:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-008, t-011]
@@ -247,6 +247,8 @@ tasks:
       KR commit c7e89ce07cb37a8919d15b63ab5bce198a6d951c improves battle advice by ranking every legal underlying move and its best pawn placement, exact mate checks, bounded opponent replies, endgame king pressure and repeat-move penalties. Authored opponent policy unchanged. Adds Royal Shelter simulation using actual authored CPU for every opposing turn, replay assertion and result diagnostic; no unverified victory claim. Remaining all-battle victory proof and live delivered-art QA. Return ready after green merge.
 
       KR #6810 merged 0ec17ff45b7697b3aaa70fe8d2726612bc3dcd68 after ten exact-head workflows passed. Engine job 147114393475 logged Royal Shelter success in 43 half-moves against actual authored CPU; replay verified. Eight other battles and live art verification remain. Return ready.
+
+      KR head 253d3bbf24376a9691e03101711b9d7ac9e85f3d makes campaign advice draw-aware and adds independent three-world CI matrix playing all nine battles against actual authored CPU, replaying terminal receipts through six story routes. Royal Shelter prior victory is a required regression, other results are diagnostic until victory demonstrated. CI pending; no claims of new victories yet. Return ready after verified merge.
     owner: worker
     claimed_by: 20261208T072000Z-checkmate-chaos-t013-6b3c0d92
     claimed_at: '2026-12-08T07:20:00Z'
