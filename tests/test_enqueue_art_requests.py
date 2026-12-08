@@ -1,3 +1,4 @@
+import pytest
 import yaml
 
 import scripts.enqueue_art_requests as enq
@@ -1147,3 +1148,38 @@ def test_wait_keeps_polling_through_a_relay_error_then_times_out(tmp_path):
     )
     assert code == 2
     assert lines[-1].startswith("timed out after 300s")
+
+
+def test_fetch_source_image_falls_back_to_file_route_for_inline_bytes(monkeypatch):
+    """A DONE render whose offload stalled has no imagePath; its bytes still serve."""
+    monkeypatch.setattr(enq.core, "KR_API_TOKEN", "tok")
+    monkeypatch.setattr(
+        enq.core, "http_json", lambda *a, **k: (200, {"data": {"id": 287679, "imagePath": None}})
+    )
+    seen = {}
+
+    class Response:
+        headers = type("H", (), {"get_content_type": staticmethod(lambda: "image/png")})()
+
+        def read(self):
+            return b"img"
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    def fake_urlopen(request, timeout=None):
+        seen["url"] = request.full_url
+        return Response()
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+    assert enq.fetch_source_image(287679) == "data:image/png;base64,aW1n"
+    assert seen["url"].endswith("/api/art/images/287679/file")
+
+
+def test_fetch_source_image_still_refuses_missing_image(monkeypatch):
+    monkeypatch.setattr(enq.core, "http_json", lambda *a, **k: (404, {"success": False}))
+    with pytest.raises(RuntimeError, match="no imagePath"):
+        enq.fetch_source_image(1)

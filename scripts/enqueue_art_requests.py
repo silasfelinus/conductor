@@ -438,6 +438,11 @@ def fetch_source_image(image_id):
     status, resp = core.http_json("GET", f"{core.KR_BASE_URL}/api/art/image/{image_id}", None, timeout=60)
     data = resp.get("data", resp) if isinstance(resp, dict) else {}
     path = data.get("imagePath") if isinstance(data, dict) else None
+    if status == 200 and isinstance(data, dict) and data and not path:
+        # A finished render whose media-share offload has not run yet (e.g. the
+        # share was full, 2026-12-06/07) keeps its bytes in the database. The
+        # file route serves those inline bytes as well as offloaded files.
+        path = f"/api/art/images/{image_id}/file"
     if status != 200 or not path:
         raise RuntimeError(f"ArtImage {image_id}: HTTP {status}, no imagePath")
     url = path if path.startswith("http") else core.KR_BASE_URL.rstrip("/") + path
