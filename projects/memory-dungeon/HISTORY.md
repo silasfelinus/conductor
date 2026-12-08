@@ -1521,3 +1521,32 @@ Silas, 2026-12-08 PT, on the duel screenshots: "You know we have rules against l
 kind_robots#6804 merged at 2026-12-08T00:55Z as 20ba53ee (head 6fa7c45d, 16 checks success, 1 skipped). That was before the weapon art rendered. The seven weapon paintings (ArtJobs 81841-81848, ArtImages 287959-287965, priority 100) were reviewed and committed in kind_robots#6820, with a contract test requiring a painting for every weapon. Rendered combat acceptance passes 12 cases.
 <!-- note:end t-082 -->
 
+## t-083 — Painted HUD icons replace every emoji icon on Memory Dungeon play surfaces
+
+<!-- note:begin t-083 -->
+Silas, 2026-12-08 PT, in session, answering the open playtest questions: "absolutely" (asked whether the HUD's emoji icons should become painted icons). A playtest iteration, like t-081 and t-082; the project stays `playtest` / `normal`.
+<!-- note:end t-083 -->
+
+## t-084 — Travel between worlds from the Briar header on phones
+
+<!-- note:begin t-084 -->
+Silas, 2026-12-08 PT, in session, answering the open playtest questions: "as you decide" (asked how to travel between worlds from Briar's header on phones). The design is the agent's call. A playtest iteration, like t-081 and t-082; the project stays `playtest` / `normal`.
+<!-- note:end t-084 -->
+
+## t-085 — Companions level up
+
+<!-- note:begin t-085 -->
+Silas, 2026-12-08 PT, in session, answering the open playtest questions: "yes" (asked whether companions should level up). A playtest iteration, like t-081 and t-082; the project stays `playtest` / `normal`.
+<!-- note:end t-085 -->
+
+## t-086 — Difficulty setting and character creation for a new game
+
+<!-- note:begin t-086 -->
+Silas, 2026-12-08 PT, in session, answering the open playtest questions: "sure on both" (asked about a difficulty setting and character creation). A playtest iteration, like t-081 and t-082; the project stays `playtest` / `normal`.
+<!-- note:end t-086 -->
+
+## t-087 — New Game+ after an ending
+
+<!-- note:begin t-087 -->
+Silas, 2026-12-08 PT, in session, answering the open playtest questions: "yes, new game +" (asked about New Game+ or a way to replay endings). A playtest iteration, like t-081 and t-082; the project stays `playtest` / `normal`.
+<!-- note:end t-087 -->
