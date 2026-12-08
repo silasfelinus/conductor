@@ -56,3 +56,20 @@ Average player end-state: 6.48 Plot Armor, 12.07 Credits, 19.47 Renown. Spending
 ## Remaining experimental acceptance
 
 Not evaluated: six/eight-location board shape, complete Credits removal, five personal role slots, Rizz-first head-to-head, alternative threat allocation/budgets and relationship reinforcement thresholds, explicit liquidation versus activation policy, exact-three/four stress, per-card reward distributions, alignment transitions and pre-resolution occupation durations. The aggregate metrics cannot substitute for these. Keep t-006 open for the required structural comparisons and follow-up confirmation; full-content tuning and CPU difficulty are t-015, device/adversarial QA t-009/t-024. No new tasks needed. No claim of human approval, final art or playtest readiness.
+
+## Edition 8 structural comparison (2026-12-07 PT)
+
+Evidence: [Kind Robots #6832](https://github.com/silasfelinus/kind_robots/pull/6832), [Actions run 47993818990](https://github.com/silasfelinus/kind_robots/actions/runs/47993818990), exact PR head `c29a43bdd619b9dadacf91733f7d3b03207cc062`; six matrix jobs completed successfully. 72,000 completed matches across 18 cells (1,000 each at two and three seats, 10,000 at four seats per variant); raw verified job-log JSON in SIM-EVIDENCE-2026-12-08-EDITION8.jsonl. All use the same seven-location board and five policies from the earlier experiment; seat-count and seed limitations are unchanged. Capacity options affect four seats only; matching smaller-table cells are expected, not independent evidence of a treatment.
+
+| Variant | Specialist / generalist / engine builder / fame rusher / villain hunter win share % | Contested claims % | Comeback % | Empty player-rounds % | Marks |
+| --- | --- | ---: | ---: | ---: | ---: |
+| per-seat-neglect | 9.18 / 16.99 / 26.98 / 31.95 / 14.90 | 19.43 | 31.04 | 0.14 | 3/8 |
+| baseline | 10.68 / 29.95 / 4.72 / 17.22 / 37.43 | 21.83 | 32.91 | 0.07 | 2/8 |
+| two-locations | 18.36 / 10.86 / 0.19 / 43.86 / 26.73 | 10.07 | 24.06 | 0.02 | 1/8 |
+| four-locations | 7.26 / 34.78 / 10.63 / 6.37 / 40.96 | 29.56 | 34.75 | 0.11 | 2/8 |
+| single-capacity | 6.51 / 19.57 / 1.76 / 30.95 / 41.21 | 52.75 | 25.76 | 0.57 | 3/8 |
+| double-capacity-four | 8.38 / 28.51 / 4.51 / 18.13 / 40.47 | 14.04 | 34.13 | 0.00 | 2/8 |
+
+No configuration meets more than three of eight marks. Per-seat neglect improves engine-builder win share from 4.72% to 26.98%, and winner alignment meets its target (47.07% hero, 20.98% neutral, 31.95% villain). However specialist falls to 9.18%, contested claims to 19.43%, and four-seat Grand Villain still wins none. It is an experimental stress condition, not a live recommendation. Single-capacity improves contested claims to 52.75% but engine-builder win share collapses to 1.76%, with seven Grand Villain-first outcomes. Double-capacity yields 14.04% contested claims and 36.28% no-conflict rounds, against 4.70% baseline. Four-location bidding brings contested claims to 29.56% but villain hunter takes 40.96%, and two-location bidding makes engine-builder almost noncompetitive (0.19%). Retain mixed capacity and three selections pending more useful progression tuning. Baseline four-seat Grand Villain-first remains zero; two-seat baseline falls to 3.8%. Edition 8 includes multiple bundled content/rule changes and is not a single-factor comparison against edition 3.
+
+Next: distinguish CPU policy quality from game-rule quality. Expose readable personalities and difficulty, preserve sealed information, then test advancement opportunity and antagonist pressure with paired seeds. Remaining six/eight-location board shape, complete Credits removal, five personal role slots and other structural comparisons are still not evaluated. Do not close t-006 solely on these successful runs; t-015 owns live opponent implementation and full-content tuning.
