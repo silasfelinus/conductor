@@ -115,8 +115,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Build constructed deck builder and optional draft"
-    status: claimed
-    updated: '2026-12-08T02:35:00Z'
+    status: review
+    updated: '2026-12-08T02:38:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -155,6 +155,8 @@ tasks:
       KR head ddf938de241a9001e94ccf2365460483b238902f adds private online Constructed mode: independent accepted-member starter or saved preset selection, authoritative revalidation at start, private immutable deck snapshot for replay, CPU starter, shared readiness and own-only selection projection, invitation and match art compatibility, and launcher/lobby controls. Tests cover outsider and foreign preset rejection, forged raw deck rejection, readiness, removed preset before start and replay. CI and authenticated rendered QA pending. Return ready after green merge if QA remains; no public release.
 
       KR #6815 merged e4657c4c7766840f25bee6d89c56e595e08afe5a after eighteen exact-head workflows passed, including engine, shared online DB and existing browser suites. Private online Constructed saved-deck lobby delivered. Authenticated rendered acceptance remains; return ready.
+
+      KR commit 132637d9c677ead46aebe7c82ab7e9e8013cae88 adds Chromium browser acceptance for actual invitation route, online console, account collection and art stores, shared online client and match engine at four viewport sizes. Isolated identity, in-memory persistence and synthetic artwork; verifies owner/friend saved-deck selection, guest/outsider denial, account change, two real moves, board bounds and decoded own-account card images. CI pending. No production access or deployment; if green this supplies rendered acceptance for saved-preset setup, with final delivered-art and production device QA retained in t-020/t-021.
     owner: worker
     claimed_by: 20261208T023500Z-checkmate-chaos-t006-a97d4c21
     claimed_at: '2026-12-08T02:35:00Z'

@@ -2315,27 +2315,22 @@ tasks:
   - id: t-144
     milestone: m8
     title: "Station Sweep depth slice 4: The Gym, the Hive and the ending"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261208T0146Z-kr-arcade-t144-b7e24c91
     claimed_at: '2026-12-08T01:46:00Z'
-    updated: '2026-12-08T01:49:00Z'
+    updated: '2026-12-08T02:37:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-143
-    note: |-
-      CABINETS.md section 25, Station Sweep (Xenophobe riff), slice 4 of 5: The Gym, the Hive and the ending. The upgrade is "The Orbit Line". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug station-sweep). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: >-
+      CABINETS.md section 25, Station Sweep (Xenophobe riff), slice 4 of 5: The Gym, the Hive and the ending.
 
-      KR worker/kr-arcade-t144-gym-9d3f6b2a at 6b861297c87bde987b84270e834b3ee66aa8f132 adds authored Zero-G Gym decks, alternating gravity, trampolines, rotating rings, tumbler and bounce-ball sprites/behavior, Gym Class job, three-phase Big Bouncy encounter, deterministic tests and browser coverage. CI not yet run. Partial slice: Hive, Queen Mumble, Terrarium, credits/true ending, Double Shift and full-campaign/three-seat verification remain; return ready after verified merge.
-
-      Kind Robots #6800 merged 081dcaa381835b66d7748c4bc3e29521155311e6. All eleven final-head workflows now passed, including browser 47955611147 and Contract Tests 47955611059. Branch janitor passed. The authored Gym/Hive, Terrarium, endings, Double Shift, scripted six-station and three-seat Queen tests are delivered. Code inspection shows updateMumble currently applies the same damage/spore attack to every part and sweepMumble permanently removes each part; the original Hive spec requires distinct head spit, middle egg-laying, tail sweep and 20-second part regrowth. Finish these mechanics and their solo/three-seat pilot acceptance before closing this existing task. No new tasks or deployment inferred.
-
-      Kind Robots worker/kr-arcade-t144-mumble-b7e24c91 at 958b0609107330263b963452662f23dd2773e15c implements the remaining distinct head spit, middle eggs, tail jump-counter attack and 20-second global part regrowth, including a countdown, no repeated deck-clear rewards, and phase-reset regression tests. Fresh CI and pilot evidence still required before closure.
+      Full history: projects/kr-arcade/HISTORY.md#t-144
 
   - id: t-145
     milestone: m8
     title: "Station Sweep depth slice 5: The modes"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-144
@@ -2603,17 +2598,16 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: per-user save slots on the server for long campaigns"
-    status: review
-    owner: worker
-    claimed_by: 20261208T0052Z-kr-arcade-t163-52e9b4d7
-    claimed_at: '2026-12-08T00:52:00Z'
+    status: ready
     passes: 0
     stakes: reversible
-    updated: '2026-12-08T00:57:00Z'
+    updated: '2026-12-08T02:37:00Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
       Kind Robots worker/kr-arcade-t163-save-slots-52e9b4d7 at 5597619689775b1dc24b48ca903ca2167ac58732 extends existing account save endpoints to allowlisted Rainbow and Ghost Trail slot keys, with cabinet parsers and regression checks. No migration needed for existing per-user keyed storage. Partial scope: client sync, offline reconciliation and erase semantics remain; return ready after green merge.
+
+      Kind Robots #6813 merged aca69e16bc8d67e3b226035aee79af378906fb9f. All 15 workflows green, branch janitor passed. Shared authenticated backend validation and bounded slot keys for Ghost Trail and Rainbow delivered; client sync, offline reconciliation and erase behavior remain.
 
   - id: t-164
     milestone: m10
