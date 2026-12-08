@@ -975,7 +975,7 @@ tasks:
   - id: t-043
     milestone: m6
     title: "Gen-2 3-3: Firefly Canopies"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -987,12 +987,13 @@ tasks:
       Verified merged kind_robots#6245 at e9c937b5; exact head a8e3762f passed all 18 pre-merge checks, autofix skipped, prune queued. Firefly guidance and Lights On treehouse Pearl delivered. Remaining linked treehouses, hares, false-swarm route replay, secret/Gear, art, duration and device acceptance. Partial; return to ready. Production unverified.
 
       2026-12-08 PT: kind_robots#6864 OPEN (branch claude/plumber-w3-canopies-1796719626, head 85c6df513477545d94c1cf5431895e14c9dec679; first head failed TypeScript on one noUncheckedIndexedAccess line, fixed; CI running at handoff). Reports every 3-3 beat built and proven by real input from the node: 14 groves subverting 3-2 (3-swarms have footing, 4-swarms sit over pits); Sub treehouse village with 6 ziplines; Mid lantern bridge with tower-top checkpoint respawn; Test false-swarm crossing (following the 4-swarm dies, following 3s crosses in 15 hops); Gear by dark canopy drop lit by the moss lantern; Wildwater "Lights On" Pearl with woken hares; Secret: blue firefly shows the off-screen valve, 5-step trail, exit `secret` opens sky-2 via `up` (persisted on reload; sky-2 itself is t-090, unbuilt). Measured expert real-input clear 273.2 s, 0 deaths (target 260-300), normal exit opens 3-f. New verifyCabinetSavePlumberFireflyCanopies.test.ts + savePlumberCanopiesRoute.ts in CI; Wildwater test 3-3 section updated. Engine fields ziplines, fireflies[].trail, WildwaterDef.hares (guarded). 3-3-only Gears flood passed (292 s; the maker-contract Gears step gets that much slower). Next agent: watch CI, merge (merge main on conflict), then art/device in t-047.
-    updated: '2026-12-08T09:57:32Z'
-    implementation_pr: 'silasfelinus/kind_robots#6864'
+
+      2026-12-08 PT reconcile: kind_robots#6864 merged at 2d35ec3f28888fddc9abcd2a2709c4cb917a68c2 (exact head 11e7e955; maker-contract, TypeScript and contract shards succeeded). 3-3 Firefly Canopies: real-input clear 273.2 s. Returned to ready: gameplay is complete, so do not rework it. What remains is the painted art install and the device evidence (390/768/1440); both are carried by the World 3 finish in t-047.
+    updated: '2026-12-08T11:48:59Z'
   - id: t-044
     milestone: m6
     title: "Gen-2 3-f: Pressroom Keep"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1004,8 +1005,9 @@ tasks:
       KR #6249 merged at 2a515ed6 after all 13 latest-head checks passed. Partial fortress delivered; fruit-press rebound counter, crusher corridor, Juice Flood, complete Gear/clear/respawn replays, original art, timing and device evidence remain.
 
       2026-12-08 PT: kind_robots#6868 OPEN (branch claude/plumber-w3-pressroom-1796719625, head 93d5fbe6853fe1ffe5a9ce1f94c03e3385d816ab, includes main after #6861; CI queued at handoff, unchecked). Reports every 3-f beat built and proven by real input from node 3-f: presses with up/tell/slam timing and conveyor; Mid bottling line checkpoint with gantry key; Gear only by pressed-fruit rebound (plain bounce falls >2 tiles short); Juice Flood Wildwater (wading speed, clinging) with Pearl; crusher corridor Test (empty-handed crush death, fruit props carry her through); Old Pulpjaw boss with full drip tell before every slam, plain stomps do nothing, three valve hits; respawn replay. Pulp drain sub kept from #6249 (structure only). Course rebuilt at 532 cols. Measured expert real-input clear 161.5 s, 0 deaths (target 150-180), incl. 44 s boss. New verifyCabinetSavePlumberPressroomKeep.test.ts + savePlumberPressroomRoute.ts in CI; overworld test's Pressroom block updated. Engine fields presses, wildwater.juiceFlood, pulpjaw (guarded; hitBoss/camera changes only when pulpjaw set). Gears --secret-exits-only not confirmed locally. Next agent: watch CI, merge, then Old Pulpjaw painted stills (LANTERN-ORCHARD-ROUND-1 old-pulpjaw-idle/tell, pressroom-keep-interior) and devices in t-047.
-    updated: '2026-12-08T09:57:32Z'
-    implementation_pr: 'silasfelinus/kind_robots#6868'
+
+      2026-12-08 PT reconcile: kind_robots#6868 merged at b526b962467ba15c966681273fdf692f8ca084a6 (exact head b8460e0a; maker-contract, TypeScript and contract shards succeeded). 3-f Pressroom Keep: real-input clear 161.5 s. Returned to ready: gameplay is complete, so do not rework it. What remains is the painted art install and the device evidence (390/768/1440); both are carried by the World 3 finish in t-047.
+    updated: '2026-12-08T11:48:59Z'
   - id: t-045
     milestone: m6
     title: "Gen-2 3-4: Windfall Ridge"
@@ -1057,6 +1059,8 @@ tasks:
       2026-12-08 PT: 3-b Beekeeper's Cottage built in kind_robots#6866 OPEN (branch claude/plumber-w3-beekeeper-1796722172, head f0d5c84564ef8c83660f1692404be2f632c60a2b; CI queued at handoff). A 25 s round: 23 honey lanterns from 5 hive vents on a seeded beat; she catches them in her jar (left/right only). One 1-up per 5 caught (cap 3), Spare Heart in the Tool Roll at 16+. One paid round per stock, refilled by each new World 3 clear (1-b rule); full Tool Roll plays a practice round; tampered stock dropped; room never counts as a clear. Real-input proof in verifyCabinetSavePlumberBeekeeper.test.ts: map walk 3-1 -> 3-b and entry, expert 23/23 = 3 lives + Spare Heart, standing still 5 caught = 1 life, return to map at 3-b, revisit rules. New optional save field `beekeeper`; nodeBuilt includes 3-b. Code-drawn art only.
 
       2026-12-08 PT handoff state for World 3 (Lantern Orchard). Merged: t-041 3-c, t-042 3-h (#6861). Open PRs with every authored beat reported complete: t-039 3-1 #6862, t-040 3-2 #6869, t-043 3-3 #6864, t-044 3-f #6868, t-045 3-4 #6863, 3-b #6866; t-046 3-castle #6870. Real-input expert times: 3-1 130.2, 3-2 180.1, 3-h 103.7, 3-3 273.2, 3-f 161.5, 3-4 129.0, 3-castle 242.6 s. These PRs all touch savePlumberLevels.ts, savePlumberPreview.ts and save-plumber-maker-contract.yml: after each merge, merge main into the next (no rebase), re-run its course test and the shared suites. Remaining for t-047 after merges: connected World 3 real-input replay (t-106 style) with per-course timing; art: LANTERN-ORCHARD-ROUND-1 (9 krea2 subjects, jobs 81945-81953) needs keeper review, kind_robots runtime wiring with fallbacks, owner-approved delivery + live hash receipts; device captures at 390/768/1440; then close t-039..t-046 and t-047. Known unrelated: verifySavePlumberLevels fails on main (1-3, 1-4, 2-3, 2-4 autopilot clears exceed its limit; not in CI). Full verifySavePlumberGears flood exceeds local container limits; CI runs --secret-exits-only.
+
+      2026-12-08 PT reconcile: 3-b Beekeeper's Cottage kind_robots#6866 merged at 503f192106a594a270e50e827de8ddd37040927c (exact head f0d5c845). Its one failing check, "Arcade Cabinet Browser Contracts / Hedgehog Crossing", is an assertion in a different cabinet game, not Save the Plumber. Course PRs #6862 (3-1), #6863 (3-4), #6864 (3-3), #6868 (3-f), #6869 (3-2) and #6867 (sky-1) are also merged. Those tasks are back at ready with only art and device evidence left. The last open course PR is t-046 3-castle #6870 (branch claude/plumber-w3-conservatory-1796719626, head 7a85727f). Main is merged into it, with Conservatory and Canopy/Pulpjaw kept side by side, and it waits for green CI and an owner merge. After that merge, reconcile t-046 the same way. Then t-047 owns: the connected World 3 real-input replay with per-course timing; LANTERN-ORCHARD-ROUND-1 keeper review, runtime wiring with fallbacks, and owner-approved delivery with live hash receipts; device captures at 390/768/1440; and closing t-039..t-046 and t-089 once their art is installed.
   - id: t-048
     milestone: m6
     title: "Gen-2 4-1: Parade Street"
@@ -1598,7 +1602,7 @@ tasks:
   - id: t-089
     milestone: m6
     title: "Gen-2 sky-1: Lamplight Rapids"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020, t-034]
     owner: null
     passes: 0
@@ -1618,7 +1622,8 @@ tasks:
       2026-12-08 PT: Correction: kind_robots#6847 (Gurgle rapids) is MERGED (791f37b0), not CI pending.
 
       2026-12-08 PT: kind_robots#6867 OPEN (branch claude/plumber-sky1-slalom-1796720683, head fcef8bcbdee8c45c78ad40fc61fb48c4e0a3f535; 10 checks green, maker-contract/TypeScript/shards running at handoff). Delivers the last two sky-1 beats. Test: current-switch slalom before the goal: 12 low culverts and 11 alternating low/tall posts; currents flip downstream +1.4 / upstream -4.4 every 150 ticks on one clock, post east faces are the only shelter, falls chasm at the entry; 50-tick amber chevron + hiss telegraph. Proven: completes it (15 sheltered waits), wrong timing swept over the falls then Test-checkpoint respawn with Gurgle and clear at 1 death, late start pushed back, shelter holds a full phase, culvert roof caps a launch, cue visible/audible at the right ticks. Length: wharf pier room, gantry raft leg, eddy room, rookery raft leg, Lantern Terraces, Weir Stair (five more Gurgle pools), Turning Pool; first 233 cols unchanged, barrel/rapids/spillway moved 532 cols east via constants. Five checkpoints, no gap over 90 s (asserted). Measured clean real-input main clear 247.9 s, 0 deaths (old 46.6 s; asserted 240-300). Gear, Rapids Freeze Pearl, Cobalt rests and traveling-Gurgle replays still pass. Engine (opt-in, sky-1 only): raftLegs, sinkingPiers.rooms, currents[].flip with telegraph. Every authored sky-1 beat is now complete. Next agent: watch CI, merge, then painted art (gantries, culverts, flume) and device evidence; reportSavePlumberClearTimes has no sky-1 entry (node-keyed course).
-    implementation_pr: 'silasfelinus/kind_robots#6867'
+
+      2026-12-08 PT reconcile: kind_robots#6867 merged at ffa77119e8071829b33ac75ae17722ecbf646c98 (exact head ce59f0eb; maker-contract, TypeScript and contract shards succeeded). sky-1 Lamplight Rapids: real-input clear 247.9 s, 0 deaths. Art subjects: gantries, culverts, flume. reportSavePlumberClearTimes has no sky-1 entry (node-keyed course). Returned to ready: gameplay is complete, so do not rework it. What remains is the painted art install and the device evidence (390/768/1440); both are carried by the World 3 finish in t-047.
   - id: t-090
     milestone: m6
     title: "Gen-2 sky-2: Orchard Updraft"
