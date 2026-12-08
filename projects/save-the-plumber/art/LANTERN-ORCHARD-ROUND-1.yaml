@@ -1,0 +1,151 @@
+# Lantern Orchard (World 3, t-039..t-047) round 1: original course art for the Gen-2 courses
+# that have no painted plate yet, plus the missing keyed props. Existing World 3 art stays:
+# stages/3-1..3-4 plates, tiles/world-3-ground, the Overripe Baron idle/tell/attack, spring hare
+# and moss lantern sheets, springfruit and teacup haunt.
+# Runtime destinations under /images/arcade/save-the-plumber (wired in kind_robots with
+# code-drawn fallbacks; nothing installs until a reviewed KEEP is approved for delivery):
+#   props/cider-house-interior.webp      3-h Hollow Cider House backdrop
+#   props/pressroom-keep-interior.webp   3-f Pressroom Keep backdrop
+#   bosses/old-pulpjaw-idle.webp, bosses/old-pulpjaw-tell.webp   3-f mid-boss stills
+#   props/windfall-ridge-storm.webp      3-4 Windfall Ridge backdrop (node course)
+#   props/windfall-fruit-cart.webp       3-4 cart sprite
+#   props/carry-lantern.webp             carryable moss lantern (3-2, 3-3; code already loads it)
+#   tiles/rootcellar-roots.webp          3-2 root bridges (Roots Wake)
+#   tiles/canopy-treehouse-planks.webp   3-3 treehouse decks
+round: save-the-plumber-lantern-orchard-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 100
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: cider-house-interior
+  entity: prop
+  title: Hollow Cider House interior
+  size: 1344x768
+  seed: 83401
+  negative: text, letters, watermark, logo, interface, characters, people, ghosts, creatures, foreground collision
+    platforms, photorealism, collage, borders, gore, skulls
+  prompt_prose: Wide side-on painted backdrop for a warm storybook platformer inside a hollow old cider house at
+    dusk, rounded plum-dark timber walls, stacked oak barrels with copper hoops, a big copper fermenting vat with
+    gently bubbling amber cider, shelves of mismatched porcelain teacups, several odd little wooden doors set at
+    different heights, warm lantern glow with soft apricot and plum shadows. Cosy, slightly eerie, empty of characters
+    and foreground obstacles, readable silhouette separation for gameplay drawn on top.
+  jobs:
+    krea2: 81945
+- key: pressroom-keep-interior
+  entity: prop
+  title: Pressroom Keep fortress interior
+  size: 1344x768
+  seed: 83402
+  negative: text, letters, watermark, logo, interface, characters, people, creatures, foreground collision platforms,
+    photorealism, collage, borders, gore, blood
+  prompt_prose: Wide side-on painted backdrop for a warm storybook platformer inside a fruit-press fortress, tall
+    dark plum stone walls, huge wooden screw presses with iron plates hanging from the ceiling, copper juice pipes
+    and a bottling line of green glass bottles on distant shelves, sticky apricot juice stains on the masonry, warm
+    amber lamps against deep wine-red shadow. Industrial but whimsical, empty of characters and foreground obstacles,
+    readable silhouette separation for gameplay drawn on top, no painted flood layer.
+  jobs:
+    krea2: 81946
+- key: old-pulpjaw-idle
+  entity: boss
+  title: Old Pulpjaw idle
+  size: 768x768
+  seed: 83403
+  negative: text, letters, watermark, logo, interface, scenery, cropped character, multiple characters, gore, blood,
+    human
+  prompt_prose: Original cartoon fortress mid-boss, Old Pulpjaw, a squat walking fruit-press machine with a heavy
+    dark iron pressing plate for a jaw, a barrel-stave wooden body bound with copper hoops, two stubby iron legs,
+    a big brass release valve on his back, tiny grumpy glowing amber eyes under the plate, a few sticky apricot
+    juice drips on his chin. Facing right in a clean side view, standing relaxed, whole silhouette fully visible
+    on pure white, bold painterly animation shapes, warm plum, oak and copper palette, no cast shadow.
+  jobs:
+    krea2: 81947
+- key: old-pulpjaw-tell
+  entity: boss
+  title: Old Pulpjaw slam tell
+  size: 768x768
+  seed: 83403
+  negative: text, letters, watermark, logo, interface, scenery, cropped character, multiple characters, gore, blood,
+    human
+  prompt_prose: Original cartoon fortress mid-boss, Old Pulpjaw, a squat walking fruit-press machine with a heavy
+    dark iron pressing plate for a jaw, a barrel-stave wooden body bound with copper hoops, two stubby iron legs,
+    a big brass release valve on his back, tiny grumpy glowing amber eyes. Facing right in a clean side view, the
+    iron plate jaw cranked wide open and raised high ready to slam down, a cluster of bright apricot juice drips
+    gathering and falling beneath the plate, tense posture, whole silhouette fully visible on pure white, bold painterly
+    animation shapes, warm plum, oak and copper palette, no cast shadow.
+  jobs:
+    krea2: 81948
+- key: windfall-ridge-storm
+  entity: prop
+  title: Windfall Ridge storm backdrop
+  size: 1344x768
+  seed: 83404
+  negative: text, letters, watermark, logo, interface, characters, people, creatures, vehicles, foreground collision
+    platforms, photorealism, collage, borders, lightning strikes on people
+  prompt_prose: Wide side-on painted backdrop for a warm storybook platformer, a long orchard ridge running downhill
+    through an autumn storm at dusk, wind-bent apricot and apple trees shedding leaves and fruit, distant wooden
+    cart trestles and dark lantern tunnel mouths in the hillside, rolling plum-grey storm clouds lit amber by glowing
+    moss lanterns, slanting soft rain. Dramatic but friendly, empty of characters and foreground obstacles, readable
+    silhouette separation for gameplay drawn on top.
+  jobs:
+    krea2: 81949
+- key: windfall-fruit-cart
+  entity: prop
+  title: Windfall Ridge fruit cart
+  size: 512x512
+  seed: 83405
+  negative: text, letters, watermark, logo, interface, people, characters, scenery, cast shadow, cropped, white
+    background
+  prompt_prose: Single isolated original hand-painted storybook platformer prop, a small sturdy wooden orchard fruit
+    cart on four iron rail wheels, open top heaped with round apricots and red apples, copper corner brackets and
+    a little hanging moss lantern at the front, side view facing right, clear chunky silhouette at tiny scale, full
+    object centered with padding on perfectly flat vivid magenta chroma-key background, flat even lighting.
+  jobs:
+    krea2: 81950
+- key: carry-lantern
+  entity: prop
+  title: Carryable moss lantern
+  size: 512x512
+  seed: 83406
+  negative: text, letters, watermark, logo, interface, people, hands, scenery, cast shadow, cropped, white background,
+    flames, fire
+  prompt_prose: Single isolated original hand-painted storybook platformer prop, a small round glass hand lantern
+    with a curved brass carrying handle and brass cap, filled with softly glowing bright green moss that casts a
+    gentle mint light through the glass, chunky readable silhouette at tiny scale, front view, full object centered
+    with padding on perfectly flat vivid magenta chroma-key background, no flame.
+  jobs:
+    krea2: 81951
+- key: rootcellar-roots
+  entity: tile
+  title: Rootcellar living root bridge
+  size: 512x512
+  seed: 83407
+  negative: text, letters, logo, watermark, interface, characters, perspective, horizon, visible seams, photorealism,
+    excessive fine detail
+  prompt_prose: Seamless square tile texture of thick braided living tree roots woven tightly into a walkable bridge,
+    warm umber bark with faint glowing mint moss in the grooves, original hand-painted storybook platformer, simplified
+    broad shapes readable at sixteen pixels, flat orthographic edge to edge, wraps cleanly, midtone palette that
+    reads against a dark cellar.
+  jobs:
+    krea2: 81952
+- key: canopy-treehouse-planks
+  entity: tile
+  title: Firefly Canopies treehouse planks
+  size: 512x512
+  seed: 83408
+  negative: text, letters, logo, watermark, interface, characters, perspective, horizon, visible seams, photorealism,
+    excessive fine detail, nails grid
+  prompt_prose: Seamless square tile texture of weathered honey-brown treehouse floor planks lashed with green vine
+    rope, a few tiny glowing firefly-yellow moss specks in the cracks, original hand-painted storybook platformer,
+    broad simple shapes readable at sixteen pixels, flat orthographic edge to edge, wraps cleanly, warm midtones
+    that separate from a dark night canopy.
+  jobs:
+    krea2: 81953
