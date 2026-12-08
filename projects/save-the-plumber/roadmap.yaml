@@ -907,18 +907,18 @@ tasks:
   - id: t-038
     milestone: m6
     title: "Gen-2 Tideglass Marina: world integration and acceptance"
-    status: claimed
+    status: done
     depends_on: [t-031, t-032, t-033, t-034, t-035, t-036, t-037, t-021, t-105, t-106]
     owner: worker
     passes: 0
     stakes: reversible
     note: >-
-      Verify every Tideglass Marina course task and the full connected map; verify the completed Chandler's Shop implementation from t-105, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
-      Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
-      Verify the integrated real-input replay and full-world timing from t-106 against the final delivered build; record phone/tablet/desktop captures and art delivery receipts; no human approval gate.
+      Verify every Tideglass Marina course task and the full connected map; verify the completed Chandler's Shop implementation from t-105, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and wo
+
+      Full history: projects/save-the-plumber/HISTORY.md#t-038
     claimed_by: 2026-12-08T024359-w2accept
     claimed_at: '2026-12-08T02:44:00Z'
-    updated: '2026-12-08T02:44:00Z'
+    updated: '2026-12-08T03:05:15Z'
   - id: t-039
     milestone: m6
     title: "Gen-2 3-1: Apricot Slope"
@@ -1672,6 +1672,8 @@ tasks:
       sky-1 Lamplight Rapids (spout from 2-h). Rising rapids ridden on driftwood and Gurgle, using 2-1's pier rooms. Cobalt blocks add rests. Wildwater, "Rapids Freeze": the rapids freeze into ice slides. Test: a current-switch slalom.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      2026-12-08 PT: KR silasfelinus/kind_robots#6823 (head 36dc81e6, CI pending) adds the sky-1 Lamplight Rapids course spine at node sky-1: three cascade terraces, 2-1's sinking-pier room against a westward current with minnows, a driftwood raft reach under five diving gulls, checkpoint, heart and token trails; clear opens sky-2. Adds StageDef/Stage.hostWorld (sky-1 borrows World 2 palette, tiles, music, foes; intro reads UPSTREAM SKY 1) and a reusable raft controller. Real-input test from the sky-1 map node: 37.3s, 0 deaths. Partial t-089, stays ready: Gurgle rapids, Cobalt rests, Gear, Rapids Freeze Wildwater, current-switch slalom Test, 4-6 min length, original art and device evidence remain.
   - id: t-090
     milestone: m6
     title: "Gen-2 sky-2: Orchard Updraft"
