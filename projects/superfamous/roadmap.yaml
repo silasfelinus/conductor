@@ -337,7 +337,7 @@ tasks:
   - id: t-019
     milestone: m5
     title: "Saves, resume and settings"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -349,10 +349,9 @@ tasks:
       KR #6569 merged 092812b4271dfccc66204131d0ec606280432d81; ten exact-head workflows passed. City command-journal replay/resume and shared account-save integration shipped; Legacy and real cross-device QA remain.
 
       KR worker/superfamous-t-019-6b28f7ac head 8171c9f4d0a36893c8f84e6cc975fe4f76126a6b adds optional private draft UI state to existing account/local journal, validates against replayed round and next unsealed human, strips invalid/stale draft without discarding accepted commands, restores allocations, investment, selection and pending psychic choices behind hotseat cover, removes draft on seal/reset, preserves old journal format. Added malformed/stale/cross-seat draft contracts and actual SFC reload before sealing at each viewport. CI pending; no live account/device verification claimed. Legacy resume remains open; return ready after green merge.
-    updated: '2026-12-08T13:08:00Z'
-    owner: worker
-    claimed_by: 20261208T1539Z-superfamous-t019-6b28f7ac
-    claimed_at: '2026-12-08T13:04:00Z'
+
+      Kind Robots #6880 merged at 44256374d1cd40cafdbca887fd49773672fa8414 after all exact-head PR workflows passed. Unsealed bids resume behind the hotseat cover. Legacy saves and real cross-device QA remain.
+    updated: '2026-12-08T13:59:51Z'
   - id: t-020
     milestone: m6
     title: "Lock the art direction with a small style test"
