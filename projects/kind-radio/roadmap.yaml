@@ -85,8 +85,8 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Voice cards and radio effects for every new host"
-    status: ready
-    owner: null
+    status: claimed
+    owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-003]
@@ -97,6 +97,9 @@ tasks:
       Couch Crew, the Ship Computer, DJ Redshift, Fen, Juniper, Agnes, Remy, the Checkmate hosts), with
       canon checks for game characters. New procedural effects: wind, coin drop, laser, crowd, gavel,
       organ sting. Extend the radio tests for the new cards.
+    claimed_by: 2026-12-08T125600Z-kind-radio-t005-f6c8b29e
+    claimed_at: '2026-12-08T12:56:00Z'
+    updated: '2026-12-08T12:56:00Z'
   - id: t-006
     milestone: m2
     title: "Fold the Slime City in-game dial into Kind Radio"
@@ -123,19 +126,9 @@ tasks:
     implementation_pr: 'silasfelinus/kind_robots#6875'
     updated: '2026-12-08T12:36:33Z'
     note: >-
-      Silas 2026-12-08 PT on the dial screenshot: "Don't know why it's so hard to get an art first
-      design, these radio stations and worlds need images." Ledger art/STATION-ART-ROUND-1.yaml queued
-      41 public krea2 renders (ArtJobs 81954-81994): a square painting per station and a wide world
-      banner per family. kind_robots#6871 makes the dial art-first and binds them by ArtJob id
-      (utils/kindRadio/art.ts, public GET /api/kind-radio/art), so each painting shows when it lands.
-      Done when #6871 merges and every render is DONE and loads from /api/art/images/<id>/file;
-      re-roll any take that paints text or drifts off-brief by pointing its key at a new job.
-      #6871 merged and all 46 renders are DONE. Re-rolls 81995-81999 (KSLM, Purr FM, Losers' Lounge,
-      Bell Town, Swap Meet) are cleaner; kind_robots#6874 binds them. Seven more re-rolls queued
-      (82000-82006: Bell Town again, Quarter Pocket, Attract Mode, Draft Day and the Slime City,
-      Arcade and Superfamous worlds, where "World banner art" made the model paint the word WORLD);
-      bind those once DONE, then done. #6874 merged. All seven re-rolls DONE and clean; kind_robots#6875
-      binds them, which completes every station and world. #6875 merged 2026-12-08: done.
+      Silas 2026-12-08 PT on the dial screenshot: "Don't know why it's so hard to get an art first design, these radio stations and worlds need images." Ledger art/STATION-ART-ROUND-1.yaml queued 41 public krea2 renders (ArtJobs 81954-81994): a square painting per station and a wide wo
+
+      Full history: projects/kind-radio/HISTORY.md#t-007
   - id: t-008
     milestone: m2
     title: "Spotify phase 2: per-family playlists and production card check"
