@@ -115,8 +115,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Build constructed deck builder and optional draft"
-    status: review
-    updated: '2026-12-08T00:07:00Z'
+    status: ready
+    updated: '2026-12-08T00:55:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -149,9 +149,8 @@ tasks:
       KR #6792 merged 031077409e08240fbbb4d68dccd43918a2ca8540; six exact-head workflows plus branch janitor completed successfully. Private online draft and battle console and dynamic authenticated invitation route delivered. Online saved preset setup, invited-player artwork and rendered QA remain; return ready.
 
       KR commit 07c48a767ddf4f8a3341cdd18a900b948f3940c0 adds a membership-authorized draft-match artwork endpoint restricted to 160 active non-mature catalog card receipts, separate from admin preview art. Online hand and draft use match-specific cache cleared on account/match change and refreshed before signed URL expiry. Lifecycle fixtures cover invited member, outsider, guest and unrelated game. Partial t-006: saved-preset network setup and authenticated rendered QA remain; CI pending. Return ready after green merge.
-    owner: worker
-    claimed_by: 20261207T233500Z-checkmate-chaos-t006-7c2d8e4a
-    claimed_at: '2026-12-07T23:35:00Z'
+
+      KR #6805 merged 428aa4b67e36366a6cfc08c53468a22b8d88a00e after twelve exact-head workflows passed. Match-authorized catalog card thumbnails delivered; content visibility registry explicitly recognizes tested membership guard. Saved-preset online setup and authenticated rendered QA remain. Return ready.
   - id: t-007
     milestone: m2
     title: "Test card mechanics and deck balance"
@@ -220,8 +219,8 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Implement story and puzzle play"
-    status: ready
-    updated: '2026-12-08T00:08:00Z'
+    status: claimed
+    updated: '2026-12-08T00:55:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-008, t-011]
@@ -249,6 +248,9 @@ tasks:
       KR commit 200ea1652068848a8e3213a636bc66d272bb27af adds a Chromium workflow mounting the real story console and shared choice hand, actual store/engine, synthetic artwork bytes only, exercising all twelve puzzle solutions and entering all six campaign branches via visible controls at four viewport sizes. Captures screenshots and result matrix. CI has not run; no full-battle victory or delivered artwork proof. Partial t-013; return ready after verified merge.
 
       KR #6798 merged 343b966cab44c8f5be9c655fe331f449661e4092 after nine exact-head workflows including Checkmate Chaos story browser and branch janitor passed. Browser fixture covers twelve puzzle solutions and six campaign branch entries at four viewport sizes with synthetic artwork. Full battle victory proof and live delivered-art verification remain. Return ready.
+    owner: worker
+    claimed_by: 20261208T005500Z-checkmate-chaos-t013-b5a829f1
+    claimed_at: '2026-12-08T00:55:00Z'
   - id: t-014
     milestone: m5
     title: "Build designed launcher and register project surfaces"
