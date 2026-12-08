@@ -16,9 +16,11 @@ from pathlib import Path
 import yaml
 
 try:
+    from scripts import art_resubmission as resub
     from scripts import enqueue_art_requests as enq
     from scripts import check_art_prompts_live_contract as contract
 except ImportError:
+    import art_resubmission as resub
     import enqueue_art_requests as enq
     import check_art_prompts_live_contract as contract
 
@@ -95,6 +97,7 @@ def main(argv=None):
     failures = []
     checked = 0
     ran_regression = False
+    rendered_index = None
 
     def ensure_regression():
         nonlocal ran_regression
@@ -127,6 +130,13 @@ def main(argv=None):
         errors, count = ledger_failures(ledger)
         checked += count
         failures.extend(f"{name}: {error}" for error in errors)
+        # conductor/t-215: an unmarked re-render of an already-DONE asset is a duplicate
+        # submission; a deliberate new direction says so with supersedes_round.
+        if pending:
+            if rendered_index is None:
+                rendered_index = resub.rendered_index()
+            failures.extend(f"{name}: {problem}" for problem in
+                            resub.resubmission_problems(ledger, ROOT / name, *rendered_index))
 
     # Exercise the real validator when the guard itself is introduced/changed.
     if any(p in paths for p in ("scripts/check_changed_art_contract.py",
