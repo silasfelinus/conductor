@@ -129,16 +129,18 @@ tasks:
   - id: t-007
     milestone: m2
     title: "Test card mechanics and deck balance"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-024]
-    note: >-
+    note: |-
       All 160 target cards have legal/illegal effect fixtures; test discard any, refill to three, no card option, deck exhaustion, invalid targeting, simultaneous modifier effects, slot limits, replacement, expiry, duplicate rejection, permanent transformations, replay and point-budget abuse. Simulate constructed deck archetypes and shared-pool strategies; test public row replacement and skip, and tune costs.
+
+      KR head ad18aa516ad0318e3fa5dd2536c69f34963997e7 adds twelve deterministic mirrored 24-ply balance probes (four legal constructed archetypes, shared card-aware vs card-conserving policy), conservation/replay assertions, point-budget/copy abuse and structured balance logs. Engine CI wired. CI pending; inspect actual results and tune costs only where supported, preserving versioned replay compatibility. Return ready after green merge.
     owner: worker
     claimed_by: 20261208T050200Z-checkmate-chaos-t007-e4c1d83a
     claimed_at: '2026-12-08T05:02:00Z'
-    updated: '2026-12-08T05:02:00Z'
+    updated: '2026-12-08T05:05:00Z'
   - id: t-008
     milestone: m3
     title: "Implement variant-aware CPU"
