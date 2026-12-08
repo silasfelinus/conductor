@@ -240,54 +240,21 @@ tasks:
   - id: t-014
     milestone: m5
     title: "Build private launcher and project navigation foundation"
-    status: review
-    updated: '2026-12-08T20:41:00Z'
+    status: done
+    updated: '2026-12-08T21:07:11Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
-    note: |-
-      Create one-screen image-first private splash with Classic, Chess960, Constructed, Shared, Campaign, Puzzles, Solo roguelite, Continue, Collection, Decks, Packs and settings. Opponent picker: CPU, Pass and Play and Async Friends; optional draft is a constructed setup. Provide private project placement, optional dashboard icon preference, role-protected admin entry, and four-viewport launcher acceptance. Preserve the remaining original launcher obligations explicitly in their owning dependent tasks: t-016 launcher-linked card review; t-017 durable Continue and settings; t-018 launcher-linked scrapbook and achievements; t-026 live head-to-head opponent entry; t-020 original generated icon/highlight and other delivered art; t-021 final device acceptance; t-022 Play link and approved Project row bootstrap. No public release without approval. This breaks the implicit dependency cycle without dropping requirements.
+    note: >-
+      Create one-screen image-first private splash with Classic, Chess960, Constructed, Shared, Campaign, Puzzles, Solo roguelite, Continue, Collection, Decks, Packs and settings.
 
-      KR commit 46171cbe5f974e299ae6b5610f92299c5a512a3e adds admin-only image-led launcher, local Classic/960 playable board preview, handoff/rotation, in-memory resume, 160-card filterable gallery and shared choice-hand contract coverage. Partial: final art, all modes, Play/project registration, dashboard pin, persistent saves and device verification remain. Return ready after merge. No public release.
-
-      KR #6615 merged a0a4a1ac15a47feff96d78894a4b1e9929a3602b. Private launcher and local preview merged; ten premerge checks green. Final art, mode wiring, project registration and rendered QA remain.
-
-      KR commit fe9979292e720df29d26b44c719920c8cd02b618 enables a private playable local Constructed starter-deck match from the launcher, with legal card choices and board preview, private handoff, discard/skip, promotion and placement, rotation and in-memory resume. Tests extend constructed fixtures. Partial launcher scope: remaining modes and options, final artwork, public/project registration and device verification remain. Return ready after green merge.
-
-      KR #6666 merged e350941f1685d74f4737c3f07969d34e95c2f21d after all nine latest-head checks passed and branch janitor succeeded. Starter Constructed graphical local preview delivered. Other modes, final art and project registration, device QA remain.
-
-      KR commit 8fc1cb1b35e64224906dc240bedfc6b9b097720e maps all 215 DONE ArtJob/ArtImage receipts to exact runtime paths, adds admin-only fixed-ID preview thumbnail lookup reusing existing signed gallery capabilities, and binds collection/booster art to that lookup with static fallback. Unique ID/path and catalog/ending/encounter mapping tests added. Partial launcher task: final launcher and board bindings, full-resolution delivery, project registration and rendered QA remain. No production request or public visibility change.
-
-      Private artwork receipt binding merged 471a016bf3727e7d88546a4b2b2e3e656fc0b962 after twelve latest-head checks passed. Remaining launcher modes, project registration and device QA.
-
-      KR commit 06630a1d3925013590697d6c7a56d03a93434806 binds original splash and mode artwork via existing private art lookup, separates Battles/Adventures choice hands, improves responsive layout, adds settings for existing board rotation and artwork refresh, and updates stale admin guide. Partial t-014: project registration, online launch modes, dashboard pin, full asset/device QA remain. Verify CI before merge; no publication or production mutation.
-
-      KR #6716 merged 6b8648947056908f623a9a1fd24b806868accbd6 after seven exact-head workflows passed; draft cleared after verified review handoff. Original launcher art, grouped mode choices and rotation settings merged. Project registration, online launch, dashboard pin and rendered QA remain.
-
-      KR commit 466f8f40560992f47e10d75ce40f242710cc7bde separates Classic/960 setup from the illustrated launcher, provides explicit start/replace and resume actions, hides irrelevant 960 controls in Classic, and makes interrupted draft sessions resumable from home. Partial launcher; network modes, project/Play registration, dashboard pin and rendered QA remain. No public release. Return ready after verified merge.
-
-      KR #6746 merged d8f07a83328bf84356aa4048d5e385955fa8ca70 after six exact-head workflows passed. Explicit Classic/960 setup and in-memory draft resume delivered; network modes, registration, dashboard pin and device QA remain.
-
-      KR commit 6d0882c1f1595d3a4d6fe060aa3f5d8732f603e2 registers canonical private project placement, adds the existing optional header pin in settings and role-filtered navigation eligibility, promotes Online Draft into the illustrated Battles choice hand, updates tutorial copy, and adds pin persistence and access regression assertions. Partial t-014: remaining network modes, Play promotion, approved Project row bootstrap and rendered device QA remain. No release or production writes. Return ready after verified merge.
-
-      KR #6803 merged 7c75c534a602b0cdee661bb924d10149e79ee4cc after nine exact-head workflows and branch janitor passed. Private launcher placement, optional pin, illustrated online draft delivered. Remaining network modes, Play promotion, approved Project row bootstrap and rendered device QA remain. Return ready.
-
-      KR head 1a199ed49ca882b1741a6a44dcc618ecfae47c11 adds a four-viewport Chromium fixture mounting the actual private launcher and child consoles, checking eight mode entries, six online options, local handoff and resume, collection/packs/decks/settings, solo opening mate and reward/route resume, and non-admin denial. Corrects obsolete online copy and duplicate Continue label, hides unavailable classic Continue and uses distinct art. CI pending; no publication or production mutation. Public Play promotion and live assets remain separate release/QA concerns.
-
-      Kind Robots #6859 merged at 03d785cbbd527a6e90c27c967441928baf1a78f3 after all nine exact-head workflows passed. Four-viewport private launcher coverage and the solo move journal fix are in main. Public registration and live device and artwork acceptance remain.
-
-      KR head 2c8c60a8820e7e72842b7ecac4c291625d5cb3e5 gives Classic/960/Constructed/Shared setup direct friend-lobby entry preserving the selected draft format, without replacing a local match or sending an invite. Updates tutorial and documents private-launcher evidence and outstanding downstream feature and release obligations. CI pending. No public registration or production writes. Live presentation, scrapbook, complete saves/skins and final release/QA remain; do not infer completion or approval.
-
-      Kind Robots #6881 merged at fe4041e2a25e8e4ca79abb1fb4f84d02b72a356e after all exact-head PR workflows passed. Format-specific private friend lobbies are in main. Remaining release registration and live acceptance stay open.
-
-      Conductor head 417c647cb2dfe5a2de509d84d0d77b3f979d5a2f explicitly allocates original launcher acceptance to private foundation and existing downstream owners without removing any feature, release restriction or final QA. Private foundation evidence KR #6859 four viewport browser and #6881 direct friend lobby green. CI pending; verify merged scope and projection before closing foundation. No publication or production changes.
-    owner: worker
+      Full history: projects/checkmate-chaos/HISTORY.md#t-014
     claimed_by: 20261208T203900Z-checkmate-chaos-t014-f1a8d6c2
     claimed_at: '2026-12-08T20:39:00Z'
   - id: t-015
     milestone: m5
     title: "Build responsive art-led board and card console"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-006, t-014, t-024]
@@ -296,7 +263,7 @@ tasks:
   - id: t-016
     milestone: m5
     title: "Implement card review admin and Todo loop"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-005, t-014]

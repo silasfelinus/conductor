@@ -450,3 +450,13 @@ KR #6739 merged: Solo Delve is off the title and channel copy. Remaining: Solo b
 <!-- note:begin t-037 -->
 Silas 2026-12-07 PT on the seat chips screen: "This screen needs to be much better designed. Come on. Four way screen split. Large, easy to read. Whole space. Friend avatars and or some coy filler images." Replace the chip row with four quadrants filling the stage: You (your avatar), and three rival seats that cycle Empty / CPU / Friend with large art: friend avatar, a CPU delver portrait, or a coy filler painting for an empty seat. The start button and continue/inbox stay large. No daisyUI chips or selects on the surface. Verify at 390/768/1440 px.
 <!-- note:end t-037 -->
+
+## t-048 — Write the v6 card list: class staples, delver signatures and passives, merchant deck, gear, spells, magic items, encounters
+
+<!-- note:begin t-048 -->
+Silas 2026-12-07 PT: "since this all just got planned, I doubt all the cards are even written yet." They are not. Write the full delve-competitive-6 card list as data with names, costs, effects, burn and renown values and art keys: four class staples, a signature and crew passive per draftable delver, ~20 merchant cards across weapons/coins/spells/gear, 6 to 10 magic items, encounter rooms including trading rooms, and monster strength/renown per pile. Feeds t-038 to t-040; tuned by t-046/t-047.
+
+KR worker/deepheart-t048-9f6b2a1c at fd9905dc: authored v6 catalog with all 50 delvers, four class staples, 20 merchant cards, eight magic items, encounters and three dungeon layers. Existing v5 saves untouched. Candidate numerical values require t-046/t-047 simulations; engine integration remains t-038 through t-040. CI and merge pending.
+
+Kind Robots #6886 merged at 4e919ce750324b3dc70d1e2f053695f0b0cefffe with all 11 exact-head workflows green. The versioned v6 catalog is in main. Balance, engine and presentation remain in their own roadmap tasks.
+<!-- note:end t-048 -->
