@@ -213,8 +213,8 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Implement story and puzzle play"
-    status: claimed
-    updated: '2026-12-08T08:06:00Z'
+    status: review
+    updated: '2026-12-08T08:10:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-008, t-011]
@@ -250,6 +250,8 @@ tasks:
       KR head 253d3bbf24376a9691e03101711b9d7ac9e85f3d makes campaign advice draw-aware and adds independent three-world CI matrix playing all nine battles against actual authored CPU, replaying terminal receipts through six story routes. Royal Shelter prior victory is a required regression, other results are diagnostic until victory demonstrated. CI pending; no claims of new victories yet. Return ready after verified merge.
 
       Kind Robots #6843 merged as 47e9d1c3c8442bdbe3fb11f1f59e395add3e7963 after all final-head workflows passed. Draw-aware advice and the three-world victory matrix landed. Review diagnostic outcomes and improve failed routes before closure.
+
+      KR head 6c47944ab19a187a9583d02ccd0a120aabecbf48 tunes exactly four failed campaign openings from #6843 diagnostic logs: Glitter Dare, Iron Oath, High Roller and Sugar Crown. Retains scenarios, CPU difficulties, ply limits and checkmate objectives; adds player material and reduces pawn crowding in the two spawn scenarios. All five previously demonstrated victories are now required regressions. CI pending; inspect all nine results and six route endings before closure. No production writes.
     owner: worker
     claimed_by: 20261208T080600Z-checkmate-chaos-t013-47ca8b19
     claimed_at: '2026-12-08T08:06:00Z'
