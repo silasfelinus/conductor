@@ -55,9 +55,11 @@ test case. Its implementations are shared and project-agnostic: kind_robots
 project adopts them by registering a room or set; it does not fork them. The requirement is not yet
 in force for other projects; don't open retrofit tasks until Silas confirms the test case.
 
+**Universal account saves (Silas, 2026-12-08 PT):** Cross-device account saves are required for every playable game, including existing and new Arcade cabinets and small games. This supersedes the non-Arcade limitation below for saves only; quest and other main-game requirements are unchanged. For signed-in players, persist meaningful game-owned progress (campaign checkpoints and slots, earned unlocks, collections and persistent player settings where applicable) through an existing validated account-save route or the shared service. Guest/device saves remain an offline fallback; never leak one account's progress to another. Stateless score-only games retain their earned records and preferences rather than inventing campaigns. Verify save on device A, restore on device B, reload, offline/reconnect, conflict handling and reset isolation with automated tests. Existing projects use their existing save/standard/QA tasks where possible; add only a bounded task for a demonstrated uncovered gap. For Kind Arcade, t-163 owns the finite catalog-wide save audit and adoption; no recurring task or new cabinet scope.
+
 **Shared save and quests (Silas, 2026-12-01 PT):** "I would like each game to share save load, and have
 daily weekly and evergreen quests. Non-arcade games..." (the message ended there; read as: every main
-game, not arcade cabinets). Both are shared and project-agnostic, and a project adopts them by
+game, not arcade cabinets, for quests; the 2026-12-08 directive extends saves to all games). Both are shared and project-agnostic, and a project adopts them by
 registering, not forking:
 
 - **Save and load:** kind_robots `utils/gameSaves/registry.ts` lists the storage keys that hold a
@@ -182,7 +184,7 @@ Existing scopes to reconcile, not another task ledger. Live roadmaps own task st
 | --- | --- |
 | Rainbow Bullet Hell Space Princess | t-044 standard, t-012 story/audio, t-022/030 art, t-013 full local co-op QA, t-042 reconciliation; t-014 verified handoff; release separate |
 | Save the Plumber | t-028 standard, t-005 traversal, t-021–023 worlds, t-012/024–026 art/audio, t-027 Maker, t-013 QA; t-014 verified handoff; release separate |
-| Kind Robots Arcade | Finite cabinet depth slices and existing display/audio/device tasks; 3 achievements per small cabinet; t-009 recurring factory not a finite blocker |
+| Kind Robots Arcade | Finite cabinet depth slices and existing display/audio/device tasks; 3 achievements per small cabinet; t-163 universal cabinet account saves and cross-device acceptance |
 | Memory Dungeon | t-068 standard, t-025–028/047/077 maps/dungeons, t-075/076 art, t-079 opening, t-078 endings, t-080 delivery/device readiness, existing balance tests |
 | Villain Tactics | t-068–t-093 unified build, 48 kits, art, admin, VS, Graduation Run, quests/saves; t-094 settings/audio; t-090 standard audit and full QA; t-095 mandatory playtest/normal handoff and issue #6389 closure. No human approval gate. |
 | Terrors on Crystal Street | t-024 standard, t-004/005 art, t-016 Jess slice plus complete-game coverage, t-011 verified handoff; release separate |
