@@ -195,7 +195,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Build solo roguelite progression"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-008, t-011]
@@ -205,7 +205,9 @@ tasks:
       KR head 8855930037c2a65341011ca6e025167968ba234f adds separate versioned solo run engine, eight-card starter, legal variable deck constraints without weakening constructed validation, three rounds and six branches, seeded reward add/remove/upgrade/skip, escalating CPU difficulty, terminal outcomes, replay and retry. Tests opening wins, branch entry, real CPU response, reward validation and immutable replay. CI pending; launcher/store, durable resume and full boss acceptance remain. Return ready after verified merge.
 
       KR #6834 merged c910ce062d612555f3bb1e62b66776cf4fa027a8. Seeded roguelite engine, branch/reward/retry/replay fixtures delivered; playable launcher console and durable resume/full boss acceptance remain. Return ready.
-    updated: '2026-12-08T06:31:00Z'
+
+      KR head 2f9572cd5c79fd05f7619ce5116f6b73fda8c0b7 adds Adventures launcher solo run, illustrated world/route/reward/ending screens, reused board/card targeting/discard/pawn placement and CPU worker, in-session continuation across modes and account-switch clearing. CI pending; durable account save and complete boss/rendered acceptance remain. Return ready after verified merge.
+    updated: '2026-12-08T06:35:00Z'
     owner: worker
     claimed_by: 20261208T063100Z-checkmate-chaos-t012-b5d9e31a
     claimed_at: '2026-12-08T06:31:00Z'
