@@ -1,0 +1,348 @@
+# Slime City: card-review repaints for Lockjaw Lou, Ottilie Brassfoot and Gloria Glowboat, L1-L3 (2026-12-08 PT).
+# Silas's Slime City card reviews, 2026-12-08 PT (Kind Robots todos #1428, #1429, #1430): Lockjaw Lou "Card is fine
+# but art weak, especially in three"; Ottilie Brassfoot "Card art is all over the place"; Gloria Glowboat "Art gets
+# underwhelming evol 3". Diagnosis of the wired design-pass paintings (284186-284191, 284253-284255): each card's
+# hero drifts between levels (Lou turns into a human police officer at L2/L3; Ottilie is a lizard at L1, a human
+# woman at L2 and absent among humans at L3; Gloria is a different woman at L2 and a speck in a crowd at L3), the
+# wide crowd scenes shrink the hero to nothing, and neon signs carry gibberish lettering. Every prompt here repeats
+# one locked character description so the three levels read as one person, keeps the hero large and close, and
+# bans lettering. Stage titles follow kind_robots utils/slimeCity/evolutions/designPass.ts. Two seeds per slot;
+# curation keeps one per slot and rewires the card id, '@2' and '@3' in utils/slimeCity/artManifest.ts. Adults only.
+# auto_submit.
+round: slime-city-card-review-repaints-2026-12-08
+project_slug: slime-city
+designer: Slime City card review repaints (Lockjaw Lou, Ottilie Brassfoot, Gloria Glowboat)
+supersedes_round:
+- slime-city-design-pass-characters-1
+- slime-city-anarkiss-cards-2
+- slime-city-anarkiss-palette-5
+- slime-city-anarkiss-redesign-3
+- slime-city-clash-catalog-7
+- slime-city-evolutions-ironjaw-krea
+- slime-city-evolutions-riot-krea
+- slime-city-gutter-crown-wave-three-5
+- slime-city-ironjaw-lizards-2
+- slime-city-ironjaw-lizards-redo-1
+- slime-city-ironjaw-lizards-redo-2
+- slime-city-round-5-redo-1
+is_public: true
+is_mature: false
+cast_loras: false
+priority: 950
+auto_submit: true
+lanes:
+- key: krea2-review-ironjaw
+  label: Krea 2 Ironjaw card review repaints
+  engine: krea2
+  prompt: prose
+  suffix: Ironjaw, escaped bio-lab mutant lizard people, scaled adults in welded scrap armor. Slime City grimy neon-punk
+    comic illustration, rain-slick city at night, toxic green slime accents, bold black inks, dramatic rim light,
+    tall portrait framing with one continuous full-bleed vertical scene, the camera close, the hero large and high
+    in the scene. Every character is a clearly adult grown-up. Walls, banners and props are bare textured brick,
+    tin, cloth and wood.
+- key: krea2-review-riot
+  label: Krea 2 Riot card review repaints
+  engine: krea2
+  prompt: prose
+  suffix: ANARKISS, an adult goth-glam dark-carnival cirque troupe staging a midnight-movie musical, fishnets, sequins,
+    fireworks. Slime City grimy neon-punk comic illustration, rain-slick boulevard at night, radioactive green and
+    hot pink light, bold black inks, dramatic underlighting, tall portrait framing with one continuous full-bleed
+    vertical scene, the camera close, the hero large and high in the scene. Every character is a clearly adult grown-up.
+    Walls, banners, signs and props are bare textured brick, tin, glass and painted wood.
+subjects:
+- key: slime-review-lou-l1-a
+  lane: krea2-review-ironjaw
+  entity: card-art
+  title: Lockjaw Lou (L1)
+  asset: slime-city/cards/s2-ironjaw-hydraulic-lockjaw
+  size: 832x1216
+  seed: 2081301
+  current_image_id: 284186
+  prompt_prose: Lockjaw Lou, a grizzled old adult male mutant lizard union picket captain, stocky and broad, scarred
+    olive-green scales, a ragged crest of grey spines, heavy-lidded yellow eyes, a massive chrome hydraulic steel
+    lower jaw with piston rams at the hinges, a battered brown leather work jacket over a welded scrap-iron pauldron,
+    a red cloth armband, thick work boots and a long scaled tail. He stands alone in the middle of a rain-soaked
+    sewer alley, low camera, chest-up and close, clamping a blank wooden picket sign in his steel jaw, arms folded,
+    glaring down rival thugs who are dark silhouettes hesitating behind him, torn blank red strike banners overhead.
+  jobs:
+    krea2-review-ironjaw: 82071
+- key: slime-review-lou-l1-b
+  lane: krea2-review-ironjaw
+  entity: card-art
+  title: Lockjaw Lou (L1) (seed b)
+  asset: slime-city/cards/s2-ironjaw-hydraulic-lockjaw
+  size: 832x1216
+  seed: 2081302
+  current_image_id: 284186
+  prompt_prose: Lockjaw Lou, a grizzled old adult male mutant lizard union picket captain, stocky and broad, scarred
+    olive-green scales, a ragged crest of grey spines, heavy-lidded yellow eyes, a massive chrome hydraulic steel
+    lower jaw with piston rams at the hinges, a battered brown leather work jacket over a welded scrap-iron pauldron,
+    a red cloth armband, thick work boots and a long scaled tail. He stands alone in the middle of a rain-soaked
+    sewer alley, low camera, chest-up and close, clamping a blank wooden picket sign in his steel jaw, arms folded,
+    glaring down rival thugs who are dark silhouettes hesitating behind him, torn blank red strike banners overhead.
+  jobs:
+    krea2-review-ironjaw: 82072
+- key: slime-review-lou-l2-a
+  lane: krea2-review-ironjaw
+  entity: card-art
+  title: Picket Line (L2)
+  asset: slime-city/evolutions/s2-ironjaw-hydraulic-lockjaw@2
+  size: 832x1216
+  seed: 2081303
+  current_image_id: 284187
+  prompt_prose: Lockjaw Lou, a grizzled old adult male mutant lizard union picket captain, stocky and broad, scarred
+    olive-green scales, a ragged crest of grey spines, heavy-lidded yellow eyes, a massive chrome hydraulic steel
+    lower jaw with piston rams at the hinges, a battered brown leather work jacket over a welded scrap-iron pauldron,
+    a red cloth armband, thick work boots and a long scaled tail. He plants himself front and centre at the head
+    of a picket line of lizard workers holding blank signs that stretches across the alley behind him, his steel
+    jaw locked on his own sign, one clawed hand raised flat to say halt, the rival thugs in the foreground frozen
+    stiff and wreathed in crackling green static.
+  jobs:
+    krea2-review-ironjaw: 82073
+- key: slime-review-lou-l2-b
+  lane: krea2-review-ironjaw
+  entity: card-art
+  title: Picket Line (L2) (seed b)
+  asset: slime-city/evolutions/s2-ironjaw-hydraulic-lockjaw@2
+  size: 832x1216
+  seed: 2081304
+  current_image_id: 284187
+  prompt_prose: Lockjaw Lou, a grizzled old adult male mutant lizard union picket captain, stocky and broad, scarred
+    olive-green scales, a ragged crest of grey spines, heavy-lidded yellow eyes, a massive chrome hydraulic steel
+    lower jaw with piston rams at the hinges, a battered brown leather work jacket over a welded scrap-iron pauldron,
+    a red cloth armband, thick work boots and a long scaled tail. He plants himself front and centre at the head
+    of a picket line of lizard workers holding blank signs that stretches across the alley behind him, his steel
+    jaw locked on his own sign, one clawed hand raised flat to say halt, the rival thugs in the foreground frozen
+    stiff and wreathed in crackling green static.
+  jobs:
+    krea2-review-ironjaw: 82074
+- key: slime-review-lou-l3-a
+  lane: krea2-review-ironjaw
+  entity: card-art
+  title: Wildcat Strike (L3)
+  asset: slime-city/evolutions/s2-ironjaw-hydraulic-lockjaw@3
+  size: 832x1216
+  seed: 2081305
+  current_image_id: 284188
+  prompt_prose: 'Lockjaw Lou, a grizzled old adult male mutant lizard union picket captain, stocky and broad, scarred
+    olive-green scales, a ragged crest of grey spines, heavy-lidded yellow eyes, a massive chrome hydraulic steel
+    lower jaw with piston rams at the hinges, a battered brown leather work jacket over a welded scrap-iron pauldron,
+    a red cloth armband, thick work boots and a long scaled tail. He roars, his steel jaw thrown wide open with
+    the hydraulic rams venting jets of steam and his broken picket sign falling away, leading a sudden wildcat strike:
+    a wall of furious lizard workers with linked arms surges forward on either side of him, a shockwave of slime
+    and rain blasting the rival thugs off their feet, huge torn blank red banners whipping overhead.'
+  jobs:
+    krea2-review-ironjaw: 82075
+- key: slime-review-lou-l3-b
+  lane: krea2-review-ironjaw
+  entity: card-art
+  title: Wildcat Strike (L3) (seed b)
+  asset: slime-city/evolutions/s2-ironjaw-hydraulic-lockjaw@3
+  size: 832x1216
+  seed: 2081306
+  current_image_id: 284188
+  prompt_prose: 'Lockjaw Lou, a grizzled old adult male mutant lizard union picket captain, stocky and broad, scarred
+    olive-green scales, a ragged crest of grey spines, heavy-lidded yellow eyes, a massive chrome hydraulic steel
+    lower jaw with piston rams at the hinges, a battered brown leather work jacket over a welded scrap-iron pauldron,
+    a red cloth armband, thick work boots and a long scaled tail. He roars, his steel jaw thrown wide open with
+    the hydraulic rams venting jets of steam and his broken picket sign falling away, leading a sudden wildcat strike:
+    a wall of furious lizard workers with linked arms surges forward on either side of him, a shockwave of slime
+    and rain blasting the rival thugs off their feet, huge torn blank red banners whipping overhead.'
+  jobs:
+    krea2-review-ironjaw: 82076
+- key: slime-review-ottilie-l1-a
+  lane: krea2-review-ironjaw
+  entity: card-art
+  title: Ottilie Brassfoot (L1)
+  asset: slime-city/cards/s2-ironjaw-overtime-pistons
+  size: 832x1216
+  seed: 2081311
+  current_image_id: 284189
+  prompt_prose: Ottilie Brassfoot, a small wiry adult woman mutant lizard machinist, emerald-teal scales, short
+    copper-red hair tied back under welding goggles pushed up on her brow, round brass spectacles, a brass prosthetic
+    left foot with exposed little pistons, a scorched leather apron stuffed with wrenches over rolled-up grey coveralls,
+    a slender scaled tail. She hunches over a cluttered workbench under a dripping brick sewer arch, close and waist-up,
+    lit warm by a single hanging lamp, tightening a glowing green upgrade gear with a tiny screwdriver, tongue between
+    her teeth, her brass foot propped on a crate.
+  jobs:
+    krea2-review-ironjaw: 82077
+- key: slime-review-ottilie-l1-b
+  lane: krea2-review-ironjaw
+  entity: card-art
+  title: Ottilie Brassfoot (L1) (seed b)
+  asset: slime-city/cards/s2-ironjaw-overtime-pistons
+  size: 832x1216
+  seed: 2081312
+  current_image_id: 284189
+  prompt_prose: Ottilie Brassfoot, a small wiry adult woman mutant lizard machinist, emerald-teal scales, short
+    copper-red hair tied back under welding goggles pushed up on her brow, round brass spectacles, a brass prosthetic
+    left foot with exposed little pistons, a scorched leather apron stuffed with wrenches over rolled-up grey coveralls,
+    a slender scaled tail. She hunches over a cluttered workbench under a dripping brick sewer arch, close and waist-up,
+    lit warm by a single hanging lamp, tightening a glowing green upgrade gear with a tiny screwdriver, tongue between
+    her teeth, her brass foot propped on a crate.
+  jobs:
+    krea2-review-ironjaw: 82078
+- key: slime-review-ottilie-l2-a
+  lane: krea2-review-ironjaw
+  entity: card-art
+  title: Retrofit (L2)
+  asset: slime-city/evolutions/s2-ironjaw-overtime-pistons@2
+  size: 832x1216
+  seed: 2081313
+  current_image_id: 284190
+  prompt_prose: Ottilie Brassfoot, a small wiry adult woman mutant lizard machinist, emerald-teal scales, short
+    copper-red hair tied back under welding goggles pushed up on her brow, round brass spectacles, a brass prosthetic
+    left foot with exposed little pistons, a scorched leather apron stuffed with wrenches over rolled-up grey coveralls,
+    a slender scaled tail. She stands on an upturned crate between two hulking armored lizard comrades, the same
+    small machinist large in the centre of the scene, a wrench in each hand, bolting glowing green upgrade plates
+    onto their forearms in a shower of welding sparks while they flex their new pistons.
+  jobs:
+    krea2-review-ironjaw: 82079
+- key: slime-review-ottilie-l2-b
+  lane: krea2-review-ironjaw
+  entity: card-art
+  title: Retrofit (L2) (seed b)
+  asset: slime-city/evolutions/s2-ironjaw-overtime-pistons@2
+  size: 832x1216
+  seed: 2081314
+  current_image_id: 284190
+  prompt_prose: Ottilie Brassfoot, a small wiry adult woman mutant lizard machinist, emerald-teal scales, short
+    copper-red hair tied back under welding goggles pushed up on her brow, round brass spectacles, a brass prosthetic
+    left foot with exposed little pistons, a scorched leather apron stuffed with wrenches over rolled-up grey coveralls,
+    a slender scaled tail. She stands on an upturned crate between two hulking armored lizard comrades, the same
+    small machinist large in the centre of the scene, a wrench in each hand, bolting glowing green upgrade plates
+    onto their forearms in a shower of welding sparks while they flex their new pistons.
+  jobs:
+    krea2-review-ironjaw: 82080
+- key: slime-review-ottilie-l3-a
+  lane: krea2-review-ironjaw
+  entity: card-art
+  title: Every Bench Running (L3)
+  asset: slime-city/evolutions/s2-ironjaw-overtime-pistons@3
+  size: 832x1216
+  seed: 2081315
+  current_image_id: 284191
+  prompt_prose: Ottilie Brassfoot, a small wiry adult woman mutant lizard machinist, emerald-teal scales, short
+    copper-red hair tied back under welding goggles pushed up on her brow, round brass spectacles, a brass prosthetic
+    left foot with exposed little pistons, a scorched leather apron stuffed with wrenches over rolled-up grey coveralls,
+    a slender scaled tail. She stands on an iron gantry high above a roaring underground workshop, large in the
+    foreground, one hand on the rail and the other pointing a wrench like a conductor's baton, every workbench below
+    her blazing with sparks and glowing upgrade parts riding conveyor belts to a crowd of gleaming freshly armored
+    lizard workers.
+  jobs:
+    krea2-review-ironjaw: 82081
+- key: slime-review-ottilie-l3-b
+  lane: krea2-review-ironjaw
+  entity: card-art
+  title: Every Bench Running (L3) (seed b)
+  asset: slime-city/evolutions/s2-ironjaw-overtime-pistons@3
+  size: 832x1216
+  seed: 2081316
+  current_image_id: 284191
+  prompt_prose: Ottilie Brassfoot, a small wiry adult woman mutant lizard machinist, emerald-teal scales, short
+    copper-red hair tied back under welding goggles pushed up on her brow, round brass spectacles, a brass prosthetic
+    left foot with exposed little pistons, a scorched leather apron stuffed with wrenches over rolled-up grey coveralls,
+    a slender scaled tail. She stands on an iron gantry high above a roaring underground workshop, large in the
+    foreground, one hand on the rail and the other pointing a wrench like a conductor's baton, every workbench below
+    her blazing with sparks and glowing upgrade parts riding conveyor belts to a crowd of gleaming freshly armored
+    lizard workers.
+  jobs:
+    krea2-review-ironjaw: 82082
+- key: slime-review-gloria-l1-a
+  lane: krea2-review-riot
+  entity: card-art
+  title: Gloria Glowboat, Parade Queen (L1)
+  asset: slime-city/cards/s2-riot-radioactive-parade-float
+  size: 832x1216
+  seed: 2081321
+  current_image_id: 284253
+  prompt_prose: Gloria Glowboat, a towering glamorous adult drag queen parade queen, a huge silver-white beehive
+    wig crackling with green sparks, bold pink-and-green stage makeup with long lashes, an emerald sequined gown,
+    a hot-pink feather boa and a string of burning beads at her throat, riding high on the prow of a glowing radioactive
+    paddle-wheel showboat parade float covered in marquee bulbs. Her float rolls slowly down a flooded neon boulevard,
+    the camera low and close on her from the crowd, she leans out over the prow with a huge grin and tosses a single
+    burning bead toward the viewer, fireworks bursting behind her beehive.
+  jobs:
+    krea2-review-riot: 82083
+- key: slime-review-gloria-l1-b
+  lane: krea2-review-riot
+  entity: card-art
+  title: Gloria Glowboat, Parade Queen (L1) (seed b)
+  asset: slime-city/cards/s2-riot-radioactive-parade-float
+  size: 832x1216
+  seed: 2081322
+  current_image_id: 284253
+  prompt_prose: Gloria Glowboat, a towering glamorous adult drag queen parade queen, a huge silver-white beehive
+    wig crackling with green sparks, bold pink-and-green stage makeup with long lashes, an emerald sequined gown,
+    a hot-pink feather boa and a string of burning beads at her throat, riding high on the prow of a glowing radioactive
+    paddle-wheel showboat parade float covered in marquee bulbs. Her float rolls slowly down a flooded neon boulevard,
+    the camera low and close on her from the crowd, she leans out over the prow with a huge grin and tosses a single
+    burning bead toward the viewer, fireworks bursting behind her beehive.
+  jobs:
+    krea2-review-riot: 82084
+- key: slime-review-gloria-l2-a
+  lane: krea2-review-riot
+  entity: card-art
+  title: Flaming Beads (L2)
+  asset: slime-city/evolutions/s2-riot-radioactive-parade-float@2
+  size: 832x1216
+  seed: 2081323
+  current_image_id: 284254
+  prompt_prose: Gloria Glowboat, a towering glamorous adult drag queen parade queen, a huge silver-white beehive
+    wig crackling with green sparks, bold pink-and-green stage makeup with long lashes, an emerald sequined gown,
+    a hot-pink feather boa and a string of burning beads at her throat, riding high on the prow of a glowing radioactive
+    paddle-wheel showboat parade float covered in marquee bulbs. The same parade queen stands tall on the prow of
+    her float, close and large, flinging two fistfuls of flaming beads in both directions so burning strands arc
+    down onto rivals on either side of the boulevard, her boa streaming, fireworks behind her.
+  jobs:
+    krea2-review-riot: 82085
+- key: slime-review-gloria-l2-b
+  lane: krea2-review-riot
+  entity: card-art
+  title: Flaming Beads (L2) (seed b)
+  asset: slime-city/evolutions/s2-riot-radioactive-parade-float@2
+  size: 832x1216
+  seed: 2081324
+  current_image_id: 284254
+  prompt_prose: Gloria Glowboat, a towering glamorous adult drag queen parade queen, a huge silver-white beehive
+    wig crackling with green sparks, bold pink-and-green stage makeup with long lashes, an emerald sequined gown,
+    a hot-pink feather boa and a string of burning beads at her throat, riding high on the prow of a glowing radioactive
+    paddle-wheel showboat parade float covered in marquee bulbs. The same parade queen stands tall on the prow of
+    her float, close and large, flinging two fistfuls of flaming beads in both directions so burning strands arc
+    down onto rivals on either side of the boulevard, her boa streaming, fireworks behind her.
+  jobs:
+    krea2-review-riot: 82086
+- key: slime-review-gloria-l3-a
+  lane: krea2-review-riot
+  entity: card-art
+  title: The Parade Never Ends (L3)
+  asset: slime-city/evolutions/s2-riot-radioactive-parade-float@3
+  size: 832x1216
+  seed: 2081325
+  current_image_id: 284255
+  prompt_prose: Gloria Glowboat, a towering glamorous adult drag queen parade queen, a huge silver-white beehive
+    wig crackling with green sparks, bold pink-and-green stage makeup with long lashes, an emerald sequined gown,
+    a hot-pink feather boa and a string of burning beads at her throat, riding high on the prow of a glowing radioactive
+    paddle-wheel showboat parade float covered in marquee bulbs. She has grown colossal, rising from the top of
+    an enormous towering float that fills the boulevard, her figure huge in the upper half of the scene with arms
+    flung wide and burning beads raining from both hands, while from the float's open doors pours a stream of small
+    masked adult marchers carrying lit fuses who dance out into every empty street, a sky full of fireworks.
+  jobs:
+    krea2-review-riot: 82087
+- key: slime-review-gloria-l3-b
+  lane: krea2-review-riot
+  entity: card-art
+  title: The Parade Never Ends (L3) (seed b)
+  asset: slime-city/evolutions/s2-riot-radioactive-parade-float@3
+  size: 832x1216
+  seed: 2081326
+  current_image_id: 284255
+  prompt_prose: Gloria Glowboat, a towering glamorous adult drag queen parade queen, a huge silver-white beehive
+    wig crackling with green sparks, bold pink-and-green stage makeup with long lashes, an emerald sequined gown,
+    a hot-pink feather boa and a string of burning beads at her throat, riding high on the prow of a glowing radioactive
+    paddle-wheel showboat parade float covered in marquee bulbs. She has grown colossal, rising from the top of
+    an enormous towering float that fills the boulevard, her figure huge in the upper half of the scene with arms
+    flung wide and burning beads raining from both hands, while from the float's open doors pours a stream of small
+    masked adult marchers carrying lit fuses who dance out into every empty street, a sky full of fireworks.
+  jobs:
+    krea2-review-riot: 82088
