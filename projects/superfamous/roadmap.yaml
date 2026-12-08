@@ -224,7 +224,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Complete the 48-character NPC deck and role effects"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -260,43 +260,22 @@ tasks:
       KR worker/superfamous-t-012-c97fa2 head 00a0ff4a: authored 48 reciprocal fictional compatibility pairs (two alternatives per identity, 96 directed entries) with explicit mutual consent and character-specific reason/title/one-resource bonus on valid love-role activation; private recruitment choices show compatibility reason; no coercion or additional meter. Edition 4 journals enable live compatibility; editions 1–3 and simulation replay preserved. Added roster, exclusivity, eligibility, once-per-round bonus, privacy and 2/3/4-seat edition replay assertions. CI pending. Return ready if remaining nemesis cash-in/Legacy scope remains; full content balance and device/art QA separately owned. No new tasks or art requests.
 
       KR #6799 merged cb64d9605ce900a06722e33a2b39a260595295ec after 15 exact-head checks completed without failures (including contract, typecheck and City Versus viewport). Authored romance compatibility, pair bonuses and versioned finale changes landed. Partial scope; remaining Legacy effects and outstanding authored role/QA requirements remain open.
-    updated: '2026-12-07T23:32:00Z'
+    updated: '2026-12-08T04:43:00Z'
+    owner: worker
+    claimed_by: 20261208T0443Z-superfamous-t012-a7e4f196
+    claimed_at: '2026-12-08T04:43:00Z'
   - id: t-013
     milestone: m4
     title: "Build the grand villain schemes, henchmen and finale"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-001]
-    note: |-
-      LATEST: uncontested clearance also awards Renown and ordinary action. Do not require a PvP contest for a bounty; no duplicate bounty or free reward without actual removal.
-      LATEST: first-place contested winner gets threat-clearing Renown plus action. One bounty per actual clearance; do not apply this to a destroyed lane without legitimate recovery or access.
-      LATEST: neglect-generated tokens instead of manually assigned tokens; independent henchmen appear at occupation thresholds, no automatic Renown for generating threats. Threats persist on visits unless actually cleared.
-      LATEST: player-distributed threat tokens accumulate on multiple locations, not random fixed single hazard. Use independent level-2 henchman overlays when locations become occupied; retain minor threats as alternatives, no fixed villain pair. Do not spawn a henchman per token. Keep Strength recovery selectable. Destruction follows warning and has bounded duration.
-      Owner clarification: henchmen are independent level-2 villain forms, Grand Villain level-3 villain. Mix and match from roster; no fixed mastermind-to-henchman mapping inherited from Villain Tactics. Minor threats independent. Existing crew imagery can inspire incidents only. See deck workshop.
-      Owner explicitly supports actual henchmen and minor threats blocking or temporarily destroying draft activities. Use existing crew identities and illustrations; give individual threats different lane-specific effects, announce before bids, allow removal and bounded automatic restoration. Start one shared threat; never make the only recovery route unavailable. No permanent destruction or extra friendship slot.
-      LATEST: actual independent Grand Villain henchmen from existing authored crews/lieutenants. Fight the Villain uses Strength for PvP; actual crew encounter can differ. Prototype shared pressure, heroic foil and villainous hijack; no additional friendship role.
-      About six scheme archetypes that each change the whole game (outbreak, occupation, spectacle, manipulation, chaos, corruption), mapped across the 48 characters with their own twist, events that escalate with Doom, henchman and lieutenant cards from the existing crews, Foil and Hijack resolutions and the final confrontation. Trailing players must not be able to hold the table hostage through Doom.
+    note: >-
+      LATEST: uncontested clearance also awards Renown and ordinary action.
 
-      Partial: deterministic independent Grand Villain and level-2 henchman/minor threat overlays, unique reservation view, six bounded scheme pressure modifiers, once-only Foil/Hijack reward choices, contribution-based finale, and always-accessible Fight the Villain recovery lane. Added two-to-four seat cooperative win/loss and overlay tests. Match-state and cast reservation wiring, full scheme/henchman content, original art bindings and UI remain. Return to ready after merge, not done.
-
-      KR #6546 squash-merged as b7644796; all 8 latest-head workflows passed. Independent villain crews and finale domain landed. Match integration, full content and art remain; return ready.
-
-      Partial implementation on Kind Robots worker/superfamous-t-013-7d82c4 (bc1dac6b): unify six executable pressure predicates with accurate public scheme descriptions, expose scheme plan in city view, and add trigger/roster assertions. City integration already exists on main. Return ready after green merge; unique boss twists, full henchman content, art and device QA remain.
-
-      KR #6729 merged as 3715f7b2dfe8a935f3265fe3e90bb4224c5594c3; eight exact-head workflows succeeded and worker branch is deleted. Shared six-scheme registry and truthful roster descriptions landed. Unique character twists, henchman content and final art/QA remain.
-
-      KR worker/superfamous-t-013-9f6e3b71 head 1139a48e: all 48 Grand Villains have named executable personal pressure twists, six triggers across eight targets, capped at one additional Doom per round and disclosed through the pre-bid villain panel. Edition 5 opts in; editions 1–4 retain existing rules, CLI and journal matrix extended. Added 48 positive/negative trigger fixtures, city threshold and legacy pressure assertions. No new lockouts, hidden bid access or art jobs. Return ready after green merge; distinct henchman effects, final art/device QA and balancing remain. CI pending; no local test execution claimed.
-
-      KR #6806 merged 44d1a23d5afd8534c8b38a893c9bdf3b4ae4a3b2 after all nine exact-head cf33f935 CI workflows passed, including City Versus browser, contract and TypeScript. All 48 personal boss twists and edition 5 replay compatibility landed. Remaining distinct independent henchman mechanics and artwork/QA; return ready, not done.
-
-      KR worker/superfamous-t-013-3d61ef2c head 8d9fdcce implements eight affinity-based counter mechanics across 48 independent level-2 henchmen and seven minor threat counters. Clear an extra token by satisfying a disclosed counter, one bounty and ordinary reward still use the authoritative resolver. No added lockouts, unchanged automatic restoration and recovery. City board shows occupant portrait/name and selected counter before bids; edition 6 opts in, 1–5 preserve prior rules. Added positive/negative counter, multiple-winner, bypass, restoration, reservation and replay assertions. Return ready pending full art/QA and balance; no test execution claimed yet.
-
-      KR #6816 squash-merged a39d2c5a329fd4b958cb2c3b34d8f562d2df15f5 after all nine exact-head 579415d7 workflows passed. Eight independent henchman counters, seven minor threat counters, visible occupation and counter descriptions and edition 6 compatibility landed. Remaining Doom escalation event content, full art and balance/device QA. Return ready, not done.
-
-      KR worker/superfamous-t-013-7c2e8a93 head 2be53709 adds 18 authored public Doom incidents across six scheme archetypes and three escalating pressure stages. Target only accessible threatened lanes, resolve on actual clearance, reduce Doom on success, add at most one Doom on total citywide inaction at elevated stages. No extra bounties, lockouts, or private data. Edition 8 preserves prior journals; added 18 incident fixtures, recovery, no-clear/elsewhere/actual-clear, replay matrix, current-edition browser marker verification. With earlier boss/crew/finale merges, assess t-013 content closure after green CI; full art, balance and final device QA are separate tasks. No local test execution claimed.
-    updated: '2026-12-08T03:46:00Z'
-    owner: worker
+      Full history: projects/superfamous/HISTORY.md#t-013
+    updated: '2026-12-08T04:42:00Z'
     claimed_by: 20261208T0342Z-superfamous-t013-7c2e8a93
     claimed_at: '2026-12-08T03:42:00Z'
   - id: t-014
