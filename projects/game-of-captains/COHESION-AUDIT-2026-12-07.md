@@ -12,9 +12,9 @@ The suspicion was right for the versus mode. **Classic Solo** was a complete gam
 **Expedition / versus mode** was not: it was a match shell with cards that had
 names but no gameplay identity, and its board read as a web form.
 
-That gap is now closed by Grand Tour (kind_robots #6802). What remains is one
-genuine owner gate (art visibility to non-owner players) plus reroll art that is
-rendering now.
+That gap is now closed by Grand Tour (kind_robots #6802). The art-visibility
+gate and the rerolls were resolved on 2026-12-08 (kind_robots #6812; see below).
+What remains is the post-deploy check in t-057.
 
 ## Vision versus what was built
 
@@ -62,8 +62,13 @@ recorded per subject in its ledger.
 | ACT-THREE-CHAPTER-NINE-SCENES | – | – | 12 (no slot; already covered) |
 
 The rejects and the two earlier redo verdicts make 20 rerolls, ArtJobs
-81818–81837 in `art/CURATION-REDO-3.yaml`. Fallbacks stay in place until those
-are curated and wired.
+81818–81837 in `art/CURATION-REDO-3.yaml`.
+
+**2026-12-08 update.** All 20 rerolls were curated: 18 kept and 2 rejected. The
+two rejects (gift-shop override-failure and open-pocket-rooms failure) were kept
+on their second render (81839, 81840). Every keeper is wired in kind_robots
+#6812. `COUCH_CONSEQUENCE_ART_AWAITING_REDO` is empty, and all 20 expedition card
+slots carry curated art.
 
 ## Genuine gate: who can see the art
 
@@ -79,14 +84,25 @@ Production check on 2026-12-07:
 
 So every non-Silas player sees fallbacks for all wired Space Couch paintings.
 Serving curated game art publicly is a publication decision, so it is Silas's
-call, not an agent's. Until he decides, human playtesters other than Silas get
-the fallback-art experience.
+call, not an agent's.
+
+**Resolved 2026-12-08.** Silas: "yes, serve curated Space Couch art to all
+players". kind_robots #6812 treats the game's curated runtime maps (painted,
+trio and resolved alien art) as published game art, following the Deepheart
+precedent. It serves only IDs that are active and explicitly non-mature, and it
+never changes `isPublic`, so galleries keep the owner's choice. It takes effect
+at the next scheduled deploy; t-057 holds the logged-out check.
 
 ## Canon defect
 
 `front/splash.webp` shows a conventional starship bridge, which breaks the
 couch canon (the red couch is the ship). It should be re-rendered with the
 couch and the force bubble.
+
+**Fixed 2026-12-08.** The first reroll (81838) still read as a bridge and was
+rejected. The second (81850, ArtImage 287967) shows the red couch in open space
+with its crew and is now `public/game-of-captains/front/splash.webp`
+(kind_robots #6812).
 
 ## Shared-component finding
 
@@ -103,5 +119,5 @@ use it.
 | Board, launcher, sound | Done; checked in the browser at 4 widths |
 | Online asynchronous play: mixed seats, inbox, recap, resign, rematch | Done; checked in the browser |
 | Classic compatibility | All 41 Game of Captains and Space Couch suites pass on the merged tree |
-| Art | Wired as curated. 20 rerolls are rendering; t-048, t-049 and t-056 stay open until they are curated. |
-| Art visible to non-owner players | **Gated on Silas** |
+| Art | Every reroll curated and wired (2026-12-08); t-048, t-049 and t-056 done |
+| Art visible to non-owner players | Approved by Silas 2026-12-08; served from the next deploy (t-057 verifies) |

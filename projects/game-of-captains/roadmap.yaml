@@ -775,11 +775,11 @@ tasks:
   - id: t-048
     milestone: m4
     title: Curate and wire the 86 finished Space Couch renders whose game slots already exist
-    status: ready
+    status: done
     stakes: reversible
     passes: 0
     playtest_iteration: true
-    updated: '2026-12-06T06:50:00+00:00'
+    updated: '2026-12-08T01:32:28Z'
     note: |-
       The 2026-12-04 PT roadmap/art sync found these rendered (DONE, with ArtImage ids) but never curated or wired, even though the runtime slots exist. (1) CONSEQUENCES-ROUND-2 (27, ids 268996-269119), ACT-THREE-CHAPTER-EIGHT-ROUND-1 (18, 277822-277869) and ACT-THREE-CHAPTER-NINE- OUTCOMES-ROUND-1 (12, 278333-278344), keyed consequences/warp-*: these go in COUCH_CONSEQUENCE_ART_IDS (consequencePaintings.ts). verifyGameOfCaptainsConvoyActTwo and verifyGameOfCaptainsActThreeOpening currently assert they are absent; flip those assertions. (2) CASINO-ART-GAPS-ROUND-2 (25, 277103-277128) goes in casinoEpisodePaintings.ts; verifyGameOfCaptainsEpisode.test.ts:262 still expects all-you-can-eat-ask-success undefined. (3) ENDINGS-STANDARD-ROUND-1: endings/the-union-cancellation 270456 and the-witness-coalition 270457 are live endings with no webp; export them with export_round_art.py. (4) WILD-BREAK-REDO-1: nothing-in-particular 271441 and the-long-way-round 271440 go in onboardingArt.ts, and the WILD_REDO test needs updating. Curate each image first and reroll any rejects. The serendipity- haunt-2 document-failure plate and the planet-union override-success plate were redo verdicts and need new renders, not wiring. kind_robots#4182 is reopened for this.
 
@@ -789,15 +789,17 @@ tasks:
 
       2026-12-07 PT visual curation of all 86 on labelled contact sheets (verdict per subject in each ledger): 75 keep / 11 reject. CONSEQUENCES-ROUND-2 27/0, Chapter 8 16/2, Chapter 9 outcomes 9/3, Casino 20/5 (all five gift-shop plates have garbled signage), Endings 2/0 (exported to public/game-of-captains/endings/*.webp), Wild-break 1/1 (nothing-in-particular paints a canopy throne, not the couch). Keepers wired on KR branch claude/nice-knuth-omc3cj (PR #6802): COUCH_CONSEQUENCE_ART_IDS now 120 keys, casinoEpisodePaintings +20, onboardingArt +1; rejected keys listed in COUCH_CONSEQUENCE_ART_AWAITING_REDO. Rejects plus the two earlier redo verdicts rerolled as art/CURATION-REDO-3.yaml jobs 81818-81830 (81828 is the nothing-in-particular wild ending), rendering at 2026-12-07 23:30 UTC. Remaining: curate and wire those 13 rerolls; stay ready until then.
 
+      2026-12-08 PT: all 13 rerolls (CURATION-REDO-3 jobs 81818-81830) curated in the browser; 12 kept and the gift-shop override-failure reroll kept on its second render (81839). Every keeper is wired, COUCH_CONSEQUENCE_ART_AWAITING_REDO is empty, and every slot in the 86-render scope now has curated art or a recorded verdict. Merged in kind_robots #6812 (squash 306e9279) after every latest-head check passed. Acceptance met.
+
   - id: t-049
     milestone: m4
     title: Give the 130 orphaned Space Couch renders a runtime slot, or retire them on record
-    status: waiting
+    status: done
     stakes: reversible
     passes: 0
     depends_on: [t-048]
     playtest_iteration: true
-    updated: '2026-12-04T23:00:00Z'
+    updated: '2026-12-08T01:32:28Z'
     note: >-
       The 2026-12-04 PT roadmap/art sync found these rendered but with no key in the code: ETHICAL-
       ORDER-OUTCOMES-ROUND-1 (90, ids 270500-270589, orders/<mission>-<aid|observe|intervene>; the
@@ -828,6 +830,8 @@ tasks:
       missions/inquiry, windglass-exodus and deposit-copy are already painted and the choice
       outcomes are the warp-e7/e8/e9 consequence plates. Rejects rerolled in
       art/CURATION-REDO-3.yaml (jobs 81818-81837); fallbacks stay until keepers are curated and wired.
+
+      2026-12-08 PT: the 5 rerolls (jobs 81831-81835) are curated: 4 kept, and open-pocket-rooms was kept on its second render (81840, ArtImage 287966). All are wired: the consequence keys and the milestone-75-a collector card. Every orphaned render now has a slot or is retired on record (see the 2026-12-07 note). Merged in kind_robots #6812 (squash 306e9279). Acceptance met.
 
   - id: t-050
     milestone: m5
@@ -928,8 +932,8 @@ tasks:
   - id: t-056
     milestone: m7
     title: "Expand, balance and deliver unique expedition artwork"
-    status: ready
-    updated: '2026-12-07T22:19:00Z'
+    status: done
+    updated: '2026-12-08T01:32:28Z'
     stakes: reversible
     passes: 0
     depends_on: [t-054]
@@ -947,10 +951,13 @@ tasks:
 
       2026-12-07 PT (Silas: complete and transition Space Couch back to playtest ready). Audit found the versus engine was a shell: cards had names but no powers, every casino was Nerve and the board read as a web form. Replaced for new matches by Grand Tour (rulesVersion expedition-3, contentVersion grand-tour-1) in KR PR #6802: typed powers for every captain, crew, redshirt, attachment and alien (expeditionPowers.ts; faces print engine text); planets Claim/Aid, casinos Cash out/Wager/Hustle with rotating skills, hazards exhaust and strand, rescue, upkeep, behaviour-revealed aliens. 240 seeded CI matches: captain win index 0.89-1.29 (bound 0.7-1.5), aliens revealed 366/720 couches, passes 231/9360, 21 rescues. expedition-1/2 frozen for replay. Board rewritten art-first; draft and market on KrChoiceHand; sound cues. Expedition card art: 18 keep / 2 reject (captain Pip blank silhouette, crew Lumen), keepers wired via expeditionPaintings.ts; Pip and Lumen rerolled as jobs 81836/81837. Remaining: curate and wire those two. Full audit: COHESION-AUDIT-2026-12-07.md.
 
+      2026-12-08 PT: expedition captain Pip and crew Lumen rerolls (jobs 81836-81837) kept and wired, so all 20 expedition slots now carry curated art. Grand Tour rules and balance merged in #6802. Silas approved serving curated Space Couch art to every player (2026-12-08: "yes, serve curated Space Couch art to all players"); kind_robots #6812 (squash 306e9279) serves only active, non-mature curated IDs without changing gallery isPublic. Acceptance met.
+
   - id: t-057
     milestone: m7
     title: "Space Couch new-mode playtest handoff"
-    status: waiting
+    status: ready
+    updated: '2026-12-08T01:32:28Z'
     stakes: reversible
     passes: 0
     depends_on: [t-055, t-056, t-047, t-048, t-049]
@@ -961,3 +968,5 @@ tasks:
       Verify classic compatibility, full CPU/human game, quests, achievements, sound, tutorial and viewport layout. Confirm no missing assets or open agent work; return to playtest/normal and close master issue only after evidence.
 
       2026-12-07 PT evidence toward handoff (KR PR #6802): browser acceptance at 390x844, 768x1024, 1024x768 and 1440x900 plays a CPU Grand Tour to the podium, save/reload, private hotseat handoff, online create/launch/resign/rematch, and a 3-couch 2-human + CPU online match over 26 isolated human turns. Sound cues and away mood wired; achievements already emitted by the expedition store; "?" guide on the board. Classic compatibility: all Game of Captains and Space Couch suites pass. Blocking before handoff: t-048/t-049/t-056 reroll curation, and Silas's publication decision on serving curated Space Couch art to non-owner players (production returns 0 painted images to anonymous viewers, 1,314 to admin). See COHESION-AUDIT-2026-12-07.md.
+
+      2026-12-08 PT: every dependency is done, and the publication decision is resolved by Silas's 2026-12-08 approval (kind_robots #6812, squash 306e9279). The title splash is re-rendered to couch canon (ArtImage 287967). Remaining for this handoff: after the scheduled Unraid deploy, confirm that a logged-out GET /api/game-of-captains/onboarding-art returns about 1,450 entries and that one returned /images/generated URL serves without auth. Then move the project to playtest/normal and flag and close kind_robots#4182. Merging is not deploying; nothing was deployed by an agent.
