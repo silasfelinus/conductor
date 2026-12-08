@@ -19,6 +19,15 @@ _2026-12-08 PT · owner-directed new project · kind_robots runtime, Conductor c
 > the goal is a global website radio icon on the desktop top. It should default to the local default channel, or a remembered default if changed. users should always be able to swap stations.
 > we also should have support for common web services. spotify and a spotify station should be added. we have set this up before, look into it assuming the enb variables may be there, but may not.
 
+**Follow-up (Silas, 2026-12-08 PT, verbatim):**
+
+> Just kill Spotify for now, except for the real free one you made. The rest is fine, signed out visitors should be able to hear radio. Also, make sure that chiptunes is not the "off" option, they are two different things
+
+Agent reading: the free Kind Robots playlist embed is the only Spotify piece; the Web API card route,
+per-family playlists and account connect are cancelled. Every station, generated or embed, plays for
+signed-out visitors, and every song is public. In Slime City, CHIPTUNES (the game's own loops) and OFF (music off) are separate
+choices on the dial and in settings.
+
 ## What Kind Radio is
 
 One radio for the whole site. A boombox icon sits in the global header beside the account hub on every
@@ -253,7 +262,7 @@ A generated station goes **on air** when it has at least 8 finished songs and 4 
 (about 40 minutes) in the studio, every entry with a pitch (why it is awesome), genre, ACE-Step style
 tags, BPM/key/length and sectioned lyrics, or a cast script with per-line direction. Songs: 90-240
 seconds. Every station mixes at least three programme formats from its list above. Stations below the
-threshold show "In the studio · coming soon" on the dial for signed-in listeners.
+threshold show "In the studio · coming soon" on the dial for every listener.
 
 ## Production pipeline (existing, reused)
 
@@ -261,14 +270,15 @@ threshold show "In the studio · coming soon" on the dial for signed-in listener
   songs and segments as `SlimeRadioEntry` rows keyed by station id. Kind Radio reuses that table: the
   station column is free text and every Kind Radio station id is unique. t-004 generalises the studio to
   every family (station picker from the registry, family filter, per-family voice cards).
-- **Songs:** private ACE-Step 1.5 ArtJobs through `POST /api/art/enqueue` (designer
+- **Songs:** public ACE-Step 1.5 ArtJobs (Silas, 2026-12-08 PT: "Songs should all be public") through `POST /api/art/enqueue` (designer
   `slime-radio:<slug>`), attached on completion. Queued ≠ rendered ≠ delivered ≠ verified: a content task
   is done only when the tune feed lists the entry and its audio plays.
 - **Segments:** voiced line by line with voice cards (`gpt-4o-mini-tts` voice + standing acting
   direction), stitched with procedural radio effects into one WAV. New families need new effects
   (wind, coin drop, laser, crowd, gavel) and new voice cards for every recurring host.
-- **Playback:** `GET /api/kind-radio/tune` (signed-in) lists finished entries for every registry station;
-  audio streams from `/api/slime-radio/[id]/audio`.
+- **Playback:** `GET /api/kind-radio/tune` (public, signed in or not) lists finished entries for every
+  registry station; audio streams through the server from `/api/slime-radio/[id]/audio`, which serves only
+  on-air entries to non-admins.
 
 ## Spotify and other web services
 
@@ -277,20 +287,17 @@ August 2024 (`components/content/screenfx/kind-playlist.vue`) and had a client-c
 (`server/api/utils/spotifyToken.ts`); both were removed in October 2024 (`a020ca563`). The production
 compose file still passes `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` and `SPOTIFY_REDIRECT_URI`.
 
-- **Phase 1 (shipped with the dial):** the Spotify station plays that playlist in Spotify's embed player,
-  which needs no credentials. `GET /api/kind-radio/spotify` adds the playlist's name, cover and track
-  count when the client id and secret are present, and quietly falls back to the plain card when they are
-  absent or refused. Values are never read out, only presence.
-- **Phase 2:** per-family Spotify playlists, curated by Silas, editable in the studio.
-- **Phase 3 (human gate):** "connect your Spotify" (OAuth with the redirect URI, Web Playback SDK). Full
-  in-site playback needs a Premium listener and a redirect URI registered in Silas's Spotify developer
-  dashboard; that registration is his.
+- **Shipped:** the Spotify station plays that playlist in Spotify's free embed player, which needs no
+  credentials and no account.
+- **Killed for now (Silas, 2026-12-08 PT: "Just kill Spotify for now, except for the real free one you
+  made"):** the client-credentials card route (`GET /api/kind-radio/spotify`, removed), per-family
+  playlists and "connect your Spotify" (OAuth, Web Playback SDK). Revive only on a new ask.
 - **Later, optional:** other embed providers (SoundCloud, YouTube, Bandcamp) behind the same `source`
   field. Not planned work until asked.
 
 ## Open questions for Silas (none block the build)
 
-1. Should signed-out visitors hear the generated stations? Today the studio audio needs a signed-in
-   account (bandwidth and private renders); the Spotify station plays for everyone.
-2. Phase 3 Spotify account connect needs the redirect URI registered in the Spotify developer dashboard.
+1. ~~Should signed-out visitors hear the generated stations?~~ Answered yes (Silas, 2026-12-08 PT:
+   "signed out visitors should be able to hear radio").
+2. ~~Spotify account connect?~~ Answered: killed for now; only the free embed stays.
 3. Station names, hosts and the "Bell Town" reading are agent calls; redirect any you dislike.
