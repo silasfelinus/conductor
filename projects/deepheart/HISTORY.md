@@ -470,3 +470,17 @@ KR worker/deepheart-t043-d4b97e62 at a1ccc8e8: per-account match receipts with C
 
 KR #6900 merged 3641722c45c6b6be15adfff6534b0a119ceb516c; exact head ad10b4da0ec7bc6ddd86e10d143fb5fbac7b12e5: 19 successful checks, one skipped formatting autofix. Account-scoped records, terminal online summaries, receipt deduplication and backup merge, Collections and results tally delivered. No historic unsaved CPU results invented.
 <!-- note:end t-043 -->
+
+## t-038 — Crew of four by class: Muscle, Magic, Support, Wildcard; each delver brings their own cards and a crew passive
+
+<!-- note:begin t-038 -->
+Silas 2026-12-07 PT (verbatim in MULTIPLAYER-BRIEF.md "crew of four"): choose one delver per class from a set of four; each delver brings their own cards so starter decks always have money and attacks. Proposal: classes by role (Muscle 15, Magic 13, Support 12, Wildcard 10 delvers); private offers of up to four per class; three starter cards per delver (two class staples, one personal signature) for a 12-card deck and hand of 5; one crew passive per delver. New content version delve-competitive-6; older versions replay. The draft is its own full-screen step with four class columns. Silas 2026-12-07 PT: not every delver needs 5 cards and 15 is about the most a deck should hold; set MAX_DECK_SIZE 15 and keep the per-delver card count data-driven so t-046 can compare crew formats.
+
+KR worker/deepheart-t038-b9c3e51d at e3a7ab10: explicit v6 rules, seeded private class offers without overlap, four-class legal picks, data-driven 12-card starter, first-kind crew passives, 15-card capacity, illustrated class draft and tests for 2/3/4 seats, cap and passive reset. Kept v5 default until t-039/t-040 provide complete merchant and dungeon rules; explicit v6 is exercised by tests. CI and rendered viewport acceptance pending.
+
+KR #6896 merged 300705ba509048cb6418820b620d201e0f89c256 after all 17 exact-head checks completed successfully or skipped autofix, including TypeScript, contract shards, online viewport matrix and disposable MariaDB. Explicit v6 four-class draft, passives and deck cap delivered. Keep v5 default until t-039/t-040 and confirm v6-specific rendered acceptance; return ready rather than claim final rollout.
+
+KR branch worker/deepheart-t038-e471bd83 at e7bee68d adds real online v6 draft browser coverage at 390, 768, 1440, and 1920 px, four class columns, each pick and transition into the starter hand, plus screenshots. Legacy coverage remains. On green and merge, close t-038 as the completed crew-draft implementation; default v6 rollout belongs to t-039/t-040 and subsequent game-wide acceptance, not a dependency loop.
+
+KR #6906 merged d299e1fd46d92eef77693d8b03090c98558c5a06. Final head f0f2e47f95eb62a59f631e7cea3cd69ed27b2671 passed 15 checks, one skipped autofix, including Deepheart online viewport matrix job 147889010134. Explicit v6 class draft, private offers, passives, 15-card cap, and four rendered viewport draft interactions accepted. Default rollout remains part of merchant/dungeon integration. Unlock t-039/t-040.
+<!-- note:end t-038 -->
