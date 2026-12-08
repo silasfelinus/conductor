@@ -185,3 +185,21 @@ KR commit 132637d9c677ead46aebe7c82ab7e9e8013cae88 adds Chromium browser accepta
 
 KR #6819 merged 6cb0b86de254a0b2e5d2a8f5026390605d5e087d after 15 completed non-failing checks, including the Chromium online constructed acceptance matrix. Owned preset builder, seeded drafts, local/CPU/friend setup, server validation and rendered online preset acceptance landed; final delivered-art/production device QA remains under t-020/t-021.
 <!-- note:end t-006 -->
+
+## t-009 — Implement asynchronous friend matches
+
+<!-- note:begin t-009 -->
+Reuse existing match/invite service where appropriate; authoritative server commands, versioned turns, private hands/decks, retries/idempotency, reconnect, resign/draw, rematch, notifications, account isolation and replay. CPU and friend modes support Classic, Chess960, Constructed and Shared; reuse the same revisioned session protocol for live play.
+
+KR head cfd1730ad5ae8f213f373a75b8fbcca37c29a751 adds authoritative Classic, Chess960 and Shared online modes, orthodox draw claims, shared public row with hidden future draws, common friend/CPU lobby and invitation console. Tests cover each format lifecycle, wrong seat, duplicates, private projection, replay, rematch and CPU response. CI and rendered acceptance pending. Draw agreement, notifications and remaining parity work remain; return ready after verified merge.
+
+KR #6824 merged af204b17d5d0317e270b71e354f2db6886182c3e after fifteen exact-head workflows passed. Classic, Chess960 and Shared online adapters, CPU and friend lifecycle, replay, orthodox draw claims and console entry delivered. Mutual draw agreement, notification integration and new-format rendered acceptance remain. Return ready.
+
+KR head 1e7d5b9c36352af46d3bd2fc096c81ffa52a7f16 adds two-human revision-bound draw offer/accept/decline, terminal agreement metadata preserving replay, and private best-effort in-app invite/accept/turn/finish/draw notices after committed transitions. Service tests exercise stale offers, outsider/self acceptance rejection, move invalidation, duplicate suppression, terminal enforcement and replay. CI pending; rendered acceptance for all formats remains. No production writes. Return ready after verified merge.
+
+KR #6827 merged d34efe9a7453c0c484d355c2a7c55b210f692274 after seventeen exact-head workflows passed, including engine, online browser and shared DB. Mutual draws and match inbox notifications delivered. Remaining new-format rendered acceptance. Return ready.
+
+KR head a4e9b9df2dbd8739bb73d9a2291a671b21ebd9bf extends real-component Chromium acceptance at four viewport sizes from Constructed to Classic, Chess960 and Shared. Tests both friend seats, canonical moves, shared row projection, decoded art fixtures, draw decline/accept, exact notification recipients, rematch and outsider denial. Isolated identities, in-memory persistence and synthetic artwork, no production actions. CI pending. If green and merged, t-009 implementation criteria are met; wider CPU/notification parity and production acceptance remain in t-010/t-021.
+
+KR #6828 merged bd03dc275f326184e3245d3d6bb49aa387b76dff after nine exact-head workflows passed, including Chromium online viewport matrix job 147219192187. All four core online modes, private invitation, authoritative revisioned commands, CPU and friend lifecycle, reconnect, draw/resign/rematch, account isolation, in-app notices and replay delivered across #6792/#6805/#6815/#6819/#6824/#6827/#6828. Rendered fixture acceptance passed. Broader CPU/notification parity and production/device QA remain under t-010/t-021; no public launch.
+<!-- note:end t-009 -->
