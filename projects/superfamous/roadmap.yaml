@@ -46,7 +46,7 @@ milestones:
   - id: m4
     title: "Standard game: full rules, content and CPU"
     weight: 20
-    status: not-started
+    status: done
   - id: m5
     title: "Asynchronous multiplayer, Legacy and persistence"
     weight: 10
@@ -270,34 +270,17 @@ tasks:
   - id: t-015
     milestone: m4
     title: "CPU personalities, difficulty and full-content balance"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261208T1257Z-superfamous-t015-3b90e5a1
     claimed_at: '2026-12-08T12:57:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-011, t-012, t-013, t-014]
-    note: |-
-      CPU opponents with readable temperaments and three difficulty levels that never see hidden bids. Re-run the simulation across the full content at two, three and four players, fix runaway builds and dead cards, and update SIM-REPORT.md.
+    note: >-
+      CPU opponents with readable temperaments and three difficulty levels that never see hidden bids.
 
-      KR worker/superfamous-t-015-5a1f8c47 head 00a6eb86 adds five readable CPU temperaments, easy/normal/hard difficulty selected before starter picks, persistent validated optional journal configuration with historical classic fallback, and seat-view-only decisions. Hard evaluates public rival stats, threats and Doom incidents; no hidden bid, deck or RNG access. Added 45 complete 2/3/4-seat personality/difficulty match fixtures, paired differing hidden bid assertion, journal validation, and current browser fixture. No local execution claimed; CI pending. Return ready after merge for live-policy simulation and actual rule tuning; no balance success claimed.
-
-      KR #6839 merged f634beff29e6e4c9cd18c0f6abf1a71524860a12 after all nine exact-head b3ca227f workflows passed. Five live CPU temperaments, three selectable difficulties, persistent validated configuration, 45 complete-match fixtures and hidden-bid invariance landed. Return ready for full-content policy and progression tuning; no balance pass claimed.
-
-      KR worker/superfamous-t-015-d2a96c81 head 5d60f866 shares the actual local-table CPU command path with the simulation, adds experiment-only capped earned progression (rounds 2/4/6 after actual ordinary reward, no double Training credit) and Training fame, and instruments per-card encounter choices, gear acquisition/activation/redemption, signatures and active powers. Six edition-8 cells compare normal baseline, each progression switch alone and combined, plus easy/hard baselines at 2/3/4 seats, 72000 planned matches. Added bounded progression and deterministic policy regression tests. No default rule change or new numerical evidence claimed. CI/evidence pending; assess and tune after receipts, return ready if remaining scope open.
-
-      Kind Robots #6845 merged as 0d7edb978a1e05260d696077c9a4557909bf6de9 after all final-head workflows passed. CPU policy fixtures and earned advancement experiments landed. Full-content tuning and evidence remain.
-
-      KR worker/superfamous-t-015-4ed0ba37 head b15967ae addresses measured policy failures: Generalist trains toward evolution before diversifying, Specialist bids three locations, evolved Engine Builder seeks fame, Generalist/Engine Builder aim for neutral alignment, and CPU uses or liquidates neglected gadgets. Retain original policy for paired-seed comparisons; six 2/3/4-seat evidence cells across two seed blocks and Normal/Hard, 72000 planned matches. Existing gameplay rules and accepted-command replay unchanged. Added targeted advancement, gadget liquidation and determinism fixtures; full CI and measured outcomes pending. Review full evidence before closure; no balance pass claimed.
-
-      KR #6851 merged 45a49fbd71d23152bf745e8d33fb31e3d59a7bfe after all ten exact-head 08aa283c workflows passed. Six jobs completed 72000 matches, paired Normal seed blocks reproduce improved specialist wins (27.89/29.51%), generalist form two 100%, contest share 35.65/35.68%, neutral wins 17.30/16.55%, and both formerly unused gadgets used/redeemed. Four of eight marks pass; engine builder, final-form overshoot, neutral/attribute distribution and Grand Villain remain unresolved. Return ready for targeted tuning and evidence review; no full balance claim.
-
-      KR worker/superfamous-t-015-96c20e17 head f327f52c478d6c9474faec43694855d9fefabb9c introduces competitive CPU revision preserving original/tuned comparisons, improves Engine Builder's transition from training to fame, uses actual selected allocation to estimate authorized signature effects, invests in Rizz and resource-producing roles, and adjusts optional Last Call morality decisions. Experiment-only finale base targets 4/6 vs default 2 with contribution/threshold/final pressure metrics. 60000 planned games across five configurations at 2/3/4 seats; tests for deterministic policy and bounded finale/default. No live mechanic change, no measured improvement or closure claimed before CI and evidence. Prior paired evidence in Conductor #8563.
-
-      Kind Robots #6855 merged at f46060b721ed3928aa5849ec1778df89c46f7ce6 after all 10 exact-head PR workflows passed, including Superfamous Balance Evidence. Engine Builder policy changes and experimental finale pressure instrumentation are in main. The measured results still need analysis and adversarial confirmation before adopting a finale threshold or closing full-content balance.
-
-      KR worker/superfamous-t-015-3b90e5a1 head 78d3f4ad adds a balanced revision, caps Engine Builder armor spend at three rather than four, retains early evolution and delays fame conversion until a viable engine exists, preserving public power/recruitment and neutral decisions. Prior revisions retained for comparison. Four edition-8 evidence configurations, 48000 planned games across two Normal seed blocks and Easy/Hard. Added armor budget and deterministic policy fixtures. CI and evidence pending. No mechanics changed. Close CPU implementation/tuning once materially viable and report results; track remaining fine balance and adversarial QA under t-024 rather than indefinitely blocking multiplayer.
-    updated: '2026-12-08T13:00:00Z'
+      Full history: projects/superfamous/HISTORY.md#t-015
+    updated: '2026-12-08T20:58:51+00:00'
   - id: t-016
     milestone: m4
     title: "Headlines, comic narration and the final dossier"
@@ -315,7 +298,7 @@ tasks:
   - id: t-017
     milestone: m5
     title: "Asynchronous sealed multiplayer"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -325,7 +308,7 @@ tasks:
   - id: t-018
     milestone: m5
     title: "Legacy mode"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -369,7 +352,7 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Produce the board, pieces, card frames and illustrations"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261208T2049Z-superfamous-t021-5d23c8a9
     claimed_at: '2026-12-08T20:49:00Z'
@@ -387,7 +370,9 @@ tasks:
       KR worker/superfamous-t-021-b7f192d1 head e5cdbda0 binds 16 card kit and 48 character medallion DONE receipts into the existing authenticated image loader, with lane-specific deck backs, occupied threat backs, reward art and lazy active-cast role token loading. Existing specific portraits and encounter art remain preferred. Registry uniqueness and roster coverage assertions added. No new ArtJobs or visibility changes; no live image delivery/curation claim. Return ready after green merge; remaining full production form art and live/device QA stay open.
 
       KR #6809 merged 855738c3af3cccd778a00d78b74693cb0cb4ae23 after all nine exact-head e4d286e6 CI workflows passed. 64 existing rendered receipts bound to the game. Live authenticated delivery, curation, complete form art and device QA remain; return ready, not done.
-    updated: '2026-12-08T20:49:00Z'
+
+      Conductor worker/superfamous-t-021-5d23c8a9 head 6e0f66f27777e4e43a53f9096aacf4719e68d834 authors 47 missing second-form portraits, excluding Backdraft's already delivered pilot, with distinct silhouette and scene per identity, canonical stable keys and paths, Krea2 private auto-submit lane, and existing portrait references except where owner concept supersedes prior art. No ArtJob submission/render/binding claimed. Return ready after green ledger merge, then verify receipts and bind without duplicates.
+    updated: '2026-12-08T20:52:00Z'
   - id: t-022
     milestone: m6
     title: "Tabletop animation, audio and the title front end"

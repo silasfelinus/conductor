@@ -677,17 +677,19 @@ tasks:
   - id: t-042
     milestone: m8
     title: "Results screen: podium, renown breakdown, how the match ended, record change, play again"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: []
     source: silas-2026-12-07
-    note: >-
+    note: |-
       Silas 2026-12-07 PT: "Do we have a good game over screen?" Today it is a heading and one line of scores. Build an art-led results screen: crew portraits on a podium, per-player renown by layer and boss (gear and magic items once v6 lands), how the match ended (Hollow King fell in round N, or round cap), the three biggest moments, win/loss record change, and Play again (CPU) / Rematch (online) / Back. Assessment: MULTIPLAYER-BRIEF.md "Rules assessment". Verify at 390/768/1440 px.
+
+      KR worker/deepheart-t042-7c1a98fe at f079302e: art-led results panel with ranked crew portraits, tied winners, final round and reason, renown split by layer/boss, top three trophy highlights, replay/rematch/back. Terminal-only view projection preserves hidden decks during play and saved rules. Automated score reconciliation and public projection assertions added. Partial until persistent record integration t-043, v6 gear/magic scoring and viewport acceptance; CI pending.
     owner: worker
     claimed_by: 20261208T204000Z-deepheart-t042-7c1a98fe
     claimed_at: '2026-12-08T20:40:00Z'
-    updated: '2026-12-08T20:40:00Z'
+    updated: '2026-12-08T20:44:00Z'
 
   - id: t-043
     milestone: m8

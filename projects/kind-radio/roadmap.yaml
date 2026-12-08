@@ -103,20 +103,18 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Fold the Slime City in-game dial into Kind Radio"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 2026-12-08T203700Z-kind-radio-t006-4d7a6b
     claimed_at: '2026-12-08T20:37:00Z'
-    updated: '2026-12-08T20:37:00Z'
+    updated: '2026-12-08T20:40:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003]
-    note: >-
-      One dial: Slime City pages use the Kind Radio dial for its six stations while the game's
-      CHIPTUNES and OFF idle choices (two different things, Silas 2026-12-08 PT), mute and effects
-      switches stay in its sound store. Migrate the saved Slime City
-      tuning into the Kind Radio family memory, retire the claim hand-off, keep the now-playing card,
-      and keep the standalone Slime City apps working (they have no global header).
+    note: |-
+      One dial: Slime City pages use the Kind Radio dial for its six stations while the game's CHIPTUNES and OFF idle choices (two different things, Silas 2026-12-08 PT), mute and effects switches stay in its sound store. Migrate the saved Slime City tuning into the Kind Radio family memory, retire the claim hand-off, keep the now-playing card, and keep the standalone Slime City apps working (they have no global header).
+
+      Partial implementation in kind_robots worker/kind-radio-t-006-4d7a6b: migrate valid saved Slime City tuning once without overriding newer family choices, preserve standalone legacy storage, cancel stale global playback loads on pause, and test migration. After merge return to ready for shared player controls and standalone QA; do not mark done.
   - id: t-007
     milestone: m2
     lane: art
