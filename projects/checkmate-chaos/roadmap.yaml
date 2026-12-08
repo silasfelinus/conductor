@@ -219,8 +219,8 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Implement story and puzzle play"
-    status: claimed
-    updated: '2026-12-08T00:55:00Z'
+    status: review
+    updated: '2026-12-08T01:00:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-008, t-011]
@@ -248,6 +248,8 @@ tasks:
       KR commit 200ea1652068848a8e3213a636bc66d272bb27af adds a Chromium workflow mounting the real story console and shared choice hand, actual store/engine, synthetic artwork bytes only, exercising all twelve puzzle solutions and entering all six campaign branches via visible controls at four viewport sizes. Captures screenshots and result matrix. CI has not run; no full-battle victory or delivered artwork proof. Partial t-013; return ready after verified merge.
 
       KR #6798 merged 343b966cab44c8f5be9c655fe331f449661e4092 after nine exact-head workflows including Checkmate Chaos story browser and branch janitor passed. Browser fixture covers twelve puzzle solutions and six campaign branch entries at four viewport sizes with synthetic artwork. Full battle victory proof and live delivered-art verification remain. Return ready.
+
+      KR commit c7e89ce07cb37a8919d15b63ab5bce198a6d951c improves battle advice by ranking every legal underlying move and its best pawn placement, exact mate checks, bounded opponent replies, endgame king pressure and repeat-move penalties. Authored opponent policy unchanged. Adds Royal Shelter simulation using actual authored CPU for every opposing turn, replay assertion and result diagnostic; no unverified victory claim. Remaining all-battle victory proof and live delivered-art QA. Return ready after green merge.
     owner: worker
     claimed_by: 20261208T005500Z-checkmate-chaos-t013-b5a829f1
     claimed_at: '2026-12-08T00:55:00Z'
