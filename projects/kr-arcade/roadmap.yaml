@@ -2608,16 +2608,19 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: per-user save slots on the server for long campaigns"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
-    updated: '2026-12-08T02:37:00Z'
+    updated: '2026-12-08T05:40:00Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
       Kind Robots worker/kr-arcade-t163-save-slots-52e9b4d7 at 5597619689775b1dc24b48ca903ca2167ac58732 extends existing account save endpoints to allowlisted Rainbow and Ghost Trail slot keys, with cabinet parsers and regression checks. No migration needed for existing per-user keyed storage. Partial scope: client sync, offline reconciliation and erase semantics remain; return ready after green merge.
 
       Kind Robots #6813 merged aca69e16bc8d67e3b226035aee79af378906fb9f. All 15 workflows green, branch janitor passed. Shared authenticated backend validation and bounded slot keys for Ghost Trail and Rainbow delivered; client sync, offline reconciliation and erase behavior remain.
+    owner: worker
+    claimed_by: 20261208T0540Z-kr-arcade-t163-7c2a8e91
+    claimed_at: '2026-12-08T05:40:00Z'
 
   - id: t-164
     milestone: m10

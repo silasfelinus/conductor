@@ -395,7 +395,7 @@ tasks:
   - id: t-022
     milestone: m6
     title: "Tabletop animation, audio and the title front end"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-020]
@@ -407,7 +407,10 @@ tasks:
       KR worker/superfamous-t-022-63f9b284 head 6f27a38d adds three original synthesized music loops and nine cue definitions, using the shared arcade sound engine. Title/table/finale mood transitions, local token/armor/seal/recruit/discovery and public reveal/Doom cues wired; persisted independent volume controls, gesture unlock, hidden-tab silence and route disposal. No external music assets, private bid data or generation spend. Added loop/notes/catalog/SSR regression assertions. Return ready after green merge: remaining cue triggers, animation, alignment presentation and device/audio QA. No test execution claimed before CI.
 
       KR #6808 merged d07bbe40848437b67b365040704db816bcab316e after all nine exact-head 654284d2 CI workflows passed. Original score, cue catalogue, volume and playback lifecycle landed. Remaining cue wiring, animations, alignment and device/audio QA; return ready, not done. No live audio delivery claim.
-    updated: '2026-12-08T00:54:08Z'
+    updated: '2026-12-08T05:20:00Z'
+    owner: worker
+    claimed_by: 20261208T0520Z-superfamous-t022-f8b1d4e2
+    claimed_at: '2026-12-08T05:20:00Z'
   - id: t-023
     milestone: m6
     title: "Main-game standard: quests, achievements, scrapbook, chat and collectibles"

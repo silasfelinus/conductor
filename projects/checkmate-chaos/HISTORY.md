@@ -203,3 +203,13 @@ KR head a4e9b9df2dbd8739bb73d9a2291a671b21ebd9bf extends real-component Chromium
 
 KR #6828 merged bd03dc275f326184e3245d3d6bb49aa387b76dff after nine exact-head workflows passed, including Chromium online viewport matrix job 147219192187. All four core online modes, private invitation, authoritative revisioned commands, CPU and friend lifecycle, reconnect, draw/resign/rematch, account isolation, in-app notices and replay delivered across #6792/#6805/#6815/#6819/#6824/#6827/#6828. Rendered fixture acceptance passed. Broader CPU/notification parity and production/device QA remain under t-010/t-021; no public launch.
 <!-- note:end t-009 -->
+
+## t-007 — Test card mechanics and deck balance
+
+<!-- note:begin t-007 -->
+All 160 target cards have legal/illegal effect fixtures; test discard any, refill to three, no card option, deck exhaustion, invalid targeting, simultaneous modifier effects, slot limits, replacement, expiry, duplicate rejection, permanent transformations, replay and point-budget abuse. Simulate constructed deck archetypes and shared-pool strategies; test public row replacement and skip, and tune costs.
+
+KR head ad18aa516ad0318e3fa5dd2536c69f34963997e7 adds twelve deterministic mirrored 24-ply balance probes (four legal constructed archetypes, shared card-aware vs card-conserving policy), conservation/replay assertions, point-budget/copy abuse and structured balance logs. Engine CI wired. CI pending; inspect actual results and tune costs only where supported, preserving versioned replay compatibility. Return ready after green merge.
+
+KR #6831 merged 2b005d3e4669f299cf31b7a112b97cccd11f4429 after all nine exact-head workflows passed; branch janitor succeeded. Engine job 147227260434 confirms 320 color/card legal and illegal execution witnesses, card-zone/effect/target/replay fixtures, four complete CPU matches, twelve mirrored archetype/shared strategy probes and budget/copy rejection. Initial cost review: persistent rules had higher usage than the 21-point instant toolbox; shared card use improved material in mirrored seeds. Short 24-ply easy CPU probes with unequal budgets do not isolate individual card cost, so retain initial costs rather than break versioned replays on speculative changes. Further competitive tuning belongs to human playtests. Automated mechanics and initial balance acceptance complete.
+<!-- note:end t-007 -->
