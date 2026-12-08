@@ -2077,3 +2077,13 @@ Kind Robots worker/kr-arcade-t144-mumble-b7e24c91 at 958b0609107330263b963452662
 
 Merged Kind Robots #6800 and #6814 (ef75e63a60928921702af29d9075f447fd1e5ce1). Original slice acceptance: scripted six-station full-campaign completion, both ending branches, three-seat Queen test with real per-seat fire inputs, head spit/middle eggs/tail sweep and exact 1200-tick regrowth, no premature deck clean or stale timer. All 11 final-head CI workflows passed on fe4ce9ff35c528caf023ba041d12c073743cdbda, including Contract Tests 47966205622 and Chromium 47966205535 with Gym, Hive, Queen, Terrarium and endings at three widths. Attract pilot terminates at station 5; scripted full campaign verifies completion transitions, not an uninterrupted 60–75 minute victory. Modes remain t-145.
 <!-- note:end t-144 -->
+
+## t-145 — Station Sweep depth slice 5: The modes
+
+<!-- note:begin t-145 -->
+CABINETS.md section 25, Station Sweep (Xenophobe riff), slice 5 of 5: The modes. The upgrade is "The Orbit Line". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug station-sweep). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Kind Robots worker/kr-arcade-t145-modes-a7f21c96 at 7f7ca348228255170b7089359f47aa49bce4858c implements Orbit Line mode selection, ranked endless Night Shift, Speed Clean at any of six stations, same-seed isolated two/three-seat Sweep-Off with tie resolution, persistent best times and medal board, registry how-to and deterministic tests plus Chromium screenshots. Fresh CI, catalog companion and actual acceptance still required; do not close before those pass.
+
+Reviewer merged silasfelinus/kind_robots#6826 (squash 34fdda2c) after every latest-head check on dbe01113 passed, including the Station Sweep seats/menus/saves Chromium suite, contract shards 1-4, TypeScript and cabinet-viewport. Then merged companion silasfelinus/conductor#8553 (squash 9ecca4b1) with all checks green. Delivers mode selector, ranked endless Night Shift, six Speed Clean trials with persisted bounded best times and medals, and same-seed isolated two/three-seat Sweep-Off with tie resolution. Slice 5 of 5 complete.
+<!-- note:end t-145 -->
