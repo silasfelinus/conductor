@@ -213,3 +213,41 @@ KR head ad18aa516ad0318e3fa5dd2536c69f34963997e7 adds twelve deterministic mirro
 
 KR #6831 merged 2b005d3e4669f299cf31b7a112b97cccd11f4429 after all nine exact-head workflows passed; branch janitor succeeded. Engine job 147227260434 confirms 320 color/card legal and illegal execution witnesses, card-zone/effect/target/replay fixtures, four complete CPU matches, twelve mirrored archetype/shared strategy probes and budget/copy rejection. Initial cost review: persistent rules had higher usage than the 21-point instant toolbox; shared card use improved material in mirrored seeds. Short 24-ply easy CPU probes with unequal budgets do not isolate individual card cost, so retain initial costs rather than break versioned replays on speculative changes. Further competitive tuning belongs to human playtests. Automated mechanics and initial balance acceptance complete.
 <!-- note:end t-007 -->
+
+## t-023 — Implement collection, rarity, booster packs and duplicate sales
+
+<!-- note:begin t-023 -->
+Add editable explicit rarity for every catalog ID (Common, Uncommon, Rare, Epic provisional), starter grant, pack eligibility, duplicate sale values, and collection/deck ownership metadata. Grant each account starter copies sufficient for legal beginner decks once, not every login; collection browsing by rarity/owned count with card art. Server-authoritative soft currency, quest/achievement rewards, five-card booster opening with disclosed versioned odds and idempotent transaction, owned counts and duplicate selling at lower value than pack acquisition. Never remove last copy or reduce below max copies needed by saved legal decks or protected starter grant; sale cannot mint currency via a pack/sell loop. Starter cards excluded from initial booster pool unless explicitly configured. No paid purchases, billing, or real-money cash-out. Integrate account saves without trusting uploaded balances, add packs and collection screens, deterministic test fixtures for grants, pack odds, roll boundaries, races, sale guards, retries and unauthorized actions.
+
+Kind Robots commit d6f5920eba7c8aa6786977df134606c7b2730091 adds explicit rarity for all 160 cards, 48 starter copies, immutable pack/duplicate-sale transitions, owned-deck checks, configurable economy and CI fixtures. Partial implementation: authenticated durable account transactions, idempotent reward integration and collection/Packs screens remain. Return ready after merge, not done.
+
+PR #6597 merged d69f122730a7f09046dee0e1fa26ab0c1183eb18 after all nine latest-head checks succeeded. Pure collection and pack engine, rarity and starter data complete; authenticated persistence, reward receipts and collection/Packs UI remain.
+
+KR commit 1548b45cf80b808a405c9324c6ad37f5a0d9ad69 adds authenticated collection GET/POST, atomic existing account-save CAS, trusted RNG, retained request receipts, saved-deck ownership validation, protected sales and race fixtures. No schema change. Partial: verified reward integration, collection/Packs UI and end-to-end route QA remain. Return ready after verified merge.
+
+KR #6614 merged 854567b60a2f178e89c95f7d3de4917e8a98ba40. Authenticated collection and decks merged; twelve premerge checks green. Reward integration and Packs/Collection UI remain.
+
+KR commit 8fa4421bfd2318572bbd2cd40212b0496e99afc9 adds authenticated account collection/Packs UI, owned and rarity filters, protected duplicate sales, configured odds, server-receipt card reveals and same-request retry recovery. Partial: reward grants, recovery across reload and rendered/device verification remain. Return ready after verified merge.
+
+KR #6637 merged 1b4a6ef8ede6559bf4ca230d4407e34795c6594b; all six exact-head workflows and branch janitor passed. Collection and Packs UI merged. Server reward grants, durable pending receipt recovery and rendered verification remain.
+
+KR commit 5f6a2b74b936f774cfc6c281d66f805d007390ac persists account-scoped pending request IDs/revisions/commands before posting, restores explicit retry after reload, clears matching receipts and fails closed when storage is unavailable. Added deterministic recovery fixtures and CI. Server CAS remains authoritative; storage is not a cross-tab lock. Partial: verified rewards and rendered/authenticated route QA remain. Return ready after green merge.
+
+KR #6653 merged a45afa20d72e522085d9df56ee4c3a5028314243 after all nine workflows passed on 5591fb8885695b39e6e8c62dc17e7b2e5316c50d. Durable transaction recovery delivered; server reward grants and authenticated rendered QA remain.
+
+KR commit 1f0c80f3df5c645012c4694bd5fde874dc68311f adds two actual collection-backed achievement grants, server-computed amounts, durable one-time award ledger independent of receipt eviction, CAS/race/unauthorized/unearned tests and UI claims with recovery. Quest and match reward sources must follow trusted authoritative gameplay, not client assertions. t-023/t-006/t-015/t-018 have a logical reward dependency cycle; after CI and core account QA, reconcile scope so gameplay reward source integration remains t-018 without blocking deck construction. No deployment.
+
+KR #6682 merged 536362a05e7441198cebf704b9cefafd09365994. Ten exact-head workflows passed; one-time server-verified collection awards delivered. Gameplay and quest reward integration and authenticated rendered QA remain. Return ready.
+
+KR commit 193a5e77b94892153d48501b1c463863d7e7f42e extends the existing CI fixture with competing distinct pack purchases, cross-account receipt-ID isolation, ignored client-supplied identity and currency, concurrent sale/deck writes, protected sale rollback and guest write rejection. Partial t-023; authenticated rendered route QA and downstream trusted gameplay rewards remain. Return ready after green merge.
+
+KR #6728 merged 8ec118f607e0b62cf2d34f3620b4e0c1d9eed097 after nine exact-head workflows passed. Collection concurrency, account isolation and protected write tests delivered. Authenticated rendered QA and trusted gameplay rewards remain.
+
+KR commit 0160698a7b8fae7912e66955e8352f3e7422dd86 records first-acquisition flags at each booster draw in the atomic receipt; marks new cards and duplicates accurately even when recovered after other purchases or sales, preserves the reveal across unrelated actions, opens Packs after recovery, and clears account-specific results on account switch. Legacy receipts show neutral reveals. Added engine and CAS receipt replay fixtures. Partial t-023: trusted engagement rewards and authenticated rendered QA remain; return ready after green merge.
+
+KR #6797 merged 780d85a6f3155c9b17d4d120a7d9fc1dc5bb6c4a after ten exact-head workflows and branch janitor passed. Booster reveal flags and recovery delivered; trusted engagement rewards and authenticated rendered QA remain. Return ready.
+
+KR head 89bd4ee1f39e9a076ed88bc5883310f6412d87f9 adds four-viewport Chromium collection test using real Pinia component, recovery storage and actual server collection CAS service with isolated account table. Commit booster then lose receipt, reload and retry same request, verify five cards and new/duplicate flags, sell duplicate, preserve reveal, switch accounts and guest, no stale inventory. CI pending. Trusted gameplay/quest rewards remain downstream t-018; real production route/device acceptance remains t-021. No production writes.
+
+KR #6838 merged a1df2e4cf4b82285835c34f1dc804247178359ff after all nine exact-head workflows passed. Chromium job 147257958665 confirms all four viewport collection fixtures against real transaction service, isolated CAS table, lost receipt recovery, duplicate sale, account isolation. Core collection, rarity, booster, starter and protected sales complete; trusted gameplay/quest reward sources remain t-018 and final live QA t-021. Existing collection-derived awards and account CAS remain authoritative. No production writes.
+<!-- note:end t-023 -->
