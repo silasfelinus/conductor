@@ -1,593 +1,269 @@
 {
-  "generated_at": "2026-12-07T15:00:01.910531+00:00",
+  "generated_at": "2026-12-08T15:00:01.552127+00:00",
   "host": "alexandria",
   "new": [
     {
       "baseline": null,
-      "container": "sab",
-      "count": 209,
-      "fingerprint": "6016e7db1cf2",
-      "sample": "OSError: [Errno 28] No space left on device: '/pc/miss_kitty/sabnzbd/Teen.Titans.Go.S09E45.1080p.AMZN.WEB-DL.DDP2.0.H.264.<REDACTED-BLOB>.nfo'",
+      "container": "qbit",
+      "count": 3866,
+      "fingerprint": "33efb81c8953",
+      "sample": "2026-12-08 12:20:42 AEAD Decrypt error: bad packet ID (may be a replay): [ #784080 ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings",
       "severity": "error",
-      "skeleton": "oserror: [errno <num>] no space left on device: '<path>"
+      "skeleton": "<ts> aead decrypt error: bad packet id (may be a replay): [ #<num> ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings"
     },
     {
       "baseline": null,
-      "container": "sab",
-      "count": 207,
-      "fingerprint": "c39720d9ac31",
-      "sample": "2026-12-06 15:32:13,433::ERROR::[filesystem:823] Failed making (/pc/miss_kitty/sabnzbd/KONOSUBA.God.s.Blessing.on.This.Wonderful.World.2016.S03E02.MULTI.1080p.WEB-DL.H264-2B1C)",
-      "severity": "error",
-      "skeleton": "<ts>::error::[filesystem:<num>] failed making (<path>"
-    },
-    {
-      "baseline": null,
-      "container": "sonarr",
-      "count": 37,
-      "fingerprint": "6d6a92c2ac00",
-      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release 'Grimsburg.S03E10.1080p.DSNP.WEBRip.HEVC.10bit.AAC5.1-LuCY' from Indexer NZBgeek (Prowlarr) to download queue.",
+      "container": "qbit",
+      "count": 3,
+      "fingerprint": "97156fc5ad5f",
+      "sample": "2026-12-07 23:37:25 [warn] resolve: lookup 1/3 of us-california.privacy.network failed: us-california.privacy.network: Server:\t\t127.0.0.11 Address:\t127.0.0.11:53  ** server can't find us-california.pr",
       "severity": "warn",
-      "skeleton": "[warn] processdownloaddecisions: couldn't add release <str> from indexer nzbgeek (prowlarr) to download queue."
+      "skeleton": "<ts> [warn] resolve: lookup <num>/<num> of us-california.privacy.network failed: us-california.privacy.network: server: <ip> address: <ip> ** server can't find us-california.privacy.network: servfail"
     },
     {
       "baseline": null,
-      "container": "sonarr",
-      "count": 37,
-      "fingerprint": "7c2469c55885",
-      "sample": "[v4.0.20.3014] NzbDrone.Core.Download.Clients.DownloadClientException: Error response received from SABnzbd:",
-      "severity": "error",
-      "skeleton": "[v4.<num>.<num>] nzbdrone.core.download.clients.downloadclientexception: error response received from sabnzbd:"
-    },
-    {
-      "baseline": null,
-      "container": "sab",
-      "count": 28,
-      "fingerprint": "6c341f805217",
-      "sample": "https://prowlarr.acrocatranch.com/9/download?apikey=<REDACTED> (type=failed, job_cat=kapowarr)",
-      "severity": "error",
-      "skeleton": "<url> (type=failed, job_cat=kapowarr)"
-    },
-    {
-      "baseline": null,
-      "container": "podgrab",
-      "count": 12,
-      "fingerprint": "816e0d7e744f",
-      "sample": "{\"level\":\"dpanic\",\"ts\":1796615720.4457142,\"caller\":\"zap@v1.16.0/sugar.go:191\",\"msg\":\"Ignored key without a value.\",\"ignored\":\"open /assets/This American Life/Hitler\u2019s-Yacht.mp3: no space left on devic",
-      "severity": "fatal",
-      "skeleton": "{<str>:<str>,<str>:<hex>.<num>,<str>:<str>,<str>:<str>,<str>:\"open <path>"
-    },
-    {
-      "baseline": null,
-      "container": "podgrab",
-      "count": 12,
-      "fingerprint": "c5207bda94b3",
-      "sample": "{\"level\":\"error\",\"ts\":1796615720.4456494,\"caller\":\"service/fileService.go:56\",\"msg\":\"Error creating filehttps://pfx.vpixl.com/6qj4J/dts.podtrac.com/redirect.mp/pdst.fm/e/prefix.up.audio/s/npr.simpleca",
-      "severity": "error",
-      "skeleton": "{<str>:<str>,<str>:<hex>.<num>,<str>:<str>,<str>:\"error creating <url>"
-    },
-    {
-      "baseline": null,
-      "container": "radarr",
-      "count": 10,
-      "fingerprint": "bbbf0f41fcb9",
-      "sample": "[v7.0.3.10918] NzbDrone.Core.Download.Clients.DownloadClientException: Error response received from SABnzbd:",
-      "severity": "error",
-      "skeleton": "[v7.<num>.<num>] nzbdrone.core.download.clients.downloadclientexception: error response received from sabnzbd:"
-    },
-    {
-      "baseline": null,
-      "container": "radarr",
-      "count": 6,
-      "fingerprint": "7f5417c11b00",
-      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release 'Another.World.(2014).BLURAY.1080p.BluRay.5.1-WORLD' from Indexer Nzb.su (Prowlarr) to download queue.",
-      "severity": "warn",
-      "skeleton": "[warn] processdownloaddecisions: couldn't add release <str> from indexer nzb.su (prowlarr) to download queue."
-    },
-    {
-      "baseline": null,
-      "container": "radarr",
-      "count": 5,
-      "fingerprint": "0e8d0f54fe57",
-      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release 'Dont Tell Her Its Me 1990 DVDRip x265 aac' from Indexer NZBgeek (Prowlarr) to download queue.",
-      "severity": "warn",
-      "skeleton": "[warn] processdownloaddecisions: couldn't add release <str> from indexer nzbgeek (prowlarr) to download queue."
-    },
-    {
-      "baseline": null,
-      "container": "KindRobots",
+      "container": "qbit",
       "count": 2,
-      "fingerprint": "9a36092b0603",
-      "sample": "\u274c ArtImage 287756 offload failed, bytes kept in database: ENOSPC: no space left on device, open '/app/.<REDACTED-BLOB>.webp'",
+      "fingerprint": "b49c36b302be",
+      "sample": "2026-12-08 07:40:32 sitnl_send: rtnl: generic error (-101): Network unreachable",
       "severity": "error",
-      "skeleton": "\u274c artimage <num> offload failed, bytes kept in database: enospc: no space left on device, open '<path>"
+      "skeleton": "<ts> sitnl_send: rtnl: generic error (-<num>): network unreachable"
     },
     {
       "baseline": null,
-      "container": "sab",
-      "count": 2,
-      "fingerprint": "c9b6aeca1e91",
-      "sample": "2026-12-06 14:44:52,904::ERROR::[assembler:287] Disk full! Forcing Pause",
+      "container": "qbit",
+      "count": 1,
+      "fingerprint": "9d196f510b04",
+      "sample": "2026-12-07 23:37:31 [error] openvpn: could not resolve us-california.privacy.network",
       "severity": "error",
-      "skeleton": "<ts>::error::[assembler:<num>] disk full! forcing pause"
+      "skeleton": "<ts> [error] openvpn: could not resolve us-california.privacy.network"
     },
     {
       "baseline": null,
-      "container": "sab",
-      "count": 2,
-      "fingerprint": "e11dd18506e6",
-      "sample": "2026-12-07 04:45:40,617::WARNING::[misc:119] /pc/miss_kitty/sabnzbd is not writable at all. This blocks downloads.",
+      "container": "qbit",
+      "count": 1,
+      "fingerprint": "d74842271f23",
+      "sample": "2026-12-08 07:40:31 DEPRECATED OPTION: --cipher set to 'aes-256-gcm' but missing in --data-ciphers (DEFAULT). OpenVPN ignores --cipher for cipher negotiations.",
       "severity": "warn",
-      "skeleton": "<ts>::warning::[misc:<num>] <path>"
+      "skeleton": "<ts> deprecated option: --cipher set to <str> but missing in --data-ciphers (default). openvpn ignores --cipher for cipher negotiations."
     },
     {
       "baseline": null,
-      "container": "sab",
-      "count": 2,
-      "fingerprint": "ee5f13950f6e",
-      "sample": "To prevent all helpful warnings, disable Special setting 'helpful_warnings'.",
+      "container": "qbit",
+      "count": 1,
+      "fingerprint": "365d1135d2d9",
+      "sample": "2026-12-08 07:40:32 WARNING: OpenVPN was configured to add an IPv6 route. However, no IPv6 has been configured for tun0, therefore the route installation may fail or may not work as expected.",
       "severity": "warn",
-      "skeleton": "to prevent all helpful warnings, disable special setting <str>."
+      "skeleton": "<ts> warning: openvpn was configured to add an ipv6 route. however, no ipv6 has been configured for tun0, therefore the route installation may fail or may not work as expected."
     },
     {
       "baseline": null,
-      "container": "sab",
+      "container": "qbit",
       "count": 1,
-      "fingerprint": "ae57a5101c67",
-      "sample": "Exception in thread Thread-4:",
-      "severity": "error",
-      "skeleton": "exception in thread thread-<num>:"
+      "fingerprint": "b2715ffda9a4",
+      "sample": "2026-12-08 08:49:24 [Server-11559-5a] Inactivity timeout (--ping-restart), restarting",
+      "severity": "other",
+      "skeleton": "<ts> [server-<num>-5a] inactivity timeout (--ping-restart), restarting"
     },
     {
       "baseline": null,
-      "container": "sab",
+      "container": "qbit",
       "count": 1,
-      "fingerprint": "166424f5bcc1",
-      "sample": "2026-12-07 04:45:37,487::WARNING::[__init__:589] Restarting because of crashed postprocessor",
+      "fingerprint": "4716a6490033",
+      "sample": "2026-12-08 00:49:28 [warn] vpn: tunnel down (openvpn WAIT); traffic stays blocked while it recovers",
       "severity": "warn",
-      "skeleton": "<ts>::warning::[__init__:<num>] restarting because of crashed postprocessor"
+      "skeleton": "<ts> [warn] vpn: tunnel down (openvpn wait); traffic stays blocked while it recovers"
     },
     {
       "baseline": null,
-      "container": "sab",
+      "container": "netdata",
       "count": 1,
-      "fingerprint": "0103e3cd0f8b",
-      "sample": "2026-12-07 04:45:40,055::ERROR::[filesystem:440] download_dir directory: /pc/miss_kitty/sabnzbd error accessing",
+      "fingerprint": "e3b45c7b1f09",
+      "sample": "time=2026-12-08T00:49:40.629-08:00 comm=netdata source=daemon level=error errno=\"2, No such file or directory\" tid=2203300 thread=ACLK_MAIN msg=\"ACLK: Cloud returned EC=\\\"fGxeJ23sDV-15346045\\\", Msg-Ke",
       "severity": "error",
-      "skeleton": "<ts>::error::[filesystem:<num>] download_dir directory: <path>"
+      "skeleton": "time=<ts> comm=netdata source=daemon level=error errno=<str> tid=<num> thread=aclk_main msg=<str>fgxej23sdv-<hex>\\<str>erragentalreadyconnected\\<str>delay retry <num>: agent already connected\\<str>"
     },
     {
       "baseline": null,
-      "container": "sab",
+      "container": "netdata",
       "count": 1,
-      "fingerprint": "e825159b3b0d",
-      "sample": "2026-12-07 04:45:40,071::ERROR::[filesystem:440] complete_dir directory: /pc/miss_kitty/prowlarr error accessing",
-      "severity": "error",
-      "skeleton": "<ts>::error::[filesystem:<num>] complete_dir directory: <path>"
-    },
-    {
-      "baseline": null,
-      "container": "sab",
-      "count": 1,
-      "fingerprint": "bd8db54972e2",
-      "sample": "To prevent all helpful warnings, disable Special setting 'helpful_warnings'. (type=warning, job_cat=None)",
+      "fingerprint": "043c94c43c95",
+      "sample": "time=2026-12-08T02:07:05.308-08:00 comm=netdata source=health level=warning tid=2203291 thread=HEALTH <REDACTED-BLOB> node=5902b54ac3f5 instance=docker_local.docker_container_health_status_KindRobots ",
       "severity": "warn",
-      "skeleton": "to prevent all helpful warnings, disable special setting <str>. (type=warning, job_cat=none)"
+      "skeleton": "time=<ts> comm=netdata source=health level=warning tid=<num> thread=health <redacted-blob> node=<hex> instance=docker_local.docker_container_health_status_kindrobots context=docker.container_health_status code=<num> alert_id=<hex> alert_unique_id=<hex> alert_event_id=<num> <redacted-blob> <redacted-"
     },
     {
       "baseline": null,
-      "container": "sab",
+      "container": "netdata",
       "count": 1,
-      "fingerprint": "d20774cc84a5",
-      "sample": "2026-12-07 05:06:25,721::ERROR::[filesystem:823] Failed making (<REDACTED-BLOB>.1)",
+      "fingerprint": "7d3c7130cd05",
+      "sample": "time=2026-12-08T02:07:05.567-08:00 comm=alarm-notify.sh source=health level=error tid=1394921 thread=alarm-notify <REDACTED-BLOB> node=5902b54ac3f5 instance=docker_local.docker_container_health_status",
       "severity": "error",
-      "skeleton": "<ts>::error::[filesystem:<num>] failed making (<redacted-blob>.<num>)"
+      "skeleton": "time=<ts> comm=alarm-notify.sh source=health level=error tid=<num> thread=alarm-notify <redacted-blob> node=<hex> instance=docker_local.docker_container_health_status_kindrobots context=docker.container_health_status alert_id=<hex> alert_unique_id=<hex> <redacted-blob> alert=docker_container_unhealt"
     },
     {
       "baseline": null,
       "container": "sab",
       "count": 1,
-      "fingerprint": "984df4960497",
-      "sample": "OSError: [Errno 28] No space left on device: '<REDACTED-BLOB>.1'",
+      "fingerprint": "152a56a01cc7",
+      "sample": "2026-12-07 07:50:29,996::ERROR::[filesystem:1183] Failure in tempfile.mkstemp",
       "severity": "error",
-      "skeleton": "oserror: [errno <num>] no space left on device: <str>"
+      "skeleton": "<ts>::error::[filesystem:<num>] failure in tempfile.mkstemp"
     },
     {
       "baseline": null,
-      "container": "kapowarr",
+      "container": "sab",
       "count": 1,
-      "fingerprint": "318bf62ef1ad",
-      "sample": "\u001b[1;31:40m[04:40:13][ERROR] UNCAUGHT EXCEPTION IN THREAD: [Errno 28] No space left on device: '/app/temp_downloads/Dread The Halls (one-shot) (2024) (Digital) (Mephisto-Empire).cbr'",
+      "fingerprint": "86b00711d479",
+      "sample": "2026-12-07 07:50:29,999::ERROR::[downloader:747] Fatal error in Downloader",
       "severity": "error",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][error] uncaught exception in thread: [errno <num>] no space left on device: '<path>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "53bf79485295",
-      "sample": "OSError: [Errno 28] No space left on device: '/app/temp_downloads/Dread The Halls (one-shot) (2024) (Digital) (Mephisto-Empire).cbr'",
-      "severity": "error",
-      "skeleton": "oserror: [errno <num>] no space left on device: '<path>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "417d6b994243",
-      "sample": "\u001b[1;31:40m[04:40:30][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Venom-POV.001.[2027].[Digital].[Shan-Empire].nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file venom-pov.<num>.[<num>].[digital].[shan-empire].nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "afd49a589d22",
-      "sample": "\u001b[1;31:40m[04:43:56][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Army.Of.Darkness.Xena.Warrior.Princess.Forever..And.A.Day.002(2016)(Digital)(TLK-EMPIRE-HD).n",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file army.of.darkness.xena.warrior.princess.forever..and.a.day.<num>(<num>)(digital)(tlk-empire-hd).nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "4ce221c4e02b",
-      "sample": "\u001b[1;31:40m[04:45:28][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file 96.Back-Issue.In.<REDACTED-BLOB>.nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file <num>.back-issue.in.<redacted-blob>.nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "a0a9cf559cd5",
-      "sample": "\u001b[1;31:40m[04:47:10][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Batman.Legends.of.the.Dark.Knight.0.nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file batman.legends.of.the.dark.knight.<num>.nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "50edffe8c2bb",
-      "sample": "\u001b[1;31:40m[04:50:43][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Adam.Strange.01.nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file adam.strange.<num>.nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "5e9208248030",
-      "sample": "\u001b[1;31:40m[04:52:23][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Bone.Orchard-.Tenement.009.(2024).(Digital).(phillywilly-Empire).nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file bone.orchard-.tenement.<num>.(<num>).(digital).(phillywilly-empire).nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "6c18a9ffabac",
-      "sample": "\u001b[1;31:40m[04:52:56][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Brother.Power.the.Geek.1968-10-00.02.nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file brother.power.the.geek.<date>.<num>.nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "7046ab38e91d",
-      "sample": "\u001b[1;31:40m[04:53:07][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file (1992).Cerebus.the.Aardvark.161.[First.Appearance].nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file (<num>).cerebus.the.aardvark.<num>.[first.appearance].nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "dc43b778e6dc",
-      "sample": "\u001b[1;31:40m[04:53:31][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Comic.Shop.News.1322(c2c)(Comic.Shop.News)(2012)(YZ1).nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file comic.shop.news.<num>(c2c)(comic.shop.news)(<num>)(yz1).nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "2ce07deabefa",
-      "sample": "\u001b[1;31:40m[04:53:51][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file BATMAN.ANNUAL.002.nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file batman.annual.<num>.nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "8e0d0001e6c1",
-      "sample": "\u001b[1;31:40m[04:53:55][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Batman.and.Robin.011.(2012).(2.covers).(Megan-Empire).nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file batman.and.robin.<num>.(<num>).(<num>.covers).(megan-empire).nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "d0da2c984fe0",
-      "sample": "\u001b[1;31:40m[04:54:53][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Doctor.Who.Magazine.Issue.468-January.2014.nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file doctor.who.magazine.issue.<num>-january.<num>.nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "272d88f81100",
-      "sample": "\u001b[1;31:40m[04:55:25][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Frank.Frazettas.Death.Dealer.013.(2023).(Digital-HD).(Leifman-Empire).nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file frank.frazettas.death.dealer.<num>.(<num>).(digital-hd).(leifman-empire).nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "7fe0ef4765e7",
-      "sample": "\u001b[1;31:40m[04:56:03][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Marvel.Meow.Infinity.Comic.017.(2023).(Digital-Mobile-Empire).nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file marvel.meow.infinity.comic.<num>.(<num>).(digital-mobile-empire).nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "38e71390ca97",
-      "sample": "\u001b[1;31:40m[04:57:14][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file MAD.Magazine.033.(2023).(Digital).(Son.Of.Ultron-Empire).nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file mad.magazine.<num>.(<num>).(digital).(son.of.ultron-empire).nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "9af39711e846",
-      "sample": "\u001b[1;31:40m[04:57:18][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Something.Epic.005.(2023).(Digital).(Lil-Empire).nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file something.epic.<num>.(<num>).(digital).(lil-empire).nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "03e8bc7df484",
-      "sample": "\u001b[1;31:40m[04:57:57][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file [Johnny-englishsubs].UFO.Robot.Grendizer.03.[7A6FBD13].nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file [johnny-englishsubs].ufo.robot.grendizer.<num>.[<hex>].nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "361deb286412",
-      "sample": "\u001b[1;31:40m[04:58:34][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file The.Flash.Annual.001.[1987].[digital].[Marika-Empire].nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file the.flash.annual.<num>.[<num>].[digital].[marika-empire].nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "628c078d7b73",
-      "sample": "\u001b[1;31:40m[05:02:19][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Before.the.Incal.004.nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file before.the.incal.<num>.nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "9f9e90f643bb",
-      "sample": "\u001b[1;31:40m[05:02:21][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file All.Star.Comics.1943-08-13.18.nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file all.star.comics.<date>.<num>.nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "4fac17e4da47",
-      "sample": "\u001b[1;31:40m[05:02:35][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Legendary.Talespinners.003.(2010).(2.covers).(digital).(Son.of.Ultron-Empire).nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file legendary.talespinners.<num>.(<num>).(<num>.covers).(digital).(son.of.ultron-empire).nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "f2de5955ad6b",
-      "sample": "\u001b[1;31:40m[05:03:19][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Seven.to.Eternity.001-005.nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file seven.to.eternity.<num>-<num>.nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "f8ba6811e8f9",
-      "sample": "\u001b[1;31:40m[05:04:29][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file WEIRD.Love.003.(2014).(Digital).(phillywilly-Empire).nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file weird.love.<num>.(<num>).(digital).(phillywilly-empire).nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "c46793cc8db5",
-      "sample": "\u001b[1;31:40m[05:06:29][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Sons of the Devil 006 (2016) (digital) (Son of Ultron-Empire).nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file sons of the devil <num> (<num>) (digital) (son of ultron-empire).nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "4446497ab3fe",
-      "sample": "\u001b[1;31:40m[05:06:37][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Ultimate.Spider-Man.004.(Shan-Empire).cbz-xpost.nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file ultimate.spider-man.<num>.(shan-empire).cbz-xpost.nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "8700addfeb0b",
-      "sample": "\u001b[1;31:40m[05:07:17][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Marc.Spector-Moon.Knight.007.[2026].[Digital].[Shan-Empire].nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file marc.spector-moon.knight.<num>.[<num>].[digital].[shan-empire].nzb"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "42cac8db8e2b",
-      "sample": "\u001b[1;31:40m[05:07:31][WARNING] SABnzbd download <REDACTED-BLOB> failed: URL Fetching failed; Empty NZB file Red.Sonja-She-Devil.with.a.Sword.007.[2026].[5.covers].[digital].[The.Seeker-Empire].nzb",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] sabnzbd download <redacted-blob> failed: url fetching failed; empty nzb file red.sonja-she-devil.with.a.sword.<num>.[<num>].[<num>.covers].[digital].[the.seeker-empire].nzb"
+      "skeleton": "<ts>::error::[downloader:<num>] fatal error in downloader"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "e9346bdb7966",
-      "sample": "[2026-12-06 08:04:21.459] INFO: [SocketAuthority] Socket U77hqU8jYzwDmDPqAAF0 disconnected from client \"superkate\" after 170401ms (Reason: ping timeout)",
+      "fingerprint": "a830b1c83cf8",
+      "sample": "[2026-12-07 08:24:05.747] INFO: [SocketAuthority] Socket 7MNhktPSsqZUj52wAAAB disconnected from client \"superkate\" after 120332ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket u77hqu8jyzwdmdpqaaf0 disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket 7mnhktpssqzuj52waaab disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "19a2c6a06749",
-      "sample": "[2026-12-06 15:15:23.160] INFO: [SocketAuthority] Socket ikgHOjmVQ77-ySP8AAF2 disconnected from client \"superkate\" after 172578ms (Reason: ping timeout)",
+      "fingerprint": "1c8c419e4d65",
+      "sample": "[2026-12-07 08:27:10.849] INFO: [SocketAuthority] Socket UERs71pNV-UdRXJdAAAD disconnected from client \"superkate\" after 95031ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket ikghojmvq77-ysp8aaf2 disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket uers71pnv-udrxjdaaad disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "ba6cebe2ef9a",
-      "sample": "[2026-12-06 15:18:58.902] INFO: [SocketAuthority] Socket CqHQ0edVtDNkSuRpAAF6 disconnected from client \"superkate\" after 44980ms (Reason: ping timeout)",
+      "fingerprint": "89e8a272f669",
+      "sample": "[2026-12-07 08:44:41.642] INFO: [SocketAuthority] Socket F5HhWyGsWie7Z-g3AAAF disconnected from client \"superkate\" after 120524ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket cqhq0edvtdnksurpaaf6 disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket f5hhwygswie7z-g3aaaf disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "e65885d42d5e",
-      "sample": "[2026-12-06 15:22:14.090] INFO: [SocketAuthority] Socket YIu35VE6wOBcmmusAAF8 disconnected from client \"silasfelinus\" after 44988ms (Reason: ping timeout)",
+      "fingerprint": "1ea49e45040c",
+      "sample": "[2026-12-07 08:48:48.121] INFO: [SocketAuthority] Socket 2DYV0zVxK1V2ppEPAAAH disconnected from client \"superkate\" after 95126ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket yiu35ve6wobcmmusaaf8 disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket 2dyv0zvxk1v2ppepaaah disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "b2a4dcdc00ea",
-      "sample": "[2026-12-06 15:49:23.532] INFO: [SocketAuthority] Socket ZnFpsjAs3HGZcenPAAGC disconnected from client \"superkate\" after 146372ms (Reason: ping timeout)",
+      "fingerprint": "1358ac47060c",
+      "sample": "[2026-12-07 10:50:36.523] INFO: [SocketAuthority] Socket JbQmFFlI6BEEsN7BAAAJ disconnected from client \"superkate\" after 96137ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket znfpsjas3hgzcenpaagc disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket jbqmffli6beesn7baaaj disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "76d8c51ef803",
-      "sample": "[2026-12-06 16:57:14.228] INFO: [SocketAuthority] Socket 86hJK4U4nRQIscPnAAGG disconnected from client \"superkate\" after 120464ms (Reason: ping timeout)",
+      "fingerprint": "eba5884f8178",
+      "sample": "[2026-12-07 11:14:22.473] INFO: [SocketAuthority] Socket I8FJdRmsnslx9om4AAAL disconnected from client \"superkate\" after 145825ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket 86hjk4u4nrqiscpnaagg disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket i8fjdrmsnslx9om4aaal disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "c1f1fc118327",
-      "sample": "[2026-12-06 17:04:29.144] INFO: [SocketAuthority] Socket FmdTyZthQehkrhZ7AAGI disconnected from client \"superkate\" after 95091ms (Reason: ping timeout)",
+      "fingerprint": "b213a42b37a6",
+      "sample": "[2026-12-07 11:23:48.870] INFO: [SocketAuthority] Socket 8KGAb47PWD1Rgn-mAAAN disconnected from client \"superkate\" after 95555ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket fmdtyzthqehkrhz7aagi disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket 8kgab47pwd1rgn-maaan disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "bb31989d63eb",
-      "sample": "[2026-12-06 21:27:56.627] INFO: [SocketAuthority] Socket xhzSJw5Jw2_XvyPhAAGK disconnected from client \"superkate\" after 120711ms (Reason: ping timeout)",
+      "fingerprint": "f81aaddcc47d",
+      "sample": "[2026-12-07 11:29:54.428] INFO: [SocketAuthority] Socket aYLWH9-9Mcy01exSAAAP disconnected from client \"superkate\" after 120164ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket xhzsjw5jw2_xvyphaagk disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket aylwh9-9mcy01exsaaap disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "8c63c56401ee",
-      "sample": "[2026-12-06 21:37:00.791] INFO: [SocketAuthority] Socket 9JK3bhgix9IxYGtwAAGM disconnected from client \"poopyloopy\" after 171210ms (Reason: ping timeout)",
+      "fingerprint": "e2701cc145bb",
+      "sample": "[2026-12-07 13:17:25.628] INFO: [SocketAuthority] Socket PKF6l1YMSYCJlnA7AAAR disconnected from client \"superkate\" after 44928ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket 9jk3bhgix9ixygtwaagm disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket pkf6l1ymsycjlna7aaar disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "8fc4306bb47e",
-      "sample": "[2026-12-07 06:04:51.468] INFO: [SocketAuthority] Socket _GGW5aR6rzpiIV1xAAGR disconnected from client \"poopyloopy\" after 224257ms (Reason: ping timeout)",
+      "fingerprint": "5c0ff1d95b19",
+      "sample": "[2026-12-07 14:34:21.616] INFO: [SocketAuthority] Socket KzxsxHyRenehyUyjAAAT disconnected from client \"superkate\" after 120227ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket _ggw5ar6rzpiiv1xaagr disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket kzxsxhyrenehyuyjaaat disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
-      "container": "radarr",
+      "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "1ba624fa21fd",
-      "sample": "[Error] Sabnzbd: Downloading nzb for movie 'Trust Me, I'm a Doctor 2026 1080p h265' failed (https://prowlarr.acrocatranch.com/27/download?apikey=<REDACTED>&<REDACTED-BLOB>&file=Trust+Me%2C+I%27m+a+Doc",
-      "severity": "error",
-      "skeleton": "[error] sabnzbd: downloading nzb for movie <str>m a doctor <num> 1080p h265' failed (<url>"
+      "fingerprint": "146a4a4819d0",
+      "sample": "[2026-12-07 14:38:42.779] INFO: [SocketAuthority] Socket mkWHNGc6f6fbbmBUAAAV disconnected from client \"superkate\" after 95098ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket mkwhngc6f6fbbmbuaaav disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
-      "container": "radarr",
+      "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "442808e60eba",
-      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release 'Trust Me, I'm a Doctor 2026 1080p h265' from Indexer NzbPlanet (Prowlarr) to download queue.",
-      "severity": "warn",
-      "skeleton": "[warn] processdownloaddecisions: couldn't add release <str>m a doctor <num> 1080p h265' from indexer nzbplanet (prowlarr) to download queue."
+      "fingerprint": "038e6d331461",
+      "sample": "[2026-12-07 16:41:04.738] INFO: [SocketAuthority] Socket 3CVTqQ11TOas4BUwAAAZ disconnected from client \"edanahurley\" after 42228ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket 3cvtqq11toas4buwaaaz disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
-      "container": "radarr",
+      "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "212391894ab7",
-      "sample": "[Error] Sabnzbd: API Grab Limit reached for https://prowlarr.acrocatranch.com/33/download?apikey=<REDACTED>&<REDACTED-BLOB>&file=Another.World.(2014).BLURAY.1080p.BluRay.5.1-WORLD",
-      "severity": "error",
-      "skeleton": "[error] sabnzbd: api grab limit reached for <url>"
-    },
-    {
-      "baseline": null,
-      "container": "radarr",
-      "count": 1,
-      "fingerprint": "f505d4763188",
-      "sample": "---> NzbDrone.Common.Http.TooManyRequestsException: HTTP request failed: [429:TooManyRequests] [GET] at [https://api.nzb.<REDACTED-BLOB>.nzb&i=259437&r=(removed)   at NzbDrone.Common.Http.HttpClient.E",
-      "severity": "error",
-      "skeleton": "---> nzbdrone.common.http.toomanyrequestsexception: http request failed: [<num>:toomanyrequests] [get] at [<url> at nzbdrone.common.http.httpclient.executeasync(httprequest request) in .<path>"
+      "fingerprint": "f8f0be15c26e",
+      "sample": "[2026-12-07 22:08:50.096] INFO: [SocketAuthority] Socket jzrWgtvkP0I87ncjAAAd disconnected from client \"poopyloopy\" after 221822ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket jzrwgtvkp0i87ncjaaad disconnected from client <str> after <num> (reason: ping timeout)"
     }
   ],
   "quiet": [
     {
-      "baseline": 148.0,
+      "baseline": 129.5,
       "container": "critical-mass",
       "count": 0,
       "fingerprint": "66e5e147a739",
       "sample": "2026-12-04 10:09:01: \u274c \ud83d\udcca Scorecard journal write failed type=outcome err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); if ",
       "severity": "error",
       "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=outcome err=scorecard maintenance lock <path>"
+    },
+    {
+      "baseline": 66.0,
+      "container": "komga",
+      "count": 0,
+      "fingerprint": "c4a56760173f",
+      "sample": "2026-12-06T07:34:18.455-08:00  WARN 1 --- [taskProcessor-7] org.apache.pdfbox.pdfparser.COSParser    : found wrong object number. expected [2] found [1]",
+      "severity": "warn",
+      "skeleton": "<ts> warn <num> --- [taskprocessor-<num>] org.apache.pdfbox.pdfparser.cosparser : found wrong object number. expected [<num>] found [<num>]"
+    },
+    {
+      "baseline": 33.0,
+      "container": "kapowarr",
+      "count": 0,
+      "fingerprint": "2cdf70273bde",
+      "sample": "\u001b[1;31:40m[04:40:08][WARNING] GET request to https://getcomics.<REDACTED-BLOB>:AEDYoVEB+r3bIc4EOD52Rg== returned with code 403",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request to <url> returned with code <num>"
     },
     {
       "baseline": 32.0,
@@ -608,15 +284,6 @@
       "skeleton": "<ts> mysql_session.cpp:<num>:<redacted-blob>(): [warning] error during query on (<num>,mariadb-kindrobots2,<num>,<num>): <num>, duplicate entry <str> for key <str>"
     },
     {
-      "baseline": 18.0,
-      "container": "critical-mass",
-      "count": 0,
-      "fingerprint": "fdc467da6935",
-      "sample": "2026-12-04 10:09:01: \u274c \ud83d\udcca Scorecard journal write failed type=weights err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); if ",
-      "severity": "error",
-      "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=weights err=scorecard maintenance lock <path>"
-    },
-    {
       "baseline": 15.0,
       "container": "requests",
       "count": 0,
@@ -624,142 +291,151 @@
       "sample": "2026-12-06T13:10:00.693Z [error][Watchlist Sync]: Failed to create media request from watchlist {\"userId\":1,\"mediaTitle\":\"The Haunting of Hill House\",\"errorMessage\":\"Missing TVDB ID from Plex Metadata",
       "severity": "error",
       "skeleton": "<ts> [error][watchlist sync]: failed to create media request from watchlist {<str>:<num>,<str>:<str>,<str>:<str>}"
+    },
+    {
+      "baseline": 13.5,
+      "container": "critical-mass",
+      "count": 0,
+      "fingerprint": "fdc467da6935",
+      "sample": "2026-12-04 10:09:01: \u274c \ud83d\udcca Scorecard journal write failed type=weights err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); if ",
+      "severity": "error",
+      "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=weights err=scorecard maintenance lock <path>"
     }
   ],
   "scan": {
     "containers_failed": [],
-    "containers_scanned": 44,
-    "containers_total": 44,
+    "containers_scanned": 45,
+    "containers_total": 45,
     "high_cardinality": [],
-    "lines_matched": 22892,
-    "lines_read": 175482,
-    "signatures_total": 209,
+    "lines_matched": 21675,
+    "lines_read": 165099,
+    "signatures_total": 268,
     "truncated": []
   },
   "spiking": [
     {
-      "baseline": 1.0,
-      "container": "kapowarr",
-      "count": 261,
-      "fingerprint": "5f87adda8786",
-      "sample": "\u001b[1;31:40m[21:45:34][WARNING] Unable to add indexer download; fail_reason=\"The indexer could not be reached just now\"",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] unable to add indexer download; fail_reason=<str>"
-    },
-    {
       "baseline": 0.0,
       "container": "sab",
-      "count": 211,
+      "count": 142,
       "fingerprint": "a7046d76c849",
       "sample": "Traceback (most recent call last):",
       "severity": "error",
       "skeleton": "traceback (most recent call last):"
     },
     {
-      "baseline": 1.0,
-      "container": "kapowarr",
-      "count": 135,
-      "fingerprint": "16185a7aa503",
-      "sample": "\u001b[1;31:40m[04:40:37][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] failed to enqueue download: this release does not match the issue you asked for. use download anyway (next to download) to add it regardless."
+      "baseline": 0.0,
+      "container": "proxysql",
+      "count": 67,
+      "fingerprint": "7ada29ceece5",
+      "sample": "2026-12-07 07:40:36 MyHGC.cpp:316:get_random_MySrvC(): [ERROR] Hostgroup 10 has no servers available! Checking servers shunned for more than 1 second",
+      "severity": "error",
+      "skeleton": "<ts> myhgc.cpp<ip>get_random_mysrvc(): [error] hostgroup <num> has no servers available! checking servers shunned for more than <num> second"
     },
     {
       "baseline": 0.0,
-      "container": "kapowarr",
-      "count": 126,
-      "fingerprint": "26fe33a01262",
-      "sample": "\u001b[1;31:40m[21:45:34][WARNING] Failed to enqueue download: The indexer could not be reached just now",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] failed to enqueue download: the indexer could not be reached just now"
+      "container": "proxysql",
+      "count": 40,
+      "fingerprint": "b55fd5e80411",
+      "sample": "2026-12-07 07:40:44 MySQL_Monitor.cpp:3446:monitor_ping(): [ERROR] Server mariadb-kindrobots2:3306 missed 3 heartbeats, shunning it and killing all the connections. Disabling other checks until the no",
+      "severity": "error",
+      "skeleton": "<ts> mysql_monitor.cpp<ip>monitor_ping(): [error] server mariadb-kindrobots2:<num> missed <num> heartbeats, shunning it and killing all the connections. disabling other checks until the node comes back online."
     },
     {
       "baseline": 0.0,
-      "container": "kapowarr",
-      "count": 125,
-      "fingerprint": "02ab3be4d9ce",
-      "sample": "\u001b[1;31:40m[21:45:34][WARNING] Indexer answered HTTP 510 for a release of NZB Planet",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] indexer answered http <num> for a release of nzb planet"
+      "container": "proxysql",
+      "count": 24,
+      "fingerprint": "d558b7812f86",
+      "sample": "2026-12-07 07:40:46 MySQL_Session.cpp:4238:handler_again___status_CONNECTING_SERVER(): [ERROR] Max connect timeout reached while reaching hostgroup 10 after 10000ms . HG status: [{\"Bytes_recv\":\"634863",
+      "severity": "error",
+      "skeleton": "<ts> mysql_session.cpp<ip>handler_again___status_connecting_server(): [error] max connect timeout reached while reaching hostgroup <num> after <num> . hg status: [{<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str"
     },
     {
       "baseline": 0.0,
-      "container": "kapowarr",
-      "count": 125,
-      "fingerprint": "46bdf8af1a85",
-      "sample": "\u001b[1;31:40m[21:45:34][WARNING] NZB Planet is not serving downloads; not asking it for another 900s rather than once per release",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] nzb planet is not serving downloads; not asking it for another <num> rather than once per release"
+      "container": "explore",
+      "count": 23,
+      "fingerprint": "37efdbf11d8a",
+      "sample": "error 3: BadWindow (invalid Window parameter) request 15 minor 0 serial 423",
+      "severity": "error",
+      "skeleton": "error <num>: badwindow (invalid window parameter) request <num> minor <num> serial <num>"
+    },
+    {
+      "baseline": 0.0,
+      "container": "proxysql",
+      "count": 21,
+      "fingerprint": "7f9a78d5d0d8",
+      "sample": "2026-12-07 07:40:36 mysql_connection.cpp:1524:handler(): [ERROR] Failed to mysql_real_connect() on 10:mariadb-kindrobots2:3306 , FD (Conn:0 , MyDS:67) , 2002: Can't connect to server on '172.21.0.23' ",
+      "severity": "error",
+      "skeleton": "<ts> mysql_connection.cpp<ip>handler(): [error] failed to mysql_real_connect() on <num>:mariadb-kindrobots2:<num> , fd (conn:<num> , myds:<num>) , <num>: can't connect to server on <str> (<num>)."
     }
   ],
   "top": [
     {
       "baseline": null,
       "container": "kapowarr",
-      "count": 8728,
+      "count": 5740,
       "fingerprint": "512bc9539252",
-      "sample": "\u001b[1;31:40m[21:41:24][WARNING] GET request failed for url https://comicvine.gamespot.<REDACTED-BLOB>.jpg (ConnectionTimeoutError: Connection timeout to host https://comicvine.gamespot.<REDACTED-BLOB>.j",
+      "sample": "\u001b[1;31:40m[07:42:28][WARNING] GET request failed for url https://comicvine.gamespot.<REDACTED-BLOB>.jpg (ConnectionTimeoutError: Connection timeout to host https://comicvine.gamespot.<REDACTED-BLOB>.j",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request failed for url <url> (connectiontimeouterror: connection timeout to host <url> retrying for round <num>..."
     },
     {
       "baseline": null,
+      "container": "qbit",
+      "count": 3866,
+      "fingerprint": "33efb81c8953",
+      "sample": "2026-12-08 12:20:42 AEAD Decrypt error: bad packet ID (may be a replay): [ #784080 ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings",
+      "severity": "error",
+      "skeleton": "<ts> aead decrypt error: bad packet id (may be a replay): [ #<num> ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings"
+    },
+    {
+      "baseline": null,
       "container": "jellyfin",
-      "count": 3851,
+      "count": 3845,
       "fingerprint": "0adacf397c67",
-      "sample": "[h264 @ 0x14c8a68cf500] Error splitting the input into NAL units.",
+      "sample": "[h264 @ 0x14f44d8cf500] Error splitting the input into NAL units.",
       "severity": "error",
       "skeleton": "[h264 @ <hex>] error splitting the input into nal units."
     },
     {
       "baseline": null,
       "container": "jellyfin",
-      "count": 3851,
+      "count": 3845,
       "fingerprint": "7f642122dd3d",
-      "sample": "[vist#0:0/h264 @ 0x14c8a68b9480] [dec:h264 @ 0x14c8a689d640] Error submitting packet to decoder: Invalid data found when processing input",
+      "sample": "[vist#0:0/h264 @ 0x14f44d8b9480] [dec:h264 @ 0x14f44d89d640] Error submitting packet to decoder: Invalid data found when processing input",
       "severity": "error",
       "skeleton": "[vist#<num>:<num>/h264 @ <hex>] [dec:h264 @ <hex>] error submitting packet to decoder: invalid data found when processing input"
     },
     {
       "baseline": null,
       "container": "critical-mass",
-      "count": 1448,
+      "count": 1450,
       "fingerprint": "82f1df2d2f65",
-      "sample": "2026-12-06 07:00:28: \u274c \ud83d\udcca Scorecard journal write failed type=prediction err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); ",
+      "sample": "2026-12-07 07:00:36: \u274c \ud83d\udcca Scorecard journal write failed type=prediction err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); ",
       "severity": "error",
       "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=prediction err=scorecard maintenance lock <path>"
     },
     {
       "baseline": null,
-      "container": "scoopspress",
-      "count": 1354,
-      "fingerprint": "6497ddc377f6",
-      "sample": "[Sun Dec 06 09:51:10.821801 2026] [php:warn] [pid 4148:tid 4148] [client 191.217.215.0:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90",
-      "severity": "warn",
-      "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>"
-    },
-    {
-      "baseline": null,
       "container": "proxysql",
-      "count": 656,
+      "count": 708,
       "fingerprint": "a9cfc33818b3",
-      "sample": "2026-12-06 07:10:49 MySQL_Thread.cpp:5190:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:52194 , user 'kindrobot_migrate' , hostgroup 30 , connection 203115",
+      "sample": "2026-12-07 07:30:58 MySQL_Thread.cpp:5190:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:55686 , user 'kindrobot' , hostgroup 10 , connection 0",
       "severity": "warn",
       "skeleton": "<ts> mysql_thread.cpp<ip>processallsessions_healthy0(): [warning] closing unhealthy client connection <ip> , user <str> , hostgroup <num> , connection <num>"
     },
     {
       "baseline": null,
-      "container": "kapowarr",
-      "count": 261,
-      "fingerprint": "5f87adda8786",
-      "sample": "\u001b[1;31:40m[21:45:34][WARNING] Unable to add indexer download; fail_reason=\"The indexer could not be reached just now\"",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] unable to add indexer download; fail_reason=<str>"
+      "container": "netdata",
+      "count": 142,
+      "fingerprint": "2107195e439a",
+      "sample": "2026-12-08T01:31:13.678395Z  WARN ThreadId(09) journal_registry::registry::monitor: 23: Failed to send file system event: receiver dropped (channel closed)",
+      "severity": "error",
+      "skeleton": "<ts> warn threadid(<num>) journal_registry<ip>registry<ip>monitor: <num>: failed to send file system event: receiver dropped (channel closed)"
     },
     {
       "baseline": null,
       "container": "sab",
-      "count": 211,
+      "count": 142,
       "fingerprint": "a7046d76c849",
       "sample": "Traceback (most recent call last):",
       "severity": "error",
@@ -768,99 +444,72 @@
     {
       "baseline": null,
       "container": "sab",
-      "count": 209,
+      "count": 141,
       "fingerprint": "6016e7db1cf2",
-      "sample": "OSError: [Errno 28] No space left on device: '/pc/miss_kitty/sabnzbd/Teen.Titans.Go.S09E45.1080p.AMZN.WEB-DL.DDP2.0.H.264.<REDACTED-BLOB>.nfo'",
+      "sample": "OSError: [Errno 28] No space left on device: '/pc/miss_kitty/sabnzbd/Teen.Titans.Go.S09E45.1080p.AMZN.WEB-DL.DDP2.0.H.264.<REDACTED-BLOB>'",
       "severity": "error",
       "skeleton": "oserror: [errno <num>] no space left on device: '<path>"
     },
     {
       "baseline": null,
       "container": "sab",
-      "count": 207,
+      "count": 140,
       "fingerprint": "c39720d9ac31",
-      "sample": "2026-12-06 15:32:13,433::ERROR::[filesystem:823] Failed making (/pc/miss_kitty/sabnzbd/KONOSUBA.God.s.Blessing.on.This.Wonderful.World.2016.S03E02.MULTI.1080p.WEB-DL.H264-2B1C)",
+      "sample": "2026-12-07 07:51:26,905::ERROR::[filesystem:823] Failed making (/pc/miss_kitty/sabnzbd/Grimsburg.S03E10.The.Fluteyguard.1080p.HULU.WEB-DL.DD+5.1.H.264-playWEB)",
       "severity": "error",
       "skeleton": "<ts>::error::[filesystem:<num>] failed making (<path>"
     },
     {
       "baseline": null,
-      "container": "kapowarr",
-      "count": 135,
-      "fingerprint": "16185a7aa503",
-      "sample": "\u001b[1;31:40m[04:40:37][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
+      "container": "scoopspress",
+      "count": 122,
+      "fingerprint": "6497ddc377f6",
+      "sample": "[Mon Dec 07 09:27:38.332865 2026] [php:warn] [pid 23:tid 23] [client 57.141.4.36:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90",
       "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] failed to enqueue download: this release does not match the issue you asked for. use download anyway (next to download) to add it regardless."
+      "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>"
     },
     {
       "baseline": null,
-      "container": "kapowarr",
-      "count": 126,
-      "fingerprint": "26fe33a01262",
-      "sample": "\u001b[1;31:40m[21:45:34][WARNING] Failed to enqueue download: The indexer could not be reached just now",
+      "container": "netdata",
+      "count": 115,
+      "fingerprint": "24756dae8afd",
+      "sample": "time=2026-12-07T17:31:22.237-08:00 comm=spawn-unnamed source=collector level=warning tid=2206084  msg=\"SPAWN SERVER: child with pid 2206085 (request 1) exited with exit code 1: /usr/libexec/netdata/pl",
       "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] failed to enqueue download: the indexer could not be reached just now"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 125,
-      "fingerprint": "02ab3be4d9ce",
-      "sample": "\u001b[1;31:40m[21:45:34][WARNING] Indexer answered HTTP 510 for a release of NZB Planet",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] indexer answered http <num> for a release of nzb planet"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 125,
-      "fingerprint": "46bdf8af1a85",
-      "sample": "\u001b[1;31:40m[21:45:34][WARNING] NZB Planet is not serving downloads; not asking it for another 900s rather than once per release",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] nzb planet is not serving downloads; not asking it for another <num> rather than once per release"
+      "skeleton": "time=<ts> comm=spawn-unnamed source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
     },
     {
       "baseline": null,
       "container": "requests",
-      "count": 116,
+      "count": 115,
       "fingerprint": "b0b22d3dd961",
-      "sample": "2026-12-07T12:34:16.547Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to get TV show using the external TVDB ID: No show returned from API for ID 328637\",\"title\"",
+      "sample": "2026-12-08T12:34:04.613Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to get TV show using the external TVDB ID: No show returned from API for ID 328637\",\"title\"",
       "severity": "error",
       "skeleton": "<ts> [error][sonarr scan]: failed to process sonarr media {<str>:<str>,<str>:<str>}"
     },
     {
       "baseline": null,
       "container": "netdata",
-      "count": 92,
-      "fingerprint": "24756dae8afd",
-      "sample": "time=2026-12-06T17:41:21.546-08:00 comm=spawn-unnamed source=collector level=warning tid=284616  msg=\"SPAWN SERVER: child with pid 284617 (request 1) exited with exit code 1: /usr/libexec/netdata/plug",
-      "severity": "warn",
-      "skeleton": "time=<ts> comm=spawn-unnamed source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
+      "count": 72,
+      "fingerprint": "8ef3774a1987",
+      "sample": "time=2026-12-07T17:45:08.353-08:00 comm=apps.plugin source=collector level=error errno=\"3, No such process\" tid=2203298  msg=\"Cannot process /host/proc/2382574/io (command 'timeout')\"",
+      "severity": "error",
+      "skeleton": "time=<ts> comm=apps.plugin source=collector level=error errno=<str> tid=<num> msg=\"cannot process <path>"
     },
     {
       "baseline": null,
-      "container": "komga",
-      "count": 66,
-      "fingerprint": "c4a56760173f",
-      "sample": "2026-12-06T07:34:18.455-08:00  WARN 1 --- [taskProcessor-7] org.apache.pdfbox.pdfparser.COSParser    : found wrong object number. expected [2] found [1]",
-      "severity": "warn",
-      "skeleton": "<ts> warn <num> --- [taskprocessor-<num>] org.apache.pdfbox.pdfparser.cosparser : found wrong object number. expected [<num>] found [<num>]"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 60,
-      "fingerprint": "aa4df17ab706",
-      "sample": "\u001b[1;31:40m[21:45:21][WARNING] Orphaned downloads:     e.g. /app/temp_downloads/Ultimate.Spider-Man.004._Shan-Empire_.cbz-xpost.30/Ultimate.Spider-Man.004.(Shan-Empire).cbz",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: e.g. <path>"
+      "container": "proxysql",
+      "count": 67,
+      "fingerprint": "7ada29ceece5",
+      "sample": "2026-12-07 07:40:36 MyHGC.cpp:316:get_random_MySrvC(): [ERROR] Hostgroup 10 has no servers available! Checking servers shunned for more than 1 second",
+      "severity": "error",
+      "skeleton": "<ts> myhgc.cpp<ip>get_random_mysrvc(): [error] hostgroup <num> has no servers available! checking servers shunned for more than <num> second"
     },
     {
       "baseline": null,
       "container": "jellyfin",
       "count": 55,
       "fingerprint": "88ae24b890c7",
-      "sample": "[03:02:01] [ERR] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
+      "sample": "[03:02:09] [ERR] [68] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
       "severity": "error",
       "skeleton": "[<ts>] [err] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: error creating trickplay images."
     },
@@ -878,7 +527,7 @@
       "container": "jellyfin",
       "count": 55,
       "fingerprint": "1216e7532b7e",
-      "sample": "[03:02:01] [WRN] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Pruning trickplay files for /personal/silas/video/vids/badfamilypov.25.06.28.the.best.stepdaughters.have.an.oral.fixati",
+      "sample": "[03:02:09] [WRN] [68] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Pruning trickplay files for /personal/silas/video/vids/badfamilypov.25.06.28.the.best.stepdaughters.have.an.oral.fixat",
       "severity": "warn",
       "skeleton": "[<ts>] [wrn] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: pruning trickplay files for <path>"
     },
@@ -887,7 +536,7 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "aa2b230dac1a",
-      "sample": "[vost#0:0/mjpeg @ 0x1508e6ab8100] [enc:mjpeg @ 0x1508e6a09480] Error submitting video frame to the encoder",
+      "sample": "[vost#0:0/mjpeg @ 0x154faa4b8100] [enc:mjpeg @ 0x154faa409480] Error submitting video frame to the encoder",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error submitting video frame to the encoder"
     },
@@ -896,7 +545,7 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "62765883ae17",
-      "sample": "[vost#0:0/mjpeg @ 0x1508e6ab8100] [enc:mjpeg @ 0x1508e6a09480] Error encoding a frame: Invalid argument",
+      "sample": "[vost#0:0/mjpeg @ 0x154faa4b8100] [enc:mjpeg @ 0x154faa409480] Error encoding a frame: Invalid argument",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error encoding a frame: invalid argument"
     },
@@ -905,18 +554,45 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "baa3f4eb44ca",
-      "sample": "[vost#0:0/mjpeg @ 0x1508e6ab8100] Task finished with error code: -22 (Invalid argument)",
+      "sample": "[vost#0:0/mjpeg @ 0x154faa4b8100] Task finished with error code: -22 (Invalid argument)",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] task finished with error code: -<num> (invalid argument)"
     },
     {
       "baseline": null,
       "container": "netdata",
-      "count": 48,
-      "fingerprint": "8ef3774a1987",
-      "sample": "time=2026-12-06T18:00:27.386-08:00 comm=apps.plugin source=collector level=error errno=\"3, No such process\" tid=281936  msg=\"Cannot process /host/proc/534392/status (command 'udevadm')\"",
+      "count": 42,
+      "fingerprint": "29a758d0ae5d",
+      "sample": "time=2026-12-07T17:31:10.936-08:00 comm=tc-qos-helper.sh source=collector level=warning tid=2203385 thread=tc-qos-helper request=\"'/usr/libexec/netdata/plugins.d/tc-qos-helper.sh' '1' \" msg=\"FireQOS i",
+      "severity": "warn",
+      "skeleton": "time=<ts> comm=tc-qos-helper.sh source=collector level=warning tid=<num> thread=tc-qos-helper request=\"'<path>"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 40,
+      "fingerprint": "b55fd5e80411",
+      "sample": "2026-12-07 07:40:44 MySQL_Monitor.cpp:3446:monitor_ping(): [ERROR] Server mariadb-kindrobots2:3306 missed 3 heartbeats, shunning it and killing all the connections. Disabling other checks until the no",
       "severity": "error",
-      "skeleton": "time=<ts> comm=apps.plugin source=collector level=error errno=<str> tid=<num> msg=\"cannot process <path>"
+      "skeleton": "<ts> mysql_monitor.cpp<ip>monitor_ping(): [error] server mariadb-kindrobots2:<num> missed <num> heartbeats, shunning it and killing all the connections. disabling other checks until the node comes back online."
+    },
+    {
+      "baseline": null,
+      "container": "radarr",
+      "count": 31,
+      "fingerprint": "aa426eb83d56",
+      "sample": "--- End of inner exception stack trace ---",
+      "severity": "error",
+      "skeleton": "--- end of inner exception stack trace ---"
+    },
+    {
+      "baseline": null,
+      "container": "kapowarr",
+      "count": 30,
+      "fingerprint": "aa4df17ab706",
+      "sample": "\u001b[1;31:40m[07:46:10][WARNING] Orphaned downloads:     e.g. /app/temp_downloads/Ultimate.Spider-Man.004._Shan-Empire_.cbz-xpost.30/Ultimate.Spider-Man.004.(Shan-Empire).cbz",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: e.g. <path>"
     }
   ],
   "version": 1,
