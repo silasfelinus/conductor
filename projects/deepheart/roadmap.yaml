@@ -617,7 +617,7 @@ tasks:
   - id: t-038
     milestone: m8
     title: "Crew of four by class: Muscle, Magic, Support, Wildcard; each delver brings their own cards and a crew passive"
-    status: review
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-036]
@@ -626,10 +626,9 @@ tasks:
       Silas 2026-12-07 PT (verbatim in MULTIPLAYER-BRIEF.md "crew of four"): choose one delver per class from a set of four; each delver brings their own cards so starter decks always have money and attacks. Proposal: classes by role (Muscle 15, Magic 13, Support 12, Wildcard 10 delvers); private offers of up to four per class; three starter cards per delver (two class staples, one personal signature) for a 12-card deck and hand of 5; one crew passive per delver. New content version delve-competitive-6; older versions replay. The draft is its own full-screen step with four class columns. Silas 2026-12-07 PT: not every delver needs 5 cards and 15 is about the most a deck should hold; set MAX_DECK_SIZE 15 and keep the per-delver card count data-driven so t-046 can compare crew formats.
 
       KR worker/deepheart-t038-b9c3e51d at e3a7ab10: explicit v6 rules, seeded private class offers without overlap, four-class legal picks, data-driven 12-card starter, first-kind crew passives, 15-card capacity, illustrated class draft and tests for 2/3/4 seats, cap and passive reset. Kept v5 default until t-039/t-040 provide complete merchant and dungeon rules; explicit v6 is exercised by tests. CI and rendered viewport acceptance pending.
-    owner: worker
-    claimed_by: 20261208T214400Z-deepheart-t038-b9c3e51d
-    claimed_at: '2026-12-08T21:44:00Z'
-    updated: '2026-12-08T21:49:00Z'
+
+      KR #6896 merged 300705ba509048cb6418820b620d201e0f89c256 after all 17 exact-head checks completed successfully or skipped autofix, including TypeScript, contract shards, online viewport matrix and disposable MariaDB. Explicit v6 four-class draft, passives and deck cap delivered. Keep v5 default until t-039/t-040 and confirm v6-specific rendered acceptance; return ready rather than claim final rollout.
+    updated: '2026-12-08T22:28:31+00:00'
 
   - id: t-039
     milestone: m8
