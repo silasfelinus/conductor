@@ -358,8 +358,8 @@ tasks:
   - id: t-023
     milestone: m2
     title: "Implement collection, rarity, booster packs and duplicate sales"
-    status: ready
-    updated: '2026-12-07T23:28:00Z'
+    status: claimed
+    updated: '2026-12-08T06:10:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
@@ -393,6 +393,9 @@ tasks:
       KR commit 0160698a7b8fae7912e66955e8352f3e7422dd86 records first-acquisition flags at each booster draw in the atomic receipt; marks new cards and duplicates accurately even when recovered after other purchases or sales, preserves the reveal across unrelated actions, opens Packs after recovery, and clears account-specific results on account switch. Legacy receipts show neutral reveals. Added engine and CAS receipt replay fixtures. Partial t-023: trusted engagement rewards and authenticated rendered QA remain; return ready after green merge.
 
       KR #6797 merged 780d85a6f3155c9b17d4d120a7d9fc1dc5bb6c4a after ten exact-head workflows and branch janitor passed. Booster reveal flags and recovery delivered; trusted engagement rewards and authenticated rendered QA remain. Return ready.
+    owner: worker
+    claimed_by: 20261208T061000Z-checkmate-chaos-t023-9c41e2b7
+    claimed_at: '2026-12-08T06:10:00Z'
   - id: t-024
     milestone: m2
     title: "Implement shared public three-card format"
