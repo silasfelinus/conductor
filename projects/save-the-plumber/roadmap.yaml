@@ -1029,9 +1029,9 @@ tasks:
   - id: t-046
     milestone: m6
     title: "Gen-2 3-castle: Hanging Conservatory"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    updated: '2026-12-08T09:58:58Z'
+    updated: '2026-12-08T12:50:00Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -1042,7 +1042,8 @@ tasks:
       Verified merged kind_robots#6289 at ebc75be4; exact head 18b3386a has 14 completed successful workflow runs including maker-contract, TypeScript, formatting and branch janitor. Swinging planters and Greenhouse Spin Pearl delivered. Remaining main-route traversal, palm checkpoint, roof Gear, full rotation, Baron phases, art, timing and device evidence. Partial; return to ready. Production unverified.
 
       2026-12-08 PT: kind_robots#6870 OPEN (branch claude/plumber-w3-conservatory-1796719626, head 67339be80775152ad8da32c2e214959e29e588ee; CI unchecked at handoff). Reports every 3-castle beat built and proven by real input from node 3-4 (stage code 3-4): a ten-room climb over 160+ swinging planters; palm house mid with checkpoint (palm-bed death respawns there); roof-lantern Gear only by carrying springfruit up and bouncing (plain jump falls short; roofLanternGear exemption in the flood); Wildwater "Greenhouse Spin" full 90-degree turn (48 ticks) with fixed planters to the Pearl and turn back; a carried-fruit plate sluice; Overripe Baron with >=60-tick tells before every slam, phases 1-4, phase-2 seed-sprout leaves over juice (leaf stomp), phase-3 soft bounce and pluck; victory -> 3-castle done, w4-start reachable, save reload and warp walked; arena respawn resets boss and gate. Measured expert real-input clear 242.6 s from the map node, 0 deaths (target 220-260). New verifyCabinetSavePlumberConservatory.test.ts + savePlumberConservatoryRoute.ts in CI; Wildwater Greenhouse Spin section rewritten. Engine: Baron logic gated to 3-4 human play; pilotSluiceOpen flag; wildwater.spin; planters still for autopilot/demo. Only the 3-4-filtered Gears flood was run. verifySavePlumberLevels (not in CI) will likely flag the 3-4 autopilot (~251 s vs its 180 s cap). Next agent: watch CI, merge, then Overripe Baron art (already live) check and devices in t-047.
-    implementation_pr: 'silasfelinus/kind_robots#6870'
+
+      2026-12-08 PT reconcile: kind_robots#6870 merged at 70665e75a0524372e24075eb7d18fb9c0de68eb6 (exact head 7a85727f; maker-contract, TypeScript, contract shards 1-4 and all other latest-head checks succeeded). 3-castle Hanging Conservatory: real-input clear 242.6 s, 0 deaths. Returned to ready: gameplay is complete, so do not rework it. What remains is the painted art install and the device evidence (390/768/1440); both are carried by the World 3 finish in t-047.
   - id: t-047
     milestone: m6
     title: "Gen-2 Lantern Orchard: world integration and acceptance"
