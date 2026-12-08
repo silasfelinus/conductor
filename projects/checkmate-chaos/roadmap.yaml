@@ -195,7 +195,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Build solo roguelite progression"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-008, t-011]
@@ -221,7 +221,10 @@ tasks:
       KR head 74590590e971ff66695542d6c9d92bb9a3c0d847 versions solo-specific asymmetric encounter positions and defensive six/eight/ten-card opponent decks, retaining real CPU, scenarios, objectives and limits. V1 journals still replay with original encounter/deck setup; tests cover legacy and new replay. Matrix now uses the player's actual hand for tactical mate/card moves. CI pending; inspect six terminal receipts before closure. No production changes.
 
       KR #6889 merged 21b2f6e7695e0f8b312b2cdb35fd4b84886655ae, all twelve premerge workflows passed. Matrix 48160636724 proves five complete solo route victories with replay/rewards/retry, including all three bosses; Ashen bold Iron Oath stalemated in nine plies. Several wins were one-move mates, so balance remains provisional. Preserve witnesses, improve Iron Oath and retain actual card-aware CPU. Return ready.
-    updated: '2026-12-08T21:43:00Z'
+    updated: '2026-12-08T22:08:00Z'
+    owner: worker
+    claimed_by: 20261208T220800Z-checkmate-chaos-t012-f8d27b1c
+    claimed_at: '2026-12-08T22:08:00Z'
   - id: t-013
     milestone: m4
     title: "Implement story and puzzle play"
