@@ -40,3 +40,13 @@ Implementation branch worker/kind-radio-t-005-f6c8b29e in kind_robots adds recur
 
 kind_robots#6877 merged; latest-head TypeScript, Contract Tests, formatting, layout and schema parity checks all passed; branch janitor succeeded. 29 recurring host cards and six effects delivered. Actual audio audition remains final QA.
 <!-- note:end t-005 -->
+
+## t-020 — Verify station readiness independently of a single finished track
+
+<!-- note:begin t-020 -->
+The design brief requires 8 finished songs and 4 finished segments per generated station; the current dial only checks whether any entry exists. Expose accurate per-station counts and readiness in studio/dial, clearly distinguish incomplete programming from a fully on-air station, and test empty, partial, complete and embed stations. Preserve existing Slime City listening during the transition; incomplete stations must never be reported as meeting the final content standard. No quota applies to the free Spotify embed.
+
+Kind Robots worker/kind-radio-t-020-51ad47f8 implements shared per-station finished songs, scenes and programme format counts, readiness labels, preserves Slime City previews and Spotify, and adds regression checks. Pending CI.
+
+PR silasfelinus/kind_robots#6885 merged with all recorded checks successful, including Contract Tests, TypeScript, formatting and layout. Readiness distinguishes empty, preview, complete and embed stations. Device and live playback remain covered by t-017.
+<!-- note:end t-020 -->

@@ -195,7 +195,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Build solo roguelite progression"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-008, t-011]
@@ -219,10 +219,9 @@ tasks:
       KR #6878 merged 27fd20b8ae155c85055f9d4069b9e840fea4c348, all ten exact-head workflows and janitor green. Four viewport browser save/restore/CAS/isolation passed. Solo matrix 48072171872 confirms six opening victories but all six routes defeat in round 1, including limits, draws and opponent checkmate; no boss reached. Tune solo-specific encounter progression and player policy before closing. Return ready.
 
       KR head 74590590e971ff66695542d6c9d92bb9a3c0d847 versions solo-specific asymmetric encounter positions and defensive six/eight/ten-card opponent decks, retaining real CPU, scenarios, objectives and limits. V1 journals still replay with original encounter/deck setup; tests cover legacy and new replay. Matrix now uses the player's actual hand for tactical mate/card moves. CI pending; inspect six terminal receipts before closure. No production changes.
-    updated: '2026-12-08T20:52:00Z'
-    owner: worker
-    claimed_by: 20261208T204800Z-checkmate-chaos-t012-2c971f3a
-    claimed_at: '2026-12-08T20:48:00Z'
+
+      KR #6889 merged 21b2f6e7695e0f8b312b2cdb35fd4b84886655ae, all twelve premerge workflows passed. Matrix 48160636724 proves five complete solo route victories with replay/rewards/retry, including all three bosses; Ashen bold Iron Oath stalemated in nine plies. Several wins were one-move mates, so balance remains provisional. Preserve witnesses, improve Iron Oath and retain actual card-aware CPU. Return ready.
+    updated: '2026-12-08T21:43:00Z'
   - id: t-013
     milestone: m4
     title: "Implement story and puzzle play"
@@ -254,15 +253,18 @@ tasks:
   - id: t-015
     milestone: m5
     title: "Build responsive art-led board and card console"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-006, t-014, t-024]
-    note: >-
+    note: |-
       Board dominant, three visible cards with full art/text on selection, discard and skip controls, legal targets and effects preview, CPU/friend status, history and accessible keyboard/touch input. Display both players' active effect slots, duration and explicit replacement choice; scenario rule shown separately. Constructed hand private; shared row public and persistent across turns. Head-to-head display with both seat identities, turn, both active effect lanes, board oriented to viewer; compact local handoff screen and optional automatic board flip. No scrolling primary play; phone portrait/landscape, tablet, desktop and XL.
+
+      KR head 780b6bfc5631f81e942663dc1267d3e15a4c20a0 adds shared always-visible White/Black effect lanes with capacity, duration, rule text and separate scenario explanation; selected card full art/details; readable target/replacement labels; online seat identity labels and expanded viewport assertions. CI pending. Move history, primary console fit and final art/device acceptance remain; return ready after merge unless fully verified.
     owner: worker
     claimed_by: 20261208T214400Z-checkmate-chaos-t015-6a29e4b1
     claimed_at: '2026-12-08T21:44:00Z'
+    updated: '2026-12-08T21:49:00Z'
   - id: t-016
     milestone: m5
     title: "Implement card review admin and Todo loop"
