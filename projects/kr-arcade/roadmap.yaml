@@ -2313,11 +2313,8 @@ tasks:
   - id: t-144
     milestone: m8
     title: "Station Sweep depth slice 4: The Gym, the Hive and the ending"
-    status: review
-    owner: worker
-    claimed_by: 20261207T225000Z-kr-arcade-t144-9d3f6b2a
-    claimed_at: '2026-12-07T22:50:00Z'
-    updated: '2026-12-07T22:54:00Z'
+    status: ready
+    updated: '2026-12-08T01:05:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-143
@@ -2325,6 +2322,8 @@ tasks:
       CABINETS.md section 25, Station Sweep (Xenophobe riff), slice 4 of 5: The Gym, the Hive and the ending. The upgrade is "The Orbit Line". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug station-sweep). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
 
       KR worker/kr-arcade-t144-gym-9d3f6b2a at 6b861297c87bde987b84270e834b3ee66aa8f132 adds authored Zero-G Gym decks, alternating gravity, trampolines, rotating rings, tumbler and bounce-ball sprites/behavior, Gym Class job, three-phase Big Bouncy encounter, deterministic tests and browser coverage. CI not yet run. Partial slice: Hive, Queen Mumble, Terrarium, credits/true ending, Double Shift and full-campaign/three-seat verification remain; return ready after verified merge.
+
+      Kind Robots #6800 merged 081dcaa381835b66d7748c4bc3e29521155311e6. All eleven final-head workflows now passed, including browser 47955611147 and Contract Tests 47955611059. Branch janitor passed. The authored Gym/Hive, Terrarium, endings, Double Shift, scripted six-station and three-seat Queen tests are delivered. Code inspection shows updateMumble currently applies the same damage/spore attack to every part and sweepMumble permanently removes each part; the original Hive spec requires distinct head spit, middle egg-laying, tail sweep and 20-second part regrowth. Finish these mechanics and their solo/three-seat pilot acceptance before closing this existing task. No new tasks or deployment inferred.
 
   - id: t-145
     milestone: m8
