@@ -1672,6 +1672,8 @@ tasks:
       sky-1 Lamplight Rapids (spout from 2-h). Rising rapids ridden on driftwood and Gurgle, using 2-1's pier rooms. Cobalt blocks add rests. Wildwater, "Rapids Freeze": the rapids freeze into ice slides. Test: a current-switch slalom.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      2026-12-08 PT: KR silasfelinus/kind_robots#6823 (head 36dc81e6, CI pending) adds the sky-1 Lamplight Rapids course spine at node sky-1: three cascade terraces, 2-1's sinking-pier room against a westward current with minnows, a driftwood raft reach under five diving gulls, checkpoint, heart and token trails; clear opens sky-2. Adds StageDef/Stage.hostWorld (sky-1 borrows World 2 palette, tiles, music, foes; intro reads UPSTREAM SKY 1) and a reusable raft controller. Real-input test from the sky-1 map node: 37.3s, 0 deaths. Partial t-089, stays ready: Gurgle rapids, Cobalt rests, Gear, Rapids Freeze Wildwater, current-switch slalom Test, 4-6 min length, original art and device evidence remain.
   - id: t-090
     milestone: m6
     title: "Gen-2 sky-2: Orchard Updraft"
