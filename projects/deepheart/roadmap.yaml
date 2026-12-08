@@ -633,20 +633,19 @@ tasks:
   - id: t-039
     milestone: m8
     title: "Merchant and card kinds: seeded five-slot shop, spells, stackable gear that burns for gold or scores renown, trash"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-038]
     source: silas-2026-12-07
-    note: >-
-      Dominion-inspired card kinds: weapons (attack), coins (gold), spells (action: draw, +actions, +buys, trash, play-twice), gear
-      (free, stacks; burn from hand for its gold value, or keep for end-game renown). Five merchant slots seeded per match from a larger
-      merchant deck, plus always-available basics; trash a card for 1 gold once per turn; one buy per turn plus card bonuses; free turn
-      order (play, fight and shop in any order). CPU and simulations updated.
+    note: |-
+      Dominion-inspired card kinds: weapons (attack), coins (gold), spells (action: draw, +actions, +buys, trash, play-twice), gear (free, stacks; burn from hand for its gold value, or keep for end-game renown). Five merchant slots seeded per match from a larger merchant deck, plus always-available basics; trash a card for 1 gold once per turn; one buy per turn plus card bonuses; free turn order (play, fight and shop in any order). CPU and simulations updated.
+
+      KR worker/deepheart-t039-93fca7d2 at 2915c7a81cc371f47e6edbfa1d5aa5f8efec6c61: actual seeded five-slot merchant, perpetual basic blade/purse, free-order action/fight/buy/end, one buy plus bonuses, gear burn and end-game renown, once-per-turn hand trash (cost 1 gold), CPU cap-aware choices and v6 full-match smoke tests. Partial: spell play-twice and special trash effects, full simulation comparison, and actual UI acceptance remain. v5 default unchanged. Return ready after verified merge for residual scope.
     owner: worker
     claimed_by: 20261208T234642Z-deepheart-t039-93fca7d2
     claimed_at: '2026-12-08T23:46:42Z'
-    updated: '2026-12-08T23:46:42Z'
+    updated: '2026-12-08T23:47:52Z'
 
   - id: t-040
     milestone: m8
