@@ -523,8 +523,8 @@ tasks:
   - id: t-025
     milestone: m6
     title: "Gen-2 animation: pose-to-pose WAN sprite clips, atlases and animated cinematics"
-    status: claimed
-    updated: '2026-12-08T18:48:12Z'
+    status: review
+    updated: '2026-12-08T18:56:44Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -571,9 +571,20 @@ tasks:
       No ArtJob IDs claimed for motion-3. Remaining: review the motion-3 climb renders, exporter
       trims and re-export, runtime skid/hurt wiring, device check in play, the other seven
       heroines, the enemy families and the GEN2-CLIPS-1 .webm delivery. Partial t-025.
+
+      2026-12-08 PT: Independent re-review of 279510-279514 reproduced the shipped atlas byte-
+      for-byte (sha256 958f3f2b). Reviewed GEN2-PIP-MOTION-3 climb halves 287957+287958: prop-
+      free hand-over-hand, on-model, clean dark-composite matte. Exporter and runtime pin
+      climb to 287957,287958 (279515 retired); re-exported reviewed atlas 1920x1920, 135
+      frames at 16 fps, other clips byte-identical. kind_robots#6883 (auto-merge enrolled)
+      ships it with a regression asserting the retired source is rejected and the shipped
+      manifest animates climb; verifySavePlumberAnimations passes locally. Remaining:
+      skid/hurt trimmed ranges (GEN2-PIP-MOTION-2), production check, other seven heroines,
+      enemy families, GEN2-CLIPS-1 cutscene .webm delivery. Partial t-025.
     owner: worker
     claimed_by: 2026-12-08T184811Z-plumber-t025-atlas-95bd5a
     claimed_at: '2026-12-08T18:48:12Z'
+    implementation_pr: 'silasfelinus/kind_robots#6883'
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
     status: ready
