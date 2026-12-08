@@ -115,8 +115,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Build constructed deck builder and optional draft"
-    status: ready
-    updated: '2026-12-08T00:55:00Z'
+    status: claimed
+    updated: '2026-12-08T01:10:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -151,6 +151,9 @@ tasks:
       KR commit 07c48a767ddf4f8a3341cdd18a900b948f3940c0 adds a membership-authorized draft-match artwork endpoint restricted to 160 active non-mature catalog card receipts, separate from admin preview art. Online hand and draft use match-specific cache cleared on account/match change and refreshed before signed URL expiry. Lifecycle fixtures cover invited member, outsider, guest and unrelated game. Partial t-006: saved-preset network setup and authenticated rendered QA remain; CI pending. Return ready after green merge.
 
       KR #6805 merged 428aa4b67e36366a6cfc08c53468a22b8d88a00e after twelve exact-head workflows passed. Match-authorized catalog card thumbnails delivered; content visibility registry explicitly recognizes tested membership guard. Saved-preset online setup and authenticated rendered QA remain. Return ready.
+    owner: worker
+    claimed_by: 20261208T011000Z-checkmate-chaos-t006-28b7c1e4
+    claimed_at: '2026-12-08T01:10:00Z'
   - id: t-007
     milestone: m2
     title: "Test card mechanics and deck balance"
