@@ -2083,11 +2083,8 @@ tasks:
   - id: t-129
     milestone: m8
     title: "Quilt Quest depth slice 3: Button Box and Lace Loft"
-    status: review
-    owner: worker
-    claimed_by: 20261208T0721Z-kr-arcade-t129-2f8b41d6
-    claimed_at: '2026-12-08T07:21:00Z'
-    updated: '2026-12-08T07:24:00Z'
+    status: ready
+    updated: '2026-12-08T08:08:48.115Z'
     passes: 0
     stakes: reversible
     depends_on: t-128
@@ -2095,6 +2092,8 @@ tasks:
       CABINETS.md section 22, Quilt Quest (Qix riff), slice 3 of 5: Button Box and Lace Loft. The upgrade is "The Heirloom Quilt". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug quilt-quest). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
 
       Kind Robots worker/kr-arcade-t129-lace-2f8b41d6 at 8d360c20e63bd8f03a2ef373be96cabea6a5499b extends the authored campaign to 24 blocks with hex/heart frames, lace holes, window wind, beetle/fluff/moth/serpent, Baron and Matriarch, persistent button-funded Workroom, old twelve-block checkpoint compatibility, expanded engine and Chromium checks. Fresh CI, real boss-capture acceptance and pacing evidence required before closure; no campaign win claimed.
+
+      Kind Robots #6844 merged as a77b5f9d771dc0365a1698ce647527c73fd65e88. All final-head PR workflows now pass, including Arcade Cabinet Browser Contracts, which finished after the concurrent merge. Full boss-capture acceptance and pacing evidence remain.
 
   - id: t-130
     milestone: m8
@@ -2595,10 +2594,10 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: per-user save slots on the server for long campaigns"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
-    updated: '2026-12-08T05:45:00Z'
+    updated: '2026-12-08T08:30:00Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
@@ -2607,9 +2606,8 @@ tasks:
       Kind Robots #6813 merged aca69e16bc8d67e3b226035aee79af378906fb9f. All 15 workflows green, branch janitor passed. Shared authenticated backend validation and bounded slot keys for Ghost Trail and Rainbow delivered; client sync, offline reconciliation and erase behavior remain.
 
       Kind Robots worker/kr-arcade-t163-client-sync-7c2a8e91 at 2b1464e7a2a91f4c4a11cc328dd9b291a388eb0c adds account-scoped Rainbow and Ghost Trail checkpoint caches, timestamp/revision reconciliation, reconnect and account-switch handling, explicit null tombstones, and mocked cross-device tests. Legacy unscoped saves remain guest-only to prevent leaking progress between accounts. Ghost Trail's new slot-selection UI depends on t-160; Rainbow Hangar metadata remains device-local. Fresh CI and full acceptance still required.
-    owner: worker
-    claimed_by: 20261208T0540Z-kr-arcade-t163-7c2a8e91
-    claimed_at: '2026-12-08T05:40:00Z'
+
+      KR #6836 merged 755a3b47bba7a2b17cac0473dd14ecab189ca58b; final head 74f2420466111d8e02a88d9674bc0c137824d68c all 16 substantive workflows passed and branch janitor passed. Scoped Rainbow/Ghost checkpoint sync, offline and revision conflict handling, and tombstones delivered. Remaining t-163 acceptance: Ghost three actual selectable slots (t-160) and cross-slot integration, Rainbow per-slot Hangar metadata remains device-local. No duplicate backend or client sync work needed.
 
   - id: t-164
     milestone: m10
