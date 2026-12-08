@@ -103,8 +103,8 @@ shows all of the following:
 - **Crisp in both render styles.** Sprites are always drawn nearest-filtered, so they stay crisp in HD as
   well as Pixel.
 
-The upgrade is render-only. Gameplay, difficulty curves, scores and the seeded rng do not change. t-021
-upgrades one cabinet per cycle, ahead of new games (t-009). New cabinets ship at this bar.
+The original t-021 upgrade was render-only: gameplay, difficulty curves, scores and the seeded rng
+were preserved. Existing cabinets must meet this visual bar; the recurring new-game lane is retired.
 
 ## Leaderboard (t-005)
 
@@ -126,7 +126,7 @@ upgrades one cabinet per cycle, ahead of new games (t-009). New cabinets ship at
 The existing cabinet catalog lives in `games.yaml`. Names and art are original Kind Robots creations; the
 riffs borrow *mechanics* from the classics, never names, sprites, sounds or level layouts.
 
-| # | Game | Riffs on | Effort | Phase |
+| # | Game | Riffs on | Effort | Original phase (historical) |
 |---|------|----------|--------|-------|
 | 0 | Butterfly Blaster | Asteroids (Silas's addition, 2026-10-06: rainbow butterflies vs mosquitoes, AMI tie-in) | small | launch |
 | 1 | Battery Maze | Pac-Man | medium | launch |
@@ -157,8 +157,7 @@ weird-west trail. The fighting game is `zuzu-showdown`, a separate project.
 
 The launch games are the most achievable of the set (Butterfly Blaster, Silas's own addition, builds first): both use a fixed screen, simple collision and
 well-understood enemy AI. Together they prove the engine kit for both maze/tile games and free-movement
-arena games. Pinball and Gauntlet are deliberately last and get built in slices across several factory
-cycles.
+arena games. Pinball and Gauntlet were originally planned last, in multiple factory slices.
 
 ## Daily pitches
 
