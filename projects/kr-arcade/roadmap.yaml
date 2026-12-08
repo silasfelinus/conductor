@@ -2330,21 +2330,18 @@ tasks:
   - id: t-145
     milestone: m8
     title: "Station Sweep depth slice 5: The modes"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: t-144
-    note: >-
-      CABINETS.md section 25, Station Sweep (Xenophobe riff), slice 5 of 5: The modes. The upgrade is "The
-      Orbit Line". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this
-      slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top applies. Code:
-      kind_robots utils/arcade/games/ (registry slug station-sweep). Silas, 2026-10-11: "I need an assessment
-      done of the other arcade games. I want the same level of quality improvements, they should not just be
-      thin veneers of the old games. But newer, better, even more awesome."
+    note: |-
+      CABINETS.md section 25, Station Sweep (Xenophobe riff), slice 5 of 5: The modes. The upgrade is "The Orbit Line". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug station-sweep). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+      Kind Robots worker/kr-arcade-t145-modes-a7f21c96 at 7f7ca348228255170b7089359f47aa49bce4858c implements Orbit Line mode selection, ranked endless Night Shift, Speed Clean at any of six stations, same-seed isolated two/three-seat Sweep-Off with tie resolution, persistent best times and medal board, registry how-to and deterministic tests plus Chromium screenshots. Fresh CI, catalog companion and actual acceptance still required; do not close before those pass.
     owner: worker
     claimed_by: 20261208T0345Z-kr-arcade-t145-a7f21c96
     claimed_at: '2026-12-08T03:45:00Z'
-    updated: '2026-12-08T03:45:00Z'
+    updated: '2026-12-08T03:49:00Z'
 
   - id: t-146
     milestone: m8
