@@ -955,9 +955,9 @@ tasks:
   - id: t-042
     milestone: m6
     title: "Gen-2 3-h: Hollow Cider House"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
-    updated: '2026-12-08T12:59:00Z'
+    updated: '2026-12-08T13:00:12.318Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -972,6 +972,8 @@ tasks:
       Kind Robots #6861 merged at 8785a6bf7424ca4e538fca3711df0caa86b9374e with all 13 exact-head PR workflows green. The travelling-haunt doors, attic Gear detour, six-door chase and Gear respawn/revisit are implemented and exercised through real input. The verified route with the Gear took 109.7 seconds. Original art integration, device evidence and first-clear pacing acceptance remain.
 
       2026-12-08 PT: kind_robots#6861 merged at 8785a6bf7424ca4e538fca3711df0caa86b9374e from exact head dcd95786cdc72f5b693caa3825b111ad7bf07419 (18 checks succeeded incl. maker-contract, TypeScript, contract shards 1-4; Prettier autofix skipped). Completes the 3-h beats: chipped and decoy haunts are tracked objects that rewire each room's door as they pass (run.ciderHaunts / run.ciderDoor); the chipped cup's once-per-life attic-hatch detour is the only way to the Gear (sealed hatch, 300-tick give-up, no second detour); attic mash vat hazard with Vat Room checkpoint respawn keeping the Gear; Test is a six-door chase (rooms 7-12) where the cup never waits and the decoy scrambles each door 45 ticks later; three sealed 350-tile galleries (Rack Cellar, Apple Loft, Press Gallery) for length. 3-h grew from 6 to 13 rooms. New real-input verifyCabinetSavePlumberCiderHouse.test.ts + savePlumberCiderHouseRoute.ts in maker-contract CI. Measured expert real-input clear 103.7 s from the map node, 0 deaths, normal exit only; Gear route 109.7 s. Gameplay scope complete. Remaining: painted art install (cider-house-interior keeper from LANTERN-ORCHARD-ROUND-1) and device evidence, both carried by the World 3 finish in t-047.
+
+      Kind Robots branch worker/save-the-plumber-t042-cider-art-9b73ce at e954279760ce2eedb7e21dc49d60c05894cfe69d wires the Hollow Cider House backdrop using the existing preferred-plate loader and fallback. Art contract assertions cover route isolation and missing asset. Scoped diff inspected; CI pending. ArtJob 81945 / ArtImage 288164 is rendered DONE but keeper review, delivery and device evidence remain; partial task only.
     owner: worker
     claimed_by: 2026-12-08T125900Z-plumber-t042-cider-art-9b73ce
     claimed_at: '2026-12-08T12:59:00Z'
