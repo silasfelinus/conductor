@@ -229,46 +229,15 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Complete the 48-character NPC deck and role effects"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-001]
-    note: |-
-      Owner requires evolving writeups at levels 2 and 3, each with heroic and villainous continuations. Preserve exact base pitches and same identity. Expose correct biography with tier and alignment in selection/review/transformation; test neutral behavior.
-      **LATEST character voice correction (Silas, 2026-12-04 PT):** The absurdity is in the extraordinary premise and the character's believable response, not a string of cute punchlines, random incidents or parody names. Preserve emotional grounding, genuine danger, darkness, joy and contradiction. Owner-authored pitches for Zuzu, Granny Mayhem and Assembly in SIGNATURE-EVOLUTION.md are the authoritative examples and supersede incompatible earlier workshop material. Zuzu is a ronin/assassin displaced from a post-apocalyptic elder-monster world by an encounter at a demonic monastery; acclimate him to a colorful world with joy without losing his edge. Agnes is a formerly excessively cautious woman whose invulnerability turns her into a reckless thrill seeker; the old knitting-witch concept is superseded. Assembly is a plural self with no memory before multiplicity, internal disagreements and the power of large; no invented accountant/celebrity origin. Character-specific powers/stats/art must follow these premises. Keep the other characters' backstories to one or two solid paragraphs; write character-first, not gag-first. Do not treat the previous assistant samples as canon.
-      LATEST character editorial acceptance: all 48 get one or two substantial original paragraphs, with memorable bizarre premises, actual motivation, a connection to their powers and plausible heroic/villainous paths. Keep the dimensionally shifted samurai koala. Aim for irreverent indie-comic energy, not imitations or generic caped humans. Preserve stable IDs and predecessor data. Backstory quality and mechanical distinctness both required.
-      Content-first: finalize all 48 characters' starting stats, evolution requirements, identity, role tier effects and morality expressions in concert with the power deck. Keep the NPC deck as Social Networking's direct source.
-      LATEST: Rizz thresholds 3/6; direct NPC draw. Preserve recruited identities and investment on alignment changes; sidekick/henchman, team/syndicate, romance expression and opposite-alignment rival presentation switch. Recommend omit personal rival's partner slot; exact Legacy count pending. Grand Villain crew is threat state, not friendship.
-      Latest owner direction: three effect levels for each personal NPC role, funded by Rizz rather than Action Tokens. No Grand Villain upgrade. Standard pattern implementation in kind_robots#6495 is provisional; every character needs distinct authored role tiers, and approved Legacy roles need parity. No new relationship meter.
-      Owner direction 2026-12-03 PT (late afternoon): every character prints a base effect and a reinforced bonus for each role. Thirty draft reinforced lines by attribute and role are in the Kind Robots deck as placeholders. Every roster character gets an effect for each approved role and a grand villain twist, with role labels that follow morality. Nemesis effects are symmetric, announced before bids and limited in use; each nemesis can be cashed in with a final showdown. Add the remaining roles if the owner approves them. Pair bonuses come from the authored rival and partner data. Consent and compatibility follow the narrator contract.
+    note: >-
+      Owner requires evolving writeups at levels 2 and 3, each with heroic and villainous continuations.
 
-      Partial: twelve character-specific NPC profiles with sidekick/henchman, love and nemesis effects, each scaling across 0/3/6 invested Rizz. Explicit support activations after rewards, start-of-round role snapshots, once/game next-round public symmetric nemesis bounty, round-eight finale bonus, CPU and UI, journal validation and 108 role-tier fixtures. No new recruitment consent assumptions. Remaining 36 profiles, authored romantic compatibility and pair bonuses, Legacy roles, additional showdown mechanics, biography and art QA. Return ready after green merge, not done.
-
-      KR #6609 merged, latest head cba3eec3 all contract shards, TypeScript, formatting and layout checks passed. First 12 NPC profiles landed; 36 remain, plus romance mappings, biographies and art QA.
-
-      Partial: remaining 36 NPC profiles added; all 48 roster IDs covered with three role tracks and three Rizz levels, 432 tier variants. New armor-backed win, two ordinary rewards, mixed patrol wins and three-location win conditions. All role descriptions and CPU/recruitment integration consume the existing registry; prior twelve profiles unchanged. Extended coverage and negative trigger tests. Remaining authored romance compatibility/pair bonuses, deeper nemesis/showdown and Legacy effects, evolving biographies, art and QA. Return ready after green merge, not done.
-
-      KR #6624 merged 084c2c3d98938e049190745b34563a37598edfd2; latest-head CI passed. All 48 relationship profiles and 432 tier fixtures merged. Romance compatibility, nemesis showdown, Legacy, evolved biographies, art and QA remain.
-
-      Partial: Kind Robots worker/superfamous-t-012-4ef7c1 head 9f6f3976. Twelve Superfamous-specific base biographies and 48 alignment-specific rising/famous continuations; exact owner pitches for Zuzu, Agnes and Assembly, stable identities and separate predecessor canon. Story access at City Versus starter and current form, end dossier and admin review. Explicitly missing evolved text for remaining 36 characters; role compatibility, art and QA remain. Return ready after green merge.
-
-      Kind Robots #6675 merged as 0fabe3eb099056dcc2e4a5586a1c9ffb93fc0c65 after all eight final-head PR workflows passed. Evolving biographies and story reader are available. Remaining roster profiles, role compatibility, artwork and device QA stay open.
-
-      Partial: KR worker/superfamous-t-012-a70c9f head 9429298d. Fifteen character-specific base pitches and sixty heroic/villainous evolution continuations complete mutant and technology origins. 27/48 profiles after merge; 21 remain. Existing owner pitches unchanged, separate predecessor canon, existing biography surfaces consume registry. Return ready after green merge, not done; role compatibility, art and QA remain.
-
-      Kind Robots #6692 merged 4c21479142e4ff43d6c1318d8745971b17e06ac9; all eight exact-head PR workflows and branch janitor passed. 27/48 character biographies landed; 21 remain alongside relationship and QA requirements.
-
-      KR worker/superfamous-t-012-b394ad head 1afcc7b3. Final 21 base profiles and 84 alignment-specific evolution passages, covering all remaining magic, alien and psychic characters. Verified 48 stable identity IDs, 240 distinct texts, owner pitches preserved, and tests now require every profile. Existing story surfaces automatically consume registry. Romance compatibility, nemesis/showdown and Legacy role scope plus art/QA remain. Return ready after green merge unless further acceptance audit warrants closure.
-
-      KR #6711 merged d8e2df77855ddc17ddac393bbb322d2ef01dda03; all eight exact-head workflows and branch janitor passed. All 48 base profiles and 192 evolving heroic/villainous passages are implemented. Remaining romance eligibility, showdown, Legacy roles, artwork and QA. Return ready, not done.
-
-      KR worker/superfamous-t-012-c97fa2 head 00a0ff4a: authored 48 reciprocal fictional compatibility pairs (two alternatives per identity, 96 directed entries) with explicit mutual consent and character-specific reason/title/one-resource bonus on valid love-role activation; private recruitment choices show compatibility reason; no coercion or additional meter. Edition 4 journals enable live compatibility; editions 1–3 and simulation replay preserved. Added roster, exclusivity, eligibility, once-per-round bonus, privacy and 2/3/4-seat edition replay assertions. CI pending. Return ready if remaining nemesis cash-in/Legacy scope remains; full content balance and device/art QA separately owned. No new tasks or art requests.
-
-      KR #6799 merged cb64d9605ce900a06722e33a2b39a260595295ec after 15 exact-head checks completed without failures (including contract, typecheck and City Versus viewport). Authored romance compatibility, pair bonuses and versioned finale changes landed. Partial scope; remaining Legacy effects and outstanding authored role/QA requirements remain open.
-
-      KR worker/superfamous-t-012-a7e4f196 head 5662f127 completes all 48 character-specific Legacy team/syndicate effects with three Rizz tiers and a seat/roster/actual-outcome-bound once-per-round executable reward helper. Admin review now shows live character-specific Standard effects, actual personal Grand Villain twist, and all three authored Legacy team tiers rather than old generic placeholders. Nemesis partner remains an explicitly undecided slot, not silently introduced. Added 144 tier fixtures including wrong seat, no roster, missing outcome and replay rejection. Standard slots and save rules unchanged; Legacy host integration and slot count belong to t-018, art and final QA separately tracked. Evaluate t-012 content closure after green CI. No local execution claimed.
-    updated: '2026-12-08T04:47:00Z'
-    owner: worker
+      Full history: projects/superfamous/HISTORY.md#t-012
+    updated: '2026-12-08T05:23:00Z'
     claimed_by: 20261208T0443Z-superfamous-t012-a7e4f196
     claimed_at: '2026-12-08T04:43:00Z'
   - id: t-013
@@ -302,7 +271,7 @@ tasks:
   - id: t-015
     milestone: m4
     title: "CPU personalities, difficulty and full-content balance"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible

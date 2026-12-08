@@ -195,16 +195,18 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Build solo roguelite progression"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-008, t-011]
-    note: >-
+    note: |-
       Start with a modest deck; after wins choose new cards, allow remove/upgrade where balanced, escalating opponents and conditions, branching routes, bosses and distinct endings. Loss/retry, seeded replay, permanent collection distinct from run state.
+
+      KR head 8855930037c2a65341011ca6e025167968ba234f adds separate versioned solo run engine, eight-card starter, legal variable deck constraints without weakening constructed validation, three rounds and six branches, seeded reward add/remove/upgrade/skip, escalating CPU difficulty, terminal outcomes, replay and retry. Tests opening wins, branch entry, real CPU response, reward validation and immutable replay. CI pending; launcher/store, durable resume and full boss acceptance remain. Return ready after verified merge.
     owner: worker
     claimed_by: 20261208T051500Z-checkmate-chaos-t012-f2b7c981
     claimed_at: '2026-12-08T05:15:00Z'
-    updated: '2026-12-08T05:15:00Z'
+    updated: '2026-12-08T05:25:00Z'
   - id: t-013
     milestone: m4
     title: "Implement story and puzzle play"
