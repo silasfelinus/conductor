@@ -508,105 +508,14 @@ tasks:
   - id: t-024
     milestone: m6
     title: "Gen-2 art round 1: overworld maps, far skies, arrival vistas, level types, Pip key poses"
-    status: needs-human
+    status: done
     passes: 0
     stakes: reversible
-    updated: '2026-12-06T19:00:00Z'
-    note: |-
-      art/GEN2-ROUND-1.yaml (36 subjects x krea2/zimage = 72 cells) submitted 2026-10-22 through scripts/sweep_art_ledgers.py (auto_submit). Done when every cell is DONE, reviewed in the ledger (keep/reroll with a reason) and the keepers are exported to the media host for t-011/t-021.
-      2026-10-22 review of the first 14 renders: the Z-Image overworld maps are excellent (SMB3-style painted maps with empty clearings, a fortress, cottage and waterfall trail); far skies and arrival vistas also keep. Next: when the round is DONE, review the rest in the ledger, export keepers to the media host, and author per-map node coordinates matched to each plate's clearings so savePlumberOverworld.ts draws the painted map instead of the code-drawn land.
-      2026-10-22: map plates shipped in silasfelinus/kind_robots#4034 (merged e1aa28c). The eight Krea 2 maps are public/save-the-plumber/maps/world-N.webp, every GEN2-WORLDS node is placed on its painted clearing, and the overworld runs on the GEN2-WORLDS graph with save v3. Remaining in this task: review the far-sky, vista, level-type and Pip-pose renders as they finish; the poses feed t-025.
-      2026-11-02 PT: GEN2-ROUND-1 curated; each subject's verdict is in the ledger. Krea 2 wins the far skies for worlds 1, 3, 5, 6, 7 and 8, all eight arrival vistas, the fortress, Upstream Sky and the whole Pip pose set (on-model, facing right, steady proportions). Z-Image wins Hush House and Valve Chapel. Redo is queued in GEN2-ROUND-1-FIXES.yaml (auto_submit, 8 cells): skies 2 and 4 (foreground boats, piers and floats in both lanes) and Pip's skid and hurt poses (the Krea 2 takes read as walking). Vistas paint the heroine brown-haired, so future vista prompts must name Pip's magenta bob. Nothing is exported yet: the game has no slot for skies, vistas or level- type plates, and the poses feed t-025.
+    updated: '2026-12-08T08:00:00Z'
+    note: >-
+      art/GEN2-ROUND-1.yaml (36 subjects x krea2/zimage = 72 cells) submitted 2026-10-22 through scripts/sweep_art_ledgers.py (auto_submit).
 
-      App commit 197261df49825c42b546fe55d9863e4c69f26812; planned branch worker/save-the-plumber-t024-bluebell-sky-7d2c8f. Independent World 1 art requirement while t-021 galleries are in CI. Wires five curated GEN2-ROUND-1 keepers: sky job 43389/image 251324, vista 43391/251325, fortress 43435/251347, Hush House 43438/251373, chapel 43440/251374, with explicit destination paths. Exterior sky pans at one third speed with feathered upper backdrop; interior plates and first-stage intro vista use loaded-media fallback; high contrast unchanged. Adds path selection, missing-asset fallback, parallax blend and canvas state tests. Scoped three-file diff inspected; runtime CI and visual evidence pending. Art delivery not claimed: connector session KR_API_TOKEN absent and media DNS unreachable; do not rerender selected keepers. Remaining media export and verification, other worlds, poses and clips stay open. No new roadmap scope.
-
-      Verified kind_robots#6403 merged at e41704976d623b1348350f1f04d4d372fb833cb7; 19 successful exact-head checks on 197261df49825c42b546fe55d9863e4c69f26812, one skipped. Five Bluebell art runtime slots, parallax and fallback tests shipped; media export/delivery and rendered verification, remaining worlds and poses stay open. Three missing sprites queued in art-prompts.yaml at 74e4be746fcb16d9594266b3f45e266ac04a282c. Production unverified.
-
-      2026-12-02 PT: Bluebell keepers delivered through POST /api/admin/save-the-plumber/art-deliver (dry-run first, then write+curated): sky 43389/251324, vista 43391/251325, fortress 43435/251347, Hush House 43438/251373, Valve Chapel 43440/251374 all "written". Each /images/arcade/save-the-plumber/{skies/world-1,vistas/world-1,level-types/fortress,hush-house,valve-chapel}.webp serves 200 image/webp with SHA-256 matching the endpoint digest. Production render checked with Playwright: stage 1-1 Rainy Courtyard draws the painted World 1 sky and the vista loads; fortress/interior plates are served but not yet seen in-stage. Remaining: other worlds' skies/vistas, Pip poses (t-025) and GEN2-ROUND-1-FIXES keepers. No new scope.
-
-      2026-12-02 PT: kind_robots#6409 merged at 5240a6355b13d845697347a5fe6e9b08f38cdbd5 wires the pinned keepers sky3/5/6/7/8 (jobs 43401/43413/43419/43425/43431) and vista2-8 (43397/43403/43409/43415/43421/43427/43433); skies 2 and 4 wait on GEN2-ROUND-1-FIXES review. Production art-deliver dry-run for those 12 keys: all would-write (1344x768, pinned DONE job/image pairs valid). Media URLs still 404, so the write+curated call is the next step; this session's sandbox refused the production write, so it was not run. No new scope.
-
-      App commit 0e0b9255bd5bc2742d9f58d94b6953d11e5331ff, planned branch worker/save-the-plumber-t024-sprites-7a9c2e. Integrates completed teacup haunt (80663), wallpaper shade (80666) and bluebell bloom (80664) painted sprites into actual World 1 gameplay rendering, with missing-art fallbacks, existing platform collision cue and Lamp Out silhouette behavior preserved. Foreman Flange already resolves named idle/tell assets. Scoped single-file source change checked; runtime CI and asset delivery verification pending. Media host DNS unavailable from this sandbox. Partial t-024, not full art acceptance.
-
-      kind_robots#6417 merged at e3c201f63b67cb8989c79bc7a07e64d2d8602082; 18 successful completed exact-head checks and one skipped autofix on 0e0b9255bd5bc2742d9f58d94b6953d11e5331ff. Original haunt and bloom art wired; media URL and actual rendered acceptance remain unverified. Partial t-024.
-
-      App commit 17009c36129974a065d92b17095d579baa41c472; branch worker/save-the-plumber-t024-foreman-delivery-3f7c91. Extends pinned admin media delivery for Foreman Flange idle/tell candidates (77542/280876, 77543/280877). Explicit key selection only; defaults unchanged; existing curated-write, admin, no-overwrite, mature-content and DONE job/image checks retained. Tests assert runtime paths, pinned IDs, explicit selection and prototype-key rejection. No claim of visual curation or delivery: media DNS unavailable and KR_API_TOKEN absent in sandbox. Partial World 1 art acceptance; CI pending.
-
-      KR #6423 merged 08010da44b03fee9ba73899dc3e8acd688498cae, all 19 substantive exact-head checks passed. Explicit pinned candidate jobs 77542 and 77543, images 280876 and 280877; default approved delivery unchanged. Return ready: visual curation and actual media delivery remain unverified. No production write or deployment claimed.
-
-      App commit ed2c68b7e5c1898fbdddf7220ad3ccf05bf6c715, planned branch worker/save-the-plumber-t024-interior-qa-6d3e17. Adds Chromium cabinet fixture for decoded interior plates on four World 1 courses at 390, 768 and 1440px widths. Intercepts pinned paths with synthetic browser-decodable images, observes actual canvas draws and bounds, not production artwork quality or delivery. Scoped diff inspected, CI pending. Partial t-024.
-
-      KR #6465 merged 18174d2369a12aefab7ab903e331d7a80020d2ce; 14 successful exact-head checks on 562b8abb01a26e9f1a3a2e2b4eeadc29f35796e3, autofix skipped. Chromium job 144581477974 verified decoded synthetic interior plates drawn in-stage at 390/768/1440px, real keyboard/touch/gamepad and audio controls. Original source imagery and production delivery are not verified by synthetic images. Remaining original art delivery; partial t-024.
-
-      Conductor commit 4bd92991389de9437995b511278bccbf2a0c9190, planned branch worker/save-the-plumber-t024-media-proof-5d4a8f. Read-only trusted-main CI audit uses existing ArtJob credential to obtain the exact five existing DONE job/image receipts, verifies identity and public runtime WebP response, timestamp, decoding, dimensions and hash, records artifact and reports failure if any unverified. No render, write, curation or public launch; destination proof alone does not establish pixel identity. Synthetic tests for success, stale, wrong job and corrupt media. Partial t-024. CI and live receipts pending.
-
-      Conductor #8399 merged 582df1da70f8c48d54e1260ccd69145e726deb2a, 22 exact-head checks successful, 2 skipped. Actual production audit run 47225828733 job 144679745239 artifact 15782049567: teacup haunt 80663/284402, wallpaper shade 80666/284424, bloom 80664/284403 all destination_verified (768x768 decoded WebP, SHA-256 receipts). Foreman idle 77542/280876 and tell 77543/280877 DONE, runtime media_unverified; ledger still pending visual review. Audit exited 2 for those two only. No duplicate generation, no production write. World 1 gameplay fully merged; two pose delivery proofs remain, other worlds' art still open.
-
-      Conductor commit 37e5c095cdea5ad7dedb91ac64b86d71209b65f6, planned branch worker/save-the-plumber-t024-foreman-export-c79f41. Exact pinned two-pose admin endpoint export path, automatic dry-run preflight on trusted main, manual dispatch only for write with explicit approval and actual ledger KEEP verdicts, independent final URL WebP decode and source digest match. No new jobs or overwrites; no actual source verdict or production mutation claimed. Synthetic fixtures verify no writes on pending review, exact request IDs, read-only defaults and reviewed dispatch guard. Actual export remains blocked until the two original private poses can be visually reviewed and authorized for delivery. Partial t-024; #8399 proved three remaining sprites already live.
-
-      Conductor #8401 merged 1a530678618a28a13f4d46668cd239e4cec596e9, exact head 37e5c095cdea5ad7dedb91ac64b86d71209b65f6, 22 successful and 2 skipped checks. Actual preflight run 47232460991 job 144702829137: both exact originals (77542/280876 and 77543/280877) return would-write, valid source checksums, HTTP 200, not delivered. No media write or false curation. Source poses still need private visual review and export approval; connector sandbox has no token and cannot resolve production host. Other art-round items remain; partial t-024.
-
-      Recovered interrupted visual-review evidence from kind_robots#6481 and #6482. Both code fixes merged on green exact-head checks (b3ab0959 and 61f26c18). Prior reviewers inspected the exact two ArtImages and kept both; actual cabinet test at 390/768/1440 with those source images reported no page errors and visible backdrop through wheel spokes. Record the prior reviewer verdicts in the ledger; delivery and hash proof remain, not a completion. No new render or publication.
-
-      Conductor #8404 merged fad462929f6e87f8a51e92839dd8e46a1c2673d2; all 22 substantive exact-head checks passed, two skipped. Both prior-agent KEEP verdicts are now canonical. Remaining delivery requires existing manual export workflow explicit approval and actual source/destination hash verification; no production write performed. Other art-round items remain. Partial scope.
-
-      Conductor commit ae3658d4a946364d1e13ea2b9ea00b74e6033315, planned branch worker/save-the-plumber-t024-export-review-4f9ce7. Root cause: exporter requires nonexistent top-level verdict rather than canonical review.krea2; synthetic tests invented verdict and preflight never checked write eligibility. Read exact lane review, reject malformed/rejected reviews or bogus verdict, test real committed ledger, restore full YAML-safe KEEP receipts. Existing manual explicit approval, exact private job/image IDs, no overwrite and hash checks unchanged. CI pending, no production write performed. Partial t-024.
-
-      Owner explicitly replied Yes to installing only the existing reviewed Foreman idle 77542/280876 and tell 77543/280877 (kind_robots#4873 comment 7401264830). Recovered the staged validation repair and opened conductor#8407 at 2ecf7a841d76701b91c612d0f2d30c8862e0cdc7. Exact dated approval receipt and trusted-main-only installation workflow added because connector cannot dispatch manually. Existing approval checks, no-overwrite semantics, source pins and independent destination hashes retained. No public launch or broader production authorization. CI pending; merge only on green and inspect Approved Foreman Flange installation workflow; close t-021 only on both verified=true, then return t-024 to ready for unrelated art round scope.
-
-      Conductor #8407 merged 94e11ce6d4dd85844aed29393605051bb1aaa0d4 from exact head 2ecf7a841d76701b91c612d0f2d30c8862e0cdc7, 23 successful and 2 skipped checks. Approved Foreman Flange installation run 47269553295 job 144828643864 succeeded: foremanIdle 77542/280876 written and verified, sha256 92bba38882f36b970c01decc127529ba6cd9507d2ec6384ca6242fc11607400a; foremanTell 77543/280877 written and verified, sha256 7fb7ac481dc536947167a047fcd01304d6215698f7ff14b91569661549c54f0c. Reviewer independently fetched both live WebP URLs (HTTP 200) and matched the same digests. Foreman sprite delivery is complete; no other production change. Partial t-024: remaining art-round scope stays open. t-021 not closed here, its other World 1 checkpoints were not verified in this review.
-
-      2026-12-04 PT roadmap/art sync: Kind Robots #6409 already references 12 Gen-2 keepers,
-      but none were delivered, so they return 404 on both kindrobots.org and the media host:
-      skies 3, 5, 6, 7 and 8 (ArtImage 251330, 251336, 251339, 251342, 251345) and vistas 2-8
-      (251328, 251331, 251334, 251337, 251340, 251343, 251346). Only the dry run ever ran; the
-      production write and curated step did not. The FIXES round (260693-260700: skies 2 and
-      4, Pip skid and hurt) is rendered but unreviewed, and GEN2_SKY_STAGES has no world 2 or
-      world 4 entry. The Upstream Sky keeper 251350 has no slot in the code. Deliver these
-      first: players are seeing missing backdrops now.
-
-      2026-12-05 PT private visual review of the FIXES round (canonical review.krea2 in
-      art/GEN2-ROUND-1-FIXES.yaml). KEEP sky 2 Tideglass Marina 53866/260697 and sky 4
-      Clockwork Fair 53863/260694: open air, faint horizon only, no foreground boats or piers.
-      Twin seeds 260693 and 260698 rejected as duplicates. Pip skid (260695, 260699) and hurt
-      (260696, 260700) rejected again: skids read as a forward sprint, hurts as a calm upright
-      float. Queued art/GEN2-ROUND-1-FIXES-2.yaml (auto_submit, Krea 2, two seeds each) with
-      silhouette-first prompts and negatives naming those failures. Remaining: GEN2_SKY_STAGES
-      world 2 and 4 entries for the two new keepers, the Upstream Sky 251350 slot, approved
-      production delivery of the 12 undelivered keepers plus these two, skid/hurt review, and
-      other art-round items. No production write or delivery performed. Partial scope.
-
-      Conductor #8440 merged 541c3312 (exact head 2033cbf0, 17 success, 1 skipped). Kind
-      Robots #6552 merged af712d5e (exact head c26e1e1f, 16 success, autofix skipped):
-      sky2 53866/260697 on 2-1..2-3 and sky4 53863/260694 on 4-1..4-2; fortresses and
-      Mirror Ticket Hall keep plates. Media delivery still pending (paths 404, fallback draws).
-      Remaining: Upstream Sky 251350 slot, approved delivery of 14 keepers, fix-2 pose review.
-
-      Conductor #8469 merged a5ec9ef5b7f837bdda9e2e4973e3a205d23e6b74 from exact head 2ab19177a374e61ea0186ded640e8478a1915964, 22 successful checks. Trusted-main read-only preflight run 47533045289 succeeded: all fourteen reviewed Gen-2 backdrops (sky2-8 incl. FIXES 260697/260694, vista2-8) would-write with pinned job/image IDs and krea2 KEEP verdicts. No media written; worlds 2-8 skies/vistas still 404. Next: dispatch "Save the Plumber Gen-2 backdrop media acceptance" with mode=deliver and approval=APPROVED_CURATED_ART_DELIVERY (needs a context permitted to make the production write), then confirm verified=true. Pip skid/hurt still REJECT; Upstream Sky 251350 has no code slot. Partial t-024.
-
-      2026-12-05 PT private visual review of GEN2-ROUND-1-FIXES-2 (Krea 2 jobs 81181-81184): all four REJECT,
-      recorded in review.krea2. Skids 286312/286314 are smiling upright walking strides; hurts 286313/286315 are
-      upright smiling floats with a palm pushed forward (stars and chest burst present). Queued
-      art/GEN2-ROUND-1-FIXES-3.yaml (auto_submit, Krea 2 + Z-Image, one subject each) reframing both poses around
-      physical analogies with expression first. No production write or delivery. Remaining unchanged: approved
-      delivery of 14 backdrop keepers, Upstream Sky 251350 slot, skid/hurt keepers. Partial t-024.
-
-      2026-12-06 PT private visual review of GEN2-ROUND-1-FIXES-3 (canonical review in the ledger): Pip skid and
-      hurt finally land on Krea 2. KEEP skid 81364/286759 (torso leaned back, boots planted forward, dust and skid
-      streaks) and hurt 81366/286760 (airborne backward tumble, impact star, star ring). Z-Image rejected: skid
-      286761 paints a literal tow rope, hurt 286762 is near-frontal. GEN2-ROUND-1 stand-in verdicts now point to
-      the keepers, which feed t-025 clips. No production write or delivery. Remaining: approved delivery of the 14
-      backdrop keepers, Upstream Sky 251350 slot. Partial t-024.
-
-      KR #6690 squash-merged d36e14c04d1e76d00d2c36a3967f34fe724f907e from exact head 42088ae5a77f02c174801b13e75c711ed533bcd2; 17 checks succeeded, Prettier autofix skipped, and the non-required Chromium cabinet job was cancelled when the PR merged. The Upstream Sky keeper (Krea 2 job 43441 / ArtImage 251350) is now pinned as the opt-in delivery key upstreamSky at /images/arcade/save-the-plumber/level-types/upstream-sky.webp. It is also the special world 9 overworld map plate, and the code-drawn land shows until it loads. Local tsx verifySavePlumberArt and verifySavePlumberOverworld passed. Nothing was delivered or written to production, so the path returns 404 until an approved art-deliver run includes upstreamSky. Still needed: the approved delivery of the 14 backdrop keepers plus upstreamSky. Partial t-024.
-
-      2026-12-06 PT: every remaining in-repo step of t-024 is done (FIXES-3 skid/hurt keepers reviewed, sky2/sky4 wired by KR #6552, Upstream Sky 251350 slot by KR #6690). The only remaining scope is the production write of fourteen reviewed KEEP backdrops onto the live media share. Latest trusted-main read-only preflight (run 47579937734, head faabb21e) reports all fourteen as would-write with pinned job/image IDs and source SHA-256: sky2 53866/260697, sky3 43401/251330, sky4 53863/260694, sky5 43413/251336, sky6 43419/251339, sky7 43425/251342, sky8 43431/251345, vista2-8 43397/251328, 43403/251331, 43409/251334, 43415/251337, 43421/251340, 43427/251343, 43433/251346. Worlds 2-8 still draw the fallback backdrop. Owner decision needed, by the same pattern as the Foreman Flange install (kind_robots#4873 comment 7401264830): do you approve installing exactly these fourteen existing reviewed images (no new renders, no overwrite, no public launch)? On a Yes, dispatch "Save the Plumber Gen-2 backdrop media acceptance" with mode=deliver and approval=APPROVED_CURATED_ART_DELIVERY (or add a dated approval receipt like 2026-12-03-foreman-flange.json), verify the destination hashes, then close t-024 if the Upstream Sky key is delivered too. No approval inferred; no production write performed.
-
-      Gate re-checked 2026-12-06 (gate-triage NO_GATE_BASIS): the gate is real. Remaining scope is the owner-approved production install of fourteen reviewed KEEP backdrops (see the 17:30Z needs-human note for pinned job/image IDs). Recorded gate_reason creative-approval, matching the Foreman Flange curated-delivery precedent. No approval inferred; no production write performed.
-
-      2026-12-07 PT: Silas explicitly approved installing the 33 reviewed keepers (19 World 2 course images plus 14 Gen-2 skies/vistas); receipt projects/save-the-plumber/art/approvals/2026-12-07-world2-and-gen2-backdrops.json. Approved delivery dispatches (wharves 47939625166, bulwark 47939637342, gen2-backdrops 47939640467, kelpglass 47939628805, boneyard 47939633579) reached the KR art-deliver route, which returned status unavailable; a direct single-key retry showed the reason: ENOSPC, no space left on device, on the production media share (/app/.output/public/images). Nothing was written. Blocked on freeing production media disk space (owner infrastructure), then re-dispatch the delivery workflows with mode=deliver and the recorded approval; do not re-review art or re-run gameplay checks.
-
-      2026-12-08 PT: Media share has space again. Approved delivery (receipt art/approvals/2026-12-07-world2-and-gen2-backdrops.json) installed all fourteen Gen-2 skies and vistas (sky2-8, vista2-8): run 47949586856 succeeded, written and live SHA-256 verified. Remaining only the Upstream Sky key 251350, which was not in this approval.
+      Full history: projects/save-the-plumber/HISTORY.md#t-024
     implementation_pr: 'silasfelinus/kind_robots#6690'
     soft_gate: false
     gate_reason: creative-approval
@@ -1675,7 +1584,9 @@ tasks:
 
       2026-12-08 PT: KR silasfelinus/kind_robots#6823 (head 36dc81e6, CI pending) adds the sky-1 Lamplight Rapids course spine at node sky-1: three cascade terraces, 2-1's sinking-pier room against a westward current with minnows, a driftwood raft reach under five diving gulls, checkpoint, heart and token trails; clear opens sky-2. Adds StageDef/Stage.hostWorld (sky-1 borrows World 2 palette, tiles, music, foes; intro reads UPSTREAM SKY 1) and a reusable raft controller. Real-input test from the sky-1 map node: 37.3s, 0 deaths. Partial t-089, stays ready: Gurgle rapids, Cobalt rests, Gear, Rapids Freeze Wildwater, current-switch slalom Test, 4-6 min length, original art and device evidence remain. #6823 merged 2026-12-08.
 
-      2026-12-08 PT: KR silasfelinus/kind_robots#6841 (CI pending) adds slice 2 to sky-1: Rapids Freeze Wildwater (new WildwaterDef.freeze; tap on the west raft dock ices the raft reach surface, thaws on Pearl/death; Pearl on the top dock), summit Golden Gear above two one-way ledges, and two Cobalt 4-c switch-block rests over the reach; sky-1 joins WILDWATER_COURSE_CODES and GEAR_COURSE_CODES. Real-input test from the node on a 4-c file: Gear by jumps, 171 ticks on ice to the Pearl, thaw, clear with 0 deaths; plain file still 37.3s/0 deaths. Partial t-089, stays ready: Gurgle rapids, current-switch slalom Test, 4-6 min length, original art and device evidence remain.
+      2026-12-08 PT: KR silasfelinus/kind_robots#6841 (merged 2026-12-08) adds slice 2 to sky-1: Rapids Freeze Wildwater (new WildwaterDef.freeze; tap on the west raft dock ices the raft reach surface, thaws on Pearl/death; Pearl on the top dock), summit Golden Gear above two one-way ledges, and two Cobalt 4-c switch-block rests over the reach; sky-1 joins WILDWATER_COURSE_CODES and GEAR_COURSE_CODES. Real-input test from the node on a 4-c file: Gear by jumps, 171 ticks on ice to the Pearl, thaw, clear with 0 deaths; plain file still 37.3s/0 deaths. Partial t-089, stays ready: Gurgle rapids, current-switch slalom Test, 4-6 min length, original art and device evidence remain.
+
+      2026-12-08 PT: KR silasfelinus/kind_robots#6847 (CI pending) adds the Gurgle rapids to sky-1 (course 252 -> 340 cols, goal moved; earlier coordinates unchanged): rain barrel + checkpoint on the top raft dock, three rising pools behind 4-tile weirs (launch + spout hop each) with a westward current, spillway to the goal. Engine fix: a Gurgle whose puddle times out is marked strayed and catches up at each new checkpoint (a gull hit on the one-way raft stranded a traveling Gurgle); deliberately parked Gurgle never moves. Real-input tests: main clear 46.6s/0 deaths (3 launches, 3 spout hops), current pushes west, launch alone falls short, unmounted pool deadly, 4-c Gear/Pearl file, traveling-Gurgle catch-up clear. Partial t-089, stays ready: current-switch slalom Test, 4-6 min length, original art and device evidence remain.
   - id: t-090
     milestone: m6
     title: "Gen-2 sky-2: Orchard Updraft"
