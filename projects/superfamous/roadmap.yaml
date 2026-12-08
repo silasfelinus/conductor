@@ -271,16 +271,18 @@ tasks:
   - id: t-015
     milestone: m4
     title: "CPU personalities, difficulty and full-content balance"
-    status: claimed
+    status: review
     owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-011, t-012, t-013, t-014]
-    note: >-
+    note: |-
       CPU opponents with readable temperaments and three difficulty levels that never see hidden bids. Re-run the simulation across the full content at two, three and four players, fix runaway builds and dead cards, and update SIM-REPORT.md.
+
+      KR worker/superfamous-t-015-5a1f8c47 head 00a6eb86 adds five readable CPU temperaments, easy/normal/hard difficulty selected before starter picks, persistent validated optional journal configuration with historical classic fallback, and seat-view-only decisions. Hard evaluates public rival stats, threats and Doom incidents; no hidden bid, deck or RNG access. Added 45 complete 2/3/4-seat personality/difficulty match fixtures, paired differing hidden bid assertion, journal validation, and current browser fixture. No local execution claimed; CI pending. Return ready after merge for live-policy simulation and actual rule tuning; no balance success claimed.
     claimed_by: 20261208T0610Z-superfamous-t015-5a1f8c47
     claimed_at: '2026-12-08T06:10:00Z'
-    updated: '2026-12-08T06:10:00Z'
+    updated: '2026-12-08T06:18:00Z'
   - id: t-016
     milestone: m4
     title: "Headlines, comic narration and the final dossier"
