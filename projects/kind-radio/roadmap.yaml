@@ -56,25 +56,20 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Global header dial: station registry, route families, remembered and pinned defaults, Spotify station"
-    status: review
-    owner: null
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      kind_robots: utils/kindRadio/ (registry of 31 stations in 10 families, route-to-family tuning,
-      per-family memory, pin everywhere, Spotify helpers), stores/kindRadioStore.ts, the header dial
-      components/kind-radio/kind-radio-dial.vue beside the account hub, GET /api/kind-radio/tune
-      (signed-in, finished entries for registry stations) and GET /api/kind-radio/spotify (embed card,
-      Web API name and cover only when SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET are present). The
-      Slime City in-game dial claims the airwaves while mounted. Contract test
-      utils/scripts/verifyKindRadio.test.ts in Contract Tests. Done when merged with green checks.
+      kind_robots: utils/kindRadio/ (registry of 31 stations in 10 families, route-to-family tuning, per-family memory, pin everywhere, Spotify helpers), stores/kindRadioStore.ts, the header dial components/kind-radio/kind-radio-dial.vue beside the account hub, GET /api/kind-radio/tune
+
+      Full history: projects/kind-radio/HISTORY.md#t-003
     implementation_pr: 'silasfelinus/kind_robots#6848'
-    updated: '2026-12-08T07:40:00Z'
+    updated: '2026-12-08T08:04:24.050Z'
   - id: t-004
     milestone: m2
     title: "Generalise the radio studio to every Kind Radio family"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -87,7 +82,7 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Voice cards and radio effects for every new host"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -102,7 +97,7 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Fold the Slime City in-game dial into Kind Radio"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -116,7 +111,7 @@ tasks:
     milestone: m2
     lane: art
     title: "Station art for all 31 stations"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -129,7 +124,7 @@ tasks:
   - id: t-008
     milestone: m2
     title: "Spotify phase 2: per-family playlists and production card check"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
