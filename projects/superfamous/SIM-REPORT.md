@@ -107,3 +107,24 @@ No configuration meets more than three of eight marks. Normal baseline Generalis
 | gadget-telemetry-visor | 6182 | 0 | 0 |
 
 Telemetry Visor and Backup Suit have zero observed uses and redemptions despite thousands of acquisitions. This demonstrates policy omissions (no pre-bid gadget/merchandise choices; Normal armor cap of one), not inherently unusable cards. Other gadgets have useful observed activation, and none was redeemed. Every observed encounter choice pair has at least 5% use for each branch in this cell; this does not establish equal utility. Next policy pass [KR #6851](https://github.com/silasfelinus/kind_robots/pull/6851) targets attainable evolution before diversification, competitive bid breadth, fame after evolution, neutral trajectories, and actual gear use/redemption. Matched original/tuned comparisons at seeds 1 and 10001 distinguish reproducible changes from seed effects; keep t-015 open for evaluation, further tuning, and per-card analysis. No final balance, live deployment, or human approval claim.
+
+## Matched-seed CPU policy tuning (2026-12-08)
+
+Evidence: [KR #6851](https://github.com/silasfelinus/kind_robots/pull/6851), [Actions run 48018194944](https://github.com/silasfelinus/kind_robots/actions/runs/48018194944), exact head `08aa283cfd75ca56c1b672c36d48f91b63299fb4`; six successful jobs, 18 cells, 72,000 matches. Normal policies paired at seed blocks 1 and 10001, Hard paired at seed 1. Raw aggregates preserved in SIM-EVIDENCE-2026-12-08-TUNED-CPU.jsonl. Edition 8 rules unchanged. The original Normal seed-1 cell reproduces the earlier baseline exactly.
+
+| Difficulty / revision / seed | Specialist / generalist / engine builder / fame rusher / villain hunter win share % | Contested claims % | Comebacks % | Neutral winners % | Marks |
+| --- | --- | ---: | ---: | ---: | ---: |
+| normal / original / 1 | 1.19 / 36.29 / 2.46 / 39.30 / 20.76 | 29.45 | 27.59 | 0.03 | 2/8 |
+| normal / original / 10001 | 1.17 / 36.11 / 2.84 / 39.40 / 20.48 | 29.60 | 27.66 | 0.03 | 2/8 |
+| normal / tuned / 1 | 27.89 / 29.66 / 4.04 / 19.68 / 18.73 | 35.65 | 30.99 | 17.30 | 4/8 |
+| hard / tuned / 1 | 15.73 / 22.07 / 11.93 / 29.88 / 20.39 | 36.21 | 28.48 | 17.17 | 4/8 |
+| normal / tuned / 10001 | 29.51 / 28.74 / 4.34 / 19.08 / 18.33 | 35.68 | 31.05 | 16.55 | 4/8 |
+| hard / original / 1 | 8.16 / 24.80 / 9.78 / 36.70 / 20.56 | 37.60 | 25.50 | 0.04 | 3/8 |
+
+Tuned Normal improves Specialist from 1.19% to 27.89% (second seed 1.17% to 29.51%), Generalist form-two from 2.94% to 100% (second seed 2.91% to 100%), and contested claims from 29.45% to 35.65% (second seed 29.60% to 35.68%). Comebacks exceed 30% in both tuned Normal cells. Neutral winner share improves from 0.03% to 17.30%/16.55%, not yet the 20% mark. Tuned Normal and Hard pass four of eight marks, compared with two and three respectively in original seed-1 cells. Form-three attainment overshoots for most policies and Engine Builder still wins too rarely (4.04%/4.34% Normal, 11.93% Hard). Four-seat villain-first remains zero. Do not confuse successful CI with achieving all numerical targets.
+
+### Gadget use
+
+Four-seat Normal seed-1 tuned Telemetry Visor: 5,766 acquisitions, 923 activations and 3,061 redemptions; Backup Suit: 5,869 acquisitions, 1,404 activations and 3,375 redemptions. Both were unused in the matched original cell. Seed 10001 reproduces usage: Visor 884 activations and 3,162 redemptions of 5,814 acquisitions; Suit 1,524 activations and 3,347 redemptions of 5,820. These count card transactions, not unique players. Neither card needs a speculative buff to make its existing effect usable.
+
+Next: target Engine Builder's conversion of resources into Renown, preserve viable alternatives to a single strong attribute, and test meaningful antagonist pressure with bounded recovery. Do not add unrestricted growth or Training fame, rejected in the previous report. Final adversarial validation remains t-024; no human approval or deployment claim.
