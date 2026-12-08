@@ -195,7 +195,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Build solo roguelite progression"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-008, t-011]
@@ -221,7 +221,9 @@ tasks:
       KR head 74590590e971ff66695542d6c9d92bb9a3c0d847 versions solo-specific asymmetric encounter positions and defensive six/eight/ten-card opponent decks, retaining real CPU, scenarios, objectives and limits. V1 journals still replay with original encounter/deck setup; tests cover legacy and new replay. Matrix now uses the player's actual hand for tactical mate/card moves. CI pending; inspect six terminal receipts before closure. No production changes.
 
       KR #6889 merged 21b2f6e7695e0f8b312b2cdb35fd4b84886655ae, all twelve premerge workflows passed. Matrix 48160636724 proves five complete solo route victories with replay/rewards/retry, including all three bosses; Ashen bold Iron Oath stalemated in nine plies. Several wins were one-move mates, so balance remains provisional. Preserve witnesses, improve Iron Oath and retain actual card-aware CPU. Return ready.
-    updated: '2026-12-08T22:08:00Z'
+
+      KR head 89254cebb883caa5cfe4db9f69facee3a75eac61 promotes the six-route diagnostic to a mandatory full-boss victory regression, avoids known terminal draws and probes bounded two-turn Iron Oath continuations against actual deterministic CPU replies. No encounter, journal or production rule change. Verify six actual wins before closure; final difficulty polish belongs to full QA. CI pending.
+    updated: '2026-12-08T22:11:00Z'
     owner: worker
     claimed_by: 20261208T220800Z-checkmate-chaos-t012-f8d27b1c
     claimed_at: '2026-12-08T22:08:00Z'
