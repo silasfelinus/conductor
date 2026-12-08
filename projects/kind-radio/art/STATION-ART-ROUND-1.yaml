@@ -1,0 +1,513 @@
+# Kind Radio station art, round 1 (kind-radio t-007), Silas 2026-12-08 PT on the dial screenshot:
+# "Don't know why it's so hard to get an art first design, these radio stations and worlds need images."
+# One square painted card per station (31) and one wide world banner per family (10). Public site
+# chrome for every listener, signed in or not. Bound in kind_robots utils/kindRadio/art.ts by ArtImage
+# id (served from /api/art/images/<id>/file); the dial keeps its gradient tile until an id is bound.
+# Canon hosts from existing games (Slime City crews, the Superfamous roster, MONSTRIQUE) are shown by
+# their world, booth and props rather than a guessed face, so no card contradicts a character sheet.
+round: kind-radio-station-art-1
+project_slug: kind-radio
+designer: Kind Radio station art
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 100
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: kind-fm
+  entity: station
+  title: KIND FM
+  size: 1024x1024
+  seed: 88801
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, scary
+  prompt_prose: A cosy hand-built robot radio studio at golden hour, a small round friendly robot with big glowing
+    teal eyes leaning into a vintage ribbon microphone, a folded white mosquito bed net draped like bunting over
+    the mixing desk, potted ferns, warm lamp light, a window onto a sunset town with a tall radio mast blinking
+    softly. Painted station art, rich storybook brushwork, warm apricot, teal and cream palette, inviting and gentle.
+  jobs:
+    krea2: 81954
+- key: kind-spotify
+  entity: station
+  title: Kind Robots on Spotify
+  size: 1024x1024
+  seed: 88802
+  negative: text, letters, numbers, watermark, logo, brand mark, interface, photorealism, collage, borders
+  prompt_prose: A little record-shop listening booth at night lit by a soft green glow, oversized padded headphones
+    resting on a stack of colourful vinyl sleeves, a tiny curious robot hand reaching to drop the needle, swirling
+    sound waves rising like ribbons of light, a beanbag and a mug of cocoa beside the turntable. Painted station
+    art, rich storybook brushwork, deep green, charcoal and warm gold palette, relaxed late-night mood.
+  jobs:
+    krea2: 81955
+- key: kslm
+  entity: station
+  title: KSLM The Ooze
+  size: 1024x1024
+  seed: 88803
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: A punk rock radio station built into a dripping storm drain under a neon city, a battered chrome
+    microphone wrapped in glowing green slime, stacks of amplifiers covered in band stickers, sludge waterfalls
+    lit acid green and hot pink, a crooked antenna poking up through a manhole into the rainy night above. Painted
+    station art, grimy comic-book brushwork, toxic green, magenta and black palette, loud and rebellious.
+  jobs:
+    krea2: 81956
+- key: big-top
+  entity: station
+  title: Big Top Pirate FM
+  size: 1024x1024
+  seed: 88804
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, clown faces
+  prompt_prose: A pirate radio rig smuggled inside a patched circus big top at midnight, a jury-rigged transmitter
+    made from a calliope, trapeze ropes and fairy lights strung to a bent antenna through the canvas roof, glitter
+    confetti and torn ticket stubs drifting, a spotlight hitting a sequined microphone on a barrel. Painted station
+    art, theatrical punk brushwork, crimson, gold and electric violet palette, glamorous chaos.
+  jobs:
+    krea2: 81957
+- key: the-ledger
+  entity: station
+  title: WMEAT The Ledger
+  size: 1024x1024
+  seed: 88805
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, blood
+  prompt_prose: A cathedral-like boardroom broadcasting booth carved from black marble, hundreds of melting candles
+    on brass stands, an enormous open ledger book glowing gold on a lectern beside an antique gilded microphone,
+    pipe organ tubes rising into darkness, velvet curtains and stained-glass windows showing stock tickers. Painted
+    station art, baroque oil brushwork, oxblood, black and gilt palette, solemn and sinister corporate menace.
+  jobs:
+    krea2: 81958
+- key: dead-air
+  entity: station
+  title: Undertow Frequency
+  size: 1024x1024
+  seed: 88806
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, faces
+  prompt_prose: A lonely numbers-station receiver half sunk in a flooded sewer tunnel, an old valve radio glowing
+    pale blue on a floating crate, coiled cables trailing into black water, reflections rippling in rings, a single
+    dangling bulb, faint ghostly sound waves rising like mist from the water's surface. Painted station art, moody
+    watercolour brushwork, deep teal, slate and sickly cyan palette, melancholy and eerie.
+  jobs:
+    krea2: 81959
+- key: union-radio
+  entity: station
+  title: Foundry Union Radio
+  size: 1024x1024
+  seed: 88807
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: A rough radio booth welded together on a foundry catwalk, a dented steel microphone on a chain,
+    molten metal pouring in glowing orange arcs below, sparks showering past riveted girders, work gloves, hard
+    hats and a lunch pail on the mixing desk, a protest banner of plain cloth hung from the rail. Painted station
+    art, heavy industrial brushwork, furnace orange, soot black and steel blue palette, defiant and proud.
+  jobs:
+    krea2: 81960
+- key: purr-fm
+  entity: station
+  title: Purr FM
+  size: 1024x1024
+  seed: 88808
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: A pop-punk rooftop radio shack in a neon high-rise district, a cat-ear shaped microphone on a tangle
+    of fairy lights, cushions and scratching posts around the console, a ball of yarn unravelling across the cables,
+    nine paper lanterns glowing against a candy-coloured night skyline with cat-shaped satellite dishes. Painted
+    station art, bright comic brushwork, bubblegum pink, mint and violet palette, playful attitude.
+  jobs:
+    krea2: 81961
+- key: monstrique-decades
+  entity: station
+  title: WMON Seven Decades of Screams
+  size: 1024x1024
+  seed: 88809
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, men
+  prompt_prose: A haunted record archive vault, towering shelves of vinyl sleeves arranged by era from sixties surf
+    to modern idol pop, a gothic jukebox glowing purple in the centre, a candelabra and a vintage broadcast microphone
+    shaped like a bat, cobwebs over gold records, a full moon through a round window. Painted station art, retro
+    horror brushwork, midnight purple, bone white and gold palette, glamorous and spooky.
+  jobs:
+    krea2: 81962
+- key: monstrique-losers-lounge
+  entity: station
+  title: The Losers' Lounge
+  size: 1024x1024
+  seed: 88810
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, men
+  prompt_prose: A shabby backstage lounge for forgotten monster girl singers, a lukewarm hot tub steaming faintly
+    beside a dusty torch-song microphone, rejected album covers pinned crooked to the wall, a mad-science beaker
+    bubbling on a side table, swamp moss creeping in through a cracked window. Painted station art, wistful pulp
+    brushwork, faded teal, swamp green and smoky rose palette, bittersweet humour.
+  jobs:
+    krea2: 81963
+- key: monstrique-drive-in
+  entity: station
+  title: Drive-In Spook Show
+  size: 1024x1024
+  seed: 88811
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, men
+  prompt_prose: A foggy midnight drive-in theatre, a giant screen glowing with a flickering monster silhouette,
+    rows of vintage finned cars with their headlights off, a concession stand shaped like a grinning pumpkin, a
+    projector beam cutting through the mist, a speaker post on a pole in the foreground. Painted station art, fifties
+    B-movie brushwork, sickly green, orange and inky blue palette, campy and creepy.
+  jobs:
+    krea2: 81964
+- key: monstrique-con-floor
+  entity: station
+  title: Con Floor Live
+  size: 1024x1024
+  seed: 88812
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, men
+  prompt_prose: A bustling convention hall broadcast booth seen from above, folding tables piled with monster girl
+    merchandise, lanyards and badge holders tangled on the desk, a long autograph line snaking past velvet ropes,
+    cosplay wings and tails in the crowd, a podcast microphone and a stack of legal notices. Painted station art,
+    lively cartoon brushwork, convention carpet teal, magenta and buttery yellow palette, gossipy energy.
+  jobs:
+    krea2: 81965
+- key: kdst-dust-devil
+  entity: station
+  title: KDST Dust Devil
+  size: 1024x1024
+  seed: 88813
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: A one-eyed vulture preacher in a dusty black frock coat and wide-brimmed hat perched behind a rusted
+    desert radio transmitter, a cracked water tower behind him, a whirling dust devil on the horizon at blood-orange
+    sunset, tumbleweeds and cow skulls bleached white, a bent antenna strung with tin cans. Painted station art,
+    spaghetti western brushwork, burnt orange, ochre and dusty teal palette, wry and weird.
+  jobs:
+    krea2: 81966
+- key: bell-town-vs-storm-crows
+  entity: station
+  title: Bell Town vs. the Storm Crows
+  size: 1024x1024
+  seed: 88814
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: Two rival frontier broadcasters sharing one microphone across a splintered table in a desert saloon,
+    on the left a stout bell-ringer with a big brass bell slung on his back, on the right a ragged raider in a black
+    crow-feather cloak and goggles, storm clouds and lightning through the window behind, spilled water cups between
+    them. Painted station art, comic western brushwork, brass gold and storm grey palette.
+  jobs:
+    krea2: 81967
+- key: ronin-hour
+  entity: station
+  title: The Ronin Hour
+  size: 1024x1024
+  seed: 88815
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, blood
+  prompt_prose: A lone wanderer in a straw hat and travel-worn cloak seated cross-legged before an old wooden radio
+    on a desert ridge at dusk, a bamboo flute and a sheathed sword laid beside him, a lone saguaro and a crooked
+    torii-shaped gate of weathered timber against a huge pale moon, wind lifting red dust. Painted station art,
+    sumi ink meets western brushwork, ink black, rust red and moonlit cream palette, patient stillness.
+  jobs:
+    krea2: 81968
+- key: swap-meet-salvage
+  entity: station
+  title: Swap Meet Salvage Radio
+  size: 1024x1024
+  seed: 88816
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: A cheerful junk-market stall in a wasteland bazaar, an armadillo auctioneer in a striped vest pounding
+    a gavel on a crate beside a salvaged jukebox radio, heaps of hubcaps, teapots, gas masks and toasters for sale,
+    patchwork parasols shading the aisles, a bounty board pinned with sketched outlaw portraits. Painted station
+    art, sunny retro-apocalypse brushwork, faded turquoise, rust and sunflower yellow palette.
+  jobs:
+    krea2: 81969
+- key: quarter-pocket
+  entity: station
+  title: WKRA Quarter Pocket
+  size: 1024x1024
+  seed: 88817
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, people
+  prompt_prose: The inside of a 1985 shopping mall arcade, rows of glowing upright cabinets with bright joysticks,
+    a change machine and a roll of quarters spilling across purple patterned carpet, a boombox on top of a cabinet
+    blasting neon sound waves, the mall fountain and potted palms visible through the arcade doors. Painted station
+    art, eighties airbrush brushwork, hot magenta, electric cyan and sunset orange palette, nostalgic.
+  jobs:
+    krea2: 81970
+- key: attract-mode
+  entity: station
+  title: Attract Mode
+  size: 1024x1024
+  seed: 88818
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, people
+  prompt_prose: One lone arcade cabinet glowing in an empty dark hall after closing time, its screen casting blocky
+    pixel light in rainbow squares across the floor, a single coin balanced on the control panel, faint synthwave
+    grid lines fading into the shadows, other cabinets asleep under dust covers. Painted station art, dreamy airbrush
+    brushwork, deep indigo, neon pink and pixel green palette, quiet and hypnotic.
+  jobs:
+    krea2: 81971
+- key: clog-radio
+  entity: station
+  title: WCLG Clog Radio
+  size: 1024x1024
+  seed: 88819
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, mushrooms
+  prompt_prose: A storybook castle dungeon turned call-in radio studio, an old rotary telephone on a stone desk
+    with its cord running through a barred window, a dripping copper pipe and a big wrench hung on the wall, a golden
+    microphone wrapped in plumber's tape, glowing green sewer water pooling under the door. Painted station art,
+    warm storybook platformer brushwork, brick red, copper and pipe green palette, cheeky and bright.
+  jobs:
+    krea2: 81972
+- key: prism-barrage
+  entity: station
+  title: Prism Barrage FM
+  size: 1024x1024
+  seed: 88820
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: The cockpit of a sleek pastel starfighter racing through a storm of glowing rainbow bullets, sparkling
+    heart-shaped shots and crystal stars streaking past the canopy, a small cat-eared co-pilot console with a microphone
+    and blinking dials, a mothership of pink chrome looming in the distance. Painted station art, glossy anime space
+    brushwork, rainbow pastel, starry navy and pearl palette, euphoric speed.
+  jobs:
+    krea2: 81973
+- key: radio-free-couch
+  entity: station
+  title: Radio Free Couch
+  size: 1024x1024
+  seed: 88821
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: A worn floral living-room sofa floating alone in deep space between two spiral galaxies, a desk
+    lamp and a standing microphone plugged into nothing, a lost sock, a teacup and a towel drifting past, a tiny
+    satellite dish duct-taped to the armrest, distant planets shaped like teapots. Painted station art, whimsical
+    retro science-fiction brushwork, cosmic violet, mustard and teal palette, absurd and serene.
+  jobs:
+    krea2: 81974
+- key: light-lag-40
+  entity: station
+  title: Light-Lag Top 40
+  size: 1024x1024
+  seed: 88822
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: A shimmering alien DJ made of glowing pink gas spinning records on a tiny moon, an enormous radio
+    telescope dish behind it pointed at a faraway blue planet, beams of old music travelling as visible rings of
+    light across the starfield, a disco ball orbiting like a satellite. Painted station art, seventies space-pop
+    brushwork, nebula pink, ultramarine and silver palette, funky and cosmic.
+  jobs:
+    krea2: 81975
+- key: fame-fm
+  entity: station
+  title: FAME FM
+  size: 1024x1024
+  seed: 88823
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, faces
+  prompt_prose: A gleaming broadcasting tower above a superhero city at night, searchlights sweeping the clouds,
+    a glowing star-shaped microphone on a rooftop stage with velvet ropes and a red carpet, a battered busker's
+    guitar case left open on the pavement far below with a few coins inside. Painted station art, golden-age comic
+    brushwork, spotlight gold, royal blue and scarlet palette, glamorous with a hint of humility.
+  jobs:
+    krea2: 81976
+- key: juniper-after-dark
+  entity: station
+  title: Juniper After Dark
+  size: 1024x1024
+  seed: 88824
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, faces
+  prompt_prose: A velvet late-night call-in studio lit by candles and a lava lamp, a crystal ball glowing violet
+    beside a vintage telephone switchboard with tangled cords, drifting translucent thought bubbles filling the
+    air above the console, tarot-like painted cards scattered across the desk, rain on a city window. Painted station
+    art, mysterious noir brushwork, plum, violet and smoky gold palette, knowing and intimate.
+  jobs:
+    krea2: 81977
+- key: granny-mayhem
+  entity: station
+  title: Granny Mayhem's Risk-Free Hour
+  size: 1024x1024
+  seed: 88825
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, faces
+  prompt_prose: A cosy grandmother's parlour radio studio with lace doilies, knitting needles and a plate of cookies
+    beside a pastel microphone, while out the window behind her armchair a runaway safe falls past, a fire hydrant
+    sprays and a small meteor streaks toward the rooftops, a fire extinguisher tucked in her knitting basket. Painted
+    station art, sunny cartoon brushwork, pastel lavender, mint and peach palette, deadpan chaos.
+  jobs:
+    krea2: 81978
+- key: empty-room-cabaret
+  entity: station
+  title: Remy's Empty Room Cabaret
+  size: 1024x1024
+  seed: 88826
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, faces
+  prompt_prose: A grand art-deco lounge stage under a single spotlight, a velvet curtain, a top hat with a white
+    rabbit peeking out, a magician's wand and a vintage microphone, dozens of empty round tables with tiny lamps,
+    a lone waiter polishing a glass at the back, playing cards fluttering through the air. Painted station art,
+    smoky jazz-age brushwork, burgundy, champagne gold and midnight teal palette, wistful villain glamour.
+  jobs:
+    krea2: 81979
+- key: chaos-classic
+  entity: station
+  title: Classic Radio
+  size: 1024x1024
+  seed: 88827
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: A hushed candlelit library where a chess game has gone on for centuries, a marble chessboard with
+    dust gathered on the waiting pieces, a harpsichord in the corner, an antique brass microphone on a silk cushion,
+    cobwebs on a grandfather clock, tall windows framing an autumn garden. Painted station art, classical oil brushwork,
+    walnut brown, ivory and deep green palette, quiet and timeless.
+  jobs:
+    krea2: 81980
+- key: chaos-960
+  entity: station
+  title: 960 Shuffle
+  size: 1024x1024
+  seed: 88828
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: A jazz club stage where chess pieces play the instruments, a knight on saxophone, a rook on double
+    bass, a bishop at the piano, all tumbling and swapping places mid-song in a swirl of motion lines, a chessboard
+    dance floor tilting playfully, a disco spotlight in shifting colours. Painted station art, loose jazz-club brushwork,
+    cobalt, tangerine and cream palette, joyful randomness.
+  jobs:
+    krea2: 81981
+- key: chaos-constructed
+  entity: station
+  title: Constructed Beats
+  size: 1024x1024
+  seed: 88829
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: A hip-hop producer's bedroom studio with a turntable, a beat machine and big speakers, a fan of
+    sixty painted playing cards pinned across the wall in neat rows, a gold chess king pendant hanging on the desk
+    lamp, a stack of card sleeves and a notebook full of scribbled diagrams. Painted station art, urban graffiti
+    brushwork, purple, gold and concrete grey palette, confident swagger.
+  jobs:
+    krea2: 81982
+- key: chaos-draft
+  entity: station
+  title: Draft Day Radio
+  size: 1024x1024
+  seed: 88830
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: A sports-talk broadcast desk at a packed draft night, two empty swivel chairs and headset microphones,
+    a giant draft board covered in painted chess-piece cards, confetti cannons primed, a trophy shaped like a pawn
+    under a spotlight, a tangle of trade rumour notes taped to the monitors. Painted station art, bold sports broadcast
+    brushwork, stadium blue, white and electric orange palette, hype energy.
+  jobs:
+    krea2: 81983
+- key: chaos-adventures
+  entity: station
+  title: The Doomed Run
+  size: 1024x1024
+  seed: 88831
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, blood
+  prompt_prose: A heroic chess knight piece the size of a horse charging up a crumbling mountain path toward a dragon-shaped
+    storm, a bard with a lute and a flowing cape singing from a rock ledge beside a standing microphone, lightning
+    splitting the sky, a trail of fallen pawns bravely marching behind. Painted station art, epic power-metal album
+    brushwork, thunder purple, steel silver and fire orange palette, gloriously doomed.
+  jobs:
+    krea2: 81984
+- key: world-house
+  entity: world
+  title: Kind Robots radio world
+  size: 1344x768
+  seed: 88901
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: Wide painted panorama of a gentle hillside town where friendly robots tend gardens and paint murals
+    at dawn, a tall red and white radio mast on the hilltop broadcasting soft rings of golden light across the rooftops,
+    kites, solar panels and laundry lines, mosquito nets hung like sails on porches. World banner art, warm storybook
+    brushwork, apricot, sky blue and leaf green palette, hopeful and kind.
+  jobs:
+    krea2: 81985
+- key: world-slime-city
+  entity: world
+  title: Slime City radio world
+  size: 1344x768
+  seed: 88902
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: Wide painted panorama of a neon punk megacity at night seen from the gutter up, glowing green slime
+    oozing from storm drains, a circus tent, a smoking foundry, a marble corporate tower and catwalk rooftops all
+    crowned with crooked antennas beaming coloured radio waves into acid rain clouds. World banner art, grimy comic
+    brushwork, toxic green, magenta and black palette, loud and alive.
+  jobs:
+    krea2: 81986
+- key: world-monstrique
+  entity: world
+  title: MONSTRIQUE radio world
+  size: 1344x768
+  seed: 88903
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, men
+  prompt_prose: Wide painted panorama of a gothic Hollywood hillside under a giant full moon, a haunted mansion
+    recording studio with glowing purple windows, a misty drive-in screen and a convention centre lit like a jack-o-lantern
+    below, bats swirling around a towering radio spire shaped like a fang. World banner art, retro horror glam brushwork,
+    midnight purple, moonlit silver and pumpkin orange palette, spooky showbiz.
+  jobs:
+    krea2: 81987
+- key: world-zuzu
+  entity: world
+  title: Zuzu Frontier radio world
+  size: 1344x768
+  seed: 88904
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: Wide painted panorama of a Weird West wasteland at sunset, a frontier town of salvaged sheet metal
+    with a huge brass bell in its tower, storm crow raiders on the ridge under dark thunderheads, a lone rusted
+    radio tower humming between them, dust devils, mesas and a cracked dry riverbed glowing orange. World banner
+    art, spaghetti western brushwork, blood orange, ochre and storm grey palette, tense standoff.
+  jobs:
+    krea2: 81988
+- key: world-arcade
+  entity: world
+  title: Kind Arcade radio world
+  size: 1344x768
+  seed: 88905
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, people
+  prompt_prose: Wide painted panorama of a 1985 shopping mall at night seen from the food court balcony, a glowing
+    video arcade entrance pouring neon light across the tiled floor, a fountain with coins, escalators, potted palms
+    and a cassette shop, a synthwave sunset painted on the skylight. World banner art, eighties airbrush brushwork,
+    hot pink, cyan and chrome palette, nostalgic wonder.
+  jobs:
+    krea2: 81989
+- key: world-save-the-plumber
+  entity: world
+  title: Save the Plumber radio world
+  size: 1344x768
+  seed: 88906
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, mushrooms
+  prompt_prose: Wide painted panorama of a storybook platformer kingdom, eight floating islands each a different
+    world, a lantern orchard, a tidal drydock, a sandy desert and a candy cloud castle, all linked by giant copper
+    pipes, a lonely dark castle tower on the far peak where a plumber is held, rainbow skies. World banner art,
+    warm storybook platformer brushwork, sky blue, brick red and pipe green palette, adventurous.
+  jobs:
+    krea2: 81990
+- key: world-space-princess
+  entity: world
+  title: Rainbow Space Princess radio world
+  size: 1344x768
+  seed: 88907
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: Wide painted panorama of a pastel starfleet in formation above a candy-coloured planet with rings,
+    a giant mothership of pink chrome and crystal spires broadcasting rainbow beams, sparkling bullet patterns blooming
+    like fireworks across the starfield, tiny cat-eared fighters darting through. World banner art, glossy anime
+    space brushwork, rainbow pastel, starry navy and pearl palette, dazzling and suspiciously cheerful.
+  jobs:
+    krea2: 81991
+- key: world-space-couch
+  entity: world
+  title: Space Couch radio world
+  size: 1344x768
+  seed: 88908
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: Wide painted panorama of the far end of the galaxy, a cosy spaceship shaped like a living room with
+    a sofa in its bay window drifting past teapot-shaped planets, a whale swimming through a nebula, bureaucratic
+    space stations stacked like filing cabinets, a radio antenna trailing a towel like a flag. World banner art,
+    whimsical retro science-fiction brushwork, cosmic violet, mustard and teal palette, absurd and peaceful.
+  jobs:
+    krea2: 81992
+- key: world-superfamous
+  entity: world
+  title: Superfamous radio world
+  size: 1344x768
+  seed: 88909
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore, faces
+  prompt_prose: Wide painted panorama of a superhero city skyline at dusk, a gleaming broadcasting tower crowned
+    by a glowing star, giant billboards with blank bright panels, searchlights criss-crossing the clouds, rooftop
+    gardens, a lounge with a neon awning and a cosy grandmother's cottage squeezed between skyscrapers. World banner
+    art, golden-age comic brushwork, spotlight gold, royal blue and scarlet palette, celebrity fever.
+  jobs:
+    krea2: 81993
+- key: world-checkmate-chaos
+  entity: world
+  title: Checkmate Chaos radio world
+  size: 1344x768
+  seed: 88910
+  negative: text, letters, numbers, watermark, logo, interface, photorealism, collage, borders, gore
+  prompt_prose: Wide painted panorama of a vast chessboard landscape stretching to the horizon, giant pieces as
+    buildings, a castle rook lighthouse, a bishop cathedral and a knight windmill, playing cards fluttering like
+    birds over the squares, a misty mountain path for adventurers and a stadium for draft night in the distance.
+    World banner art, storybook strategy brushwork, ivory, ebony and royal violet palette, playful grandeur.
+  jobs:
+    krea2: 81994
