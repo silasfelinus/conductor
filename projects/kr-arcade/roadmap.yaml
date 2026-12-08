@@ -2595,7 +2595,7 @@ tasks:
       zigzag, katana hilt over the RIGHT shoulder; never mirror a frame that flips the katana.
   - id: t-163
     milestone: m9
-    title: "Arcade save sync: per-user save slots on the server for long campaigns"
+    title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
     status: review
     owner: worker
     claimed_by: 20261208T0928Z-kr-arcade-t163-9c5e41b2
@@ -2615,6 +2615,8 @@ tasks:
       KR #6836 merged 755a3b47bba7a2b17cac0473dd14ecab189ca58b; final head 74f2420466111d8e02a88d9674bc0c137824d68c all 16 substantive workflows passed and branch janitor passed. Scoped Rainbow/Ghost checkpoint sync, offline and revision conflict handling, and tombstones delivered. Remaining t-163 acceptance: Ghost three actual selectable slots (t-160) and cross-slot integration, Rainbow per-slot Hangar metadata remains device-local. No duplicate backend or client sync work needed.
 
       KR worker/kr-arcade-t163-rainbow-ghost-9c5e41b2 at 8413e5be3cbf02587cdecd8e3fc86aface13e9c9 integrates account-scoped per-slot Rainbow Hangar keys and Ghost Trail slot selection in the shared cabinet, with revisioned save and erase tests. Existing unscoped Hangar preferences remain guest-only; no database migration. Fresh CI required. Full catalog-wide acceptance remains after this slice.
+
+      OWNER SCOPE 2026-12-08 PT: cross-device saves are mandatory for all games, including every existing Arcade cabinet. Extend this task, not the recurring cabinet factory. Audit the fixed existing catalog against server codecs, account cache ownership, save/restore bindings and persistent progress keys; adopt the existing shared account infrastructure for missing coverage, not a new parallel save service. Include campaign checkpoints/slots, permanent unlocks, collections/mastery and saved settings where applicable, with explicit guest/offline fallback and account isolation. Score-only cabinets need account-backed earned records/preferences, not invented campaigns. Existing special-case routes for Plumber, Spectrum, Rainbow and Ghost are reusable; Rainbow Hangar metadata and Ghost slot selection remain actionable. Verify cross-device restore, revision conflicts, reconnect, explicit reset and account switching in automated tests, then close on finite catalog coverage. No automatic deployment or production data changes.
 
   - id: t-164
     milestone: m10
