@@ -251,3 +251,43 @@ KR head 89bd4ee1f39e9a076ed88bc5883310f6412d87f9 adds four-viewport Chromium col
 
 KR #6838 merged a1df2e4cf4b82285835c34f1dc804247178359ff after all nine exact-head workflows passed. Chromium job 147257958665 confirms all four viewport collection fixtures against real transaction service, isolated CAS table, lost receipt recovery, duplicate sale, account isolation. Core collection, rarity, booster, starter and protected sales complete; trusted gameplay/quest reward sources remain t-018 and final live QA t-021. Existing collection-derived awards and account CAS remain authoritative. No production writes.
 <!-- note:end t-023 -->
+
+## t-013 — Implement story and puzzle play
+
+<!-- note:begin t-013 -->
+Validated best-move or multi-solution objectives, partial positions, custom win conditions, narrative pacing, clear tutorials and hints, no assumption of full starting board. Test each authored encounter.
+
+KR commit b942c587a34067d14bd8a6d42417c1bfcede2d51 implements authoritative objective resolution for 15 authored encounters and six extra card puzzles, legal solution hints, CPU turns, replay, pact branches and four ending states. Added CI for 12 puzzle solutions, all 15 encounter openings and six routes. Partial t-013: graphical story/puzzle console, all full battle completions and rendered QA remain. No production release.
+
+Story and puzzle adapter merged afb86cbb27865b321548d9c40ec7758133f5576f; nine premerge checks passed. Narrative console and full scenario battle testing remain.
+
+KR commit f016ad332e2423731115bbcee1ab5c975627a235 wires three worlds, six pact choices and twelve tactical puzzles into private launcher, real legal board turns, card targets, promotion, mandatory placement, hints, free retry, ending plates and separate in-memory resume. Existing cancellable CPU worker extended for scenario-only replies. Shared choice-hand contract updated; CI, full scenario completion and rendered QA remain. No production deployment or persistent rewards.
+
+KR #6707 merged 2d2614a161dfb9a121be4ee81615471b61b8e88b after all ten exact-head workflows passed. Private campaign/puzzle console now integrated. Full scenario battle completion tests and device verification remain.
+
+KR commit e0590a8b8d3d6acac8ff1d750de99f4e40ebb804 extends the existing engine CI fixture through terminal outcomes for all nine authored checkmate battles, checks authoritative result, replay, ply progression, immutable history and rejection of post-terminal turns. Uses actual authored CPU opening reply and bounded easy play thereafter; not a proof of victory or rendered/device QA. Partial t-013, return ready after green merge. No deployment.
+
+KR #6719 merged 35ed3ce29d1ac24d6aa9786460214abdfdbd313b after all nine exact-head workflows and branch janitor passed. Nine full authored battles reach verified terminal outcomes and replay. Victory-route proof and rendered device QA remain.
+
+KR commit 806d4b9292b469ef4813087e031e9bc0060bbb01 adds campaign battle move suggestions, remaining half-move limits, cardless battle CPU terminal-aware scoring and correct resumed world identity. Tests exercise legal advice for all nine battles and mate-in-one across three CPU difficulties. Puzzle hints remain exact; battle advice explicitly heuristic. No change to hidden-hand CPU evaluation. Victory-route proof and rendered QA remain; return ready after green merge.
+
+KR #6756 merged b4fd7d51df465e1c15d9c8ee74e110252da9bd30. Nine workflows passed; campaign suggestions, correct resume and cardless mate-aware CPU delivered. Victory-route proof and rendered QA remain.
+
+Reviewed engine CI job 146524479127 from run 47788465595: all nine authored battle smoke simulations ended in failure (eight ply-limit outcomes and one draw). This establishes legal terminal/replay coverage, not victory reachability against the authored CPU. No story code changed in this session; retain victory-route proof and rendered device QA. Repaired the independent t-006 invitation route CI failure in KR #6792 instead; returning this claim to ready.
+
+KR commit 200ea1652068848a8e3213a636bc66d272bb27af adds a Chromium workflow mounting the real story console and shared choice hand, actual store/engine, synthetic artwork bytes only, exercising all twelve puzzle solutions and entering all six campaign branches via visible controls at four viewport sizes. Captures screenshots and result matrix. CI has not run; no full-battle victory or delivered artwork proof. Partial t-013; return ready after verified merge.
+
+KR #6798 merged 343b966cab44c8f5be9c655fe331f449661e4092 after nine exact-head workflows including Checkmate Chaos story browser and branch janitor passed. Browser fixture covers twelve puzzle solutions and six campaign branch entries at four viewport sizes with synthetic artwork. Full battle victory proof and live delivered-art verification remain. Return ready.
+
+KR commit c7e89ce07cb37a8919d15b63ab5bce198a6d951c improves battle advice by ranking every legal underlying move and its best pawn placement, exact mate checks, bounded opponent replies, endgame king pressure and repeat-move penalties. Authored opponent policy unchanged. Adds Royal Shelter simulation using actual authored CPU for every opposing turn, replay assertion and result diagnostic; no unverified victory claim. Remaining all-battle victory proof and live delivered-art QA. Return ready after green merge.
+
+KR #6810 merged 0ec17ff45b7697b3aaa70fe8d2726612bc3dcd68 after ten exact-head workflows passed. Engine job 147114393475 logged Royal Shelter success in 43 half-moves against actual authored CPU; replay verified. Eight other battles and live art verification remain. Return ready.
+
+KR head 253d3bbf24376a9691e03101711b9d7ac9e85f3d makes campaign advice draw-aware and adds independent three-world CI matrix playing all nine battles against actual authored CPU, replaying terminal receipts through six story routes. Royal Shelter prior victory is a required regression, other results are diagnostic until victory demonstrated. CI pending; no claims of new victories yet. Return ready after verified merge.
+
+Kind Robots #6843 merged as 47e9d1c3c8442bdbe3fb11f1f59e395add3e7963 after all final-head workflows passed. Draw-aware advice and the three-world victory matrix landed. Review diagnostic outcomes and improve failed routes before closure.
+
+KR head 6c47944ab19a187a9583d02ccd0a120aabecbf48 tunes exactly four failed campaign openings from #6843 diagnostic logs: Glitter Dare, Iron Oath, High Roller and Sugar Crown. Retains scenarios, CPU difficulties, ply limits and checkmate objectives; adds player material and reduces pawn crowding in the two spawn scenarios. All five previously demonstrated victories are now required regressions. CI pending; inspect all nine results and six route endings before closure. No production writes.
+
+KR #6850 merged 65ee16c08a57c1e0a2eb328da59ea90b162c9745 after twelve exact-head workflows passed. Campaign matrix jobs 147308445321, 147308445584 and 147308445753 confirm nine victories versus actual authored CPU, exact replay and all six complete story routes reach victory. Half-moves: royal-shelter 43, glitter-dare 13, sugar-crown 21, ember-vigil 25, iron-oath 3, iron-judgment 35, house-insurance 25, high-roller 75, final-spin 63. Earlier Chromium tested 12 puzzles and six branches across four viewports. Iron Oath is provisionally easy; human balance feedback and live asset/device QA belong to t-020/t-021, not unfinished story mechanics. No release.
+<!-- note:end t-013 -->
