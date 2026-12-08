@@ -2098,21 +2098,15 @@ tasks:
   - id: t-130
     milestone: m8
     title: "Quilt Quest depth slice 4: Starlight Attic and the Heirloom Frame"
-    status: claimed
-    owner: worker
-    claimed_by: 20261208T0915Z-kr-arcade-t130-7a2e9c31
-    claimed_at: '2026-12-08T09:15:00Z'
-    updated: '2026-12-08T09:15:00Z'
+    status: ready
+    updated: '2026-12-08T09:25:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-129
-    note: >-
-      CABINETS.md section 22, Quilt Quest (Qix riff), slice 4 of 5: Starlight Attic and the Heirloom Frame.
-      The upgrade is "The Heirloom Quilt". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's
-      section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the
-      top applies. Code: kind_robots utils/arcade/games/ (registry slug quilt-quest). Silas, 2026-10-11: "I
-      need an assessment done of the other arcade games. I want the same level of quality improvements, they
-      should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: |-
+      CABINETS.md section 22, Quilt Quest (Qix riff), slice 4 of 5: Starlight Attic and the Heirloom Frame. The upgrade is "The Heirloom Quilt". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug quilt-quest). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+      Owner directed cross-device saves as universal game standard; switching focus to t-163. No finale implementation was committed in this claim.
 
   - id: t-131
     milestone: m8
@@ -2600,13 +2594,13 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261208T0928Z-kr-arcade-t163-9c5e41b2
     claimed_at: '2026-12-08T09:28:00Z'
     passes: 0
     stakes: reversible
-    updated: '2026-12-08T09:28:00Z'
+    updated: '2026-12-08T09:31:00Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
@@ -2617,6 +2611,8 @@ tasks:
       Kind Robots worker/kr-arcade-t163-client-sync-7c2a8e91 at 2b1464e7a2a91f4c4a11cc328dd9b291a388eb0c adds account-scoped Rainbow and Ghost Trail checkpoint caches, timestamp/revision reconciliation, reconnect and account-switch handling, explicit null tombstones, and mocked cross-device tests. Legacy unscoped saves remain guest-only to prevent leaking progress between accounts. Ghost Trail's new slot-selection UI depends on t-160; Rainbow Hangar metadata remains device-local. Fresh CI and full acceptance still required.
 
       KR #6836 merged 755a3b47bba7a2b17cac0473dd14ecab189ca58b; final head 74f2420466111d8e02a88d9674bc0c137824d68c all 16 substantive workflows passed and branch janitor passed. Scoped Rainbow/Ghost checkpoint sync, offline and revision conflict handling, and tombstones delivered. Remaining t-163 acceptance: Ghost three actual selectable slots (t-160) and cross-slot integration, Rainbow per-slot Hangar metadata remains device-local. No duplicate backend or client sync work needed.
+
+      KR worker/kr-arcade-t163-rainbow-ghost-9c5e41b2 at 8413e5be3cbf02587cdecd8e3fc86aface13e9c9 integrates account-scoped per-slot Rainbow Hangar keys and Ghost Trail slot selection in the shared cabinet, with revisioned save and erase tests. Existing unscoped Hangar preferences remain guest-only; no database migration. Fresh CI required. Full catalog-wide acceptance remains after this slice.
 
       OWNER SCOPE 2026-12-08 PT: cross-device saves are mandatory for all games, including every existing Arcade cabinet. Extend this task, not the recurring cabinet factory. Audit the fixed existing catalog against server codecs, account cache ownership, save/restore bindings and persistent progress keys; adopt the existing shared account infrastructure for missing coverage, not a new parallel save service. Include campaign checkpoints/slots, permanent unlocks, collections/mastery and saved settings where applicable, with explicit guest/offline fallback and account isolation. Score-only cabinets need account-backed earned records/preferences, not invented campaigns. Existing special-case routes for Plumber, Spectrum, Rainbow and Ghost are reusable; Rainbow Hangar metadata and Ghost slot selection remain actionable. Verify cross-device restore, revision conflicts, reconnect, explicit reset and account switching in automated tests, then close on finite catalog coverage. No automatic deployment or production data changes.
 
