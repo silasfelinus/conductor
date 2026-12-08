@@ -6,6 +6,10 @@
 # pairs 279511+279512. Private motion sources only; not an exported atlas or a delivered game animation.
 # Sequence: render WAN 14B first+last; review frames; matte white; align foot pivots; re-export pip-motion atlas
 # with scripts/export_plumber_pip_atlas.py --reviewed; the runtime climb clip replaces the painted fallback.
+# 2026-12-08 PT frame review of WAN 287957 + 287958 (17 frames each): prop-free hand-over-hand climb, faces right,
+#   on-model, alternating fist-high halves loop cleanly; dark-composite matte check shows no white halo or enclosed
+#   white. Accepted as the atlas climb clip (exporter + runtime pin 287957, 287958; rope clip 279515 retired).
+#   Delivered in kind_robots#6883.
 round: save-the-plumber-gen2-pip-motion-3
 project_slug: save-the-plumber
 designer: Save the Plumber art bay
