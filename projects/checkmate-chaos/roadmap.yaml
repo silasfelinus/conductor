@@ -30,7 +30,7 @@ milestones:
   - id: m4
     title: "Roguelite and story puzzles"
     weight: 20
-    status: not-started
+    status: done
   - id: m5
     title: "Launcher, admin, shared game standards"
     weight: 15
@@ -195,36 +195,15 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Build solo roguelite progression"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-008, t-011]
-    note: |-
-      Start with a modest deck; after wins choose new cards, allow remove/upgrade where balanced, escalating opponents and conditions, branching routes, bosses and distinct endings. Loss/retry, seeded replay, permanent collection distinct from run state.
+    note: >-
+      Start with a modest deck; after wins choose new cards, allow remove/upgrade where balanced, escalating opponents and conditions, branching routes, bosses and distinct endings.
 
-      KR head 8855930037c2a65341011ca6e025167968ba234f adds separate versioned solo run engine, eight-card starter, legal variable deck constraints without weakening constructed validation, three rounds and six branches, seeded reward add/remove/upgrade/skip, escalating CPU difficulty, terminal outcomes, replay and retry. Tests opening wins, branch entry, real CPU response, reward validation and immutable replay. CI pending; launcher/store, durable resume and full boss acceptance remain. Return ready after verified merge.
-
-      KR #6834 merged c910ce062d612555f3bb1e62b66776cf4fa027a8. Seeded roguelite engine, branch/reward/retry/replay fixtures delivered; playable launcher console and durable resume/full boss acceptance remain. Return ready.
-
-      KR head 2f9572cd5c79fd05f7619ce5116f6b73fda8c0b7 adds Adventures launcher solo run, illustrated world/route/reward/ending screens, reused board/card targeting/discard/pawn placement and CPU worker, in-session continuation across modes and account-switch clearing. CI pending; durable account save and complete boss/rendered acceptance remain. Return ready after verified merge.
-
-      KR #6840 merged a54ac088aadd59e5160b219b01982a2dafc3bc0b after six exact-head workflows passed, including corrected disabled-affordance contract. Branch janitor succeeded. Playable solo console and launcher delivered. Durable account saves and boss/rendered acceptance remain. Return ready.
-
-      KR head b4a033ee57ea38e8cbc3aff7e3d25be1c096b7c7 adds versioned command-log checkpoints scoped to the signed-in device account, shared account-save registry and explicit cross-device save/restore via existing revision CAS endpoint, generation checks and conflict handling; preserves other envelope keys and never trusts uploaded board/economy. Pure replay/invalid-save fixtures. All nine story victories and six endings now mandatory regressions. CI pending; full roguelite boss/rendered acceptance remains. No production writes. Return ready after verified merge.
-
-      Kind Robots #6854 merged at da7ddd921df41958a61e29ada495e9a5e50f5391 with the engine, campaign victory, story and online browser checks and all four contract shards and the verifier green. Durable account-scoped run saves and victory regression gates are in main. Full roguelite boss and browser acceptance remain.
-
-      KR head 95bea9ee8f07adf88f6ba7184045c47e35f6a6bf extends the real launcher browser fixture through local reload, account save and restore without local checkpoint, stale revision rejection via actual shared CAS helper, and account isolation. New six-route matrix plays actual card-aware CPU through terminal outcome, rewards and bosses where reachable, verifies command replay/checkpoints/retry; outcomes diagnostic until victories demonstrated. CI pending; no production writes or new victory claim. Return ready if any route or rendered acceptance remains.
-
-      KR #6878 merged 27fd20b8ae155c85055f9d4069b9e840fea4c348, all ten exact-head workflows and janitor green. Four viewport browser save/restore/CAS/isolation passed. Solo matrix 48072171872 confirms six opening victories but all six routes defeat in round 1, including limits, draws and opponent checkmate; no boss reached. Tune solo-specific encounter progression and player policy before closing. Return ready.
-
-      KR head 74590590e971ff66695542d6c9d92bb9a3c0d847 versions solo-specific asymmetric encounter positions and defensive six/eight/ten-card opponent decks, retaining real CPU, scenarios, objectives and limits. V1 journals still replay with original encounter/deck setup; tests cover legacy and new replay. Matrix now uses the player's actual hand for tactical mate/card moves. CI pending; inspect six terminal receipts before closure. No production changes.
-
-      KR #6889 merged 21b2f6e7695e0f8b312b2cdb35fd4b84886655ae, all twelve premerge workflows passed. Matrix 48160636724 proves five complete solo route victories with replay/rewards/retry, including all three bosses; Ashen bold Iron Oath stalemated in nine plies. Several wins were one-move mates, so balance remains provisional. Preserve witnesses, improve Iron Oath and retain actual card-aware CPU. Return ready.
-
-      KR head 89254cebb883caa5cfe4db9f69facee3a75eac61 promotes the six-route diagnostic to a mandatory full-boss victory regression, avoids known terminal draws and probes bounded two-turn Iron Oath continuations against actual deterministic CPU replies. No encounter, journal or production rule change. Verify six actual wins before closure; final difficulty polish belongs to full QA. CI pending.
-    updated: '2026-12-08T22:11:00Z'
-    owner: worker
+      Full history: projects/checkmate-chaos/HISTORY.md#t-012
+    updated: '2026-12-08T23:00:11+00:00'
     claimed_by: 20261208T220800Z-checkmate-chaos-t012-f8d27b1c
     claimed_at: '2026-12-08T22:08:00Z'
   - id: t-013
@@ -258,7 +237,7 @@ tasks:
   - id: t-015
     milestone: m5
     title: "Build responsive art-led board and card console"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-006, t-014, t-024]
@@ -266,10 +245,9 @@ tasks:
       Board dominant, three visible cards with full art/text on selection, discard and skip controls, legal targets and effects preview, CPU/friend status, history and accessible keyboard/touch input. Display both players' active effect slots, duration and explicit replacement choice; scenario rule shown separately. Constructed hand private; shared row public and persistent across turns. Head-to-head display with both seat identities, turn, both active effect lanes, board oriented to viewer; compact local handoff screen and optional automatic board flip. No scrolling primary play; phone portrait/landscape, tablet, desktop and XL.
 
       KR head 780b6bfc5631f81e942663dc1267d3e15a4c20a0 adds shared always-visible White/Black effect lanes with capacity, duration, rule text and separate scenario explanation; selected card full art/details; readable target/replacement labels; online seat identity labels and expanded viewport assertions. CI pending. Move history, primary console fit and final art/device acceptance remain; return ready after merge unless fully verified.
-    owner: worker
-    claimed_by: 20261208T214400Z-checkmate-chaos-t015-6a29e4b1
-    claimed_at: '2026-12-08T21:44:00Z'
-    updated: '2026-12-08T21:49:00Z'
+
+      KR #6894 merged f27167e5f15a7a98c19aad3d8f830a36da218ad2; all twelve exact-head workflows and janitor passed. Effect lanes, scenario, selected card detail and browser tests in main. Move history and primary console layout acceptance remain. Return ready.
+    updated: '2026-12-08T22:58:00Z'
   - id: t-016
     milestone: m5
     title: "Implement card review admin and Todo loop"

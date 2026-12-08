@@ -460,3 +460,13 @@ KR worker/deepheart-t048-9f6b2a1c at fd9905dc: authored v6 catalog with all 50 d
 
 Kind Robots #6886 merged at 4e919ce750324b3dc70d1e2f053695f0b0cefffe with all 11 exact-head workflows green. The versioned v6 catalog is in main. Balance, engine and presentation remain in their own roadmap tasks.
 <!-- note:end t-048 -->
+
+## t-043 — Win/loss record: CPU (by seat count) and online, best renown and boss kills, shown in Collections and results
+
+<!-- note:begin t-043 -->
+Silas 2026-12-07 PT: "Are we properly tracking wins and losses." Today local CPU matches feed quests and one-off achievements but keep no running record, and online outcomes are stored per user on the server but never shown. Keep a per-player record (wins, losses, ties by seat count for CPU; online separately), best renown and boss kills; restored or replayed saves never count twice; account backup carries it.
+
+KR worker/deepheart-t043-d4b97e62 at a1ccc8e8: per-account match receipts with CPU seat-count and online buckets, wins/losses/ties, best renown and boss kills, authenticated terminal summary, replay deduplication, account archive filtering/merge, Collections record dialog and results tally. Added deterministic receipt assertions; CI and rendered viewport verification pending.
+
+KR #6900 merged 3641722c45c6b6be15adfff6534b0a119ceb516c; exact head ad10b4da0ec7bc6ddd86e10d143fb5fbac7b12e5: 19 successful checks, one skipped formatting autofix. Account-scoped records, terminal online summaries, receipt deduplication and backup merge, Collections and results tally delivered. No historic unsaved CPU results invented.
+<!-- note:end t-043 -->

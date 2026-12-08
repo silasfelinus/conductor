@@ -617,7 +617,7 @@ tasks:
   - id: t-038
     milestone: m8
     title: "Crew of four by class: Muscle, Magic, Support, Wildcard; each delver brings their own cards and a crew passive"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-036]
@@ -628,10 +628,12 @@ tasks:
       KR worker/deepheart-t038-b9c3e51d at e3a7ab10: explicit v6 rules, seeded private class offers without overlap, four-class legal picks, data-driven 12-card starter, first-kind crew passives, 15-card capacity, illustrated class draft and tests for 2/3/4 seats, cap and passive reset. Kept v5 default until t-039/t-040 provide complete merchant and dungeon rules; explicit v6 is exercised by tests. CI and rendered viewport acceptance pending.
 
       KR #6896 merged 300705ba509048cb6418820b620d201e0f89c256 after all 17 exact-head checks completed successfully or skipped autofix, including TypeScript, contract shards, online viewport matrix and disposable MariaDB. Explicit v6 four-class draft, passives and deck cap delivered. Keep v5 default until t-039/t-040 and confirm v6-specific rendered acceptance; return ready rather than claim final rollout.
+
+      KR branch worker/deepheart-t038-e471bd83 at e7bee68d adds real online v6 draft browser coverage at 390, 768, 1440, and 1920 px, four class columns, each pick and transition into the starter hand, plus screenshots. Legacy coverage remains. On green and merge, close t-038 as the completed crew-draft implementation; default v6 rollout belongs to t-039/t-040 and subsequent game-wide acceptance, not a dependency loop.
     owner: worker
     claimed_by: 20261208T225600Z-deepheart-t038-e471bd83
     claimed_at: '2026-12-08T22:56:00Z'
-    updated: '2026-12-08T22:56:00Z'
+    updated: '2026-12-08T22:58:00Z'
 
   - id: t-039
     milestone: m8
@@ -698,24 +700,23 @@ tasks:
   - id: t-043
     milestone: m8
     title: "Win/loss record: CPU (by seat count) and online, best renown and boss kills, shown in Collections and results"
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     depends_on: []
     source: silas-2026-12-07
-    note: |-
-      Silas 2026-12-07 PT: "Are we properly tracking wins and losses." Today local CPU matches feed quests and one-off achievements but keep no running record, and online outcomes are stored per user on the server but never shown. Keep a per-player record (wins, losses, ties by seat count for CPU; online separately), best renown and boss kills; restored or replayed saves never count twice; account backup carries it.
+    note: >-
+      Silas 2026-12-07 PT: "Are we properly tracking wins and losses." Today local CPU matches feed quests and one-off achievements but keep no running record, and online outcomes are stored per user on the server but never shown.
 
-      KR worker/deepheart-t043-d4b97e62 at a1ccc8e8: per-account match receipts with CPU seat-count and online buckets, wins/losses/ties, best renown and boss kills, authenticated terminal summary, replay deduplication, account archive filtering/merge, Collections record dialog and results tally. Added deterministic receipt assertions; CI and rendered viewport verification pending.
-    owner: worker
+      Full history: projects/deepheart/HISTORY.md#t-043
     claimed_by: 20261208T215500Z-deepheart-t043-d4b97e62
     claimed_at: '2026-12-08T21:55:00Z'
-    updated: '2026-12-08T21:59:00Z'
+    updated: '2026-12-08T22:56:00Z'
 
   - id: t-044
     milestone: m8
     title: "Leaderboard: online wins, win rate and best renown, friends and global views; CPU stays personal best"
-    status: waiting
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-043]

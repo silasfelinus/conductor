@@ -333,3 +333,35 @@ Conductor head 417c647cb2dfe5a2de509d84d0d77b3f979d5a2f explicitly allocates ori
 
 Conductor #8586 merged at 903832903d79b61792c14dc83cb7ba8e56ed3c00 with applicable CI green. Private launcher foundation was verified by Kind Robots #6859 and #6881. Remaining features, device acceptance and release registration retain their downstream owners.
 <!-- note:end t-014 -->
+
+## t-012 — Build solo roguelite progression
+
+<!-- note:begin t-012 -->
+Start with a modest deck; after wins choose new cards, allow remove/upgrade where balanced, escalating opponents and conditions, branching routes, bosses and distinct endings. Loss/retry, seeded replay, permanent collection distinct from run state.
+
+KR head 8855930037c2a65341011ca6e025167968ba234f adds separate versioned solo run engine, eight-card starter, legal variable deck constraints without weakening constructed validation, three rounds and six branches, seeded reward add/remove/upgrade/skip, escalating CPU difficulty, terminal outcomes, replay and retry. Tests opening wins, branch entry, real CPU response, reward validation and immutable replay. CI pending; launcher/store, durable resume and full boss acceptance remain. Return ready after verified merge.
+
+KR #6834 merged c910ce062d612555f3bb1e62b66776cf4fa027a8. Seeded roguelite engine, branch/reward/retry/replay fixtures delivered; playable launcher console and durable resume/full boss acceptance remain. Return ready.
+
+KR head 2f9572cd5c79fd05f7619ce5116f6b73fda8c0b7 adds Adventures launcher solo run, illustrated world/route/reward/ending screens, reused board/card targeting/discard/pawn placement and CPU worker, in-session continuation across modes and account-switch clearing. CI pending; durable account save and complete boss/rendered acceptance remain. Return ready after verified merge.
+
+KR #6840 merged a54ac088aadd59e5160b219b01982a2dafc3bc0b after six exact-head workflows passed, including corrected disabled-affordance contract. Branch janitor succeeded. Playable solo console and launcher delivered. Durable account saves and boss/rendered acceptance remain. Return ready.
+
+KR head b4a033ee57ea38e8cbc3aff7e3d25be1c096b7c7 adds versioned command-log checkpoints scoped to the signed-in device account, shared account-save registry and explicit cross-device save/restore via existing revision CAS endpoint, generation checks and conflict handling; preserves other envelope keys and never trusts uploaded board/economy. Pure replay/invalid-save fixtures. All nine story victories and six endings now mandatory regressions. CI pending; full roguelite boss/rendered acceptance remains. No production writes. Return ready after verified merge.
+
+Kind Robots #6854 merged at da7ddd921df41958a61e29ada495e9a5e50f5391 with the engine, campaign victory, story and online browser checks and all four contract shards and the verifier green. Durable account-scoped run saves and victory regression gates are in main. Full roguelite boss and browser acceptance remain.
+
+KR head 95bea9ee8f07adf88f6ba7184045c47e35f6a6bf extends the real launcher browser fixture through local reload, account save and restore without local checkpoint, stale revision rejection via actual shared CAS helper, and account isolation. New six-route matrix plays actual card-aware CPU through terminal outcome, rewards and bosses where reachable, verifies command replay/checkpoints/retry; outcomes diagnostic until victories demonstrated. CI pending; no production writes or new victory claim. Return ready if any route or rendered acceptance remains.
+
+KR #6878 merged 27fd20b8ae155c85055f9d4069b9e840fea4c348, all ten exact-head workflows and janitor green. Four viewport browser save/restore/CAS/isolation passed. Solo matrix 48072171872 confirms six opening victories but all six routes defeat in round 1, including limits, draws and opponent checkmate; no boss reached. Tune solo-specific encounter progression and player policy before closing. Return ready.
+
+KR head 74590590e971ff66695542d6c9d92bb9a3c0d847 versions solo-specific asymmetric encounter positions and defensive six/eight/ten-card opponent decks, retaining real CPU, scenarios, objectives and limits. V1 journals still replay with original encounter/deck setup; tests cover legacy and new replay. Matrix now uses the player's actual hand for tactical mate/card moves. CI pending; inspect six terminal receipts before closure. No production changes.
+
+KR #6889 merged 21b2f6e7695e0f8b312b2cdb35fd4b84886655ae, all twelve premerge workflows passed. Matrix 48160636724 proves five complete solo route victories with replay/rewards/retry, including all three bosses; Ashen bold Iron Oath stalemated in nine plies. Several wins were one-move mates, so balance remains provisional. Preserve witnesses, improve Iron Oath and retain actual card-aware CPU. Return ready.
+
+KR head 89254cebb883caa5cfe4db9f69facee3a75eac61 promotes the six-route diagnostic to a mandatory full-boss victory regression, avoids known terminal draws and probes bounded two-turn Iron Oath continuations against actual deterministic CPU replies. No encounter, journal or production rule change. Verify six actual wins before closure; final difficulty polish belongs to full QA. CI pending.
+
+KR #6903 merged bf854cd2eb052fb665a95c6b54c9eb45ead1606f; all nine exact-head workflows green, branch ref 404. Mandatory matrix 48176471590 proves six full route victories with actual CPU, legal card turns, rewards, boss endings, checkpoints and retry. Iron Oath won in three plies; all three bosses defeated both routes. Earlier #6878 four viewport account-save/CAS/isolation acceptance passed. Final difficulty polish, including short mate witnesses, remains in t-021. All original finite solo functionality verified.
+
+KR #6903 merged bf854cd2eb052fb665a95c6b54c9eb45ead1606f; all 20 exact-head checks completed without failures. Verified actual SOLO_ROUTE victory at round 2 in all six jobs 147867713685, 147867713493, 147867713456, 147867713455, 147867713424 and 147867713064, including Ashen bold. Replay, save roundtrip and retry assertions retained. Some routes are short tactical wins; final difficulty tuning remains full QA, not proof of balanced encounters.
+<!-- note:end t-012 -->

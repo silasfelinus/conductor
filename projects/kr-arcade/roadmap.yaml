@@ -2104,7 +2104,7 @@ tasks:
     owner: worker
     claimed_by: 20261208T2146Z-kr-arcade-t130-7f1a6c2e
     claimed_at: '2026-12-08T21:46:00Z'
-    updated: '2026-12-08T21:50:00Z'
+    updated: '2026-12-08T23:00:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-129
@@ -2118,6 +2118,8 @@ tasks:
       Reviewer merged kind_robots#6887 (squash 49726ed8) after all exact-head 4e67c780 checks passed (16 success, 1 skipped): Starlight Attic night blocks, Unravel boss, Knot merge/split, rim contraction, five Grand Knot colors, block 31 thimble unlock, normal/true endings, Double Stitch, and legacy 24-block checkpoint compatibility. Worker explicitly did not claim final rendered acceptance or boss-input acceptance; returned ready for demonstrated finale playability evidence before closing. t-131 mode/co-op is separate.
 
       KR #6887 exact-head browser job 147807046543 passed 31 blocks at three widths and actual Unravel and Grand Knot stitch captures (source assertions verified). Follow-up branch worker/kr-arcade-t130-finale-acceptance-7f1a6c2e at 821d47f0acb007b05cc5a1e4a111a490a86561d8 gives each captured Grand Knot colour its own sewn fabric, distinct normal/true ending gallery and credits, persisted restart/Double Stitch assertions and additional three-width ending snapshots. Fresh CI required. Conveyor remains edge traversal rather than full moving geometry; do not close until acceptance is verified.
+
+      KR #6898 merged 41ffc21f, but exact-head browser workflow failed the Hedgehog medal menu input assertion; all Quilt-specific assertions and 31-block ending snapshots passed. Follow-up worker/kr-arcade-t130-moving-seams-1c6a09e4 at 57220d0bfd56dbd6ead4ddbe9e8f9acba13401e3 changes actual interior seam geometry, preserves end joins and needle safety, avoids foes/buttons/sparks and active threads, and adds a geometry regression. Hedgehog browser input retries only while intended medal item is selected, preserving the original assertion. Fresh full CI required before task closure.
 
   - id: t-131
     milestone: m8
@@ -2605,13 +2607,10 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
-    status: review
-    owner: worker
-    claimed_by: 20261208T2041Z-kr-arcade-t163-e24b7a19
-    claimed_at: '2026-12-08T20:41:00Z'
+    status: ready
     passes: 0
     stakes: reversible
-    updated: '2026-12-08T20:44:00Z'
+    updated: '2026-12-08T22:57:00Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
@@ -2630,6 +2629,8 @@ tasks:
       KR #6865 merged 8925013bbe21e10f2ced4d37bc2f74417d3c0f66 at 11:37 UTC; final head 115c09b0773dc249e89f6da9d0816bb95a02ffac passed 22 checks (one skipped), all 16 substantive PR workflows and branch janitor. Verified deleted branch. Rainbow per-slot Hangar progress and Ghost three-slot selection delivered; #8569 now requires finite catalog-wide account saves, so return ready for remaining cabinet audit and adoption. No production deployment or live account restore verified.
 
       KR worker/kr-arcade-t163-catalog-saves-e24b7a19 at fbc0db8b38e26cb432d9874aa2379b137ba8c4a0 adopts the existing authenticated revisioned cloud save service for 27 more cabinet native progress formats, including Rain Catcher records-only mode, and generalizes cabinet account-transition guards. Added codec allowlist, invalid/oversize rejection and cross-device restore/isolation/tombstone regression tests. Fresh CI required; shared mastery/settings and stateless cabinets' earned records/preferences still need catalog acceptance. Legacy unscoped device records remain guest-only.
+
+      KR #6890 merged 12df406af1a9ae52597dcbdc1971e0dffc715be0; exact head 748f857b435e1548d7be1158da39bb29f703109f has 20 success checks, no failed or pending checks, all 14 substantive workflows plus janitor green (browser 48169963340). Native campaign progress for 27 additional cabinets delivered; guest browser contracts updated to check scoped cache. Return ready for shared mastery, persistent preferences and earned records across score-only cabinets. No production restore or deployment verified.
 
   - id: t-164
     milestone: m10

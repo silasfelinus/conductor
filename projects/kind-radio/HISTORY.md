@@ -50,3 +50,13 @@ Kind Robots worker/kind-radio-t-020-51ad47f8 implements shared per-station finis
 
 PR silasfelinus/kind_robots#6885 merged with all recorded checks successful, including Contract Tests, TypeScript, formatting and layout. Readiness distinguishes empty, preview, complete and embed stations. Device and live playback remain covered by t-017.
 <!-- note:end t-020 -->
+
+## t-004 — Generalise the radio studio to every Kind Radio family
+
+<!-- note:begin t-004 -->
+Turn /admin/slime-city-radio into the Kind Radio studio without losing Slime City data or edits: station picker and family filter from utils/kindRadio/stations.ts, create/render for any registry station, per-family canon seeds that seed only missing slugs, admin channel tab renamed (keep the old route working). Per-family seed files replace the Slime City-only seed list for new families.
+
+Kind Robots branch worker/kind-radio-t-004-b4e719 generalizes the studio to all generated stations, preserves Slime City seed slugs, adds family catalogs and API validation, and tests seed idempotency. Await CI and merge.
+
+PRs silasfelinus/kind_robots#6882 and #6895 merged. Follow-up #6895 head 4fc96061b768c38f4f8cfe8afa39de8c0d762856 passed navigation, TypeScript, contract, formatting and other implementation checks. Universal studio, missing-only seeds, host resolution and job attribution implemented. Live media and device QA remain t-017.
+<!-- note:end t-004 -->

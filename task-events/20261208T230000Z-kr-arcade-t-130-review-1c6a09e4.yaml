@@ -1,8 +1,0 @@
-version: 1
-project: kr-arcade
-task: t-130
-operation: review
-session: 20261208T2146Z-kr-arcade-t130-7f1a6c2e
-updated: '2026-12-08T23:00:00Z'
-note: >-
-  KR #6898 merged 41ffc21f, but exact-head browser workflow failed the Hedgehog medal menu input assertion; all Quilt-specific assertions and 31-block ending snapshots passed. Follow-up worker/kr-arcade-t130-moving-seams-1c6a09e4 at 57220d0bfd56dbd6ead4ddbe9e8f9acba13401e3 changes actual interior seam geometry, preserves end joins and needle safety, avoids foes/buttons/sparks and active threads, and adds a geometry regression. Hedgehog browser input retries only while intended medal item is selected, preserving the original assertion. Fresh full CI required before task closure.

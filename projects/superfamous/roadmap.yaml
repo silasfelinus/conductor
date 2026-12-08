@@ -298,11 +298,8 @@ tasks:
   - id: t-017
     milestone: m5
     title: "Asynchronous sealed multiplayer"
-    status: review
-    owner: worker
-    claimed_by: 20261208-superfamous-t017-91c5f2b7
-    claimed_at: '2026-12-08T22:04:17.127Z'
-    updated: '2026-12-08T22:06:52.020Z'
+    status: ready
+    updated: '2026-12-08T22:56:10.170Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015]
@@ -310,21 +307,24 @@ tasks:
       Server-owned sealed bids and resolution, account isolation, the live psychic protocol, turn timers with a default bid, reconnect, forfeit and rematch, and friend or open challenges following the Slime City challenge pattern without refactoring Slime City. Security tests that no client can read another player's sealed bid.
 
       KR worker/superfamous-t-017-91c5f2b7 head 1fc790b438db3e5f9f370396857bab49e8525358 adds server-only account-scoped immutable journal transitions, revision checks, sealed views (including psychic credit masking), automatic resolution and server deadlines/defaults, reward readiness and resume replay. Existing contract test extended with account isolation, stale revision, private bid twin comparisons, real psychic read timeout, serialization and full-game timeout progression. No actual DB/CAS repository, routes, challenges, notifications, forfeit/rematch or multiplayer UI yet; return ready after green merge. CI not run locally.
+
+      KR #6902 merged 6b0504dc621405b5b2e7c6083fe85c0445c33713 after all nine latest-head 3b39970ed48c1841cba73a8d14b49ebc9c6175d6 workflows passed, including Contract Tests 48175894128. Server authority and replay/privacy contracts shipped. Return ready for database CAS adapter, authenticated endpoints, lobby/starter selection, expiry scheduling, notifications, forfeits/rematches and frontend.
   - id: t-018
     milestone: m5
     title: "Legacy mode"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261208-superfamous-t018-b76da821
     claimed_at: '2026-12-08T22:57:10.775Z'
-    updated: '2026-12-08T22:57:10.775Z'
+    updated: '2026-12-08T22:58:42.655Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015]
-    note: >-
+    note: |-
       LATEST: personal rival's partner no longer assumed required; use actual Grand Villain crew separately. Preserve historical saves; final Legacy slot count undecided.
-
       A longer self-contained run on the same rules, shaped after the Slime City Tower: a branching map, advanced powers, escalating antagonists, the extra relationship roles and relationship stories, several endings. Nothing mechanical carries from one run to the next.
+
+      KR worker/superfamous-t-018-b76da821 head 958603d37559ae73d9466a2e7ca2f87ff63ab790 adds three-chapter 24-round branching Legacy engine using actual City rules, increasing villain pressure and finale targets, distinct bosses, in-run stat/form/alignment/signature and relationship continuity, chapter receipts and four endings. Full-path regression tests cover all four branches, cast exclusivity and fresh-run isolation. No UI, extra team role integration or persistence yet; provisional reset of consumables/renown between chapters with receipts preserving scores. Return ready after verified green merge. CI not run locally.
   - id: t-019
     milestone: m5
     title: "Saves, resume and settings"
