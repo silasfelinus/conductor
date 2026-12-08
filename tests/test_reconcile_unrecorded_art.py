@@ -181,6 +181,8 @@ def test_find_strays_skips_studio_owned_designers():
          "designer": "slime-radio:song-get-anarkissed"},
         {"id": 2, "status": "DONE", "projectSlug": "slime-city", "artImageId": 22, "createdAt": old,
          "designer": "Slime City card art"},
+        {"id": 3, "status": "DONE", "projectSlug": "slime-city", "artImageId": 33, "createdAt": old,
+         "designer": "Music Video"},
     ]
     min_age = datetime.now(timezone.utc) - timedelta(hours=3)
     strays, _ = rec.find_strays(jobs, set(), {"slime-city"}, set(), min_age)

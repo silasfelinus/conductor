@@ -309,7 +309,10 @@ STUDIO_REQUEST_KEY_PREFIXES = ("tarot-art:",)
 # Designer prefixes of Kind Robots studios that store the job id on their own rows. Slime City
 # Radio enqueues songs as `slime-radio:<slug>` and keeps SlimeRadioEntry.audioJobId (kind_robots
 # server/api/slime-radio/[id]/render.post.ts); 2026-12-02: all 17 slime-city "strays" were its songs.
-STUDIO_DESIGNER_PREFIXES = ("slime-radio:",)
+# The Music Video studio enqueues scene stills and motion clips with designer "Music Video" and keeps
+# each jobId in its MusicVideo doc (kind_robots utils/musicVideoDoc.ts); 2026-12-08: all 34
+# music-video "strays" were recorded in MusicVideo #32 and #17.
+STUDIO_DESIGNER_PREFIXES = ("slime-radio:", "Music Video")
 
 
 def studio_owned(job: dict) -> bool:
