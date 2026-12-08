@@ -111,6 +111,12 @@ cards the hand spills about 6% past each edge of its container. Grand Tour
 compensates with padding. The shared formula needs its own PR because 16 games
 use it.
 
+**Fixed 2026-12-08 (kind_robots #6817, squash 82f07c88).** The overflow was
+larger than estimated: from 4 cards up, by as much as 63px a side, because the
+budget also ignored the end cards' negative margins and tilt. The fan now
+reserves the end-card turn or the lift, whichever is larger, and a browser test
+measures 630 hand states in CI. Grand Tour's padding workaround is removed.
+
 ## Playtest readiness
 
 | Area | Status |
