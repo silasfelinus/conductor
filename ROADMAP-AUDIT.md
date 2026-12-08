@@ -1,13 +1,13 @@
 # Roadmap Audit
 
-Generated: `2026-12-08T16:48:13.660740+00:00`
+Generated: `2026-12-08T21:58:36.566870+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
 - **104** roadmaps, **6** active + **18** playtest + **15** continuous projects, **3588** tasks
-- **197 ready**, **137 waiting**, **34 needs-human**, **16 claimed/review**, **3025 done**
+- **193 ready**, **133 waiting**, **34 needs-human**, **19 claimed/review**, **3030 done**
 - Findings: **0 errors**, **22 warnings**, **136 informational**
 
 ## Project inventory
@@ -17,7 +17,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 1 | `save-the-plumber` | active | software | 45 | 17 | 0 | 2 | 42 / 106 |
 | 2 | `kind-pinball` | finished | software | 0 | 0 | 0 | 0 | 35 / 35 |
 | 3 | `zuzu-lair` | paused | software | 1 | 4 | 2 | 0 | 8 / 15 |
-| 4 | `kr-arcade` | active | software | 6 | 3 | 0 | 0 | 181 / 191 |
+| 4 | `kr-arcade` | active | software | 5 | 3 | 0 | 1 | 181 / 191 |
 | 5 | `zuzu-showdown` | paused | software | 3 | 0 | 0 | 0 | 29 / 32 |
 | 6 | `memory-dungeon` | playtest | software | 0 | 0 | 0 | 0 | 86 / 87 |
 | 7 | `cthulhuquarium` | playtest | software | 1 | 0 | 1 | 0 | 107 / 111 |
@@ -26,13 +26,13 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 10 | `art-archive` | finished | software | 2 | 2 | 0 | 0 | 40 / 44 |
 | 11 | `crystal-street` | playtest | software | 1 | 0 | 0 | 0 | 26 / 27 |
 | 12 | `hybridizer` | playtest | software | 1 | 0 | 2 | 0 | 9 / 12 |
-| 13 | `superfamous` | active | software | 8 | 8 | 0 | 1 | 17 / 34 |
+| 13 | `superfamous` | active | software | 8 | 6 | 0 | 2 | 18 / 34 |
 | 14 | `monstress-convention` | playtest | software | 1 | 0 | 0 | 0 | 29 / 30 |
 | 15 | `mandarin-tutor` | paused | software | 1 | 0 | 0 | 0 | 31 / 32 |
 | 16 | `bespoke-abode` | playtest | software | 1 | 0 | 0 | 0 | 17 / 18 |
-| 17 | `interface-vision` | continuous | software | 7 | 2 | 0 | 5 | 143 / 157 |
-| 18 | `checkmate-chaos` | active | software | 1 | 10 | 0 | 1 | 14 / 26 |
-| 19 | `kind-radio` | active | software | 2 | 9 | 1 | 2 | 4 / 20 |
+| 17 | `interface-vision` | continuous | software | 6 | 2 | 0 | 6 | 143 / 157 |
+| 18 | `checkmate-chaos` | active | software | 2 | 8 | 0 | 1 | 15 / 26 |
+| 19 | `kind-radio` | active | software | 1 | 9 | 1 | 1 | 6 / 20 |
 | 20 | `humboldt-scoop-cms` | paused | software | 1 | 1 | 4 | 0 | 40 / 46 |
 | 21 | `digital-storefront` | paused | software | 1 | 2 | 1 | 0 | 40 / 44 |
 | 22 | `kind-robots` | retired | software | 0 | 0 | 0 | 0 | 143 / 149 |
@@ -79,7 +79,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 63 | `kind-nonogram-gallery` | continuous | software | 4 | 1 | 0 | 0 | 1 / 6 |
 | 64 | `robot-paper-boat-regatta` | continuous | software | 3 | 1 | 0 | 0 | 2 / 6 |
 | 65 | `kind-sliding-tile-gallery` | continuous | software | 4 | 0 | 0 | 0 | 1 / 5 |
-| 66 | `deepheart` | active | software | 7 | 6 | 1 | 0 | 33 / 49 |
+| 66 | `deepheart` | active | software | 5 | 6 | 1 | 1 | 34 / 49 |
 | 67 | `chessweeper` | playtest | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 68 | `hopeful-hues` | playtest | software | 0 | 0 | 0 | 0 | 14 / 14 |
 | 69 | `dream-cycle` | continuous | software | 4 | 1 | 0 | 0 | 35 / 45 |
