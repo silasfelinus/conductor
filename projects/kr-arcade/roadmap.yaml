@@ -2174,11 +2174,11 @@ tasks:
   - id: t-135
     milestone: m8
     title: "Gloom Invaders depth slice 4: Forecasts and company"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261208T0238Z-kr-arcade-t135-e19f6d43
     claimed_at: '2026-12-08T02:38:00Z'
-    updated: '2026-12-08T02:38:00Z'
+    updated: '2026-12-08T02:40:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-134
@@ -2188,6 +2188,8 @@ tasks:
       KR worker/kr-arcade-t135-forecasts-8f2c7d19 at 926f3833f9315be96ef7fdf0a700eeb177055f27 implements Endless Forecast, UTC-seeded Daily Forecast and separate board key validation, two-seat Sunnys with independent player inputs and beams, shared lives/cover/garden and split plot credit, three medals per front and four season board pages, bounded optional campaign medal save and registry metadata. Engine regressions added. Fresh CI and mode/device acceptance, balance and continuous campaign pilot still required; do not close until verified.
 
       Kind Robots #6807 merged fccb90edceaa39d485ff1bafb74e91900e7cbe33 and Conductor #8546 merged. All eleven gameplay workflows passed on final head 40ac00f498cd945b829e265968350a5503ca1825; browser job 147113774592 verified 36 fronts, 12 boss phases, both endings, forecasts, co-op and medals at three sizes. Branch janitor passed. Continuous pilot actually died at level 4 (10420 ticks); late-season pilots died at 20 and 28. Original full-run pacing/balance acceptance remains unverified; keep the existing task actionable and do not manufacture another task.
+
+      Kind Robots worker/kr-arcade-t135-forecast-finish-e19f6d43 at 951567e1b792786045d784f8fb45740b75d4159c fixes lost forecast medals on reload, invasion wrongly awarding Dry Feet, and stale run counters on mode selection; pilot now purchases earned Seed Shed upgrades, targets nearby low clouds consistently and uses piercing lances through cover. Regression coverage added. Inspect actual latest-head pilot results and Chromium acceptance before closure; no claimed full-run victory.
 
   - id: t-136
     milestone: m8
