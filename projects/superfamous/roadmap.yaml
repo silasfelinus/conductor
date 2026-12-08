@@ -352,10 +352,7 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Produce the board, pieces, card frames and illustrations"
-    status: review
-    owner: worker
-    claimed_by: 20261208T2049Z-superfamous-t021-5d23c8a9
-    claimed_at: '2026-12-08T20:49:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-020]
@@ -372,14 +369,13 @@ tasks:
       KR #6809 merged 855738c3af3cccd778a00d78b74693cb0cb4ae23 after all nine exact-head e4d286e6 CI workflows passed. 64 existing rendered receipts bound to the game. Live authenticated delivery, curation, complete form art and device QA remain; return ready, not done.
 
       Conductor worker/superfamous-t-021-5d23c8a9 head 6e0f66f27777e4e43a53f9096aacf4719e68d834 authors 47 missing second-form portraits, excluding Backdraft's already delivered pilot, with distinct silhouette and scene per identity, canonical stable keys and paths, Krea2 private auto-submit lane, and existing portrait references except where owner concept supersedes prior art. No ArtJob submission/render/binding claimed. Return ready after green ledger merge, then verify receipts and bind without duplicates.
-    updated: '2026-12-08T20:52:00Z'
+
+      Conductor #8588 merged d025ea1a23b352970baf755216144a8ae4b989de; all three latest-head workflows passed (48162638208, 48162638113, 48162638123). The 47 unique second-form portrait requests are authored, not verified rendered or bound. Return ready for receipt verification, binding, remaining production art and QA.
+    updated: '2026-12-08T21:50:00Z'
   - id: t-022
     milestone: m6
     title: "Tabletop animation, audio and the title front end"
-    status: review
-    owner: worker
-    claimed_by: 20261208T2036Z-superfamous-t022-8e2b619d
-    claimed_at: '2026-12-08T20:36:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-020]
@@ -397,7 +393,9 @@ tasks:
       KR #6835 merged 21b732859c1b91fa238c060b8eb17b5da2541eee after all nine exact-head 1fed2625 workflows passed, including browser reduced-motion verification. Alignment and threat restoration indicators, token placement/reveal animation, public showdown cues and hotseat private-audio fix landed. Remaining full animation/presentation and live audio/art QA; return ready, not done.
 
       KR worker/superfamous-t-022-8e2b619d head d8715e08 retains illustrated board during psychic adjustment, displays only authorized token snapshots and the reader's own bid, removes markers at handoff/resolution, respects reduced motion, and adds deterministic real journal browser fixture at all three viewports. CI pending; no live delivery/visual verification claimed. Legacy and final full presentation/QA remain open.
-    updated: '2026-12-08T20:40:00Z'
+
+      Kind Robots #6888 merged 4477f122acaa76cad60fba9b7a9b8734ef879f83; all nine latest-head PR workflows passed including Superfamous City Versus browser 48157483467 and branch janitor 48167438379. Psychic board markers and privacy/reduced-motion regression coverage shipped; Legacy and final full presentation/audio/device QA remain.
+    updated: '2026-12-08T21:50:00Z'
   - id: t-023
     milestone: m6
     title: "Main-game standard: quests, achievements, scrapbook, chat and collectibles"
