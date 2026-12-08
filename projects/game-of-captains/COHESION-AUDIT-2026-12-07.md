@@ -120,4 +120,6 @@ use it.
 | Online asynchronous play: mixed seats, inbox, recap, resign, rematch | Done; checked in the browser |
 | Classic compatibility | All 41 Game of Captains and Space Couch suites pass on the merged tree |
 | Art | Every reroll curated and wired (2026-12-08); t-048, t-049 and t-056 done |
-| Art visible to non-owner players | Approved by Silas 2026-12-08; served from the next deploy (t-057 verifies) |
+| Art visible to non-owner players | Approved by Silas 2026-12-08; verified live logged out: 1,471 paintings, 125 alien images, files served without auth |
+
+**Handoff 2026-12-08:** t-057 done. Space Couch is back in `playtest`/`normal` and kind_robots#4182 is flagged and closed.
