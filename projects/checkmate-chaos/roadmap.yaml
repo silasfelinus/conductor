@@ -153,7 +153,7 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Implement asynchronous friend matches"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-024]
@@ -163,7 +163,9 @@ tasks:
       KR head cfd1730ad5ae8f213f373a75b8fbcca37c29a751 adds authoritative Classic, Chess960 and Shared online modes, orthodox draw claims, shared public row with hidden future draws, common friend/CPU lobby and invitation console. Tests cover each format lifecycle, wrong seat, duplicates, private projection, replay, rematch and CPU response. CI and rendered acceptance pending. Draw agreement, notifications and remaining parity work remain; return ready after verified merge.
 
       KR #6824 merged af204b17d5d0317e270b71e354f2db6886182c3e after fifteen exact-head workflows passed. Classic, Chess960 and Shared online adapters, CPU and friend lifecycle, replay, orthodox draw claims and console entry delivered. Mutual draw agreement, notification integration and new-format rendered acceptance remain. Return ready.
-    updated: '2026-12-08T03:51:00Z'
+
+      KR head 1e7d5b9c36352af46d3bd2fc096c81ffa52a7f16 adds two-human revision-bound draw offer/accept/decline, terminal agreement metadata preserving replay, and private best-effort in-app invite/accept/turn/finish/draw notices after committed transitions. Service tests exercise stale offers, outsider/self acceptance rejection, move invalidation, duplicate suppression, terminal enforcement and replay. CI pending; rendered acceptance for all formats remains. No production writes. Return ready after verified merge.
+    updated: '2026-12-08T03:55:00Z'
     owner: worker
     claimed_by: 20261208T035100Z-checkmate-chaos-t009-84be2f19
     claimed_at: '2026-12-08T03:51:00Z'
