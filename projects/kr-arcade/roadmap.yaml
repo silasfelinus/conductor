@@ -2607,10 +2607,13 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261208T2305Z-kr-arcade-t163-8a2d5c17
+    claimed_at: '2026-12-08T23:05:00Z'
     passes: 0
     stakes: reversible
-    updated: '2026-12-08T22:57:00Z'
+    updated: '2026-12-08T23:05:00Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
