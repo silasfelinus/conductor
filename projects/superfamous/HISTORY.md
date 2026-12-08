@@ -221,3 +221,29 @@ KR worker/superfamous-t-033-7a6b2d head c0632d60 adds actual City Versus SFC and
 
 KR #6793 merged 5e18b24b17cbe27a34e85a67bf65ece106499a54; all nine final-head d1ff947f PR workflows and branch janitor succeeded. Browser run 47936675926 job 147039066027 recorded three full eight-round matches with reload/replay: 390x844 two-human hotseat, 768x1024 three seats and 1280x800 four seats. Artifact 16112164961 preserves screenshots and results. Original local Versus scope met; full balance, async, Legacy, artwork/live delivery and final QA remain on their existing tasks. Fixture image/account data do not establish live delivery.
 <!-- note:end t-033 -->
+
+## t-014 — Complete the opportunity deck, support market and awards
+
+<!-- note:begin t-014 -->
+Owner minimum: at least 48 distinct implemented Last Call entries, not counting alternate outcomes. Workshop contains 48 candidates; editorial review, balance, executable effects and art remain required.
+The Last Call needs its own event deck, drawn in addition to armor recovery on every successful visit. Weird regulars, small personal dilemmas and uncanny incidents; no separate check, no required alcohol, no negation of base reward. Test reward balance.
+Every gear card needs a visible positive Plot Armor redemption value and mutually exclusive use/redeem lifecycle. The neutral watering hole replenishes armor directly. No dedicated Media Spotlight lane.
+Latest deck contracts: Night Patrol encounter deck, Gadgets for Mind, Explore the Unknown for Occult. Distinguish extraordinary event rewards from signature power identities; no additional generic powers. Reuse existing quest/support content where useful. Coordinate threat deck under t-013 and NPC deck under t-012. Training earns a point directly.
+At least 72 opportunity cards adapted from patrols, night cases, mission offers and district encounters, each with heroic and ruthless resolutions and a runner-up reward, plus media cards that carry the celebrity satire. A support market of one card type with keywords, and enough award cards that no two games score alike.
+
+Partial: Explore the Unknown signature rewards now offer executable eligible same-tier signatures from uncast identities, with optional printed fallback. One replacement per reached tier, exclusive claims, next-round activation, public active slots and seat-scoped pending details. Integrated current live and sealed-bid registries, CPU selection, City Versus, and journal validation. Prior fallback commands unchanged. Psychic registry integration follows its pending PR; flex slot experiment, full catalogue/decks, gadget effects, art and QA remain. Return ready after green merge, not done.
+
+Partial merged: kind_robots#6598 squash 6f43533881e816b6c9363b38ee870bfc4cad8cd3 after all latest-head checks on bb76da6c passed (reviewer merged main after #6585/#6593 and fixed the discovery fixture to borrow a bid-phase power). Explore the Unknown same-tier borrowing wired to live/bid power registries, UI, CPU and journal. Remaining: psychicRead.ts uses native identity instead of sfSlotOwner (borrowed psychic slots), flex-slot comparison, tuning and QA.
+
+KR worker/superfamous-t-014-b9f372 head 596b11e9: expand City Versus to 72 encounters (48 patrol, 24 occult), including six existing quest adaptations and 30 new two-choice encounters with reused source illustrations. New city journals use edition 2; edition 1 replays its original deck and shuffle. Add content uniqueness, membership and full replay tests for both editions. Return ready after green merge; awards, runner-up tuning, expanded-deck simulations and original artwork/QA remain.
+
+KR #6749 merged as 5a9b4bf9e8faef5483d9d1f5cb961ee5e604b369. Latest head 93901161 required checks and seven of eight PR workflows passed; optional Brick Bloom workflow 47780415927 failed with zero jobs, no test failure log. Branch deleted. 72 encounters and versioned replay implemented. Awards, runner-up reward balance and artwork remain.
+
+KR worker/superfamous-t-014-c8a91f head 9d698773: twelve public fame awards, three independently seeded per edition-3 match, unique positive leaders only; final scoring and dossier receipts, neutral/antihero award, enabled existing unique runner-up Credit rule and news receipts, unchanged edition-1/2 gameplay replay, all three editions tested at 2/3/4 seats. Provisional awards and one-credit consolation; return ready after green merge, pending balance simulations, original artwork and QA.
+
+KR #6764 merged cc0245565ed2f95b657bad7b6082108f3d003e31; all eight latest-head 8995f414 CI workflows and branch janitor passed. Twelve public awards and unique runner-up Credit integrated. Balance and final artwork remain.
+
+KR worker/superfamous-t-014-8c49df21 head 1c984672 completes explicit heroic/ruthless choices for the original 12 occult encounters, so all 72 opportunity cards have both moral paths in edition 7; preserves resource/followup effects, IDs and editions 1–6, aligns UI/CPU/simulation lookup, and makes held gadget redemption value visible. Added all-72 polarity/resource/legacy assertions and resolver/replay tests. Existing 48 Last Call entries, 12 executable gadgets, 12 awards and unique runner-up Credit were already implemented. On green merge evaluate content closure against remaining authored scope; balance and art/device QA tracked separately, no local test execution or live art claim.
+
+KR #6818 merged 97b8ef573488542de42302a09ff2b78b13371ba3 after 15 completed non-failing checks. All 72 opportunity cards now have heroic/ruthless paths with versioned replay, visible gadget redemption, existing 48 Last Call entries, 12 gadgets and 12 awards. Separate balance/art/device tasks remain; no production art claim.
+<!-- note:end t-014 -->

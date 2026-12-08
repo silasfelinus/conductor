@@ -115,55 +115,21 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Build constructed deck builder and optional draft"
-    status: review
-    updated: '2026-12-08T02:38:00Z'
+    status: done
+    updated: '2026-12-08T03:27:28+00:00'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
-    note: |-
-      The authoritative owned-card and saved-deck APIs are already merged (Kind Robots #6614, #6637, #6653, #6682). Deck construction can use them now; t-023 remains required at final QA, and t-018 must still integrate trusted gameplay and quest awards. This removes only the premature whole-task dependency, not the collection or reward acceptance criteria.
-      Enforce owned-copy counts, configurable point budget and copy caps (initial 30 points, 15 cards, two copies), deck constraints, saved deck presets, fair seeded draft with CPU or friend, validation on server, hand/discard/refill interactions, deck previews and accessible targeting.
+    note: >-
+      The authoritative owned-card and saved-deck APIs are already merged (Kind Robots #6614, #6637, #6653, #6682).
 
-      KR commit 8129780d177c0fdfa892d1906aab2400d827075f adds owned-card deck editor, live 15-card/30-point/two-copy limits, named preset save/edit/remove and durable recovery, saved White deck selection in local/CPU Constructed, and deterministic validation fixtures. Partial t-006: seeded draft, expanded seat setup, targeting/performance and rendered QA remain. Verify CI before merge; no production release.
-
-      Owned-card deck builder, named presets and White deck setup merged d3d798cc3bb1d2007895dc77dbc82d7f0b61da2b; nine premerge checks and cleanup passed. Optional draft and both-seat setup remain.
-
-      KR commit 8f6646bc3b6ee4390c2d2dbc654e93ce06cd40dd implements the RULES.md identical private 30-card draft pools, feasibility checks on every pick, deterministic CPU selection, stale pick guards, private local handoff, four-card paged art hand, legal match setup and both local seat saved presets. Added seeded expensive-pick, privacy, determinism and legal completion tests. Online authorization/validation, configurable limits and device verification remain; no production release.
-
-      KR #6710 merged 4a9183a0c3e08b7baa2775539831a435ad49f51d after ten exact-head workflows and branch janitor passed. Fair seeded draft and both local seat presets delivered. Configurable limits and rendered device QA remain; online authorization and server validation are also required for network integration. Return ready rather than closing unverified scope.
-
-      KR commit e254e82519969aa2f98f8a29367f2a6177c58f08 adds selectable Standard and Compact local draft formats, shared validated deck size/points/copy constraints, feasibility checks, CPU drafting, format-aware match/replay, UI counters and deterministic fixtures. Compact is provisional 12 cards/24 points/singleton. Saved owned decks retain standard constraints. Partial t-006; online validation and rendered QA remain. Verify CI before merge.
-
-      KR #6741 merged 2bdaf3c168c075c2d972a1a0d86ad004e871500c after nine successful workflows and fifteen completed green or legitimately skipped checks. Standard and Compact draft formats implemented with shared deck limits, deterministic feasibility and replay fixtures. Online validation and rendered QA remain; return ready.
-
-      KR commit 349d122c3ea71c21762913b4187a0873c7252fed adds server-owned account preset resolution, independent secure seeds, participant-bound draft views and picks, and authoritative match configuration. Fixtures cover cross-account preset rejection, forged seat, stale picks, outsiders and both completed compact decks. Network routes must use server-owned participants and CAS; adapter alone is not online multiplayer. Return ready after green merge; rendered QA and network integration remain.
-
-      KR #6753 merged fb633a8d686ac7ccff59df96895fbd71ac6d3d4d. Ten workflows passed; server-owned account deck and draft validation delivered. Network integration and rendered QA remain.
-
-      KR commit f35489c940b3940ce793d237b61f2a4ea4423 registers Standard and Compact two-seat draft adapters with shared persistent online match service, admin-only creation, accepted friend/CPU opponents, private draft projections, revisioned picks and automatic transition to Constructed battle. CI fixtures exercise invite, duplicate CAS, forged seat, reconnect, replay, hidden hands, first battle move and CPU draft. Private API implementation only; no live requests, public release or deployment. Online saved preset lobby UI, rendered QA and all other network modes remain. Return ready after verified merge.
-
-      KR #6770 merged 6563183ab532a21d1e8d0a3847f2c12b37f5c46d after thirteen successful exact-head workflows. Persistent private online standard and compact draft adapters, revisioned picks, invitations, CPU and replay regression coverage delivered. Online board/lobby and saved preset selection, other network modes and rendered QA remain; return ready.
-
-      KR commit 498677756b601620993b81a775d6329350837c80 wires private online Standard and Compact draft lobby, match inbox, invitation lifecycle, art-led private draft picks, server-projected board and card hand, effect/target and discard selection, move confirmation, resign/rematch and polling into admin launcher. Existing server canonical legal actions remain authoritative. Follow-up KR commit 4189456d8f805d89ded49aef3a5fa774c645f186 adds an unlisted, authenticated membership-verified invitation route, copyable invite link, account-switch invalidation and stable move selection across same-revision polling. Partial t-006; CI, rendered QA, saved preset network lobby and invited-player artwork verification remain. No deployment or public release. Return ready after verified merge.
-
-      KR #6792 merged 031077409e08240fbbb4d68dccd43918a2ca8540; six exact-head workflows plus branch janitor completed successfully. Private online draft and battle console and dynamic authenticated invitation route delivered. Online saved preset setup, invited-player artwork and rendered QA remain; return ready.
-
-      KR commit 07c48a767ddf4f8a3341cdd18a900b948f3940c0 adds a membership-authorized draft-match artwork endpoint restricted to 160 active non-mature catalog card receipts, separate from admin preview art. Online hand and draft use match-specific cache cleared on account/match change and refreshed before signed URL expiry. Lifecycle fixtures cover invited member, outsider, guest and unrelated game. Partial t-006: saved-preset network setup and authenticated rendered QA remain; CI pending. Return ready after green merge.
-
-      KR #6805 merged 428aa4b67e36366a6cfc08c53468a22b8d88a00e after twelve exact-head workflows passed. Match-authorized catalog card thumbnails delivered; content visibility registry explicitly recognizes tested membership guard. Saved-preset online setup and authenticated rendered QA remain. Return ready.
-
-      KR head ddf938de241a9001e94ccf2365460483b238902f adds private online Constructed mode: independent accepted-member starter or saved preset selection, authoritative revalidation at start, private immutable deck snapshot for replay, CPU starter, shared readiness and own-only selection projection, invitation and match art compatibility, and launcher/lobby controls. Tests cover outsider and foreign preset rejection, forged raw deck rejection, readiness, removed preset before start and replay. CI and authenticated rendered QA pending. Return ready after green merge if QA remains; no public release.
-
-      KR #6815 merged e4657c4c7766840f25bee6d89c56e595e08afe5a after eighteen exact-head workflows passed, including engine, shared online DB and existing browser suites. Private online Constructed saved-deck lobby delivered. Authenticated rendered acceptance remains; return ready.
-
-      KR commit 132637d9c677ead46aebe7c82ab7e9e8013cae88 adds Chromium browser acceptance for actual invitation route, online console, account collection and art stores, shared online client and match engine at four viewport sizes. Isolated identity, in-memory persistence and synthetic artwork; verifies owner/friend saved-deck selection, guest/outsider denial, account change, two real moves, board bounds and decoded own-account card images. CI pending. No production access or deployment; if green this supplies rendered acceptance for saved-preset setup, with final delivered-art and production device QA retained in t-020/t-021.
-    owner: worker
+      Full history: projects/checkmate-chaos/HISTORY.md#t-006
     claimed_by: 20261208T023500Z-checkmate-chaos-t006-a97d4c21
     claimed_at: '2026-12-08T02:35:00Z'
   - id: t-007
     milestone: m2
     title: "Test card mechanics and deck balance"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-024]
@@ -187,7 +153,7 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Implement asynchronous friend matches"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-024]
@@ -219,7 +185,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Build solo roguelite progression"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-008, t-011]
