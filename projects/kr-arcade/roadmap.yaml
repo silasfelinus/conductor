@@ -2083,27 +2083,22 @@ tasks:
   - id: t-129
     milestone: m8
     title: "Quilt Quest depth slice 3: Button Box and Lace Loft"
-    status: review
-    updated: '2026-12-08T08:32:00Z'
+    status: done
+    updated: '2026-12-08T09:12:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-128
-    note: |-
-      CABINETS.md section 22, Quilt Quest (Qix riff), slice 3 of 5: Button Box and Lace Loft. The upgrade is "The Heirloom Quilt". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug quilt-quest). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: >-
+      CABINETS.md section 22, Quilt Quest (Qix riff), slice 3 of 5: Button Box and Lace Loft.
 
-      Kind Robots worker/kr-arcade-t129-lace-2f8b41d6 at 8d360c20e63bd8f03a2ef373be96cabea6a5499b extends the authored campaign to 24 blocks with hex/heart frames, lace holes, window wind, beetle/fluff/moth/serpent, Baron and Matriarch, persistent button-funded Workroom, old twelve-block checkpoint compatibility, expanded engine and Chromium checks. Fresh CI, real boss-capture acceptance and pacing evidence required before closure; no campaign win claimed.
-
-      Kind Robots #6844 merged as a77b5f9d771dc0365a1698ce647527c73fd65e88. All final-head PR workflows now pass, including Arcade Cabinet Browser Contracts, which finished after the concurrent merge. Full boss-capture acceptance and pacing evidence remain.
-
-      Existing KR #6849 already contains the missing input-driven four Baron holes and three cocoons plus queen captures. Adopt this PR rather than duplicate work. Final head 5ecaf9f456a21c93c8ff94687f8d880bf1ca0523; contract CI pending. Prior #6844 all eleven workflows passed including browser.
-    owner: worker
+      Full history: projects/kr-arcade/HISTORY.md#t-129
     claimed_by: 20261208T0831Z-kr-arcade-t129-c9f46b21
     claimed_at: '2026-12-08T08:31:00Z'
 
   - id: t-130
     milestone: m8
     title: "Quilt Quest depth slice 4: Starlight Attic and the Heirloom Frame"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-129
@@ -2563,18 +2558,17 @@ tasks:
   - id: t-160
     milestone: m9
     title: "Ghost Trail Gen-2 overworld and save slots (reuse the Save the Plumber overworld module)"
-    status: review
-    owner: worker
-    claimed_by: 20261208T0833Z-kr-arcade-t160-2b4e8d9c
-    claimed_at: '2026-12-08T08:33:00Z'
+    status: ready
     depends_on: [t-158]
     passes: 0
     stakes: reversible
-    updated: '2026-12-08T08:35:00Z'
+    updated: '2026-12-08T09:11:58Z'
     note: |-
       Reuse the pure overworld/save-slot module built for save-the-plumber/t-011 (generalize it into utils/arcade/ rather than copying). Bell Road map screen, three save slots, per-level clear and secret flags, relics, subweapons, deaths/time, migration from the current Ghost Trail save.
 
       Kind Robots worker/kr-arcade-t160-overworld-2b4e8d9c extracts Plumber path traversal into a shared graph, constructs Bell Road over the existing authored acts, and migrates Ghost checkpoint saves with per-act clear ledger and death/time counters. Adds graph and migration assertions to existing campaign contract. Partial scope: playable map, selection/revisits, three slot UI and actual secret-exit routes remain. Fresh CI required.
+
+      Kind Robots #6852 merged at 0cf8de85a90db2d4f2024c4a382cb877fe3db29a after all 13 exact-head PR workflows passed. Shared overworld traversal and Bell Road checkpoint migration shipped. Interactive navigation, three-slot UI, revisits, secret exits and presentation acceptance remain.
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"

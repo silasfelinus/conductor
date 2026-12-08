@@ -164,24 +164,22 @@ tasks:
   - id: t-007
     milestone: m3
     title: "Design the one-screen tabletop for desktop, tablet and phone"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261208T0912Z-superfamous-t007-7f8d2a46
     claimed_at: '2026-12-08T09:12:00Z'
-    updated: '2026-12-08T09:12:00Z'
+    updated: '2026-12-08T09:16:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
-    note: >-
+    note: |-
       Illustrate a single recognizable neutral watering hole for heroes and villains, not individual headquarters. Gear card displays Plot Armor redemption value and separate ability, explicit mutually exclusive actions.
-
       Prototype one or two extra illustrated activity locations without scroll or extra mandatory bid; same six attributes. Verify clarity on tablet and mobile.
-
       At four seats indicate two available reward spaces where supported; distinguish occupied by a threat from a player reward slot. Do not expose private sealed allocations.
-
       Design proposal: stable six attribute positions, with changing illustrated opportunities and visible attribute/showdown cues; shared villain scheme on a separate area of the table, not another competitive slot. Attribute-themed reveal animation, same underlying resolver. Preserve tactile pieces and phone fit.
-
       Table rebuild 2026-12-03 PT (evening): after Silas said the first build 'looks very much like a web app, not a video game digital board game', the match was rebuilt as a card table in kind_robots pull request 6498 (t-033). That table is a first answer to this task for phone, tablet and desktop: board of cards on a playmat, a player tray, seat medallions, a Doom track. Agent interpretation: the match table is a game board, and the profile page survives on it only as the Top Friends role slots and the tabloid news; the layout studies below should start from the built table. Still open here: the psychic read, the support market, Legacy roles and anything the experiment changes. Earlier note: Versus build 2026-12-03 PT (t-033): the first built match was a plain single-column board, not the profile-page tabletop this task designs. Owner direction 2026-12-03 PT: lay the match out as a profile page (DESIGN-BRIEF.md, The profile page). The player's tableau is their profile, roles are the Top Friends list, headlines post as comments and the opportunity board is the bulletin space. Layout studies where the board is the interface: opportunity grid, own tableau (attribute badge, four powers, three roles, three support cards, four counters, morality dial), collapsed opponent strips, token placement, sealed reveal and showdown states. Must read at 390 px wide without sideways scrolling and need no menus during play. Uses the concept images once Silas attaches them to the master issue.
+
+      KR worker/superfamous-t-007-7f8d2a46 head a6c3c3a8 adds distinct static reward-space pips (not opponent bids), per-seat accessible capacity labels, location-limit/blocked-action affordances, and compact expandable support cards with separate ability and armor redemption actions, both consuming the card. Browser matrix asserts all seven cards fit at 390/768/1280 widths and correct two-/four-seat capacities. CI pending; remaining extra location prototype and Legacy role surface remain separate work. No live preview or subjective approval claimed.
   - id: t-008
     milestone: m3
     title: "Build the first playable CPU match on an unlisted route"
@@ -273,10 +271,7 @@ tasks:
   - id: t-015
     milestone: m4
     title: "CPU personalities, difficulty and full-content balance"
-    status: review
-    owner: worker
-    claimed_by: 20261208T0841Z-superfamous-t015-96c20e17
-    claimed_at: '2026-12-08T08:41:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-011, t-012, t-013, t-014]
@@ -296,7 +291,9 @@ tasks:
       KR #6851 merged 45a49fbd71d23152bf745e8d33fb31e3d59a7bfe after all ten exact-head 08aa283c workflows passed. Six jobs completed 72000 matches, paired Normal seed blocks reproduce improved specialist wins (27.89/29.51%), generalist form two 100%, contest share 35.65/35.68%, neutral wins 17.30/16.55%, and both formerly unused gadgets used/redeemed. Four of eight marks pass; engine builder, final-form overshoot, neutral/attribute distribution and Grand Villain remain unresolved. Return ready for targeted tuning and evidence review; no full balance claim.
 
       KR worker/superfamous-t-015-96c20e17 head f327f52c478d6c9474faec43694855d9fefabb9c introduces competitive CPU revision preserving original/tuned comparisons, improves Engine Builder's transition from training to fame, uses actual selected allocation to estimate authorized signature effects, invests in Rizz and resource-producing roles, and adjusts optional Last Call morality decisions. Experiment-only finale base targets 4/6 vs default 2 with contribution/threshold/final pressure metrics. 60000 planned games across five configurations at 2/3/4 seats; tests for deterministic policy and bounded finale/default. No live mechanic change, no measured improvement or closure claimed before CI and evidence. Prior paired evidence in Conductor #8563.
-    updated: '2026-12-08T08:46:00Z'
+
+      Kind Robots #6855 merged at f46060b721ed3928aa5849ec1778df89c46f7ce6 after all 10 exact-head PR workflows passed, including Superfamous Balance Evidence. Engine Builder policy changes and experimental finale pressure instrumentation are in main. The measured results still need analysis and adversarial confirmation before adopting a finale threshold or closing full-content balance.
+    updated: '2026-12-08T09:17:54Z'
   - id: t-016
     milestone: m4
     title: "Headlines, comic narration and the final dossier"

@@ -2119,3 +2119,17 @@ Kind Robots worker/kr-arcade-t135-pacing-6e93baf1 at 90314bede52aa6fa70714373dce
 
 KR #6807, #6821, #6833 merged, latest a9d143238b82da2bf6e6f5b412fe653466653022, all eleven final-head workflows green at 5b6b8371a848729f98037564e35c8193ae89730e; Conductor catalog #8546 merged. Browser job 147236000901 verifies 36 fronts, twelve boss phases, both endings, forecasts, co-op and medals at three sizes. Continuous seeded input pilot now ends at front 18, score 46390, 44316 ticks; late starts reach 21 and 33. Original CABINETS.md slice 4 and Rules for every slice require a pilot showing runs still end, not a winning continuous pilot. All named mode/medal/registry acceptance delivered. Do not claim a measured human first-clear duration or uninterrupted victory; those remain playtest observations rather than extra invented closure gates.
 <!-- note:end t-135 -->
+
+## t-129 — Quilt Quest depth slice 3: Button Box and Lace Loft
+
+<!-- note:begin t-129 -->
+CABINETS.md section 22, Quilt Quest (Qix riff), slice 3 of 5: Button Box and Lace Loft. The upgrade is "The Heirloom Quilt". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 3 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug quilt-quest). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Kind Robots worker/kr-arcade-t129-lace-2f8b41d6 at 8d360c20e63bd8f03a2ef373be96cabea6a5499b extends the authored campaign to 24 blocks with hex/heart frames, lace holes, window wind, beetle/fluff/moth/serpent, Baron and Matriarch, persistent button-funded Workroom, old twelve-block checkpoint compatibility, expanded engine and Chromium checks. Fresh CI, real boss-capture acceptance and pacing evidence required before closure; no campaign win claimed.
+
+Kind Robots #6844 merged as a77b5f9d771dc0365a1698ce647527c73fd65e88. All final-head PR workflows now pass, including Arcade Cabinet Browser Contracts, which finished after the concurrent merge. Full boss-capture acceptance and pacing evidence remain.
+
+Existing KR #6849 already contains the missing input-driven four Baron holes and three cocoons plus queen captures. Adopt this PR rather than duplicate work. Final head 5ecaf9f456a21c93c8ff94687f8d880bf1ca0523; contract CI pending. Prior #6844 all eleven workflows passed including browser.
+
+KR #6844 and #6849 merged; final boss-proof head 04c881b375ddc4213cbc3f286671b77b8b9d5414, merge 644304fe8f4894b5fef76d1e78d820d6f740a28d. All ten latest-head workflows succeeded including branch janitor; browser run 48020678898 passed the deterministic three-seed termination and four-seed attract pilot, real input-driven four Baron holes and three cocoons plus queen captures, and 24 authored boards/gallery at three widths. The original slice 3 scope is complete. Full 30/31-block campaign duration and unstaged first-clear pacing remain final-campaign acceptance, not a claim of this slice.
+<!-- note:end t-129 -->
