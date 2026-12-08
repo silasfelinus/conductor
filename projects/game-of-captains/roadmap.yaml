@@ -898,16 +898,18 @@ tasks:
   - id: t-056
     milestone: m7
     title: "Expand, balance and deliver unique expedition artwork"
-    status: done
-    updated: '2026-12-08T01:32:28Z'
+    status: ready
+    updated: '2026-12-08T10:10:00Z'
     stakes: reversible
     passes: 0
     depends_on: [t-054]
     source: silas-2026-12-04
-    note: >-
+    note: |-
       Simulate seed diversity and strategies, expand all decks beyond first slice, cure runaway capacity and repetitiveness; commission missing rendered cards and modules and verify actual integration.
-
       Full history: projects/game-of-captains/HISTORY.md#t-056
+
+      Owner screenshot 2026-12-08 shows four blank Grand Tour destination cards: The Diplomatic Temperature Incident (262338), The Twelve-Hour Apology (262352), Mandatory Fun (277072), and The Uninvited Regent (276978). All have catalog IDs; browser tests stub onboardingArt and alienArtwork as empty and allow pixel substitutions. Reopened by owner direction. Audit all 129 real card sources including actual decoded images, repair failed delivery without widening access, and add strict browser regression coverage. No closure on metadata counts or sample URLs.
+    playtest_iteration: true
 
   - id: t-057
     milestone: m7

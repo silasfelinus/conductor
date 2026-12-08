@@ -164,11 +164,8 @@ tasks:
   - id: t-007
     milestone: m3
     title: "Design the one-screen tabletop for desktop, tablet and phone"
-    status: review
-    owner: worker
-    claimed_by: 20261208T0912Z-superfamous-t007-7f8d2a46
-    claimed_at: '2026-12-08T09:12:00Z'
-    updated: '2026-12-08T09:16:00Z'
+    status: ready
+    updated: '2026-12-08T10:05:22Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -180,6 +177,8 @@ tasks:
       Table rebuild 2026-12-03 PT (evening): after Silas said the first build 'looks very much like a web app, not a video game digital board game', the match was rebuilt as a card table in kind_robots pull request 6498 (t-033). That table is a first answer to this task for phone, tablet and desktop: board of cards on a playmat, a player tray, seat medallions, a Doom track. Agent interpretation: the match table is a game board, and the profile page survives on it only as the Top Friends role slots and the tabloid news; the layout studies below should start from the built table. Still open here: the psychic read, the support market, Legacy roles and anything the experiment changes. Earlier note: Versus build 2026-12-03 PT (t-033): the first built match was a plain single-column board, not the profile-page tabletop this task designs. Owner direction 2026-12-03 PT: lay the match out as a profile page (DESIGN-BRIEF.md, The profile page). The player's tableau is their profile, roles are the Top Friends list, headlines post as comments and the opportunity board is the bulletin space. Layout studies where the board is the interface: opportunity grid, own tableau (attribute badge, four powers, three roles, three support cards, four counters, morality dial), collapsed opponent strips, token placement, sealed reveal and showdown states. Must read at 390 px wide without sideways scrolling and need no menus during play. Uses the concept images once Silas attaches them to the master issue.
 
       KR worker/superfamous-t-007-7f8d2a46 head a6c3c3a8 adds distinct static reward-space pips (not opponent bids), per-seat accessible capacity labels, location-limit/blocked-action affordances, and compact expandable support cards with separate ability and armor redemption actions, both consuming the card. Browser matrix asserts all seven cards fit at 390/768/1280 widths and correct two-/four-seat capacities. CI pending; remaining extra location prototype and Legacy role surface remain separate work. No live preview or subjective approval claimed.
+
+      Kind Robots #6860 merged at 5c0c026975eaffe123509796f65d4b532a88323f after all nine exact-head PR workflows passed. Reward-space indicators, location limits and clearer gadget actions are in main. Extra location layout and Legacy scope remain.
   - id: t-008
     milestone: m3
     title: "Build the first playable CPU match on an unlisted route"
