@@ -16,3 +16,11 @@ kind_robots: utils/kindRadio/ (registry of 31 stations in 10 families, route-to-
 
 Kind Robots #6848 merged as 87d9c3b4a56e07bb895cd29d298b1d449d8a97a3 after all sixteen final-head PR workflows passed. The global header dial, game-family stations, pinned defaults and Spotify integration landed.
 <!-- note:end t-003 -->
+
+## t-018 — Owner follow-up: free Spotify embed only, signed-out listening, chiptunes apart from off
+
+<!-- note:begin t-018 -->
+Silas 2026-12-08 PT follow-up (verbatim in notes_from_silas). Removes the Spotify Web API card route, opens the tune feeds and entry audio to signed-out listeners (on-air entries only, songs streamed through the server), and splits Slime City CHIPTUNES from OFF in the radio panel and quick settings. Also makes every ACE-Step song public ("Songs should all be public"): enqueue default, song request builders, and a data-only migration for existing song files. Done when kind_robots#6856 merges with green checks.
+
+Kind Robots #6856 merged at 8b624ca14815e2dfddb004925509588c74a8ba07 after all 17 exact-head PR workflows passed. The change includes the free Spotify embed, signed-out radio, public song visibility migration and separate Chiptunes and Off settings.
+<!-- note:end t-018 -->
