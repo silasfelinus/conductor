@@ -239,14 +239,14 @@ tasks:
     claimed_at: '2026-12-08T08:06:00Z'
   - id: t-014
     milestone: m5
-    title: "Build designed launcher and register project surfaces"
+    title: "Build private launcher and project navigation foundation"
     status: review
     updated: '2026-12-08T20:41:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
     note: |-
-      Create one-screen image-first splash with Classic, Chess960, Constructed, Shared, Campaign, Puzzles, Continue, Collection, Decks, Packs, settings and scrapbook/achievements. Opponent picker: CPU, Pass and Play, Live Head-to-Head, Async Friends; optional draft is a constructed setup. Play link, Project row via approved bootstrap, generated icon/highlight art, optional dashboard icon preference, role-protected admin button; no public release without approval.
+      Create one-screen image-first private splash with Classic, Chess960, Constructed, Shared, Campaign, Puzzles, Solo roguelite, Continue, Collection, Decks, Packs and settings. Opponent picker: CPU, Pass and Play and Async Friends; optional draft is a constructed setup. Provide private project placement, optional dashboard icon preference, role-protected admin entry, and four-viewport launcher acceptance. Preserve the remaining original launcher obligations explicitly in their owning dependent tasks: t-016 launcher-linked card review; t-017 durable Continue and settings; t-018 launcher-linked scrapbook and achievements; t-026 live head-to-head opponent entry; t-020 original generated icon/highlight and other delivered art; t-021 final device acceptance; t-022 Play link and approved Project row bootstrap. No public release without approval. This breaks the implicit dependency cycle without dropping requirements.
 
       KR commit 46171cbe5f974e299ae6b5610f92299c5a512a3e adds admin-only image-led launcher, local Classic/960 playable board preview, handoff/rotation, in-memory resume, 160-card filterable gallery and shared choice-hand contract coverage. Partial: final art, all modes, Play/project registration, dashboard pin, persistent saves and device verification remain. Return ready after merge. No public release.
 
@@ -310,7 +310,7 @@ tasks:
     stakes: reversible
     depends_on: [t-012, t-013, t-015]
     note: >-
-      Versioned account saves across devices, guest fallback, progress/collection/decks/settings separation, server-authoritative ownership and currency (never trust client save for economy), local two-seat match resume, conflict choice, autosave, continue, reset confirmation. Multiple selectable board/piece/UI skins using suitable original Chessweeper assets; settings with sound/music and accessibility.
+      Versioned account saves across devices, guest fallback, progress/collection/decks/settings separation, server-authoritative ownership and currency (never trust client save for economy), local two-seat match resume, conflict choice, autosave, continue, reset confirmation. Multiple selectable board/piece/UI skins using suitable original Chessweeper assets; settings with sound/music and accessibility. Launcher Continue and Settings expose these completed features.
   - id: t-018
     milestone: m5
     title: "Implement tutorial and shared engagement"
@@ -319,7 +319,7 @@ tasks:
     stakes: reversible
     depends_on: [t-015, t-017]
     note: >-
-      Interactive tutorial introducing constructed and shared card play, pass-and-play, live head-to-head and optional draft, variant rules and puzzles in approachable language; 12+ live achievements with original badges, daily/weekly/evergreen quests, collectible scrapbook (cards, skins, story/ending plates and run history), shared registries, award deduplication, quest and achievement rewards connected to the server-authoritative booster/currency economy.
+      Interactive tutorial introducing constructed and shared card play, pass-and-play, live head-to-head and optional draft, variant rules and puzzles in approachable language; 12+ live achievements with original badges, daily/weekly/evergreen quests, collectible scrapbook (cards, skins, story/ending plates and run history), shared registries, award deduplication, quest and achievement rewards connected to the server-authoritative booster/currency economy. Add scrapbook and achievements entries to the launcher.
   - id: t-019
     milestone: m6
     title: "Queue original art and audio production"
@@ -343,7 +343,7 @@ tasks:
     stakes: reversible
     depends_on: [t-015, t-018, t-019]
     note: >-
-      Verify every required render receipt/ArtImage or original committed asset, actual runtime bindings and no missing/placeholder art; audio transitions, browser unlock and persisted controls. Queued jobs are not delivery.
+      Verify every required render receipt/ArtImage or original committed asset, including generated launcher icon and highlight art, actual runtime bindings and no missing/placeholder art; audio transitions, browser unlock and persisted controls. Queued jobs are not delivery.
   - id: t-021
     milestone: m6
     title: "Full adversarial game and device QA"
@@ -352,7 +352,7 @@ tasks:
     stakes: reversible
     depends_on: [t-010, t-012, t-013, t-016, t-018, t-020, t-023]
     note: >-
-      Exercise complete Classic/960, Constructed, Shared, optional draft, CPU, pass-and-play, live head-to-head and async matches and all story/roguelite runs to outcomes; collection ownership, pack odds, duplicate sale, guest/account boundaries and reward idempotency; puzzles, skins, card catalog, admin comments, saves, notifications, awards, device input and accessibility. Fix material defects and record actual automated/device evidence; no subjective approval gate.
+      Exercise complete Classic/960, Constructed, Shared, optional draft, CPU, pass-and-play, live head-to-head and async matches and all story/roguelite runs to outcomes; collection ownership, pack odds, duplicate sale, guest/account boundaries and reward idempotency; puzzles, skins, card catalog, admin comments, saves, notifications, awards, device input and accessibility. Fix material defects and record actual automated/device evidence including final launcher and settings on all device classes; no subjective approval gate.
   - id: t-022
     milestone: m6
     title: "Reconcile project and graduate to human playtesting"
@@ -361,7 +361,7 @@ tasks:
     stakes: reversible
     depends_on: [t-021]
     note: >-
-      Audit all applicable main-game standard rows, full content/art/QA and projection. Set playtest/normal and flag/close issue #6555 only after verified finite completion; separate publication/deployment and genuine gates.
+      Audit all applicable main-game standard rows, full content/art/QA and projection; verify role-safe Play navigation and approved Project row bootstrap, without exposing unfinished work or publishing without approval. Set playtest/normal and flag/close issue #6555 only after verified finite completion; separate publication/deployment and genuine gates.
   - id: t-023
     milestone: m2
     title: "Implement collection, rarity, booster packs and duplicate sales"
@@ -407,4 +407,4 @@ tasks:
     stakes: reversible
     depends_on: [t-009, t-024, t-015]
     note: >-
-      Live two-device match lobby with invite/join and ready status, both player identities and colors, board oriented to each viewer, public turn/effects/status, private own constructed hand or public shared row. Push committed revisions promptly using existing safe realtime transport or bounded polling with reconnect fallback, never require manual refresh. Only active seat can submit a complete move; do not reveal local previews or next draw. Atomic compare-and-swap and idempotent commands, duplicate/out-of-order event handling, stale rejection, reconnect/resume same match ID, optional continue asynchronously, rematch/resign/draw and clear presence/disconnection status. No mandatory chess clock in v1; optional timed play is backlog unless requested. Two-browser tests must assert mirrored board, same revision and result, hidden hands, shared replacement, disconnect/reconnect, race behavior and complete game; verify both head-to-head layouts on mobile/tablet/desktop.
+      Launcher opponent picker exposes live head-to-head. Live two-device match lobby with invite/join and ready status, both player identities and colors, board oriented to each viewer, public turn/effects/status, private own constructed hand or public shared row. Push committed revisions promptly using existing safe realtime transport or bounded polling with reconnect fallback, never require manual refresh. Only active seat can submit a complete move; do not reveal local previews or next draw. Atomic compare-and-swap and idempotent commands, duplicate/out-of-order event handling, stale rejection, reconnect/resume same match ID, optional continue asynchronously, rematch/resign/draw and clear presence/disconnection status. No mandatory chess clock in v1; optional timed play is backlog unless requested. Two-browser tests must assert mirrored board, same revision and result, hidden hands, shared replacement, disconnect/reconnect, race behavior and complete game; verify both head-to-head layouts on mobile/tablet/desktop.
