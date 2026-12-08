@@ -1527,11 +1527,15 @@ kind_robots#6804 merged at 2026-12-08T00:55Z as 20ba53ee (head 6fa7c45d, 16 chec
 Silas, 2026-12-08 PT, in session, answering the open playtest questions: "absolutely" (asked whether the HUD's emoji icons should become painted icons). A playtest iteration, like t-081 and t-082; the project stays `playtest` / `normal`.
 <!-- note:end t-083 -->
 
+- 2026-12-08: built in kind_robots#6857 (painted HUD icons, phone travel sheet, companion levels, difficulty and keepsakes, New Game+). Typecheck 0 errors; all Memory contract tests pass; screenshots at 390/820/1440 reviewed.
+
 ## t-084 — Travel between worlds from the Briar header on phones
 
 <!-- note:begin t-084 -->
 Silas, 2026-12-08 PT, in session, answering the open playtest questions: "as you decide" (asked how to travel between worlds from Briar's header on phones). The design is the agent's call. A playtest iteration, like t-081 and t-082; the project stays `playtest` / `normal`.
 <!-- note:end t-084 -->
+
+- 2026-12-08: built in kind_robots#6857 (painted HUD icons, phone travel sheet, companion levels, difficulty and keepsakes, New Game+). Typecheck 0 errors; all Memory contract tests pass; screenshots at 390/820/1440 reviewed.
 
 ## t-085 — Companions level up
 
@@ -1539,14 +1543,20 @@ Silas, 2026-12-08 PT, in session, answering the open playtest questions: "as you
 Silas, 2026-12-08 PT, in session, answering the open playtest questions: "yes" (asked whether companions should level up). A playtest iteration, like t-081 and t-082; the project stays `playtest` / `normal`.
 <!-- note:end t-085 -->
 
+- 2026-12-08: built in kind_robots#6857 (painted HUD icons, phone travel sheet, companion levels, difficulty and keepsakes, New Game+). Typecheck 0 errors; all Memory contract tests pass; screenshots at 390/820/1440 reviewed.
+
 ## t-086 — Difficulty setting and character creation for a new game
 
 <!-- note:begin t-086 -->
 Silas, 2026-12-08 PT, in session, answering the open playtest questions: "sure on both" (asked about a difficulty setting and character creation). A playtest iteration, like t-081 and t-082; the project stays `playtest` / `normal`.
 <!-- note:end t-086 -->
 
+- 2026-12-08: built in kind_robots#6857 (painted HUD icons, phone travel sheet, companion levels, difficulty and keepsakes, New Game+). Typecheck 0 errors; all Memory contract tests pass; screenshots at 390/820/1440 reviewed.
+
 ## t-087 — New Game+ after an ending
 
 <!-- note:begin t-087 -->
 Silas, 2026-12-08 PT, in session, answering the open playtest questions: "yes, new game +" (asked about New Game+ or a way to replay endings). A playtest iteration, like t-081 and t-082; the project stays `playtest` / `normal`.
 <!-- note:end t-087 -->
+
+- 2026-12-08: built in kind_robots#6857 (painted HUD icons, phone travel sheet, companion levels, difficulty and keepsakes, New Game+). Typecheck 0 errors; all Memory contract tests pass; screenshots at 390/820/1440 reviewed.
