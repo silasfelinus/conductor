@@ -817,7 +817,7 @@ tasks:
   - id: t-033
     milestone: m6
     title: "Gen-2 2-3: Glassboat Boneyard"
-    status: blocked
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -882,11 +882,13 @@ tasks:
       2026-12-07 PT: Silas explicitly approved installing the 33 reviewed keepers (19 World 2 course images plus 14 Gen-2 skies/vistas); receipt projects/save-the-plumber/art/approvals/2026-12-07-world2-and-gen2-backdrops.json. Approved delivery dispatches (wharves 47939625166, bulwark 47939637342, gen2-backdrops 47939640467, kelpglass 47939628805, boneyard 47939633579) reached the KR art-deliver route, which returned status unavailable; a direct single-key retry showed the reason: ENOSPC, no space left on device, on the production media share (/app/.output/public/images). Nothing was written. Blocked on freeing production media disk space (owner infrastructure), then re-dispatch the delivery workflows with mode=deliver and the recorded approval; do not re-review art or re-run gameplay checks.
 
       2026-12-08 PT: Media share has space again. Approved delivery (receipt art/approvals/2026-12-07-world2-and-gen2-backdrops.json) installed the hull planks tile directly through the pinned route (written, live hash 20021a96... matches). Nest and ghost hull redos install once kind_robots#6801 is merged and deployed (dispatch the Boneyard workflow with mode=deliver).
-    updated: '2026-12-07T03:40:00Z'
+
+      2026-12-08 PT: Approved delivery (art/approvals/2026-12-07-world2-and-gen2-backdrops.json) after kind_robots#6801 deployed: Boneyard run 47970110244 succeeded; hull, nest wicker and ghost hull written and live SHA-256 verified (all three paths HTTP 200). Gameplay, device and art scope complete; done.
+    updated: '2026-12-08T01:20:00Z'
   - id: t-034
     milestone: m6
     title: "Gen-2 2-h: The Lighthouse Hush"
-    status: blocked
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -930,15 +932,17 @@ tasks:
       2026-12-07 PT: Silas explicitly approved installing the 33 reviewed keepers (19 World 2 course images plus 14 Gen-2 skies/vistas); receipt projects/save-the-plumber/art/approvals/2026-12-07-world2-and-gen2-backdrops.json. Approved delivery dispatches (wharves 47939625166, bulwark 47939637342, gen2-backdrops 47939640467, kelpglass 47939628805, boneyard 47939633579) reached the KR art-deliver route, which returned status unavailable; a direct single-key retry showed the reason: ENOSPC, no space left on device, on the production media share (/app/.output/public/images). Nothing was written. Blocked on freeing production media disk space (owner infrastructure), then re-dispatch the delivery workflows with mode=deliver and the recorded approval; do not re-review art or re-run gameplay checks.
 
       2026-12-08 PT: Media share has space again. Approved delivery (receipt art/approvals/2026-12-07-world2-and-gen2-backdrops.json) Lighthouse keepers install once kind_robots#6801 is merged and deployed (dispatch the World 2 Lighthouse, Moonpool and Drydock workflow with mode=deliver); approval already recorded.
-    updated: '2026-12-07T03:40:00Z'
+
+      2026-12-08 PT: Approved delivery (art/approvals/2026-12-07-world2-and-gen2-backdrops.json) after kind_robots#6801 deployed: World 2 finish run 47970114134 succeeded; Lighthouse interior and Fresnel lens written and live SHA-256 verified. Gameplay, device and art scope complete; done.
+    updated: '2026-12-08T01:20:00Z'
   - id: t-035
     milestone: m6
     title: "Gen-2 2-4: Moonpool Locks"
-    status: blocked
+    status: done
     claimed_by: 2026-12-07T034200Z-save-the-plumber-t035-4d8a9c
     claimed_at: '2026-12-07T03:42:00Z'
     depends_on: [t-002, t-011, t-020]
-    updated: '2026-12-07T05:48:00Z'
+    updated: '2026-12-08T01:20:00Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -997,6 +1001,8 @@ tasks:
       2026-12-07 PT: Silas explicitly approved installing the 33 reviewed keepers (19 World 2 course images plus 14 Gen-2 skies/vistas); receipt projects/save-the-plumber/art/approvals/2026-12-07-world2-and-gen2-backdrops.json. Approved delivery dispatches (wharves 47939625166, bulwark 47939637342, gen2-backdrops 47939640467, kelpglass 47939628805, boneyard 47939633579) reached the KR art-deliver route, which returned status unavailable; a direct single-key retry showed the reason: ENOSPC, no space left on device, on the production media share (/app/.output/public/images). Nothing was written. Blocked on freeing production media disk space (owner infrastructure), then re-dispatch the delivery workflows with mode=deliver and the recorded approval; do not re-review art or re-run gameplay checks.
 
       2026-12-08 PT: Media share has space again. Approved delivery (receipt art/approvals/2026-12-07-world2-and-gen2-backdrops.json) Moonpool keepers install once kind_robots#6801 is merged and deployed (same World 2 finish workflow); approval already recorded.
+
+      2026-12-08 PT: Approved delivery (art/approvals/2026-12-07-world2-and-gen2-backdrops.json) after kind_robots#6801 deployed: World 2 finish run 47970114134 succeeded; Moonpool masonry and valve wheel written and live SHA-256 verified. Gameplay, device and art scope complete; done.
   - id: t-036
     milestone: m6
     title: "Gen-2 2-f: Barnacle Bulwark"
@@ -1014,7 +1020,7 @@ tasks:
   - id: t-037
     milestone: m6
     title: "Gen-2 2-castle: Tidal Drydock"
-    status: blocked
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1056,7 +1062,9 @@ tasks:
       2026-12-07 PT: Silas explicitly approved installing the 33 reviewed keepers (19 World 2 course images plus 14 Gen-2 skies/vistas); receipt projects/save-the-plumber/art/approvals/2026-12-07-world2-and-gen2-backdrops.json. Approved delivery dispatches (wharves 47939625166, bulwark 47939637342, gen2-backdrops 47939640467, kelpglass 47939628805, boneyard 47939633579) reached the KR art-deliver route, which returned status unavailable; a direct single-key retry showed the reason: ENOSPC, no space left on device, on the production media share (/app/.output/public/images). Nothing was written. Blocked on freeing production media disk space (owner infrastructure), then re-dispatch the delivery workflows with mode=deliver and the recorded approval; do not re-review art or re-run gameplay checks.
 
       2026-12-08 PT: Media share has space again. Approved delivery (receipt art/approvals/2026-12-07-world2-and-gen2-backdrops.json) Drydock keepers install once kind_robots#6801 is merged and deployed (same World 2 finish workflow); approval already recorded.
-    updated: '2026-12-07T03:40:00Z'
+
+      2026-12-08 PT: Approved delivery (art/approvals/2026-12-07-world2-and-gen2-backdrops.json) after kind_robots#6801 deployed: World 2 finish run 47970114134 succeeded; Drydock hull timbers and Hull Roll interior written and live SHA-256 verified. Gameplay, device and art scope complete; done.
+    updated: '2026-12-08T01:20:00Z'
   - id: t-105
     milestone: m6
     title: "Gen-2 2-s: Chandler's Shop gameplay and persistence"
@@ -1074,7 +1082,7 @@ tasks:
   - id: t-106
     milestone: m6
     title: "Gen-2 Tideglass Marina: connected saved-adventure gameplay replay"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020, t-021, t-105]
     passes: 0
     stakes: reversible
@@ -1090,11 +1098,13 @@ tasks:
       KR #6794 merged 09be7e9be65dd1c2916c978b224a78f444ec082b at 22:21:58Z before Maker run 47931416565 job 147020928692 failed at 22:23:01Z. Connected replay failed 2-3 at col 1394, exactly raftRide.from (274 + BONEYARD_WRECK_LENGTH 1120). Generic predictive pilot cannot wait aboard moving raft; cold autopilot substitutes fixed piers. Reuse the real-input raft crossing controls in verifyCabinetSavePlumberRaftRide.test.ts for the connected live run, entering naturally from the approach, keeping actual moving raft and enemies, no teleport, fixture, or clear injection. Do not close until connected Maker workflow passes. Auto-merge allowed an unverified gameplay workflow; required protection endpoint returned 403, do not enable on repair until all relevant checks pass. No art delivery performed.
 
       2026-12-07 PT: KR silasfelinus/kind_robots#6801 commit ddb57f0c adds savePlumberBoneyardRoute.ts: the live pilot plays to the west dock, then real raft controls board, stomp each diving gull, ride to the far dock and walk to the goal (no teleport, fixture or clear injection). It also stops Moonpool walkTo once play ends (the next failure, 2-4 col 3). Local connected replay passes: 2-1 127.6s, 2-2 99.2s, 2-3 158.7s, 2-h 90.5s, 2-4 274.1s, 2-f 163.6s, 2-castle 243.2s; total 1156.7s, zero deaths, reload after each course, World 3 warp. Close only after the Maker contract workflow passes on the PR head and it merges.
-    updated: '2026-12-08T00:55:16Z'
+
+      2026-12-08 PT: kind_robots#6801 merged (d7e5c4af) after the Maker contract workflow passed on head ddb57f0c: connected World 2 saved-adventure replay from a World 1-complete save, real map input and actual-input course drivers, all seven normal-route courses cleared (2-1 127.6s, 2-2 99.2s, 2-3 158.7s, 2-h 90.5s, 2-4 274.1s, 2-f 163.6s, 2-castle 243.2s; 1156.7s total), zero deaths, reload after each course, World 3 warp. Done.
+    updated: '2026-12-08T01:20:00Z'
   - id: t-038
     milestone: m6
     title: "Gen-2 Tideglass Marina: world integration and acceptance"
-    status: waiting
+    status: ready
     depends_on: [t-031, t-032, t-033, t-034, t-035, t-036, t-037, t-021, t-105, t-106]
     owner: null
     passes: 0
@@ -1846,7 +1856,7 @@ tasks:
   - id: t-089
     milestone: m6
     title: "Gen-2 sky-1: Lamplight Rapids"
-    status: waiting
+    status: ready
     depends_on: [t-002, t-011, t-020, t-034]
     owner: null
     passes: 0
