@@ -2087,3 +2087,35 @@ Kind Robots worker/kr-arcade-t145-modes-a7f21c96 at 7f7ca348228255170b7089359f47
 
 Reviewer merged silasfelinus/kind_robots#6826 (squash 34fdda2c) after every latest-head check on dbe01113 passed, including the Station Sweep seats/menus/saves Chromium suite, contract shards 1-4, TypeScript and cabinet-viewport. Then merged companion silasfelinus/conductor#8553 (squash 9ecca4b1) with all checks green. Delivers mode selector, ranked endless Night Shift, six Speed Clean trials with persisted bounded best times and medals, and same-seed isolated two/three-seat Sweep-Off with tie resolution. Slice 5 of 5 complete.
 <!-- note:end t-145 -->
+
+## t-128 — Quilt Quest depth slice 2: Patchwork Parlour and Hoop Studio
+
+<!-- note:begin t-128 -->
+CABINETS.md section 22, Quilt Quest (Qix riff), slice 2 of 5: Patchwork Parlour and Hoop Studio. The upgrade is "The Heirloom Quilt". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 2 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug quilt-quest). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+KR worker/kr-arcade-t128-heirloom-f6a31c9e at 738eab189a5a8aa6f77ea8f2b5b57f8a68c0673c adds 12 authored picture blocks, first two circle progression, golden thimbles, gallery, validated circle checkpoint and resume, bobbin/pincushion foes and Mama Tangle/Hoop Wyrm phases with engine regression coverage. Fresh CI, actual boss capture playthroughs and rendered device QA remain; do not close until verified.
+
+KR #6811 merged 2b50102a1095f1b4407b52af62b31d5374d09487 after 17 completed non-failing checks. Heirloom campaign, Parlour and Hoop Studio slice landed; actual boss capture playthroughs, rendered acceptance and pacing remain unverified.
+
+Kind Robots worker/kr-arcade-t128-boss-acceptance-3b5c9a71 at 2f36bceb29e50f92a658f2d5899976141d8d9446 corrects the twin flood bitmap intersection and fallback segment spawn. Adds actual stitch input for Mama's phase progression and four Hoop Wyrm wraps on authored shapes (deterministic frozen foes), plus Chromium screenshots of twelve blocks and gallery at three widths. Await fresh CI, inspect actual acceptance and pilot evidence; no full uninterrupted pacing claim.
+
+KR #6811 and #6830 merged (8e6d0a83d65de17251b773caa0385865721f8685); final head 75014b06abaa4503e40693b45ac753fe8a1b385a all eleven workflows green. Browser run 47993499009 job 147233439280 explicitly passed real Mama split and four Hoop Wyrm wraps, twelve authored blocks and gallery at three widths. Engine pilot ends deterministically and attract score stays zero. First two circles, foes, gallery, golden thimbles, map/title cards and save/resume complete; unlock t-129. Staged enemy positions isolate capture rules, not a claimed continuous campaign victory.
+<!-- note:end t-128 -->
+
+## t-135 — Gloom Invaders depth slice 4: Forecasts and company
+
+<!-- note:begin t-135 -->
+CABINETS.md section 23, Gloom Invaders (Space Invaders riff), slice 4 of 4: Forecasts and company. The upgrade is "A Year of Weather". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug gloom-invaders). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+KR worker/kr-arcade-t135-forecasts-8f2c7d19 at 926f3833f9315be96ef7fdf0a700eeb177055f27 implements Endless Forecast, UTC-seeded Daily Forecast and separate board key validation, two-seat Sunnys with independent player inputs and beams, shared lives/cover/garden and split plot credit, three medals per front and four season board pages, bounded optional campaign medal save and registry metadata. Engine regressions added. Fresh CI and mode/device acceptance, balance and continuous campaign pilot still required; do not close until verified.
+
+Kind Robots #6807 merged fccb90edceaa39d485ff1bafb74e91900e7cbe33 and Conductor #8546 merged. All eleven gameplay workflows passed on final head 40ac00f498cd945b829e265968350a5503ca1825; browser job 147113774592 verified 36 fronts, 12 boss phases, both endings, forecasts, co-op and medals at three sizes. Branch janitor passed. Continuous pilot actually died at level 4 (10420 ticks); late-season pilots died at 20 and 28. Original full-run pacing/balance acceptance remains unverified; keep the existing task actionable and do not manufacture another task.
+
+Kind Robots worker/kr-arcade-t135-forecast-finish-e19f6d43 at 951567e1b792786045d784f8fb45740b75d4159c fixes lost forecast medals on reload, invasion wrongly awarding Dry Feet, and stale run counters on mode selection; pilot now purchases earned Seed Shed upgrades, targets nearby low clouds consistently and uses piercing lances through cover. Regression coverage added. Inspect actual latest-head pilot results and Chromium acceptance before closure; no claimed full-run victory.
+
+KR #6821 merged 862ca8953021b5e36e8b49c11417a4bb0fc75cc7 after 17 completed non-failing checks. Browser run 47973589860 verifies 36 fronts, 12 boss phases, both endings, forecasts, co-op and medals at three sizes; continuous pilot died at level 5, late starts ended at 19 and 29. Full-run pacing/balance remains; return ready.
+
+Kind Robots worker/kr-arcade-t135-pacing-6e93baf1 at 90314bede52aa6fa70714373dce6d2e2b2453823 separates the 36-front story pressure curve from ranked modes (monthly increments and a less frantic last cloud), adds predictive rain and moving-formation intercept decisions, and records actual pilot life-loss locations and reasons. Regression cases preserve ranked march behavior. Await actual CI and pacing evidence; do not mark complete solely on green checks.
+
+KR #6807, #6821, #6833 merged, latest a9d143238b82da2bf6e6f5b412fe653466653022, all eleven final-head workflows green at 5b6b8371a848729f98037564e35c8193ae89730e; Conductor catalog #8546 merged. Browser job 147236000901 verifies 36 fronts, twelve boss phases, both endings, forecasts, co-op and medals at three sizes. Continuous seeded input pilot now ends at front 18, score 46390, 44316 ticks; late starts reach 21 and 33. Original CABINETS.md slice 4 and Rules for every slice require a pilot showing runs still end, not a winning continuous pilot. All named mode/medal/registry acceptance delivered. Do not claim a measured human first-clear duration or uninterrupted victory; those remain playtest observations rather than extra invented closure gates.
+<!-- note:end t-135 -->
