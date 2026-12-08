@@ -70,6 +70,11 @@ product-types.yaml (pitch instead); when unsure, do less and escalate to needs-h
 ## Per-project direction  ← agents read the block for the project they're working on
 
 
+### kind-radio  (software)
+
+**Direction (Silas, 2026-12-08 PT, in session; verbatim excerpt, full text in [the design brief](projects/kind-radio/DESIGN-BRIEF.md)):** "new project for kind robots: kind radio. Slime City radio is the inspiration. we want that upgraded, so each major game gets a few channels. ... let's go for an offbeat, dark humor...but it depends on the license. ... the goal is a global website radio icon on the desktop top. It should default to the local default channel, or a remembered default if changed. users should always be able to swap stations. we also should have support for common web services. spotify and a spotify station should be added." Agent reading: one header dial for the whole site; 31 stations in ten families (house, Slime City, MONSTRIQUE, Zuzu shared by every Zuzu game including Ghost Trail, an arcade umbrella, Save the Plumber, Rainbow Space Princess, Space Couch, Superfamous hosted by generator characters, Checkmate Chaos one per play style); tools, admin, member apps and small one-off games play the house station. The dial starts on the page family's station, a per-family remembered choice, or a station pinned everywhere; it never autoplays. Generated stations reuse the Slime City radio studio, ACE-Step ArtJobs and voice cards; Spotify starts as the 2024 Kind Robots playlist embed, enriched by client credentials only when present. [Master issue kind_robots#6846](https://github.com/silasfelinus/kind_robots/issues/6846), [roadmap](projects/kind-radio/roadmap.yaml).
+
+
 ### checkmate-chaos  (software)
 
 **Direction (2026-12-04 PT):** New original chess/card deckbuilder, working title Checkmate & Chaos.
