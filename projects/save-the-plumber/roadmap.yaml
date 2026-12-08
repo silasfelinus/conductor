@@ -981,9 +981,9 @@ tasks:
   - id: t-042
     milestone: m6
     title: "Gen-2 3-h: Hollow Cider House"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    updated: '2026-12-08T13:00:12.318Z'
+    updated: '2026-12-08T20:34:17.449Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -1000,9 +1000,8 @@ tasks:
       2026-12-08 PT: kind_robots#6861 merged at 8785a6bf7424ca4e538fca3711df0caa86b9374e from exact head dcd95786cdc72f5b693caa3825b111ad7bf07419 (18 checks succeeded incl. maker-contract, TypeScript, contract shards 1-4; Prettier autofix skipped). Completes the 3-h beats: chipped and decoy haunts are tracked objects that rewire each room's door as they pass (run.ciderHaunts / run.ciderDoor); the chipped cup's once-per-life attic-hatch detour is the only way to the Gear (sealed hatch, 300-tick give-up, no second detour); attic mash vat hazard with Vat Room checkpoint respawn keeping the Gear; Test is a six-door chase (rooms 7-12) where the cup never waits and the decoy scrambles each door 45 ticks later; three sealed 350-tile galleries (Rack Cellar, Apple Loft, Press Gallery) for length. 3-h grew from 6 to 13 rooms. New real-input verifyCabinetSavePlumberCiderHouse.test.ts + savePlumberCiderHouseRoute.ts in maker-contract CI. Measured expert real-input clear 103.7 s from the map node, 0 deaths, normal exit only; Gear route 109.7 s. Gameplay scope complete. Remaining: painted art install (cider-house-interior keeper from LANTERN-ORCHARD-ROUND-1) and device evidence, both carried by the World 3 finish in t-047.
 
       Kind Robots branch worker/save-the-plumber-t042-cider-art-9b73ce at e954279760ce2eedb7e21dc49d60c05894cfe69d wires the Hollow Cider House backdrop using the existing preferred-plate loader and fallback. Art contract assertions cover route isolation and missing asset. Scoped diff inspected; CI pending. ArtJob 81945 / ArtImage 288164 is rendered DONE but keeper review, delivery and device evidence remain; partial task only.
-    owner: worker
-    claimed_by: 2026-12-08T125900Z-plumber-t042-cider-art-9b73ce
-    claimed_at: '2026-12-08T12:59:00Z'
+
+      Kind Robots #6879 merged at 4d4a03749a0c6fc11160cc4fb28e202ee2a3bc83, exact head e9542797 with all 12 workflows green including branch janitor. Hollow Cider House painted backdrop runtime path and missing-image fallback delivered. ArtJob 81945 keeper review, media installation and device evidence remain; partial scope only.
   - id: t-043
     milestone: m6
     title: "Gen-2 3-3: Firefly Canopies"
@@ -1024,7 +1023,7 @@ tasks:
   - id: t-044
     milestone: m6
     title: "Gen-2 3-f: Pressroom Keep"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1038,7 +1037,10 @@ tasks:
       2026-12-08 PT: kind_robots#6868 OPEN (branch claude/plumber-w3-pressroom-1796719625, head 93d5fbe6853fe1ffe5a9ce1f94c03e3385d816ab, includes main after #6861; CI queued at handoff, unchecked). Reports every 3-f beat built and proven by real input from node 3-f: presses with up/tell/slam timing and conveyor; Mid bottling line checkpoint with gantry key; Gear only by pressed-fruit rebound (plain bounce falls >2 tiles short); Juice Flood Wildwater (wading speed, clinging) with Pearl; crusher corridor Test (empty-handed crush death, fruit props carry her through); Old Pulpjaw boss with full drip tell before every slam, plain stomps do nothing, three valve hits; respawn replay. Pulp drain sub kept from #6249 (structure only). Course rebuilt at 532 cols. Measured expert real-input clear 161.5 s, 0 deaths (target 150-180), incl. 44 s boss. New verifyCabinetSavePlumberPressroomKeep.test.ts + savePlumberPressroomRoute.ts in CI; overworld test's Pressroom block updated. Engine fields presses, wildwater.juiceFlood, pulpjaw (guarded; hitBoss/camera changes only when pulpjaw set). Gears --secret-exits-only not confirmed locally. Next agent: watch CI, merge, then Old Pulpjaw painted stills (LANTERN-ORCHARD-ROUND-1 old-pulpjaw-idle/tell, pressroom-keep-interior) and devices in t-047.
 
       2026-12-08 PT reconcile: kind_robots#6868 merged at b526b962467ba15c966681273fdf692f8ca084a6 (exact head b8460e0a; maker-contract, TypeScript and contract shards succeeded). 3-f Pressroom Keep: real-input clear 161.5 s. Returned to ready: gameplay is complete, so do not rework it. What remains is the painted art install and the device evidence (390/768/1440); both are carried by the World 3 finish in t-047.
-    updated: '2026-12-08T11:48:59Z'
+    updated: '2026-12-08T20:34:26.180Z'
+    owner: worker
+    claimed_by: 2026-12-08T203500Z-plumber-t044-pressroom-art-7ce6b2
+    claimed_at: '2026-12-08T20:34:26.180Z'
   - id: t-045
     milestone: m6
     title: "Gen-2 3-4: Windfall Ridge"

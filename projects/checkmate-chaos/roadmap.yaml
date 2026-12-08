@@ -195,7 +195,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Build solo roguelite progression"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-008, t-011]
@@ -215,10 +215,9 @@ tasks:
       Kind Robots #6854 merged at da7ddd921df41958a61e29ada495e9a5e50f5391 with the engine, campaign victory, story and online browser checks and all four contract shards and the verifier green. Durable account-scoped run saves and victory regression gates are in main. Full roguelite boss and browser acceptance remain.
 
       KR head 95bea9ee8f07adf88f6ba7184045c47e35f6a6bf extends the real launcher browser fixture through local reload, account save and restore without local checkpoint, stale revision rejection via actual shared CAS helper, and account isolation. New six-route matrix plays actual card-aware CPU through terminal outcome, rewards and bosses where reachable, verifies command replay/checkpoints/retry; outcomes diagnostic until victories demonstrated. CI pending; no production writes or new victory claim. Return ready if any route or rendered acceptance remains.
-    updated: '2026-12-08T13:03:00Z'
-    owner: worker
-    claimed_by: 20261208T125800Z-checkmate-chaos-t012-5e9b72c4
-    claimed_at: '2026-12-08T12:58:00Z'
+
+      KR #6878 merged 27fd20b8ae155c85055f9d4069b9e840fea4c348, all ten exact-head workflows and janitor green. Four viewport browser save/restore/CAS/isolation passed. Solo matrix 48072171872 confirms six opening victories but all six routes defeat in round 1, including limits, draws and opponent checkmate; no boss reached. Tune solo-specific encounter progression and player policy before closing. Return ready.
+    updated: '2026-12-08T20:35:00Z'
   - id: t-013
     milestone: m4
     title: "Implement story and puzzle play"
