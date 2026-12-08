@@ -89,18 +89,17 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Voice cards and radio effects for every new host"
-    status: review
-    owner: worker
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-003]
-    note: |-
-      One voice card per recurring host and caller named in DESIGN-BRIEF.md (AMIbot, the Night Archivist, Albina, the Projectionist, the Badge Desk trio, Padre Carrion, Deacon Clapper, Gale, the Wandering Narrator, Auctioneer Dillo, Initials AAA, the captive plumber, the C.A.T.S. desk, the Couch Crew, the Ship Computer, DJ Redshift, Fen, Juniper, Agnes, Remy, the Checkmate hosts), with canon checks for game characters. New procedural effects: wind, coin drop, laser, crowd, gavel, organ sting. Extend the radio tests for the new cards.
+    note: >-
+      One voice card per recurring host and caller named in DESIGN-BRIEF.md (AMIbot, the Night Archivist, Albina, the Projectionist, the Badge Desk trio, Padre Carrion, Deacon Clapper, Gale, the Wandering Narrator, Auctioneer Dillo, Initials AAA, the captive plumber, the C.A.T.S.
 
-      Implementation branch worker/kind-radio-t-005-f6c8b29e in kind_robots adds recurring host cards and six procedural effects with regression tests; awaiting CI and merge.
+      Full history: projects/kind-radio/HISTORY.md#t-005
     claimed_by: 2026-12-08T125600Z-kind-radio-t005-f6c8b29e
     claimed_at: '2026-12-08T12:56:00Z'
-    updated: '2026-12-08T12:57:00Z'
+    updated: '2026-12-08T20:32:00Z'
   - id: t-006
     milestone: m2
     title: "Fold the Slime City in-game dial into Kind Radio"
@@ -292,18 +291,15 @@ tasks:
   - id: t-020
     milestone: m2
     title: "Verify station readiness independently of a single finished track"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261208T203200Z-kind-radio-t020-51ad47f8
     claimed_at: '2026-12-08T20:32:00Z'
-    updated: '2026-12-08T20:32:00Z'
+    updated: '2026-12-08T20:33:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003]
-    note: >-
-      The design brief requires 8 finished songs and 4 finished segments per generated station;
-      the current dial only checks whether any entry exists. Expose accurate per-station counts
-      and readiness in studio/dial, clearly distinguish incomplete programming from a fully
-      on-air station, and test empty, partial, complete and embed stations. Preserve existing
-      Slime City listening during the transition; incomplete stations must never be reported as
-      meeting the final content standard. No quota applies to the free Spotify embed.
+    note: |-
+      The design brief requires 8 finished songs and 4 finished segments per generated station; the current dial only checks whether any entry exists. Expose accurate per-station counts and readiness in studio/dial, clearly distinguish incomplete programming from a fully on-air station, and test empty, partial, complete and embed stations. Preserve existing Slime City listening during the transition; incomplete stations must never be reported as meeting the final content standard. No quota applies to the free Spotify embed.
+
+      Kind Robots worker/kind-radio-t-020-51ad47f8 implements shared per-station finished songs, scenes and programme format counts, readiness labels, preserves Slime City previews and Spotify, and adds regression checks. Pending CI.

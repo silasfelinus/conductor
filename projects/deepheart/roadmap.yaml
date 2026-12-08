@@ -677,13 +677,17 @@ tasks:
   - id: t-042
     milestone: m8
     title: "Results screen: podium, renown breakdown, how the match ended, record change, play again"
-    status: ready
+    status: claimed
     stakes: reversible
     passes: 0
     depends_on: []
     source: silas-2026-12-07
     note: >-
       Silas 2026-12-07 PT: "Do we have a good game over screen?" Today it is a heading and one line of scores. Build an art-led results screen: crew portraits on a podium, per-player renown by layer and boss (gear and magic items once v6 lands), how the match ended (Hollow King fell in round N, or round cap), the three biggest moments, win/loss record change, and Play again (CPU) / Rematch (online) / Back. Assessment: MULTIPLAYER-BRIEF.md "Rules assessment". Verify at 390/768/1440 px.
+    owner: worker
+    claimed_by: 20261208T204000Z-deepheart-t042-7c1a98fe
+    claimed_at: '2026-12-08T20:40:00Z'
+    updated: '2026-12-08T20:40:00Z'
 
   - id: t-043
     milestone: m8
@@ -743,17 +747,19 @@ tasks:
   - id: t-048
     milestone: m8
     title: "Write the v6 card list: class staples, delver signatures and passives, merchant deck, gear, spells, magic items, encounters"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: []
     source: silas-2026-12-07
-    note: >-
+    note: |-
       Silas 2026-12-07 PT: "since this all just got planned, I doubt all the cards are even written yet." They are not. Write the full delve-competitive-6 card list as data with names, costs, effects, burn and renown values and art keys: four class staples, a signature and crew passive per draftable delver, ~20 merchant cards across weapons/coins/spells/gear, 6 to 10 magic items, encounter rooms including trading rooms, and monster strength/renown per pile. Feeds t-038 to t-040; tuned by t-046/t-047.
+
+      KR worker/deepheart-t048-9f6b2a1c at fd9905dc: authored v6 catalog with all 50 delvers, four class staples, 20 merchant cards, eight magic items, encounters and three dungeon layers. Existing v5 saves untouched. Candidate numerical values require t-046/t-047 simulations; engine integration remains t-038 through t-040. CI and merge pending.
     owner: worker
     claimed_by: 20261208T203000Z-deepheart-t048-9f6b2a1c
     claimed_at: '2026-12-08T20:30:00Z'
-    updated: '2026-12-08T20:30:00Z'
+    updated: '2026-12-08T20:34:00Z'
 
   - id: t-049
     milestone: m8
