@@ -247,13 +247,18 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-006, t-007, t-010]
+    depends_on: [t-006, t-007, t-010, t-011, t-012, t-013, t-014, t-015, t-016, t-019, t-020]
     note: >-
       390, 768 and 1440 px plus XL: dial reachable, panel scrolls inside its own area, Spotify mini
       player clear of game controls. Adversarial: rapid station switching, signed-out playback and
       sign-out mid-song, three failed tracks, navigation while playing, iPhone Safari unlock, Media
       Session controls, Slime City hand-off and its CHIPTUNES vs OFF choices, storage disabled. Record
-      evidence and fix defects found.
+      evidence and fix defects found. Include all 30 generated stations and the free Spotify embed:
+      per-station song/segment counts, three programme formats, public audio delivery and at least
+      one actual playback of each media type per station. Check station art, family defaults,
+      remembered choice and pin/unpin. Record the self-hosted build/source SHA; do not infer deployed
+      readiness from a merged PR. Once every agent-owned task is complete, flag the master issue
+      for human testing and transition lifecycle per AGENTS.md, without publishing new content.
   - id: t-018
     milestone: m2
     title: "Owner follow-up: free Spotify embed only, signed-out listening, chiptunes apart from off"
@@ -267,3 +272,33 @@ tasks:
       Silas 2026-12-08 PT follow-up (verbatim in notes_from_silas).
 
       Full history: projects/kind-radio/HISTORY.md#t-018
+
+  - id: t-019
+    milestone: m3
+    title: "Bring all six Slime City stations to the shared on-air standard"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-005]
+    note: >-
+      Audit the existing 20-song/20-segment sample by station, not in aggregate. Preserve every
+      existing approved entry and fill only missing station quotas (8 finished songs, 4 finished
+      segments and three programme formats per station). Verify finished audio via the tune feed
+      and public playback. Reuse original station ids and existing Slime City voices; do not
+      duplicate, overwrite or re-render usable existing entries.
+  - id: t-020
+    milestone: m2
+    title: "Verify station readiness independently of a single finished track"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003]
+    note: >-
+      The design brief requires 8 finished songs and 4 finished segments per generated station;
+      the current dial only checks whether any entry exists. Expose accurate per-station counts
+      and readiness in studio/dial, clearly distinguish incomplete programming from a fully
+      on-air station, and test empty, partial, complete and embed stations. Preserve existing
+      Slime City listening during the transition; incomplete stations must never be reported as
+      meeting the final content standard. No quota applies to the free Spotify embed.
