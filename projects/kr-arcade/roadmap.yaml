@@ -2600,11 +2600,13 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: per-user save slots on the server for long campaigns"
-    status: ready
-    owner: null
+    status: claimed
+    owner: worker
+    claimed_by: 20261208T0052Z-kr-arcade-t163-52e9b4d7
+    claimed_at: '2026-12-08T00:52:00Z'
     passes: 0
     stakes: reversible
-    updated: '2026-10-22T10:30:00Z'
+    updated: '2026-12-08T00:52:00Z'
     note: >-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device.
       Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot,
