@@ -128,3 +128,19 @@ Tuned Normal improves Specialist from 1.19% to 27.89% (second seed 1.17% to 29.5
 Four-seat Normal seed-1 tuned Telemetry Visor: 5,766 acquisitions, 923 activations and 3,061 redemptions; Backup Suit: 5,869 acquisitions, 1,404 activations and 3,375 redemptions. Both were unused in the matched original cell. Seed 10001 reproduces usage: Visor 884 activations and 3,162 redemptions of 5,814 acquisitions; Suit 1,524 activations and 3,347 redemptions of 5,820. These count card transactions, not unique players. Neither card needs a speculative buff to make its existing effect usable.
 
 Next: target Engine Builder's conversion of resources into Renown, preserve viable alternatives to a single strong attribute, and test meaningful antagonist pressure with bounded recovery. Do not add unrestricted growth or Training fame, rejected in the previous report. Final adversarial validation remains t-024; no human approval or deployment claim.
+
+## Competitive Engine Builder and finale targets (2026-12-08)
+
+Evidence: [KR #6855](https://github.com/silasfelinus/kind_robots/pull/6855), [Actions run 48023524985](https://github.com/silasfelinus/kind_robots/actions/runs/48023524985), exact head `f72654e3db6a3653fc3c572884bd915b485aed30`. Five successful jobs, 15 aggregate cells and 60,000 matches. Full raw counts in SIM-EVIDENCE-2026-12-08-COMPETITIVE.jsonl. The tuned baseline reproduces previous seed-1 results. All cells use edition 8 and seed 1.
+
+| Variant / difficulty / revision | Specialist / generalist / engine builder / fame rusher / villain hunter win share % | Neutral winners % | Villain first % | Mean contribution | Mean target | Marks |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| baseline / normal / tuned | 27.89 / 29.66 / 4.04 / 19.68 / 18.73 | 17.30 | 0.00 | 34.52 | 8.01 | 4/8 |
+| finale-target-six / normal / competitive | 15.29 / 17.68 / 44.03 / 10.38 / 12.62 | 30.92 | 0.41 | 37.98 | 24.00 | 5/8 |
+| finale-target-four / normal / competitive | 15.29 / 17.70 / 44.07 / 10.31 / 12.63 | 30.97 | 0.00 | 37.98 | 16.00 | 5/8 |
+| baseline / normal / competitive | 15.29 / 17.70 / 44.07 / 10.31 / 12.63 | 30.97 | 0.00 | 37.98 | 8.00 | 5/8 |
+| baseline / hard / competitive | 8.50 / 13.45 / 48.76 / 16.51 / 12.78 | 31.71 | 0.00 | 34.22 | 8.02 | 5/8 |
+
+Competitive Normal passes five marks (contested claims, comebacks, alignment, empty rounds, form two), up from four. Engine Builder conversion overcorrects: 44.07% wins at Normal and 48.76% at Hard, but final-form attainment drops to 0.91% and 2.08%. Both revisions have significant remaining style/form imbalances. Next isolate the narrower policy change: retain the earlier training preference until form two, cap armor expenditure between the previous two and new four, favor additional scoring only after the engine has developed, and retain the useful public-power and recruitment decisions. Test against a matched tuned and competitive control rather than adding broad stat grants or Training fame. Do not claim full balance closure on the basis of a higher count of marks alone.
+
+Finale targets: four-seat Normal competitive average contribution 37.98 versus average target 8.00/16.00/24.00 for base targets 2/4/6; 9,967 of 10,000 games in the target-four cell finish with pressure zero. Raising the target alone to six produces only 41 villain-first results per 10,000 (0.41%), with no meaningful threat pressure improvement; retain live target two until pressure/recovery is tested. The three-seat target-six cell yields 1.3% villain-first and two-seat zero. Since the target affects only the finale, the matched competitive cells have identical pre-finale contribution and pressure. Future antagonist work should compare actual pressure persistence and neglected-lane incentives, not merely inflate the final threshold. No experimental rule adoption, deployment or human signoff claimed.
