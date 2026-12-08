@@ -130,7 +130,10 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Run the bot simulation, tune and report"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261208T0501Z-superfamous-t006-cc67f9a2
+    claimed_at: '2026-12-08T05:01:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
@@ -156,7 +159,7 @@ tasks:
       KR worker/superfamous-t-006-3f9c21 head 03aa18c6: support edition 3, add no-runner-up comparison, targeted standard-runner workflow for nine edition-3 variants plus edition-2 baseline, 10000 four-seat and 1000 each two/three-seat games per case, JSONL artifacts and commit provenance. Added edition-3 smoke tests. No measured results or tuning claimed until workflow receipts. Return ready pending result analysis and remaining structural comparisons.
 
       KR #6781 merged b90e0962; final workflow 47831838635 all ten jobs passed, 120000 actual games, nine PR workflows green and branch janitor passed. Conductor #8540 merged 645b57fe after all three workflows passed; SIM-REPORT.md and SIM-EVIDENCE-2026-12-07.jsonl preserve 30 verified aggregate cells. No configuration meets all eight marks. Retain seven locations as latest owner-directed provisional board; report identifies remaining structural comparisons and proposes progression/threat redesign, not a taste gate. Full-content tuning belongs to t-015; keep t-006 ready for remaining experimental comparisons rather than treating a passing simulation runner as balance success. Branches deleted.
-    updated: '2026-12-07T22:41:00Z'
+    updated: '2026-12-08T05:01:00Z'
   - id: t-007
     milestone: m3
     title: "Design the one-screen tabletop for desktop, tablet and phone"
