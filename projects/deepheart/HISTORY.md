@@ -540,3 +540,21 @@ KR worker/deepheart-t039-c8f41a9d at f31a76e92bf415abfc6dac4825f3c941c2a8db2f ad
 
 KR #6964 merged as 97f9fe7c5bd56316a48baf26d690458845c4fd97. Exact head 6da7ac451a18f1ff627c95cb84ed18364dd72808 has 15 successful checks (including post-merge prune), one skipped autofix; browser matrix run 48253561252 passed. Reviewed final diff and verified worker branch absent. Merchant stock replacement, basic buys, buy limits, Oracle/Scribe, gear burn and paid/free trash accepted. Full balance comparison already implemented in #6948; tuning remains t-047/t-046. No deploy verified.
 <!-- note:end t-039 -->
+
+## t-044 — Leaderboard: online wins, win rate and best renown, friends and global views; CPU stays personal best
+
+<!-- note:begin t-044 -->
+Silas 2026-12-07 PT: "Do we have a leaderboard?" No. Follow the Arcade precedent (aquarium leaderboard endpoint, display names only). Rank verified online results only; local CPU results cannot be verified server-side, so they stay personal bests.
+
+KR worker/deepheart-t044-49b7e2c1 at 3dea7e84003dbc576d4b398ca1bf33d91e508b82 implements authenticated global/friends leaderboard API, ranking by wins, win rate or best renown from server-owned finished match snapshots and membership. Excludes resigned/local saves, blocked/restricted accounts; returns display names and statistics only. Added ranking/membership regression coverage. Partial: UI entry and viewport/real database integration verification remain; return ready after green merge.
+
+KR #6979 merged e12cb2286c36bbbbfca882c33878733a2c79f33a after 17 successful exact-head checks and one skipped autofix. Server-verified terminal match leaderboard API and ranking contracts shipped. UI, browser and real database route acceptance remain; no deploy verified.
+
+KR worker/deepheart-t044-d215f9a7 at b7cea4b2b44c8a6541a2bcc2ff0f9eb5c9a0b350 adds art-led leaderboard entry in Collections, Hall of Renown dialog, global/friends and all three metric filters, paging, account-safe response invalidation, loading/empty/error/guest handling. Four-viewport browser acceptance added for filter switching, render and close. Real database route acceptance remains; do not close t-044 until verified. No production mutation.
+
+KR #6983 merged b955b002b08053bd67635d017331512e9c3220ea at verified head f7225c93b58dcb8e4e451019edf21ec1162bad18, 15 successful checks and one skipped autofix. Browser matrix 48294473915 passed all four viewports. Hall of Renown in Collections now provides global/friends, all metric controls, and states; database endpoint acceptance and paging coverage remain. No deployment verified.
+
+KR worker/deepheart-t044-83c9ad61 at b13f5c84bfe03868348448acf67b534d370dcf79 adds real authenticated leaderboard HTTP acceptance in the disposable MariaDB workflow: compare finished match standings against aggregated ranks, verify every metric, pagination, friends and outsider scope, blocked/restricted exclusions, no private fields, invalid queries and unauthenticated rejection. Browser matrix now checks ten-row first page, two-row final page and back navigation. Workflow triggers on leaderboard changes. Together with #6979 and #6983, if exact-head CI passes and review confirms scope, close t-044 after merge. No production changes.
+
+KR #7006 merged e63e84ecf80061a8415b0b526c8d04a92a32c127 after all 16 exact-head checks completed without failure. Authenticated HTTP leaderboard persistence, pagination, friend scope and browser acceptance delivered; no production deployment claimed.
+<!-- note:end t-044 -->

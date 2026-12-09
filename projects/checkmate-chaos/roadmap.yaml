@@ -285,11 +285,8 @@ tasks:
   - id: t-018
     milestone: m5
     title: "Implement tutorial and shared engagement"
-    status: review
-    owner: worker
-    claimed_by: 20261209T220303274Z-checkmate-chaos-t018-6a39fb21
-    claimed_at: '2026-12-09T22:03:03.274Z'
-    updated: '2026-12-09T22:05:13.301Z'
+    status: ready
+    updated: '2026-12-09T22:52:01+00:00'
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-017]
@@ -297,6 +294,8 @@ tasks:
       Interactive tutorial introducing constructed and shared card play, pass-and-play, live head-to-head and optional draft, variant rules and puzzles in approachable language; 12+ live achievements with original badges, daily/weekly/evergreen quests, collectible scrapbook (cards, skins, story/ending plates and run history), shared registries, award deduplication, quest and achievement rewards connected to the server-authoritative booster/currency economy. Add scrapbook and achievements entries to the launcher.
 
       KR head 05d405a8217e8ad3e25ca41c70bff9c04409ed31 implements a launcher-accessible seven-lesson interactive course plus real engine-validated card puzzle with board preview and retry feedback, using existing art and settings without mutating active saves. Unit and launcher browser regression checks added. Partial scope: achievements, quests, scrapbook and authoritative rewards remain; return ready after green merge. No production writes.
+
+      KR #7005 merged 4158bba5518a7ab0d6225df22cb3cc4609f86a24 after all 23 exact-head checks completed without failure. Seven interactive lessons and engine-validated card puzzle delivered. Return ready for achievements, quests, scrapbook and authoritative rewards.
   - id: t-019
     milestone: m6
     title: "Queue original art and audio production"
