@@ -364,30 +364,21 @@ tasks:
   - id: t-025
     milestone: m3
     title: "Build local pass-and-play on one device"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-024, t-015]
-    note: |-
-      Two local human seats with guest-friendly setup for Classic, Chess960, Constructed and Shared. Use same pure legal-turn transition and versioned save/replay as other formats. After commit conceal constructed hand and previews, show explicit Pass to White/Black confirmation, then reveal only incoming seat hand and optionally auto-rotate board 180 degrees; public shared row stays available across handoff. Provide both players' labels/effects and turn indicator, optional fixed board or tabletop orientation, local resume/undo policy (no undo after hidden draw or handoff), resign/rematch. Do not grant ranked or farmable online rewards to anonymous local play. Guest decks use permitted starter inventory, not another account's collection. Test privacy in rendered UI, focus, back navigation, reload at handoff, touchscreen and landscape/portrait on phone/tablet/desktop.
+    note: >-
+      Two local human seats with guest-friendly setup for Classic, Chess960, Constructed and Shared.
 
-      KR head 37966b0946e3edb541370a60ee199176eb0c0d48 introduces versioned device-local command journals for Classic, 960, Constructed and Shared; replay legal commands instead of accepting saved board state; account/guest-scoped keys; preserve handoff and rotation across reload; restore Continue on launcher; browser fixtures for concealed handoff and shared public row. CI pending. Finish card-mode resign/rematch, reset policy and guest surface acceptance before closure. No production writes.
-
-      KR #6937 merged 6484038440e853ff887a92ddc389103fcc27bccd, twelve exact-head workflows green. Device-local replay journals and four viewport handoff recovery acceptance in main. Remaining card-mode resignation/rematch, reset policy and guest surface acceptance. Return ready.
-
-      KR head 8e93edd8132c1e6d41aeee2a8b79bcbc83f7918b adds card-mode resignation with validated terminal journal recovery, rematch using original deck configuration and fresh seed, confirmed checkpoint replacement and account-change saved deck clearing. Browser regression tests exercise terminal reload, rematch and cancelled/confirmed reset in both card modes; unit fixtures reject wrong-seat and hidden-handoff resignation. CI pending. Guest entry remains private until launch authorization; guest checkpoint/starter isolation needs acceptance. No production writes.
-
-      KR #6946 merged 6bb17216b71d978b042669e659f5e7623a66e1f1 after all 23 exact-head checks completed without failure. Local card-mode resignation, rematch, checkpoint confirmation and account deck clearing delivered. Guest checkpoint/starter isolation and acceptance remain; return ready rather than close.
-
-      KR head 6d102832532b83fe9c9166c0a59db5a7c1bff50c restricts guest Constructed to starter decks at start and journal restore, hides account deck/draft/online options, focuses Ready after concealed handoff, and extends four viewport browser fixture with real guest component and stores, checkpoint recovery across four formats, no account/economy requests or cross-account writes. Existing private production launcher gate unchanged. CI pending; close after green acceptance and merge.
-    updated: '2026-12-09T05:40:00Z'
-    owner: worker
+      Full history: projects/checkmate-chaos/HISTORY.md#t-025
+    updated: '2026-12-09T06:43:00Z'
     claimed_by: 20261209T053630Z-checkmate-chaos-t025-c94a6b71
     claimed_at: '2026-12-09T05:36:30Z'
   - id: t-026
     milestone: m3
     title: "Build synchronous head-to-head friend play"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-009, t-024, t-015]
@@ -399,7 +390,6 @@ tasks:
       KR #6942 merged 0950f1ea5e37051d6a140bead045ea81936cdd19; fourteen exact-head workflows green, online browser 48227495765 confirms independent live Classic browsers, mirror, reconnect, and terminal draw across four viewports. Expand card-mode independent browser acceptance, races and peer presence. Return ready.
 
       KR head 59c69abfde9f54ec98e99e201b1e2d31b5c027bd extends independent browser acceptance to Constructed and Shared on all four viewports; checks private hand projections, rendered card identity, shared row replacement, exact retry/competing request CAS, mirrored board, reconnect and terminal agreement. CI pending. Presence currently indicates server connection only, not actual peer availability; peer presence remains outstanding. No production writes.
-    updated: '2026-12-09T05:53:00Z'
-    owner: worker
-    claimed_by: 20261209T054900Z-checkmate-chaos-t026-ef73a8b1
-    claimed_at: '2026-12-09T05:49:00Z'
+
+      KR #6957 merged f423dec8f8cdeacb5c1c4d2c3a2c4bdb8f8be630; all nine exact-head workflows passed including live independent card-mode browser privacy, shared replacement and race fixtures. Peer presence remains distinct from server connectivity and requires implementation/acceptance. Return ready.
+    updated: '2026-12-09T06:44:00Z'

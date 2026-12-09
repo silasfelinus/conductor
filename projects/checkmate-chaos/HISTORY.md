@@ -397,3 +397,21 @@ KR head 483c870524861c2e636aa6f09eac9d6936edd110 keeps three-card hand, status, 
 
 KR #6931 merged b52a2f4ec6c39a0c2515ff4ba2d0aa7f770b553d, all ten exact-head premerge workflows green after cancelled shard retry, branch janitor passed. Online browser 48210976422 and launcher browser 48210976560 validate four viewports, board and fixed hand/confirmation geometry. Prior #6894 and #6916 deliver card details, per-seat effect lanes and private-safe history. Final device and rendered art polish belongs to t-021; live and durable local handoff acceptance belong to t-025/t-026. Finite console foundation complete.
 <!-- note:end t-015 -->
+
+## t-025 — Build local pass-and-play on one device
+
+<!-- note:begin t-025 -->
+Two local human seats with guest-friendly setup for Classic, Chess960, Constructed and Shared. Use same pure legal-turn transition and versioned save/replay as other formats. After commit conceal constructed hand and previews, show explicit Pass to White/Black confirmation, then reveal only incoming seat hand and optionally auto-rotate board 180 degrees; public shared row stays available across handoff. Provide both players' labels/effects and turn indicator, optional fixed board or tabletop orientation, local resume/undo policy (no undo after hidden draw or handoff), resign/rematch. Do not grant ranked or farmable online rewards to anonymous local play. Guest decks use permitted starter inventory, not another account's collection. Test privacy in rendered UI, focus, back navigation, reload at handoff, touchscreen and landscape/portrait on phone/tablet/desktop.
+
+KR head 37966b0946e3edb541370a60ee199176eb0c0d48 introduces versioned device-local command journals for Classic, 960, Constructed and Shared; replay legal commands instead of accepting saved board state; account/guest-scoped keys; preserve handoff and rotation across reload; restore Continue on launcher; browser fixtures for concealed handoff and shared public row. CI pending. Finish card-mode resign/rematch, reset policy and guest surface acceptance before closure. No production writes.
+
+KR #6937 merged 6484038440e853ff887a92ddc389103fcc27bccd, twelve exact-head workflows green. Device-local replay journals and four viewport handoff recovery acceptance in main. Remaining card-mode resignation/rematch, reset policy and guest surface acceptance. Return ready.
+
+KR head 8e93edd8132c1e6d41aeee2a8b79bcbc83f7918b adds card-mode resignation with validated terminal journal recovery, rematch using original deck configuration and fresh seed, confirmed checkpoint replacement and account-change saved deck clearing. Browser regression tests exercise terminal reload, rematch and cancelled/confirmed reset in both card modes; unit fixtures reject wrong-seat and hidden-handoff resignation. CI pending. Guest entry remains private until launch authorization; guest checkpoint/starter isolation needs acceptance. No production writes.
+
+KR #6946 merged 6bb17216b71d978b042669e659f5e7623a66e1f1 after all 23 exact-head checks completed without failure. Local card-mode resignation, rematch, checkpoint confirmation and account deck clearing delivered. Guest checkpoint/starter isolation and acceptance remain; return ready rather than close.
+
+KR head 6d102832532b83fe9c9166c0a59db5a7c1bff50c restricts guest Constructed to starter decks at start and journal restore, hides account deck/draft/online options, focuses Ready after concealed handoff, and extends four viewport browser fixture with real guest component and stores, checkpoint recovery across four formats, no account/economy requests or cross-account writes. Existing private production launcher gate unchanged. CI pending; close after green acceptance and merge.
+
+KR #6952 merged 8ca0addeaeed0a714f7801445d14c09729f2ec51; all twelve exact-head premerge workflows passed. Guest starter isolation, concealed handoff focus, four-format checkpoint recovery and guest no-account/economy request acceptance complement #6937/#6946. Private production launcher boundary retained until launch. Finite local pass-and-play work complete.
+<!-- note:end t-025 -->
