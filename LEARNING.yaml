@@ -20422,3 +20422,33 @@ records:
   failure_category: null
   lesson: Keep authenticated ephemeral presence separate from durable game revisions; verify the latest
     head rather than a historical CI failure before removing draft status and merging.
+- date: '2026-12-09'
+  project: conductor
+  task: t-215
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Deliberate art re-renders need an explicit supersedes_round marker so duplicate checks stay
+    strict for unmarked resubmissions.
+- date: '2026-12-09'
+  project: conductor
+  task: t-218
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Close the canonical task in the same session as the merge; a merged PR left in review keeps
+    a finished project flagged by settle_inactive_projects.
+- date: '2026-12-09'
+  project: global-ui
+  task: t-032
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: A PR merged after a session's merge refusal still needs a follow-up done event; check merged_at
+    before treating review as pending.
