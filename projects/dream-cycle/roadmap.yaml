@@ -718,14 +718,22 @@ tasks:
 - id: t-041
   milestone: m4
   title: 'Serve the kind_robots project-progress page from the committed 90-day history projection instead of live per-project GitHub requests'
-  status: ready
+  status: done
   passes: 0
   stakes: reversible
-  updated: '2026-11-25T12:10:00Z'
+  updated: '2026-12-09T02:51:00Z'
   note: >-
     Kaizen from reviewer merge of conductor#8014 (2026-11-25 PT). project-progress-history.json
     now ships in projection v2 (receiver: kind_robots#5825); have the site read that snapshot
     rather than fetching each roadmap/issue live.
+
+    Closed 2026-12-09 via dream-cycle t-045 reconciliation against kind_robots main
+    b52a2f4e: pages/admin/project-progress.vue calls conductorStore.fetchProgressHistory()
+    -> /api/conductor/progress-history, which returns
+    readConductorProjection().snapshot.progressHistory (shipped e0bdae05c8, 2026-11-25);
+    /api/conductor/progress also reads the stored projection. No project-progress surface
+    makes live per-project GitHub requests (remaining api.github.com/roadmap.yaml uses are
+    write routes, PR list and unrelated catalogs). Full scope already delivered.
 
 - id: t-042
   milestone: m4
