@@ -4,20 +4,34 @@ notes_from_silas: >-
   Add first-class text generation capabilities to Kind Robots. Existing cloud text
   providers include OpenAI and Anthropic/Claude. Private/self-hosted text generation
   should be a supported path for chat and general text generation rather than an
-  ad-hoc special case.
+  ad-hoc special case. Reopened 2026-12-09 PT for local queued text work.
+  Benchmark Ollama and ComfyUI on Ferngrotto before selecting the default;
+  install and store models on D:, reuse Resources and the existing relay.
 
 milestones:
 - id: m1
   title: Provider contract and private-server design
-  weight: 20
+  weight: 5
   status: done
 - id: m2
   title: Unified text generation and server integration
-  weight: 55
+  weight: 10
   status: done
 - id: m3
   title: Security, UX, and regression hardening
-  weight: 25
+  weight: 5
+  status: done
+- id: m4
+  title: Ferngrotto dual-engine setup and comparative benchmark
+  weight: 30
+  status: in-progress
+- id: m5
+  title: Shared scheduling and durable private text processing
+  weight: 30
+  status: in-progress
+- id: m6
+  title: Recurring duties, safe results, and operational verification
+  weight: 20
   status: in-progress
 
 tasks:
@@ -220,3 +234,160 @@ tasks:
   gate_reason: subjective-acceptance
   gate_rechecked: '2026-09-30'
   approved_by_human: true
+
+- id: t-010
+  milestone: m4
+  title: Audit Ferngrotto and capture an art-only baseline
+  status: ready
+  owner: null
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  acceptance: >-
+    Inventory existing Ollama and Comfy text scaffolding, model files, D: disk space, CUDA, RAM, PM2 and real art throughput without inspecting secrets. Record reproducible baseline, stop conditions, maintenance window and rollback; no live engine mutation.
+
+- id: t-011
+  milestone: m4
+  title: Prepare isolated Ollama setup on local D:
+  status: waiting
+  owner: null
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-010
+  acceptance: >-
+    Idempotent documented Windows setup under D:/ollama; OLLAMA_MODELS on D:, private endpoint, one parallel request and one loaded model; health and unload tests. Preserve existing models and services. Machine-local execution only when authorized and reachable.
+
+- id: t-012
+  milestone: m4
+  title: Prepare isolated ComfyUI LLM benchmark backend on local D:
+  status: waiting
+  owner: null
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-010
+  acceptance: >-
+    Audit existing nodes and select a maintained GGUF-compatible backend; pin versions and stage under D: in an isolated test environment without altering live ComfyUI dependencies. Verify text, structured output, model release and rollback; do not activate a competing GPU consumer.
+
+- id: t-013
+  milestone: m4
+  title: Add language models to Resources and existing download relay
+  status: waiting
+  owner: null
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-010
+  acceptance: >-
+    Distinct language-model taxonomy (not image TEXT_ENCODER); Ollama library pulls and compatible GGUF import/discovery, local D: destination, safe validated sources, provenance, license, size and quantization; disk checks, digest and install verification, retry and deduplication. Preserve art download behavior and use existing admin surface.
+
+- id: t-014
+  milestone: m4
+  title: Implement safe benchmark GPU handoff and harness
+  status: waiting
+  owner: null
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-011
+  - t-012
+  acceptance: >-
+    Use one exclusive GPU owner, wait for current art job to finish, unload/verify memory and restore art after each bounded test. Include fail-safe timeout, no direct chat bypass, record peak VRAM/RAM, timings and errors. Benchmark harness can run without real production writes; dry-run and mock tests first.
+
+- id: t-015
+  milestone: m4
+  title: Run matched dual-engine benchmarks and record default decision
+  status: waiting
+  owner: null
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-013
+  - t-014
+  acceptance: >-
+    Same GGUF bytes or verified equivalent weights, quantization, context, task inputs and decoding where supported. Compare cold/warm load, prompt and output rates, structured output accuracy, memory, art-to-text-to-art recovery, mixed throughput, errors; report differences and limits. At least two compatible model sizes and repeated trials. Select default from evidence; retain alternate adapter. No fabricated machine results.
+
+- id: t-016
+  milestone: m5
+  title: Add durable TextJob contract and provider adapters
+  status: waiting
+  owner: null
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-015
+  acceptance: >-
+    Additive private durable storage and authorized API; priority, deadline, not-before, model/provider, attempt, claim lease, heartbeat, cancellation, retry, result and provenance. Reuse text provider normalization; Ollama and Comfy adapters, local-only default; no implicit cloud cost.
+
+- id: t-017
+  milestone: m5
+  title: Integrate shared scheduler with existing ArtJob relay
+  status: waiting
+  owner: null
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-016
+  acceptance: >-
+    One shared GPU lease across all local consumers including direct chat; safe handoffs and bounded batching, model affinity, deadline escalation, fairness, restart recovery and queue controls. Art-only regression tests and safe rollback; protect existing media paths.
+
+- id: t-018
+  milestone: m5
+  title: Extend ArtJob admin console with text queue and result retrieval
+  status: waiting
+  owner: null
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-017
+  acceptance: >-
+    Existing admin surface with text/art lanes, model choices from verified Resources, priority and due targets (2 minutes to 5 days), pause/resume, errors, results and GPU status; verify layout and end-to-end local-only job.
+
+- id: t-019
+  milestone: m6
+  title: Implement persistent scheduled text duties and templates
+  status: waiting
+  owner: null
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-018
+  acceptance: >-
+    Pacific-time recurrence, daylight saving and missed-run policies, schedule disable/edit, deduplicated occurrences, explicit target deadline, durable receipts and resource-safe backlog behavior.
+
+- id: t-020
+  milestone: m6
+  title: Implement validated project Todo result handler
+  status: waiting
+  owner: null
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-018
+  acceptance: >-
+    Schema-validated structured output, explicit destination/project permission, duplicate checks, idempotency, audit receipt and preview by default; optional explicitly configured automatic creation of authorized private Todos through canonical API/event path. Never grant arbitrary tool or credential access.
+
+- id: t-021
+  milestone: m6
+  title: Verify mixed-load reliability and complete operational handoff
+  status: waiting
+  owner: null
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-019
+  - t-020
+  acceptance: >-
+    Sustained mixed workload including restarts, lost completion, timeouts, malformed output, duplicate prevention and no GPU contention; compare art baseline and report latency/throughput; verify admin UI and local-only/privacy policy. No production deployment or external publication without required approval.
