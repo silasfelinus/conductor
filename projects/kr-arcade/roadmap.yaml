@@ -2598,10 +2598,10 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
-    updated: '2026-12-09T08:32:00Z'
+    updated: '2026-12-09T20:38:26.464Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
@@ -2634,6 +2634,9 @@ tasks:
       KR worker/kr-arcade-t163-score-owner-ef48b2 at f9e1f26ee4c4e71177b1118f77994658cb0469d4 fixes shared offline score queues: per-account storage, captured authorization and server expectation guard, account-switch retry, and no stale queue overwrites. Legacy unowned pending scores remain guest-only. Added engine assertions; fresh CI required. Partial t-163 scope; complete catalog earned-record and preference acceptance remains.
 
       KR #6963 merged 8a6b383efb8c0902b607b6cbbfaf216d5e1146fb; final head 2b8006bc3fa2fe2d483f15da0e8b23e153edbc40 passed 21 checks with optional autofix skipped. Offline high-score ownership guard and scoped queues delivered. Return ready for remaining earned-record and preference acceptance.
+    owner: worker
+    claimed_by: 20261209T203826Z-kr-arcade-t163-4b7c91
+    claimed_at: '2026-12-09T20:38:26.464Z'
 
   - id: t-164
     milestone: m10

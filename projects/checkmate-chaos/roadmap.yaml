@@ -265,10 +265,7 @@ tasks:
   - id: t-017
     milestone: m5
     title: "Integrate shared global saves and skins/settings"
-    status: review
-    owner: worker
-    claimed_by: 20261209T113357009Z-checkmate-chaos-t017-b41c94e7
-    claimed_at: '2026-12-09T11:33:57.009Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-012, t-013, t-015]
@@ -284,7 +281,9 @@ tasks:
       KR #6960 merged ee8e871efd04f4a29a7d42720d55451cbefd658e; twelve exact-head workflows and janitor green. Cross-device local match/settings sync delivered. Remaining campaign/puzzle persistence and audio preferences. Return ready.
 
       KR head 4c2a72d0597a74f0428c50ece300fdc9993ceede persists account-scoped campaign/puzzle journals, replays all completed and current campaign turns, validates outcomes and integrates the canonical shared-save key with existing CAS and conflict choice. Tests cover tampered journals, guest/account isolation, account restore and reload at four viewports. Connector diff inspected; CI pending. Audio preferences and final settings acceptance remain. No production writes; return ready after this partial scope merges.
-    updated: '2026-12-09T11:36:43.692Z'
+
+      KR #6984 squash merged 32dbf7ea271d6cd04aa20bb4d11bf6c3e1c3419f after 13 successful workflows and 25 successful non-skipped exact-head checks at 4c2a72d0597a74f0428c50ece300fdc9993ceede, including story browser 48293372311, campaign victory, engine and TypeScript. Campaign and puzzle persistence delivered. Remaining audio preferences and final settings acceptance. No direct production writes.
+    updated: '2026-12-09T20:39:06.449Z'
 
   - id: t-018
     milestone: m5
