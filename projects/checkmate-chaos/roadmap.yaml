@@ -353,12 +353,16 @@ tasks:
   - id: t-025
     milestone: m3
     title: "Build local pass-and-play on one device"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-024, t-015]
     note: >-
       Two local human seats with guest-friendly setup for Classic, Chess960, Constructed and Shared. Use same pure legal-turn transition and versioned save/replay as other formats. After commit conceal constructed hand and previews, show explicit Pass to White/Black confirmation, then reveal only incoming seat hand and optionally auto-rotate board 180 degrees; public shared row stays available across handoff. Provide both players' labels/effects and turn indicator, optional fixed board or tabletop orientation, local resume/undo policy (no undo after hidden draw or handoff), resign/rematch. Do not grant ranked or farmable online rewards to anonymous local play. Guest decks use permitted starter inventory, not another account's collection. Test privacy in rendered UI, focus, back navigation, reload at handoff, touchscreen and landscape/portrait on phone/tablet/desktop.
+    updated: '2026-12-09T03:09:00Z'
+    owner: worker
+    claimed_by: 20261209T030900Z-checkmate-chaos-t025-4e6cb8d1
+    claimed_at: '2026-12-09T03:09:00Z'
   - id: t-026
     milestone: m3
     title: "Build synchronous head-to-head friend play"
