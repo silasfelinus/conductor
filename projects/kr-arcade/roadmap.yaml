@@ -2560,11 +2560,11 @@ tasks:
   - id: t-160
     milestone: m9
     title: "Ghost Trail Gen-2 overworld and save slots (reuse the Save the Plumber overworld module)"
-    status: ready
+    status: claimed
     depends_on: [t-158]
     passes: 0
     stakes: reversible
-    updated: '2026-12-09T06:43:00Z'
+    updated: '2026-12-09T08:32:00Z'
     note: |-
       Reuse the pure overworld/save-slot module built for save-the-plumber/t-011 (generalize it into utils/arcade/ rather than copying). Bell Road map screen, three save slots, per-level clear and secret flags, relics, subweapons, deaths/time, migration from the current Ghost Trail save.
 
@@ -2579,6 +2579,9 @@ tasks:
       KR worker/kr-arcade-t160-secret-shrines-cabf2041 at 7cbabf8e83340b2c96e9121ef91b716c3edf69e3 adds six optional playable shrine rooms, separate secret paths revealed by an explicit relic-key exit, durable clear and secret flags, and protected frontier/revisit handling. Added engine and graph regressions. Fresh CI required; expanded Gen-2 regions, special zone and final map presentation remain.
 
       KR #6953 merged fb68030feba2997578d18b61c92d348a738c992f; final head ec2e815e92cd29bd543de35a48d2a8f00ab60dc8 has 18 successful checks and one optional autofix skipped. Six playable secret shrine routes, durable secret flags and protected frontier delivered. Return ready for special zone and final map presentation/device acceptance; expanded region stages belong to t-161.
+    owner: worker
+    claimed_by: 20261209T083200Z-kr-arcade-t160-f6ca49
+    claimed_at: '2026-12-09T08:32:00Z'
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
@@ -2606,10 +2609,10 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
-    updated: '2026-12-09T06:47:00Z'
+    updated: '2026-12-09T08:32:00Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
@@ -2640,9 +2643,8 @@ tasks:
       KR #6958 merged 4cdb139587ad51a75a0355aa88eaf3b70e792172; final head 49fb0ccc6976737b37522744bc496f1dd6ed1d2b has 20 successful checks and one optional autofix skipped. Account-backed difficulty, display override and opening history delivered. Return ready for remaining separate earned-record audit and acceptance. No production deployment or live account verification inferred.
 
       KR worker/kr-arcade-t163-score-owner-ef48b2 at f9e1f26ee4c4e71177b1118f77994658cb0469d4 fixes shared offline score queues: per-account storage, captured authorization and server expectation guard, account-switch retry, and no stale queue overwrites. Legacy unowned pending scores remain guest-only. Added engine assertions; fresh CI required. Partial t-163 scope; complete catalog earned-record and preference acceptance remains.
-    owner: worker
-    claimed_by: 20261209T064400Z-kr-arcade-t163-ef48b2
-    claimed_at: '2026-12-09T06:44:00Z'
+
+      KR #6963 merged 8a6b383efb8c0902b607b6cbbfaf216d5e1146fb; final head 2b8006bc3fa2fe2d483f15da0e8b23e153edbc40 passed 21 checks with optional autofix skipped. Offline high-score ownership guard and scoped queues delivered. Return ready for remaining earned-record and preference acceptance.
 
   - id: t-164
     milestone: m10

@@ -352,10 +352,7 @@ tasks:
   - id: t-019
     milestone: m5
     title: "Saves, resume and settings"
-    status: review
-    owner: worker
-    claimed_by: 20261209-superfamous-t019-a36f913c
-    claimed_at: '2026-12-09T05:38:07.031Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -375,7 +372,9 @@ tasks:
       KR #6928 merged e15f8c232ba281bec1fb11ad53c351aef9aac1a5, all nine exact-head 65692ea359d28d236604edb98d7f365f407518b5 premerge workflows passed, including Contract Tests 48206090525 and City browser 48206063602. Legacy replay journal, account registry, guest store and corrupt-save preservation merged; UI connection and live QA remain. Branch janitor was cancelled; check ref separately.
 
       KR worker/superfamous-t-019-a36f913c head ea3483a3ddec134aa744effd269e9128c2b685d8 adds a real City private draft and Legacy sealed-journal two-device round trip through shared account storage/CAS with all five settings, stale revision rejection, account isolation and predecessor/token preservation. Fixes validation of Legacy drafts against remaining lifetime Rizz after team investment. Existing save version unchanged. CI pending; no production account writes or physical-device claims. Remaining live sync QA.
-    updated: '2026-12-09T05:39:28.145Z'
+
+      KR #6956 merged a2a931056ebdee9aeb6204575e086f9e55f7cfd8 after all nine workflows on fbe5b8edf1dc1fa72a19c4f8c178336b232b5f72 completed successfully, including Contract Tests 48239390334 and City Versus browser 48239390246. Actual City and Legacy save round-trip contracts and Legacy Rizz draft validation delivered. Remaining live account/device verification; no production mutation or deployment claimed.
+    updated: '2026-12-09T08:34:00Z'
   - id: t-020
     milestone: m6
     title: "Lock the art direction with a small style test"

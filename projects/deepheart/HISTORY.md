@@ -522,3 +522,21 @@ KR worker/deepheart-t040-bca19e74 at 62dfb567: targeted dungeon depletion, boss 
 
 KR #6955 squash merged as 569e8def6c6a6a893f60f431b8ebf0dbac09659e after reviewing the five-file diff and exact head d89e2635bdf03b42eb039295052168ae8e1844a6: 21 successful check runs, one skipped autofix, including Deepheart online viewport matrix run 48238339396, contract tests, TypeScript and four balance comparisons. Three piles already delivered in #6941; boss magic choices, full-deck recovery, private offers, depletion and all eight relic effects now have targeted acceptance. Balance and default-version promotion remain separate; no production deploy verified.
 <!-- note:end t-040 -->
+
+## t-039 — Merchant and card kinds: seeded five-slot shop, spells, stackable gear that burns for gold or scores renown, trash
+
+<!-- note:begin t-039 -->
+Dominion-inspired card kinds: weapons (attack), coins (gold), spells (action: draw, +actions, +buys, trash, play-twice), gear (free, stacks; burn from hand for its gold value, or keep for end-game renown). Five merchant slots seeded per match from a larger merchant deck, plus always-available basics; trash a card for 1 gold once per turn; one buy per turn plus card bonuses; free turn order (play, fight and shop in any order). CPU and simulations updated.
+
+KR worker/deepheart-t039-93fca7d2 at 2915c7a81cc371f47e6edbfa1d5aa5f8efec6c61: actual seeded five-slot merchant, perpetual basic blade/purse, free-order action/fight/buy/end, one buy plus bonuses, gear burn and end-game renown, once-per-turn hand trash (cost 1 gold), CPU cap-aware choices and v6 full-match smoke tests. Partial: spell play-twice and special trash effects, full simulation comparison, and actual UI acceptance remain. v5 default unchanged. Return ready after verified merge for residual scope.
+
+KR #6914 merged 073b80b8774009ea5d091f069dede41e416b937a after 16 successful checks and one skipped autofix. Free-order merchant, gear scoring/burn, hand trash, cap-aware CPU and seeded shop shipped. Spell play-twice/special trash effects and dedicated rendered acceptance remain.
+
+KR worker/deepheart-t039-ef21a6c9 at 3d80a239: Ash Oracle repeats next played card, Rune Scribe grants free hand trash; charges expire at turn end; CPU and card labels wired. Targeted charge, gold, deck-size and expiry assertions added. CI pending; dedicated viewport acceptance and v6 simulations remain.
+
+KR #6927 merged b3610a1016ad86cc81d5db08c934bc63a2c5d882; 17 exact-head successful checks and one skipped autofix. Merchant special spells implemented and regression tests green; dedicated shop layout/viewport acceptance remains.
+
+KR worker/deepheart-t039-c8f41a9d at f31a76e92bf415abfc6dac4825f3c941c2a8db2f adds deterministic merchant browser acceptance: all seven cards within viewport, finite stock replacement, perpetual basics, purchase-limit enforcement, Oracle/Scribe spell charges, gear burn, paid trash and free spell trash through the actual command path. Close only after latest-head browser and required checks pass. Balance tuning remains t-046/047.
+
+KR #6964 merged as 97f9fe7c5bd56316a48baf26d690458845c4fd97. Exact head 6da7ac451a18f1ff627c95cb84ed18364dd72808 has 15 successful checks (including post-merge prune), one skipped autofix; browser matrix run 48253561252 passed. Reviewed final diff and verified worker branch absent. Merchant stock replacement, basic buys, buy limits, Oracle/Scribe, gear burn and paid/free trash accepted. Full balance comparison already implemented in #6948; tuning remains t-047/t-046. No deploy verified.
+<!-- note:end t-039 -->
