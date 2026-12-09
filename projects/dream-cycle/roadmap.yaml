@@ -785,7 +785,7 @@ tasks:
 - id: t-045
   milestone: m4
   title: 'Verify t-041 against the shipped kind_robots progress-history route and close or narrow it'
-  status: claimed
+  status: done
   owner: worker
   passes: 0
   stakes: reversible
@@ -799,6 +799,10 @@ tasks:
     projection. Confirm no project-progress surface still makes live per-project GitHub
     requests, then close t-041 with that evidence or narrow it to whatever remains. Roadmap
     reconciliation only; no kind_robots changes.
+
+    Done 2026-12-09: verified on kind_robots main b52a2f4e that the progress page and
+    /api/conductor/progress(-history) read only the stored Conductor projection; closed
+    t-041 done with that evidence. Roadmap reconciliation only; no kind_robots changes.
   claimed_by: 2026-12-09T0400Z-dc045-jm2eq3
   claimed_at: '2026-12-09T02:50:53Z'
-  updated: '2026-12-09T02:50:53Z'
+  updated: '2026-12-09T02:51:07Z'
