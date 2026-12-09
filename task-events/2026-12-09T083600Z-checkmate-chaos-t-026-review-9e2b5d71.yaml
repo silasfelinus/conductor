@@ -1,0 +1,8 @@
+version: 1
+project: checkmate-chaos
+task: t-026
+operation: review
+session: 20261209T083230Z-checkmate-chaos-t026-9e2b5d71
+updated: '2026-12-09T08:36:00Z'
+note: >-
+  KR head ba2cf910f0d541213b6f52dc58b9bdc1067595bd implements authenticated match-scoped opt-in presence leases without changing durable revisions or DB schema; bounded 15-second process-local activity, honest recent/not-seen/unknown labels, private no-store GET, independent browser fixtures for expiry and reconnect across three live formats and four viewports. CI pending. Presence is best-effort on the current server process, not definitive offline detection. No production writes. Close after exact-head green acceptance and merge.
