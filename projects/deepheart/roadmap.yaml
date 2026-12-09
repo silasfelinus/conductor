@@ -687,7 +687,7 @@ tasks:
   - id: t-042
     milestone: m8
     title: "Results screen: podium, renown breakdown, how the match ended, record change, play again"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: []
@@ -698,10 +698,12 @@ tasks:
       KR worker/deepheart-t042-7c1a98fe at f079302e: art-led results panel with ranked crew portraits, tied winners, final round and reason, renown split by layer/boss, top three trophy highlights, replay/rematch/back. Terminal-only view projection preserves hidden decks during play and saved rules. Automated score reconciliation and public projection assertions added. Partial until persistent record integration t-043, v6 gear/magic scoring and viewport acceptance; CI pending.
 
       KR #6891 merged, latest-head 16 successful checks and one skipped. Podium and trophy scoring shipped; record deltas (t-043), v6 gear and magic scoring, and rendered results viewport acceptance remain. Return ready rather than falsely close.
+
+      KR worker/deepheart-t042-3ac7f2d9 at 9f3f57d1: separate gear and magic renown in results, terminal scoring reconciliation for all 2/3/4-seat v6 CPU matches plus known-card fixture, real v6 terminal server browser fixture for podium, record delta, rematch and back at four viewports. CI pending; close on verified merge.
     owner: worker
     claimed_by: 20261209T023747Z-deepheart-t042-3ac7f2d9
     claimed_at: '2026-12-09T02:37:47Z'
-    updated: '2026-12-09T02:37:47Z'
+    updated: '2026-12-09T02:39:02Z'
 
   - id: t-043
     milestone: m8
