@@ -52,16 +52,19 @@ def open_game_masters(root=ROOT):
 
 
 def select_game_masters(root, index, open_numbers):
-    """Keep active indexed games visible even if their issue was closed early."""
+    """Keep unfinished active and playtest projects visible after issue closure."""
     overrides = yaml.safe_load((root / "project-overrides.yaml").read_text())["overrides"]
-    active = {entry["slug"] for entry in overrides if entry.get("status") == "active"}
+    tracked = {
+        entry["slug"] for entry in overrides
+        if entry.get("status") in {"active", "playtest"}
+    }
     masters = {}
     for slug, url in index.items():
         if slug in NON_GAME_MASTERS:
             continue
         if int(url.rsplit("/", 1)[1]) in open_numbers:
             masters[slug] = url
-        elif slug in active:
+        elif slug in tracked:
             path = root / "projects" / slug / "roadmap.yaml"
             try:
                 counts = task_counts(yaml.safe_load(path.read_text()) or {})
@@ -69,7 +72,7 @@ def select_game_masters(root, index, open_numbers):
             except (OSError, ValueError, TypeError, AttributeError, yaml.YAMLError):
                 unfinished = True
             if unfinished:
-                print(f"Warning: active game {slug} has a closed or unlisted master issue",
+                print(f"Warning: unfinished tracked project {slug} has a closed or unlisted master issue",
                       file=sys.stderr)
                 masters[slug] = url
     return masters
