@@ -265,7 +265,7 @@ tasks:
   - id: t-017
     milestone: m5
     title: "Integrate shared global saves and skins/settings"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-012, t-013, t-015]
@@ -275,7 +275,9 @@ tasks:
       KR head f0560f5024f19641167ece2b50f35b1e6689b7dd adds shared device/account-isolated preferences for four board palettes, symbol/letter pieces, coordinates and larger pieces across Classic/960, Constructed/Shared/solo, story and online boards. Settings restore after reload; unit and browser regression fixtures. CI pending. Shared account save integration and sound/music controls remain. No production writes.
 
       KR #6951 merged 3aacbc79b6b727324845f92e5de5ee5fea467d6b, twelve exact-head premerge workflows and branch janitor green. Board skins and accessibility preferences across all modes delivered. Shared account saves, sound/music and final acceptance remain. Return ready.
-    updated: '2026-12-09T05:55:00Z'
+
+      KR head 95d8df7a42bde3a36bb231e55974b53f624f3d9e integrates account-scoped local chess/card checkpoints and board settings in existing shared save envelope using validated canonical keys, CAS, explicit divergent-copy choice and 45-second autosave after first sync; preserves solo-run and quest data and excludes collection/economy and other local accounts. Browser acceptance checks shared row preservation and fresh-device restore. CI pending. Campaign/puzzle persistence, sound/music and final acceptance remain. No production writes.
+    updated: '2026-12-09T06:00:00Z'
     owner: worker
     claimed_by: 20261209T055500Z-checkmate-chaos-t017-d9b42c7a
     claimed_at: '2026-12-09T05:55:00Z'
@@ -385,7 +387,7 @@ tasks:
   - id: t-026
     milestone: m3
     title: "Build synchronous head-to-head friend play"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-009, t-024, t-015]
@@ -395,7 +397,9 @@ tasks:
       KR head 47cd98df6f016d1a8d60a69013aad14d0903f8d3 adds optional live head-to-head 1.5-second polling, same-match asynchronous fallback, explicit server connection/reconnect state and focus/network recovery. Four viewport independent-browser Classic fixture uses one actual authoritative match service, mirrored board, automatic acceptance/start/turn propagation, disconnect recovery and complete draw. CI pending. Expand live independent-browser card-mode privacy/shared replacement/races and presence semantics before closure. No production writes.
 
       KR #6942 merged 0950f1ea5e37051d6a140bead045ea81936cdd19; fourteen exact-head workflows green, online browser 48227495765 confirms independent live Classic browsers, mirror, reconnect, and terminal draw across four viewports. Expand card-mode independent browser acceptance, races and peer presence. Return ready.
-    updated: '2026-12-09T05:49:00Z'
+
+      KR head 59c69abfde9f54ec98e99e201b1e2d31b5c027bd extends independent browser acceptance to Constructed and Shared on all four viewports; checks private hand projections, rendered card identity, shared row replacement, exact retry/competing request CAS, mirrored board, reconnect and terminal agreement. CI pending. Presence currently indicates server connection only, not actual peer availability; peer presence remains outstanding. No production writes.
+    updated: '2026-12-09T05:53:00Z'
     owner: worker
     claimed_by: 20261209T054900Z-checkmate-chaos-t026-ef73a8b1
     claimed_at: '2026-12-09T05:49:00Z'

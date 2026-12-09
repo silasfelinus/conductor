@@ -2115,24 +2115,17 @@ tasks:
   - id: t-131
     milestone: m8
     title: "Quilt Quest depth slice 5: Two needles and the modes"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261209T0113Z-kr-arcade-t131-a9e70b42
     claimed_at: '2026-12-09T01:13:00Z'
-    updated: '2026-12-09T04:48:00Z'
+    updated: '2026-12-09T05:53:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-130
-    note: |-
-      CABINETS.md section 22, Quilt Quest (Qix riff), slice 5 of 5: Two needles and the modes. The upgrade is "The Heirloom Quilt". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 5 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug quilt-quest). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: >-
+      CABINETS.md section 22, Quilt Quest (Qix riff), slice 5 of 5: Two needles and the modes.
 
-      KR worker/kr-arcade-t131-daily-medals-a9e70b42 at d9863860f4fe595d1cab5442c0f4c1a4e20c0151 adds deterministic UTC Daily Quilt with separate ranked board, campaign medal records, six-page medal board, eleven permanent mastery goals, legacy-save compatibility and deterministic/reload tests plus three-width browser snapshots. Fresh CI required. Two needles, relay stitch, Quilt War and expanded Endless foe roster remain. Return ready after merge; do not close partial slice.
-
-      KR #6924 merged 3fd6d11a54fa8f24cc70d5e1e2ce85fe2d2ea173, exact head 125bafc85e12fbdda296dd50cbcbcf9dd9e93637 all 17 checks and 11 substantive workflows plus janitor green. Follow-up worker/kr-arcade-t131-relay-1d9a5b7c at dcf78c0fd8f49a2814641bd0f89e7e2641f63030 enables two actual local seats, independent motion and trails on shared cloth, relay seam completion and bonus, shared lives and hazard cleanup, co-op mastery and unranked mode with campaign isolation. Added real two-input relay regression and three-width co-op snapshots. Fresh CI required. Quilt War and remaining Endless foe roster still outstanding; do not close.
-
-      KR #6938 merged 5291e353950a9dc3fb676cbf9c1ee8d0de9c829a with 16 successful checks and one failed browser check 148030705290. Relay input regression passed; browser used real settings store without a persisted two-seat preference. Follow-up branch worker/kr-arcade-t131-quilt-war-6c2d0e91 at 825e41c314ec26bd9280831c7c1a144ab4cea65a repairs real-store fixture, implements Quilt War with distinct fabric ownership, protected rival threads, tangle herding and individual snaps, finite timed match and winner, separate unranked mode and regression tests. Fresh CI required. Remaining expanded Endless roster and final acceptance; do not close yet.
-
-      KR #6943 merged bf0991a5bd711a667f6107e135b4fe21f3b2f9ad; exact head c86c81721a2bb50fd433d81dc1c14a5aa45bc692 all 17 checks green, including Arcade Cabinet Browser Contracts 48227548266 with successful relay, competitive ownership, contact immunity and timed winner regressions. Final roster branch worker/kr-arcade-t131-endless-roster-e7a92c14 at eabb5a7881da258e14c82780ed3e49246cf22181 adds six specialist foes and the Knot on the two-quilt cadence, preserves a third tangle through Knot merge/split, extends deterministic daily foe variety, and preserves authored campaign pace. Adds input/engine and three-width browser coverage. All planned t-131 gameplay implemented; close only after exact-head green acceptance.
+      Full history: projects/kr-arcade/HISTORY.md#t-131
 
   - id: t-132
     milestone: m8
@@ -2614,13 +2607,13 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261209T0600Z-kr-arcade-t163-7a92c43e
     claimed_at: '2026-12-09T05:53:57Z'
     passes: 0
     stakes: reversible
-    updated: '2026-12-09T05:53:57Z'
+    updated: '2026-12-09T05:55:33Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
@@ -2645,6 +2638,8 @@ tasks:
       KR worker/kr-arcade-t163-mastery-cloud-8a2d5c17 at 658b0625dbd70ed7be8e087f7763919b1314f3aa adds finite per-cabinet mastery keys across 38 catalog/linked games, canonical bounded goal records, revisioned monotonic union and account-scoped guest migration, including score-only and pinball. Tests cover independent-device offline earns and account isolation. Fresh CI required. Persistent preferences and any separate earned-record paths remain before closure.
 
       KR #6910 merged 41da3034c28da1314cd7a3f03532e3e180512ee6; final head dfbaa28798863c42334f8c0c54c23a19b8dcc8e9 all 20 checks successful and 14 substantive workflows plus janitor green. Monotonic account-backed per-cabinet mastery union across the finite catalog, independent-device offline and account-isolation regressions delivered. Return ready for persistent preferences and remaining separate earned-record paths.
+
+      KR worker/kr-arcade-t163-preferences-7a92c43e at 4762c49c08a022e3e52d70a499237679473dbd10 adds separate validated account-scoped difficulty, display override and opening-seen records for the finite cabinet catalog; independent keys avoid cross-field overwrites. Device sound, remaps and seat count stay local. Existing revisioned offline reconciliation and account separation reused; tests cover allowlist, independent-device edits, restore, clearing override and isolation. Fresh CI required. Remaining separate earned-record audit and any acceptance gaps still need reconciliation before closure.
 
   - id: t-164
     milestone: m10
