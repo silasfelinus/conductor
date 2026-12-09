@@ -1,0 +1,8 @@
+version: 1
+project: zuzu-showdown
+task: t-031
+operation: review
+updated: '2026-12-09T22:15:00+00:00'
+verify_pr: silasfelinus/kind_robots#6999
+note: |-
+  Committed reproducible balance round robin in silasfelinus/kind_robots#6999 (head 4c6c378c): utils/zuzuShowdown/roundRobin.ts (pure CPU-vs-CPU over every fighter pair, both sides, seed range; per-fighter, per-matchup and side tallies; FNV digest over each match's final state hash), CLI utils/scripts/zuzuShowdownRoundRobin.ts (npm run showdown:round-robin) reporting source SHA, level, seeds, match count and digest, and verifyZuzuShowdownRoundRobin contract test (6 checks) in contract-tests. No fighter tuning. Baseline at 044efa56, hard, seeds 1-4: 360 matches, 0 capped, digest 5c9f6109. Auto-merge enrolled; required checks pending.
