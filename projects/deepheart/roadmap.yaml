@@ -766,7 +766,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -789,7 +789,9 @@ tasks:
       KR worker/deepheart-t047-4f31ca90 at 58bdad292314f9bd110522af4af4f96906bee40d tunes new v6 matches: ordinary monster strength reduced about 30%, bosses 8/11/14 instead of 10/15/20, encounter guard reduced by one (minimum one). Existing snapshots retain old combat requirements; v1-v5 unchanged. Added contract checks for revised catalog, actual legality/cost and layer transition plus simulator depth-two/depth-three reach telemetry. Re-run all four formats; partial t-047, catch-up, Wildcard interaction and target achievement remain. No deployment or production changes.
 
       KR #6997 merged 904394868f7d634ca967c94bde7df560934d00a4 at verified head 962c7ebd98d9affe701556318a4048bd730fb0e1; 20 success, one skipped autofix; browser matrix 48411475489 passed. 1680 matches in 48411475464: A/B/C/D King 31.19/35/23.10/25.48%; dead fights 34.61/29.54/38.52/33.03%; depth 3 reach 68.10/76.19/55.24/65.95%; gear win 24.17/22.92/32.92/27.08%; lead changes .85/.91/1.13/1.20; max win 80/77.92/76.67/80.83%. Combat access improved substantially but gear regressed and targets remain unmet. Continue catch-up and interaction; v6 not default. No deployment verified.
-    updated: '2026-12-09T23:24:00Z'
+
+      KR worker/deepheart-t047-2e8c91bf at 71f5b269e55bd5a2ee94904014e57a0164b62274 implements seeded layer merchant refresh using existing unsold stock, first access for the lowest-renown crew until its first finite purchase or end turn, deterministic trailing tie-break, no priority when all tied, basics remain available to all, explicit UI status. Prior snapshots without catchUpMarket flag preserve earlier shop behavior. Contract covers stock conservation, legal actions, priority expiry and legacy behavior. Re-run full matrix; partial t-047, Wildcard interaction and balance targets remain. No deployment verified.
+    updated: '2026-12-09T23:28:00Z'
     owner: worker
     claimed_by: 20261209T232400Z-deepheart-t047-2e8c91bf
     claimed_at: '2026-12-09T23:24:00Z'
