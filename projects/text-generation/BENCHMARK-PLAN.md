@@ -1,0 +1,37 @@
+# Ferngrotto text engine benchmark plan
+
+Owner direction: 2026-12-09 PT. This is the first new milestone of the existing text-generation project. It is a plan, not a claim that either engine is currently installed or that measurements have been collected.
+
+## Objective
+
+Choose the better default by measuring Ollama and ComfyUI on the actual RTX 3060 (12 GB VRAM, 24 GB system RAM) while protecting the working art service. Keep both execution adapters possible. Reuse the Resource Gallery, DownloadRequest, kr-download, kr-relay, PM2, and existing text provider API.
+
+## Setup and safety
+
+- Inventory D: capacity, engine versions, existing language models and custom nodes, local GPU/host usage and current art job cadence. Save baseline and nonsecret configuration. Do not delete or move existing weights.
+- Proposed Ollama root D:/ollama (bin, models, imports); set OLLAMA_MODELS to its local models directory. Keep Comfy benchmark binaries and weights on D:, stage dependencies separately from D:/comfy/comfy-fast. No network-share inference dependency.
+- Extend existing Resources admin with Language Models distinct from image encoders. Use Ollama library pulls and validated GGUF downloads/imports; use the existing downloader lifecycle and catalog installed models only after engine verification. Record exact source, digest, quantization, license, disk size and capabilities. Avoid needless duplicate copies, but never modify Ollama's internal blob store directly.
+- Establish a single exclusive GPU owner before running any benchmark; wait for in-flight work to finish, suspend new claims, unload models, check memory and run bounded tests. Restore the previous art service on failure or interruption. No concurrent local generation, public Ollama binding, secret changes, paid fallback, or experimental packages in the live Comfy environment.
+- Measure art-only baseline first. The benchmark may be run in an authorized maintenance window; prepare scripts and mocked tests before touching the live host. Report actual reachability and evidence, not guessed measurements.
+
+## Matched experiment
+
+Select two supported GGUF sizes, initially around 4B and 8-9B, only after checking compatibility and free disk space. Pin exact model revisions, quantization, engine/node versions, context lengths (start at 4096), prompts, output limits and decoding settings. Use the same file digest or clearly documented equivalent weights; if templates or samplers cannot match, flag that confound. Use fixed synthetic fixtures, no private production data or actual Todo creation.
+
+| Workload | Check |
+| --- | --- |
+| Extract Todos from messy notes | JSON schema validity, precision and recall against fixture |
+| Summarize long notes | Fact retention, hallucinations, length |
+| Creative character description | Blind rubric for coherence and adherence |
+| Short classification | Accuracy and overhead |
+| Art to text to art | Verified unload, transition time and successful render |
+
+Run at least three repetitions per workload/model/engine, cold and warm when meaningful. Capture model load time, time to first token where available, prompt ingestion/output tokens per second, total wall time, peak VRAM and host RAM, schema-valid rate, retry/OOM/failure rate, actual output and art-resume latency. Record model-specific limitations and benchmark wall-clock cost. Compare normalized art-only versus mixed jobs completed per GPU hour, accounting for job mix. If comparable runs are impossible, report why and do not declare a winner from incomparable data.
+
+## Decision rule
+
+First require safe handoffs and reliable art recovery; then prioritize correct structured outputs and usable quality, followed by throughput, operational simplicity and maintainability. Keep both adapters viable, choose the default only after the results are recorded. An engine that cannot safely release GPU memory is not eligible for shared production use. Begin with one concurrent local GPU job and conservative context; CPU overlap is a separate measured optimization, not assumed safe.
+
+## Subsequent roadmap
+
+After the benchmark: durable private TextJobs; shared scheduler with deadline targets (2 minutes through 5 days), fairness, model affinity, exclusive GPU lease and controls; existing admin console extension; persistent recurring duties in Pacific time; validated and idempotent project Todo creation with explicit permissions; sustained mixed-workload QA. See roadmap.yaml for dependencies. No changes to live services, billing, publication, or production data are authorized by this planning document alone.

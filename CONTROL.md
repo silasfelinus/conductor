@@ -69,6 +69,11 @@ product-types.yaml (pitch instead); when unsure, do less and escalate to needs-h
 
 ## Per-project direction  ← agents read the block for the project they're working on
 
+### text-generation  (software)
+
+**Direction (Silas, 2026-12-09 PT):** Reopen the existing text-generation project for durable, private queued text work. Install both Ollama and a ComfyUI text-generation backend on Ferngrotto, keep the installation and language-model weights on local D:, and compare both engines on the same hardware before choosing a default. Extend the existing Resources admin and kr-download pipeline to discover/download/import language models as easily as image checkpoints. Protect the working art queue: shared GPU ownership, measured handoffs, no unarbitrated inference, no paid fallback. Start with the benchmark milestone, then durable TextJobs, configurable priorities/deadlines (two minutes to five days as targets), Pacific-time recurring duties and validated project-scoped Todo outputs. Reuse ArtJobs, provider APIs and relay infrastructure rather than creating an independent stack. See [benchmark plan](projects/text-generation/BENCHMARK-PLAN.md). No production installation or disruption is implied by merging the plan.
+
+
 
 ### kind-radio  (software)
 
