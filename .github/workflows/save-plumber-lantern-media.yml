@@ -1,0 +1,50 @@
+name: Lantern Orchard media delivery preflight
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_plumber_lantern_delivery.py"
+      - "tests/test_audit_plumber_lantern_delivery.py"
+      - ".github/workflows/save-plumber-lantern-media.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_plumber_lantern_delivery.py"
+      - "scripts/deliver_plumber_gen2_backdrops.py"
+      - "projects/save-the-plumber/art/LANTERN-ORCHARD-ROUND-1.yaml"
+      - ".github/workflows/save-plumber-lantern-media.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: save-plumber-lantern-media
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml pillow pytest
+      - run: python -m pytest -q tests/test_audit_plumber_lantern_delivery.py
+      - name: Read-only preflight of nine exact originals
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+          KR_BASE_URL: https://kindrobots.org
+        run: python scripts/audit_plumber_lantern_delivery.py --report "$RUNNER_TEMP/lantern-delivery-receipts.json"
+      - uses: actions/upload-artifact@v4
+        if: always() && github.ref == 'refs/heads/main'
+        with:
+          name: lantern-delivery-receipts
+          path: ${{ runner.temp }}/lantern-delivery-receipts.json
+          if-no-files-found: warn
+          retention-days: 14
