@@ -330,35 +330,17 @@ tasks:
   - id: t-018
     milestone: m5
     title: "Legacy mode"
-    status: review
-    updated: '2026-12-09T10:37:00Z'
-    owner: worker
+    status: done
+    updated: '2026-12-09T11:32:10Z'
     claimed_by: 20261209T103430Z-superfamous-t018-a1f60ce9
     claimed_at: '2026-12-09T10:34:30Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015]
-    note: |-
-      LATEST: personal rival's partner no longer assumed required; use actual Grand Villain crew separately. Preserve historical saves; final Legacy slot count undecided.
-      A longer self-contained run on the same rules, shaped after the Slime City Tower: a branching map, advanced powers, escalating antagonists, the extra relationship roles and relationship stories, several endings. Nothing mechanical carries from one run to the next.
+    note: >-
+      LATEST: personal rival's partner no longer assumed required; use actual Grand Villain crew separately.
 
-      KR worker/superfamous-t-018-b76da821 head 958603d37559ae73d9466a2e7ca2f87ff63ab790 adds three-chapter 24-round branching Legacy engine using actual City rules, increasing villain pressure and finale targets, distinct bosses, in-run stat/form/alignment/signature and relationship continuity, chapter receipts and four endings. Full-path regression tests cover all four branches, cast exclusivity and fresh-run isolation. No UI, extra team role integration or persistence yet; provisional reset of consumables/renown between chapters with receipts preserving scores. Return ready after verified green merge. CI not run locally.
-
-      KR #6907 merged cb2a9bc345e68ec03295ddf5ec05d85dadb5794b; all nine exact-head 27f9f64e workflows passed, including Contract Tests 48184867002 and browser 48184867556; branch janitor 48188894836 passed. Three-chapter branching Legacy engine delivered; return ready for persistent replay, team roles and playable UI.
-
-      KR worker/superfamous-t-018-8fe28a51 head a67b692e2ad7f5159b14716418119b3e791be8a4 adds launcher access and shared City-board Legacy mode, chapter choice hand with existing location art, career endings and receipts, save-backed actions, draft resume and confirmed reset. Browser matrix extended to choose act two, reload and assert Standard journal unaffected. CI and rendered QA pending; existing Legacy team-role and advanced narrative integration remain. Return ready after verified green merge.
-
-      KR #6936 merged f423257f552ccb85a72acfe54fe60be8bc64a545; all ten latest-head 73bd36daba0e332ccd87cbd78da4527ecea16c27 premerge workflows passed, including browser 48219884309 and contracts 48219884498. Janitor 48225174565 passed. Playable branching Legacy interface, store-backed replay and draft resume delivered. Remaining team roles, advanced narrative and live QA.
-
-      KR worker/superfamous-t-018-f971b24e head cc5401a4c0cf62aef46227f920395f00e7492254 adds optional inter-act illustrated recruitment of one Legacy Super Team/Syndicate ally, reserves identity across the cast and villain crew, shared lifetime Rizz investment at 3/6 tiers, automatic once-per-round character-specific resource bonuses from actual outcomes, persistent team events and replay, and full-run regression coverage. Existing v1 journals without team events and Standard unchanged. One provisional team slot; remaining advanced Legacy narrative and live QA. CI pending; return ready after verified green merge.
-
-      KR #6950 merged 6fe25f66464429dbaffd0eceb224b52e04175b90; all nine exact-head fe26b6ebfa87139d761162f7c7425766330595c6 premerge workflows passed, including contracts 48233804217 and browser 48233804176; janitor 48237014213 passed. Optional Legacy team recruitment, shared Rizz and team bonuses with replay delivered. Return ready for advanced narrative/powers and final QA.
-
-      KR worker/superfamous-t-018-6ca8e95d head f2130ce2265063158eabdb1fd6de642cf971e9df adds authored branch teasers, chapter headlines derived from actual antagonist and finale outcome, archived role identity/tier and romantic-pair stories, illustrated career ending chronicle and replay/isolation assertions. No save journal format or Standard rule changes. CI pending; advanced power integration and full live QA remain, return ready after green merge.
-
-      KR #6973 merged fedaa6902e499ea2ea39eeb060d8ae89a714d228; all eight latest-head 4183940f138cf421bcc1002d31202784cf662555 workflows passed, including Contract Tests 48273912598 and City browser 48273912782. Branch teasers, outcome headlines and illustrated relationship career chronicle delivered. Advanced power integration and live QA remain.
-
-      KR worker/superfamous-t-018-a1f60ce9 head 3526f4b8c960c415b19015668d5e6d637a96c152 adds optional one inter-act discovery of an executable tier-2/3 signature from uncast identities, replacing the native signature at that tier, capped at three offers and one discovery per act. Existing signature catalogue, three slots, Standard rules and v1 journals without new events unchanged. Illustrated choice hand, validated journal replay and duplicate/locked-tier regression assertions. CI and live device QA pending; provisional balance choice.
+      Full history: projects/superfamous/HISTORY.md#t-018
   - id: t-019
     milestone: m5
     title: "Saves, resume and settings"
@@ -441,8 +423,8 @@ tasks:
   - id: t-023
     milestone: m6
     title: "Main-game standard: quests, achievements, scrapbook, chat and collectibles"
-    status: ready
-    owner: null
+    status: claimed
+    owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-016, t-019]
@@ -450,6 +432,9 @@ tasks:
       Bells and whistles follow the finished gameplay/content/layout and final artwork. Do not let peripheral polish block the core playable prototype.
 
       Daily, weekly and evergreen quests, at least twelve achievements with original badges and award tests, a scrapbook of finished heroes, villains faced and endings, the front-end group chat room and collectible art, all through the shared registries. Rewards are cosmetic or scrapbook only and never change a match, so every game stays independent. The collectible is the hero's dossier or comic cover.
+    claimed_by: 20261209T113215Z-superfamous-t023-7b8f3c19
+    claimed_at: '2026-12-09T11:32:15Z'
+    updated: '2026-12-09T11:32:15Z'
   - id: t-024
     milestone: m6
     title: "Full adversarial, balance, security and device QA"

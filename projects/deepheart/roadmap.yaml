@@ -767,7 +767,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: review
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -780,10 +780,9 @@ tasks:
       KR #6969 merged 7a10a606d113043ac024b4282f16db1e5f700e54; exact head f7e24bafb1e759cd0d5b3424c7770eea199056cc 21 successful checks including branch prune, one skipped autofix; branch absent. Sampled dungeon layers and full-deck paid trash verified by browser matrix 48273031366. Comparison 48273031323 (1680 matches): A/B/C/D King 5.24/7.38/3.57/2.14%; dead fight 49.72/45.23/47.82/47.09%; max win 77.50/78.33/75.42/81.67%; gear 13.33/12.50/20.42/15%; lead changes .45/.44/.41/.34. Pacing/cap improvements insufficient; address economy, trophy scoring, encounter blockage, ripening and King strategy next. No deployment verified.
 
       KR worker/deepheart-t047-8c0db6af at 3611ff8e9887932463ddcdd9f0d71d29b62ec5e8 addresses low purchase rates and noncombat scoring. Starter purse yields 2 gold rather than 1; initial five-slot kingdom guarantees one affordable gear, one additional gear and one coin, remaining two and refills seeded; merchant gear worth one more renown without altering burn values. Gear simulation invests in coins early, preserves income and retires weapons at cap while still never fighting. Tests cover guaranteed stock diversity, scoring, spell repeat and trash. Re-run all four formats, return ready after green merge; not full t-047 closure. Ripening, interaction, catch-up and King timing remain.
-    updated: '2026-12-09T10:35:00Z'
-    owner: worker
-    claimed_by: 20261209T103300Z-deepheart-t047-8c0db6af
-    claimed_at: '2026-12-09T10:33:00Z'
+
+      KR #6976 merged 8fb791628533b47f1e9c8e0be43c7fe3994748f0; exact head 3611ff8e9887932463ddcdd9f0d71d29b62ec5e8 21 success including prune, one skipped autofix; branch absent. Balance run 48282568957 (1680 games): A/B/C/D gear win 41.25/35.42/43.75/44.58% (all meet 30% target); never bought 17.62/17.26/14.40/15.48%; lead changes .97/.95/.95/1.06; King 5.24/7.86/3.57/4.05%; dead fights 46.99/43.17/47.00/44.52%; strongest 74.58/76.25/80.83/76.67%. Biggest best in A only. Economy now viable, but combat access, King timing, ripening, interaction and other targets remain. No deployment verified.
+    updated: '2026-12-09T11:33:00Z'
 
   - id: t-048
     milestone: m8

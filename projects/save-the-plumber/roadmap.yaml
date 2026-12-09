@@ -967,7 +967,7 @@ tasks:
   - id: t-048
     milestone: m6
     title: "Gen-2 4-1: Parade Street"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -977,7 +977,10 @@ tasks:
       Kind Robots #6961 (branch claude/youthful-faraday-ulbexn, head 011c2b7f) adds the 4-1 Parade Street intro beat: a 72-column parade street before the goal with a forced scroll and five conveyor floats rolling slower than the scroll (paradeFloats stage field, float platform kind, autopilot fixed-float fallback). Real-input regression verifyCabinetSavePlumberParadeStreet (wired into maker-contract): parade waits, carries a rider, idle rider caught by scroll and respawns with parade reset, float-hop clear 1149 ticks (19.1 s) with 0 deaths; 4-1 autopilot clear 57.9 s. All 47 maker-contract steps passed locally; CI pending. Partial: bandstand mid, float-interior subs, balloon-float Gear, Parade Reversal, gasket-golem Test, 4-minute length, art and devices remain.
 
       Kind Robots #6961 merged at 070fb73c4be3d1a983ba8efb3bef159e3de07ed7 from exact head 011c2b7f; all 19 latest-head checks succeeded (maker-contract, TypeScript, contract shards 1-4, Chromium cabinet, Prettier autofix skipped). Delivered the 4-1 intro beat: parade street before the goal with forced scroll and five conveyor floats rolling slower than the scroll (paradeFloats, float platform kind, autopilot fixed-float line). Real-input float-hop clear 19.1 s, 0 deaths; idle rider caught by scroll; autopilot 4-1 clear 57.9 s. Partial, return to ready. Remaining: bandstand float mid checkpoint, float-interior sub rooms, balloon-float Gear (brass-block route / stilt-walker hop), Wildwater Parade Reversal, gasket-golem float-hopping Test, 4-minute length, original art and device evidence. Note: full (non-CI) verifySavePlumberLevels fails on a pre-existing 1-3 assertion and full verifySavePlumberGears exceeds 25 min on main too.
-    updated: '2026-12-09T06:37:17+00:00'
+    updated: '2026-12-09T11:25:00Z'
+    owner: worker
+    claimed_by: 2026-12-09T112500Z-plumber-t048-bandstand-9df2a6
+    claimed_at: '2026-12-09T11:25:00Z'
   - id: t-049
     milestone: m6
     title: "Gen-2 4-2: Strongman Alley"
