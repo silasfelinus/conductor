@@ -353,7 +353,7 @@ tasks:
   - id: t-025
     milestone: m3
     title: "Build local pass-and-play on one device"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-024, t-015]
@@ -363,7 +363,10 @@ tasks:
       KR head 37966b0946e3edb541370a60ee199176eb0c0d48 introduces versioned device-local command journals for Classic, 960, Constructed and Shared; replay legal commands instead of accepting saved board state; account/guest-scoped keys; preserve handoff and rotation across reload; restore Continue on launcher; browser fixtures for concealed handoff and shared public row. CI pending. Finish card-mode resign/rematch, reset policy and guest surface acceptance before closure. No production writes.
 
       KR #6937 merged 6484038440e853ff887a92ddc389103fcc27bccd, twelve exact-head workflows green. Device-local replay journals and four viewport handoff recovery acceptance in main. Remaining card-mode resignation/rematch, reset policy and guest surface acceptance. Return ready.
-    updated: '2026-12-09T04:14:00Z'
+    updated: '2026-12-09T04:45:00Z'
+    owner: worker
+    claimed_by: 20261209T044500Z-checkmate-chaos-t025-8d3a1b6e
+    claimed_at: '2026-12-09T04:45:00Z'
   - id: t-026
     milestone: m3
     title: "Build synchronous head-to-head friend play"
