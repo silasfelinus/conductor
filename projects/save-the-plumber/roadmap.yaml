@@ -1003,7 +1003,7 @@ tasks:
   - id: t-049
     milestone: m6
     title: "Gen-2 4-2: Strongman Alley"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1021,11 +1021,19 @@ tasks:
       arrives. Real-input checks in verifyCabinetSavePlumberStrongmanAlley.test.ts; expert
       clear unchanged at 31.23 s. Remaining: seesaws, the gasket-golem seesaw-launch Test, Big
       Top Gravity Wildwater/Pearl, full 4-minute length, original art/cues, device captures.
-    updated: '2026-12-09T22:44:57Z'
+
+      Partial delivery merged: silasfelinus/kind_robots#7007 (squash 5d5ec19f, head 58044336;
+      16 checks green at merge, maker-contract still running). StageDef.seesaws: one-way plank
+      ends flipped by a Ballast Boots landing (or a tossed gasket golem landing) on the raised
+      end, launching the heroine (SEESAW_LAUNCH) or tossing a golem on the other end. Golem
+      catapult Test past the Gear mast (cols 300-317, boots stall at 300): boots landing
+      tosses the golem, it lands on the raised east end and launches her to the row-8 prize
+      ledge. Real-input checks in verifyCabinetSavePlumberStrongmanAlley.test.ts; expert clear
+      31.45 s. Catapult is an optional branch. Remaining: Big Top Gravity Wildwater/Pearl,
+      full 4-minute length, original seesaw/striker art and cues, device captures.
+    updated: '2026-12-09T23:15:39Z'
     owner: worker
-    implementation_pr: 'silasfelinus/kind_robots#6994'
-    claimed_by: 2026-12-09T22-strongman-seesaw-14813
-    claimed_at: '2026-12-09T22:44:57Z'
+    implementation_pr: 'silasfelinus/kind_robots#7007'
   - id: t-050
     milestone: m6
     title: "Gen-2 4-3: Cottongear Coaster"
