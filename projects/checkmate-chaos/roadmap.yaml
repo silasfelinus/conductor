@@ -370,7 +370,7 @@ tasks:
   - id: t-026
     milestone: m3
     title: "Build synchronous head-to-head friend play"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-009, t-024, t-015]
@@ -378,7 +378,6 @@ tasks:
       Launcher opponent picker exposes live head-to-head. Live two-device match lobby with invite/join and ready status, both player identities and colors, board oriented to each viewer, public turn/effects/status, private own constructed hand or public shared row. Push committed revisions promptly using existing safe realtime transport or bounded polling with reconnect fallback, never require manual refresh. Only active seat can submit a complete move; do not reveal local previews or next draw. Atomic compare-and-swap and idempotent commands, duplicate/out-of-order event handling, stale rejection, reconnect/resume same match ID, optional continue asynchronously, rematch/resign/draw and clear presence/disconnection status. No mandatory chess clock in v1; optional timed play is backlog unless requested. Two-browser tests must assert mirrored board, same revision and result, hidden hands, shared replacement, disconnect/reconnect, race behavior and complete game; verify both head-to-head layouts on mobile/tablet/desktop.
 
       KR head 47cd98df6f016d1a8d60a69013aad14d0903f8d3 adds optional live head-to-head 1.5-second polling, same-match asynchronous fallback, explicit server connection/reconnect state and focus/network recovery. Four viewport independent-browser Classic fixture uses one actual authoritative match service, mirrored board, automatic acceptance/start/turn propagation, disconnect recovery and complete draw. CI pending. Expand live independent-browser card-mode privacy/shared replacement/races and presence semantics before closure. No production writes.
-    updated: '2026-12-09T04:19:00Z'
-    owner: worker
-    claimed_by: 20261209T041500Z-checkmate-chaos-t026-5bc28e1d
-    claimed_at: '2026-12-09T04:15:00Z'
+
+      KR #6942 merged 0950f1ea5e37051d6a140bead045ea81936cdd19; fourteen exact-head workflows green, online browser 48227495765 confirms independent live Classic browsers, mirror, reconnect, and terminal draw across four viewports. Expand card-mode independent browser acceptance, races and peer presence. Return ready.
+    updated: '2026-12-09T04:46:00Z'
