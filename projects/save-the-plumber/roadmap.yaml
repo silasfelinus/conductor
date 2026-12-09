@@ -999,7 +999,7 @@ tasks:
   - id: t-049
     milestone: m6
     title: "Gen-2 4-2: Strongman Alley"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1007,7 +1007,10 @@ tasks:
       Canonical beat sheet: GEN2-WORLDS.md 4-2; new authored course, not a reused placeholder. 4-2 Strongman Alley (level, new, 4 min). Introduce Ballast Boots: high-striker bells she rings by landing, seesaws, cracked floors and belts that cannot push her. Mid: the weigh-in tent. Sub: an under-stage basement through a cracked floor. Secret: the Gear tops the tallest high-striker. Pour Springstep from the Thermos to make the jump after ringing it, which teaches power swapping. Wildwater, "Big Top Gravity": gravity triples and every jump is tiny, but the boots smash through anything. Test: a seesaw launch chain using a gasket golem as the counterweight. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
       Partial delivery merged: silasfelinus/kind_robots#6985 (squash 165fa737, all required checks green; TypeScript fix by CI fixer reviewed). Node 4-2 now plays new course 4-alley Strongman Alley (340 cols): Ballast Boots intro before the belts, belts no longer push a booted heroine (engine beltUnder), cracked strongman-stage boards a boots slam breaks into an optional under-stage basement with one-way hatch back up, weigh-in tent mid checkpoint, gasket golems, Golden Gear atop the tallest high-striker reachable only with Springstep (boots banked in reserve). Real-input test verifyCabinetSavePlumberStrongmanAlley.test.ts in maker-contract; map-entry autopilot expert clear 31.23 s, 0 deaths. Remaining: high-striker bells rung by landing, seesaws, gasket-golem seesaw-launch Test, Big Top Gravity Wildwater/Pearl, full 4-minute length, original art/cues, device captures.
-    updated: '2026-12-09T12:21:00+00:00'
+    updated: '2026-12-09T20:51:27Z'
+    owner: worker
+    claimed_by: 2026-12-09T2055Z-plumber-t049-d4s5n9
+    claimed_at: '2026-12-09T20:51:27Z'
   - id: t-050
     milestone: m6
     title: "Gen-2 4-3: Cottongear Coaster"
