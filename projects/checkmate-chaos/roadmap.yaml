@@ -360,7 +360,7 @@ tasks:
   - id: t-025
     milestone: m3
     title: "Build local pass-and-play on one device"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-024, t-015]
@@ -374,7 +374,10 @@ tasks:
       KR head 8e93edd8132c1e6d41aeee2a8b79bcbc83f7918b adds card-mode resignation with validated terminal journal recovery, rematch using original deck configuration and fresh seed, confirmed checkpoint replacement and account-change saved deck clearing. Browser regression tests exercise terminal reload, rematch and cancelled/confirmed reset in both card modes; unit fixtures reject wrong-seat and hidden-handoff resignation. CI pending. Guest entry remains private until launch authorization; guest checkpoint/starter isolation needs acceptance. No production writes.
 
       KR #6946 merged 6bb17216b71d978b042669e659f5e7623a66e1f1 after all 23 exact-head checks completed without failure. Local card-mode resignation, rematch, checkpoint confirmation and account deck clearing delivered. Guest checkpoint/starter isolation and acceptance remain; return ready rather than close.
-    updated: '2026-12-09T05:23:40+00:00'
+    updated: '2026-12-09T05:36:30Z'
+    owner: worker
+    claimed_by: 20261209T053630Z-checkmate-chaos-t025-c94a6b71
+    claimed_at: '2026-12-09T05:36:30Z'
   - id: t-026
     milestone: m3
     title: "Build synchronous head-to-head friend play"
