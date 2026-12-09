@@ -484,3 +484,13 @@ KR branch worker/deepheart-t038-e471bd83 at e7bee68d adds real online v6 draft b
 
 KR #6906 merged d299e1fd46d92eef77693d8b03090c98558c5a06. Final head f0f2e47f95eb62a59f631e7cea3cd69ed27b2671 passed 15 checks, one skipped autofix, including Deepheart online viewport matrix job 147889010134. Explicit v6 class draft, private offers, passives, 15-card cap, and four rendered viewport draft interactions accepted. Default rollout remains part of merchant/dungeon integration. Unlock t-039/t-040.
 <!-- note:end t-038 -->
+
+## t-045 — Turn ribbon and rival-turn feed: round, layer and whose turn; each rival turn plays back as a short feed
+
+<!-- note:begin t-045 -->
+Silas 2026-12-07 PT: "Is the layout of turns making sense, and how we display the other turns?" Today the rival strip shows portrait and score only and CPU turns resolve invisibly. Add a turn ribbon (round x of 9, layer, active seat) and a short rival-turn feed ("Corvin defeated Skeleton Footman, +1 renown; bought Cleave") from the same public recap data online Catch up uses; tapping a rival shows their trophies and crew. Art-led, no web-app chrome.
+
+KR branch worker/deepheart-t045-f182b6ca at ccf3720713235569ef60c111fa1219f7ded2804b: active-seat/round/layer ribbon, public action recap shared with online catch-up, local CPU rival feed, rival crew and trophies dialog. Hidden cards and raw commands excluded. Shared server recap contract and viewport assertions updated. CI and visual acceptance pending.
+
+KR #6913 merged 237795bda6186fd5b94c5b227a9ae1197b0bb941; final head a5464d2ac28a0d0a9735e51aa840ad0210e7a5c7 21 checks passed, one skipped, including browser matrices, shared contracts and layout. Turn ribbon, public rival feed, and crew/trophy dialog accepted; later new v6 actions can extend recap vocabulary.
+<!-- note:end t-045 -->

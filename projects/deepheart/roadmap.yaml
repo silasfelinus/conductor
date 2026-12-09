@@ -633,7 +633,7 @@ tasks:
   - id: t-039
     milestone: m8
     title: "Merchant and card kinds: seeded five-slot shop, spells, stackable gear that burns for gold or scores renown, trash"
-    status: review
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-038]
@@ -642,28 +642,26 @@ tasks:
       Dominion-inspired card kinds: weapons (attack), coins (gold), spells (action: draw, +actions, +buys, trash, play-twice), gear (free, stacks; burn from hand for its gold value, or keep for end-game renown). Five merchant slots seeded per match from a larger merchant deck, plus always-available basics; trash a card for 1 gold once per turn; one buy per turn plus card bonuses; free turn order (play, fight and shop in any order). CPU and simulations updated.
 
       KR worker/deepheart-t039-93fca7d2 at 2915c7a81cc371f47e6edbfa1d5aa5f8efec6c61: actual seeded five-slot merchant, perpetual basic blade/purse, free-order action/fight/buy/end, one buy plus bonuses, gear burn and end-game renown, once-per-turn hand trash (cost 1 gold), CPU cap-aware choices and v6 full-match smoke tests. Partial: spell play-twice and special trash effects, full simulation comparison, and actual UI acceptance remain. v5 default unchanged. Return ready after verified merge for residual scope.
-    owner: worker
-    claimed_by: 20261208T234642Z-deepheart-t039-93fca7d2
-    claimed_at: '2026-12-08T23:46:42Z'
-    updated: '2026-12-08T23:47:52Z'
+
+      KR #6914 merged 073b80b8774009ea5d091f069dede41e416b937a after 16 successful checks and one skipped autofix. Free-order merchant, gear scoring/burn, hand trash, cap-aware CPU and seeded shop shipped. Spell play-twice/special trash effects and dedicated rendered acceptance remain.
+    updated: '2026-12-09T01:14:18Z'
 
   - id: t-040
     milestone: m8
     title: "Dungeon piles: three monster piles per layer with bosses buried, encounters mixed in, magic items from bosses"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-038]
     source: silas-2026-12-07
-    note: >-
-      Three face-up monster piles; each layer's deck is seeded at setup with its boss shuffled into the lower half and rooms or
-      encounters mixed in; the next layer opens when a layer runs dry. A defeated boss offers a choice of two magic items
-      (game-changing cards); magic items appear rarely in the merchant and in encounters. End: Hollow King falls, dungeon empty or
-      round cap; renown from trophies, kept gear and magic items.
+    note: |-
+      Three face-up monster piles; each layer's deck is seeded at setup with its boss shuffled into the lower half and rooms or encounters mixed in; the next layer opens when a layer runs dry. A defeated boss offers a choice of two magic items (game-changing cards); magic items appear rarely in the merchant and in encounters. End: Hollow King falls, dungeon empty or round cap; renown from trophies, kept gear and magic items.
+
+      KR worker/deepheart-t040-6b8e31c9 at 663773d3b1da0b60feab6bbc66883508504e7b97: three seeded piles per layer, buried boss, face-up encounters, depletion-driven depth and end reason, boss magic reward choices, rare merchant item, travelling merchant, shrine/library/gamble/chest effects and owned magic bonuses. Tests assert seed invariants and full CPU matches. CI pending. v5 default retained; visual pile layout and targeted magic tests remain.
     owner: worker
     claimed_by: 20261209T011418Z-deepheart-t040-6b8e31c9
     claimed_at: '2026-12-09T01:14:18Z'
-    updated: '2026-12-09T01:14:18Z'
+    updated: '2026-12-09T01:16:04Z'
 
   - id: t-041
     milestone: m8
@@ -729,19 +727,18 @@ tasks:
   - id: t-045
     milestone: m8
     title: "Turn ribbon and rival-turn feed: round, layer and whose turn; each rival turn plays back as a short feed"
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     depends_on: []
     source: silas-2026-12-07
-    note: |-
-      Silas 2026-12-07 PT: "Is the layout of turns making sense, and how we display the other turns?" Today the rival strip shows portrait and score only and CPU turns resolve invisibly. Add a turn ribbon (round x of 9, layer, active seat) and a short rival-turn feed ("Corvin defeated Skeleton Footman, +1 renown; bought Cleave") from the same public recap data online Catch up uses; tapping a rival shows their trophies and crew. Art-led, no web-app chrome.
+    note: >-
+      Silas 2026-12-07 PT: "Is the layout of turns making sense, and how we display the other turns?" Today the rival strip shows portrait and score only and CPU turns resolve invisibly.
 
-      KR branch worker/deepheart-t045-f182b6ca at ccf3720713235569ef60c111fa1219f7ded2804b: active-seat/round/layer ribbon, public action recap shared with online catch-up, local CPU rival feed, rival crew and trophies dialog. Hidden cards and raw commands excluded. Shared server recap contract and viewport assertions updated. CI and visual acceptance pending.
-    owner: worker
+      Full history: projects/deepheart/HISTORY.md#t-045
     claimed_by: 20261208T234300Z-deepheart-t045-f182b6ca
     claimed_at: '2026-12-08T23:43:00Z'
-    updated: '2026-12-08T23:47:00Z'
+    updated: '2026-12-09T01:14:18Z'
 
   - id: t-046
     milestone: m8
