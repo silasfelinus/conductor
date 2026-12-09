@@ -558,3 +558,17 @@ KR worker/deepheart-t044-83c9ad61 at b13f5c84bfe03868348448acf67b534d370dcf79 ad
 
 KR #7006 merged e63e84ecf80061a8415b0b526c8d04a92a32c127 after all 16 exact-head checks completed without failure. Authenticated HTTP leaderboard persistence, pagination, friend scope and browser acceptance delivered; no production deployment claimed.
 <!-- note:end t-044 -->
+
+## t-030 — One Dominion table: hand, market row, monster row and rivals on one screen, renown as the score
+
+<!-- note:begin t-030 -->
+The current board lists hand, market, monsters and rooms as one paged strip of five choices with text meters and daisyUI buttons; the market is invisible outside the buy phase. Build the table: monster row and rooms in the dungeon, market row always visible, player hand at the bottom, rival crews and renown along the side, deck/discard piles. Replace loot+XP points with renown (rules in t-036). Art-led, no paging or page scroll, verified at 390/768/1440 px. Single matches only (Silas 2026-12-07). Silas 2026-12-07 PT on the first match screen: "This first screen is unclear. What do the top monsters do?" Label every area (Dungeon: beat with attack; Merchant: buy with gold), keep the crew draft off the table (t-038), and follow the four-class crew, merchant and dungeon piles of t-038..t-040.
+
+KR worker/deepheart-t030-4a8c91e7 at 075bab35: distinct three dungeon piles, persistent seven-slot merchant including basic cards, complete hand, selected-card actions, reward selection, upgrade selector, draw/discard counts, and end turn in the main v6 table. Legacy v5 layout retained. Four-viewport browser checks assert all three rows, card selection and end turn geometry. CI pending; remaining rival side placement and actual merchant/dungeon targeted interactions to verify.
+
+KR #6941 merged 81c302d083b26fdfd8d5413be68e02e98e778ef7; 17 successful checks and one skipped including viewport matrix. Unified table delivered; remaining rival side positioning.
+
+KR worker/deepheart-t030-0d6bf28a at 50cffa004079551bdaae3ba899d832c2a1d613bf completes the remaining responsive rival standings placement: right rail at 660px+ with all crew portraits, compact strip on narrow screens, public renown, active-seat indicator and existing inspect dialog. Added four-viewport browser geometry, portrait count, score, active indicator and dialog interaction checks. Previous merchant and dungeon acceptance already merged (#6964, #6955). If exact-head checks pass and review confirms no residual scope, mark t-030 done after merge. No production deployment.
+
+KR #7001 merged f73966442e322e585b6b45a9e708de0aa416652b, exact final head 39279ea7e9cb448a0e067c9d26698edcb4195a49: 16 successful checks including branch prune, one skipped autofix. Browser matrix 48417092894 passed all four sizes with crew rail/strip geometry, visible portraits, scores and inspection, plus merchant/dungeon acceptance from earlier PRs. Final diff reviewed; branch absent. Completes t-030. No production deployment verified.
+<!-- note:end t-030 -->
