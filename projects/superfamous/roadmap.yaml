@@ -298,8 +298,8 @@ tasks:
   - id: t-017
     milestone: m5
     title: "Asynchronous sealed multiplayer"
-    status: claimed
-    updated: '2026-12-09T08:34:30Z'
+    status: review
+    updated: '2026-12-09T08:36:00Z'
     owner: worker
     claimed_by: 20261209T083430Z-superfamous-t017-d9f4a2c7
     claimed_at: '2026-12-09T08:34:30Z'
@@ -326,6 +326,8 @@ tasks:
       KR worker/superfamous-t-017-e8a24c51 head e81ad034de51b1601f2cc9404f2c3d538fd69b47 adds account-scoped online inbox, friend/open challenges, private starter hand, start/withdraw/rematch, notification deep links and playable illustrated server-projection board with bids, Armor, signatures, Rizz investment, psychic reads, rewards and forfeit. Revision-checked commands, account-change isolation, explicit refresh on uncertain writes; no local authoritative online save. Projection regression tests authored. CI, browser/device and real multi-account QA pending; return ready after green merge.
 
       KR #6945 merged ff5f1cdf646be74fbbdd41ddaf4c5d74e338755e; all nine exact-head 5da71a1cd8f3c64277c2ca272f8d36e9d9782cf9 premerge workflows passed, including Contract Tests 48232543350 and browser 48232543280; janitor 48235347637 passed. Online client, deep links, private starter hands, bids and rewards delivered. Return ready for actual online browser flow, polling/reconnect and multi-account QA.
+
+      KR worker/superfamous-t-017-d9f4a2c7 head 8822d7bdda1b28023e1eaae1cfaaf3c76e604294 adds visible-only 15-second GET refresh, reconnect/visibility refresh, pending deep-link recovery, mutation uncertainty protection and draft identity keyed by actual decision window rather than server revision. Added projection regressions for another player sealing, own seal, account seat change and forfeit. No auto-retry of POST, no production writes, no live multi-account test. CI pending; return ready after verified green merge for actual network browser/device QA.
   - id: t-018
     milestone: m5
     title: "Legacy mode"

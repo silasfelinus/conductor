@@ -2560,11 +2560,11 @@ tasks:
   - id: t-160
     milestone: m9
     title: "Ghost Trail Gen-2 overworld and save slots (reuse the Save the Plumber overworld module)"
-    status: claimed
+    status: review
     depends_on: [t-158]
     passes: 0
     stakes: reversible
-    updated: '2026-12-09T08:32:00Z'
+    updated: '2026-12-09T08:36:00Z'
     note: |-
       Reuse the pure overworld/save-slot module built for save-the-plumber/t-011 (generalize it into utils/arcade/ rather than copying). Bell Road map screen, three save slots, per-level clear and secret flags, relics, subweapons, deaths/time, migration from the current Ghost Trail save.
 
@@ -2579,6 +2579,8 @@ tasks:
       KR worker/kr-arcade-t160-secret-shrines-cabf2041 at 7cbabf8e83340b2c96e9121ef91b716c3edf69e3 adds six optional playable shrine rooms, separate secret paths revealed by an explicit relic-key exit, durable clear and secret flags, and protected frontier/revisit handling. Added engine and graph regressions. Fresh CI required; expanded Gen-2 regions, special zone and final map presentation remain.
 
       KR #6953 merged fb68030feba2997578d18b61c92d348a738c992f; final head ec2e815e92cd29bd543de35a48d2a8f00ab60dc8 has 18 successful checks and one optional autofix skipped. Six playable secret shrine routes, durable secret flags and protected frontier delivered. Return ready for special zone and final map presentation/device acceptance; expanded region stages belong to t-161.
+
+      KR worker/kr-arcade-t160-secret-zone-f6ca49 at c953237f7e2b6afdb33b344dfbd540960a6c3521 adds the secret-only seventh map, Lantern Between Worlds, a playable optional challenge with four encounters and midpoint checkpoint, gated by all six shrine clears and secret exits. Shared graph supports conjunctive path requirements. Added gate, travel, completion and save regression assertions. Fresh CI required; final map presentation and rendered device acceptance remain.
     owner: worker
     claimed_by: 20261209T083200Z-kr-arcade-t160-f6ca49
     claimed_at: '2026-12-09T08:32:00Z'
