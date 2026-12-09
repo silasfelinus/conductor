@@ -378,7 +378,7 @@ tasks:
   - id: t-026
     milestone: m3
     title: "Build synchronous head-to-head friend play"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-009, t-024, t-015]
@@ -392,4 +392,7 @@ tasks:
       KR head 59c69abfde9f54ec98e99e201b1e2d31b5c027bd extends independent browser acceptance to Constructed and Shared on all four viewports; checks private hand projections, rendered card identity, shared row replacement, exact retry/competing request CAS, mirrored board, reconnect and terminal agreement. CI pending. Presence currently indicates server connection only, not actual peer availability; peer presence remains outstanding. No production writes.
 
       KR #6957 merged f423dec8f8cdeacb5c1c4d2c3a2c4bdb8f8be630; all nine exact-head workflows passed including live independent card-mode browser privacy, shared replacement and race fixtures. Peer presence remains distinct from server connectivity and requires implementation/acceptance. Return ready.
-    updated: '2026-12-09T06:44:00Z'
+    updated: '2026-12-09T08:32:30Z'
+    owner: worker
+    claimed_by: 20261209T083230Z-checkmate-chaos-t026-9e2b5d71
+    claimed_at: '2026-12-09T08:32:30Z'
