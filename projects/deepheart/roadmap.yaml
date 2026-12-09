@@ -770,7 +770,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -785,7 +785,9 @@ tasks:
       KR worker/deepheart-t047-8c0db6af at 3611ff8e9887932463ddcdd9f0d71d29b62ec5e8 addresses low purchase rates and noncombat scoring. Starter purse yields 2 gold rather than 1; initial five-slot kingdom guarantees one affordable gear, one additional gear and one coin, remaining two and refills seeded; merchant gear worth one more renown without altering burn values. Gear simulation invests in coins early, preserves income and retires weapons at cap while still never fighting. Tests cover guaranteed stock diversity, scoring, spell repeat and trash. Re-run all four formats, return ready after green merge; not full t-047 closure. Ripening, interaction, catch-up and King timing remain.
 
       KR #6976 merged 8fb791628533b47f1e9c8e0be43c7fe3994748f0; exact head 3611ff8e9887932463ddcdd9f0d71d29b62ec5e8 21 success including prune, one skipped autofix; branch absent. Balance run 48282568957 (1680 games): A/B/C/D gear win 41.25/35.42/43.75/44.58% (all meet 30% target); never bought 17.62/17.26/14.40/15.48%; lead changes .97/.95/.95/1.06; King 5.24/7.86/3.57/4.05%; dead fights 46.99/43.17/47.00/44.52%; strongest 74.58/76.25/80.83/76.67%. Biggest best in A only. Economy now viable, but combat access, King timing, ripening, interaction and other targets remain. No deployment verified.
-    updated: '2026-12-09T20:40:00Z'
+
+      KR worker/deepheart-t047-a1c7f506 at 2f6ec78f76238cc9bc83fc4ba0652518ba94326c implements full-round monster ripening (+1 renown, cap +2), immutable bonus attached to earned trophy, matching live card/score/result/recap values, and score-aware King selection by CPU and simulated non-maximizer styles. Existing snapshots without ripening field retain previous behavior. Added regression coverage for full rounds, cap, acquired bonus and removal, public projections and new fronts. Re-run 1680-match matrix; partial t-047, combat availability, interaction and catch-up remain. No production deployment.
+    updated: '2026-12-09T20:43:00Z'
     owner: worker
     claimed_by: 20261209T204000Z-deepheart-t047-a1c7f506
     claimed_at: '2026-12-09T20:40:00Z'
