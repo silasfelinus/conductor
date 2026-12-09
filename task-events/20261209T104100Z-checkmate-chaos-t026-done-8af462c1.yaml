@@ -1,0 +1,15 @@
+version: 1
+project: checkmate-chaos
+task: t-026
+operation: done
+session: 20261209T083230Z-checkmate-chaos-t026-9e2b5d71
+updated: '2026-12-09T10:41:00Z'
+note: >-
+  Owner-directed takeover of draft KR #6966; exact head 1712a4fbaa1113abea4bbc170b1913a45697bfa5 had 18 successful workflows and 23 successful check runs (autofix skipped), including Checkmate Chaos online viewport matrix 48264607628, engine and TypeScript. Removed draft, squash merged ad34727aef7ef34f5ff53bd65468e1eb246372b6 and verified merged state. Prior #6942/#6957 and this final PR satisfy live polling, same-match reconnect, card-mode privacy, shared row and recent presence acceptance. Presence is best-effort process-local, not a definitive offline signal. No direct production writes or publication.
+learning:
+  kind: software
+  stakes: reversible
+  passes: 0
+  failure_category: null
+  lesson: >-
+    Keep authenticated ephemeral presence separate from durable game revisions; verify the latest head rather than a historical CI failure before removing draft status and merging.
