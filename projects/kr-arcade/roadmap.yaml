@@ -2606,10 +2606,10 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
-    updated: '2026-12-09T06:43:00Z'
+    updated: '2026-12-09T06:44:00Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
@@ -2638,6 +2638,9 @@ tasks:
       KR worker/kr-arcade-t163-preferences-7a92c43e at 4762c49c08a022e3e52d70a499237679473dbd10 adds separate validated account-scoped difficulty, display override and opening-seen records for the finite cabinet catalog; independent keys avoid cross-field overwrites. Device sound, remaps and seat count stay local. Existing revisioned offline reconciliation and account separation reused; tests cover allowlist, independent-device edits, restore, clearing override and isolation. Fresh CI required. Remaining separate earned-record audit and any acceptance gaps still need reconciliation before closure.
 
       KR #6958 merged 4cdb139587ad51a75a0355aa88eaf3b70e792172; final head 49fb0ccc6976737b37522744bc496f1dd6ed1d2b has 20 successful checks and one optional autofix skipped. Account-backed difficulty, display override and opening history delivered. Return ready for remaining separate earned-record audit and acceptance. No production deployment or live account verification inferred.
+    owner: worker
+    claimed_by: 20261209T064400Z-kr-arcade-t163-ef48b2
+    claimed_at: '2026-12-09T06:44:00Z'
 
   - id: t-164
     milestone: m10
