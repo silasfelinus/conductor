@@ -714,7 +714,7 @@ tasks:
   - id: t-044
     milestone: m8
     title: "Leaderboard: online wins, win rate and best renown, friends and global views; CPU stays personal best"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-043]
@@ -725,7 +725,9 @@ tasks:
       KR worker/deepheart-t044-49b7e2c1 at 3dea7e84003dbc576d4b398ca1bf33d91e508b82 implements authenticated global/friends leaderboard API, ranking by wins, win rate or best renown from server-owned finished match snapshots and membership. Excludes resigned/local saves, blocked/restricted accounts; returns display names and statistics only. Added ranking/membership regression coverage. Partial: UI entry and viewport/real database integration verification remain; return ready after green merge.
 
       KR #6979 merged e12cb2286c36bbbbfca882c33878733a2c79f33a after 17 successful exact-head checks and one skipped autofix. Server-verified terminal match leaderboard API and ranking contracts shipped. UI, browser and real database route acceptance remain; no deploy verified.
-    updated: '2026-12-09T11:36:00Z'
+
+      KR worker/deepheart-t044-d215f9a7 at b7cea4b2b44c8a6541a2bcc2ff0f9eb5c9a0b350 adds art-led leaderboard entry in Collections, Hall of Renown dialog, global/friends and all three metric filters, paging, account-safe response invalidation, loading/empty/error/guest handling. Four-viewport browser acceptance added for filter switching, render and close. Real database route acceptance remains; do not close t-044 until verified. No production mutation.
+    updated: '2026-12-09T11:38:00Z'
     owner: worker
     claimed_by: 20261209T113600Z-deepheart-t044-d215f9a7
     claimed_at: '2026-12-09T11:36:00Z'

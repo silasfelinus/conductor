@@ -229,11 +229,11 @@ tasks:
   - id: t-013
     milestone: m3
     title: "Arcade, Save the Plumber and Prism Barrage stations on air (4)"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 2026-12-09T113230Z-kind-radio-t013-9d81c2
     claimed_at: '2026-12-09T11:32:30Z'
-    updated: '2026-12-09T11:32:30Z'
+    updated: '2026-12-09T11:37:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -243,6 +243,8 @@ tasks:
       WKRA Quarter Pocket now has eight original songs and six spoken programmes across five formats, including high scores, Change Machine Confessional, security bulletin, carpet weather, tips line and sponsor. Existing starter preserved; tests cover quotas and voice IDs. After green merge requeue for Attract Mode, Clog Radio, Prism Barrage and rendering/playback evidence.
 
       #6967 merged; seven PR checks passed, late Brick Bloom run failed without jobs and could not retry. Main TypeScript, Contract Tests, and production container publication all passed. Quarter Pocket authored; Attract Mode, Clog Radio, Prism Barrage and rendering/playback remain.
+
+      Attract Mode authored 35 original 70-second cabinet themes and 35 sound-only coin-drop interludes, covering current HALL_GAMES except Ghost Trail and the separately programmed Plumber and Princess. Explicit instrumental song flag and studio checkbox preserve vocal validation; sound-only scenes bypass speech-provider credentials. Regression tests added for quotas, alternating rotation, instrumental normalization and request payload. After green merge requeue for Clog Radio, Prism Barrage, actual renders and playback. No audio produced yet.
   - id: t-014
     milestone: m3
     title: "Space Couch stations on air (2)"
