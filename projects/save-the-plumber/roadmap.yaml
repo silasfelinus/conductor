@@ -1590,7 +1590,7 @@ tasks:
   - id: t-089
     milestone: m6
     title: "Gen-2 sky-1: Lamplight Rapids"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020, t-034]
     passes: 0
     stakes: reversible
@@ -1606,8 +1606,10 @@ tasks:
       Conductor branch worker/save-the-plumber-t089-rapids-art-e81f42 at 8df580599bc8b8a6ba43f1f39ed8fd2cfc9a6dd4 adds a private auto-submit Krea 2 ledger for the three explicitly outstanding original Lamplight Rapids cues (gantry, culvert tile, flume backdrop), with no gameplay changes or art already delivered claimed. Existing ledgers and code searched; no duplicate subjects found. Scoped diff checked; CI and generated jobs pending. Return ready after merged; render, review, runtime wiring, delivery and device evidence remain.
 
       Conductor #8597 merged c99bda323538da50def53194a6200b37d5ba7a4b, all three exact-head 91debe86 PR workflows passed. Canonical LAMPLIGHT-RAPIDS.yaml now has jobs 82098 (gantry), 82099 (culvert), 82100 (flume). Render status/images not yet recorded; review, integration, delivery and devices remain. Partial scope.
+
+      Kind Robots branch worker/save-the-plumber-t089-rapids-runtime-b4e2f7 at dcf336b31422f4ffd487f8df9935a64f77009770 pins three DONE Lamplight Rapids sources (82098/288396, 82099/288397, 82100/288398) as explicit opt-in delivery candidates. Wires flume backdrop, gantry decoration within existing collision blocks, and culvert roof texture without altering gameplay; preserves missing-art, high contrast, custom and endless fallbacks. Tests assert exact pins, explicit selection and authored geometry isolation. Scoped diff inspected, CI pending; visual review and delivery not claimed. Partial t-089.
     owner: worker
-    updated: '2026-12-09T08:32:06.817Z'
+    updated: '2026-12-09T08:34:59.492Z'
     claimed_by: 2026-12-09T083300Z-plumber-t089-rapids-runtime-b4e2f7
     claimed_at: '2026-12-09T08:32:06.817Z'
   - id: t-090
