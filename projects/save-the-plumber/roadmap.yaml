@@ -952,24 +952,18 @@ tasks:
   - id: t-047
     milestone: m6
     title: "Gen-2 Lantern Orchard: world integration and acceptance"
-    status: claimed
+    status: ready
     depends_on: [t-039, t-040, t-041, t-042, t-043, t-044, t-045, t-046, t-021]
-    owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Verify every Lantern Orchard course task and the full connected map; finish hub nodes 3-b Beekeeper's Cottage, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
-      Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
-      Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
-
+    note: |-
+      Verify every Lantern Orchard course task and the full connected map; finish hub nodes 3-b Beekeeper's Cottage, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel. Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition. Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
       2026-12-08 PT: 3-b Beekeeper's Cottage built in kind_robots#6866 OPEN (branch claude/plumber-w3-beekeeper-1796722172, head f0d5c84564ef8c83660f1692404be2f632c60a2b; CI queued at handoff). A 25 s round: 23 honey lanterns from 5 hive vents on a seeded beat; she catches them in her jar (left/right only). One 1-up per 5 caught (cap 3), Spare Heart in the Tool Roll at 16+. One paid round per stock, refilled by each new World 3 clear (1-b rule); full Tool Roll plays a practice round; tampered stock dropped; room never counts as a clear. Real-input proof in verifyCabinetSavePlumberBeekeeper.test.ts: map walk 3-1 -> 3-b and entry, expert 23/23 = 3 lives + Spare Heart, standing still 5 caught = 1 life, return to map at 3-b, revisit rules. New optional save field `beekeeper`; nodeBuilt includes 3-b. Code-drawn art only.
-
       2026-12-08 PT handoff state for World 3 (Lantern Orchard). Merged: t-041 3-c, t-042 3-h (#6861). Open PRs with every authored beat reported complete: t-039 3-1 #6862, t-040 3-2 #6869, t-043 3-3 #6864, t-044 3-f #6868, t-045 3-4 #6863, 3-b #6866; t-046 3-castle #6870. Real-input expert times: 3-1 130.2, 3-2 180.1, 3-h 103.7, 3-3 273.2, 3-f 161.5, 3-4 129.0, 3-castle 242.6 s. These PRs all touch savePlumberLevels.ts, savePlumberPreview.ts and save-plumber-maker-contract.yml: after each merge, merge main into the next (no rebase), re-run its course test and the shared suites. Remaining for t-047 after merges: connected World 3 real-input replay (t-106 style) with per-course timing; art: LANTERN-ORCHARD-ROUND-1 (9 krea2 subjects, jobs 81945-81953) needs keeper review, kind_robots runtime wiring with fallbacks, owner-approved delivery + live hash receipts; device captures at 390/768/1440; then close t-039..t-046 and t-047. Known unrelated: verifySavePlumberLevels fails on main (1-3, 1-4, 2-3, 2-4 autopilot clears exceed its limit; not in CI). Full verifySavePlumberGears flood exceeds local container limits; CI runs --secret-exits-only.
-
       2026-12-08 PT reconcile: 3-b Beekeeper's Cottage kind_robots#6866 merged at 503f192106a594a270e50e827de8ddd37040927c (exact head f0d5c845). Its one failing check, "Arcade Cabinet Browser Contracts / Hedgehog Crossing", is an assertion in a different cabinet game, not Save the Plumber. Course PRs #6862 (3-1), #6863 (3-4), #6864 (3-3), #6868 (3-f), #6869 (3-2) and #6867 (sky-1) are also merged. Those tasks are back at ready with only art and device evidence left. The last open course PR is t-046 3-castle #6870 (branch claude/plumber-w3-conservatory-1796719626, head 7a85727f). Main is merged into it, with Conservatory and Canopy/Pulpjaw kept side by side, and it waits for green CI and an owner merge. After that merge, reconcile t-046 the same way. Then t-047 owns: the connected World 3 real-input replay with per-course timing; LANTERN-ORCHARD-ROUND-1 keeper review, runtime wiring with fallbacks, and owner-approved delivery with live hash receipts; device captures at 390/768/1440; and closing t-039..t-046 and t-089 once their art is installed.
-    claimed_by: 2026-12-09T094000Z-plumber-t047-integrated-acceptance-ef3c81
-    claimed_at: '2026-12-09T09:32:26.065Z'
-    updated: '2026-12-09T09:32:26.065Z'
+
+      Owner-directed takeover, Dec 9 PT. Verified actual Kind Robots maker-contract run 48271651747 job 148190756101 on head dcf336b31422f4ffd487f8df9935a64f77009770: connected saved-adventure replay through seven normal World 3 courses, 1221.0167 s total, zero deaths; individual 131.37, 180.08, 103.73, 273.23, 161.05, 128.95, 242.60 s. Trusted-main job 148033152593 (run 48224640461) draws all nine original candidates at 390x844, 768x1024, 1440x900; job 148182905209 (run 48269361170) verifies served WebP hashes and canvas draws of Apricot Slope, Hanging Conservatory, Baron idle and tell at all three widths. PRs #6915, #6923, #6933 and #6965 merged; latest maker-contract successful despite initial #6915 failed check. These are browser fixtures and real media tests, not physical device play or proof that opt-in nine candidates are installed. All eight individual World 3 course tasks now canonical done; do not reopen or repeat the replay. Partial t-047: confirm outstanding actual installed delivery receipts and remaining hub/map/alternate-route acceptance before closing. No public release or production mutation authorized by this reconciliation.
+    updated: '2026-12-09T10:45:00Z'
   - id: t-048
     milestone: m6
     title: "Gen-2 4-1: Parade Street"
@@ -1512,7 +1506,7 @@ tasks:
   - id: t-089
     milestone: m6
     title: "Gen-2 sky-1: Lamplight Rapids"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020, t-034]
     passes: 0
     stakes: reversible
@@ -1530,10 +1524,9 @@ tasks:
       Conductor #8597 merged c99bda323538da50def53194a6200b37d5ba7a4b, all three exact-head 91debe86 PR workflows passed. Canonical LAMPLIGHT-RAPIDS.yaml now has jobs 82098 (gantry), 82099 (culvert), 82100 (flume). Render status/images not yet recorded; review, integration, delivery and devices remain. Partial scope.
 
       Kind Robots branch worker/save-the-plumber-t089-rapids-runtime-b4e2f7 at dcf336b31422f4ffd487f8df9935a64f77009770 pins three DONE Lamplight Rapids sources (82098/288396, 82099/288397, 82100/288398) as explicit opt-in delivery candidates. Wires flume backdrop, gantry decoration within existing collision blocks, and culvert roof texture without altering gameplay; preserves missing-art, high contrast, custom and endless fallbacks. Tests assert exact pins, explicit selection and authored geometry isolation. Scoped diff inspected, CI pending; visual review and delivery not claimed. Partial t-089.
-    owner: worker
-    updated: '2026-12-09T08:34:59.492Z'
-    claimed_by: 2026-12-09T083300Z-plumber-t089-rapids-runtime-b4e2f7
-    claimed_at: '2026-12-09T08:32:06.817Z'
+
+      Kind Robots #6972 merged at 32cbf8bed892bb69b3351b48ea70a772d619d63c from exact head dcf336b31422f4ffd487f8df9935a64f77009770; all 13 pull-request workflow runs succeeded and branch janitor succeeded. Three pinned original art candidates are now wired into runtime, opt-in only. Partial acceptance: keeper review, installed delivery and device evidence remain; do not close or requeue art.
+    updated: '2026-12-09T10:43:00Z'
   - id: t-090
     milestone: m6
     title: "Gen-2 sky-2: Orchard Updraft"
