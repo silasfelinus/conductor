@@ -433,3 +433,25 @@ KR head ba2cf910f0d541213b6f52dc58b9bdc1067595bd implements authenticated match-
 
 Owner-directed takeover of draft KR #6966; exact head 1712a4fbaa1113abea4bbc170b1913a45697bfa5 had 18 successful workflows and 23 successful check runs (autofix skipped), including Checkmate Chaos online viewport matrix 48264607628, engine and TypeScript. Removed draft, squash merged ad34727aef7ef34f5ff53bd65468e1eb246372b6 and verified merged state. Prior #6942/#6957 and this final PR satisfy live polling, same-match reconnect, card-mode privacy, shared row and recent presence acceptance. Presence is best-effort process-local, not a definitive offline signal. No direct production writes or publication.
 <!-- note:end t-026 -->
+
+## t-017 — Integrate shared global saves and skins/settings
+
+<!-- note:begin t-017 -->
+Versioned account saves across devices, guest fallback, progress/collection/decks/settings separation, server-authoritative ownership and currency (never trust client save for economy), local two-seat match resume, conflict choice, autosave, continue, reset confirmation. Multiple selectable board/piece/UI skins using suitable original Chessweeper assets; settings with sound/music and accessibility. Launcher Continue and Settings expose these completed features.
+
+KR head f0560f5024f19641167ece2b50f35b1e6689b7dd adds shared device/account-isolated preferences for four board palettes, symbol/letter pieces, coordinates and larger pieces across Classic/960, Constructed/Shared/solo, story and online boards. Settings restore after reload; unit and browser regression fixtures. CI pending. Shared account save integration and sound/music controls remain. No production writes.
+
+KR #6951 merged 3aacbc79b6b727324845f92e5de5ee5fea467d6b, twelve exact-head premerge workflows and branch janitor green. Board skins and accessibility preferences across all modes delivered. Shared account saves, sound/music and final acceptance remain. Return ready.
+
+KR head 95d8df7a42bde3a36bb231e55974b53f624f3d9e integrates account-scoped local chess/card checkpoints and board settings in existing shared save envelope using validated canonical keys, CAS, explicit divergent-copy choice and 45-second autosave after first sync; preserves solo-run and quest data and excludes collection/economy and other local accounts. Browser acceptance checks shared row preservation and fresh-device restore. CI pending. Campaign/puzzle persistence, sound/music and final acceptance remain. No production writes.
+
+KR #6960 merged ee8e871efd04f4a29a7d42720d55451cbefd658e; twelve exact-head workflows and janitor green. Cross-device local match/settings sync delivered. Remaining campaign/puzzle persistence and audio preferences. Return ready.
+
+KR head 4c2a72d0597a74f0428c50ece300fdc9993ceede persists account-scoped campaign/puzzle journals, replays all completed and current campaign turns, validates outcomes and integrates the canonical shared-save key with existing CAS and conflict choice. Tests cover tampered journals, guest/account isolation, account restore and reload at four viewports. Connector diff inspected; CI pending. Audio preferences and final settings acceptance remain. No production writes; return ready after this partial scope merges.
+
+KR #6984 squash merged 32dbf7ea271d6cd04aa20bb4d11bf6c3e1c3419f after 13 successful workflows and 25 successful non-skipped exact-head checks at 4c2a72d0597a74f0428c50ece300fdc9993ceede, including story browser 48293372311, campaign victory, engine and TypeScript. Campaign and puzzle persistence delivered. Remaining audio preferences and final settings acceptance. No direct production writes.
+
+KR head 77b52a73878a0623ab670e41b1e1dec532d24b89 adds persisted independent music/effects choices, shared gesture-unlocked synth and Kind Radio coordination, route and visibility cleanup, original menu/battle loops and move cues. Canonical shared settings automatically carry both preferences; browser fixtures assert local reload, music mute/re-enable and account-copy restore; pure fixtures validate defaults and loop parsing. Scoped seven-file implementation inspected; exact-head CI pending. Close t-017 only after green acceptance and merge; t-020 retains final art/audio delivery and verification. No direct production writes.
+
+KR #6993 squash merged d57f90f4942e0d8174e23b5502d9a4a48efd300b; all 12 exact-head workflows and 22 non-skipped checks succeeded at 21f17f727a2ec06ed4645b946b92cb87a2d196b3. Earlier #6951, #6960, #6984 and final audio preferences cover the task's settings and save scope. Final delivered art/audio verification remains t-020. No direct production writes or publication.
+<!-- note:end t-017 -->
