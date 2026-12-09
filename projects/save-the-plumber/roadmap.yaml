@@ -590,6 +590,15 @@ tasks:
       Partial scope, back to ready. Remaining: skid/hurt trimmed ranges (GEN2-PIP-MOTION-2),
       production check of the new atlas, other seven heroines, enemy families, GEN2-CLIPS-1
       cutscene .webm delivery.
+
+      2026-12-09 PT: Production check: kindrobots.org/save-the-plumber/pip-motion.json serves
+      the reviewed 12x12 atlas with idle/run/jump/landing/climb, and pip-motion.webp returns 200.
+      Exporter now pins skid 287808 (source frames 5-16) and hurt 287809 (frames 8-16) as
+      non-looping clips via SOURCE_FRAMES; the manifest records sourceFrames. The ArtImage
+      files are private (403 without credentials), so no new atlas was exported here.
+      Remaining: re-export with skid/hurt from the private sources and frame-review, runtime
+      skid/hurt wiring in kind_robots, device check, other seven heroines, enemy families,
+      GEN2-CLIPS-1 cutscene .webm delivery. Partial t-025.
     owner: worker
     implementation_pr: 'silasfelinus/kind_robots#6883'
   - id: t-026

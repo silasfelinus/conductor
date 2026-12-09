@@ -18,6 +18,21 @@ def frame(offset=0):
     return image
 
 
+def write_sources(directory, count=17):
+    """WAN renders are 17 frames; write one synthetic source per pinned ID."""
+    for ids in exporter.CLIPS.values():
+        for image_id in ids:
+            frames = [frame(i % 3) for i in range(count)]
+            frames[0].save(
+                directory / f"{image_id}.webp",
+                save_all=True,
+                append_images=frames[1:],
+                duration=63,
+                lossless=True,
+                loop=0,
+            )
+
+
 def test_border_matte_keeps_white_inside_outline():
     result = exporter.matte(frame())
     assert result.getpixel((0, 0))[3] == 0
@@ -28,22 +43,12 @@ def test_border_matte_keeps_white_inside_outline():
 
 
 def test_export_pins_sources_and_common_foot_anchor(tmp_path):
-    for ids in exporter.CLIPS.values():
-        for image_id in ids:
-            frames = [frame(i % 3) for i in range(16)]
-            frames[0].save(
-                tmp_path / f"{image_id}.webp",
-                save_all=True,
-                append_images=frames[1:],
-                duration=63,
-                lossless=True,
-                loop=0,
-            )
+    write_sources(tmp_path)
     output = tmp_path / "review"
     manifest = exporter.export(tmp_path, output)
     assert manifest["status"] == "unreviewed"
     assert manifest["clips"]["run"]["sourceImageIds"] == [279511, 279512]
-    assert manifest["clips"]["run"]["count"] == 32
+    assert manifest["clips"]["run"]["count"] == 34
     assert manifest["clips"]["idle"]["fps"] == 16
     assert manifest["clips"]["jump"]["loop"] is False
     with Image.open(output / "pip-motion.webp") as atlas:
@@ -59,17 +64,7 @@ def test_export_pins_sources_and_common_foot_anchor(tmp_path):
 
 
 def test_reviewed_export_omits_rejected_clip(tmp_path):
-    for ids in exporter.CLIPS.values():
-        for image_id in ids:
-            frames = [frame(i % 3) for i in range(16)]
-            frames[0].save(
-                tmp_path / f"{image_id}.webp",
-                save_all=True,
-                append_images=frames[1:],
-                duration=63,
-                lossless=True,
-                loop=0,
-            )
+    write_sources(tmp_path)
     manifest = exporter.export(
         tmp_path, tmp_path / "out", omit=("climb",), reviewed="test review"
     )
@@ -89,3 +84,36 @@ def test_reject_still_source(tmp_path):
     frame().save(path, lossless=True)
     with pytest.raises(ValueError):
         exporter.sample_clip(path)
+
+
+def test_skid_and_hurt_use_only_reviewed_source_frames(tmp_path):
+    write_sources(tmp_path)
+    manifest = exporter.export(tmp_path, tmp_path / "out")
+    skid = manifest["clips"]["skid"]
+    hurt = manifest["clips"]["hurt"]
+    assert skid["sourceImageIds"] == [287808]
+    assert skid["sourceFrames"] == {"287808": [5, 16]}
+    assert hurt["sourceFrames"] == {"287809": [8, 16]}
+    assert skid["loop"] is False and hurt["loop"] is False
+    # 12 and 9 kept frames at 63 ms, resampled to 16 fps.
+    assert skid["count"] == round(12 * 63 * 16 / 1000)
+    assert hurt["count"] == round(9 * 63 * 16 / 1000)
+    assert "sourceFrames" not in manifest["clips"]["idle"]
+    assert hurt["first"] == skid["first"] + skid["count"]
+
+
+def test_frame_range_selects_and_validates(tmp_path):
+    path = tmp_path / "clip.webp"
+    # Alternate offsets so the encoder cannot merge identical neighbours.
+    frames = [frame(i % 2) for i in range(5)] + [frame(3 + i % 2) for i in range(12)]
+    frames[0].save(
+        path, save_all=True, append_images=frames[1:], duration=63, lossless=True
+    )
+    kept = exporter.sample_clip(path, (5, 16))
+    boxes = {f.getchannel("A").getbbox() for f in kept}
+    assert boxes == {(11, 5, 27, 28), (12, 5, 28, 28)}
+    for bad in ((5, 17), (-1, 4), (9, 8)):
+        with pytest.raises(ValueError):
+            exporter.sample_clip(path, bad)
+    with pytest.raises(ValueError):
+        exporter.sample_clip(path, (14, 16))  # too short to animate

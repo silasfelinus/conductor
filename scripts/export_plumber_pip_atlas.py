@@ -1,4 +1,4 @@
-"""Build a private review atlas from Pip's six GEN2-PIP-MOTION-1 WAN clips.
+"""Build a private review atlas from Pip's reviewed WAN motion clips.
 
 Place the original animated WebPs in INPUT as <ArtImage id>.webp.
 Run: python scripts/export_plumber_pip_atlas.py INPUT NEW_OUTPUT
@@ -8,6 +8,11 @@ a candidate for visual review, not a shipped game asset.
 After an actual frame review, rerun with --omit for any rejected clip and
 --reviewed "<who/when: note>" to mark the manifest reviewed. Omitted clips
 fall back to the game's painted art at runtime.
+
+Some sources are usable only in part. SOURCE_FRAMES pins the reviewed,
+zero-based, inclusive source-frame range for those clips (GEN2-PIP-MOTION-2
+review, 2026-12-07 PT): skid 287808 keeps frames 5-16 and hurt 287809 keeps
+frames 8-16. Trims apply to decoded source frames before 16 fps sampling.
 """
 
 from __future__ import annotations
@@ -30,6 +35,14 @@ CLIPS = {
     "jump": (279513,),
     "landing": (279514,),
     "climb": (287957, 287958),
+    "skid": (287808,),
+    "hurt": (287809,),
+}
+LOOPING = {"idle", "run", "climb"}
+# Reviewed inclusive source-frame ranges; sources not listed are used whole.
+SOURCE_FRAMES = {
+    287808: (5, 16),
+    287809: (8, 16),
 }
 
 
@@ -62,8 +75,13 @@ def matte(frame: Image.Image) -> Image.Image:
     return image
 
 
-def sample_clip(path: Path) -> list[Image.Image]:
-    """Sample the source timing at 16 fps; reject still or mistimed sources."""
+def sample_clip(
+    path: Path, frame_range: tuple[int, int] | None = None
+) -> list[Image.Image]:
+    """Sample the source timing at 16 fps; reject still or mistimed sources.
+
+    frame_range keeps only that inclusive, zero-based span of source frames.
+    """
     with Image.open(path) as source:
         frames = []
         ends = []
@@ -74,9 +92,18 @@ def sample_clip(path: Path) -> list[Image.Image]:
             duration = frame.info.get("duration")
             if not isinstance(duration, (int, float)) or duration <= 0:
                 raise ValueError(f"{path.name}: missing frame timing")
-            total += duration
-            ends.append(total)
-            frames.append(frame.convert("RGBA"))
+            frames.append((duration, frame.convert("RGBA")))
+    if frame_range is not None:
+        start, end = frame_range
+        if not 0 <= start <= end < len(frames):
+            raise ValueError(
+                f"{path.name}: frame range {start}-{end} outside 0-{len(frames) - 1}"
+            )
+        frames = frames[start : end + 1]
+    for duration, _ in frames:
+        total += duration
+        ends.append(total)
+    frames = [image for _, image in frames]
     if len(frames) < 8 or total < 500:
         raise ValueError(f"{path.name}: not an adequate animated source")
     count = round(total * FPS / 1000)
@@ -130,14 +157,23 @@ def export(
             continue
         first = len(cells)
         for image_id in ids:
-            cells.extend(sample_clip(input_dir / f"{image_id}.webp"))
+            cells.extend(
+                sample_clip(input_dir / f"{image_id}.webp", SOURCE_FRAMES.get(image_id))
+            )
         clips[name] = {
             "first": first,
             "count": len(cells) - first,
             "fps": FPS,
-            "loop": name in {"idle", "run", "climb"},
+            "loop": name in LOOPING,
             "sourceImageIds": list(ids),
         }
+        trims = {
+            str(image_id): list(SOURCE_FRAMES[image_id])
+            for image_id in ids
+            if image_id in SOURCE_FRAMES
+        }
+        if trims:
+            clips[name]["sourceFrames"] = trims
     atlas = pack_frames(cells)
     manifest = {
         "status": "reviewed" if reviewed else "unreviewed",
@@ -163,7 +199,9 @@ def main() -> int:
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--omit", action="append", default=[], choices=sorted(CLIPS))
-    parser.add_argument("--reviewed", help="Reviewer and note; marks the manifest reviewed")
+    parser.add_argument(
+        "--reviewed", help="Reviewer and note; marks the manifest reviewed"
+    )
     args = parser.parse_args()
     result = export(args.input, args.output, tuple(args.omit), args.reviewed)
     print(f"{result['status'].title()} Pip atlas: {result['rows']} atlas rows")
