@@ -1588,9 +1588,8 @@ tasks:
   - id: t-089
     milestone: m6
     title: "Gen-2 sky-1: Lamplight Rapids"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020, t-034]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
@@ -1603,9 +1602,9 @@ tasks:
       2026-12-08 PT reconcile: kind_robots#6867 merged at ffa77119e8071829b33ac75ae17722ecbf646c98 (exact head ce59f0eb; maker-contract, TypeScript and contract shards succeeded). sky-1 Lamplight Rapids: real-input clear 247.9 s, 0 deaths. Art subjects: gantries, culverts, flume. reportSavePlumberClearTimes has no sky-1 entry (node-keyed course). Returned to ready: gameplay is complete, so do not rework it. What remains is the painted art install and the device evidence (390/768/1440); both are carried by the World 3 finish in t-047.
 
       Conductor branch worker/save-the-plumber-t089-rapids-art-e81f42 at 8df580599bc8b8a6ba43f1f39ed8fd2cfc9a6dd4 adds a private auto-submit Krea 2 ledger for the three explicitly outstanding original Lamplight Rapids cues (gantry, culvert tile, flume backdrop), with no gameplay changes or art already delivered claimed. Existing ledgers and code searched; no duplicate subjects found. Scoped diff checked; CI and generated jobs pending. Return ready after merged; render, review, runtime wiring, delivery and device evidence remain.
-    claimed_by: 2026-12-09T053700Z-plumber-t089-rapids-art-e81f42
-    claimed_at: '2026-12-09T05:36:55.400Z'
-    updated: '2026-12-09T05:54:30.466Z'
+
+      Conductor #8597 merged c99bda323538da50def53194a6200b37d5ba7a4b, all three exact-head 91debe86 PR workflows passed. Canonical LAMPLIGHT-RAPIDS.yaml now has jobs 82098 (gantry), 82099 (culvert), 82100 (flume). Render status/images not yet recorded; review, integration, delivery and devices remain. Partial scope.
+    updated: '2026-12-09T06:58:55.600Z'
   - id: t-090
     milestone: m6
     title: "Gen-2 sky-2: Orchard Updraft"
