@@ -1,0 +1,8 @@
+version: 1
+project: deepheart
+task: t-047
+operation: review
+session: 20261209T083500Z-deepheart-t047-6e19af2c
+updated: '2026-12-09T08:39:00Z'
+note: >-
+  KR worker/deepheart-t047-6e19af2c at 60cdc60be8328a9822964b78453a4d744ff7b795 fixes a pacing defect: each v6 layer previously contained all 13 monsters and all 8 encounters, requiring 42 clears just to open layer 3 in nine rounds. Seed three/four/five regular monsters (2/3/4 seats), two encounters and one buried boss per layer, keeping all catalog options in the sampling pool and persisted matches unchanged. Tests cover 2-4 seats, exact counts, uniqueness, valid catalog IDs, boss position, visible monster, reproducible seeds, variation and complete CPU play. Inspect fresh balance matrix against baseline; this is a partial tuning pass, not task closure. Ripening, additional tradeoffs and target tuning remain.
