@@ -317,11 +317,8 @@ tasks:
   - id: t-018
     milestone: m5
     title: "Legacy mode"
-    status: review
-    owner: worker
-    claimed_by: 20261208-superfamous-t018-b76da821
-    claimed_at: '2026-12-08T22:57:10.775Z'
-    updated: '2026-12-08T22:58:42.655Z'
+    status: ready
+    updated: '2026-12-09T00:05:31.593Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015]
@@ -330,6 +327,8 @@ tasks:
       A longer self-contained run on the same rules, shaped after the Slime City Tower: a branching map, advanced powers, escalating antagonists, the extra relationship roles and relationship stories, several endings. Nothing mechanical carries from one run to the next.
 
       KR worker/superfamous-t-018-b76da821 head 958603d37559ae73d9466a2e7ca2f87ff63ab790 adds three-chapter 24-round branching Legacy engine using actual City rules, increasing villain pressure and finale targets, distinct bosses, in-run stat/form/alignment/signature and relationship continuity, chapter receipts and four endings. Full-path regression tests cover all four branches, cast exclusivity and fresh-run isolation. No UI, extra team role integration or persistence yet; provisional reset of consumables/renown between chapters with receipts preserving scores. Return ready after verified green merge. CI not run locally.
+
+      KR #6907 merged cb2a9bc345e68ec03295ddf5ec05d85dadb5794b; all nine exact-head 27f9f64e workflows passed, including Contract Tests 48184867002 and browser 48184867556; branch janitor 48188894836 passed. Three-chapter branching Legacy engine delivered; return ready for persistent replay, team roles and playable UI.
   - id: t-019
     milestone: m5
     title: "Saves, resume and settings"

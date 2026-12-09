@@ -2100,31 +2100,22 @@ tasks:
   - id: t-130
     milestone: m8
     title: "Quilt Quest depth slice 4: Starlight Attic and the Heirloom Frame"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261208T2146Z-kr-arcade-t130-7f1a6c2e
     claimed_at: '2026-12-08T21:46:00Z'
-    updated: '2026-12-08T23:00:00Z'
+    updated: '2026-12-09T00:05:00Z'
     passes: 0
     stakes: reversible
     depends_on: t-129
-    note: |-
-      CABINETS.md section 22, Quilt Quest (Qix riff), slice 4 of 5: Starlight Attic and the Heirloom Frame. The upgrade is "The Heirloom Quilt". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug quilt-quest). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+    note: >-
+      CABINETS.md section 22, Quilt Quest (Qix riff), slice 4 of 5: Starlight Attic and the Heirloom Frame.
 
-      Owner directed cross-device saves as universal game standard; switching focus to t-163. No finale implementation was committed in this claim.
-
-      KR worker/kr-arcade-t130-starlight-6b8e71c4 at 91547886624f2ccef0906bf64ab64a76579311e4 extends campaign to 31 authored pictures, star frames and dark cloth, merging/splitting Knot, Unravel phase-specific rim/conveyor/heart mechanics, five-colour Grand Knot capture, all-five-gold unlock, legacy checkpoints, expanded gallery and Double Stitch. Fresh CI and playable finale acceptance required; no closure on an unverified implementation.
-
-      Reviewer merged kind_robots#6887 (squash 49726ed8) after all exact-head 4e67c780 checks passed (16 success, 1 skipped): Starlight Attic night blocks, Unravel boss, Knot merge/split, rim contraction, five Grand Knot colors, block 31 thimble unlock, normal/true endings, Double Stitch, and legacy 24-block checkpoint compatibility. Worker explicitly did not claim final rendered acceptance or boss-input acceptance; returned ready for demonstrated finale playability evidence before closing. t-131 mode/co-op is separate.
-
-      KR #6887 exact-head browser job 147807046543 passed 31 blocks at three widths and actual Unravel and Grand Knot stitch captures (source assertions verified). Follow-up branch worker/kr-arcade-t130-finale-acceptance-7f1a6c2e at 821d47f0acb007b05cc5a1e4a111a490a86561d8 gives each captured Grand Knot colour its own sewn fabric, distinct normal/true ending gallery and credits, persisted restart/Double Stitch assertions and additional three-width ending snapshots. Fresh CI required. Conveyor remains edge traversal rather than full moving geometry; do not close until acceptance is verified.
-
-      KR #6898 merged 41ffc21f, but exact-head browser workflow failed the Hedgehog medal menu input assertion; all Quilt-specific assertions and 31-block ending snapshots passed. Follow-up worker/kr-arcade-t130-moving-seams-1c6a09e4 at 57220d0bfd56dbd6ead4ddbe9e8f9acba13401e3 changes actual interior seam geometry, preserves end joins and needle safety, avoids foes/buttons/sparks and active threads, and adds a geometry regression. Hedgehog browser input retries only while intended medal item is selected, preserving the original assertion. Fresh full CI required before task closure.
+      Full history: projects/kr-arcade/HISTORY.md#t-130
 
   - id: t-131
     milestone: m8
     title: "Quilt Quest depth slice 5: Two needles and the modes"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: t-130
@@ -2610,13 +2601,10 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
-    status: review
-    owner: worker
-    claimed_by: 20261208T2305Z-kr-arcade-t163-8a2d5c17
-    claimed_at: '2026-12-08T23:05:00Z'
+    status: ready
     passes: 0
     stakes: reversible
-    updated: '2026-12-08T23:09:00Z'
+    updated: '2026-12-09T00:05:00Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
@@ -2639,6 +2627,8 @@ tasks:
       KR #6890 merged 12df406af1a9ae52597dcbdc1971e0dffc715be0; exact head 748f857b435e1548d7be1158da39bb29f703109f has 20 success checks, no failed or pending checks, all 14 substantive workflows plus janitor green (browser 48169963340). Native campaign progress for 27 additional cabinets delivered; guest browser contracts updated to check scoped cache. Return ready for shared mastery, persistent preferences and earned records across score-only cabinets. No production restore or deployment verified.
 
       KR worker/kr-arcade-t163-mastery-cloud-8a2d5c17 at 658b0625dbd70ed7be8e087f7763919b1314f3aa adds finite per-cabinet mastery keys across 38 catalog/linked games, canonical bounded goal records, revisioned monotonic union and account-scoped guest migration, including score-only and pinball. Tests cover independent-device offline earns and account isolation. Fresh CI required. Persistent preferences and any separate earned-record paths remain before closure.
+
+      KR #6910 merged 41da3034c28da1314cd7a3f03532e3e180512ee6; final head dfbaa28798863c42334f8c0c54c23a19b8dcc8e9 all 20 checks successful and 14 substantive workflows plus janitor green. Monotonic account-backed per-cabinet mastery union across the finite catalog, independent-device offline and account-isolation regressions delivered. Return ready for persistent preferences and remaining separate earned-record paths.
 
   - id: t-164
     milestone: m10

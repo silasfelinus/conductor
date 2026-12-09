@@ -2133,3 +2133,21 @@ Existing KR #6849 already contains the missing input-driven four Baron holes and
 
 KR #6844 and #6849 merged; final boss-proof head 04c881b375ddc4213cbc3f286671b77b8b9d5414, merge 644304fe8f4894b5fef76d1e78d820d6f740a28d. All ten latest-head workflows succeeded including branch janitor; browser run 48020678898 passed the deterministic three-seed termination and four-seed attract pilot, real input-driven four Baron holes and three cocoons plus queen captures, and 24 authored boards/gallery at three widths. The original slice 3 scope is complete. Full 30/31-block campaign duration and unstaged first-clear pacing remain final-campaign acceptance, not a claim of this slice.
 <!-- note:end t-129 -->
+
+## t-130 — Quilt Quest depth slice 4: Starlight Attic and the Heirloom Frame
+
+<!-- note:begin t-130 -->
+CABINETS.md section 22, Quilt Quest (Qix riff), slice 4 of 5: Starlight Attic and the Heirloom Frame. The upgrade is "The Heirloom Quilt". Spec: projects/kr-arcade/depth-pass/CABINETS.md -- read the game's section first; this slice's scope is item 4 under its '#### Slices', and 'Rules for every slice' at the top applies. Code: kind_robots utils/arcade/games/ (registry slug quilt-quest). Silas, 2026-10-11: "I need an assessment done of the other arcade games. I want the same level of quality improvements, they should not just be thin veneers of the old games. But newer, better, even more awesome."
+
+Owner directed cross-device saves as universal game standard; switching focus to t-163. No finale implementation was committed in this claim.
+
+KR worker/kr-arcade-t130-starlight-6b8e71c4 at 91547886624f2ccef0906bf64ab64a76579311e4 extends campaign to 31 authored pictures, star frames and dark cloth, merging/splitting Knot, Unravel phase-specific rim/conveyor/heart mechanics, five-colour Grand Knot capture, all-five-gold unlock, legacy checkpoints, expanded gallery and Double Stitch. Fresh CI and playable finale acceptance required; no closure on an unverified implementation.
+
+Reviewer merged kind_robots#6887 (squash 49726ed8) after all exact-head 4e67c780 checks passed (16 success, 1 skipped): Starlight Attic night blocks, Unravel boss, Knot merge/split, rim contraction, five Grand Knot colors, block 31 thimble unlock, normal/true endings, Double Stitch, and legacy 24-block checkpoint compatibility. Worker explicitly did not claim final rendered acceptance or boss-input acceptance; returned ready for demonstrated finale playability evidence before closing. t-131 mode/co-op is separate.
+
+KR #6887 exact-head browser job 147807046543 passed 31 blocks at three widths and actual Unravel and Grand Knot stitch captures (source assertions verified). Follow-up branch worker/kr-arcade-t130-finale-acceptance-7f1a6c2e at 821d47f0acb007b05cc5a1e4a111a490a86561d8 gives each captured Grand Knot colour its own sewn fabric, distinct normal/true ending gallery and credits, persisted restart/Double Stitch assertions and additional three-width ending snapshots. Fresh CI required. Conveyor remains edge traversal rather than full moving geometry; do not close until acceptance is verified.
+
+KR #6898 merged 41ffc21f, but exact-head browser workflow failed the Hedgehog medal menu input assertion; all Quilt-specific assertions and 31-block ending snapshots passed. Follow-up worker/kr-arcade-t130-moving-seams-1c6a09e4 at 57220d0bfd56dbd6ead4ddbe9e8f9acba13401e3 changes actual interior seam geometry, preserves end joins and needle safety, avoids foes/buttons/sparks and active threads, and adds a geometry regression. Hedgehog browser input retries only while intended medal item is selected, preserving the original assertion. Fresh full CI required before task closure.
+
+KR #6908 merged ce382f0c8cf4da1edbfd3750c6690c81c289ed33; exact head 659417ba83e42d2aec36fd700ddd4b9d6a937a28 17 successful checks, all 11 substantive PR workflows and janitor passed. Browser job 147900420075 confirms moving seam geometry, both finale boss captures, credits/Double Stitch, 31 blocks and ending views at three widths, and repaired Hedgehog browser contract. Slice 4 acceptance delivered; t-131 is separate. No live deployment claimed.
+<!-- note:end t-130 -->
