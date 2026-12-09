@@ -1038,7 +1038,7 @@ tasks:
   - id: t-044
     milestone: m6
     title: "Gen-2 3-f: Pressroom Keep"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1058,14 +1058,15 @@ tasks:
       Kind Robots #6893 merged at 366921e907d9095ba0490edec6da5739cdfdda38 after its PR workflows passed. The Pressroom backdrop is wired with fallback. Keeper review, media delivery and device evidence remain.
 
       Conductor branch worker/save-the-plumber-t044-media-preflight-c239b7 at 6558fc53ccacef6d5ed1fafbff937c119344ec64 adds a strictly read-only audit of all nine pinned Lantern Orchard sources and destination URLs. Trusted-main CI uses existing credential, requests write=false, validates source identities and independently verifies existing live WebP hashes; tests distinguish would-write from delivered and reject write flags. Scoped diff inspected, CI pending. No curation or production write claimed. Shared partial t-044/t-047; #6933 original asset device evidence now passed.
-    updated: '2026-12-09T04:15:57.514Z'
-    owner: worker
-    claimed_by: 2026-12-09T041500Z-plumber-t044-media-preflight-c239b7
-    claimed_at: '2026-12-09T04:15:00.005Z'
+
+      Conductor #8594 merged at 7b77b4a4a78743742d5f10911b2dcdfaec027872; all five exact-head 6558fc53 PR workflows passed, including three delivery preflight tests. Trusted-main preflight 48231271220 is pending. Owner has now expressly authorized the nine existing World 3 artworks 81945-81953 for non-overwriting media installation, no public launch. Delivery and final device acceptance remain.
+
+      Reviewer opened and merged conductor#8594 (squash 7b77b4a4, exact head 6558fc53) after every latest-head check passed: read-only Lantern Orchard media preflight (nine pinned sources, write=false receipts, would-write never counted as delivered) with tests and trusted-main workflow. Partial t-044/t-047; returned ready. Remaining: keeper review, actual media delivery and device evidence.
+    updated: '2026-12-09T04:53:56+00:00'
   - id: t-045
     milestone: m6
     title: "Gen-2 3-4: Windfall Ridge"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1083,7 +1084,9 @@ tasks:
       Kind Robots branch worker/save-the-plumber-t045-windfall-art-84ec12 at f91e1e09064a24153293445379273387ba611091 selects the storm backdrop only for 3-windfall, renders the keyed fruit-cart art while retaining its contact edge, seed sails, and code fallback. No collision or control changes. Art contract assertions cover exact paths, neighboring castle isolation and headless fallbacks. Scoped diff inspected; CI pending. ArtJobs 81949-81950 rendered DONE; keeper review, media delivery and device evidence remain. Partial scope only.
 
       Kind Robots #6905 merged at b20bb00900a8998ea7b5e05accb8a867bb38cb2f; all 14 exact-head f91e1e09 workflows passed including maker-contract and branch janitor. Storm plate and fruit cart wiring delivered; ArtJobs 81949-81950 keeper review, media installation and device evidence remain. Partial scope only.
-    updated: '2026-12-09T04:49:57.491Z'
+
+      Owner explicitly approved installation of exact ArtJobs 81945-81953 without overwrites or public launch in this conversation. Conductor #8594 merged; trusted-main preflight 48231271220 job 148055427447 passed with all nine would-write, no conflicts. Branch worker/save-the-plumber-t045-approved-delivery-d8f4e2 at 3b5a2064184ea9d2232711be3c5c4877af9efd64 records dated exact approval and owner delivery selection in ledger (not claiming human visual inspection), adds one-time main-only install workflow and tests requiring exact receipt and fresh preflight, uses existing no-overwrite API and independent live SHA checks. No installation or final closure claimed pending CI and live receipts. Shared t-045/t-047 scope.
+    updated: '2026-12-09T04:51:17.692Z'
     owner: worker
     claimed_by: 2026-12-09T044700Z-plumber-t045-approved-delivery-d8f4e2
     claimed_at: '2026-12-09T04:49:57.491Z'
