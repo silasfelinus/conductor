@@ -298,8 +298,8 @@ tasks:
   - id: t-017
     milestone: m5
     title: "Asynchronous sealed multiplayer"
-    status: claimed
-    updated: '2026-12-09T21:13:30Z'
+    status: review
+    updated: '2026-12-09T21:17:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015]
@@ -327,6 +327,8 @@ tasks:
       KR worker/superfamous-t-017-d9f4a2c7 head 8822d7bdda1b28023e1eaae1cfaaf3c76e604294 adds visible-only 15-second GET refresh, reconnect/visibility refresh, pending deep-link recovery, mutation uncertainty protection and draft identity keyed by actual decision window rather than server revision. Added projection regressions for another player sealing, own seal, account seat change and forfeit. No auto-retry of POST, no production writes, no live multi-account test. CI pending; return ready after verified green merge for actual network browser/device QA.
 
       KR #6968 merged 4b14e3a89d5b843f72698f85180cc7894cd3de19 after all nine latest-head 8822d7bdda1b28023e1eaae1cfaaf3c76e604294 workflows passed, including Contract Tests 48262558733 and City Versus browser 48262558729. Polling and reconnect delivered; live multi-account network/device QA remains.
+
+      KR worker/superfamous-t-017-27ed4f91 head a50c2fc15e5a35f38ec7cd1e23f69c910bacb23e adds two-isolated-browser-account fixture with actual lobby/online board/Pinia and authoritative server reducer behind fixture HTTP. Exercises deep-link failure recovery, ambiguous committed POST without retry, hidden opponent allocation, unrelated-revision draft preservation, second seal and reload. Wires into existing City browser CI; no production data, live credentials or device claims. CI pending; final live observations remain t-024 if this acceptance test passes.
     owner: worker
     claimed_by: 20261209T211330Z-superfamous-t017-27ed4f91
     claimed_at: '2026-12-09T21:13:30Z'
