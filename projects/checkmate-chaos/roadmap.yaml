@@ -265,7 +265,7 @@ tasks:
   - id: t-017
     milestone: m5
     title: "Integrate shared global saves and skins/settings"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-012, t-013, t-015]
@@ -277,10 +277,9 @@ tasks:
       KR #6951 merged 3aacbc79b6b727324845f92e5de5ee5fea467d6b, twelve exact-head premerge workflows and branch janitor green. Board skins and accessibility preferences across all modes delivered. Shared account saves, sound/music and final acceptance remain. Return ready.
 
       KR head 95d8df7a42bde3a36bb231e55974b53f624f3d9e integrates account-scoped local chess/card checkpoints and board settings in existing shared save envelope using validated canonical keys, CAS, explicit divergent-copy choice and 45-second autosave after first sync; preserves solo-run and quest data and excludes collection/economy and other local accounts. Browser acceptance checks shared row preservation and fresh-device restore. CI pending. Campaign/puzzle persistence, sound/music and final acceptance remain. No production writes.
-    updated: '2026-12-09T06:00:00Z'
-    owner: worker
-    claimed_by: 20261209T055500Z-checkmate-chaos-t017-d9b42c7a
-    claimed_at: '2026-12-09T05:55:00Z'
+
+      KR #6960 merged ee8e871efd04f4a29a7d42720d55451cbefd658e; twelve exact-head workflows and janitor green. Cross-device local match/settings sync delivered. Remaining campaign/puzzle persistence and audio preferences. Return ready.
+    updated: '2026-12-09T08:32:00Z'
 
   - id: t-018
     milestone: m5
