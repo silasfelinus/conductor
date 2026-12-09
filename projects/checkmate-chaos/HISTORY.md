@@ -455,3 +455,13 @@ KR head 77b52a73878a0623ab670e41b1e1dec532d24b89 adds persisted independent musi
 
 KR #6993 squash merged d57f90f4942e0d8174e23b5502d9a4a48efd300b; all 12 exact-head workflows and 22 non-skipped checks succeeded at 21f17f727a2ec06ed4645b946b92cb87a2d196b3. Earlier #6951, #6960, #6984 and final audio preferences cover the task's settings and save scope. Final delivered art/audio verification remains t-020. No direct production writes or publication.
 <!-- note:end t-017 -->
+
+## t-010 — Validate multiplayer, CPU and notification parity
+
+<!-- note:begin t-010 -->
+Automated two-account tests, stale and duplicate commands, hidden state, turn notification deduplication, concurrent sessions, illegal moves/cards, full matches and resume. Verify live and asynchronous state parity, both head-to-head displays, local handoff privacy, device rotation, reconnect during pending command, and shared-row continuity.
+
+KR head a17db9c1832a8d77a3a2aa76a89c609406059422 adds four-format live/async persisted-state parity, server restart, stale/exact retry and racing-command notification assertions; extends independent browser matrix to Chess960 and simulates a committed move whose response is lost, recovering the authoritative board without a duplicate move. Existing engine full CPU runs, local handoff and two-account coverage retained. Exact-head CI pending; assess all acceptance before closure. No production writes.
+
+KR #6998 squash merged 61b26c0495348fee923c5491cef99498c8835a9e after all 10 exact-head workflows and 15 non-skipped checks succeeded at 8f114c0fade96c45b2b37500e10cb153eda3a030. Online browser matrix 48414358874 passed four-format live/async and lost committed response recovery; engine 48414358631 passed parity, CPU and replay coverage; contract suite passed. Existing local handoff, privacy and device rotation coverage retained. No production writes.
+<!-- note:end t-010 -->
