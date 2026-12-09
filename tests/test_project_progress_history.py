@@ -49,21 +49,33 @@ def test_rolling_cutoffs_use_elapsed_hours_across_dst():
     assert cutoffs[0].astimezone(ZoneInfo("America/Los_Angeles")).hour == 10
 
 
-def test_closed_active_game_still_included(tmp_path):
+def test_closed_unfinished_active_and_playtest_games_still_included(tmp_path):
     (tmp_path / "project-overrides.yaml").write_text(
         "overrides:\n  - slug: kr-arcade\n    status: active\n"
         "  - slug: finished-game\n    status: playtest\n"
+        "  - slug: slime-city\n    status: playtest\n"
+        "  - slug: paused-game\n    status: paused\n"
     )
     path = tmp_path / "projects" / "kr-arcade" / "roadmap.yaml"
     path.parent.mkdir(parents=True)
     path.write_text("tasks:\n  - status: done\n  - status: ready\n")
+    for slug, content in (
+        ("finished-game", "tasks:\n  - status: done\n  - status: cancelled\n  - status: ready\n    recurring: true\n"),
+        ("slime-city", "tasks:\n  - status: done\n  - status: waiting\n"),
+        ("paused-game", "tasks:\n  - status: ready\n"),
+    ):
+        path = tmp_path / "projects" / slug / "roadmap.yaml"
+        path.parent.mkdir(parents=True)
+        path.write_text(content)
     index = {
         "kr-arcade": "https://github.com/example/repo/issues/1",
         "finished-game": "https://github.com/example/repo/issues/2",
         "open-game": "https://github.com/example/repo/issues/3",
+        "slime-city": "https://github.com/example/repo/issues/4",
+        "paused-game": "https://github.com/example/repo/issues/5",
     }
     assert select_game_masters(tmp_path, index, {3}) == {
-        slug: index[slug] for slug in ("kr-arcade", "open-game")
+        slug: index[slug] for slug in ("kr-arcade", "open-game", "slime-city")
     }
 
 
