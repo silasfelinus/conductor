@@ -298,11 +298,8 @@ tasks:
   - id: t-017
     milestone: m5
     title: "Asynchronous sealed multiplayer"
-    status: review
-    owner: worker
-    claimed_by: 20261209-superfamous-t017-c6c151a8
-    claimed_at: '2026-12-09T01:42:01.265Z'
-    updated: '2026-12-09T01:43:26.627Z'
+    status: ready
+    updated: '2026-12-09T03:08:31.853Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015]
@@ -320,6 +317,8 @@ tasks:
       KR #6919 merged 13dfc769ec33285e003e486f5370a109d047dedf; all 13 latest-head f87eefbf1eed0957460519ffe729926a39e85ec9 workflows completed success, including Shared Online Match Database 48195830291 and Contract Tests 48195830686. Persistent private friend lobbies, authenticated commands, expiry recovery and purge isolation merged. Return ready for open challenges, rematches, notifications, frontend and live QA.
 
       KR worker/superfamous-t-017-c6c151a8 head 33ea75a93c5b49d43afde2c32249858f2057edb3 adds open challenge listing/join with seven-day expiry, account/block checks, transactionally coupled membership and revision CAS, fresh consent-based rematches, best-effort in-app challenge/phase/end alerts, and open lobby tests. No live writes, UI, or multi-account verification. Remaining: playable network client and real end-to-end QA. Return ready after verified green merge.
+
+      KR #6930 merged e7c9667549ae19ca1629436b7a5d03c3c4bc7730 after all 11 exact-head bf45148ae5753b2ffe240af4bb01c51f70199f82 workflows passed, including Contract Tests 48208760281. Open invitations, consent-based rematches, expiry and in-app notices delivered. Return ready for playable network client, deep links and end-to-end multi-account QA.
   - id: t-018
     milestone: m5
     title: "Legacy mode"
@@ -379,7 +378,7 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Produce the board, pieces, card frames and illustrations"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261209-superfamous-t021-5c812ce9
     claimed_at: '2026-12-09T03:08:48.408Z'
@@ -401,7 +400,9 @@ tasks:
       Conductor worker/superfamous-t-021-5d23c8a9 head 6e0f66f27777e4e43a53f9096aacf4719e68d834 authors 47 missing second-form portraits, excluding Backdraft's already delivered pilot, with distinct silhouette and scene per identity, canonical stable keys and paths, Krea2 private auto-submit lane, and existing portrait references except where owner concept supersedes prior art. No ArtJob submission/render/binding claimed. Return ready after green ledger merge, then verify receipts and bind without duplicates.
 
       Conductor #8588 merged d025ea1a23b352970baf755216144a8ae4b989de; all three latest-head workflows passed (48162638208, 48162638113, 48162638123). The 47 unique second-form portrait requests are authored, not verified rendered or bound. Return ready for receipt verification, binding, remaining production art and QA.
-    updated: '2026-12-09T03:08:48.408Z'
+
+      INTERMEDIATE-FORMS-ROUND-1 has 47 distinct DONE ArtImage receipts, IDs 288307–288353, jobs 82014–82060. KR worker/superfamous-t-021-5c812ce9 head dfb3b289d1f5d71aa6af2debf00ea0e05062acf0 binds all 47 in the existing authenticated form loader, preserving Backdraft pilot, shared second-form alignment art and fallbacks. Tests assert all 48 identities, uniqueness and receipt mapping. No new jobs or visibility changes. CI pending; live authenticated pixel/curation/device verification and other production art remain. Return ready after green merge.
+    updated: '2026-12-09T03:09:38.525Z'
   - id: t-022
     milestone: m6
     title: "Tabletop animation, audio and the title front end"

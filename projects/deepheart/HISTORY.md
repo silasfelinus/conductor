@@ -494,3 +494,17 @@ KR branch worker/deepheart-t045-f182b6ca at ccf3720713235569ef60c111fa1219f7ded2
 
 KR #6913 merged 237795bda6186fd5b94c5b227a9ae1197b0bb941; final head a5464d2ac28a0d0a9735e51aa840ad0210e7a5c7 21 checks passed, one skipped, including browser matrices, shared contracts and layout. Turn ribbon, public rival feed, and crew/trophy dialog accepted; later new v6 actions can extend recap vocabulary.
 <!-- note:end t-045 -->
+
+## t-042 — Results screen: podium, renown breakdown, how the match ended, record change, play again
+
+<!-- note:begin t-042 -->
+Silas 2026-12-07 PT: "Do we have a good game over screen?" Today it is a heading and one line of scores. Build an art-led results screen: crew portraits on a podium, per-player renown by layer and boss (gear and magic items once v6 lands), how the match ended (Hollow King fell in round N, or round cap), the three biggest moments, win/loss record change, and Play again (CPU) / Rematch (online) / Back. Assessment: MULTIPLAYER-BRIEF.md "Rules assessment". Verify at 390/768/1440 px.
+
+KR worker/deepheart-t042-7c1a98fe at f079302e: art-led results panel with ranked crew portraits, tied winners, final round and reason, renown split by layer/boss, top three trophy highlights, replay/rematch/back. Terminal-only view projection preserves hidden decks during play and saved rules. Automated score reconciliation and public projection assertions added. Partial until persistent record integration t-043, v6 gear/magic scoring and viewport acceptance; CI pending.
+
+KR #6891 merged, latest-head 16 successful checks and one skipped. Podium and trophy scoring shipped; record deltas (t-043), v6 gear and magic scoring, and rendered results viewport acceptance remain. Return ready rather than falsely close.
+
+KR worker/deepheart-t042-3ac7f2d9 at 9f3f57d1: separate gear and magic renown in results, terminal scoring reconciliation for all 2/3/4-seat v6 CPU matches plus known-card fixture, real v6 terminal server browser fixture for podium, record delta, rematch and back at four viewports. CI pending; close on verified merge.
+
+KR #6935 merged d24c32c0e3f188c354fe1bd0268856a39c785b7c. Exact head a3cda39478ed8db7bff207ca3c3526a1a77f8007 passed 16 checks and one skipped, including real terminal results browser matrix. Gear and magic renown reconcile against score; records and controls accepted.
+<!-- note:end t-042 -->

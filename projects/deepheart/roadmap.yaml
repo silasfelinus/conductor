@@ -483,23 +483,19 @@ tasks:
   - id: t-030
     milestone: m8
     title: "One Dominion table: hand, market row, monster row and rivals on one screen, renown as the score"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-029]
     source: silas-2026-12-06
-    note: >-
-      The current board lists hand, market, monsters and rooms as one paged strip of five choices with text meters and daisyUI
-      buttons; the market is invisible outside the buy phase. Build the table: monster row and rooms in the dungeon, market row
-      always visible, player hand at the bottom, rival crews and renown along the side, deck/discard piles. Replace loot+XP points with
-      renown (rules in t-036). Art-led, no paging or page scroll, verified at 390/768/1440 px. Single matches only (Silas 2026-12-07).
-      Silas 2026-12-07 PT on the first match screen: "This first screen is unclear. What do the top monsters do?" Label every area
-      (Dungeon: beat with attack; Merchant: buy with gold), keep the crew draft off the table (t-038), and follow the four-class crew,
-      merchant and dungeon piles of t-038..t-040.
+    note: |-
+      The current board lists hand, market, monsters and rooms as one paged strip of five choices with text meters and daisyUI buttons; the market is invisible outside the buy phase. Build the table: monster row and rooms in the dungeon, market row always visible, player hand at the bottom, rival crews and renown along the side, deck/discard piles. Replace loot+XP points with renown (rules in t-036). Art-led, no paging or page scroll, verified at 390/768/1440 px. Single matches only (Silas 2026-12-07). Silas 2026-12-07 PT on the first match screen: "This first screen is unclear. What do the top monsters do?" Label every area (Dungeon: beat with attack; Merchant: buy with gold), keep the crew draft off the table (t-038), and follow the four-class crew, merchant and dungeon piles of t-038..t-040.
+
+      KR worker/deepheart-t030-4a8c91e7 at 075bab35: distinct three dungeon piles, persistent seven-slot merchant including basic cards, complete hand, selected-card actions, reward selection, upgrade selector, draw/discard counts, and end turn in the main v6 table. Legacy v5 layout retained. Four-viewport browser checks assert all three rows, card selection and end turn geometry. CI pending; remaining rival side placement and actual merchant/dungeon targeted interactions to verify.
     owner: worker
     claimed_by: 20261209T030742Z-deepheart-t030-4a8c91e7
     claimed_at: '2026-12-09T03:07:42Z'
-    updated: '2026-12-09T03:07:42Z'
+    updated: '2026-12-09T03:09:25Z'
 
   - id: t-031
     milestone: m8
@@ -691,23 +687,18 @@ tasks:
   - id: t-042
     milestone: m8
     title: "Results screen: podium, renown breakdown, how the match ended, record change, play again"
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     depends_on: []
     source: silas-2026-12-07
-    note: |-
-      Silas 2026-12-07 PT: "Do we have a good game over screen?" Today it is a heading and one line of scores. Build an art-led results screen: crew portraits on a podium, per-player renown by layer and boss (gear and magic items once v6 lands), how the match ended (Hollow King fell in round N, or round cap), the three biggest moments, win/loss record change, and Play again (CPU) / Rematch (online) / Back. Assessment: MULTIPLAYER-BRIEF.md "Rules assessment". Verify at 390/768/1440 px.
+    note: >-
+      Silas 2026-12-07 PT: "Do we have a good game over screen?" Today it is a heading and one line of scores.
 
-      KR worker/deepheart-t042-7c1a98fe at f079302e: art-led results panel with ranked crew portraits, tied winners, final round and reason, renown split by layer/boss, top three trophy highlights, replay/rematch/back. Terminal-only view projection preserves hidden decks during play and saved rules. Automated score reconciliation and public projection assertions added. Partial until persistent record integration t-043, v6 gear/magic scoring and viewport acceptance; CI pending.
-
-      KR #6891 merged, latest-head 16 successful checks and one skipped. Podium and trophy scoring shipped; record deltas (t-043), v6 gear and magic scoring, and rendered results viewport acceptance remain. Return ready rather than falsely close.
-
-      KR worker/deepheart-t042-3ac7f2d9 at 9f3f57d1: separate gear and magic renown in results, terminal scoring reconciliation for all 2/3/4-seat v6 CPU matches plus known-card fixture, real v6 terminal server browser fixture for podium, record delta, rematch and back at four viewports. CI pending; close on verified merge.
-    owner: worker
+      Full history: projects/deepheart/HISTORY.md#t-042
     claimed_by: 20261209T023747Z-deepheart-t042-3ac7f2d9
     claimed_at: '2026-12-09T02:37:47Z'
-    updated: '2026-12-09T02:39:02Z'
+    updated: '2026-12-09T03:07:17Z'
 
   - id: t-043
     milestone: m8
