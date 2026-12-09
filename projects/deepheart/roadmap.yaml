@@ -761,7 +761,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -772,7 +772,9 @@ tasks:
       KR worker/deepheart-t047-6e19af2c at 60cdc60be8328a9822964b78453a4d744ff7b795 fixes a pacing defect: each v6 layer previously contained all 13 monsters and all 8 encounters, requiring 42 clears just to open layer 3 in nine rounds. Seed three/four/five regular monsters (2/3/4 seats), two encounters and one buried boss per layer, keeping all catalog options in the sampling pool and persisted matches unchanged. Tests cover 2-4 seats, exact counts, uniqueness, valid catalog IDs, boss position, visible monster, reproducible seeds, variation and complete CPU play. Inspect fresh balance matrix against baseline; this is a partial tuning pass, not task closure. Ripening, additional tradeoffs and target tuning remain.
 
       KR #6969 merged 7a10a606d113043ac024b4282f16db1e5f700e54; exact head f7e24bafb1e759cd0d5b3424c7770eea199056cc 21 successful checks including branch prune, one skipped autofix; branch absent. Sampled dungeon layers and full-deck paid trash verified by browser matrix 48273031366. Comparison 48273031323 (1680 matches): A/B/C/D King 5.24/7.38/3.57/2.14%; dead fight 49.72/45.23/47.82/47.09%; max win 77.50/78.33/75.42/81.67%; gear 13.33/12.50/20.42/15%; lead changes .45/.44/.41/.34. Pacing/cap improvements insufficient; address economy, trophy scoring, encounter blockage, ripening and King strategy next. No deployment verified.
-    updated: '2026-12-09T10:33:00Z'
+
+      KR worker/deepheart-t047-8c0db6af at 3611ff8e9887932463ddcdd9f0d71d29b62ec5e8 addresses low purchase rates and noncombat scoring. Starter purse yields 2 gold rather than 1; initial five-slot kingdom guarantees one affordable gear, one additional gear and one coin, remaining two and refills seeded; merchant gear worth one more renown without altering burn values. Gear simulation invests in coins early, preserves income and retires weapons at cap while still never fighting. Tests cover guaranteed stock diversity, scoring, spell repeat and trash. Re-run all four formats, return ready after green merge; not full t-047 closure. Ripening, interaction, catch-up and King timing remain.
+    updated: '2026-12-09T10:35:00Z'
     owner: worker
     claimed_by: 20261209T103300Z-deepheart-t047-8c0db6af
     claimed_at: '2026-12-09T10:33:00Z'
