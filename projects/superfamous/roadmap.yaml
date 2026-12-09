@@ -298,8 +298,8 @@ tasks:
   - id: t-017
     milestone: m5
     title: "Asynchronous sealed multiplayer"
-    status: ready
-    updated: '2026-12-09T08:45:00Z'
+    status: claimed
+    updated: '2026-12-09T21:13:30Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015]
@@ -327,6 +327,9 @@ tasks:
       KR worker/superfamous-t-017-d9f4a2c7 head 8822d7bdda1b28023e1eaae1cfaaf3c76e604294 adds visible-only 15-second GET refresh, reconnect/visibility refresh, pending deep-link recovery, mutation uncertainty protection and draft identity keyed by actual decision window rather than server revision. Added projection regressions for another player sealing, own seal, account seat change and forfeit. No auto-retry of POST, no production writes, no live multi-account test. CI pending; return ready after verified green merge for actual network browser/device QA.
 
       KR #6968 merged 4b14e3a89d5b843f72698f85180cc7894cd3de19 after all nine latest-head 8822d7bdda1b28023e1eaae1cfaaf3c76e604294 workflows passed, including Contract Tests 48262558733 and City Versus browser 48262558729. Polling and reconnect delivered; live multi-account network/device QA remains.
+    owner: worker
+    claimed_by: 20261209T211330Z-superfamous-t017-27ed4f91
+    claimed_at: '2026-12-09T21:13:30Z'
   - id: t-018
     milestone: m5
     title: "Legacy mode"
