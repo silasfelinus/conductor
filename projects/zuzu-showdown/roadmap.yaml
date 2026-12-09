@@ -571,21 +571,17 @@ tasks:
   - id: t-031
     milestone: m5
     title: "Make the Showdown balance round robin reproducible with a committed runner"
-    status: claimed
+    status: review
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Kaizen from conductor#5998 review, 2026-10-11 PT: commit a CLI in kind_robots
-      that runs the existing deterministic CPU/sim over all nine fighters, both sides
-      and a configurable seed range, emits per-fighter and per-matchup wins/draws,
-      and includes the exact source SHA, seeds and match count. Preserve the tuning
-      baseline from kind_robots#3541; do not tune fighters in this task. A small
-      replay/determinism contract and a documented invocation make future balance
-      claims independently repeatable rather than relying on PR prose.
+    note: |-
+      Kaizen from conductor#5998 review, 2026-10-11 PT: commit a CLI in kind_robots that runs the existing deterministic CPU/sim over all nine fighters, both sides and a configurable seed range, emits per-fighter and per-matchup wins/draws, and includes the exact source SHA, seeds and match count. Preserve the tuning baseline from kind_robots#3541; do not tune fighters in this task. A small replay/determinism contract and a documented invocation make future balance claims independently repeatable rather than relying on PR prose.
+
+      Committed reproducible balance round robin in silasfelinus/kind_robots#6999 (head 4c6c378c): utils/zuzuShowdown/roundRobin.ts (pure CPU-vs-CPU over every fighter pair, both sides, seed range; per-fighter, per-matchup and side tallies; FNV digest over each match's final state hash), CLI utils/scripts/zuzuShowdownRoundRobin.ts (npm run showdown:round-robin) reporting source SHA, level, seeds, match count and digest, and verifyZuzuShowdownRoundRobin contract test (6 checks) in contract-tests. No fighter tuning. Baseline at 044efa56, hard, seeds 1-4: 360 matches, 0 capped, digest 5c9f6109. Auto-merge enrolled; required checks pending.
     claimed_by: 2026-12-09T21:55:12Z-showdown-rr-q3e
     claimed_at: '2026-12-09T21:49:31Z'
-    updated: '2026-12-09T21:49:31Z'
+    updated: '2026-12-09T22:15:00+00:00'
 
   - id: t-032
     milestone: m4

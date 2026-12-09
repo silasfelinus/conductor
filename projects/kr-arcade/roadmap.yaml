@@ -2598,10 +2598,10 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
-    updated: '2026-12-09T21:32:06.778Z'
+    updated: '2026-12-09T21:54:45.961Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
@@ -2638,6 +2638,8 @@ tasks:
       KR worker/kr-arcade-t163-showdown-prefs-4b7c91 at e15b66ae9549b43a8bac99e4d5d21ba64f8e3476 uses the existing revisioned account-save service for Showdown fighter choices, CPU difficulty, mode, render style, easy specials and training options, retaining device-local audio/CRT/debug settings. Strict codec, account-switch and reconnect bindings, and two-device codec regression added. Fresh CI required; Chessweeper Classic profile and campaign still outstanding.
 
       KR #6989 merged 044efa568d5a71e209792ccb8edb7d8b26d51e85, exact head 154d2e0285ca3f7cc418973db60cd9a3203c5dbf passed 19 substantive checks and optional autofix skipped. Showdown account gameplay preferences delivered. Remaining Chessweeper Classic profile/campaign and catalog acceptance.
+
+      KR worker/kr-arcade-t163-chessweeper-cloud-c9b276 at 549fa7a6fe8ad903b29bcdfdc1783ee11b7095b2 adds five bounded Classic Chessweeper account keys: profile, campaign and one checkpoint per world. Authenticated host syncs through existing revisioned account service, origin/source/session-bound iframe bridge isolates guest storage and never forwards credentials, permanent records merge across devices, checkpoints retain last-write-wins/tombstones. Added validators, VM bridge regression and two-device restore/merge/isolation tests. Fresh CI required; confirm full linked-game acceptance before closure.
     owner: worker
     claimed_by: 20261209T213206Z-kr-arcade-t163-c9b276
     claimed_at: '2026-12-09T21:32:06.778Z'
