@@ -761,7 +761,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: review
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -770,10 +770,9 @@ tasks:
       Silas 2026-12-07 PT: "Are there interesting choices, so it isn't just buy the biggest gear and fight the biggest monster you can take every turn." The v5 harness confirms the maximiser is near optimal and renown has one source. Implement and tune the brief's choice proposals (second route to renown, ripening monsters, cap with trash/burn, trading rooms, light Wildcard interaction, catch-up) until t-046 targets hold; CPU weighs ending the match on the King only when ahead.
 
       KR worker/deepheart-t047-6e19af2c at 60cdc60be8328a9822964b78453a4d744ff7b795 fixes a pacing defect: each v6 layer previously contained all 13 monsters and all 8 encounters, requiring 42 clears just to open layer 3 in nine rounds. Seed three/four/five regular monsters (2/3/4 seats), two encounters and one buried boss per layer, keeping all catalog options in the sampling pool and persisted matches unchanged. Tests cover 2-4 seats, exact counts, uniqueness, valid catalog IDs, boss position, visible monster, reproducible seeds, variation and complete CPU play. Inspect fresh balance matrix against baseline; this is a partial tuning pass, not task closure. Ripening, additional tradeoffs and target tuning remain.
-    owner: worker
-    claimed_by: 20261209T083500Z-deepheart-t047-6e19af2c
-    claimed_at: '2026-12-09T08:35:00Z'
-    updated: '2026-12-09T08:39:00Z'
+
+      KR #6969 merged 7a10a606d113043ac024b4282f16db1e5f700e54; exact head f7e24bafb1e759cd0d5b3424c7770eea199056cc 21 successful checks including branch prune, one skipped autofix; branch absent. Sampled dungeon layers and full-deck paid trash verified by browser matrix 48273031366. Comparison 48273031323 (1680 matches): A/B/C/D King 5.24/7.38/3.57/2.14%; dead fight 49.72/45.23/47.82/47.09%; max win 77.50/78.33/75.42/81.67%; gear 13.33/12.50/20.42/15%; lead changes .45/.44/.41/.34. Pacing/cap improvements insufficient; address economy, trophy scoring, encounter blockage, ripening and King strategy next. No deployment verified.
+    updated: '2026-12-09T10:31:00Z'
 
   - id: t-048
     milestone: m8

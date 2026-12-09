@@ -2560,11 +2560,11 @@ tasks:
   - id: t-160
     milestone: m9
     title: "Ghost Trail Gen-2 overworld and save slots (reuse the Save the Plumber overworld module)"
-    status: review
+    status: claimed
     depends_on: [t-158]
     passes: 0
     stakes: reversible
-    updated: '2026-12-09T09:36:51.945Z'
+    updated: '2026-12-09T10:31:49.000Z'
     note: |-
       Reuse the pure overworld/save-slot module built for save-the-plumber/t-011 (generalize it into utils/arcade/ rather than copying). Bell Road map screen, three save slots, per-level clear and secret flags, relics, subweapons, deaths/time, migration from the current Ghost Trail save.
 
@@ -2585,9 +2585,11 @@ tasks:
       KR #6970 merged 3fb824dae0c500ed0d6bf348ac8a695a14dd0a84; exact final head 2ed6682568ce5d9f35b1fbf57929cb16b49d9b1c passed 17 checks with one optional autofix skipped. Secret-only seventh map and optional challenge delivered. Return ready for final map presentation, completion visibility and rendered-device acceptance; no production deployment or visual acceptance inferred.
 
       KR worker/kr-arcade-t160-map-acceptance-48fa72 at 2277ce1275ee3f9f6cd737cc566cf4445f4aacf3 adds catalog-derived completion percentage, explicit node clear indicators, per-act relic counters, file-select progress and active Bell Road navigation in Chromium at phone portrait/landscape, tablet and desktop DPR 1/2/3. Fresh CI required; final save-map cursor and post-ending revisit behavior remain to be checked. No rendered visual acceptance inferred.
+
+      KR #6975 merged d44209e658a28d8fd65158b0c480f9952a3c8d3f; exact head 0a65006d3aa7dfaf13855cc205658536d7b0ef3f passed 18 checks, optional autofix skipped. Completion tracking and active-map viewport tests delivered. Return ready for cursor persistence and post-ending revisits.
     owner: worker
-    claimed_by: 20261209T093331Z-kr-arcade-t160-48fa72
-    claimed_at: '2026-12-09T09:33:31.112Z'
+    claimed_by: 20261209T103200Z-kr-arcade-t160-86bf
+    claimed_at: '2026-12-09T10:31:49.000Z'
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
