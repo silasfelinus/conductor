@@ -2598,10 +2598,10 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
-    status: review
+    status: claimed
     passes: 0
     stakes: reversible
-    updated: '2026-12-09T20:41:00.767Z'
+    updated: '2026-12-09T21:32:06.778Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
@@ -2636,9 +2636,11 @@ tasks:
       KR #6963 merged 8a6b383efb8c0902b607b6cbbfaf216d5e1146fb; final head 2b8006bc3fa2fe2d483f15da0e8b23e153edbc40 passed 21 checks with optional autofix skipped. Offline high-score ownership guard and scoped queues delivered. Return ready for remaining earned-record and preference acceptance.
 
       KR worker/kr-arcade-t163-showdown-prefs-4b7c91 at e15b66ae9549b43a8bac99e4d5d21ba64f8e3476 uses the existing revisioned account-save service for Showdown fighter choices, CPU difficulty, mode, render style, easy specials and training options, retaining device-local audio/CRT/debug settings. Strict codec, account-switch and reconnect bindings, and two-device codec regression added. Fresh CI required; Chessweeper Classic profile and campaign still outstanding.
+
+      KR #6989 merged 044efa568d5a71e209792ccb8edb7d8b26d51e85, exact head 154d2e0285ca3f7cc418973db60cd9a3203c5dbf passed 19 substantive checks and optional autofix skipped. Showdown account gameplay preferences delivered. Remaining Chessweeper Classic profile/campaign and catalog acceptance.
     owner: worker
-    claimed_by: 20261209T203826Z-kr-arcade-t163-4b7c91
-    claimed_at: '2026-12-09T20:38:26.464Z'
+    claimed_by: 20261209T213206Z-kr-arcade-t163-c9b276
+    claimed_at: '2026-12-09T21:32:06.778Z'
 
   - id: t-164
     milestone: m10

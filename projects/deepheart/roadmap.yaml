@@ -770,7 +770,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -789,7 +789,9 @@ tasks:
       KR worker/deepheart-t047-a1c7f506 at 2f6ec78f76238cc9bc83fc4ba0652518ba94326c implements full-round monster ripening (+1 renown, cap +2), immutable bonus attached to earned trophy, matching live card/score/result/recap values, and score-aware King selection by CPU and simulated non-maximizer styles. Existing snapshots without ripening field retain previous behavior. Added regression coverage for full rounds, cap, acquired bonus and removal, public projections and new fronts. Re-run 1680-match matrix; partial t-047, combat availability, interaction and catch-up remain. No production deployment.
 
       KR #6990 merged 66e204ecce30ea1a22e0b816f1fbf4fa303e6907 at verified head 9973da03054904f14de3c151affc13d13d1bfde3; 20 successful exact-head checks, one skipped autofix; browser matrix 48401576262 passed. Simulation 48401576072 (1680 matches): A/B/C/D King 5.48/7.62/3.33/4.52%; dead fights 47.06/43.22/46.94/44.74%; gear 34.17/28.75/39.58/34.58%; lead changes .89/.91/1.04/1.14; max win 74.58/77.92/79.17/76.25%. Ripening and King choice shipped, but gear B regressed under target and combat/King access remain poor. Continue tuning. No production deployment verified.
-    updated: '2026-12-09T21:16:00Z'
+
+      KR worker/deepheart-t047-4f31ca90 at 58bdad292314f9bd110522af4af4f96906bee40d tunes new v6 matches: ordinary monster strength reduced about 30%, bosses 8/11/14 instead of 10/15/20, encounter guard reduced by one (minimum one). Existing snapshots retain old combat requirements; v1-v5 unchanged. Added contract checks for revised catalog, actual legality/cost and layer transition plus simulator depth-two/depth-three reach telemetry. Re-run all four formats; partial t-047, catch-up, Wildcard interaction and target achievement remain. No deployment or production changes.
+    updated: '2026-12-09T21:25:00Z'
     owner: worker
     claimed_by: 20261209T211600Z-deepheart-t047-4f31ca90
     claimed_at: '2026-12-09T21:16:00Z'
