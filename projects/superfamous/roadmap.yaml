@@ -298,11 +298,8 @@ tasks:
   - id: t-017
     milestone: m5
     title: "Asynchronous sealed multiplayer"
-    status: review
-    owner: worker
-    claimed_by: 20261209-superfamous-t017-e8a24c51
-    claimed_at: '2026-12-09T04:25:39.595Z'
-    updated: '2026-12-09T04:29:09.228Z'
+    status: ready
+    updated: '2026-12-09T05:37:13.837Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015]
@@ -324,14 +321,13 @@ tasks:
       KR #6930 merged e7c9667549ae19ca1629436b7a5d03c3c4bc7730 after all 11 exact-head bf45148ae5753b2ffe240af4bb01c51f70199f82 workflows passed, including Contract Tests 48208760281. Open invitations, consent-based rematches, expiry and in-app notices delivered. Return ready for playable network client, deep links and end-to-end multi-account QA.
 
       KR worker/superfamous-t-017-e8a24c51 head e81ad034de51b1601f2cc9404f2c3d538fd69b47 adds account-scoped online inbox, friend/open challenges, private starter hand, start/withdraw/rematch, notification deep links and playable illustrated server-projection board with bids, Armor, signatures, Rizz investment, psychic reads, rewards and forfeit. Revision-checked commands, account-change isolation, explicit refresh on uncertain writes; no local authoritative online save. Projection regression tests authored. CI, browser/device and real multi-account QA pending; return ready after green merge.
+
+      KR #6945 merged ff5f1cdf646be74fbbdd41ddaf4c5d74e338755e; all nine exact-head 5da71a1cd8f3c64277c2ca272f8d36e9d9782cf9 premerge workflows passed, including Contract Tests 48232543350 and browser 48232543280; janitor 48235347637 passed. Online client, deep links, private starter hands, bids and rewards delivered. Return ready for actual online browser flow, polling/reconnect and multi-account QA.
   - id: t-018
     milestone: m5
     title: "Legacy mode"
-    status: review
-    owner: worker
-    claimed_by: 20261209-superfamous-t018-f971b24e
-    claimed_at: '2026-12-09T04:50:44.328Z'
-    updated: '2026-12-09T04:52:40.277Z'
+    status: ready
+    updated: '2026-12-09T05:37:13.837Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015]
@@ -348,10 +344,12 @@ tasks:
       KR #6936 merged f423257f552ccb85a72acfe54fe60be8bc64a545; all ten latest-head 73bd36daba0e332ccd87cbd78da4527ecea16c27 premerge workflows passed, including browser 48219884309 and contracts 48219884498. Janitor 48225174565 passed. Playable branching Legacy interface, store-backed replay and draft resume delivered. Remaining team roles, advanced narrative and live QA.
 
       KR worker/superfamous-t-018-f971b24e head cc5401a4c0cf62aef46227f920395f00e7492254 adds optional inter-act illustrated recruitment of one Legacy Super Team/Syndicate ally, reserves identity across the cast and villain crew, shared lifetime Rizz investment at 3/6 tiers, automatic once-per-round character-specific resource bonuses from actual outcomes, persistent team events and replay, and full-run regression coverage. Existing v1 journals without team events and Standard unchanged. One provisional team slot; remaining advanced Legacy narrative and live QA. CI pending; return ready after verified green merge.
+
+      KR #6950 merged 6fe25f66464429dbaffd0eceb224b52e04175b90; all nine exact-head fe26b6ebfa87139d761162f7c7425766330595c6 premerge workflows passed, including contracts 48233804217 and browser 48233804176; janitor 48237014213 passed. Optional Legacy team recruitment, shared Rizz and team bonuses with replay delivered. Return ready for advanced narrative/powers and final QA.
   - id: t-019
     milestone: m5
     title: "Saves, resume and settings"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261209-superfamous-t019-a36f913c
     claimed_at: '2026-12-09T05:38:07.031Z'
@@ -372,7 +370,9 @@ tasks:
       KR worker/superfamous-t-019-41ce8f70 head 37b9282892ace966af51b65837d1c016fc452f6b adds bounded versioned Legacy replay journal, shared City event validation, immutable append, validated private draft, dedicated local save store with confirmed reset and corrupt-save preservation, existing shared account registry key and pinned content edition 8. Tests replay all four campaign branches at chapter boundaries and completion plus malformed events, partial sealed round and old-state injection. UI integration and live cross-device QA still required; no deployment or production data mutation. Return ready after verified green merge.
 
       KR #6928 merged e15f8c232ba281bec1fb11ad53c351aef9aac1a5, all nine exact-head 65692ea359d28d236604edb98d7f365f407518b5 premerge workflows passed, including Contract Tests 48206090525 and City browser 48206063602. Legacy replay journal, account registry, guest store and corrupt-save preservation merged; UI connection and live QA remain. Branch janitor was cancelled; check ref separately.
-    updated: '2026-12-09T05:38:07.031Z'
+
+      KR worker/superfamous-t-019-a36f913c head ea3483a3ddec134aa744effd269e9128c2b685d8 adds a real City private draft and Legacy sealed-journal two-device round trip through shared account storage/CAS with all five settings, stale revision rejection, account isolation and predecessor/token preservation. Fixes validation of Legacy drafts against remaining lifetime Rizz after team investment. Existing save version unchanged. CI pending; no production account writes or physical-device claims. Remaining live sync QA.
+    updated: '2026-12-09T05:39:28.145Z'
   - id: t-020
     milestone: m6
     title: "Lock the art direction with a small style test"

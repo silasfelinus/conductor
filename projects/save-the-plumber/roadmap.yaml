@@ -1667,9 +1667,9 @@ tasks:
   - id: t-089
     milestone: m6
     title: "Gen-2 sky-1: Lamplight Rapids"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020, t-034]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -1689,6 +1689,9 @@ tasks:
       2026-12-08 PT: kind_robots#6867 OPEN (branch claude/plumber-sky1-slalom-1796720683, head fcef8bcbdee8c45c78ad40fc61fb48c4e0a3f535; 10 checks green, maker-contract/TypeScript/shards running at handoff). Delivers the last two sky-1 beats. Test: current-switch slalom before the goal: 12 low culverts and 11 alternating low/tall posts; currents flip downstream +1.4 / upstream -4.4 every 150 ticks on one clock, post east faces are the only shelter, falls chasm at the entry; 50-tick amber chevron + hiss telegraph. Proven: completes it (15 sheltered waits), wrong timing swept over the falls then Test-checkpoint respawn with Gurgle and clear at 1 death, late start pushed back, shelter holds a full phase, culvert roof caps a launch, cue visible/audible at the right ticks. Length: wharf pier room, gantry raft leg, eddy room, rookery raft leg, Lantern Terraces, Weir Stair (five more Gurgle pools), Turning Pool; first 233 cols unchanged, barrel/rapids/spillway moved 532 cols east via constants. Five checkpoints, no gap over 90 s (asserted). Measured clean real-input main clear 247.9 s, 0 deaths (old 46.6 s; asserted 240-300). Gear, Rapids Freeze Pearl, Cobalt rests and traveling-Gurgle replays still pass. Engine (opt-in, sky-1 only): raftLegs, sinkingPiers.rooms, currents[].flip with telegraph. Every authored sky-1 beat is now complete. Next agent: watch CI, merge, then painted art (gantries, culverts, flume) and device evidence; reportSavePlumberClearTimes has no sky-1 entry (node-keyed course).
 
       2026-12-08 PT reconcile: kind_robots#6867 merged at ffa77119e8071829b33ac75ae17722ecbf646c98 (exact head ce59f0eb; maker-contract, TypeScript and contract shards succeeded). sky-1 Lamplight Rapids: real-input clear 247.9 s, 0 deaths. Art subjects: gantries, culverts, flume. reportSavePlumberClearTimes has no sky-1 entry (node-keyed course). Returned to ready: gameplay is complete, so do not rework it. What remains is the painted art install and the device evidence (390/768/1440); both are carried by the World 3 finish in t-047.
+    claimed_by: 2026-12-09T053700Z-plumber-t089-rapids-art-e81f42
+    claimed_at: '2026-12-09T05:36:55.400Z'
+    updated: '2026-12-09T05:36:55.400Z'
   - id: t-090
     milestone: m6
     title: "Gen-2 sky-2: Orchard Updraft"

@@ -2567,14 +2567,14 @@ tasks:
   - id: t-160
     milestone: m9
     title: "Ghost Trail Gen-2 overworld and save slots (reuse the Save the Plumber overworld module)"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261209T0536Z-kr-arcade-t160-cabf2041
     claimed_at: '2026-12-09T05:36:00Z'
     depends_on: [t-158]
     passes: 0
     stakes: reversible
-    updated: '2026-12-09T05:36:00Z'
+    updated: '2026-12-09T05:40:00Z'
     note: |-
       Reuse the pure overworld/save-slot module built for save-the-plumber/t-011 (generalize it into utils/arcade/ rather than copying). Bell Road map screen, three save slots, per-level clear and secret flags, relics, subweapons, deaths/time, migration from the current Ghost Trail save.
 
@@ -2585,6 +2585,8 @@ tasks:
       KR worker/kr-arcade-t160-bell-road-map-49d5b81e at 4c0c18698c9a1d3df8c2bb15c7f7cde2fbcb416d adds rendered interactive region maps using shared path traversal, locked/clear node feedback, map entry after act clears and at fresh start/continue, protected cleared-act revisits with frontier checkpoint and relic preservation, and input regression for lock/clear/revisit/reload. Fresh CI required. Real secret exits, expanded branch nodes and rendered-device acceptance remain; do not close on the linear map alone.
 
       KR #6918 merged 400c8e6a353a4f180826a33a6c67fbbc26956615, exact head fce4a3f3717f7fc3fcb2b6d699628719caaad6ef 18 successful checks and no failed or pending checks. Interactive Bell Road navigation and protected revisits delivered. Return ready for secret exits and rendered-device acceptance.
+
+      KR worker/kr-arcade-t160-secret-shrines-cabf2041 at 7cbabf8e83340b2c96e9121ef91b716c3edf69e3 adds six optional playable shrine rooms, separate secret paths revealed by an explicit relic-key exit, durable clear and secret flags, and protected frontier/revisit handling. Added engine and graph regressions. Fresh CI required; expanded Gen-2 regions, special zone and final map presentation remain.
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
