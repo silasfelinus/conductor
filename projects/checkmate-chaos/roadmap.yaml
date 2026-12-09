@@ -237,7 +237,7 @@ tasks:
   - id: t-015
     milestone: m5
     title: "Build responsive art-led board and card console"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-006, t-014, t-024]
@@ -251,7 +251,9 @@ tasks:
       KR head 10af66590015575b0ce9caeaa62ce77c53c0b848 adds bounded committed move history across Classic/960, Constructed, Shared and solo, server-authoritative public projections for online, coordinate/promotion/castle/card/pawn placement display without exposing private discard instances, raw repetition keys or RNG. Unit and online browser assertions cover history and privacy. CI pending; primary console fit and final layout acceptance remain. No production changes.
 
       KR #6916 merged 27ac921590668718d0b0a364a05d911faa0f759b, all twelve exact-head workflows green. Public-safe move history across all board modes, online two-seat and privacy regression acceptance passed. Remaining primary console fit and layout acceptance. Return ready.
-    updated: '2026-12-09T01:43:00Z'
+
+      KR head 483c870524861c2e636aa6f09eac9d6936edd110 keeps three-card hand, status, skip and online confirmation outside scrolling secondary details, scales art for short landscape, preserves rule/effect/history and draw controls. Online browser regression asserts actual visible card row and confirmation geometry. CI pending; close only after actual viewport and engine checks, retaining any outstanding QA. No publication or production writes.
+    updated: '2026-12-09T01:47:00Z'
     owner: worker
     claimed_by: 20261209T014300Z-checkmate-chaos-t015-7fb3a0cd
     claimed_at: '2026-12-09T01:43:00Z'
