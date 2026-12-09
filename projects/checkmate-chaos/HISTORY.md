@@ -365,3 +365,17 @@ KR #6903 merged bf854cd2eb052fb665a95c6b54c9eb45ead1606f; all nine exact-head wo
 
 KR #6903 merged bf854cd2eb052fb665a95c6b54c9eb45ead1606f; all 20 exact-head checks completed without failures. Verified actual SOLO_ROUTE victory at round 2 in all six jobs 147867713685, 147867713493, 147867713456, 147867713455, 147867713424 and 147867713064, including Ashen bold. Replay, save roundtrip and retry assertions retained. Some routes are short tactical wins; final difficulty tuning remains full QA, not proof of balanced encounters.
 <!-- note:end t-012 -->
+
+## t-016 — Implement card review admin and Todo loop
+
+<!-- note:begin t-016 -->
+Admin-only linked from launcher, catalog with art, rules, point values, rarity, owned/starter/pack eligibility metadata, filter reviewed/unreviewed, per-card and general comments, submit-and-continue. Use existing feedback/Todo workflow with stable card ID, deduplication, status and authorized server writes; test owner and non-admin.
+
+KR head 6c59e95e923b25520d2c1bf6428cebaed71e6a9e adds launcher-linked private review for all 160 cards and general feedback, art/rules/points/rarity/ownership/starter/pack eligibility, reviewed filters, submit and advance, durable Todo status, human-admin API guard and serializable deduplication/retry into existing account-private Conductor Todo workflow. Unit fixtures cover owner/nonadmin/guest, stable IDs, exact retry and receipt projection. CI pending; rendered acceptance and real isolated API integration remain. No production writes.
+
+KR #6899 merged 51ffa67ba937c22d0188bc3edf1903e216720c38; all fifteen premerge workflows and janitor green. Private card review implementation and unit fixtures in main. Complete rendered and isolated actual service acceptance before closure. Return ready.
+
+KR head dcdac41981dcbfe2ac7273a1cb4b81ce368c7e56 extracts the actual private Todo service for isolated browser testing, with real owner scoping, serializable conflict retry, exact-note dedup, persistent reviewed status and role guard. Four-viewport launcher acceptance exercises individual and general comments, repeat receipt, filters, refresh, non-admin GET/POST denial and unrelated account isolation. CI pending; close after actual green acceptance. No production writes.
+
+KR #6922 merged 912a22b7994b6b253dd8682ceb0852864660d5c0, all thirteen exact-head premerge workflows and branch janitor passed. Browser workflow 48209429440 verifies real private review service against isolated data across four viewports, including individual/general comments, exact dedup, conflict retry, durable status, reviewed filters, unrelated account exclusion and unauthorized GET/POST. Earlier #6899 implementation merged green. All finite acceptance met. No production Todo writes.
+<!-- note:end t-016 -->

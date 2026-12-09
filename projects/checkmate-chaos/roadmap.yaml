@@ -260,20 +260,15 @@ tasks:
   - id: t-016
     milestone: m5
     title: "Implement card review admin and Todo loop"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-005, t-014]
-    note: |-
-      Admin-only linked from launcher, catalog with art, rules, point values, rarity, owned/starter/pack eligibility metadata, filter reviewed/unreviewed, per-card and general comments, submit-and-continue. Use existing feedback/Todo workflow with stable card ID, deduplication, status and authorized server writes; test owner and non-admin.
+    note: >-
+      Admin-only linked from launcher, catalog with art, rules, point values, rarity, owned/starter/pack eligibility metadata, filter reviewed/unreviewed, per-card and general comments, submit-and-continue.
 
-      KR head 6c59e95e923b25520d2c1bf6428cebaed71e6a9e adds launcher-linked private review for all 160 cards and general feedback, art/rules/points/rarity/ownership/starter/pack eligibility, reviewed filters, submit and advance, durable Todo status, human-admin API guard and serializable deduplication/retry into existing account-private Conductor Todo workflow. Unit fixtures cover owner/nonadmin/guest, stable IDs, exact retry and receipt projection. CI pending; rendered acceptance and real isolated API integration remain. No production writes.
-
-      KR #6899 merged 51ffa67ba937c22d0188bc3edf1903e216720c38; all fifteen premerge workflows and janitor green. Private card review implementation and unit fixtures in main. Complete rendered and isolated actual service acceptance before closure. Return ready.
-
-      KR head dcdac41981dcbfe2ac7273a1cb4b81ce368c7e56 extracts the actual private Todo service for isolated browser testing, with real owner scoping, serializable conflict retry, exact-note dedup, persistent reviewed status and role guard. Four-viewport launcher acceptance exercises individual and general comments, repeat receipt, filters, refresh, non-admin GET/POST denial and unrelated account isolation. CI pending; close after actual green acceptance. No production writes.
-    updated: '2026-12-09T01:18:00Z'
-    owner: worker
+      Full history: projects/checkmate-chaos/HISTORY.md#t-016
+    updated: '2026-12-09T02:30:00Z'
     claimed_by: 20261209T011400Z-checkmate-chaos-t016-8cb4d2e9
     claimed_at: '2026-12-09T01:14:00Z'
   - id: t-017
