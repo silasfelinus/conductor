@@ -633,7 +633,7 @@ tasks:
   - id: t-039
     milestone: m8
     title: "Merchant and card kinds: seeded five-slot shop, spells, stackable gear that burns for gold or scores renown, trash"
-    status: review
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-038]
@@ -646,15 +646,14 @@ tasks:
       KR #6914 merged 073b80b8774009ea5d091f069dede41e416b937a after 16 successful checks and one skipped autofix. Free-order merchant, gear scoring/burn, hand trash, cap-aware CPU and seeded shop shipped. Spell play-twice/special trash effects and dedicated rendered acceptance remain.
 
       KR worker/deepheart-t039-ef21a6c9 at 3d80a239: Ash Oracle repeats next played card, Rune Scribe grants free hand trash; charges expire at turn end; CPU and card labels wired. Targeted charge, gold, deck-size and expiry assertions added. CI pending; dedicated viewport acceptance and v6 simulations remain.
-    owner: worker
-    claimed_by: 20261209T011847Z-deepheart-t039-ef21a6c9
-    claimed_at: '2026-12-09T01:18:47Z'
-    updated: '2026-12-09T01:21:15Z'
+
+      KR #6927 merged b3610a1016ad86cc81d5db08c934bc63a2c5d882; 17 exact-head successful checks and one skipped autofix. Merchant special spells implemented and regression tests green; dedicated shop layout/viewport acceptance remains.
+    updated: '2026-12-09T02:36:46Z'
 
   - id: t-040
     milestone: m8
     title: "Dungeon piles: three monster piles per layer with bosses buried, encounters mixed in, magic items from bosses"
-    status: review
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-038]
@@ -663,10 +662,9 @@ tasks:
       Three face-up monster piles; each layer's deck is seeded at setup with its boss shuffled into the lower half and rooms or encounters mixed in; the next layer opens when a layer runs dry. A defeated boss offers a choice of two magic items (game-changing cards); magic items appear rarely in the merchant and in encounters. End: Hollow King falls, dungeon empty or round cap; renown from trophies, kept gear and magic items.
 
       KR worker/deepheart-t040-6b8e31c9 at 663773d3b1da0b60feab6bbc66883508504e7b97: three seeded piles per layer, buried boss, face-up encounters, depletion-driven depth and end reason, boss magic reward choices, rare merchant item, travelling merchant, shrine/library/gamble/chest effects and owned magic bonuses. Tests assert seed invariants and full CPU matches. CI pending. v5 default retained; visual pile layout and targeted magic tests remain.
-    owner: worker
-    claimed_by: 20261209T011418Z-deepheart-t040-6b8e31c9
-    claimed_at: '2026-12-09T01:14:18Z'
-    updated: '2026-12-09T01:16:04Z'
+
+      KR #6926 merged 00650ae091bea45bceb8365ef2c1de7669835412; 17 exact-head successful checks and one skipped autofix. Seeded piles, boss rewards, magic and encounter mechanics merged; visual three-pile layout and targeted magic tests remain.
+    updated: '2026-12-09T02:36:46Z'
 
   - id: t-041
     milestone: m8
@@ -751,7 +749,7 @@ tasks:
   - id: t-046
     milestone: m8
     title: "Playtest harness for v6: CPU playstyles and crew formats against fun targets"
-    status: review
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-038]
@@ -760,10 +758,9 @@ tasks:
       Silas 2026-12-07 PT: "we need to test out different cpu playstyles and crew formats. And also, is it fun?" Extend kind_robots utils/scripts/deepheartPlaytest.ts (v5 baseline: maximiser 52% vs house CPU, 0.68 lead changes, 28% dead fight steps) to v6 content and the four crew formats in MULTIPLAYER-BRIEF.md (15-card cap; not every delver brings 5 cards). Report against the brief's targets: no style above ~60% vs the field, maximiser not best, a gear plan at least 30%, lead changes at least 1.5, dead fight steps under 15%, King falls 50 to 70%.
 
       KR worker/deepheart-t046-5d8fa31c at 6bc1dad5: separate v6 simulator, seven playstyles including never-fight gear, four crew formats, paired seeds and seat swaps, split ties, opening hand, first-buy, win margin, lead change, dead fight, meaningful turn and King rates with targets. CI smoke runs and compares deterministic samples. Large comparison must run after merchant/dungeon integration; human elapsed playtime not measured.
-    owner: worker
-    claimed_by: 20261209T014141Z-deepheart-t046-5d8fa31c
-    claimed_at: '2026-12-09T01:41:41Z'
-    updated: '2026-12-09T01:43:59Z'
+
+      KR #6932 merged 5f86996e194931a953c8c22de555ae7cc9e86070, 14 successful checks and one skipped; deterministic simulation harness and CI smoke are shipped. Full integrated v6 comparison against fun targets remains.
+    updated: '2026-12-09T02:37:12Z'
 
   - id: t-047
     milestone: m8
