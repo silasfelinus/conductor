@@ -298,11 +298,11 @@ tasks:
   - id: t-017
     milestone: m5
     title: "Asynchronous sealed multiplayer"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261209-superfamous-t017-e8a24c51
     claimed_at: '2026-12-09T04:25:39.595Z'
-    updated: '2026-12-09T04:25:39.595Z'
+    updated: '2026-12-09T04:29:09.228Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015]
@@ -322,6 +322,8 @@ tasks:
       KR worker/superfamous-t-017-c6c151a8 head 33ea75a93c5b49d43afde2c32249858f2057edb3 adds open challenge listing/join with seven-day expiry, account/block checks, transactionally coupled membership and revision CAS, fresh consent-based rematches, best-effort in-app challenge/phase/end alerts, and open lobby tests. No live writes, UI, or multi-account verification. Remaining: playable network client and real end-to-end QA. Return ready after verified green merge.
 
       KR #6930 merged e7c9667549ae19ca1629436b7a5d03c3c4bc7730 after all 11 exact-head bf45148ae5753b2ffe240af4bb01c51f70199f82 workflows passed, including Contract Tests 48208760281. Open invitations, consent-based rematches, expiry and in-app notices delivered. Return ready for playable network client, deep links and end-to-end multi-account QA.
+
+      KR worker/superfamous-t-017-e8a24c51 head e81ad034de51b1601f2cc9404f2c3d538fd69b47 adds account-scoped online inbox, friend/open challenges, private starter hand, start/withdraw/rematch, notification deep links and playable illustrated server-projection board with bids, Armor, signatures, Rizz investment, psychic reads, rewards and forfeit. Revision-checked commands, account-change isolation, explicit refresh on uncertain writes; no local authoritative online save. Projection regression tests authored. CI, browser/device and real multi-account QA pending; return ready after green merge.
   - id: t-018
     milestone: m5
     title: "Legacy mode"
