@@ -652,23 +652,18 @@ tasks:
   - id: t-040
     milestone: m8
     title: "Dungeon piles: three monster piles per layer with bosses buried, encounters mixed in, magic items from bosses"
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     depends_on: [t-038]
     source: silas-2026-12-07
-    note: |-
-      Three face-up monster piles; each layer's deck is seeded at setup with its boss shuffled into the lower half and rooms or encounters mixed in; the next layer opens when a layer runs dry. A defeated boss offers a choice of two magic items (game-changing cards); magic items appear rarely in the merchant and in encounters. End: Hollow King falls, dungeon empty or round cap; renown from trophies, kept gear and magic items.
+    note: >-
+      Three face-up monster piles; each layer's deck is seeded at setup with its boss shuffled into the lower half and rooms or encounters mixed in; the next layer opens when a layer runs dry.
 
-      KR worker/deepheart-t040-6b8e31c9 at 663773d3b1da0b60feab6bbc66883508504e7b97: three seeded piles per layer, buried boss, face-up encounters, depletion-driven depth and end reason, boss magic reward choices, rare merchant item, travelling merchant, shrine/library/gamble/chest effects and owned magic bonuses. Tests assert seed invariants and full CPU matches. CI pending. v5 default retained; visual pile layout and targeted magic tests remain.
-
-      KR #6926 merged 00650ae091bea45bceb8365ef2c1de7669835412; 17 exact-head successful checks and one skipped autofix. Seeded piles, boss rewards, magic and encounter mechanics merged; visual three-pile layout and targeted magic tests remain.
-
-      KR worker/deepheart-t040-bca19e74 at 62dfb567: targeted dungeon depletion, boss choice, hidden offers, relic turn effects, full-deck reward recovery and real server browser boss interaction across four viewport sizes. Fix allows playing and spell trash while resolving magic reward; visible effect descriptions. CI pending. Balance targets separate t-046/047, no premature closure.
-    owner: worker
+      Full history: projects/deepheart/HISTORY.md#t-040
     claimed_by: 20261209T053727Z-deepheart-t040-bca19e74
     claimed_at: '2026-12-09T05:37:27Z'
-    updated: '2026-12-09T05:38:43Z'
+    updated: '2026-12-09T06:49:00Z'
 
   - id: t-041
     milestone: m8

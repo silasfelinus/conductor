@@ -508,3 +508,17 @@ KR worker/deepheart-t042-3ac7f2d9 at 9f3f57d1: separate gear and magic renown in
 
 KR #6935 merged d24c32c0e3f188c354fe1bd0268856a39c785b7c. Exact head a3cda39478ed8db7bff207ca3c3526a1a77f8007 passed 16 checks and one skipped, including real terminal results browser matrix. Gear and magic renown reconcile against score; records and controls accepted.
 <!-- note:end t-042 -->
+
+## t-040 — Dungeon piles: three monster piles per layer with bosses buried, encounters mixed in, magic items from bosses
+
+<!-- note:begin t-040 -->
+Three face-up monster piles; each layer's deck is seeded at setup with its boss shuffled into the lower half and rooms or encounters mixed in; the next layer opens when a layer runs dry. A defeated boss offers a choice of two magic items (game-changing cards); magic items appear rarely in the merchant and in encounters. End: Hollow King falls, dungeon empty or round cap; renown from trophies, kept gear and magic items.
+
+KR worker/deepheart-t040-6b8e31c9 at 663773d3b1da0b60feab6bbc66883508504e7b97: three seeded piles per layer, buried boss, face-up encounters, depletion-driven depth and end reason, boss magic reward choices, rare merchant item, travelling merchant, shrine/library/gamble/chest effects and owned magic bonuses. Tests assert seed invariants and full CPU matches. CI pending. v5 default retained; visual pile layout and targeted magic tests remain.
+
+KR #6926 merged 00650ae091bea45bceb8365ef2c1de7669835412; 17 exact-head successful checks and one skipped autofix. Seeded piles, boss rewards, magic and encounter mechanics merged; visual three-pile layout and targeted magic tests remain.
+
+KR worker/deepheart-t040-bca19e74 at 62dfb567: targeted dungeon depletion, boss choice, hidden offers, relic turn effects, full-deck reward recovery and real server browser boss interaction across four viewport sizes. Fix allows playing and spell trash while resolving magic reward; visible effect descriptions. CI pending. Balance targets separate t-046/047, no premature closure.
+
+KR #6955 squash merged as 569e8def6c6a6a893f60f431b8ebf0dbac09659e after reviewing the five-file diff and exact head d89e2635bdf03b42eb039295052168ae8e1844a6: 21 successful check runs, one skipped autofix, including Deepheart online viewport matrix run 48238339396, contract tests, TypeScript and four balance comparisons. Three piles already delivered in #6941; boss magic choices, full-deck recovery, private offers, depletion and all eight relic effects now have targeted acceptance. Balance and default-version promotion remain separate; no production deploy verified.
+<!-- note:end t-040 -->
