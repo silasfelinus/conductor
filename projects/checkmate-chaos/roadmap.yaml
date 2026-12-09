@@ -265,7 +265,7 @@ tasks:
   - id: t-017
     milestone: m5
     title: "Integrate shared global saves and skins/settings"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261209T203938211Z-checkmate-chaos-t017-5d08afc3
     claimed_at: '2026-12-09T20:39:38.211Z'
@@ -286,7 +286,9 @@ tasks:
       KR head 4c2a72d0597a74f0428c50ece300fdc9993ceede persists account-scoped campaign/puzzle journals, replays all completed and current campaign turns, validates outcomes and integrates the canonical shared-save key with existing CAS and conflict choice. Tests cover tampered journals, guest/account isolation, account restore and reload at four viewports. Connector diff inspected; CI pending. Audio preferences and final settings acceptance remain. No production writes; return ready after this partial scope merges.
 
       KR #6984 squash merged 32dbf7ea271d6cd04aa20bb4d11bf6c3e1c3419f after 13 successful workflows and 25 successful non-skipped exact-head checks at 4c2a72d0597a74f0428c50ece300fdc9993ceede, including story browser 48293372311, campaign victory, engine and TypeScript. Campaign and puzzle persistence delivered. Remaining audio preferences and final settings acceptance. No direct production writes.
-    updated: '2026-12-09T20:39:38.211Z'
+
+      KR head 77b52a73878a0623ab670e41b1e1dec532d24b89 adds persisted independent music/effects choices, shared gesture-unlocked synth and Kind Radio coordination, route and visibility cleanup, original menu/battle loops and move cues. Canonical shared settings automatically carry both preferences; browser fixtures assert local reload, music mute/re-enable and account-copy restore; pure fixtures validate defaults and loop parsing. Scoped seven-file implementation inspected; exact-head CI pending. Close t-017 only after green acceptance and merge; t-020 retains final art/audio delivery and verification. No direct production writes.
+    updated: '2026-12-09T20:42:25.050Z'
 
   - id: t-018
     milestone: m5
