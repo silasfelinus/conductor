@@ -1052,16 +1052,15 @@ tasks:
   - id: t-051
     milestone: m6
     title: "Gen-2 4-h: Mirror Ticket Hall"
-    status: ready
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 4-h; extend Gen-1 spine 4-3 without confusing it with node ID 4-h.
-      4-h Mirror Ticket Hall (Hush House, Gen-1 4-3, 4.5 min). Exit logic: every time she turns around, the room mirrors left to right. The true exit appears only in reflections. Mid: the ticket window. Sub: a hall-of-mirrors loop. Secret (⇢ 4-c): a cracked floor-mirror, broken with Ballast Boots, drops her into the mirror side, where the Bypass Valve stands. Wildwater, "Hall of Two": a mirror twin copies her moves on the other side, and both must stand on plates at once. Test: a corridor that must be crossed with exactly six turns.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
-    updated: '2026-12-09T23:36:44Z'
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 4-h; extend Gen-1 spine 4-3 without confusing it with node ID 4-h. 4-h Mirror Ticket Hall (Hush House, Gen-1 4-3, 4.5 min). Exit logic: every time she turns around, the room mirrors left to right. The true exit appears only in reflections. Mid: the ticket window. Sub: a hall-of-mirrors loop. Secret (⇢ 4-c): a cracked floor-mirror, broken with Ballast Boots, drops her into the mirror side, where the Bypass Valve stands. Wildwater, "Hall of Two": a mirror twin copies her moves on the other side, and both must stand on plates at once. Test: a corridor that must be crossed with exactly six turns. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      Kind Robots branch worker/save-the-plumber-t051-mirror-f782c1 head 7a8bad604c862ace7a44da680f144c3b5421dfb4 inserts a 32-column reflection chamber in the existing 4-3 spine, with arrival checkpoint, mirrored one-way ledges and true exit indicated only in one mirror. Direction reversal swaps the collision geometry and active exit; false mirror does not clear. Preserves existing secret coordinates and autopilot legacy route. Adds actual-input regression to maker-contract CI. Scoped four-file diff inspected; runtime CI pending. Partial t-051; ticket-window midpoint, hall-of-mirrors loop, boots/cracked mirror secret, six-turn test, Wildwater twin, pacing, original art and devices remain.
+    updated: '2026-12-09T23:38:00Z'
   - id: t-052
     milestone: m6
     title: "Gen-2 4-c: Cobalt Chapel"

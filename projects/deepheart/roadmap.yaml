@@ -531,19 +531,19 @@ tasks:
   - id: t-033
     milestone: m8
     title: "Art canon audit: replace remaining human-style scrapbook and moment paintings with anthro Krea 2 art"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: []
     source: silas-2026-12-06
-    note: >-
-      Found while building Collections: moment:campfire, moment:first-fight and moment:duo still show pre-anthro human delvers,
-      although t-018 closed as canon-consistent. Audit every moment, scene and support plate in renderedArt.ts against the anthro
-      canon, queue Krea 2 replacements in a ledger, verify delivery and rebind.
+    note: |-
+      Found while building Collections: moment:campfire, moment:first-fight and moment:duo still show pre-anthro human delvers, although t-018 closed as canon-consistent. Audit every moment, scene and support plate in renderedArt.ts against the anthro canon, queue Krea 2 replacements in a ledger, verify delivery and rebind.
+
+      Conductor worker/deepheart-t033-6b7ea194 at 240fbae608167b8667d571395f04c451047088e2 adds private Krea 2 auto-submit ledger for 19 opening/moment plates still using original 273xxx jobs, plus ambiguous merchant choice room. Provenance audit mapped all 111 premise/moment/room/ending IDs to completed ledgers: 41 anthro romance, 35 anthro support, nine anthro ending, one anthro full party, 19 original plates and six original room plates. Keep five environment/monster rooms pending visual QA. This is source/prompt audit, not pixel inspection. Retain original keys, no runtime rewiring until render delivery and visual verification; update achievement aliases that share old IDs when applicable. Partial t-033: verify jobs, rendered images and bindings before done.
     owner: worker
     claimed_by: 20261209T233500Z-deepheart-t033-6b7ea194
     claimed_at: '2026-12-09T23:35:00Z'
-    updated: '2026-12-09T23:35:00Z'
+    updated: '2026-12-09T23:40:00Z'
 
   - id: t-034
     milestone: m8
