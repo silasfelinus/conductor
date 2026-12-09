@@ -2560,11 +2560,11 @@ tasks:
   - id: t-160
     milestone: m9
     title: "Ghost Trail Gen-2 overworld and save slots (reuse the Save the Plumber overworld module)"
-    status: claimed
+    status: review
     depends_on: [t-158]
     passes: 0
     stakes: reversible
-    updated: '2026-12-09T10:31:49.000Z'
+    updated: '2026-12-09T10:47:16.042Z'
     note: |-
       Reuse the pure overworld/save-slot module built for save-the-plumber/t-011 (generalize it into utils/arcade/ rather than copying). Bell Road map screen, three save slots, per-level clear and secret flags, relics, subweapons, deaths/time, migration from the current Ghost Trail save.
 
@@ -2587,6 +2587,8 @@ tasks:
       KR worker/kr-arcade-t160-map-acceptance-48fa72 at 2277ce1275ee3f9f6cd737cc566cf4445f4aacf3 adds catalog-derived completion percentage, explicit node clear indicators, per-act relic counters, file-select progress and active Bell Road navigation in Chromium at phone portrait/landscape, tablet and desktop DPR 1/2/3. Fresh CI required; final save-map cursor and post-ending revisit behavior remain to be checked. No rendered visual acceptance inferred.
 
       KR #6975 merged d44209e658a28d8fd65158b0c480f9952a3c8d3f; exact head 0a65006d3aa7dfaf13855cc205658536d7b0ef3f passed 18 checks, optional autofix skipped. Completion tracking and active-map viewport tests delivered. Return ready for cursor persistence and post-ending revisits.
+
+      KR worker/kr-arcade-t160-persistent-road-86bf at afc1c956042aef6f8f5783182481e06438c125d8 persists reachable map cursor without disturbing checkpoint or score, preserves completed campaigns for revisits and makes New Game+ a deliberate reset; adds reachable-world cycling and newly opened path animation. Regression coverage for cursor migration and locked rejection, post-ending revisit, score isolation and explicit NG+. Fresh CI required. This is final intended t-160 implementation; close only after acceptance checks pass, with expanded regions and authored sprites handled by t-161/t-162.
     owner: worker
     claimed_by: 20261209T103200Z-kr-arcade-t160-86bf
     claimed_at: '2026-12-09T10:31:49.000Z'

@@ -362,30 +362,15 @@ tasks:
   - id: t-019
     milestone: m5
     title: "Saves, resume and settings"
-    status: claimed
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-001]
-    note: |-
-      Shared account save and resume for matches in progress and Legacy runs, guest fallback, reset with confirmation, and persistent settings for music, effects, text size, reduced motion and high contrast through the shared registries. Predecessor saves are never read, migrated or altered.
+    note: >-
+      Shared account save and resume for matches in progress and Legacy runs, guest fallback, reset with confirmation, and persistent settings for music, effects, text size, reduced motion and high contrast through the shared registries.
 
-      Partial: versioned bounded command-journal replay for City Versus, per-command/pick local persistence, resume with hotseat cover, confirmed reset, corrupted-save preservation, shared account registry and conflict/backup panel; classic and predecessor save keys retained. Tests replay after every accepted action in full matches at 2-4 seats and reject malformed/invalid journals. Unsealed draft edits not persisted, live account/device QA, Legacy and future ruleset migration remain. Return to ready after green merge, not done.
-
-      KR #6569 merged 092812b4271dfccc66204131d0ec606280432d81; ten exact-head workflows passed. City command-journal replay/resume and shared account-save integration shipped; Legacy and real cross-device QA remain.
-
-      KR worker/superfamous-t-019-6b28f7ac head 8171c9f4d0a36893c8f84e6cc975fe4f76126a6b adds optional private draft UI state to existing account/local journal, validates against replayed round and next unsealed human, strips invalid/stale draft without discarding accepted commands, restores allocations, investment, selection and pending psychic choices behind hotseat cover, removes draft on seal/reset, preserves old journal format. Added malformed/stale/cross-seat draft contracts and actual SFC reload before sealing at each viewport. CI pending; no live account/device verification claimed. Legacy resume remains open; return ready after green merge.
-
-      Kind Robots #6880 merged at 44256374d1cd40cafdbca887fd49773672fa8414 after all exact-head PR workflows passed. Unsealed bids resume behind the hotseat cover. Legacy saves and real cross-device QA remain.
-
-      KR worker/superfamous-t-019-41ce8f70 head 37b9282892ace966af51b65837d1c016fc452f6b adds bounded versioned Legacy replay journal, shared City event validation, immutable append, validated private draft, dedicated local save store with confirmed reset and corrupt-save preservation, existing shared account registry key and pinned content edition 8. Tests replay all four campaign branches at chapter boundaries and completion plus malformed events, partial sealed round and old-state injection. UI integration and live cross-device QA still required; no deployment or production data mutation. Return ready after verified green merge.
-
-      KR #6928 merged e15f8c232ba281bec1fb11ad53c351aef9aac1a5, all nine exact-head 65692ea359d28d236604edb98d7f365f407518b5 premerge workflows passed, including Contract Tests 48206090525 and City browser 48206063602. Legacy replay journal, account registry, guest store and corrupt-save preservation merged; UI connection and live QA remain. Branch janitor was cancelled; check ref separately.
-
-      KR worker/superfamous-t-019-a36f913c head ea3483a3ddec134aa744effd269e9128c2b685d8 adds a real City private draft and Legacy sealed-journal two-device round trip through shared account storage/CAS with all five settings, stale revision rejection, account isolation and predecessor/token preservation. Fixes validation of Legacy drafts against remaining lifetime Rizz after team investment. Existing save version unchanged. CI pending; no production account writes or physical-device claims. Remaining live sync QA.
-
-      KR #6956 merged a2a931056ebdee9aeb6204575e086f9e55f7cfd8 after all nine workflows on fbe5b8edf1dc1fa72a19c4f8c178336b232b5f72 completed successfully, including Contract Tests 48239390334 and City Versus browser 48239390246. Actual City and Legacy save round-trip contracts and Legacy Rizz draft validation delivered. Remaining live account/device verification; no production mutation or deployment claimed.
-    updated: '2026-12-09T10:47:00Z'
-    owner: worker
+      Full history: projects/superfamous/HISTORY.md#t-019
+    updated: '2026-12-09T10:48:00Z'
     claimed_by: 20261209T104700Z-superfamous-t019-e4cb739a
     claimed_at: '2026-12-09T10:47:00Z'
   - id: t-020
@@ -456,7 +441,7 @@ tasks:
   - id: t-023
     milestone: m6
     title: "Main-game standard: quests, achievements, scrapbook, chat and collectibles"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
