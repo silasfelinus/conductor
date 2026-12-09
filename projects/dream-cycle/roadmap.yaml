@@ -723,17 +723,9 @@ tasks:
   stakes: reversible
   updated: '2026-12-09T02:51:00Z'
   note: >-
-    Kaizen from reviewer merge of conductor#8014 (2026-11-25 PT). project-progress-history.json
-    now ships in projection v2 (receiver: kind_robots#5825); have the site read that snapshot
-    rather than fetching each roadmap/issue live.
+    Kaizen from reviewer merge of conductor#8014 (2026-11-25 PT).
 
-    Closed 2026-12-09 via dream-cycle t-045 reconciliation against kind_robots main
-    b52a2f4e: pages/admin/project-progress.vue calls conductorStore.fetchProgressHistory()
-    -> /api/conductor/progress-history, which returns
-    readConductorProjection().snapshot.progressHistory (shipped e0bdae05c8, 2026-11-25);
-    /api/conductor/progress also reads the stored projection. No project-progress surface
-    makes live per-project GitHub requests (remaining api.github.com/roadmap.yaml uses are
-    write routes, PR list and unrelated catalogs). Full scope already delivered.
+    Full history: projects/dream-cycle/HISTORY.md#t-041
 
 - id: t-042
   milestone: m4
@@ -791,18 +783,9 @@ tasks:
   stakes: reversible
   depends_on: []
   note: >-
-    Filed by the 2026-12-02 site audit (projects/global-ui/AUDIT-REPORT-2026-12-02.md). t-041 is
-    still ready, but kind_robots e0bdae05c8 (2026-11-25 11:23Z, before t-041 was filed) added
-    server/api/conductor/progress-history.get.ts, which returns the stored projection snapshot's
-    progressHistory via readConductorProjection(), plus pages/admin/project-progress.vue and
-    conductorStore.fetchProgressHistory(); /api/conductor/progress also reads the stored
-    projection. Confirm no project-progress surface still makes live per-project GitHub
-    requests, then close t-041 with that evidence or narrow it to whatever remains. Roadmap
-    reconciliation only; no kind_robots changes.
+    Filed by the 2026-12-02 site audit (projects/global-ui/AUDIT-REPORT-2026-12-02.md).
 
-    Done 2026-12-09: verified on kind_robots main b52a2f4e that the progress page and
-    /api/conductor/progress(-history) read only the stored Conductor projection; closed
-    t-041 done with that evidence. Roadmap reconciliation only; no kind_robots changes.
+    Full history: projects/dream-cycle/HISTORY.md#t-045
   claimed_by: 2026-12-09T0400Z-dc045-jm2eq3
   claimed_at: '2026-12-09T02:50:53Z'
   updated: '2026-12-09T02:51:07Z'

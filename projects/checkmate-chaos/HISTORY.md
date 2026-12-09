@@ -379,3 +379,21 @@ KR head dcdac41981dcbfe2ac7273a1cb4b81ce368c7e56 extracts the actual private Tod
 
 KR #6922 merged 912a22b7994b6b253dd8682ceb0852864660d5c0, all thirteen exact-head premerge workflows and branch janitor passed. Browser workflow 48209429440 verifies real private review service against isolated data across four viewports, including individual/general comments, exact dedup, conflict retry, durable status, reviewed filters, unrelated account exclusion and unauthorized GET/POST. Earlier #6899 implementation merged green. All finite acceptance met. No production Todo writes.
 <!-- note:end t-016 -->
+
+## t-015 — Build responsive art-led board and card console
+
+<!-- note:begin t-015 -->
+Board dominant, three visible cards with full art/text on selection, discard and skip controls, legal targets and effects preview, CPU/friend status, history and accessible keyboard/touch input. Display both players' active effect slots, duration and explicit replacement choice; scenario rule shown separately. Constructed hand private; shared row public and persistent across turns. Head-to-head display with both seat identities, turn, both active effect lanes, board oriented to viewer; compact local handoff screen and optional automatic board flip. No scrolling primary play; phone portrait/landscape, tablet, desktop and XL.
+
+KR head 780b6bfc5631f81e942663dc1267d3e15a4c20a0 adds shared always-visible White/Black effect lanes with capacity, duration, rule text and separate scenario explanation; selected card full art/details; readable target/replacement labels; online seat identity labels and expanded viewport assertions. CI pending. Move history, primary console fit and final art/device acceptance remain; return ready after merge unless fully verified.
+
+KR #6894 merged f27167e5f15a7a98c19aad3d8f830a36da218ad2; all twelve exact-head workflows and janitor passed. Effect lanes, scenario, selected card detail and browser tests in main. Move history and primary console layout acceptance remain. Return ready.
+
+KR head 10af66590015575b0ce9caeaa62ce77c53c0b848 adds bounded committed move history across Classic/960, Constructed, Shared and solo, server-authoritative public projections for online, coordinate/promotion/castle/card/pawn placement display without exposing private discard instances, raw repetition keys or RNG. Unit and online browser assertions cover history and privacy. CI pending; primary console fit and final layout acceptance remain. No production changes.
+
+KR #6916 merged 27ac921590668718d0b0a364a05d911faa0f759b, all twelve exact-head workflows green. Public-safe move history across all board modes, online two-seat and privacy regression acceptance passed. Remaining primary console fit and layout acceptance. Return ready.
+
+KR head 483c870524861c2e636aa6f09eac9d6936edd110 keeps three-card hand, status, skip and online confirmation outside scrolling secondary details, scales art for short landscape, preserves rule/effect/history and draw controls. Online browser regression asserts actual visible card row and confirmation geometry. CI pending; close only after actual viewport and engine checks, retaining any outstanding QA. No publication or production writes.
+
+KR #6931 merged b52a2f4ec6c39a0c2515ff4ba2d0aa7f770b553d, all ten exact-head premerge workflows green after cancelled shard retry, branch janitor passed. Online browser 48210976422 and launcher browser 48210976560 validate four viewports, board and fixed hand/confirmation geometry. Prior #6894 and #6916 deliver card details, per-seat effect lanes and private-safe history. Final device and rendered art polish belongs to t-021; live and durable local handoff acceptance belong to t-025/t-026. Finite console foundation complete.
+<!-- note:end t-015 -->

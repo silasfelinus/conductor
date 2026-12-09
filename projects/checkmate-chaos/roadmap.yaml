@@ -237,24 +237,15 @@ tasks:
   - id: t-015
     milestone: m5
     title: "Build responsive art-led board and card console"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-006, t-014, t-024]
-    note: |-
-      Board dominant, three visible cards with full art/text on selection, discard and skip controls, legal targets and effects preview, CPU/friend status, history and accessible keyboard/touch input. Display both players' active effect slots, duration and explicit replacement choice; scenario rule shown separately. Constructed hand private; shared row public and persistent across turns. Head-to-head display with both seat identities, turn, both active effect lanes, board oriented to viewer; compact local handoff screen and optional automatic board flip. No scrolling primary play; phone portrait/landscape, tablet, desktop and XL.
+    note: >-
+      Board dominant, three visible cards with full art/text on selection, discard and skip controls, legal targets and effects preview, CPU/friend status, history and accessible keyboard/touch input.
 
-      KR head 780b6bfc5631f81e942663dc1267d3e15a4c20a0 adds shared always-visible White/Black effect lanes with capacity, duration, rule text and separate scenario explanation; selected card full art/details; readable target/replacement labels; online seat identity labels and expanded viewport assertions. CI pending. Move history, primary console fit and final art/device acceptance remain; return ready after merge unless fully verified.
-
-      KR #6894 merged f27167e5f15a7a98c19aad3d8f830a36da218ad2; all twelve exact-head workflows and janitor passed. Effect lanes, scenario, selected card detail and browser tests in main. Move history and primary console layout acceptance remain. Return ready.
-
-      KR head 10af66590015575b0ce9caeaa62ce77c53c0b848 adds bounded committed move history across Classic/960, Constructed, Shared and solo, server-authoritative public projections for online, coordinate/promotion/castle/card/pawn placement display without exposing private discard instances, raw repetition keys or RNG. Unit and online browser assertions cover history and privacy. CI pending; primary console fit and final layout acceptance remain. No production changes.
-
-      KR #6916 merged 27ac921590668718d0b0a364a05d911faa0f759b, all twelve exact-head workflows green. Public-safe move history across all board modes, online two-seat and privacy regression acceptance passed. Remaining primary console fit and layout acceptance. Return ready.
-
-      KR head 483c870524861c2e636aa6f09eac9d6936edd110 keeps three-card hand, status, skip and online confirmation outside scrolling secondary details, scales art for short landscape, preserves rule/effect/history and draw controls. Online browser regression asserts actual visible card row and confirmation geometry. CI pending; close only after actual viewport and engine checks, retaining any outstanding QA. No publication or production writes.
-    updated: '2026-12-09T01:47:00Z'
-    owner: worker
+      Full history: projects/checkmate-chaos/HISTORY.md#t-015
+    updated: '2026-12-09T03:05:00Z'
     claimed_by: 20261209T014300Z-checkmate-chaos-t015-7fb3a0cd
     claimed_at: '2026-12-09T01:43:00Z'
   - id: t-016
@@ -274,7 +265,7 @@ tasks:
   - id: t-017
     milestone: m5
     title: "Integrate shared global saves and skins/settings"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-012, t-013, t-015]
@@ -362,7 +353,7 @@ tasks:
   - id: t-025
     milestone: m3
     title: "Build local pass-and-play on one device"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-024, t-015]
@@ -371,7 +362,7 @@ tasks:
   - id: t-026
     milestone: m3
     title: "Build synchronous head-to-head friend play"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-009, t-024, t-015]

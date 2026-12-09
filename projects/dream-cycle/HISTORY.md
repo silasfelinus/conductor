@@ -238,3 +238,17 @@ Created by reviewer 2026-11-14 PT for untracked PR conductor#7410 (worker/dream-
 
 Merged conductor#7410 as dcb2b75064cfb04109cd0a84e9b4cf64fbb81d81 after applying Silas's 2026-11-14 catalog-only clarification and verifying all seven exact-head workflows passed on aa927e2. The earlier 15 test failures were superseded; no publish, deploy, spend, or live object creation was performed.
 <!-- note:end t-040 -->
+
+## t-041 — Serve the kind_robots project-progress page from the committed 90-day history projection instead of live per-project GitHub requests
+
+<!-- note:begin t-041 -->
+Kaizen from reviewer merge of conductor#8014 (2026-11-25 PT). project-progress-history.json now ships in projection v2 (receiver: kind_robots#5825); have the site read that snapshot rather than fetching each roadmap/issue live.
+Closed 2026-12-09 via dream-cycle t-045 reconciliation against kind_robots main b52a2f4e: pages/admin/project-progress.vue calls conductorStore.fetchProgressHistory() -> /api/conductor/progress-history, which returns readConductorProjection().snapshot.progressHistory (shipped e0bdae05c8, 2026-11-25); /api/conductor/progress also reads the stored projection. No project-progress surface makes live per-project GitHub requests (remaining api.github.com/roadmap.yaml uses are write routes, PR list and unrelated catalogs). Full scope already delivered.
+<!-- note:end t-041 -->
+
+## t-045 — Verify t-041 against the shipped kind_robots progress-history route and close or narrow it
+
+<!-- note:begin t-045 -->
+Filed by the 2026-12-02 site audit (projects/global-ui/AUDIT-REPORT-2026-12-02.md). t-041 is still ready, but kind_robots e0bdae05c8 (2026-11-25 11:23Z, before t-041 was filed) added server/api/conductor/progress-history.get.ts, which returns the stored projection snapshot's progressHistory via readConductorProjection(), plus pages/admin/project-progress.vue and conductorStore.fetchProgressHistory(); /api/conductor/progress also reads the stored projection. Confirm no project-progress surface still makes live per-project GitHub requests, then close t-041 with that evidence or narrow it to whatever remains. Roadmap reconciliation only; no kind_robots changes.
+Done 2026-12-09: verified on kind_robots main b52a2f4e that the progress page and /api/conductor/progress(-history) read only the stored Conductor projection; closed t-041 done with that evidence. Roadmap reconciliation only; no kind_robots changes.
+<!-- note:end t-045 -->
