@@ -3168,3 +3168,18 @@ pitches:
         verification:
           - headless Chromium harness render at 1280x800 and 390x844 with pointer sweep, water, bank and sky clicks over a ~25 s run and unmount, reduced-motion 1024x768 single still frame, no page or console errors, ~60 fps
           - strict tsc (noUncheckedIndexedAccess, noUnusedLocals, noUnusedParameters) on the component script, prettier and audit:icons clean; registered in stores/animationCatalog.ts; 11 checks green and 1 skipped on head 181d1719
+  - id: onsen-snow-monkeys
+    title: Onsen Snow Monkeys
+    status: shipped
+    priority: 100
+    surprise: Red-faced snow monkeys soak in a steaming mountain hot spring at blue hour; steam melts the falling snow over the pool, soakers bob with eyes shut and grow little snow caps until one ducks under to rinse, others hop onto the snow-capped stone rim to groom a neighbour, shake off a burst of powder and splash back in beside a flickering stone lantern; hover makes nearby monkeys open their eyes and peer at the pointer, click the water to make them blink and duck, the bank to call a soaker up onto the nearest rim (or a sitter back in), or the sky for a snow squall.
+    builds:
+      - version: 1
+        status: shipped
+        component: components/screenfx/onsen-snow-monkeys.vue
+        pull_request: silasfelinus/kind_robots#6971
+        merge_sha: '10cc9b1'
+        released_at: '2026-12-09T14:00:00Z'
+        verification:
+          - headless Chromium harness render at 1280x800 and 390x844 after a 14 s run with hover and sky click, no page or console errors; portrait layout checked for pool and monkey legibility
+          - prettier, eslint, test:animation-catalog and audit:icons clean; registered in stores/animationCatalog.ts; 11 checks green and 1 skipped on head 9fe4017d
