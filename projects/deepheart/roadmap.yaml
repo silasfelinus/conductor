@@ -770,7 +770,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: review
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -795,10 +795,9 @@ tasks:
       KR #6997 merged 904394868f7d634ca967c94bde7df560934d00a4 at verified head 962c7ebd98d9affe701556318a4048bd730fb0e1; 20 success, one skipped autofix; browser matrix 48411475489 passed. 1680 matches in 48411475464: A/B/C/D King 31.19/35/23.10/25.48%; dead fights 34.61/29.54/38.52/33.03%; depth 3 reach 68.10/76.19/55.24/65.95%; gear win 24.17/22.92/32.92/27.08%; lead changes .85/.91/1.13/1.20; max win 80/77.92/76.67/80.83%. Combat access improved substantially but gear regressed and targets remain unmet. Continue catch-up and interaction; v6 not default. No deployment verified.
 
       KR worker/deepheart-t047-2e8c91bf at 71f5b269e55bd5a2ee94904014e57a0164b62274 implements seeded layer merchant refresh using existing unsold stock, first access for the lowest-renown crew until its first finite purchase or end turn, deterministic trailing tie-break, no priority when all tied, basics remain available to all, explicit UI status. Prior snapshots without catchUpMarket flag preserve earlier shop behavior. Contract covers stock conservation, legal actions, priority expiry and legacy behavior. Re-run full matrix; partial t-047, Wildcard interaction and balance targets remain. No deployment verified.
-    updated: '2026-12-09T23:28:00Z'
-    owner: worker
-    claimed_by: 20261209T232400Z-deepheart-t047-2e8c91bf
-    claimed_at: '2026-12-09T23:24:00Z'
+
+      KR #7011 merged 8cb962cfe9c0194c1f7768825378d8b5e50f480f at verified head 6037425245f40a65501795d68b0875ac23b43c94; 20 successful exact-head checks (incl. Deepheart balance formats A-D, contract shards 1-4, online viewport matrix), one skipped autofix; branch absent. Layer merchant refresh with trailing-crew first pick shipped; server legality enforced via legalActions. Partial t-047: Wildcard interaction and balance target attainment remain; re-read fresh 1680-match matrix. No deployment verified.
+    updated: '2026-12-09T23:57:00Z'
 
   - id: t-048
     milestone: m8
