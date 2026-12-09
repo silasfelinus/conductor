@@ -988,12 +988,9 @@ tasks:
   - id: t-042
     milestone: m6
     title: "Gen-2 3-h: Hollow Cider House"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    updated: '2026-12-09T01:43:34.917Z'
-    owner: worker
-    claimed_by: 2026-12-09T020000Z-plumber-t042-world3-device-7f83a1
-    claimed_at: '2026-12-09T01:41:56.376Z'
+    updated: '2026-12-09T04:14:31.933Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -1014,6 +1011,8 @@ tasks:
       Kind Robots #6879 merged at 4d4a03749a0c6fc11160cc4fb28e202ee2a3bc83, exact head e9542797 with all 12 workflows green including branch janitor. Hollow Cider House painted backdrop runtime path and missing-image fallback delivered. ArtJob 81945 keeper review, media installation and device evidence remain; partial scope only.
 
       Kind Robots branch worker/save-the-plumber-t042-world3-device-7f83a1 at b33553387d9692e6fa9fb653717ca783dfabde8d adapts the existing trusted-main original-art cabinet acceptance pattern to all nine Lantern Orchard assets. PR smoke test uses synthetic fixtures without secrets; trusted-main job reads the pinned private originals through the established same-origin helper, checks visible canvas draws at 390/768/1440 and records screenshot hashes without publishing private images. Visual staging is separate from the already-green real-input replay. Scoped diff inspected; CI and original audit pending. Shared partial evidence for t-042 and t-047; no keeper approval, installation or final acceptance claimed.
+
+      Kind Robots #6933 merged at da502d70b85b8b28098e992c23384d125d66a3ae; all 11 exact-head 209f64ad PR workflows passed including branch janitor. Trusted-main run 48224640461, job 148033152593, fetched all nine actual originals (81945-81953 / 288164-288172), verified visible canvas draws and recorded 27 screenshot SHA256 hashes at 390x844, 768x1024 and 1440x900 with no overflow/errors. Staged browser scenes, not a production delivery or continuous gameplay replay; connected replay separately green in #6920. Keeper approval and live delivery receipts remain. Partial acceptance evidence for all nine assets and t-047.
   - id: t-043
     milestone: m6
     title: "Gen-2 3-3: Firefly Canopies"
