@@ -2167,3 +2167,33 @@ KR #6943 merged bf0991a5bd711a667f6107e135b4fe21f3b2f9ad; exact head c86c81721a2
 
 KR #6947 merged 1d88c35da3b06aab5c35056c8902070165453d1e; exact head 953ddbc23270daf96a1db63d5c4d1b529481b72f passed all 17 checks, all 11 substantive workflows and branch janitor 48237741382. Complete t-131: two independent local needles, shared claims and relay stitches, competitive Quilt War, deterministic Daily Quilt, medal board, permanent mastery, entire Endless roster and escalation. Real cabinet browser contract 48235383469 and contract tests 48235383318 green. Earlier #6924 and #6943 delivered the daily and competitive modes. No human playtest claim.
 <!-- note:end t-131 -->
+
+## t-160 — Ghost Trail Gen-2 overworld and save slots (reuse the Save the Plumber overworld module)
+
+<!-- note:begin t-160 -->
+Reuse the pure overworld/save-slot module built for save-the-plumber/t-011 (generalize it into utils/arcade/ rather than copying). Bell Road map screen, three save slots, per-level clear and secret flags, relics, subweapons, deaths/time, migration from the current Ghost Trail save.
+
+Kind Robots worker/kr-arcade-t160-overworld-2b4e8d9c extracts Plumber path traversal into a shared graph, constructs Bell Road over the existing authored acts, and migrates Ghost checkpoint saves with per-act clear ledger and death/time counters. Adds graph and migration assertions to existing campaign contract. Partial scope: playable map, selection/revisits, three slot UI and actual secret-exit routes remain. Fresh CI required.
+
+Kind Robots #6852 merged at 0cf8de85a90db2d4f2024c4a382cb877fe3db29a after all 13 exact-head PR workflows passed. Shared overworld traversal and Bell Road checkpoint migration shipped. Interactive navigation, three-slot UI, revisits, secret exits and presentation acceptance remain.
+
+KR worker/kr-arcade-t160-bell-road-map-49d5b81e at 4c0c18698c9a1d3df8c2bb15c7f7cde2fbcb416d adds rendered interactive region maps using shared path traversal, locked/clear node feedback, map entry after act clears and at fresh start/continue, protected cleared-act revisits with frontier checkpoint and relic preservation, and input regression for lock/clear/revisit/reload. Fresh CI required. Real secret exits, expanded branch nodes and rendered-device acceptance remain; do not close on the linear map alone.
+
+KR #6918 merged 400c8e6a353a4f180826a33a6c67fbbc26956615, exact head fce4a3f3717f7fc3fcb2b6d699628719caaad6ef 18 successful checks and no failed or pending checks. Interactive Bell Road navigation and protected revisits delivered. Return ready for secret exits and rendered-device acceptance.
+
+KR worker/kr-arcade-t160-secret-shrines-cabf2041 at 7cbabf8e83340b2c96e9121ef91b716c3edf69e3 adds six optional playable shrine rooms, separate secret paths revealed by an explicit relic-key exit, durable clear and secret flags, and protected frontier/revisit handling. Added engine and graph regressions. Fresh CI required; expanded Gen-2 regions, special zone and final map presentation remain.
+
+KR #6953 merged fb68030feba2997578d18b61c92d348a738c992f; final head ec2e815e92cd29bd543de35a48d2a8f00ab60dc8 has 18 successful checks and one optional autofix skipped. Six playable secret shrine routes, durable secret flags and protected frontier delivered. Return ready for special zone and final map presentation/device acceptance; expanded region stages belong to t-161.
+
+KR worker/kr-arcade-t160-secret-zone-f6ca49 at c953237f7e2b6afdb33b344dfbd540960a6c3521 adds the secret-only seventh map, Lantern Between Worlds, a playable optional challenge with four encounters and midpoint checkpoint, gated by all six shrine clears and secret exits. Shared graph supports conjunctive path requirements. Added gate, travel, completion and save regression assertions. Fresh CI required; final map presentation and rendered device acceptance remain.
+
+KR #6970 merged 3fb824dae0c500ed0d6bf348ac8a695a14dd0a84; exact final head 2ed6682568ce5d9f35b1fbf57929cb16b49d9b1c passed 17 checks with one optional autofix skipped. Secret-only seventh map and optional challenge delivered. Return ready for final map presentation, completion visibility and rendered-device acceptance; no production deployment or visual acceptance inferred.
+
+KR worker/kr-arcade-t160-map-acceptance-48fa72 at 2277ce1275ee3f9f6cd737cc566cf4445f4aacf3 adds catalog-derived completion percentage, explicit node clear indicators, per-act relic counters, file-select progress and active Bell Road navigation in Chromium at phone portrait/landscape, tablet and desktop DPR 1/2/3. Fresh CI required; final save-map cursor and post-ending revisit behavior remain to be checked. No rendered visual acceptance inferred.
+
+KR #6975 merged d44209e658a28d8fd65158b0c480f9952a3c8d3f; exact head 0a65006d3aa7dfaf13855cc205658536d7b0ef3f passed 18 checks, optional autofix skipped. Completion tracking and active-map viewport tests delivered. Return ready for cursor persistence and post-ending revisits.
+
+KR worker/kr-arcade-t160-persistent-road-86bf at afc1c956042aef6f8f5783182481e06438c125d8 persists reachable map cursor without disturbing checkpoint or score, preserves completed campaigns for revisits and makes New Game+ a deliberate reset; adds reachable-world cycling and newly opened path animation. Regression coverage for cursor migration and locked rejection, post-ending revisit, score isolation and explicit NG+. Fresh CI required. This is final intended t-160 implementation; close only after acceptance checks pass, with expanded regions and authored sprites handled by t-161/t-162.
+
+Intent audit 2026-12-09 reconciliation. KR #6980 merged at 12:01 UTC; its exact head c6c946e6 passed 18 checks, with 1 skipped. The PR says it is the final t-160 slice: it saves the map cursor and keeps post-ending revisits. Everything in the original scope is now on main: a shared overworld module (#6852), interactive Bell Road map and protected revisits (#6918), three campaign save slots (arcade-cabinet.vue ghostSlot select), clear and secret flags with six shrines (#6953), the secret seventh map (#6970), completion tracking and Chromium viewport matrix (#6975), plus cursor and New Game+ reset (#6980). Expanded stages and animation atlases stay in t-161 and t-162. The task sat in review for 7 hours after the merge.
+<!-- note:end t-160 -->

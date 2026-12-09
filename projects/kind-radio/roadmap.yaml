@@ -102,11 +102,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Fold the Slime City in-game dial into Kind Radio"
-    status: review
-    owner: worker
-    claimed_by: 2026-12-08T215200Z-kind-radio-t006-0c27e8
-    claimed_at: '2026-12-08T21:52:00Z'
-    updated: '2026-12-08T21:57:00Z'
+    status: ready
+    updated: '2026-12-09T18:00:00+00:00'
     passes: 0
     stakes: reversible
     depends_on: [t-003]
@@ -118,6 +115,8 @@ tasks:
       PR silasfelinus/kind_robots#6892 merged with all recorded checks green. One-time preference migration and stale playback cancellation landed; requeue for unified controls and standalone compatibility.
 
       Shared player implementation removes the second HTML audio engine and claim handoff. Website uses the global dial with local mute, chiptunes, off and effects; standalone controls delegate to the same player. Preserve temporary now-playing card, route continuity and native background pause/resume. Contract assertions added. Await CI and preview/device verification before closure.
+
+      Intent audit 2026-12-09 reconciliation. KR #6901 merged at 2026-12-08 22:56 UTC; its head 9cc9d816 passed 13 checks, with 1 skipped. It moved Slime City playback onto the shared Kind Radio player and removed the claim handoff. The task stayed in review for 19 hours after that, and no later PR exists. The PR itself says actual audio and preview/device verification are still outstanding, so do not close this from static contracts. Remaining: verify playback on the website and in standalone Slime City apps, including background pause and resume.
   - id: t-007
     milestone: m2
     lane: art
@@ -266,11 +265,8 @@ tasks:
   - id: t-015
     milestone: m3
     title: "Superfamous stations on air (4)"
-    status: review
-    owner: worker
-    claimed_by: 2026-12-09T103330Z-kind-radio-t015-c98ab4
-    claimed_at: '2026-12-09T10:33:30Z'
-    updated: '2026-12-09T10:37:00Z'
+    status: ready
+    updated: '2026-12-09T18:00:00+00:00'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -278,6 +274,8 @@ tasks:
       FAME FM (Fen), Juniper After Dark, Granny Mayhem's Risk-Free Hour and Remy's Empty Room Cabaret, hosted and called by characters from the 48-character generator (utils/superfamous/biographies.json), consistent with their biographies.
 
       FAME FM authored eight songs and five programmes across five formats, including Fen's original songs, weekly chart, Sterling Dynamics sponsor, live crossing with Juniper, Remy interview and station ID. Character biographies checked; no fixed game outcomes or real scores. Tests cover quotas and voices. After green merge requeue for Juniper, Granny Mayhem, Remy and rendering/playback.
+
+      Intent audit 2026-12-09 reconciliation. KR #6977 merged at 12:00 UTC; its exact head b1da20ad passed 14 checks, with 1 skipped. It added FAME FM programming: eight original songs and five programmes. This is partial scope, and the PR's handoff asks for a requeue. The remaining three Superfamous stations and rendering and playback verification are still open. The task sat in review for 6 hours after the merge.
   - id: t-016
     milestone: m3
     title: "Checkmate Chaos stations on air (5)"
