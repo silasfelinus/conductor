@@ -1,0 +1,8 @@
+version: 1
+project: deepheart
+task: t-044
+operation: review
+session: 20261209T220700Z-deepheart-t044-83c9ad61
+updated: '2026-12-09T22:10:00Z'
+note: >-
+  KR worker/deepheart-t044-83c9ad61 at b13f5c84bfe03868348448acf67b534d370dcf79 adds real authenticated leaderboard HTTP acceptance in the disposable MariaDB workflow: compare finished match standings against aggregated ranks, verify every metric, pagination, friends and outsider scope, blocked/restricted exclusions, no private fields, invalid queries and unauthenticated rejection. Browser matrix now checks ten-row first page, two-row final page and back navigation. Workflow triggers on leaderboard changes. Together with #6979 and #6983, if exact-head CI passes and review confirms scope, close t-044 after merge. No production changes.
