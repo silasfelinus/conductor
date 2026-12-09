@@ -237,7 +237,7 @@ tasks:
   - id: t-015
     milestone: m5
     title: "Build responsive art-led board and card console"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-006, t-014, t-024]
@@ -249,14 +249,13 @@ tasks:
       KR #6894 merged f27167e5f15a7a98c19aad3d8f830a36da218ad2; all twelve exact-head workflows and janitor passed. Effect lanes, scenario, selected card detail and browser tests in main. Move history and primary console layout acceptance remain. Return ready.
 
       KR head 10af66590015575b0ce9caeaa62ce77c53c0b848 adds bounded committed move history across Classic/960, Constructed, Shared and solo, server-authoritative public projections for online, coordinate/promotion/castle/card/pawn placement display without exposing private discard instances, raw repetition keys or RNG. Unit and online browser assertions cover history and privacy. CI pending; primary console fit and final layout acceptance remain. No production changes.
-    updated: '2026-12-09T00:09:00Z'
-    owner: worker
-    claimed_by: 20261209T000400Z-checkmate-chaos-t015-9b4c7e1a
-    claimed_at: '2026-12-09T00:04:00Z'
+
+      KR #6916 merged 27ac921590668718d0b0a364a05d911faa0f759b, all twelve exact-head workflows green. Public-safe move history across all board modes, online two-seat and privacy regression acceptance passed. Remaining primary console fit and layout acceptance. Return ready.
+    updated: '2026-12-09T01:10:00Z'
   - id: t-016
     milestone: m5
     title: "Implement card review admin and Todo loop"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-005, t-014]
@@ -264,10 +263,9 @@ tasks:
       Admin-only linked from launcher, catalog with art, rules, point values, rarity, owned/starter/pack eligibility metadata, filter reviewed/unreviewed, per-card and general comments, submit-and-continue. Use existing feedback/Todo workflow with stable card ID, deduplication, status and authorized server writes; test owner and non-admin.
 
       KR head 6c59e95e923b25520d2c1bf6428cebaed71e6a9e adds launcher-linked private review for all 160 cards and general feedback, art/rules/points/rarity/ownership/starter/pack eligibility, reviewed filters, submit and advance, durable Todo status, human-admin API guard and serializable deduplication/retry into existing account-private Conductor Todo workflow. Unit fixtures cover owner/nonadmin/guest, stable IDs, exact retry and receipt projection. CI pending; rendered acceptance and real isolated API integration remain. No production writes.
-    updated: '2026-12-08T22:05:00Z'
-    owner: worker
-    claimed_by: 20261208T220000Z-checkmate-chaos-t016-b38e71c2
-    claimed_at: '2026-12-08T22:00:00Z'
+
+      KR #6899 merged 51ffa67ba937c22d0188bc3edf1903e216720c38; all fifteen premerge workflows and janitor green. Private card review implementation and unit fixtures in main. Complete rendered and isolated actual service acceptance before closure. Return ready.
+    updated: '2026-12-09T01:09:00Z'
   - id: t-017
     milestone: m5
     title: "Integrate shared global saves and skins/settings"
