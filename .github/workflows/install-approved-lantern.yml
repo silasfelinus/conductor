@@ -1,0 +1,59 @@
+name: Approved Lantern Orchard installation
+
+# Exact dated owner approval only; no credentials on pull requests.
+on:
+  pull_request:
+    paths:
+      - "projects/save-the-plumber/art/approvals/2026-12-08-lantern-orchard.json"
+      - "projects/save-the-plumber/art/LANTERN-ORCHARD-ROUND-1.yaml"
+      - "scripts/install_approved_plumber_lantern.py"
+      - "tests/test_install_approved_plumber_lantern.py"
+      - ".github/workflows/install-approved-lantern.yml"
+  push:
+    branches: [main]
+    paths:
+      - "projects/save-the-plumber/art/approvals/2026-12-08-lantern-orchard.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: save-plumber-lantern-media
+  cancel-in-progress: false
+
+jobs:
+  validate-and-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml pillow pytest
+      - run: python -m pytest -q tests/test_install_approved_plumber_lantern.py
+      - run: python scripts/install_approved_plumber_lantern.py --check
+      - name: Verify approval receipt newly added to trusted main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          git diff --diff-filter=A --name-only "$BEFORE_SHA" "$GITHUB_SHA" -- "projects/save-the-plumber/art/approvals/2026-12-08-lantern-orchard.json" |
+            grep -Fx "projects/save-the-plumber/art/approvals/2026-12-08-lantern-orchard.json"
+      - name: Install only the nine approved originals and verify live hashes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+          KR_BASE_URL: https://kindrobots.org
+        run: python scripts/install_approved_plumber_lantern.py --report "$RUNNER_TEMP/lantern-approved.json"
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: lantern-approved-install-receipts
+          path: ${{ runner.temp }}/lantern-approved.json
+          if-no-files-found: warn
+          retention-days: 14
