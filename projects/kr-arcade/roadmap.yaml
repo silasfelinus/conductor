@@ -2574,15 +2574,12 @@ tasks:
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
-    status: claimed
+    status: ready
     depends_on: [t-158, t-160]
-    owner: worker
     passes: 0
     stakes: reversible
-    updated: '2026-12-09T22:02:01.622Z'
+    updated: '2026-12-09T23:36:44Z'
     note: One region per PR; 3-6 minute levels with a midpoint, a sub-area and a real secret each.
-    claimed_by: 20261209T220201Z-kr-arcade-t161-1f8c2b
-    claimed_at: '2026-12-09T22:02:01.622Z'
   - id: t-162
     milestone: m9
     title: "Ghost Trail Gen-2 animation: Zuzu and enemy pose-to-pose WAN atlases"
@@ -2600,10 +2597,10 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
-    updated: '2026-12-09T21:54:45.961Z'
+    updated: '2026-12-09T23:35:16.718Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
@@ -2642,9 +2639,8 @@ tasks:
       KR #6989 merged 044efa568d5a71e209792ccb8edb7d8b26d51e85, exact head 154d2e0285ca3f7cc418973db60cd9a3203c5dbf passed 19 substantive checks and optional autofix skipped. Showdown account gameplay preferences delivered. Remaining Chessweeper Classic profile/campaign and catalog acceptance.
 
       KR worker/kr-arcade-t163-chessweeper-cloud-c9b276 at 549fa7a6fe8ad903b29bcdfdc1783ee11b7095b2 adds five bounded Classic Chessweeper account keys: profile, campaign and one checkpoint per world. Authenticated host syncs through existing revisioned account service, origin/source/session-bound iframe bridge isolates guest storage and never forwards credentials, permanent records merge across devices, checkpoints retain last-write-wins/tombstones. Added validators, VM bridge regression and two-device restore/merge/isolation tests. Fresh CI required; confirm full linked-game acceptance before closure.
-    owner: worker
-    claimed_by: 20261209T213206Z-kr-arcade-t163-c9b276
-    claimed_at: '2026-12-09T21:32:06.778Z'
+
+      KR #7000 merged ae85947b498a9a77a5b64fee71d908c5ec9b75e4; head 060c25634c67eb59936e0ae543ec8dfae6d51876 passed 21 substantive checks with optional autofix skipped, including Chessweeper playthrough, contract shards, Rainbow save regression, TypeScript and branch cleanup. Classic cloud profile/campaign/per-world checkpoints and archive merge delivered. Return ready for finite catalog acceptance; no production deployment or live account restore verified.
 
   - id: t-164
     milestone: m10
