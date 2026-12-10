@@ -162,11 +162,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "KIND FM on air"
-    status: review
-    owner: worker
-    claimed_by: 20261210T201000Z-kind-radio-t010-render-f831a2
-    claimed_at: '2026-12-10T20:10:00Z'
-    updated: '2026-12-10T20:10:00Z'
+    status: ready
+    updated: '2026-12-10T20:40:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -186,6 +183,8 @@ tasks:
       KR #7069 merged at cf166e29 with eight successful implementation checks at 119222c8. Live run 48599558515 failed before scheduling jobs; job-level runner.temp references are suspected invalid workflow expressions. Repair workflow and inspect actual public audio inventory. No audio delivery asserted.
 
       Conductor runner invokes existing authenticated studio inventory and per-entry ACE-Step render API, one station and at most eight never-rendered songs per run. First merge-triggered batch capped at four KIND FM songs; manual runs default to plan-only. No voice synthesis, retry, force, or replacement of existing recordings. Added five fixture tests. Verify CI, ArtJob receipts and actual playback before closing.
+
+      Conductor #8639 merged at 8203ec34; four implementation checks passed. First live KIND FM batch workflow triggered on main. Verify actual ArtJob receipts before claiming submission or delivery. Remaining songs, voiced programmes and playback stay open.
   - id: t-011
     milestone: m3
     title: "MONSTRIQUE stations on air (4)"
