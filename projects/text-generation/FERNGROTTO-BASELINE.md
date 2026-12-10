@@ -63,7 +63,7 @@ The same host's kr-relay log supplied 15 successful image delivery receipts, Art
 | 17:38:20 | 82143 | 288441 |
 | 17:40:21 | 82144 | 288442 |
 
-12 delivered images, 11 inter-completion intervals over 1,264 seconds; mean 114.91 seconds, median 117 seconds, observed delivery cadence 31.33 images/hour (11 * 3600 / 1264). This is an extrapolated active-burst rate, not an observed full-hour total. The earlier 82130–82132 completed at 16:51:57, 16:53:26 and 16:55:33; do not combine the intervening gap with the active burst.
+12 delivered images, 11 inter-completion intervals over 1,264 seconds; mean 114.91 seconds, median 121 seconds, observed delivery cadence 31.33 images/hour (11 * 3600 / 1264). This is an extrapolated active-burst rate, not an observed full-hour total. The earlier 82130–82132 completed at 16:51:57, 16:53:26 and 16:55:33; do not combine the intervening gap with the active burst.
 
 The log proves successful relay completion receipts, not uninterrupted GPU exclusivity. The same output included historical missing relay_media_agent.py and a LoRA-import Z:/ network error, without timestamps for those errors. Main contains the wrapper; a fetch alone does not update the host's worktree. Check current file and service status before attributing those errors to the current process or restarting anything.
 
