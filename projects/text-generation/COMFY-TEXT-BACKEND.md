@@ -12,8 +12,8 @@ The alternative of embedding llama-cpp-python inside the live ComfyUI process ri
 
 Use the versioned `ops/home-server/comfy-text-benchmark.json` manifest.
 
-- Dedicated D:/comfy-text-benchmark, own Python 3.13.7 venv and ComfyUI 0.41.0 checkout. Resolve the exact ComfyUI release commit, dependencies/frontend lock and upstream binary SHA-256 before installing. Do not install from a moving branch.
-- Pin the custom node commit above and official llama.cpp b9957 Windows x64 CUDA build and matching runtime archive. Verify release integrity; the exact binary artifacts and hashes are still to be recorded. Extract only into a new dedicated directory. Do not copy isolated DLLs into the production environment.
+- Dedicated D:/comfy-text-benchmark, own Python 3.13.7 venv and ComfyUI 0.41.0 checkout. The ComfyUI release commit is pinned to 98cc0bf84b7cb1383654c5b402e7612d875d6d22. Resolve the dependencies/frontend lock before installing. Do not install from a moving branch.
+- Pin the custom node commit above and official llama.cpp b9957 Windows x64 CUDA build and matching runtime archive. The official CUDA 13.3 x64 executable and runtime archive byte counts and SHA-256 values are pinned from the GitHub release API. Extract only into a new dedicated directory. Do not copy isolated DLLs into the production environment.
 - Use verified GGUF files under D:/language-models/gguf. Configure the isolated Comfy model root or link only within its dedicated tree; do not modify the live model configuration or Ollama blobs. Match the Ollama model weights by digest where possible.
 - Keep ports 8190 (Comfy) and 8191 (owned llama-server) loopback only, separate from live 8188/11434. No PM2 autorestart or always-on benchmark service.
 - No new inference before t-010 and exclusive handoff authorization. Check setup dependencies and release pins offline; do not run arbitrary package installation on the existing art environment.
@@ -26,6 +26,14 @@ The preflight reads only fixed paths and configuration; no source checkout, netw
 
 It reports file presence, not actual versions or integrity, and never authorizes launch. Missing paths are expected until physical staging. After staging, use the upstream Setup Check only in the isolated runtime within an authorized window. Verify loopback binding and no competing workloads first.
 
+## Explicit physical staging (not executed)
+
+The manifest now pins the exact core and node commits and both [official b9957 CUDA 13.3 Windows archives](https://github.com/ggml-org/llama.cpp/releases/tag/b9957). CUDA 13.3 is the candidate matching the earlier owner-reported driver capability; runtime compatibility remains unverified. Combined compressed size is 553,249,359 bytes.
+
+Run `stage_comfy_text.py` without arguments to inspect the plan. The explicit `--stage` option checks the isolated D: root, fetches detached pinned Git checkouts, verifies both archive sizes and SHA-256 values, safely extracts into a temporary directory, then publishes the binary directory without overwriting. It never launches an engine or installs Python packages. Existing source checkouts are accepted only at the pinned commit, expected remote and without tracked changes; an existing binary directory stops staging rather than overwriting. No automatic deletion or repair. The working production path is never a target.
+
+After physical staging, separately lock/install isolated Python 3.13.7 dependencies, verify frontend and node versions, and record host compatibility. No inference until the exclusive GPU window.
+
 ## Acceptance run (not yet executed)
 
 1. Record the exact model SHA, engine/node revisions, context 4096, serial mode, and actual GPU/RAM headroom. Use fixed synthetic prompts only.
@@ -34,4 +42,4 @@ It reports file presence, not actual versions or integrity, and never authorizes
 4. Shut down only the isolated benchmark process and restore the prior art state. Verify an actual art delivery before claiming a safe handoff.
 5. If a staged dependency is incompatible, stop and preserve evidence. Do not update live ComfyUI. Rollback consists of leaving the isolated installation stopped; preserve models and logs, remove only explicitly approved isolated files later.
 
-Remaining: physical staging, exact artifact/dependency locks, actual text/JSON/release results and safe return to art. No host command has been executed by this implementation.
+Remaining: physical staging, exact Python dependency lock, actual text/JSON/release results and safe return to art. No host command has been executed by this implementation.
