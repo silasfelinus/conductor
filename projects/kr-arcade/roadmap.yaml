@@ -2574,17 +2574,20 @@ tasks:
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
-    status: ready
+    status: claimed
     depends_on: [t-158, t-160]
     passes: 0
     stakes: reversible
-    updated: '2026-12-10T00:24:51+00:00'
+    updated: '2026-12-10T02:42:53.124Z'
     note: |-
       One region per PR; 3-6 minute levels with a midpoint, a sub-area and a real secret each.
 
       KR worker/kr-arcade-t161-silver-gulch-1f8c2b at 283fda0758bfd17193bf7e3a4cdf8d0ea058c146 expands Silver Gulch to four main levels and three secret rooms (eight map nodes). Authored haunted hotel keyed normal exit, optional attic, Boot Hill graveyard and crypt, Marshal moved to final arena, original save IDs/checkpoints retained. New levels carry midpoint checkpoints and relics. Existing six-shrine special-world requirements unchanged; completion includes new rooms. Fresh CI required, five other regions and measured pacing remain.
 
       KR #7014 merged 569dbc6c7eeee0a7149c3f0573b7a296d3c02dcb. All 18 checks completed without failure; Silver Gulch four main levels and three secret rooms delivered. Five other regions and measured pacing remain. Return ready rather than close.
+    owner: worker
+    claimed_by: 20261210T024253Z-kr-arcade-t161-boneyard-6a9e
+    claimed_at: '2026-12-10T02:42:53.124Z'
   - id: t-162
     milestone: m9
     title: "Ghost Trail Gen-2 animation: Zuzu and enemy pose-to-pose WAN atlases"
@@ -2602,53 +2605,14 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
-    updated: '2026-12-10T01:29:59.774Z'
-    note: |-
-      GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
+    updated: '2026-12-10T02:42:53.124Z'
+    note: >-
+      GEN2-STANDARD.md section 3.
 
-      Kind Robots worker/kr-arcade-t163-save-slots-52e9b4d7 at 5597619689775b1dc24b48ca903ca2167ac58732 extends existing account save endpoints to allowlisted Rainbow and Ghost Trail slot keys, with cabinet parsers and regression checks. No migration needed for existing per-user keyed storage. Partial scope: client sync, offline reconciliation and erase semantics remain; return ready after green merge.
-
-      Kind Robots #6813 merged aca69e16bc8d67e3b226035aee79af378906fb9f. All 15 workflows green, branch janitor passed. Shared authenticated backend validation and bounded slot keys for Ghost Trail and Rainbow delivered; client sync, offline reconciliation and erase behavior remain.
-
-      Kind Robots worker/kr-arcade-t163-client-sync-7c2a8e91 at 2b1464e7a2a91f4c4a11cc328dd9b291a388eb0c adds account-scoped Rainbow and Ghost Trail checkpoint caches, timestamp/revision reconciliation, reconnect and account-switch handling, explicit null tombstones, and mocked cross-device tests. Legacy unscoped saves remain guest-only to prevent leaking progress between accounts. Ghost Trail's new slot-selection UI depends on t-160; Rainbow Hangar metadata remains device-local. Fresh CI and full acceptance still required.
-
-      KR #6836 merged 755a3b47bba7a2b17cac0473dd14ecab189ca58b; final head 74f2420466111d8e02a88d9674bc0c137824d68c all 16 substantive workflows passed and branch janitor passed. Scoped Rainbow/Ghost checkpoint sync, offline and revision conflict handling, and tombstones delivered. Remaining t-163 acceptance: Ghost three actual selectable slots (t-160) and cross-slot integration, Rainbow per-slot Hangar metadata remains device-local. No duplicate backend or client sync work needed.
-
-      KR worker/kr-arcade-t163-rainbow-ghost-9c5e41b2 at 8413e5be3cbf02587cdecd8e3fc86aface13e9c9 integrates account-scoped per-slot Rainbow Hangar keys and Ghost Trail slot selection in the shared cabinet, with revisioned save and erase tests. Existing unscoped Hangar preferences remain guest-only; no database migration. Fresh CI required. Full catalog-wide acceptance remains after this slice.
-
-      OWNER SCOPE 2026-12-08 PT: cross-device saves are mandatory for all games, including every existing Arcade cabinet. Extend this task, not the recurring cabinet factory. Audit the fixed existing catalog against server codecs, account cache ownership, save/restore bindings and persistent progress keys; adopt the existing shared account infrastructure for missing coverage, not a new parallel save service. Include campaign checkpoints/slots, permanent unlocks, collections/mastery and saved settings where applicable, with explicit guest/offline fallback and account isolation. Score-only cabinets need account-backed earned records/preferences, not invented campaigns. Existing special-case routes for Plumber, Spectrum, Rainbow and Ghost are reusable; Rainbow Hangar metadata and Ghost slot selection remain actionable. Verify cross-device restore, revision conflicts, reconnect, explicit reset and account switching in automated tests, then close on finite catalog coverage. No automatic deployment or production data changes.
-
-      KR #6865 merged 8925013bbe21e10f2ced4d37bc2f74417d3c0f66 at 11:37 UTC; final head 115c09b0773dc249e89f6da9d0816bb95a02ffac passed 22 checks (one skipped), all 16 substantive PR workflows and branch janitor. Verified deleted branch. Rainbow per-slot Hangar progress and Ghost three-slot selection delivered; #8569 now requires finite catalog-wide account saves, so return ready for remaining cabinet audit and adoption. No production deployment or live account restore verified.
-
-      KR worker/kr-arcade-t163-catalog-saves-e24b7a19 at fbc0db8b38e26cb432d9874aa2379b137ba8c4a0 adopts the existing authenticated revisioned cloud save service for 27 more cabinet native progress formats, including Rain Catcher records-only mode, and generalizes cabinet account-transition guards. Added codec allowlist, invalid/oversize rejection and cross-device restore/isolation/tombstone regression tests. Fresh CI required; shared mastery/settings and stateless cabinets' earned records/preferences still need catalog acceptance. Legacy unscoped device records remain guest-only.
-
-      KR #6890 merged 12df406af1a9ae52597dcbdc1971e0dffc715be0; exact head 748f857b435e1548d7be1158da39bb29f703109f has 20 success checks, no failed or pending checks, all 14 substantive workflows plus janitor green (browser 48169963340). Native campaign progress for 27 additional cabinets delivered; guest browser contracts updated to check scoped cache. Return ready for shared mastery, persistent preferences and earned records across score-only cabinets. No production restore or deployment verified.
-
-      KR worker/kr-arcade-t163-mastery-cloud-8a2d5c17 at 658b0625dbd70ed7be8e087f7763919b1314f3aa adds finite per-cabinet mastery keys across 38 catalog/linked games, canonical bounded goal records, revisioned monotonic union and account-scoped guest migration, including score-only and pinball. Tests cover independent-device offline earns and account isolation. Fresh CI required. Persistent preferences and any separate earned-record paths remain before closure.
-
-      KR #6910 merged 41da3034c28da1314cd7a3f03532e3e180512ee6; final head dfbaa28798863c42334f8c0c54c23a19b8dcc8e9 all 20 checks successful and 14 substantive workflows plus janitor green. Monotonic account-backed per-cabinet mastery union across the finite catalog, independent-device offline and account-isolation regressions delivered. Return ready for persistent preferences and remaining separate earned-record paths.
-
-      KR worker/kr-arcade-t163-preferences-7a92c43e at 4762c49c08a022e3e52d70a499237679473dbd10 adds separate validated account-scoped difficulty, display override and opening-seen records for the finite cabinet catalog; independent keys avoid cross-field overwrites. Device sound, remaps and seat count stay local. Existing revisioned offline reconciliation and account separation reused; tests cover allowlist, independent-device edits, restore, clearing override and isolation. Fresh CI required. Remaining separate earned-record audit and any acceptance gaps still need reconciliation before closure.
-
-      KR #6958 merged 4cdb139587ad51a75a0355aa88eaf3b70e792172; final head 49fb0ccc6976737b37522744bc496f1dd6ed1d2b has 20 successful checks and one optional autofix skipped. Account-backed difficulty, display override and opening history delivered. Return ready for remaining separate earned-record audit and acceptance. No production deployment or live account verification inferred.
-
-      KR worker/kr-arcade-t163-score-owner-ef48b2 at f9e1f26ee4c4e71177b1118f77994658cb0469d4 fixes shared offline score queues: per-account storage, captured authorization and server expectation guard, account-switch retry, and no stale queue overwrites. Legacy unowned pending scores remain guest-only. Added engine assertions; fresh CI required. Partial t-163 scope; complete catalog earned-record and preference acceptance remains.
-
-      KR #6963 merged 8a6b383efb8c0902b607b6cbbfaf216d5e1146fb; final head 2b8006bc3fa2fe2d483f15da0e8b23e153edbc40 passed 21 checks with optional autofix skipped. Offline high-score ownership guard and scoped queues delivered. Return ready for remaining earned-record and preference acceptance.
-
-      KR worker/kr-arcade-t163-showdown-prefs-4b7c91 at e15b66ae9549b43a8bac99e4d5d21ba64f8e3476 uses the existing revisioned account-save service for Showdown fighter choices, CPU difficulty, mode, render style, easy specials and training options, retaining device-local audio/CRT/debug settings. Strict codec, account-switch and reconnect bindings, and two-device codec regression added. Fresh CI required; Chessweeper Classic profile and campaign still outstanding.
-
-      KR #6989 merged 044efa568d5a71e209792ccb8edb7d8b26d51e85, exact head 154d2e0285ca3f7cc418973db60cd9a3203c5dbf passed 19 substantive checks and optional autofix skipped. Showdown account gameplay preferences delivered. Remaining Chessweeper Classic profile/campaign and catalog acceptance.
-
-      KR worker/kr-arcade-t163-chessweeper-cloud-c9b276 at 549fa7a6fe8ad903b29bcdfdc1783ee11b7095b2 adds five bounded Classic Chessweeper account keys: profile, campaign and one checkpoint per world. Authenticated host syncs through existing revisioned account service, origin/source/session-bound iframe bridge isolates guest storage and never forwards credentials, permanent records merge across devices, checkpoints retain last-write-wins/tombstones. Added validators, VM bridge regression and two-device restore/merge/isolation tests. Fresh CI required; confirm full linked-game acceptance before closure.
-
-      KR #7000 merged ae85947b498a9a77a5b64fee71d908c5ec9b75e4; head 060c25634c67eb59936e0ae543ec8dfae6d51876 passed 21 substantive checks with optional autofix skipped, including Chessweeper playthrough, contract shards, Rainbow save regression, TypeScript and branch cleanup. Classic cloud profile/campaign/per-world checkpoints and archive merge delivered. Return ready for finite catalog acceptance; no production deployment or live account restore verified.
-
-      KR worker/kr-arcade-t163-final-look-3e6c at 9b1d1712267dfd1b15b64c92a80528a279914df0 syncs the remaining Rainbow Classic/Fever Dream preference with account isolation, guest fallback and reconnect. Adds finite hall catalog equality, key uniqueness and native progress/special-case/score-only coverage assertions plus two-device look restoration. Fresh CI required; intended final acceptance slice for t-163 subject to green merge.
-    owner: worker
+      Full history: projects/kr-arcade/HISTORY.md#t-163
     claimed_by: 20261210T012744Z-kr-arcade-t163-final-3e6c
     claimed_at: '2026-12-10T01:27:44.230Z'
 
