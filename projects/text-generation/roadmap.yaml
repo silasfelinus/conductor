@@ -285,16 +285,17 @@ tasks:
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210T0727Z-text-generation-t013-6f9a
   claimed_at: '2026-12-10T07:26:38.944Z'
-  updated: '2026-12-10T07:26:38.944Z'
+  updated: '2026-12-10T07:28:15.484Z'
   passes: 0
   stakes: reversible
   gate_human: false
   acceptance: >-
     Distinct language-model taxonomy (not image TEXT_ENCODER); Ollama library pulls and compatible GGUF import/discovery, local D: destination, safe validated sources, provenance, license, size and quantization; disk checks, digest and install verification, retry and deduplication. Preserve art download behavior and use existing admin surface.
+  note: 'Implemented verified local GGUF staging primitive with immutable source manifest, closed HTTPS redirects, 10 GiB disk reserve, size/header/SHA checks, digest deduplication and no-overwrite atomic publication. Tests cover success, corruption, size, disk, redirects and concurrency. Partial scope: no new claims, admin UI, catalog schema, Ollama library pulls or live activation yet. Return to ready after merge.'
 
 - id: t-014
   milestone: m4
