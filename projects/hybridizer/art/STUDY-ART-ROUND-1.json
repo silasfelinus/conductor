@@ -1,0 +1,507 @@
+{
+ "round": "hybridizer-study-art-20261210",
+ "approvedBy": "Silas, 2026-12-10 (finding b from the hybridizer/t-012 sanity pass)",
+ "scope": "The 34 public discoveries that never had art (status STUDY, created 2026-10-31..11-05). 30 are starter pairs (depth 1) queued through the admin launch-batch endpoint; the 4 depth-2 discoveries have a hybrid ingredient, which that endpoint rejects, so they went through the per-fusion enqueue route. The enqueue route allows 3 active renders per account, so the three children with READY parents went first; once they delivered, the art-less parent albatross+cat was batch-queued and then its child; the remaining 29 starter pairs last.",
+ "reconcile": "GET /api/hybridizer/fusions/<id>/status flips a fusion to READY once its job delivers.",
+ "entries": {
+  "acf40bf731656757108730e772d0a78d13db74198e02b961c586c85999d90c95": {
+   "title": "Alpaca\u2013Wizard\u2013Zombie Hybrid Hybrid",
+   "sources": [
+    "fusion:42d9ab284b6f1e45dfa8a9c6e84b0acfce222c083ebdd64eeac69897c1e8025d",
+    "alpaca"
+   ],
+   "depth": 2,
+   "createdAt": "2026-10-31T08:24:00.501Z",
+   "path": "POST /api/hybridizer/fusions/<id>/enqueue (admin; the batch path only takes starter pairs)",
+   "artJobId": 82222,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T21:59:11.255887+00:00",
+   "queueOrder": 1,
+   "delivered": {
+    "artImageId": 288520,
+    "verifiedAt": "2026-12-10",
+    "review": "looked at: alpaca with zombie skin and a wizard hat; all three read"
+   },
+   "parentFusionId": "42d9ab284b6f1e45dfa8a9c6e84b0acfce222c083ebdd64eeac69897c1e8025d",
+   "parentNote": "parent already READY when queued"
+  },
+  "06b8d124955f761ff5627da13ed8f9e4d8ab8391f16c83713689db22e6fae5c0": {
+   "title": "Dolphin\u2013Wizard\u2013Zombie Hybrid Hybrid",
+   "sources": [
+    "fusion:42d9ab284b6f1e45dfa8a9c6e84b0acfce222c083ebdd64eeac69897c1e8025d",
+    "dolphin"
+   ],
+   "depth": 2,
+   "createdAt": "2026-10-31T08:23:56.407Z",
+   "path": "POST /api/hybridizer/fusions/<id>/enqueue (admin; the batch path only takes starter pairs)",
+   "artJobId": 82223,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T21:59:11.628833+00:00",
+   "queueOrder": 2,
+   "delivered": {
+    "artImageId": 288521,
+    "verifiedAt": "2026-12-10",
+    "review": "looked at: zombie dolphin; the wizard element is missing (acceptable, player re-roll available)"
+   },
+   "parentFusionId": "42d9ab284b6f1e45dfa8a9c6e84b0acfce222c083ebdd64eeac69897c1e8025d",
+   "parentNote": "parent already READY when queued"
+  },
+  "258aec345d22f8c2a67a5c528b51d297956e1cfaf7915ac4b411d78871895a0c": {
+   "title": "Armadillo\u2013Bananacat Hybrid",
+   "sources": [
+    "fusion:d1a0eb6a9238dff06b660273dfc07ad170f361f51c63ebeb217f5c13a6018a51",
+    "armadillo"
+   ],
+   "depth": 2,
+   "createdAt": "2026-10-31T00:49:53.141Z",
+   "path": "POST /api/hybridizer/fusions/<id>/enqueue (admin; the batch path only takes starter pairs)",
+   "artJobId": 82224,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T21:59:12.001568+00:00",
+   "queueOrder": 3,
+   "delivered": {
+    "artImageId": 288522,
+    "verifiedAt": "2026-12-10",
+    "review": "looked at: Siamese cat with armadillo shell and tail; the banana of Bananacat is missing (acceptable)"
+   },
+   "parentFusionId": "d1a0eb6a9238dff06b660273dfc07ad170f361f51c63ebeb217f5c13a6018a51",
+   "parentNote": "parent already READY when queued"
+  },
+  "2df1eff8eea789776b5800d50e1f60af5f39d1becdf226135819a846f6f5abaa": {
+   "title": "Albatross\u2013Cat Hybrid",
+   "sources": [
+    "albatross",
+    "cat"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-02T09:36:40.623Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82225,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:24.460716+00:00",
+   "queueOrder": 4
+  },
+  "64d4f4de957ca3fc6d1f03481af07dd9b1aa056bb25b95a3279f17e1ace2385f": {
+   "title": "Albatross\u2013Cat Hybrid\u2013Banana Hybrid",
+   "sources": [
+    "fusion:2df1eff8eea789776b5800d50e1f60af5f39d1becdf226135819a846f6f5abaa",
+    "banana"
+   ],
+   "depth": 2,
+   "createdAt": "2026-11-02T10:24:11.540Z",
+   "path": "POST /api/hybridizer/fusions/<id>/enqueue (admin; the batch path only takes starter pairs)",
+   "artJobId": 82226,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:25.021220+00:00",
+   "queueOrder": 5,
+   "parentFusionId": "2df1eff8eea789776b5800d50e1f60af5f39d1becdf226135819a846f6f5abaa",
+   "parentNote": "parent was art-less too; parent queued first (job 82225), child queued after it"
+  },
+  "d8df08f5aa9e71decc9f9022a9b08c3a4c28d30139ddc2d32c2464a751944056": {
+   "title": "Poison Dart Frog\u2013Pomegranate Hybrid",
+   "sources": [
+    "poison-dart-frog",
+    "pomegranate"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-05T10:24:42.513Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82227,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 6
+  },
+  "efda994589fab876fe112da48b654b34785e1bd1fe0c44008a7b36ec0562d265": {
+   "title": "Pelican\u2013Toucan Hybrid",
+   "sources": [
+    "pelican",
+    "toucan"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-05T10:24:38.282Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82228,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 7
+  },
+  "388d765503740a3ba09581134eca3e8cafe99fc588f2a31cc82f975a8004038b": {
+   "title": "Kiwi\u2013Octopus Hybrid",
+   "sources": [
+    "kiwi",
+    "octopus"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-05T10:24:33.018Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82229,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 8
+  },
+  "2920ece2cadf959cbc0ddf3f4654d8ef4c688f6580640b86bd952fcc5df3d08b": {
+   "title": "Giant Squid\u2013Tasmanian Devil Hybrid",
+   "sources": [
+    "giant-squid",
+    "tasmanian-devil"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-05T10:24:23.652Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82230,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 9
+  },
+  "f725422dbab71d73bbede3629e3056834fecb62438b6ab35846e2a4e1bbec66d": {
+   "title": "Skunk\u2013Wombat Hybrid",
+   "sources": [
+    "skunk",
+    "wombat"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-03T00:12:03.879Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82231,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 10
+  },
+  "c8d6e11714f4f8d9983b2689536cba166f0c1051a2dd0a88970a831f4791104f": {
+   "title": "Alien\u2013Yak Hybrid",
+   "sources": [
+    "alien",
+    "yak"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-03T00:10:52.548Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82232,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 11
+  },
+  "9644f01649191b2e8b734bbd5ddfa2eb214a56a6873d6a037498a7348ef42652": {
+   "title": "Cat\u2013Dog Hybrid",
+   "sources": [
+    "cat",
+    "dog"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-03T00:10:48.200Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82233,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 12
+  },
+  "6fbbc10b1e66fce43ddb0beae2a2a78575c3cf23aac180407a696ac942cb0696": {
+   "title": "Chameleon\u2013Zebra Hybrid",
+   "sources": [
+    "chameleon",
+    "zebra"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-03T00:10:44.548Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82234,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 13
+  },
+  "336edb2f85a407af1fdd0064017be112a8b220a843df98226b8944ab3140688d": {
+   "title": "Meerkat\u2013Tortoise Hybrid",
+   "sources": [
+    "meerkat",
+    "tortoise"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-03T00:10:11.690Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82235,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 14
+  },
+  "b505b9b0d506355058bdb6323ef6fe38c46890de7e110a796d465455df06dfe9": {
+   "title": "Albatross\u2013Banana Hybrid",
+   "sources": [
+    "albatross",
+    "banana"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-03T00:09:46.703Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82236,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 15
+  },
+  "4b340e0087f7d36d26c17d92f34e85a41735bbf0bce26dff19ce0e6bcad8ee8c": {
+   "title": "Banana\u2013Springhare Hybrid",
+   "sources": [
+    "banana",
+    "springhare"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-02T23:26:15.604Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82237,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 16
+  },
+  "7874b5783925b839c5c3431818f751f4747c6b7ae83519ae0ce9630e90f0965f": {
+   "title": "Aardvark\u2013Cat Hybrid",
+   "sources": [
+    "aardvark",
+    "cat"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-02T10:21:06.315Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82238,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 17
+  },
+  "acdfd737239171a3d02c319f916a9aeffdcede63239234d0eab1a32140a2f904": {
+   "title": "Ninja\u2013Serval Hybrid",
+   "sources": [
+    "ninja",
+    "serval"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-02T09:39:18.305Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82239,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 18
+  },
+  "3441bb8b2123b1f3e5b1abf6a074429e86dccd1de76be20ed0728dbd99e51859": {
+   "title": "Mandrill\u2013Ninja Hybrid",
+   "sources": [
+    "mandrill",
+    "ninja"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-02T09:39:11.609Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82240,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 19
+  },
+  "f914ff3e3720da23c525b397389c7f1828f4d04d17e7f57f2f9c6efbe467bf91": {
+   "title": "Binturong\u2013Ninja Hybrid",
+   "sources": [
+    "binturong",
+    "ninja"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-02T09:39:06.123Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82241,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 20
+  },
+  "04fa72ad85b7a31a4b00db9eb67a4de936f2139b570cbdc7eaedc8ca85b51dc9": {
+   "title": "Alpaca\u2013Ninja Hybrid",
+   "sources": [
+    "alpaca",
+    "ninja"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-02T09:38:54.147Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82242,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 21
+  },
+  "82840ffbbeb701056c817bbf59bc6bc26caa93c3198931c7f97e23eea30c9063": {
+   "title": "Armadillo\u2013Ninja Hybrid",
+   "sources": [
+    "armadillo",
+    "ninja"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-02T09:38:48.338Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82243,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 22
+  },
+  "a2cbf4dcaf641c1f54334ba8d72294e9c0006e7930b03d904ae32a20ad904a61": {
+   "title": "Armadillo\u2013Iguana Hybrid",
+   "sources": [
+    "armadillo",
+    "iguana"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-02T09:37:44.117Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82244,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 23
+  },
+  "ae6f1227e3ed2bed3f0bc8604cec0ddd7867d2ccf265eefad7b1429d9758484a": {
+   "title": "Blobfish\u2013Iguana Hybrid",
+   "sources": [
+    "blobfish",
+    "iguana"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-02T09:37:10.760Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82245,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 24
+  },
+  "d471679372ee6630585833bb3e91237ac81e6aa988f7580bc4898bc8769db651": {
+   "title": "Blobfish\u2013Emu Hybrid",
+   "sources": [
+    "blobfish",
+    "emu"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-02T09:37:00.918Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82246,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 25
+  },
+  "e4075a52b06cbc72499690c0e7ef418256d76ab0ca6a94fc0da5bb6c5fc3bd82": {
+   "title": "Blobfish\u2013Dolphin Hybrid",
+   "sources": [
+    "blobfish",
+    "dolphin"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-02T09:36:57.002Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82247,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 26
+  },
+  "4e0bb5df0fa2f7313a312adc8ed5b8368ab194c1314477ffaf9692a073dd9c66": {
+   "title": "Blobfish\u2013Cat Hybrid",
+   "sources": [
+    "blobfish",
+    "cat"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-02T09:36:46.667Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82248,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 27
+  },
+  "ca200bf3e0f25fb10efc9cd2e41502dccfaa6e8e1ee95e9b8d015f5feb452db8": {
+   "title": "Ghost\u2013Puffin Hybrid",
+   "sources": [
+    "ghost",
+    "puffin"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-02T09:35:33.059Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82249,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 28
+  },
+  "9675d292aa928e6c76c306be2dbac8eefcd647735f59bf3346b6bed499e540d5": {
+   "title": "Cat\u2013Puffin Hybrid",
+   "sources": [
+    "cat",
+    "puffin"
+   ],
+   "depth": 1,
+   "createdAt": "2026-11-02T09:33:21.474Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82250,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 29
+  },
+  "84153fccd96300a8ab8097ec59c0820d36a0a6ba1f3b6280a12326ed4cfd6c95": {
+   "title": "Albatross\u2013Dolphin Hybrid",
+   "sources": [
+    "albatross",
+    "dolphin"
+   ],
+   "depth": 1,
+   "createdAt": "2026-10-31T08:23:34.931Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82251,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 30
+  },
+  "7baa5e6402db593c279382eabe37e8ee6d82f152600b2c441bd7f6f8eae03cae": {
+   "title": "Aardvark\u2013Dolphin Hybrid",
+   "sources": [
+    "aardvark",
+    "dolphin"
+   ],
+   "depth": 1,
+   "createdAt": "2026-10-31T08:23:27.142Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82252,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 31
+  },
+  "75c2126ba8229270a3a2f8befac3d3279728c5c8188632a02ddcd1ad45c3b81b": {
+   "title": "Armadillo\u2013Dolphin Hybrid",
+   "sources": [
+    "armadillo",
+    "dolphin"
+   ],
+   "depth": 1,
+   "createdAt": "2026-10-31T08:23:13.597Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82253,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 32
+  },
+  "d08a8d963f8e7b31e32fdfdc20701081e11ce19427fc39c00eca79283b5b33e6": {
+   "title": "Armadillo\u2013Cupcake Hybrid",
+   "sources": [
+    "armadillo",
+    "cupcake"
+   ],
+   "depth": 1,
+   "createdAt": "2026-10-31T00:50:57.442Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82254,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 33
+  },
+  "e4b4612b95cebc850a1d6207ed7429586024c20abd17df91ee61abad6997ba17": {
+   "title": "Banana\u2013Ninja Hybrid",
+   "sources": [
+    "banana",
+    "ninja"
+   ],
+   "depth": 1,
+   "createdAt": "2026-10-31T00:48:19.411Z",
+   "path": "POST /api/hybridizer/batch (admin launch-batch path, batch priority)",
+   "artJobId": 82255,
+   "queueStatus": "QUEUED",
+   "queuedAt": "2026-12-10T22:14:38.648750+00:00",
+   "queueOrder": 34
+  }
+ }
+}
