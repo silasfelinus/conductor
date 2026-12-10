@@ -151,10 +151,11 @@ def test_ecotone_graduated_to_playtest_normal():
     assert overrides["weird-humboldt"]["priority"] == "normal"
 
 
-def test_slime_city_graduated_to_playtest_normal():
+def test_slime_city_reactivated_at_normal_for_app_completion():
     """Silas 2026-11-09 PT made Slime City the top project; 2026-11-19 PT he directed its
     playtest handoff ("normal priority and set for 'playtest'") once every non-human task
-    was handled."""
+    was handled. 2026-12-09 PT he reactivated it for finite standalone app completion at
+    normal priority, keeping its existing queue position."""
     priority = yaml.safe_load(PRIORITY.read_text(encoding="utf-8")) or {}
     order = priority.get("order") or []
     assert order.count("slime-city") == 1
@@ -164,7 +165,7 @@ def test_slime_city_graduated_to_playtest_normal():
 
     raw = yaml.safe_load(OVERRIDES.read_text(encoding="utf-8")) or {}
     overrides = {item["slug"]: item for item in raw.get("overrides", [])}
-    assert overrides["slime-city"]["status"] == "playtest"
+    assert overrides["slime-city"]["status"] == "active"
     assert overrides["slime-city"]["priority"] == "normal"
 
 
@@ -231,7 +232,8 @@ def test_remaining_creative_focus_projects_are_active_and_high_priority():
     assert overrides["shifting-desks"]["priority"] == "normal"
     assert overrides["weird-humboldt"]["status"] == "playtest"
     assert overrides["weird-humboldt"]["priority"] == "normal"
-    assert overrides["slime-city"]["status"] == "playtest"
+    # 2026-12-09 PT: Slime City reactivated at normal priority, outside the focus tier.
+    assert overrides["slime-city"]["status"] == "active"
     assert overrides["slime-city"]["priority"] == "normal"
 
 
