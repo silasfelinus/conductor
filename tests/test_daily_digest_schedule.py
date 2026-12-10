@@ -139,3 +139,13 @@ def test_journal_schedule_is_read_only_and_legacy_is_explicit():
     assert "github.event_name == 'workflow_dispatch' && inputs.legacy_creative_cycle == true" in workflow
     assert "if: ${{ false }} # Historical revision path" in workflow
     assert 'LEGACY_CREATIVE_DIGEST:-false' in (ROOT / "scripts" / "ensure_daily_digest.sh").read_text()
+
+
+def test_hourly_journal_cache_is_generated_from_fresh_main_before_push():
+    workflow = HOURLY.read_text(encoding="utf-8")
+    commit = workflow[workflow.index("      - name: Commit conductor report"):]
+    assert "python scripts/project_progress_history.py --rolling-only" in commit
+    assert commit.index("git fetch origin main") < commit.index("git switch --detach origin/main") < commit.index("python scripts/project_progress_history.py --rolling-only") < commit.index("git push origin HEAD:main")
+    assert "git add CONDUCTOR-REPORT.md project-progress-rolling.json" in commit
+    assert "send_digest" not in commit
+    assert "git rebase origin/main" not in commit

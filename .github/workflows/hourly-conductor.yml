@@ -106,21 +106,22 @@ jobs:
         run: |
           git config user.name "conductor-bot"
           git config user.email "conductor-bot@users.noreply.github.com"
-          git add CONDUCTOR-REPORT.md
-          if git diff --staged --quiet; then
-            echo "No changes to commit"
-            exit 0
-          fi
-
-          git commit -m "chore: conductor report $(date -u '+%Y-%m-%d %H:%M UTC') [skip ci]"
-
+          # Preserve the already generated report; refresh history from the
+          # actual latest main before every normal push, rather than rebasing
+          # an hours-old snapshot onto a newer history.
+          report_copy="$(mktemp)"
+          cp CONDUCTOR-REPORT.md "$report_copy"
           for attempt in 1 2 3; do
             git fetch origin main
-            git rebase origin/main
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            echo "Push attempt ${attempt}/3 lost a race; retrying."
+            git restore --worktree CONDUCTOR-REPORT.md
+            git switch --detach origin/main
+            cp "$report_copy" CONDUCTOR-REPORT.md
+            python scripts/project_progress_history.py --rolling-only
+            git add CONDUCTOR-REPORT.md project-progress-rolling.json
+            if git diff --staged --quiet; then exit 0; fi
+            git commit -m "chore: conductor report and rolling journal progress $(date -u '+%Y-%m-%d %H:%M UTC') [skip ci]"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push attempt ${attempt}/3 lost a race; regenerating from main."
             sleep $((attempt * 2))
           done
 

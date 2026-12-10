@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # The index also contains infrastructure, creative studios and non-game tools.
 NON_GAME_MASTERS = {
     "animation-manager", "dead-air", "dream-cycle", "interface-vision",
-    "kind-economy", "playbook-kit", "tarot-studio",
+    "kind-economy", "playbook-kit",
 }
 
 
@@ -157,10 +157,10 @@ def digest_history(root=ROOT, full=None):
         return {"status": "unavailable", "dates": [], "series": {}, "masters": {}}
 
 
-def write_journal_snapshots(root=ROOT):
+def write_journal_snapshots(root=ROOT, rolling_only=False):
     """Refresh legacy website projection and the separate rolling journal data."""
     now = datetime.now(timezone.utc)
-    full = history(root, days=90, now=now.astimezone(PT))
+    full = None if rolling_only else history(root, days=90, now=now.astimezone(PT))
     rolling = history(root, now=now, rolling=True)
     try:
         masters = open_game_masters(root)
@@ -172,12 +172,15 @@ def write_journal_snapshots(root=ROOT):
             slug: points for slug, points in rolling["series"].items() if slug in masters
         }
         rolling["status"] = "ready"
-    for name, payload in (
-        ("project-progress-history.json", full),
-        ("project-progress-rolling.json", rolling),
-    ):
-        (root / name).write_text(json.dumps(payload, separators=(",", ":")) + "\n")
+    if full is not None:
+        (root / "project-progress-history.json").write_text(json.dumps(full, separators=(",", ":")) + "\n")
+    # A failed master lookup is not grounds to replace verified historical cells.
+    path = root / "project-progress-rolling.json"
+    if rolling["status"] != "ready" and path.exists():
+        print("Warning: retaining previous rolling cache after master lookup failure", file=sys.stderr)
+        return
+    path.write_text(json.dumps(rolling, separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":
-    write_journal_snapshots()
+    write_journal_snapshots(rolling_only='--rolling-only' in sys.argv[1:])
