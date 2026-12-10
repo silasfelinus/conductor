@@ -348,20 +348,18 @@ tasks:
   - id: t-019
     milestone: m3
     title: "Bring all six Slime City stations to the shared on-air standard"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T001518Z-kind-radio-t019-7aa3d9
     claimed_at: '2026-12-10T00:15:18.094Z'
-    updated: '2026-12-10T00:15:18.094Z'
+    updated: '2026-12-10T00:16:25.324Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
-    note: >-
-      Audit the existing 20-song/20-segment sample by station, not in aggregate. Preserve every
-      existing approved entry and fill only missing station quotas (8 finished songs, 4 finished
-      segments and three programme formats per station). Verify finished audio via the tune feed
-      and public playback. Reuse original station ids and existing Slime City voices; do not
-      duplicate, overwrite or re-render usable existing entries.
+    note: |-
+      Audit the existing 20-song/20-segment sample by station, not in aggregate. Preserve every existing approved entry and fill only missing station quotas (8 finished songs, 4 finished segments and three programme formats per station). Verify finished audio via the tune feed and public playback. Reuse original station ids and existing Slime City voices; do not duplicate, overwrite or re-render usable existing entries.
+
+      Audited the canonical 20-song/20-segment source sample by station: KSLM 6/9, Big Top 6/2, Ledger 2/3, Undertow 2/2, Union 2/2, Purr 2/2 (songs/segments). Added only two KSLM songs, preserving all original files and slugs; KSLM now 8/9 with seven programme formats. Regression tests check quotas and original slugs. Production studio/tune inventory not verified, so no claim of finished audio. After merge requeue for five remaining station source deficits and actual rendering/playback.
   - id: t-020
     milestone: m2
     title: "Verify station readiness independently of a single finished track"
