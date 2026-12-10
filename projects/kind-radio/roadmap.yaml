@@ -346,7 +346,7 @@ tasks:
   - id: t-019
     milestone: m3
     title: "Bring all six Slime City stations to the shared on-air standard"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T010500Z-kind-radio-t019-c7a951
     claimed_at: '2026-12-10T01:05:00Z'
@@ -360,6 +360,8 @@ tasks:
       Audited the canonical 20-song/20-segment source sample by station: KSLM 6/9, Big Top 6/2, Ledger 2/3, Undertow 2/2, Union 2/2, Purr 2/2 (songs/segments). Added only two KSLM songs, preserving all original files and slugs; KSLM now 8/9 with seven programme formats. Regression tests check quotas and original slugs. Production studio/tune inventory not verified, so no claim of finished audio. After merge requeue for five remaining station source deficits and actual rendering/playback.
 
       KR #7019 verified merged. Eight implementation workflows passed; KSLM source now meets quotas. Five Slime City source deficits plus render/playback remain. Branch janitor cancelled; cleanup not confirmed.
+
+      Big Top Pirate FM authored two additional original songs and two programmes across talk and ident formats; existing six songs and two programmes preserved. Source meets 8/4 and four formats. Regression assertions preserve original song slugs. After green merge return to ready for four remaining Slime City station source deficits and actual render/playback.
   - id: t-020
     milestone: m2
     title: "Verify station readiness independently of a single finished track"
