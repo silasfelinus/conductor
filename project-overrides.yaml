@@ -461,23 +461,11 @@ overrides:
     kind: software
 
   - slug: serendipity
-    status: retired # retired 2026-07-29 (conductor burst-mode cycle) -- this project's
-    # actual kind_robots product (the story-weaving task engine described by this
-    # project's own roadmap.yaml m1-m5) was permanently renamed to Taskmaster
-    # (kind_robots docs/products/storybook-taskmaster-boundary.md: "The former
-    # task-story product is renamed completely to Taskmaster, leaving the Serendipity
-    # name and route free for the voice-led experience"; commit 5509ac4 "Complete
-    # permanent Taskmaster cutover" did the file-level rename, serendipity-page.vue ->
-    # taskmaster-page.vue, serendipityStore.ts -> taskmasterStore.ts). The freed
-    # /serendipity route and name were then reclaimed this same morning (kind_robots
-    # commit 36a86bf, "refactor: make Serendipity the canonical voice route") for the
-    # Alexa voice-led surface previously at /serendipity-voice -- which is a different
-    # product, already correctly tracked end-to-end under conductor's own
-    # alexa-integration project (see its notes_from_silas: "Build the Alexa work as the
-    # Serendipity voice surface..."). See the new `taskmaster` entry below for the
-    # renamed narrative product's tracking. roadmap.yaml kept as historical record, not
-    # deleted, same convention as animation-studio's retirement.
-    priority: low
+    status: active # restored 2026-12-09 PT as Windows voice protocol, not the former story-weaving product
+    # priority: low was the retirement default; restored at ordinary priority per Silas's
+    # CONTROL.md direction "No new priority requested: normal" 2026-12-09 PT,
+    # silasfelinus/kind_robots#7029.
+    priority: normal
     kind: software
 
   - slug: taskmaster

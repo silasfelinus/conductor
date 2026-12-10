@@ -1,208 +1,161 @@
 project: serendipity
 kind: software
-notes_from_silas: "Serendipity is the fun one: a story-weaving experience inside kind_robots.\nThe Serendipity bot uses our
-  task-manager systems to weave a narrative around\na theme the user picks (dream vibes, locations, genres). The user is the\n\
-  protagonist of a colorful, engaging story — and the questions the story asks\nthem quietly advance the real honey-dos and
-  human-gated tasks of a project.\nBuild on existing infrastructure: chat streams, Bots, Dreams (LOCATION/GENRE\ndream types),
-  Todos (HONEYDO category), and the conductor roadmap task gates.\nThis project has write access to develop the Serendipity
-  component in\nkind_robots. Delight first: the story should feel like a gift, not a chore list.\n"
+goal: Restore Serendipity as a private Windows-first microphone-enabled voice protocol for Kind Robots and Conductor, running on Ferngrotto through the existing PM2 infrastructure without Alexa.
+notes_from_silas: >-
+  Owner direction 2026-12-09 PT: restore the Serendipity Conductor project with a new roadmap;
+  no more Alexa requirement or integration. Build an installable Windows microphone-enabled app
+  responding to "Serendipity: <task>". Ferngrotto is the flagship test host; reuse the existing PM2
+  infrastructure and silasfelinus/serendipity-voice runtime. The former story-weaving roadmap is
+  archived in STORY-WEAVING-ROADMAP.yaml (Taskmaster later became part of Storybook).
+  The Alexa-integration roadmap remains historical and paused; it is not a second active queue.
+  Master issue kind_robots#7029. Local/private first, no public endpoint or paid fallback.
 milestones:
-- id: m1
-  title: Experience design and data contract
-  weight: 25
-  status: done
-- id: m2
-  title: Serendipity component scaffold on chat streams
+- id: m6
+  title: Alexa-free voice runtime and protocol
   weight: 20
-  status: done
-- id: m3
-  title: Story weaving engine (vibes, locations, genres)
-  weight: 25
   status: not-started
-- id: m4
-  title: 'Task weaving: honey-dos and human gates as story beats'
+- id: m7
+  title: Windows microphone app and spoken interaction
+  weight: 30
+  status: not-started
+- id: m8
+  title: Kind Robots and Conductor integration
+  weight: 30
+  status: not-started
+- id: m9
+  title: Packaging, Ferngrotto verification and handoff
   weight: 20
-  status: done
-- id: m5
-  title: Polish and first full playthrough
-  weight: 10
-  status: done
+  status: not-started
 tasks:
-- id: t-001
-  milestone: m1
-  title: Draft Serendipity experience brief and data contract
-  status: done
-  owner: worker
+- id: t-013
+  milestone: m6
+  title: "Audit voice runtime and Ferngrotto topology"
+  status: ready
+  owner: null
   passes: 0
   stakes: reversible
-  gate_human: true
-  approved_by_human: true
-  updated: '2026-07-03T06:45:00Z'
-  note: 'Approved by Silas in a Claude Code session on 2026-07-03 after reading the full brief (landed on main via PR #107).
-    Approval recorded on his explicit instruction. Unblocks t-002 and t-003.
+  gate_human: false
+  acceptance: >-
+    Inventory router, adapters, dev-web-server, runtime config, PM2 and Windows setup; identify old Alexa-specific paths and existing test coverage. Document device identity, transport, command format, security boundary, and host preflight without reading secrets or mutating running services. Verify actual host observations separately from repo evidence.
 
-    '
-- id: t-002
-  milestone: m2
-  title: Scaffold Serendipity component in kind_robots
-  status: done
-  owner: worker
-  updated: '2026-07-13T00:00:00Z'
-  pr: https://github.com/silasfelinus/kind_robots/pull/73
+- id: t-014
+  milestone: m6
+  title: "Replace Alexa transport with secure local command protocol"
+  status: waiting
+  owner: null
   passes: 0
   stakes: reversible
-  depends_on: t-001
-  note: "Shipped the Kind Robots front end: the existing serendipity page component wired into a public scaffold-based page
-    at /serendipity, registered as the 'serendipity' tab in the scenario channel with channelKey/tabKey. Reusable project-front-page
-    scaffold in kind_robots/components/conductor/. kind_robots PR #204 merged 2026-07-12."
-- id: t-003
-  milestone: m3
-  title: Build theme picker from dream vibes, locations, and genres
-  status: done
-  owner: claude
-  updated: '2026-07-03T09:30:00Z'
-  pr: https://github.com/silasfelinus/kind_robots/pull/74
-  passes: 0
-  stakes: reversible
-  depends_on: t-001
-  note: 'Surface LOCATION and GENRE dreams (plus vibe/flavor text) as pickable story ingredients. A user choice produces a
-    story seed object the engine can expand. Include a "surprise me" serendipity roll.
-
-    '
-- id: t-004
-  milestone: m3
-  title: Implement the story weaving loop
-  status: done
-  owner: claude
-  updated: '2026-07-03T10:27:20Z'
-  pr: https://github.com/silasfelinus/kind_robots/pull/75
-  passes: 0
-  stakes: reversible
+  gate_human: false
   depends_on:
-  - t-002
-  - t-003
-  note: 'Merged. Momentum-phased prompts (young/rising/deep/resolving), a bounded recap so long stories don''t grow prompts
-    without limit, and a real ending: "Bring it to a close" (from beat 2) weaves a finale beat with no question, sets status
-    complete, and shows "The End". Verified via full-project vue-tsc/eslint/prettier plus green CI (TypeScript, GitGuardian,
-    Vercel).
+  - t-013
+  acceptance: >-
+    Remove active Alexa skill/event/signature/person-map endpoints, dependencies, fixtures, sample scripts, cloudflared tunnel and setup requirements; retain history in Git. Keep router and typed fallback; require authenticated local clients, explicit origin allowlist, no public exposure, bounded requests and replay protection. Test prefix parsing and unauthorized calls.
 
-    '
-- id: t-005
-  milestone: m4
-  title: Weave real tasks into story questions
-  status: done
-  owner: claude
-  updated: '2026-07-03T10:50:00Z'
-  pr: https://github.com/silasfelinus/kind_robots/pull/76
+- id: t-015
+  milestone: m7
+  title: "Build installable Windows microphone client"
+  status: waiting
+  owner: null
   passes: 0
   stakes: reversible
-  depends_on: t-004
-  note: "Map open HONEYDO todos and needs-human conductor tasks for the chosen project into story beats: the story's questions
-    present the real decision or action in-world. Read-only in this task — surfacing and phrasing only, no writes back to
-    todos or roadmaps yet.\n"
-- id: t-006
-  milestone: m4
-  title: Write story answers back to task progress
-  status: done
-  owner: claude
-  updated: '2026-07-03T19:30:00Z'
-  pr: https://github.com/silasfelinus/kind_robots/pull/79
+  gate_human: false
+  depends_on:
+  - t-013
+  acceptance: >-
+    Choose a maintainable Windows desktop stack, deliver tray app with microphone enumeration, permission and device selection, push-to-talk, connection status, mute, explicit start/stop and typed fallback; test install and uninstall in clean Windows environment. No admin tokens in client or installer.
+
+- id: t-016
+  milestone: m7
+  title: "Implement local wake phrase and speech recognition"
+  status: waiting
+  owner: null
   passes: 0
   stakes: reversible
-  gate_human: true
-  approved_by_human: true
-  depends_on: t-005
-  note: >-
-    Wiring design (projects/serendipity/docs/write-back-design.md, demoed on kind_robots PR #77) approved by Silas in a Claude Code session on 2026-07-03 on his explicit instruction ("update t-006 so we keep moving on it").
+  gate_human: false
+  depends_on:
+  - t-015
+  acceptance: >-
+    Recognize Serendipity followed by task with natural spoken punctuation, case and reasonable pause handling. Opt-in local wake listening, visible listening state, microphone mute and pause; no ambient recording retention or cloud transcription by default. Evaluate local STT and avoid uncoordinated GPU use; test noise, false activations, timeout and no-command handling.
 
-    Full history: projects/serendipity/HISTORY.md#t-006
-- id: t-007
-  milestone: m5
-  title: Polish pass and first full playthrough
-  status: done
-  owner: worker
-  updated: '2026-07-03T13:19:00-07:00'
+- id: t-017
+  milestone: m7
+  title: "Implement spoken answers and conversation turn-taking"
+  status: waiting
+  owner: null
   passes: 0
   stakes: reversible
-  depends_on: t-006
-  note: 'Completed in PR #133. Wrote projects/serendipity/reports/2026-07-03-playthrough-polish.md. Connector-only runtime
-    could not capture live screenshots, so the report includes a screenshot checklist plus a grounded audit of the current
-    source and merged PR trail. Recommended next pass: human/local browser playthrough with screenshots and backend Apply
-    verification.'
-- id: t-008
-  milestone: m3
-  title: Expose the in-flight chat (pending chat id or ref) from kind_robots chatStore for streaming consumers
-  status: done
-  owner: worker
-  updated: '2026-07-18T20:13:13Z'
+  gate_human: false
+  depends_on:
+  - t-014
+  - t-015
+  acceptance: >-
+    Local TTS, selectable available voices, interrupt/cancel, prevent self-trigger from speaker playback, bounded response length, accessible text transcript, retry/error feedback and no claim of success until a receipt exists. Test spoken and typed requests.
+
+- id: t-018
+  milestone: m8
+  title: "Restore existing voice adapters without Alexa"
+  status: waiting
+  owner: null
   passes: 0
   stakes: reversible
-  note: >-
-    FOR SILAS: I claimed this task, read kind_robots stores/chatStore.ts and the current serendipityStore streaming heuristic, and attempted the smallest safe helper file for exposing a pending chat reference.
+  gate_human: false
+  depends_on:
+  - t-014
+  acceptance: >-
+    Revalidate chat/character/Dream, art draft and ArtJob queue, music discovery and safe local playback, project read and front-end control through existing Kind Robots APIs. Use existing local provider/scheduler policy, no implicit paid fallback or duplicate GPU owner. Preserve safe disabled/degraded modes and distinguish stub/draft/queued/done.
 
-    Full history: projects/serendipity/HISTORY.md#t-008
-  claimed_by: claude-conductor-agent-20260718T201310Z
-  claimed_at: '2026-07-18T20:13:13Z'
-- id: t-009
-  milestone: m3
-  title: Author starter LOCATION and GENRE dreams so the theme picker has ingredients
-  status: done
-  owner: worker
-  updated: '2026-07-03T06:16:00-07:00'
+- id: t-019
+  milestone: m8
+  title: "Implement authenticated private task workflows"
+  status: waiting
+  owner: null
   passes: 0
   stakes: reversible
-  note: 'Completed in PR #122. Added projects/serendipity/dreams/starter-ingredients.json with five LOCATION and five GENRE
-    starter Dream ingredients for the theme picker. No live database write or endpoint call was performed.
+  gate_human: false
+  depends_on:
+  - t-018
+  acceptance: >-
+    Map authenticated device/session to the correct user without Alexa or voiceprint authentication; read own tasks, draft project-scoped Todos, preview ambiguity or consequential changes, confirm writes, deduplicate retries, return canonical API/event receipts. Never execute arbitrary shell, bypass human gates, publish, deploy or touch billing, secrets or destructive actions. No direct DB writes.
 
-    '
-- id: t-010
-  milestone: m4
-  title: Surface a session recap at the finale ("what the story learned about your preferences")
-  status: done
-  owner: worker
-  updated: '2026-07-03T14:20:00Z'
+- id: t-020
+  milestone: m8
+  title: "Restore admin Serendipity access in Kind Robots"
+  status: waiting
+  owner: null
   passes: 0
   stakes: reversible
-  pr: https://github.com/silasfelinus/kind_robots/pull/78
-  note: 'Completed in kind_robots PR #78. The Serendipity finale now shows a local session recap titled "What the story learned,"
-    summarizing tone, place, genre, vibe tags, preference clues, and real-world threads held for review. No backend writes,
-    Todo writes, roadmap writes, live deploys, or publishing actions.
+  gate_human: false
+  depends_on:
+  - t-014
+  acceptance: >-
+    Restore existing admin-only Serendipity page from retired navigation into discoverable active Admin surface, update route and placement contracts, voice bridge and Voice Lab documentation without Alexa. Reuse existing store and command guards; secure transport and browser origin boundaries, validate direct navigation, auth and phone/tablet/desktop layout. Restore project presentation through Kind Robots owner path, not projection writes.
 
-    '
-- id: t-011
-  milestone: m5
-  title: Badge and filter Serendipity-created AGENT todos in the Todos surface
-  status: done
-  owner: worker
-  updated: '2026-07-18T20:20:05Z'
+- id: t-021
+  milestone: m9
+  title: "Package Windows installer and Ferngrotto PM2 setup"
+  status: waiting
+  owner: null
   passes: 0
   stakes: reversible
-  note: >-
-    FOR SILAS: I could not apply the actual Kind Robots UI patch because the GitHub connector safety filter blocked creating a worker branch in silasfelinus/kind_robots.
+  gate_human: false
+  depends_on:
+  - t-016
+  - t-017
+  - t-018
+  - t-019
+  - t-020
+  acceptance: >-
+    Package reproducible installable Windows app and versioned release artifact for private testing, idempotent PM2 config for one serendipity-voice process and logon recovery; stop only obsolete Serendipity tunnel when authorized, preserve kr-relay, kr-download, kr-ollama and ComfyUI. No PM2 dump clobber, duplicate listeners, global stop or unauthorized deployment. Document health, port, rollback and secret-presence-only checks.
 
-    Full history: projects/serendipity/HISTORY.md#t-011
-  claimed_by: claude-conductor-agent-20260718T201310Z
-  claimed_at: '2026-07-18T20:20:05Z'
-- id: t-012
-  milestone: m5
-  title: Polish and upgrade Serendipity front-end surface
-  status: cancelled
-  owner:
-  updated: '2026-11-01T12:11:46Z'
+- id: t-022
+  milestone: m9
+  title: "Verify real end-to-end voice flow and deliver handoff"
+  status: waiting
+  owner: null
   passes: 0
   stakes: reversible
-  note: |-
-    UI polish + upgrade for the serendipity front end now that the scaffold page is live at /serendipity. Steps: (1) generate final dashboard-tab art at public/images/dashboard-tabs/scenario/serendipity.webp and tutorial art at public/images/tutorials/scenario/serendipity.webp; (2) add a matching section for 'serendipity' under tutorialChannels.scenario.sections in kind_robots/stores/helpers/tutorialCards.ts; (3) verify the PROJECT Dream liveUrl points at /serendipity (admin can run the Conductor 'Placements' button to backfill channelKey/tabKey/liveUrl); (4) evolve the placeholder scaffold page into the full interactive experience for this project. PROGRESS 2026-07-20 (conductor agent session, kind_robots PR #636 merged squash 650a2c9): step (2) done -- added a 'serendipity' section under tutorialChannels.scenario.sections in stores/helpers/tutorialCards.ts (Stories tutorial channel), resolving via the existing tutorialImage('scenario', 'serendipity') helper with a placeholder fallback until dedicated art lands. Step (4) is effectively covered, not actually a placeholder: components/pages/serendipity-page.vue already implements the full story-weaving loop (LOCATION Dreams, Facets, momentum-driven narrative beats, HONEYDO/needs-human task weaving, Story ledger Apply write-back) per milestones m2/m4/m5 already done. Remaining and kept ready: step (1) dashboard-tab + tutorial .webp art -- confirmed the art-generation relay is still down this session (job 816, queued 2026-07-20T00:14Z, still PENDING/unclaimed 8+ hours later, same as ai-art-academy/t-035's finding); and step (3) the liveUrl/channelKey/tabKey backfill -- confirmed via GET /api/projects that all three are still null for conductorSlug: serendipity, needs an admin Placements click. Verified before merge: eslint clean, prettier clean, full-project npm run test (vue-tsc --noEmit) exit 0. All 3 kind_robots PR checks green (TypeScript, Contract verifiers, GitGuardian). PROGRESS 2026-07-21 (~04:10-04:24 UTC, conductor scheduled agent run, claude-conductor-scheduled-20260721T0410Z): step (3) DONE -- added liveUrl: /serendipity, channelKey: scenario, tabKey: serendipity to project-overrides.yaml (tabKey mirrors the existing 'serendipity' section key under tutorialChannels.scenario.sections) and ran scripts/sync_projects.py; confirmed live via GET /api/projects that the Project row (id=23, conductorSlug: serendipity) now carries all three fields. Step (1) art still blocked, but with an important correction to the prior cycle's recheck heuristic: job 816 showing status DONE (checked this cycle) is STALE evidence -- its updatedAt is 2026-07-20T12:52:34Z, a one-off completion many hours in the past, not proof the relay is online now. Fresh jobs told the real story: queued job 1187 for the dashboard-tab image and it FAILED (connection reset by peer, relay never claimed it); a spot-check of jobs 1180-1186 (all created within the last ~40 minutes of this session) found every one still PENDING/unclaimed. Also queued job 1189 for a newly-added tutorial-art request (kind-robots-serendipity-tutorial-image-9f3a2c1d in art-prompts.yaml, prompt: glowing storybook door at dusk) -- also unclaimed, left pending for whenever the relay next comes online (no code/asset change needed to pick it up later, just a rerun of consume_art_requests.py). Future sessions: recheck a FRESH job's PENDING/claimed status (or queue a new one), not an old job's terminal status, to judge current relay availability. Steps (2) and (4) remain done per the 2026-07-20 cycle. Verified: project-overrides.yaml change is config-only, no schema/db migration; sync_projects.py run showed only serendipity as UPDATED (all other 30 active projects UNCHANGED), so no unintended side effects on other projects' Placements. PROGRESS 2026-07-22 (~04:07-04:20 UTC, conductor scheduled burst session, claude-conductor-burst-20260722T0400Z-serendipity-t012): re-checked relay availability with a sharper probe than prior cycles -- GET /api/art/queue/relay-status now reports a registered agent (Silas-PC, lastSeenAt 2026-07-22T04:03:25Z, engines A1111/COMFY), the first time any cycle this week has seen a non-empty agents list. This is a genuinely new signal (previously: {"agents":[]}), so re-ran consume_art_requests.py --id-prefix kind-robots-serendipity --live for the 3 outstanding serendipity/serendipity-voice image requests. All 3 still failed: job 1336 timed out after 600s still PENDING, jobs 1339/1341 hit connection-reset errors; direct GET on all three job ids afterward confirmed claimedAt: null, claimedBy: null, attempts: 0 -- the agent heartbeats but is not actually claiming queued jobs. Refined finding for future cycles: relay-status showing a registered agent is NOT sufficient evidence the relay is accepting work -- must confirm a freshly queued job transitions out of PENDING/claimedAt:null, not just that an agent is listed. Re-armed to ready (transient/external block, no pass consumed); no kind_robots code touched.
-
-    SUPERSEDED 2026-07-29 (conductor burst-mode cycle): this note's claim that "components/pages/serendipity-page.vue already implements the full story-weaving loop" is no longer true and must not be trusted by a future cycle. kind_robots permanently renamed the entire story-weaving product to Taskmaster (docs/products/storybook-taskmaster-boundary.md; commit 5509ac4 "Complete permanent Taskmaster cutover" renamed serendipity-page.vue -> taskmaster-page.vue and serendipityStore.ts -> taskmasterStore.ts, deleting the old /serendipity route/content). This same morning, kind_robots commit 36a86bf ("refactor: make Serendipity the canonical voice route") reclaimed the freed /serendipity name and route for the unrelated Alexa voice-led surface, which is already correctly tracked under conductor's alexa-integration project. This conductor project is retired in project-overrides.yaml (see its note for the full citation trail); the renamed narrative product now has its own tracking at projects/taskmaster/roadmap.yaml. Do not pick up this task again -- it describes a page that no longer exists in this form.
-
-    CONSISTENCY HOLD 2026-08-29: this project is not active. Re-arm this task to ready if and when the project is explicitly reactivated.
-
-    2026-11-01 PT: cancelled unbuilt — project `serendipity` is retired and Silas approved
-    closing retired projects' open work (2026-11-01 PT). Was `blocked`. Reopen the project
-    to revive it.
-  claimed_by: null
-  claimed_at: null
-  cancelled_reason: project-retired
-goal: Deliver Serendipity as a delightful story-weaving experience that turns project choices and real tasks into 
-  narrative beats without feeling like a chore list.
+  gate_human: false
+  depends_on:
+  - t-021
+  acceptance: >-
+    Run Windows install/restart and actual Ferngrotto microphone-to-wake-to-STT-to-intent-to-task receipt-to-TTS tests, including read-only chat/status, confirmed private Todo, art draft, invalid/unauthorized request, false wake, mute, offline recovery, duplicate prevention and unchanged neighboring PM2 services. Record actual test evidence and remaining physical-access blockers; private handoff only.
