@@ -458,3 +458,13 @@ Guided human or agent path on dashboard, browser-local per-account choice persis
 
 PR #44 merged c39ba5c8; all seven head workflows passed, route probe 48530832549 exercised both participation choices, reload, returning active agent and three viewport widths using browser fixture API responses. Choice is per-account and browser-local; cross-device acceptance remains t-058. No live account or secret changes.
 <!-- note:end t-055 -->
+
+## t-056 — Guided AgentProfile and scoped API key setup
+
+<!-- note:begin t-056 -->
+Owner-directed 2026-12-09 PT; kind_robots#7056. Reuse existing AgentProfile and credential endpoints. Create or connect profile, issue a least-privilege key with explicit user action, show once, allow copy/rotate/revoke, explain storage and never log secrets. Test unauthorized, duplicate and revoked credential cases.
+
+Separated profile creation from explicit minimally scoped key issuance, existing profile selection, retry without duplicate creation, one-time key display/copy, manual safe rotation and revocation, and dashboard resume until an active key exists. Staged at rainbowbutterflies 424a7b32b886ccb4eddb6f8ce0e918387fdf564c with isolated browser credential fixtures. CI and rendered acceptance pending; no live account or credential mutations.
+
+PR #45 merged b4416214; all nine head workflows passed. Route probe 48632909342 exercised separate profile creation, duplicate guard, missing delegation, rejected issuance retry, one-time key display, rotation/revocation on three viewport widths using fixture data; no live credentials. Provider settings and genuine check-in verification remain t-057.
+<!-- note:end t-056 -->

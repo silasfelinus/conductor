@@ -767,7 +767,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -814,7 +814,9 @@ tasks:
       KR worker/deepheart-t047-4f6c9a21 at 6b41eff6031fff0194d60d12bcce6d72c111ce46 targets dead combat turns: in new v6 snapshots only, one guard covers one missing attack and one gold covers one missing guard on room exploration. Preserve full payment, cap, claim surcharge, old snapshots and current gear balance. Existing UI consumes server-provided exchange rates; simulation cap diagnostic follows the revised rate. Regressions verify insufficient funds, new exact payments and old rates. CI and four-format balance pending; partial t-047.
 
       KR #7070 merged f460d87fe5f86d4205e8094e370061f0301f97f0, exact head 71a76eaa17f5d5498274061d6c797a8262b9d4c8, 20 successful checks and one skipped autofix, branch absent. Matrix 48535501970 A/B/C/D all-field dead combat 21.72/22.28/19.12/21.84%, King 47.62/47.38/52.62/43.33%, max wins 77.5/69.17/75.42/71.25%, gear 45.83/63.33/75.42/61.25%, margin .438/.441/.436/.439. Competitive-only dead combat 17.22/17.0/12.59/17.92%, King 70/68/75.5/67%, gear 24.375/46.25/63.125/45.625%. Cap-blocked dead turns 425/629/331/434, residual resources 962/791/841/974. Further tuning required; no deployment verified.
-    updated: '2026-12-10T19:35:00Z'
+
+      KR worker/deepheart-t047-91f3c6a2 at 18604e4841dbb1d8d2e2512389e9730394044a7f permits one ordinary free retirement at the 15-card cap in new previews only, including cards outside the hand. Existing gold charge below cap and once-per-turn ordinary retirement rule remain, as do earned free-trash charges, cap, and older snapshot behavior. Server view supplies actual cost for UI labels. Regressions cover no-gold cap clearance, legacy paid retirement, and no second retirement after refilling. Full CI and matrix pending; partial t-047.
+    updated: '2026-12-10T20:58:00Z'
     owner: worker
     claimed_by: 20261210T193500Z-deepheart-t047-91f3c6a2
     claimed_at: '2026-12-10T19:35:00Z'

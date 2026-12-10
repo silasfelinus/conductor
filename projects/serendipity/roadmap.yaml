@@ -124,11 +124,8 @@ tasks:
 - id: t-018
   milestone: m8
   title: "Restore existing voice adapters independently of Alexa"
-  status: review
-  owner: worker
-  claimed_by: 20261210-serendipity-t018-d4e781
-  claimed_at: '2026-12-10T20:08:42.189Z'
-  updated: '2026-12-10T20:10:07.060Z'
+  status: ready
+  updated: '2026-12-10T20:57:16.348Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -146,6 +143,8 @@ tasks:
     Voice PR #32 merged at 3f337f5ff6897353c4392bbea923b080f14bdbd6; all three checks passed. Confirmed private ArtJob adapter delivered; local chat/character, Dream, and music playback remain. Return partial task to ready.
 
     Partial implementation: optional read-only public Dream context, honest story drafts and unavailable project readouts, no obsolete Alexa snapshots, and runtime-config-bound bounded local music discovery. Commit eff57211a05f253cb548abbd59cff16cd034c3cb. CI pending. Return to ready after merge; local text scheduler integration and actual music playback remain.
+
+    Voice PR #33 merged at 245452faa341a965e38d46be4bee5b585ec438ab; all three checks passed. Public Dream context and configured music discovery delivered. Shared local text integration and actual music playback remain. Return partial task to ready.
 
 - id: t-019
   milestone: m8
