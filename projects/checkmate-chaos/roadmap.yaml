@@ -341,19 +341,19 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Full adversarial game and device QA"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
-    depends_on: [t-010, t-012, t-013, t-016, t-018, t-020, t-023]
+    depends_on: [t-010, t-012, t-013, t-016, t-018, t-023]
     note: >-
-      Exercise complete Classic/960, Constructed, Shared, optional draft, CPU, pass-and-play, live head-to-head and async matches and all story/roguelite runs to outcomes; collection ownership, pack odds, duplicate sale, guest/account boundaries and reward idempotency; puzzles, skins, card catalog, admin comments, saves, notifications, awards, device input and accessibility. Fix material defects and record actual automated/device evidence including final launcher and settings on all device classes; no subjective approval gate.
+      Exercise complete Classic/960, Constructed, Shared, optional draft, CPU, pass-and-play, live head-to-head and async matches and all story/roguelite runs to outcomes; collection ownership, pack odds, duplicate sale, guest/account boundaries and reward idempotency; puzzles, skins, card catalog, admin comments, saves, notifications, awards, device input and accessibility. Fix material defects and record actual automated/device evidence including final launcher and settings on all device classes; no subjective approval gate. Gameplay QA can proceed independently of media delivery (Silas, 2026-12-10 PT); t-020 retains actual media acceptance and t-022 requires both lanes, including a final combined smoke check.
   - id: t-022
     milestone: m6
     title: "Reconcile project and graduate to human playtesting"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-021]
+    depends_on: [t-020, t-021]
     note: >-
       Audit all applicable main-game standard rows, full content/art/QA and projection; verify role-safe Play navigation and approved Project row bootstrap, without exposing unfinished work or publishing without approval. Set playtest/normal and flag/close issue #6555 only after verified finite completion; separate publication/deployment and genuine gates.
   - id: t-023
