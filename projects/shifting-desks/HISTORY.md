@@ -789,3 +789,11 @@ art-failure test (memory cache bypassed the 404 intercept); /^\s*Hire on as / be
 Cypress does not trim regex text. All nine Shifting Desks tsx suites pass. Not pushed;
 the lead merges. Screen-reader/device and comedy review stay playtest observations.
 <!-- note:end t-046 -->
+
+## t-060 — Adopt the shared save and the daily, weekly and evergreen quest board
+
+<!-- note:begin t-060 -->
+Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests. Non-arcade games..." (the message ended there). Not a handoff blocker: it rides as playtest iteration. Shared layer shipped in kind_robots#6361: quest books register in kind_robots utils/quests/registry.ts, games report metrics through stores/questStore.ts `record`, and `<kr-quest-board game="<slug>">` shows today, this week and any time with claimable quest stars. Days and weeks reset at midnight Pacific, weeks on Monday. Prom of Doom and Every Villain Tactics are the reference adoptions. This game's progress lives only in the browser today. Save: list every storage key that holds its progress in utils/gameSaves/registry.ts, call the game save store's `prepare` before the game store loads and `watch` after, and mount `<kr-save-panel>` in its settings; then test a save on one device and a load on another, the device-or-account choice and a backup restore. Quests: write a book of at least four daily, four weekly and five evergreen quests in the game's own voice, report each metric from a real player action exactly once, mount the board on the front screen and add the game to verifyGameSaves and verifyQuests.
+
+kind_robots#7085 merged at 5c5b7af181d72256d315f3af778f61fd928cd4e0 with every latest-head check green. Shared save registration and the Performance Objectives quest board (5 daily, 5 weekly, 7 evergreen) shipped with contract tests; full scope delivered.
+<!-- note:end t-060 -->

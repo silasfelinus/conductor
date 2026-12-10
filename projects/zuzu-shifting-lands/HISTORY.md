@@ -631,3 +631,11 @@ kind_robots #5125-#5144; art 50/52 own cards, 36/39 personal endings; ROUND-16 r
 queued as a playtest-stage update. See projects/zuzu-shifting-lands/READINESS-
 DOSSIER-2026-11-14.md.
 <!-- note:end t-053 -->
+
+## t-055 — Curate and deliver the nine retaken success-outcome paintings
+
+<!-- note:begin t-055 -->
+Silas, 2026-12-04 PT: "submit new art and clear". The 2026-12-04 roadmap/art sync found nine success outcomes whose takes had been rejected three times; they fall back to card paintings and have no file in kind_robots public/shifting-lands/outcomes. Retakes are rendered from projects/zuzu-shifting-lands/art/OUTCOME-RETAKES-2026-12-04.yaml (two takes each, ArtJob 81163-81180, keys shifting-lands-17-outcomes-<outcome>--success-a/-b). The prompts name a few animals with their face features (no crowds, so no human drift) and keep every surface bare and unmarked (no lettering). Run enqueue_art_requests.py --status, curate one keeper per outcome (an animal face on every figure, no text), deliver it to public/shifting-lands/outcomes as the ROUND-12 keepers were, and screenshot each outcome in play. Reroll any outcome with no keeper; do not leave it orphaned.
+
+All nine retaken success-outcome paintings shipped: four retakes and five rerolls in kind_robots#7082 (merged 9c34aa942f902a9e5e7972a717f70247b51a0929), curated in conductor#8641 (merged cd9e869759fdd005b31a03aea7ddc329bfd0c62b). All latest-head checks green.
+<!-- note:end t-055 -->
