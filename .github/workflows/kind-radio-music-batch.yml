@@ -1,17 +1,20 @@
 name: Kind Radio Music Batch
 
-# Owner-requested ACE-Step generation, bounded to one station per run.
-# No paid voice synthesis, retries, recurring schedule or force-render.
+# Finite December catalog drain: fixed station quotas, eight submissions per
+# run, twelve radio songs in flight globally; expires 2026-12-24 UTC.
+# No paid voice synthesis, retries, new content, or force-render.
 on:
   push:
     branches: [main]
     paths:
       - ".github/workflows/kind-radio-music-batch.yml"
       - "scripts/queue_kind_radio_music.py"
+  schedule:
+    - cron: '17,47 * * * *'
   workflow_dispatch:
     inputs:
       station:
-        description: "Canonical generated station ID"
+        description: "Canonical generated station ID or catalog"
         required: true
         default: "kind-fm"
       limit:
@@ -47,9 +50,9 @@ jobs:
       - name: Inventory and submit a bounded music batch
         env:
           KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
-          STATION: ${{ inputs.station || 'kind-fm' }}
-          LIMIT: ${{ inputs.limit || '4' }}
-          APPLY: ${{ github.event_name == 'push' || inputs.apply }}
+          STATION: ${{ inputs.station || 'catalog' }}
+          LIMIT: ${{ inputs.limit || '8' }}
+          APPLY: ${{ github.event_name == 'push' || github.event_name == 'schedule' || inputs.apply }}
         shell: bash
         run: |
           args=(--station "$STATION" --limit "$LIMIT")
