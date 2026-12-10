@@ -230,8 +230,9 @@ def test_remaining_creative_focus_projects_are_active_and_high_priority():
     for slug in focus:
         assert overrides[slug]["status"] == "active", slug
         assert overrides[slug]["priority"] == "high", slug
-    # 2026-12-10 PT: owner-directed reconciliation reopens the outstanding original scope.
-    assert overrides["shifting-desks"]["status"] == "active"
+    # 2026-12-10 PT: owner-directed reconciliation reopened the outstanding original scope;
+    # the same day the verified t-048 finish-line audit handed it back to playtest.
+    assert overrides["shifting-desks"]["status"] == "playtest"
     assert overrides["shifting-desks"]["priority"] == "normal"
     assert overrides["weird-humboldt"]["status"] == "playtest"
     assert overrides["weird-humboldt"]["priority"] == "normal"
