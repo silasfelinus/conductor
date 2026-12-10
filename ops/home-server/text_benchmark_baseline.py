@@ -96,13 +96,28 @@ def summarize_history(history, start, end, limit=MAX_ITEMS):
     }
 
 
+def parse_end(value):
+    """Allow a historical comparison window without guessing a local offset."""
+    try:
+        end = datetime.fromisoformat(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("use an ISO timestamp with UTC offset") from error
+    if end.tzinfo is None or end.utcoffset() is None:
+        raise argparse.ArgumentTypeError("timestamp must include a UTC offset")
+    return end.astimezone(timezone.utc)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hours", type=float, default=1)
+    parser.add_argument("--end", type=parse_end, help="historical ISO timestamp with UTC offset")
     args = parser.parse_args()
     if not 0 < args.hours <= 24:
         parser.error("--hours must be greater than zero and at most 24")
-    end = datetime.now(timezone.utc)
+    now = datetime.now(timezone.utc)
+    end = args.end or now
+    if end > now:
+        parser.error("--end must not be in the future")
     start = end - timedelta(hours=args.hours)
     with urllib.request.urlopen(f"{HISTORY_URL}?max_items={MAX_ITEMS}", timeout=15) as response:
         history = json.load(response)

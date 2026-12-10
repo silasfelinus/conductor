@@ -1,11 +1,11 @@
 # Ferngrotto baseline and first Ollama handoff
 
-Evidence date: 2026-12-09 Pacific. Owner-executed terminal checks; [master issue receipt](https://github.com/silasfelinus/kind_robots/issues/7009#issuecomment-7571516256). This is partial t-010 evidence, not a completed comparative benchmark.
+Evidence date: 2026-12-09 Pacific. Owner-executed terminal checks; [master issue receipt](https://github.com/silasfelinus/kind_robots/issues/7009#issuecomment-7571516256). This records t-010 host evidence, not a completed comparative benchmark.
 
 ## Inventory
 
 - Windows 11, RTX 3060 12 GiB, driver 610.88/CUDA 13.3, approximately 24 GB host RAM. Last disk free: C: 103.87 GiB, D: 187.84 GiB.
-- Existing ComfyUI D:/comfy/comfy-fast on loopback 8188. Observed custom nodes ComfyUI-GGUF and cg-prompt-info; neither observation proves a standalone LLM execution backend. Do not install experimental dependencies in this environment.
+- Existing ComfyUI 0.39.0 (confirmed through /system_stats), D:/comfy/comfy-fast on loopback 8188. Observed custom nodes ComfyUI-GGUF and cg-prompt-info; neither observation proves a standalone LLM execution backend. Do not install experimental dependencies in this environment.
 - Native Ollama 0.24.0, D:/ollama/ollama.exe, loopback 11434, D:/ollama/models. Qwen3-4B-Instruct-2507 GGUF Q4_K_M (Ollama short ID 1bc53942a758; full GGUF digest still to record). Model store measured 2,497,283,313 bytes including metadata.
 - Ubuntu WSL Ollama disabled. Original model store copied and diff-verified before removal by owner; Windows model list still succeeds. No WSL disk compaction necessary.
 - PM2 services: comfyui, hss-cms, kr-download, kr-lora-train, kr-relay, kr-ollama. Native server PID matched PM2 and TCP port owner. Process list saved; reboot persistence untested. Keep all secrets out of reports.
@@ -24,7 +24,7 @@ Evidence date: 2026-12-09 Pacific. Owner-executed terminal checks; [master issue
 | After Ollama unload | 10593 MiB free VRAM; no loaded model in ollama ps |
 | Return to art | Relay and LoRA workers online; Comfy queue subsequently showed a running render |
 
-The response reached the 256-token cap. The sample is coherent but incomplete; response versus thinking field attribution was not captured in the terminal excerpt. No quality conclusion, warm speed, peak memory, end-to-end completed ArtJob throughput, or second engine results are established.
+The response reached the 256-token cap. The sample is coherent but incomplete; response versus thinking field attribution was not captured in the terminal excerpt. No quality conclusion, warm speed, peak memory, or second engine results are established. The subsequent delivery sample below supplies observed end-to-end art cadence.
 
 ## Reproducible read-only art baseline
 
@@ -42,6 +42,39 @@ Choose an explicit owner-authorized window; do not interrupt an active render or
 
 Use a bounded keep_alive=0 request until a shared GPU lease is implemented. Verify no loaded Ollama model before restoring the prior worker/queue state; do not blindly resume a pre-existing pause. If unload or health fails, preserve the pause and diagnose instead of starting competing GPU work. Do not delete models, restart unrelated services, expose endpoints, or alter live Comfy dependencies. Verify a real delivered art completion when resuming. This manual procedure is not a substitute for t-014/t-017 automated arbitration.
 
-## Remaining t-010 acceptance evidence
+## Owner-executed follow-up: actual relay delivery cadence
 
-Actual timed art-only throughput and delivery corroboration, exact installed Comfy version and verified observation-window coverage. The host inventory and first manual transition are recorded; keep the task open until those missing checks are satisfied.
+On 2026-12-09 PT, the owner fetched main and ran the merged collector without changing the worktree. ComfyUI reported version 0.39.0. The collector window was 17:58:26–18:58:26 PT (01:58:26–02:58:26 UTC on Dec 10). It returned 200 history entries, cap reached, older start evidence present, zero missing terminal timestamps and zero completions in that interval. It correctly returned null for throughput. This later window cannot measure the earlier active delivery burst.
+
+The same host's kr-relay log supplied 15 successful image delivery receipts, ArtJobs 82130–82144 / ArtImages 288428–288442. The contiguous post-handoff burst was:
+
+| Pacific time | ArtJob | ArtImage |
+| --- | --- | --- |
+| 17:19:17 | 82133 | 288431 |
+| 17:21:27 | 82134 | 288432 |
+| 17:23:09 | 82135 | 288433 |
+| 17:25:22 | 82136 | 288434 |
+| 17:26:48 | 82137 | 288435 |
+| 17:28:45 | 82138 | 288436 |
+| 17:30:20 | 82139 | 288437 |
+| 17:32:29 | 82140 | 288438 |
+| 17:34:36 | 82141 | 288439 |
+| 17:36:44 | 82142 | 288440 |
+| 17:38:20 | 82143 | 288441 |
+| 17:40:21 | 82144 | 288442 |
+
+12 delivered images, 11 inter-completion intervals over 1,264 seconds; mean 114.91 seconds, median 121 seconds, observed delivery cadence 31.33 images/hour (11 * 3600 / 1264). This is an extrapolated active-burst rate, not an observed full-hour total. The earlier 82130–82132 completed at 16:51:57, 16:53:26 and 16:55:33; do not combine the intervening gap with the active burst.
+
+The log proves successful relay completion receipts, not uninterrupted GPU exclusivity. The same output included historical missing relay_media_agent.py and a LoRA-import Z:/ network error, without timestamps for those errors. Main contains the wrapper; a fetch alone does not update the host's worktree. Check current file and service status before attributing those errors to the current process or restarting anything.
+
+Use an explicit historical window for engine-side comparison:
+
+```powershell
+python ops/home-server/text_benchmark_baseline.py --hours 0.4 --end 2026-12-09T17:41:00-08:00
+```
+
+This targets 17:17–17:41 PT. History retention or restart may prevent matching it, so do not claim measured execution rate from a null result.
+
+## Remaining t-010 evidence
+
+The host inventory, version, measured delivery cadence and successful image receipts are now available. Independent confirmation that the active burst was free of text generation/LoRA training and a same-window engine sample remain outstanding. Treat the 31.33/hour figure as a provisional delivery reference until those checks are recorded; do not label it a controlled exclusive-GPU benchmark. No live service mutation was performed.
