@@ -302,11 +302,8 @@ tasks:
   - id: t-016
     milestone: m3
     title: "Checkmate Chaos stations on air (5)"
-    status: review
-    owner: worker
-    claimed_by: 20261210T082500Z-kind-radio-t016-doomed-297af3
-    claimed_at: '2026-12-10T08:25:00Z'
-    updated: '2026-12-10T08:25:00Z'
+    status: ready
+    updated: '2026-12-10T08:51:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -330,6 +327,8 @@ tasks:
       KR #7047 merged at 3c6401f0; eight implementation workflows passed at 222fb1e7. Draft Day source complete (8 songs, 6 programmes, 6 formats). The Doomed Run and rendering/playback remain.
 
       The Doomed Run authored eight original power-metal and bardic-folk songs and five Bard of Bad Odds broadcasts across five formats. Added regression assertions for all five Checkmate Chaos station quotas, plus chorus and host checks. After green merge return to ready for rendering and playback only; all Checkmate Chaos source catalogs complete.
+
+      KR #7059 merged at b272415a after all eight implementation checks passed at 7027c1a7. All five Checkmate Chaos catalogs meet source quotas; actual rendering and playback remain.
   - id: t-017
     milestone: m4
     lane: qa
@@ -367,7 +366,7 @@ tasks:
   - id: t-019
     milestone: m3
     title: "Bring all six Slime City stations to the shared on-air standard"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T085100Z-kind-radio-t019-purr-9fa361
     claimed_at: '2026-12-10T08:51:00Z'
@@ -397,6 +396,8 @@ tasks:
       Foundry Union Radio authored six original rap-rock, grunge and folk-rock songs and two Forewoman Rivet broadcasts (talk and station ident), preserving both original songs and programmes. Source meets 8/4/4 formats. Added regression assertions for quotas and every station slug. After green merge return to ready for Purr FM and actual rendering/playback.
 
       KR #7053 verified merged after eight implementation checks passed at 4f23c788. Foundry Union source complete (8 songs, 4 programmes, 4 formats). Purr FM and rendering/playback remain.
+
+      Purr FM authored six original pop-punk/new-wave songs and two Calico Nine broadcasts, preserving both original songs and programmes. Source meets 8/4/4. Added Purr slug checks and universal source quota assertions for all 30 generated stations. After green merge return to ready for production rendering and actual playback only; authoring complete.
   - id: t-020
     milestone: m2
     title: "Verify station readiness independently of a single finished track"

@@ -274,26 +274,26 @@ tasks:
 - id: t-012
   milestone: m4
   title: 'Prepare isolated ComfyUI LLM benchmark backend on local D:'
-  status: review
-  owner: worker
-  claimed_by: 20261210T0802Z-text-generation-t012-c8e4
-  claimed_at: '2026-12-10T08:26:05.855Z'
-  updated: '2026-12-10T08:27:27.245Z'
+  status: ready
+  updated: '2026-12-10T08:58:17.477Z'
   passes: 0
   stakes: reversible
   gate_human: false
   acceptance: >-
     Audit existing nodes and select a maintained GGUF-compatible backend; pin versions and stage under D: in an isolated test environment without altering live ComfyUI dependencies. Verify text, structured output, model release and rollback; do not activate a competing GPU consumer. Stage and test offline first; real GPU verification requires the t-010 baseline and an authorized exclusive maintenance window.
-  note: 'Candidate ComfyUI llama.cpp Suite 0.4.0 pinned to f330463e2d077707b73082c7717dd23803ff5f58, upstream Windows reference Comfy 0.41.0/Python 3.13.7/llama.cpp b9957. Added isolated D: manifest, read-only presence preflight, guard tests and acceptance/rollback runbook. Partial scope: exact core/artifact hashes, dependency lock, physical staging and actual text/JSON/release verification remain; no live host changes.'
+  note: |-
+    Candidate ComfyUI llama.cpp Suite 0.4.0 pinned to f330463e2d077707b73082c7717dd23803ff5f58, upstream Windows reference Comfy 0.41.0/Python 3.13.7/llama.cpp b9957. Added isolated D: manifest, read-only presence preflight, guard tests and acceptance/rollback runbook. Partial scope: exact core/artifact hashes, dependency lock, physical staging and actual text/JSON/release verification remain; no live host changes.
+
+    conductor#8624 merged 40151bc79595eab306ae032558e4e6437c4f9ef2; all 21 exact-head checks passed. Isolated candidate configuration and offline preflight are delivered; physical staging, dependency locks, text/JSON and GPU release verification remain. No host activation.
 
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210T0859Z-text-generation-t013-f4d2
   claimed_at: '2026-12-10T08:58:26.651Z'
-  updated: '2026-12-10T08:58:26.651Z'
+  updated: '2026-12-10T08:59:53.899Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -303,6 +303,8 @@ tasks:
     Implemented verified local GGUF staging primitive with immutable source manifest, closed HTTPS redirects, 10 GiB disk reserve, size/header/SHA checks, digest deduplication and no-overwrite atomic publication. Tests cover success, corruption, size, disk, redirects and concurrency. Partial scope: no new claims, admin UI, catalog schema, Ollama library pulls or live activation yet. Return to ready after merge.
 
     conductor#8620 merged db65210b97328f557184880cfd39917c131e28b6 after all 21 latest-head checks passed. Verified GGUF staging on main; partial scope, remaining Resource taxonomy, claim compatibility, admin and Ollama pull/import.
+
+    Kind Robots implementation slice on worker/text-generation-t013-f4d2: additive LANGUAGE_MODEL enum migration for Resource and DownloadRequest, existing art claim allowlist on stale reaper, selection and CAS, generic Resource create and patch rejection until verified import, taxonomy regression checks. No language-model enqueue or new claim path enabled. Return to ready after merge; admin discovery, validated manifest persistence, worker capability and engine import remain.
 
 - id: t-014
   milestone: m4

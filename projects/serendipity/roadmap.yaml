@@ -85,11 +85,11 @@ tasks:
 - id: t-016
   milestone: m7
   title: "Implement local wake phrase and speech recognition"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210-serendipity-t016-8b3d51
   claimed_at: '2026-12-10T08:58:31.780Z'
-  updated: '2026-12-10T08:58:31.780Z'
+  updated: '2026-12-10T09:01:04.069Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -97,6 +97,7 @@ tasks:
   - t-015
   acceptance: >-
     Recognize Serendipity followed by task with natural spoken punctuation, case and reasonable pause handling. Opt-in local wake listening, visible listening state, microphone mute and pause; no ambient recording retention or cloud transcription by default. Evaluate local STT and avoid uncoordinated GPU use; test noise, false activations, timeout and no-command handling.
+  note: 'Opt-in selected-microphone wake listener, bounded CPU-only SAPI recognition, exact wake prefix and six-second follow-up gate, conservative confidence, silence segmentation, cancellation, and optional one-shot auto-route prepared in serendipity-voice commit cb15c9aa11c654b47d37a30f0155ca17708f1703. Synthetic PCM and phrase tests added. Windows CI and real hardware evidence remain pending; t-022 covers hardware.'
 
 - id: t-017
   milestone: m7
@@ -115,11 +116,8 @@ tasks:
 - id: t-018
   milestone: m8
   title: "Restore existing voice adapters independently of Alexa"
-  status: review
-  owner: worker
-  claimed_by: 20261210-serendipity-t018-49cfe2
-  claimed_at: '2026-12-10T08:25:14.152Z'
-  updated: '2026-12-10T08:26:53.124Z'
+  status: ready
+  updated: '2026-12-10T08:58:38.832Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -127,7 +125,10 @@ tasks:
   - t-014
   acceptance: >-
     Revalidate chat/character/Dream, art draft and ArtJob queue, music discovery and safe local playback, project read and front-end control through existing Kind Robots APIs. Use existing local provider/scheduler policy, no implicit paid fallback or duplicate GPU owner. Preserve safe disabled/degraded modes and distinguish stub/draft/queued/done.
-  note: 'Partial implementation: restored optional read-only public Conductor projection adapter with current goal/source/sync fields, no false gate claims, degraded state and HTTP auth/replay tests. Commit f5c20d2bd8f374a2f44c521e56cf0175e913698c. Chat/character, Dream, durable art queue, music playback and scoped auth remain open; return task to ready after this PR merges, not done.'
+  note: |-
+    Partial implementation: restored optional read-only public Conductor projection adapter with current goal/source/sync fields, no false gate claims, degraded state and HTTP auth/replay tests. Commit f5c20d2bd8f374a2f44c521e56cf0175e913698c. Chat/character, Dream, durable art queue, music playback and scoped auth remain open; return task to ready after this PR merges, not done.
+
+    PR #29 merged at 710c93b2c9a5c86e313f386664d865a87d117bd7; all three checks passed. Public project read adapter delivered. Chat/character, Dream, durable art queue, local playback and receipt handling remain open; partial task returned to ready.
 
 - id: t-019
   milestone: m8

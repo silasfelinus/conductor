@@ -749,7 +749,7 @@ tasks:
   - id: t-046
     milestone: m8
     title: "Playtest harness for v6: CPU playstyles and crew formats against fun targets"
-    status: review
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-038]
@@ -772,10 +772,9 @@ tasks:
       KR #7035 merged 33f308f414927f0cc401b896cb4672a54d7f866e at exact head ec6c1cdbc88fd26157d9ab56312f2cceafd886cf: 19 successful checks including prune, one skipped autofix; branch absent. Matrix 48473983542 classified 6743 of 8262 dead turns as residual resource shortages, 1375 cap, 144 no-front; gear against combat strategies usually 0-2 wins per 20. Diagnostic implementation complete, acceptance targets still unmet. Follow up to count guard-backed combat in cap classification and separate deliberately weak control strategies from the competitive field without altering original target metrics. No deployment verified.
 
       KR worker/deepheart-t046-2ac9f3e1 at 018b872725f661c67db0b4f2b4cc381df2a6b410 updates cap diagnostics to include guard-backed affordability, reports five competitive styles separately from buyer and random controls with weighted rates, and asserts population, match, win and turn totals. Original seven-style metrics and target thresholds untouched. Full CI and matrix pending. Partial t-046.
-    updated: '2026-12-10T07:32:00Z'
-    owner: worker
-    claimed_by: 20261210T072700Z-deepheart-t046-2ac9f3e1
-    claimed_at: '2026-12-10T07:27:00Z'
+
+      KR #7057 merged 14997073bb80871358009895bcbd5888c0601f85 at exact head 00efffe23da2eb088de90f2f2b519df2f1acdd38; 19 successful checks including prune, one skipped autofix. Matrix 48499256456 competitive A/B/C/D: gear 3.75/6.875/19.375/11.25%, King 62/66/66/63%, lead changes 2.25/2.245/2.535/2.595, margin .381/.355/.342/.347, dead fights 26.01/20.48/19.42/23.09%. Original acceptance metrics remain unchanged; further game tuning required. No deployment verified.
+    updated: '2026-12-10T08:58:00Z'
 
   - id: t-047
     milestone: m8
