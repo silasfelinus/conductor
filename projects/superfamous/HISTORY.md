@@ -481,3 +481,32 @@ KR worker/superfamous-t-007-65b9e2af head e61b97bbea63d5fcdc1537cd038e5393909dbe
 
 KR #7026 merged f9ea934b00170624713ce8e58b545a7c92bcd355 after all nine latest-head da69a84dfba006fab702b304ba44e7352f6ff751 premerge workflows completed successfully; branch janitor 48457344091 passed. Browser matrix 48454708642 verifies responsive full matches, public noncompetitive scheme space, online bid privacy and replay; Legacy team medallion integrated. Design closure: seven competitive locations retained with eighth visual scheme space; no new competitive lanes approved. Remaining experimental rules comparisons t-006, delivery/device QA t-024. No physical device or authenticated raster verification claimed.
 <!-- note:end t-007 -->
+
+## t-027 — Generate the splash and front-end art
+
+<!-- note:begin t-027 -->
+Owner authorizes prototype art submission now: reuse completed front-end ledger and bind its ArtImages to the actual front end; PROTOTYPE-UI-ROUND-1.yaml supplies 28 new board/location/icon assets. Verify delivery and visible screen.
+Round authored 2026-12-03 PT as art/FRONT-END-ROUND-1.yaml (13 subjects, auto_submit); nothing is rendered, curated or bound yet. Owner-directed 2026-12-03 PT. A small ComfyUI round on the Krea 2 lane for the title splash (Hollywood-style skyline with the SUPERFAMOUS hillside sign, painterly human heroes, Art Deco), the navigation and highlights card, and a plate for each front-end entry. Queueing is not delivery: curate, then bind delivered images in place of the placeholders. This is front-end art only, not the production card catalogue.
+
+Partial: wired all 13 existing front-end ArtImage receipt IDs into the authenticated private-image loader, with splash, avatar, menu and plan bindings, decoded-image fallback and object URL cleanup. No publication or visibility mutation. New prototype UI art, highlight/tutorial surface integration, live delivery and device QA remain; return to ready after merge, not done.
+
+Kind Robots #6517 merged with green contract/type/format checks. Existing front-end receipt binding done; new UI kit delivery, highlight/tutorial integration and visual QA remain.
+
+Owner 2026-12-04 PT explicitly supersedes the profile-style title screen: one non-scrolling image-led game launcher, Versus, Settings, Achievements, and multi-stage instructions in the shared tutorial sidebar. Preserve game and admin data; no playboard fragments on title.
+
+Owner-directed launcher replacement: one full-stage splash, bottom Versus/Settings/Achievements controls, admin-only link, seven stages in the existing shared tutorial sidebar, old profile/role previews moved to admin. No generated mockup used, no save or match changes. Branch worker/superfamous-t-027-launcher-6c8a; partial scope, return to ready after green merge pending device QA and remaining artwork.
+2026-12-04 PT roadmap/art sync: PROTOTYPE-UI-ROUND-1 is fully rendered: 28 prototype
+board, location and icon images (285899-285926). None is bound in kind_robots yet. Watch
+the key mismatches against locations.ts: the ledger has fight-villain and night-patrol
+where the code has villain and patrol.
+
+Kind Robots #6530 merged; exact-head TypeScript, contract shards, layout and navigation passed. Launcher and tutorial replaced; remaining rendered asset integration and device QA continue.
+
+Partial: mapped all 28 completed UI ledger images to stable board keys, authenticated lazy loading and admin gallery, current tabletop playmat/resources/stat art, and reusable seven-location city board with threat and allocation display. New board not yet mounted in Versus; role/alignment assets await that integration, final art and device QA remain. Return to ready after green merge, not done.
+
+KR #6551 merged with exact-head green checks, city board mounted by #6563. Remaining role art bindings, full delivered art, and device verification remain; return ready.
+
+KR worker/superfamous-t-027-81e4a9f2 head 81db5e12022ad2730bd9f254a0675a8204f9c939 binds the remaining delivered sidekick/love/nemesis/team/Grand Villain role icons and hero/villain alignment pieces to actual local, Legacy and online tabletop surfaces. Board artwork loaded before controls, Legacy team medallion included in active token load. Existing text remains accessible if private images cannot load. Contract asserts bindings. CI pending; no actual raster-byte verification claimed. Close front-end art integration after green merge; full authenticated delivery audit t-024 and remaining production form artwork t-021.
+
+KR #7040 merged 58938169c8c775a45b957e58bc89214912f3a141; all nine exact-head a5084122b73be9551703b2094773ab706b5c95c5 workflows completed successfully, including browser and contract tests. Completes front-end art binding scope: existing 13 launcher illustrations and 28 board assets have render receipts and runtime bindings, including remaining five roles and two alignment icons. Full authenticated raster decode/delivery audit remains t-024; production form art t-021. No new renders, visibility changes or production writes. No actual live pixel verification claimed.
+<!-- note:end t-027 -->

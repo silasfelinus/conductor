@@ -58,7 +58,7 @@ milestones:
   - id: m7
     title: "Front end, navigation, admin deck console and the playable Versus build (owner-directed 2026-12-03)"
     weight: 15
-    status: in-progress
+    status: done
 tasks:
   - id: t-001
     milestone: m1
@@ -130,7 +130,7 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Run the bot simulation, tune and report"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T060500Z-superfamous-t006-3ab74e91
     claimed_at: '2026-12-10T06:05:00Z'
@@ -167,7 +167,9 @@ tasks:
       KR worker/superfamous-t-006-ef9a7b31 head 7d6d3f64a4781d36137fad43dd0ea94baceafc28 adds headless fixed-two, one-per-seat distributed, concentrated threat pools and persistent Doom (bounded occupied/neglected pressure, slower recovery, hijack does not reduce Doom) isolated from default edition-8 live rules. Rotating deterministic distribution tests; existing simulation contract exercises variants. Targeted evidence workflow schedules 108000 full matches across nine variants and 2/3/4 seats, including baseline, bid breadth and unused-token-credit comparison. CI/evidence pending; no numerical results or rule adoption claimed. Full credit removal, role-slot and competitive board-size comparison remain distinct unanswered experiments. Return ready pending result analysis, then reconcile finite scope without adding live features.
 
       KR #7030 merged 64b2352d38814f2cf59500c24259aa52ce908596 with ten exact-head workflows green and janitor success. Conductor #8615 merged 5d461cda01e7cf2d3bc75d6a17c42cdaae66d91a; CI/security passed and handoff template failure superseded by successful reruns. 108000 matches, 27 raw cells preserved; all four-seat villain-first counts zero. Retain edition-8 defaults. Focused pools increase contribution surplus. Return ready for bounded finale accounting comparisons and remaining structural experiment decisions; no final balance claim.
-    updated: '2026-12-10T06:05:00Z'
+
+      KR worker/superfamous-t-006-3ab74e91 head deb4a85ea0d77cb0bf61c291faf32313aeb593e9 compares per-seat capped contribution, diminishing returns and recent contribution (decay each round, one point per successful threat clearing, two for foil and none for hijack), preserving lifetime contribution and default rules. Eight matched variants, 96000 full matches scheduled across 2/3/4 seats; raw career and effective finale contribution totals separately recorded. Added deterministic reducer tests. CI/evidence pending. No rule adoption or result claimed. Return ready for report and remaining structural scope unless actual evidence supports closure.
+    updated: '2026-12-10T06:07:30Z'
   - id: t-007
     milestone: m3
     title: "Design the one-screen tabletop for desktop, tablet and phone"
@@ -470,36 +472,16 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Generate the splash and front-end art"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261210T043800Z-superfamous-t027-81e4a9f2
     claimed_at: '2026-12-10T04:38:00Z'
     passes: 0
     stakes: reversible
-    note: |-
-      Owner authorizes prototype art submission now: reuse completed front-end ledger and bind its ArtImages to the actual front end; PROTOTYPE-UI-ROUND-1.yaml supplies 28 new board/location/icon assets. Verify delivery and visible screen.
-      Round authored 2026-12-03 PT as art/FRONT-END-ROUND-1.yaml (13 subjects, auto_submit); nothing is rendered, curated or bound yet. Owner-directed 2026-12-03 PT. A small ComfyUI round on the Krea 2 lane for the title splash (Hollywood-style skyline with the SUPERFAMOUS hillside sign, painterly human heroes, Art Deco), the navigation and highlights card, and a plate for each front-end entry. Queueing is not delivery: curate, then bind delivered images in place of the placeholders. This is front-end art only, not the production card catalogue.
+    note: >-
+      Owner authorizes prototype art submission now: reuse completed front-end ledger and bind its ArtImages to the actual front end; PROTOTYPE-UI-ROUND-1.yaml supplies 28 new board/location/icon assets.
 
-      Partial: wired all 13 existing front-end ArtImage receipt IDs into the authenticated private-image loader, with splash, avatar, menu and plan bindings, decoded-image fallback and object URL cleanup. No publication or visibility mutation. New prototype UI art, highlight/tutorial surface integration, live delivery and device QA remain; return to ready after merge, not done.
-
-      Kind Robots #6517 merged with green contract/type/format checks. Existing front-end receipt binding done; new UI kit delivery, highlight/tutorial integration and visual QA remain.
-
-      Owner 2026-12-04 PT explicitly supersedes the profile-style title screen: one non-scrolling image-led game launcher, Versus, Settings, Achievements, and multi-stage instructions in the shared tutorial sidebar. Preserve game and admin data; no playboard fragments on title.
-
-      Owner-directed launcher replacement: one full-stage splash, bottom Versus/Settings/Achievements controls, admin-only link, seven stages in the existing shared tutorial sidebar, old profile/role previews moved to admin. No generated mockup used, no save or match changes. Branch worker/superfamous-t-027-launcher-6c8a; partial scope, return to ready after green merge pending device QA and remaining artwork.
-      2026-12-04 PT roadmap/art sync: PROTOTYPE-UI-ROUND-1 is fully rendered: 28 prototype
-      board, location and icon images (285899-285926). None is bound in kind_robots yet. Watch
-      the key mismatches against locations.ts: the ledger has fight-villain and night-patrol
-      where the code has villain and patrol.
-
-      Kind Robots #6530 merged; exact-head TypeScript, contract shards, layout and navigation passed. Launcher and tutorial replaced; remaining rendered asset integration and device QA continue.
-
-      Partial: mapped all 28 completed UI ledger images to stable board keys, authenticated lazy loading and admin gallery, current tabletop playmat/resources/stat art, and reusable seven-location city board with threat and allocation display. New board not yet mounted in Versus; role/alignment assets await that integration, final art and device QA remain. Return to ready after green merge, not done.
-
-      KR #6551 merged with exact-head green checks, city board mounted by #6563. Remaining role art bindings, full delivered art, and device verification remain; return ready.
-
-      KR worker/superfamous-t-027-81e4a9f2 head 81db5e12022ad2730bd9f254a0675a8204f9c939 binds the remaining delivered sidekick/love/nemesis/team/Grand Villain role icons and hero/villain alignment pieces to actual local, Legacy and online tabletop surfaces. Board artwork loaded before controls, Legacy team medallion included in active token load. Existing text remains accessible if private images cannot load. Contract asserts bindings. CI pending; no actual raster-byte verification claimed. Close front-end art integration after green merge; full authenticated delivery audit t-024 and remaining production form artwork t-021.
-    updated: '2026-12-10T04:40:00Z'
+      Full history: projects/superfamous/HISTORY.md#t-027
+    updated: '2026-12-10T06:04:10Z'
   - id: t-028
     milestone: m7
     title: "Build the admin NPC deck console"

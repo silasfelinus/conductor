@@ -257,16 +257,19 @@ tasks:
 - id: t-011
   milestone: m4
   title: 'Prepare isolated Ollama setup on local D:'
-  status: claimed
-  owner: worker
+  status: done
   claimed_by: 20261210T0605Z-text-generation-t011-d5f1
   claimed_at: '2026-12-10T06:05:02.328Z'
-  updated: '2026-12-10T06:05:02.328Z'
+  updated: '2026-12-10T06:05:12.901Z'
   passes: 0
   stakes: reversible
   gate_human: false
   acceptance: >-
     Idempotent documented Windows setup under D:/ollama; OLLAMA_MODELS on D:, private endpoint, one parallel request and one loaded model; health and unload tests. Preserve existing models and services. Machine-local execution only when authorized and reachable; no new inference until baseline and exclusive GPU ownership are verified. Existing owner-observed health and unload receipts may be reused.
+  note: >-
+    Full setup scope delivered by conductor#8617 (merge d3686a11a709eb4ddd01ea19f3eed6fbb0c5410c, all 24 exact-head checks passed, branch removed).
+
+    Full history: projects/text-generation/HISTORY.md#t-011
 
 - id: t-012
   milestone: m4

@@ -86,3 +86,9 @@ What unblocks when you do: nothing else is waiting on this -- it's the project's
 GATE TRIAGE 2026-09-30 (session 20260930T0600Z-gate-triage, requested by Silas in session): Legitimate: a look/feel or play verdict that only Silas can give.
 APPROVED by silasfelinus in session (session 20260930T0600Z-gate-triage, Claude Code, 2026-09-30; recorded under CONTROL.md's human gate clearance rule): The text-generation product surfaces are accepted. Project flipped to finished in project-overrides.yaml.
 <!-- note:end t-009 -->
+
+## t-011 — Prepare isolated Ollama setup on local D:
+
+<!-- note:begin t-011 -->
+Full setup scope delivered by conductor#8617 (merge d3686a11a709eb4ddd01ea19f3eed6fbb0c5410c, all 24 exact-head checks passed, branch removed). Native D:/ollama service and local models were owner-verified: PID 56828 matched port and PM2, explicit serve args, private loopback, serial model/request config, 4096 context, keep-alive 0, model list, first GPU inference and successful unload; PM2 save succeeded and the same PID remained online three hours later. Standalone reference config, idempotent restore procedure, read-only smoke checker and regression test are on main. New smoke script not separately run on host; equivalent checks already supplied by owner. Reboot persistence remains for mixed-load QA. No new inference or service changes.
+<!-- note:end t-011 -->

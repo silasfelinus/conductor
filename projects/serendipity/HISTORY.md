@@ -28,3 +28,11 @@ IMPLEMENTED 2026-07-18 (conductor Agent session, full git+GitHub MCP patch acces
 FOR SILAS: I could not apply the actual Kind Robots UI patch because the GitHub connector safety filter blocked creating a worker branch in silasfelinus/kind_robots. I preserved the intended implementation at projects/serendipity/docs/t-011-serendipity-agent-todo-badge-filter.md. It explains the exact todoStore helpers, conductor-page.vue Story tab/filter, todo card badge, Serendipity metadata tweak, and verification checklist. TO APPROVE: apply that patch in a local-code/Claude session with kind_robots patch access, then set this task back to ready or done depending on whether you want another Worker pass. This is a soft tooling block; no live data, deploys, or roadmap YAML outside conductor were changed.
 IMPLEMENTED 2026-07-18 (conductor Agent session, full git+GitHub MCP patch access): applied the preserved patch essentially as drafted in kind_robots PR #440 (branch claude/vigilant-edison-3a4jpp) -- isSerendipityAgentTodo/serendipityAgentTodos/regularAgentTodos added to todoStore, the story-decision createTodo call now sets icon kind-icon:sparkles, and conductor-page.vue gained the Story tab + card badge (badge shown in all filters, not just non-OPEN, per this note's own verification checklist item 4). vue-tsc and eslint both clean. PR also carries t-008's implementation on the same branch. TO APPROVE: merge PR #440 once CI is green.
 <!-- note:end t-011 -->
+
+## t-013 — Audit voice runtime and Ferngrotto topology
+
+<!-- note:begin t-013 -->
+Source audit and read-only Ferngrotto preflight prepared on worker/serendipity-t013-82cf. Host observations not collected; Windows syntax and roadmap CI pending. Actual interactive device and PM2 verification remain for t-021/t-022.
+
+Conductor PR #8616 merged, all 23 check runs successful including Windows PowerShell syntax. Source audit and read-only preflight delivered; physical host observations explicitly unverified and assigned to existing t-021/t-022. No production services touched.
+<!-- note:end t-013 -->
