@@ -510,3 +510,27 @@ KR worker/superfamous-t-027-81e4a9f2 head 81db5e12022ad2730bd9f254a0675a8204f9c9
 
 KR #7040 merged 58938169c8c775a45b957e58bc89214912f3a141; all nine exact-head a5084122b73be9551703b2094773ab706b5c95c5 workflows completed successfully, including browser and contract tests. Completes front-end art binding scope: existing 13 launcher illustrations and 28 board assets have render receipts and runtime bindings, including remaining five roles and two alignment icons. Full authenticated raster decode/delivery audit remains t-024; production form art t-021. No new renders, visibility changes or production writes. No actual live pixel verification claimed.
 <!-- note:end t-027 -->
+
+## t-022 — Tabletop animation, audio and the title front end
+
+<!-- note:begin t-022 -->
+Show a threat occupying the actual illustrated activity space, lock and repair countdown when temporarily destroyed, a satisfying defeat/restoration reveal, with accessible text and reduced-motion support.
+LATEST: alignment change is a comic-book event at round end, personal skin/cherubs/devils, hero/villain power faces and relationship presentation, audio/animation and clear summary. Respect reduced motion; no mass art before gate.
+Animations for drafting, placing tokens, revealing bids, showdowns, power discovery, NPC recruitment and psychic reads that stay inside the board instead of opening screens. An illustrated title and front end with Play, Legacy, Scrapbook and Settings, original or rights-safe music and cues, and one unified entry in Kind Robots navigation once the owner approves a public route.
+
+KR worker/superfamous-t-022-63f9b284 head 6f27a38d adds three original synthesized music loops and nine cue definitions, using the shared arcade sound engine. Title/table/finale mood transitions, local token/armor/seal/recruit/discovery and public reveal/Doom cues wired; persisted independent volume controls, gesture unlock, hidden-tab silence and route disposal. No external music assets, private bid data or generation spend. Added loop/notes/catalog/SSR regression assertions. Return ready after green merge: remaining cue triggers, animation, alignment presentation and device/audio QA. No test execution claimed before CI.
+
+KR #6808 merged d07bbe40848437b67b365040704db816bcab316e after all nine exact-head 654284d2 CI workflows passed. Original score, cue catalogue, volume and playback lifecycle landed. Remaining cue wiring, animations, alignment and device/audio QA; return ready, not done. No live audio delivery claim.
+
+KR worker/superfamous-t-022-f8b1d4e2 head 9702d95a499ac2cb9603e18c3e63c1223dd405fc adds public alignment-change borders and text, threat-clear headlines, repair countdown/restoration labels, subtle piece and reveal animation respecting shared and OS reduced motion, showdown and alignment audio cues, and suppresses private allocation/recruit/discovery sounds in multi-human hotseat. Browser matrix asserts animation is disabled. CI pending; remaining full presentation and final live art/device/audio QA separate. Return ready after green merge unless audit warrants closure.
+
+KR #6835 merged 21b732859c1b91fa238c060b8eb17b5da2541eee after all nine exact-head 1fed2625 workflows passed, including browser reduced-motion verification. Alignment and threat restoration indicators, token placement/reveal animation, public showdown cues and hotseat private-audio fix landed. Remaining full animation/presentation and live audio/art QA; return ready, not done.
+
+KR worker/superfamous-t-022-8e2b619d head d8715e08 retains illustrated board during psychic adjustment, displays only authorized token snapshots and the reader's own bid, removes markers at handoff/resolution, respects reduced motion, and adds deterministic real journal browser fixture at all three viewports. CI pending; no live delivery/visual verification claimed. Legacy and final full presentation/QA remain open.
+
+Kind Robots #6888 merged 4477f122acaa76cad60fba9b7a9b8734ef879f83; all nine latest-head PR workflows passed including Superfamous City Versus browser 48157483467 and branch janitor 48167438379. Psychic board markers and privacy/reduced-motion regression coverage shipped; Legacy and final full presentation/audio/device QA remain.
+
+KR worker/superfamous-t-022-d8c43a92 head b017f04b6e986929a2a9170edab27b329a36fe7c wires existing sound controller to online tabletop: own accepted draft placement and observed own seal, public reveal/doom/showdown and alignment changes, own role/borrow changes, finale mood and restored lanes. No rival private cues or replay on initial load/same revision. Browser fixture injects cue recorder and exercises uncertain write, rival seal, public reveal and reload. CI pending; actual audible/device verification remains t-024. Close presentation implementation after verified green if no other concrete gaps.
+
+KR #7050 merged 202ce2283e7e6c10c06e4ba0efaac118101667a3 after all nine exact-head 46571252bf80a7bd840df80a630eafe4e5b830cc workflows completed successfully. Online cues and restored-lane indicators complete the shared title/local/Legacy/online presentation implementation, alongside original synthesized themes, gesture unlock, saved independent volume, reduced motion, alignment and psychic feedback. Browser cue recorder tests privacy, confirmed transitions and reload; physical audible/device verification and additional material defects remain t-024. No claim of live speaker or raster inspection. Public release remains separately gated.
+<!-- note:end t-022 -->

@@ -749,7 +749,7 @@ tasks:
   - id: t-046
     milestone: m8
     title: "Playtest harness for v6: CPU playstyles and crew formats against fun targets"
-    status: ready
+    status: claimed
     stakes: reversible
     passes: 0
     depends_on: [t-038]
@@ -770,7 +770,10 @@ tasks:
       KR #7035 merged 33f308f414927f0cc401b896cb4672a54d7f866e, exact head ec6c1cdbc88fd26157d9ab56312f2cceafd886cf: 19 successful checks including prune, one skipped autofix; branch absent. Diagnostic run 48473983542 (same rules) observed 8262 dead turns, 6743 residual resources, 1375 cap, 144 absent front, zero reward-choice. Pairwise gear wins 0-2/20 vs combat styles despite aggregate 25-35%. Further tuning and acceptance remain. No deployment verified.
 
       KR #7035 merged 33f308f414927f0cc401b896cb4672a54d7f866e at exact head ec6c1cdbc88fd26157d9ab56312f2cceafd886cf: 19 successful checks including prune, one skipped autofix; branch absent. Matrix 48473983542 classified 6743 of 8262 dead turns as residual resource shortages, 1375 cap, 144 no-front; gear against combat strategies usually 0-2 wins per 20. Diagnostic implementation complete, acceptance targets still unmet. Follow up to count guard-backed combat in cap classification and separate deliberately weak control strategies from the competitive field without altering original target metrics. No deployment verified.
-    updated: '2026-12-10T06:35:00Z'
+    updated: '2026-12-10T07:27:00Z'
+    owner: worker
+    claimed_by: 20261210T072700Z-deepheart-t046-2ac9f3e1
+    claimed_at: '2026-12-10T07:27:00Z'
 
   - id: t-047
     milestone: m8
