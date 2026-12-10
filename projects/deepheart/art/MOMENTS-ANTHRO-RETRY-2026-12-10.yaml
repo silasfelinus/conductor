@@ -1,0 +1,67 @@
+# Deepheart/t-033 visual QA retry of three Krea 2 plates from MOMENTS-ANTHRO-2026-12-09.
+# Rejected on pixel inspection (kind_robots#7043): 288414 ember-deep shows two foxes and no boar;
+# 288422 drowned-crown puts the crown on a seated robed figure's lap; 288423 lantern-seed shows
+# human hands and knees with no hare face. Close crops dropped the animal heads, so these prompts
+# frame each delver's whole face and name every party member with distinguishing features.
+round: deepheart-moments-anthro-retry-2026-12-10
+supersedes_round:
+- deepheart-moments-anthro-2026-12-09
+- deepheart-kit-deepheart-written-backlog-2026-11-16
+- deepheart-missing-assets-2026-11-16
+project_slug: deepheart
+designer: deepheart-t-033-visual-qa
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 200
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2, Deepheart anthro moments retry
+  engine: krea2
+  prompt: prose
+subjects:
+- key: anthro-moment-ember-deep-retry
+  lane: krea2
+  entity: encounter
+  title: The Ember Deep
+  asset: playbook/kit-deepheart/moment:ember-deep
+  size: 1344x768
+  seed: 2399104
+  playbook_node: moment:ember-deep
+  prompt_prose: Four adult animal-folk delvers walk single file across a narrow stone bridge above orange lava in a
+    black volcanic cavern, seen from the side. From left to right, a red fox in a brown hood with a bushy white-tipped
+    tail; a broad russet wild boar, bare-headed, with curved tusks, an upturned snout and a round wooden shield on
+    his back; a small cinnamon hare with tall upright ears carrying a bow; a large brown owl with a feathered face,
+    round yellow eyes and violet robes. One fox, one boar, one hare and one owl, every face uncovered and in clear
+    profile. Distant basalt throne. Wide view from a ledge. Hand-inked Western fantasy animation, saturated colors,
+    cel-painted shadows, textured stone and cloth, warm torch amber, slate blue and deep crimson. Every surface bare
+    and unmarked.
+- key: anthro-moment-drowned-crown-retry
+  lane: krea2
+  entity: encounter
+  title: The Drowned Throne
+  asset: playbook/kit-deepheart/moment:drowned-crown
+  size: 1344x768
+  seed: 2399112
+  playbook_node: moment:drowned-crown
+  prompt_prose: An empty sunken stone throne stands in a flooded marble hall, its seat a foot below still black water.
+    A crown of pearls and green bronze lies on the submerged seat, glimmering up through the water. An adult red fox
+    delver in a dark travel cloak kneels at the water's edge beside the empty throne, pointed ears, long muzzle and
+    amber eyes in clear view, reaching one furred paw down into the rippling water toward the crown. Medium side view
+    at water level. Hand-inked Western fantasy animation, saturated colors, cel-painted shadows, textured stone and
+    cloth, warm torch amber, slate blue and deep crimson. Every surface bare and unmarked.
+- key: anthro-moment-lantern-seed-retry
+  lane: krea2
+  entity: encounter
+  title: The Lantern Seed
+  asset: playbook/kit-deepheart/moment:lantern-seed
+  size: 1344x768
+  seed: 2399113
+  playbook_node: moment:lantern-seed
+  prompt_prose: An adult cinnamon hare adventurer in a blue travel tunic kneels among dead grey stalks in a drowned
+    garden of black mud, seen in a medium front view. The hare's whole head is visible, tall upright ears, brown fur,
+    whiskered muzzle and large dark eyes gazing down. Two furred brown hare paws with short blunt claws cup a single
+    glowing amber seed lifted from the mud. Fur covers the face, arms and paws. Low view at kneeling height. Hand-inked
+    Western fantasy animation, saturated colors, cel-painted shadows, textured stone and cloth, warm torch amber,
+    slate blue and deep crimson. Every surface bare and unmarked.
