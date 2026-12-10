@@ -58,18 +58,25 @@ tasks:
 - id: t-004
   milestone: m2
   title: Needs and growth engine with tests (kind_robots utils/)
-  status: claimed
+  status: done
   owner: worker
   passes: 0
   stakes: reversible
-  updated: '2026-12-10T04:45:05Z'
-  note: Pure time-based engine (clock passed in), offline catch-up, no guilt mechanics; DB-free tsx tests.
+  updated: '2026-12-10T05:06:31Z'
+  note: >-
+    Pure time-based engine (clock passed in), offline catch-up, no guilt mechanics; DB-free tsx tests.
+
+    2026-12-10: merged kind_robots#7039 — utils/pocketPet/engine.ts
+    (adopt/tick/act/mood/form, storage validation, manifest validator),
+    utils/pocketPetLines.ts, 19 DB-free tests (npm run test:pocket-pet-engine, contract
+    shard 1). Two-week sim: buddy day 4, champion day 13.
   claimed_by: 20261210T0447Z-ppr-t004-g9cs
   claimed_at: '2026-12-10T04:45:05Z'
+  implementation_pr: 'silasfelinus/kind_robots#7039'
 - id: t-005
   milestone: m2
   title: One-room page /play/pocket-pet with placeholder sprites
-  status: waiting
+  status: ready
   owner: null
   passes: 0
   stakes: reversible
