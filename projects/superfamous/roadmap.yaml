@@ -172,15 +172,18 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Play it adversarially and write the experiment report"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T193619Z-superfamous-t009-3d89c7a1
     claimed_at: '2026-12-10T19:36:19.338Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008]
-    note: >-
+    note: |-
       Seeded full playthroughs at two, three and four players on phone, tablet and desktop sizes. Fix defects. Record match length, dead rounds, contested share, lead changes and which choices felt empty. Write EXPERIMENT-REPORT.md: what is fun, what is flat, recommended cuts and the open owner decisions, with the route and a short how-to-play for Silas.
+
+      KR worker/superfamous-t-009-3d89c7a1 head 19e54a14a1d759a72c418d115f646202a637a653 extends actual five-size browser matrix with per-round authoritative journal replay measurements: ordinary claims, contested claims, dead/no-conflict rounds, lead-set changes and automated elapsed time. Registers and asserts actual showdown comic component rendering, rather than relying on Nuxt auto-registration in the isolated fixture. CI pending; write EXPERIMENT-REPORT.md from resulting evidence, not invented human timing or fun. Close only after evidence and report merge.
+    updated: '2026-12-10T19:38:11.559Z'
   - id: t-010
     milestone: m3
     title: "Verify the integrated experiment and record baseline defects"
