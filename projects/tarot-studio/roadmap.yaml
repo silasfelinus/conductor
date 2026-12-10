@@ -328,12 +328,10 @@ tasks:
   - id: t-020
     milestone: m3
     title: 'Playtest handoff: Kind Tarot ready for human playtests'
-    status: needs-human
+    status: done
     owner: null
     passes: 0
-    stakes: outward-facing
-    gate_human: true
-    gate_reason: subjective-acceptance
+    stakes: reversible
     depends_on: [t-009, t-017, t-018, t-019]
     updated: '2026-12-01T05:00:00Z'
     note: >-
@@ -347,6 +345,8 @@ tasks:
       notes, PLAYTEST-CHECKLIST.md for the human pass. project-overrides sets tarot-studio to playtest/normal, so the
       sync-playtest-master-issues workflow flags and closes kind_robots#5431. Silas's verdict stays open here; signed-in
       and device observations listed in the checklist transfer to the playtest. Public promotion stays a separate decision.
+
+      2026-12-10 PT owner direction: close the verified agent handoff, not the human verdict. Feedback remains in PLAYTEST-CHECKLIST.md; no subjective approval or publication is inferred.
 
   - id: t-021
     milestone: m2
