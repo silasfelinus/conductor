@@ -92,11 +92,11 @@ def test_skid_and_hurt_use_only_reviewed_source_frames(tmp_path):
     skid = manifest["clips"]["skid"]
     hurt = manifest["clips"]["hurt"]
     assert skid["sourceImageIds"] == [287808]
-    assert skid["sourceFrames"] == {"287808": [5, 16]}
+    assert skid["sourceFrames"] == {"287808": [6, 16]}
     assert hurt["sourceFrames"] == {"287809": [8, 16]}
     assert skid["loop"] is False and hurt["loop"] is False
-    # 12 and 9 kept frames at 63 ms, resampled to 16 fps.
-    assert skid["count"] == round(12 * 63 * 16 / 1000)
+    # 11 and 9 kept frames at 63 ms, resampled to 16 fps.
+    assert skid["count"] == round(11 * 63 * 16 / 1000)
     assert hurt["count"] == round(9 * 63 * 16 / 1000)
     assert "sourceFrames" not in manifest["clips"]["idle"]
     assert hurt["first"] == skid["first"] + skid["count"]
