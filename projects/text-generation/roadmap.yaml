@@ -238,11 +238,11 @@ tasks:
 - id: t-010
   milestone: m4
   title: Audit Ferngrotto and capture an art-only baseline
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210T0300Z-text-generation-t010-b4f7
   claimed_at: '2026-12-10T02:59:59.499Z'
-  updated: '2026-12-10T02:59:59.499Z'
+  updated: '2026-12-10T03:01:06.074Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -252,6 +252,8 @@ tasks:
     Host inventory and measured handoff receipt plus read-only ComfyUI history collector and regression tests on worker/text-generation-t010-7c3e. Partial scope; actual host throughput sample and delivery corroboration still required after merge. Return to ready, not done, unless that evidence is supplied.
 
     PR conductor#8610 merged as e2c41a875936d93d7f5f0de554b34c8025446804; verified all 21 latest-head checks succeeded, both deliverable files on main, worker branch removed. Partial only: run the read-only baseline collector on Ferngrotto, record Comfy version and corroborate deliveries before closing. No host mutation required.
+
+    Owner terminal receipt records Comfy 0.39.0 and 15 successful image deliveries. Active 82133–82144 burst: 11 intervals over 1264 seconds, 31.33 deliveries/hour cadence; later capped history window has no measured rate. Branch worker/text-generation-t010-b4f7 records evidence and supports explicit historical windows. Do not claim exclusive art-only benchmark without corroboration.
 
 - id: t-011
   milestone: m4
