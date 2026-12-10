@@ -314,11 +314,8 @@ tasks:
   - id: t-020
     milestone: m6
     title: "Deliver and bind all art and audio"
-    status: review
-    owner: worker
-    claimed_by: 20261210T205700Z-checkmate-chaos-t020-91e7b3c4
-    claimed_at: '2026-12-10T20:56:54.606Z'
-    updated: '2026-12-10T21:00:47.119Z'
+    status: ready
+    updated: '2026-12-10T23:17:10+00:00'
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-018, t-019]
@@ -338,19 +335,23 @@ tasks:
       kind_robots#7076 merged at 8e4b238ff4e49c4bb6a6f1efded976663a1af234. All 22 latest-head checks passed; merged opt-in painted atlas skins. Remaining workspace art and live media verification remain.
 
       KR head 9b86a804e697db660536307505ae6e0d7c6942f0 binds commissioned icon to pinned admin shortcut, portrait to workspace hand and admin Conductor project gallery, and splash to help and gallery hero, via existing admin-only art source map. No public route or role change. Six commissioned cast portraits appear at story pact selection; 215 required original art paths plus nine reused paths now audited. Added receipt and route/role-bound selector tests; browser fixture audit counts updated. Actual production image decode, original variant sizes and visual atlas composition remain outstanding. Return ready after green merge unless production acceptance can also be demonstrated.
+
+      Partial delivery merged in silasfelinus/kind_robots#7094 (reviewer session_01L5NKxcYdhzHhpZETWKbM81, latest-head checks green). Remaining per PR: verify production media, exact derivative dimensions and visual atlas composition.
   - id: t-021
     milestone: m6
     title: "Full adversarial game and device QA"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T221500Z-checkmate-chaos-t021-45d7a19c
     claimed_at: '2026-12-10T22:53:07.418Z'
-    updated: '2026-12-10T22:53:07.418Z'
+    updated: '2026-12-10T22:54:51.684Z'
     passes: 0
     stakes: reversible
     depends_on: [t-010, t-012, t-013, t-016, t-018, t-023]
-    note: >-
+    note: |-
       Exercise complete Classic/960, Constructed, Shared, optional draft, CPU, pass-and-play, live head-to-head and async matches and all story/roguelite runs to outcomes; collection ownership, pack odds, duplicate sale, guest/account boundaries and reward idempotency; puzzles, skins, card catalog, admin comments, saves, notifications, awards, device input and accessibility. Fix material defects and record actual automated/device evidence including final launcher and settings on all device classes; no subjective approval gate. Gameplay QA can proceed independently of media delivery (Silas, 2026-12-10 PT); t-020 retains actual media acceptance and t-022 requires both lanes, including a final combined smoke check.
+
+      KR head fccdf162da79bbca3b73c6e5105095476493a520 extends the four-viewport browser matrix: local Classic resumes after reload and completes Scholar's Mate through every actual private handoff and board rotation, verifies 64 disabled terminal squares and persisted victory; independent live Classic completes Fool's Mate after disconnect and committed reply loss, asserts both authoritative terminal views, no legal actions, one finished notification, reload and rematch control. Existing other live formats retain draw coverage. Prior verified engine run 48631777461, story viewport 48631777582, online 48631777740 and six victorious solo branches 48631778170 are evidence, not final acceptance. Fresh CI pending. Return ready after green merge for remaining QA; no production writes.
   - id: t-022
     milestone: m6
     title: "Reconcile project and graduate to human playtesting"

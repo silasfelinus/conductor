@@ -639,3 +639,11 @@ Silas, 2026-12-04 PT: "submit new art and clear". The 2026-12-04 roadmap/art syn
 
 All nine retaken success-outcome paintings shipped: four retakes and five rerolls in kind_robots#7082 (merged 9c34aa942f902a9e5e7972a717f70247b51a0929), curated in conductor#8641 (merged cd9e869759fdd005b31a03aea7ddc329bfd0c62b). All latest-head checks green.
 <!-- note:end t-055 -->
+
+## t-054 — Adopt the shared save and the daily, weekly and evergreen quest board
+
+<!-- note:begin t-054 -->
+Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests. Non-arcade games..." (the message ended there). Not a handoff blocker: it rides as playtest iteration. Shared layer shipped in kind_robots#6361: quest books register in kind_robots utils/quests/registry.ts, games report metrics through stores/questStore.ts `record`, and `<kr-quest-board game="<slug>">` shows today, this week and any time with claimable quest stars. Days and weeks reset at midnight Pacific, weeks on Monday. Prom of Doom and Every Villain Tactics are the reference adoptions. This game's progress lives only in the browser today. Save: list every storage key that holds its progress in utils/gameSaves/registry.ts, call the game save store's `prepare` before the game store loads and `watch` after, and mount `<kr-save-panel>` in its settings; then test a save on one device and a load on another, the device-or-account choice and a backup restore. Quests: write a book of at least four daily, four weekly and five evergreen quests in the game's own voice, report each metric from a real player action exactly once, mount the board on the front screen and add the game to verifyGameSaves and verifyQuests.
+
+kind_robots#7089 (superseding #7083 after a registry conflict with #7085) merged at 311e33539c678390df65ba6d942ab15aa8de2eb3 with all 17 latest-head checks green. Shared save registration and the daily, weekly and evergreen quest book for Shifting Lands shipped with contract tests; full scope delivered.
+<!-- note:end t-054 -->

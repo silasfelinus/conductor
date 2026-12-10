@@ -108,3 +108,10 @@ The hybrid version history and community features are implemented on kind_robots
 
 Merged silasfelinus/kind_robots PR #4561 as 1a247eeeb831c2df59607231ee5d1a93d096ed13 after all 18 required workflow runs completed successfully. Added artwork revision history, resubmission, owner primary selection, ArtImage upvotes and comments, signed-in Play sharing and three native achievements. No production ArtJobs were submitted in this change; existing Play route used, with external launch still separately gated.
 <!-- note:end t-011 -->
+
+## t-012 — Wire the delivered Hybridizer homepage highlight in place of the starter-painting fallback
+
+<!-- note:begin t-012 -->
+Found by the 2026-12-04 PT roadmap/art sync. HOMEPAGE-HIGHLIGHT 271458 was delivered, but components/home/home-visitor-directory.vue (around lines 619-621) still shows the three starter paintings (258076, 258083, 258078). Bind the highlight and screenshot the homepage tile on phone and desktop. Separately, LAUNCH-LEDGER resubmits are still draining: 75305, 76193 and 76344 had been PENDING since 2026-11-21 when checked.
+2026-12-10 PT: verified live. kindrobots.org homepage serves /api/art/images/271458/file (200 image/webp) in place of the starter montage; phone/desktop screenshots in session. Also #7087 (inline-bytes fallback), #7099 (Atlas art-first ordering) merged; launch ledger 4000/4000 READY (conductor#8651).
+<!-- note:end t-012 -->

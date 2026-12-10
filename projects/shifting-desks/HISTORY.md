@@ -797,3 +797,45 @@ Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily
 
 kind_robots#7085 merged at 5c5b7af181d72256d315f3af778f61fd928cd4e0 with every latest-head check green. Shared save registration and the Performance Objectives quest board (5 daily, 5 weekly, 7 evergreen) shipped with contract tests; full scope delivered.
 <!-- note:end t-060 -->
+
+## t-048 — Shifting Desks Roadmap — Complete Content, Art, Rewards, Adversarial QA and Final Polish
+
+<!-- note:begin t-048 -->
+FROM GITHUB ISSUE silasfelinus/kind_robots#4150 (https://github.com/silasfelinus/kind_robots/issues/4150), opened by @silasfelinus on 2026-10-25. Imported by scripts/sync_github_issues.py. Reference the canonical roadmap in implementation PRs with `Refs silasfelinus/kind_robots#4150`, never `Closes`. Keep #4150 open throughout finite build, art and QA work. Only the verified playtest handoff workflow may prefix `[FLAGGED FOR HUMAN TESTING]` and close the single master issue after Conductor lifecycle, priority, and completed finite art/build/QA evidence are confirmed; human trials and subjective approval follow *after* roadmap closure and never authorize publication.
+
+# Shifting Desks: roadmap to completion
+
+**Project:** `/play/shifting-desks` in Kind Robots. **Status:** ACTIVE BUILD / QUALITY, **not** awaiting human approval. **Priority:** finish outstanding art and the first-clear reward loop, then iterate on game quality until independently tested and polished. This is the durable, single **completion-tracking issue** for Shifting Desks; keep it current instead of opening competing full-roadmap issues.
+
+**Authoritative working sources:** [Conductor roadmap](https://github.com/silasfelinus/conductor/blob/main/projects/shifting-desks/roadmap.yaml), [design brief](https://github.com/silasfelinus/conductor/blob/main/projects/shifting-desks/DESIGN-BRIEF.md), [art direction](https://github.com/silasfelinus/conductor/blob/main/projects/shifting-desks/ART-DIRECTION.md), [project steering](https://github.com/silasfelinus/conductor/blob/main/CONTROL.md), [runtime route](https://github.com/silasfelinus/kind_robots/blob/main/pages/play/shifting-desks.vue), [game engine](https://github.com/silasfelinus/kind_robots/blob/main/utils/shiftingDesks/rules.ts). Conductor's detailed task statuses take precedence over any stale checklist in this issue. When an agent is assigned Shifting Desks, read this issue and only the linked source sections relevant to their task; post major shared changes, verified evidence and links to merged PRs here. Do not flood agent prompts with the whole design bible.
+
+## Non-negotiable finish line
+
+A **complete, genuinely fun, illustrated, console-quality one-screen game**, not a web-form demo. Player can replay five deeply distinctive departments (3 locations each, presently 24 authored cards/department), make difficult no-clean-win decisions, discover every authored ending (currently **11**), acquire mutations/society entanglements, earn real persistent visual rewards, and keep a satisfying collectible personnel archive. Every art-facing beat should use coherent, reviewed images rather than permanent blank or generic placeholders. The last release candidate must survive adversarial simulations, browser playthroughs, accessibility/device testing, hostile save/data tests, and editorial/mocked player reviews. No outstanding actionable art, text, design, balance, or UI polish work may remain before the **Human Gate** transition.
+
+A green PR is not proof of an Alexandria deployment or of a good player experience. Verify source, published image, actual self-hosted deployment (when authorized), and real-device/browser acceptance separately. Human approval controls final design signoff and wider promotion; human testing and wider-promotion approvals remain separate decisions documented in [POST-PLAYTEST-DECISIONS.md](https://github.com/silasfelinus/conductor/blob/main/projects/shifting-desks/POST-PLAYTEST-DECISIONS.md).
+
+## Workstreams and completion checklist
+
+### P0. Real art delivery and curation (finish before declaring visual completeness)
+- [ ] Inventory **every required art slot** across 120 encounter cards, 15 locations, department arrivals, five boss re
+
+[... truncated; read the full issue at https://github.com/silasfelinus/kind_robots/issues/4150]
+
+2026-11-01 PT: In response to explicit Silas direction, began independent Shifting Desks release gameplay QA with 200 seeds for each of ten adversarial attack strategies (2,000 total) and 600 additional real reducer/reward receipt replay campaigns. Added automatic ending reachability, state invariants, archive idempotency and reload checks; CI stores an evidence artifact. This does not depend on delivered art. PR tests and browser/production acceptance pending; not a claim of whole-project completion.
+
+2026-11-04 PT reconciliation: umbrella roadmap (kind_robots issue #4150). 11-01 QA slice
+merged as kind_robots #4605, then #4716 and conductor #6931; claim stale. Checklist
+incomplete, so back to ready.
+
+Scoped UI choice-hand improvement is ready for PR/CI: more portrait artwork and legible in-card information, larger three-card layout, compact fallback for tablet and dense hands. The art/QA umbrella remains open beyond this slice.
+
+2026-11-06 PT: Silas-directed choice-hand visual pass merged in kind_robots PR #4859 (92c68b9); all seven CI suites passed on e1faf7b. Cards now expand on desktop, display more legible intent, and use contextual encounter art when unique outcome art is absent. Tablet/dense-hand geometry stays bounded. Umbrella completion issue #4150 remains open for unique choice art, game QA and human verdict.
+
+2026-12-10 PT finish-line audit against live production: all 192 station image slots
+fetched and decoded (Nadia gap fixed with 288481), 11 ending heroes, milestone
+medallions and ending badges (#7095, phone fix #7098), shared save + quests (#7085),
+2000-campaign release QA with 0 stalls and all 11 endings. Device/accessibility/fun
+verdicts are post-gate human playtest; t-021 remains Silas's optional creative pitch
+gate.
+<!-- note:end t-048 -->

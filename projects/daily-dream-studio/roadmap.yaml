@@ -38,16 +38,18 @@ tasks:
   - id: t-001
     milestone: m1
     title: "Audit existing catalog, archive, permissions, queue and writer contracts"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T225600Z-ddstudio-t001-19317709-b492
     claimed_at: '2026-12-10T22:56:00Z'
-    updated: '2026-12-10T22:56:00Z'
+    updated: '2026-12-10T22:57:00Z'
     passes: 0
     stakes: reversible
     depends_on: []
-    note: >-
+    note: |-
       Map actual models, API, resource picker, existing daily archive and randomizer object pools, reactions, image sets, agent/local TextJobs and scheduling. Document reuse and migration boundaries, explicit maturity/ACL and ownership tests. Refs kind_robots#7096; no production writes.
+
+      Source audit complete; contract map covers catalog, compact prompts, archive, Family and maturity policy, reactions, ArtJob attachment, legacy writer and pending TextJob integration. Implementation document will be PR-backed; no production writes.
   - id: t-002
     milestone: m2
     title: "Add compact reusable visual prompts and safe migration/backfill"

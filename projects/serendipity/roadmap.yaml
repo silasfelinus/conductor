@@ -124,11 +124,11 @@ tasks:
 - id: t-018
   milestone: m8
   title: "Restore existing voice adapters independently of Alexa"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210-serendipity-t018-2c6e93
   claimed_at: '2026-12-10T22:02:45.627Z'
-  updated: '2026-12-10T22:02:45.627Z'
+  updated: '2026-12-10T22:05:12.405Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -149,6 +149,8 @@ tasks:
 
     Voice PR #33 merged at 245452faa341a965e38d46be4bee5b585ec438ab; all three checks passed. Public Dream context and configured music discovery delivered. Shared local text integration and actual music playback remain. Return partial task to ready.
 
+    Partial implementation: Windows approved-library music playback, one-use unique-track receipt, bounded discovery and root/path validation, optional automatic playback, stop/mute and microphone/speech interlocks. Commit 7e2cec6ec9ef226409380efa92b63253da534cc3. Windows/Linux CI pending. Return to ready after green merge; shared text scheduler integration remains dependent on text-generation/t-016 and t-017. Actual decoder and speaker tests remain t-022.
+
 - id: t-019
   milestone: m8
   title: "Implement authenticated private task workflows"
@@ -165,11 +167,8 @@ tasks:
 - id: t-020
   milestone: m8
   title: "Restore admin Serendipity access in Kind Robots"
-  status: review
-  owner: worker
-  claimed_by: 20261210-serendipity-t020-53c92f
-  claimed_at: '2026-12-10T19:48:05.526Z'
-  updated: '2026-12-10T19:50:28.066Z'
+  status: ready
+  updated: '2026-12-10T22:02:36.191Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -177,7 +176,10 @@ tasks:
   - t-014
   acceptance: >-
     Restore existing admin-only Serendipity page from retired navigation into discoverable active Admin surface, update route and placement contracts, voice bridge and Voice Lab documentation with Windows-only input and optional Echo output. Reuse existing store and command guards; secure transport and browser origin boundaries, validate direct navigation, auth and phone/tablet/desktop layout. Restore project presentation through Kind Robots owner path, not projection writes.
-  note: 'Restored active Admin placement and updated Windows-first Voice Lab, browser bridge fixed to loopback with session-only credential, authenticated polling, boot-aware cursor baselines, retry and disconnect guards. Kind Robots commit 52cd7812341fadb05b540762a64c49bcde0b8001. Route and transport contract assertions updated. CI and real Windows-browser layout/connection verification pending; projection presentation fields not changed by this partial implementation.'
+  note: |-
+    Restored active Admin placement and updated Windows-first Voice Lab, browser bridge fixed to loopback with session-only credential, authenticated polling, boot-aware cursor baselines, retry and disconnect guards. Kind Robots commit 52cd7812341fadb05b540762a64c49bcde0b8001. Route and transport contract assertions updated. CI and real Windows-browser layout/connection verification pending; projection presentation fields not changed by this partial implementation.
+
+    Kind Robots PR #7081 merged at 44cf62a1e5c4b9663f449e775c6c530aa5adfd84; all required exact-head checks passed, conditional Prettier autofix skipped. Admin route and authenticated loopback bridge delivered. Project presentation and actual browser connection/auth/viewport evidence remain; return partial task to ready.
 
 - id: t-021
   milestone: m9

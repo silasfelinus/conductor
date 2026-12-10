@@ -162,11 +162,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "KIND FM on air"
-    status: review
-    owner: worker
-    claimed_by: 20261210T205700Z-kind-radio-t010-drain-7c4ab1
-    claimed_at: '2026-12-10T20:57:00Z'
-    updated: '2026-12-10T20:57:00Z'
+    status: ready
+    updated: '2026-12-10T22:01:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -190,6 +187,8 @@ tasks:
       Conductor #8639 merged at 8203ec34; four implementation checks passed. First live KIND FM batch workflow triggered on main. Verify actual ArtJob receipts before claiming submission or delivery. Remaining songs, voiced programmes and playback stay open.
 
       First live music batch succeeded, ArtJobs 82206–82209; all 30 catalogs seeded in production. Rerun requested for remaining KIND FM songs. Extend existing workflow to finite 268-song catalog targets, eight submissions per run and at most twelve outstanding radio music jobs, twice hourly until Dec 24 UTC. No voice synthesis, forced renders or retries. Keep task open for finished recordings and audible playback; verify real receipts after merge.
+
+      Conductor #8645 merged at 57408fab with four green checks. Fixed catalog drain active, eight submissions/run and twelve in-flight cap, through Dec 23 UTC. KIND FM jobs 82206–82213 confirmed, first four finished. Verify live receipts and playback; voice generation and final QA remain.
   - id: t-011
     milestone: m3
     title: "MONSTRIQUE stations on air (4)"
@@ -245,7 +244,7 @@ tasks:
   - id: t-013
     milestone: m3
     title: "Arcade, Save the Plumber and Prism Barrage stations on air (4)"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T220300Z-kind-radio-t013-sfx-64a5be
     claimed_at: '2026-12-10T22:03:00Z'
@@ -271,6 +270,8 @@ tasks:
       Prism Barrage authored seven original songs plus preserved starter (eight total), six programmes across four formats, canonical four pilot and cat pairs, and three ordered Motherland Morale Hour episodes that foreshadow without revealing the allegiance turn. Family-wide authored quotas tested for all four stations. After green merge requeue for actual rendering/playback.
 
       #7008 merged after verifying all returned check runs completed successfully except expected skipped autofix. All four arcade-family catalogs authored; actual rendering and playback remain.
+
+      Extend the already active finite catalog workflow to render up to eight of the 35 existing Attract Mode coin-drop segments per run using the procedural no-speech branch of the existing render API. Require exact sound-only doc, active untouched entry, canonical slug prefix, fresh preflight and DONE duration receipt. Five fixture tests added; no new voice-provider charges or new content. Actual rendering and playback still required.
   - id: t-014
     milestone: m3
     title: "Space Couch stations on air (2)"

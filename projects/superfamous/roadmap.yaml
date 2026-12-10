@@ -172,26 +172,21 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Play it adversarially and write the experiment report"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261210T205719Z-superfamous-t-009-9b4c13af
     claimed_at: '2026-12-10T20:57:19.034Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008]
-    note: |-
-      Seeded full playthroughs at two, three and four players on phone, tablet and desktop sizes. Fix defects. Record match length, dead rounds, contested share, lead changes and which choices felt empty. Write EXPERIMENT-REPORT.md: what is fun, what is flat, recommended cuts and the open owner decisions, with the route and a short how-to-play for Silas.
+    note: >-
+      Seeded full playthroughs at two, three and four players on phone, tablet and desktop sizes.
 
-      KR worker/superfamous-t-009-3d89c7a1 head 19e54a14a1d759a72c418d115f646202a637a653 extends actual five-size browser matrix with per-round authoritative journal replay measurements: ordinary claims, contested claims, dead/no-conflict rounds, lead-set changes and automated elapsed time. Registers and asserts actual showdown comic component rendering, rather than relying on Nuxt auto-registration in the isolated fixture. CI pending; write EXPERIMENT-REPORT.md from resulting evidence, not invented human timing or fun. Close only after evidence and report merge.
-
-      kind_robots#7075 merged at 64a6ae04493718a61a5f955f7b46ffcfeac9af0b. All 14 latest-head checks passed; merged browser journal and comic fixture evidence. Experiment report remains.
-
-      Conductor worker/superfamous-t-009-9b4c13af head 42116e6ae331332d0191a00a2cfac4363e5bb091 records all 40 round observations from merged KR #7075 exact green browser run 48631500540, five viewport/seat cases, timings explicitly automated, dead/no-conflict rounds, claims and lead-set changes, fixture caveats and short how-to-play. No new experimental rules or invented human enjoyment. Close after report green merge.
-    updated: '2026-12-10T20:58:37.659Z'
+      Full history: projects/superfamous/HISTORY.md#t-009
+    updated: '2026-12-10T21:57:00Z'
   - id: t-010
     milestone: m3
     title: "Verify the integrated experiment and record baseline defects"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -371,7 +366,7 @@ tasks:
   - id: t-023
     milestone: m6
     title: "Main-game standard: quests, achievements, scrapbook, chat and collectibles"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T215830Z-superfamous-t023-4ea2b9c1
     claimed_at: '2026-12-10T21:58:30Z'
@@ -397,7 +392,9 @@ tasks:
       KR worker/superfamous-t-023-d8f26c91 head a2b4c9eb6372a0c1f1175c3af977a7ad9d353f6c adds authenticated seat-specific final online dossiers, completed-round receipts, online outcome awards and confirmed bid/recruit/borrow credit. Shared quest receipt deduplication preserves historical lifetime-only behavior and permits current-period credit for newly observed rounds. No rival commands or timeout-action inference; uncertain transport actions are not credited as confirmed commands. Regression tests authored; CI pending. Chat and local dossiers already merged in #7002. Remaining generated badge art, catalogue availability and final verification. No production writes.
 
       KR #7010 merged d4971ae18a8f188c4a4be8369970b1c8986af71d. All 16 checks completed without failure; online dossiers, receipt dedupe and outcome awards delivered. Generated badge art, catalogue availability and final verification remain. Return ready rather than close.
-    updated: '2026-12-10T21:58:30Z'
+
+      Conductor worker/superfamous-t-023-4ea2b9c1 head 8020e47b266794171a1edf5181fb5b1d603e5009 adds read-only scoped audit of twelve existing badge jobs 82101–82112, active achievement rows and matching ArtImage receipts plus actual raster decode of 173 generated assets. Existing achievement catalog maintenance 48414989143 proved all twelve active and queued; no duplicates. Local DNS failed for live API, so reuse existing main-only credentialed audit pattern. No secrets changes or production writes; no redirect credential forwarding. CI and actual audit pending; close only with required badge receipts and binding evidence.
+    updated: '2026-12-10T22:01:20.452Z'
   - id: t-024
     milestone: m6
     title: "Full adversarial, balance, security and device QA"

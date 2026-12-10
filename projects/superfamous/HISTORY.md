@@ -619,3 +619,17 @@ kind_robots#7077 merged at 2fb0cd614313bd88c04ae19eda83a23417d7445f. All 14 late
 
 KR #7077 merged 2fb0cd614313bd88c04ae19eda83a23417d7445f, nine exact-head 134182ba80d0f038ebfde9949ccca7af2ee0e502 workflows green and janitor successful. ArtJob 82145 DONE ArtImage 288443 bound on form and scheme surfaces. Independently read all eight project art ledgers: 173 unique DONE IDs (13 front, 28 board, 16 card kit, 48 medallions, 16 events, 47 intermediate, 4 pilot, 1 final); all 173 present in runtime art registries. Reused 48 first, hero and partner paths and 47 villain paths, with delivered overrides filling missing portrait, all 48 second forms. Production finite asset/receipt/binding scope complete under main-game standard; actual byte decode, surface curation, and known material defects remain t-024. No claim of live raster verification, no new job or visibility change. Achievement badges remain separate t-023.
 <!-- note:end t-021 -->
+
+## t-009 — Play it adversarially and write the experiment report
+
+<!-- note:begin t-009 -->
+Seeded full playthroughs at two, three and four players on phone, tablet and desktop sizes. Fix defects. Record match length, dead rounds, contested share, lead changes and which choices felt empty. Write EXPERIMENT-REPORT.md: what is fun, what is flat, recommended cuts and the open owner decisions, with the route and a short how-to-play for Silas.
+
+KR worker/superfamous-t-009-3d89c7a1 head 19e54a14a1d759a72c418d115f646202a637a653 extends actual five-size browser matrix with per-round authoritative journal replay measurements: ordinary claims, contested claims, dead/no-conflict rounds, lead-set changes and automated elapsed time. Registers and asserts actual showdown comic component rendering, rather than relying on Nuxt auto-registration in the isolated fixture. CI pending; write EXPERIMENT-REPORT.md from resulting evidence, not invented human timing or fun. Close only after evidence and report merge.
+
+kind_robots#7075 merged at 64a6ae04493718a61a5f955f7b46ffcfeac9af0b. All 14 latest-head checks passed; merged browser journal and comic fixture evidence. Experiment report remains.
+
+Conductor worker/superfamous-t-009-9b4c13af head 42116e6ae331332d0191a00a2cfac4363e5bb091 records all 40 round observations from merged KR #7075 exact green browser run 48631500540, five viewport/seat cases, timings explicitly automated, dead/no-conflict rounds, claims and lead-set changes, fixture caveats and short how-to-play. No new experimental rules or invented human enjoyment. Close after report green merge.
+
+Conductor #8644 merged 15bc97d0180a1d62a8ed5c5a37f17073f0c395e9 after all three exact-head workflows passed. EXPERIMENT-REPORT.md and raw evidence record 40 rounds over five browser configurations, real authoritative journal metrics, observed empty/contested rounds and lead changes, scripted timing limitations and playtest recommendations. KR #7075 nine exact-head workflows and janitor green. No invented human acceptance. Close experiment report; integrated checkpoint follows t-010.
+<!-- note:end t-009 -->

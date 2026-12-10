@@ -2574,14 +2574,11 @@ tasks:
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
-    status: review
-    owner: worker
-    claimed_by: 20261210T205800Z-kr-arcade-t161-abbey-4f92c6
-    claimed_at: '2026-12-10T20:58:00Z'
+    status: ready
     depends_on: [t-158, t-160]
     passes: 0
     stakes: reversible
-    updated: '2026-12-10T21:02:00Z'
+    updated: '2026-12-10T23:17:10+00:00'
     note: |-
       One region per PR; 3-6 minute levels with a midpoint, a sub-area and a real secret each.
 
@@ -2606,22 +2603,24 @@ tasks:
       KR #7061 merged 27e20e11a6fa14ec3255d8102a6aea401a7d726e; exact head 915efa00db5e4fc903b8880579f84218a3337f0d passed 17 substantive checks and optional autofix skipped. Bell Tower delivered. Abbey and measured pacing remain.
 
       KR worker/kr-arcade-t161-abbey-4f92c6 at 02585590263b7e4ea6e4ffffe50356da6ef7ab4d adds the Vespers Gate keyed wind puzzle, three optional Abbey rooms, nine map nodes, bounded timer budgets and branch/legacy checkpoint regressions. Existing novice and Abbess finale retained. Fresh CI and measured campaign pacing remain; partial scope.
+
+      KR #7100 merged 060ce463fec13bf38882f8cd40f6f91c14bfba6a; exact final head 68ace8d3f99212fc4079bf03103ac6c75260c080 passed 18 checks including campaign job 149559677886 (24 main acts, 29 relics), Chromium cabinet and TypeScript; optional autofix skipped. Abbey expansion delivered, all six regions expanded. Remaining t-161 acceptance is measured first-clear pacing, not additional regions. No deployment claimed.
+
+      Partial delivery merged in silasfelinus/kind_robots#7100 (reviewer session_01L5NKxcYdhzHhpZETWKbM81, latest-head checks green). Remaining per PR: measured campaign pacing.
   - id: t-162
     milestone: m9
     title: "Ghost Trail Gen-2 animation: Zuzu and enemy pose-to-pose WAN atlases"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T220700Z-kr-arcade-t162-atlas-5e1b94
     claimed_at: '2026-12-10T22:07:00Z'
     passes: 0
     stakes: reversible
-    updated: '2026-12-10T22:07:00Z'
-    note: >-
-      Replace the code-drawn Zuzu with a painted, many-frame atlas (CAMPAIGN-BLUEPRINT.md action list:
-      idle 6, walk 8, jump 3, fall 2, attack 5, throw 4, crouch 2, hit 4, poncho-loss 6, death 8)
-      using white-ground key poses plus WAN first/last-frame clips (GEN2-STANDARD.md section 6; the
-      zuzu-pinball T019 croc recipe). Canon guardrails: koala, stern, kasa, rust poncho with orange
-      zigzag, katana hilt over the RIGHT shoulder; never mirror a frame that flips the katana.
+    updated: '2026-12-10T22:08:00Z'
+    note: |-
+      Replace the code-drawn Zuzu with a painted, many-frame atlas (CAMPAIGN-BLUEPRINT.md action list: idle 6, walk 8, jump 3, fall 2, attack 5, throw 4, crouch 2, hit 4, poncho-loss 6, death 8) using white-ground key poses plus WAN first/last-frame clips (GEN2-STANDARD.md section 6; the zuzu-pinball T019 croc recipe). Canon guardrails: koala, stern, kasa, rust poncho with orange zigzag, katana hilt over the RIGHT shoulder; never mirror a frame that flips the katana.
+
+      KR worker/kr-arcade-t162-atlas-5e1b94 at d92da068a3f51a93d3be654f0105e366b91fb5c5 adds reviewed-atlas playback with exact facing and poncho state matching, frame counts, foot pivot, dimension validation, procedural fallback, and tests. The manifest intentionally has no unreviewed assets; 36 hero poses and eight enemy design images are DONE in round 2 but lack review and delivered clips. Actual WAN animations, enemy atlas integration and verified delivery remain. No token available for private ArtImage review. CI required; partial scope.
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
@@ -2639,14 +2638,11 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: review
-    owner: worker
-    claimed_by: 20261210T194800Z-kr-arcade-t164-rotation-91be7c2a
-    claimed_at: '2026-12-10T19:48:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-12-10T19:49:00Z'
+    updated: '2026-12-10T22:04:10Z'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2701,6 +2697,8 @@ tasks:
       KR #7051 merged a065485ef0887dfa962e9a257ec4959cf8dfa640. Exact head ccf1c77d310e45702675b394e2dc1d6a7a933844 passed 14 substantive checks; optional autofix skipped. Chromium job 148968752670 passed 60 cabinet configurations and measured 120 frame intervals for each Rainbow profile: phone solo p50/p95 16.7/16.8 ms and 129600 pixels; tablet four seats 16.7/16.8 ms and 2073600 pixels; desktop DPR3 16.7/33.4 ms and 3240000 pixels. Draw-call p95 0.5/0.7/0.5 ms. No physical-device FPS certification. Remaining cross-game visual/readability and device/input acceptance; keep #4062 open.
 
       KR worker/kr-arcade-t164-rotation-91be7c2a at c53fa6372c18584466569eb559f639c1552f2ba1 adds actual active Rainbow run portrait-to-landscape-to-portrait browser regression at DPR 1/2/3. Checks unchanged engine instance, advancing simulation, visible controls, backing budget and hostile shot size; saves rotation screenshots. Connector static review only; CI required. Partial t-164 scope, return ready after green merge.
+
+      KR #7091 merged bee2467b4f8e0cf8a0256096d5261a4cd438fdeb. Verified exact head c53fa6372c18584466569eb559f639c1552f2ba1: 14 substantive checks passed, optional autofix skipped. Real cabinet viewport job 149508081206 passed live Rainbow rotation at DPR 1/2/3. Remaining cross-game QA; no deployment or human-device acceptance claimed.
 
   - id: t-165
     milestone: m10

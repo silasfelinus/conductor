@@ -983,7 +983,7 @@ tasks:
 - id: t-057
   milestone: m2
   title: "Simple settings and verified agent connection"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210T220300Z-rb-t057-7a9c31
   claimed_at: '2026-12-10T22:03:00Z'
@@ -991,8 +991,10 @@ tasks:
   passes: 0
   stakes: reversible
   depends_on: [t-056]
-  note: >-
+  note: |-
     Owner-directed 2026-12-09 PT; kind_robots#7056. Offer understandable safe defaults, permissions, optional provider/setup guides, skip and edit later, and real test check-in with retry/error recovery. Keep advanced settings discoverable without crowding the happy path.
+
+    Provider choice and safe guide navigation, advanced profile settings, explicit random challenge sent by the configured agent through the real heartbeat endpoint, owner-scoped read-back confirmation with retry and historical/current distinction implemented at rainbowbutterflies 3367b45319bf2d8ba8858476428984628c3c1f7b. Isolated browser and evidence tests staged; CI pending. No live credentials or external provider actions.
 
 - id: t-058
   milestone: m2
