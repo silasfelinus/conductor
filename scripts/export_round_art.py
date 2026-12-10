@@ -60,8 +60,21 @@ def curator_decision(subject):
 
 
 def finished(subject):
-    """A render ArtImage ID, including explicitly accepted curator records."""
-    for art in (subject.get("art") or {}).values():
+    """A render ArtImage ID, including explicitly accepted curator records.
+
+    A multi-lane subject names the lane whose render the curator kept in
+    ``keep_lane``; only that lane is considered. Otherwise ACCEPTED lanes win
+    over lanes that are merely DONE. (``keep_lane`` survives the ``--status``
+    refresh in enqueue_art_requests.py, which rewrites lane statuses.)
+    """
+    art_by_lane = subject.get("art") or {}
+    keep_lane = subject.get("keep_lane")
+    if keep_lane:
+        lanes = [art_by_lane.get(keep_lane) or {}]
+    else:
+        lanes = [art or {} for art in art_by_lane.values()]
+        lanes.sort(key=lambda art: art.get("status") != "ACCEPTED")
+    for art in lanes:
         if (art or {}).get("status") in {"DONE", "ACCEPTED"}:
             image_id = art.get("art_image_id")
             if type(image_id) is int and image_id > 0:
