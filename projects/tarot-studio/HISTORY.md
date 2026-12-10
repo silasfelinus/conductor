@@ -212,3 +212,11 @@ KR #6622 merged with all substantive checks green, including complete five-reade
 
 Five complete authored voices shipped in #6622; final portrait integration #6629 merged 60fd5c2f4ffc53d72fa8c43d52f2e3ae49c685b6 with all substantive checks passed. COSMIC-READERS-2.yaml confirms ArtJobs 81369 and 81370 DONE, ArtImages 286899 and 286900. All 52 cosmic assets mapped to existing permission-aware runtime resolver. No queued-only art or outstanding implementation. Signed-in image delivery/appearance on devices remains part of t-020 human playtest, not a new implementation task. Private visibility unchanged.
 <!-- note:end t-025 -->
+
+## t-020 — Playtest handoff: Kind Tarot ready for human playtests
+
+<!-- note:begin t-020 -->
+Once every finite build, art and QA task is verified (no queued-only art, no critical/high defects), move this to needs-human with an evidence package, set the project to playtest, prefix the master issue (kind_robots#5431) with [FLAGGED FOR HUMAN TESTING] and close it as completed. Silas's verdict stays open here; signed-in device checks that agents could not collect transfer to the playtest. Public promotion and any print/commerce work are separate future decisions.
+2026-12-01: handoff. Every finite build, art and QA task is done (t-004, t-009, t-012..t-019, t-021); no queued-only art; no known critical or high defect. Evidence: docs/ACCEPTANCE.md (refreshed), t-009 and t-018 notes, PLAYTEST-CHECKLIST.md for the human pass. project-overrides sets tarot-studio to playtest/normal, so the sync-playtest-master-issues workflow flags and closes kind_robots#5431. Silas's verdict stays open here; signed-in and device observations listed in the checklist transfer to the playtest. Public promotion stays a separate decision.
+2026-12-10 PT owner direction: close the verified agent handoff, not the human verdict. Feedback remains in PLAYTEST-CHECKLIST.md; no subjective approval or publication is inferred.
+<!-- note:end t-020 -->

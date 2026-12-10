@@ -373,11 +373,8 @@ tasks:
   - id: t-019
     milestone: m3
     title: "Bring all six Slime City stations to the shared on-air standard"
-    status: review
-    owner: worker
-    claimed_by: 20261210T194900Z-kind-radio-t019-auditfix-b721de
-    claimed_at: '2026-12-10T19:49:00Z'
-    updated: '2026-12-10T19:49:00Z'
+    status: ready
+    updated: '2026-12-10T20:10:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -409,6 +406,8 @@ tasks:
       KR #7063 verified merged; eight implementation workflows passed at 3d3fed47. Purr FM and universal authored quota tests complete; all 30 station source catalogs meet the minimum. Actual audio rendering and playback remain; do not close on authored counts.
 
       Follow-up to KR #7069: move runner.temp expressions out of job-level env and into step contexts, add regression assertion. Previous live workflow failed before any jobs existed. After green merge inspect live audit evidence; actual rendering and playback remain.
+
+      KR #7080 merged at e87706be; all eight PR checks passed at da9dee1e. Step-scoped runner paths fixed. Live audit run pending; actual audio delivery and audible playback remain.
   - id: t-020
     milestone: m2
     title: "Verify station readiness independently of a single finished track"

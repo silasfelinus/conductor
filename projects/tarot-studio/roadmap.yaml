@@ -335,18 +335,9 @@ tasks:
     depends_on: [t-009, t-017, t-018, t-019]
     updated: '2026-12-01T05:00:00Z'
     note: >-
-      Once every finite build, art and QA task is verified (no queued-only art, no critical/high defects), move this to needs-human with an
-      evidence package, set the project to playtest, prefix the master issue (kind_robots#5431) with [FLAGGED FOR HUMAN TESTING] and close it
-      as completed. Silas's verdict stays open here; signed-in device checks that agents could not collect transfer to the playtest. Public
-      promotion and any print/commerce work are separate future decisions.
+      Once every finite build, art and QA task is verified (no queued-only art, no critical/high defects), move this to needs-human with an evidence package, set the project to playtest, prefix the master issue (kind_robots#5431) with [FLAGGED FOR HUMAN TESTING] and close it as complet
 
-      2026-12-01: handoff. Every finite build, art and QA task is done (t-004, t-009, t-012..t-019,
-      t-021); no queued-only art; no known critical or high defect. Evidence: docs/ACCEPTANCE.md (refreshed), t-009 and t-018
-      notes, PLAYTEST-CHECKLIST.md for the human pass. project-overrides sets tarot-studio to playtest/normal, so the
-      sync-playtest-master-issues workflow flags and closes kind_robots#5431. Silas's verdict stays open here; signed-in
-      and device observations listed in the checklist transfer to the playtest. Public promotion stays a separate decision.
-
-      2026-12-10 PT owner direction: close the verified agent handoff, not the human verdict. Feedback remains in PLAYTEST-CHECKLIST.md; no subjective approval or publication is inferred.
+      Full history: projects/tarot-studio/HISTORY.md#t-020
 
   - id: t-021
     milestone: m2
