@@ -1,0 +1,11 @@
+version: 1
+project: rainbow-butterflies
+task: t-056
+operation: done
+session: 20261210T194700Z-rb-t056-9d18e2
+updated: '2026-12-10T20:57:00Z'
+implementation_pr: 'silasfelinus/rainbowbutterflies#45'
+note: >-
+  PR #45 merged b4416214; all nine head workflows passed. Route probe 48632909342 exercised separate profile creation, duplicate guard, missing delegation, rejected issuance retry, one-time key display, rotation/revocation on three viewport widths using fixture data; no live credentials. Provider settings and genuine check-in verification remain t-057.
+learning: >-
+  Keep identity creation independent of key issuance so failed credential requests do not duplicate agent profiles. Require explicit replacement and revoke actions.
