@@ -214,3 +214,19 @@ Recent contribution at the original target is the strongest provisional candidat
 | finale-recent | normal | 5.70% | 17.90% | 9.16% | 6/8 |
 
 Recent accounting repeats 6/8 Normal marks and produces nonzero Grand Villain victories at every tested player count and difficulty mix. Mixed four-seat baseline player win rates per appearance: Easy 2.59%, Normal 34.22%, Hard 38.19%; recent: 3.61%, 34.61%, 36.78%. Difficulty order is consistent at all seat counts in these samples; Hard/Normal gap at four seats is modest. Easy is extremely weak, not a calibrated human difficulty result. Diminishing-four mixed produces 26.33% villain-first, only four marks; prefer recent at original target for prospective next edition. The result supports a versioned adoption experiment, not silent reinterpretation of saved games. Remaining six/eight-lane, full Credits removal, five personal role slots and other unsupported structural comparisons must be either implemented or explicitly dispositioned in the finite design report. No live scoring change yet.
+
+
+## Finite playtest rules decision (2026-12-10 UTC)
+
+Owner directs finish rather than further open-ended experimentation. The provisional Standard choice is recent finale contribution at the original target, implemented for newly created edition-nine journals in [KR #7062](https://github.com/silasfelinus/kind_robots/pull/7062) (pending verification at authoring). Editions 1–8 and Legacy v1 retain original scoring. Public scheme panel shows current total/target, decay, and credits for clearing/Foil rather than Hijack. Lifetime contribution is preserved separately. No eight-mark variant was found; this is a playtest baseline, not a claim of statistical or human balance. The best measured Normal variant passes six marks on both independent seeds; mixed and Hard pass five. Final adversarial QA t-024 owns actual versioned build acceptance and residual balance defects.
+
+| Structural question | Finite decision | Evidence limitation |
+| --- | --- | --- |
+| Six/seven/eight competitive spaces | Keep seven; eighth scheme space is informational only. Do not introduce Media Spotlight/HQ/duplicate Patrol solely for experiment. | Seven-space capacity/neglect and bid-count experiments measured; actual six/eight-space alternatives not implemented or measured. |
+| Credits on/off | Retain Credits, gear liquidation and activation. Do not remove currency used by established powers/psychic/encounter economy. | No-unused-token-credit measured and reproduces baseline; complete currency removal not measured. |
+| Three vs five personal relationship slots | Keep three in Standard; retain separately implemented Legacy team mechanics. | Actual five-person Standard cast not measured; no claim of equivalence. |
+| Exact-three/four mandatory selections | Keep up to three; allow abstention and deliberate concentration. | Two/three/four maximums measured; exact mandatory counts not separately measured. |
+| Threat pools/persistence | Keep shared neglect, mixed capacity and bounded default Doom. | All tested alternative pools and persistence failed to solve finale surplus; no general optimality claim. |
+| Finale scoring | Adopt recent at original target only for new Standard/async saves after green checks. | 96,000 initial plus 96,000 independent matched observations; no full pass and no human fun inference. |
+
+These omitted structural alternatives are not future required work for this playtest release. They are untested alternatives deliberately not adopted under the finite scope, not completed experiments. The documented residual style/attribute/form and difficulty concerns remain a playtest baseline, with actual defects handled in t-024. Do not treat this report as permission for public launch, production deployment, or invented human-playtest evidence. Close the simulation/report task only after the versioned implementation and this report have merged with exact-head green checks.
