@@ -216,14 +216,20 @@ tasks:
   - id: t-012
     milestone: m4
     title: Wire the delivered Hybridizer homepage highlight in place of the starter-painting fallback
-    status: ready
+    status: done
     stakes: reversible
     passes: 0
     playtest_iteration: true
-    updated: '2026-12-04T23:00:00Z'
+    updated: '2026-12-10T22:45:13Z'
     note: >-
       Found by the 2026-12-04 PT roadmap/art sync. HOMEPAGE-HIGHLIGHT 271458 was delivered, but
       components/home/home-visitor-directory.vue (around lines 619-621) still shows the three starter
       paintings (258076, 258083, 258078). Bind the highlight and screenshot the homepage tile on phone
       and desktop. Separately, LAUNCH-LEDGER resubmits are still draining: 75305, 76193 and 76344 had
       been PENDING since 2026-11-21 when checked.
+
+      2026-12-10 PT: verified live. kindrobots.org homepage serves /api/art/images/271458/file
+      (200 image/webp) in place of the starter montage; phone/desktop screenshots in session.
+      Also #7087 (inline-bytes fallback), #7099 (Atlas art-first ordering) merged; launch
+      ledger 4000/4000 READY (conductor#8651).
+    implementation_pr: 'silasfelinus/kind_robots#7084'
