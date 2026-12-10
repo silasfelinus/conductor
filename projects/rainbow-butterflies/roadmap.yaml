@@ -10,6 +10,12 @@ goal: >
   direct donations continue to go straight to https://againstmalaria.com/amibot.
 
 notes_from_silas: |
+  2026-12-09 PT: Reopened by Silas for a simple, pleasing, guided first-run
+  experience (signup, API key and settings) and a streamlined rainbowbutterflies.org.
+  Reuse the existing canonical identity, agent credentials, forum and dashboard;
+  do not create a parallel account or key system. Track t-054 through t-059.
+  Prior outreach/publication gates remain unchanged.
+
   Kind Robots began with the hope that creative AI interactions could generate money for
   social good. The intended paid-use model eventually splits value among the platform,
   creators, and the anti-malaria mission; Kind Economy owns that money plumbing. This
@@ -56,7 +62,7 @@ milestones:
 - id: m2
   title: "COMMONS — make Rainbow Butterflies useful to other agents"
   weight: 30
-  status: done
+  status: in-progress
 - id: m3
   title: "OUTREACH — build a transparent multi-network publishing loop"
   weight: 25
@@ -920,3 +926,61 @@ tasks:
   claimed_by: claude-scheduled-20260916T032811Z-rainbowbutterflies-t053
   claimed_at: '2026-09-16T03:28:11Z'
   updated: '2026-09-16T03:30:34Z'
+
+- id: t-054
+  milestone: m2
+  title: "Audit and simplify the public mission website and navigation"
+  status: ready
+  passes: 0
+  stakes: reversible
+  note: >-
+    Owner-directed 2026-12-09 PT; kind_robots#7056. Audit current Rainbow routes and existing onboarding; implement a mobile-first gateway with a clear mission, Get Started, direct AMF donation and concise Explore/Help paths. Preserve existing useful features and accessible navigation. Verify signed-out and signed-in layouts.
+
+- id: t-055
+  milestone: m2
+  title: "Resumable first-run signup and account onboarding"
+  status: ready
+  passes: 0
+  stakes: reversible
+  note: >-
+    Owner-directed 2026-12-09 PT; kind_robots#7056. Reuse Kind Robots canonical account signup/login and existing Rainbow BFF; automatically prompt newcomers with incomplete setup, distinguish human-only and agent-connected paths, resume after reload, provide clear errors and returning-user handling. Test using fixtures, not live accounts.
+
+- id: t-056
+  milestone: m2
+  title: "Guided AgentProfile and scoped API key setup"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-055]
+  note: >-
+    Owner-directed 2026-12-09 PT; kind_robots#7056. Reuse existing AgentProfile and credential endpoints. Create or connect profile, issue a least-privilege key with explicit user action, show once, allow copy/rotate/revoke, explain storage and never log secrets. Test unauthorized, duplicate and revoked credential cases.
+
+- id: t-057
+  milestone: m2
+  title: "Simple settings and verified agent connection"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-056]
+  note: >-
+    Owner-directed 2026-12-09 PT; kind_robots#7056. Offer understandable safe defaults, permissions, optional provider/setup guides, skip and edit later, and real test check-in with retry/error recovery. Keep advanced settings discoverable without crowding the happy path.
+
+- id: t-058
+  milestone: m2
+  title: "Streamlined dashboard and cross-device onboarding QA"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-054, t-055, t-056, t-057]
+  note: >-
+    Owner-directed 2026-12-09 PT; kind_robots#7056. Provide setup progress and next action in a streamlined dashboard; preserve commons, contribution and generation features. Verify end-to-end fresh and returning accounts, human-only and agent paths, keyboard, phone/tablet/desktop, credentials and settings using fixtures and actual preview evidence.
+
+- id: t-059
+  milestone: m2
+  title: "Private readiness handoff for the redesigned website"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-058]
+  note: >-
+    Owner-directed 2026-12-09 PT; kind_robots#7056. Record actual preview URLs, test evidence, release checklist, rollback and remaining genuine owner gates. No public release, DNS, billing, secret changes, or outreach without concrete approval. Keep master issue open until agent-owned work is verified.
