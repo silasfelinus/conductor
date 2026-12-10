@@ -36,3 +36,11 @@ Source audit and read-only Ferngrotto preflight prepared on worker/serendipity-t
 
 Conductor PR #8616 merged, all 23 check runs successful including Windows PowerShell syntax. Source audit and read-only preflight delivered; physical host observations explicitly unverified and assigned to existing t-021/t-022. No production services touched.
 <!-- note:end t-013 -->
+
+## t-014 — Replace Alexa input transport with secure local command protocol
+
+<!-- note:begin t-014 -->
+Windows-first authenticated loopback transport, typed cockpit, retired Alexa input and tunnel paths, replay controls, and Windows/Linux CI prepared in serendipity-voice commit e3ec0014f167b039ad084cd1eccb72bc3d52de05. HTTP adapters remain draft-only; actual host cutover is t-021. CI must pass before closure.
+
+Serendipity Voice PR #27 merged at 268edd2201e9716f47369eeff056ff1685ed9652. Windows and Ubuntu npm ci, typecheck, HTTP regression suite and GitGuardian passed; Windows PowerShell parsing passed. Fixed Host spoof test to send the wire header via node:http. HTTP remains draft-only pending t-018/t-019. No live service or credentials changed.
+<!-- note:end t-014 -->
