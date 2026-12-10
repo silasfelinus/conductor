@@ -1,14 +1,14 @@
 # Conductor Portfolio Oversight
 
-Generated: `2026-12-09T11:40:26.947524+00:00`
+Generated: `2026-12-10T03:21:08.822859+00:00`
 
-Overall status: **semantic-review-due**
+Overall status: **clean**
 
 This is a deterministic sensor. For semantic roadmap/progress intent review, follow `projects/conductor/OVERSIGHT-AGENT.md`.
 
 ## Legacy OpenAI scheduled-agent git diagnostic
 
-- Latest visible OpenAI scheduled-Agent activity: `2026-12-06T10:01:07+00:00` (73.66h ago; overdue at 6.0h).
+- Latest visible OpenAI scheduled-Agent activity: `2026-12-06T10:01:07+00:00` (89.33h ago; overdue at 6.0h).
 - Stale by legacy threshold: **true**
 - Authoritative for ChatGPT scheduler health: **false**
 - Note: Legacy git diagnostic only: OPENAI-SCHEDULED-HEARTBEAT.json and coordination markers do not determine ChatGPT scheduler health. Native ChatGPT task metadata is authoritative for scheduler liveness.
@@ -21,14 +21,13 @@ This is a deterministic sensor. For semantic roadmap/progress intent review, fol
 ## Roadmap/CONTROL structural audit
 
 - Errors: **0**
-- Warnings: **22**
+- Warnings: **23**
 - Warning details remain in `ROADMAP-AUDIT.md`; errors above take precedence for this sensor.
 
 ## Semantic intent review
 
-- Latest: `INTENT-AUDIT-2026-12-06.md` (3 day(s) ago; due at 3.0 days).
-- Due: **true**
-- No failed review attempt has been recorded; overdue alone does not email.
+- Latest: `INTENT-AUDIT-2026-12-09.md` (1 day(s) ago; due at 3.0 days).
+- Due: **false**
 
 ## Agent routing
 
