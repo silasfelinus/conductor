@@ -9,6 +9,7 @@ on:
     paths:
       - ".github/workflows/kind-radio-music-batch.yml"
       - "scripts/queue_kind_radio_music.py"
+      - "scripts/render_kind_radio_bumpers.py"
   schedule:
     - cron: '17,47 * * * *'
   workflow_dispatch:
@@ -58,11 +59,22 @@ jobs:
           args=(--station "$STATION" --limit "$LIMIT")
           if [ "$APPLY" = "true" ]; then args+=(--apply); fi
           python -u scripts/queue_kind_radio_music.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/kind-radio-music-receipts.jsonl"
+      - name: Check procedural bumper selection
+        run: python -m unittest discover -s tests -p test_render_kind_radio_bumpers.py
+      - name: Render bounded sound-only Attract Mode bumpers
+        if: github.event_name == 'push' || github.event_name == 'schedule'
+        env:
+          KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+        shell: bash
+        run: |
+          python -u scripts/render_kind_radio_bumpers.py 2>&1 | tee "$RUNNER_TEMP/kind-radio-bumper-receipts.jsonl"
       - name: Preserve inventory and confirmed ArtJob receipts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: kind-radio-music-receipts
-          path: ${{ runner.temp }}/kind-radio-music-receipts.jsonl
+          path: |
+            ${{ runner.temp }}/kind-radio-music-receipts.jsonl
+            ${{ runner.temp }}/kind-radio-bumper-receipts.jsonl
           if-no-files-found: warn
           retention-days: 14
