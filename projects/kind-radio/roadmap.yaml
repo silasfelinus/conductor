@@ -102,7 +102,7 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Fold the Slime City in-game dial into Kind Radio"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T232046Z-kind-radio-t006-browser-8a2c76
     claimed_at: '2026-12-10T23:20:46Z'
@@ -120,6 +120,8 @@ tasks:
       Shared player implementation removes the second HTML audio engine and claim handoff. Website uses the global dial with local mute, chiptunes, off and effects; standalone controls delegate to the same player. Preserve temporary now-playing card, route continuity and native background pause/resume. Contract assertions added. Await CI and preview/device verification before closure.
 
       Intent audit 2026-12-09 reconciliation. KR #6901 merged at 2026-12-08 22:56 UTC; its head 9cc9d816 passed 13 checks, with 1 skipped. It moved Slime City playback onto the shared Kind Radio player and removed the claim handoff. The task stayed in review for 19 hours after that, and no later PR exists. The PR itself says actual audio and preview/device verification are still outstanding, so do not close this from static contracts. Remaining: verify playback on the website and in standalone Slime City apps, including background pause and resume.
+
+      Add real signed-out production Chromium test at four viewport sizes, observing native detached Audio playback clock, pause/resume and distinct Slime City chiptunes/off controls without mocking network or decoding. Live runner results and standalone native testing remain necessary.
   - id: t-007
     milestone: m2
     lane: art
@@ -247,11 +249,8 @@ tasks:
   - id: t-013
     milestone: m3
     title: "Arcade, Save the Plumber and Prism Barrage stations on air (4)"
-    status: review
-    owner: worker
-    claimed_by: 20261210T220300Z-kind-radio-t013-sfx-64a5be
-    claimed_at: '2026-12-10T22:03:00Z'
-    updated: '2026-12-10T22:03:00Z'
+    status: ready
+    updated: '2026-12-10T23:18:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -275,6 +274,8 @@ tasks:
       #7008 merged after verifying all returned check runs completed successfully except expected skipped autofix. All four arcade-family catalogs authored; actual rendering and playback remain.
 
       Extend the already active finite catalog workflow to render up to eight of the 35 existing Attract Mode coin-drop segments per run using the procedural no-speech branch of the existing render API. Require exact sound-only doc, active untouched entry, canonical slug prefix, fresh preflight and DONE duration receipt. Five fixture tests added; no new voice-provider charges or new content. Actual rendering and playback still required.
+
+      Conductor #8650 merged at ecbc0509 with all four checks passing. Existing finite drain now includes the 35 procedural Attract Mode bumpers, capped at eight per run. Inspect live receipts; remaining music, spoken broadcasts and playback still open.
   - id: t-014
     milestone: m3
     title: "Space Couch stations on air (2)"

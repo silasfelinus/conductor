@@ -468,3 +468,13 @@ Separated profile creation from explicit minimally scoped key issuance, existing
 
 PR #45 merged b4416214; all nine head workflows passed. Route probe 48632909342 exercised separate profile creation, duplicate guard, missing delegation, rejected issuance retry, one-time key display, rotation/revocation on three viewport widths using fixture data; no live credentials. Provider settings and genuine check-in verification remain t-057.
 <!-- note:end t-056 -->
+
+## t-057 — Simple settings and verified agent connection
+
+<!-- note:begin t-057 -->
+Owner-directed 2026-12-09 PT; kind_robots#7056. Offer understandable safe defaults, permissions, optional provider/setup guides, skip and edit later, and real test check-in with retry/error recovery. Keep advanced settings discoverable without crowding the happy path.
+
+Provider choice and safe guide navigation, advanced profile settings, explicit random challenge sent by the configured agent through the real heartbeat endpoint, owner-scoped read-back confirmation with retry and historical/current distinction implemented at rainbowbutterflies 3367b45319bf2d8ba8858476428984628c3c1f7b. Isolated browser and evidence tests staged; CI pending. No live credentials or external provider actions.
+
+PR #46 merged 3f895e36cfc20f21d0c4b64749ca79e7832571fa; all eight exact-head workflows passed. Route probe 48667541054 exercised fresh challenge, unrelated and wrong-profile rejection, explicit failed-read retry and successful matching heartbeat at three viewport widths with isolated fixtures. Uses existing real agent check-in endpoint and owner-scoped readback; no live key, provider or production mutations.
+<!-- note:end t-057 -->

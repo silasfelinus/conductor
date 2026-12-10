@@ -544,7 +544,10 @@ tasks:
       Conductor #8607 merged b64823ef4dd31716486092469c8efac3be2e47c6 at exact head 19a13b4e3086b0944edd6e97a5037c5c92c79083; all 17 check runs green including authoritative prompt preflight, Python suite, roadmap and handoff. New MOMENTS-ANTHRO-2026-12-09.yaml contains 20 auto-submit candidates. Render jobs and visual QA, runtime rebind and achievement aliases remain. Do not close until verified. No production changes.
 
       Visual QA of kind_robots#7043 candidates (authenticated private reads, pixels not exported): 17 of 20 accepted (288411-288413, 288415-288421, 288424-288430), all private non-mature. Rejected 288414 ember-deep (two foxes, no boar), 288422 drowned-crown (crown on a seated robed figure's lap, not a submerged throne) and 288423 lantern-seed (human hands and knees, no hare face). Retained room plates 274133-274135, 274137, 274138 accepted (environment and monsters only). Retry ledger MOMENTS-ANTHRO-RETRY-2026-12-10.yaml queued Krea 2 jobs 82177-82179; 288476 lantern-seed accepted, 288474 (boar on all fours) and 288475 (two crowns) rejected; second retry jobs 82204-82205 gave 288478 ember-deep and 288479 drowned-crown, both accepted. Next: rebind ember-deep 288478, drowned-crown 288479 and lantern-seed 288476 on kind_robots#7043, merge on green and verify live media; then close t-033.
-    updated: '2026-12-10T21:30:00Z'
+
+      Verified KR #7043 actually merged as 2e3711750262792e9c9c742271b397ff7a5eb501; exact head dd8cc1fc59e5d3c6c0239ef1a1b14ed5d9d179d7 has 16 successful checks including prune and one skipped autofix. Main registry contains accepted retries ember-deep 288478, drowned-crown 288479 and lantern-seed 288476; patch covers all 20 bindings, aliases and channel images with regression checks. Production container publication run 48668431078 succeeded at descendant 311d73cc7d201c7225a5750371b5fdcc9ab29c64 (16 commits ahead, zero behind). Remaining: verify all 20 replacement and five retained room media URLs on self-hosted production after deployment, including actual image responses. Direct HTTPS failed DNS resolution in this session; web fetch also unavailable. Do not re-render or rebind these accepted assets; no new PR needed for the already merged change. Keep ready until live media verified, not needs-human.
+    updated: '2026-12-10T23:18:00Z'
+    implementation_pr: 'silasfelinus/kind_robots#7043'
 
   - id: t-034
     milestone: m8
@@ -767,7 +770,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: claimed
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -818,10 +821,7 @@ tasks:
       KR worker/deepheart-t047-91f3c6a2 at 18604e4841dbb1d8d2e2512389e9730394044a7f permits one ordinary free retirement at the 15-card cap in new previews only, including cards outside the hand. Existing gold charge below cap and once-per-turn ordinary retirement rule remain, as do earned free-trash charges, cap, and older snapshot behavior. Server view supplies actual cost for UI labels. Regressions cover no-gold cap clearance, legacy paid retirement, and no second retirement after refilling. Full CI and matrix pending; partial t-047.
 
       KR #7090 merged 259e629c95047d86565f8536a40b0a7fc44b7fe9 at exact head 40f798a88f6be5f68a271c2b432f88f573ce1ea8, 20 successful checks including prune and one skipped autofix. Matrix 48649269764: all-field dead combat A/B/C/D 18.16/15.74/16.23/18.01%, King 52.38/55.48/54.76/49.52%, max win 82.08/72.08/75.42/74.17%, gear 47.5/59.58/75.42/52.5%. Competitive-only dead combat 14.77/11.40/9.89/14.03%, meaningful turns 98.85/99.08/99.96/98.91%; margin .265/.264/.299/.263. Cap blocked turns fell from 1819 to 619. Original targets remain unmet, continue targeted tuning. No deployment verified.
-    updated: '2026-12-10T22:00:00Z'
-    owner: worker
-    claimed_by: 20261210T220000Z-deepheart-t047-84d13c7a
-    claimed_at: '2026-12-10T22:00:00Z'
+    updated: '2026-12-10T23:30:13Z'
 
   - id: t-048
     milestone: m8

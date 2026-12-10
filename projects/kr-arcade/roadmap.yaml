@@ -2574,14 +2574,14 @@ tasks:
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T231900Z-kr-arcade-t161-pacing-8dc14e
     claimed_at: '2026-12-10T23:19:00Z'
     depends_on: [t-158, t-160]
     passes: 0
     stakes: reversible
-    updated: '2026-12-10T23:19:00Z'
+    updated: '2026-12-10T23:21:00Z'
     note: |-
       One region per PR; 3-6 minute levels with a midpoint, a sub-area and a real secret each.
 
@@ -2610,6 +2610,8 @@ tasks:
       KR #7100 merged 060ce463fec13bf38882f8cd40f6f91c14bfba6a; exact final head 68ace8d3f99212fc4079bf03103ac6c75260c080 passed 18 checks including campaign job 149559677886 (24 main acts, 29 relics), Chromium cabinet and TypeScript; optional autofix skipped. Abbey expansion delivered, all six regions expanded. Remaining t-161 acceptance is measured first-clear pacing, not additional regions. No deployment claimed.
 
       Partial delivery merged in silasfelinus/kind_robots#7100 (reviewer session_01L5NKxcYdhzHhpZETWKbM81, latest-head checks green). Remaining per PR: measured campaign pacing.
+
+      KR worker/kr-arcade-t161-pacing-8dc14e at 0380509f8a7d1345f802742600c73854572c437b adds a real normal-mode input-only pilot pacing witness and isolated per-level runs in the campaign CI job. Reports active/elapsed seconds, deaths, clears and stall coordinates, without position/HP edits or artificial waiting. Strict target mode requires a successful 60-90 minute run; default reports diagnostics. Fresh CI measurement required; do not close on diagnostic-only success.
   - id: t-162
     milestone: m9
     title: "Ghost Trail Gen-2 animation: Zuzu and enemy pose-to-pose WAN atlases"

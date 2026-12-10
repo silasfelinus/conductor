@@ -20551,3 +20551,13 @@ records:
   failure_category: null
   lesson: Keep identity creation independent of key issuance so failed credential requests do not duplicate
     agent profiles. Require explicit replacement and revoke actions.
+- date: '2026-12-10'
+  project: rainbow-butterflies
+  task: t-057
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Disable automatic fetch retry when exposing connection recovery explicitly; verify exact profile
+    and challenge rather than treating historical activity as a fresh connection test.
