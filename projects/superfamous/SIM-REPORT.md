@@ -159,3 +159,22 @@ Evidence: [KR #6876](https://github.com/silasfelinus/kind_robots/pull/6876), [Ac
 Normal Engine Builder win share is 33.81%/34.18%, inside the 15–35% target in both independent seed blocks, down from 44.07% in the competitive revision. Its final form is attained in 98.38%/98.31% rather than 0.91%; this restores viable evolution but overshoots the desired 40–70% range. Specialist and Generalist are near 20% each; Fame Rusher and Villain Hunter remain modestly below 15%. All five Normal styles exceed 99% form-two attainment, and the three alignments meet the 20% minimum in both blocks. Hard also passes five marks but Engine Builder remains slightly above 35%; Easy deliberately makes weaker decisions and remains uneven. All four-seat cells still have zero villain-first outcomes. Same-difficulty samples do not prove head-to-head difficulty ordering.
 
 **Chosen development baseline:** keep the merged balanced CPU revision and edition-8 default mechanics. Do not adopt experimental finale targets or growth/fame switches. Full-content CPU implementation is usable: three difficulties, five distinct temperaments, private seat-view-only decisions, previously unused gadgets demonstrably activated or redeemed, and repeatable substantial improvements across 2/3/4 seats. The prototype numerical targets are not fully met. Record residual tuning (style spread, leading attribute share, final-form attainment, antagonist pressure and comparative difficulty) explicitly under t-024 and preserve t-006's structural experiments. Further tuning is not an implementation prerequisite for async/Legacy. Final balance, actual device/account behavior and human playtest readiness are not claimed.
+
+
+## Matched threat pools and persistent Doom (2026-12-09 PT)
+
+[KR #7030](https://github.com/silasfelinus/kind_robots/pull/7030), merged `64b2352d38814f2cf59500c24259aa52ce908596`, exact green head `68d980e472d58e1d2b95f90d85e0e62196f71332`, [evidence run 48459323775](https://github.com/silasfelinus/kind_robots/actions/runs/48459323775). All nine evidence jobs succeeded: 27 aggregate cells, 108,000 matches, edition 8 balanced Normal CPU, seed 1, matched controls. Raw counts in SIM-EVIDENCE-2026-12-09-THREATS.jsonl. Cumulative recorded games 552,000 (not independent unique seeds).
+
+| Four-seat variant | Contested claims | Final Doom zero / 10k | Mean contribution | Mean target | Occupied lane-rounds | Destroyed lane-rounds | Marks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| baseline | 37.96% | 9937 | 36.20 | 8.01 | 23 | 0 | 5/8 |
+| fixed-two-threats | 39.00% | 9956 | 39.78 | 8.01 | 2612 | 0 | 5/8 |
+| focused-persistent-doom | 39.44% | 8722 | 47.15 | 8.32 | 68011 | 246 | 5/8 |
+| focused-threat-pool | 39.44% | 9825 | 47.16 | 8.01 | 67945 | 240 | 5/8 |
+| four-locations | 52.55% | 9662 | 36.15 | 8.04 | 2 | 0 | 5/8 |
+| no-unused-token-credit | 37.96% | 9937 | 36.20 | 8.01 | 23 | 0 | 5/8 |
+| one-threat-per-seat | 39.03% | 9836 | 47.38 | 8.01 | 50068 | 148 | 5/8 |
+| persistent-doom | 37.96% | 9639 | 36.20 | 8.04 | 24 | 0 | 5/8 |
+| two-locations | 20.79% | 9961 | 34.84 | 8.00 | 2265 | 0 | 3/8 |
+
+Zero villain-first results in all nine four-seat and all nine three-seat cells. Two seats: two-locations 62/1000, focused-persistent-doom 4/1000, focused-threat-pool 1/1000; other variants zero. Concentrating the pool increases occupied/destroyed lane-rounds and raises mean contribution from 36.20 to 47.16, widening the finale imbalance. Persistent Doom alone changes zero-pressure endings from 9937 to 9639; combined with focus, 8722. It does not solve the contribution surplus. No-unused-token-credit exactly reproduces baseline aggregate metrics; does not establish full Credits removal. Two competitive selections reduce contested claims to 20.79% and marks to three; four selections increase contests to 52.55% and retain five marks, but do not fix finale. Retain live three selections, shared neglect and bounded default Doom. No new competitive spaces or experimental mechanics adopted. Next compare finale contribution accounting (e.g. capped or decaying accumulated contribution) separately from pressure. Remaining structural experiments: full Credits removal, actual six/eight-location boards, five-role slots. Final tuning t-024. Do not infer fun or human balance from CPU-only samples.
