@@ -97,6 +97,36 @@ def test_curator_lane_acceptance_allows_strict_export_without_text_verdict(tmp_p
     assert report["counts"] == {"curation-needed": 1, "export-ready": 1}
 
 
+def test_accepted_lane_wins_over_an_earlier_done_lane(tmp_path):
+    two_lanes = {
+        "asset": "quests/q-cistern",
+        "verdict": "keep: krea2 288482",
+        "art": {
+            "house": {"status": "DONE", "art_image_id": 288491},
+            "krea2": {"status": "ACCEPTED", "art_image_id": 288482},
+        },
+    }
+    assert era.finished(two_lanes) == 288482
+    exported = era.plan([two_lanes], tmp_path, "eod", require_keep=True)
+    assert [image for _s, image, _d in exported] == [288482]
+
+
+def test_keep_lane_picks_the_kept_render_among_done_lanes(tmp_path):
+    two_lanes = {
+        "asset": "quests/q-cistern",
+        "verdict": "keep: krea2 288482",
+        "keep_lane": "krea2",
+        "art": {
+            "house": {"status": "DONE", "art_image_id": 288491},
+            "krea2": {"status": "DONE", "art_image_id": 288482},
+        },
+    }
+    assert era.finished(two_lanes) == 288482
+    exported = era.plan([two_lanes], tmp_path, "eod", require_keep=True)
+    assert [image for _s, image, _d in exported] == [288482]
+    assert era.finished({**two_lanes, "keep_lane": "missing"}) is None
+
+
 def test_curator_lane_reject_blocks_export_even_with_stale_keep_verdict(tmp_path):
     rejected = subject("ship/bad-anatomy", status="REJECTED", image=277780)
     rejected["verdict"] = "keep: outdated verdict from earlier attempt"

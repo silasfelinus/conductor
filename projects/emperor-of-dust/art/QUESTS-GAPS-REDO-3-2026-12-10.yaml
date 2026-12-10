@@ -1,0 +1,61 @@
+# Emperor of Dust quest art gaps, redo 3 (2026-12-10 PT, emperor-of-dust/t-077). Curating QUESTS-GAPS-REDO-2 at full
+# size kept four plates (cistern notice 288482, cistern failure 288483, seed-corn notice 288484, seed-corn failure
+# 288486, all krea2) that now ship in kind_robots QUEST_ART. The seed-corn success plate had no keeper: the house
+# lane drew a bare gate with white sacks and no figures (288494), and krea2 (288485) got the hen reeve right but drew
+# Rafe as a feral harnessed goat pulling the cart, put a bald human by the granary torches and wrote pseudo-text on a
+# tally slip. Redo 3 renders only that plate. Rafe now walks upright between the cart shafts hauling by hand, the
+# hen counts on her feathered fingers, and the yard beyond holds only stacked sacks and a granary door. Until a keeper
+# ships, a seed-corn success dawn reuses the notice plate. Curate at full size; set keep_lane on the kept subject and
+# export with scripts/export_round_art.py --require-keep --max-edge 960 --prefix emperor-of-dust.
+round: emperor-quests-gaps-redo-3-2026-12-10
+project_slug: emperor-of-dust
+designer: Comic Studio
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: arthemy-house
+  label: Arthemy Western Art v3.0 (house, author settings)
+  engine: comfy
+  checkpoint: Illustrious/arthemyWesternArt_v30.safetensors
+  prompt: tags
+  prefix: masterpiece, best quality, amazing quality, absurdres, very aesthetic, toon (style), western comics (style),
+    weathered, dramatic lighting, painterly, wide shot
+  suffix: kiln ochre, deep crimson and tarnished brass palette, ash-grey sky, salvage, dusty wasteland, every surface
+    bare and unmarked
+  steps: 30
+  cfg: 5
+  sampler: euler_ancestral
+- key: krea2
+  label: Krea 2 (prose, character design)
+  engine: krea2
+  prompt: prose
+subjects:
+- key: eodqg-redo3-q-d31-seed-corn-success
+  title: The Carts in the Cut (success, redo 3)
+  quest: q-d31-seed-corn
+  variant: success
+  asset: quests/q-d31-seed-corn-success
+  size: 1344x768
+  seed: 97305
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, girl, woman, anime, human
+    face, multiple views, feral, quadruped, on all fours, naked animal, demon, devil, satyr, glowing eyes, iron
+    bars, portcullis, cage, ox, oxen, horse, harness, paper, scroll, sign
+  prompt_tags: story illustration, the moment it went right, warm dusk light, (an open wooden gate in a sandstone
+    fortress wall:1.3), (a wooden hand cart piled with burlap grain sacks rolling through the gate:1.4), (one upright
+    clothed skinny young anthropomorphic goat:1.3) in a patched shirt walking on two legs between the cart shafts
+    pulling the cart by hand and grinning, (one upright clothed plump anthropomorphic hen:1.2) in a wool shawl and
+    skirt beside the gate raising a feathered hand, stacked grain sacks and an open stone granary door in the yard
+    beyond, lantern glow
+  prompt_prose: Warm dusk light pours through an open wooden gate in a sandstone fortress wall. Rafe, a skinny fourteen-year-old
+    anthropomorphic goat standing upright on two legs in a patched shirt and rolled trousers, walks between the
+    shafts of a wooden hand cart and hauls it through the gate by hand, grinning with relief, the cart piled high
+    with burlap sacks of seed corn. Beside the gate a broad speckled brown anthropomorphic hen reeve in a mud-hemmed
+    skirt and a wool shawl counts the sacks on her feathered fingers, satisfied. In the lantern-lit yard beyond,
+    sacks stand stacked beside an open stone granary door. Western comic painting in kiln ochre, deep crimson and
+    tarnished brass.
+  jobs:
+    arthemy-house: 82257
+    krea2: 82258
