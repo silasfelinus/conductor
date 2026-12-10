@@ -443,3 +443,23 @@ KR #6789 merged f6326cc014a2e7406587a8a1a24ce2bceffc020d; all eight final-head e
 
 Reconciled completed pilot against current main and main-game-standard item 10. EVOLUTION-PILOT-ROUND-1 records four DONE jobs 80985–80988, distinct ArtImage IDs 285731–285734; exact IDs and both moral faces bound in SF_FORM_ART_IDS and sfPilotFormArtKey, runtime loader and starter/character-review/City biography surfaces. KR #6789 merged f6326cc014a2e7406587a8a1a24ce2bceffc020d with all eight premerge checks and janitor green; latest #7010 contract/browser workflows 48430274317/48430274221 green. Pilot served its design purpose: #6940 delivered all 47 additional second-form bindings. No evidence of broken pilot assets. Authenticated actual raster-byte/decode and visual curation not exercised (KR_API_TOKEN absent); preserve complete catalogue delivery audit under t-024, not a duplicate pilot or subjective gate. No production mutations or publication.
 <!-- note:end t-032 -->
+
+## t-034 — Event deck art round: one plate per kind of event card
+
+<!-- note:begin t-034 -->
+LATEST owner-directed prototype visual kit: three auto-submit ledgers in art/PROTOTYPE-*.yaml, 92 new subjects (28 UI, 16 card fronts/backs, 48 tokens). Reuse all 48 existing portraits. Bind all visible cards, role tokens and icons; no mass individual card renders or new form art. Verify receipts, final URLs, and device UI. See PROTOTYPE-ART-BINDINGS.md.
+Owner-directed 2026-12-03 PT with the Versus build. Authored as art/EVENT-DECK-ROUND-1.yaml: 16 plates (three role draws, six trainings, two media, two market, the Day Job, the scheme, the Final Confrontation), auto_submit. Nothing is rendered or curated yet. Curate, then bind the delivered plates in kind_robots utils/superfamous/events.ts in place of the interim Prom of Doom plates. Quest cards already have art and are not part of this round.
+
+Partial repair: all 92 cells rejected by conditional suffix; corrected five lane suffixes and added hard live-contract PR preflight, receipt checkpoint on partial failures and visible failure outcome. Actual intake, delivery and UI binding still required.
+2026-12-04 PT roadmap/art sync: EVENT-DECK-ROUND-1 is fully rendered, 16 plates (285580,
+285581, 285717-285730). They are not bound yet: event cards still show interim Prom of
+Doom plates through promArt().
+
+2026-12-05 intent audit: the art-contract repair merged as conductor#8426 on 2026-12-04 and all 16 EVENT-DECK-ROUND-1 plates are rendered, but no PR is open for curation or binding, so the task had sat in review with nothing to review. Returned to ready. Remaining: curate the 16 plates, deliver keepers and bind them in utils/superfamous/events.ts in place of promArt(), then device-check.
+
+KR worker/superfamous-t-034-4ef82b head 68710a48: bind all 16 existing rendered event plates by ArtImage ID via authenticated decode-verified loader. All 38 original Versus events map to their 13 family plates; scheme/finale/Day Job use distinct plates, fallback imagery remains intact. Added registry and mapping contract tests. Return ready after green merge; live URL/curation/device QA and remaining prototype card/token art still required.
+
+KR #6742 merged as 5c26e7d590021ba7687a6750a1f00137314e38c1; all eight exact-head CI workflows passed and branch janitor removed worker branch. Event art binding implemented. Live curation/delivery and device QA plus other prototype card/token art remain.
+
+Event deck scope verified against current main: EVENT-DECK-ROUND-1 has all 16 DONE ArtImage receipts (285580, 285581, 285717–285730), bound by SF_EVENT_ART_IDS, sfEventPlate/sfMatchCardPlate and the actual match card component. Contract enumerates every event and special scheme/finale mapping. Subsequent #6809 bound all 16 DONE prototype card-kit IDs 285927–285937 and 286162–286166 and all 48 DONE token IDs 286167–286214; current main City board uses lane and threat backs, reward-family fronts and lazy role medallions, and roster/registry contracts cover them. All 28 prototype UI images also have DONE receipts and registry coverage; remaining front-end role/alignment presentation belongs to t-027/t-022. #6742 and #6809 merged with eight/nine exact-head green workflows; #7010 latest contract/browser runs green. Authenticated raster bytes and actual live device views unavailable (KR_API_TOKEN absent), not claimed verified; keep complete delivery/decode audit in t-024 and any uncovered production/online presentation in existing t-021/t-027 scopes. No new renders, production writes or publication.
+<!-- note:end t-034 -->

@@ -1656,10 +1656,13 @@ tasks:
   - id: t-096
     milestone: m6
     title: "Add daily, weekly and evergreen quests through the shared quest board"
-    status: ready
-    updated: '2026-12-02T05:10:00Z'
+    status: claimed
+    updated: '2026-12-10T01:29:00Z'
     playtest_iteration: true
     passes: 0
     stakes: reversible
     note: >-
       Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests. Non-arcade games..." (the message ended there). Not a handoff blocker: it rides as playtest iteration. Shared layer shipped in kind_robots#6361: quest books register in kind_robots utils/quests/registry.ts, games report metrics through stores/questStore.ts `record`, and `<kr-quest-board game="<slug>">` shows today, this week and any time with claimable quest stars. Days and weeks reset at midnight Pacific, weeks on Monday. Prom of Doom and Every Villain Tactics are the reference adoptions. This game already keeps an account save through its own route, so the shared save does not apply; moving that route onto server/utils/gameSaves.ts is optional tidy-up, not part of this task. Quests: write a book of at least four daily, four weekly and five evergreen quests in the game's own voice, report each metric from a real player action exactly once, make sure the quest progress key is carried by the game's account save, mount the board on the front screen and add the game to verifyQuests. Arcade cabinets are out of scope; Save the Plumber is a main game, so it is in.
+    owner: worker
+    claimed_by: 2026-12-10T012900Z-plumber-quests-5c68a1
+    claimed_at: '2026-12-10T01:29:00Z'
