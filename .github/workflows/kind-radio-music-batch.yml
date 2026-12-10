@@ -1,0 +1,65 @@
+name: Kind Radio Music Batch
+
+# Owner-requested ACE-Step generation, bounded to one station per run.
+# No paid voice synthesis, retries, recurring schedule or force-render.
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/kind-radio-music-batch.yml"
+      - "scripts/queue_kind_radio_music.py"
+  workflow_dispatch:
+    inputs:
+      station:
+        description: "Canonical generated station ID"
+        required: true
+        default: "kind-fm"
+      limit:
+        description: "Maximum new songs (1-8)"
+        required: true
+        default: "4"
+      apply:
+        description: "Submit ACE-Step jobs (false = inventory/plan only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kind-radio-music-batch
+  cancel-in-progress: false
+
+jobs:
+  music:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check selection and no-retry contract
+        run: python -m unittest discover -s tests -p test_queue_kind_radio_music.py
+      - name: Inventory and submit a bounded music batch
+        env:
+          KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+          STATION: ${{ inputs.station || 'kind-fm' }}
+          LIMIT: ${{ inputs.limit || '4' }}
+          APPLY: ${{ github.event_name == 'push' || inputs.apply }}
+        shell: bash
+        run: |
+          args=(--station "$STATION" --limit "$LIMIT")
+          if [ "$APPLY" = "true" ]; then args+=(--apply); fi
+          python -u scripts/queue_kind_radio_music.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/kind-radio-music-receipts.jsonl"
+      - name: Preserve inventory and confirmed ArtJob receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kind-radio-music-receipts
+          path: ${{ runner.temp }}/kind-radio-music-receipts.jsonl
+          if-no-files-found: warn
+          retention-days: 14
