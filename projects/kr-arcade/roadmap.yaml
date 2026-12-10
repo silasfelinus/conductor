@@ -2574,17 +2574,19 @@ tasks:
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
-    status: claimed
+    status: review
     depends_on: [t-158, t-160]
     passes: 0
     stakes: reversible
-    updated: '2026-12-10T02:42:53.124Z'
+    updated: '2026-12-10T02:45:05.256Z'
     note: |-
       One region per PR; 3-6 minute levels with a midpoint, a sub-area and a real secret each.
 
       KR worker/kr-arcade-t161-silver-gulch-1f8c2b at 283fda0758bfd17193bf7e3a4cdf8d0ea058c146 expands Silver Gulch to four main levels and three secret rooms (eight map nodes). Authored haunted hotel keyed normal exit, optional attic, Boot Hill graveyard and crypt, Marshal moved to final arena, original save IDs/checkpoints retained. New levels carry midpoint checkpoints and relics. Existing six-shrine special-world requirements unchanged; completion includes new rooms. Fresh CI required, five other regions and measured pacing remain.
 
       KR #7014 merged 569dbc6c7eeee0a7149c3f0573b7a296d3c02dcb. All 18 checks completed without failure; Silver Gulch four main levels and three secret rooms delivered. Five other regions and measured pacing remain. Return ready rather than close.
+
+      KR worker/kr-arcade-t161-boneyard-6a9e at 99b6b8c878a6b29694e857a7c28594d5220ab255 expands Boneyard to four main levels and three hidden rooms. Bone Foundry has a moving bell lift, elevated forge seal that locks normal exit, timed spikes and optional mould vault; Bull Gate relocates the boss to its own final arena and unlocks Horn Barrow. Legacy act IDs/checkpoints retained, canonical special-world shrine gate unchanged. Tests cover map branching, keyed exit collision and save compatibility. Fresh CI required; four other regions and measured pacing remain.
     owner: worker
     claimed_by: 20261210T024253Z-kr-arcade-t161-boneyard-6a9e
     claimed_at: '2026-12-10T02:42:53.124Z'
