@@ -10,11 +10,17 @@ The helper enforces HTTPS and a closed host/redirect allowlist, avoids credentia
 
 A valid header and matching hash do not establish architecture compatibility, license correctness, or successful inference. Keep the source metadata and digest as a receipt; validate architecture and engine import before marking a Resource installed. The trusted catalog/relay chooses the source manifest, and license claims must be corroborated. This module does not expose an endpoint, load a model, alter PM2, or download on import.
 
+## Ollama library adapter
+
+`ops/home-server/ollama_model_download.py` uses the existing loopback Ollama service's [pull](https://docs.ollama.com/api/pull) and [model listing](https://docs.ollama.com/api/tags) endpoints. It accepts only explicit unnamespaced library tags (no arbitrary registry, implicit tag or :latest), a trusted full manifest digest, expected installed size, declared license and quantization. Existing matching models are reused; a conflicting installed tag is never overwritten. A new pull requires local model store presence and a full-size disk reservation plus 10 GiB, then verifies the installed digest, bytes and reported GGUF quantization via the listing. The local HTTP client disables proxies and redirects and exposes only download/list operations.
+
+A successful pull response is not verification. The upstream tag may change, and a post-pull mismatch leaves an unregistered model for diagnosis, not automatic deletion. The reserve is an advisory precheck, not a hard quota for an upstream tag that changes size. The trusted catalog must resolve and corroborate the upstream manifest/size/license and verify the active Ollama root, and the queue integration must serialize pulls and maintain its lease for the whole download. The helper does not write model blobs directly, activate inference, advertise worker capability or report a Resource as installed. No actual pull or GPU execution has been performed.
+
 ## Remaining integration
 
 - Add a distinct LANGUAGE_MODEL Resource type and additive metadata; ensure legacy claim clients cannot receive a job they do not understand.
 - Add admin-only discovery and enqueue for verified manifests and named Ollama library tags. Do not accept arbitrary registry hosts, raw URLs or executable commands.
-- Wire this helper into kr-download behind explicit language-model capability; preserve existing art dispatch. Persist provenance, deduplicate requests and verify engine import before completion. Ollama library pulls must use the existing local loopback service, not manual writes to its blob store.
+- Wire this helper into kr-download behind explicit language-model capability; preserve existing art dispatch. Persist provenance, deduplicate requests and verify engine import before completion. Use the loopback library adapter above; preserve its verified receipt and add capability-aware claim/heartbeat handling.
 - Verify real download, engine listing/import and retry behavior under the approved host and disk constraints; never trigger generation during download.
 
 No changes to the current ArtJob or download service are required to merge this slice. Do not close t-013 until its full integration and host verification are delivered.
