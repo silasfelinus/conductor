@@ -67,3 +67,13 @@ def test_empty_and_invalid_windows():
         baseline.summarize_history({}, END, START)
     with pytest.raises(ValueError):
         baseline.summarize_history([], START, END)
+
+
+
+def test_explicit_end_requires_offset_and_normalizes_to_utc():
+    assert baseline.parse_end("2026-12-09T17:41:00-08:00") == datetime(
+        2026, 12, 10, 1, 41, tzinfo=timezone.utc
+    )
+    for value in ("2026-12-09T17:41:00", "not-a-date"):
+        with pytest.raises(baseline.argparse.ArgumentTypeError):
+            baseline.parse_end(value)
