@@ -99,3 +99,26 @@ def test_malformed_historical_blob_does_not_erase_other_games(tmp_path, capsys):
     assert result["series"]["broken"] == [None]
     assert result["series"]["healthy"] == [{"done": 1, "total": 2}]
     assert "invalid roadmap projects/broken/roadmap.yaml" in capsys.readouterr().err
+
+
+def test_status_digest_and_history_share_actual_completion():
+    from scripts.build_status import compute_progress
+    from scripts.build_digest import progress
+    from project_progress_history import task_completion_percent
+
+    milestones = [
+        {"weight": 20, "status": "done"},
+        {"weight": 80, "status": "in-progress"},
+    ]
+    tasks = (
+        [{"status": "done"}] * 9
+        + [{"status": "ready"}] * 12
+        + [{"status": "done", "recurring": True}, {"status": "cancelled"}]
+    )
+    assert task_counts({"tasks": tasks}) == {"done": 9, "total": 21}
+    assert task_completion_percent(tasks) == 42.9
+    assert compute_progress(milestones, tasks) == progress(milestones, tasks) == 42.9
+    for status in ("waiting", "claimed", "review", "blocked", "needs-human"):
+        assert compute_progress(milestones, [{"status": status}]) == 0.0
+    assert progress(milestones, []) == 0.0
+    assert progress(milestones, [{"status": "done"}]) == 100.0

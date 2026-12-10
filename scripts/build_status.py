@@ -21,9 +21,9 @@ except ModuleNotFoundError:
     from scripts.roadmap_claims import task_is_claimable
 
 try:
-    from playtest_readiness import pending_agent_owned_task_ids
+    from project_progress_history import task_completion_percent
 except ModuleNotFoundError:
-    from scripts.playtest_readiness import pending_agent_owned_task_ids
+    from scripts.project_progress_history import task_completion_percent
 
 try:
     from project_lifecycle import PROJECT_LIFECYCLE_STATUSES, lifecycle_status, load_project_overrides, ordered_workable_slugs
@@ -48,33 +48,8 @@ def load_roadmap(project_dir: Path) -> dict | None:
 
 
 def compute_progress(milestones: list[dict], tasks: list[dict] | None = None) -> float:
-    tasks = tasks or []
-    total_m = sum(m.get("weight", 10) for m in milestones)
-    done_m = sum(
-        m.get("weight", 10) * (1.0 if m.get("status") == "done" else 0.5 if m.get("status") == "in-progress" else 0.0)
-        for m in milestones
-    )
-    if total_m and done_m > 0:
-        progress = round(done_m / total_m * 100, 1)
-    else:
-        # Milestones may be stale; preserve the existing task-ratio fallback.
-        counted = [t for t in tasks if t.get("status") != "cancelled"]
-        done_t = sum(1 for t in counted if t.get("status") == "done")
-        progress = round(done_t / len(counted) * 100, 1) if counted else 0.0
-
-    # 100% is a finite-work handoff, not milestone arithmetic. Genuine release
-    # approvals and deferred subjective verdicts are exempt, but unfinished
-    # authored content, art, build and QA must hold the number below 100.
-    finite = [
-        task for task in tasks
-        if not task.get("recurring") and not task.get("playtest_iteration")
-    ]
-    if finite:
-        has_completed = any(task.get("status") == "done" for task in finite)
-        if not has_completed or pending_agent_owned_task_ids(tasks):
-            return min(progress, 99.0)
-        return 100.0
-    return progress
+    """Report closed roadmap tasks, never speculative milestone credit."""
+    return task_completion_percent(tasks or [])
 
 
 def count_tasks(tasks: list[dict]) -> dict[str, int]:

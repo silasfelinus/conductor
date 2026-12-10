@@ -52,11 +52,11 @@ def test_readiness_requires_complete_build_not_a_human_playtest_task():
 
 
 
-def test_one_hundred_percent_means_no_agent_owned_production_left():
+def test_progress_counts_tasks_independently_of_playtest_eligibility():
     milestones = [{"weight": 100, "status": "done"}]
     unfinished_art = [{"id": "art", "status": "ready"}]
-    assert compute_progress(milestones, unfinished_art) == 99.0
-    assert compute_progress(milestones, [{"id": "cancelled", "status": "cancelled"}]) == 99.0
+    assert compute_progress(milestones, unfinished_art) == 0.0
+    assert compute_progress(milestones, [{"id": "cancelled", "status": "cancelled"}]) == 0.0
 
     finished = [{"id": "build", "status": "done"}]
     assert compute_progress([{"weight": 100, "status": "in-progress"}], finished) == 100.0
@@ -67,21 +67,13 @@ def test_one_hundred_percent_means_no_agent_owned_production_left():
         "gate_human": True,
         "gate_reason": "subjective-acceptance",
     }
-    assert compute_progress(milestones, finished + [human_verdict]) == 100.0
-
-    waiting_verdict = {**human_verdict, "status": "waiting"}
-    assert compute_progress(milestones, finished + [waiting_verdict]) == 100.0
-
-    release_gate = {
-        "id": "publish",
-        "status": "needs-human",
-        "gate_human": True,
-        "gate_reason": "publish",
-    }
-    assert compute_progress(milestones, finished + [release_gate]) == 100.0
-
+    assert compute_progress(milestones, finished + [human_verdict]) == 50.0
+    assert playtest_readiness_errors(finished + [human_verdict]) == []
+    release_gate = {**human_verdict, "gate_reason": "publish"}
+    assert compute_progress(milestones, finished + [release_gate]) == 50.0
+    assert playtest_readiness_errors(finished + [release_gate]) == []
     no_production = [{"id": "recurring", "status": "ready", "recurring": True}]
-    assert compute_progress([{"weight": 100, "status": "in-progress"}], no_production) == 50.0
+    assert compute_progress([{"weight": 100, "status": "in-progress"}], no_production) == 0.0
 
 
 def test_issue_handoff_is_scoped_to_valid_playtest_games(tmp_path: Path):

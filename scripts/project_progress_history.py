@@ -32,6 +32,12 @@ def task_counts(roadmap):
     return {"done": sum(t.get("status") == "done" for t in tasks), "total": len(tasks)}
 
 
+def task_completion_percent(tasks):
+    """Same eligible-task denominator as the rolling roadmap history."""
+    counts = task_counts({"tasks": tasks})
+    return round(100 * counts["done"] / counts["total"], 1) if counts["total"] else 0.0
+
+
 def open_game_masters(root=ROOT):
     index = yaml.safe_load((root / "docs/agents/master-issues.yaml").read_text())["master_issues"]
     # One public, paginated search of open indexed master issues.
