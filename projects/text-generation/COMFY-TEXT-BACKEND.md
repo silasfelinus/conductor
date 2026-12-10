@@ -1,0 +1,37 @@
+# Isolated ComfyUI text benchmark candidate (t-012)
+
+## Selection
+
+The live environment is ComfyUI 0.39.0 at D:/comfy/comfy-fast. Its observed ComfyUI-GGUF and cg-prompt-info nodes do not establish a standalone text generator. Keep those nodes and all existing Python dependencies untouched.
+
+Select [Setmaster/comfyui-llamacpp 0.4.0](https://github.com/Setmaster/comfyui-llamacpp/releases/tag/0.4.0) as the benchmark candidate, pinned to [f330463e2d077707b73082c7717dd23803ff5f58](https://github.com/Setmaster/comfyui-llamacpp/commit/f330463e2d077707b73082c7717dd23803ff5f58). Its release documents Windows text, structured JSON, cancellation, release and diffusion handoff testing with ComfyUI 0.41.0, Python 3.13.7 and llama.cpp b9957. That is upstream evidence on different hardware, not Ferngrotto verification. An externally owned server is not automatically stopped by the node; use owned direct mode and prove release.
+
+The alternative of embedding llama-cpp-python inside the live ComfyUI process risks conflicting wheels and residency. A separate executable gives us an observable process boundary. This compares an Ollama route with a Comfy-orchestrated llama.cpp route; neither is declared faster or the default.
+
+## Staging contract
+
+Use the versioned `ops/home-server/comfy-text-benchmark.json` manifest.
+
+- Dedicated D:/comfy-text-benchmark, own Python 3.13.7 venv and ComfyUI 0.41.0 checkout. Resolve the exact ComfyUI release commit, dependencies/frontend lock and upstream binary SHA-256 before installing. Do not install from a moving branch.
+- Pin the custom node commit above and official llama.cpp b9957 Windows x64 CUDA build and matching runtime archive. Verify release integrity; the exact binary artifacts and hashes are still to be recorded. Extract only into a new dedicated directory. Do not copy isolated DLLs into the production environment.
+- Use verified GGUF files under D:/language-models/gguf. Configure the isolated Comfy model root or link only within its dedicated tree; do not modify the live model configuration or Ollama blobs. Match the Ollama model weights by digest where possible.
+- Keep ports 8190 (Comfy) and 8191 (owned llama-server) loopback only, separate from live 8188/11434. No PM2 autorestart or always-on benchmark service.
+- No new inference before t-010 and exclusive handoff authorization. Check setup dependencies and release pins offline; do not run arbitrary package installation on the existing art environment.
+
+The preflight reads only fixed paths and configuration; no source checkout, network request, dependency installation or runtime start:
+
+```powershell
+& 'C:\Python312\python.exe' 'D:\code\Conductor\ops\home-server\comfy_text_preflight.py'
+```
+
+It reports file presence, not actual versions or integrity, and never authorizes launch. Missing paths are expected until physical staging. After staging, use the upstream Setup Check only in the isolated runtime within an authorized window. Verify loopback binding and no competing workloads first.
+
+## Acceptance run (not yet executed)
+
+1. Record the exact model SHA, engine/node revisions, context 4096, serial mode, and actual GPU/RAM headroom. Use fixed synthetic prompts only.
+2. Run the upstream Quick Text and Canonical Structured JSON workflow templates in owned direct mode. Validate text content and actual parsed JSON independently; inspect output through Comfy history. Save a sanitized API workflow fixture after validating real node IDs and sockets.
+3. Release after generation; confirm terminal release status, owned process exit and port closure, no loaded Ollama model, and recovered VRAM. A Boolean acknowledgement alone is not completion.
+4. Shut down only the isolated benchmark process and restore the prior art state. Verify an actual art delivery before claiming a safe handoff.
+5. If a staged dependency is incompatible, stop and preserve evidence. Do not update live ComfyUI. Rollback consists of leaving the isolated installation stopped; preserve models and logs, remove only explicitly approved isolated files later.
+
+Remaining: physical staging, exact artifact/dependency locks, actual text/JSON/release results and safe return to art. No host command has been executed by this implementation.
