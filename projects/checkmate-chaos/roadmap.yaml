@@ -34,7 +34,7 @@ milestones:
   - id: m5
     title: "Launcher, admin, shared game standards"
     weight: 15
-    status: not-started
+    status: done
   - id: m6
     title: "Art, audio, QA and playtest handoff"
     weight: 10
@@ -285,30 +285,17 @@ tasks:
   - id: t-018
     milestone: m5
     title: "Implement tutorial and shared engagement"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261210T043600Z-checkmate-chaos-t018-8c94fa31
     claimed_at: '2026-12-10T04:37:03.916Z'
-    updated: '2026-12-10T04:40:08.849Z'
+    updated: '2026-12-10T06:44:00.689Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-017]
-    note: |-
-      Interactive tutorial introducing constructed and shared card play, pass-and-play, live head-to-head and optional draft, variant rules and puzzles in approachable language; 12+ live achievements with original badges, daily/weekly/evergreen quests, collectible scrapbook (cards, skins, story/ending plates and run history), shared registries, award deduplication, quest and achievement rewards connected to the server-authoritative booster/currency economy. Add scrapbook and achievements entries to the launcher.
+    note: >-
+      Interactive tutorial introducing constructed and shared card play, pass-and-play, live head-to-head and optional draft, variant rules and puzzles in approachable language; 12+ live achievements with original badges, daily/weekly/evergreen quests, collectible scrapbook (cards, ski
 
-      KR head 05d405a8217e8ad3e25ca41c70bff9c04409ed31 implements a launcher-accessible seven-lesson interactive course plus real engine-validated card puzzle with board preview and retry feedback, using existing art and settings without mutating active saves. Unit and launcher browser regression checks added. Partial scope: achievements, quests, scrapbook and authoritative rewards remain; return ready after green merge. No production writes.
-
-      KR #7005 merged 4158bba5518a7ab0d6225df22cb3cc4609f86a24 after all 23 exact-head checks completed without failure. Seven interactive lessons and engine-validated card puzzle delivered. Return ready for achievements, quests, scrapbook and authoritative rewards.
-
-      KR head 335e9fbc08163dfc725f42c9563dff69635d7a14 expands the existing authoritative collection award ledger to 12 real collection/deck milestones, retains existing award IDs and replay/dedupe guarantees, adds a dedicated launcher-accessible achievement panel and shared main-game achievement catalog with unique badge prompts. Tests cover all 12 eligibility/claim paths, unauthenticated/forged deck awards, persisted duplicate prevention and browser claiming. Scoped partial implementation, CI pending. Actual original badge delivery, shared global award-record synchronization, gameplay achievements if needed, quests and scrapbook remain; return ready after merge. No production writes.
-
-      KR #7012 merged 0b42b8de2c6616cdb3f28fb4ada22b0716272d21 after all 13 premerge workflows and 23 non-skipped premerge checks passed on 471d2cfebf24a31543df2711ea37e3e84525a157; branch janitor succeeded. Twelve server-verified collection/deck rewards and launcher panel delivered. Remaining shared quests, scrapbook, global achievement records and badge bindings. Return ready.
-
-      KR head 61aa4b76d573ab573d37ced3e7bc4ebacd232bb4 implements a shared quest book (3 daily, 3 weekly, 5 evergreen), server-recorded collection transaction counters, Pacific calendar rollover, atomic coin reward claims with period identity and replay protection, launcher quest tabs and unit/API/browser regressions. Partial scope: gameplay quest metrics, scrapbook, global achievement record synchronization and badge bindings remain. Return ready after green merge. No direct production writes.
-
-      KR #7021 merged 7e871295f2dd7f71fec8e2da292ae1991691b89d after all 14 premerge workflows and 24 non-skipped premerge checks passed on 4676486ea89883c63560c81a771805386f38ff3b; branch janitor succeeded. Rotating authoritative quests and account-scoped scrapbook delivered. Remaining gameplay credit, global achievement records and badge binding. Return ready.
-
-      KR head 1d710e429d94165ddd59e81ff5c04844f2a6ed69 projects claimed collection achievements to shared records with per-user locking, rejects unearned direct create/confirm, protects permanent records from repeatable reset awards, and reconciles on collection load/claim. Binds three original badge receipts and resolves later catalog art using active nonmature rows. Added read-only ledger eligibility tests. Partial: actual nine new badge deliveries and gameplay quest credit remain. CI pending. No production writes or schema changes.
+      Full history: projects/checkmate-chaos/HISTORY.md#t-018
   - id: t-019
     milestone: m6
     title: "Queue original art and audio production"
@@ -327,7 +314,7 @@ tasks:
   - id: t-020
     milestone: m6
     title: "Deliver and bind all art and audio"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-018, t-019]
