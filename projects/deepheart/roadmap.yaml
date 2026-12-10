@@ -770,7 +770,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: ready
+    status: claimed
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -797,7 +797,10 @@ tasks:
       KR worker/deepheart-t047-2e8c91bf at 71f5b269e55bd5a2ee94904014e57a0164b62274 implements seeded layer merchant refresh using existing unsold stock, first access for the lowest-renown crew until its first finite purchase or end turn, deterministic trailing tie-break, no priority when all tied, basics remain available to all, explicit UI status. Prior snapshots without catchUpMarket flag preserve earlier shop behavior. Contract covers stock conservation, legal actions, priority expiry and legacy behavior. Re-run full matrix; partial t-047, Wildcard interaction and balance targets remain. No deployment verified.
 
       KR #7011 merged 8cb962cfe9c0194c1f7768825378d8b5e50f480f at verified head 6037425245f40a65501795d68b0875ac23b43c94; 20 successful exact-head checks (incl. Deepheart balance formats A-D, contract shards 1-4, online viewport matrix), one skipped autofix; branch absent. Layer merchant refresh with trailing-crew first pick shipped; server legality enforced via legalActions. Partial t-047: Wildcard interaction and balance target attainment remain; re-read fresh 1680-match matrix. No deployment verified.
-    updated: '2026-12-09T23:57:00Z'
+    updated: '2026-12-10T00:06:00Z'
+    owner: worker
+    claimed_by: 20261210T000600Z-deepheart-t047-c73a2b8f
+    claimed_at: '2026-12-10T00:06:00Z'
 
   - id: t-048
     milestone: m8
