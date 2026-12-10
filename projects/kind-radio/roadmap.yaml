@@ -369,11 +369,8 @@ tasks:
   - id: t-019
     milestone: m3
     title: "Bring all six Slime City stations to the shared on-air standard"
-    status: review
-    owner: worker
-    claimed_by: 20261210T085100Z-kind-radio-t019-purr-9fa361
-    claimed_at: '2026-12-10T08:51:00Z'
-    updated: '2026-12-10T08:51:00Z'
+    status: ready
+    updated: '2026-12-10T10:57:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -401,6 +398,8 @@ tasks:
       KR #7053 verified merged after eight implementation checks passed at 4f23c788. Foundry Union source complete (8 songs, 4 programmes, 4 formats). Purr FM and rendering/playback remain.
 
       Purr FM authored six original pop-punk/new-wave songs and two Calico Nine broadcasts, preserving both original songs and programmes. Source meets 8/4/4. Added Purr slug checks and universal source quota assertions for all 30 generated stations. After green merge return to ready for production rendering and actual playback only; authoring complete.
+
+      KR #7063 verified merged; eight implementation workflows passed at 3d3fed47. Purr FM and universal authored quota tests complete; all 30 station source catalogs meet the minimum. Actual audio rendering and playback remain; do not close on authored counts.
   - id: t-020
     milestone: m2
     title: "Verify station readiness independently of a single finished track"

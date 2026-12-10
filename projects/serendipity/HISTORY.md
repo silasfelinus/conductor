@@ -52,3 +52,11 @@ Native Windows tray app, selectable microphones, bounded push-to-talk capture, l
 
 Serendipity Voice PR #28 merged at 0c7412bdb52587d3933f0a3986af819f113252f2; all four checks passed, including desktop compile, protocol tests, self-contained publish and clean Windows per-user install/update/uninstall smoke. Physical microphone, language and UI checks remain t-022; no Ferngrotto changes.
 <!-- note:end t-015 -->
+
+## t-016 — Implement local wake phrase and speech recognition
+
+<!-- note:begin t-016 -->
+Opt-in selected-microphone wake listener, bounded CPU-only SAPI recognition, exact wake prefix and six-second follow-up gate, conservative confidence, silence segmentation, cancellation, and optional one-shot auto-route prepared in serendipity-voice commit cb15c9aa11c654b47d37a30f0155ca17708f1703. Synthetic PCM and phrase tests added. Windows CI and real hardware evidence remain pending; t-022 covers hardware.
+
+Voice PR #30 merged at 852db02dd0ad2d9085c67cbf82ae924173c008e9; all four checks passed, including Windows desktop build, synthetic wake/PCM cases, protocol tests, publish and installer smoke. Actual Ferngrotto acoustic performance remains t-022.
+<!-- note:end t-016 -->

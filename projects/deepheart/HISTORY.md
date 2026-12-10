@@ -572,3 +572,29 @@ KR worker/deepheart-t030-0d6bf28a at 50cffa004079551bdaae3ba899d832c2a1d613bf co
 
 KR #7001 merged f73966442e322e585b6b45a9e708de0aa416652b, exact final head 39279ea7e9cb448a0e067c9d26698edcb4195a49: 16 successful checks including branch prune, one skipped autofix. Browser matrix 48417092894 passed all four sizes with crew rail/strip geometry, visible portraits, scores and inspection, plus merchant/dungeon acceptance from earlier PRs. Final diff reviewed; branch absent. Completes t-030. No production deployment verified.
 <!-- note:end t-030 -->
+
+## t-046 — Playtest harness for v6: CPU playstyles and crew formats against fun targets
+
+<!-- note:begin t-046 -->
+Silas 2026-12-07 PT: "we need to test out different cpu playstyles and crew formats. And also, is it fun?" Extend kind_robots utils/scripts/deepheartPlaytest.ts (v5 baseline: maximiser 52% vs house CPU, 0.68 lead changes, 28% dead fight steps) to v6 content and the four crew formats in MULTIPLAYER-BRIEF.md (15-card cap; not every delver brings 5 cards). Report against the brief's targets: no style above ~60% vs the field, maximiser not best, a gear plan at least 30%, lead changes at least 1.5, dead fight steps under 15%, King falls 50 to 70%.
+
+KR worker/deepheart-t046-5d8fa31c at 6bc1dad5: separate v6 simulator, seven playstyles including never-fight gear, four crew formats, paired seeds and seat swaps, split ties, opening hand, first-buy, win margin, lead change, dead fight, meaningful turn and King rates with targets. CI smoke runs and compares deterministic samples. Large comparison must run after merchant/dungeon integration; human elapsed playtime not measured.
+
+KR #6932 merged 5f86996e194931a953c8c22de555ae7cc9e86070, 14 successful checks and one skipped; deterministic simulation harness and CI smoke are shipped. Full integrated v6 comparison against fun targets remains.
+
+KR worker/deepheart-t046-3c82ae10 at 7275a03a: full integrated comparison workflow, one runner per crew format, 20 paired-seed matches per style pairing (1,680 total), repeatable manual run default 40 per pairing. Reports include all target flags and downloadable artifacts. CI pending; inspect measured results rather than assume targets are met.
+
+KR #6948 merged ca6811f4c6bdb7893d7a4c105cc1de651590457e; 18 successful checks and one skipped. 1680 real integrated games, 420 per format. A/B/C/D: max win 83.3/78.3/83.8/82.1%; gear 12.9/13.3/22.9/13.8%; lead changes .50/.56/.49/.56; dead fights 34.9/29.1/38.8/29.2%; King 0% all; meaningful turns 85.2/82.6/88.2/85.5%. Biggest not best in all. Targets not met; revisit after t-047 tuning. Jobs 148066846484/601/538/146.
+
+KR worker/deepheart-t046-a83f12c6 at 516bee4b2381a0379cb34aa21635d1fe70b6c93c adds exhaustive observed dead-turn reason counts (cap, absent front, reward-choice exposure, residual resources), action counts and all 21 paired-style matchup reports. Preserves previous metrics and thresholds, no game changes. Smoke verifies totals, paired fractional wins and determinism. Adds simulation file to full matrix trigger paths. Review pending exact-head CI; partial t-046 while targets remain unmet.
+
+KR #7035 merged 33f308f414927f0cc401b896cb4672a54d7f866e, exact head ec6c1cdbc88fd26157d9ab56312f2cceafd886cf: 19 successful checks including prune, one skipped autofix; branch absent. Diagnostic run 48473983542 (same rules) observed 8262 dead turns, 6743 residual resources, 1375 cap, 144 absent front, zero reward-choice. Pairwise gear wins 0-2/20 vs combat styles despite aggregate 25-35%. Further tuning and acceptance remain. No deployment verified.
+
+KR #7035 merged 33f308f414927f0cc401b896cb4672a54d7f866e at exact head ec6c1cdbc88fd26157d9ab56312f2cceafd886cf: 19 successful checks including prune, one skipped autofix; branch absent. Matrix 48473983542 classified 6743 of 8262 dead turns as residual resource shortages, 1375 cap, 144 no-front; gear against combat strategies usually 0-2 wins per 20. Diagnostic implementation complete, acceptance targets still unmet. Follow up to count guard-backed combat in cap classification and separate deliberately weak control strategies from the competitive field without altering original target metrics. No deployment verified.
+
+KR worker/deepheart-t046-2ac9f3e1 at 018b872725f661c67db0b4f2b4cc381df2a6b410 updates cap diagnostics to include guard-backed affordability, reports five competitive styles separately from buyer and random controls with weighted rates, and asserts population, match, win and turn totals. Original seven-style metrics and target thresholds untouched. Full CI and matrix pending. Partial t-046.
+
+KR #7057 merged 14997073bb80871358009895bcbd5888c0601f85 at exact head 00efffe23da2eb088de90f2f2b519df2f1acdd38; 19 successful checks including prune, one skipped autofix. Matrix 48499256456 competitive A/B/C/D: gear 3.75/6.875/19.375/11.25%, King 62/66/66/63%, lead changes 2.25/2.245/2.535/2.595, margin .381/.355/.342/.347, dead fights 26.01/20.48/19.42/23.09%. Original acceptance metrics remain unchanged; further game tuning required. No deployment verified.
+
+Complete the harness deliverable, not the game acceptance: KR #6932, #6948, #7035, #7057 are merged and their CI and 1680-match four-format reports verified. Latest integrated rules run 48509654715 after #7060 gives A/B/C/D original max win 69.58/71.25/80.42/73.33%, gear 54.17/62.5/80.42/62.5%, leads 1.99/1.83/2.15/2.23, dead fights 28.75/25.39/25.16/26.64%, King 37.38/41.43/42.62/37.14%, margin .452/.462/.425/.439; meaningful turns .869/.856/.917/.890. Biggest not best A/B/C, false D. Competitive-only supplemental metrics also report all four formats, but do not replace original thresholds. The explicit t-046 scope is to extend the harness and report against targets; t-047 explicitly owns tuning until those targets hold, and remains open. t-049 human playtest must remain waiting on t-047. No default promotion or deployment verified.
+<!-- note:end t-046 -->
