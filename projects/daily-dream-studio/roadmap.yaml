@@ -1,0 +1,167 @@
+# Owner-directed new software project, 2026-12-10 PT. See DESIGN-BRIEF.md and kind_robots#7096.
+project: daily-dream-studio
+kind: software
+goal: >-
+  Restore the daily linked Dream resource creative system as a Family-role Projects workshop with
+  user-managed queues, optional text pitch selection, agent/local text routing, private/public and
+  maturity controls, social interaction, actual linked catalog resources and art, reusable compact
+  visual prompts, flexible art sets, and authorized dated archive/digest delivery.
+notes_from_silas: >-
+  Owner direction 2026-12-10 PT: restore original varied Dream vibes rather than mandatory Zuzu;
+  allow Family users to choose resource bundles and shared/per-resource Facets, request multiple
+  text-only pitches, select and optionally comment, then produce linked resources and art in the
+  next generation round. Support checkpoint and theme/style art sets, fixed and random resources,
+  compact reusable image prompts across the existing art generator. See DESIGN-BRIEF.md for scope
+  and examples; no new priority specified, no nonblocking human verdict task.
+milestones:
+  - id: m1
+    title: "SHAPE — reuse and contracts"
+    weight: 10
+    status: not-started
+  - id: m2
+    title: "BUILD — safe catalog and generation pipeline"
+    weight: 40
+    status: not-started
+  - id: m3
+    title: "WORKSHOP — member-facing request and review console"
+    weight: 20
+    status: not-started
+  - id: m4
+    title: "ART SETS — compact references and batch production"
+    weight: 20
+    status: not-started
+  - id: m5
+    title: "DELIVERY — digest, security and end-to-end QA"
+    weight: 10
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Audit existing catalog, archive, permissions, queue and writer contracts"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    note: >-
+      Map actual models, API, resource picker, existing daily archive and randomizer object pools, reactions, image sets, agent/local TextJobs and scheduling. Document reuse and migration boundaries, explicit maturity/ACL and ownership tests. Refs kind_robots#7096; no production writes.
+  - id: t-002
+    milestone: m2
+    title: "Add compact reusable visual prompts and safe migration/backfill"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Add nullable compact prompt fields to supported models only; preserve full prompts, use bounded safe backfill with dry-run, validation and editor support; schema compatibility and tests.
+  - id: t-003
+    milestone: m2
+    title: "Share compact resource prompt composition with existing art generator"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    note: >-
+      Use a shared resolver for fixed Add Resource and randomizer object references; safe fallback, deduplication, engine-aware conservative budget, provenance, ACL/maturity, tests; no full long prompt fallback.
+  - id: t-004
+    milestone: m2
+    title: "Implement durable member request, output, pitch and batch state"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Add data-preserving runtime models/API with Family authorization, private/non-mature defaults, per-output constraints, selected pitches and request revisions, idempotent state transitions, cancellation and owner controls; no parallel coordination ledger.
+  - id: t-005
+    milestone: m2
+    title: "Implement fair daily queue and explicit text-provider routing"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    note: >-
+      Pacific-day schedule and ETA, per-user ordering, bounded capacity, idempotent claims/leases and retries; agent and local TextJob adapters, structured validation, no automatic paid fallback, unavailable provider state and GPU arbitration.
+  - id: t-006
+    milestone: m2
+    title: "Generate text-only pitches and persist selection/comments"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005]
+    note: >-
+      N concepts per resource, shared and per-output Facets and fixed/random references; pitch review with selected alternatives, optional comments, regenerate/defer and direct bypass; no catalog records or ArtJobs at pitch stage.
+  - id: t-007
+    milestone: m2
+    title: "Materialize selected or direct linked catalog resources and enqueue art"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-006]
+    note: >-
+      Canonical transactional writer/API supports variable bundles under new or existing vibes, real relations and Facets, request/output idempotency keys, selected text/comments, privacy/maturity and art receipts. Preserve legacy records; do not reactivate legacy cron.
+  - id: t-008
+    milestone: m3
+    title: "Build Projects Studio shell, archive and art-forward request composer"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    note: >-
+      Reuse existing archive and gallery components; one conductorSlug and Projects placement, tabs, own queue and shared view; output and reference cards, effective facet preview, provider/pitch/visibility/maturity controls, original art, responsive shell.
+  - id: t-009
+    milestone: m3
+    title: "Build queue management, pitch review and social interactions"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-006, t-008]
+    note: >-
+      Upcoming dates, status, edit/reorder/cancel own queued items, choose/refine pitches, retry/defer, shared comments/reactions/vote with server authorization and privacy; no community auto-selection.
+  - id: t-010
+    milestone: m4
+    title: "Implement durable art-set planning and resource image-set attachment"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-005]
+    note: >-
+      Compatible checkpoint, theme/style, fixed or random eligible resources, seeded variation provenance, 10/50 examples through bounded chunks (existing cap 25), per-image ArtJobs, retries/partial success and authorized image set append without replacing primary art.
+  - id: t-011
+    milestone: m4
+    title: "Build Art Sets console and live delivery progress"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008, t-010]
+    note: >-
+      Art-first plan preview, count/variation/checkpoint, resource gallery, progress, cancellation, per-image retry and attachments; private/mature enforcement and standalone sets.
+  - id: t-012
+    milestone: m5
+    title: "Integrate completed creations into dated archive and next creation digest"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007, t-010]
+    note: >-
+      Single authorized completion feed and exact Pacific-day attribution, report each creation once, link delivered art and real entity IDs; preserve historical archive, journal report-only behavior and independent Slime City lane; no generation in digest.
+  - id: t-013
+    milestone: m5
+    title: "Verify security, idempotency, migrations, delivery and cross-device UI"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009, t-011, t-012]
+    note: >-
+      Adversarial access/maturity leaks including media, random pools and digest; test pitch/direct, agent/local on available engine, crash/retry, batch 50, relations, art delivery final URLs, archive and desktop/tablet/phone; verify projection and handoff. No human verdict task.

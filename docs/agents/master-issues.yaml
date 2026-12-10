@@ -1,16 +1,16 @@
-# Lightweight directory, NOT a duplicate of issue bodies or Conductor roadmaps.
+# Lightweight index, NOT a copy of issue bodies or Conductor roadmaps.
 # Exactly one active master issue per first-tier project; paused projects can
 # retain an existing single issue of record. Every indexed master in kind_robots
-# has conductor:skip to prevent issue-bridge from importing the umbrella as a task.
+# has conductor:skip so issue-bridge never imports the umbrella as a task.
 # The 11 Daily Dream Workshop member projects (parent: dream-cycle) use the
 # dream-cycle issue, while retaining their own Conductor roadmaps and tasks.
-# Do not close a master issue from a single engineering PR; use Refs, not Closes.
+# Never close a master issue from one engineering PR; use Refs, not Closes.
 # At a verified playtest handoff, prefix [FLAGGED FOR HUMAN TESTING] and close
 # the issue as completed to remove it from the open roadmap backlog. Preserve
 # the indexed URL and the separate needs-human acceptance/release gates.
-# Continuous projects (met their standard; daily-dream increments) keep a closed issue of record.
-# keep_master_issue_open in project-overrides.yaml stops the playtest sync re-closing a reopen.
-# Conductor remains authoritative for tasks, dependencies, status and gates.
+# Continuous projects (standard met; daily-dream increments) keep a closed issue of record.
+# keep_master_issue_open (project-overrides.yaml) stops playtest sync re-closing a reopen.
+# Conductor is authoritative for tasks, dependencies, status and gates.
 master_issues:
   animation-manager: https://github.com/silasfelinus/kind_robots/issues/4877
   bespoke-abode: https://github.com/silasfelinus/kind_robots/issues/6143
@@ -24,6 +24,7 @@ master_issues:
   dead-air: https://github.com/silasfelinus/kind_robots/issues/5078
   deepheart: https://github.com/silasfelinus/kind_robots/issues/5256
   dream-cycle: https://github.com/silasfelinus/kind_robots/issues/4879
+  daily-dream-studio: https://github.com/silasfelinus/kind_robots/issues/7096
   emperor-of-dust: https://github.com/silasfelinus/kind_robots/issues/4142
   every-villain-tactics: https://github.com/silasfelinus/kind_robots/issues/4407
   kind-radio: https://github.com/silasfelinus/kind_robots/issues/6846
