@@ -135,15 +135,56 @@ def test_rolling_only_preserves_calendar_and_valid_cache_on_filter_failure(tmp_p
         calls.append(kwargs)
         return {"series": {"kind-radio": [{"done": 7, "total": 18}]}}
     monkeypatch.setattr(module, "history", fake_history)
-    def unavailable(root):
+    def unavailable(root, rolling_series):
         raise OSError("temporary GitHub outage")
     monkeypatch.setattr(module, "open_game_masters", unavailable)
     module.write_journal_snapshots(tmp_path, rolling_only=True)
     assert calendar.read_text() == "calendar"
     assert cache.read_text() == "previous verified rolling"
     assert len(calls) == 1 and calls[0]["rolling"] is True
-    monkeypatch.setattr(module, "open_game_masters", lambda root: {"kind-radio": "issue"})
+    monkeypatch.setattr(module, "open_game_masters", lambda root, rolling_series: {"kind-radio": "issue"})
     module.write_journal_snapshots(tmp_path, rolling_only=True)
     assert '"status":"ready"' in cache.read_text()
     assert '"kind-radio"' in cache.read_text()
     assert calendar.read_text() == "calendar"
+
+
+def test_journal_counts_separate_verdicts_and_post_handoff_iterations():
+    from project_progress_history import journal_task_counts
+
+    roadmap = {"tasks": [
+        {"status": "done"},
+        {"status": "needs-human", "gate_human": True, "gate_reason": "subjective-acceptance"},
+        {"status": "needs-human", "gate_human": True, "gate_reason": "publish"},
+        {"status": "ready", "playtest_iteration": True},
+        {"status": "ready", "recurring": True},
+        {"status": "cancelled"},
+    ]}
+    assert journal_task_counts(roadmap) == {"done": 1, "total": 1}
+    assert journal_task_counts(roadmap, include_iterations=True) == {"done": 1, "total": 2}
+
+
+def test_journal_only_open_unfinished_and_recently_graduated(tmp_path):
+    from project_progress_history import select_journal_masters
+
+    statuses = {
+        "old": "playtest", "new": "playtest", "mismatch": "active",
+        "open": "active", "retired": "retired", "unknown": "playtest",
+    }
+    (tmp_path / "project-overrides.yaml").write_text(
+        "overrides:\n" + "".join(
+            f"  - slug: {slug}\n    status: {status}\n" for slug, status in statuses.items()
+        )
+    )
+    index = {slug: f"https://github.com/example/repo/issues/{i}"
+             for i, slug in enumerate(statuses, 1)}
+    partial = {"done": 1, "total": 2}
+    complete = {"done": 2, "total": 2}
+    series = {
+        "old": [complete, complete], "new": [partial, complete],
+        "mismatch": [partial, partial], "open": [partial, partial],
+        "retired": [partial, complete], "unknown": [None, None],
+    }
+    assert select_journal_masters(tmp_path, index, {4}, series) == {
+        slug: index[slug] for slug in ("new", "mismatch", "open", "unknown")
+    }

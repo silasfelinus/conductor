@@ -2632,11 +2632,14 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: ready
+    status: review
+    owner: worker
+    claimed_by: 20261210T194800Z-kr-arcade-t164-rotation-91be7c2a
+    claimed_at: '2026-12-10T19:48:00Z'
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-12-10T13:50:50Z'
+    updated: '2026-12-10T19:49:00Z'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2689,6 +2692,8 @@ tasks:
       KR worker/kr-arcade-t164-matrix-6c7a at f5d72ae04904674186f23fcf3027face6669f456 extends actual cabinet Chromium viewport matrix with active Rainbow render-call and frame-cadence p50/p95 measurements (120+ samples each), backing-pixel floor/cap and advancing simulation assertions across compact phone DPR1, four-seat tablet DPR2 and desktop DPR3. Headless measurements are not physical-device FPS certification. Fresh CI required; broader game-by-game readability, device/input and remaining visual acceptance remain.
 
       KR #7051 merged a065485ef0887dfa962e9a257ec4959cf8dfa640. Exact head ccf1c77d310e45702675b394e2dc1d6a7a933844 passed 14 substantive checks; optional autofix skipped. Chromium job 148968752670 passed 60 cabinet configurations and measured 120 frame intervals for each Rainbow profile: phone solo p50/p95 16.7/16.8 ms and 129600 pixels; tablet four seats 16.7/16.8 ms and 2073600 pixels; desktop DPR3 16.7/33.4 ms and 3240000 pixels. Draw-call p95 0.5/0.7/0.5 ms. No physical-device FPS certification. Remaining cross-game visual/readability and device/input acceptance; keep #4062 open.
+
+      KR worker/kr-arcade-t164-rotation-91be7c2a at c53fa6372c18584466569eb559f639c1552f2ba1 adds actual active Rainbow run portrait-to-landscape-to-portrait browser regression at DPR 1/2/3. Checks unchanged engine instance, advancing simulation, visible controls, backing budget and hostile shot size; saves rotation screenshots. Connector static review only; CI required. Partial t-164 scope, return ready after green merge.
 
   - id: t-165
     milestone: m10

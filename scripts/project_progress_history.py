@@ -32,13 +32,28 @@ def task_counts(roadmap):
     return {"done": sum(t.get("status") == "done" for t in tasks), "total": len(tasks)}
 
 
+def journal_task_counts(roadmap, include_iterations=False):
+    """Count development, not independent human verdicts or closed-roadmap polish."""
+    tasks = [
+        task for task in roadmap.get("tasks", [])
+        if (include_iterations or not task.get("playtest_iteration"))
+        and not (
+            task.get("gate_human") is True
+            and task.get("gate_reason") in {
+                "subjective-acceptance", "publish", "creative-approval",
+            }
+        )
+    ]
+    return task_counts({"tasks": tasks})
+
+
 def task_completion_percent(tasks):
     """Same eligible-task denominator as the rolling roadmap history."""
     counts = task_counts({"tasks": tasks})
     return round(100 * counts["done"] / counts["total"], 1) if counts["total"] else 0.0
 
 
-def open_game_masters(root=ROOT):
+def open_game_masters(root=ROOT, rolling_series=None):
     index = yaml.safe_load((root / "docs/agents/master-issues.yaml").read_text())["master_issues"]
     # One public, paginated search of open indexed master issues.
     numbers = set()
@@ -54,6 +69,8 @@ def open_game_masters(root=ROOT):
             break
     else:
         raise RuntimeError("Master issue pagination limit exceeded")
+    if rolling_series is not None:
+        return select_journal_masters(root, index, numbers, rolling_series)
     return select_game_masters(root, index, numbers)
 
 
@@ -84,6 +101,35 @@ def select_game_masters(root, index, open_numbers):
     return masters
 
 
+def select_journal_masters(root, index, open_numbers, series):
+    """Open roadmaps plus genuine mismatches and the newest 24h graduations."""
+    overrides = yaml.safe_load((root / "project-overrides.yaml").read_text())["overrides"]
+    lifecycle = {entry["slug"]: entry.get("status") for entry in overrides}
+    masters = {}
+    for slug, url in index.items():
+        status = lifecycle.get(slug)
+        if status in {"paused", "retired", "continuous"}:
+            continue
+        points = series.get(slug, [])
+        latest = points[-1] if points else None
+        previous = points[-2] if len(points) > 1 else None
+        complete = bool(latest and latest["total"] and latest["done"] == latest["total"])
+        graduated = bool(
+            complete and previous and previous["done"] < previous["total"]
+        )
+        if int(url.rsplit("/", 1)[1]) in open_numbers:
+            masters[slug] = url
+        elif status in {"active", "playtest"} and (
+            latest is None or latest["done"] < latest["total"]
+        ):
+            print(f"Warning: unfinished development roadmap {slug} has a closed master issue",
+                  file=sys.stderr)
+            masters[slug] = url
+        elif status in {"playtest", "finished"} and graduated:
+            masters[slug] = url
+    return masters
+
+
 def rolling_cutoffs(now, days=14):
     """Exactly 24 elapsed hours between points, even across Pacific DST."""
     if now.tzinfo is None:
@@ -104,6 +150,11 @@ def history(root=ROOT, days=14, now=None, slugs=None, rolling=False):
     }
     series = {slug: [] for slug in paths}
     counts_by_blob = {}
+    overrides_path = root / "project-overrides.yaml"
+    active = set()
+    if rolling and overrides_path.exists():
+        overrides = yaml.safe_load(overrides_path.read_text())["overrides"]
+        active = {entry["slug"] for entry in overrides if entry.get("status") == "active"}
     source = git(root, "rev-parse", "HEAD")
     for day in dates:
         if rolling:
@@ -120,22 +171,27 @@ def history(root=ROOT, days=14, now=None, slugs=None, rolling=False):
                 blobs[path] = metadata.split()[2]
         for slug, path in paths.items():
             blob = blobs.get(path)
-            if blob and blob not in counts_by_blob:
+            include_iterations = slug in active
+            key = (blob, include_iterations)
+            if blob and key not in counts_by_blob:
                 try:
-                    counts_by_blob[blob] = task_counts(
-                        yaml.safe_load(git(root, "cat-file", "blob", blob)) or {}
+                    roadmap = yaml.safe_load(git(root, "cat-file", "blob", blob)) or {}
+                    counts_by_blob[key] = (
+                        journal_task_counts(roadmap, include_iterations)
+                        if rolling else task_counts(roadmap)
                     )
                 except (yaml.YAMLError, TypeError, AttributeError, ValueError) as exc:
                     # A broken historical roadmap is not a zero, and must not
                     # erase the other projects or dates in the report.
                     print(f"Warning: invalid roadmap {path} at {sha} (blob {blob}): {exc}",
                           file=sys.stderr)
-                    counts_by_blob[blob] = None
-            series[slug].append(counts_by_blob.get(blob))
+                    counts_by_blob[key] = None
+            series[slug].append(counts_by_blob.get(key))
     payload = {"sourceCommitSha": source, "dates": [day.isoformat() for day in dates], "series": series}
     if rolling:
         payload["generatedAt"] = dates[-1].isoformat()
         payload["intervalHours"] = 24
+        payload["countingPolicy"] = "finite-development-v1"
     return payload
 
 
@@ -163,7 +219,7 @@ def write_journal_snapshots(root=ROOT, rolling_only=False):
     full = None if rolling_only else history(root, days=90, now=now.astimezone(PT))
     rolling = history(root, now=now, rolling=True)
     try:
-        masters = open_game_masters(root)
+        masters = open_game_masters(root, rolling["series"])
     except (OSError, ValueError, KeyError, RuntimeError, yaml.YAMLError):
         rolling["status"] = "master-filter-unavailable"
     else:

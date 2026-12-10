@@ -162,11 +162,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "KIND FM on air"
-    status: review
-    owner: worker
-    claimed_by: 2026-12-10T105900Z-kind-radio-t010-liveaudit-f10e7b
-    claimed_at: '2026-12-10T10:59:00Z'
-    updated: '2026-12-10T11:14:00Z'
+    status: ready
+    updated: '2026-12-10T19:25:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -182,6 +179,8 @@ tasks:
       KR #7033 verified merged; eight implementation workflows and branch janitor passed at e7fb58d5. Delivery audit self-test is in contract tests. Production rendering and audible playback remain.
 
       KR #7069 adds a read-only network-enabled GitHub Actions audit for all generated stations. The prior review event did not transition the roadmap; retry with the exact live claim session. After green merge inspect live delivery evidence and return to ready for production rendering and audible playback.
+
+      KR #7069 merged at cf166e29 with eight successful implementation checks at 119222c8. Live run 48599558515 failed before scheduling jobs; job-level runner.temp references are suspected invalid workflow expressions. Repair workflow and inspect actual public audio inventory. No audio delivery asserted.
   - id: t-011
     milestone: m3
     title: "MONSTRIQUE stations on air (4)"
@@ -371,8 +370,11 @@ tasks:
   - id: t-019
     milestone: m3
     title: "Bring all six Slime City stations to the shared on-air standard"
-    status: ready
-    updated: '2026-12-10T10:57:00Z'
+    status: review
+    owner: worker
+    claimed_by: 20261210T194900Z-kind-radio-t019-auditfix-b721de
+    claimed_at: '2026-12-10T19:49:00Z'
+    updated: '2026-12-10T19:49:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -402,6 +404,8 @@ tasks:
       Purr FM authored six original pop-punk/new-wave songs and two Calico Nine broadcasts, preserving both original songs and programmes. Source meets 8/4/4. Added Purr slug checks and universal source quota assertions for all 30 generated stations. After green merge return to ready for production rendering and actual playback only; authoring complete.
 
       KR #7063 verified merged; eight implementation workflows passed at 3d3fed47. Purr FM and universal authored quota tests complete; all 30 station source catalogs meet the minimum. Actual audio rendering and playback remain; do not close on authored counts.
+
+      Follow-up to KR #7069: move runner.temp expressions out of job-level env and into step contexts, add regression assertion. Previous live workflow failed before any jobs existed. After green merge inspect live audit evidence; actual rendering and playback remain.
   - id: t-020
     milestone: m2
     title: "Verify station readiness independently of a single finished track"
