@@ -10,9 +10,11 @@ After an actual frame review, rerun with --omit for any rejected clip and
 fall back to the game's painted art at runtime.
 
 Some sources are usable only in part. SOURCE_FRAMES pins the reviewed,
-zero-based, inclusive source-frame range for those clips (GEN2-PIP-MOTION-2
-review, 2026-12-07 PT): skid 287808 keeps frames 5-16 and hurt 287809 keeps
-frames 8-16. Trims apply to decoded source frames before 16 fps sampling.
+zero-based, inclusive source-frame range for those clips. GEN2-PIP-MOTION-2
+review, 2026-12-07 PT, tightened in the 2026-12-10 PT atlas frame review: skid
+287808 keeps frames 6-16 (frame 5 is an upright pose that pops against the lean)
+and hurt 287809 keeps frames 8-16 (the dazed sit-down in 15-16 reads smaller,
+but dropping it would fall under the 500 ms animated-source floor). Trims apply to decoded source frames before 16 fps sampling.
 """
 
 from __future__ import annotations
@@ -41,7 +43,7 @@ CLIPS = {
 LOOPING = {"idle", "run", "climb"}
 # Reviewed inclusive source-frame ranges; sources not listed are used whole.
 SOURCE_FRAMES = {
-    287808: (5, 16),
+    287808: (6, 16),
     287809: (8, 16),
 }
 
