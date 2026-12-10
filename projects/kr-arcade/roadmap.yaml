@@ -2574,14 +2574,14 @@ tasks:
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T205800Z-kr-arcade-t161-abbey-4f92c6
     claimed_at: '2026-12-10T20:58:00Z'
     depends_on: [t-158, t-160]
     passes: 0
     stakes: reversible
-    updated: '2026-12-10T20:58:00Z'
+    updated: '2026-12-10T21:02:00Z'
     note: |-
       One region per PR; 3-6 minute levels with a midpoint, a sub-area and a real secret each.
 
@@ -2604,6 +2604,8 @@ tasks:
       KR worker/kr-arcade-t161-belltower-d7a3 at dfa451c04fead5abb0aaba9d53841c017a6a9283 retains Mission's four main levels, vertical stair and Bell Heretic finale. Adds Clapper Workshop (timed coals and rooftop alternative), Service Shaft (vertical counterweight lifts), Silent Choir (moving bells and ambush). Four secret destinations, nine map nodes, bounded timer budgets, protected frontier/branch entry/return/vertical checkpoint and legacy save tests. Fresh CI required; Abbey and measured campaign pacing remain.
 
       KR #7061 merged 27e20e11a6fa14ec3255d8102a6aea401a7d726e; exact head 915efa00db5e4fc903b8880579f84218a3337f0d passed 17 substantive checks and optional autofix skipped. Bell Tower delivered. Abbey and measured pacing remain.
+
+      KR worker/kr-arcade-t161-abbey-4f92c6 at 02585590263b7e4ea6e4ffffe50356da6ef7ab4d adds the Vespers Gate keyed wind puzzle, three optional Abbey rooms, nine map nodes, bounded timer budgets and branch/legacy checkpoint regressions. Existing novice and Abbess finale retained. Fresh CI and measured campaign pacing remain; partial scope.
   - id: t-162
     milestone: m9
     title: "Ghost Trail Gen-2 animation: Zuzu and enemy pose-to-pose WAN atlases"

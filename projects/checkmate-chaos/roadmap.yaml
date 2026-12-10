@@ -314,11 +314,11 @@ tasks:
   - id: t-020
     milestone: m6
     title: "Deliver and bind all art and audio"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T205700Z-checkmate-chaos-t020-91e7b3c4
     claimed_at: '2026-12-10T20:56:54.606Z'
-    updated: '2026-12-10T20:56:54.606Z'
+    updated: '2026-12-10T21:00:47.119Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-018, t-019]
@@ -336,6 +336,8 @@ tasks:
       KR head fd27bfc291ea267c8cc949fc2d4d0c37381c5862 adds opt-in painted board/piece mode across Classic/960, Constructed/Shared, online, tutorial and story; reuses the three existing Chessweeper boards and atlases with decode and dimension checks, generation cancellation, glyph fallback and contrast override. Media audit also checks the nine reused board/atlas/world images; browser fixtures and atlas mapping tests added. Actual production atlas composition and image availability still require verification; remaining workspace icon/highlight/portrait bindings. No direct production writes or public visibility changes. Return ready after green merge.
 
       kind_robots#7076 merged at 8e4b238ff4e49c4bb6a6f1efded976663a1af234. All 22 latest-head checks passed; merged opt-in painted atlas skins. Remaining workspace art and live media verification remain.
+
+      KR head 9b86a804e697db660536307505ae6e0d7c6942f0 binds commissioned icon to pinned admin shortcut, portrait to workspace hand and admin Conductor project gallery, and splash to help and gallery hero, via existing admin-only art source map. No public route or role change. Six commissioned cast portraits appear at story pact selection; 215 required original art paths plus nine reused paths now audited. Added receipt and route/role-bound selector tests; browser fixture audit counts updated. Actual production image decode, original variant sizes and visual atlas composition remain outstanding. Return ready after green merge unless production acceptance can also be demonstrated.
   - id: t-021
     milestone: m6
     title: "Full adversarial game and device QA"
