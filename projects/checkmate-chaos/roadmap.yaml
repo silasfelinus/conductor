@@ -314,11 +314,8 @@ tasks:
   - id: t-020
     milestone: m6
     title: "Deliver and bind all art and audio"
-    status: review
-    owner: worker
-    claimed_by: 20261210T193500Z-checkmate-chaos-t020-6a947fc1
-    claimed_at: '2026-12-10T19:34:52.456Z'
-    updated: '2026-12-10T19:38:21.855Z'
+    status: ready
+    updated: '2026-12-10T20:12:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-018, t-019]
@@ -334,6 +331,8 @@ tasks:
       KR #7072 merged 471c2aad2763283b0512447153aa3cc780dd6c09 after all 12 premerge workflows and 22 non-skipped checks passed on 826c7807bf67f742086ae952381c88530268254c; branch janitor succeeded. All six original WAVs integrated with campaign stage/finale selection, shared mixer, decoded browser playback, fallback and gesture/route cleanup. Actual bytes verified against the committed original score manifest. Return ready for remaining themed atlas/portrait and workspace bindings and live media audit. No direct production writes.
 
       KR head fd27bfc291ea267c8cc949fc2d4d0c37381c5862 adds opt-in painted board/piece mode across Classic/960, Constructed/Shared, online, tutorial and story; reuses the three existing Chessweeper boards and atlases with decode and dimension checks, generation cancellation, glyph fallback and contrast override. Media audit also checks the nine reused board/atlas/world images; browser fixtures and atlas mapping tests added. Actual production atlas composition and image availability still require verification; remaining workspace icon/highlight/portrait bindings. No direct production writes or public visibility changes. Return ready after green merge.
+
+      kind_robots#7076 merged at 8e4b238ff4e49c4bb6a6f1efded976663a1af234. All 22 latest-head checks passed; merged opt-in painted atlas skins. Remaining workspace art and live media verification remain.
   - id: t-021
     milestone: m6
     title: "Full adversarial game and device QA"

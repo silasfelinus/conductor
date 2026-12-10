@@ -162,7 +162,7 @@ tasks:
   - id: t-010
     milestone: m3
     title: "KIND FM on air"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T201000Z-kind-radio-t010-render-f831a2
     claimed_at: '2026-12-10T20:10:00Z'
@@ -184,6 +184,8 @@ tasks:
       KR #7069 adds a read-only network-enabled GitHub Actions audit for all generated stations. The prior review event did not transition the roadmap; retry with the exact live claim session. After green merge inspect live delivery evidence and return to ready for production rendering and audible playback.
 
       KR #7069 merged at cf166e29 with eight successful implementation checks at 119222c8. Live run 48599558515 failed before scheduling jobs; job-level runner.temp references are suspected invalid workflow expressions. Repair workflow and inspect actual public audio inventory. No audio delivery asserted.
+
+      Conductor runner invokes existing authenticated studio inventory and per-entry ACE-Step render API, one station and at most eight never-rendered songs per run. First merge-triggered batch capped at four KIND FM songs; manual runs default to plan-only. No voice synthesis, retry, force, or replacement of existing recordings. Added five fixture tests. Verify CI, ArtJob receipts and actual playback before closing.
   - id: t-011
     milestone: m3
     title: "MONSTRIQUE stations on air (4)"
