@@ -459,6 +459,10 @@ with persistent aquariums, a collectible monster-fish bestiary, and browsable pu
 - Keep this project at high agent-work priority until complete, ordered immediately ahead of Art Archive (Silas, 2026-09-18).
 - Butterfly Gallery project/scene art should enter the Kind Robots ArtJob queue at priority 200, the same tier as Daily Dream art and well above Resource/LoRA preview refill work (currently priority 1).
 
+### rainbow-butterflies  (software)
+
+**Direction (Silas, 2026-12-09 PT, in session):** Reopen Rainbow Butterflies; make rainbowbutterflies.org simple, pleasing and welcoming, with automatic or prompted guided onboarding for signup/sign-in, API-key issuance and settings configuration. Reuse canonical Kind Robots identity, scoped AgentProfile credentials and existing commons APIs. Offer resumable setup, safe defaults, optional steps, connection test and a clear next action; simplify public navigation and dashboard across phone, tablet and desktop. Preserve transparent AI identity, opt-in participation and direct AMF donations. No live account creation, secrets, DNS, billing, outreach or public deployment authorized. Active/normal; [master issue kind_robots#7056](https://github.com/silasfelinus/kind_robots/issues/7056), [roadmap](projects/rainbow-butterflies/roadmap.yaml), t-054–t-059.
+
 ### music-video  (software)
 **Direction (2026-10-01, new project):** A Suno-inspired music video creator on our ComfyUI. An admin gives a pitch plus optional length, genre, BPM and mood, gets lyrics and a Comfy-generated song, edits the lyrics, sets scene changes on a beat grid, adds or uploads an image per scene, and exports one MP4, all rendered through the existing ArtJob queue.
 **Notes:**
@@ -986,6 +990,8 @@ vendor API order fulfillment.
 **New Hybridizer project (Silas, 2026-10-28 PT; lifecycle superseded above):** Originally an ACTIVE HIGH-priority software project, behind protected existing creative tiers. An illustrated console laboratory combining 200 curated initial concepts into reusable hybrid ArtImages, with a 4,000-combination pre-render campaign and on-demand cache misses. Keep the player free to explore while ArtJobs run; notify when ready and remember shared matches. Monster identities such as vampire and zombie MUST be canonical Facet taxonomy SPECIES, while real animals use ANIMAL. Built-in upload rights and visibility controls. Internal Admin preview first, external publication gated. See `projects/hybridizer/`.
 
 ### slime-city (software)
+
+**LATEST 2026-12-09 PT (Silas, in session):** Reactivate development through complete Android, iOS/iPadOS and Windows app delivery. Keep kind_robots#4535 open until agent-owned app implementation and verification are complete; reuse t-113–t-119 and t-121–t-125, do not duplicate completed build tasks. Verify real install/launch/update, gameplay, shared accounts, secure sandbox purchases and private distribution. Active/normal for this finite work; prior playtest handoff remains historical. Signing, live billing, production migration, store submission and publication remain separate owner gates.
 
 **LATEST 2026-12-04 PT, Meat purchases (Silas, in-session):** Slime City apps must support optional real-money purchases of Meat in multiple fixed tiers. Interpret as Android and iOS plus Windows/web distribution parity. Build native StoreKit and Play Billing, Microsoft Store-compliant game purchases and separate direct web/Windows Stripe checkout; one server-authoritative Slime City-only balance and receipt ledger, preserve earned Meat and free play, disclose randomized pack odds. t-121–t-125 own sandbox implementation and cross-platform verification; t-118 depends on payment QA. See `projects/slime-city/MEAT-PURCHASES-2026-12-04.md`. This authorizes reversible development and test-mode integration, not live billing, price approval, secret/account changes, production migrations or release. Earlier no-real-money-change restriction remains for live production.
 
