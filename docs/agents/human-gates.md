@@ -5,6 +5,10 @@
 > history behind it. If the two ever disagree, the rule in `AGENTS.md` wins — fix this file.
 > Read before parking any task at `needs-human` or running `gate-triage`.
 
+### Roadmap admission: actual blockers only
+
+Owner direction (2026-12-10 PT): a subjective verdict, playtest response, or design confirmation is a roadmap task only when it prevents a concrete remaining authorized agent task from proceeding. Name the blocked task and why agents cannot continue without the decision. Otherwise put the question in the playtest checklist, handoff, design brief or optional pitch; do not create or retain a `needs-human` task for it. Retire existing nonblocking verdict tasks with an honest receipt and preserved history, not fabricated approval. A verified agent-owned handoff is complete even when no human has played the game. Mandatory safety, legal, financial and release permissions remain intact; separate release decisions do not block development completion.
+
 ### Hard vs soft needs-human
 
 `needs-human` has two flavors — agents must distinguish them:
@@ -30,8 +34,7 @@ On a **hard** `needs-human`: stop. Do not pick another task. Flag clearly for Si
 
 **Scope gates on NEW projects are soft** (Silas, 2026-07-04): when a fresh project or
 pitched idea lands, do not park it behind scope approval. Build the design brief and
-start working immediately; raise the scope-confirmation task as a soft needs-human that
-runs in parallel with development. Course correction after Silas responds is cheap and
+start working immediately; record nonblocking scope questions in the design brief rather than as a roadmap task. Course correction after Silas responds is cheap and
 expected — the bias is toward making things happen. (Outward-facing/irreversible steps
 remain hard gates as always.)
 
@@ -47,8 +50,7 @@ ended; Animation Manager and Dream Cycle are the initial continuous programs.
 without Silas's input:
 - Escalate only ACTUAL human gates — spend, publishing, outward-facing/irreversible
   steps, licensing doubts, backend schema needs. Everything else: decide, record the
-  decision in the task note or docs, and keep building. Scope confirmations are soft
-  gates that run in parallel; course-correct when Silas replies.
+  decision in the task note or docs, and keep building. Record nonblocking scope confirmations in the design brief; course-correct when Silas replies.
 - When an autonomous project has no `ready` task, the Worker does NOT stop or invent
   arbitrary work — it may create and immediately claim exactly ONE improvement task
   from the standing menu: (a) a style/polish pass on the project's front end, (b) a
