@@ -769,7 +769,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: review
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -798,10 +798,9 @@ tasks:
       KR #7011 merged 8cb962cfe9c0194c1f7768825378d8b5e50f480f at verified head 6037425245f40a65501795d68b0875ac23b43c94; 20 successful exact-head checks (incl. Deepheart balance formats A-D, contract shards 1-4, online viewport matrix), one skipped autofix; branch absent. Layer merchant refresh with trailing-crew first pick shipped; server legality enforced via legalActions. Partial t-047: Wildcard interaction and balance target attainment remain; re-read fresh 1680-match matrix. No deployment verified.
 
       KR worker/deepheart-t047-c73a2b8f at 93d856f7cb2736a80e855f447e9f812689e09b51 implements once-per-turn Wildcard choice after playing Quick Scout or the drafted Wildcard signature: claim a face-up monster (+2 attack for rivals until next rival ends), or transfer 1 available gold from a rival. Legal actions, payment, expiry, UI selection, public recap and simulation policies integrated; legacy snapshots without feature flag unaffected. Regression tests cover legality, conservation, cap on uses, projection, expiry and clearing on defeat. CI and balance matrix pending. Latest merchant matrix 48431599022: A/B/C/D King 31.43/38.10/24.05/26.90%, dead fights 34.89/28.87/38.69/33.47%, gear 25/23.75/33.75/26.25%, lead changes .85/.90/1.11/1.21; targets remain unmet. No deployment verified.
-    updated: '2026-12-10T00:10:00Z'
-    owner: worker
-    claimed_by: 20261210T000600Z-deepheart-t047-c73a2b8f
-    claimed_at: '2026-12-10T00:06:00Z'
+
+      KR #7018 merged c7d05574a573d325bc6018ea953d9aa52f9052d1, exact head 581ad5107810007d9d3254172bc7d6ee167aa81f: 21 successful checks, one skipped autofix, branch absent. Wildcard actions and recaps implemented. Full 1680-match run 48443582368 A/B/C/D: King 29.29/37.14/24.05/26.90%; gear 26.67/24.58/33.75/26.25%; dead fight 35.08/29.44/38.69/33.47%; max win 80.42/77.50/78.33/82.92%; lead changes .90/.90/1.11/1.21; margin .67/.67/.63/.65. All proposed mechanics now implemented; numerical targets still unmet. Continue scoring and encounter access tuning. No deployment verified.
+    updated: '2026-12-10T01:28:00Z'
 
   - id: t-048
     milestone: m8

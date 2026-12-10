@@ -2602,10 +2602,10 @@ tasks:
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
-    updated: '2026-12-09T23:35:16.718Z'
+    updated: '2026-12-10T01:27:44.230Z'
     note: |-
       GEN2-STANDARD.md section 3. Today utils/arcade/saves.ts keeps one 8 KB save per game per device. Add an authenticated save endpoint (a small ArcadeSave table keyed by user, game slug and slot, validated by each game's own parser) so Save the Plumber, Ghost Trail and Rainbow saves follow a signed-in player between devices, with the local save as the offline fallback and last-write-wins by updatedAt. Reversible additive migration; no change for signed-out players.
 
@@ -2646,6 +2646,9 @@ tasks:
       KR worker/kr-arcade-t163-chessweeper-cloud-c9b276 at 549fa7a6fe8ad903b29bcdfdc1783ee11b7095b2 adds five bounded Classic Chessweeper account keys: profile, campaign and one checkpoint per world. Authenticated host syncs through existing revisioned account service, origin/source/session-bound iframe bridge isolates guest storage and never forwards credentials, permanent records merge across devices, checkpoints retain last-write-wins/tombstones. Added validators, VM bridge regression and two-device restore/merge/isolation tests. Fresh CI required; confirm full linked-game acceptance before closure.
 
       KR #7000 merged ae85947b498a9a77a5b64fee71d908c5ec9b75e4; head 060c25634c67eb59936e0ae543ec8dfae6d51876 passed 21 substantive checks with optional autofix skipped, including Chessweeper playthrough, contract shards, Rainbow save regression, TypeScript and branch cleanup. Classic cloud profile/campaign/per-world checkpoints and archive merge delivered. Return ready for finite catalog acceptance; no production deployment or live account restore verified.
+    owner: worker
+    claimed_by: 20261210T012744Z-kr-arcade-t163-final-3e6c
+    claimed_at: '2026-12-10T01:27:44.230Z'
 
   - id: t-164
     milestone: m10

@@ -431,3 +431,15 @@ KR worker/superfamous-t-017-27ed4f91 head a50c2fc15e5a35f38ec7cd1e23f69c910bacb2
 
 KR #6995 merged 449a47f466939271c9f75372d94d92eb4ac93f3c; nine exact-head a411295a84b97fff83015f453173fce7f13503b5 workflows green, including online browser 48410332935. Actual lobby/board/store and server reducer fixture verify sealed privacy, uncertain committed POST recovery without retry, draft retention, second seal and reload in two isolated Chromium accounts. Combined with server and client contracts, functional acceptance delivered. Live authenticated deployment/physical-device observations remain t-024, no human gate.
 <!-- note:end t-017 -->
+
+## t-032 — Evolution art pilot: one character through three forms
+
+<!-- note:begin t-032 -->
+Owner-directed 2026-12-03 PT. Authored as art/EVOLUTION-PILOT-ROUND-1.yaml: Backdraft in four portraits (first form, second form, hero and villain third forms), auto_submit. Nothing is rendered or curated yet. Curate, show Silas, and use the result to scope the full form art in t-021, which stays behind t-010.
+
+KR worker/superfamous-t-032-d67a9e head 14f0ff57: bind all four completed private Backdraft pilot art receipts 285731–285734 (jobs 80985–80988) through authenticated image store; actual loaded portraits override legacy reference art in character review, starter/evolution and City Versus biography and seat views. Shared first/second forms; distinct hero/villain third form, retain current active moral face on neutral. Tests for unique receipt mappings and surface wiring. No additional art jobs, no visibility change. Return ready if authenticated delivery/visual curation remains unverified; do not claim pixels viewed merely from DONE receipts.
+
+KR #6789 merged f6326cc014a2e7406587a8a1a24ce2bceffc020d; all eight final-head e0c807d4 workflows green, branch janitor passed and branch absent. All four pilot receipts integrated. Authenticated delivery and visual curation remain to verify; no new art jobs.
+
+Reconciled completed pilot against current main and main-game-standard item 10. EVOLUTION-PILOT-ROUND-1 records four DONE jobs 80985–80988, distinct ArtImage IDs 285731–285734; exact IDs and both moral faces bound in SF_FORM_ART_IDS and sfPilotFormArtKey, runtime loader and starter/character-review/City biography surfaces. KR #6789 merged f6326cc014a2e7406587a8a1a24ce2bceffc020d with all eight premerge checks and janitor green; latest #7010 contract/browser workflows 48430274317/48430274221 green. Pilot served its design purpose: #6940 delivered all 47 additional second-form bindings. No evidence of broken pilot assets. Authenticated actual raster-byte/decode and visual curation not exercised (KR_API_TOKEN absent); preserve complete catalogue delivery audit under t-024, not a duplicate pilot or subjective gate. No production mutations or publication.
+<!-- note:end t-032 -->
