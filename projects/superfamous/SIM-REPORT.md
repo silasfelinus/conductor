@@ -178,3 +178,21 @@ Normal Engine Builder win share is 33.81%/34.18%, inside the 15–35% target in 
 | two-locations | 20.79% | 9961 | 34.84 | 8.00 | 2265 | 0 | 3/8 |
 
 Zero villain-first results in all nine four-seat and all nine three-seat cells. Two seats: two-locations 62/1000, focused-persistent-doom 4/1000, focused-threat-pool 1/1000; other variants zero. Concentrating the pool increases occupied/destroyed lane-rounds and raises mean contribution from 36.20 to 47.16, widening the finale imbalance. Persistent Doom alone changes zero-pressure endings from 9937 to 9639; combined with focus, 8722. It does not solve the contribution surplus. No-unused-token-credit exactly reproduces baseline aggregate metrics; does not establish full Credits removal. Two competitive selections reduce contested claims to 20.79% and marks to three; four selections increase contests to 52.55% and retain five marks, but do not fix finale. Retain live three selections, shared neglect and bounded default Doom. No new competitive spaces or experimental mechanics adopted. Next compare finale contribution accounting (e.g. capped or decaying accumulated contribution) separately from pressure. Remaining structural experiments: full Credits removal, actual six/eight-location boards, five-role slots. Final tuning t-024. Do not infer fun or human balance from CPU-only samples.
+
+
+## Bounded finale contribution (2026-12-09 PT)
+
+[KR #7041](https://github.com/silasfelinus/kind_robots/pull/7041), merged `0267e2947fa14bfc42b4d298d4514e0c870d14db`, exact green head `78f8fd7106673a3dd28fcd857b47a6518c4e3a16`, [evidence run 48487288622](https://github.com/silasfelinus/kind_robots/actions/runs/48487288622). All eight evidence jobs succeeded: 24 cells, 96,000 matched games, edition 8, balanced Normal CPU, seed 1. Raw results in SIM-EVIDENCE-2026-12-09-FINALE.jsonl. Cumulative recorded games 648,000 including repeated controls. Lifetime contribution remains unchanged in matched games; only effective finale scoring and resulting bonuses differ.
+
+| Variant | 2-seat villain wins / 1000 | 3-seat / 1000 | 4-seat / 10000 | 4-seat mean effective credit | Mean target | Marks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| baseline | 0 | 0 | 0 | 36.20 | 8.01 | 5/8 |
+| finale-cap-four | 130 | 432 | 3178 | 16.86 | 16.01 | 5/8 |
+| finale-cap-six | 459 | 957 | 9842 | 16.86 | 24.01 | 5/8 |
+| finale-diminishing-four | 2 | 199 | 1036 | 18.97 | 16.01 | 5/8 |
+| finale-diminishing-six | 131 | 977 | 9488 | 18.97 | 24.01 | 5/8 |
+| finale-recent | 56 | 201 | 899 | 14.19 | 8.01 | 6/8 |
+| finale-recent-four | 269 | 520 | 6325 | 14.19 | 16.01 | 5/8 |
+| finale-target-six | 0 | 30 | 336 | 36.20 | 24.01 | 5/8 |
+
+Recent contribution at the original target is the strongest provisional candidate: 5.6%, 20.1%, 8.99% villain-first at 2/3/4 seats, six of eight four-seat marks. Diminishing returns at target four gives 0.2%, 19.9%, 10.36%; capped contribution at target four gives 13%, 43.2%, 31.78%. High target with cap or diminishing credit overshoots dramatically at 3/4 seats; reject those. Recent target four also overshoots at 4 seats. Compare recent accounting on independent seeds and mixed difficulty before adopting; present explicit cooperative credit and decay in the interface if adopted, version historical journals to preserve original rules. No live default changes in this PR. The benchmark count is not equivalent to human balance. Remaining board-size, complete Credits removal and role-slot comparisons remain documented; do not add new competitive spaces to live gameplay merely to test them.
