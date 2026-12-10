@@ -405,7 +405,7 @@ tasks:
   - id: t-023
     milestone: m6
     title: "Main-game standard: quests, achievements, scrapbook, chat and collectibles"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-016, t-019]
@@ -426,10 +426,9 @@ tasks:
       KR #7002 merged d924458a029f8da39a27c9f05265ac78b73966c1 after all 15 exact-head checks completed without failure. Completion-only illustrated scrapbook and shared saves delivered. Return ready for online capture, awards, badge delivery and chat.
 
       KR worker/superfamous-t-023-d8f26c91 head a2b4c9eb6372a0c1f1175c3af977a7ad9d353f6c adds authenticated seat-specific final online dossiers, completed-round receipts, online outcome awards and confirmed bid/recruit/borrow credit. Shared quest receipt deduplication preserves historical lifetime-only behavior and permits current-period credit for newly observed rounds. No rival commands or timeout-action inference; uncertain transport actions are not credited as confirmed commands. Regression tests authored; CI pending. Chat and local dossiers already merged in #7002. Remaining generated badge art, catalogue availability and final verification. No production writes.
-    updated: '2026-12-09T23:22:30Z'
-    owner: worker
-    claimed_by: 20261209T231920Z-superfamous-t023-d8f26c91
-    claimed_at: '2026-12-09T23:19:20Z'
+
+      KR #7010 merged d4971ae18a8f188c4a4be8369970b1c8986af71d. All 16 checks completed without failure; online dossiers, receipt dedupe and outcome awards delivered. Generated badge art, catalogue availability and final verification remain. Return ready rather than close.
+    updated: '2026-12-10T00:24:52+00:00'
   - id: t-024
     milestone: m6
     title: "Full adversarial, balance, security and device QA"
