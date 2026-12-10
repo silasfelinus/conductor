@@ -1,0 +1,80 @@
+# Shifting Desks t-048 finish-line audit, 2026-12-10 PT: the Wellness Consent Window applicant
+# "Nadia, the night nurse" (wellness.json window_shift.applicants[nadia-of-the-night-rounds]) has
+# never had a Classic render. https://kindrobots.org/images/shifting-desks/window/nadia-of-the-night-rounds.webp
+# returns 404, so the card shows the blank manila fallback with its art brief in play. Her only
+# earlier render was the suspended Western Cartoon lane (ROUND-18.yaml, ArtImage 262575, REDO).
+# Three seeds of the same Classic window-applicant composition as her three siblings (832x1248,
+# Krea 2, fluorescent-tube green and manila). Text-free, positive-only. Generated art is
+# pre-approved (AGENTS.md). auto_submit.
+round: shifting-desks-window-nadia-classic-1
+project_slug: shifting-desks
+designer: Shifting Desks Consent Window, Nadia Classic render
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+negative_prompt: text, letters, words, numbers, logo, watermark, signature, photorealistic, photograph, 3d render,
+  blurry, low quality, deformed, extra limbs, bad hands, cropped, collage, grid, blood, gore, wound
+lanes:
+- key: classic
+  label: Krea 2 Shifting Desks Classic window applicant
+  engine: krea2
+  prompt: prose
+  suffix: mid-century safety-manual illustration, screen-printed gouache with halftone grain, flat confident shapes
+    and crisp silhouettes, fluorescent-tube green and manila palette, vertical 2:3 portrait composition, every surface
+    bare and unmarked
+subjects:
+- key: sd-window-nadia-a
+  lane: classic
+  entity: window
+  title: Nadia, the night nurse (seed a)
+  asset: shifting-desks/window/nadia-of-the-night-rounds
+  size: 832x1248
+  seed: 4471301
+  prompt_prose: A tired middle-aged night nurse in a crisp white cap and a long knitted cardigan over her uniform
+    leans both elbows on the counter of a frosted glass service window, signing a consent form with a stubby pencil,
+    a second chewed pencil tucked behind her ear and a folded hospital blanket draped over one arm; behind her in
+    the dim green corridor a padded reclining examination chair waits under a single fluorescent tube
+  jobs:
+    classic: 82174
+  art:
+    classic:
+      status: DONE
+      art_image_id: 288477
+  verdict: "reject (alternate): 2026-12-10 PT decoded 832x1248 WebP inspected; on-model tired nurse with blanket and recliner, but she is wide awake, so the card's punchline (her pen slowing as she falls asleep) does not land"
+- key: sd-window-nadia-b
+  lane: classic
+  entity: window
+  title: Nadia, the night nurse (seed b)
+  asset: shifting-desks/window/nadia-of-the-night-rounds-b
+  size: 832x1248
+  seed: 4471302
+  prompt_prose: A tired middle-aged night nurse in a crisp white cap and a long knitted cardigan over her uniform
+    leans both elbows on the counter of a frosted glass service window, signing a consent form with a stubby pencil,
+    a second chewed pencil tucked behind her ear and a folded hospital blanket draped over one arm; behind her in
+    the dim green corridor a padded reclining examination chair waits under a single fluorescent tube
+  jobs:
+    classic: 82175
+  art:
+    classic:
+      status: DONE
+      art_image_id: 288480
+  verdict: "reject (alternate): 2026-12-10 PT decoded 832x1248 WebP inspected; near-duplicate of seed a, awake, no pencil behind the ear"
+- key: sd-window-nadia-c
+  lane: classic
+  entity: window
+  title: Nadia, the night nurse (seed c)
+  asset: shifting-desks/window/nadia-of-the-night-rounds-c
+  size: 832x1248
+  seed: 4471303
+  prompt_prose: A weary night-shift nurse in a starched white cap and a soft grey cardigan rests both forearms on
+    the sill of a frosted service window, pencil in hand over a consent form on the counter, another pencil behind
+    her ear and a neatly folded blanket over her arm; over her shoulder a lonely padded recliner sits in a green-lit
+    hospital corridor
+  jobs:
+    classic: 82176
+  art:
+    classic:
+      status: DONE
+      art_image_id: 288481
+  verdict: "keep: 2026-12-10 PT decoded 832x1248 WebP inspected; the night nurse dozing on her hand over the consent form at the frosted window, pencil behind her ear, blanket, recliner waiting behind her; matches the card text and the Doris/Marguerite window siblings. Linked in kind_robots via stationArt ART_IMAGE_STATIONS (/api/art/images/288481/file)"
