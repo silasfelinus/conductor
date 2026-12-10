@@ -238,17 +238,17 @@ tasks:
 - id: t-010
   milestone: m4
   title: Audit Ferngrotto and capture an art-only baseline
-  status: review
-  owner: worker
-  claimed_by: 20261210T0144Z-text-generation-t010-7c3e
-  claimed_at: '2026-12-10T01:42:40Z'
-  updated: '2026-12-10T01:44:54.744Z'
+  status: ready
+  updated: '2026-12-10T02:51:52.810Z'
   passes: 0
   stakes: reversible
   gate_human: false
   acceptance: >-
     Inventory existing Ollama and Comfy text scaffolding, model files, D: disk space, CUDA, RAM, PM2 and real art throughput without inspecting secrets. Record reproducible baseline, stop conditions, maintenance window and rollback; no live engine mutation.
-  note: 'Host inventory and measured handoff receipt plus read-only ComfyUI history collector and regression tests on worker/text-generation-t010-7c3e. Partial scope; actual host throughput sample and delivery corroboration still required after merge. Return to ready, not done, unless that evidence is supplied.'
+  note: |-
+    Host inventory and measured handoff receipt plus read-only ComfyUI history collector and regression tests on worker/text-generation-t010-7c3e. Partial scope; actual host throughput sample and delivery corroboration still required after merge. Return to ready, not done, unless that evidence is supplied.
+
+    PR conductor#8610 merged as e2c41a875936d93d7f5f0de554b34c8025446804; verified all 21 latest-head checks succeeded, both deliverable files on main, worker branch removed. Partial only: run the read-only baseline collector on Ferngrotto, record Comfy version and corroborate deliveries before closing. No host mutation required.
 
 - id: t-011
   milestone: m4
