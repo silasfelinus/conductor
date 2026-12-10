@@ -162,11 +162,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "KIND FM on air"
-    status: review
-    owner: worker
-    claimed_by: 20261210T024700Z-kind-radio-t010-4d82c1
-    claimed_at: '2026-12-10T02:47:00Z'
-    updated: '2026-12-10T02:47:00Z'
+    status: ready
+    updated: '2026-12-10T04:37:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -178,6 +175,8 @@ tasks:
       silasfelinus/kind_robots#6909 merged after all eight checks passed. Eight songs and four scripts authored; rendering and public playback remain outstanding. Do not close on authored counts.
 
       Added a read-only station delivery audit with explicit 8/4/3 quotas, anonymous tune feed, representative audio signatures, and fixture coverage wired into the existing Kind Radio contract verifier. No production playback or rendering verified; DNS unavailable and KR_API_TOKEN absent. After green merge return to ready for production rendering and playback. Audit is not proof of audible playback.
+
+      KR #7033 verified merged; eight implementation workflows and branch janitor passed at e7fb58d5. Delivery audit self-test is in contract tests. Production rendering and audible playback remain.
   - id: t-011
     milestone: m3
     title: "MONSTRIQUE stations on air (4)"
@@ -303,7 +302,7 @@ tasks:
   - id: t-016
     milestone: m3
     title: "Checkmate Chaos stations on air (5)"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T043800Z-kind-radio-t016-constructed-5b2cf8
     claimed_at: '2026-12-10T04:38:00Z'
@@ -321,6 +320,8 @@ tasks:
       960 Shuffle authored eight original instrumental jazz pieces by eight fictional ensembles and five Shuffler programmes in four formats, including two valid Chess960 back-rank forecasts. Regression assertions verify counts, distinct artists, voice, and both legal back ranks. After green merge return to ready for three remaining station catalogs and actual rendering/playback.
 
       KR #7023 verified merged. 960 Shuffle source complete: 8 instrumentals, 5 programmes. All eight implementation checks and branch janitor passed at 42abf4df. Three catalogs and rendering/playback remain.
+
+      Constructed Beats authored seven original rap songs and five MC Decklist programmes across five formats, preserving the existing Pawn with a Plan. Source meets 8/5/5; regression assertions cover the starter, quota, choruses and voice. After green merge return to ready for Draft Day Radio, The Doomed Run and actual rendering/playback.
   - id: t-017
     milestone: m4
     lane: qa
@@ -358,11 +359,8 @@ tasks:
   - id: t-019
     milestone: m3
     title: "Bring all six Slime City stations to the shared on-air standard"
-    status: review
-    owner: worker
-    claimed_by: 20261210T025100Z-kind-radio-t019-ledger-38cb7d
-    claimed_at: '2026-12-10T02:51:00Z'
-    updated: '2026-12-10T02:51:00Z'
+    status: ready
+    updated: '2026-12-10T04:37:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -378,6 +376,8 @@ tasks:
       KR #7022 verified merged. Big Top source complete: 8 songs, 4 programmes, 4 formats. All eight implementation checks and branch janitor passed at 59321b84. Four source deficits and rendering/playback remain.
 
       WMEAT authored six original songs and one Gilt/Brine talk programme; preserves existing two songs and three programmes. Source meets 8/4/3 formats. Tests cover quotas and original slugs. After green merge return to ready for Undertow, Foundry Union, Purr FM and rendering/playback evidence.
+
+      KR #7034 merged at 841a0c06 after all eight implementation checks passed at a1861c4e. WMEAT source complete (8 songs, 4 programmes, 3 formats). Undertow, Foundry Union and Purr FM source deficits and actual rendering/playback remain.
   - id: t-020
     milestone: m2
     title: "Verify station readiness independently of a single finished track"

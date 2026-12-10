@@ -2574,11 +2574,11 @@ tasks:
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
-    status: claimed
+    status: review
     depends_on: [t-158, t-160]
     passes: 0
     stakes: reversible
-    updated: '2026-12-10T04:35:13.206Z'
+    updated: '2026-12-10T04:37:41.198Z'
     note: |-
       One region per PR; 3-6 minute levels with a midpoint, a sub-area and a real secret each.
 
@@ -2589,6 +2589,8 @@ tasks:
       KR worker/kr-arcade-t161-boneyard-6a9e at 99b6b8c878a6b29694e857a7c28594d5220ab255 expands Boneyard to four main levels and three hidden rooms. Bone Foundry has a moving bell lift, elevated forge seal that locks normal exit, timed spikes and optional mould vault; Bull Gate relocates the boss to its own final arena and unlocks Horn Barrow. Legacy act IDs/checkpoints retained, canonical special-world shrine gate unchanged. Tests cover map branching, keyed exit collision and save compatibility. Fresh CI required; four other regions and measured pacing remain.
 
       KR #7031 merged d96a3c05d3a57e8fff849e80745e051e0a48b257, exact head b07f34fb02602a9e1254ceba55310457e5f06a9f passed 17 substantive checks and optional autofix skipped. Boneyard expansion delivered. Four regions and measured pacing remain.
+
+      KR worker/kr-arcade-t161-waterhole-81f2 at a338a3eafaa8d4ce8436d49c1394115464ce92f7 expands Watering Hole to four main levels and three hidden rooms. Lockkeeper adds alternating towpaths and rafts, a semaphore lantern, and Ferryman finale; Chapel Cistern and Pump House are tide-driven secret branches. Retains all three original act IDs/checkpoints and River Croc, tests midpoint, gate paths, relic collection, legacy save and optional-room geometry. Fresh CI required; three other regions and measured pacing remain.
     owner: worker
     claimed_by: 20261210T043513Z-kr-arcade-t161-waterhole-81f2
     claimed_at: '2026-12-10T04:35:13.206Z'

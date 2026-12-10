@@ -30,16 +30,17 @@ tasks:
 - id: t-013
   milestone: m6
   title: "Audit voice runtime and Ferngrotto topology"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210T0438Z-serendipity-t013-82cf
   claimed_at: '2026-12-10T04:37:28.269Z'
-  updated: '2026-12-10T04:37:28.269Z'
+  updated: '2026-12-10T04:39:09.318Z'
   passes: 0
   stakes: reversible
   gate_human: false
   acceptance: >-
     Inventory router, adapters, dev-web-server, runtime config, PM2 and Windows setup; identify old Alexa-specific paths and existing test coverage. Document device identity, transport, command format, security boundary, and host preflight without reading secrets or mutating running services. Verify actual host observations separately from repo evidence.
+  note: 'Source audit and read-only Ferngrotto preflight prepared on worker/serendipity-t013-82cf. Host observations not collected; Windows syntax and roadmap CI pending. Actual interactive device and PM2 verification remain for t-021/t-022.'
 
 - id: t-014
   milestone: m6
