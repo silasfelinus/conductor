@@ -770,7 +770,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: ready
+    status: claimed
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -821,7 +821,10 @@ tasks:
       KR worker/deepheart-t047-91f3c6a2 at 18604e4841dbb1d8d2e2512389e9730394044a7f permits one ordinary free retirement at the 15-card cap in new previews only, including cards outside the hand. Existing gold charge below cap and once-per-turn ordinary retirement rule remain, as do earned free-trash charges, cap, and older snapshot behavior. Server view supplies actual cost for UI labels. Regressions cover no-gold cap clearance, legacy paid retirement, and no second retirement after refilling. Full CI and matrix pending; partial t-047.
 
       KR #7090 merged 259e629c95047d86565f8536a40b0a7fc44b7fe9 at exact head 40f798a88f6be5f68a271c2b432f88f573ce1ea8, 20 successful checks including prune and one skipped autofix. Matrix 48649269764: all-field dead combat A/B/C/D 18.16/15.74/16.23/18.01%, King 52.38/55.48/54.76/49.52%, max win 82.08/72.08/75.42/74.17%, gear 47.5/59.58/75.42/52.5%. Competitive-only dead combat 14.77/11.40/9.89/14.03%, meaningful turns 98.85/99.08/99.96/98.91%; margin .265/.264/.299/.263. Cap blocked turns fell from 1819 to 619. Original targets remain unmet, continue targeted tuning. No deployment verified.
-    updated: '2026-12-10T23:30:13Z'
+    updated: '2026-12-10T23:31:00Z'
+    owner: worker
+    claimed_by: 20261210T233100Z-deepheart-t047-29b6c4f8
+    claimed_at: '2026-12-10T23:31:00Z'
 
   - id: t-048
     milestone: m8

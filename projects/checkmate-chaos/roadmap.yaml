@@ -343,11 +343,8 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Full adversarial game and device QA"
-    status: review
-    owner: worker
-    claimed_by: 20261210T221500Z-checkmate-chaos-t021-45d7a19c
-    claimed_at: '2026-12-10T22:53:07.418Z'
-    updated: '2026-12-10T22:54:51.684Z'
+    status: ready
+    updated: '2026-12-10T23:30:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-010, t-012, t-013, t-016, t-018, t-023]
@@ -355,6 +352,8 @@ tasks:
       Exercise complete Classic/960, Constructed, Shared, optional draft, CPU, pass-and-play, live head-to-head and async matches and all story/roguelite runs to outcomes; collection ownership, pack odds, duplicate sale, guest/account boundaries and reward idempotency; puzzles, skins, card catalog, admin comments, saves, notifications, awards, device input and accessibility. Fix material defects and record actual automated/device evidence including final launcher and settings on all device classes; no subjective approval gate. Gameplay QA can proceed independently of media delivery (Silas, 2026-12-10 PT); t-020 retains actual media acceptance and t-022 requires both lanes, including a final combined smoke check.
 
       KR head fccdf162da79bbca3b73c6e5105095476493a520 extends the four-viewport browser matrix: local Classic resumes after reload and completes Scholar's Mate through every actual private handoff and board rotation, verifies 64 disabled terminal squares and persisted victory; independent live Classic completes Fool's Mate after disconnect and committed reply loss, asserts both authoritative terminal views, no legal actions, one finished notification, reload and rematch control. Existing other live formats retain draw coverage. Prior verified engine run 48631777461, story viewport 48631777582, online 48631777740 and six victorious solo branches 48631778170 are evidence, not final acceptance. Fresh CI pending. Return ready after green merge for remaining QA; no production writes.
+
+      Kind Robots #7104 merged at 2cea75e7ddcd1a33f8c92766f21d4c006934a717; latest head 2ae38e29dc70d9ae489a35aed6ff40b081863411 passed all 15 non-skipped checks including story and online viewport matrices and contract verifiers; branch prune passed. Local and independent live Classic checkmate, terminal persistence and notification checks complete. Partial QA; remaining terminal variant coverage and final combined media/device acceptance retained.
   - id: t-022
     milestone: m6
     title: "Reconcile project and graduate to human playtesting"

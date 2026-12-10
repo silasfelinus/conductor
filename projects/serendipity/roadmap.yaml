@@ -124,11 +124,11 @@ tasks:
 - id: t-018
   milestone: m8
   title: "Restore existing voice adapters independently of Alexa"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261211-serendipity-t018-41f9ad
   claimed_at: '2026-12-10T23:49:27.879Z'
-  updated: '2026-12-10T23:49:27.879Z'
+  updated: '2026-12-10T23:49:58.382Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -153,6 +153,8 @@ tasks:
 
     Voice PR #34 merged at 4e641341d86db896c8ea6a18fe056c3cc078f36d; all four checks passed. Windows playback and discovery safety delivered. Shared text integration remains.
 
+    Scoped roadmap dependency correction at 5e4dd35055335fd3d345cfa090e0cde34a131b38: allow deterministic private task workflows and optional output device routing to proceed independently of the unfinished shared text scheduler. No acceptance criteria removed. t-018 remains incomplete until the local text integration is implemented.
+
 - id: t-019
   milestone: m8
   title: "Implement authenticated private task workflows"
@@ -169,11 +171,8 @@ tasks:
 - id: t-020
   milestone: m8
   title: "Restore admin Serendipity access in Kind Robots"
-  status: review
-  owner: worker
-  claimed_by: 20261210-serendipity-t020-b8e93a
-  claimed_at: '2026-12-10T23:19:00.796Z'
-  updated: '2026-12-10T23:20:42.818Z'
+  status: ready
+  updated: '2026-12-10T23:49:00.122Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -187,6 +186,8 @@ tasks:
     Kind Robots PR #7081 merged at 44cf62a1e5c4b9663f449e775c6c530aa5adfd84; all required exact-head checks passed, conditional Prettier autofix skipped. Admin route and authenticated loopback bridge delivered. Project presentation and actual browser connection/auth/viewport evidence remain; return partial task to ready.
 
     Canonical Kind Robots Project placement, exact-identity admin repair via existing Project API, updated Voice Lab adapter labels and bounded console panels implemented in 9fb1d2b2d737e4eb107fbd4ba5f4115945037a9c. CI pending. KR_API_TOKEN absent; live Project row and physical browser/auth/viewport verification remain unverified.
+
+    Kind Robots PR #7108 merged at 2f48d8595f45f4632c255173b65ea4226933561e; all required exact-head checks passed, conditional autofix skipped. Project placement and compact console implemented; live Project row and physical browser checks remain.
 
 - id: t-021
   milestone: m9

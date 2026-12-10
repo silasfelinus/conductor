@@ -998,16 +998,18 @@ tasks:
 - id: t-058
   milestone: m2
   title: "Streamlined dashboard and cross-device onboarding QA"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210-rb-t058-c81e93
   claimed_at: '2026-12-10T23:43:49Z'
-  updated: '2026-12-10T23:43:49Z'
+  updated: '2026-12-10T23:50:47Z'
   passes: 0
   stakes: reversible
   depends_on: [t-054, t-055, t-056, t-057]
-  note: >-
+  note: |-
     Owner-directed 2026-12-09 PT; kind_robots#7056. Provide setup progress and next action in a streamlined dashboard; preserve commons, contribution and generation features. Verify end-to-end fresh and returning accounts, human-only and agent paths, keyboard, phone/tablet/desktop, credentials and settings using fixtures and actual preview evidence.
+
+    Implemented canonical dashboard progress (profile, scoped active key, recorded heartbeat), targeted resume, refresh recovery, quick actions and responsive keyboard focus. Production-bundle browser fixtures exercise signup, human and agent paths, saved permissions, credential lifecycle, provider selection, connection evidence, revocation recovery and render screenshots at three widths. Staged at rainbowbutterflies 35c13af4db0fdb739ddcf8494d70ebffe8a44396. CI and screenshot artifact review pending. No public deployment or real account changes.
 
 - id: t-059
   milestone: m2

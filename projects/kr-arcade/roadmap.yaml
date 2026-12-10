@@ -2643,14 +2643,14 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T235100Z-kr-arcade-t164-ghost-6c18f4
     claimed_at: '2026-12-10T23:51:00Z'
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-12-10T23:51:00Z'
+    updated: '2026-12-10T23:53:00Z'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2707,6 +2707,8 @@ tasks:
       KR worker/kr-arcade-t164-rotation-91be7c2a at c53fa6372c18584466569eb559f639c1552f2ba1 adds actual active Rainbow run portrait-to-landscape-to-portrait browser regression at DPR 1/2/3. Checks unchanged engine instance, advancing simulation, visible controls, backing budget and hostile shot size; saves rotation screenshots. Connector static review only; CI required. Partial t-164 scope, return ready after green merge.
 
       KR #7091 merged bee2467b4f8e0cf8a0256096d5261a4cd438fdeb. Verified exact head c53fa6372c18584466569eb559f639c1552f2ba1: 14 substantive checks passed, optional autofix skipped. Real cabinet viewport job 149508081206 passed live Rainbow rotation at DPR 1/2/3. Remaining cross-game QA; no deployment or human-device acceptance claimed.
+
+      KR worker/kr-arcade-t164-ghost-6c18f4 at 8f31acd60939f21483b4e7f6d7b03d008839fc35 enters the actual first Ghost Trail level through the map, dismisses its title card normally, verifies same live engine and advancing simulation across portrait-landscape-portrait at DPR 1/2/3, stage/control bounds and backing cap, real keyboard movement after each rotation and screenshot capture. JavaScript helper parsed; real browser CI required. Partial t-164 scope.
 
   - id: t-165
     milestone: m10

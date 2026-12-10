@@ -1121,10 +1121,7 @@ tasks:
   - id: t-051
     milestone: m6
     title: "Gen-2 4-h: Mirror Ticket Hall"
-    status: review
-    owner: worker
-    claimed_by: 2026-12-10T220500Z-plumber-mirror-six-9e51da
-    claimed_at: '2026-12-10T22:05:00Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1136,7 +1133,9 @@ tasks:
       Kind Robots #7015 merged 8e08eda1571c37b222a4ef34151143c8be9b4d58 from head 7a8bad604c862ace7a44da680f144c3b5421dfb4. All 13 PR workflows succeeded including maker-contract 48436679528; branch janitor 48441342966 succeeded. Reflection chamber and exit delivered. Partial; six-turn Test, ticket-window midpoint, hall loop, cracked mirror secret, Wildwater twin, pacing, art and devices remain.
 
       KR branch worker/save-the-plumber-t051-six-turns-9e51da at 49dd92effd1eea25c20b121911577ebc669f0c53 implements the authored six-turn Test in Mirror Ticket Hall: alternating east/west ticket mirrors, premature turns reset the sequence, reflected exit requires six valid turns, visible progress and cues, existing reflected collision geometry and autopilot route preserved. Real-input regression rejects an early reflected exit and a wrong turn, traverses six marked turns and clears. CI pending. Remaining ticket-window midpoint, hall loop, cracked mirror secret, Hall of Two Wildwater, pacing, art/device acceptance.
-    updated: '2026-12-10T22:07:00Z'
+
+      KR #7101 merged d24a55b5538238460e0acfb5e265d1859f768f42 from exact head 60d7a0af1e3c1f5830d6d0bc70a7ea3765de6ccf. All 13 workflows passed; 18 successful checks, optional autofix skipped. Six-turn Test delivered; maker-contract 48662308168 passed. Remaining midpoint, hall loop, cracked mirror secret, Hall of Two, pacing, original art/device evidence.
+    updated: '2026-12-10T23:50:00Z'
   - id: t-052
     milestone: m6
     title: "Gen-2 4-c: Cobalt Chapel"
@@ -1158,35 +1157,33 @@ tasks:
   - id: t-053
     milestone: m6
     title: "Gen-2 4-f: Calliope Keep"
-    status: review
-    claimed_by: 2026-12-10T224200Z-plumber-calliope-beat-19a6f3
-    claimed_at: '2026-12-10T22:42:00Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
       Canonical beat sheet: GEN2-WORLDS.md 4-f; new authored course, not a reused placeholder. 4-f Calliope Keep (fortress, new, 5 min). Platforms move only on the beat. Mid: the organ loft. Sub: the bellows room. Secret: the Gear is behind an off-beat door. Wildwater, "Music Box": the keep winds down like a music box, and platforms move only while she moves. Mid-boss The Calliope: its pipes light in sequence before each volley of note-shaped steam puffs. Stomp its keys to play the volley back at it. Test: a beat corridor at double tempo. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
       KR branch worker/save-the-plumber-t053-beat-19a6f3 at d8d01c26545c36b9d3494eb837d870da7cb19313 creates distinct node 4-f Calliope Keep foundation: eight piston crossings with discrete beat changes, normal and double tempo separated by organ loft checkpoint, audio and visible countdown cues, CI structural and live update cadence regression. No full clear or final boss claimed. Remaining actual-input traversal, bellows room, off-beat Gear, Music Box Wildwater, Calliope boss, pacing, original art/device acceptance.
-    updated: '2026-12-10T22:44:00Z'
+
+      KR #7105 merged b60916c3fecc54a93c00700665dcd8af1b6118d3 from exact head 87141a6051abf84aa4d91f8bafc06ebd2db750a9; all 13 workflows passed, 18 checks successful and optional autofix skipped. Maker-contract 48669491863 passed. Beat-platform foundation delivered. Remaining full traversal, bellows room, off-beat Gear, Music Box, Calliope boss, pacing, art/device evidence.
+    updated: '2026-12-10T23:51:00Z'
 
   - id: t-054
     milestone: m6
     title: "Gen-2 4-4: Big Top Rigging"
-    status: claimed
+    status: review
     claimed_by: 2026-12-10T235300Z-plumber-rigging-8d13bc
     claimed_at: '2026-12-10T23:53:00Z'
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 4-4; new authored course, not a reused placeholder.
-      4-4 Big Top Rigging (level, new, vertical, 4.5 min). Subvert trampolines: Ballast Boots kill a bounce, so she switches between heavy and light while climbing the tent. Mid: the trapeze platform. Sub: inside a tent pole. Secret: the Gear is on the high wire. Wildwater, "Tent Collapse": the canvas drops into one huge trampoline sheet. Test: trapeze swings timed to a chime.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
-    updated: '2026-12-10T23:53:00Z'
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 4-4; new authored course, not a reused placeholder. 4-4 Big Top Rigging (level, new, vertical, 4.5 min). Subvert trampolines: Ballast Boots kill a bounce, so she switches between heavy and light while climbing the tent. Mid: the trapeze platform. Sub: inside a tent pole. Secret: the Gear is on the high wire. Wildwater, "Tent Collapse": the canvas drops into one huge trampoline sheet. Test: trapeze swings timed to a chime. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      KR branch worker/save-the-plumber-t054-rigging-8d13bc at b27f17e0332f283a358f6d0c8fe1f5dfbeb58be7 introduces node-bound Big Top Rigging (4-4, course code 4-rigging), five ascending tiers, four Ballast-sensitive trampolines, light-power vials and midpoint checkpoint. Ballast Boots suppress bounce only for marked springs, visible heavy/light cue. Real-input regression collects boots, walks across trampoline, switches to lighter power, bounces and lands on next tier. CI pending; remaining full connected clear, trapeze, pole subroom, high-wire Gear, Tent Collapse, pacing, art/device evidence.
+    updated: '2026-12-10T23:55:00Z'
 
   - id: t-055
     milestone: m6
