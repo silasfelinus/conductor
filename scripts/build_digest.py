@@ -117,17 +117,12 @@ def autonomous_work(since):
     return out
 
 def progress(milestones, tasks=None):
-    tasks = tasks or []
-    total = sum(m.get("weight", 0) for m in milestones)
-    done = sum(m.get("weight", 0) for m in milestones if m.get("status") == "done")
-    partial = sum(m.get("weight", 0) * 0.5 for m in milestones if m.get("status") == "in-progress")
-    if total and (done + partial) > 0:
-        return round((done + partial) / total * 100)
-    # Fall back to task-completion ratio when milestones are all not-started.
-    if tasks:
-        done_t = sum(1 for t in tasks if t.get("status") == "done")
-        return round(done_t / len(tasks) * 100)
-    return 0
+    try:
+        from project_progress_history import task_completion_percent
+    except ModuleNotFoundError:
+        from scripts.project_progress_history import task_completion_percent
+    return task_completion_percent(tasks or [])
+
 
 def scan_pitches():
     out = []
