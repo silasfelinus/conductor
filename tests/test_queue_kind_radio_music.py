@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from queue_kind_radio_music import batch
+from queue_kind_radio_music import CATALOG_TARGETS, MAX_IN_FLIGHT, batch
 
 
 def row(id, status="NONE", kind="song", station="kind-fm", active=True, job=None):
@@ -58,6 +58,43 @@ class RadioBatchTest(unittest.TestCase):
             return self.request(method, path)
         batch(changed, "kind-fm", 2, True, lambda _: None)
         self.assertEqual(self.posts, [8])
+
+    def test_catalog_order_and_fixed_targets(self):
+        self.assertEqual(len(CATALOG_TARGETS), 30)
+        self.assertEqual(sum(CATALOG_TARGETS.values()), 268)
+        self.rows = [
+            *(row(i, "DONE") for i in range(1, 9)),
+            row(9), row(10, station="kslm"),
+            row(11, station="purr-fm"), row(12, station="unknown"),
+            row(13, kind="segment"),
+        ]
+        batch(self.request, "catalog", 8, True, lambda _: None)
+        self.assertEqual(self.posts, [10, 11])
+
+    def test_cap_counts_pending_across_stations(self):
+        self.rows = [
+            *(row(i, "PENDING", station="purr-fm", job=i)
+              for i in range(1, MAX_IN_FLIGHT)),
+            row(100), row(101), row(102, station="kslm"),
+        ]
+        batch(self.request, "catalog", 8, True, lambda _: None)
+        self.assertEqual(self.posts, [100])
+
+    def test_cap_rechecked_before_post(self):
+        self.rows = [row(100), row(101)]
+        count = 0
+        def changed(method, path):
+            nonlocal count
+            if method == "GET":
+                count += 1
+                if count == 2:
+                    self.rows.extend(
+                        row(i, "RUNNING", station="purr-fm", job=i)
+                        for i in range(1, MAX_IN_FLIGHT + 1)
+                    )
+            return self.request(method, path)
+        batch(changed, "catalog", 8, True, lambda _: None)
+        self.assertEqual(self.posts, [])
 
     def test_rejects_excessive_batch(self):
         with self.assertRaises(ValueError):

@@ -6,6 +6,7 @@ A transport error stops the batch rather than retrying a possibly accepted POST.
 """
 import argparse
 from collections import Counter
+from datetime import date, datetime, timezone
 import json
 import os
 import re
@@ -15,6 +16,44 @@ import urllib.request
 
 ORIGIN = "https://kindrobots.org"
 MAX_BATCH = 8
+MAX_IN_FLIGHT = 12
+# Fixed targets from the completed December 10 catalog inventory. This is a
+# finite release drain, not a generator of new songs or a recurring content lane.
+CATALOG_TARGETS = {
+    "kind-fm": 8,
+    "kslm": 8,
+    "big-top": 8,
+    "the-ledger": 8,
+    "dead-air": 8,
+    "union-radio": 8,
+    "purr-fm": 8,
+    "monstrique-decades": 8,
+    "monstrique-losers-lounge": 8,
+    "monstrique-drive-in": 8,
+    "monstrique-con-floor": 8,
+    "kdst-dust-devil": 8,
+    "bell-town-vs-storm-crows": 8,
+    "ronin-hour": 8,
+    "swap-meet-salvage": 8,
+    "quarter-pocket": 8,
+    "attract-mode": 35,
+    "clog-radio": 9,
+    "prism-barrage": 8,
+    "radio-free-couch": 8,
+    "light-lag-40": 8,
+    "fame-fm": 8,
+    "juniper-after-dark": 8,
+    "granny-mayhem": 8,
+    "empty-room-cabaret": 8,
+    "chaos-classic": 8,
+    "chaos-960": 8,
+    "chaos-constructed": 8,
+    "chaos-draft": 8,
+    "chaos-adventures": 8,
+}
+CATALOG_END = date(2026, 12, 24)
+IN_FLIGHT = {"PENDING", "RUNNING"}
+COVERED = IN_FLIGHT | {"DONE"}
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -84,42 +123,91 @@ def summarize(entries):
     return {station: dict(totals) for station, totals in sorted(counts.items())}
 
 
+def never_rendered(row):
+    return (
+        row.get("isActive") is True
+        and row["kind"] == "song"
+        and row["audioStatus"] == "NONE"
+        and row.get("audioJobId") is None
+        and row.get("audioArtImageId") is None
+    )
+
+
+def pending_ids(entries):
+    return {
+        row["id"] for row in entries
+        if row["kind"] == "song" and row["audioStatus"] in IN_FLIGHT
+    }
+
+
+def catalog_candidates(entries):
+    candidates = []
+    for station, target in CATALOG_TARGETS.items():
+        songs = [
+            row for row in entries
+            if row.get("isActive") is True and row["kind"] == "song"
+            and row["station"] == station
+        ]
+        covered = sum(row["audioStatus"] in COVERED for row in songs)
+        remaining = max(0, target - covered)
+        eligible = sorted(
+            (row for row in songs if never_rendered(row)),
+            key=lambda row: (row.get("sortOrder", 0), row["id"]),
+        )
+        candidates.extend(eligible[:remaining])
+    return candidates
+
+
 def batch(request, station, limit, apply=False, report=print):
     if not re.fullmatch(r"[a-z0-9-]+", station) or not 1 <= limit <= MAX_BATCH:
         raise ValueError("Invalid station or batch size")
     entries = inventory(request)
-    active = [r for r in entries if r.get("isActive") is True and r["station"] == station]
-    if not active:
-        raise RuntimeError("Station absent from active studio inventory")
     report(json.dumps({"inventory": summarize(entries)}, sort_keys=True))
-    # Preserve all existing jobs, even failed ones. Only never-rendered songs
-    # qualify. Pending/finished songs count toward the minimum rotation.
-    songs = [r for r in active if r["kind"] == "song"]
-    target = len(songs)
-    candidates = sorted(
-        (r for r in songs if r["audioStatus"] == "NONE" and r.get("audioJobId") is None
-         and r.get("audioArtImageId") is None),
-        key=lambda r: (r.get("sortOrder", 0), r["id"]),
-    )[:limit]
+    if station == "catalog":
+        candidates = catalog_candidates(entries)
+        target = sum(CATALOG_TARGETS.values())
+    else:
+        active = [
+            row for row in entries
+            if row.get("isActive") is True and row["station"] == station
+        ]
+        if not active:
+            raise RuntimeError("Station absent from active studio inventory")
+        songs = [row for row in active if row["kind"] == "song"]
+        target = len(songs)
+        candidates = sorted(
+            (row for row in songs if never_rendered(row)),
+            key=lambda row: (row.get("sortOrder", 0), row["id"]),
+        )
+    inflight = len(pending_ids(entries))
+    candidates = candidates[:max(0, min(limit, MAX_IN_FLIGHT - inflight))]
     report(json.dumps({"station": station, "authoredSongs": target,
-                       "candidateIds": [r["id"] for r in candidates],
+                       "inFlight": inflight, "inFlightCap": MAX_IN_FLIGHT,
+                       "candidateIds": [row["id"] for row in candidates],
                        "apply": apply}))
     receipts = []
     if not apply:
         return receipts
     for row in candidates:
-        # Re-read immediately before each POST to skip entries queued by another
-        # operator since selection. This is not a server-side atomic lock.
-        current = next((r for r in inventory(request) if r["id"] == row["id"]), None)
-        if not current or not (
-            current.get("isActive") is True
-            and current["station"] == station
-            and current["kind"] == "song"
-            and current["audioStatus"] == "NONE"
-            and current.get("audioJobId") is None
-            and current.get("audioArtImageId") is None
-        ):
+        # Re-read immediately before each POST. Include locally accepted jobs
+        # even if a subsequent inventory has not reflected the new state.
+        fresh = inventory(request)
+        by_id = {entry["id"]: entry for entry in fresh}
+        pending = pending_ids(fresh) | {
+            receipt["entryId"] for receipt in receipts
+            if by_id.get(receipt["entryId"], {}).get("audioStatus") not in {"DONE", "FAILED"}
+        }
+        if len(pending) >= MAX_IN_FLIGHT:
+            report(json.dumps({"paused": "radio music in-flight cap"}))
+            break
+        current = by_id.get(row["id"])
+        if not current or current["station"] != row["station"] or not never_rendered(current):
             report(json.dumps({"entryId": row["id"], "skipped": "state changed"}))
+            continue
+        if station == "catalog" and current["id"] not in {
+            candidate["id"] for candidate in catalog_candidates(fresh)
+        }:
+            report(json.dumps({"entryId": row["id"], "skipped": "target covered"}))
             continue
         result = request("POST", f"/api/slime-radio/{row['id']}/render")
         entry = result.get("entry") if isinstance(result, dict) else None
@@ -139,6 +227,9 @@ def main():
     parser.add_argument("--limit", type=int, default=4)
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
+    if args.station == "catalog" and datetime.now(timezone.utc).date() >= CATALOG_END:
+        print("Finite catalog drain window ended; no submissions attempted")
+        return 0
     token = os.environ.get("KR_API_TOKEN", "").strip()
     if not token:
         print("KR_API_TOKEN unavailable; no submissions attempted", file=sys.stderr)
