@@ -2574,11 +2574,11 @@ tasks:
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
-    status: claimed
+    status: ready
     depends_on: [t-158, t-160]
     passes: 0
     stakes: reversible
-    updated: '2026-12-10T10:58:25.896Z'
+    updated: '2026-12-10T13:50:50Z'
     note: |-
       One region per PR; 3-6 minute levels with a midpoint, a sub-area and a real secret each.
 
@@ -2601,9 +2601,6 @@ tasks:
       KR worker/kr-arcade-t161-belltower-d7a3 at dfa451c04fead5abb0aaba9d53841c017a6a9283 retains Mission's four main levels, vertical stair and Bell Heretic finale. Adds Clapper Workshop (timed coals and rooftop alternative), Service Shaft (vertical counterweight lifts), Silent Choir (moving bells and ambush). Four secret destinations, nine map nodes, bounded timer budgets, protected frontier/branch entry/return/vertical checkpoint and legacy save tests. Fresh CI required; Abbey and measured campaign pacing remain.
 
       KR #7061 merged 27e20e11a6fa14ec3255d8102a6aea401a7d726e; exact head 915efa00db5e4fc903b8880579f84218a3337f0d passed 17 substantive checks and optional autofix skipped. Bell Tower delivered. Abbey and measured pacing remain.
-    owner: worker
-    claimed_by: 20261210T105825Z-kr-arcade-t161-abbey-b8e4
-    claimed_at: '2026-12-10T10:58:25.896Z'
   - id: t-162
     milestone: m9
     title: "Ghost Trail Gen-2 animation: Zuzu and enemy pose-to-pose WAN atlases"
@@ -2635,11 +2632,11 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-12-10T11:24:00Z'
+    updated: '2026-12-10T13:50:50Z'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2692,9 +2689,6 @@ tasks:
       KR worker/kr-arcade-t164-matrix-6c7a at f5d72ae04904674186f23fcf3027face6669f456 extends actual cabinet Chromium viewport matrix with active Rainbow render-call and frame-cadence p50/p95 measurements (120+ samples each), backing-pixel floor/cap and advancing simulation assertions across compact phone DPR1, four-seat tablet DPR2 and desktop DPR3. Headless measurements are not physical-device FPS certification. Fresh CI required; broader game-by-game readability, device/input and remaining visual acceptance remain.
 
       KR #7051 merged a065485ef0887dfa962e9a257ec4959cf8dfa640. Exact head ccf1c77d310e45702675b394e2dc1d6a7a933844 passed 14 substantive checks; optional autofix skipped. Chromium job 148968752670 passed 60 cabinet configurations and measured 120 frame intervals for each Rainbow profile: phone solo p50/p95 16.7/16.8 ms and 129600 pixels; tablet four seats 16.7/16.8 ms and 2073600 pixels; desktop DPR3 16.7/33.4 ms and 3240000 pixels. Draw-call p95 0.5/0.7/0.5 ms. No physical-device FPS certification. Remaining cross-game visual/readability and device/input acceptance; keep #4062 open.
-    owner: worker
-    claimed_by: 20261210T1124Z-kr-arcade-t164-rotation-7c2e89f4
-    claimed_at: '2026-12-10T11:24:00Z'
 
   - id: t-165
     milestone: m10

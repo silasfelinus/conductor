@@ -612,11 +612,11 @@ tasks:
     implementation_pr: 'silasfelinus/kind_robots#6883'
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     source_issue: "silasfelinus/kind_robots#4081"
-    updated: '2026-12-10T13:45:20Z'
+    updated: '2026-12-10T14:05:00Z'
     note: |-
       FROM GITHUB ISSUE silasfelinus/kind_robots#4081 (https://github.com/silasfelinus/kind_robots/issues/4081), opened by @silasfelinus on 2026-10-23. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#4081`) so it closes on merge; the bridge closes it otherwise once this task is done.
 
@@ -648,6 +648,8 @@ tasks:
       Conductor commit 3f19d3ff7f61970deb5e034fb7fa7f7b6f95c2fe, planned branch worker/save-the-plumber-t026-cinematic-export-91c4b8. Adds offline private cinematic candidate exporter pinned to four DONE WAN clips (43383–43386 / ArtImages 251358–251361). Validates animated WebP dimensions and timing, encodes WebM/MP4 via existing map encoder, creates still posters and hash-stamped unreviewed manifest, refuses public paths/overwrites. Adds synthetic source and manifest tests. Actual clips are not available here; no visual approval, export, delivery, publication or runtime playback claimed. Partial t-026; CI pending.
 
       Conductor #8390 merged 9a52a7872373333939b6165bf77108f1fe5eac70 after all 22 substantive exact-head checks succeeded on 3f19d3ff7f61970deb5e034fb7fa7f7b6f95c2fe. Private pinned cinematic exporter and synthetic regression tests shipped. Actual source curation, real encoding and runtime delivery remain; production unverified. Partial t-026.
+
+      Kind Robots #7073 (branch claude/youthful-faraday-dccx11, head 473642cb) ships the four GEN2-CLIPS-1 WAN cutscene loops 251358-251361, fetched with the owner-authenticated file route, frame-reviewed and exported by scripts/export_plumber_cinematics.py, to public/save-the-plumber/cinematics as WebM/MP4/poster with a hash-pinned reviewed manifest. The story, finale and credits draw the loop, falling back to the still plate and then the poster. Calm motion draws the still, and only one loop plays at a time. Chromium decoded all four WebMs. Local tests passed (cinematics, credits, reading, preview, art, front page, animations). CI pending. Partial t-026. The title animated heroine performance and the device check remain.
     owner: worker
     claimed_by: 2026-12-10T13:40:12Z-stp026-cine-18085
     claimed_at: '2026-12-10T13:45:20Z'
