@@ -160,6 +160,6 @@ def test_journal_only_open_unfinished_and_recently_graduated(tmp_path):
         "mismatch": [partial, partial], "open": [partial, partial],
         "retired": [partial, complete], "unknown": [None, None],
     }
-    assert select_journal_masters(tmp_path, index, {4}) == {
+    assert select_journal_masters(tmp_path, index, {4}, series) == {
         slug: index[slug] for slug in ("new", "mismatch", "open", "unknown")
     }
