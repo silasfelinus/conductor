@@ -1,0 +1,309 @@
+# Save the Plumber, t-025 (2026-12-10 PT): Gen-2 key poses for the next two roster heroines, Marisol and Tala.
+# Pip's atlas ships idle/run/jump/landing/climb/skid/hurt from WAN first/last clips between reviewed Krea 2 white-ground
+# poses. This round paints the same nine poses for Marisol and Tala, carrying over what Pip's review taught:
+# Krea 2 only (it won the Pip pose set; Z-Image drifted off-model and front-facing), the skid and hurt use the
+# fix-3 analogy prompts that finally read, the climb is two prop-free halves (fix 4: a held rail bakes into WAN
+# frames and cannot be matted), and run-passing asks for overlapping legs (Pip's passing pose repeated the stride).
+# Descriptions come from the roster portraits in projects/art-prompts.yaml (cast/heroine-<key>), minus the
+# "seven heads tall" phrase that broke Marisol's sheets. 2 heroines x 9 poses x 1 lane = 18 cells.
+# auto_submit: true. Private. Queued is not rendered; rendered is not shipped. Next: frame review, then WAN
+# motion ledgers (GEN2-<HEROINE>-MOTION-1) between keepers, atlas export per heroine and runtime wiring.
+round: save-the-plumber-gen2-heroine-poses-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2 (won the Pip pose set; house look of the 2026-10-13 plates)
+  engine: krea2
+  prompt: prose
+subjects:
+- key: gen2-marisol-pose-idle
+  entity: heroine-pose
+  title: 'Marisol key pose: idle'
+  size: 1024x1024
+  seed: 82301
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, standing relaxed, weight on one leg, breathing calmly, arms loose at her
+    sides. The character is Marisol, an adult Afro-Latina woman in her mid-twenties with a slim athletic build, warm brown
+    skin and big dark curly hair tied up with a coral bandana, brass goggles on her forehead, teal overalls over a cream
+    shirt with rolled sleeves, a coral scarf, brown work gloves, sturdy red boots and a small wrench on her belt. One gloved
+    hand rests on her hip, a few loose curls spill from under the coral bandana, and she wears an easy, ready grin. Single
+    character centred on a flat pure white background with generous margin, original storybook platformer game character,
+    bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent proportions
+- key: gen2-marisol-pose-run-contact
+  entity: heroine-pose
+  title: 'Marisol key pose: run-contact'
+  size: 1024x1024
+  seed: 82302
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, mid-run, the front boot striking the ground ahead of her body, the back
+    leg pushing off, arms pumping, scarf trailing behind. The character is Marisol, an adult Afro-Latina woman in her mid-twenties
+    with a slim athletic build, warm brown skin and big dark curly hair tied up with a coral bandana, brass goggles on her
+    forehead, teal overalls over a cream shirt with rolled sleeves, a coral scarf, brown work gloves, sturdy red boots and
+    a small wrench on her belt. Single character centred on a flat pure white background with generous margin, original
+    storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated
+    colours, consistent proportions
+- key: gen2-marisol-pose-run-passing
+  entity: heroine-pose
+  title: 'Marisol key pose: run-passing'
+  size: 1024x1024
+  seed: 82303
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, wide stride, both feet apart
+  prompt_prose: 'Full body side view facing right, mid-run at the passing position: the standing leg straight under her
+    hips, the other knee bent and swinging forward close beside it so both legs overlap, arms close to her body mid-swing,
+    leaning slightly forward. The character is Marisol, an adult Afro-Latina woman in her mid-twenties with a slim athletic
+    build, warm brown skin and big dark curly hair tied up with a coral bandana, brass goggles on her forehead, teal overalls
+    over a cream shirt with rolled sleeves, a coral scarf, brown work gloves, sturdy red boots and a small wrench on her
+    belt. Single character centred on a flat pure white background with generous margin, original storybook platformer game
+    character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent proportions'
+- key: gen2-marisol-pose-jump-rise
+  entity: heroine-pose
+  title: 'Marisol key pose: jump-rise'
+  size: 1024x1024
+  seed: 82304
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, leaping upward, knees tucked, one fist raised overhead, scarf streaming
+    down. The character is Marisol, an adult Afro-Latina woman in her mid-twenties with a slim athletic build, warm brown
+    skin and big dark curly hair tied up with a coral bandana, brass goggles on her forehead, teal overalls over a cream
+    shirt with rolled sleeves, a coral scarf, brown work gloves, sturdy red boots and a small wrench on her belt. Her big
+    curls bounce upward off her shoulders, the coral bandana knot flips loose, and her red boot soles show as her heels
+    kick up behind her. Single character centred on a flat pure white background with generous margin, original storybook
+    platformer game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours,
+    consistent proportions
+- key: gen2-marisol-pose-jump-fall
+  entity: heroine-pose
+  title: 'Marisol key pose: jump-fall'
+  size: 1024x1024
+  seed: 82305
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, falling, legs reaching down for a landing, arms out for balance, scarf
+    and hair trailing up. The character is Marisol, an adult Afro-Latina woman in her mid-twenties with a slim athletic
+    build, warm brown skin and big dark curly hair tied up with a coral bandana, brass goggles on her forehead, teal overalls
+    over a cream shirt with rolled sleeves, a coral scarf, brown work gloves, sturdy red boots and a small wrench on her
+    belt. Single character centred on a flat pure white background with generous margin, original storybook platformer game
+    character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent proportions
+- key: gen2-marisol-pose-skid
+  entity: heroine-pose
+  title: 'Marisol key pose: skid'
+  size: 1024x1024
+  seed: 82306
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, walking, stepping, mid-stride, one foot raised, knee lifted, running,
+    upright torso, leaning forward, smiling, calm expression, rope, tow rope, handle
+  prompt_prose: 'Cartoon game character sprite of a hard skid to a stop, like a water-skier leaning back: a startled wide-eyed
+    face with gritted teeth, the torso tilted back about forty-five degrees, both knees bent low, both boot soles flat on
+    the ground and pushed forward together, the heels digging in, arms flung up and backwards for balance. Full body side
+    view facing right. The character is Marisol, an adult Afro-Latina woman in her mid-twenties with a slim athletic build,
+    warm brown skin and big dark curly hair tied up with a coral bandana, brass goggles on her forehead, teal overalls over
+    a cream shirt with rolled sleeves, a coral scarf, brown work gloves, sturdy red boots and a small wrench on her belt;
+    hair and scarf swing forward past her face from the sudden stop. A spray of tan dust clouds and two short skid marks
+    in front of the boot toes. Single character centred on a flat pure white background with generous margin, original storybook
+    platformer game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours,
+    consistent proportions'
+- key: gen2-marisol-pose-hurt
+  entity: heroine-pose
+  title: 'Marisol key pose: hurt'
+  size: 1024x1024
+  seed: 82307
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, upright, kneeling, smiling, calm expression, palm pushing forward,
+    arm reaching forward, walking, standing
+  prompt_prose: 'Cartoon game character sprite of a classic platformer hurt pose, a dizzy tumble backwards after a bonk:
+    dazed face, mouth open in an "ow" yelp, a little sweat drop flying off. The body is tilted far back and off balance,
+    tipping over to the left, feet kicked up and off the ground in front, arms flailing loosely up above the head. Full
+    body side view facing right. The character is Marisol, an adult Afro-Latina woman in her mid-twenties with a slim athletic
+    build, warm brown skin and big dark curly hair tied up with a coral bandana, brass goggles on her forehead, teal overalls
+    over a cream shirt with rolled sleeves, a coral scarf, brown work gloves, sturdy red boots and a small wrench on her
+    belt, goggles knocked crooked. A small white impact star near her chest and a ring of tiny yellow cartoon stars circling
+    her head. Single character centred on a flat pure white background with generous margin, original storybook platformer
+    game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent
+    proportions'
+- key: gen2-marisol-pose-climb-reach-right
+  entity: heroine-pose
+  title: 'Marisol key pose: climb, right hand high'
+  size: 1024x1024
+  seed: 82308
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object
+  prompt_prose: 'Cartoon game character sprite mid-climb, like a mime pulling herself up an imaginary ladder: a focused
+    face with eyes looking straight up, the right arm stretched high overhead with the fist closed at the top, the left
+    fist tucked at chest height, the left knee lifted high toward the chest and the right leg hanging straight beneath with
+    the boot toe pointed down. Full body side view facing right, body upright and slightly pressed forward, holding nothing.
+    The character is Marisol, an adult Afro-Latina woman in her mid-twenties with a slim athletic build, warm brown skin
+    and big dark curly hair tied up with a coral bandana, brass goggles on her forehead, teal overalls over a cream shirt
+    with rolled sleeves, a coral scarf, brown work gloves, sturdy red boots and a small wrench on her belt. Her lean arms
+    show taut tendons, the brown work gloves are clenched into fists, and her curls fall back from her lifted chin. Single
+    character centred on a flat pure white background with generous margin, original storybook platformer game character,
+    bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent proportions'
+- key: gen2-marisol-pose-climb-reach-left
+  entity: heroine-pose
+  title: 'Marisol key pose: climb, left hand high'
+  size: 1024x1024
+  seed: 82309
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object
+  prompt_prose: 'Cartoon game character sprite mid-climb, like a mime hauling herself up an imaginary ladder: a determined
+    face with eyes looking straight up, the left arm stretched high overhead with the fist closed at the top, the right
+    fist pulled down to the shoulder, the right knee lifted high toward the chest and the left leg hanging straight beneath
+    with the boot toe pointed down. Full body side view facing right, body upright and slightly pressed forward, holding
+    nothing. The character is Marisol, an adult Afro-Latina woman in her mid-twenties with a slim athletic build, warm brown
+    skin and big dark curly hair tied up with a coral bandana, brass goggles on her forehead, teal overalls over a cream
+    shirt with rolled sleeves, a coral scarf, brown work gloves, sturdy red boots and a small wrench on her belt. Her athletic
+    shoulders roll with the pull, the red boots dangle with soles visible, and the coral bandana tail flutters below her
+    curls. Single character centred on a flat pure white background with generous margin, original storybook platformer
+    game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent
+    proportions'
+- key: gen2-tala-pose-idle
+  entity: heroine-pose
+  title: 'Tala key pose: idle'
+  size: 1024x1024
+  seed: 82321
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, standing relaxed, weight on one leg, breathing calmly, arms loose at her
+    sides. The character is Tala, a tall fat Samoan woman in her thirties with a big round full-figured body, broad shoulders
+    and thick strong arms and legs, warm tan-brown skin, long black hair in one thick braid with a red hibiscus clip, brass
+    goggles on her forehead, sunflower yellow overalls over a white t-shirt, a turquoise scarf, chunky brown work boots
+    and a small wrench on her belt. Her big round body is planted solid and steady, one thick arm resting on her belly,
+    her long braid with the red hibiscus clip draped forward over her shoulder. Single character centred on a flat pure
+    white background with generous margin, original storybook platformer game character, bold clean dark outline, cel-shaded
+    with soft painterly highlights, warm saturated colours, consistent proportions
+- key: gen2-tala-pose-run-contact
+  entity: heroine-pose
+  title: 'Tala key pose: run-contact'
+  size: 1024x1024
+  seed: 82322
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, mid-run, the front boot striking the ground ahead of her body, the back
+    leg pushing off, arms pumping, scarf trailing behind. The character is Tala, a tall fat Samoan woman in her thirties
+    with a big round full-figured body, broad shoulders and thick strong arms and legs, warm tan-brown skin, long black
+    hair in one thick braid with a red hibiscus clip, brass goggles on her forehead, sunflower yellow overalls over a white
+    t-shirt, a turquoise scarf, chunky brown work boots and a small wrench on her belt. Single character centred on a flat
+    pure white background with generous margin, original storybook platformer game character, bold clean dark outline, cel-shaded
+    with soft painterly highlights, warm saturated colours, consistent proportions
+- key: gen2-tala-pose-run-passing
+  entity: heroine-pose
+  title: 'Tala key pose: run-passing'
+  size: 1024x1024
+  seed: 82323
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, wide stride, both feet apart
+  prompt_prose: 'Full body side view facing right, mid-run at the passing position: the standing leg straight under her
+    hips, the other knee bent and swinging forward close beside it so both legs overlap, arms close to her body mid-swing,
+    leaning slightly forward. The character is Tala, a tall fat Samoan woman in her thirties with a big round full-figured
+    body, broad shoulders and thick strong arms and legs, warm tan-brown skin, long black hair in one thick braid with a
+    red hibiscus clip, brass goggles on her forehead, sunflower yellow overalls over a white t-shirt, a turquoise scarf,
+    chunky brown work boots and a small wrench on her belt. Single character centred on a flat pure white background with
+    generous margin, original storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly
+    highlights, warm saturated colours, consistent proportions'
+- key: gen2-tala-pose-jump-rise
+  entity: heroine-pose
+  title: 'Tala key pose: jump-rise'
+  size: 1024x1024
+  seed: 82324
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, leaping upward, knees tucked, one fist raised overhead, scarf streaming
+    down. The character is Tala, a tall fat Samoan woman in her thirties with a big round full-figured body, broad shoulders
+    and thick strong arms and legs, warm tan-brown skin, long black hair in one thick braid with a red hibiscus clip, brass
+    goggles on her forehead, sunflower yellow overalls over a white t-shirt, a turquoise scarf, chunky brown work boots
+    and a small wrench on her belt. Her heavy, powerful legs spring off the ground with surprising lift, the long braid
+    whips straight down behind her and her round cheeks puff with effort. Single character centred on a flat pure white
+    background with generous margin, original storybook platformer game character, bold clean dark outline, cel-shaded with
+    soft painterly highlights, warm saturated colours, consistent proportions
+- key: gen2-tala-pose-jump-fall
+  entity: heroine-pose
+  title: 'Tala key pose: jump-fall'
+  size: 1024x1024
+  seed: 82325
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, falling, legs reaching down for a landing, arms out for balance, scarf
+    and hair trailing up. The character is Tala, a tall fat Samoan woman in her thirties with a big round full-figured body,
+    broad shoulders and thick strong arms and legs, warm tan-brown skin, long black hair in one thick braid with a red hibiscus
+    clip, brass goggles on her forehead, sunflower yellow overalls over a white t-shirt, a turquoise scarf, chunky brown
+    work boots and a small wrench on her belt. Single character centred on a flat pure white background with generous margin,
+    original storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm
+    saturated colours, consistent proportions
+- key: gen2-tala-pose-skid
+  entity: heroine-pose
+  title: 'Tala key pose: skid'
+  size: 1024x1024
+  seed: 82326
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, walking, stepping, mid-stride, one foot raised, knee lifted, running,
+    upright torso, leaning forward, smiling, calm expression, rope, tow rope, handle
+  prompt_prose: 'Cartoon game character sprite of a hard skid to a stop, like a water-skier leaning back: a startled wide-eyed
+    face with gritted teeth, the torso tilted back about forty-five degrees, both knees bent low, both boot soles flat on
+    the ground and pushed forward together, the heels digging in, arms flung up and backwards for balance. Full body side
+    view facing right. The character is Tala, a tall fat Samoan woman in her thirties with a big round full-figured body,
+    broad shoulders and thick strong arms and legs, warm tan-brown skin, long black hair in one thick braid with a red hibiscus
+    clip, brass goggles on her forehead, sunflower yellow overalls over a white t-shirt, a turquoise scarf, chunky brown
+    work boots and a small wrench on her belt; hair and scarf swing forward past her face from the sudden stop. A spray
+    of tan dust clouds and two short skid marks in front of the boot toes. Single character centred on a flat pure white
+    background with generous margin, original storybook platformer game character, bold clean dark outline, cel-shaded with
+    soft painterly highlights, warm saturated colours, consistent proportions'
+- key: gen2-tala-pose-hurt
+  entity: heroine-pose
+  title: 'Tala key pose: hurt'
+  size: 1024x1024
+  seed: 82327
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, upright, kneeling, smiling, calm expression, palm pushing forward,
+    arm reaching forward, walking, standing
+  prompt_prose: 'Cartoon game character sprite of a classic platformer hurt pose, a dizzy tumble backwards after a bonk:
+    dazed face, mouth open in an "ow" yelp, a little sweat drop flying off. The body is tilted far back and off balance,
+    tipping over to the left, feet kicked up and off the ground in front, arms flailing loosely up above the head. Full
+    body side view facing right. The character is Tala, a tall fat Samoan woman in her thirties with a big round full-figured
+    body, broad shoulders and thick strong arms and legs, warm tan-brown skin, long black hair in one thick braid with a
+    red hibiscus clip, brass goggles on her forehead, sunflower yellow overalls over a white t-shirt, a turquoise scarf,
+    chunky brown work boots and a small wrench on her belt, goggles knocked crooked. A small white impact star near her
+    chest and a ring of tiny yellow cartoon stars circling her head. Single character centred on a flat pure white background
+    with generous margin, original storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly
+    highlights, warm saturated colours, consistent proportions'
+- key: gen2-tala-pose-climb-reach-right
+  entity: heroine-pose
+  title: 'Tala key pose: climb, right hand high'
+  size: 1024x1024
+  seed: 82328
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object
+  prompt_prose: 'Cartoon game character sprite mid-climb, like a mime pulling herself up an imaginary ladder: a focused
+    face with eyes looking straight up, the right arm stretched high overhead with the fist closed at the top, the left
+    fist tucked at chest height, the left knee lifted high toward the chest and the right leg hanging straight beneath with
+    the boot toe pointed down. Full body side view facing right, body upright and slightly pressed forward, holding nothing.
+    The character is Tala, a tall fat Samoan woman in her thirties with a big round full-figured body, broad shoulders and
+    thick strong arms and legs, warm tan-brown skin, long black hair in one thick braid with a red hibiscus clip, brass
+    goggles on her forehead, sunflower yellow overalls over a white t-shirt, a turquoise scarf, chunky brown work boots
+    and a small wrench on her belt. Her broad shoulders and thick forearms bunch with effort, the red hibiscus clip glints
+    at the end of her swinging braid, and her chunky brown boots hang heavy. Single character centred on a flat pure white
+    background with generous margin, original storybook platformer game character, bold clean dark outline, cel-shaded with
+    soft painterly highlights, warm saturated colours, consistent proportions'
+- key: gen2-tala-pose-climb-reach-left
+  entity: heroine-pose
+  title: 'Tala key pose: climb, left hand high'
+  size: 1024x1024
+  seed: 82329
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object
+  prompt_prose: 'Cartoon game character sprite mid-climb, like a mime hauling herself up an imaginary ladder: a determined
+    face with eyes looking straight up, the left arm stretched high overhead with the fist closed at the top, the right
+    fist pulled down to the shoulder, the right knee lifted high toward the chest and the left leg hanging straight beneath
+    with the boot toe pointed down. Full body side view facing right, body upright and slightly pressed forward, holding
+    nothing. The character is Tala, a tall fat Samoan woman in her thirties with a big round full-figured body, broad shoulders
+    and thick strong arms and legs, warm tan-brown skin, long black hair in one thick braid with a red hibiscus clip, brass
+    goggles on her forehead, sunflower yellow overalls over a white t-shirt, a turquoise scarf, chunky brown work boots
+    and a small wrench on her belt. Her full-figured body hauls upward with strong steady power, the braid swings across
+    her broad back and the sunflower overalls stretch over her round belly. Single character centred on a flat pure white
+    background with generous margin, original storybook platformer game character, bold clean dark outline, cel-shaded with
+    soft painterly highlights, warm saturated colours, consistent proportions'
