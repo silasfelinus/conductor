@@ -44,3 +44,11 @@ Windows-first authenticated loopback transport, typed cockpit, retired Alexa inp
 
 Serendipity Voice PR #27 merged at 268edd2201e9716f47369eeff056ff1685ed9652. Windows and Ubuntu npm ci, typecheck, HTTP regression suite and GitGuardian passed; Windows PowerShell parsing passed. Fixed Host spoof test to send the wire header via node:http. HTTP remains draft-only pending t-018/t-019. No live service or credentials changed.
 <!-- note:end t-014 -->
+
+## t-015 — Build installable Windows microphone client
+
+<!-- note:begin t-015 -->
+Native Windows tray app, selectable microphones, bounded push-to-talk capture, local Windows SAPI transcription, explicit reviewed send and typed fallback, protocol tests and per-user installer/uninstaller in serendipity-voice commit a0f992097ed74fc65a5788269d86e6b4f525a6a1. Windows CI pending; actual microphone and language availability require t-022 physical testing.
+
+Serendipity Voice PR #28 merged at 0c7412bdb52587d3933f0a3986af819f113252f2; all four checks passed, including desktop compile, protocol tests, self-contained publish and clean Windows per-user install/update/uninstall smoke. Physical microphone, language and UI checks remain t-022; no Ferngrotto changes.
+<!-- note:end t-015 -->

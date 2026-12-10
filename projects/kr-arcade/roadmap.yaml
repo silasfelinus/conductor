@@ -2574,11 +2574,11 @@ tasks:
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
-    status: review
+    status: claimed
     depends_on: [t-158, t-160]
     passes: 0
     stakes: reversible
-    updated: '2026-12-10T06:23:36.410Z'
+    updated: '2026-12-10T08:25:27.667Z'
     note: |-
       One region per PR; 3-6 minute levels with a midpoint, a sub-area and a real secret each.
 
@@ -2595,9 +2595,11 @@ tasks:
       KR #7036 merged 84b53444e6331f627284870e1b9039d13dc9059c; exact head 2dfda144d520ccb512c3f7d097eb95168fa54733 passed 17 substantive checks and optional autofix skipped. Watering Hole expansion delivered. Three regions and measured pacing remain.
 
       KR worker/kr-arcade-t161-stormpass-927b at 56abbed996a2bc617e869adc72dd3284f3ed1a2b retains four Storm Crow Pass main levels and both bosses; adds Forgotten Mine (ore lifts and harpy cover), Thunder Nest (vertical rope lift climb), and Quill Grotto (wind crossings and lightning). Four secret destinations and nine map nodes, with real map entry and return, independent clear ledgers, vertical checkpoint, and legacy-save regressions. Timer budgets bounded; actual first-clear timing and visual QA unverified. Fresh CI required; Bell Tower and Abbey remain.
+
+      KR #7046 merged f1a0a1648dd1031de28aab24d1d041ec1c4ba935; exact head c937113ca7aa1089b582e4df94239e4c3ae76b58 passed 17 substantive checks and optional autofix skipped. Storm Crow Pass expansion delivered. Bell Tower and Abbey and measured pacing remain.
     owner: worker
-    claimed_by: 20261210T060438Z-kr-arcade-t161-stormpass-927b
-    claimed_at: '2026-12-10T06:04:38.324Z'
+    claimed_by: 20261210T082527Z-kr-arcade-t161-belltower-d7a3
+    claimed_at: '2026-12-10T08:25:27.667Z'
   - id: t-162
     milestone: m9
     title: "Ghost Trail Gen-2 animation: Zuzu and enemy pose-to-pose WAN atlases"
@@ -2629,14 +2631,11 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: review
-    owner: worker
-    claimed_by: 20261210T064528Z-kr-arcade-t164-matrix-6c7a
-    claimed_at: '2026-12-10T06:45:28.920Z'
+    status: ready
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-12-10T06:48:12.870Z'
+    updated: '2026-12-10T08:25:06.081Z'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2687,6 +2686,8 @@ tasks:
       Kind Robots #6379 merged at e5659709811fbc3692f70b3dd3539706f6db680c. All 17 substantive final-head checks passed; optional autofix skipped. Rain Catcher and Hedgehog Crossing touch controls now sit off the playfield. The 51-case viewport matrix and the updated floating-control regression passed. Issue #4062 remains open.
 
       KR worker/kr-arcade-t164-matrix-6c7a at f5d72ae04904674186f23fcf3027face6669f456 extends actual cabinet Chromium viewport matrix with active Rainbow render-call and frame-cadence p50/p95 measurements (120+ samples each), backing-pixel floor/cap and advancing simulation assertions across compact phone DPR1, four-seat tablet DPR2 and desktop DPR3. Headless measurements are not physical-device FPS certification. Fresh CI required; broader game-by-game readability, device/input and remaining visual acceptance remain.
+
+      KR #7051 merged a065485ef0887dfa962e9a257ec4959cf8dfa640. Exact head ccf1c77d310e45702675b394e2dc1d6a7a933844 passed 14 substantive checks; optional autofix skipped. Chromium job 148968752670 passed 60 cabinet configurations and measured 120 frame intervals for each Rainbow profile: phone solo p50/p95 16.7/16.8 ms and 129600 pixels; tablet four seats 16.7/16.8 ms and 2073600 pixels; desktop DPR3 16.7/33.4 ms and 3240000 pixels. Draw-call p95 0.5/0.7/0.5 ms. No physical-device FPS certification. Remaining cross-game visual/readability and device/input acceptance; keep #4062 open.
 
   - id: t-165
     milestone: m10

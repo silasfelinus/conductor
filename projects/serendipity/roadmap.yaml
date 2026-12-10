@@ -66,11 +66,10 @@ tasks:
 - id: t-015
   milestone: m7
   title: "Build installable Windows microphone client"
-  status: review
-  owner: worker
+  status: done
   claimed_by: 20261210-serendipity-t015-7f8ca1
   claimed_at: '2026-12-10T07:27:52.338Z'
-  updated: '2026-12-10T07:32:02.275Z'
+  updated: '2026-12-10T08:24:45.138Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -78,12 +77,15 @@ tasks:
   - t-013
   acceptance: >-
     Choose a maintainable Windows desktop stack, deliver tray app with microphone enumeration, permission and device selection, push-to-talk, connection status, mute, explicit start/stop and typed fallback; test install and uninstall in clean Windows environment. No admin tokens in client or installer.
-  note: 'Native Windows tray app, selectable microphones, bounded push-to-talk capture, local Windows SAPI transcription, explicit reviewed send and typed fallback, protocol tests and per-user installer/uninstaller in serendipity-voice commit a0f992097ed74fc65a5788269d86e6b4f525a6a1. Windows CI pending; actual microphone and language availability require t-022 physical testing.'
+  note: >-
+    Native Windows tray app, selectable microphones, bounded push-to-talk capture, local Windows SAPI transcription, explicit reviewed send and typed fallback, protocol tests and per-user installer/uninstaller in serendipity-voice commit a0f992097ed74fc65a5788269d86e6b4f525a6a1.
+
+    Full history: projects/serendipity/HISTORY.md#t-015
 
 - id: t-016
   milestone: m7
   title: "Implement local wake phrase and speech recognition"
-  status: waiting
+  status: ready
   owner: null
   passes: 0
   stakes: reversible
@@ -96,7 +98,7 @@ tasks:
 - id: t-017
   milestone: m7
   title: "Implement spoken answers and conversation turn-taking"
-  status: waiting
+  status: ready
   owner: null
   passes: 0
   stakes: reversible
@@ -110,11 +112,11 @@ tasks:
 - id: t-018
   milestone: m8
   title: "Restore existing voice adapters independently of Alexa"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210-serendipity-t018-49cfe2
   claimed_at: '2026-12-10T08:25:14.152Z'
-  updated: '2026-12-10T08:25:14.152Z'
+  updated: '2026-12-10T08:26:53.124Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -122,6 +124,7 @@ tasks:
   - t-014
   acceptance: >-
     Revalidate chat/character/Dream, art draft and ArtJob queue, music discovery and safe local playback, project read and front-end control through existing Kind Robots APIs. Use existing local provider/scheduler policy, no implicit paid fallback or duplicate GPU owner. Preserve safe disabled/degraded modes and distinguish stub/draft/queued/done.
+  note: 'Partial implementation: restored optional read-only public Conductor projection adapter with current goal/source/sync fields, no false gate claims, degraded state and HTTP auth/replay tests. Commit f5c20d2bd8f374a2f44c521e56cf0175e913698c. Chat/character, Dream, durable art queue, music playback and scoped auth remain open; return task to ready after this PR merges, not done.'
 
 - id: t-019
   milestone: m8

@@ -780,7 +780,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -819,7 +819,9 @@ tasks:
       KR worker/deepheart-t047-3d91a4f8 at f5c702e614cb3a0c1db5b72acfdcb9cfb22510be addresses the diagnostic matrix 48473983542: 6743 of 8262 dead turns classified as residual resources; gear wins only 0-2 of 20 against each of four combat strategies. New v6 snapshots spend 2 guard per missing attack and give newly purchased gear +2 permanent renown on the card, forfeited on removal. Server legality/payment, card validation, market/hand display, results and CPU purchase valuation aligned. Prior snapshot flag absent preserves old rules. Regression covers mixed combat, insufficient guard, legacy behavior, purchased gear score/removal and result breakdown. Full CI and matrix pending; do not close until targets hold.
 
       KR #7045 merged acec49c6431c51a48f099c104f03ccaa8f269222, exact head 06aab9a5a1f5b4957ca76a6be29f2923d3ac4918, 20 successful checks and one skipped autofix. Browser 48486647492 and DB 48486647491 green. Matrix 48486647499 A/B/C/D gear 31.67/35/42.08/40%, lead changes 1.60/1.54/1.77/1.90 (all meet targets); King 38.10/41.90/42.86/36.90%, dead combat 28.31/24.82/24.84/26.66%, maximum win 75/75.83/83.33/75.83%, margin .54/.54/.50/.50; biggest tied first in A. Keep tuning; no deployment verified.
-    updated: '2026-12-10T08:10:00Z'
+
+      KR worker/deepheart-t047-7ec8f3a1 at 8b8b8e00cf62646744d9cb557aa2df899f4a9b1a targets poor gear viability in matrix 48499256456 (competitive gear wins 3.75/6.875/19.375/11.25%). New previews reserve up to two of five merchant slots for remaining finite gear stock and raise purchased gear bonus from +2 to +4, forfeited on removal. Preserve seeded category ordering, deck cap, stock and prior snapshots. Merchant plates show actual renown. Regressions cover old and new purchase scores, removal, result breakdown, and refresh stock conservation. CI and balance rerun pending; partial t-047.
+    updated: '2026-12-10T08:16:00Z'
     owner: worker
     claimed_by: 20261210T081000Z-deepheart-t047-7ec8f3a1
     claimed_at: '2026-12-10T08:10:00Z'
