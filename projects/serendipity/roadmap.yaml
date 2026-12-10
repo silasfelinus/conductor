@@ -1,9 +1,9 @@
 project: serendipity
 kind: software
-goal: Restore Serendipity as a private Windows-first microphone-enabled voice protocol for Kind Robots and Conductor, running on Ferngrotto through the existing PM2 infrastructure without Alexa.
+goal: Restore Serendipity as a private Windows-first microphone-enabled voice protocol for Kind Robots and Conductor, running on Ferngrotto through the existing PM2 infrastructure, with independent Windows microphone input and optional Echo audio output.
 notes_from_silas: >-
   Owner direction 2026-12-09 PT: restore the Serendipity Conductor project with a new roadmap;
-  no more Alexa requirement or integration. Build an installable Windows microphone-enabled app
+  no Alexa listening or invocation requirement. Follow-up 2026-12-09 PT permits optional Alexa/Echo playback output only; Windows is the listener. Build an installable Windows microphone-enabled app
   responding to "Serendipity: <task>". Ferngrotto is the flagship test host; reuse the existing PM2
   infrastructure and silasfelinus/serendipity-voice runtime. The former story-weaving roadmap is
   archived in STORY-WEAVING-ROADMAP.yaml (Taskmaster later became part of Storybook).
@@ -11,7 +11,7 @@ notes_from_silas: >-
   Master issue kind_robots#7029. Local/private first, no public endpoint or paid fallback.
 milestones:
 - id: m6
-  title: Alexa-free voice runtime and protocol
+  title: Windows-first independent voice runtime and protocol
   weight: 20
   status: not-started
 - id: m7
@@ -40,7 +40,7 @@ tasks:
 
 - id: t-014
   milestone: m6
-  title: "Replace Alexa transport with secure local command protocol"
+  title: "Replace Alexa input transport with secure local command protocol"
   status: waiting
   owner: null
   passes: 0
@@ -49,7 +49,7 @@ tasks:
   depends_on:
   - t-013
   acceptance: >-
-    Remove active Alexa skill/event/signature/person-map endpoints, dependencies, fixtures, sample scripts, cloudflared tunnel and setup requirements; retain history in Git. Keep router and typed fallback; require authenticated local clients, explicit origin allowlist, no public exposure, bounded requests and replay protection. Test prefix parsing and unauthorized calls.
+    Remove active Alexa input skill/event/signature/person-map endpoints, input dependencies, fixtures, sample scripts, cloudflared tunnel and setup requirements; retain history in Git. Keep the output adapter boundary independent for optional Echo playback; no Echo microphone or invocation dependency. Keep router and typed fallback; require authenticated local clients, explicit origin allowlist, no public exposure, bounded requests and replay protection. Test prefix parsing and unauthorized calls.
 
 - id: t-015
   milestone: m7
@@ -93,7 +93,7 @@ tasks:
 
 - id: t-018
   milestone: m8
-  title: "Restore existing voice adapters without Alexa"
+  title: "Restore existing voice adapters independently of Alexa"
   status: waiting
   owner: null
   passes: 0
@@ -128,7 +128,7 @@ tasks:
   depends_on:
   - t-014
   acceptance: >-
-    Restore existing admin-only Serendipity page from retired navigation into discoverable active Admin surface, update route and placement contracts, voice bridge and Voice Lab documentation without Alexa. Reuse existing store and command guards; secure transport and browser origin boundaries, validate direct navigation, auth and phone/tablet/desktop layout. Restore project presentation through Kind Robots owner path, not projection writes.
+    Restore existing admin-only Serendipity page from retired navigation into discoverable active Admin surface, update route and placement contracts, voice bridge and Voice Lab documentation with Windows-only input and optional Echo output. Reuse existing store and command guards; secure transport and browser origin boundaries, validate direct navigation, auth and phone/tablet/desktop layout. Restore project presentation through Kind Robots owner path, not projection writes.
 
 - id: t-021
   milestone: m9
@@ -159,3 +159,28 @@ tasks:
   - t-021
   acceptance: >-
     Run Windows install/restart and actual Ferngrotto microphone-to-wake-to-STT-to-intent-to-task receipt-to-TTS tests, including read-only chat/status, confirmed private Todo, art draft, invalid/unauthorized request, false wake, mute, offline recovery, duplicate prevention and unchanged neighboring PM2 services. Record actual test evidence and remaining physical-access blockers; private handoff only.
+
+- id: t-023
+  milestone: m9
+  title: "Optional Echo playback output adapter"
+  status: waiting
+  owner: null
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-017
+  - t-018
+  acceptance: >-
+    Evaluate supported Windows Bluetooth audio routing and documented Echo playback or announcement
+    interfaces for explicit device selection, spoken replies and approved audio such as music or
+    Kind Radio. Implement and test a pluggable output-only adapter using the supported route
+    that fits the existing Ferngrotto setup; document actual device and transport limitations.
+    Echo availability or setup must not block the core Windows installer or t-022 core handoff.
+    Default to local playback, opt in per destination, suppress private task details on shared
+    speakers unless explicitly selected, and prevent speaker audio from retriggering the Windows
+    listener. Handle disconnects, unavailable devices, stop, volume and fallback without duplicate
+    announcements. No Alexa microphone input, wake phrase forwarding, inbound skill endpoint,
+    public tunnel, unapproved account creation, credentials, paid service or publication.
+    Record real playback evidence separately from mock tests; if no approved reachable device
+    or supported transport exists, report the limitation and preserve the working local path.
