@@ -274,11 +274,8 @@ tasks:
 - id: t-012
   milestone: m4
   title: 'Prepare isolated ComfyUI LLM benchmark backend on local D:'
-  status: review
-  owner: worker
-  claimed_by: 20261210T1100Z-text-generation-t012-9e3b
-  claimed_at: '2026-12-10T10:59:14.013Z'
-  updated: '2026-12-10T11:01:04.955Z'
+  status: ready
+  updated: '2026-12-10T11:22:24.313Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -291,14 +288,16 @@ tasks:
 
     Exact ComfyUI v0.41.0 commit and llama.cpp b9957 official CUDA 13.3 Windows binary/runtime sizes and SHA-256 pinned from upstream release API. Added plan-only-by-default staging CLI for detached source checkouts and verified archive extraction to isolated D:, disk reserve, no-overwrite guards and regression tests. Partial scope: host staging, isolated Python/frontend dependency lock and real GPU acceptance remain. No host commands executed.
 
+    conductor#8628 merged 846477757289a73c63b107e513c3ac91e47a4588 after all 21 latest-head checks passed. Pinned source and binary staging script delivered; physical staging, Python lock and actual text/JSON/GPU release tests remain. No host changes.
+
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210T1200Z-text-generation-t013-a7c2
   claimed_at: '2026-12-10T11:21:55.184Z'
-  updated: '2026-12-10T11:21:55.184Z'
+  updated: '2026-12-10T11:23:36.771Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -312,6 +311,8 @@ tasks:
     Kind Robots implementation slice on worker/text-generation-t013-f4d2: additive LANGUAGE_MODEL enum migration for Resource and DownloadRequest, existing art claim allowlist on stale reaper, selection and CAS, generic Resource create and patch rejection until verified import, taxonomy regression checks. No language-model enqueue or new claim path enabled. Return to ready after merge; admin discovery, validated manifest persistence, worker capability and engine import remain.
 
     kind_robots#7064 merged 3b7c57dedff9ced064129e00335bb3db75049308; 23 latest-head successful checks including TypeScript, migration replay and contracts, conditional Prettier autofix skipped, no failures. LANGUAGE_MODEL taxonomy and art-only claim guards on main. Partial scope; return to ready for validated enqueue, capability-aware worker, Ollama pulls and import verification. No live migration or deployment initiated.
+
+    Added download-only Ollama adapter using loopback pull and tags APIs, explicit library tags, trusted full manifest digest/size/license/quantization, disk reserve, duplicate reuse and mismatch rejection, no inference/delete or registry overrides. Tests added. Partial scope; admin discovery/enqueue, verified catalog receipt, queue lease/capability dispatch and live verification remain. No host pull or activation.
 
 - id: t-014
   milestone: m4

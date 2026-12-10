@@ -314,11 +314,11 @@ tasks:
   - id: t-020
     milestone: m6
     title: "Deliver and bind all art and audio"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T111300Z-checkmate-chaos-t020-d8a4f912
     claimed_at: '2026-12-10T11:23:40.329Z'
-    updated: '2026-12-10T11:23:40.329Z'
+    updated: '2026-12-10T11:25:16.947Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-018, t-019]
@@ -328,6 +328,8 @@ tasks:
       KR head b3a0807ec7eab026f4527882f6dc1484354fee5c unifies story and scrapbook encounter art selectors so collected chapters display their original commissioned plates instead of reused Chessweeper art. Adds manifest coverage for 209 required paths (160 cards, 15 encounters, 12 endings, 12 current badges, 10 launcher/interface paths), duplicate receipt checks, and exact missing-path reporting in admin settings. All twelve achievement rows have nonempty image paths per maintenance 48488756772, but production image decode, portrait/skin/atlas and workspace bindings, audio audit remain. Return ready after green merge. No direct production writes.
 
       KR #7049 merged 4063a685e0603f42290c95f67f311eadfcc1b2bb after all 12 premerge workflows and 22 non-skipped premerge checks passed on 6774cf085f21ac8cc8bd458a7bdcbd342794a6f1. Branch janitor passed. Commissioned encounter art selectors now shared with scrapbook; admin settings list missing required paths and perform bounded actual browser decoding of authorized sources; fixture tests distinguish decoded, corrupt and missing images. Fixed ESLint ratchet and repeated contract shard timeout without reducing checks. Current production media remains unverified; six original Chessweeper WAV files verified intact by Git blob SHA against committed manifest. Remaining campaign audio integration, live media delivery, skin/portrait and workspace bindings. Return ready; no direct production writes.
+
+      KR head d63293ddb315159040e13861f302ca4045c3110f selects six existing original stage/finale scores by active campaign and progress, using shared recorded soundtrack mixer with gesture unlock, crossfade, synthesized fallback, mute, visibility and route cleanup. Retains original menu and ordinary match loops. Tests check all six WAV blob hashes and RIFF/WAVE headers, selection, browser recording decode and return to menu. No generated audio or direct production changes. Partial scope: remaining production image delivery, atlas/portrait and workspace bindings. Return ready after green merge.
   - id: t-021
     milestone: m6
     title: "Full adversarial game and device QA"

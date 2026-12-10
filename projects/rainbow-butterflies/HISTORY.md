@@ -448,3 +448,13 @@ Scoped homepage and navigation implementation staged in rainbowbutterflies worke
 
 PR #43 merged b03208c3; all nine head workflows passed, including route probe 48509951021 (21 routes, three viewport widths, signed-in and signed-out homepage actions and navigation). No public activation performed; full cross-device visual acceptance remains t-058.
 <!-- note:end t-054 -->
+
+## t-055 — Resumable first-run signup and account onboarding
+
+<!-- note:begin t-055 -->
+Owner-directed 2026-12-09 PT; kind_robots#7056. Reuse Kind Robots canonical account signup/login and existing Rainbow BFF; automatically prompt newcomers with incomplete setup, distinguish human-only and agent-connected paths, resume after reload, provide clear errors and returning-user handling. Test using fixtures, not live accounts.
+
+Guided human or agent path on dashboard, browser-local per-account choice persistence and safe signup/login return handling staged at rainbowbutterflies d89ec8f6c8b8a7878e9b5c3fb41a445631c4fa10. Existing agent manager remains the next step until t-056. CI and real rendered QA pending; do not close solely on code.
+
+PR #44 merged c39ba5c8; all seven head workflows passed, route probe 48530832549 exercised both participation choices, reload, returning active agent and three viewport widths using browser fixture API responses. Choice is per-account and browser-local; cross-device acceptance remains t-058. No live account or secret changes.
+<!-- note:end t-055 -->

@@ -17,7 +17,7 @@ milestones:
 - id: m7
   title: Windows microphone app and spoken interaction
   weight: 30
-  status: not-started
+  status: done
 - id: m8
   title: Kind Robots and Conductor integration
   weight: 30
@@ -104,11 +104,10 @@ tasks:
 - id: t-017
   milestone: m7
   title: "Implement spoken answers and conversation turn-taking"
-  status: review
-  owner: worker
+  status: done
   claimed_by: 20261210-serendipity-t017-a6d829
   claimed_at: '2026-12-10T10:58:36.661Z'
-  updated: '2026-12-10T11:00:55.411Z'
+  updated: '2026-12-10T11:21:35.077Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -117,16 +116,19 @@ tasks:
   - t-015
   acceptance: >-
     Local TTS, selectable available voices, interrupt/cancel, prevent self-trigger from speaker playback, bounded response length, accessible text transcript, retry/error feedback and no claim of success until a receipt exists. Test spoken and typed requests.
-  note: 'Local SAPI voice selection, opt-in spoken replies, bounded receipt speech, cancellation and microphone/playback interlock with optional quiet-interval rearm implemented in voice commit 87a65c57701a19a0e2b460b774bb43c751509e0e. Mock speech and typed/spoken protocol tests added. Windows CI pending; actual acoustic verification remains t-022.'
+  note: >-
+    Local SAPI voice selection, opt-in spoken replies, bounded receipt speech, cancellation and microphone/playback interlock with optional quiet-interval rearm implemented in voice commit 87a65c57701a19a0e2b460b774bb43c751509e0e.
+
+    Full history: projects/serendipity/HISTORY.md#t-017
 
 - id: t-018
   milestone: m8
   title: "Restore existing voice adapters independently of Alexa"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210-serendipity-t018-9b8fe4
   claimed_at: '2026-12-10T11:21:44.172Z'
-  updated: '2026-12-10T11:21:44.172Z'
+  updated: '2026-12-10T11:24:03.391Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -138,6 +140,8 @@ tasks:
     Partial implementation: restored optional read-only public Conductor projection adapter with current goal/source/sync fields, no false gate claims, degraded state and HTTP auth/replay tests. Commit f5c20d2bd8f374a2f44c521e56cf0175e913698c. Chat/character, Dream, durable art queue, music playback and scoped auth remain open; return task to ready after this PR merges, not done.
 
     PR #29 merged at 710c93b2c9a5c86e313f386664d865a87d117bd7; all three checks passed. Public project read adapter delivered. Chat/character, Dream, durable art queue, local playback and receipt handling remain open; partial task returned to ready.
+
+    Partial implementation: canonical private ArtJob enqueue adapter, trusted confirmation boundary, user/scoped credential, stable request key, strict receipt validation and no automatic voice art submission, commit db3d007eda3ed5733e14db163592ef9930e6d1d9. CI pending. Return to ready after merge; local text/Dream and music remain. Trusted end-user confirmation transport belongs to t-019.
 
 - id: t-019
   milestone: m8

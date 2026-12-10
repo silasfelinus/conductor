@@ -60,3 +60,11 @@ Opt-in selected-microphone wake listener, bounded CPU-only SAPI recognition, exa
 
 Voice PR #30 merged at 852db02dd0ad2d9085c67cbf82ae924173c008e9; all four checks passed, including Windows desktop build, synthetic wake/PCM cases, protocol tests, publish and installer smoke. Actual Ferngrotto acoustic performance remains t-022.
 <!-- note:end t-016 -->
+
+## t-017 — Implement spoken answers and conversation turn-taking
+
+<!-- note:begin t-017 -->
+Local SAPI voice selection, opt-in spoken replies, bounded receipt speech, cancellation and microphone/playback interlock with optional quiet-interval rearm implemented in voice commit 87a65c57701a19a0e2b460b774bb43c751509e0e. Mock speech and typed/spoken protocol tests added. Windows CI pending; actual acoustic verification remains t-022.
+
+Voice PR #31 merged at 2b363429e876cc482f8bd357895b5dba858af50a; all four checks passed, including Windows desktop build, mocked speech and turn-taking tests, runtime tests, publish and installer smoke. Actual speaker feedback remains t-022.
+<!-- note:end t-017 -->
