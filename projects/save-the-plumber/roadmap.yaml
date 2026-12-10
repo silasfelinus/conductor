@@ -1005,7 +1005,7 @@ tasks:
   - id: t-048
     milestone: m6
     title: "Gen-2 4-1: Parade Street"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 2026-12-10T195000Z-plumber-parade-replay-b73e2a
     claimed_at: '2026-12-10T19:50:00Z'
@@ -1050,7 +1050,9 @@ tasks:
       Kind Robots branch worker/save-the-plumber-t048-pacing-4d71ac at e8942a6140fabde25c2194d91242caf74cf44541 extends Parade Street with six 144-column themed midway acts, varying stair grades, opposing belts, crawl awnings, optional moving-platform prizes, enemies and two checkpoints. Original spine and parade mechanics retained; parade start derived from approach length. Added structural and full autopilot timing regression targeting medium expert pacing (115-205 seconds). CI measurement pending; do not equate autopilot with human first-clear evidence. Original art/device acceptance remains.
 
       KR #7065 merged b54a8e41e6c5ac7e98f20326e8520eba33201b9d from verified latest head 1f09c97a40e3d6e7dbdca5c258569d0cebae8985, all 11 workflows passed, 16 checks successful and optional Prettier autofix skipped. Maker-contract 48513392641 job 149037421140 measured 169.5 s, zero deaths, 1337 columns; real-input float stand-to-goal 19.1 s, all parade mechanics regressions green. Medium expert pacing achieved (previous 57.9 s). This is autopilot expert-route floor, not human first-clear proof. Remaining original art, device and connected real-input acceptance. Return ready.
-    updated: '2026-12-10T19:50:00Z'
+
+      KR branch worker/save-the-plumber-t048-replay-b73e2a at b6524805350417bfd2eb8447510b3593c4a0dc8f adds connected saved-adventure Parade Street regression: actual World 4 map entry, full original and extended approach with ordinary pilot-generated button frames and all enemies live, moving float hop with golem combat, medium pacing, checkpoint, clear, map unlock and save/reload assertions. No runtime change. CI pending; original art and device evidence remain.
+    updated: '2026-12-10T19:52:00Z'
   - id: t-049
     milestone: m6
     title: "Gen-2 4-2: Strongman Alley"
@@ -1094,10 +1096,7 @@ tasks:
   - id: t-050
     milestone: m6
     title: "Gen-2 4-3: Cottongear Coaster"
-    status: review
-    owner: worker
-    claimed_by: 2026-12-10T110300Z-plumber-sugar-3c5e91
-    claimed_at: '2026-12-10T11:03:00Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1111,7 +1110,9 @@ tasks:
       Partial: silasfelinus/kind_robots#6987 merged (squash 6c5c3199, head 90d12def) via auto-merge after TypeScript, Contract verifiers, verify and maker-contract passed on the latest head. Five-fork switch Test at speed: CartLine.forks (weighed forks decided per fork as the cart arrives: booted rider aboard drops low, airborne/bootless rides the line) and CartSnag.fork; Sugar Line rebuilt as the Test (speed 1.7, forks heavy/light/heavy/heavy/light, signed with the clear track, hanging bough over heavy forks, low bough under light forks), station Ballast Boots before boarding. verifyCabinetSavePlumberCottongear covers clean read (0 hits, clears), wrong read and bootless hits; all 49 maker-contract scripts pass. Remaining: Spun Sugar Wildwater with Pearl, measured 4.5 min first clear, original coaster car and loop art, device evidence.
 
       KR branch worker/save-the-plumber-t050-sugar-3c5e91 at 9c5dc3b79d974acecf9f257b394b6946cd459e6d adds Spun Sugar optional Wild Tap at Cottongear Station: Sugar Line rails, cart deck and snags vanish while 19 bouncing candy-floss clouds span the gap, Pearl at far platform restores normal track and removes clouds. Existing five-fork Test unaffected outside Wildwater. Real-input cloud-by-cloud crossing and clear regression added; CI pending. Temporary canvas cloud visuals; timing, original art and device acceptance remain.
-    updated: '2026-12-10T11:06:00Z'
+
+      KR #7068 was merged by another worker/automation at 16:59 UTC, squash 96ca8b8bf44a1eb52d7da4c2532bb5dd1181071c from head fe2c1ef102f8c6250dbc9a82735dba9fd746ae65 (format-only amendment). Maker-contract 48532833873 job 149104801804 explicitly reports Cottongear Coaster all checks passed. Twelve PR workflows succeeded; Layout Contract 48532833697 reported failure, investigate separately rather than representing all checks green. Branch janitor succeeded. Spun Sugar implemented and gameplay verified; pacing, original art and device evidence remain. Return ready.
+    updated: '2026-12-10T19:48:00Z'
   - id: t-051
     milestone: m6
     title: "Gen-2 4-h: Mirror Ticket Hall"

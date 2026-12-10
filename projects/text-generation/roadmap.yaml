@@ -293,11 +293,11 @@ tasks:
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210T1948Z-text-generation-t013-3d7c
   claimed_at: '2026-12-10T19:47:00.044Z'
-  updated: '2026-12-10T19:47:00.044Z'
+  updated: '2026-12-10T19:48:15.677Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -315,6 +315,8 @@ tasks:
     Added download-only Ollama adapter using loopback pull and tags APIs, explicit library tags, trusted full manifest digest/size/license/quantization, disk reserve, duplicate reuse and mismatch rejection, no inference/delete or registry overrides. Tests added. Partial scope; admin discovery/enqueue, verified catalog receipt, queue lease/capability dispatch and live verification remain. No host pull or activation.
 
     conductor#8629 merged 644afa98a88d51bffa32e2031cc4555a48d0d63e after all 21 latest-head checks passed. Ollama download helper verified on main. Partial t-013; authenticated queue, receipt persistence, discovery/UI and actual host verification remain.
+
+    Kind Robots authenticated language model enqueue on worker/text-generation-t013-3d7c: strict Ollama/GGUF manifest validation, admin-only existing download request route, nullable metadata and unique identity migration, concurrent enqueue deduplication, conflicting manifest rejection, legacy completion isolation and regression checks. Requests remain pending until the capable worker and verified completion/lease flow are implemented. Partial t-013; no live queue or production mutation.
 
 - id: t-014
   milestone: m4
