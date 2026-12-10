@@ -1,0 +1,156 @@
+# Emperor of Dust quest art gaps, redo 2 (2026-12-10 PT, emperor-of-dust/t-077). Curating QUESTS-GAPS-REDO-1 kept
+# only 286383, the cistern-crack success bakehouse; it ships in kind_robots QUEST_ART. The other five redo-1 takes were
+# rejected (verdicts in QUESTS-GAPS-REDO-1-2026-12-05.yaml): an anime human girl beside a squatting boar with no
+# shaft, a tunnel arch under an electric bulb, a lone brass barrel wagon with a floating whip, a glowing-eyed horned
+# beast behind a gate (demonic), and a badger in a burning cart on a lane-marked asphalt highway. Redo 2 renders each
+# remaining plate twice: once in the house lane, where the prompt now leads with the one place that matters, keeps
+# a single upright clothed figure in the middle distance and names period materials (dirt, stone, rope, wood) with
+# modern roads, bulbs and humans in the negative; and once in the krea2 prose lane, which holds character design
+# better, written as a western comic painting in the house palette. Fresh seeds 97200+. Until a keeper ships, these
+# five plates keep the painted-map crop. Curate at full size; export keepers with scripts/export_round_art.py
+# --require-keep --max-edge 960 --prefix emperor-of-dust and add the asset names to QUEST_ART.
+round: emperor-quests-gaps-redo-2-2026-12-10
+project_slug: emperor-of-dust
+designer: Comic Studio
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: arthemy-house
+  label: Arthemy Western Art v3.0 (house, author settings)
+  engine: comfy
+  checkpoint: Illustrious/arthemyWesternArt_v30.safetensors
+  prompt: tags
+  prefix: masterpiece, best quality, amazing quality, absurdres, very aesthetic, toon (style), western comics (style),
+    weathered, dramatic lighting, painterly, wide shot
+  suffix: kiln ochre, deep crimson and tarnished brass palette, ash-grey sky, salvage, dusty wasteland, every surface
+    bare and unmarked
+  steps: 30
+  cfg: 5
+  sampler: euler_ancestral
+- key: krea2
+  label: Krea 2 (prose, character design)
+  engine: krea2
+  prompt: prose
+subjects:
+- key: eodqg-redo2-q-d12-cistern-crack-notice
+  title: Thirty-One Feet Down (notice, redo 2)
+  quest: q-d12-cistern-crack
+  variant: notice
+  asset: quests/q-d12-cistern-crack
+  size: 1344x768
+  seed: 97201
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, girl, woman, anime, human
+    face, multiple views, feral, quadruped, on all fours, naked animal, tunnel, arch, doorway, light bulb, electric
+    light, open desert, rocks pile, puddle
+  prompt_tags: story illustration, establishing scene, high angle view, (a round stone well shaft seen from above:1.5),
+    (deep circular cistern opening in a flagstone courtyard floor:1.4), a ring of carved stone blocks around the
+    rim, a wooden windlass with a coiled rope over the opening, the rope hanging down into darkness, dark water
+    glinting far below, (one upright clothed anthropomorphic boar foreman:1.2) in a leather apron at the rim holding
+    the windlass crank, fortress walls around the courtyard
+  prompt_prose: A deep round stone cistern shaft cut into the flagstone floor of a desert fortress courtyard, seen
+    from a high angle so the eye falls down the wet stone throat to a glint of brown water far below. A wooden windlass
+    straddles the rim with a coiled rope running down into the dark, and an oil lamp on a rope seat hangs halfway
+    down. At the rim stands Foreman Ash, an upright anthropomorphic boar in a flour-dusted leather apron and rolled
+    work shirt, both hands on the windlass crank, tusks set, watching the rope. Sandstone fortress walls close the
+    courtyard in. Western comic painting in kiln ochre, deep crimson and tarnished brass under an ash-grey sky.
+  jobs:
+    arthemy-house: 82194
+    krea2: 82195
+- key: eodqg-redo2-q-d12-cistern-crack-failure
+  title: Thirty-One Feet Down (failure, redo 2)
+  quest: q-d12-cistern-crack
+  variant: failure
+  asset: quests/q-d12-cistern-crack-failure
+  size: 1344x768
+  seed: 97203
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, girl, woman, anime, human
+    face, multiple views, gore, blood, feral, quadruped, on all fours, naked animal, tunnel, arch, doorway, light
+    bulb, electric light, lamp, lantern, mountains, open desert
+  prompt_tags: story illustration, grim aftermath, cold grey dawn light, high angle view, (the dark round opening
+    of a stone well shaft in a wet flagstone courtyard:1.5), a ring of carved stone blocks around the rim, a slack
+    wet rope trailing over the rim into the black shaft, (one upright clothed anthropomorphic mole:1.2) wrapped
+    in wet sacking sitting hunched on the flagstones beside the rim, an empty rope seat lying on the stones, puddles
+  prompt_prose: Cold grey dawn over the round stone mouth of a deep cistern shaft in a wet flagstone fortress courtyard,
+    seen from a high angle. A slack wet rope trails over the carved rim into the black shaft, an empty rope seat
+    and an iron lamp hook lying beside it. Foreman Ash, an upright anthropomorphic boar in a soaked leather apron,
+    hauls the last of the rope up hand over hand, jaw set. Two soaked upright anthropomorphic climbers, a mole and
+    a badger, sit slumped on the stones wrapped in sacking. Western comic painting in kiln ochre, deep crimson and
+    tarnished brass under an ash-grey sky.
+  jobs:
+    arthemy-house: 82196
+    krea2: 82197
+- key: eodqg-redo2-q-d31-seed-corn-notice
+  title: The Carts in the Cut (notice, redo 2)
+  quest: q-d31-seed-corn
+  variant: notice
+  asset: quests/q-d31-seed-corn
+  size: 1344x768
+  seed: 97204
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, girl, woman, anime, human
+    face, multiple views, feral, quadruped, on all fours, naked animal, ox, oxen, horse, draft animal, steam engine,
+    barrel, tank, metal wagon, machine, asphalt, highway, road markings, lane lines
+  prompt_tags: story illustration, establishing scene, (a narrow dirt track between two steep red clay banks:1.4),
+    (a line of wooden hand carts piled high with bulging burlap grain sacks:1.4), wooden wheels, wooden shafts,
+    (one upright clothed young anthropomorphic goat:1.2) in a patched shirt standing on the lead cart holding a
+    long whip, black smoke rising from burning fields beyond the top of the bank, dusk
+  prompt_prose: A narrow dirt track runs between two steep red clay banks. Five wooden two-wheeled hand carts wait
+    nose to tail in the cut, each piled high with bulging burlap sacks of seed corn, their wooden shafts resting
+    on the ground. On the lead cart stands Rafe, a skinny fourteen-year-old upright anthropomorphic goat in a patched
+    shirt and rolled trousers, holding a long whip and looking back over his shoulder. Beyond the top of the bank
+    black smoke rises from burning fields. Western comic painting in kiln ochre, deep crimson and tarnished brass
+    under an ash-grey dusk sky.
+  jobs:
+    arthemy-house: 82198
+    krea2: 82199
+- key: eodqg-redo2-q-d31-seed-corn-success
+  title: The Carts in the Cut (success, redo 2)
+  quest: q-d31-seed-corn
+  variant: success
+  asset: quests/q-d31-seed-corn-success
+  size: 1344x768
+  seed: 97205
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, girl, woman, anime, human
+    face, multiple views, feral, quadruped, on all fours, naked animal, demon, devil, satyr, horns, glowing eyes,
+    iron bars, portcullis, cage, ox, oxen, horse
+  prompt_tags: story illustration, the moment it went right, warm dusk light, (an open wooden fortress gate in a
+    stone wall:1.3), (wooden hand carts piled with burlap grain sacks rolling through the open gate:1.4), (one upright
+    clothed anthropomorphic hen:1.2) in a shawl and skirt standing beside the gate counting sacks, lantern light
+    from the courtyard beyond, a stone granary door standing open
+  prompt_prose: Warm dusk light through an open wooden fortress gate in a sandstone wall. Wooden hand carts piled
+    with burlap sacks of seed corn roll through the gate into a lamplit courtyard, a stone granary door standing
+    open beyond. Beside the gate a broad speckled brown anthropomorphic hen reeve in a mud-hemmed skirt and a wool
+    shawl counts the sacks with one raised wing-hand, satisfied. A skinny young goat in a patched shirt pulls the
+    lead cart, grinning with relief. Western comic painting in kiln ochre, deep crimson and tarnished brass.
+  jobs:
+    arthemy-house: 82200
+    krea2: 82201
+- key: eodqg-redo2-q-d31-seed-corn-failure
+  title: The Carts in the Cut (failure, redo 2)
+  quest: q-d31-seed-corn
+  variant: failure
+  asset: quests/q-d31-seed-corn-failure
+  size: 1344x768
+  seed: 97206
+  negative: (nude:1.4), nsfw, lowres, worst quality, blurry, jpeg artifacts, watermark, signature, text, letters,
+    words, logo, writing, caption, ui, frame, border, deformed, human, humans, people, girl, woman, anime, human
+    face, multiple views, gore, blood, feral, quadruped, on all fours, naked animal, demon, devil, satyr, glowing
+    eyes, asphalt, highway, road markings, lane lines, truck, vehicle, ox, oxen, horse
+  prompt_tags: story illustration, grim aftermath, cold dusk light, drifting smoke, (a narrow dirt track between
+    two steep red clay banks:1.4), (the charred wreck of a wooden hand cart smouldering on the dirt:1.3), spilled
+    yellow seed corn and torn burlap sacks across the track, (one upright clothed skinny young anthropomorphic goat:1.2)
+    in a patched shirt sitting at the roadside with soot on his face and a long whip across his knees
+  prompt_prose: Cold dusk in a narrow dirt road cut between steep red clay banks. A wooden hand cart lies charred
+    and smouldering on its side, torn burlap sacks spilling yellow seed corn across the dirt. Rafe, a skinny fourteen-year-old
+    upright anthropomorphic goat in a patched shirt, sits at the roadside with soot on his cheeks and a long whip
+    across his knees, staring at the spilled grain, while a badger in a work coat kneels beside him holding out
+    a water skin. Far up the cut, small riders in plum coats turn away over the rise. Western comic painting in
+    kiln ochre, deep crimson and tarnished brass.
+  jobs:
+    arthemy-house: 82202
+    krea2: 82203
