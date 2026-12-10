@@ -1,24 +1,24 @@
 # Roadmap Audit
 
-Generated: `2026-12-08T21:58:36.566870+00:00`
+Generated: `2026-12-10T00:59:15.762307+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
-- **104** roadmaps, **6** active + **18** playtest + **15** continuous projects, **3588** tasks
-- **193 ready**, **133 waiting**, **34 needs-human**, **19 claimed/review**, **3030 done**
-- Findings: **0 errors**, **22 warnings**, **136 informational**
+- **104** roadmaps, **7** active + **18** playtest + **15** continuous projects, **3600** tasks
+- **190 ready**, **120 waiting**, **34 needs-human**, **13 claimed/review**, **3064 done**
+- Findings: **0 errors**, **23 warnings**, **136 informational**
 
 ## Project inventory
 
 | # | Project | State | Kind | Ready | Waiting | Human | In progress | Done / Total |
 |---:|---|---|---|---:|---:|---:|---:|---:|
-| 1 | `save-the-plumber` | active | software | 45 | 17 | 0 | 2 | 42 / 106 |
+| 1 | `save-the-plumber` | active | software | 40 | 15 | 0 | 2 | 49 / 106 |
 | 2 | `kind-pinball` | finished | software | 0 | 0 | 0 | 0 | 35 / 35 |
 | 3 | `zuzu-lair` | paused | software | 1 | 4 | 2 | 0 | 8 / 15 |
-| 4 | `kr-arcade` | active | software | 5 | 3 | 0 | 1 | 181 / 191 |
-| 5 | `zuzu-showdown` | paused | software | 3 | 0 | 0 | 0 | 29 / 32 |
+| 4 | `kr-arcade` | active | software | 6 | 0 | 0 | 0 | 184 / 191 |
+| 5 | `zuzu-showdown` | paused | software | 2 | 0 | 0 | 1 | 29 / 32 |
 | 6 | `memory-dungeon` | playtest | software | 0 | 0 | 0 | 0 | 86 / 87 |
 | 7 | `cthulhuquarium` | playtest | software | 1 | 0 | 1 | 0 | 107 / 111 |
 | 8 | `kind-economy` | paused | software | 1 | 4 | 1 | 0 | 22 / 28 |
@@ -26,13 +26,13 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 10 | `art-archive` | finished | software | 2 | 2 | 0 | 0 | 40 / 44 |
 | 11 | `crystal-street` | playtest | software | 1 | 0 | 0 | 0 | 26 / 27 |
 | 12 | `hybridizer` | playtest | software | 1 | 0 | 2 | 0 | 9 / 12 |
-| 13 | `superfamous` | active | software | 8 | 6 | 0 | 2 | 18 / 34 |
+| 13 | `superfamous` | active | software | 8 | 5 | 0 | 0 | 21 / 34 |
 | 14 | `monstress-convention` | playtest | software | 1 | 0 | 0 | 0 | 29 / 30 |
 | 15 | `mandarin-tutor` | paused | software | 1 | 0 | 0 | 0 | 31 / 32 |
 | 16 | `bespoke-abode` | playtest | software | 1 | 0 | 0 | 0 | 17 / 18 |
-| 17 | `interface-vision` | continuous | software | 6 | 2 | 0 | 6 | 143 / 157 |
-| 18 | `checkmate-chaos` | active | software | 2 | 8 | 0 | 1 | 15 / 26 |
-| 19 | `kind-radio` | active | software | 1 | 9 | 1 | 1 | 6 / 20 |
+| 17 | `interface-vision` | continuous | software | 7 | 2 | 0 | 5 | 143 / 157 |
+| 18 | `checkmate-chaos` | active | software | 0 | 3 | 0 | 1 | 22 / 26 |
+| 19 | `kind-radio` | active | software | 8 | 1 | 1 | 1 | 7 / 20 |
 | 20 | `humboldt-scoop-cms` | paused | software | 1 | 1 | 4 | 0 | 40 / 46 |
 | 21 | `digital-storefront` | paused | software | 1 | 2 | 1 | 0 | 40 / 44 |
 | 22 | `kind-robots` | retired | software | 0 | 0 | 0 | 0 | 143 / 149 |
@@ -51,10 +51,10 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 35 | `zuzu-pinball` | finished | software | 4 | 1 | 1 | 0 | 16 / 22 |
 | 36 | `tzaddik-gallery` | finished | software | 1 | 1 | 1 | 0 | 31 / 34 |
 | 37 | `scene-animator` | finished | software | 0 | 0 | 0 | 0 | 11 / 11 |
-| 38 | `text-generation` | finished | software | 0 | 0 | 0 | 0 | 9 / 9 |
+| 38 | `text-generation` | active | software | 1 | 11 | 0 | 0 | 9 / 21 |
 | 39 | `kindrobots-unraid` | paused | software | 0 | 6 | 2 | 0 | 14 / 22 |
 | 40 | `lora-ingestion` | finished | infrastructure | 1 | 0 | 0 | 0 | 16 / 17 |
-| 41 | `conductor` | finished | software | 1 | 0 | 0 | 2 | 220 / 223 |
+| 41 | `conductor` | finished | software | 1 | 0 | 0 | 0 | 222 / 223 |
 | 42 | `storybook` | finished | software | 5 | 2 | 0 | 0 | 63 / 70 |
 | 43 | `coat-dance` | paused | content | 1 | 4 | 0 | 0 | 7 / 17 |
 | 44 | `conductor-app` | retired | software | 0 | 0 | 0 | 0 | 14 / 15 |
@@ -79,10 +79,10 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 63 | `kind-nonogram-gallery` | continuous | software | 4 | 1 | 0 | 0 | 1 / 6 |
 | 64 | `robot-paper-boat-regatta` | continuous | software | 3 | 1 | 0 | 0 | 2 / 6 |
 | 65 | `kind-sliding-tile-gallery` | continuous | software | 4 | 0 | 0 | 0 | 1 / 5 |
-| 66 | `deepheart` | active | software | 5 | 6 | 1 | 1 | 34 / 49 |
+| 66 | `deepheart` | active | software | 2 | 1 | 1 | 1 | 42 / 49 |
 | 67 | `chessweeper` | playtest | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 68 | `hopeful-hues` | playtest | software | 0 | 0 | 0 | 0 | 14 / 14 |
-| 69 | `dream-cycle` | continuous | software | 4 | 1 | 0 | 0 | 35 / 45 |
+| 69 | `dream-cycle` | continuous | software | 2 | 1 | 0 | 0 | 37 / 45 |
 | — | `ai-art-academy` | finished | software | 0 | 0 | 0 | 0 | 79 / 79 |
 | — | `alexa-integration` | paused | software | 0 | 0 | 1 | 0 | 21 / 22 |
 | — | `animation-studio` | retired | software | 0 | 0 | 0 | 0 | 4 / 8 |
@@ -97,7 +97,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | — | `ecosystem-map` | finished | software | 0 | 0 | 0 | 0 | 8 / 8 |
 | — | `engagement` | finished | software | 0 | 0 | 0 | 0 | 3 / 3 |
 | — | `every-villain-tactics` | retired | software | 0 | 0 | 0 | 0 | 34 / 67 |
-| — | `global-ui` | finished | software | 5 | 0 | 0 | 1 | 26 / 32 |
+| — | `global-ui` | finished | software | 5 | 0 | 0 | 0 | 27 / 32 |
 | — | `humboldt-impropriety-calendar` | retired | brainstorm | 0 | 0 | 0 | 0 | 0 / 6 |
 | — | `humboldt-scoop` | finished | software | 0 | 0 | 0 | 0 | 8 / 8 |
 | — | `kapowarr` | finished | software | 0 | 0 | 0 | 0 | 71 / 71 |
@@ -125,17 +125,17 @@ This is a conservative structural audit. It reports suspicious state; it does no
 
 _None._
 
-### Warning (22)
+### Warning (23)
 
 - **POSSIBLY_UNNECESSARY_GATE** — `comic-film` / `t-009`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
-- **STALE_IN_PROGRESS** — `dead-air` / `t-003`: Task has remained review for 23 days.
+- **STALE_IN_PROGRESS** — `dead-air` / `t-003`: Task has remained review for 25 days.
 - **MIXED_HARD_SOFT_GATE** — `hybridizer` / `t-002`: Task is marked both gate_human and soft_gate. Split the human decision from any remaining execution/access assist so the queue says what it means.
 - **POSSIBLY_UNNECESSARY_GATE** — `hybridizer` / `t-002`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
-- **STALE_IN_PROGRESS** — `interface-vision` / `t-105`: Task has remained review for 26 days.
-- **STALE_IN_PROGRESS** — `interface-vision` / `t-143`: Task has remained review for 10 days.
-- **STALE_IN_PROGRESS** — `interface-vision` / `t-145`: Task has remained review for 23 days.
-- **STALE_IN_PROGRESS** — `interface-vision` / `t-149`: Task has remained review for 49 days.
-- **STALE_IN_PROGRESS** — `interface-vision` / `t-156`: Task has remained review for 20 days.
+- **STALE_IN_PROGRESS** — `interface-vision` / `t-105`: Task has remained review for 27 days.
+- **STALE_IN_PROGRESS** — `interface-vision` / `t-143`: Task has remained review for 12 days.
+- **STALE_IN_PROGRESS** — `interface-vision` / `t-145`: Task has remained review for 24 days.
+- **STALE_IN_PROGRESS** — `interface-vision` / `t-149`: Task has remained review for 50 days.
+- **STALE_IN_PROGRESS** — `interface-vision` / `t-156`: Task has remained review for 21 days.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kind-economy` / `t-017`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kind-robots` / `t-139`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kindrobots-unraid` / `t-014`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
@@ -144,6 +144,7 @@ _None._
 - **GATED_DONE_WITHOUT_APPROVAL** — `kindrobots-unraid` / `t-018`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `slime-city` / `t-014`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `slime-city` / `t-015`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
+- **STALE_IN_PROGRESS** — `slime-city` / `t-121`: Task has remained review for 3 days.
 - **POSSIBLY_UNNECESSARY_GATE** — `tzaddik-gallery` / `t-013`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
 - **SOFT_NEEDS_HUMAN** — `zuzu-lair` / `t-006`: needs-human has no obvious hard-gate marker; consider returning it to ready, setting soft_gate: true, or documenting the actual gate.
 - **POSSIBLY_UNNECESSARY_GATE** — `zuzu-lair` / `t-008`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
@@ -284,7 +285,7 @@ _None._
 - **NEEDS_HUMAN_NOTE_FORMAT** — `zuzu-lair` / `t-006`: needs-human note does not use the AGENTS.md FOR SILAS action format.
 - **NEEDS_HUMAN_NOTE_FORMAT** — `zuzu-lair` / `t-008`: needs-human note does not use the AGENTS.md FOR SILAS action format.
 - **INACTIVE_PROJECT_HAS_READY_TASKS** — `zuzu-pinball`: Inactive project retains 4 ready task(s); harmless but misleading in generated status.
-- **INACTIVE_PROJECT_HAS_READY_TASKS** — `zuzu-showdown`: Inactive project retains 3 ready task(s); harmless but misleading in generated status.
+- **INACTIVE_PROJECT_HAS_READY_TASKS** — `zuzu-showdown`: Inactive project retains 2 ready task(s); harmless but misleading in generated status.
 - **APPROVAL_WITHOUT_GATE** — `zuzu-showdown` / `t-002`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `zuzu-showdown` / `t-028`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `zuzu-showdown` / `t-029`: approved_by_human is set on a task that is not human-gated.
