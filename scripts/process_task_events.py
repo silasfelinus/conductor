@@ -404,6 +404,22 @@ def compute_transition_ops(
                 f"ALREADY_ADVANCED: session {session!r} already claimed this task "
                 f"and moved it to {current!r}; late claim replay consumed"
             )
+        elif (
+            current != "ready"
+            and not force
+            and parse_timestamp(event.get("updated")) is not None
+            and claim_is_stale(event.get("updated"))
+        ):
+            # A claim queued longer ago than the claim TTL against a task that has
+            # since left `ready` (e.g. moved straight to review by its PR handoff)
+            # could only ever produce an already-expired claim, so it can never
+            # meaningfully apply. Consume it instead of failing every later run
+            # (save-the-plumber/t-051 claim, 2026-12-10: 8+ red runs). Fresh claims
+            # still stay queued as live-state failures.
+            raise TaskEventCollision(
+                f"EXPIRED_CLAIM: claim queued at {event.get('updated')!r} is past the "
+                f"claim TTL and task status is {current!r}; losing claim session={session!r}"
+            )
         elif current != "ready" and not force:
             raise ValueError(f"claim requires status ready, found {current!r}")
         ops.append(("set", "status", "claimed"))

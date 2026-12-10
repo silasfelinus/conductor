@@ -1536,6 +1536,31 @@ class TaskEventProcessorTests(unittest.TestCase):
             MODULE.process(path, dry_run=False)
         self.assertTrue(path.exists())
 
+    def test_expired_claim_on_review_task_is_consumed(self):
+        roadmap_path = self.root / "projects" / "demo" / "roadmap.yaml"
+        data = yaml.safe_load(roadmap_path.read_text(encoding="utf-8"))
+        for task in data["tasks"]:
+            if task["id"] == "t-001":
+                task["status"] = "review"
+                task["updated"] = "2020-01-01T00:00:00Z"
+        roadmap_path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+        before = roadmap_path.read_text(encoding="utf-8")
+        path = self.write_event(
+            "expired-claim.yaml",
+            {
+                "version": 1,
+                "project": "demo",
+                "task": "t-001",
+                "operation": "claim",
+                "session": "sess-old",
+                "updated": "2020-01-01T00:01:00Z",
+            },
+        )
+        result = MODULE.process(path, dry_run=False)
+        self.assertIn("EXPIRED_CLAIM", result)
+        self.assertEqual(before, roadmap_path.read_text(encoding="utf-8"))
+        self.assertFalse(path.exists())
+
     def test_claim_on_done_recurring_task_stays_queued(self):
         # A recurring task rearms back to ready, so its claim can still become valid.
         self._set_task_status("t-001", "done", extra="recurring")
