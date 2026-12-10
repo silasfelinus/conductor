@@ -124,6 +124,31 @@ def test_status_digest_and_history_share_actual_completion():
     assert progress(milestones, [{"status": "done"}]) == 100.0
 
 
+def test_rolling_only_preserves_calendar_and_valid_cache_on_filter_failure(tmp_path, monkeypatch):
+    import project_progress_history as module
+    calendar = tmp_path / "project-progress-history.json"
+    cache = tmp_path / "project-progress-rolling.json"
+    calendar.write_text("calendar")
+    cache.write_text("previous verified rolling")
+    calls = []
+    def fake_history(root, **kwargs):
+        calls.append(kwargs)
+        return {"series": {"kind-radio": [{"done": 7, "total": 18}]}}
+    monkeypatch.setattr(module, "history", fake_history)
+    def unavailable(root, rolling_series):
+        raise OSError("temporary GitHub outage")
+    monkeypatch.setattr(module, "open_game_masters", unavailable)
+    module.write_journal_snapshots(tmp_path, rolling_only=True)
+    assert calendar.read_text() == "calendar"
+    assert cache.read_text() == "previous verified rolling"
+    assert len(calls) == 1 and calls[0]["rolling"] is True
+    monkeypatch.setattr(module, "open_game_masters", lambda root, rolling_series: {"kind-radio": "issue"})
+    module.write_journal_snapshots(tmp_path, rolling_only=True)
+    assert '"status":"ready"' in cache.read_text()
+    assert '"kind-radio"' in cache.read_text()
+    assert calendar.read_text() == "calendar"
+
+
 def test_journal_counts_separate_verdicts_and_post_handoff_iterations():
     from project_progress_history import journal_task_counts
 
