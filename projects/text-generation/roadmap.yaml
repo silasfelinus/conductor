@@ -257,39 +257,33 @@ tasks:
 - id: t-011
   milestone: m4
   title: 'Prepare isolated Ollama setup on local D:'
-  status: waiting
+  status: ready
   owner: null
   passes: 0
   stakes: reversible
   gate_human: false
-  depends_on:
-  - t-010
   acceptance: >-
-    Idempotent documented Windows setup under D:/ollama; OLLAMA_MODELS on D:, private endpoint, one parallel request and one loaded model; health and unload tests. Preserve existing models and services. Machine-local execution only when authorized and reachable.
+    Idempotent documented Windows setup under D:/ollama; OLLAMA_MODELS on D:, private endpoint, one parallel request and one loaded model; health and unload tests. Preserve existing models and services. Machine-local execution only when authorized and reachable; no new inference until baseline and exclusive GPU ownership are verified. Existing owner-observed health and unload receipts may be reused.
 
 - id: t-012
   milestone: m4
   title: 'Prepare isolated ComfyUI LLM benchmark backend on local D:'
-  status: waiting
+  status: ready
   owner: null
   passes: 0
   stakes: reversible
   gate_human: false
-  depends_on:
-  - t-010
   acceptance: >-
-    Audit existing nodes and select a maintained GGUF-compatible backend; pin versions and stage under D: in an isolated test environment without altering live ComfyUI dependencies. Verify text, structured output, model release and rollback; do not activate a competing GPU consumer.
+    Audit existing nodes and select a maintained GGUF-compatible backend; pin versions and stage under D: in an isolated test environment without altering live ComfyUI dependencies. Verify text, structured output, model release and rollback; do not activate a competing GPU consumer. Stage and test offline first; real GPU verification requires the t-010 baseline and an authorized exclusive maintenance window.
 
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
-  status: waiting
+  status: ready
   owner: null
   passes: 0
   stakes: reversible
   gate_human: false
-  depends_on:
-  - t-010
   acceptance: >-
     Distinct language-model taxonomy (not image TEXT_ENCODER); Ollama library pulls and compatible GGUF import/discovery, local D: destination, safe validated sources, provenance, license, size and quantization; disk checks, digest and install verification, retry and deduplication. Preserve art download behavior and use existing admin surface.
 
@@ -302,6 +296,7 @@ tasks:
   stakes: reversible
   gate_human: false
   depends_on:
+  - t-010
   - t-011
   - t-012
   acceptance: >-
