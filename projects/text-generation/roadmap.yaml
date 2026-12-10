@@ -293,11 +293,8 @@ tasks:
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
-  status: review
-  owner: worker
-  claimed_by: 20261210T1200Z-text-generation-t013-a7c2
-  claimed_at: '2026-12-10T11:21:55.184Z'
-  updated: '2026-12-10T11:23:36.771Z'
+  status: ready
+  updated: '2026-12-10T19:45:51.564Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -313,6 +310,8 @@ tasks:
     kind_robots#7064 merged 3b7c57dedff9ced064129e00335bb3db75049308; 23 latest-head successful checks including TypeScript, migration replay and contracts, conditional Prettier autofix skipped, no failures. LANGUAGE_MODEL taxonomy and art-only claim guards on main. Partial scope; return to ready for validated enqueue, capability-aware worker, Ollama pulls and import verification. No live migration or deployment initiated.
 
     Added download-only Ollama adapter using loopback pull and tags APIs, explicit library tags, trusted full manifest digest/size/license/quantization, disk reserve, duplicate reuse and mismatch rejection, no inference/delete or registry overrides. Tests added. Partial scope; admin discovery/enqueue, verified catalog receipt, queue lease/capability dispatch and live verification remain. No host pull or activation.
+
+    conductor#8629 merged 644afa98a88d51bffa32e2031cc4555a48d0d63e after all 21 latest-head checks passed. Ollama download helper verified on main. Partial t-013; authenticated queue, receipt persistence, discovery/UI and actual host verification remain.
 
 - id: t-014
   milestone: m4
