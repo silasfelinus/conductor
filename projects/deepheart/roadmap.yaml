@@ -531,7 +531,7 @@ tasks:
   - id: t-033
     milestone: m8
     title: "Art canon audit: replace remaining human-style scrapbook and moment paintings with anthro Krea 2 art"
-    status: claimed
+    status: ready
     stakes: reversible
     passes: 0
     depends_on: []
@@ -542,10 +542,7 @@ tasks:
       Conductor worker/deepheart-t033-6b7ea194 at 240fbae608167b8667d571395f04c451047088e2 adds private Krea 2 auto-submit ledger for 19 opening/moment plates still using original 273xxx jobs, plus ambiguous merchant choice room. Provenance audit mapped all 111 premise/moment/room/ending IDs to completed ledgers: 41 anthro romance, 35 anthro support, nine anthro ending, one anthro full party, 19 original plates and six original room plates. Keep five environment/monster rooms pending visual QA. This is source/prompt audit, not pixel inspection. Retain original keys, no runtime rewiring until render delivery and visual verification; update achievement aliases that share old IDs when applicable. Partial t-033: verify jobs, rendered images and bindings before done.
 
       Conductor #8607 merged b64823ef4dd31716486092469c8efac3be2e47c6 at exact head 19a13b4e3086b0944edd6e97a5037c5c92c79083; all 17 check runs green including authoritative prompt preflight, Python suite, roadmap and handoff. New MOMENTS-ANTHRO-2026-12-09.yaml contains 20 auto-submit candidates. Render jobs and visual QA, runtime rebind and achievement aliases remain. Do not close until verified. No production changes.
-    updated: '2026-12-10T04:37:00Z'
-    owner: worker
-    claimed_by: 20261210T043700Z-deepheart-t033-b761a9f2
-    claimed_at: '2026-12-10T04:37:00Z'
+    updated: '2026-12-10T06:15:23Z'
 
   - id: t-034
     milestone: m8
@@ -774,7 +771,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -809,7 +806,9 @@ tasks:
       KR worker/deepheart-t047-91dc6a32 at 3326f9233d489dc34f1e507b304e492869d99b00 adds a new-v6-only exploration alternative (spend available guard first, then 2 gold per missing guard) and one-gold gear purchase discount for lowest-renown crews when standings differ. Server legality, actual payment, view and CPU exploration cost preferences aligned. No changes to existing scores, no gold creation, no extra buys, old snapshots without flag unchanged. Regression covers failed unaffordable exploration, mixed payment, exact discount, stock depletion, score tie and legacy behavior. Re-run matrix before closing; no production deployment.
 
       KR #7027 merged e3dc669f670ee39e20b6a71076ed06c870d5dd41, exact head 78c25f405d9db29b10dad8df69b80402172b13bf, 21 successful checks including branch prune, one skipped autofix. Matrix 48452091361 A/B/C/D: King 35.71/38.57/38.33/32.86%, dead fights 31.84/28.41/28.52/30.44%, gear 24.58/27.5/35.42/30%, lead changes 1.06/1.10/1.70/1.49, margin .61/.62/.53/.59, strongest 79.17/79.17/77.5/79.17%; biggest not best in all. Keep access tuning; remaining balance targets unmet. No deployment verified.
-    updated: '2026-12-10T06:05:00Z'
+
+      KR worker/deepheart-t047-3d91a4f8 at f5c702e614cb3a0c1db5b72acfdcb9cfb22510be addresses the diagnostic matrix 48473983542: 6743 of 8262 dead turns classified as residual resources; gear wins only 0-2 of 20 against each of four combat strategies. New v6 snapshots spend 2 guard per missing attack and give newly purchased gear +2 permanent renown on the card, forfeited on removal. Server legality/payment, card validation, market/hand display, results and CPU purchase valuation aligned. Prior snapshot flag absent preserves old rules. Regression covers mixed combat, insufficient guard, legacy behavior, purchased gear score/removal and result breakdown. Full CI and matrix pending; do not close until targets hold.
+    updated: '2026-12-10T06:10:00Z'
     owner: worker
     claimed_by: 20261210T060500Z-deepheart-t047-3d91a4f8
     claimed_at: '2026-12-10T06:05:00Z'
