@@ -130,10 +130,7 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Run the bot simulation, tune and report"
-    status: review
-    owner: worker
-    claimed_by: 20261210T024230Z-superfamous-t006-ef9a7b31
-    claimed_at: '2026-12-10T02:42:30Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
@@ -165,7 +162,9 @@ tasks:
       KR #6832 merged b0c1133a and Conductor #8555 merged cf1c511d. 72000 games in 18 aggregate cells; all six evidence jobs succeeded. SIM-REPORT.md and raw edition-8 JSONL present. None meets more than three marks. Retain mixed capacity and three bid locations provisionally. Remaining structural comparisons and actual tuning open; return ready.
 
       KR worker/superfamous-t-006-ef9a7b31 head 7d6d3f64a4781d36137fad43dd0ea94baceafc28 adds headless fixed-two, one-per-seat distributed, concentrated threat pools and persistent Doom (bounded occupied/neglected pressure, slower recovery, hijack does not reduce Doom) isolated from default edition-8 live rules. Rotating deterministic distribution tests; existing simulation contract exercises variants. Targeted evidence workflow schedules 108000 full matches across nine variants and 2/3/4 seats, including baseline, bid breadth and unused-token-credit comparison. CI/evidence pending; no numerical results or rule adoption claimed. Full credit removal, role-slot and competitive board-size comparison remain distinct unanswered experiments. Return ready pending result analysis, then reconcile finite scope without adding live features.
-    updated: '2026-12-10T02:45:00Z'
+
+      KR #7030 merged 64b2352d38814f2cf59500c24259aa52ce908596 with ten exact-head workflows green and janitor success. Conductor #8615 merged 5d461cda01e7cf2d3bc75d6a17c42cdaae66d91a; CI/security passed and handoff template failure superseded by successful reruns. 108000 matches, 27 raw cells preserved; all four-seat villain-first counts zero. Retain edition-8 defaults. Focused pools increase contribution surplus. Return ready for bounded finale accounting comparisons and remaining structural experiment decisions; no final balance claim.
+    updated: '2026-12-10T04:36:00Z'
   - id: t-007
     milestone: m3
     title: "Design the one-screen tabletop for desktop, tablet and phone"
@@ -468,7 +467,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Generate the splash and front-end art"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T043800Z-superfamous-t027-81e4a9f2
     claimed_at: '2026-12-10T04:38:00Z'
@@ -495,7 +494,9 @@ tasks:
       Partial: mapped all 28 completed UI ledger images to stable board keys, authenticated lazy loading and admin gallery, current tabletop playmat/resources/stat art, and reusable seven-location city board with threat and allocation display. New board not yet mounted in Versus; role/alignment assets await that integration, final art and device QA remain. Return to ready after green merge, not done.
 
       KR #6551 merged with exact-head green checks, city board mounted by #6563. Remaining role art bindings, full delivered art, and device verification remain; return ready.
-    updated: '2026-12-10T04:38:00Z'
+
+      KR worker/superfamous-t-027-81e4a9f2 head 81db5e12022ad2730bd9f254a0675a8204f9c939 binds the remaining delivered sidekick/love/nemesis/team/Grand Villain role icons and hero/villain alignment pieces to actual local, Legacy and online tabletop surfaces. Board artwork loaded before controls, Legacy team medallion included in active token load. Existing text remains accessible if private images cannot load. Contract asserts bindings. CI pending; no actual raster-byte verification claimed. Close front-end art integration after green merge; full authenticated delivery audit t-024 and remaining production form artwork t-021.
+    updated: '2026-12-10T04:40:00Z'
   - id: t-028
     milestone: m7
     title: "Build the admin NPC deck console"
