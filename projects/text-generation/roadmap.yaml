@@ -274,11 +274,11 @@ tasks:
 - id: t-012
   milestone: m4
   title: 'Prepare isolated ComfyUI LLM benchmark backend on local D:'
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210T1100Z-text-generation-t012-9e3b
   claimed_at: '2026-12-10T10:59:14.013Z'
-  updated: '2026-12-10T10:59:14.013Z'
+  updated: '2026-12-10T11:01:04.955Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -288,6 +288,8 @@ tasks:
     Candidate ComfyUI llama.cpp Suite 0.4.0 pinned to f330463e2d077707b73082c7717dd23803ff5f58, upstream Windows reference Comfy 0.41.0/Python 3.13.7/llama.cpp b9957. Added isolated D: manifest, read-only presence preflight, guard tests and acceptance/rollback runbook. Partial scope: exact core/artifact hashes, dependency lock, physical staging and actual text/JSON/release verification remain; no live host changes.
 
     conductor#8624 merged 40151bc79595eab306ae032558e4e6437c4f9ef2; all 21 exact-head checks passed. Isolated candidate configuration and offline preflight are delivered; physical staging, dependency locks, text/JSON and GPU release verification remain. No host activation.
+
+    Exact ComfyUI v0.41.0 commit and llama.cpp b9957 official CUDA 13.3 Windows binary/runtime sizes and SHA-256 pinned from upstream release API. Added plan-only-by-default staging CLI for detached source checkouts and verified archive extraction to isolated D:, disk reserve, no-overwrite guards and regression tests. Partial scope: host staging, isolated Python/frontend dependency lock and real GPU acceptance remain. No host commands executed.
 
 - id: t-013
   milestone: m4

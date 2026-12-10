@@ -1,8 +1,0 @@
-version: 1
-project: kind-radio
-task: t-010
-operation: review
-session: 20261210T105900Z-kind-radio-t010-liveaudit-f10e7b
-updated: '2026-12-10T10:59:00Z'
-note: >-
-  Added a main-only read-only GitHub Actions delivery audit using the existing verifier and dynamically selected 30 generated station ids. Fixture tests cover registry selection, and the workflow preserves JSON and connectivity errors without using secrets or triggering production renders. After green merge inspect live run evidence and requeue for missing renders/playback; no on-air claim yet.

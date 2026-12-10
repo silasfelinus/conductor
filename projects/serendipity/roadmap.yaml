@@ -104,11 +104,11 @@ tasks:
 - id: t-017
   milestone: m7
   title: "Implement spoken answers and conversation turn-taking"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210-serendipity-t017-a6d829
   claimed_at: '2026-12-10T10:58:36.661Z'
-  updated: '2026-12-10T10:58:36.661Z'
+  updated: '2026-12-10T11:00:55.411Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -117,6 +117,7 @@ tasks:
   - t-015
   acceptance: >-
     Local TTS, selectable available voices, interrupt/cancel, prevent self-trigger from speaker playback, bounded response length, accessible text transcript, retry/error feedback and no claim of success until a receipt exists. Test spoken and typed requests.
+  note: 'Local SAPI voice selection, opt-in spoken replies, bounded receipt speech, cancellation and microphone/playback interlock with optional quiet-interval rearm implemented in voice commit 87a65c57701a19a0e2b460b774bb43c751509e0e. Mock speech and typed/spoken protocol tests added. Windows CI pending; actual acoustic verification remains t-022.'
 
 - id: t-018
   milestone: m8
