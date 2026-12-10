@@ -47,11 +47,11 @@ tasks:
 - id: t-014
   milestone: m6
   title: "Replace Alexa input transport with secure local command protocol"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210-serendipity-t014-3e9c21
   claimed_at: '2026-12-10T06:43:46.888Z'
-  updated: '2026-12-10T06:43:46.888Z'
+  updated: '2026-12-10T06:47:25.780Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -59,6 +59,7 @@ tasks:
   - t-013
   acceptance: >-
     Remove active Alexa input skill/event/signature/person-map endpoints, input dependencies, fixtures, sample scripts, cloudflared tunnel and setup requirements; retain history in Git. Keep the output adapter boundary independent for optional Echo playback; no Echo microphone or invocation dependency. Keep router and typed fallback; require authenticated local clients, explicit origin allowlist, no public exposure, bounded requests and replay protection. Test prefix parsing and unauthorized calls.
+  note: 'Windows-first authenticated loopback transport, typed cockpit, retired Alexa input and tunnel paths, replay controls, and Windows/Linux CI prepared in serendipity-voice commit e3ec0014f167b039ad084cd1eccb72bc3d52de05. HTTP adapters remain draft-only; actual host cutover is t-021. CI must pass before closure.'
 
 - id: t-015
   milestone: m7

@@ -2629,14 +2629,14 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261210T064528Z-kr-arcade-t164-matrix-6c7a
     claimed_at: '2026-12-10T06:45:28.920Z'
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-12-10T06:45:28.920Z'
+    updated: '2026-12-10T06:48:12.870Z'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2685,6 +2685,8 @@ tasks:
       Partial device readability slice on worker/kr-arcade-t164-clearstage-5d3a. Rain Catcher and Hedgehog Crossing use the existing clear-stage touch layout so system, direction and face controls do not cover the game display. Fifteen real-cabinet Chromium configurations passed across portrait, compact landscape, tablet and DPR 1/2/3. Larger cross-game acceptance remains under kind_robots#4062. Return to ready after a green merge.
 
       Kind Robots #6379 merged at e5659709811fbc3692f70b3dd3539706f6db680c. All 17 substantive final-head checks passed; optional autofix skipped. Rain Catcher and Hedgehog Crossing touch controls now sit off the playfield. The 51-case viewport matrix and the updated floating-control regression passed. Issue #4062 remains open.
+
+      KR worker/kr-arcade-t164-matrix-6c7a at f5d72ae04904674186f23fcf3027face6669f456 extends actual cabinet Chromium viewport matrix with active Rainbow render-call and frame-cadence p50/p95 measurements (120+ samples each), backing-pixel floor/cap and advancing simulation assertions across compact phone DPR1, four-seat tablet DPR2 and desktop DPR3. Headless measurements are not physical-device FPS certification. Fresh CI required; broader game-by-game readability, device/input and remaining visual acceptance remain.
 
   - id: t-165
     milestone: m10
