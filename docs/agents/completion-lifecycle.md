@@ -10,6 +10,10 @@ Owner direction, 2026-11-26 PT. This applies to all current and future roadmaps.
 - The serialized task-event writer reconciles completed milestones and archives lengthy done notes using the existing archive helper. Apply the same process to the current workable roadmaps; paused, retired and finished projects are not reopened. Keep live state/claims/IDs unchanged apart from verified milestone closure and lossless archival. No second authority.
 - Agent context uses only nonterminal task locators, current direction and relevant live specs. Do not load completed task history or closed milestone detail unless needed for an explicit lookup, dependency evidence or a concrete defect.
 
+## Human feedback is not unfinished development
+
+Owner direction (2026-12-10 PT): a subjective verdict or confirmation is a finite roadmap task only if a specific remaining authorized agent task depends on it and cannot proceed otherwise. After agent-owned readiness is verified, record the playtest handoff as complete and keep optional feedback in the playtest checklist or design brief. Retire obsolete nonblocking verdict tasks without inferring acceptance, preserving stable IDs and receipts. Do not remove genuine blocking permissions or known unfinished implementation.
+
 ## Feedback is not an endless task generator
 
 TALKBACK is an append-only historical ledger plus current unresolved critique. Do not use completed-task entries as current instructions; consult only relevant unresolved feedback for the selected open task, preferably its retry_context. Routine successful review is recorded by the PR, compact completion receipt and required learning outcome. New TALKBACK is for actionable unresolved feedback, challenges, escalation or material patterns, not obligatory praise/critique on every merge. Once resolved, prior feedback is history; durable general lessons live in LEARNING.yaml. Do not delete old ledger entries or alter their wording. The existing history remains directly searchable. An evidenced regression or explicit new direction is separate scoped work, not automatic reopening or kaizen.
