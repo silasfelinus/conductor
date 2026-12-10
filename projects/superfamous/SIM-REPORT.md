@@ -196,3 +196,21 @@ Zero villain-first results in all nine four-seat and all nine three-seat cells. 
 | finale-target-six | 0 | 30 | 336 | 36.20 | 24.01 | 5/8 |
 
 Recent contribution at the original target is the strongest provisional candidate: 5.6%, 20.1%, 8.99% villain-first at 2/3/4 seats, six of eight four-seat marks. Diminishing returns at target four gives 0.2%, 19.9%, 10.36%; capped contribution at target four gives 13%, 43.2%, 31.78%. High target with cap or diminishing credit overshoots dramatically at 3/4 seats; reject those. Recent target four also overshoots at 4 seats. Compare recent accounting on independent seeds and mixed difficulty before adopting; present explicit cooperative credit and decay in the interface if adopted, version historical journals to preserve original rules. No live default changes in this PR. The benchmark count is not equivalent to human balance. Remaining board-size, complete Credits removal and role-slot comparisons remain documented; do not add new competitive spaces to live gameplay merely to test them.
+
+
+## Independent-seed and mixed-difficulty finale validation (2026-12-10 UTC)
+
+[KR #7054](https://github.com/silasfelinus/kind_robots/pull/7054), merged `9ff8c1f64ad3b09f1b0b9f60116589f903d120d6`, green head `4e51e6f4f07a154de1b14647e945f2fce3063c09`, [evidence 48498515812](https://github.com/silasfelinus/kind_robots/actions/runs/48498515812). All 24 aggregate cells, 96,000 matches, seed 10001, edition 8 balanced revision. Raw counts in SIM-EVIDENCE-2026-12-10-MIXED.jsonl. Cumulative 744,000 recorded games including matched repeated controls. Actual easy/normal/hard at the same table, with rotated difficulty assignment.
+
+| Variant | Policy | Villain-first 2 seats | 3 seats | 4 seats | 4-seat marks |
+| --- | --- | ---: | ---: | ---: | ---: |
+| baseline | hard | 0.00% | 0.00% | 0.00% | 5/8 |
+| finale-recent | hard | 4.40% | 23.80% | 17.12% | 5/8 |
+| baseline | mixed | 0.10% | 0.00% | 0.00% | 4/8 |
+| finale-diminishing-four | mixed | 1.40% | 18.40% | 26.33% | 4/8 |
+| finale-recent | mixed | 9.30% | 14.00% | 11.65% | 5/8 |
+| baseline | normal | 0.00% | 0.00% | 0.00% | 5/8 |
+| finale-diminishing-four | normal | 0.00% | 21.60% | 10.56% | 5/8 |
+| finale-recent | normal | 5.70% | 17.90% | 9.16% | 6/8 |
+
+Recent accounting repeats 6/8 Normal marks and produces nonzero Grand Villain victories at every tested player count and difficulty mix. Mixed four-seat baseline player win rates per appearance: Easy 2.59%, Normal 34.22%, Hard 38.19%; recent: 3.61%, 34.61%, 36.78%. Difficulty order is consistent at all seat counts in these samples; Hard/Normal gap at four seats is modest. Easy is extremely weak, not a calibrated human difficulty result. Diminishing-four mixed produces 26.33% villain-first, only four marks; prefer recent at original target for prospective next edition. The result supports a versioned adoption experiment, not silent reinterpretation of saved games. Remaining six/eight-lane, full Credits removal, five personal role slots and other unsupported structural comparisons must be either implemented or explicitly dispositioned in the finite design report. No live scoring change yet.
