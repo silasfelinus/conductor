@@ -3183,3 +3183,18 @@ pitches:
         verification:
           - headless Chromium harness render at 1280x800 and 390x844 after a 14 s run with hover and sky click, no page or console errors; portrait layout checked for pool and monkey legibility
           - prettier, eslint, test:animation-catalog and audit:icons clean; registered in stores/animationCatalog.ts; 11 checks green and 1 skipped on head 9fe4017d
+  - id: fiddler-crab-mudflat
+    title: Fiddler Crab Mudflat
+    status: shipped
+    priority: 101
+    surprise: A fiddler crab colony on a tidal mudflat at sunset; males wave their one giant orange claw in beckoning arcs that spread from neighbour to neighbour, crabs scuttle sideways, dab mud with their small claws and leave sand-pellet trails, dash down flooded burrows as the shining tide creeps up and peek out on eye-stalks after a stalking egret passes; hover casts a shadow that scatters nearby crabs while farther males wave at the pointer, click the mud for a thump that sets the colony waving in sync, the water for a tidal surge, or the sky to call in an egret.
+    builds:
+      - version: 1
+        status: shipped
+        component: components/screenfx/fiddler-crab-mudflat.vue
+        pull_request: silasfelinus/kind_robots#7066
+        merge_sha: '2f3c393'
+        released_at: '2026-12-10T14:00:00Z'
+        verification:
+          - headless Chromium harness render at 1280x800 and 390x844 with hover, mud, sky and water clicks over ~12 s and unmount, reduced-motion 1024x768 single still frame, no page or console errors, ~60 fps
+          - prettier, eslint, vue-tsc, test:animation-catalog and audit:icons clean; registered in stores/animationCatalog.ts; all checks green and 1 skipped on head 7ba58265
