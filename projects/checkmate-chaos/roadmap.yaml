@@ -342,16 +342,18 @@ tasks:
   - id: t-022
     milestone: m6
     title: "Reconcile project and graduate to human playtesting"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261211T084339858Z-checkmate-chaos-t022-final-6f20b19c
     claimed_at: '2026-12-11T08:43:39.858Z'
-    updated: '2026-12-11T08:43:39.858Z'
+    updated: '2026-12-11T08:45:03.433Z'
     passes: 0
     stakes: reversible
     depends_on: [t-020, t-021]
-    note: >-
+    note: |-
       Audit all applicable main-game standard rows, full content/art/QA and projection; verify role-safe Play navigation and approved Project row bootstrap, without exposing unfinished work or publishing without approval. Set playtest/normal and flag/close issue #6555 only after verified finite completion; separate publication/deployment and genuine gates.
+
+      Final acceptance reconciled: t-020 and t-021 closed; KR #7144 merged 8dd20acdaed426ee1235dfa8e96a6a068c4f926e after 23 applicable checks green. Postmerge media run 48746112156 green, artifact 16501765993, 224/224 live images and corrected rook checksum/decode. Four viewport launcher/online matrices and six solo victory routes green on same PR head. Projection run 48746702105 succeeded. Prepare atomic final task/milestone and playtest/normal lifecycle PR to avoid invalid active-zero-task or playtest-open-task intermediate state, preserving private admin access and separate public release. No direct production writes.
   - id: t-023
     milestone: m2
     title: "Implement collection, rarity, booster packs and duplicate sales"
