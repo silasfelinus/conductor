@@ -24,3 +24,7 @@ A successful pull response is not verification. The upstream tag may change, and
 - Verify real download, engine listing/import and retry behavior under the approved host and disk constraints; never trigger generation during download.
 
 No changes to the current ArtJob or download service are required to merge this slice. Do not close t-013 until its full integration and host verification are delivered.
+
+## Opt-in downloader integration
+
+The existing kr-download loop can alternate one language download with one art-model download using the fenced `/api/lora/download/language-model` API. It is off by default. Only native Windows accepts `KR_LANGUAGE_DOWNLOAD_CAPABILITIES=gguf,ollama` (or either individually). Enable only after verifying the active local D: paths and deployed API, in an authorized maintenance window; no PM2 configuration is changed here. A Windows process lock serializes language pulls on this host. The worker renews its lease every minute, withholds completion after lease loss, and never converts an ambiguous completion response into a failure. A later lease re-verifies local bytes. A blocking pull may continue after lease loss, but cannot publish its stale receipt; the host lock remains held until it returns. The Ollama adapter additionally corroborates a live library manifest against the D: model store; empty stores fail closed. GGUF receipt confirms staged bytes, not inference or model architecture compatibility. Neither adapter loads a model or sends arbitrary URLs. Live host and API integration tests remain outstanding.
