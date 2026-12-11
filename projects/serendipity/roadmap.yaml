@@ -124,11 +124,8 @@ tasks:
 - id: t-018
   milestone: m8
   title: "Restore existing voice adapters independently of Alexa"
-  status: review
-  owner: worker
-  claimed_by: 20261211-serendipity-t018-41f9ad
-  claimed_at: '2026-12-10T23:49:27.879Z'
-  updated: '2026-12-10T23:49:58.382Z'
+  status: ready
+  updated: '2026-12-11T00:55:06.929Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -154,6 +151,8 @@ tasks:
     Voice PR #34 merged at 4e641341d86db896c8ea6a18fe056c3cc078f36d; all four checks passed. Windows playback and discovery safety delivered. Shared text integration remains.
 
     Scoped roadmap dependency correction at 5e4dd35055335fd3d345cfa090e0cde34a131b38: allow deterministic private task workflows and optional output device routing to proceed independently of the unfinished shared text scheduler. No acceptance criteria removed. t-018 remains incomplete until the local text integration is implemented.
+
+    Conductor PR #8661 merged at f8af2f3335778c10a40a187ea06ffa5ae1b34e30; all exact-head checks passed. Private task and optional output dependencies separated. Shared text scheduler integration remains open, so return t-018 to ready.
 
 - id: t-019
   milestone: m8
