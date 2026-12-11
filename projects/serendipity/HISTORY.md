@@ -68,3 +68,13 @@ Local SAPI voice selection, opt-in spoken replies, bounded receipt speech, cance
 
 Voice PR #31 merged at 2b363429e876cc482f8bd357895b5dba858af50a; all four checks passed, including Windows desktop build, mocked speech and turn-taking tests, runtime tests, publish and installer smoke. Actual speaker feedback remains t-022.
 <!-- note:end t-017 -->
+
+## t-023 — Optional Echo playback output adapter
+
+<!-- note:begin t-023 -->
+Windows speech and approved-library music playback are already merged in serendipity-voice PRs #31 and #34. Output device selection is independent of local text inference. Keep Echo output optional and local-first.
+
+Optional output-only Windows audio endpoint adapter implemented for local speech and approved music, exact render endpoint identity, per-destination opt-in, stream-only gain, privacy redaction, stop and fail-closed no-replay handling. Voice commit a53f377540616561b21a8385be3913a823f3e4dc. Mock privacy/gain tests added; CI pending. Physical Echo pairing, playback, disconnect and acoustic verification remain optional and must not block core installer. No Alexa input, cloud service or host change.
+
+Voice PR #37 merged at 9dbd2677b956e1adf30552b9d89653f09a28814b; all four exact-head checks passed. Optional selected Windows render endpoint speech/music implementation and privacy/gain tests delivered. Actual compatible Echo availability, pairing, playback and acoustic testing remain optional physical playtest evidence, not blocking core installation. No Alexa input, cloud service or host change.
+<!-- note:end t-023 -->
