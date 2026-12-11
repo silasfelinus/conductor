@@ -1,0 +1,57 @@
+# t-026: original character-led title key art, separate from t-025 gameplay sprites.
+# Review two distinct endpoints for matching identity, composition, hands and scale before WAN.
+# The title uses the existing single background video slot (no second simultaneous video).
+# First/last WAN: ready stance -> wrench salute -> ready stance; only reviewed keeper IDs
+# may be used. Test the crop at 390x844, 844x390, tablet and desktop before delivery.
+# Private source images only; auto-submit does not mean rendered, reviewed or shipped.
+round: save-the-plumber-gen2-title-poses-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2 (Gen-2 house art)
+  engine: krea2
+  prompt: prose
+subjects:
+- key: gen2-title-pip-ready
+  entity: cinematic
+  title: 'Pip title performance: ready stance'
+  size: 1344x768
+  seed: 82401
+  negative: text, letters, logo, watermark, interface, multiple characters, duplicate body, extra limbs, extra fingers,
+    cropped head, cropped hands, photorealistic, 3d render, blurry, off-model hair, costume change, dutch angle
+  prompt_prose: >-
+    Pip, a slim adult woman in her mid-twenties with pale freckled skin, bright magenta bob haircut,
+    brass goggles on her forehead, mustard yellow overalls over a lavender shirt, white scarf, navy
+    boots and a small brass wrench. Original storybook platformer art, clear dark outlines, soft
+    painterly highlights, saturated cerulean and apricot. Wide eye-level view of the Bluebell Pipeworks
+    garden, rain-washed teal copper pipes, brass valves, bluebells, uphill water and distant brick pump
+    tower. Pip stands on the same flat stone step, three-quarter view toward the left, just right of
+    centre at about 62 percent of image width, her head and torso in the upper middle of the
+    composition; generous space above and below, calm dark scenery on the left for the menu, no
+    lettering. Fixed camera, consistent character size and outfit. She plants both boots on the step,
+    shoulders relaxed, left hand on her hip and right hand holding the wrench low beside her right
+    thigh. A determined smile, eyes toward the uphill water.
+- key: gen2-title-pip-salute
+  entity: cinematic
+  title: 'Pip title performance: wrench salute'
+  size: 1344x768
+  seed: 82402
+  negative: text, letters, logo, watermark, interface, multiple characters, duplicate body, extra limbs, extra fingers,
+    cropped head, cropped hands, photorealistic, 3d render, blurry, off-model hair, costume change, dutch angle
+  prompt_prose: >-
+    Pip, a slim adult woman in her mid-twenties with pale freckled skin, bright magenta bob haircut,
+    brass goggles on her forehead, mustard yellow overalls over a lavender shirt, white scarf, navy
+    boots and a small brass wrench. Original storybook platformer art, clear dark outlines, soft
+    painterly highlights, saturated cerulean and apricot. Wide eye-level view of the Bluebell Pipeworks
+    garden, rain-washed teal copper pipes, brass valves, bluebells, uphill water and distant brick pump
+    tower. Pip stands on the same flat stone step, three-quarter view toward the left, just right of
+    centre at about 62 percent of image width, her head and torso in the upper middle of the
+    composition; generous space above and below, calm dark scenery on the left for the menu, no
+    lettering. Fixed camera, consistent character size and outfit. She plants both boots on the step,
+    left hand on her hip and right elbow bent, lifting the same wrench beside her shoulder in a
+    confident salute. A determined smile, eyes toward the uphill water.
