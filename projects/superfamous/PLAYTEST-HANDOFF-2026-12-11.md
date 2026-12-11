@@ -18,7 +18,7 @@ The full acceptance matrix is the t-024 record: [#6475 comment 7614786594](https
 
 ## Human playtest checklist
 
-Start at kindrobots.org/play/superfamous, **signed in** (see the first observation below).
+Start at kindrobots.org/play/superfamous. Guests can play City Versus with full art; sign in for online challenges, account saves, quests and achievements.
 
 1. **Launcher.** Versus, Legacy, Settings, Quests, Achievements and Scrapbook all open, and Title returns to the launcher.
 2. **City Versus vs CPU.** Set up 3 seats (you plus 2 CPU) on Normal, pick an identity and play all 8 rounds to the finale. Questions: Is it about 20 minutes? Do the sealed bids feel tense? Do you understand why you won or lost?
@@ -32,7 +32,7 @@ Start at kindrobots.org/play/superfamous, **signed in** (see the first observati
 
 ## Nonblocking observations carried into playtest
 
-- **Board art needs sign-in.** Generated location, card, token and form art loads through the authenticated art loader. A signed-out visitor sees the board with blank location cards, though the static portraits and launcher art still load. The art is private on purpose; no visibility was changed. Whether guests should see board art is a decision for the publication gate.
+- **Guest art (resolved 2026-12-11).** Board art used to load only for signed-in players. Silas, 2026-12-11 PT: "Guests should be able to play, so yes, they should be able to see cards. They can be public, it's fine". [kind_robots#7155](https://github.com/silasfelinus/kind_robots/pull/7155) now serves the game's 173 registry images to guests, provided they are active and non-mature. Gallery visibility (`isPublic`) is unchanged.
 - **Not exercised by agents:** physical touch devices, a signed-in production deployment, audible speaker playback, live multi-user production sessions and subjective fun or match length. Browser timings were scripted.
 - **Known balance residuals** (SIM-REPORT.md, 744,000 recorded simulation games): Easy CPU is weak, the gap between Normal and Hard is modest, style, attribute and form attainment fall outside some targets, and two-seat games have less conflict. Normal meets 6 of 8 targets. Grand Villain wins are now nonzero at every seat count.
 - **Legacy coverage.** Browser tests reach Act 2 and a reload. The full branching endings are covered by engine and replay contracts.

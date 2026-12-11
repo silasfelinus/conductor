@@ -162,9 +162,9 @@ tasks:
   title: "Implement authenticated private task workflows"
   status: review
   owner: worker
-  claimed_by: 20261211-serendipity-t019-4d72e9
-  claimed_at: '2026-12-11T08:48:39.036Z'
-  updated: '2026-12-11T08:50:05.018Z'
+  claimed_by: 20261211-serendipity-t019-bf61c8
+  claimed_at: '2026-12-11T10:28:23.703Z'
+  updated: '2026-12-11T10:30:06.513Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -193,14 +193,18 @@ tasks:
 
     Partial implementation: native explicit delegate command, private draft, confirmation, account-bound HTTPS submission and same-batch retry, receipt validation and mocked tests. Voice commit 718b9a277cbecf005093e81e19b813d6bbb85993. CI pending. Persistent custom command mappings and live dispatch verification remain.
 
+    silasfelinus/serendipity-voice PR #36 merged at bebc31be70d807ceb17b749cdb74aed802b70d27; exact-head required checks passed. Native confirmed voice delegation and same-request retry delivered. Persistent command mappings and live verification remain.
+
+    Account-owned persistent command registry, allowlisted mappings, JWT Family/Admin read/save, explicit run routing and Projects command editor implemented in Kind Robots commit fe3177298f449831bd0793ee144d99c86976d284. Additive table migration and DB-free contract coverage included. CI pending. Native alias resolution and live verification remain. Saving a command does not execute or queue work.
+
 - id: t-020
   milestone: m8
   title: "Restore private Family Projects Serendipity workspace"
   status: review
   owner: worker
-  claimed_by: 20261211-serendipity-t020-92e1bf
-  claimed_at: '2026-12-11T08:36:54.787Z'
-  updated: '2026-12-11T08:38:51.038Z'
+  claimed_by: 20261211-serendipity-t020-c6f42a
+  claimed_at: '2026-12-11T10:43:13.095Z'
+  updated: '2026-12-11T10:44:51.882Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -222,6 +226,10 @@ tasks:
     Kind Robots PR #7127 merged at 24a835550b82e93f0a0b56efe2a6a342a8d8db84; all required exact-head checks passed, conditional autofix skipped. Projects Family/Admin workspace, signed-in requester queue and optional device link delivered. Durable command mapping, creation and Family worker pickup remain, plus live verification.
 
     Partial implementation: Projects browser batch editor and explicit delegate command, account-scoped confirmed submission, frozen retry identity, receipt validation and server dispatch availability flag. Kind Robots commit 5d7b6db7fb78ce500a94b9c44b9f738337f8d60d. CI pending. Persistent custom command mappings, native submission and live dispatch/device/viewport verification remain. No live data or settings changed.
+
+    silasfelinus/kind_robots PR #7147 merged at 7344a96681ca46df2849747f8762e6d5e5226407; exact-head required checks passed. Projects confirmed work-order editor and receipt validation delivered. Persistent command mappings and live verification remain.
+
+    Partial dual-input implementation: authenticated relay-owned exclusive microphone lease, monotonic expiry, acquire/renew/release, guarded recognized command route, explicit approved-origin private-network preflight, contention and expiry tests. Voice commit a8d4065a6c45375b97513ec072ac41f0b29413e8. CI pending. Browser and native capture integration, desktop toggle, native alias lookup and live verification remain. Protocol foundation alone does not prevent legacy client capture.
 
 - id: t-021
   milestone: m9
@@ -256,8 +264,10 @@ tasks:
 - id: t-023
   milestone: m9
   title: "Optional Echo playback output adapter"
-  status: ready
-  owner: null
+  status: done
+  claimed_by: 20261211-serendipity-t023-a3c971
+  claimed_at: '2026-12-11T09:43:18.969Z'
+  updated: '2026-12-11T10:28:09.827Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -277,6 +287,6 @@ tasks:
     Record real playback evidence separately from mock tests; if no approved reachable device
     or supported transport exists, report the limitation and preserve the working local path.
   note: >-
-    Windows speech and approved-library music playback are already merged in
-    serendipity-voice PRs #31 and #34. Output device selection is independent of
-    local text inference. Keep Echo output optional and local-first.
+    Windows speech and approved-library music playback are already merged in serendipity-voice PRs #31 and #34.
+
+    Full history: projects/serendipity/HISTORY.md#t-023

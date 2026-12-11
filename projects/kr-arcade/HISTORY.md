@@ -2287,3 +2287,21 @@ KR #7136 merged a2682bfcfd78e7ac3fe90623c77dfae6582846f7; exact head d1d83bcab45
 
 Owner direction Dec 11 PT: close finished construction rather than duplicate pacing acceptance in two tasks. All six regions delivered in KR #7014 #7031 #7036 #7046 #7061 #7100; campaign contract job 149559677886 verifies 24 main acts, 29 relics, hidden routes, locked exits, checkpoints and saved frontier. #7123 and #7136 merged with 17 and 18 green checks respectively. Structural scope complete. Measured first-clear pacing and remaining mechanics QA stay in existing t-020; no 60-minute or human playtest verdict claimed. No new tasks.
 <!-- note:end t-161 -->
+
+## t-155 — ACE arcade soundtrack generation: ingest a completed track and verify cabinet playback integration
+
+<!-- note:begin t-155 -->
+ACE-Step soundtrack: Silas authorized internal generation without per-cue approval 2026-10-19. #5663 merged 989b6f37 all-green, admin enqueue is deduplicated and no longer requires retired approval/env/relay gates. Rainbow jobs 40796–40816 historical, do not duplicate. Remaining: ingest an actual completed track, activate its cue and verify playback integration through review and applicable automated tests. Audible production playback is a nonblocking post-roadmap observation; no automatic deploy. Earlier detail T155-HISTORY.md. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-155.
+
+KR worker/kr-arcade-t155-audio-audit-25be81 at 4805c2e211f4e7270e3b7d58483c6b979800dc28 adds a read-only trusted-main receipt audit patterned on the existing Checkmate media workflow. Reads existing cue queue, matches completed job and ArtImage IDs/designer, validates audio via ffprobe and full ffmpeg decode, records hash and public availability. No enqueue, publish, credential changes, raw audio artifacts or activation. PR fixtures and main production read evidence required; actual reviewed cue ingestion still remains.
+
+KR #7128 merged dd1e7f8d72796ff150e5fe6c744ad0064948555d with 15 green checks on 79534b9e4b83d0e8a92425799cf7b9b58d83befd; trusted-main run 48725028964 verified jobs 39006-39027 all DONE and matching receipts, but all 22 failed at decode. Investigate format/decoder/tool availability and preserve actual bytes evidence without secrets. No duplicate render submissions or activation yet.
+
+KR worker/kr-arcade-t155-decode-48baf3 at 20f0dbf748c4341b040a868da8cbf1776842e51d rejects nonaudio MIME/signature fallback responses, tries same-origin authenticated and canonical record media, reports safe receipt ID/type/signature/size diagnostics, and tests full ffmpeg decode with real PCM fixture. Explicit decoder tool availability in CI. Existing 22 jobs DONE, no duplicate enqueue or production writes. Fresh trusted-main live audit required; no activation claimed.
+
+KR #7145 merged 28511cf387d7f7253389ec30240aa7717abe5d37; exact head 545e1bbbe582b16d4a2efde57228118c2e5398b1 passed 14 substantive checks including real PCM fixture, optional autofix skipped. Trusted-main audit 48749578149 pending. No cue activation yet.
+
+KR worker/kr-arcade-t155-activate-b2a9c1 at 35ba38f83bea503678125bd5e822f45f94c82d65 integrates all 18 public ACE music receipts from successful main run 48749578149, ArtJobs 39006-39023, ArtImages 247148-247165, exact SHA256 values. Four 10-second SFX stay on short fallbacks. Credential-free public-route hash/full decode verification and actual Gloom cabinet Chromium playback using verified MP3 bytes, at three viewports, are required in PR CI. Technical activation, no claim of listening verdict, no regeneration or production writes.
+
+KR #7150 merged 3e4c43c3f2a90cd9bdc75efd395967e3d1a1bee8; exact head 9cbdc4bbeda7051bd887c2503f485a1079f2bd85 has 18 successful checks and one optional autofix skipped. Main audit 48749578149 decoded all 22 tracks; PR receipt job 149870872013 verified 18 public cue routes, hashes and decode, and real Gloom cabinet Chromium playback at widths 390, 768 and 1440 with scene, volume, mute and teardown. ArtJobs 39006-39023, ArtImages 247148-247165. Four oversized SFX retain short fallbacks. Full original acceptance met; no subjective listening or deployment claimed.
+<!-- note:end t-155 -->

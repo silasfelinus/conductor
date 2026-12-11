@@ -239,7 +239,7 @@ tasks:
   milestone: m4
   title: Audit Ferngrotto and capture an art-only baseline
   status: ready
-  updated: '2026-12-10T04:39:11.833Z'
+  updated: '2026-12-11T10:02:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -253,6 +253,10 @@ tasks:
     Owner terminal receipt records Comfy 0.39.0 and 15 successful image deliveries. Active 82133–82144 burst: 11 intervals over 1264 seconds, 31.33 deliveries/hour cadence; later capped history window has no measured rate. Branch worker/text-generation-t010-b4f7 records evidence and supports explicit historical windows. Do not claim exclusive art-only benchmark without corroboration.
 
     Conductor#8614 merged 08dea9fe3f9e98f892acd2e85435b62f78362730 after all 21 exact-head checks passed. Historical collector is on main and worker branch removed. Owner confirms local relay wrapper exists and six PM2 services online; SSH session Z: unavailable, not necessarily daemon context. Remaining evidence: same-window art-only comparison/overlap confirmation. No live mutations.
+
+    Branch worker/text-generation-t010-6bbf2a31 commit f08f5e2d62eb93b546f27af0d6b58079c29866d2 adds passive common-window Comfy history/queue and Ollama residency observation with newly appended relay delivery receipts and training log activity. Deduplicates receipts, rejects ambiguous log boundaries, reports missing evidence, no secrets or raw logs, no GPU or queue mutation. Regression tests and runbook added. Partial t-010: actual Ferngrotto receipt and workload overlap corroboration remain; return to ready after merge.
+
+    conductor#8685 merged 9e52caaff672dc1acc6dac16259891edc47a9f57. Latest handoff rerun and all other checks succeeded on f08f5e2d62eb93b546f27af0d6b58079c29866d2 after PR body repair. Passive same-window collector delivered; actual host receipt and workload overlap corroboration remain. Return to ready.
 
 - id: t-011
   milestone: m4
@@ -274,11 +278,8 @@ tasks:
 - id: t-012
   milestone: m4
   title: 'Prepare isolated ComfyUI LLM benchmark backend on local D:'
-  status: review
-  owner: worker
-  claimed_by: 20261211T084600Z-text-generation-t012-837d2fa1
-  claimed_at: '2026-12-11T08:46:00Z'
-  updated: '2026-12-11T08:49:00Z'
+  status: ready
+  updated: '2026-12-11T09:43:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -303,14 +304,16 @@ tasks:
 
     Branch worker/text-generation-t012-837d2fa1 commit 5072eb47c7d9110b458a472f8dc8c56330b7bd3b adds plan-only by default isolated wheelhouse staging from the validated report and exact lock, bounded downloads from approved hosts without redirects, disk reserve, hash verification and verified reuse; strengthens CPython 3.13 ABI validation. Regression tests and runbook updated. No Windows execution, installation or GPU activity. Partial scope, return to ready after merge; physical staging and text/JSON/GPU acceptance remain.
 
+    conductor#8681 merged f9677d5863c430710a9e81ad54b2403a269e13eb; all 21 latest-head checks succeeded on 5072eb47c7d9110b458a472f8dc8c56330b7bd3b. Wheelhouse staging delivered. Actual isolated host installation and text/JSON/GPU acceptance remain.
+
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
   status: review
   owner: worker
-  claimed_by: 20261211T083800Z-text-generation-t013-c7ea42bd
-  claimed_at: '2026-12-11T08:38:00Z'
-  updated: '2026-12-11T08:41:00Z'
+  claimed_by: 20261211T100400Z-text-generation-t013-afe7c20b
+  claimed_at: '2026-12-11T10:04:00Z'
+  updated: '2026-12-11T10:06:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -350,6 +353,10 @@ tasks:
     kind_robots#7139 merged b58054e386a8e9c929065245b6090041a3cf7c84 after 17 successful latest-head checks and one conditional autofix skip on fc24a40c44f84b06146ef1848157320a02b22cc9. Admin Resources discovery and reviewed Ollama manifest UI delivered. Partial scope: automatic Ollama registry metadata lookup, visual and live host/API verification remain.
 
     Kind Robots branch worker/text-generation-t013-c7ea42bd commit eb697b4d9ec2f4f0f26a99afe58ee426f9c8a905 adds reviewed Qwen3 4B/8B Ollama registry discovery, raw manifest SHA-256 and config-plus-layer byte counts, reviewed revision/model/license prefix guards, fixed HTTPS registry fetch with bounded response and no redirects, integrated Resources selection, manual fallback and regression tests. Official public model pages and v0.24.0 size semantics verified; raw live registry response and host/UI validation remain unverified. Partial t-013, return to ready after merge for live acceptance.
+
+    kind_robots#7146 merged 6bb34dca0592e0bce1dc803fb68d6774c241ca23; 16 checks successful and conditional autofix skipped on b1ae4ca31aa6ac6e5a5d9c106411411b1af4c761. Automatic Ollama discovery delivered; visual and live registry/host acceptance remain.
+
+    Branch worker/text-generation-t013-afe7c20b commit 3a5ef11e60adca458465222c29d890f72ac20597 corroborates the exact requested Ollama manifest under D: before completion, joins the heartbeat thread before the final lease fence, forwards explicit disabled-by-default PM2 capability, and adds fixture integration tests for actual GGUF staging and Ollama installed-model verification through claim/receipt lifecycle. Partial scope: actual Ferngrotto and deployed API verification remain; return to ready after merge.
 
 - id: t-014
   milestone: m4
