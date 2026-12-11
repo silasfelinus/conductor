@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seed missing canon via the studio and queue a bounded batch of local ACE-Step songs.
+"""Seed missing canon via the studio and queue the finite catalog of local ACE-Step songs.
 
 No voice synthesis, forced renders, failed-job retries, or direct DB changes.
 A transport error stops the batch rather than retrying a possibly accepted POST.
@@ -15,8 +15,6 @@ import urllib.error
 import urllib.request
 
 ORIGIN = "https://kindrobots.org"
-MAX_BATCH = 8
-MAX_IN_FLIGHT = 12
 # Fixed targets from the completed December 10 catalog inventory. This is a
 # finite release drain, not a generator of new songs or a recurring content lane.
 CATALOG_TARGETS = {
@@ -51,6 +49,7 @@ CATALOG_TARGETS = {
     "chaos-draft": 8,
     "chaos-adventures": 8,
 }
+MAX_BATCH = sum(CATALOG_TARGETS.values())
 CATALOG_END = date(2026, 12, 24)
 IN_FLIGHT = {"PENDING", "RUNNING"}
 COVERED = IN_FLIGHT | {"DONE"}
@@ -180,26 +179,19 @@ def batch(request, station, limit, apply=False, report=print):
             key=lambda row: (row.get("sortOrder", 0), row["id"]),
         )
     inflight = len(pending_ids(entries))
-    candidates = candidates[:max(0, min(limit, MAX_IN_FLIGHT - inflight))]
+    candidates = candidates[:limit]
     report(json.dumps({"station": station, "authoredSongs": target,
-                       "inFlight": inflight, "inFlightCap": MAX_IN_FLIGHT,
+                       "inFlight": inflight,
                        "candidateIds": [row["id"] for row in candidates],
                        "apply": apply}))
     receipts = []
     if not apply:
         return receipts
     for row in candidates:
-        # Re-read immediately before each POST. Include locally accepted jobs
-        # even if a subsequent inventory has not reflected the new state.
+        # Re-read immediately before each POST to avoid duplicate renders.
+        # Queue depth is observational only; the ArtJob scheduler owns priority.
         fresh = inventory(request)
         by_id = {entry["id"]: entry for entry in fresh}
-        pending = pending_ids(fresh) | {
-            receipt["entryId"] for receipt in receipts
-            if by_id.get(receipt["entryId"], {}).get("audioStatus") not in {"DONE", "FAILED"}
-        }
-        if len(pending) >= MAX_IN_FLIGHT:
-            report(json.dumps({"paused": "radio music in-flight cap"}))
-            break
         current = by_id.get(row["id"])
         if not current or current["station"] != row["station"] or not never_rendered(current):
             report(json.dumps({"entryId": row["id"], "skipped": "state changed"}))
