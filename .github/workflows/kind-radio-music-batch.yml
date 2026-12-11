@@ -1,7 +1,7 @@
 name: Kind Radio Music Batch
 
-# Finite December catalog drain: fixed station quotas, eight submissions per
-# run, twelve radio songs in flight globally; expires 2026-12-24 UTC.
+# Finite December catalog drain: fixed station quotas, up to 32 submissions per
+# run, 40 radio songs in flight globally; expires 2026-12-24 UTC.
 # No paid voice synthesis, retries, new content, or force-render.
 on:
   push:
@@ -19,7 +19,7 @@ on:
         required: true
         default: "kind-fm"
       limit:
-        description: "Maximum new songs (1-8)"
+        description: "Maximum new songs (1-32)"
         required: true
         default: "4"
       apply:
@@ -52,7 +52,7 @@ jobs:
         env:
           KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
           STATION: ${{ inputs.station || 'catalog' }}
-          LIMIT: ${{ inputs.limit || '8' }}
+          LIMIT: ${{ inputs.limit || '32' }}
           APPLY: ${{ github.event_name == 'push' || github.event_name == 'schedule' || inputs.apply }}
         shell: bash
         run: |

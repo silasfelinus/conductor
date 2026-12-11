@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 
 from queue_kind_radio_music import CATALOG_END, api_client, inventory
 
-MAX_BUMPERS = 8
+MAX_BUMPERS = 24
 TARGET = 35
 
 

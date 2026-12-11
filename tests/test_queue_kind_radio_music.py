@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from queue_kind_radio_music import CATALOG_TARGETS, MAX_IN_FLIGHT, batch
+from queue_kind_radio_music import CATALOG_TARGETS, MAX_BATCH, MAX_IN_FLIGHT, batch
 
 
 def row(id, status="NONE", kind="song", station="kind-fm", active=True, job=None):
@@ -96,9 +96,20 @@ class RadioBatchTest(unittest.TestCase):
         batch(changed, "catalog", 8, True, lambda _: None)
         self.assertEqual(self.posts, [])
 
+    def test_full_large_batch_across_station_targets(self):
+        self.rows = [
+            row(i * 100 + j, station=station)
+            for i, station in enumerate(CATALOG_TARGETS, 1)
+            for j in range(1, CATALOG_TARGETS[station] + 1)
+        ]
+        receipts = batch(self.request, "catalog", MAX_BATCH, True, lambda _: None)
+        self.assertEqual(len(receipts), 32)
+        self.assertEqual(len(set(self.posts)), 32)
+        self.assertEqual(self.posts[:8], list(range(101, 109)))
+
     def test_rejects_excessive_batch(self):
         with self.assertRaises(ValueError):
-            batch(self.request, "kind-fm", 9, True, lambda _: None)
+            batch(self.request, "kind-fm", MAX_BATCH + 1, True, lambda _: None)
         self.assertEqual(self.posts, [])
 
 

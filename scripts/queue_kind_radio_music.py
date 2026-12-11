@@ -15,8 +15,8 @@ import urllib.error
 import urllib.request
 
 ORIGIN = "https://kindrobots.org"
-MAX_BATCH = 8
-MAX_IN_FLIGHT = 12
+MAX_BATCH = 32
+MAX_IN_FLIGHT = 40
 # Fixed targets from the completed December 10 catalog inventory. This is a
 # finite release drain, not a generator of new songs or a recurring content lane.
 CATALOG_TARGETS = {
