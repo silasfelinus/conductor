@@ -32,7 +32,11 @@ The manifest now pins the exact core and node commits and both [official b9957 C
 
 Run `stage_comfy_text.py` without arguments to inspect the plan. The explicit `--stage` option checks the isolated D: root, fetches detached pinned Git checkouts, verifies both archive sizes and SHA-256 values, safely extracts into a temporary directory, then publishes the binary directory without overwriting. It never launches an engine or installs Python packages. Existing source checkouts are accepted only at the pinned commit, expected remote and without tracked changes; an existing binary directory stops staging rather than overwriting. No automatic deletion or repair. The working production path is never a target.
 
-After physical staging, separately lock/install isolated Python 3.13.7 dependencies, verify frontend and node versions, and record host compatibility. No inference until the exclusive GPU window.
+After physical staging, separately resolve the isolated Python 3.13.7 dependencies using the dedicated venv interpreter and staged pinned ComfyUI/node requirements. Inspect these inputs first; choose the official PyTorch wheel index only after checking driver compatibility. The llama.cpp CUDA DLL pin is not evidence of a matching torch requirement.
+
+Use an isolated pip dry-run with `--ignore-installed --only-binary=:all: --report` for the entire dependency set including the selected torch build. Save the report under the dedicated D: benchmark root. `lock_comfy_text_dependencies.py` converts it to sorted exact-version SHA-256 requirements, rejecting non-Windows targets, direct or yanked dependencies, source archives, unapproved hosts, mismatched wheel names, duplicate packages and missing hashes. It does not resolve or install anything.
+
+Retain the original report, requirements inputs, selected index, pip version and lock together. The lock is a receipt of one resolution, not proof of runtime compatibility. Before an authorized isolated install, obtain the exact wheel set from the approved indexes with hash checking, then use a local wheelhouse and `--no-index --require-hashes --only-binary=:all:`; run pip check afterwards. Never change the production venv. No report has yet been captured on Ferngrotto. No inference until the exclusive GPU window.
 
 ## Acceptance run (not yet executed)
 
