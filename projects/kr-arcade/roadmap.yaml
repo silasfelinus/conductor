@@ -2625,14 +2625,14 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261211T085400Z-kr-arcade-t164-final-matrix-a7c2de
     claimed_at: '2026-12-11T08:54:00Z'
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-12-11T08:54:00Z'
+    updated: '2026-12-11T08:57:00Z'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2693,6 +2693,8 @@ tasks:
       KR worker/kr-arcade-t164-ghost-6c18f4 at 8f31acd60939f21483b4e7f6d7b03d008839fc35 enters the actual first Ghost Trail level through the map, dismisses its title card normally, verifies same live engine and advancing simulation across portrait-landscape-portrait at DPR 1/2/3, stage/control bounds and backing cap, real keyboard movement after each rotation and screenshot capture. JavaScript helper parsed; real browser CI required. Partial t-164 scope.
 
       KR #7121 merged f8da2f46bd9bef0f58ed6ed7b23db955ce20ba6b; exact head 8f31acd60939f21483b4e7f6d7b03d008839fc35 passed 15 checks including Chromium cabinet-viewport job 149651288872. Real live Ghost Trail rotation and keyboard movement at DPR 1/2/3 delivered. Remaining cross-game/device acceptance; no physical device or deployment claimed.
+
+      KR worker/kr-arcade-t164-final-matrix-a7c2de at f381463224ddfe9620c33cc7e94cf579a7803c2f adds real standalone Showdown stage to browser fixture, normal title/select/VS/fight input, portrait-landscape-narrow-tablet viewport and pause/resume tests at DPR1/2/3, responsive touch-pad/button dimensions, screenshots and backing cap. Scoped four-file diff reviewed. Fresh real Chromium CI required. Existing 60 cabinet and showcase cold-open matrix retained. Memory Dungeon square grid remains separate acceptance; no physical device or literal browser zoom claim.
 
   - id: t-165
     milestone: m10
