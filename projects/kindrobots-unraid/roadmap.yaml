@@ -426,5 +426,32 @@ tasks:
   gate_reason: physical-access
   gate_rechecked: '2026-09-30'
 
+
+- id: t-023
+  milestone: m3
+  title: 'Production image build runs out of JavaScript heap intermittently on main and PRs'
+  status: ready
+  owner: null
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  acceptance: >-
+    Find why `npm run build` inside the publish-container workflow's Docker build
+    (kind_robots .github/workflows/publish-container.yml, Dockerfile NODE_OPTIONS
+    --max-old-space-size=12288 on ubuntu-latest) intermittently dies with "Ineffective
+    mark-compacts near heap limit / JavaScript heap out of memory" (exit 134). Compare
+    the runner's real memory with the configured heap, measure peak build memory, and fix
+    with the smallest reversible change (for example a heap limit the runner can actually
+    back, build-time chunking or concurrency settings, or a larger runner if already
+    authorized). Show at least five consecutive green image builds on the fix branch or
+    main. Do not skip, disable or mark the check optional, and do not change deployment
+    or publishing behavior.
+  note: >-
+    Demonstrated defect 2026-12-11 UTC. Heap out-of-memory failures on main runs
+    48782510396 and 48777433677, and on PR builds for kind_robots#7158 (failed attempt 2,
+    passed attempt 3) and #7168 (failed attempts 3 and 4, passed attempt 5). The same
+    commits pass on re-run, so the build sits at the edge of the heap limit; every PR
+    currently risks a false red check.
+  updated: '2026-12-11T20:49:16Z'
 goal: Run Kind Robots reliably on the Unraid/home infrastructure, with deployment, storage, networking, GPU services,
   and recovery procedures kept reproducible.
