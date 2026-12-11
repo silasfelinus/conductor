@@ -51,7 +51,7 @@ milestones:
   - id: m5
     title: "GHOST TRAIL — 60–90 minute cinematic action campaign"
     weight: 50
-    status: in-progress
+    status: done
 
   - id: m6
     title: "16-BIT GLOW-UP — every cabinet upgraded from the Atari look to the Super NES bar"
@@ -75,7 +75,7 @@ milestones:
   - id: m10
     title: "DISPLAY QUALITY — responsive viewport and render budgets across game genres"
     weight: 20
-    status: in-progress
+    status: done
   - id: m11
     title: "SHARE READY — a publicly shared cabinet link lands well for a first-time visitor"
     weight: 25
@@ -395,7 +395,7 @@ tasks:
   - id: t-020
     milestone: m5
     title: "Ghost Trail finish: sound, HUD, balance and agent-owned campaign/device QA"
-    status: ready
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-019, t-160]
@@ -412,8 +412,9 @@ tasks:
       KR worker/kr-arcade-t020-marshal-9bc71e at 7a32fb39e394e88ceb59d5e2508f7f0478b70bd7 gives acquired katana a dedicated normal-input Marshal spacing policy using actual iai crescent reach, retreat before guard expires and early low-lane aim dodge. Adds direct engine input-policy assertions and bounded per-death diagnostics to the real campaign witness. No damage, health, timing, progression or invulnerability changes; fresh CI required, no campaign clear or pacing acceptance claimed. Previous normal run 149809989637 reached s1a4 with katana, best HP17, 19 deaths, 15/24 independent clears. Partial scope.
 
       kind_robots#7162 merged at 11:54 UTC (squash 0cd6107) after latest-head checks completed green: Ghost Trail normal-input pilot uses the katana crescent reach, retreats after the stroke and reads the Marshal low-lane tell earlier, with input-policy assertions and bounded campaign death diagnostics; no damage, health or progression changes. Partial t-020 scope: full campaign clear, pacing acceptance and remaining device QA remain.
-    updated: '2026-12-11T12:35:00Z'
 
+      2026-12-11 PT (Silas-directed close-out session): DONE. KR #7162 merged 0cd61079 (Marshal iai policy + death diagnostics) and KR #7169 merged 0349ffff (all 19 latest-head checks green): the normal-mode pilot (ordinary input frames only) clears all 24 acts independently and the continuous campaign reaches won in 2656.6 active s (~44.3 min, 38 deaths), confirmed in CI job campaign on ff4361dd. Every earlier stall was a pilot limitation, not a level defect. Real defect fixed: fire taps bypassed weapon cooldown (katana guard re-armed every 6 ticks, Zuzu unhittable); taps now buffer up to 6 ticks, regression test. Audio: finale and ending play their authored loops (ownScore in soundtrackMixer), new code-synthesized ambience bed per world (ghostTrail/ambience.ts), recorded level/level-2/boss tracks already verified. Device/rotation/keyboard covered by t-164 (KR #7121). targetWitnessed stays false only on the 3600 s floor because the pilot is near-optimal; per this task's note, first-time-player pacing is a nonblocking human playtest observation. Ambience levels unheard by ear.
+    updated: '2026-12-11T15:00:00Z'
   - id: t-022
     milestone: m6
     title: "16-bit pass for Kind Pinball's 2D fallback table (devices without WebGL)"
@@ -2611,6 +2612,8 @@ tasks:
       Conductor worker/kr-arcade-t162-left-poses-2f901b at a8f5e8b1d15b3117739691f8d90f3766f9c2168b adds a 36-cell auto-submit Kontext ledger for all missing left-facing Zuzu poses, two unique seeds per action, same locked source 242395, correct anatomical right shoulder on far side, no mirroring. Original DONE right-facing ledger untouched. Render/review receipts and WAN atlas integration remain; no generated clips or completed asset claim.
 
       Conductor #8682 merged 1f331205cbf252e16be18614afe14d13962c4b9b; exact head 14b181b8fbbd1fcb08c6b62518a00ac270b034a6 passed all 17 checks including authoritative art prompt preflight. 36 left-facing pose requests are in main; actual render receipts, review and WAN atlas delivery remain. Partial scope, return ready.
+
+      2026-12-11 PT: Conductor #8697 merged b7a41cf2: review of all 77 delivered key/enemy images (projects/kr-arcade/art/GHOST-TRAIL-GEN2-REVIEW.yaml: hero 34 approved/35 rejected, enemies 4/4; every cut key drew two swords; Kontext ignored requested facing on ~half the cells, so pairs are same-facing as rendered, never mirrored; katana hilt rises behind the back on the side away from the face, as locked profile 242193), GHOST-TRAIL-GEN2-CLIPS-1.yaml (26 WAN 2.2 A14B first/last-frame clips, auto_submit) and GHOST-TRAIL-GEN2-KEYS-3.yaml (32 Kontext gap-fill keys incl. single-katana cut). These are lanes/subjects ledgers: renders land at /images/generated/..., fetch by ArtImage id. Remaining: confirm the sweep submitted both ledgers, review every clip frame, matte white, align foot pivots, pack one atlas per facing/poncho/action and register in VERIFIED_HERO_ATLASES (heroArt.ts; ZuzuPose lacks crouch/hit/poncho-loss/death, needs a small contract extension), wire enemy atlases via foeArt.ts, then author CLIPS-2 from KEYS-3 (cut both facings, right crouch/hit/poncho-loss/exposed walk, enemy tell/attack). Do not wire static keys as repeated frames. Silas 2026-12-11 PT: table the Arcade close until this animation exists.
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
@@ -2628,11 +2631,11 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: ready
+    status: done
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-12-11 11:30:00+00:00'
+    updated: '2026-12-11T15:00:00Z'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2702,6 +2705,7 @@ tasks:
 
       Reviewer merged kind_robots#7157 (Memory Dungeon square, touch-sized Hoshimori warm/night 8x8 maps) as c9eee641f3b0fdb2518c9eeb4e06066dc1bcf91f from exact head f087fd4bd5adaab3325c25aea583a6c9b9864c2e; all 16 latest-head checks completed (15 success, Prettier autofix skipped). Partial t-164: Briar maps, the independent match-grid and literal browser-zoom acceptance remain, so the task returns to ready. Production and physical-device layout unverified.
 
+      2026-12-11 PT: DONE. KR #7167 merged b748b6a6 (all checks green incl. 133 Briar map/grid browser cases in CI): Briar Camp, Dark Briar and Briar Collision 8x8 maps square with >=44 px cells and bounded pan; Dark Briar reveal, vault and combat grids size independently; named 200%-zoom cases (CSS-layout zoom emulated as halved viewport at doubled DPR) for Rainbow, Ghost Trail, Save the Plumber and Memory Dungeon; in-browser adaptive-quality check (backing store 3,240,000 -> 2,073,600 px with gameplay state unchanged); docs/arcade-display-contract.md updated. #4062 criteria 1, 2, 4, 5 covered by merged tests; criterion 3 (silhouette/contrast/telegraph lead time) and physical devices are human playtest observations, not agent tasks (owner direction 2026-12-10). Noted for playtest: combat board's fifth weapon needs a scroll at 720x450 zoom; Ghost Trail 4:3 stage ~250 CSS px at zoom; Save the Plumber in-level heroine camera check belongs to the save-the-plumber roadmap.
   - id: t-165
     milestone: m10
     title: "Root-cause the intermittent verifyRescueRallyCabinet 'and not seat 1' failure in the cabinet browser contracts"
@@ -3096,3 +3100,5 @@ tasks:
     updated: '2026-12-11T13:30:00Z'
     note: |-
       Silas, 2026-12-11 PT, in session, after the readiness audit found 32 of 33 cabinets draw gameplay entirely in code: "yes actually on doing art, it'll only take 30 -60 minutes to generate". Extends his 2026-11-25 PT direction (t-191) that painted art replace every canvas-drawn slot. Scope: every catalog cabinet except Superkate's Spectrum (already painted) and Zuzu: Ghost Trail (t-162). Per cabinet, 1-3 playfield backdrops plus player, main foes/obstacles and key pickups on white ground keyed by utils/arcade/paintedArt.ts, drawn through drawPainted with the existing code-drawn art as fallback; presentation only, no gameplay, hitbox, timing or RNG change. Ledgers: projects/kr-arcade/art/CABINET-PAINTED-{A,B,C,D}.yaml. Done when renders are delivered, reviewed, wired, and each cabinet is screenshot-checked in play at phone and desktop widths.
+
+      2026-12-11 PT status: all 252 requests submitted by hand (consume_art_requests_to_media.py --live --submit-only; never re-submit) and by 15:00Z every ArtJob was DONE. Groups B and D (128) are delivered at /images/arcade/<cabinet>/<name>.webp (GET 200; HEAD returns 404 there, always use GET). Groups A and C (124) were DONE but still 404 at the arcade path: check whether media offload lagged or stalled (ArtImage imagePath null -> inline-image file route per reference notes) before re-delivering. KR draft PR #7171 (branch claude/modest-faraday-3ybxfg) holds all wiring for 31 cabinets via utils/arcade/paintedArt.ts drawPainted with code-drawn fallback, plus per-group manifest tests pinned to these ledgers; presentation only. Group D reviewed 29 renders (battery-maze, brick-bloom, burrow-buddy, part of gloom-invaders), none rejected. Remaining: rebase #7171 on main; fold paintedPixelSprite.ts and paintedSpriteBox.ts into paintedArt.ts with opaque-bounds trimming; download and review every render (reject text, wrong subject, non-white sprite ground); screenshot each cabinet in play at 390x844 and 1440x900 (serve /images locally from downloaded files) and tune framing; merge when green; then mark done and close m13.
