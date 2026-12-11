@@ -2376,10 +2376,8 @@ tasks:
 - id: t-143
   milestone: m6
   title: "Viewport-first sweep of public games and interactive play surfaces"
-  status: review
+  status: ready
   owner: worker
-  claimed_by: 20261127T232600Z-interface-vision-t143-fc81b7
-  claimed_at: '2026-11-27T23:26:00Z'
   passes: 0
   stakes: reversible
   note: |-
@@ -2411,7 +2409,11 @@ tasks:
     pr-medic 2026-11-24: kind_robots#5726 (tablet-rotation shared-shell width fix + WebKit rotation audit) was red on Contract shard 2/4 because verifyWorkflowPaths flagged the runtime screenshot dir audit-shots/tablet-rotation; allowlisted it (commit 2833dff5), all checks green, squash-merged as f2ad46aa. Partial t-143 per the PR handoff; released to ready. Real-iPad / post-deploy WebKit geometry proof still outstanding.
 
     Scoped tablet regression follow-up: Kind Robots commit a453e852 adds measured live viewport width with rotation settling, shared shell/root sizing and regression assertions for stale dimensions. Prior production WebKit audit passed despite physical iPad report. Return to ready after scoped merge; physical-device verification outstanding.
-  updated: '2026-11-27T23:30:00Z'
+
+    2026-12-11 reconcile: tablet viewport follow-up a453e852 is an ancestor of Kind Robots
+    main. Stale review released; physical-device verification and remaining play-surface
+    sweep stay open.
+  updated: '2026-12-11T06:52:48Z'
 
 - id: t-144
   milestone: m6
