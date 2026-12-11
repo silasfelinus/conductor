@@ -1172,18 +1172,17 @@ tasks:
   - id: t-054
     milestone: m6
     title: "Gen-2 4-4: Big Top Rigging"
-    status: review
-    claimed_by: 2026-12-10T235300Z-plumber-rigging-8d13bc
-    claimed_at: '2026-12-10T23:53:00Z'
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
       Canonical beat sheet: GEN2-WORLDS.md 4-4; new authored course, not a reused placeholder. 4-4 Big Top Rigging (level, new, vertical, 4.5 min). Subvert trampolines: Ballast Boots kill a bounce, so she switches between heavy and light while climbing the tent. Mid: the trapeze platform. Sub: inside a tent pole. Secret: the Gear is on the high wire. Wildwater, "Tent Collapse": the canvas drops into one huge trampoline sheet. Test: trapeze swings timed to a chime. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
       KR branch worker/save-the-plumber-t054-rigging-8d13bc at b27f17e0332f283a358f6d0c8fe1f5dfbeb58be7 introduces node-bound Big Top Rigging (4-4, course code 4-rigging), five ascending tiers, four Ballast-sensitive trampolines, light-power vials and midpoint checkpoint. Ballast Boots suppress bounce only for marked springs, visible heavy/light cue. Real-input regression collects boots, walks across trampoline, switches to lighter power, bounces and lands on next tier. CI pending; remaining full connected clear, trapeze, pole subroom, high-wire Gear, Tent Collapse, pacing, art/device evidence.
-    updated: '2026-12-10T23:55:00Z'
+
+      Owner-directed review takeover: kind_robots#7111 merged 3960437b4b44af7bb3e3e8595cee815e49b7457b from exact head faa63f459d4f39326e75d160f724660d76b31f78; all 13 workflows and 18 checks passed, optional autofix skipped. Maker run 48683305353 job 149639511534 passed the real-input heavy/light trampoline and first-tier ascent regression. Worker branch absent after merge. Partial foundation only; full connected ascent, trapeze, tent pole subroom, high-wire Gear, Tent Collapse, timed test, pacing, delivered art and device evidence remain. Return to ready, not done.
+    updated: '2026-12-11T01:12:00Z'
 
   - id: t-055
     milestone: m6
