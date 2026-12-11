@@ -764,7 +764,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: ready
+    status: claimed
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -819,7 +819,10 @@ tasks:
       KR worker/deepheart-t047-29b6c4f8 at f55ce47781daa6f6f486234719fa4db99506c982 adds a one-gold finite non-gear merchant discount for lowest-renown crews at least four renown behind in new v6 previews. Preserves existing gear and basic prices, equal standings, old snapshots, finite stock, and payment rules. Regression covers threshold, leading crew, basic prices, legacy, actual purchase and no free renown. CI and four-format balance rerun pending; partial t-047. No deployment authorized.
 
       KR #7115 merged d8c697b6dc0339fff2b0cefa5c1218feab4af8ad at exact head ff4390c1c5b0a1b47f898fe723b63fc8aa758600, 21 successful checks including prune and security, one skipped autofix; branch absent. Matrix 48681541116 (1680 matches): A/B/C/D all-field max win 82.92/72.92/76.25/75%, gear 47.5/60.42/76.25/54.17%, dead combat 18.38/15.71/16.21/17.97%, King 52.62/55.48/55/49.76%, margin .439/.466/.450/.443. Competitive-only max 74.375/59.375/66.875/62.5%, gear 26.25/44.375/66.875/33.75%, margin .265/.263/.304/.268, dead combat 14.93/11.39/9.89/14.03%, meaningful 98.81/99.08/99.96/98.91%. Small discount did not materially improve balance. Keep original targets; next isolate score-leader advantage in actual format A, rather than more tiny price changes. No deployment verified.
-    updated: '2026-12-11T00:55:00Z'
+    updated: '2026-12-11T00:57:00Z'
+    owner: worker
+    claimed_by: 20261211T005700Z-deepheart-t047-72c1f9a4
+    claimed_at: '2026-12-11T00:57:00Z'
 
   - id: t-048
     milestone: m8
