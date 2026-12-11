@@ -92,6 +92,8 @@ if (Test-Path (Join-Path $root 'venv\.kr-comfy-text-install-receipt.json')) {
   } | Out-Null
 }
 
-Native 'comfy text preflight (file presence)' { & $Python (Join-Path $ops 'comfy_text_preflight.py') } | Out-Null
+# Informational: preflight exits non-zero until step 3 creates D:\language-models\gguf.
+Log "`n===== comfy text preflight (file presence; gguf_directory appears after step 3) ====="
+Log ((& $Python (Join-Path $ops 'comfy_text_preflight.py') 2>&1 | ForEach-Object { "$_" }) | Out-String)
 Log "`nDONE. Nothing was launched. Receipt: $receipt"
 Write-Host "`nReceipt: $receipt"

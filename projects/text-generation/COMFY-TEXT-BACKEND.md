@@ -61,3 +61,15 @@ The exact upstream core and node `requirements.txt` files were checked at the pi
 ## Verified offline installation
 
 `install_comfy_text_dependencies.py dependency-resolution-<id>` is read-only planning: it revalidates pinned requirement inputs, resolution report, saved lock, every wheel digest, expanded size, and isolated interpreter. Explicit `--install` requires a fresh dedicated venv, disk reserve, no earlier installation attempt, and an authorized local setup window. It uses `--no-index --no-deps --require-hashes --only-binary=:all:` and the verified wheelhouse; `pip check` and exact package inventory must pass before a receipt is written. Failed attempts retain an exclusive marker rather than silently repairing or overwriting the environment. No engine is imported, launched or GPU-tested. No actual host install receipt yet.
+
+## Owner-run staging and install receipt (2026-12-11)
+
+Owner ran `TextGen-2-StageComfyText.ps1` on Ferngrotto, receipt `D:\text-generation-receipts\t012-stage-20261211T220050Z.txt`. Python 3.13.7 was installed per-user from the official python.org installer first.
+
+- Pinned ComfyUI 0.41.0 source, comfyui-llamacpp 0.4.0 node and the llama.cpp b9957 CUDA 13.3 binaries are staged under `D:\comfy-text-benchmark`. Dedicated venv at `D:\comfy-text-benchmark\venv`.
+- Resolution `dependency-resolution-zm_3y5cj`, torch 2.15.0+cu132 and torchvision 0.29.2+cu132 from the official PyTorch index. The first attempt stopped safely because PyTorch now serves its wheels from `download-r2.pytorch.org`; conductor#8709 allowed that exact official host.
+- Lock SHA-256 `12942fa49ddf6d88aaddc074d28573bace57a5e24bad9e8fe1e65f45cbb2388d`: 87 wheels, 2,872,359,519 verified bytes (4,427,815,008 expanded).
+- Offline `--no-index --no-deps --require-hashes` install: all 87 packages, `pip check` "No broken requirements found", exact inventory verified, receipt written with `engine_launch_authorized: false` and `gpu_tested: false`.
+- Preflight: ComfyUI, isolated Python, custom node and llama-server present; `D:\language-models\gguf` is not created until the t-013 downloads. No engine was launched; live ComfyUI, PM2 and the GPU were untouched.
+
+Remaining t-012 acceptance: the [acceptance run](#acceptance-run-not-yet-executed) with a verified GGUF in an authorized exclusive window (text, structured JSON, verified release and return to art).
