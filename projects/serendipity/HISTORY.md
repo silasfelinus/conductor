@@ -78,3 +78,65 @@ Optional output-only Windows audio endpoint adapter implemented for local speech
 
 Voice PR #37 merged at 9dbd2677b956e1adf30552b9d89653f09a28814b; all four exact-head checks passed. Optional selected Windows render endpoint speech/music implementation and privacy/gain tests delivered. Actual compatible Echo availability, pairing, playback and acoustic testing remain optional physical playtest evidence, not blocking core installation. No Alexa input, cloud service or host change.
 <!-- note:end t-023 -->
+
+## t-019 — Implement authenticated private task workflows
+
+<!-- note:begin t-019 -->
+The authenticated local transport and project read/draft adapter are already merged. Private task reads and explicit confirmations do not require text inference. Keep this workflow deterministic and independent of the unfinished TextJob scheduler; t-018 retains all local text integration requirements.
+
+Partial implementation: JWT-only account-owned bounded Todo read endpoint, no admin-wide access or delegated/service keys, explicit private/no-store, source contract checks and documentation. Kind Robots commit a1348171c5c830afe3fc13a3861c86a073921e65. CI pending. Native session binding, private transcript isolation and confirmed idempotent writes remain; return to ready after merge.
+
+Kind Robots PR #7118 merged at 3e48c37221884ad45edaa854da8767d6c13bed05; all required exact-head checks passed, conditional autofix skipped. Private JWT-only agent queue retrieval with Worker priority order delivered. Owner clarification merged via Conductor #8666. Native account binding, private response isolation and confirmed idempotent work order creation remain.
+
+Partial implementation: native Windows account-bound private agent queue reads, fixed HTTPS endpoint, in-memory JWT, exact read-intent routing without relay publication, generic spoken acknowledgement, disconnect and mismatch handling, mocked protocol tests. Voice commit 8a9813d5a709ad79fc5503e3fdb228cfa3e20b5d. CI pending; durable work-order creation, batch/deduplication and confirmation remain. Return to ready after green merge.
+
+Voice PR #35 merged at 94c8d3b5cd2be236de10f3dedbd1a6ec0b656de2; all four checks passed. Native private account-bound queue read delivered. Durable agent Todo creation, confirmation, deduplication and Family/ADMIN web integration remain.
+
+Partial implementation: additive nullable unique request key and batch hash on existing Todo model, atomic confirmed batch creation with requester ownership, deduplicated receipts, narrowly tagged administrator Worker read/completion APIs, archive preservation and CI contract tests. Kind Robots commit b084d123ddcef253254afcdf8dd763b561ea92ec. Dispatch creation defaults disabled until Worker scripts are integrated and verified. Schema-affecting; no migration executed. CI pending. Return to ready after merge.
+
+Kind Robots PR #7133 merged at cef1349d3b57364756c3d30894204919f3a33930; all required exact-head checks passed including disposable MariaDB migration replay, production image build and contract shards. Dispatch remains disabled by default; Worker script integration, UI submission and command mappings remain. Production migration and deployment not verified.
+
+Partial implementation: existing Worker fetch/complete scripts integrate the narrowly scoped Serendipity dispatch API, preserve requester attribution, deduplicate and prioritize combined queue, verify completion receipts and avoid credential redirects or ambiguous write retries. Mocked tests and Worker instructions included. Commit c9241c7123b6552cafcbd37a12533ed14e56c7e4. CI pending. Front-end submission, command mapping and live dispatch verification remain.
+
+Conductor PR #8675 merged at 7b0c5df1e0f47e7a9e6b37c35e8697f705afc3b5; all 21 exact-head checks passed. Worker pickup and completion wrappers delivered. Web/native submission, command mappings and live verification remain.
+
+Partial implementation: native explicit delegate command, private draft, confirmation, account-bound HTTPS submission and same-batch retry, receipt validation and mocked tests. Voice commit 718b9a277cbecf005093e81e19b813d6bbb85993. CI pending. Persistent custom command mappings and live dispatch verification remain.
+
+silasfelinus/serendipity-voice PR #36 merged at bebc31be70d807ceb17b749cdb74aed802b70d27; exact-head required checks passed. Native confirmed voice delegation and same-request retry delivered. Persistent command mappings and live verification remain.
+
+Account-owned persistent command registry, allowlisted mappings, JWT Family/Admin read/save, explicit run routing and Projects command editor implemented in Kind Robots commit fe3177298f449831bd0793ee144d99c86976d284. Additive table migration and DB-free contract coverage included. CI pending. Native alias resolution and live verification remain. Saving a command does not execute or queue work.
+
+Reviewer merged kind_robots#7158 (squash fe3f216) after all latest-head checks completed green: account-owned Serendipity command mappings (additive SerendipityCommand table migration, no data change), Family/Admin JWT read/save APIs with an action allowlist and 100-entry limit, and a Projects Commands panel; saving never executes an action. Partial t-019 scope: native alias resolution and live API/visual verification remain.
+
+Partial implementation on silasfelinus/serendipity-voice branch claude/ecstatic-wright-6b5hvd (0ba1c2f): native Windows resolution of "Serendipity: run <phrase>" against a fresh read of the connected account's Kind Robots command registry (fixed HTTPS endpoint, same JWT and account binding, allowlisted actions, unique phrases, at most 100), routing to the private agent queue, a reviewed delegate draft requiring explicit confirmation, or the matching local relay command (leased when spoken). Unknown, invalid or unreadable aliases are reported and never sent to the relay; foreign-account or denied reads disconnect. Compiled with .NET 10 (Windows targeting, 0 warnings) and new alias/registry checks run green in a Linux harness; full Windows test suite runs in desktop CI. Live API and device verification remain for t-022. After merge mark done if no t-019 scope remains.
+
+silasfelinus/serendipity-voice#39 merged (squash 6583816) after all four latest-head checks including the Windows test suite completed green. Native "Serendipity: run <phrase>" now resolves the connected account's saved commands over the fixed HTTPS endpoint with account binding and receipt validation; unknown aliases never reach the relay. With the earlier merged account-bound queue reads, confirmed idempotent work orders, Worker pickup/completion wrappers, web and native delegation and the account command registry (kind_robots#7158), the t-019 scope is complete. Live API and device evidence belongs to t-022.
+<!-- note:end t-019 -->
+
+## t-020 — Restore private Family Projects Serendipity workspace
+
+<!-- note:begin t-020 -->
+Restored active Admin placement and updated Windows-first Voice Lab, browser bridge fixed to loopback with session-only credential, authenticated polling, boot-aware cursor baselines, retry and disconnect guards. Kind Robots commit 52cd7812341fadb05b540762a64c49bcde0b8001. Route and transport contract assertions updated. CI and real Windows-browser layout/connection verification pending; projection presentation fields not changed by this partial implementation.
+
+Kind Robots PR #7081 merged at 44cf62a1e5c4b9663f449e775c6c530aa5adfd84; all required exact-head checks passed, conditional Prettier autofix skipped. Admin route and authenticated loopback bridge delivered. Project presentation and actual browser connection/auth/viewport evidence remain; return partial task to ready.
+
+Canonical Kind Robots Project placement, exact-identity admin repair via existing Project API, updated Voice Lab adapter labels and bounded console panels implemented in 9fb1d2b2d737e4eb107fbd4ba5f4115945037a9c. CI pending. KR_API_TOKEN absent; live Project row and physical browser/auth/viewport verification remain unverified.
+
+Kind Robots PR #7108 merged at 2f48d8595f45f4632c255173b65ea4226933561e; all required exact-head checks passed, conditional autofix skipped. Project placement and compact console implemented; live Project row and physical browser checks remain.
+
+Owner-directed Projects placement with Family/Admin permission, signed-in account identity and private queue panel, independent optional Windows connection, and command draft editor. Kind Robots commit 73dcbf861f532fe3f823f8d040253deea1c6d94a. CI pending. Durable work-order creation, command mapping and explicit Family-to-Worker dispatch remain; draft editor is not a write path.
+
+Kind Robots PR #7127 merged at 24a835550b82e93f0a0b56efe2a6a342a8d8db84; all required exact-head checks passed, conditional autofix skipped. Projects Family/Admin workspace, signed-in requester queue and optional device link delivered. Durable command mapping, creation and Family worker pickup remain, plus live verification.
+
+Partial implementation: Projects browser batch editor and explicit delegate command, account-scoped confirmed submission, frozen retry identity, receipt validation and server dispatch availability flag. Kind Robots commit 5d7b6db7fb78ce500a94b9c44b9f738337f8d60d. CI pending. Persistent custom command mappings, native submission and live dispatch/device/viewport verification remain. No live data or settings changed.
+
+silasfelinus/kind_robots PR #7147 merged at 7344a96681ca46df2849747f8762e6d5e5226407; exact-head required checks passed. Projects confirmed work-order editor and receipt validation delivered. Persistent command mappings and live verification remain.
+
+Partial dual-input implementation: authenticated relay-owned exclusive microphone lease, monotonic expiry, acquire/renew/release, guarded recognized command route, explicit approved-origin private-network preflight, contention and expiry tests. Voice commit a8d4065a6c45375b97513ec072ac41f0b29413e8. CI pending. Browser and native capture integration, desktop toggle, native alias lookup and live verification remain. Protocol foundation alone does not prevent legacy client capture.
+
+Reviewer merged silasfelinus/serendipity-voice#38 (squash c234514) after all four latest-head checks completed green: relay-owned exclusive expiring microphone lease (acquire/renew/release, monotonic 15 s TTL, 409 contention, no takeover, owner re-check inside replay guard, private-network preflight for approved origins) and native Windows capture/wake adoption with 4 s heartbeat and fail-closed stop. Partial t-020 scope: browser capture adoption of the lease, optional Family/Admin desktop microphone toggle in Serendipity settings, and live browser/device/viewport verification remain.
+
+Partial implementation on kind_robots branch claude/ecstatic-wright-6b5hvd (4374603e): optional per-account Family/Admin desktop microphone button in Serendipity settings, explicit start/pause, browser adoption of the relay-owned microphone lease (acquire before capture, 4 s renew, local expiry, no takeover, release after recognition including after disconnect), on-device-only Web Speech (processLocally, no cloud fallback), recognized relay effects only via the leased speech route, fail-closed on hidden tab, disconnect, restart and account change. Verified with a contract test, full vue-tsc (0 errors), template compile and a headless Chromium run against the real merged serendipity-voice relay with fake on-device recognition, plus phone/tablet/desktop layouts without overflow. Physical microphone, real browser on-device speech and Ferngrotto verification remain for t-022. Return to ready after merge if any t-020 scope remains; otherwise done.
+
+kind_robots#7168 merged (squash 580ab95) after all latest-head checks completed green (production image build passed on re-run after repo-wide heap OOM flakes also seen on main). Delivered the optional per-account Family/Admin desktop microphone button, explicit start/pause, on-device-only browser speech, browser adoption of the relay-owned lease merged in serendipity-voice#38 (native adoption included there), fail-closed handling and docs. Together with earlier merged Projects placement, account identity, private queue, command editor and auth work, the t-020 scope is complete. Headless checks covered navigation, auth, lease contention and phone/tablet/desktop layout; physical microphone, browser permission denial and Ferngrotto evidence are t-022 acceptance items.
+<!-- note:end t-020 -->
