@@ -1284,3 +1284,15 @@ Visitor homepage source and contract changes opened as silasfelinus/kind_robots#
 
 Confirmed silasfelinus/kind_robots#5244 merged into main at 31d9a622fabef0491738bdf1387e0dee924851f9 on 2026-11-16T09:06:31Z. All eight required PR workflows completed successfully: Playbook Slices Gameplay 43835263395; TypeScript 43835263347; Project Architecture 43835263354; Schema Migration Parity 43835263362; Layout Contract 43835263566; Fast Changed-File Formatting 43835263538; Navigation Consolidation 43835263519; Contract Tests 43835263371. The original huge Crystal Street promo is replaced by the single-row malaria mission and game-led showcase, including painted Elevator art and real cabinet covers in Arcade. New cinematic artwork is NOT yet rendered/curated and remains tracked under separate task interface-vision/t-156. No self-hosted deploy or post-deploy visual verification claimed.
 <!-- note:end t-155 -->
+
+## t-149 — Consolidate World of Zuzu games into Play and feature direct homepage destinations
+
+<!-- note:begin t-149 -->
+Direct request from Silas on 2026-10-20 PT: retire the separate Zuzu channel and world-hub homepage link, move its game tabs to Play without changing permission boundaries, and show independent homepage cards for Emperor of Dust, Zuzu Pinball, Zuzu Shifting Lands, Zuzu Gamebook and Ecotone. Preserve public game routes, the admin-only Zuzu Lair preview, artwork and tutorial/route contracts. Code work: silasfelinus/kind_robots branch worker/interface-vision-t105-zuzu-play-20261020-74ae.
+
+Silas-directed navigation consolidation implemented on worker/interface-vision-t105-zuzu-play-20261020-74ae in Kind Robots. Direct homepage links for Emperor of Dust, Zuzu Pinball, Shifting Lands, Gamebook, and Ecotone, Zuzu tabs now under Play, removed dedicated Zuzu channel, retained admin-only Lair access, and updated navigation tests. PR/CI follow.
+
+2026-12-11 reconcile: Kind Robots #3916 merged 2026-10-20 as f3a714fa (individual
+Zuzu/Ecotone homepage cards, Zuzu tabs under Play, channel retired, admin Lair kept).
+Full Silas-directed scope delivered; stale review state closed.
+<!-- note:end t-149 -->

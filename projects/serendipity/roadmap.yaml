@@ -160,11 +160,8 @@ tasks:
 - id: t-019
   milestone: m8
   title: "Implement authenticated private task workflows"
-  status: review
-  owner: worker
-  claimed_by: 20261211-serendipity-t019-f7c289
-  claimed_at: '2026-12-11T04:39:09.528Z'
-  updated: '2026-12-11T04:41:33.337Z'
+  status: ready
+  updated: '2026-12-11T07:05:10.524Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -184,6 +181,8 @@ tasks:
     Voice PR #35 merged at 94c8d3b5cd2be236de10f3dedbd1a6ec0b656de2; all four checks passed. Native private account-bound queue read delivered. Durable agent Todo creation, confirmation, deduplication and Family/ADMIN web integration remain.
 
     Partial implementation: additive nullable unique request key and batch hash on existing Todo model, atomic confirmed batch creation with requester ownership, deduplicated receipts, narrowly tagged administrator Worker read/completion APIs, archive preservation and CI contract tests. Kind Robots commit b084d123ddcef253254afcdf8dd763b561ea92ec. Dispatch creation defaults disabled until Worker scripts are integrated and verified. Schema-affecting; no migration executed. CI pending. Return to ready after merge.
+
+    Kind Robots PR #7133 merged at cef1349d3b57364756c3d30894204919f3a33930; all required exact-head checks passed including disposable MariaDB migration replay, production image build and contract shards. Dispatch remains disabled by default; Worker script integration, UI submission and command mappings remain. Production migration and deployment not verified.
 
 - id: t-020
   milestone: m8
