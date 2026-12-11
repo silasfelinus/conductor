@@ -898,8 +898,8 @@ tasks:
   - id: t-056
     milestone: m7
     title: "Expand, balance and deliver unique expedition artwork"
-    status: ready
-    updated: '2026-12-10T20:55:00Z'
+    status: done
+    updated: '2026-12-11T02:51:28Z'
     stakes: reversible
     passes: 0
     depends_on: [t-054]
@@ -911,7 +911,18 @@ tasks:
       Owner screenshot 2026-12-08 shows four blank Grand Tour destination cards: The Diplomatic Temperature Incident (262338), The Twelve-Hour Apology (262352), Mandatory Fun (277072), and The Uninvited Regent (276978). All have catalog IDs; browser tests stub onboardingArt and alienArtwork as empty and allow pixel substitutions. Reopened by owner direction. Audit all 129 real card sources including actual decoded images, repair failed delivery without widening access, and add strict browser regression coverage. No closure on metadata counts or sample URLs.
 
       Partial. kind_robots#7086 merged at 5c85dffbb81d616cd1633dc2a066a5003912891f: the blank Grand Tour destination cards were a CSS stacking bug (painting drawn behind the opaque card), now fixed. Adds a strict fixture regression, a live board audit job and simulation guards. Confirm the live audit reports 53/53 painted after deploy; the broader expand/balance scope stays open.
+
+      2026-12-11 PT verified on production: root cause of the blank Grand Tour cards was CSS
+      stacking (art painted behind the card background), fixed in kr#7086. Live board audit
+      after deploy: 53/53 destination cards visibly painted (Space Couch art-delivery workflow
+      board job, run of 2026-12-11 01:15 UTC). auditSpaceCouchCardDelivery.ts against
+      production: 129/129 real card images decoded. All 10 Grand Tour planets have dedicated
+      curated paintings (kr#7103, kr#7117; ArtImages 288496, 288501-288509 minus rejected
+      288509, plus 288580). Deck expansion and balance from #6771/#6802 locked by
+      verifySpaceCouchGrandTour assertions. Open design question only (not build work): CPU
+      couches never exceed 3 of 5 seats.
     playtest_iteration: true
+    implementation_pr: 'silasfelinus/kind_robots#7086'
 
   - id: t-057
     milestone: m7
