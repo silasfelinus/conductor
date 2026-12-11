@@ -314,11 +314,11 @@ tasks:
   - id: t-020
     milestone: m6
     title: "Deliver and bind all art and audio"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261211T023929661Z-checkmate-chaos-t020-8ac4f3e2
     claimed_at: '2026-12-11T02:39:29.661Z'
-    updated: '2026-12-11T02:39:29.661Z'
+    updated: '2026-12-11T02:42:28.594Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-018, t-019]
@@ -344,6 +344,8 @@ tasks:
       Kind Robots head 9d84a43546ed0ef664a03dcec1fcd2809227f625 adds a main-only read-only production media workflow using the existing CI credential, signed thumbnail manifest, exact runtime path list, bounded decode and dimension validation, and public atlas evidence. PR fixture validates source restrictions and corrupt/undersized image handling without credentials. No production data changes or visibility changes. Return ready after merge until live delivery, exact workspace derivative sizes and visual atlas composition are verified.
 
       Kind Robots #7113 merged at 7a9f4ea7f56ce24bb30f48776acf6cb9d15df676; 14 latest-head non-skipped checks including media fixture and contract verifiers passed on d70b3f16c58f176b69428c3fae5aac7329824943. Live production audit now triggered on main. Return ready for production decode, exact workspace derivatives and visual atlas acceptance; no production writes or visibility changes.
+
+      Production audit 48686311396 completed 224/224 decoded; artifact 16473404738 confirmed old workspace thumbnail dimensions and an ambiguous Ashen black rook. KR head d4b92f00ebe8575c1659120078f249a4f57db2ea implements exact private workspace derivatives at 256x256, 512x768, 1280x720 from original receipts, separately signed fixed variant endpoints, cache separation, and exact audit fixtures. No public visibility changes or production writes. Return ready after green merge for live dimension acceptance and Ashen replacement art.
   - id: t-021
     milestone: m6
     title: "Full adversarial game and device QA"
