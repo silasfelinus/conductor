@@ -6,7 +6,7 @@ import pytest
 
 HOME = Path(__file__).resolve().parents[1] / "ops/home-server"
 sys.path.insert(0, str(HOME))
-from lock_comfy_text_dependencies import lock_report  # noqa: E402
+from lock_comfy_text_dependencies import lock_report, wheel_filename  # noqa: E402
 
 
 def entry(name, version, filename, host="files.pythonhosted.org"):
@@ -117,3 +117,15 @@ def test_stable_abi_accepted(report):
         "https://files.pythonhosted.org/comfyui_frontend_package-1.2.3-cp39-abi3-win_amd64.whl"
     )
     assert "comfyui-frontend-package==1.2.3" in lock_report(report)
+
+
+def test_official_pytorch_r2_cdn_host_is_accepted():
+    url = ("https://download-r2.pytorch.org/whl/cu132/"
+           "torch-2.15.0%2Bcu132-cp313-cp313-win_amd64.whl")
+    assert wheel_filename(url)[0] == "torch"
+
+
+def test_lookalike_pytorch_host_is_rejected():
+    with pytest.raises(ValueError):
+        wheel_filename("https://download-r2.pytorch.org.evil.example/"
+                       "torch-2.15.0%2Bcu132-cp313-cp313-win_amd64.whl")

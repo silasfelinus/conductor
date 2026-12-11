@@ -9,7 +9,10 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 PYTHON_VERSION = "3.13.7"
-ALLOWED_HOSTS = {"files.pythonhosted.org", "download.pytorch.org"}
+# The official PyTorch index (download.pytorch.org/whl/...) links its wheel
+# files to its own R2 CDN host, observed for torch 2.15.0+cu132 on 2026-12-11.
+PYTORCH_HOSTS = {"download.pytorch.org", "download-r2.pytorch.org"}
+ALLOWED_HOSTS = {"files.pythonhosted.org", *PYTORCH_HOSTS}
 PACKAGE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*\Z")
 VERSION = re.compile(r"[0-9][A-Za-z0-9.!+_-]*\Z")
 SHA256 = re.compile(r"[a-f0-9]{64}\Z")
