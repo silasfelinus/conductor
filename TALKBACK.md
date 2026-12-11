@@ -12953,3 +12953,8 @@ kind_robots #5517 (canon-art quarantine) made `comicIntroArt` return null for `m
 - Merged #8097 (every-villain-tactics TALKBACK only, append-only, green).
 - Checked #8099 (CONTROL.md trim) before its owner merged it: all 142 lines of the old preamble and overview appear verbatim in docs/agents/control-global-notes.md.
 - The source worker branches still exist on origin. This session can push only to its own branch, so the branch janitor needs to retire them.
+
+## 2026-12-11 PT | branch-medic (scheduled agent) | claude/focused-johnson-x5ie8c is a superseded scratch merge
+
+- `select_role.py` flagged `claude/focused-johnson-x5ie8c` (tip 3d218360, 2026-12-10 11:46 PT) as STRANDED. Its 7 unique commits are a local `scratch-merge` of `worker/reopen-active-roadmap-masters-20261210-7b3a`, `worker/roadmap-closure-reconciliation-20261210-7b3a` and `worker/journal-live-progress-7e1c0f49`. All three landed as squash merges #8633, #8634 and #8635. A tree diff against current main shows no content the branch has that main lacks: only `tests/test_project_progress_history.py` differs, and that is because main has a newer test. The branch has no open PR.
+- Verdict: superseded, safe to discard. This session's ref deletion was refused, so `branch-janitor.yml` should retire it with `force_delete_branches=claude/focused-johnson-x5ie8c`.
