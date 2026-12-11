@@ -372,8 +372,8 @@ tasks:
 - id: t-014
   milestone: m4
   title: Implement offline safe benchmark GPU handoff harness
-  status: ready
-  owner: null
+  status: claimed
+  owner: worker
   passes: 0
   stakes: reversible
   gate_human: false
@@ -381,6 +381,9 @@ tasks:
   - t-011
   acceptance: >-
     Use one exclusive GPU owner, wait for current art job to finish, unload/verify memory and restore art after each bounded test. Include fail-safe timeout, no direct chat bypass, record peak VRAM/RAM, timings and errors. Deliver dry-run and mock tests without real production writes. Actual host execution is disabled until t-010 and t-012 are done, t-013 verified, and an exclusive maintenance window is authorized; t-015 retains those dependencies and verifies live handoffs.
+  claimed_by: 20261211T1230Z-tg-t014-harness-2436
+  claimed_at: '2026-12-11T11:54:01Z'
+  updated: '2026-12-11T11:54:01Z'
 
 - id: t-015
   milestone: m4
