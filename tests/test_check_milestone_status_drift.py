@@ -208,6 +208,61 @@ def test_recurring_tasks_dont_count_against_a_done_milestone(tmp_path):
     assert result["findings"] == []
 
 
+def test_cancelled_tasks_dont_count_against_a_done_milestone(tmp_path):
+    """Cancelled tasks are terminal (audit_roadmaps.py TERMINAL) -- they must not
+    hold a done milestone open."""
+    write_roadmap(
+        tmp_path,
+        "deepheart",
+        """\
+        milestones:
+          - id: m4
+            title: "Shipped"
+            status: done
+        tasks:
+          - id: t-001
+            milestone: m4
+            status: done
+          - id: t-013
+            milestone: m4
+            status: cancelled
+        """,
+    )
+    write_overrides(tmp_path, [("deepheart", "active")])
+
+    result = drift.scan(
+        projects_dir=tmp_path / "projects",
+        overrides_path=tmp_path / "project-overrides.yaml",
+    )
+
+    assert result["findings"] == []
+
+
+def test_cancelled_tasks_alone_dont_imply_milestone_completion(tmp_path):
+    write_roadmap(
+        tmp_path,
+        "kr-arcade",
+        """\
+        milestones:
+          - id: m9
+            title: "Dropped"
+            status: not-started
+        tasks:
+          - id: t-001
+            milestone: m9
+            status: cancelled
+        """,
+    )
+    write_overrides(tmp_path, [("kr-arcade", "active")])
+
+    result = drift.scan(
+        projects_dir=tmp_path / "projects",
+        overrides_path=tmp_path / "project-overrides.yaml",
+    )
+
+    assert result["findings"] == []
+
+
 def test_no_finding_when_milestone_status_matches_task_state(tmp_path):
     write_roadmap(
         tmp_path,

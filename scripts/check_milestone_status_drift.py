@@ -74,6 +74,13 @@ ACTIVE_STATUS = "active"
 # when every finite task under the milestone is already done.
 NOT_STARTED_STATUSES = {"not-started", "pending", "waiting"}
 DONE_STATUSES = {"done", "complete"}
+# Cancelled tasks are closed (audit_roadmaps.py TERMINAL); they neither keep a
+# done milestone open nor count as delivered work.
+CANCELLED_STATUSES = {"cancelled"}
+
+
+def _task_status(task: dict[str, Any]) -> str:
+    return str(task.get("status") or "").strip().lower()
 
 
 def load_yaml(path: Path) -> dict[str, Any]:
@@ -139,13 +146,13 @@ def milestone_findings(project: str, roadmap: dict[str, Any]) -> list[dict[str, 
         if not tasks:
             continue
         status = str(milestone.get("status") or "").strip().lower()
-        done_tasks = [t for t in tasks if str(t.get("status") or "").strip().lower() == "done"]
-        finite_tasks = [t for t in tasks if not t.get("recurring")]
-        open_non_recurring = [
+        done_tasks = [t for t in tasks if _task_status(t) == "done"]
+        finite_tasks = [
             t
-            for t in finite_tasks
-            if str(t.get("status") or "").strip().lower() != "done"
+            for t in tasks
+            if not t.get("recurring") and _task_status(t) not in CANCELLED_STATUSES
         ]
+        open_non_recurring = [t for t in finite_tasks if _task_status(t) != "done"]
 
         if status in NOT_STARTED_STATUSES and done_tasks:
             findings.append(
