@@ -668,6 +668,7 @@ with persistent aquariums, a collectible monster-fish bestiary, and browsable pu
 
 ### save-the-plumber  (software, autonomous: true)
 **Direction (2026-10-11 PT):** **Save the Plumber**, a full original side-scrolling Arcade platformer riffing on the *feel and breadth* of Super Mario Bros. 1 and 2. A random young adult woman with a run-stable cosmetic appearance travels through **eight authored worlds of four stages each (32 full levels)** to rescue her kidnapped plumber boyfriend. More original enemy families and level-mechanic variety than the source inspiration; responsive skill-based platforming, throw/carry interactions, secrets, powerups, world bosses, start/end scenes, full difficulty arc, save/continue and gorgeous original art.
+**Hold (2026-12-11 PT):** Silas tabled Save the Plumber "until we have the animation created." Work only t-025 (Gen-2 animation) and t-026 (animated title heroine); every other open task waits on t-025 via depends_on. Resume handoff: kind_robots#4873 comment of 2026-12-11.
 **Notes:**
 - Independent active normal-priority project; see projects/save-the-plumber/{roadmap.yaml,DESIGN-BRIEF.md,WORLD-ATLAS.md}. Random heroine generation is cosmetic and coherent per save, not a gameplay handicap or a real person's likeness.
 - Private development route /admin/save-the-plumber and discoverable requiredRole ADMIN tab, with public /play/Arcade launch held for explicit publication approval. Internal art and reversible code may progress automatically; actual game feel and full campaign acceptance remain Silas's hands-on verdict.
