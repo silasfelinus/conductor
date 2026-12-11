@@ -2619,11 +2619,11 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-12-11T10:10:00Z'
+    updated: '2026-12-11T10:15:00Z'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2688,6 +2688,9 @@ tasks:
       KR worker/kr-arcade-t164-final-matrix-a7c2de at f381463224ddfe9620c33cc7e94cf579a7803c2f adds real standalone Showdown stage to browser fixture, normal title/select/VS/fight input, portrait-landscape-narrow-tablet viewport and pause/resume tests at DPR1/2/3, responsive touch-pad/button dimensions, screenshots and backing cap. Scoped four-file diff reviewed. Fresh real Chromium CI required. Existing 60 cabinet and showcase cold-open matrix retained. Memory Dungeon square grid remains separate acceptance; no physical device or literal browser zoom claim.
 
       KR #7148 merged a600567d6f8482f3e5ef51890e94c2e788571882; exact head abaee395a2903a4f0fb65600e881a76e21fd7120 passed 17 checks with optional autofix skipped, including cabinet viewport job 149866823760. Showdown actual fight rotation covered. Remaining Memory Dungeon square-grid acceptance and any uncovered device/zoom criteria; no physical-device claim. Partial scope, return ready.
+    owner: worker
+    claimed_by: 20261211T101500Z-kr-arcade-t164-square-f8a2e4
+    claimed_at: '2026-12-11T10:15:00Z'
 
   - id: t-165
     milestone: m10
