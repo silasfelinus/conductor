@@ -160,11 +160,8 @@ tasks:
 - id: t-019
   milestone: m8
   title: "Implement authenticated private task workflows"
-  status: review
-  owner: worker
-  claimed_by: 20261211-serendipity-t019-4d72e9
-  claimed_at: '2026-12-11T08:48:39.036Z'
-  updated: '2026-12-11T08:50:05.018Z'
+  status: ready
+  updated: '2026-12-11T09:41:54.470Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -193,14 +190,13 @@ tasks:
 
     Partial implementation: native explicit delegate command, private draft, confirmation, account-bound HTTPS submission and same-batch retry, receipt validation and mocked tests. Voice commit 718b9a277cbecf005093e81e19b813d6bbb85993. CI pending. Persistent custom command mappings and live dispatch verification remain.
 
+    silasfelinus/serendipity-voice PR #36 merged at bebc31be70d807ceb17b749cdb74aed802b70d27; exact-head required checks passed. Native confirmed voice delegation and same-request retry delivered. Persistent command mappings and live verification remain.
+
 - id: t-020
   milestone: m8
   title: "Restore private Family Projects Serendipity workspace"
-  status: review
-  owner: worker
-  claimed_by: 20261211-serendipity-t020-92e1bf
-  claimed_at: '2026-12-11T08:36:54.787Z'
-  updated: '2026-12-11T08:38:51.038Z'
+  status: ready
+  updated: '2026-12-11T09:41:45.409Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -222,6 +218,8 @@ tasks:
     Kind Robots PR #7127 merged at 24a835550b82e93f0a0b56efe2a6a342a8d8db84; all required exact-head checks passed, conditional autofix skipped. Projects Family/Admin workspace, signed-in requester queue and optional device link delivered. Durable command mapping, creation and Family worker pickup remain, plus live verification.
 
     Partial implementation: Projects browser batch editor and explicit delegate command, account-scoped confirmed submission, frozen retry identity, receipt validation and server dispatch availability flag. Kind Robots commit 5d7b6db7fb78ce500a94b9c44b9f738337f8d60d. CI pending. Persistent custom command mappings, native submission and live dispatch/device/viewport verification remain. No live data or settings changed.
+
+    silasfelinus/kind_robots PR #7147 merged at 7344a96681ca46df2849747f8762e6d5e5226407; exact-head required checks passed. Projects confirmed work-order editor and receipt validation delivered. Persistent command mappings and live verification remain.
 
 - id: t-021
   milestone: m9

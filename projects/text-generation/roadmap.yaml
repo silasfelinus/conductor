@@ -277,11 +277,8 @@ tasks:
 - id: t-012
   milestone: m4
   title: 'Prepare isolated ComfyUI LLM benchmark backend on local D:'
-  status: review
-  owner: worker
-  claimed_by: 20261211T084600Z-text-generation-t012-837d2fa1
-  claimed_at: '2026-12-11T08:46:00Z'
-  updated: '2026-12-11T08:49:00Z'
+  status: ready
+  updated: '2026-12-11T09:43:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -306,14 +303,13 @@ tasks:
 
     Branch worker/text-generation-t012-837d2fa1 commit 5072eb47c7d9110b458a472f8dc8c56330b7bd3b adds plan-only by default isolated wheelhouse staging from the validated report and exact lock, bounded downloads from approved hosts without redirects, disk reserve, hash verification and verified reuse; strengthens CPython 3.13 ABI validation. Regression tests and runbook updated. No Windows execution, installation or GPU activity. Partial scope, return to ready after merge; physical staging and text/JSON/GPU acceptance remain.
 
+    conductor#8681 merged f9677d5863c430710a9e81ad54b2403a269e13eb; all 21 latest-head checks succeeded on 5072eb47c7d9110b458a472f8dc8c56330b7bd3b. Wheelhouse staging delivered. Actual isolated host installation and text/JSON/GPU acceptance remain.
+
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
-  status: review
-  owner: worker
-  claimed_by: 20261211T083800Z-text-generation-t013-c7ea42bd
-  claimed_at: '2026-12-11T08:38:00Z'
-  updated: '2026-12-11T08:41:00Z'
+  status: ready
+  updated: '2026-12-11T09:43:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -353,6 +349,8 @@ tasks:
     kind_robots#7139 merged b58054e386a8e9c929065245b6090041a3cf7c84 after 17 successful latest-head checks and one conditional autofix skip on fc24a40c44f84b06146ef1848157320a02b22cc9. Admin Resources discovery and reviewed Ollama manifest UI delivered. Partial scope: automatic Ollama registry metadata lookup, visual and live host/API verification remain.
 
     Kind Robots branch worker/text-generation-t013-c7ea42bd commit eb697b4d9ec2f4f0f26a99afe58ee426f9c8a905 adds reviewed Qwen3 4B/8B Ollama registry discovery, raw manifest SHA-256 and config-plus-layer byte counts, reviewed revision/model/license prefix guards, fixed HTTPS registry fetch with bounded response and no redirects, integrated Resources selection, manual fallback and regression tests. Official public model pages and v0.24.0 size semantics verified; raw live registry response and host/UI validation remain unverified. Partial t-013, return to ready after merge for live acceptance.
+
+    kind_robots#7146 merged 6bb34dca0592e0bce1dc803fb68d6774c241ca23; 16 checks successful and conditional autofix skipped on b1ae4ca31aa6ac6e5a5d9c106411411b1af4c761. Automatic Ollama discovery delivered; visual and live registry/host acceptance remain.
 
 - id: t-014
   milestone: m4
