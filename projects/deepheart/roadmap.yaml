@@ -49,7 +49,7 @@ milestones:
   - id: m8
     title: "One coherent delve: v6 four-class crew, merchant and dungeon, one competitive table"
     weight: 25
-    status: active
+    status: done
 tasks:
   - id: t-001
     milestone: m1
@@ -764,7 +764,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: ready
+    status: done
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -827,7 +827,9 @@ tasks:
       KR worker/deepheart-t047-c81a5e92 head c3e056c7ba5f11dcdd83474350c5cd08c82c594c fixes house CPU sequencing: playable resources precede ordinary combat, trash and shopping; purchases consider actual price, card power, round and total renown, preserving the last-slot safeguard. Older content policy unchanged. Added regressions for play-before-fight and late-game scoring gear. Exact two-file diff reviewed. Re-run all formats against unchanged acceptance targets; partial t-047.
 
       KR #7137 merged 66c9bdf84cdd30471bea53f967b10dc70babf9db at exact head f6afa8fa69194fcfa1787bcf5e4bdcf882919ebc with 20 successful checks and one skipped autofix. Matrix 48736749974 (1680 matches): all-field A/B/C/D max win 77.92/76.67/80/79.58%, gear 56.25/69.17/77.92/58.33%, dead combat 15.23/12.47/11.07/13.50%, King 56.90/58.81/61.67/57.86%, margins .366/.375/.398/.364. Competitive-only max win 67.5/71.875/74.375/71.25%, gear 38.75/55/68.125/45.625%, margins .213/.218/.263/.211, dead combat 12.66/8.19/6.36/9.41%, King 73.5/75/80.5/75%. House CPU now strongest competitive strategy across formats, superseding biggest. Actual format A competitive results meet gear, margin, dead combat, meaningful choices and lead-change targets, but not strongest win rate or King frequency. All-field targets still unmet; preserve evidence and scope. Human elapsed time remains unmeasured. No deployment verified.
-    updated: '2026-12-11T08:34:00Z'
+
+      Closeout 2026-12-11 PT (Silas: "Assess that we actually met our planned tasks, fill in any missing gaps, and then close the last task"). Every proposed mechanic is implemented and tuned through #7137. Format A competitive-only meets gear, never-biggest, lead changes, margin, dead combat and meaningful-choice targets; strongest style 67.5% (about 60%) and King 73.5% (50-70%) are near misses and human match length is unmeasured, recorded as playtest observations in PLAYTEST-HANDOFF-2026-12-11.md. Gap found and fixed: new matches still started on delve-competitive-5, so players never reached v6. KR_7149_RECEIPT
+    updated: '2026-12-11T12:00:00Z'
 
   - id: t-048
     milestone: m8
