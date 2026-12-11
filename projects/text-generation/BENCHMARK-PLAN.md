@@ -45,3 +45,9 @@ Three scripts in `ops/home-server/` cover the host-only evidence. Each writes a 
 3. `TextGen-3-EnableLanguageDownloads.ps1` (t-013): after queuing the Qwen3 4B/8B Ollama tags and Q4_K_M GGUFs in Admin > Resources, opts kr-download into language downloads and records what landed.
 
 The t-015 benchmark still needs an owner-authorized GPU maintenance window after these receipts and the t-014 harness.
+
+## Exclusive handoff harness (t-014)
+
+`ops/home-server/text_benchmark_harness.py` implements the handoff used by every benchmark trial. It takes a host-wide lock file (a stale lock is never stolen) and refuses if the art queue is already paused by another owner such as LoRA training. Otherwise it pauses through the canonical `/api/art/queue/control` with a `kr-text-bench <session>` note and waits for two consecutive idle ComfyUI polls. It then calls ComfyUI `/free` and requires at least 6 GiB of free VRAM and RAM with no resident Ollama model. Each trial is bounded by a wall-clock fail-safe and samples peak VRAM and minimum free RAM. Afterwards the engine is unloaded (Ollama `keep_alive: 0`) and the release is verified. Art is resumed only if our own pause is still in place. If the release cannot be verified, art stays paused for diagnosis and the series stops. Output is JSON per trial: idle wait, settle, trial and release times, load time, prompt and output token rates, memory extremes, errors and the restore state.
+
+Default is a dry-run plan; `--simulate` runs the full handoff against mock host and engine objects. `--live` is hard-disabled (`LIVE_EXECUTION_ENABLED = False`) until t-015 has the t-010/t-012 receipts, verified t-013 models and an authorized exclusive window. A Comfy llama.cpp engine adapter is added in t-015 alongside the staged backend. Callers get the GPU only through this lease; there is no direct chat path.
