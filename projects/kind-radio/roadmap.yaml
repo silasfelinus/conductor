@@ -102,11 +102,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Fold the Slime City in-game dial into Kind Radio"
-    status: review
-    owner: worker
-    claimed_by: 20261210T232046Z-kind-radio-t006-browser-8a2c76
-    claimed_at: '2026-12-10T23:20:46Z'
-    updated: '2026-12-10T23:20:46Z'
+    status: ready
+    updated: '2026-12-11T00:18:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003]
@@ -122,6 +119,8 @@ tasks:
       Intent audit 2026-12-09 reconciliation. KR #6901 merged at 2026-12-08 22:56 UTC; its head 9cc9d816 passed 13 checks, with 1 skipped. It moved Slime City playback onto the shared Kind Radio player and removed the claim handoff. The task stayed in review for 19 hours after that, and no later PR exists. The PR itself says actual audio and preview/device verification are still outstanding, so do not close this from static contracts. Remaining: verify playback on the website and in standalone Slime City apps, including background pause and resume.
 
       Add real signed-out production Chromium test at four viewport sizes, observing native detached Audio playback clock, pause/resume and distinct Slime City chiptunes/off controls without mocking network or decoding. Live runner results and standalone native testing remain necessary.
+
+      KR #7109 merged at a39c9d2e; eight implementation workflows passed at baed5731, branch janitor cancelled. Live browser execution and standalone native verification remain outstanding.
   - id: t-007
     milestone: m2
     lane: art
@@ -167,7 +166,7 @@ tasks:
   - id: t-010
     milestone: m3
     title: "KIND FM on air"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261211T001900Z-kind-radio-t010-throughput-62ce91
     claimed_at: '2026-12-11T00:19:00Z'
@@ -197,6 +196,8 @@ tasks:
       First live music batch succeeded, ArtJobs 82206–82209; all 30 catalogs seeded in production. Rerun requested for remaining KIND FM songs. Extend existing workflow to finite 268-song catalog targets, eight submissions per run and at most twelve outstanding radio music jobs, twice hourly until Dec 24 UTC. No voice synthesis, forced renders or retries. Keep task open for finished recordings and audible playback; verify real receipts after merge.
 
       Conductor #8645 merged at 57408fab with four green checks. Fixed catalog drain active, eight submissions/run and twelve in-flight cap, through Dec 23 UTC. KIND FM jobs 82206–82213 confirmed, first four finished. Verify live receipts and playback; voice generation and final QA remain.
+
+      Owner requested larger submissions. Latest authenticated run shows 52 songs DONE before eight more accepted (82275–82282), zero in flight at batch start, and 16 procedural bumpers DONE after the run. Raise music batch to 32, outstanding radio music cap to 40, procedural batch to 24. Preserve fixed targets, fresh checks, no paid speech, no forced retries. Actual accelerated run and playback verification pending.
   - id: t-011
     milestone: m3
     title: "MONSTRIQUE stations on air (4)"
