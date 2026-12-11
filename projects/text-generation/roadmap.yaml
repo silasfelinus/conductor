@@ -293,11 +293,11 @@ tasks:
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261210T232400Z-text-generation-t013-5b2e71cf
   claimed_at: '2026-12-10T23:24:00Z'
-  updated: '2026-12-10T23:24:00Z'
+  updated: '2026-12-10T23:54:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -319,6 +319,8 @@ tasks:
     Kind Robots authenticated language model enqueue on worker/text-generation-t013-3d7c: strict Ollama/GGUF manifest validation, admin-only existing download request route, nullable metadata and unique identity migration, concurrent enqueue deduplication, conflicting manifest rejection, legacy completion isolation and regression checks. Requests remain pending until the capable worker and verified completion/lease flow are implemented. Partial t-013; no live queue or production mutation.
 
     kind_robots#7078 merged d7dad2a02b276509b3a531ab7ece933130db05b6; exact head 0465abf7a8989f9032a0c60b94a133e8b48afb0f had 23 successful checks and one conditional autofix skip, no failures; worker branch absent. Authenticated manifest enqueue and duplicate prevention delivered. Partial scope: capability-aware claim/heartbeat, verified Resource completion, trusted discovery/UI, installed-model deduplication and host verification remain. Return to ready, not done.
+
+    Kind Robots branch worker/text-generation-t013-5b2e71cf commit b08098e111f4ece50cf86b95314f46028c519966 adds separate opt-in language-model claim, heartbeat, failure and completion route with expiring unique lease tokens; validates exact manifest receipt and atomically registers a private Resource and marks completion. Existing art endpoints and schema unchanged. Receipt and lease-filter regressions added. Partial scope; existing kr-download capability dispatch/heartbeats, discovery UI, installed-model enqueue deduplication and live verification remain. Return to ready after merge, not done.
 
 - id: t-014
   milestone: m4
