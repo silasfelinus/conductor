@@ -3198,3 +3198,18 @@ pitches:
         verification:
           - headless Chromium harness render at 1280x800 and 390x844 with hover, mud, sky and water clicks over ~12 s and unmount, reduced-motion 1024x768 single still frame, no page or console errors, ~60 fps
           - prettier, eslint, vue-tsc, test:animation-catalog and audit:icons clean; registered in stores/animationCatalog.ts; all checks green and 1 skipped on head 7ba58265
+  - id: lotus-pond-frog-chorus
+    title: Lotus Pond Frog Chorus
+    status: shipped
+    priority: 102
+    surprise: Frogs on moonlit lily pads sing in call-and-response, puffing pale vocal sacs whose ripples set neighbours answering so waves of song roll around the pond; lotus blossoms slowly open and close, fireflies drift and meet the occasional flicked tongue, and frogs leap pad to pad with a splash; hover hushes and crouches frogs beneath the pointer while farther ones turn to watch, click a pad to roll a chorus outward, open water to plop a pebble that sends nearby frogs diving, or the sky to release a swirl of fireflies.
+    builds:
+      - version: 1
+        status: shipped
+        component: components/screenfx/lotus-pond-frog-chorus.vue
+        pull_request: silasfelinus/kind_robots#7154
+        merge_sha: '687a525'
+        released_at: '2026-12-11T14:00:00Z'
+        verification:
+          - headless Chromium harness render at 1280x800 and 390x844 with sky and water clicks, no page errors
+          - standalone strict tsc (noUncheckedIndexedAccess, noUnused*) and prettier clean; registered in stores/animationCatalog.ts; 11 checks green and 1 skipped on head f56ed717
