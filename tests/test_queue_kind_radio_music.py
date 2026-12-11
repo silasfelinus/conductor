@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from queue_kind_radio_music import CATALOG_TARGETS, MAX_BATCH, MAX_IN_FLIGHT, batch
+from queue_kind_radio_music import CATALOG_TARGETS, MAX_BATCH, batch
 
 
 def row(id, status="NONE", kind="song", station="kind-fm", active=True, job=None):
@@ -71,40 +71,24 @@ class RadioBatchTest(unittest.TestCase):
         batch(self.request, "catalog", 8, True, lambda _: None)
         self.assertEqual(self.posts, [10, 11])
 
-    def test_cap_counts_pending_across_stations(self):
+    def test_existing_backlog_does_not_throttle(self):
         self.rows = [
-            *(row(i, "PENDING", station="purr-fm", job=i)
-              for i in range(1, MAX_IN_FLIGHT)),
-            row(100), row(101), row(102, station="kslm"),
+            *(row(i, "PENDING", station="attract-mode", job=i)
+              for i in range(1, 101)),
+            row(200), row(201), row(202, station="kslm"),
         ]
-        batch(self.request, "catalog", 8, True, lambda _: None)
-        self.assertEqual(self.posts, [100])
+        batch(self.request, "catalog", MAX_BATCH, True, lambda _: None)
+        self.assertEqual(self.posts, [200, 201, 202])
 
-    def test_cap_rechecked_before_post(self):
-        self.rows = [row(100), row(101)]
-        count = 0
-        def changed(method, path):
-            nonlocal count
-            if method == "GET":
-                count += 1
-                if count == 2:
-                    self.rows.extend(
-                        row(i, "RUNNING", station="purr-fm", job=i)
-                        for i in range(1, MAX_IN_FLIGHT + 1)
-                    )
-            return self.request(method, path)
-        batch(changed, "catalog", 8, True, lambda _: None)
-        self.assertEqual(self.posts, [])
-
-    def test_full_large_batch_across_station_targets(self):
+    def test_entire_catalog_can_be_submitted_in_one_run(self):
         self.rows = [
             row(i * 100 + j, station=station)
             for i, station in enumerate(CATALOG_TARGETS, 1)
             for j in range(1, CATALOG_TARGETS[station] + 1)
         ]
         receipts = batch(self.request, "catalog", MAX_BATCH, True, lambda _: None)
-        self.assertEqual(len(receipts), 32)
-        self.assertEqual(len(set(self.posts)), 32)
+        self.assertEqual(len(receipts), 268)
+        self.assertEqual(len(set(self.posts)), 268)
         self.assertEqual(self.posts[:8], list(range(101, 109)))
 
     def test_rejects_excessive_batch(self):
