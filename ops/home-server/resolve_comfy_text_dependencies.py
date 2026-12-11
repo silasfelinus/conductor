@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 
-from lock_comfy_text_dependencies import lock_report, canonical_name
+from lock_comfy_text_dependencies import PYTORCH_HOSTS, lock_report, canonical_name
 
 ROOT = Path("D:/comfy-text-benchmark")
 CORE_REQUIREMENTS = "ComfyUI/requirements.txt"
@@ -83,7 +83,7 @@ def validate_resolution(report, torch_version):
         if name not in packages or packages[name]["metadata"]["version"] != version:
             raise ValueError(f"missing or mismatched pinned package: {name}")
     from urllib.parse import urlsplit
-    if urlsplit(packages["torch"]["download_info"]["url"]).hostname != "download.pytorch.org":
+    if urlsplit(packages["torch"]["download_info"]["url"]).hostname not in PYTORCH_HOSTS:
         raise ValueError("torch must come from the official PyTorch wheel host")
     return locked
 
