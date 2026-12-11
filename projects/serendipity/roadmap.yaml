@@ -199,11 +199,8 @@ tasks:
 - id: t-020
   milestone: m8
   title: "Restore private Family Projects Serendipity workspace"
-  status: review
-  owner: worker
-  claimed_by: 20261211-serendipity-t020-c6f42a
-  claimed_at: '2026-12-11T10:43:13.095Z'
-  updated: '2026-12-11T10:44:51.882Z'
+  status: ready
+  updated: '2026-12-11T12:15:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -229,6 +226,8 @@ tasks:
     silasfelinus/kind_robots PR #7147 merged at 7344a96681ca46df2849747f8762e6d5e5226407; exact-head required checks passed. Projects confirmed work-order editor and receipt validation delivered. Persistent command mappings and live verification remain.
 
     Partial dual-input implementation: authenticated relay-owned exclusive microphone lease, monotonic expiry, acquire/renew/release, guarded recognized command route, explicit approved-origin private-network preflight, contention and expiry tests. Voice commit a8d4065a6c45375b97513ec072ac41f0b29413e8. CI pending. Browser and native capture integration, desktop toggle, native alias lookup and live verification remain. Protocol foundation alone does not prevent legacy client capture.
+
+    Reviewer merged silasfelinus/serendipity-voice#38 (squash c234514) after all four latest-head checks completed green: relay-owned exclusive expiring microphone lease (acquire/renew/release, monotonic 15 s TTL, 409 contention, no takeover, owner re-check inside replay guard, private-network preflight for approved origins) and native Windows capture/wake adoption with 4 s heartbeat and fail-closed stop. Partial t-020 scope: browser capture adoption of the lease, optional Family/Admin desktop microphone toggle in Serendipity settings, and live browser/device/viewport verification remain.
 
 - id: t-021
   milestone: m9
