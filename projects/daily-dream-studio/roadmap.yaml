@@ -88,28 +88,21 @@ tasks:
   - id: t-004
     milestone: m2
     title: "Implement durable member request, output, pitch and batch state"
-    status: review
-    owner: worker
+    status: done
     claimed_by: ddstudio-t004-20261211-1100-6a1f92c8
     claimed_at: '2026-12-11T11:00:30Z'
-    updated: '2026-12-11 12:10:00+00:00'
+    updated: '2026-12-11T12:35:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
-    note: |-
+    note: >-
       Add data-preserving runtime models/API with Family authorization, private/non-mature defaults, per-output constraints, selected pitches and request revisions, idempotent state transitions, cancellation and owner controls; no parallel coordination ledger.
 
-      Partial slice: additive persistent request draft model, versioned input with stable output keys and shared/per-output Facet IDs, explicit provider/pitch count, private/non-mature defaults, owner-only Family/admin create/list/edit/cancel routes and atomic revision checking. Prisma generation and CI pending. Pitch/batch state, reference validation, composer wiring and execution remain. Return to ready after merge.
-
-      Kind Robots #7140 merged at 09:37 UTC (19f49c953b49cd65225b8071d2b869cfd4b60cae); 23 checks passed and autofix skipped on head 22db9b1f. Additive request drafts, generated client and composer/store wiring landed. Pitch/batch state and fixed/random reference validation remain; not done. No production schema or device verification.
-
-      Partial slice on worker/daily-dream-studio-t004-1100-6a1f92c8 (e973dce4). Persist shared and per-output fixed/random catalog descriptors in compatible request input; validate eligible fixed IDs and nonempty random kinds, including Dream Vibe/Location subtypes, public-only references and Facets for public intent, and maturity. Preserve draft edits and old idempotency; add contract tests. No schema change. Pitch/batch state, actual sampling and execution remain; return to ready after merge.
-
-      Kind Robots #7160 merged as f0f0ca6b (fixed/random request reference descriptors; latest head 6905653b had every check green before merge). Remaining t-004 scope implemented in Kind Robots #7165 (branch claude/inspiring-pascal-59j219, head ff2c3abb): single request/output lifecycle state machine (draft, queued, pitching, awaiting selection, queued for creation, materializing, rendering, delivered; direct path skips pitch states; distinct failed/cancelled), additive migration for DailyDreamOutput, DailyDreamPitch and submittedAt, owner submit that revalidates and freezes the draft, in-flight-aware cancellation, and owner-only pitch selection with optional comment, compare-and-set revisions and a request row lock. Local contract tests and full vue-tsc pass; CI pending. No production migration, database or device verification. Close t-004 as done once #7165 merges green; reorder stays in t-009, pitch writing and regenerate/defer in t-006.
+      Full history: projects/daily-dream-studio/HISTORY.md#t-004
   - id: t-005
     milestone: m2
     title: "Implement fair daily queue and explicit text-provider routing"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -139,7 +132,7 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Build Projects Studio shell, archive and art-forward request composer"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible

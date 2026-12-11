@@ -28,3 +28,19 @@ Partial implementation: additive seven-model compactArtPrompt migration, validat
 
 Kind Robots #7112 merged at d999d1374c2069ea7246f17f92a87d8902103198; latest head 843aed4e229e1e185a7ca0af6f0f1a9849007cdb passed TypeScript, formatting, contracts, disposable MariaDB migration replay and production image build. Seven nullable compact prompt columns, owner/admin validated endpoint, shared editor/store and bounded dry-run character backfill shipped; other legacy records remain nullable pending curated identity, with safe fallback in t-003. No production backfill or deployment verified.
 <!-- note:end t-002 -->
+
+## t-004 — Implement durable member request, output, pitch and batch state
+
+<!-- note:begin t-004 -->
+Add data-preserving runtime models/API with Family authorization, private/non-mature defaults, per-output constraints, selected pitches and request revisions, idempotent state transitions, cancellation and owner controls; no parallel coordination ledger.
+
+Partial slice: additive persistent request draft model, versioned input with stable output keys and shared/per-output Facet IDs, explicit provider/pitch count, private/non-mature defaults, owner-only Family/admin create/list/edit/cancel routes and atomic revision checking. Prisma generation and CI pending. Pitch/batch state, reference validation, composer wiring and execution remain. Return to ready after merge.
+
+Kind Robots #7140 merged at 09:37 UTC (19f49c953b49cd65225b8071d2b869cfd4b60cae); 23 checks passed and autofix skipped on head 22db9b1f. Additive request drafts, generated client and composer/store wiring landed. Pitch/batch state and fixed/random reference validation remain; not done. No production schema or device verification.
+
+Partial slice on worker/daily-dream-studio-t004-1100-6a1f92c8 (e973dce4). Persist shared and per-output fixed/random catalog descriptors in compatible request input; validate eligible fixed IDs and nonempty random kinds, including Dream Vibe/Location subtypes, public-only references and Facets for public intent, and maturity. Preserve draft edits and old idempotency; add contract tests. No schema change. Pitch/batch state, actual sampling and execution remain; return to ready after merge.
+
+Kind Robots #7160 merged as f0f0ca6b (fixed/random request reference descriptors; latest head 6905653b had every check green before merge). Remaining t-004 scope implemented in Kind Robots #7165 (branch claude/inspiring-pascal-59j219, head ff2c3abb): single request/output lifecycle state machine (draft, queued, pitching, awaiting selection, queued for creation, materializing, rendering, delivered; direct path skips pitch states; distinct failed/cancelled), additive migration for DailyDreamOutput, DailyDreamPitch and submittedAt, owner submit that revalidates and freezes the draft, in-flight-aware cancellation, and owner-only pitch selection with optional comment, compare-and-set revisions and a request row lock. Local contract tests and full vue-tsc pass; CI pending. No production migration, database or device verification. Close t-004 as done once #7165 merges green; reorder stays in t-009, pitch writing and regenerate/defer in t-006.
+
+Reviewer merged kind_robots#7165 (squash 9995dea) after all 23 latest-head checks completed green (Publish Production Container passed on rerun attempt 2). With #7140 and #7160 this completes t-004 scope: request/output lifecycle state machine, additive DailyDreamOutput/DailyDreamPitch/submittedAt migration (no drops or modifies), owner submit that revalidates and freezes the draft, selected pitches and revisions, idempotent transitions, cancellation and owner controls under Family auth with private/non-mature defaults. Processing (t-005), review UI (t-008/t-009) and pitch writing (t-006) remain in their own tasks.
+<!-- note:end t-004 -->

@@ -390,10 +390,7 @@ tasks:
   - id: t-020
     milestone: m5
     title: "Ghost Trail finish: sound, HUD, balance and agent-owned campaign/device QA"
-    status: review
-    owner: worker
-    claimed_by: 20261211T102000Z-kr-arcade-t020-marshal-9bc71e
-    claimed_at: '2026-12-11T10:20:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-019, t-160]
@@ -408,7 +405,9 @@ tasks:
       KR #7123 merged 0d9344c21fb620f6018cfcac5a89879241d30eab; exact head 73bd327336cc895c87ff6ab1acbe3e93e97a3bcd passed 17 checks. Campaign job 149697172314 independently clears 15/24 and continuous clears hotel with actual key in 59.37 active seconds. Continuous stalls Marshal after 945 deaths; pacing target not witnessed. Remaining boss pilot, agent QA, audio; no physical-device or deployment claim.
 
       KR worker/kr-arcade-t020-marshal-9bc71e at 7a32fb39e394e88ceb59d5e2508f7f0478b70bd7 gives acquired katana a dedicated normal-input Marshal spacing policy using actual iai crescent reach, retreat before guard expires and early low-lane aim dodge. Adds direct engine input-policy assertions and bounded per-death diagnostics to the real campaign witness. No damage, health, timing, progression or invulnerability changes; fresh CI required, no campaign clear or pacing acceptance claimed. Previous normal run 149809989637 reached s1a4 with katana, best HP17, 19 deaths, 15/24 independent clears. Partial scope.
-    updated: '2026-12-11T10:24:35Z'
+
+      kind_robots#7162 merged at 11:54 UTC (squash 0cd6107) after latest-head checks completed green: Ghost Trail normal-input pilot uses the katana crescent reach, retreats after the stroke and reads the Marshal low-lane tell earlier, with input-policy assertions and bounded campaign death diagnostics; no damage, health or progression changes. Partial t-020 scope: full campaign clear, pacing acceptance and remaining device QA remain.
+    updated: '2026-12-11T12:35:00Z'
 
   - id: t-022
     milestone: m6
