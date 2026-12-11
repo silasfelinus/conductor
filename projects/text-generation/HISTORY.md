@@ -92,3 +92,11 @@ APPROVED by silasfelinus in session (session 20260930T0600Z-gate-triage, Claude 
 <!-- note:begin t-011 -->
 Full setup scope delivered by conductor#8617 (merge d3686a11a709eb4ddd01ea19f3eed6fbb0c5410c, all 24 exact-head checks passed, branch removed). Native D:/ollama service and local models were owner-verified: PID 56828 matched port and PM2, explicit serve args, private loopback, serial model/request config, 4096 context, keep-alive 0, model list, first GPU inference and successful unload; PM2 save succeeded and the same PID remained online three hours later. Standalone reference config, idempotent restore procedure, read-only smoke checker and regression test are on main. New smoke script not separately run on host; equivalent checks already supplied by owner. Reboot persistence remains for mixed-load QA. No new inference or service changes.
 <!-- note:end t-011 -->
+
+## t-014 — Implement offline safe benchmark GPU handoff harness
+
+<!-- note:begin t-014 -->
+Offline harness ops/home-server/text_benchmark_harness.py: host lock, refusal of foreign art pause, canonical queue pause with owned note, two idle Comfy polls, /free, VRAM/RAM/Ollama headroom gate, bounded trial with wall-clock fail-safe and peak sampler, verified unload, art resumed only from our own pause, art left paused and series stopped on unverified release. Ollama loopback adapter (keep_alive 0) and LiveHost (queue control, loopback Comfy/Ollama, nvidia-smi, Windows RAM) present but unreachable: LIVE_EXECUTION_ENABLED False until t-015 gates. Dry-run plan and --simulate; 16 mock regression tests. No host execution or production writes.
+
+conductor#8698 merged fe1731f477fc0e42f17ed4dec3e687278e12a56e after all 21 completed checks on 8969f2ab30c625eeab2e7459c51720ae4aecec8e succeeded (handoff validator skipped). Offline exclusive-GPU handoff harness, Ollama and live host adapters (disabled), dry-run, simulation and 16 mock regression tests delivered: full offline t-014 acceptance. Live execution and real handoff verification belong to t-015.
+<!-- note:end t-014 -->
