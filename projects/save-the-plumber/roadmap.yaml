@@ -38,6 +38,14 @@ notes_from_silas: |
   or an endless score chase. Show private /admin/save-the-plumber
   in requiredRole ADMIN nav, then public /play and Arcade only with
   explicit publication approval. Source work and internal art may begin.
+
+  2026-12-11 PT, hold (verbatim): "I'm going to table this until we have the
+  animation created." Only animation work proceeds: t-025 (Gen-2 pose-to-pose
+  WAN sprite clips and per-heroine atlases) and t-026 (animated heroine in the
+  title). Every other open task waits on t-025 through depends_on and is
+  released by resolve_deps when t-025 is done. Do not resume level, Maker or
+  world-integration work before then unless Silas lifts the hold. Resume
+  handoff: kind_robots#4873 comment of 2026-12-11.
 # Playtest-readiness requirements: docs/agents/main-game-standard.md (project acceptance ownership).
 milestones:
   - id: m1
@@ -680,8 +688,8 @@ tasks:
       Kind Robots #7073 merged by Silas as e3d70c61c6f0f84898fea79f232b7dea5ec15665 from exact head 473642cb5daff34c9e63ac724328a257a2f920d9. All 19 latest-head checks succeeded, including maker-contract with the new verifySavePlumberCinematics step, TypeScript, contract shards 1-4, layout and cabinet viewport. The Prettier autofix was skipped. Delivered the four reviewed GEN2-CLIPS-1 WAN cutscene loops (43383-43386 / 251358-251361) as WebM/MP4/poster under public/save-the-plumber/cinematics. The story, finale and credits play them, with the still fallback and calm motion held still. Production deploy and the phone/tablet/desktop check are unverified. Partial t-026. The animated adult heroine title performance is not delivered: it needs new key poses plus WAN. Issue #4081 was already closed as a duplicate on 2026-11-07.
   - id: t-027
     title: "Save the Plumber Maker: playable level editor, saves, sharing, ratings, Mario Maker and Geometry Dash parity"
-    status: ready
-    updated: '2026-11-30T12:35:00Z'
+    status: waiting
+    updated: '''2026-12-11T12:30:00Z'''
     stakes: reversible
     passes: 0
     source_issue: "silasfelinus/kind_robots#4347"
@@ -752,6 +760,13 @@ tasks:
       App branch worker/save-the-plumber-t-027-overlay-a93c7f at 5e4a5e29 adds optional transparent stamp overlay preserving existing tiles beneath copied empty cells, with undo/redo through applyEdit and validated marker and bounds behavior. Added regression cases for mirrored overlay, solid replacement, empty stamp no-op, start marker preservation, bounds and share roundtrip. Partial advanced Maker scope; runtime CI and viewport acceptance pending.
 
       Verified merged kind_robots#6119 at 2b0d3c8c; exact head fbbf700d has 19 successful checks and one skipped check. Transparent overlay stamps delivered; remaining advanced Maker and community acceptance stay open. Reviewer reconciliation; production deployment unverified.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    depends_on: [t-025]
   - id: t-030
     milestone: m2
     title: "Add one water-traversal fixture that runs every heroine and the speed-route pilot through Tidecoat swimming"
@@ -1014,8 +1029,8 @@ tasks:
   - id: t-048
     milestone: m6
     title: "Gen-2 4-1: Parade Street"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     passes: 0
     stakes: reversible
     note: |-
@@ -1060,12 +1075,18 @@ tasks:
       KR branch worker/save-the-plumber-t048-replay-b73e2a at b6524805350417bfd2eb8447510b3593c4a0dc8f adds connected saved-adventure Parade Street regression: actual World 4 map entry, full original and extended approach with ordinary pilot-generated button frames and all enemies live, moving float hop with golem combat, medium pacing, checkpoint, clear, map unlock and save/reload assertions. No runtime change. CI pending; original art and device evidence remain.
 
       kind_robots#7079 merged at 7ec0969cacb6b9109e3bc6ff0056414924ff8ebe. All 14 latest-head checks passed, including maker-contract. Connected route replay delivered; original art/device acceptance remain.
-    updated: '2026-12-10T20:36:00Z'
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-049
     milestone: m6
     title: "Gen-2 4-2: Strongman Alley"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     passes: 0
     stakes: reversible
     note: |-
@@ -1100,12 +1121,18 @@ tasks:
       KR #7067 merged 2af2b42d2ad77df0ac63d80cde8d631675212538 via auto-merge from exact head 8b3038067ac6387c44167a4c1467d9d1c2da6894; required TypeScript, Contract verifiers and verify plus contract shards 1-4, Changed-file Prettier, layout-contract and cabinet-viewport succeeded (maker-contract still running at merge; passed locally). Strongman Alley grows from 340 to 706 columns with four authored fairground finale acts east of the golem catapult: Ring-Toss Row (stall roofs over sawdust pits), Barker Belts (opposing belts, fresh Ballast Boots, golems), the Funhouse (second checkpoint, cracked boards over a mirror hall of tokens, one-way hatch) and the Ferris Steps before the gate. Real-input checks in verifyCabinetSavePlumberStrongmanAlley.test.ts; deathless expert clear 66.47 s (was 31.72 s). Partial, return to ready. Remaining: more length toward the 4-minute first clear, original seesaw/striker/Big Top/finale art and cues, device captures.
 
       KR #7074 squash-merged 23a4f39f9524bd7daa01d84b1e1823b1678341c5 from exact head 586ecbb286a0bd375291dfa08d9873ed1fd5ae21; all 17 latest-head checks succeeded (maker-contract job 149424035907, TypeScript, contract shards 1-4, Changed-file Prettier, layout/cabinet-viewport, Chromium cabinets; Prettier autofix skipped). Sideshow encore: five authored 120-column acts between the Ferris Steps and the gate (Carousel Rise, Dunk Tank Row, Tightrope Trestles with the third checkpoint, Calliope Belts with fresh boots, Coconut Shy). Course 706 -> 1306 columns. Real-input pilot regression for the encore; full map-entry expert clear now asserted in the 115-205 s medium pacing band, measured 123.55 s in CI, 0 deaths (was 66.47 s). Autopilot floor, not human first-clear proof. Remaining: original seesaw/striker/Big Top/finale/encore art and cues, device captures. Partial t-049.
-    updated: '2026-12-10T19:26:00Z'
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-050
     milestone: m6
     title: "Gen-2 4-3: Cottongear Coaster"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     passes: 0
     stakes: reversible
     note: |-
@@ -1126,12 +1153,18 @@ tasks:
       KR #7093 merged 566bbe38d2074ffe8b1449bf1c38a3a4308cf78d from exact head 42182bccef2de36c824a8d2c4b1f86bc4e9c1ada. All 13 workflows successful including branch janitor; 18 checks successful, optional autofix skipped. Maker-contract 48660139072 job 149558533247 measured 190.5 s, 1 death, 1269 columns; all Cottongear regressions passed. Five maintenance acts retained after CI reduced width from 152 to 112 each. Medium pacing met, not deathless or full connected real-input acceptance. Branch absent. Remaining connected replay, original art and device evidence; return ready.
 
       Partial delivery merged in silasfelinus/kind_robots#7093 (reviewer session_01L5NKxcYdhzHhpZETWKbM81, latest-head checks green). Remaining per PR: original art, device verification and connected real-input acceptance.
-    updated: '2026-12-10T23:17:10+00:00'
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-051
     milestone: m6
     title: "Gen-2 4-h: Mirror Ticket Hall"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     passes: 0
     stakes: reversible
     note: |-
@@ -1144,12 +1177,18 @@ tasks:
       KR branch worker/save-the-plumber-t051-six-turns-9e51da at 49dd92effd1eea25c20b121911577ebc669f0c53 implements the authored six-turn Test in Mirror Ticket Hall: alternating east/west ticket mirrors, premature turns reset the sequence, reflected exit requires six valid turns, visible progress and cues, existing reflected collision geometry and autopilot route preserved. Real-input regression rejects an early reflected exit and a wrong turn, traverses six marked turns and clears. CI pending. Remaining ticket-window midpoint, hall loop, cracked mirror secret, Hall of Two Wildwater, pacing, art/device acceptance.
 
       KR #7101 merged d24a55b5538238460e0acfb5e265d1859f768f42 from exact head 60d7a0af1e3c1f5830d6d0bc70a7ea3765de6ccf. All 13 workflows passed; 18 successful checks, optional autofix skipped. Six-turn Test delivered; maker-contract 48662308168 passed. Remaining midpoint, hall loop, cracked mirror secret, Hall of Two, pacing, original art/device evidence.
-    updated: '2026-12-10T23:50:00Z'
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-052
     milestone: m6
     title: "Gen-2 4-c: Cobalt Chapel"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     passes: 0
     stakes: reversible
     note: |-
@@ -1162,12 +1201,18 @@ tasks:
       App branch worker/save-the-plumber-t-052-cache-48d190 at da6e9418 adds a distinct post-clear sealed hall, one-time 20-token/1-up/Tidecoat vial reward, save/consumption replay and stage plate binding. Conductor branch worker/save-the-plumber-t-052-art-48d190 at 1477a9c2 stages dedicated Krea 2 flood-hall art. Exact scoped diffs inspected; runtime CI pending, no new ArtJob claimed. Remaining Sky-1 integration, artwork delivery and full route/device acceptance. Partial scope.
 
       App #6221 merged 6a3efe8a after 19 applicable exact-head checks on 2ae37968 passed (autofix skipped), including maker-contract and janitor. Conductor #8252 merged 59bb6467; corrected handoff passed, earlier template check superseded. Cobalt cache, Tidecoat vial and stage plate binding shipped. ArtJob 79657 recorded pending. Sky-1 integration and art receipt remain. Partial; return to ready.
-    updated: '2026-11-30T10:54:15+00:00'
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-053
     milestone: m6
     title: "Gen-2 4-f: Calliope Keep"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     passes: 0
     stakes: reversible
     note: |-
@@ -1176,13 +1221,19 @@ tasks:
       KR branch worker/save-the-plumber-t053-beat-19a6f3 at d8d01c26545c36b9d3494eb837d870da7cb19313 creates distinct node 4-f Calliope Keep foundation: eight piston crossings with discrete beat changes, normal and double tempo separated by organ loft checkpoint, audio and visible countdown cues, CI structural and live update cadence regression. No full clear or final boss claimed. Remaining actual-input traversal, bellows room, off-beat Gear, Music Box Wildwater, Calliope boss, pacing, original art/device acceptance.
 
       KR #7105 merged b60916c3fecc54a93c00700665dcd8af1b6118d3 from exact head 87141a6051abf84aa4d91f8bafc06ebd2db750a9; all 13 workflows passed, 18 checks successful and optional autofix skipped. Maker-contract 48669491863 passed. Beat-platform foundation delivered. Remaining full traversal, bellows room, off-beat Gear, Music Box, Calliope boss, pacing, art/device evidence.
-    updated: '2026-12-10T23:51:00Z'
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
 
   - id: t-054
     milestone: m6
     title: "Gen-2 4-4: Big Top Rigging"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     passes: 0
     stakes: reversible
     note: |-
@@ -1191,13 +1242,19 @@ tasks:
       KR branch worker/save-the-plumber-t054-rigging-8d13bc at b27f17e0332f283a358f6d0c8fe1f5dfbeb58be7 introduces node-bound Big Top Rigging (4-4, course code 4-rigging), five ascending tiers, four Ballast-sensitive trampolines, light-power vials and midpoint checkpoint. Ballast Boots suppress bounce only for marked springs, visible heavy/light cue. Real-input regression collects boots, walks across trampoline, switches to lighter power, bounces and lands on next tier. CI pending; remaining full connected clear, trapeze, pole subroom, high-wire Gear, Tent Collapse, pacing, art/device evidence.
 
       Owner-directed review takeover: kind_robots#7111 merged 3960437b4b44af7bb3e3e8595cee815e49b7457b from exact head faa63f459d4f39326e75d160f724660d76b31f78; all 13 workflows and 18 checks passed, optional autofix skipped. Maker run 48683305353 job 149639511534 passed the real-input heavy/light trampoline and first-tier ascent regression. Worker branch absent after merge. Partial foundation only; full connected ascent, trapeze, tent pole subroom, high-wire Gear, Tent Collapse, timed test, pacing, delivered art and device evidence remain. Return to ready, not done.
-    updated: '2026-12-11T01:12:00Z'
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
 
   - id: t-055
     milestone: m6
     title: "Gen-2 4-castle: Clocktop Big Wheel"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     passes: 0
     stakes: reversible
     note: |-
@@ -1210,7 +1267,13 @@ tasks:
       KR branch worker/save-the-plumber-t055-duchess-2bd831 at c2f195d4c3b3e94aa39dd4a7689effdc86ca7617 adds explicit Duchess four-chime countdown and visible warning lights; phase two introduces two arena clockwork rollers that move then rewind to their spawn marks on the third warning, without reviving defeated enemies or duplicating rewards. Fourth chime remains the swing. Input-driven arena test earns first hit and checks both swings, intervening foe movement and reset. Prior #7152 verified maker run 48760174728 and merged b0494f08, branch gone. Partial t-055; phase-three free wheel, hub Gear, Clock Stops Wildwater, full connected traversal, pacing and art/device acceptance remain. CI pending.
 
       Reviewer merged kind_robots#7163 (squash 9b41ee8) after all latest-head checks completed green: Duchess four visible chimes, fourth-chime swing and phase-two clockwork rollers that rewind on the third warning, with an input-driven arena regression. Partial t-055 scope: free-spinning phase three, hub Gear, Clock Stops Wildwater, connected traversal, pacing, original art and device acceptance remain.
-    updated: '2026-12-11T12:03:00Z'
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-056
     milestone: m6
     title: "Gen-2 Clockwork Fair: world integration and acceptance"
@@ -1226,8 +1289,8 @@ tasks:
   - id: t-057
     milestone: m6
     title: "Gen-2 5-1: Ropeway Home"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     passes: 0
     stakes: reversible
     note: |-
@@ -1236,12 +1299,18 @@ tasks:
       KR branch claude/zealous-heisenberg-ego948 at d27b0816bab5ffcd9df6842dd0a2435ee3c3a847 makes node 5-1 play Ropeway Home: the Gen-1 street spine (Gen-1 goal removed, brass switch blocks and Gear kept, lifted 21 rows) is the foot of a cliff of hanging homes. New StageDef.cableCars / platform kind 'cable' with an eased dock-to-dock schedule; three cars carry her to the first home porch, the cable station mid checkpoint and up a shaft to the summit goal on the cliff top. Misses land on a porch or the valley floor, never a pit; plain and Springstep jumps rise 5.1/7.3 rows against 11-row climbs. Real-input regression verifyCabinetSavePlumberRopeway (boarding, riding, checkpoint, summit clear in 2053 ticks, 0 deaths) wired into maker-contract; overworld, maker, movement replay, Rigging, Parade Street and inventory suites pass locally; tsc, Prettier and ESLint clean; canvas render checked in Chromium. Partial t-057: cliffside home subrooms, cable-running Gear, Cables Snap Loose Wildwater/Pearl, umbrella-mite rain Test, 4-minute pacing, original art and device evidence remain. CI pending.
 
       KR #7164 squash-merged 18cf3284355ef715491a2321348b14656103cb69 from exact head d27b0816bab5ffcd9df6842dd0a2435ee3c3a847; all latest-head checks succeeded (TypeScript, Contract verifiers, verify, contract shards 1-4, maker-contract incl. new Ropeway regression, layout-contract, cabinet-viewport, Chromium cabinets, Changed-file Prettier; autofix skipped). Node 5-1 plays Ropeway Home: Gen-1 spine at the foot of a cliff of hanging homes, three cable cars (StageDef.cableCars) to the first porch, the cable station mid checkpoint and the summit goal. Partial; return to ready. Remaining: cliffside home subrooms through front doors, cable-running Gear secret, Cables Snap Loose Wildwater/Pearl, umbrella-mite rain Test, connected 4-minute pacing, original art/cues and device evidence.
-    updated: '2026-12-11T12:04:42Z'
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-058
     milestone: m6
     title: "Gen-2 5-2: Windmill Platform"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1250,11 +1319,18 @@ tasks:
       5-2 Windmill Platform (level, Gen-1 5-2, 4.5 min). Introduce the Bellows Glider in wind corridors. Mid: the miller's deck. Sub: windmill interiors whose gear rooms rotate. Secret (⇢ sky-3): ride the updraft above the top sail into the cloud bank, where the Bypass Valve sits on a cloud island. Gear: inside the sail hub. Wildwater, "Tailwind": every corridor reverses into a tailwind and the course becomes a high-speed glide race. Test: a crosswind glide over a gap, with paper kites.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-059
     milestone: m6
     title: "Gen-2 5-h: The Becalmed Inn"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1263,11 +1339,18 @@ tasks:
       5-h The Becalmed Inn (Hush House, new, 4.5 min). Exit logic: no wind blows indoors, so the glider is dead weight except at open windows. Weathervanes over the doors point to the true route, but only while a window is open. Mid: the dining room. Sub: the bell tower. Gear: the far side of a window draught. Normal exit only. Wildwater, "Storm Indoors": the windows burst and the furniture flies as platforms. Test: a window relay crossing four rooms on one breath of the glider.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-060
     milestone: m6
     title: "Gen-2 5-3: Airship Sorting Yard"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1276,11 +1359,18 @@ tasks:
       5-3 Airship Sorting Yard (level, Gen-1 5-3, auto-scroll, 5 min). Subvert falling cargo: crates are the only floor on an airship deck, and they rest a moment before falling. Mid: the sorting crane. Sub: the cargo hold. Secret: the Gear is in a crate she must carry off the ship onto the next one. Wildwater, "Cargo Rains Up": crates fall upward. Test: the final sorting chute.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-061
     milestone: m6
     title: "Gen-2 5-f: Gondola Keep"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1289,11 +1379,18 @@ tasks:
       5-f Gondola Keep (fortress, new, 5 min). Wind direction changes room by room. Mid: the winch room. Sub: an outside walkway. Secret: the Gear is upwind, reachable only with Ballast Boots. Wildwater, "Dead Calm": all wind stops, the glider routes fail, and the keep becomes a precise jump course. Mid-boss The Weathercock: its tail rattles before it spins and changes the wind. The boots hold her in place, and Bottled Storm jams its pivot. Test: crossing the windmill blades.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-062
     milestone: m6
     title: "Gen-2 5-4: Lightning Rod Run"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1302,11 +1399,18 @@ tasks:
       5-4 Lightning Rod Run (level, new, vertical, 4.5 min). Combine a storm-tower climb with lightning strikes, each telegraphed by a humming rod. The boots attract strikes, so wearing them is a risk. Mid: the transformer landing. Sub: the tower's coil room. Secret: the Gear is on the top rod, reached in the gap between two strikes. Wildwater, "Charged": she is magnetized to every metal surface and walks walls and ceilings. Test: a climb of four rods in a strike sequence.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-063
     milestone: m6
     title: "Gen-2 5-castle: Thunder Station"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1315,6 +1419,13 @@ tasks:
       5-castle Thunder Station (castle, Gen-1 5-4, 6 min). Mid: the signal house. Secret: the Gear is on the storm mast. Wildwater, "Eye of the Storm": dead calm with zero gravity, and everything floats. Boss Admiral Gust: his sails fill and creak before each gale. In phase two the station rotates. In phase three the fight moves inside the eye. Test: the boss.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-064
     milestone: m6
     title: "Gen-2 Cloudrail Commons: world integration and acceptance"
@@ -1330,8 +1441,8 @@ tasks:
   - id: t-065
     milestone: m6
     title: "Gen-2 6-1: Silica Steps"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1340,11 +1451,18 @@ tasks:
       6-1 Silica Steps (level, Gen-1 6-1, 4 min). Introduce reflection guidance: some platforms show only in the pool's reflection, and Bottled Storm ricochets off crystal faces. Mid: the quartz arch. Sub: the drip cave. Secret: the Gear is visible only in reflection, so she jumps "blind" by reading the pool. Wildwater, "Through the Pool": she steps into the reflection and plays the course upside down. Test: a ricochet puzzle under a time limit.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-066
     milestone: m6
     title: "Gen-2 6-2: Glowpipe Caverns"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1353,11 +1471,18 @@ tasks:
       6-2 Glowpipe Caverns (level, Gen-1 6-2, 4.5 min). Combine crystal bridges that stay solid only while the glowpipes pulse with reflections. Mid: the miners' lamp room. Sub: a lower mine. Secret (⇢ 6-c): carry a glowstone (Pocket Lift) to the dead glowpipe at a dead end. Lit, it reveals the Bypass Valve. Gear: a bridge run of three pulses. Wildwater, "Blackout Beat": the light pulses to the music, so she plays by rhythm. Test: a pulse bridge with a puddle mimic at its far end.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-067
     milestone: m6
     title: "Gen-2 6-c: Rose Chapel"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     passes: 0
     stakes: reversible
     note: |-
@@ -1370,12 +1495,18 @@ tasks:
       App branch worker/save-the-plumber-t-067-cache-bf704c at 996079f2 adds a post-clear reward room with two permanently powered pink bridge spans, one-time 20 tokens/1-up/Sailwing vial, save/consume/revisit regressions and dedicated stage plate binding. Conductor branch worker/save-the-plumber-t-067-art-bf704c at a60c8973 stages original Krea 2 crystal nave art. Scoped diffs inspected; runtime CI and render receipt pending. Remaining 6-4/7-4/sky-4 course integrations and artwork delivery. Partial scope.
 
       Verified merged kind_robots#6227 at 1ed42605; exact head 996079f2 has 19 successful checks and one skipped check. Conductor#8255 merged at 45e252ba with applicable validation successful; art prompt staged, not proof of delivery. Rose cache and Sailwing vial shipped; remaining 6-4/7-4/sky-4 integrations, art and device acceptance. Reviewer reconciliation; production deployment unverified.
-    updated: '2026-11-30T12:35:00Z'
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-068
     milestone: m6
     title: "Gen-2 6-h: Hall of Hums"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1384,11 +1515,18 @@ tasks:
       6-h Hall of Hums (Hush House, new, 4.5 min). Exit logic: each door hums a pitch, and the exit is the door that answers the note the chipped haunt sings. Crouch-walk on quiet floors to keep the wallpaper shades asleep. Mid: the organ alcove. Sub: the whispering gallery. Secret (⇢ sky-4): one wall gives no echo. Hit it with Bottled Storm to find the Bypass Valve. Wildwater, "Hush Breaks": every haunt sings at once and the house becomes a chase. Test: a three-note door sequence while a shade stalks her.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-069
     milestone: m6
     title: "Gen-2 6-3: Echo Sluice"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1397,11 +1535,18 @@ tasks:
       6-3 Echo Sluice (level, Gen-1 6-3, water, 5 min). Subvert noise: gates open to sound (pound, Ballast landing, Bottled Storm), but noise wakes puddle mimics. Mid: the sluice control. Sub: a flooded gallery for the Tidecoat. Secret: the Gear is behind the quietest gate, opened by a single dropped crate. Wildwater, "Sound Made Solid": her footsteps leave solid ring-waves she can stand on. Test: a noise-gate sequence over open water.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-070
     milestone: m6
     title: "Gen-2 6-f: Quartz Keep"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1410,11 +1555,18 @@ tasks:
       6-f Quartz Keep (fortress, new, 5 min). Ricochet halls. Mid: the cutting room. Sub: a geode vault. Secret: the Gear is behind a three-bounce ricochet. Wildwater, "Crystal Growth": crystals grow where she lands, leaving ledges for the rest of that section. Mid-boss The Echo Warden: it tilts before ringing and repeats her last three actions back at her as shockwaves. Vary your moves and it hits itself. Test: the echo corridor.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-071
     milestone: m6
     title: "Gen-2 6-4: The Long Drop"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1423,11 +1575,18 @@ tasks:
       6-4 The Long Drop (level, new, descent, 4 min). Introduce a course that goes down. The camera frames below her. The Bellows Glider slows the fall, and Ballast Boots break through crystal floors. Mid: a mid-shaft ledge. Sub: a side cave entered mid-fall. Secret: the Gear is in that cave, entered by gliding against the shaft wind. Wildwater, "Falling Up": gravity reverses and she falls back up the shaft through routes she passed. Test: a choice between gliding and dropping through a field of mimic puddles.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-072
     milestone: m6
     title: "Gen-2 6-castle: The Geode Filter"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1436,6 +1595,13 @@ tasks:
       6-castle The Geode Filter (castle, Gen-1 6-4, 6 min). Mid: the filter bed. Secret: the Gear is in a prism alcove. Wildwater, "Prism Split": she splits into three coloured copies under one control, each lighting a different bridge. Boss Prism Mole: light bends toward the spot it will burrow up through. It digs faster in each phase, and in the last phase it splits the light four ways. Test: the boss.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-073
     milestone: m6
     title: "Gen-2 Crystal Underworks: world integration and acceptance"
@@ -1451,8 +1617,8 @@ tasks:
   - id: t-074
     milestone: m6
     title: "Gen-2 7-1: Neon Tiles"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1461,11 +1627,18 @@ tasks:
       7-1 Neon Tiles (level, Gen-1 7-1, 4 min). Introduce rooftop speed: momentum on tiles, with sign letters as blinking platforms. Mid: the noodle-stand roof. Sub: attic laundries. Secret: the Gear is up a brass-block high road, or reached with a full-speed long jump. Wildwater, "Neon Rush": the signs come alive and slide, giving a forced-speed rhythm sprint. Test: a blink-timed sign run at full speed.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-075
     milestone: m6
     title: "Gen-2 7-2: Chimney Lantern Chase"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1474,11 +1647,18 @@ tasks:
       7-2 Chimney Lantern Chase (level, Gen-1 7-2, chase, 4.5 min). Introduce the pursuer: a soot tide rises from the chimneys while chimney spirits arc soot across the climb. Mid: the bell roof, where the tide pauses. Sub: a flue climb. Secret: the Gear is a short detour that costs exactly the slack the tide allows. Wildwater, "Lanterns Fly": every paper lantern lifts off, and she rides the swarm upward ahead of the soot. Test: the last climb, where the tide speeds up.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-076
     milestone: m6
     title: "Gen-2 7-3: Midnight Plumbing Bazaar"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1487,11 +1667,18 @@ tasks:
       7-3 Midnight Plumbing Bazaar (level, Gen-1 7-3, 5 min). Three-way trade: at the pennant, three vendors each sell a route. The high road costs her current power, the middle road costs Gurgle (he waits at the node), and the low road costs a heart. Secret (⇢ sky-5): refuse all three. A fourth route through the drain grate under the stalls leads to the Bypass Valve on the water tower. Sub: each route is its own room chain. Gear: on the middle route. Wildwater, "Market Folds Up": the stalls fold into one tall tower. Test: whichever route she chose, each ends in its own beat.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-077
     milestone: m6
     title: "Gen-2 7-h: The Paper Lantern Teahouse"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1500,11 +1687,18 @@ tasks:
       7-h The Paper Lantern Teahouse (Hush House, new, 4.5 min). Exit logic: shadows on the paper screens show the true layout, and sliding a screen redraws the rooms. Tea-kettle knights patrol. Mid: the tea room. Sub: the garden pavilion. Gear: in a room seen only in shadow. Normal exit only. Wildwater, "Shadow Play": she becomes a shadow walking along the screens. Test: a screen-sliding puzzle under a kettle's whistle timer.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-078
     milestone: m6
     title: "Gen-2 7-f: Pagoda Keep"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1513,11 +1707,18 @@ tasks:
       7-f Pagoda Keep (fortress, new, 5 min). Tiered floors with kettle steam vents. Mid: the third tier. Sub: a bell loft. Secret: the Gear is on the eaves outside. Wildwater, "Steeping": the keep fills with rising tea and floating cups become boats. Mid-boss Sir Steepwell: he whistles before he lunges, and she strikes when the steam stops. In phase two he boils over the floor. Test: steam-timed tiers.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-079
     milestone: m6
     title: "Gen-2 7-4: Laundry Line Leap"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1526,11 +1727,18 @@ tasks:
       7-4 Laundry Line Leap (level, new, chase plus auto-scroll, 4.5 min). Combine: the Umbrella Dragon's shadow chases her across laundry lines, and it snaps its canopy shut before each dive. Mid: a water-tower roof. Sub: a drying loft. Secret: the Gear hangs from a dive-cut line. Wildwater, "Washday Wind": the laundry inflates into floating sails. Test: three dive dodges on a single line.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-080
     milestone: m6
     title: "Gen-2 7-castle: Market Clock Spire"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1539,6 +1747,13 @@ tasks:
       7-castle Market Clock Spire (castle, Gen-1 7-4, 6 min). Mid: the clock face. Secret: the Gear is on a pendulum. Wildwater, "Hands Move": the clock hands become platforms that turn in real time. Boss The Umbrella Dragon: it snaps its canopy shut right before it dives. In phase two it rains from above. In phase three it fights in the bell cage. Test: the boss.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-081
     milestone: m6
     title: "Gen-2 Night Market Rooftops: world integration and acceptance"
@@ -1554,8 +1769,8 @@ tasks:
   - id: t-082
     milestone: m6
     title: "Gen-2 8-1: Reservoir Assault"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1564,11 +1779,18 @@ tasks:
       8-1 Reservoir Assault (level, Gen-1 8-1, 5 min). Test currents: Gurgle, the Tidecoat and Cobalt dams, a W2 remix. Mid: the intake grille. Sub: a pump gallery. Secret: the Gear is in the current of a turbine intake. Wildwater, "Reservoir Empties": the basin drains, leaving a canyon of beached machinery. Test: a crossing of three currents.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-083
     milestone: m6
     title: "Gen-2 8-2: The Pump Archives"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1577,11 +1799,18 @@ tasks:
       8-2 The Pump Archives (level, Gen-1 8-2, 5.5 min). Every power: each section needs a different power, from power booths. Mid: the reading room. Sub: three framed exhibits she steps into, remixes of 1-1, 3-2 and 5-2. Secret: the Gear needs a Thermos swap mid-jump. Wildwater, "Archives Open": filing drawers slide out as staircases. Test: a six-booth section with one booth broken.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-084
     milestone: m6
     title: "Gen-2 8-h: The Curator's Gallery"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1590,6 +1819,13 @@ tasks:
       8-h The Curator's Gallery (Hush House, new, 5 min). Exit logic, built on memory: paintings of the seven worlds are doors, and the exit is the painting that matches her current save. A world whose river she has freed is painted with its water running downhill. Mid: the sculpture hall. Sub: the restoration studio. Secret (⇢ 8-castle): the painting of Valveheart's service lift is a back gate past 8-f and 8-3, a deliberate replay shortcut that still leads to the full boss. Wildwater, "Paint Runs": the paintings drip and flood the gallery with paint currents. Test: a sequence of four paintings.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-085
     milestone: m6
     title: "Gen-2 8-f: Spillway Bastion"
@@ -1606,8 +1842,8 @@ tasks:
   - id: t-086
     milestone: m6
     title: "Gen-2 8-3: The Sky Siphon"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1616,11 +1852,18 @@ tasks:
       8-3 The Sky Siphon (level, Gen-1 8-3, vertical gauntlet, 6 min). A climb up the inside of the siphon using updrafts, pistons, boots and Rose rails. Mid: the halfway valve. Sub: three side chambers. Secret: the Gear is outside the siphon on a window ledge. Wildwater, "Siphon Stalls": the water hangs in a column she swims up. Test: a full-stack climb with no power booths.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-087
     milestone: m6
     title: "Gen-2 8-castle: Valveheart"
-    status: ready
-    depends_on: [t-002, t-011, t-020]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1629,6 +1872,13 @@ tasks:
       8-castle Valveheart (castle, Gen-1 8-4, 6 min plus the escape). Mid: the heart gate (a back-gate entry starts here). Secret: the Gear is in Teo's cell. Boss Lady Spigot: whichever valve hisses is the one she opens. Her three phases echo the worlds. In phase three Teo signals from inside and opens a valve on her cue. Wildwater, "Teo's Tap": Teo turns the Wild Tap from inside, and the citadel goes Downstream for the escape. The Pearl is waiting at the outflow. Test: the escape run, then the reunion.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-088
     milestone: m6
     title: "Gen-2 Stardrain Citadel: world integration and acceptance"
@@ -1644,8 +1894,8 @@ tasks:
   - id: t-089
     milestone: m6
     title: "Gen-2 sky-1: Lamplight Rapids"
-    status: ready
-    depends_on: [t-002, t-011, t-020, t-034]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-034, t-025]
     passes: 0
     stakes: reversible
     note: |-
@@ -1664,12 +1914,18 @@ tasks:
       Kind Robots branch worker/save-the-plumber-t089-rapids-runtime-b4e2f7 at dcf336b31422f4ffd487f8df9935a64f77009770 pins three DONE Lamplight Rapids sources (82098/288396, 82099/288397, 82100/288398) as explicit opt-in delivery candidates. Wires flume backdrop, gantry decoration within existing collision blocks, and culvert roof texture without altering gameplay; preserves missing-art, high contrast, custom and endless fallbacks. Tests assert exact pins, explicit selection and authored geometry isolation. Scoped diff inspected, CI pending; visual review and delivery not claimed. Partial t-089.
 
       Kind Robots #6972 merged at 32cbf8bed892bb69b3351b48ea70a772d619d63c from exact head dcf336b31422f4ffd487f8df9935a64f77009770; all 13 pull-request workflow runs succeeded and branch janitor succeeded. Three pinned original art candidates are now wired into runtime, opt-in only. Partial acceptance: keeper review, installed delivery and device evidence remain; do not close or requeue art.
-    updated: '2026-12-09T10:43:00Z'
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-090
     milestone: m6
     title: "Gen-2 sky-2: Orchard Updraft"
-    status: ready
-    depends_on: [t-002, t-011, t-020, t-043]
+    status: waiting
+    depends_on: [t-002, t-011, t-020, t-043, t-025]
     owner: null
     passes: 0
     stakes: reversible
@@ -1678,6 +1934,13 @@ tasks:
       sky-2 Orchard Updraft (spout from 3-3). Springfruit in wind, opening on 3-1's slope. Secret (⇢ w6-start downspout): the Bypass Valve is under the lowest cloud. Wildwater, "Fruit Becomes Moons": fruit orbits her in low gravity. Test: a springfruit chain in a crosswind.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+      remove t-025 from depends_on and set status ready.
+    updated: '''2026-12-11T12:30:00Z'''
   - id: t-091
     milestone: m6
     title: "Gen-2 sky-3: Cloudwell"
