@@ -2492,11 +2492,8 @@ tasks:
   - id: t-155
     milestone: m8
     title: "ACE arcade soundtrack generation: ingest a completed track and verify cabinet playback integration"
-    status: review
-    owner: worker
-    claimed_by: 20261211T070800Z-kr-arcade-t155-decode-48baf3
-    claimed_at: '2026-12-11T07:08:00Z'
-    updated: '2026-12-11T07:10:00Z'
+    status: ready
+    updated: '2026-12-11T08:59:00Z'
     passes: 0
     stakes: reversible
     approved_by_human: true
@@ -2508,6 +2505,8 @@ tasks:
       KR #7128 merged dd1e7f8d72796ff150e5fe6c744ad0064948555d with 15 green checks on 79534b9e4b83d0e8a92425799cf7b9b58d83befd; trusted-main run 48725028964 verified jobs 39006-39027 all DONE and matching receipts, but all 22 failed at decode. Investigate format/decoder/tool availability and preserve actual bytes evidence without secrets. No duplicate render submissions or activation yet.
 
       KR worker/kr-arcade-t155-decode-48baf3 at 20f0dbf748c4341b040a868da8cbf1776842e51d rejects nonaudio MIME/signature fallback responses, tries same-origin authenticated and canonical record media, reports safe receipt ID/type/signature/size diagnostics, and tests full ffmpeg decode with real PCM fixture. Explicit decoder tool availability in CI. Existing 22 jobs DONE, no duplicate enqueue or production writes. Fresh trusted-main live audit required; no activation claimed.
+
+      KR #7145 merged 28511cf387d7f7253389ec30240aa7717abe5d37; exact head 545e1bbbe582b16d4a2efde57228118c2e5398b1 passed 14 substantive checks including real PCM fixture, optional autofix skipped. Trusted-main audit 48749578149 pending. No cue activation yet.
   - id: t-156
     milestone: m8
     title: "Achievements: three per game with badge art, an achievements section, and a refreshed jellybean catalog"
