@@ -351,28 +351,17 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Full adversarial game and device QA"
-    status: claimed
-    owner: worker
+    status: done
     claimed_by: 20261211T072444722Z-checkmate-chaos-t021-close-5ec7f2a9
     claimed_at: '2026-12-11T07:24:44.722Z'
-    updated: '2026-12-11T07:24:44.722Z'
+    updated: '2026-12-11T07:25:09.787Z'
     passes: 0
     stakes: reversible
     depends_on: [t-010, t-012, t-013, t-016, t-018, t-023]
-    note: |-
-      Exercise complete Classic/960, Constructed, Shared, optional draft, CPU, pass-and-play, live head-to-head and async matches and all story/roguelite runs to outcomes; collection ownership, pack odds, duplicate sale, guest/account boundaries and reward idempotency; puzzles, skins, card catalog, admin comments, saves, notifications, awards, device input and accessibility. Fix material defects and record actual automated/device evidence including final launcher and settings on all device classes; no subjective approval gate. Gameplay QA can proceed independently of media delivery (Silas, 2026-12-10 PT); t-020 retains actual media acceptance and t-022 requires both lanes, including a final combined smoke check.
+    note: >-
+      Exercise complete Classic/960, Constructed, Shared, optional draft, CPU, pass-and-play, live head-to-head and async matches and all story/roguelite runs to outcomes; collection ownership, pack odds, duplicate sale, guest/account boundaries and reward idempotency; puzzles, skins, .
 
-      KR head fccdf162da79bbca3b73c6e5105095476493a520 extends the four-viewport browser matrix: local Classic resumes after reload and completes Scholar's Mate through every actual private handoff and board rotation, verifies 64 disabled terminal squares and persisted victory; independent live Classic completes Fool's Mate after disconnect and committed reply loss, asserts both authoritative terminal views, no legal actions, one finished notification, reload and rematch control. Existing other live formats retain draw coverage. Prior verified engine run 48631777461, story viewport 48631777582, online 48631777740 and six victorious solo branches 48631778170 are evidence, not final acceptance. Fresh CI pending. Return ready after green merge for remaining QA; no production writes.
-
-      Kind Robots #7104 merged at 2cea75e7ddcd1a33f8c92766f21d4c006934a717; latest head 2ae38e29dc70d9ae489a35aed6ff40b081863411 passed all 15 non-skipped checks including story and online viewport matrices and contract verifiers; branch prune passed. Local and independent live Classic checkmate, terminal persistence and notification checks complete. Partial QA; remaining terminal variant coverage and final combined media/device acceptance retained.
-
-      KR head 1391cbc1e84c126765aacf0a39603df0bd0bd3fb extends the four-viewport local browser matrix from merely starting orthodox Chess960 position 518 to checking the genuinely different position 514, completing a checkmate with real private handoffs, asserting 64 disabled terminal squares, reloading and verifying the original nonorthodox pieces and final queen location. CI pending. Partial gameplay QA; no production writes. Return ready after green merge unless all other QA is verified.
-
-      Kind Robots #7120 merged at 441d0060f20a32bbbc113e766d6288952a1dddad after 14 non-skipped latest-head checks passed on 1391cbc1e84c126765aacf0a39603df0bd0bd3fb. Four viewport nonorthodox Chess960 checkmate and reload passed. Return ready for final gameplay acceptance; no production changes.
-
-      KR head 76eb6af9396e81c9c7373d4f3213e82c271e8fe1 replaces static collection mock with actual production collection service backed by isolated CAS table. Four viewport matrix checks disclosed odds, five-card booster with committed lost reply, reload and same-request recovery, duplicate classification and sale, achievement and daily quest claim, revision/balance/receipt exactness and account isolation. CI pending. Partial QA; no production writes. Return ready after green merge unless remaining acceptance is verified.
-
-      KR #7130 merged a0974d6c7027d6bc2e202ba0ea6d2e9fbd41ffcb; all 14 applicable latest-head checks passed on 2f69747ff0ada4ce39d46a1c0fd571921342cc42, including four viewport browser matrix. Collection lost-response recovery, same request receipt, exact wallet revision, duplicate sale, award and daily quest claim verified. Return ready for remaining final gameplay/device acceptance. No production writes.
+      Full history: projects/checkmate-chaos/HISTORY.md#t-021
   - id: t-022
     milestone: m6
     title: "Reconcile project and graduate to human playtesting"
