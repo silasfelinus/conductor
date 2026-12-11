@@ -53,7 +53,7 @@ KR #7149 closes this:
 - The browser matrix now drafts a four-class crew in a local CPU match at 390, 768, 1440 and 1920 px.
 - All 119 v6 card, delver, monster and room art keys resolve to delivered raster art.
 
-Merge receipt: KR_7149_RECEIPT
+Merge receipt: KR #7149 merged 23147f0f50c1a5915d9c6d3360065cf268ca6b66 at exact head 1afa487d6cd8d46221df911362bc221ec8d98065 (2026-12-11T09:34:50Z): 22 successful checks including TypeScript, Deepheart online viewport matrix 48750957020, balance formats A-D 48750956958 and mixed-seat MariaDB, one skipped autofix. New local and online matches are v6; v1-v5 saves replay; v6 Versus credit, rules guide and sidebar updated. No deployment verified.
 
 ## Balance against the t-046 targets
 
