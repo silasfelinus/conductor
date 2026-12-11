@@ -168,7 +168,7 @@ tasks:
   depends_on:
   - t-014
   acceptance: >-
-    Map authenticated device/session to the correct user without Alexa or voiceprint authentication; read the account-associated AI agent work queue. Route each valid interaction to an immediate supported action, response, or one or more durable agent Todos with actionable scope, project context when applicable, and acceptance details. Create through the existing Todo API with AGENT category; future Conductor Workers pick up and complete via fetch_todos.py and complete_todo.py. Preview ambiguity and consequential changes, confirm writes according to safety policy, deduplicate retries, return canonical API/event receipts and distinguish queued from completed. Never treat Todos as a human reminder list, create a parallel queue, execute arbitrary shell, bypass human gates, publish, deploy or touch billing, secrets or destructive actions. No direct DB writes.
+    Map authenticated device/session to the correct user without Alexa or voiceprint authentication; read the account-associated AI agent work queue. Route each valid interaction to an immediate supported action, response, or one or more durable agent Todos with actionable scope, project context when applicable, and acceptance details. Create through the existing Todo API with AGENT category; future Conductor Workers pick up and complete via fetch_todos.py and complete_todo.py. Family requests must retain the signed-in requester and be explicitly eligible for authorized Conductor Worker pickup and completion across accounts; do not expose unrelated private Todos or silently enqueue orphaned requests. Support account-owned command viewing, addition and mapping to supported actions or agent work orders, with explicit permission checks. Preview ambiguity and consequential changes, confirm writes according to safety policy, deduplicate retries, return canonical API/event receipts and distinguish queued from completed. Never treat Todos as a human reminder list, create a parallel queue, execute arbitrary shell, bypass human gates, publish, deploy or touch billing, secrets or destructive actions. No direct DB writes.
   note: |-
     The authenticated local transport and project read/draft adapter are already merged. Private task reads and explicit confirmations do not require text inference. Keep this workflow deterministic and independent of the unfinished TextJob scheduler; t-018 retains all local text integration requirements.
 
@@ -182,7 +182,7 @@ tasks:
 
 - id: t-020
   milestone: m8
-  title: "Restore admin Serendipity access in Kind Robots"
+  title: "Restore private Family Projects Serendipity workspace"
   status: review
   owner: worker
   claimed_by: 20261211-serendipity-t020-73c2bf
@@ -194,7 +194,7 @@ tasks:
   depends_on:
   - t-014
   acceptance: >-
-    Restore existing admin-only Serendipity page from retired navigation into discoverable active Admin surface, update route and placement contracts, voice bridge and Voice Lab documentation with Windows-only input and optional Echo output. Reuse existing store and command guards; secure transport and browser origin boundaries, validate direct navigation, auth and phone/tablet/desktop layout. Restore project presentation through Kind Robots owner path, not projection writes.
+    Restore the canonical Serendipity front end under Projects, visible only to signed-in ADMIN or FAMILY users. Use logged-in account identity, show its private agent work orders and support viewing, adding and connecting commands, without requiring the local Windows runtime for account workflows. Keep the optional Windows connection separate from account identity; no Alexa input. Update navigation, placement, permissions, API access and Voice Lab documentation; validate direct navigation, auth and phone/tablet/desktop layout. Restore Project presentation through the Kind Robots owner path, not projection writes.
   note: |-
     Restored active Admin placement and updated Windows-first Voice Lab, browser bridge fixed to loopback with session-only credential, authenticated polling, boot-aware cursor baselines, retry and disconnect guards. Kind Robots commit 52cd7812341fadb05b540762a64c49bcde0b8001. Route and transport contract assertions updated. CI and real Windows-browser layout/connection verification pending; projection presentation fields not changed by this partial implementation.
 
