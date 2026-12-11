@@ -238,8 +238,8 @@ tasks:
 - id: t-010
   milestone: m4
   title: Audit Ferngrotto and capture an art-only baseline
-  status: ready
-  updated: '2026-12-11T10:02:00Z'
+  status: claimed
+  updated: '2026-12-11T21:27:53Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -257,6 +257,9 @@ tasks:
     Branch worker/text-generation-t010-6bbf2a31 commit f08f5e2d62eb93b546f27af0d6b58079c29866d2 adds passive common-window Comfy history/queue and Ollama residency observation with newly appended relay delivery receipts and training log activity. Deduplicates receipts, rejects ambiguous log boundaries, reports missing evidence, no secrets or raw logs, no GPU or queue mutation. Regression tests and runbook added. Partial t-010: actual Ferngrotto receipt and workload overlap corroboration remain; return to ready after merge.
 
     conductor#8685 merged 9e52caaff672dc1acc6dac16259891edc47a9f57. Latest handoff rerun and all other checks succeeded on f08f5e2d62eb93b546f27af0d6b58079c29866d2 after PR body repair. Passive same-window collector delivered; actual host receipt and workload overlap corroboration remain. Return to ready.
+  owner: worker
+  claimed_by: 20261211T2130Z-tg-t010-receipt-30124
+  claimed_at: '2026-12-11T21:27:53Z'
 
 - id: t-011
   milestone: m4
