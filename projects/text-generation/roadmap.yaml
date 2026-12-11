@@ -421,6 +421,18 @@ tasks:
     consumer, bypass shared arbitration or enable paid fallback. t-015 retains
     default-engine selection and all live benchmark prerequisites; t-017 retains
     shared GPU ownership and safety acceptance.
+
+    kind_robots#7178 merged ba1e18db82b2d04ff3166742e1cf2187a151b013 after all
+    21 latest-head checks succeeded on 2a31fef1 (TypeScript, MariaDB migration
+    replay, contract shards, production image). Delivered additive TextJob table
+    with priority, deadline, not-before, provider/model, attempts, expiring lease
+    token, heartbeat, cancellation, retry backoff, result and provenance; admin
+    enqueue/list, owner-or-admin read/cancel, admin/server-key worker
+    claim/heartbeat/complete/fail with compare-and-set leases; local-only
+    providers with configurable TEXT_JOB_DEFAULT_* (cloud refused); pure Ollama
+    adapter reusing textGenerationDispatch. No worker enabled, no consumer or
+    deployment. Partial t-016: Comfy adapter (needs validated t-012 workflow
+    fixture) and opt-in relay worker integration remain. Stays ready.
   acceptance: >-
     Additive private durable storage and authorized API; priority, deadline, not-before, model/provider, attempt, claim lease, heartbeat, cancellation, retry, result and provenance. Reuse text provider normalization; Ollama and Comfy adapters, local-only default; no implicit cloud cost.
 
