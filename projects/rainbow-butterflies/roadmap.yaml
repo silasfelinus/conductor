@@ -1013,11 +1013,10 @@ tasks:
 - id: t-059
   milestone: m2
   title: "Private readiness handoff for the redesigned website"
-  status: review
-  owner: worker
+  status: done
   claimed_by: 20261211-rb-t059-e472ac
   claimed_at: '2026-12-11T02:45:50Z'
-  updated: '2026-12-11T02:47:00Z'
+  updated: '2026-12-11T04:53:00Z'
   passes: 0
   stakes: reversible
   depends_on: [t-058]
@@ -1025,3 +1024,5 @@ tasks:
     Owner-directed 2026-12-09 PT; kind_robots#7056. Record actual preview URLs, test evidence, release checklist, rollback and remaining genuine owner gates. No public release, DNS, billing, secret changes, or outreach without concrete approval. Keep master issue open until agent-owned work is verified.
 
     Final readiness handoff at 7e0bf84593e43399c228724e027dd61e13a100b1. Main commit 295c82cb85e8 passed eight workflows; verified GHCR manifest and rollback candidate, screenshot artifacts and release checklist. Project returns to playtest; earlier hard outreach gates and dependent pilot evidence preserved. No production rollout.
+
+    Handoff merged abc319002ba2043b4d63ab781ff245f3fce30577 with all seven exact-head checks successful. Verified readiness dossier projects/rainbow-butterflies/READINESS-2026-12-10.md on main; application commit 295c82cb85e8 passed eight main workflows, 21 routes at three widths, fixture screenshot review and immutable GHCR release plus rollback candidate. Owner confirmed ready to close on 2026-12-10 PT. Paused/normal lifecycle verified; older outreach gates t-009, t-010 and t-014 remain deferred and unexecuted. No public rollout or live account changes.
