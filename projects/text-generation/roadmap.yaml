@@ -278,11 +278,8 @@ tasks:
 - id: t-012
   milestone: m4
   title: 'Prepare isolated ComfyUI LLM benchmark backend on local D:'
-  status: review
-  owner: worker
-  claimed_by: 20261211T110200Z-text-generation-t012-33b6d8a9
-  claimed_at: '2026-12-11T11:02:00Z'
-  updated: '2026-12-11T11:05:00Z'
+  status: ready
+  updated: '2026-12-11T11:50:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -310,6 +307,8 @@ tasks:
     conductor#8681 merged f9677d5863c430710a9e81ad54b2403a269e13eb; all 21 latest-head checks succeeded on 5072eb47c7d9110b458a472f8dc8c56330b7bd3b. Wheelhouse staging delivered. Actual isolated host installation and text/JSON/GPU acceptance remain.
 
     Branch worker/text-generation-t012-33b6d8a9 commit 4f5a20bd98d6958cefa6988ed398dbe198fd867d adds read-only installation planning, explicit isolated offline wheelhouse install, fresh-venv and failed-attempt guards, disk budget, pip check and exact package receipt with tests. Clarifies t-014 offline-only mock harness eligibility independently of physical t-010/t-012 receipts; t-015 retains all live dependencies and authorized GPU window, t-016 still waits for benchmark decision. No host or production changes; actual installation and hardware tests remain. Partial t-012, return to ready after merge.
+
+    Reviewer merged conductor#8693 (squash 43b6bde) after all latest-head checks completed green: guarded read-only plan plus explicit hash-locked offline install into a fresh isolated D: venv with attempt marker, pip check and inventory receipt, with regression fixtures; t-014 re-scoped to offline mock harness (ready) and t-015 now carries the t-010/t-012 prerequisites. Partial t-012 scope: physical staging on the host, actual text/JSON/model-release/rollback verification and exclusive-window GPU checks remain; no live host changes were made.
 
 - id: t-013
   milestone: m4
