@@ -199,8 +199,8 @@ tasks:
 - id: t-020
   milestone: m8
   title: "Restore private Family Projects Serendipity workspace"
-  status: claimed
-  updated: '2026-12-11T11:53:44Z'
+  status: review
+  updated: '2026-12-11T13:40:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -228,6 +228,8 @@ tasks:
     Partial dual-input implementation: authenticated relay-owned exclusive microphone lease, monotonic expiry, acquire/renew/release, guarded recognized command route, explicit approved-origin private-network preflight, contention and expiry tests. Voice commit a8d4065a6c45375b97513ec072ac41f0b29413e8. CI pending. Browser and native capture integration, desktop toggle, native alias lookup and live verification remain. Protocol foundation alone does not prevent legacy client capture.
 
     Reviewer merged silasfelinus/serendipity-voice#38 (squash c234514) after all four latest-head checks completed green: relay-owned exclusive expiring microphone lease (acquire/renew/release, monotonic 15 s TTL, 409 contention, no takeover, owner re-check inside replay guard, private-network preflight for approved origins) and native Windows capture/wake adoption with 4 s heartbeat and fail-closed stop. Partial t-020 scope: browser capture adoption of the lease, optional Family/Admin desktop microphone toggle in Serendipity settings, and live browser/device/viewport verification remain.
+
+    Partial implementation on kind_robots branch claude/ecstatic-wright-6b5hvd (4374603e): optional per-account Family/Admin desktop microphone button in Serendipity settings, explicit start/pause, browser adoption of the relay-owned microphone lease (acquire before capture, 4 s renew, local expiry, no takeover, release after recognition including after disconnect), on-device-only Web Speech (processLocally, no cloud fallback), recognized relay effects only via the leased speech route, fail-closed on hidden tab, disconnect, restart and account change. Verified with a contract test, full vue-tsc (0 errors), template compile and a headless Chromium run against the real merged serendipity-voice relay with fake on-device recognition, plus phone/tablet/desktop layouts without overflow. Physical microphone, real browser on-device speech and Ferngrotto verification remain for t-022. Return to ready after merge if any t-020 scope remains; otherwise done.
   owner: worker
   claimed_by: 20261211T1225Z-serendipity-t020-browser-lease-k4p9
   claimed_at: '2026-12-11T11:53:44Z'
