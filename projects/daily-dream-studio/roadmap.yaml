@@ -52,22 +52,21 @@ tasks:
   - id: t-002
     milestone: m2
     title: "Add compact reusable visual prompts and safe migration/backfill"
-    status: review
-    owner: worker
+    status: done
     claimed_by: ddstudio-t002-20261210-8658-e48834d6
     claimed_at: '2026-12-10T23:49:38Z'
-    updated: '2026-12-10T23:55:00Z'
+    updated: '2026-12-11T03:37:03Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
-    note: |-
+    note: >-
       Add nullable compact prompt fields to supported models only; preserve full prompts, use bounded safe backfill with dry-run, validation and editor support; schema compatibility and tests.
 
-      Partial implementation: additive seven-model compactArtPrompt migration, validated owner/admin update endpoint, pure contract tests and conservative bounded dry-run character backfill. Shared editor UI and full integration still required; return to ready after merge, not done.
+      Full history: projects/daily-dream-studio/HISTORY.md#t-002
   - id: t-003
     milestone: m2
     title: "Share compact resource prompt composition with existing art generator"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible

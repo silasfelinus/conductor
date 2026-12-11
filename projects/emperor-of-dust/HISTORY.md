@@ -1159,3 +1159,17 @@ Queued 2026-11-22 PT (auto_submit): art/SECRET-STORY-SCENES-REDO-1.yaml (24 secr
 Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests. Non-arcade games..." (the message ended there). Not a handoff blocker: it rides as playtest iteration. Shared layer shipped in kind_robots#6361: quest books register in kind_robots utils/quests/registry.ts, games report metrics through stores/questStore.ts `record`, and `<kr-quest-board game="<slug>">` shows today, this week and any time with claimable quest stars. Days and weeks reset at midnight Pacific, weeks on Monday. Prom of Doom and Every Villain Tactics are the reference adoptions. This game's progress lives only in the browser today. Save: list every storage key that holds its progress in utils/gameSaves/registry.ts, call the game save store's `prepare` before the game store loads and `watch` after, and mount `<kr-save-panel>` in its settings; then test a save on one device and a load on another, the device-or-account choice and a backup restore. Quests: write a book of at least four daily, four weekly and five evergreen quests in the game's own voice, report each metric from a real player action exactly once, mount the board on the front screen and add the game to verifyGameSaves and verifyQuests.
 2026-12-10 PT: shared save (all progress keys registered, 2 MB cap), Royal Edicts quest board (5 daily/5 weekly/6 evergreen), metrics from real actions verified in browser, backup restore round trip verified. Cross-device account sync covered by shared unit tests only (no DB in cloud check).
 <!-- note:end t-076 -->
+
+## t-077 — Curate and wire the cistern-crack and seed-corn quest plates (QUESTS-GAPS-REDO-1)
+
+<!-- note:begin t-077 -->
+Split from t-074 on 2026-12-05 PT. All six QUESTS-GAPS-2026-12-04 takes for q-d12-cistern-crack and q-d31-seed-corn were rejected: feral boar, goat and badger, no cistern shaft, and a demonic goat-satyr. Until a keeper ships, those quests keep the painted-map crop, which is the designed fallback. One reroll per slot was queued 2026-12-05 PT, auto_submit, house lane: art/QUESTS-GAPS-REDO-1-2026-12-05.yaml, jobs 81188-81193. Each figure is named upright and clothed, and the oxen became hand carts. When they are DONE, run enqueue_art_requests.py --status, curate at full size, then run export_round_art.py --require-keep --max-edge 960 --prefix emperor-of-dust. Add the keepers to QUEST_ART in questArt.ts and update the map-crop assertions in verifyEmperorQuestArt.test.ts and verifyEmperorArtDelivery.test.ts.
+
+Partial. kind_robots#7088 merged at dad6b8415e2b1085027d6f7027737e8b9601e1dd and shipped the cistern-crack success plate; conductor#8642 merged at 1166263a12d746672eec114880b70e872eaddb36 queued redo 2 (QUESTS-GAPS-REDO-2-2026-12-10.yaml, jobs 82194-82203). Remaining: cistern notice and failure plus all three seed-corn plates; curate redo 2 when DONE and wire the keepers.
+
+2026-12-11 PT verified on production: all six cistern-crack and seed-corn plates ship
+(kr#7088, kr#7107). Live fetch of the five redo-2/redo-3 plates returns 200 image/webp
+and is byte-identical to main. Keepers 286383, 288482, 288483, 288484, 288486, 288544;
+rejections recorded in the REDO-1/2/3 ledgers. verifyEmperorArtRouteCoverage: 303/303
+quest variants have their own plate.
+<!-- note:end t-077 -->

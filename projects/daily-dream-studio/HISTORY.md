@@ -18,3 +18,13 @@ Source audit complete; contract map covers catalog, compact prompts, archive, Fa
 
 Merged Conductor #8657 (23bc0bc05bf0cb4e218a2fcf7b10e11c8414931d); all 17 latest-head checks and 3 workflows successful. CONTRACT-AUDIT.md maps existing source contracts, constraints and tests; no production writes. Unlock compact prompt and durable request tasks.
 <!-- note:end t-001 -->
+
+## t-002 — Add compact reusable visual prompts and safe migration/backfill
+
+<!-- note:begin t-002 -->
+Add nullable compact prompt fields to supported models only; preserve full prompts, use bounded safe backfill with dry-run, validation and editor support; schema compatibility and tests.
+
+Partial implementation: additive seven-model compactArtPrompt migration, validated owner/admin update endpoint, pure contract tests and conservative bounded dry-run character backfill. Shared editor UI and full integration still required; return to ready after merge, not done.
+
+Kind Robots #7112 merged at d999d1374c2069ea7246f17f92a87d8902103198; latest head 843aed4e229e1e185a7ca0af6f0f1a9849007cdb passed TypeScript, formatting, contracts, disposable MariaDB migration replay and production image build. Seven nullable compact prompt columns, owner/admin validated endpoint, shared editor/store and bounded dry-run character backfill shipped; other legacy records remain nullable pending curated identity, with safe fallback in t-003. No production backfill or deployment verified.
+<!-- note:end t-002 -->
