@@ -102,7 +102,7 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Fold the Slime City in-game dial into Kind Radio"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261211T104453Z-kind-radio-t006-media-71f9ca
     claimed_at: '2026-12-11T10:44:53Z'
@@ -130,6 +130,8 @@ tasks:
       KR #7156 merged 9ff1136681abec463e4b8ab499f6330167ca6c4d with 13 latest-head checks passed and formatter skipped. Hydration guard and browser diagnostics delivered. Live production playback and standalone native verification remain; no root cause or actual playback claim.
 
       KR #7156 merged at 9ff11366 with all eight completed green checks. Fresh public delivery audit 48636650041 job 149893537338 passed all 30 stations, 268 songs, 188 broadcasts and 60 sampled downloads. Hydration correction merged; deployed browser playback and standalone verification remain open.
+
+      Add read-only automated Chromium playback of one real song and one real broadcast per generated station, plus decode all 41 public paintings; separate from application UI test so either failure is recorded. All 30 stations passed public delivery. Physical native device observations are nonblocking playtest handoff, not a human gate. Await current live UI diagnostic and new media evidence before final acceptance.
   - id: t-007
     milestone: m2
     lane: art
