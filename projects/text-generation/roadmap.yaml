@@ -238,7 +238,7 @@ tasks:
 - id: t-010
   milestone: m4
   title: Audit Ferngrotto and capture an art-only baseline
-  status: claimed
+  status: review
   updated: '2026-12-11T21:27:53Z'
   passes: 0
   stakes: reversible
@@ -257,6 +257,8 @@ tasks:
     Branch worker/text-generation-t010-6bbf2a31 commit f08f5e2d62eb93b546f27af0d6b58079c29866d2 adds passive common-window Comfy history/queue and Ollama residency observation with newly appended relay delivery receipts and training log activity. Deduplicates receipts, rejects ambiguous log boundaries, reports missing evidence, no secrets or raw logs, no GPU or queue mutation. Regression tests and runbook added. Partial t-010: actual Ferngrotto receipt and workload overlap corroboration remain; return to ready after merge.
 
     conductor#8685 merged 9e52caaff672dc1acc6dac16259891edc47a9f57. Latest handoff rerun and all other checks succeeded on f08f5e2d62eb93b546f27af0d6b58079c29866d2 after PR body repair. Passive same-window collector delivered; actual host receipt and workload overlap corroboration remain. Return to ready.
+
+    Owner-run receipt 2026-12-11 20:53-21:23 UTC (TextGen-1-ObserveBaseline.ps1): owner confirms Wan animation only, no LoRA or text inference; 117 samples, Ollama never loaded, training log 0 lines, 4 relay deliveries (2 image, 2 video, 8.0/h), 4 Comfy completions median 328.92 s, RAM 91.2 %. Corroborated exclusive baseline for the animation workload; earlier 31.33/h image burst stays provisional still-image reference. Recorded in FERNGROTTO-BASELINE.md with like-for-like guidance for t-015. Inventory, baseline, stop conditions, maintenance window and rollback complete: full t-010 scope.
   owner: worker
   claimed_by: 20261211T2130Z-tg-t010-receipt-30124
   claimed_at: '2026-12-11T21:27:53Z'

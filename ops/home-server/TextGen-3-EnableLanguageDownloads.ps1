@@ -24,13 +24,15 @@ param(
 # Continue: Windows PowerShell turns ordinary native stderr (git, pip) into
 # terminating errors under Stop. Each step checks its exit code instead.
 $ErrorActionPreference = 'Continue'
+# UTF-8 so pm2's box-drawing table and Python output are not garbled.
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ops = Join-Path $Conductor 'ops\home-server'
 New-Item -ItemType Directory -Force -Path $ReceiptDir | Out-Null
 $stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ')
 $receipt = Join-Path $ReceiptDir "t013-downloads-$stamp.txt"
 function Log([string]$text) { Add-Content -Path $receipt -Value $text; Write-Host $text }
 
-git -C $Conductor pull --ff-only origin main
+git -C $Conductor pull --ff-only origin main 2>&1 | ForEach-Object { "$_" }
 if ($LASTEXITCODE -ne 0) { Write-Host 'Conductor checkout did not fast-forward; inspect it first.'; exit 1 }
 
 # Presence check only; the value is never printed. The PM2 app reads it from this shell.
