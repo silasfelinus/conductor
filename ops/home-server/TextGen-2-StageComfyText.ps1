@@ -22,6 +22,8 @@ param(
 # Continue: Windows PowerShell turns ordinary native stderr (git, pip) into
 # terminating errors under Stop. Each step checks its exit code instead.
 $ErrorActionPreference = 'Continue'
+# UTF-8 so pm2's box-drawing table and Python output are not garbled.
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ops = Join-Path $Conductor 'ops\home-server'
 $root = 'D:\comfy-text-benchmark'
 New-Item -ItemType Directory -Force -Path $ReceiptDir | Out-Null
@@ -31,7 +33,7 @@ $receipt = Join-Path $ReceiptDir "t012-stage-$stamp.txt"
 function Log([string]$text) { Add-Content -Path $receipt -Value $text; Write-Host $text }
 function Native([string]$title, [scriptblock]$block) {
   Log "`n===== $title ====="
-  $out = & $block 2>&1 | Out-String
+  $out = & $block 2>&1 | ForEach-Object { "$_" } | Out-String
   Log $out
   if ($LASTEXITCODE -ne 0) { Log "STOPPED at: $title (exit $LASTEXITCODE). Receipt: $receipt"; exit 1 }
   return $out

@@ -82,3 +82,20 @@ The host inventory, version, measured delivery cadence and successful image rece
 ## Same-window passive collection
 
 Run `python ops/home-server/observe_art_baseline.py --minutes 30 --interval 15` during ordinary art operation on Ferngrotto. It reads the fixed local Comfy queue/history and Ollama `/api/ps`, and observes only newly appended bytes of the configured `kr-relay.out.log` and `kr-lora-train.out.log` under the existing home-server logs directory. No GPU workload, queue mutation, credential access or service changes occur. Output is aggregate JSON only. Rotation, truncation, incomplete boundaries or unavailable logs are reported as missing evidence; duplicate job receipts are deduplicated and conflicting receipts suppress the rate. The common observation window distinguishes delivered ArtJobs from engine completions and records sampled loaded Ollama models and training log activity. Neither an empty training log nor empty sampled Ollama state proves continuous exclusivity; corroborate with the operator's workload history and review interruptions. Capture the actual JSON receipt before closing t-010. The collector has not been run on the host.
+
+## Owner-run same-window receipt (2026-12-11)
+
+Owner ran `TextGen-1-ObserveBaseline.ps1` on Ferngrotto, 12:53:31–13:23:31 PT (20:53:31–21:23:31 UTC), receipt `D:\text-generation-receipts\t010-baseline-20261211T205320Z.txt`. **Owner statement:** the GPU was processing Wan animation jobs only, with no ordinary still-image art, no LoRA training and no text inference.
+
+| Signal | Result |
+| --- | --- |
+| Samples | 117 at 15 s; Ollama loaded in 0 (also empty before and after); ComfyUI running in 109, unreachable in 5 (busy, not restarted) |
+| Training log | available, 0 activity lines |
+| Relay deliveries | 4 unique ArtJobs (2 image, 2 video), 8.0 deliveries/hour observed |
+| Comfy engine completions in window | 4 successful, 0 failed, median execution 328.92 s |
+| Comfy last hour | 6 successful, 0 failed, median execution 599.78 s |
+| Host | 6 PM2 services online; host RAM usage 91.2 % at start; preflight shows no isolated text backend staged yet |
+
+Valid as a **corroborated exclusive-GPU baseline for the Wan animation workload**: owner confirmation plus empty Ollama samples and zero training activity close the overlap question for this window. It is not a still-image baseline and must not be compared with image-only throughput. The earlier 31.33 images/hour burst remains the provisional still-image reference. The collector's Comfy history classified all four engine completions as image outputs, while the relay recorded two videos; treat Comfy output kind as unreliable for Wan jobs and use relay receipts for the mix.
+
+Consequences for t-015: measure each benchmark's before/after art window on the same workload mix, recorded with relay receipts. At 91 % host RAM during Wan work, the harness's 6 GiB free-RAM gate will refuse until ComfyUI `/free` releases memory, as designed; if it still refuses, schedule the window when no animation batch is running.

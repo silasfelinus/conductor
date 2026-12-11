@@ -17,6 +17,8 @@ param(
 # Continue: Windows PowerShell turns ordinary native stderr (git, pip) into
 # terminating errors under Stop. Each step checks its exit code instead.
 $ErrorActionPreference = 'Continue'
+# UTF-8 so pm2's box-drawing table and Python output are not garbled.
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ops = Join-Path $Conductor 'ops\home-server'
 New-Item -ItemType Directory -Force -Path $ReceiptDir | Out-Null
 $stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ')
@@ -25,7 +27,7 @@ $receipt = Join-Path $ReceiptDir "t010-baseline-$stamp.txt"
 function Section([string]$title) { "`n===== $title =====" | Tee-Object -FilePath $receipt -Append }
 function Run([string]$title, [scriptblock]$block) {
   Section $title
-  try { & $block 2>&1 | Out-String | Tee-Object -FilePath $receipt -Append }
+  try { & $block 2>&1 | ForEach-Object { "$_" } | Out-String | Tee-Object -FilePath $receipt -Append }
   catch { "FAILED: $($_.Exception.Message)" | Tee-Object -FilePath $receipt -Append }
 }
 
