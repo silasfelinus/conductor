@@ -390,22 +390,21 @@ tasks:
   - id: t-020
     milestone: m5
     title: "Ghost Trail finish: sound, HUD, balance and agent-owned campaign/device QA"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261211T010500Z-kr-arcade-t020-key-pilot-5d0e93
     claimed_at: '2026-12-11T01:05:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-019, t-160]
-    note: >-
+    note: |-
       2026-10-22 PT: held behind the Gen-2 upgrade (m9; GEN2-STANDARD.md). Balancing and timing the Gen-1 six-stage loop would be spent on a structure Silas has asked to replace; this agent QA runs on the Gen-2 Bell Road once t-160 lands.
-
       Replace placeholder sounds with authored ambience/combat/music; playtest boss tells, attack cooldown, save/resume and secrets, verify DPR/pixel/HD, phone/tablet/desktop and keyboard/gamepad/touch. Verify authored progression and pacing with reproducible agent-run campaign tests; target >=60 minutes for a first successful clear without artificial waiting. Actual unfamiliar-player timings are a nonblocking post-roadmap human playtest observation. [...]
-
       [Earlier history (1,921 chars) archived verbatim to projects/kr-arcade/T020-HISTORY.md -- read it there only when you need a specific past cycle. Append new cycles below, one short paragraph each.]
-
       2026-10-11 later: River Croc, the abbey rescue, Storm Crow lightning and THE CLIFF ROAD shipped (kind_robots#3496, #3497); the campaign is 18 acts and 21 relics. Remaining here: agent-owned device/input and campaign QA. Human timed playtesting follows the master issue handoff.
-    updated: '2026-12-11T01:05:00Z'
+
+      KR worker/kr-arcade-t020-key-pilot-5d0e93 at a3c27b94d10831f619a457e952e1a70aa42f7a99 adds an input-only hotel staircase route to the existing pilot, mirrored-direction jump prediction for retreat without position writes, and reports collected relic IDs in timing output. Addresses t-020 agent-owned campaign QA after the t-161 geometry fix moved the stall to the locked exit. Fresh CI required; no clear or pacing acceptance claimed. Partial scope.
+    updated: '2026-12-11T01:06:00Z'
 
   - id: t-022
     milestone: m6
@@ -2576,14 +2575,11 @@ tasks:
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
-    status: review
-    owner: worker
-    claimed_by: 20261210T231900Z-kr-arcade-t161-pacing-8dc14e
-    claimed_at: '2026-12-10T23:19:00Z'
+    status: ready
     depends_on: [t-158, t-160]
     passes: 0
     stakes: reversible
-    updated: '2026-12-10T23:21:00Z'
+    updated: '2026-12-11T01:02:00Z'
     note: |-
       One region per PR; 3-6 minute levels with a midpoint, a sub-area and a real secret each.
 
@@ -2614,20 +2610,21 @@ tasks:
       Partial delivery merged in silasfelinus/kind_robots#7100 (reviewer session_01L5NKxcYdhzHhpZETWKbM81, latest-head checks green). Remaining per PR: measured campaign pacing.
 
       KR worker/kr-arcade-t161-pacing-8dc14e at 0380509f8a7d1345f802742600c73854572c437b adds a real normal-mode input-only pilot pacing witness and isolated per-level runs in the campaign CI job. Reports active/elapsed seconds, deaths, clears and stall coordinates, without position/HP edits or artificial waiting. Strict target mode requires a successful 60-90 minute run; default reports diagnostics. Fresh CI measurement required; do not close on diagnostic-only success.
+
+      KR #7110 merged f0a9d01f7f4da296a859dc3d98ae2e16d708418d. Exact head a6ffafa99aa493abd434081373c119ec8d7759de passed 18 checks. Campaign job 149618746191 measured 14/24 isolated clears; continuous reaches s1a3 locked exit x4588 rather than previous obstruction x2175. Missing key; target not witnessed. Remaining real-input route/encounter and pacing fixes.
   - id: t-162
     milestone: m9
     title: "Ghost Trail Gen-2 animation: Zuzu and enemy pose-to-pose WAN atlases"
-    status: review
-    owner: worker
-    claimed_by: 20261210T220700Z-kr-arcade-t162-atlas-5e1b94
-    claimed_at: '2026-12-10T22:07:00Z'
+    status: ready
     passes: 0
     stakes: reversible
-    updated: '2026-12-10T22:08:00Z'
+    updated: '2026-12-11T01:02:00Z'
     note: |-
       Replace the code-drawn Zuzu with a painted, many-frame atlas (CAMPAIGN-BLUEPRINT.md action list: idle 6, walk 8, jump 3, fall 2, attack 5, throw 4, crouch 2, hit 4, poncho-loss 6, death 8) using white-ground key poses plus WAN first/last-frame clips (GEN2-STANDARD.md section 6; the zuzu-pinball T019 croc recipe). Canon guardrails: koala, stern, kasa, rust poncho with orange zigzag, katana hilt over the RIGHT shoulder; never mirror a frame that flips the katana.
 
       KR worker/kr-arcade-t162-atlas-5e1b94 at d92da068a3f51a93d3be654f0105e366b91fb5c5 adds reviewed-atlas playback with exact facing and poncho state matching, frame counts, foot pivot, dimension validation, procedural fallback, and tests. The manifest intentionally has no unreviewed assets; 36 hero poses and eight enemy design images are DONE in round 2 but lack review and delivered clips. Actual WAN animations, enemy atlas integration and verified delivery remain. No token available for private ArtImage review. CI required; partial scope.
+
+      KR #7106 merged 6f0626e4734f261218b6c0875c2e013a457b7a51. Exact head 74aee385e8402c2a961c226a945b149508b92463 passed 21 checks. Playback infrastructure merged; reviewed delivered WAN hero and enemy atlases still required.
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
