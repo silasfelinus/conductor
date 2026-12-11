@@ -314,42 +314,17 @@ tasks:
   - id: t-020
     milestone: m6
     title: "Deliver and bind all art and audio"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261211T072927503Z-checkmate-chaos-t020-rook-a94c71e2
     claimed_at: '2026-12-11T07:29:27.503Z'
-    updated: '2026-12-11T07:32:14.959Z'
+    updated: '2026-12-11T08:35:03.889Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-018, t-019]
-    note: |-
-      Verify every required render receipt/ArtImage or original committed asset, including generated launcher icon and highlight art, actual runtime bindings and no missing/placeholder art; audio transitions, browser unlock and persisted controls. Queued jobs are not delivery.
+    note: >-
+      Verify every required render receipt/ArtImage or original committed asset, including generated launcher icon and highlight art, actual runtime bindings and no missing/placeholder art; audio transitions, browser unlock and persisted controls.
 
-      KR head b3a0807ec7eab026f4527882f6dc1484354fee5c unifies story and scrapbook encounter art selectors so collected chapters display their original commissioned plates instead of reused Chessweeper art. Adds manifest coverage for 209 required paths (160 cards, 15 encounters, 12 endings, 12 current badges, 10 launcher/interface paths), duplicate receipt checks, and exact missing-path reporting in admin settings. All twelve achievement rows have nonempty image paths per maintenance 48488756772, but production image decode, portrait/skin/atlas and workspace bindings, audio audit remain. Return ready after green merge. No direct production writes.
-
-      KR #7049 merged 4063a685e0603f42290c95f67f311eadfcc1b2bb after all 12 premerge workflows and 22 non-skipped premerge checks passed on 6774cf085f21ac8cc8bd458a7bdcbd342794a6f1. Branch janitor passed. Commissioned encounter art selectors now shared with scrapbook; admin settings list missing required paths and perform bounded actual browser decoding of authorized sources; fixture tests distinguish decoded, corrupt and missing images. Fixed ESLint ratchet and repeated contract shard timeout without reducing checks. Current production media remains unverified; six original Chessweeper WAV files verified intact by Git blob SHA against committed manifest. Remaining campaign audio integration, live media delivery, skin/portrait and workspace bindings. Return ready; no direct production writes.
-
-      KR head d63293ddb315159040e13861f302ca4045c3110f selects six existing original stage/finale scores by active campaign and progress, using shared recorded soundtrack mixer with gesture unlock, crossfade, synthesized fallback, mute, visibility and route cleanup. Retains original menu and ordinary match loops. Tests check all six WAV blob hashes and RIFF/WAVE headers, selection, browser recording decode and return to menu. No generated audio or direct production changes. Partial scope: remaining production image delivery, atlas/portrait and workspace bindings. Return ready after green merge.
-
-      KR #7072 merged 471c2aad2763283b0512447153aa3cc780dd6c09 after all 12 premerge workflows and 22 non-skipped checks passed on 826c7807bf67f742086ae952381c88530268254c; branch janitor succeeded. All six original WAVs integrated with campaign stage/finale selection, shared mixer, decoded browser playback, fallback and gesture/route cleanup. Actual bytes verified against the committed original score manifest. Return ready for remaining themed atlas/portrait and workspace bindings and live media audit. No direct production writes.
-
-      KR head fd27bfc291ea267c8cc949fc2d4d0c37381c5862 adds opt-in painted board/piece mode across Classic/960, Constructed/Shared, online, tutorial and story; reuses the three existing Chessweeper boards and atlases with decode and dimension checks, generation cancellation, glyph fallback and contrast override. Media audit also checks the nine reused board/atlas/world images; browser fixtures and atlas mapping tests added. Actual production atlas composition and image availability still require verification; remaining workspace icon/highlight/portrait bindings. No direct production writes or public visibility changes. Return ready after green merge.
-
-      kind_robots#7076 merged at 8e4b238ff4e49c4bb6a6f1efded976663a1af234. All 22 latest-head checks passed; merged opt-in painted atlas skins. Remaining workspace art and live media verification remain.
-
-      KR head 9b86a804e697db660536307505ae6e0d7c6942f0 binds commissioned icon to pinned admin shortcut, portrait to workspace hand and admin Conductor project gallery, and splash to help and gallery hero, via existing admin-only art source map. No public route or role change. Six commissioned cast portraits appear at story pact selection; 215 required original art paths plus nine reused paths now audited. Added receipt and route/role-bound selector tests; browser fixture audit counts updated. Actual production image decode, original variant sizes and visual atlas composition remain outstanding. Return ready after green merge unless production acceptance can also be demonstrated.
-
-      Partial delivery merged in silasfelinus/kind_robots#7094 (reviewer session_01L5NKxcYdhzHhpZETWKbM81, latest-head checks green). Remaining per PR: verify production media, exact derivative dimensions and visual atlas composition.
-
-      Kind Robots head 9d84a43546ed0ef664a03dcec1fcd2809227f625 adds a main-only read-only production media workflow using the existing CI credential, signed thumbnail manifest, exact runtime path list, bounded decode and dimension validation, and public atlas evidence. PR fixture validates source restrictions and corrupt/undersized image handling without credentials. No production data changes or visibility changes. Return ready after merge until live delivery, exact workspace derivative sizes and visual atlas composition are verified.
-
-      Kind Robots #7113 merged at 7a9f4ea7f56ce24bb30f48776acf6cb9d15df676; 14 latest-head non-skipped checks including media fixture and contract verifiers passed on d70b3f16c58f176b69428c3fae5aac7329824943. Live production audit now triggered on main. Return ready for production decode, exact workspace derivatives and visual atlas acceptance; no production writes or visibility changes.
-
-      Production audit 48686311396 completed 224/224 decoded; artifact 16473404738 confirmed old workspace thumbnail dimensions and an ambiguous Ashen black rook. KR head d4b92f00ebe8575c1659120078f249a4f57db2ea implements exact private workspace derivatives at 256x256, 512x768, 1280x720 from original receipts, separately signed fixed variant endpoints, cache separation, and exact audit fixtures. No public visibility changes or production writes. Return ready after green merge for live dimension acceptance and Ashen replacement art.
-
-      KR #7125 merged 5f725b0726a1fceceec0cf2625346dfc42f3b995 after 26 applicable latest-head checks passed on 3358ebd4123dc70e6bfd728119b59dcd1feea7b8. Conductor #8668 merged 6cc1cd08bcab569f5c2f7d0b3831e85bf1f30551 with 17 passing checks; corrected private Ashen atlas ArtJob 82491 submitted PENDING. Return ready for live exact-size workspace verification and rendered atlas visual acceptance plus runtime binding. No production data or visibility changes.
-
-      Production audit 48714591155 attempt 2 succeeded 224/224 live images including exact workspace derivatives; evidence 16496382209. All six original scores previously delivered/decoded. ArtJob 82491 still pending; instead of requiring an entire rerender, visually inspected original atlas from artifact 16473404738 and derived a corrected 256x512 dark rook by extracting ivory tower cell and selectively darkening its stone texture, preserving background. KR head f392d4c41cd3826f64298592dbfaad72c8c587fb binds embedded WebP only for Ashen black rook across shared settings store; source/derivative hashes recorded, actual decode and four viewport browser sprite assertions added. Existing shared Chessweeper atlas is untouched; pending generated atlas is optional alternative, not claimed delivered. Review after green CI and close t-020 if corrected runtime binding verified. No production writes or publication.
+      Full history: projects/checkmate-chaos/HISTORY.md#t-020
   - id: t-021
     milestone: m6
     title: "Full adversarial game and device QA"
@@ -367,7 +342,7 @@ tasks:
   - id: t-022
     milestone: m6
     title: "Reconcile project and graduate to human playtesting"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-020, t-021]
