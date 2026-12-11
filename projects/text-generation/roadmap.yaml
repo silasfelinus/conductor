@@ -313,8 +313,8 @@ tasks:
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
-  status: review
-  updated: '2026-12-11T11:40:15Z'
+  status: ready
+  updated: '2026-12-11T11:55:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -362,9 +362,8 @@ tasks:
     conductor#8688 merged f4034c668bd5661fd4f665545917f79436567366; all 21 latest-head checks succeeded on 3a5ef11e60adca458465222c29d890f72ac20597. Exact Ollama model verification, final lease fence and fixture integration delivered. Actual host and deployed API acceptance remain; return to ready.
 
     Live upstream metadata verification: public registry.ollama.ai qwen3:4b/8b manifests and Hugging Face Qwen3-4B/8B-GGUF metadata accepted by unmodified kind_robots main parsers (reviewed prefixes still match; no Docker-Content-Digest header, parser handles null). Finding: Ollama library blobs differ from official Qwen Q4_K_M GGUF bytes (4B by 224 bytes, 8B by ~198 MB), so t-015 matched runs must import the staged HF GGUF into Ollama. Recorded in LANGUAGE-MODEL-INGEST.md and BENCHMARK-PLAN.md. Partial t-013: Resources UI visual check, deployed API and real Ferngrotto pull/import remain. Return to ready after merge.
-  owner: worker
-  claimed_by: 20261211T1215Z-tg-t013-liveverify-16613
-  claimed_at: '2026-12-11T11:40:15Z'
+
+    Reviewer merged conductor#8694 (squash b728de0) after all latest-head checks completed green: live upstream metadata for registry.ollama.ai qwen3:4b/8b and HF Qwen3-4B/8B-GGUF accepted by the unmodified kind_robots parsers; recorded that Ollama library blobs differ from the official Q4_K_M GGUFs so t-015 matched runs import the staged HF GGUF. Partial t-013 scope: Resources UI visual check, deployed API acceptance and a real Ferngrotto pull/import remain.
 
 - id: t-014
   milestone: m4
