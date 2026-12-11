@@ -158,15 +158,20 @@ tasks:
 - id: t-019
   milestone: m8
   title: "Implement authenticated private task workflows"
-  status: waiting
+  status: ready
   owner: null
   passes: 0
   stakes: reversible
   gate_human: false
   depends_on:
-  - t-018
+  - t-014
   acceptance: >-
     Map authenticated device/session to the correct user without Alexa or voiceprint authentication; read own tasks, draft project-scoped Todos, preview ambiguity or consequential changes, confirm writes, deduplicate retries, return canonical API/event receipts. Never execute arbitrary shell, bypass human gates, publish, deploy or touch billing, secrets or destructive actions. No direct DB writes.
+  note: >-
+    The authenticated local transport and project read/draft adapter are already
+    merged. Private task reads and explicit confirmations do not require text
+    inference. Keep this workflow deterministic and independent of the unfinished
+    TextJob scheduler; t-018 retains all local text integration requirements.
 
 - id: t-020
   milestone: m8
@@ -222,14 +227,13 @@ tasks:
 - id: t-023
   milestone: m9
   title: "Optional Echo playback output adapter"
-  status: waiting
+  status: ready
   owner: null
   passes: 0
   stakes: reversible
   gate_human: false
   depends_on:
   - t-017
-  - t-018
   acceptance: >-
     Evaluate supported Windows Bluetooth audio routing and documented Echo playback or announcement
     interfaces for explicit device selection, spoken replies and approved audio such as music or
@@ -243,3 +247,7 @@ tasks:
     public tunnel, unapproved account creation, credentials, paid service or publication.
     Record real playback evidence separately from mock tests; if no approved reachable device
     or supported transport exists, report the limitation and preserve the working local path.
+  note: >-
+    Windows speech and approved-library music playback are already merged in
+    serendipity-voice PRs #31 and #34. Output device selection is independent of
+    local text inference. Keep Echo output optional and local-first.
