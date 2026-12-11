@@ -1227,19 +1227,18 @@ tasks:
   - id: t-057
     milestone: m6
     title: "Gen-2 5-1: Ropeway Home"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 5-1; extend Gen-1 spine 5-1 without confusing it with node ID 5-1.
-      5-1 Ropeway Home (level, Gen-1 5-1, vertical, 4 min). Introduce cable-car lifts up a cliff of hanging homes. Mid: the cable station. Sub: cliffside homes through their front doors. Secret: the Gear is reached by running along the cable itself. Wildwater, "Cables Snap Loose": the cables whip like skipping ropes, giving a rhythm climb. Test: lift timing while umbrella mites rain on her.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 5-1; extend Gen-1 spine 5-1 without confusing it with node ID 5-1. 5-1 Ropeway Home (level, Gen-1 5-1, vertical, 4 min). Introduce cable-car lifts up a cliff of hanging homes. Mid: the cable station. Sub: cliffside homes through their front doors. Secret: the Gear is reached by running along the cable itself. Wildwater, "Cables Snap Loose": the cables whip like skipping ropes, giving a rhythm climb. Test: lift timing while umbrella mites rain on her. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      KR branch claude/zealous-heisenberg-ego948 at d27b0816bab5ffcd9df6842dd0a2435ee3c3a847 makes node 5-1 play Ropeway Home: the Gen-1 street spine (Gen-1 goal removed, brass switch blocks and Gear kept, lifted 21 rows) is the foot of a cliff of hanging homes. New StageDef.cableCars / platform kind 'cable' with an eased dock-to-dock schedule; three cars carry her to the first home porch, the cable station mid checkpoint and up a shaft to the summit goal on the cliff top. Misses land on a porch or the valley floor, never a pit; plain and Springstep jumps rise 5.1/7.3 rows against 11-row climbs. Real-input regression verifyCabinetSavePlumberRopeway (boarding, riding, checkpoint, summit clear in 2053 ticks, 0 deaths) wired into maker-contract; overworld, maker, movement replay, Rigging, Parade Street and inventory suites pass locally; tsc, Prettier and ESLint clean; canvas render checked in Chromium. Partial t-057: cliffside home subrooms, cable-running Gear, Cables Snap Loose Wildwater/Pearl, umbrella-mite rain Test, 4-minute pacing, original art and device evidence remain. CI pending.
     claimed_by: 2026-12-11T112801Z-plumber-ropeway-
     claimed_at: '2026-12-11T11:28:01Z'
-    updated: '2026-12-11T11:28:01Z'
+    updated: '2026-12-11T11:39:01Z'
   - id: t-058
     milestone: m6
     title: "Gen-2 5-2: Windmill Platform"
