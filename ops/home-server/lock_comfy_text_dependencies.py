@@ -43,6 +43,20 @@ def wheel_filename(url):
         raise ValueError("invalid wheel filename")
     if not set(parts[-1].split(".")).issubset({"any", "win_amd64"}):
         raise ValueError("wheel is not for Windows x64")
+    # Conservative CPython 3.13 tags. Accept pure Python wheels, native
+    # cp313 wheels, and stable ABI wheels built for supported earlier CPython.
+    compatible = False
+    for python in parts[-3].split("."):
+        for abi in parts[-2].split("."):
+            if python in {"py3", "py313"} and abi == "none":
+                compatible = True
+            if python == "cp313" and abi in {"cp313", "abi3", "none"}:
+                compatible = True
+            match = re.fullmatch(r"cp3([0-9]+)", python)
+            if match and 2 <= int(match.group(1)) <= 13 and abi == "abi3":
+                compatible = True
+    if not compatible:
+        raise ValueError("wheel ABI is not compatible with CPython 3.13")
     return parts
 
 

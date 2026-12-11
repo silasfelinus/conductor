@@ -101,3 +101,19 @@ def test_missing_or_bad_digest(report):
         hashes["sha256"] = value
         with pytest.raises(ValueError, match="SHA-256"):
             lock_report(report)
+
+@pytest.mark.parametrize("tags", ["cp312-cp312-win_amd64", "cp314-cp314-win_amd64",
+                                  "pp313-pypy313_pp73-win_amd64", "cp313-cp313t-win_amd64"])
+def test_wrong_abi_rejected(report, tags):
+    report["install"][0]["download_info"]["url"] = (
+        "https://download.pytorch.org/torch-2.9.0+cu130-" + tags + ".whl"
+    )
+    with pytest.raises(ValueError, match="wheel ABI"):
+        lock_report(report)
+
+
+def test_stable_abi_accepted(report):
+    report["install"][1]["download_info"]["url"] = (
+        "https://files.pythonhosted.org/comfyui_frontend_package-1.2.3-cp39-abi3-win_amd64.whl"
+    )
+    assert "comfyui-frontend-package==1.2.3" in lock_report(report)
