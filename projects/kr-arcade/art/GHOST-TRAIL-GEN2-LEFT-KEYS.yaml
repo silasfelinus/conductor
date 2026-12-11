@@ -1,0 +1,565 @@
+# kr-arcade/t-162: missing independent LEFT-facing keys, not a mirror of the right-facing art.
+# Same locked Zuzu design ArtImage 242395, white margin and camera scale.
+# The right shoulder remains the anatomical right, now on the far side.
+# Once renders are DONE, compare both seeds for canonical shoulder, full-body silhouette,
+# white surround and exact motion pose before selecting first/last frames for WAN.
+# No completed-art claim and no changes to the original round-2 receipts.
+round: ghost-trail-gen2-left-keys
+project_slug: kr-arcade
+designer: Kind Robots Arcade
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext-poses
+  label: Flux Kontext dev (fp8), independently drawn left-facing Zuzu key poses
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: gt2-zuzu-left-idle-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: idle (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82301
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: "Zuzu rests on both feet in strict left-facing profile, loose paws beside his hips and a quietly expanding chest. His compact grey koala silhouette wears the orange-banded straw kasa, rust-brown poncho edged in orange zigzags, orange neckerchief and sash, dark brown trousers. The sheathed katana runs across his back, its hilt above the anatomical right shoulder on the far side. Preserve the reference character proportions and western comic inking, full body at the original scale on a broad white surround."
+- key: gt2-zuzu-left-idle-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: idle (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82302
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: "Draw the stocky koala Zuzu facing directly left at ease, with evenly planted feet, relaxed arms and the subtle lift of a breathing chest. Orange zigzag embroidery follows the rust poncho hem beneath a broad straw kasa with an orange band. Match his stern features, orange scarf and waist sash, brown pants and back-mounted sheathed katana; its hilt belongs above the far right shoulder. A full-length isolated western comic illustration, original subject size and generous pure white space."
+- key: gt2-zuzu-left-walk-contact-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: walk contact (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82303
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: "A leftward walking contact pose for Zuzu: leading heel touches the ground while the trailing toes push off, opposing paws swinging and the rust-brown poncho hem lifting with the stride. Retain his stocky koala physique, stern expression, orange-trimmed poncho, orange neckerchief and sash, brown trousers and orange-banded straw kasa. His single sheathed katana lies diagonally across his back with its hilt above the anatomical right shoulder on the far side. Full body, reference scale, spacious white ground, inked western comic rendering."
+- key: gt2-zuzu-left-walk-contact-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: walk contact (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82304
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: "Capture Zuzu in left-facing side profile at the moment his forward heel lands and rear foot pushes away. The arm swing shifts his orange zigzag-edged rust poncho beneath the broad straw hat with its orange band. His compact grey koala face, orange neck scarf, sash and dark trousers match the source. The sword remains sheathed across the back, its hilt rising over the far anatomical right shoulder. Maintain the original camera distance and complete silhouette within a wide blank white margin, in the source comic ink style."
+- key: gt2-zuzu-left-walk-passing-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: walk passing (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82305
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, walking mid-stride, one leg passing under his body with
+    the knee lifted and the other foot flat, his body slightly raised. Keep the same koala character,
+    the same stern face, the same short stocky build, the same rust-brown poncho with the orange zigzag
+    trim, the wide straw kasa with the orange band, the orange neckerchief and sash, the dark brown
+    trousers, and the single sheathed katana strapped across his back with its hilt rising above his
+    right shoulder, on the far side from the viewer. Keep the plain white background all around him with
+    a wide white margin, his whole body in view, the same camera distance and scale, and the same inked
+    western comic art style.
+- key: gt2-zuzu-left-walk-passing-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: walk passing (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82306
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, walking mid-stride, one leg passing under his body with
+    the knee lifted and the other foot flat, his body slightly raised. Keep the same koala character,
+    the same stern face, the same short stocky build, the same rust-brown poncho with the orange zigzag
+    trim, the wide straw kasa with the orange band, the orange neckerchief and sash, the dark brown
+    trousers, and the single sheathed katana strapped across his back with its hilt rising above his
+    right shoulder, on the far side from the viewer. Keep the plain white background all around him with
+    a wide white margin, his whole body in view, the same camera distance and scale, and the same inked
+    western comic art style.
+- key: gt2-zuzu-left-jump-crouch-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: jump crouch (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82307
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, crouched low just before a jump, knees deeply bent, arms
+    swept back behind him, leaning forward. Keep the same koala character, the same stern face, the same
+    short stocky build, the same rust-brown poncho with the orange zigzag trim, the wide straw kasa with
+    the orange band, the orange neckerchief and sash, the dark brown trousers, and the single sheathed
+    katana strapped across his back with its hilt rising above his right shoulder, on the far side from
+    the viewer. Keep the plain white background all around him with a wide white margin, his whole body
+    in view, the same camera distance and scale, and the same inked western comic art style.
+- key: gt2-zuzu-left-jump-crouch-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: jump crouch (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82308
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, crouched low just before a jump, knees deeply bent, arms
+    swept back behind him, leaning forward. Keep the same koala character, the same stern face, the same
+    short stocky build, the same rust-brown poncho with the orange zigzag trim, the wide straw kasa with
+    the orange band, the orange neckerchief and sash, the dark brown trousers, and the single sheathed
+    katana strapped across his back with its hilt rising above his right shoulder, on the far side from
+    the viewer. Keep the plain white background all around him with a wide white margin, his whole body
+    in view, the same camera distance and scale, and the same inked western comic art style.
+- key: gt2-zuzu-left-jump-rise-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: jump rise (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82309
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, leaping upward in mid-air, knees tucked up high, arms
+    raised, the poncho flaring down and back. Keep the same koala character, the same stern face, the
+    same short stocky build, the same rust-brown poncho with the orange zigzag trim, the wide straw kasa
+    with the orange band, the orange neckerchief and sash, the dark brown trousers, and the single
+    sheathed katana strapped across his back with its hilt rising above his right shoulder, on the far
+    side from the viewer. Keep the plain white background all around him with a wide white margin, his
+    whole body in view, the same camera distance and scale, and the same inked western comic art style.
+- key: gt2-zuzu-left-jump-rise-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: jump rise (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82310
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, leaping upward in mid-air, knees tucked up high, arms
+    raised, the poncho flaring down and back. Keep the same koala character, the same stern face, the
+    same short stocky build, the same rust-brown poncho with the orange zigzag trim, the wide straw kasa
+    with the orange band, the orange neckerchief and sash, the dark brown trousers, and the single
+    sheathed katana strapped across his back with its hilt rising above his right shoulder, on the far
+    side from the viewer. Keep the plain white background all around him with a wide white margin, his
+    whole body in view, the same camera distance and scale, and the same inked western comic art style.
+- key: gt2-zuzu-left-fall-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: fall (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82311
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, dropping in mid-air, legs stretched down ready to land,
+    arms held out for balance, the poncho billowing upward. Keep the same koala character, the same
+    stern face, the same short stocky build, the same rust-brown poncho with the orange zigzag trim, the
+    wide straw kasa with the orange band, the orange neckerchief and sash, the dark brown trousers, and
+    the single sheathed katana strapped across his back with its hilt rising above his right shoulder,
+    on the far side from the viewer. Keep the plain white background all around him with a wide white
+    margin, his whole body in view, the same camera distance and scale, and the same inked western comic
+    art style.
+- key: gt2-zuzu-left-fall-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: fall (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82312
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, dropping in mid-air, legs stretched down ready to land,
+    arms held out for balance, the poncho billowing upward. Keep the same koala character, the same
+    stern face, the same short stocky build, the same rust-brown poncho with the orange zigzag trim, the
+    wide straw kasa with the orange band, the orange neckerchief and sash, the dark brown trousers, and
+    the single sheathed katana strapped across his back with its hilt rising above his right shoulder,
+    on the far side from the viewer. Keep the plain white background all around him with a wide white
+    margin, his whole body in view, the same camera distance and scale, and the same inked western comic
+    art style.
+- key: gt2-zuzu-left-throw-windup-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: throw windup (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82313
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, winding up a throw, his right paw drawn back beside his
+    ear holding a small black kunai, his left arm pointing forward. Keep the same koala character, the
+    same stern face, the same short stocky build, the same rust-brown poncho with the orange zigzag
+    trim, the wide straw kasa with the orange band, the orange neckerchief and sash, the dark brown
+    trousers, and the single sheathed katana strapped across his back with its hilt rising above his
+    right shoulder, on the far side from the viewer. Keep the plain white background all around him with
+    a wide white margin, his whole body in view, the same camera distance and scale, and the same inked
+    western comic art style.
+- key: gt2-zuzu-left-throw-windup-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: throw windup (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82314
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, winding up a throw, his right paw drawn back beside his
+    ear holding a small black kunai, his left arm pointing forward. Keep the same koala character, the
+    same stern face, the same short stocky build, the same rust-brown poncho with the orange zigzag
+    trim, the wide straw kasa with the orange band, the orange neckerchief and sash, the dark brown
+    trousers, and the single sheathed katana strapped across his back with its hilt rising above his
+    right shoulder, on the far side from the viewer. Keep the plain white background all around him with
+    a wide white margin, his whole body in view, the same camera distance and scale, and the same inked
+    western comic art style.
+- key: gt2-zuzu-left-throw-release-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: throw release (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82315
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, just after a throw, his right arm flung forward at full
+    reach with the paw open, a small black kunai flying ahead of it, his weight on his front foot. Keep
+    the same koala character, the same stern face, the same short stocky build, the same rust-brown
+    poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief
+    and sash, the dark brown trousers, and the single sheathed katana strapped across his back with its
+    hilt rising above his right shoulder, on the far side from the viewer. Keep the plain white
+    background all around him with a wide white margin, his whole body in view, the same camera distance
+    and scale, and the same inked western comic art style.
+- key: gt2-zuzu-left-throw-release-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: throw release (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82316
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, just after a throw, his right arm flung forward at full
+    reach with the paw open, a small black kunai flying ahead of it, his weight on his front foot. Keep
+    the same koala character, the same stern face, the same short stocky build, the same rust-brown
+    poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief
+    and sash, the dark brown trousers, and the single sheathed katana strapped across his back with its
+    hilt rising above his right shoulder, on the far side from the viewer. Keep the plain white
+    background all around him with a wide white margin, his whole body in view, the same camera distance
+    and scale, and the same inked western comic art style.
+- key: gt2-zuzu-left-cut-draw-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: cut draw (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82317
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, reaching up with his right paw to grip the katana hilt
+    above his right shoulder, about to draw, knees bent, eyes narrowed. Keep the same koala character,
+    the same stern face, the same short stocky build, the same rust-brown poncho with the orange zigzag
+    trim, the wide straw kasa with the orange band, the orange neckerchief and sash, the dark brown
+    trousers, and the single sheathed katana strapped across his back with its hilt rising above his
+    right shoulder, on the far side from the viewer. Keep the plain white background all around him with
+    a wide white margin, his whole body in view, the same camera distance and scale, and the same inked
+    western comic art style.
+- key: gt2-zuzu-left-cut-draw-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: cut draw (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82318
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, reaching up with his right paw to grip the katana hilt
+    above his right shoulder, about to draw, knees bent, eyes narrowed. Keep the same koala character,
+    the same stern face, the same short stocky build, the same rust-brown poncho with the orange zigzag
+    trim, the wide straw kasa with the orange band, the orange neckerchief and sash, the dark brown
+    trousers, and the single sheathed katana strapped across his back with its hilt rising above his
+    right shoulder, on the far side from the viewer. Keep the plain white background all around him with
+    a wide white margin, his whole body in view, the same camera distance and scale, and the same inked
+    western comic art style.
+- key: gt2-zuzu-left-cut-slash-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: cut slash (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82319
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, lunging forward with the drawn katana gripped in both
+    paws, the blade swept level straight ahead at full reach, the empty sheath still across his back.
+    Keep the same koala character, the same stern face, the same short stocky build, the same rust-brown
+    poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief
+    and sash, the dark brown trousers, and the empty scabbard strapped diagonally across his back, its
+    opening above his right shoulder on the far side from the viewer. Keep the plain white background
+    all around him with a wide white margin, his whole body in view, the same camera distance and scale,
+    and the same inked western comic art style.
+- key: gt2-zuzu-left-cut-slash-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: cut slash (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82320
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, lunging forward with the drawn katana gripped in both
+    paws, the blade swept level straight ahead at full reach, the empty sheath still across his back.
+    Keep the same koala character, the same stern face, the same short stocky build, the same rust-brown
+    poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief
+    and sash, the dark brown trousers, and the empty scabbard strapped diagonally across his back, its
+    opening above his right shoulder on the far side from the viewer. Keep the plain white background
+    all around him with a wide white margin, his whole body in view, the same camera distance and scale,
+    and the same inked western comic art style.
+- key: gt2-zuzu-left-crouch-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: crouch (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82321
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, crouching low to the ground, knees bent, one paw touching
+    the ground, the kasa brim low over his eyes. Keep the same koala character, the same stern face, the
+    same short stocky build, the same rust-brown poncho with the orange zigzag trim, the wide straw kasa
+    with the orange band, the orange neckerchief and sash, the dark brown trousers, and the single
+    sheathed katana strapped across his back with its hilt rising above his right shoulder, on the far
+    side from the viewer. Keep the plain white background all around him with a wide white margin, his
+    whole body in view, the same camera distance and scale, and the same inked western comic art style.
+- key: gt2-zuzu-left-crouch-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: crouch (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82322
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, crouching low to the ground, knees bent, one paw touching
+    the ground, the kasa brim low over his eyes. Keep the same koala character, the same stern face, the
+    same short stocky build, the same rust-brown poncho with the orange zigzag trim, the wide straw kasa
+    with the orange band, the orange neckerchief and sash, the dark brown trousers, and the single
+    sheathed katana strapped across his back with its hilt rising above his right shoulder, on the far
+    side from the viewer. Keep the plain white background all around him with a wide white margin, his
+    whole body in view, the same camera distance and scale, and the same inked western comic art style.
+- key: gt2-zuzu-left-hit-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: hit (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82323
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: "Zuzu reels backward from an impact while facing left, spine arched, paws flung outward, one foot rising and eyelids squeezed tight. The short sturdy koala wears his intact rust-brown poncho with orange zigzags, orange-banded straw kasa, neckerchief, sash and dark brown trousers. His sheathed katana is fixed across his back, hilt above the anatomical right shoulder on the far side. Match the source silhouette scale and western comic inkwork, with the entire figure isolated against generous white space."
+- key: gt2-zuzu-left-hit-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: hit (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82324
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: "A sharp recoil in left-facing profile: Zuzu rocks onto his supporting foot, his other foot lifted, arms thrown wide and eyes closed in pain. The orange trim on his rust poncho follows the abrupt backward motion. Keep his round koala features and stout proportions, orange scarf and sash, brown trousers and wide straw kasa with orange band. His single sword stays in its back sheath with the hilt over his far right shoulder. Full-body comic drawing at the original scale surrounded by plain white."
+- key: gt2-zuzu-left-poncho-tear-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: poncho tear (seed 1)'
+  set: tear
+  size: 1024x1024
+  seed: 82325
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, knocked back by a hard blow while his rust-brown poncho
+    and straw kasa tear away from him and fly off behind his back, arms flung out, his dark tunic and
+    orange sash showing underneath. Keep the same koala character, the same stern face, the same short
+    stocky build and the single sheathed katana strapped across his back with its hilt rising above his
+    right shoulder, on the far side from the viewer. Keep the plain white background all around him with
+    a wide white margin, his whole body in view, the same camera distance and scale, and the same inked
+    western comic art style.
+- key: gt2-zuzu-left-poncho-tear-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: poncho tear (seed 2)'
+  set: tear
+  size: 1024x1024
+  seed: 82326
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, knocked back by a hard blow while his rust-brown poncho
+    and straw kasa tear away from him and fly off behind his back, arms flung out, his dark tunic and
+    orange sash showing underneath. Keep the same koala character, the same stern face, the same short
+    stocky build and the single sheathed katana strapped across his back with its hilt rising above his
+    right shoulder, on the far side from the viewer. Keep the plain white background all around him with
+    a wide white margin, his whole body in view, the same camera distance and scale, and the same inked
+    western comic art style.
+- key: gt2-zuzu-left-exposed-idle-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: exposed idle (seed 1)'
+  set: exposed
+  size: 1024x1024
+  seed: 82327
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: "Zuzu stands wary in full left-facing profile, weight equally distributed and paws loose. His exposed grey head and fuzzy round ears rise above a plain dark tunic, orange waist sash and dark brown trousers. The stout koala retains the original stern expression and single sheathed katana crossing his back, its hilt projecting over the anatomical right shoulder on the far side. A complete figure in the source western comic ink style and original scale, isolated on a generous white surround."
+- key: gt2-zuzu-left-exposed-idle-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: exposed idle (seed 2)'
+  set: exposed
+  size: 1024x1024
+  seed: 82328
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: "Illustrate the exposed version of the compact grey koala Zuzu in a quiet leftward resting stance, his two feet planted and arms lowered, with a guarded look. Round bare ears and the dark tunic are visible above a knotted orange sash and brown trousers. A single sheathed katana sits diagonally on his back with the hilt over the far right shoulder. Preserve the source character anatomy and inked western comic finish; leave broad white space around his entire body at reference size."
+- key: gt2-zuzu-left-exposed-walk-contact-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: exposed walk contact (seed 1)'
+  set: exposed
+  size: 1024x1024
+  seed: 82329
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: "The exposed Zuzu strides left in strict side profile, leading heel touching down as the rear foot pushes off, his paws swinging in opposition. His uncovered grey head and round ears sit above a plain dark tunic, orange knotted sash and dark trousers. The compact koala carries one sheathed katana across his back with its hilt above the far anatomical right shoulder. Match the source character and inked comic linework, with a full-length figure at reference scale on a broad white field."
+- key: gt2-zuzu-left-exposed-walk-contact-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: exposed walk contact (seed 2)'
+  set: exposed
+  size: 1024x1024
+  seed: 82330
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: "Capture a leftward heel-strike walk pose for Zuzu wearing the dark tunic and brown trousers with an orange waist sash. His bare round grey ears and stern koala features are visible; his forward foot lands heel first, rear toes propel him and arms swing. The back sheath carries the single katana with its hilt above his anatomical right shoulder on the far side. Retain the compact proportions and original western comic rendering, showing the whole body at the same size against wide plain white margins."
+- key: gt2-zuzu-left-exposed-hit-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: exposed hit (seed 1)'
+  set: exposed
+  size: 1024x1024
+  seed: 82331
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: "Zuzu in his exposed dark-tunic outfit takes a hit in left-facing profile, torso bent back, paws thrown out, one foot lifted and eyes shut. His uncovered fuzzy grey ears, orange sash and dark brown trousers define the damaged costume state. The stocky koala has a single sheathed katana strapped across his back with the hilt rising over his far anatomical right shoulder. Preserve the source inked western comic design and original full-body scale, isolated within a generous white surround."
+- key: gt2-zuzu-left-exposed-hit-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: exposed hit (seed 2)'
+  set: exposed
+  size: 1024x1024
+  seed: 82332
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: "Draw the exposed koala warrior Zuzu recoiling from a blow, still facing left as his spine arches, arms spread and one foot leaves the ground. His tightly closed eyes and bare round grey ears remain visible above the dark tunic, knotted orange sash and brown pants. A diagonal sword sheath on his back holds the katana with hilt above the far right shoulder. Match the original short sturdy anatomy and comic ink style; a complete isolated silhouette on plain white at reference camera distance."
+- key: gt2-zuzu-left-death-kneel-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: death kneel (seed 1)'
+  set: exposed
+  size: 1024x1024
+  seed: 82333
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, sinking down onto both knees, exhausted, head bowed, one
+    paw pressed flat on the ground. His rust-brown poncho and straw kasa are gone: he wears a plain dark
+    tunic with the orange sash knotted at the waist and dark brown trousers, his bare grey head and
+    round fuzzy ears showing, and the same single sheathed katana strapped across his back with its hilt
+    rising above his right shoulder, on the far side from the viewer. Keep the same koala character, the
+    same stern face and the same short stocky build. Keep the plain white background all around him with
+    a wide white margin, his whole body in view, the same camera distance and scale, and the same inked
+    western comic art style.
+- key: gt2-zuzu-left-death-kneel-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: death kneel (seed 2)'
+  set: exposed
+  size: 1024x1024
+  seed: 82334
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, sinking down onto both knees, exhausted, head bowed, one
+    paw pressed flat on the ground. His rust-brown poncho and straw kasa are gone: he wears a plain dark
+    tunic with the orange sash knotted at the waist and dark brown trousers, his bare grey head and
+    round fuzzy ears showing, and the same single sheathed katana strapped across his back with its hilt
+    rising above his right shoulder, on the far side from the viewer. Keep the same koala character, the
+    same stern face and the same short stocky build. Keep the plain white background all around him with
+    a wide white margin, his whole body in view, the same camera distance and scale, and the same inked
+    western comic art style.
+- key: gt2-zuzu-left-death-down-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: death down (seed 1)'
+  set: exposed
+  size: 1024x1024
+  seed: 82335
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, lying stretched out flat on his front on the ground, arms
+    out to the sides, eyes closed, still. His rust-brown poncho and straw kasa are gone: he wears a
+    plain dark tunic with the orange sash knotted at the waist and dark brown trousers, his bare grey
+    head and round fuzzy ears showing, and the same single sheathed katana strapped across his back with
+    its hilt rising above his right shoulder, on the far side from the viewer. Keep the same koala
+    character, the same stern face and the same short stocky build. Keep the plain white background all
+    around him with a wide white margin, his whole body in view, the same camera distance and scale, and
+    the same inked western comic art style.
+- key: gt2-zuzu-left-death-down-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu left-facing key pose: death down (seed 2)'
+  set: exposed
+  size: 1024x1024
+  seed: 82336
+  source_image_id: 242395
+  source_pad: '1:1'
+  prompt_prose: >-
+    Show him in a full side view facing left, lying stretched out flat on his front on the ground, arms
+    out to the sides, eyes closed, still. His rust-brown poncho and straw kasa are gone: he wears a
+    plain dark tunic with the orange sash knotted at the waist and dark brown trousers, his bare grey
+    head and round fuzzy ears showing, and the same single sheathed katana strapped across his back with
+    its hilt rising above his right shoulder, on the far side from the viewer. Keep the same koala
+    character, the same stern face and the same short stocky build. Keep the plain white background all
+    around him with a wide white margin, his whole body in view, the same camera distance and scale, and
+    the same inked western comic art style.
