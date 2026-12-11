@@ -301,11 +301,8 @@ tasks:
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
-  status: review
-  owner: worker
-  claimed_by: 20261211T043800Z-text-generation-t013-fb8d39c2
-  claimed_at: '2026-12-11T04:38:00Z'
-  updated: '2026-12-11T04:41:00Z'
+  status: ready
+  updated: '2026-12-11T07:06:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -337,6 +334,8 @@ tasks:
     conductor#8667 merged 62c468d9472d65e37ab9fd996913d820b7a22c3a; all 21 latest-head checks succeeded on 72355716626e52e202509201834e3f71723ff003. Worker integration delivered, default disabled. Partial scope: installed-model enqueue deduplication, trusted discovery/admin UI and real host/API verification remain.
 
     Kind Robots branch worker/text-generation-t013-fb8d39c2 commit 1b94698f012c6e66d5e9144f75dc8253d27a6232 makes verified Resources authoritative for language model deduplication even after history deletion, adds serializable enqueue with bounded conflict retries, shared manifest identity and receipt checks, retry guard, and explicit alreadyOwned response without returning lease tokens. Regression coverage added. Partial t-013: trusted upstream discovery/admin UI and host/API integration verification remain. Return to ready after merge.
+
+    kind_robots#7132 merged fd1048f238798ba1a397f85e913d373ebb9f4425 after 16 successful latest-head checks and one conditional autofix skip on 6d57110f105e294674122b0ae99fdb196584d665. Verified Resource identity deduplication delivered. Partial scope: trusted discovery/admin UI and real host/API verification remain; return to ready.
 
 - id: t-014
   milestone: m4
