@@ -2279,7 +2279,7 @@ tasks:
 - id: t-137
   milestone: m5
   title: Ratchet Prettier formatting onto the front end instead of one repo-wide reformat
-  status: ready
+  status: claimed
   passes: 0
   stakes: reversible
   recurring: true
@@ -2299,8 +2299,11 @@ tasks:
     KR #6594 merged d8fe8b17102fab6355de5ffe6bef3f0271b804ed; all required exact-head checks passed on a53163ec (Contract verifiers, 4 shards, TypeScript, verify, Changed-file Prettier; autofix skipped). Formatted the sample/ bucket (13 files; TS token-identical, Markdown only table padding and emphasis style). Re-recorded baseline with pinned prettier 3.9.10: 913 -> 892 files, 9 -> 8 directories. Note: npx without local node_modules fetches an unpinned Prettier and shows +269 false growth. Next smallest bucket: (root), 8 files.
 
     KR #6897 squash-merged via auto-merge as 6b0d20752eb26bf131cf5b3be50b763591e8b5dd from exact head 3836904903a2bce2a1670dd8bd56952781056ead (16 checks succeeded, 1 skipped). Formatted 6 of the 8 (root) bucket files with pinned prettier 3.9.10 (README.md, inspect.mjs, kind_robots.code-workspace, migrationFix.md, prisma.config.ts, test-pool.mjs). Baseline 892 -> 885. Kept out on purpose: docker-compose.yml, because verifyMigrateOnDeploy regex-matches its double-quoted migrate command and the first head failed Contract shard 2/4; and stats.html, a 1 MB generated Rollup Visualizer report committed by mistake in #6840 (candidate for removal in separate work). Next smallest bucket: scripts (22 files).
-  updated: '2026-12-08T22:25:00Z'
+  updated: '2026-12-11T21:47:16Z'
   implementation_pr: 'silasfelinus/kind_robots#2956'
+  owner: worker
+  claimed_by: 2026-12-11T2130Z-t137-scripts-43hz
+  claimed_at: '2026-12-11T21:47:16Z'
 - id: t-138
   milestone: m6
   title: Pending-art placeholder contract so queued art never reads as broken
