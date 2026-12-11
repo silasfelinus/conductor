@@ -1961,7 +1961,7 @@ tasks:
   - id: t-121
     milestone: m4
     title: 'Meat purchase catalog and transactional receipt ledger'
-    status: review
+    status: needs-human
     stakes: reversible
     passes: 0
     depends_on: []
@@ -1976,10 +1976,18 @@ tasks:
       Staged kind_robots 3b52c014d2b912d63594c5311ac02e81aaa2abcc: isolated test-only SQLite receipt+wallet transaction with unique hashed receipt identity and rollback/restart/replay regression cases; explicit earned-separate restore marker preserves legacy saves and does not stamp current accounts. Partial t-121; real MariaDB adapter, paid-spend/refund attribution, provider verification and schema proposal still remain. No billing or production schema changes.
 
       2026-12-06 PT: orphaned 3b52c014 landed via KR #6634 (merged 54fdaa9222); proposed additive SlimeCityMeatReceipt schema, settlement order, paid-last spend and refund/debt rules documented in KR docs/slime-city-meat-purchase-sandbox.md (no schema.prisma or migration change). Migration, provider verification and activation remain owner-gated.
-    updated: '2026-12-06T19:30:00Z'
+
+      2026-12-11 reconcile: sandbox scope merged (KR #6574, #6634). The remaining durable
+      MariaDB receipt ledger needs the proposed additive SlimeCityMeatReceipt production
+      schema migration (KR docs/slime-city-meat-purchase-sandbox.md), plus billing provider
+      verification; both are owner gates. Silas: approve or decline the additive schema
+      migration to unblock this and t-122 to t-125.
+    updated: '2026-12-11T06:52:58Z'
     owner: worker
     claimed_by: 20261205-slime-city-t121-chat-e83b6d2f
     claimed_at: '2026-12-05T21:18:10.071Z'
+    soft_gate: false
+    implementation_pr: 'silasfelinus/kind_robots#6634'
 
   - id: t-122
     milestone: m4
