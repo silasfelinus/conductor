@@ -160,8 +160,8 @@ tasks:
 - id: t-019
   milestone: m8
   title: "Implement authenticated private task workflows"
-  status: ready
-  updated: '2026-12-11T12:05:00Z'
+  status: claimed
+  updated: '2026-12-11T12:15:51Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -195,6 +195,9 @@ tasks:
     Account-owned persistent command registry, allowlisted mappings, JWT Family/Admin read/save, explicit run routing and Projects command editor implemented in Kind Robots commit fe3177298f449831bd0793ee144d99c86976d284. Additive table migration and DB-free contract coverage included. CI pending. Native alias resolution and live verification remain. Saving a command does not execute or queue work.
 
     Reviewer merged kind_robots#7158 (squash fe3f216) after all latest-head checks completed green: account-owned Serendipity command mappings (additive SerendipityCommand table migration, no data change), Family/Admin JWT read/save APIs with an action allowlist and 100-entry limit, and a Projects Commands panel; saving never executes an action. Partial t-019 scope: native alias resolution and live API/visual verification remain.
+  owner: worker
+  claimed_by: 20261211T1350Z-serendipity-t019-native-alias-r8d2
+  claimed_at: '2026-12-11T12:15:51Z'
 
 - id: t-020
   milestone: m8
