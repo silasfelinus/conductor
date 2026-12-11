@@ -313,7 +313,7 @@ tasks:
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
-  status: claimed
+  status: review
   updated: '2026-12-11T11:40:15Z'
   passes: 0
   stakes: reversible
@@ -360,6 +360,8 @@ tasks:
     Branch worker/text-generation-t013-afe7c20b commit 3a5ef11e60adca458465222c29d890f72ac20597 corroborates the exact requested Ollama manifest under D: before completion, joins the heartbeat thread before the final lease fence, forwards explicit disabled-by-default PM2 capability, and adds fixture integration tests for actual GGUF staging and Ollama installed-model verification through claim/receipt lifecycle. Partial scope: actual Ferngrotto and deployed API verification remain; return to ready after merge.
 
     conductor#8688 merged f4034c668bd5661fd4f665545917f79436567366; all 21 latest-head checks succeeded on 3a5ef11e60adca458465222c29d890f72ac20597. Exact Ollama model verification, final lease fence and fixture integration delivered. Actual host and deployed API acceptance remain; return to ready.
+
+    Live upstream metadata verification: public registry.ollama.ai qwen3:4b/8b manifests and Hugging Face Qwen3-4B/8B-GGUF metadata accepted by unmodified kind_robots main parsers (reviewed prefixes still match; no Docker-Content-Digest header, parser handles null). Finding: Ollama library blobs differ from official Qwen Q4_K_M GGUF bytes (4B by 224 bytes, 8B by ~198 MB), so t-015 matched runs must import the staged HF GGUF into Ollama. Recorded in LANGUAGE-MODEL-INGEST.md and BENCHMARK-PLAN.md. Partial t-013: Resources UI visual check, deployed API and real Ferngrotto pull/import remain. Return to ready after merge.
   owner: worker
   claimed_by: 20261211T1215Z-tg-t013-liveverify-16613
   claimed_at: '2026-12-11T11:40:15Z'
