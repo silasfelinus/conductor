@@ -1,0 +1,7 @@
+version: 1
+project: serendipity
+task: t-020
+operation: review
+updated: '2026-12-11T13:40:00Z'
+note: >-
+  Partial implementation on kind_robots branch claude/ecstatic-wright-6b5hvd (4374603e): optional per-account Family/Admin desktop microphone button in Serendipity settings, explicit start/pause, browser adoption of the relay-owned microphone lease (acquire before capture, 4 s renew, local expiry, no takeover, release after recognition including after disconnect), on-device-only Web Speech (processLocally, no cloud fallback), recognized relay effects only via the leased speech route, fail-closed on hidden tab, disconnect, restart and account change. Verified with a contract test, full vue-tsc (0 errors), template compile and a headless Chromium run against the real merged serendipity-voice relay with fake on-device recognition, plus phone/tablet/desktop layouts without overflow. Physical microphone, real browser on-device speech and Ferngrotto verification remain for t-022. Return to ready after merge if any t-020 scope remains; otherwise done.
