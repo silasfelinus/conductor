@@ -1,0 +1,117 @@
+# kr-arcade t-162: frame review of every DONE Ghost Trail Gen-2 key (ROUND-2 and LEFT-KEYS) and the enemy designs.
+# Reviewed 2026-12-11 PT by the t-162 agent, each ArtImage downloaded and viewed at full size against the locked
+# Zuzu canon (comic-creator CAST-PICKS.md: front 242395, profile left 242193, 3/4 front right 242399).
+#
+# Rules applied:
+# - Koala, stern; intact set: straw kasa with orange band, rust poncho with orange zigzag, orange neckerchief and
+#   sash, dark brown trousers. Exposed set: bare head, dark tunic, orange sash, dark brown trousers.
+# - Exactly one katana. Sheathed, its hilt rises from his back above the shoulder on the side away from his face
+#   (screen-left when he faces right, screen-right when he faces left, exactly as the locked profile 242193 and
+#   front 242395 draw it). A drawn katana leaves the scabbard empty: a second capped hilt still on his back is a
+#   second sword and fails.
+# - Full body inside the frame on a white surround; no text, frame border or stray prop.
+# - The pose reads as the action the key is for.
+# - FACING IS RECORDED AS RENDERED, NOT AS REQUESTED. Kontext ignored "facing right"/"facing left" for about half
+#   the cells (most ROUND-2 "right" keys face left, several LEFT-KEYS cells face right). An approved key serves the
+#   facing it actually shows; it is never mirrored. Front-on views are rejected for the side-scrolling atlas
+#   because a clip from a front view to a side view swaps the visible hilt side mid-motion.
+#
+# verdict: approve | reject. facing: left | right | front (as rendered). use: the clip slot the key is picked for.
+# Picks feed GHOST-TRAIL-GEN2-CLIPS-1.yaml; gaps feed GHOST-TRAIL-GEN2-KEYS-3.yaml.
+reviewed_on: '2026-12-11'
+reviewer: kr-arcade t-162 agent
+canon_refs: [242395, 242193, 242399]
+hero:
+  # ROUND-2 (requested facing right)
+  251904: {key: gt2-zuzu-idle-1, verdict: approve, facing: left, use: left idle loop, crouch first frame, note: clean profile, matches locked 242193}
+  251905: {key: gt2-zuzu-idle-2, verdict: approve, facing: right, use: right idle loop, right throw first frame}
+  251906: {key: gt2-zuzu-walk-contact-1, verdict: approve, facing: left, use: left walk contact}
+  251907: {key: gt2-zuzu-walk-contact-2, verdict: approve, facing: left, note: spare left walk contact (251906 has the clearer stride)}
+  251908: {key: gt2-zuzu-walk-passing-1, verdict: approve, facing: right, use: right walk contact, note: reads as a wide contact stride, not passing}
+  251909: {key: gt2-zuzu-walk-passing-2, verdict: reject, facing: right, reason: second sheathed katana across his back}
+  251910: {key: gt2-zuzu-jump-crouch-1, verdict: approve, facing: left, note: spare; a running lunge more than a take-off crouch}
+  251911: {key: gt2-zuzu-jump-crouch-2, verdict: reject, facing: left, reason: knee-up marching step, not a crouch}
+  251912: {key: gt2-zuzu-jump-rise-1, verdict: reject, facing: right, reason: signature-like lettering painted under him; 288798 covers the slot}
+  251913: {key: gt2-zuzu-jump-rise-2, verdict: approve, facing: left, use: left jump last frame, left fall first frame}
+  251914: {key: gt2-zuzu-fall-1, verdict: approve, facing: right, use: right fall last frame}
+  251915: {key: gt2-zuzu-fall-2, verdict: reject, facing: front, reason: katana slung across the front of the body, off his back}
+  251916: {key: gt2-zuzu-throw-windup-1, verdict: reject, facing: left, reason: stray second object floating at his shoulder}
+  251917: {key: gt2-zuzu-throw-windup-2, verdict: approve, facing: left, note: spare left windup (288802 is cleaner)}
+  251918: {key: gt2-zuzu-throw-release-1, verdict: approve, facing: left, use: left throw last frame, note: shuriken in flight is matted out; the game draws the projectile}
+  251919: {key: gt2-zuzu-throw-release-2, verdict: approve, facing: left, note: spare left release}
+  251920: {key: gt2-zuzu-cut-draw-1, verdict: reject, facing: front, reason: drawn katana plus a second sheathed hilt on his back}
+  251921: {key: gt2-zuzu-cut-draw-2, verdict: reject, facing: left, reason: drawn katana plus a second sheathed hilt, and a satchel}
+  251922: {key: gt2-zuzu-cut-slash-1, verdict: reject, facing: left, reason: drawn katana plus a second sheathed hilt}
+  251923: {key: gt2-zuzu-cut-slash-2, verdict: reject, facing: left, reason: drawn katana plus a second sheathed katana in his other paw}
+  251924: {key: gt2-zuzu-crouch-1, verdict: approve, facing: left, use: left crouch last frame}
+  251925: {key: gt2-zuzu-crouch-2, verdict: approve, facing: left, note: spare left crouch}
+  251926: {key: gt2-zuzu-hit-1, verdict: reject, facing: front, reason: front-on view; hilt side would swap mid-clip against the side-view keys}
+  251927: {key: gt2-zuzu-hit-2, verdict: reject, facing: front, reason: front-on view}
+  251928: {key: gt2-zuzu-poncho-tear-1, verdict: reject, facing: front, reason: front-on view and the poncho is intact, nothing tears}
+  251929: {key: gt2-zuzu-poncho-tear-2, verdict: approve, facing: left, use: left poncho-loss middle frame, note: poncho flying off his back}
+  251930: {key: gt2-zuzu-exposed-idle-1, verdict: approve, facing: right, use: right exposed idle loop, right death first frame}
+  251931: {key: gt2-zuzu-exposed-idle-2, verdict: approve, facing: left, use: left exposed idle loop, left poncho-loss last frame, left death first frame}
+  251932: {key: gt2-zuzu-exposed-walk-contact-1, verdict: approve, facing: left, use: left exposed walk loop}
+  251933: {key: gt2-zuzu-exposed-walk-contact-2, verdict: reject, facing: right, reason: hilt on the face side with the scabbard to the lower back, i.e. over his left shoulder}
+  251934: {key: gt2-zuzu-exposed-hit-1, verdict: reject, facing: left, reason: katana held across the front of the body}
+  251935: {key: gt2-zuzu-exposed-hit-2, verdict: reject, facing: front, reason: front-on view}
+  251936: {key: gt2-zuzu-death-kneel-1, verdict: approve, facing: left, use: left death middle frame, note: keeps an unprompted orange neckerchief; accepted}
+  251937: {key: gt2-zuzu-death-kneel-2, verdict: approve, facing: right, use: right death middle frame, note: unprompted neckerchief; accepted}
+  251938: {key: gt2-zuzu-death-down-1, verdict: approve, facing: left, use: left death last frame}
+  251939: {key: gt2-zuzu-death-down-2, verdict: approve, facing: right, use: right death last frame}
+  # LEFT-KEYS (requested facing left)
+  288790: {key: gt2-zuzu-left-idle-1, verdict: approve, facing: right, note: rendered facing right (3/4 front); spare right idle}
+  288791: {key: gt2-zuzu-left-idle-2, verdict: approve, facing: left, use: left hit first frame, note: 3/4 front-left like 288812}
+  288792: {key: gt2-zuzu-left-walk-contact-1, verdict: reject, facing: left, reason: satchel slung on his back}
+  288793: {key: gt2-zuzu-left-walk-contact-2, verdict: reject, facing: left, reason: katana carried level across the shoulders, not on his back}
+  288794: {key: gt2-zuzu-left-walk-passing-1, verdict: approve, facing: left, use: left walk passing}
+  288795: {key: gt2-zuzu-left-walk-passing-2, verdict: approve, facing: right, use: right walk passing}
+  288796: {key: gt2-zuzu-left-jump-crouch-1, verdict: approve, facing: left, use: left jump first frame, left fall last frame}
+  288797: {key: gt2-zuzu-left-jump-crouch-2, verdict: approve, facing: right, use: right jump first frame}
+  288798: {key: gt2-zuzu-left-jump-rise-1, verdict: approve, facing: right, use: right jump last frame, right fall first frame}
+  288799: {key: gt2-zuzu-left-jump-rise-2, verdict: reject, facing: front, reason: katana held across the front of the body}
+  288800: {key: gt2-zuzu-left-fall-1, verdict: approve, facing: right, note: spare right fall}
+  288801: {key: gt2-zuzu-left-fall-2, verdict: reject, facing: front, reason: two sheathed katanas}
+  288802: {key: gt2-zuzu-left-throw-windup-1, verdict: approve, facing: left, use: left throw first frame}
+  288803: {key: gt2-zuzu-left-throw-windup-2, verdict: reject, facing: front, reason: reads as a release with a large curved blade already in the air}
+  288804: {key: gt2-zuzu-left-throw-release-1, verdict: approve, facing: right, use: right throw last frame, note: rendered facing right}
+  288805: {key: gt2-zuzu-left-throw-release-2, verdict: reject, facing: front, reason: raises a sickle-like blade; not a throw}
+  288806: {key: gt2-zuzu-left-cut-draw-1, verdict: reject, facing: front, reason: drawn katana plus a second sheathed hilt}
+  288807: {key: gt2-zuzu-left-cut-draw-2, verdict: reject, facing: front, reason: drawn katana plus a second sheathed hilt}
+  288808: {key: gt2-zuzu-left-cut-slash-1, verdict: reject, facing: left, reason: drawn katana plus a second sheathed katana at his hip}
+  288809: {key: gt2-zuzu-left-cut-slash-2, verdict: reject, facing: left, reason: drawn katana plus a second sheathed hilt}
+  288810: {key: gt2-zuzu-left-crouch-1, verdict: approve, facing: left, note: spare left crouch}
+  288811: {key: gt2-zuzu-left-crouch-2, verdict: reject, facing: left, reason: two hilts on his back}
+  288812: {key: gt2-zuzu-left-hit-1, verdict: approve, facing: left, use: left hit last frame, left poncho-loss first frame}
+  288813: {key: gt2-zuzu-left-hit-2, verdict: approve, facing: left, note: spare left hit}
+  288814: {key: gt2-zuzu-left-poncho-tear-1, verdict: reject, facing: left, reason: second sheathed katana sticking out level at his shoulder}
+  288815: {key: gt2-zuzu-left-poncho-tear-2, verdict: reject, facing: left, reason: katana across the front of the body; the kasa bursts into straw instead of flying off}
+  288816: {key: gt2-zuzu-left-exposed-idle-1, verdict: reject, facing: front, reason: second katana at the hip; navy trousers}
+  288817: {key: gt2-zuzu-left-exposed-idle-2, verdict: reject, facing: front, reason: katana held across the front of the body}
+  288818: {key: gt2-zuzu-left-exposed-walk-contact-1, verdict: reject, facing: left, reason: trousers recoloured navy, off the exposed set}
+  288819: {key: gt2-zuzu-left-exposed-walk-contact-2, verdict: reject, facing: left, reason: still wears the poncho and kasa (wrong set)}
+  288820: {key: gt2-zuzu-left-exposed-hit-1, verdict: reject, facing: left, reason: still wears the poncho and kasa (wrong set)}
+  288821: {key: gt2-zuzu-left-exposed-hit-2, verdict: reject, facing: left, reason: still wears the kasa, plus a backpack strap (wrong set)}
+  288822: {key: gt2-zuzu-left-death-kneel-1, verdict: reject, facing: left, reason: leans on the katana held in front of him; breaks continuity with the on-back death-down key}
+  # Not yet rendered at review time: gt2-zuzu-left-death-kneel-2 (job 82525 RUNNING), gt2-zuzu-left-death-down-1/2
+  # (jobs 82526/82527 PENDING). The left death clips use the ROUND-2 left-facing keys 251936 and 251938 instead.
+foes:
+  251956: {key: gt2-foe-bone-coyote-key-arthemy, verdict: approve, facing: left, use: coyote key, note: bone coyote with hat and red bandana, flame tail; cyan haunt glow is added in game}
+  252077: {key: gt2-foe-bone-coyote-key-zimage, verdict: reject, facing: left, reason: unrequested lantern prop and a scribbled ground patch; half-furred hindquarters}
+  252161: {key: gt2-foe-grave-ghost-key-arthemy, verdict: reject, facing: left, reason: a girl's face in an orange-lined hood, not an empty hood with pinpoint eyes}
+  252159: {key: gt2-foe-grave-ghost-key-zimage, verdict: approve, facing: left, use: grave ghost key, note: empty hood, cyan eyes, bony claws; the lantern it carries is kept as flavour}
+  252162: {key: gt2-foe-storm-crow-key-arthemy, verdict: approve, facing: left, use: storm crow design reference, note: right crow but perched with folded wings; the flying key comes from the KEYS-3 fix of 252160}
+  252160: {key: gt2-foe-storm-crow-key-zimage, verdict: reject, facing: left, reason: black frame border round the picture and a lantern prop; the spread-wing pose is right, so KEYS-3 edits it clean}
+  251957: {key: gt2-foe-skeleton-gunslinger-key-arthemy, verdict: reject, facing: left, reason: two separate skeletons in one picture}
+  252078: {key: gt2-foe-skeleton-gunslinger-key-zimage, verdict: approve, facing: left, use: gunslinger key (aim pose), note: scribbled ground shadow is matted out}
+summary:
+  hero_reviewed: 69
+  hero_approved: 34
+  hero_rejected: 35
+  foes_reviewed: 8
+  foes_approved: 4
+  foes_rejected: 4
+  main_reject_reasons:
+  - every cut key (8 of 8) shows a drawn katana plus a second sheathed one
+  - Kontext rendered the requested facing only about half the time, so facing is recorded as rendered
+  - several left-facing exposed keys kept the poncho/kasa or changed the trousers
