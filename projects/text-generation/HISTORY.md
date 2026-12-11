@@ -100,3 +100,23 @@ Offline harness ops/home-server/text_benchmark_harness.py: host lock, refusal of
 
 conductor#8698 merged fe1731f477fc0e42f17ed4dec3e687278e12a56e after all 21 completed checks on 8969f2ab30c625eeab2e7459c51720ae4aecec8e succeeded (handoff validator skipped). Offline exclusive-GPU handoff harness, Ollama and live host adapters (disabled), dry-run, simulation and 16 mock regression tests delivered: full offline t-014 acceptance. Live execution and real handoff verification belong to t-015.
 <!-- note:end t-014 -->
+
+## t-010 — Audit Ferngrotto and capture an art-only baseline
+
+<!-- note:begin t-010 -->
+Host inventory and measured handoff receipt plus read-only ComfyUI history collector and regression tests on worker/text-generation-t010-7c3e. Partial scope; actual host throughput sample and delivery corroboration still required after merge. Return to ready, not done, unless that evidence is supplied.
+
+PR conductor#8610 merged as e2c41a875936d93d7f5f0de554b34c8025446804; verified all 21 latest-head checks succeeded, both deliverable files on main, worker branch removed. Partial only: run the read-only baseline collector on Ferngrotto, record Comfy version and corroborate deliveries before closing. No host mutation required.
+
+Owner terminal receipt records Comfy 0.39.0 and 15 successful image deliveries. Active 82133–82144 burst: 11 intervals over 1264 seconds, 31.33 deliveries/hour cadence; later capped history window has no measured rate. Branch worker/text-generation-t010-b4f7 records evidence and supports explicit historical windows. Do not claim exclusive art-only benchmark without corroboration.
+
+Conductor#8614 merged 08dea9fe3f9e98f892acd2e85435b62f78362730 after all 21 exact-head checks passed. Historical collector is on main and worker branch removed. Owner confirms local relay wrapper exists and six PM2 services online; SSH session Z: unavailable, not necessarily daemon context. Remaining evidence: same-window art-only comparison/overlap confirmation. No live mutations.
+
+Branch worker/text-generation-t010-6bbf2a31 commit f08f5e2d62eb93b546f27af0d6b58079c29866d2 adds passive common-window Comfy history/queue and Ollama residency observation with newly appended relay delivery receipts and training log activity. Deduplicates receipts, rejects ambiguous log boundaries, reports missing evidence, no secrets or raw logs, no GPU or queue mutation. Regression tests and runbook added. Partial t-010: actual Ferngrotto receipt and workload overlap corroboration remain; return to ready after merge.
+
+conductor#8685 merged 9e52caaff672dc1acc6dac16259891edc47a9f57. Latest handoff rerun and all other checks succeeded on f08f5e2d62eb93b546f27af0d6b58079c29866d2 after PR body repair. Passive same-window collector delivered; actual host receipt and workload overlap corroboration remain. Return to ready.
+
+Owner-run receipt 2026-12-11 20:53-21:23 UTC (TextGen-1-ObserveBaseline.ps1): owner confirms Wan animation only, no LoRA or text inference; 117 samples, Ollama never loaded, training log 0 lines, 4 relay deliveries (2 image, 2 video, 8.0/h), 4 Comfy completions median 328.92 s, RAM 91.2 %. Corroborated exclusive baseline for the animation workload; earlier 31.33/h image burst stays provisional still-image reference. Recorded in FERNGROTTO-BASELINE.md with like-for-like guidance for t-015. Inventory, baseline, stop conditions, maintenance window and rollback complete: full t-010 scope.
+
+conductor#8708 merged aaaa9797d3b36f22cea867c5a2e255d0528fcc26 after all 23 completed checks on 76ffcb3e43ee92b10360649215532334b5d00554 succeeded (handoff validator skipped). Owner-run receipt with owner confirmation of no LoRA training or text inference gives a corroborated exclusive baseline for the Wan animation workload; still-image burst stays provisional. Inventory, baseline, stop conditions, maintenance window and rollback complete.
+<!-- note:end t-010 -->
