@@ -166,7 +166,7 @@ tasks:
   - id: t-010
     milestone: m3
     title: "KIND FM on air"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261211T084700Z-kind-radio-t010-voice-b5c81e
     claimed_at: '2026-12-11T08:47:00Z'
@@ -200,6 +200,8 @@ tasks:
       Owner requested larger submissions. Latest authenticated run shows 52 songs DONE before eight more accepted (82275–82282), zero in flight at batch start, and 16 procedural bumpers DONE after the run. Raise music batch to 32, outstanding radio music cap to 40, procedural batch to 24. Preserve fixed targets, fresh checks, no paid speech, no forced retries. Actual accelerated run and playback verification pending.
 
       Conductor #8662 merged at 2c1357d8; all four checks passed at 04b85bda. Full finite catalog submission with no queue-depth throttle now on main. Verify live ArtJob receipts, finished recordings and playback before closing.
+
+      Owner explicitly approved rendering all 133 missing spoken broadcasts using existing OpenAI speech API credentials and charges. Live delivery audit 48636650041 confirmed all 268 songs and 55 segments public. One-time main-triggered workflow uses existing renderer, frozen per-station targets (153 spoken programmes, 20 previously complete), fresh state checks, no failed/ambiguous retries, no schedule, per-entry DONE receipts. Keep task open until successful audio and playback verification.
   - id: t-011
     milestone: m3
     title: "MONSTRIQUE stations on air (4)"

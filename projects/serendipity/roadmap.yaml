@@ -160,11 +160,11 @@ tasks:
 - id: t-019
   milestone: m8
   title: "Implement authenticated private task workflows"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261211-serendipity-t019-4d72e9
   claimed_at: '2026-12-11T08:48:39.036Z'
-  updated: '2026-12-11T08:48:39.036Z'
+  updated: '2026-12-11T08:50:05.018Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -190,6 +190,8 @@ tasks:
     Partial implementation: existing Worker fetch/complete scripts integrate the narrowly scoped Serendipity dispatch API, preserve requester attribution, deduplicate and prioritize combined queue, verify completion receipts and avoid credential redirects or ambiguous write retries. Mocked tests and Worker instructions included. Commit c9241c7123b6552cafcbd37a12533ed14e56c7e4. CI pending. Front-end submission, command mapping and live dispatch verification remain.
 
     Conductor PR #8675 merged at 7b0c5df1e0f47e7a9e6b37c35e8697f705afc3b5; all 21 exact-head checks passed. Worker pickup and completion wrappers delivered. Web/native submission, command mappings and live verification remain.
+
+    Partial implementation: native explicit delegate command, private draft, confirmation, account-bound HTTPS submission and same-batch retry, receipt validation and mocked tests. Voice commit 718b9a277cbecf005093e81e19b813d6bbb85993. CI pending. Persistent custom command mappings and live dispatch verification remain.
 
 - id: t-020
   milestone: m8
