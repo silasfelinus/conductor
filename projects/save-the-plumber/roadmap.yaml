@@ -646,11 +646,11 @@ tasks:
     claimed_at: '2026-12-11T10:48:30Z'
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     source_issue: "silasfelinus/kind_robots#4081"
-    updated: '2026-12-11T23:14:00Z'
+    updated: '2026-12-11T23:16:54Z'
     note: |-
       FROM GITHUB ISSUE silasfelinus/kind_robots#4081 (https://github.com/silasfelinus/kind_robots/issues/4081), opened by @silasfelinus on 2026-10-23. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#4081`) so it closes on merge; the bridge closes it otherwise once this task is done.
 
@@ -690,6 +690,8 @@ tasks:
       Partial t-026: commit 3ed8d4a239ad2d584eda02062b14c0564c3b4e39 on worker/save-the-plumber-t026-title-9f21c7 stages GEN2-TITLE-POSES-1, two private Krea 2 title performance key poses for Pip (ready stance and wrench salute). Auto-submit requested; no ArtJob or visual review claimed. After render, review endpoint continuity before WAN, export reviewed loop and poster, wire the title's existing single video slot and verify device crops. Do not close t-026 or release t-025 dependencies.
 
       Conductor #8705 merged as ba561b4cbcebfbe30f44a10349e37f173b3631ce after all three latest-head workflows passed. The private GEN2-TITLE-POSES-1 ledger is in main. Render receipts, key pose review, WAN motion, title integration and device checks remain. Partial t-026.
+
+      Partial t-026: branch worker/save-the-plumber-t026-export-6e59c2 commit 44594b6efc355aaf20a4e7dbfa98cfbac5e47f19 adds private two-half title exporter and regression tests. Requires GEN2-TITLE-MOTION-1 ledger round save-the-plumber-gen2-title-motion-1 with gen2-title-pip-outbound and gen2-title-pip-return subjects, completed distinct WAN jobs and reversed endpoints, 832x480 16 fps approximately two-second halves. Hash-pinned unreviewed MP4/WebM/poster bundle. Synthetic Pillow join probe passed; full CI pending. Existing title key ledger 82856 DONE/289092, 82857 RUNNING at inspection. KR_API_TOKEN absent and media DNS unavailable; no keeper review or WAN submission claimed. Return ready after merge, not done; t-025 dependencies remain held.
     owner: worker
     claimed_by: 2026-12-11T231400Z-t026-export-6e59c2
     claimed_at: '2026-12-11T23:14:00Z'
