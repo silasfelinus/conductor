@@ -390,7 +390,10 @@ tasks:
   - id: t-020
     milestone: m5
     title: "Ghost Trail finish: sound, HUD, balance and agent-owned campaign/device QA"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261211T102000Z-kr-arcade-t020-marshal-9bc71e
+    claimed_at: '2026-12-11T10:20:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-019, t-160]
@@ -403,7 +406,7 @@ tasks:
       KR worker/kr-arcade-t020-key-pilot-5d0e93 at a3c27b94d10831f619a457e952e1a70aa42f7a99 adds an input-only hotel staircase route to the existing pilot, mirrored-direction jump prediction for retreat without position writes, and reports collected relic IDs in timing output. Addresses t-020 agent-owned campaign QA after the t-161 geometry fix moved the stall to the locked exit. Fresh CI required; no clear or pacing acceptance claimed. Partial scope.
 
       KR #7123 merged 0d9344c21fb620f6018cfcac5a89879241d30eab; exact head 73bd327336cc895c87ff6ab1acbe3e93e97a3bcd passed 17 checks. Campaign job 149697172314 independently clears 15/24 and continuous clears hotel with actual key in 59.37 active seconds. Continuous stalls Marshal after 945 deaths; pacing target not witnessed. Remaining boss pilot, agent QA, audio; no physical-device or deployment claim.
-    updated: '2026-12-11T04:39:00Z'
+    updated: '2026-12-11T10:20:00Z'
 
   - id: t-022
     milestone: m6
