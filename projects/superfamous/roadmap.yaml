@@ -54,7 +54,7 @@ milestones:
   - id: m6
     title: "Presentation, original art, main-game standard and playtest handoff"
     weight: 20
-    status: in-progress
+    status: done
   - id: m7
     title: "Front end, navigation, admin deck console and the playable Versus build (owner-directed 2026-12-03)"
     weight: 15
@@ -396,13 +396,17 @@ tasks:
   - id: t-025
     milestone: m6
     title: "Graduate Superfamous to playtest and close the master issue"
-    status: ready
-    owner: null
+    status: done
+    updated: '2026-12-11T09:30:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-002, t-024, t-026, t-028, t-029, t-030, t-031]
     note: >-
       When every agent-owned task is complete and the standard is verified: set lifecycle playtest and priority normal, keep the issue index entry, prefix the master issue with the human-testing flag, state that it is ready for human playtests with evidence and known nonblocking observations, and close it as completed. Publication and deployment stay separately gated.
+
+      2026-12-11 PT (Silas, in session): assess the plan was met, fill gaps, close the last task and the master issue. Independently re-verified the t-024 acceptance matrix (kind_robots#6475 comment 7614786594): all 33 other finite tasks done; KR #6477 #6491 #6956 #6995 #7002 #7010 #7050 #7062 #7124 #7129 #7138 merged; browser 48736759025, contracts 48736758930 and live raster audit 48686813770 successful; no open Superfamous PRs; 12 achievements, quest book, shared save, chat room, admin review to Todos and server turn notifications present on KR main. Gaps filled: PLAYTEST-HANDOFF-2026-12-11.md (human checklist and nonblocking observations) and a 1080x1350 promo from a local capture. Lifecycle set to playtest/normal; master issue flagged and closed as completed by the playtest sync. No deployment, publication or human verdict claimed.
+    claimed_by: 20261211T084928Z-superfamous-t025-a715b3d4
+    claimed_at: '2026-12-11T08:49:28Z'
   - id: t-026
     milestone: m7
     title: "Build the Superfamous front end and wire it into Kind Robots navigation"

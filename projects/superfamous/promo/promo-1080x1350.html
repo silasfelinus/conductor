@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Superfamous promo 1080x1350</title>
+<!--
+  Editable source for superfamous-promo-1080x1350.webp. Render with render-promo.mjs.
+  Art: splash-285735.webp is Superfamous ArtImage 285735 (the launcher's splash-plain);
+  gameplay-city-board.webp is a 2026-12-11 capture of a live City Versus round at 1280x800 (site header cropped)
+  on Kind Robots main, signed-in art loader. No stock, SVG or placeholder art.
+  Draft only: not for sharing until Silas authorizes promotion.
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body {
+    background: radial-gradient(ellipse at 50% 30%, #3a1f5c 0%, #1b0f2e 55%, #0f0819 100%);
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    color: #fff3dc;
+    position: relative;
+  }
+  .rays {
+    position: absolute; inset: 0;
+    background: repeating-conic-gradient(from 0deg at 50% 38%, rgba(255,214,120,.06) 0deg 6deg, transparent 6deg 14deg);
+  }
+  .hero {
+    position: absolute; left: 0; top: 0; width: 1080px; height: 640px;
+    background: url('splash-285735.webp') center 30% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  }
+  .title {
+    position: absolute; left: 0; right: 0; top: 452px; text-align: center;
+  }
+  .title h1 {
+    font-size: 112px; font-weight: 900; letter-spacing: 1px; line-height: 1;
+    background: linear-gradient(180deg, #fff6d0 0%, #ffd36b 45%, #e59a2c 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 6px 0 #5a1730) drop-shadow(0 14px 22px rgba(0,0,0,.7));
+  }
+  .title p {
+    margin-top: 8px; font-size: 32px; font-style: italic; font-weight: 600;
+    text-shadow: 0 3px 10px rgba(0,0,0,.9);
+  }
+  .board {
+    position: absolute; left: 60px; top: 660px; width: 960px; height: 495px;
+    border-radius: 22px; overflow: hidden;
+    border: 5px solid #f2c25a;
+    box-shadow: 0 0 0 3px #5a1730, 0 24px 60px rgba(0,0,0,.75), 0 0 60px rgba(255,190,80,.25);
+    background: url('gameplay-city-board.webp') center / cover no-repeat;
+  }
+  .badge {
+    position: absolute; right: 30px; top: 626px; transform: rotate(4deg);
+    background: linear-gradient(180deg, #c8504a, #6b1a32);
+    border: 4px solid #ffd36b; border-radius: 14px;
+    padding: 12px 22px; font-weight: 900; font-size: 26px; letter-spacing: 2px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.6);
+  }
+  .features {
+    position: absolute; left: 0; right: 0; top: 1196px; text-align: center;
+    font-size: 27px; line-height: 1.45; font-weight: 700; letter-spacing: .5px; color: #ffe3a3;
+  }
+  .url {
+    position: absolute; left: 0; right: 0; top: 1290px; text-align: center;
+    font-size: 30px; font-weight: 800; letter-spacing: 1px; color: #fff;
+  }
+</style>
+</head>
+<body>
+  <div class="rays"></div>
+  <div class="hero"></div>
+  <div class="title">
+    <h1>SUPERFAMOUS</h1>
+    <p>With great power comes great publicity.</p>
+  </div>
+  <div class="board"></div>
+  <div class="badge">NOW PLAYTESTING</div>
+  <div class="features">2–4 players · CPU rivals · Online challenges<br>Legacy career · 48 heroes, 3 forms each</div>
+  <div class="url">kindrobots.org/play/superfamous</div>
+</body>
+</html>
