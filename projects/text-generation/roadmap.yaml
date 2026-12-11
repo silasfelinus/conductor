@@ -272,7 +272,7 @@ tasks:
 - id: t-012
   milestone: m4
   title: 'Prepare isolated ComfyUI LLM benchmark backend on local D:'
-  status: claimed
+  status: review
   updated: '2026-12-11T22:22:16Z'
   passes: 0
   stakes: reversible
@@ -305,6 +305,8 @@ tasks:
     Reviewer merged conductor#8693 (squash 43b6bde) after all latest-head checks completed green: guarded read-only plan plus explicit hash-locked offline install into a fresh isolated D: venv with attempt marker, pip check and inventory receipt, with regression fixtures; t-014 re-scoped to offline mock harness (ready) and t-015 now carries the t-010/t-012 prerequisites. Partial t-012 scope: physical staging on the host, actual text/JSON/model-release/rollback verification and exclusive-window GPU checks remain; no live host changes were made.
 
     conductor#8693 merged 43b6bded8fa0df68b841b593758efbab34ae7f97 after all 21 checks on d865f7f3c35e7932f5cd7015f9479f096b7c25ed succeeded. Offline isolated install planning/receipt delivered and t-014 separated as mock-only. Partial scope: actual Ferngrotto staging, install receipt and text/JSON/GPU release acceptance remain; return to ready.
+
+    Owner-run receipt 2026-12-11 (t012-stage-20261211T220050Z): pinned sources and llama.cpp b9957 staged on D:, Python 3.13.7 venv, resolution dependency-resolution-zm_3y5cj with torch 2.15.0+cu132, lock 12942fa4...388d, 87 wheels 2,872,359,519 bytes, offline hash-locked install, pip check clean, install receipt gpu_tested false. Fix conductor#8709 allowed official download-r2.pytorch.org. Recorded in COMFY-TEXT-BACKEND.md. Partial: text/JSON/release acceptance needs a verified GGUF (t-013) and an authorized exclusive window; return to ready after merge.
   owner: worker
   claimed_by: 20261211T2215Z-tg-t012-receipt-14229
   claimed_at: '2026-12-11T22:22:16Z'
