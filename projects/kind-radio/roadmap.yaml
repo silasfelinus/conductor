@@ -102,11 +102,11 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Fold the Slime City in-game dial into Kind Radio"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261211T095657Z-kind-radio-t006-hydration-e7c4a2
     claimed_at: '2026-12-11T09:56:57Z'
-    updated: '2026-12-11T09:56:57Z'
+    updated: '2026-12-11T09:57:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003]
@@ -124,6 +124,8 @@ tasks:
       Add real signed-out production Chromium test at four viewport sizes, observing native detached Audio playback clock, pause/resume and distinct Slime City chiptunes/off controls without mocking network or decoding. Live runner results and standalone native testing remain necessary.
 
       KR #7109 merged at a39c9d2e; eight implementation workflows passed at baed5731, branch janitor cancelled. Live browser execution and standalone native verification remain outstanding.
+
+      Prior live audit clicked SSR-visible dial but never opened panel at all four viewports. Prevent premature interaction with mounted-ready marker; wait for it and record page errors, failed same-origin paths and dial state. Root cause remains a hypothesis pending deployed browser evidence; keep task open until verified.
   - id: t-007
     milestone: m2
     lane: art
