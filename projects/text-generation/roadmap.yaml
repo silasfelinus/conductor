@@ -272,8 +272,8 @@ tasks:
 - id: t-012
   milestone: m4
   title: 'Prepare isolated ComfyUI LLM benchmark backend on local D:'
-  status: ready
-  updated: '2026-12-11T11:50:52+00:00'
+  status: claimed
+  updated: '2026-12-11T22:22:16Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -305,6 +305,9 @@ tasks:
     Reviewer merged conductor#8693 (squash 43b6bde) after all latest-head checks completed green: guarded read-only plan plus explicit hash-locked offline install into a fresh isolated D: venv with attempt marker, pip check and inventory receipt, with regression fixtures; t-014 re-scoped to offline mock harness (ready) and t-015 now carries the t-010/t-012 prerequisites. Partial t-012 scope: physical staging on the host, actual text/JSON/model-release/rollback verification and exclusive-window GPU checks remain; no live host changes were made.
 
     conductor#8693 merged 43b6bded8fa0df68b841b593758efbab34ae7f97 after all 21 checks on d865f7f3c35e7932f5cd7015f9479f096b7c25ed succeeded. Offline isolated install planning/receipt delivered and t-014 separated as mock-only. Partial scope: actual Ferngrotto staging, install receipt and text/JSON/GPU release acceptance remain; return to ready.
+  owner: worker
+  claimed_by: 20261211T2215Z-tg-t012-receipt-14229
+  claimed_at: '2026-12-11T22:22:16Z'
 
 - id: t-013
   milestone: m4
