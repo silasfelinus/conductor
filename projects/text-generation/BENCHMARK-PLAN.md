@@ -35,3 +35,13 @@ First require safe handoffs and reliable art recovery; then prioritize correct s
 ## Subsequent roadmap
 
 After the benchmark: durable private TextJobs; shared scheduler with deadline targets (2 minutes through 5 days), fairness, model affinity, exclusive GPU lease and controls; existing admin console extension; persistent recurring duties in Pacific time; validated and idempotent project Todo creation with explicit permissions; sustained mixed-workload QA. See roadmap.yaml for dependencies. No changes to live services, billing, publication, or production data are authorized by this planning document alone.
+
+## Owner host steps (Ferngrotto)
+
+Three scripts in `ops/home-server/` cover the host-only evidence. Each writes a receipt under `D:\text-generation-receipts` for the next agent:
+
+1. `TextGen-1-ObserveBaseline.ps1` (t-010): read-only, about 35 minutes during ordinary art-only operation.
+2. `TextGen-2-StageComfyText.ps1` (t-012): isolated D: staging and hash-locked offline install. Nothing is launched and the GPU is not used. Requires Python 3.13.7.
+3. `TextGen-3-EnableLanguageDownloads.ps1` (t-013): after queuing the Qwen3 4B/8B Ollama tags and Q4_K_M GGUFs in Admin > Resources, opts kr-download into language downloads and records what landed.
+
+The t-015 benchmark still needs an owner-authorized GPU maintenance window after these receipts and the t-014 harness.
