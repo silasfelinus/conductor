@@ -83,11 +83,8 @@ tasks:
   - id: t-004
     milestone: m2
     title: "Implement durable member request, output, pitch and batch state"
-    status: review
-    owner: worker
-    claimed_by: ddstudio-t004-20261211-0709-7131-0ed074fd
-    claimed_at: '2026-12-11T07:09:00Z'
-    updated: '2026-12-11T07:11:00Z'
+    status: ready
+    updated: '2026-12-11T09:43:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -95,6 +92,8 @@ tasks:
       Add data-preserving runtime models/API with Family authorization, private/non-mature defaults, per-output constraints, selected pitches and request revisions, idempotent state transitions, cancellation and owner controls; no parallel coordination ledger.
 
       Partial slice: additive persistent request draft model, versioned input with stable output keys and shared/per-output Facet IDs, explicit provider/pitch count, private/non-mature defaults, owner-only Family/admin create/list/edit/cancel routes and atomic revision checking. Prisma generation and CI pending. Pitch/batch state, reference validation, composer wiring and execution remain. Return to ready after merge.
+
+      Kind Robots #7140 merged at 09:37 UTC (19f49c953b49cd65225b8071d2b869cfd4b60cae); 23 checks passed and autofix skipped on head 22db9b1f. Additive request drafts, generated client and composer/store wiring landed. Pitch/batch state and fixed/random reference validation remain; not done. No production schema or device verification.
   - id: t-005
     milestone: m2
     title: "Implement fair daily queue and explicit text-provider routing"

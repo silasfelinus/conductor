@@ -238,11 +238,11 @@ tasks:
 - id: t-010
   milestone: m4
   title: Audit Ferngrotto and capture an art-only baseline
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261211T094600Z-text-generation-t010-6bbf2a31
   claimed_at: '2026-12-11T09:46:00Z'
-  updated: '2026-12-11T09:46:00Z'
+  updated: '2026-12-11T09:49:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -256,6 +256,8 @@ tasks:
     Owner terminal receipt records Comfy 0.39.0 and 15 successful image deliveries. Active 82133–82144 burst: 11 intervals over 1264 seconds, 31.33 deliveries/hour cadence; later capped history window has no measured rate. Branch worker/text-generation-t010-b4f7 records evidence and supports explicit historical windows. Do not claim exclusive art-only benchmark without corroboration.
 
     Conductor#8614 merged 08dea9fe3f9e98f892acd2e85435b62f78362730 after all 21 exact-head checks passed. Historical collector is on main and worker branch removed. Owner confirms local relay wrapper exists and six PM2 services online; SSH session Z: unavailable, not necessarily daemon context. Remaining evidence: same-window art-only comparison/overlap confirmation. No live mutations.
+
+    Branch worker/text-generation-t010-6bbf2a31 commit f08f5e2d62eb93b546f27af0d6b58079c29866d2 adds passive common-window Comfy history/queue and Ollama residency observation with newly appended relay delivery receipts and training log activity. Deduplicates receipts, rejects ambiguous log boundaries, reports missing evidence, no secrets or raw logs, no GPU or queue mutation. Regression tests and runbook added. Partial t-010: actual Ferngrotto receipt and workload overlap corroboration remain; return to ready after merge.
 
 - id: t-011
   milestone: m4
