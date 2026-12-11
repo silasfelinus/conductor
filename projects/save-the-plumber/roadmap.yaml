@@ -1182,18 +1182,17 @@ tasks:
   - id: t-055
     milestone: m6
     title: "Gen-2 4-castle: Clocktop Big Wheel"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
       Canonical beat sheet: GEN2-WORLDS.md 4-castle; extend Gen-1 spine 4-4 without confusing it with node ID 4-castle. 4-castle Clocktop Big Wheel (castle, Gen-1 4-4, 6 min). Ride the wheel's gondolas up to the clock. Mid: the top gondola. Secret: the Gear is on the hub. Wildwater, "Clock Stops": everything freezes except her, and frozen enemies become platforms until the clock restarts. Boss Tick-Tock Duchess: her chimes count down, and the fourth chime is always the swing. In phase two she rewinds the enemies. In phase three the wheel spins free. Test: the boss. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
       KR branch worker/save-the-plumber-t055-clocktop-b6e3f1 at 97e4cf636e692758181a868d03b1e88e29ab78b9 inserts a 40-column wheel chamber before the original Gen-1 castle gate, six rideable elliptical gondolas, brass hub/spokes and upper dock checkpoint. Preserves old course, gear and arena coordinates relative to shifted gate. Adds real-input boarding and ascent regression in a local encounter fixture with only initial spawn relocated, not a connected replay. CI pending. Partial t-055: hub Gear relocation, Clock Stops Wildwater, Duchess phase changes, mandatory full traversal, pacing, original art and device acceptance remain.
-    claimed_by: 2026-12-11T094200Z-plumber-clocktop-b6e3f1
-    claimed_at: '2026-12-11T09:42:00Z'
-    updated: '2026-12-11T09:46:00Z'
+
+      KR #7152 merged b0494f0853158d14d5d482dac7fb391eca26df74 with 18 latest-head checks passed and formatter skipped. Real-input gondola and upper dock checkpoint verified. Partial; hub Gear, Wildwater clock stop, Duchess phases, connected traversal, pacing, art and device acceptance remain.
+    updated: '2026-12-11T10:34:00Z'
   - id: t-056
     milestone: m6
     title: "Gen-2 Clockwork Fair: world integration and acceptance"
