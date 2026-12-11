@@ -523,8 +523,8 @@ tasks:
   - id: t-025
     milestone: m6
     title: "Gen-2 animation: pose-to-pose WAN sprite clips, atlases and animated cinematics"
-    status: claimed
-    updated: '2026-12-11T10:48:30Z'
+    status: review
+    updated: '2026-12-11T11:20:00Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -620,6 +620,18 @@ tasks:
       18/18. No ArtJob IDs or renders claimed. Remaining: review those poses, WAN motion and atlas
       per heroine, runtime per-heroine atlases, the other five heroines, enemy families, device
       check in play. Partial t-025.
+
+      2026-12-11 PT (session 2026-12-11T10:52:00Z-t025-poses-buki37): Frame-reviewed all 18
+      GEN2-HEROINE-POSES-1 renders (ArtImages 288444-288461) with the authenticated file route; verdicts are
+      recorded per cell in the ledger. Kept 16. Rejected Marisol climb right-hand-high 288451 (three-quarter
+      toward the viewer, both boots planted, larger than partner 288452) and Tala run-passing 288455 (repeats
+      the contact stride). Queued GEN2-HEROINE-POSES-FIXES-1 (two Krea 2 seeds per reject, 4 cells) and the first
+      WAN motion rounds between keepers: GEN2-MARISOL-MOTION-1 (idle, run forward/return, jump, landing, skid, hurt)
+      and GEN2-TALA-MOTION-1 (idle, jump, landing, skid, hurt, prop-free climb halves 288460/288461). All
+      auto_submit and private. No ArtJob IDs or renders claimed. Remaining: review the fix poses and the
+      motion renders, Marisol climb and Tala run clips from the fix keepers, per-heroine atlas export
+      (generalise export_plumber_pip_atlas.py), runtime per-heroine atlases, the other five heroines, enemy
+      families, device check in play. Partial t-025.
     owner: worker
     implementation_pr: 'silasfelinus/kind_robots#7028'
     claimed_by: 2026-12-11T10:52:00Z-t025-poses-buki37
