@@ -1,0 +1,115 @@
+# Save the Plumber, t-025 (2026-12-11 PT): first Tala sprite-motion source round.
+# Endpoints are the KEEP poses from the 2026-12-11 GEN2-HEROINE-POSES-1 review: idle 288453, run-contact 288454,
+# jump-rise 288456, jump-fall 288457, skid 288458, hurt 288459, climb halves 288460/288461. The run cycle waits
+# for a passing-pose keeper (GEN2-HEROINE-POSES-FIXES-1 rejected 288455). Same clip set, timing and prompt
+# structure as Pip's GEN2-PIP-MOTION-1/2/3. Private motion sources only; not an atlas or delivered animation.
+# Next: frame review, matte, pivots, atlas export (generalise scripts/export_plumber_pip_atlas.py), runtime atlas.
+round: save-the-plumber-gen2-tala-motion-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, morphing, face drift, off-model hair, outfit change,
+    missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo, 3d render, blur, background
+    scenery, heavy shadow, cropping
+subjects:
+- key: gen2-tala-motion-idle
+  entity: heroine-animation
+  title: Tala idle breathing, seamless loop
+  size: 640x640
+  seed: 82371
+  source_image_id: 288453
+  last_image_id: 288453
+  duration: 2
+  loop: true
+  prompt_prose: Tala, a young woman with a long black braid with a red hibiscus clip, brass goggles, sunflower yellow overalls,
+    white t-shirt, turquoise scarf and chunky brown work boots, stands facing right in profile on a plain white background.
+    Her shoulders rise and fall softly as she breathes, her braid and turquoise scarf sway gently and her expression stays
+    steady. Her boots remain fixed at the same position. Complete body stays visible, camera and white background do not
+    move.
+- key: gen2-tala-motion-jump
+  entity: heroine-animation
+  title: Tala airborne rise to descending pose
+  size: 640x640
+  seed: 82372
+  source_image_id: 288456
+  last_image_id: 288457
+  duration: 1
+  loop: false
+  prompt_prose: Tala in exact right-facing side view rises from a knee-tucked leap, then stretches her legs and brown boots
+    downward in preparation to land. Her braid and turquoise scarf change from trailing below her shoulders to floating
+    above them while her arms rebalance in mid-air. Her face and outfit remain perfectly consistent. Her whole body is visible
+    against a fixed pure white background.
+- key: gen2-tala-motion-landing
+  entity: heroine-animation
+  title: Tala landing recovery to idle
+  size: 640x640
+  seed: 82373
+  source_image_id: 288457
+  last_image_id: 288453
+  duration: 1
+  loop: false
+  prompt_prose: Tala descends in side profile facing right, her brown boots meet the same ground plane and her knees bend
+    gently to absorb the landing before she stands upright. Her braid and turquoise scarf settle and her brass goggles remain
+    on her head. Keep her body proportions and outfit constant. Plain white background, full character in view, stationary
+    camera.
+- key: gen2-tala-motion-skid
+  entity: heroine-animation
+  title: Tala skid, run-contact into a hard stop
+  size: 640x640
+  seed: 82374
+  source_image_id: 288454
+  last_image_id: 288458
+  duration: 1
+  loop: false
+  prompt_prose: Tala runs toward the right in side view on a flat white background, then slams on the brakes. Her torso
+    tips back, both knees bend low, both brown boots plant forward with the heels digging in, her arms fling up for balance
+    and a puff of tan dust bursts in front of her toes. Her face turns startled. The body stays centred and the ground contact
+    stays at one height. Camera and white background do not move.
+- key: gen2-tala-motion-hurt
+  entity: heroine-animation
+  title: Tala hurt, knocked back into a tumble
+  size: 640x640
+  seed: 82375
+  source_image_id: 288453
+  last_image_id: 288459
+  duration: 1
+  loop: false
+  prompt_prose: Tala stands facing right in side view on a flat white background, then gets bumped hard from the front.
+    She flinches, her body tips backward off her feet, her brown boots kick up and her arms flail as she tumbles back into
+    the air with a dazed cartoon expression. Her outfit keeps its exact appearance. Complete body stays visible, camera
+    and white background do not move.
+- key: gen2-tala-motion-climb-a
+  entity: heroine-animation
+  title: Tala prop-free climb half-cycle, right hand high to left hand high
+  size: 640x640
+  seed: 82376
+  source_image_id: 288460
+  last_image_id: 288461
+  duration: 1
+  loop: false
+  prompt_prose: 'Tala climbs an invisible ladder in exact right-facing side view on a plain white background, holding nothing,
+    moving from right hand high to left hand high: one fist pulls down to chest height as the other reaches overhead, and
+    the raised knee drops while the other knee lifts. Her body rises slightly and stays centred. Her outfit and braid and
+    turquoise scarf stay consistent. Camera and white background do not move.'
+- key: gen2-tala-motion-climb-b
+  entity: heroine-animation
+  title: Tala prop-free climb half-cycle, left hand high to right hand high
+  size: 640x640
+  seed: 82377
+  source_image_id: 288461
+  last_image_id: 288460
+  duration: 1
+  loop: false
+  prompt_prose: 'Tala climbs an invisible ladder in exact right-facing side view on a plain white background, holding nothing,
+    moving from left hand high to right hand high: one fist pulls down to chest height as the other reaches overhead, and
+    the raised knee drops while the other knee lifts. Her body rises slightly and stays centred. Her outfit and braid and
+    turquoise scarf stay consistent. Camera and white background do not move.'
