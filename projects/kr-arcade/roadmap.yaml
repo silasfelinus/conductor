@@ -66,7 +66,7 @@ milestones:
   - id: m8
     title: "CABINET DEPTH PASS — every other cabinet grows from a thin riff into a full campaign"
     weight: 100
-    status: in-progress
+    status: done
   - id: m9
     title: "GHOST TRAIL GEN 2 — SMW-depth Bell Road overworld, memory, layered stages, N64-bar animation"
     weight: 60
@@ -2492,26 +2492,17 @@ tasks:
   - id: t-155
     milestone: m8
     title: "ACE arcade soundtrack generation: ingest a completed track and verify cabinet playback integration"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261211T090100Z-kr-arcade-t155-activate-b2a9c1
     claimed_at: '2026-12-11T09:01:00Z'
-    updated: '2026-12-11T09:04:00Z'
+    updated: '2026-12-11T10:09:00Z'
     passes: 0
     stakes: reversible
     approved_by_human: true
-    note: |-
-      ACE-Step soundtrack: Silas authorized internal generation without per-cue approval 2026-10-19. #5663 merged 989b6f37 all-green, admin enqueue is deduplicated and no longer requires retired approval/env/relay gates. Rainbow jobs 40796–40816 historical, do not duplicate. Remaining: ingest an actual completed track, activate its cue and verify playback integration through review and applicable automated tests. Audible production playback is a nonblocking post-roadmap observation; no automatic deploy. Earlier detail T155-HISTORY.md. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-155.
+    note: >-
+      ACE-Step soundtrack: Silas authorized internal generation without per-cue approval 2026-10-19.
 
-      KR worker/kr-arcade-t155-audio-audit-25be81 at 4805c2e211f4e7270e3b7d58483c6b979800dc28 adds a read-only trusted-main receipt audit patterned on the existing Checkmate media workflow. Reads existing cue queue, matches completed job and ArtImage IDs/designer, validates audio via ffprobe and full ffmpeg decode, records hash and public availability. No enqueue, publish, credential changes, raw audio artifacts or activation. PR fixtures and main production read evidence required; actual reviewed cue ingestion still remains.
-
-      KR #7128 merged dd1e7f8d72796ff150e5fe6c744ad0064948555d with 15 green checks on 79534b9e4b83d0e8a92425799cf7b9b58d83befd; trusted-main run 48725028964 verified jobs 39006-39027 all DONE and matching receipts, but all 22 failed at decode. Investigate format/decoder/tool availability and preserve actual bytes evidence without secrets. No duplicate render submissions or activation yet.
-
-      KR worker/kr-arcade-t155-decode-48baf3 at 20f0dbf748c4341b040a868da8cbf1776842e51d rejects nonaudio MIME/signature fallback responses, tries same-origin authenticated and canonical record media, reports safe receipt ID/type/signature/size diagnostics, and tests full ffmpeg decode with real PCM fixture. Explicit decoder tool availability in CI. Existing 22 jobs DONE, no duplicate enqueue or production writes. Fresh trusted-main live audit required; no activation claimed.
-
-      KR #7145 merged 28511cf387d7f7253389ec30240aa7717abe5d37; exact head 545e1bbbe582b16d4a2efde57228118c2e5398b1 passed 14 substantive checks including real PCM fixture, optional autofix skipped. Trusted-main audit 48749578149 pending. No cue activation yet.
-
-      KR worker/kr-arcade-t155-activate-b2a9c1 at 35ba38f83bea503678125bd5e822f45f94c82d65 integrates all 18 public ACE music receipts from successful main run 48749578149, ArtJobs 39006-39023, ArtImages 247148-247165, exact SHA256 values. Four 10-second SFX stay on short fallbacks. Credential-free public-route hash/full decode verification and actual Gloom cabinet Chromium playback using verified MP3 bytes, at three viewports, are required in PR CI. Technical activation, no claim of listening verdict, no regeneration or production writes.
+      Full history: projects/kr-arcade/HISTORY.md#t-155
   - id: t-156
     milestone: m8
     title: "Achievements: three per game with badge art, an achievements section, and a refreshed jellybean catalog"
@@ -2597,13 +2588,10 @@ tasks:
   - id: t-162
     milestone: m9
     title: "Ghost Trail Gen-2 animation: Zuzu and enemy pose-to-pose WAN atlases"
-    status: review
-    owner: worker
-    claimed_by: 20261211T084300Z-kr-arcade-t162-left-poses-2f901b
-    claimed_at: '2026-12-11T08:43:00Z'
+    status: ready
     passes: 0
     stakes: reversible
-    updated: '2026-12-11T08:44:00Z'
+    updated: '2026-12-11T10:10:00Z'
     note: |-
       Replace the code-drawn Zuzu with a painted, many-frame atlas (CAMPAIGN-BLUEPRINT.md action list: idle 6, walk 8, jump 3, fall 2, attack 5, throw 4, crouch 2, hit 4, poncho-loss 6, death 8) using white-ground key poses plus WAN first/last-frame clips (GEN2-STANDARD.md section 6; the zuzu-pinball T019 croc recipe). Canon guardrails: koala, stern, kasa, rust poncho with orange zigzag, katana hilt over the RIGHT shoulder; never mirror a frame that flips the katana.
 
@@ -2612,6 +2600,8 @@ tasks:
       KR #7106 merged 6f0626e4734f261218b6c0875c2e013a457b7a51. Exact head 74aee385e8402c2a961c226a945b149508b92463 passed 21 checks. Playback infrastructure merged; reviewed delivered WAN hero and enemy atlases still required.
 
       Conductor worker/kr-arcade-t162-left-poses-2f901b at a8f5e8b1d15b3117739691f8d90f3766f9c2168b adds a 36-cell auto-submit Kontext ledger for all missing left-facing Zuzu poses, two unique seeds per action, same locked source 242395, correct anatomical right shoulder on far side, no mirroring. Original DONE right-facing ledger untouched. Render/review receipts and WAN atlas integration remain; no generated clips or completed asset claim.
+
+      Conductor #8682 merged 1f331205cbf252e16be18614afe14d13962c4b9b; exact head 14b181b8fbbd1fcb08c6b62518a00ac270b034a6 passed all 17 checks including authoritative art prompt preflight. 36 left-facing pose requests are in main; actual render receipts, review and WAN atlas delivery remain. Partial scope, return ready.
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
@@ -2629,14 +2619,11 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: review
-    owner: worker
-    claimed_by: 20261211T085400Z-kr-arcade-t164-final-matrix-a7c2de
-    claimed_at: '2026-12-11T08:54:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-12-11T08:57:00Z'
+    updated: '2026-12-11T10:10:00Z'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2699,6 +2686,8 @@ tasks:
       KR #7121 merged f8da2f46bd9bef0f58ed6ed7b23db955ce20ba6b; exact head 8f31acd60939f21483b4e7f6d7b03d008839fc35 passed 15 checks including Chromium cabinet-viewport job 149651288872. Real live Ghost Trail rotation and keyboard movement at DPR 1/2/3 delivered. Remaining cross-game/device acceptance; no physical device or deployment claimed.
 
       KR worker/kr-arcade-t164-final-matrix-a7c2de at f381463224ddfe9620c33cc7e94cf579a7803c2f adds real standalone Showdown stage to browser fixture, normal title/select/VS/fight input, portrait-landscape-narrow-tablet viewport and pause/resume tests at DPR1/2/3, responsive touch-pad/button dimensions, screenshots and backing cap. Scoped four-file diff reviewed. Fresh real Chromium CI required. Existing 60 cabinet and showcase cold-open matrix retained. Memory Dungeon square grid remains separate acceptance; no physical device or literal browser zoom claim.
+
+      KR #7148 merged a600567d6f8482f3e5ef51890e94c2e788571882; exact head abaee395a2903a4f0fb65600e881a76e21fd7120 passed 17 checks with optional autofix skipped, including cabinet viewport job 149866823760. Showdown actual fight rotation covered. Remaining Memory Dungeon square-grid acceptance and any uncovered device/zoom criteria; no physical-device claim. Partial scope, return ready.
 
   - id: t-165
     milestone: m10
