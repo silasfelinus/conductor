@@ -1,0 +1,15 @@
+version: 1
+project: daily-dream-studio
+task: t-004
+operation: done
+updated: '2026-12-11T12:35:00Z'
+note: >-
+  Reviewer merged kind_robots#7165 (squash 9995dea) after all 23 latest-head checks completed green (Publish Production Container passed on rerun attempt 2). With #7140 and #7160 this completes t-004 scope: request/output lifecycle state machine, additive DailyDreamOutput/DailyDreamPitch/submittedAt migration (no drops or modifies), owner submit that revalidates and freezes the draft, selected pitches and revisions, idempotent transitions, cancellation and owner controls under Family auth with private/non-mature defaults. Processing (t-005), review UI (t-008/t-009) and pitch writing (t-006) remain in their own tasks.
+learning:
+  date: 2026-12-11
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Splitting a schema-heavy task into additive slices (drafts, references, lifecycle) kept every merge reviewable and migration-safe.
