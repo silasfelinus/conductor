@@ -60,7 +60,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def api_client(token):
+def api_client(token, timeout=45):
     opener = urllib.request.build_opener(NoRedirect())
 
     def request(method, path):
@@ -75,7 +75,7 @@ def api_client(token):
             method=method,
         )
         try:
-            with opener.open(req, timeout=45) as response:
+            with opener.open(req, timeout=timeout) as response:
                 result = json.load(response)
         except urllib.error.HTTPError as exc:
             raise RuntimeError(f"{method} {path}: HTTP {exc.code}") from None

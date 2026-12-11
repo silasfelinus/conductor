@@ -2492,11 +2492,11 @@ tasks:
   - id: t-155
     milestone: m8
     title: "ACE arcade soundtrack generation: ingest a completed track and verify cabinet playback integration"
-    status: review
+    status: claimed
     owner: worker
-    claimed_by: 20261211T070800Z-kr-arcade-t155-decode-48baf3
-    claimed_at: '2026-12-11T07:08:00Z'
-    updated: '2026-12-11T07:10:00Z'
+    claimed_by: 20261211T090100Z-kr-arcade-t155-activate-b2a9c1
+    claimed_at: '2026-12-11T09:01:00Z'
+    updated: '2026-12-11T09:01:00Z'
     passes: 0
     stakes: reversible
     approved_by_human: true
@@ -2508,6 +2508,8 @@ tasks:
       KR #7128 merged dd1e7f8d72796ff150e5fe6c744ad0064948555d with 15 green checks on 79534b9e4b83d0e8a92425799cf7b9b58d83befd; trusted-main run 48725028964 verified jobs 39006-39027 all DONE and matching receipts, but all 22 failed at decode. Investigate format/decoder/tool availability and preserve actual bytes evidence without secrets. No duplicate render submissions or activation yet.
 
       KR worker/kr-arcade-t155-decode-48baf3 at 20f0dbf748c4341b040a868da8cbf1776842e51d rejects nonaudio MIME/signature fallback responses, tries same-origin authenticated and canonical record media, reports safe receipt ID/type/signature/size diagnostics, and tests full ffmpeg decode with real PCM fixture. Explicit decoder tool availability in CI. Existing 22 jobs DONE, no duplicate enqueue or production writes. Fresh trusted-main live audit required; no activation claimed.
+
+      KR #7145 merged 28511cf387d7f7253389ec30240aa7717abe5d37; exact head 545e1bbbe582b16d4a2efde57228118c2e5398b1 passed 14 substantive checks including real PCM fixture, optional autofix skipped. Trusted-main audit 48749578149 pending. No cue activation yet.
   - id: t-156
     milestone: m8
     title: "Achievements: three per game with badge art, an achievements section, and a refreshed jellybean catalog"
@@ -2579,60 +2581,35 @@ tasks:
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
-    status: ready
+    status: done
+    claimed_by: 20261211T084000Z-kr-arcade-t161-close-97af12
+    claimed_at: '2026-12-11T08:40:00Z'
     depends_on: [t-158, t-160]
     passes: 0
     stakes: reversible
-    updated: '2026-12-11T08:37:00Z'
-    note: |-
+    updated: '2026-12-11T08:41:00Z'
+    note: >-
       One region per PR; 3-6 minute levels with a midpoint, a sub-area and a real secret each.
 
-      KR worker/kr-arcade-t161-silver-gulch-1f8c2b at 283fda0758bfd17193bf7e3a4cdf8d0ea058c146 expands Silver Gulch to four main levels and three secret rooms (eight map nodes). Authored haunted hotel keyed normal exit, optional attic, Boot Hill graveyard and crypt, Marshal moved to final arena, original save IDs/checkpoints retained. New levels carry midpoint checkpoints and relics. Existing six-shrine special-world requirements unchanged; completion includes new rooms. Fresh CI required, five other regions and measured pacing remain.
-
-      KR #7014 merged 569dbc6c7eeee0a7149c3f0573b7a296d3c02dcb. All 18 checks completed without failure; Silver Gulch four main levels and three secret rooms delivered. Five other regions and measured pacing remain. Return ready rather than close.
-
-      KR worker/kr-arcade-t161-boneyard-6a9e at 99b6b8c878a6b29694e857a7c28594d5220ab255 expands Boneyard to four main levels and three hidden rooms. Bone Foundry has a moving bell lift, elevated forge seal that locks normal exit, timed spikes and optional mould vault; Bull Gate relocates the boss to its own final arena and unlocks Horn Barrow. Legacy act IDs/checkpoints retained, canonical special-world shrine gate unchanged. Tests cover map branching, keyed exit collision and save compatibility. Fresh CI required; four other regions and measured pacing remain.
-
-      KR #7031 merged d96a3c05d3a57e8fff849e80745e051e0a48b257, exact head b07f34fb02602a9e1254ceba55310457e5f06a9f passed 17 substantive checks and optional autofix skipped. Boneyard expansion delivered. Four regions and measured pacing remain.
-
-      KR worker/kr-arcade-t161-waterhole-81f2 at a338a3eafaa8d4ce8436d49c1394115464ce92f7 expands Watering Hole to four main levels and three hidden rooms. Lockkeeper adds alternating towpaths and rafts, a semaphore lantern, and Ferryman finale; Chapel Cistern and Pump House are tide-driven secret branches. Retains all three original act IDs/checkpoints and River Croc, tests midpoint, gate paths, relic collection, legacy save and optional-room geometry. Fresh CI required; three other regions and measured pacing remain.
-
-      KR #7036 merged 84b53444e6331f627284870e1b9039d13dc9059c; exact head 2dfda144d520ccb512c3f7d097eb95168fa54733 passed 17 substantive checks and optional autofix skipped. Watering Hole expansion delivered. Three regions and measured pacing remain.
-
-      KR worker/kr-arcade-t161-stormpass-927b at 56abbed996a2bc617e869adc72dd3284f3ed1a2b retains four Storm Crow Pass main levels and both bosses; adds Forgotten Mine (ore lifts and harpy cover), Thunder Nest (vertical rope lift climb), and Quill Grotto (wind crossings and lightning). Four secret destinations and nine map nodes, with real map entry and return, independent clear ledgers, vertical checkpoint, and legacy-save regressions. Timer budgets bounded; actual first-clear timing and visual QA unverified. Fresh CI required; Bell Tower and Abbey remain.
-
-      KR #7046 merged f1a0a1648dd1031de28aab24d1d041ec1c4ba935; exact head c937113ca7aa1089b582e4df94239e4c3ae76b58 passed 17 substantive checks and optional autofix skipped. Storm Crow Pass expansion delivered. Bell Tower and Abbey and measured pacing remain.
-
-      KR worker/kr-arcade-t161-belltower-d7a3 at dfa451c04fead5abb0aaba9d53841c017a6a9283 retains Mission's four main levels, vertical stair and Bell Heretic finale. Adds Clapper Workshop (timed coals and rooftop alternative), Service Shaft (vertical counterweight lifts), Silent Choir (moving bells and ambush). Four secret destinations, nine map nodes, bounded timer budgets, protected frontier/branch entry/return/vertical checkpoint and legacy save tests. Fresh CI required; Abbey and measured campaign pacing remain.
-
-      KR #7061 merged 27e20e11a6fa14ec3255d8102a6aea401a7d726e; exact head 915efa00db5e4fc903b8880579f84218a3337f0d passed 17 substantive checks and optional autofix skipped. Bell Tower delivered. Abbey and measured pacing remain.
-
-      KR worker/kr-arcade-t161-abbey-4f92c6 at 02585590263b7e4ea6e4ffffe50356da6ef7ab4d adds the Vespers Gate keyed wind puzzle, three optional Abbey rooms, nine map nodes, bounded timer budgets and branch/legacy checkpoint regressions. Existing novice and Abbess finale retained. Fresh CI and measured campaign pacing remain; partial scope.
-
-      KR #7100 merged 060ce463fec13bf38882f8cd40f6f91c14bfba6a; exact final head 68ace8d3f99212fc4079bf03103ac6c75260c080 passed 18 checks including campaign job 149559677886 (24 main acts, 29 relics), Chromium cabinet and TypeScript; optional autofix skipped. Abbey expansion delivered, all six regions expanded. Remaining t-161 acceptance is measured first-clear pacing, not additional regions. No deployment claimed.
-
-      Partial delivery merged in silasfelinus/kind_robots#7100 (reviewer session_01L5NKxcYdhzHhpZETWKbM81, latest-head checks green). Remaining per PR: measured campaign pacing.
-
-      KR worker/kr-arcade-t161-pacing-8dc14e at 0380509f8a7d1345f802742600c73854572c437b adds a real normal-mode input-only pilot pacing witness and isolated per-level runs in the campaign CI job. Reports active/elapsed seconds, deaths, clears and stall coordinates, without position/HP edits or artificial waiting. Strict target mode requires a successful 60-90 minute run; default reports diagnostics. Fresh CI measurement required; do not close on diagnostic-only success.
-
-      KR #7110 merged f0a9d01f7f4da296a859dc3d98ae2e16d708418d. Exact head a6ffafa99aa493abd434081373c119ec8d7759de passed 18 checks. Campaign job 149618746191 measured 14/24 isolated clears; continuous reaches s1a3 locked exit x4588 rather than previous obstruction x2175. Missing key; target not witnessed. Remaining real-input route/encounter and pacing fixes.
-
-      KR worker/kr-arcade-t161-marshal-73c8e4 at f63a26e5b15cd01d19999933de9402419469ba2c adds a Marshal-specific input-only policy for cover, volley, deputies and punish windows, retaining acquired weapons. Pacing now records weapon, boss mode and best HP, caps fruitless retries, and does not count boss resets as progress. Previous #7123 CI cleared hotel and reached Marshal; new CI required. Partial scope; no campaign timing acceptance claimed.
-
-      KR #7136 merged a2682bfcfd78e7ac3fe90623c77dfae6582846f7; exact head d1d83bcab451bc2fc721694ed1bf28cbc8b88caa passed 18 checks. Campaign job 149809989637 confirms isolated Marshal clear with kunai in 116.42 seconds, continuous hotel clear then katana Marshal retry limit at HP17. 15/24 isolated clears. Structural expansion complete; remaining pacing overlaps t-020. No target acceptance claimed.
+      Full history: projects/kr-arcade/HISTORY.md#t-161
   - id: t-162
     milestone: m9
     title: "Ghost Trail Gen-2 animation: Zuzu and enemy pose-to-pose WAN atlases"
-    status: ready
+    status: review
+    owner: worker
+    claimed_by: 20261211T084300Z-kr-arcade-t162-left-poses-2f901b
+    claimed_at: '2026-12-11T08:43:00Z'
     passes: 0
     stakes: reversible
-    updated: '2026-12-11T01:02:00Z'
+    updated: '2026-12-11T08:44:00Z'
     note: |-
       Replace the code-drawn Zuzu with a painted, many-frame atlas (CAMPAIGN-BLUEPRINT.md action list: idle 6, walk 8, jump 3, fall 2, attack 5, throw 4, crouch 2, hit 4, poncho-loss 6, death 8) using white-ground key poses plus WAN first/last-frame clips (GEN2-STANDARD.md section 6; the zuzu-pinball T019 croc recipe). Canon guardrails: koala, stern, kasa, rust poncho with orange zigzag, katana hilt over the RIGHT shoulder; never mirror a frame that flips the katana.
 
       KR worker/kr-arcade-t162-atlas-5e1b94 at d92da068a3f51a93d3be654f0105e366b91fb5c5 adds reviewed-atlas playback with exact facing and poncho state matching, frame counts, foot pivot, dimension validation, procedural fallback, and tests. The manifest intentionally has no unreviewed assets; 36 hero poses and eight enemy design images are DONE in round 2 but lack review and delivered clips. Actual WAN animations, enemy atlas integration and verified delivery remain. No token available for private ArtImage review. CI required; partial scope.
 
       KR #7106 merged 6f0626e4734f261218b6c0875c2e013a457b7a51. Exact head 74aee385e8402c2a961c226a945b149508b92463 passed 21 checks. Playback infrastructure merged; reviewed delivered WAN hero and enemy atlases still required.
+
+      Conductor worker/kr-arcade-t162-left-poses-2f901b at a8f5e8b1d15b3117739691f8d90f3766f9c2168b adds a 36-cell auto-submit Kontext ledger for all missing left-facing Zuzu poses, two unique seeds per action, same locked source 242395, correct anatomical right shoulder on far side, no mirroring. Original DONE right-facing ledger untouched. Render/review receipts and WAN atlas integration remain; no generated clips or completed asset claim.
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
@@ -2650,11 +2627,14 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: ready
+    status: review
+    owner: worker
+    claimed_by: 20261211T085400Z-kr-arcade-t164-final-matrix-a7c2de
+    claimed_at: '2026-12-11T08:54:00Z'
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-12-11T02:38:00Z'
+    updated: '2026-12-11T08:57:00Z'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2715,6 +2695,8 @@ tasks:
       KR worker/kr-arcade-t164-ghost-6c18f4 at 8f31acd60939f21483b4e7f6d7b03d008839fc35 enters the actual first Ghost Trail level through the map, dismisses its title card normally, verifies same live engine and advancing simulation across portrait-landscape-portrait at DPR 1/2/3, stage/control bounds and backing cap, real keyboard movement after each rotation and screenshot capture. JavaScript helper parsed; real browser CI required. Partial t-164 scope.
 
       KR #7121 merged f8da2f46bd9bef0f58ed6ed7b23db955ce20ba6b; exact head 8f31acd60939f21483b4e7f6d7b03d008839fc35 passed 15 checks including Chromium cabinet-viewport job 149651288872. Real live Ghost Trail rotation and keyboard movement at DPR 1/2/3 delivered. Remaining cross-game/device acceptance; no physical device or deployment claimed.
+
+      KR worker/kr-arcade-t164-final-matrix-a7c2de at f381463224ddfe9620c33cc7e94cf579a7803c2f adds real standalone Showdown stage to browser fixture, normal title/select/VS/fight input, portrait-landscape-narrow-tablet viewport and pause/resume tests at DPR1/2/3, responsive touch-pad/button dimensions, screenshots and backing cap. Scoped four-file diff reviewed. Fresh real Chromium CI required. Existing 60 cabinet and showcase cold-open matrix retained. Memory Dungeon square grid remains separate acceptance; no physical device or literal browser zoom claim.
 
   - id: t-165
     milestone: m10
