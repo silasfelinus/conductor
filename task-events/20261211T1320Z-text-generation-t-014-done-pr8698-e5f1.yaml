@@ -1,0 +1,15 @@
+version: 1
+project: text-generation
+task: t-014
+operation: done
+note: >-
+  conductor#8698 merged fe1731f477fc0e42f17ed4dec3e687278e12a56e after all 21 completed checks on 8969f2ab30c625eeab2e7459c51720ae4aecec8e succeeded (handoff validator skipped). Offline exclusive-GPU handoff harness, Ollama and live host adapters (disabled), dry-run, simulation and 16 mock regression tests delivered: full offline t-014 acceptance. Live execution and real handoff verification belong to t-015.
+verify_pr: silasfelinus/conductor#8698
+learning:
+  date: 2026-12-11
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Separating a mock-verified safety harness from its live gate let GPU-handoff work proceed without host access.
