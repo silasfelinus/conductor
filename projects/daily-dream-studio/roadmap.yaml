@@ -66,16 +66,18 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Share compact resource prompt composition with existing art generator"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: ddstudio-t003-20261211-0435-7112-d999d137
     claimed_at: '2026-12-11T04:35:00Z'
-    updated: '2026-12-11T04:35:00Z'
+    updated: '2026-12-11T04:37:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-002]
-    note: >-
+    note: |-
       Use a shared resolver for fixed Add Resource and randomizer object references; safe fallback, deduplication, engine-aware conservative budget, provenance, ACL/maturity, tests; no full long prompt fallback.
+
+      Partial slice: shared compact reference clause resolver, random object/Facet pools and fixed Facet composer, conservative aggregate budgets, source/maturity preservation and contract tests. Fixed non-Facet catalog selector and server provenance remain; return to ready after merge unless full scope completed.
   - id: t-004
     milestone: m2
     title: "Implement durable member request, output, pitch and batch state"

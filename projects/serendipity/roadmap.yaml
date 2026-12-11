@@ -160,11 +160,11 @@ tasks:
 - id: t-019
   milestone: m8
   title: "Implement authenticated private task workflows"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261211-serendipity-t019-f7c289
   claimed_at: '2026-12-11T04:39:09.528Z'
-  updated: '2026-12-11T04:39:09.528Z'
+  updated: '2026-12-11T04:41:33.337Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -183,14 +183,13 @@ tasks:
 
     Voice PR #35 merged at 94c8d3b5cd2be236de10f3dedbd1a6ec0b656de2; all four checks passed. Native private account-bound queue read delivered. Durable agent Todo creation, confirmation, deduplication and Family/ADMIN web integration remain.
 
+    Partial implementation: additive nullable unique request key and batch hash on existing Todo model, atomic confirmed batch creation with requester ownership, deduplicated receipts, narrowly tagged administrator Worker read/completion APIs, archive preservation and CI contract tests. Kind Robots commit b084d123ddcef253254afcdf8dd763b561ea92ec. Dispatch creation defaults disabled until Worker scripts are integrated and verified. Schema-affecting; no migration executed. CI pending. Return to ready after merge.
+
 - id: t-020
   milestone: m8
   title: "Restore private Family Projects Serendipity workspace"
-  status: review
-  owner: worker
-  claimed_by: 20261211-serendipity-t020-73c2bf
-  claimed_at: '2026-12-11T02:46:30.336Z'
-  updated: '2026-12-11T02:48:30.882Z'
+  status: ready
+  updated: '2026-12-11T04:38:54.314Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -208,6 +207,8 @@ tasks:
     Kind Robots PR #7108 merged at 2f48d8595f45f4632c255173b65ea4226933561e; all required exact-head checks passed, conditional autofix skipped. Project placement and compact console implemented; live Project row and physical browser checks remain.
 
     Owner-directed Projects placement with Family/Admin permission, signed-in account identity and private queue panel, independent optional Windows connection, and command draft editor. Kind Robots commit 73dcbf861f532fe3f823f8d040253deea1c6d94a. CI pending. Durable work-order creation, command mapping and explicit Family-to-Worker dispatch remain; draft editor is not a write path.
+
+    Kind Robots PR #7127 merged at 24a835550b82e93f0a0b56efe2a6a342a8d8db84; all required exact-head checks passed, conditional autofix skipped. Projects Family/Admin workspace, signed-in requester queue and optional device link delivered. Durable command mapping, creation and Family worker pickup remain, plus live verification.
 
 - id: t-021
   milestone: m9

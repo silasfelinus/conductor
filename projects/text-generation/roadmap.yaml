@@ -274,11 +274,8 @@ tasks:
 - id: t-012
   milestone: m4
   title: 'Prepare isolated ComfyUI LLM benchmark backend on local D:'
-  status: review
-  owner: worker
-  claimed_by: 20261211T025600Z-text-generation-t012-6ca3e517
-  claimed_at: '2026-12-11T02:56:00Z'
-  updated: '2026-12-11T02:59:00Z'
+  status: ready
+  updated: '2026-12-11T04:38:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -299,14 +296,16 @@ tasks:
 
     Branch worker/text-generation-t012-6ca3e517 commit 99c77af78d4b2a2c5204b0e644646ca342b88066 pins actual upstream core/node requirement Git blobs, checks frontend and other core pins, requires an explicit CUDA torch version from the official wheel host, and adds a plan-only by default guarded isolated Windows dry-run resolution runner plus tests. No physical resolution, installation or host changes. Partial t-012; actual resolved host wheel lock, physical staging and GPU acceptance remain. Return to ready after merge.
 
+    conductor#8672 merged afba63759556998a5c9acdd92a84f67ab7ad4671 after all 21 exact-head checks passed on 99c77af78d4b2a2c5204b0e644646ca342b88066. Pinned requirements and isolated resolution runner delivered. Actual host resolution, staging and GPU acceptance remain; partial scope, return to ready.
+
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261211T043800Z-text-generation-t013-fb8d39c2
   claimed_at: '2026-12-11T04:38:00Z'
-  updated: '2026-12-11T04:38:00Z'
+  updated: '2026-12-11T04:41:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -336,6 +335,8 @@ tasks:
     Branch worker/text-generation-t013-9f73b1a6 commit 72355716626e52e202509201834e3f71723ff003 wires existing kr-download to the fenced language model API with explicit Windows-only capabilities, host locking, alternating art/language download dispatch, periodic lease renewals, local verified receipts and ambiguous completion recovery. Ollama store corroboration checks a live manifest against D:. Mock tests added. Default disabled; no PM2 or host operations. Partial t-013: trusted discovery/UI, installed-model enqueue deduplication and live host/API verification remain. Return to ready after merge.
 
     conductor#8667 merged 62c468d9472d65e37ab9fd996913d820b7a22c3a; all 21 latest-head checks succeeded on 72355716626e52e202509201834e3f71723ff003. Worker integration delivered, default disabled. Partial scope: installed-model enqueue deduplication, trusted discovery/admin UI and real host/API verification remain.
+
+    Kind Robots branch worker/text-generation-t013-fb8d39c2 commit 1b94698f012c6e66d5e9144f75dc8253d27a6232 makes verified Resources authoritative for language model deduplication even after history deletion, adds serializable enqueue with bounded conflict retries, shared manifest identity and receipt checks, retry guard, and explicit alreadyOwned response without returning lease tokens. Regression coverage added. Partial t-013: trusted upstream discovery/admin UI and host/API integration verification remain. Return to ready after merge.
 
 - id: t-014
   milestone: m4

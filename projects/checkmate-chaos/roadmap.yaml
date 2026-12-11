@@ -314,11 +314,8 @@ tasks:
   - id: t-020
     milestone: m6
     title: "Deliver and bind all art and audio"
-    status: review
-    owner: worker
-    claimed_by: 20261211T023929661Z-checkmate-chaos-t020-8ac4f3e2
-    claimed_at: '2026-12-11T02:39:29.661Z'
-    updated: '2026-12-11T02:42:28.594Z'
+    status: ready
+    updated: '2026-12-11T04:37:22.604Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-018, t-019]
@@ -346,14 +343,16 @@ tasks:
       Kind Robots #7113 merged at 7a9f4ea7f56ce24bb30f48776acf6cb9d15df676; 14 latest-head non-skipped checks including media fixture and contract verifiers passed on d70b3f16c58f176b69428c3fae5aac7329824943. Live production audit now triggered on main. Return ready for production decode, exact workspace derivatives and visual atlas acceptance; no production writes or visibility changes.
 
       Production audit 48686311396 completed 224/224 decoded; artifact 16473404738 confirmed old workspace thumbnail dimensions and an ambiguous Ashen black rook. KR head d4b92f00ebe8575c1659120078f249a4f57db2ea implements exact private workspace derivatives at 256x256, 512x768, 1280x720 from original receipts, separately signed fixed variant endpoints, cache separation, and exact audit fixtures. No public visibility changes or production writes. Return ready after green merge for live dimension acceptance and Ashen replacement art.
+
+      KR #7125 merged 5f725b0726a1fceceec0cf2625346dfc42f3b995 after 26 applicable latest-head checks passed on 3358ebd4123dc70e6bfd728119b59dcd1feea7b8. Conductor #8668 merged 6cc1cd08bcab569f5c2f7d0b3831e85bf1f30551 with 17 passing checks; corrected private Ashen atlas ArtJob 82491 submitted PENDING. Return ready for live exact-size workspace verification and rendered atlas visual acceptance plus runtime binding. No production data or visibility changes.
   - id: t-021
     milestone: m6
     title: "Full adversarial game and device QA"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261211T043722604Z-checkmate-chaos-t021-1bdc93a7
     claimed_at: '2026-12-11T04:37:22.604Z'
-    updated: '2026-12-11T04:37:22.604Z'
+    updated: '2026-12-11T04:38:59.824Z'
     passes: 0
     stakes: reversible
     depends_on: [t-010, t-012, t-013, t-016, t-018, t-023]
@@ -367,6 +366,8 @@ tasks:
       KR head 1391cbc1e84c126765aacf0a39603df0bd0bd3fb extends the four-viewport local browser matrix from merely starting orthodox Chess960 position 518 to checking the genuinely different position 514, completing a checkmate with real private handoffs, asserting 64 disabled terminal squares, reloading and verifying the original nonorthodox pieces and final queen location. CI pending. Partial gameplay QA; no production writes. Return ready after green merge unless all other QA is verified.
 
       Kind Robots #7120 merged at 441d0060f20a32bbbc113e766d6288952a1dddad after 14 non-skipped latest-head checks passed on 1391cbc1e84c126765aacf0a39603df0bd0bd3fb. Four viewport nonorthodox Chess960 checkmate and reload passed. Return ready for final gameplay acceptance; no production changes.
+
+      KR head 76eb6af9396e81c9c7373d4f3213e82c271e8fe1 replaces static collection mock with actual production collection service backed by isolated CAS table. Four viewport matrix checks disclosed odds, five-card booster with committed lost reply, reload and same-request recovery, duplicate classification and sale, achievement and daily quest claim, revision/balance/receipt exactness and account isolation. CI pending. Partial QA; no production writes. Return ready after green merge unless remaining acceptance is verified.
   - id: t-022
     milestone: m6
     title: "Reconcile project and graduate to human playtesting"

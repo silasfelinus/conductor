@@ -390,10 +390,7 @@ tasks:
   - id: t-020
     milestone: m5
     title: "Ghost Trail finish: sound, HUD, balance and agent-owned campaign/device QA"
-    status: review
-    owner: worker
-    claimed_by: 20261211T010500Z-kr-arcade-t020-key-pilot-5d0e93
-    claimed_at: '2026-12-11T01:05:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-019, t-160]
@@ -404,7 +401,9 @@ tasks:
       2026-10-11 later: River Croc, the abbey rescue, Storm Crow lightning and THE CLIFF ROAD shipped (kind_robots#3496, #3497); the campaign is 18 acts and 21 relics. Remaining here: agent-owned device/input and campaign QA. Human timed playtesting follows the master issue handoff.
 
       KR worker/kr-arcade-t020-key-pilot-5d0e93 at a3c27b94d10831f619a457e952e1a70aa42f7a99 adds an input-only hotel staircase route to the existing pilot, mirrored-direction jump prediction for retreat without position writes, and reports collected relic IDs in timing output. Addresses t-020 agent-owned campaign QA after the t-161 geometry fix moved the stall to the locked exit. Fresh CI required; no clear or pacing acceptance claimed. Partial scope.
-    updated: '2026-12-11T01:06:00Z'
+
+      KR #7123 merged 0d9344c21fb620f6018cfcac5a89879241d30eab; exact head 73bd327336cc895c87ff6ab1acbe3e93e97a3bcd passed 17 checks. Campaign job 149697172314 independently clears 15/24 and continuous clears hotel with actual key in 59.37 active seconds. Continuous stalls Marshal after 945 deaths; pacing target not witnessed. Remaining boss pilot, agent QA, audio; no physical-device or deployment claim.
+    updated: '2026-12-11T04:39:00Z'
 
   - id: t-022
     milestone: m6
@@ -2577,14 +2576,14 @@ tasks:
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261211T043900Z-kr-arcade-t161-marshal-73c8e4
     claimed_at: '2026-12-11T04:39:00Z'
     depends_on: [t-158, t-160]
     passes: 0
     stakes: reversible
-    updated: '2026-12-11T04:39:00Z'
+    updated: '2026-12-11T04:41:00Z'
     note: |-
       One region per PR; 3-6 minute levels with a midpoint, a sub-area and a real secret each.
 
@@ -2617,6 +2616,8 @@ tasks:
       KR worker/kr-arcade-t161-pacing-8dc14e at 0380509f8a7d1345f802742600c73854572c437b adds a real normal-mode input-only pilot pacing witness and isolated per-level runs in the campaign CI job. Reports active/elapsed seconds, deaths, clears and stall coordinates, without position/HP edits or artificial waiting. Strict target mode requires a successful 60-90 minute run; default reports diagnostics. Fresh CI measurement required; do not close on diagnostic-only success.
 
       KR #7110 merged f0a9d01f7f4da296a859dc3d98ae2e16d708418d. Exact head a6ffafa99aa493abd434081373c119ec8d7759de passed 18 checks. Campaign job 149618746191 measured 14/24 isolated clears; continuous reaches s1a3 locked exit x4588 rather than previous obstruction x2175. Missing key; target not witnessed. Remaining real-input route/encounter and pacing fixes.
+
+      KR worker/kr-arcade-t161-marshal-73c8e4 at f63a26e5b15cd01d19999933de9402419469ba2c adds a Marshal-specific input-only policy for cover, volley, deputies and punish windows, retaining acquired weapons. Pacing now records weapon, boss mode and best HP, caps fruitless retries, and does not count boss resets as progress. Previous #7123 CI cleared hotel and reached Marshal; new CI required. Partial scope; no campaign timing acceptance claimed.
   - id: t-162
     milestone: m9
     title: "Ghost Trail Gen-2 animation: Zuzu and enemy pose-to-pose WAN atlases"
