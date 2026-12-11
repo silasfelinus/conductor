@@ -9,6 +9,9 @@ notes_from_silas: >-
   archived in STORY-WEAVING-ROADMAP.yaml (Taskmaster later became part of Storybook).
   The Alexa-integration roadmap remains historical and paused; it is not a second active queue.
   Master issue kind_robots#7029. Local/private first, no public endpoint or paid fallback.
+  Owner clarification 2026-12-10 PT: Todos are AI work orders, not human reminders.
+  Every interaction produces an immediate action, response, or one or more
+  durable Todos for future Conductor agents; use the existing Worker queue.
 milestones:
 - id: m6
   title: Windows-first independent voice runtime and protocol
@@ -168,7 +171,7 @@ tasks:
   depends_on:
   - t-014
   acceptance: >-
-    Map authenticated device/session to the correct user without Alexa or voiceprint authentication; read own tasks, draft project-scoped Todos, preview ambiguity or consequential changes, confirm writes, deduplicate retries, return canonical API/event receipts. Never execute arbitrary shell, bypass human gates, publish, deploy or touch billing, secrets or destructive actions. No direct DB writes.
+    Map authenticated device/session to the correct user without Alexa or voiceprint authentication; read the account-associated AI agent work queue. Route each valid interaction to an immediate supported action, response, or one or more durable agent Todos with actionable scope, project context when applicable, and acceptance details. Create through the existing Todo API with AGENT category; future Conductor Workers pick up and complete via fetch_todos.py and complete_todo.py. Preview ambiguity and consequential changes, confirm writes according to safety policy, deduplicate retries, return canonical API/event receipts and distinguish queued from completed. Never treat Todos as a human reminder list, create a parallel queue, execute arbitrary shell, bypass human gates, publish, deploy or touch billing, secrets or destructive actions. No direct DB writes.
   note: |-
     The authenticated local transport and project read/draft adapter are already merged. Private task reads and explicit confirmations do not require text inference. Keep this workflow deterministic and independent of the unfinished TextJob scheduler; t-018 retains all local text integration requirements.
 
