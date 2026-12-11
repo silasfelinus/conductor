@@ -44,3 +44,13 @@ Kind Robots #7160 merged as f0f0ca6b (fixed/random request reference descriptors
 
 Reviewer merged kind_robots#7165 (squash 9995dea) after all 23 latest-head checks completed green (Publish Production Container passed on rerun attempt 2). With #7140 and #7160 this completes t-004 scope: request/output lifecycle state machine, additive DailyDreamOutput/DailyDreamPitch/submittedAt migration (no drops or modifies), owner submit that revalidates and freezes the draft, selected pitches and revisions, idempotent transitions, cancellation and owner controls under Family auth with private/non-mature defaults. Processing (t-005), review UI (t-008/t-009) and pitch writing (t-006) remain in their own tasks.
 <!-- note:end t-004 -->
+
+## t-005 — Implement fair daily queue and explicit text-provider routing
+
+<!-- note:begin t-005 -->
+Pacific-day schedule and ETA, per-user ordering, bounded capacity, idempotent claims/leases and retries; agent and local TextJob adapters, structured validation, no automatic paid fallback, unavailable provider state and GPU arbitration.
+
+Kind Robots #7172 is open for review with the queue and lease implementation. Latest head 0a5e03a5 has passed TypeScript and migration replay; contract shards and production image checks are pending. No production operations performed.
+
+Kind Robots #7172 merged at 3439996e884d07a8191a730d8cf2cbce6b9b2b63. Verified head 0a5e03a5: 23 successful checks, one skipped, including all contract shards, TypeScript, MariaDB replay and production image build. Queue and worker lease boundary landed; no production operations performed. Canonical TextJob remains a future adapter integration.
+<!-- note:end t-005 -->
