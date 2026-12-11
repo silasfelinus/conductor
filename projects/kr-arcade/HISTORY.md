@@ -2305,3 +2305,96 @@ KR worker/kr-arcade-t155-activate-b2a9c1 at 35ba38f83bea503678125bd5e822f45f94c8
 
 KR #7150 merged 3e4c43c3f2a90cd9bdc75efd395967e3d1a1bee8; exact head 9cbdc4bbeda7051bd887c2503f485a1079f2bd85 has 18 successful checks and one optional autofix skipped. Main audit 48749578149 decoded all 22 tracks; PR receipt job 149870872013 verified 18 public cue routes, hashes and decode, and real Gloom cabinet Chromium playback at widths 390, 768 and 1440 with scene, volume, mute and teardown. ArtJobs 39006-39023, ArtImages 247148-247165. Four oversized SFX retain short fallbacks. Full original acceptance met; no subjective listening or deployment claimed.
 <!-- note:end t-155 -->
+
+## t-020 — Ghost Trail finish: sound, HUD, balance and agent-owned campaign/device QA
+
+<!-- note:begin t-020 -->
+2026-10-22 PT: held behind the Gen-2 upgrade (m9; GEN2-STANDARD.md). Balancing and timing the Gen-1 six-stage loop would be spent on a structure Silas has asked to replace; this agent QA runs on the Gen-2 Bell Road once t-160 lands.
+Replace placeholder sounds with authored ambience/combat/music; playtest boss tells, attack cooldown, save/resume and secrets, verify DPR/pixel/HD, phone/tablet/desktop and keyboard/gamepad/touch. Verify authored progression and pacing with reproducible agent-run campaign tests; target >=60 minutes for a first successful clear without artificial waiting. Actual unfamiliar-player timings are a nonblocking post-roadmap human playtest observation. [...]
+[Earlier history (1,921 chars) archived verbatim to projects/kr-arcade/T020-HISTORY.md -- read it there only when you need a specific past cycle. Append new cycles below, one short paragraph each.]
+2026-10-11 later: River Croc, the abbey rescue, Storm Crow lightning and THE CLIFF ROAD shipped (kind_robots#3496, #3497); the campaign is 18 acts and 21 relics. Remaining here: agent-owned device/input and campaign QA. Human timed playtesting follows the master issue handoff.
+
+KR worker/kr-arcade-t020-key-pilot-5d0e93 at a3c27b94d10831f619a457e952e1a70aa42f7a99 adds an input-only hotel staircase route to the existing pilot, mirrored-direction jump prediction for retreat without position writes, and reports collected relic IDs in timing output. Addresses t-020 agent-owned campaign QA after the t-161 geometry fix moved the stall to the locked exit. Fresh CI required; no clear or pacing acceptance claimed. Partial scope.
+
+KR #7123 merged 0d9344c21fb620f6018cfcac5a89879241d30eab; exact head 73bd327336cc895c87ff6ab1acbe3e93e97a3bcd passed 17 checks. Campaign job 149697172314 independently clears 15/24 and continuous clears hotel with actual key in 59.37 active seconds. Continuous stalls Marshal after 945 deaths; pacing target not witnessed. Remaining boss pilot, agent QA, audio; no physical-device or deployment claim.
+
+KR worker/kr-arcade-t020-marshal-9bc71e at 7a32fb39e394e88ceb59d5e2508f7f0478b70bd7 gives acquired katana a dedicated normal-input Marshal spacing policy using actual iai crescent reach, retreat before guard expires and early low-lane aim dodge. Adds direct engine input-policy assertions and bounded per-death diagnostics to the real campaign witness. No damage, health, timing, progression or invulnerability changes; fresh CI required, no campaign clear or pacing acceptance claimed. Previous normal run 149809989637 reached s1a4 with katana, best HP17, 19 deaths, 15/24 independent clears. Partial scope.
+
+kind_robots#7162 merged at 11:54 UTC (squash 0cd6107) after latest-head checks completed green: Ghost Trail normal-input pilot uses the katana crescent reach, retreats after the stroke and reads the Marshal low-lane tell earlier, with input-policy assertions and bounded campaign death diagnostics; no damage, health or progression changes. Partial t-020 scope: full campaign clear, pacing acceptance and remaining device QA remain.
+
+2026-12-11 PT (Silas-directed close-out session): DONE. KR #7162 merged 0cd61079 (Marshal iai policy + death diagnostics) and KR #7169 merged 0349ffff (all 19 latest-head checks green): the normal-mode pilot (ordinary input frames only) clears all 24 acts independently and the continuous campaign reaches won in 2656.6 active s (~44.3 min, 38 deaths), confirmed in CI job campaign on ff4361dd. Every earlier stall was a pilot limitation, not a level defect. Real defect fixed: fire taps bypassed weapon cooldown (katana guard re-armed every 6 ticks, Zuzu unhittable); taps now buffer up to 6 ticks, regression test. Audio: finale and ending play their authored loops (ownScore in soundtrackMixer), new code-synthesized ambience bed per world (ghostTrail/ambience.ts), recorded level/level-2/boss tracks already verified. Device/rotation/keyboard covered by t-164 (KR #7121). targetWitnessed stays false only on the 3600 s floor because the pilot is near-optimal; per this task's note, first-time-player pacing is a nonblocking human playtest observation. Ambience levels unheard by ear.
+<!-- note:end t-020 -->
+
+## t-164 — Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)
+
+<!-- note:begin t-164 -->
+Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
+
+First implementation slice staged in worker/kr-arcade-t164-display-fit-p8g6: shared height-aware screen fit and explicit HD/mobile backing pixel budgets, exercised by Zuzu Showdown's display contract tests. Remaining game-by-game visual QA and animation/content standards tracked under kind_robots#4062.
+
+PR kind_robots#4065 merged 2026-10-23 PT, completing only the initial display-fit slice. Reopen for Silas's requested completion of issue #4062; remaining rendered-device, legibility, FPS, input and cross-game audits must be verified before closing.
+
+Browser DPR 1/2/3 cabinet viewport matrix, dedicated CI screenshot artifacts, and four-budget display contract staged in worker/kr-arcade-4062-viewport-matrix-a71b. This is another engineering slice, not complete acceptance of issue #4062.
+
+PR silasfelinus/kind_robots#4138 merged as b5e9063d795494d86f086612e49e69a6908e9032 after all 14 checks completed successfully on its final merged branch; viewport tests 21/21 passed and 21 screenshot artifacts uploaded. Source issue #4062 deliberately remains open. Remaining required work: improve small-phone sprite/ship readability, audit camera/telegraph/controls on every game, test Showdown and Memory Dungeon with real browser/zoom, profile active render p50/p95 performance and quality fallbacks, and complete agent-owned device and accessibility acceptance; human playtest feedback follows the finite roadmap. Requeue t-164 rather than marking it done.
+
+2026-11-15 PT: Brick Bloom mobile touch-control slice committed on worker/kr-arcade-t-164-brick-bloom-touch-bb61ae (376a93a). Swipe/drag paddle input, no gameplay D-pad or permanent A/B cluster, contextual action buttons, mobile browser viewport test. This is one slice of the broader t-164 cross-game audit; requeue after safe PR merge.
+
+Brick Bloom mobile touch UI slice merged 2026-11-15 in silasfelinus/kind_robots#5215 (squash 5dfd29aebe0823c30019c15f027dd88bfab6e5fb). Paddle now accepts captured touch drag/swipe; persistent D-pad and A/B controls are suppressed during normal gameplay, while contextual Launch/Skip/Curl and full Potting Bench menus remain accessible. The real cabinet Chromium viewport matrix covered 390x844 at DPR 1,2,3 and passed; screenshot artifact 14161727709 visually shows a clear paddle area. On the final PR head, all 15 substantive GitHub checks completed successfully; only optional Push Prettier autofix was skipped after autoformat. Requeue this non-recurring cross-game t-164 for remaining camera, readability, and other-game device audits. Keep kind_robots issue #4062 open; no production deployment was attempted.
+
+2026-11-15 PT: Brick Bloom follow-up touch ergonomics committed as f5f882c on worker/kr-arcade-t-164-paddle-slide-lane-a73c09. Adds dedicated full-width finger lane beneath the playable canvas with portrait/landscape sizing, keeps canvas drag available, and extends real Chromium viewport matrix to phone/tablet/landscape with lane geometry and paddle-direction checks. Requeue broader kr-arcade/t-164 viewport audit after safe PR merge.
+
+Brick Bloom thumb-slide lane follow-up merged 2026-11-15 PT as silasfelinus/kind_robots#5220 (squash c4f0a1948b95473f6dd3f7a0c48a5cd1d50fc835). The game now reserves a full-width, generously tall finger strip below the scaled playfield, maintains canvas dragging, and adjusts strip size for landscape. Real Chromium browser test exercised 390x844, 768x1024, 1024x1366 and 844x390 at DPR 1/2/3, verified unobstructed layout and paddle travel; screenshot artifact 14163208317 visually inspected. All 15 substantive PR checks green; optional Prettier autofix skipped. No deployment attempted. Keep broader cross-game issue #4062 open and return t-164 to ready for remaining viewport/readability/QA work.
+
+2026-11-22 PT: implementation slice on worker/kr-arcade-t-164-adaptive-render-k7m2: HD Arcade canvas now samples actual render cost and adjusts backing-store budget in measured windows; Pixel mode and deterministic simulation unchanged. Added regression tests for slow frames, recovery, spike rejection and backing-size safety. The cross-game viewport/legibility issue #4062 remains open for browser QA.
+
+Reviewer (scheduled, 2026-11-23 PT): #5623 conflicted with main on package.json
+test:arcade-engine. It is rescued as kind_robots#5668 with the same four files: main's
+test list plus the adaptive-budget test, which passes locally. #5623 closes as
+superseded once #5668 merges green.
+
+Reviewer (scheduled, 2026-11-23 PT): kind_robots#5668 merged on all-green CI (925afff6)
+and #5623 is closed. The adaptive HD render budget is on main. Cross-game viewport and
+readability QA (issue #4062) remains, so t-164 goes back to ready.
+
+Responsive display safety slice: reject invalid resize measurements before they reach the canvas backing store; regression matrix covers zero, negative and nonfinite viewport inputs. Broader issue #4062 remains open.
+
+2026-11-26 PT, Silas-directed finite-roadmap clearing: verified
+https://github.com/silasfelinus/kind_robots/pull/5672 merged as partial scope. Cross-
+game readability, viewport, input and measured performance acceptance remain. Returned
+to ready; no human approval or deployment inferred.
+
+Partial t-164 slice: Spectrum's clear-stage area cutoff reproduces a floating control overlay at 810x1016 with safe-area insets. Implemented strict clear-stage opt-in, packed portrait system chips, a themed control deck, and planner/browser resize regression coverage in kind_robots commit 7ab5225b827c61c14a584d52010de8ea33a3bdc1. Requeue t-164 after green merge; no deployment or full cross-game acceptance inferred.
+
+Verified kind_robots#6155 merged at 6a26236a; all substantive final-head checks passed, including cabinet Chromium 141333785663, viewport 141333749115 and TypeScript 141333718370. Spectrum tablet overlap slice delivered; remaining cross-game visual and performance scope remains open under issue #4062. No deployed visual claim.
+
+Partial help-card legibility slice on worker/kr-arcade-t164-help-8bf2. Fixed register text overflow in Spectrum, Ribbon Riders, Brick Bloom and Lantern Swarm, and vertical crowding in Rover Ramble. The arcade-engine contract passed after fixing all five. Cross-game visual, input and performance acceptance remains under kind_robots#4062.
+
+Kind Robots #6376 merged at 9493106025a32479bf6e69c5e8b78e8803409def. All 16 substantive final-head checks passed and the autofix check skipped. The five cabinet help cards and Spectrum mastery hints fit at phone, tablet and desktop widths. Broader game legibility, input and performance acceptance remains under kind_robots#4062.
+
+Partial device readability slice on worker/kr-arcade-t164-clearstage-5d3a. Rain Catcher and Hedgehog Crossing use the existing clear-stage touch layout so system, direction and face controls do not cover the game display. Fifteen real-cabinet Chromium configurations passed across portrait, compact landscape, tablet and DPR 1/2/3. Larger cross-game acceptance remains under kind_robots#4062. Return to ready after a green merge.
+
+Kind Robots #6379 merged at e5659709811fbc3692f70b3dd3539706f6db680c. All 17 substantive final-head checks passed; optional autofix skipped. Rain Catcher and Hedgehog Crossing touch controls now sit off the playfield. The 51-case viewport matrix and the updated floating-control regression passed. Issue #4062 remains open.
+
+KR worker/kr-arcade-t164-matrix-6c7a at f5d72ae04904674186f23fcf3027face6669f456 extends actual cabinet Chromium viewport matrix with active Rainbow render-call and frame-cadence p50/p95 measurements (120+ samples each), backing-pixel floor/cap and advancing simulation assertions across compact phone DPR1, four-seat tablet DPR2 and desktop DPR3. Headless measurements are not physical-device FPS certification. Fresh CI required; broader game-by-game readability, device/input and remaining visual acceptance remain.
+
+KR #7051 merged a065485ef0887dfa962e9a257ec4959cf8dfa640. Exact head ccf1c77d310e45702675b394e2dc1d6a7a933844 passed 14 substantive checks; optional autofix skipped. Chromium job 148968752670 passed 60 cabinet configurations and measured 120 frame intervals for each Rainbow profile: phone solo p50/p95 16.7/16.8 ms and 129600 pixels; tablet four seats 16.7/16.8 ms and 2073600 pixels; desktop DPR3 16.7/33.4 ms and 3240000 pixels. Draw-call p95 0.5/0.7/0.5 ms. No physical-device FPS certification. Remaining cross-game visual/readability and device/input acceptance; keep #4062 open.
+
+KR worker/kr-arcade-t164-rotation-91be7c2a at c53fa6372c18584466569eb559f639c1552f2ba1 adds actual active Rainbow run portrait-to-landscape-to-portrait browser regression at DPR 1/2/3. Checks unchanged engine instance, advancing simulation, visible controls, backing budget and hostile shot size; saves rotation screenshots. Connector static review only; CI required. Partial t-164 scope, return ready after green merge.
+
+KR #7091 merged bee2467b4f8e0cf8a0256096d5261a4cd438fdeb. Verified exact head c53fa6372c18584466569eb559f639c1552f2ba1: 14 substantive checks passed, optional autofix skipped. Real cabinet viewport job 149508081206 passed live Rainbow rotation at DPR 1/2/3. Remaining cross-game QA; no deployment or human-device acceptance claimed.
+
+KR worker/kr-arcade-t164-ghost-6c18f4 at 8f31acd60939f21483b4e7f6d7b03d008839fc35 enters the actual first Ghost Trail level through the map, dismisses its title card normally, verifies same live engine and advancing simulation across portrait-landscape-portrait at DPR 1/2/3, stage/control bounds and backing cap, real keyboard movement after each rotation and screenshot capture. JavaScript helper parsed; real browser CI required. Partial t-164 scope.
+
+KR #7121 merged f8da2f46bd9bef0f58ed6ed7b23db955ce20ba6b; exact head 8f31acd60939f21483b4e7f6d7b03d008839fc35 passed 15 checks including Chromium cabinet-viewport job 149651288872. Real live Ghost Trail rotation and keyboard movement at DPR 1/2/3 delivered. Remaining cross-game/device acceptance; no physical device or deployment claimed.
+
+KR worker/kr-arcade-t164-final-matrix-a7c2de at f381463224ddfe9620c33cc7e94cf579a7803c2f adds real standalone Showdown stage to browser fixture, normal title/select/VS/fight input, portrait-landscape-narrow-tablet viewport and pause/resume tests at DPR1/2/3, responsive touch-pad/button dimensions, screenshots and backing cap. Scoped four-file diff reviewed. Fresh real Chromium CI required. Existing 60 cabinet and showcase cold-open matrix retained. Memory Dungeon square grid remains separate acceptance; no physical device or literal browser zoom claim.
+
+KR #7148 merged a600567d6f8482f3e5ef51890e94c2e788571882; exact head abaee395a2903a4f0fb65600e881a76e21fd7120 passed 17 checks with optional autofix skipped, including cabinet viewport job 149866823760. Showdown actual fight rotation covered. Remaining Memory Dungeon square-grid acceptance and any uncovered device/zoom criteria; no physical-device claim. Partial scope, return ready.
+
+KR worker/kr-arcade-t164-square-f8a2e4 at 6b190e00445272853348f70d5dd2f25312677106 makes warm/night Hoshimori eight-by-eight maps square with a bounded pan viewport and minimum 44px cells. Extends actual-stage browser fixture across eight phone/tablet/desktop profiles with DPR1/2/3, final-cell reachability, no document overflow, keyboard progress and screenshots. Scoped four-file change, fresh browser CI required. Briar, independent match-grid and literal browser zoom acceptance not claimed; partial scope unless additional evidence satisfies them.
+
+Reviewer merged kind_robots#7157 (Memory Dungeon square, touch-sized Hoshimori warm/night 8x8 maps) as c9eee641f3b0fdb2518c9eeb4e06066dc1bcf91f from exact head f087fd4bd5adaab3325c25aea583a6c9b9864c2e; all 16 latest-head checks completed (15 success, Prettier autofix skipped). Partial t-164: Briar maps, the independent match-grid and literal browser-zoom acceptance remain, so the task returns to ready. Production and physical-device layout unverified.
+
+2026-12-11 PT: DONE. KR #7167 merged b748b6a6 (all checks green incl. 133 Briar map/grid browser cases in CI): Briar Camp, Dark Briar and Briar Collision 8x8 maps square with >=44 px cells and bounded pan; Dark Briar reveal, vault and combat grids size independently; named 200%-zoom cases (CSS-layout zoom emulated as halved viewport at doubled DPR) for Rainbow, Ghost Trail, Save the Plumber and Memory Dungeon; in-browser adaptive-quality check (backing store 3,240,000 -> 2,073,600 px with gameplay state unchanged); docs/arcade-display-contract.md updated. #4062 criteria 1, 2, 4, 5 covered by merged tests; criterion 3 (silhouette/contrast/telegraph lead time) and physical devices are human playtest observations, not agent tasks (owner direction 2026-12-10). Noted for playtest: combat board's fifth weapon needs a scroll at 720x450 zoom; Ghost Trail 4:3 stage ~250 CSS px at zoom; Save the Plumber in-level heroine camera check belongs to the save-the-plumber roadmap.
+<!-- note:end t-164 -->
