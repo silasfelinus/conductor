@@ -646,11 +646,11 @@ tasks:
     claimed_at: '2026-12-11T10:48:30Z'
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     source_issue: "silasfelinus/kind_robots#4081"
-    updated: '2026-12-11T20:42:00Z'
+    updated: '2026-12-11T20:45:00Z'
     note: |-
       FROM GITHUB ISSUE silasfelinus/kind_robots#4081 (https://github.com/silasfelinus/kind_robots/issues/4081), opened by @silasfelinus on 2026-10-23. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#4081`) so it closes on merge; the bridge closes it otherwise once this task is done.
 
@@ -686,6 +686,8 @@ tasks:
       Kind Robots #7073 (branch claude/youthful-faraday-dccx11, head 473642cb) ships the four GEN2-CLIPS-1 WAN cutscene loops 251358-251361, fetched with the owner-authenticated file route, frame-reviewed and exported by scripts/export_plumber_cinematics.py, to public/save-the-plumber/cinematics as WebM/MP4/poster with a hash-pinned reviewed manifest. The story, finale and credits draw the loop, falling back to the still plate and then the poster. Calm motion draws the still, and only one loop plays at a time. Chromium decoded all four WebMs. Local tests passed (cinematics, credits, reading, preview, art, front page, animations). CI pending. Partial t-026. The title animated heroine performance and the device check remain.
 
       Kind Robots #7073 merged by Silas as e3d70c61c6f0f84898fea79f232b7dea5ec15665 from exact head 473642cb5daff34c9e63ac724328a257a2f920d9. All 19 latest-head checks succeeded, including maker-contract with the new verifySavePlumberCinematics step, TypeScript, contract shards 1-4, layout and cabinet viewport. The Prettier autofix was skipped. Delivered the four reviewed GEN2-CLIPS-1 WAN cutscene loops (43383-43386 / 251358-251361) as WebM/MP4/poster under public/save-the-plumber/cinematics. The story, finale and credits play them, with the still fallback and calm motion held still. Production deploy and the phone/tablet/desktop check are unverified. Partial t-026. The animated adult heroine title performance is not delivered: it needs new key poses plus WAN. Issue #4081 was already closed as a duplicate on 2026-11-07.
+
+      Partial t-026: commit 3ed8d4a239ad2d584eda02062b14c0564c3b4e39 on worker/save-the-plumber-t026-title-9f21c7 stages GEN2-TITLE-POSES-1, two private Krea 2 title performance key poses for Pip (ready stance and wrench salute). Auto-submit requested; no ArtJob or visual review claimed. After render, review endpoint continuity before WAN, export reviewed loop and poster, wire the title's existing single video slot and verify device crops. Do not close t-026 or release t-025 dependencies.
     owner: worker
     claimed_by: 2026-12-11T20:42:00Z-t026-title-9f21c7
     claimed_at: '2026-12-11T20:42:00Z'
