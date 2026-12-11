@@ -764,7 +764,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: ready
+    status: claimed
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -823,7 +823,10 @@ tasks:
       KR worker/deepheart-t047-72c1f9a4 head 8ba5718014f792eb38dc77297a92aa61802980cf gives the lowest-renown crew at least four points behind two gold and two guard at the actual start of its turn, once per turn, with a visible table status. No renown awarded; older snapshot and projection shapes unchanged. Regressions cover threshold, ties, legacy, payment resources and ordinary actions with crew passives. This is a more direct anti-snowball experiment after the marginal merchant price pass. Full CI and matrix pending; partial t-047.
 
       KR #7119 merged bd9240ad1df9d240c51d80a80a6d2861ec5cf91e, exact head 177869d834f0ee9971f2fdce09985e4fad4ad561, 21 successful checks including prune and security and one skipped autofix. Matrix 48688047212: all-field A/B/C/D max win 79.17/73.75/82.92/74.58%, gear 60/73.75/82.92/62.92%, dead combat 16.31/13.54/12.22/15.14%, King 55.48/56.90/58.57/55.24%, margins .363/.364/.382/.355. Competitive-only max 68.75/61.875/75.625/62.5%, gear 44.375/61.875/75.625/52.5%, margins .206/.206/.252/.205, dead combat 13.63/9.77/7.86/11.38%, lead changes 3.23/3.34/3.365/3.41. Supplies materially improve closeness and choices; strategy spread remains too high. Continue actual format A tuning, preserve original targets. No deployment verified.
-    updated: '2026-12-11T04:36:32Z'
+    updated: '2026-12-11T04:37:00Z'
+    owner: worker
+    claimed_by: 20261211T043700Z-deepheart-t047-c81a5e92
+    claimed_at: '2026-12-11T04:37:00Z'
 
   - id: t-048
     milestone: m8
