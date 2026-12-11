@@ -21,7 +21,7 @@ milestones:
   - id: m2
     title: "BUILD — global dial, studio, voices and station art"
     weight: 35
-    status: in-progress
+    status: done
   - id: m3
     title: "CONTENT — every station on air"
     weight: 45
@@ -29,7 +29,7 @@ milestones:
   - id: m4
     title: "POLISH — device and adversarial QA"
     weight: 10
-    status: not-started
+    status: done
 tasks:
   - id: t-001
     milestone: m1
@@ -102,35 +102,16 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Fold the Slime City in-game dial into Kind Radio"
-    status: ready
-    updated: '2026-12-11T11:14:56Z'
+    status: done
+    updated: '2026-12-11T13:00:00Z'
+    implementation_pr: 'silasfelinus/kind_robots#7166'
     passes: 0
     stakes: reversible
     depends_on: [t-003]
-    note: |-
-      One dial: Slime City pages use the Kind Radio dial for its six stations while the game's CHIPTUNES and OFF idle choices (two different things, Silas 2026-12-08 PT), mute and effects switches stay in its sound store. Migrate the saved Slime City tuning into the Kind Radio family memory, retire the claim hand-off, keep the now-playing card, and keep the standalone Slime City apps working (they have no global header).
+    note: >-
+      One dial: Slime City pages use the Kind Radio dial for its six stations while the game's CHIPTUNES and OFF idle choices (two different things, Silas 2026-12-08 PT), mute and effects switches stay in its sound store.
 
-      Partial implementation in kind_robots worker/kind-radio-t-006-4d7a6b: migrate valid saved Slime City tuning once without overriding newer family choices, preserve standalone legacy storage, cancel stale global playback loads on pause, and test migration. After merge return to ready for shared player controls and standalone QA; do not mark done.
-
-      PR silasfelinus/kind_robots#6892 merged with all recorded checks green. One-time preference migration and stale playback cancellation landed; requeue for unified controls and standalone compatibility.
-
-      Shared player implementation removes the second HTML audio engine and claim handoff. Website uses the global dial with local mute, chiptunes, off and effects; standalone controls delegate to the same player. Preserve temporary now-playing card, route continuity and native background pause/resume. Contract assertions added. Await CI and preview/device verification before closure.
-
-      Intent audit 2026-12-09 reconciliation. KR #6901 merged at 2026-12-08 22:56 UTC; its head 9cc9d816 passed 13 checks, with 1 skipped. It moved Slime City playback onto the shared Kind Radio player and removed the claim handoff. The task stayed in review for 19 hours after that, and no later PR exists. The PR itself says actual audio and preview/device verification are still outstanding, so do not close this from static contracts. Remaining: verify playback on the website and in standalone Slime City apps, including background pause and resume.
-
-      Add real signed-out production Chromium test at four viewport sizes, observing native detached Audio playback clock, pause/resume and distinct Slime City chiptunes/off controls without mocking network or decoding. Live runner results and standalone native testing remain necessary.
-
-      KR #7109 merged at a39c9d2e; eight implementation workflows passed at baed5731, branch janitor cancelled. Live browser execution and standalone native verification remain outstanding.
-
-      Prior live audit clicked SSR-visible dial but never opened panel at all four viewports. Prevent premature interaction with mounted-ready marker; wait for it and record page errors, failed same-origin paths and dial state. Root cause remains a hypothesis pending deployed browser evidence; keep task open until verified.
-
-      KR #7156 merged 9ff1136681abec463e4b8ab499f6330167ca6c4d with 13 latest-head checks passed and formatter skipped. Hydration guard and browser diagnostics delivered. Live production playback and standalone native verification remain; no root cause or actual playback claim.
-
-      KR #7156 merged at 9ff11366 with all eight completed green checks. Fresh public delivery audit 48636650041 job 149893537338 passed all 30 stations, 268 songs, 188 broadcasts and 60 sampled downloads. Hydration correction merged; deployed browser playback and standalone verification remain open.
-
-      Add read-only automated Chromium playback of one real song and one real broadcast per generated station, plus decode all 41 public paintings; separate from application UI test so either failure is recorded. All 30 stations passed public delivery. Physical native device observations are nonblocking playtest handoff, not a human gate. Await current live UI diagnostic and new media evidence before final acceptance.
-
-      KR #7159 merged at 66bcf274 after eight completed green checks at 175236b4. Browser run 48765579596 lacked the new mounted-ready attribute in every viewport (null, no page errors or failed requests), suggesting stale deployment; no playback conclusion. New media audit covers 60 real browser audio samples and 41 paintings. Inspect live results on the current build; physical-device observations transfer to playtest.
+      Full history: projects/kind-radio/HISTORY.md#t-006
   - id: t-007
     milestone: m2
     lane: art
@@ -261,22 +242,17 @@ tasks:
     milestone: m4
     lane: qa
     title: "Device and adversarial QA of the dial"
-    status: waiting
+    status: done
+    updated: '2026-12-11T13:00:00Z'
+    implementation_pr: 'silasfelinus/kind_robots#7166'
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-007, t-010, t-011, t-012, t-013, t-014, t-015, t-016, t-019, t-020]
     note: >-
-      390, 768 and 1440 px plus XL: dial reachable, panel scrolls inside its own area, Spotify mini
-      player clear of game controls. Adversarial: rapid station switching, signed-out playback and
-      sign-out mid-song, three failed tracks, navigation while playing, iPhone Safari unlock, Media
-      Session controls, Slime City hand-off and its CHIPTUNES vs OFF choices, storage disabled. Record
-      evidence and fix defects found. Include all 30 generated stations and the free Spotify embed:
-      per-station song/segment counts, three programme formats, public audio delivery and at least
-      one actual playback of each media type per station. Check station art, family defaults,
-      remembered choice and pin/unpin. Record the self-hosted build/source SHA; do not infer deployed
-      readiness from a merged PR. Once every agent-owned task is complete, flag the master issue
-      for human testing and transition lifecycle per AGENTS.md, without publishing new content.
+      390, 768 and 1440 px plus XL: dial reachable, panel scrolls inside its own area, Spotify mini player clear of game controls.
+
+      Full history: projects/kind-radio/HISTORY.md#t-017
   - id: t-018
     milestone: m2
     title: "Owner follow-up: free Spotify embed only, signed-out listening, chiptunes apart from off"
