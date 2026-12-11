@@ -1,13 +1,13 @@
 # Roadmap Audit
 
-Generated: `2026-12-11T00:49:30.760566+00:00`
+Generated: `2026-12-11T03:35:45.242818+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
 - **105** roadmaps, **13** active + **15** playtest + **15** continuous projects, **3626** tasks
-- **175 ready**, **124 waiting**, **28 needs-human**, **19 claimed/review**, **3096 done**
+- **178 ready**, **121 waiting**, **28 needs-human**, **18 claimed/review**, **3097 done**
 - Findings: **0 errors**, **21 warnings**, **133 informational**
 
 ## Project inventory
@@ -17,7 +17,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 1 | `save-the-plumber` | active | software | 40 | 15 | 0 | 1 | 50 / 106 |
 | 2 | `kind-pinball` | finished | software | 0 | 0 | 0 | 0 | 35 / 35 |
 | 3 | `zuzu-lair` | paused | software | 1 | 4 | 2 | 0 | 8 / 15 |
-| 4 | `kr-arcade` | active | software | 2 | 0 | 0 | 3 | 185 / 191 |
+| 4 | `kr-arcade` | active | software | 3 | 0 | 0 | 2 | 185 / 191 |
 | 5 | `zuzu-showdown` | paused | software | 2 | 0 | 0 | 1 | 29 / 32 |
 | 6 | `memory-dungeon` | playtest | software | 0 | 0 | 0 | 0 | 86 / 87 |
 | 7 | `cthulhuquarium` | playtest | software | 1 | 0 | 0 | 0 | 107 / 111 |
@@ -26,18 +26,18 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 10 | `art-archive` | finished | software | 2 | 2 | 0 | 0 | 40 / 44 |
 | 11 | `crystal-street` | playtest | software | 1 | 0 | 0 | 0 | 26 / 27 |
 | 12 | `hybridizer` | playtest | software | 0 | 0 | 1 | 0 | 10 / 12 |
-| 13 | `superfamous` | active | software | 1 | 1 | 0 | 0 | 32 / 34 |
+| 13 | `superfamous` | active | software | 0 | 1 | 0 | 1 | 32 / 34 |
 | 14 | `monstress-convention` | playtest | software | 1 | 0 | 0 | 0 | 29 / 30 |
 | 15 | `mandarin-tutor` | paused | software | 1 | 0 | 0 | 0 | 31 / 32 |
 | 16 | `bespoke-abode` | playtest | software | 1 | 0 | 0 | 0 | 17 / 18 |
 | 17 | `interface-vision` | continuous | software | 7 | 2 | 0 | 5 | 143 / 157 |
 | 18 | `checkmate-chaos` | active | software | 1 | 1 | 0 | 1 | 23 / 26 |
-| 19 | `kind-radio` | active | software | 8 | 1 | 0 | 1 | 15 / 28 |
+| 19 | `kind-radio` | active | software | 9 | 1 | 0 | 0 | 15 / 28 |
 | 20 | `humboldt-scoop-cms` | paused | software | 1 | 1 | 4 | 0 | 40 / 46 |
 | 21 | `digital-storefront` | paused | software | 1 | 2 | 1 | 0 | 40 / 44 |
 | 22 | `kind-robots` | retired | software | 0 | 0 | 0 | 0 | 143 / 149 |
 | 23 | `tarot-studio` | playtest | software | 0 | 0 | 0 | 0 | 21 / 25 |
-| 24 | `rainbow-butterflies` | active | software | 0 | 2 | 2 | 1 | 54 / 59 |
+| 24 | `rainbow-butterflies` | active | software | 0 | 1 | 2 | 1 | 55 / 59 |
 | 25 | `music-video` | finished | software | 6 | 3 | 0 | 0 | 26 / 35 |
 | 26 | `comic-film` | paused | software | 3 | 6 | 0 | 0 | 2 / 11 |
 | 27 | `zuzu-gamebook` | playtest | software | 2 | 0 | 0 | 0 | 15 / 18 |
@@ -52,7 +52,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 36 | `tzaddik-gallery` | finished | software | 1 | 1 | 1 | 0 | 31 / 34 |
 | 37 | `scene-animator` | finished | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 38 | `text-generation` | active | software | 2 | 8 | 0 | 1 | 10 / 21 |
-| 39 | `serendipity` | active | software | 1 | 4 | 0 | 1 | 5 / 11 |
+| 39 | `serendipity` | active | software | 3 | 2 | 0 | 1 | 5 / 11 |
 | 40 | `daily-dream-studio` | active | software | 1 | 10 | 0 | 1 | 1 / 13 |
 | 41 | `kindrobots-unraid` | paused | software | 0 | 6 | 2 | 0 | 14 / 22 |
 | 42 | `lora-ingestion` | finished | infrastructure | 1 | 0 | 0 | 0 | 16 / 17 |
@@ -134,7 +134,7 @@ _None._
 - **STALE_IN_PROGRESS** — `interface-vision` / `t-143`: Task has remained review for 13 days.
 - **STALE_IN_PROGRESS** — `interface-vision` / `t-145`: Task has remained review for 25 days.
 - **STALE_IN_PROGRESS** — `interface-vision` / `t-149`: Task has remained review for 51 days.
-- **STALE_IN_PROGRESS** — `interface-vision` / `t-156`: Task has remained review for 22 days.
+- **STALE_IN_PROGRESS** — `interface-vision` / `t-156`: Task has remained review for 23 days.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kind-economy` / `t-017`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kind-robots` / `t-139`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kindrobots-unraid` / `t-014`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
