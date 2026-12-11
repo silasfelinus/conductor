@@ -2579,14 +2579,11 @@ tasks:
   - id: t-161
     milestone: m9
     title: "Ghost Trail Gen-2 stages: split acts into levels, sub-areas, secret exits, haunted houses"
-    status: review
-    owner: worker
-    claimed_by: 20261211T043900Z-kr-arcade-t161-marshal-73c8e4
-    claimed_at: '2026-12-11T04:39:00Z'
+    status: ready
     depends_on: [t-158, t-160]
     passes: 0
     stakes: reversible
-    updated: '2026-12-11T04:41:00Z'
+    updated: '2026-12-11T08:37:00Z'
     note: |-
       One region per PR; 3-6 minute levels with a midpoint, a sub-area and a real secret each.
 
@@ -2621,6 +2618,8 @@ tasks:
       KR #7110 merged f0a9d01f7f4da296a859dc3d98ae2e16d708418d. Exact head a6ffafa99aa493abd434081373c119ec8d7759de passed 18 checks. Campaign job 149618746191 measured 14/24 isolated clears; continuous reaches s1a3 locked exit x4588 rather than previous obstruction x2175. Missing key; target not witnessed. Remaining real-input route/encounter and pacing fixes.
 
       KR worker/kr-arcade-t161-marshal-73c8e4 at f63a26e5b15cd01d19999933de9402419469ba2c adds a Marshal-specific input-only policy for cover, volley, deputies and punish windows, retaining acquired weapons. Pacing now records weapon, boss mode and best HP, caps fruitless retries, and does not count boss resets as progress. Previous #7123 CI cleared hotel and reached Marshal; new CI required. Partial scope; no campaign timing acceptance claimed.
+
+      KR #7136 merged a2682bfcfd78e7ac3fe90623c77dfae6582846f7; exact head d1d83bcab451bc2fc721694ed1bf28cbc8b88caa passed 18 checks. Campaign job 149809989637 confirms isolated Marshal clear with kunai in 116.42 seconds, continuous hotel clear then katana Marshal retry limit at HP17. 15/24 isolated clears. Structural expansion complete; remaining pacing overlaps t-020. No target acceptance claimed.
   - id: t-162
     milestone: m9
     title: "Ghost Trail Gen-2 animation: Zuzu and enemy pose-to-pose WAN atlases"
