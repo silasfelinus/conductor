@@ -16,7 +16,7 @@ Choose the better default by measuring Ollama and ComfyUI on the actual RTX 3060
 
 ## Matched experiment
 
-Select two supported GGUF sizes, initially around 4B and 8-9B, only after checking compatibility and free disk space. Pin exact model revisions, quantization, engine/node versions, context lengths (start at 4096), prompts, output limits and decoding settings. Use the same file digest or clearly documented equivalent weights; if templates or samplers cannot match, flag that confound. Use fixed synthetic fixtures, no private production data or actual Todo creation.
+Select two supported GGUF sizes, initially around 4B and 8-9B, only after checking compatibility and free disk space. Pin exact model revisions, quantization, engine/node versions, context lengths (start at 4096), prompts, output limits and decoding settings. Use the same file digest or clearly documented equivalent weights; if templates or samplers cannot match, flag that confound. Live metadata (2026-12-11, see [ingest verification](LANGUAGE-MODEL-INGEST.md#live-upstream-metadata-verification-2026-12-11)) shows the Ollama library qwen3:4b/8b blobs differ from the official Qwen Q4_K_M GGUFs, so the matched runs import the staged HF GGUF into Ollama rather than comparing a library pull. Use fixed synthetic fixtures, no private production data or actual Todo creation.
 
 | Workload | Check |
 | --- | --- |
