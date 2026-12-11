@@ -407,13 +407,22 @@ tasks:
 - id: t-016
   milestone: m5
   title: Add durable TextJob contract and provider adapters
-  status: waiting
+  status: ready
   owner: null
   passes: 0
   stakes: reversible
   gate_human: false
   depends_on:
-  - t-015
+  - t-002
+  - t-004
+  - t-005
+  note: >-
+    Owner direction 2026-12-11 PT: implement the private contract and both
+    adapters offline with a configurable local default, independently of the
+    hardware benchmark. Do not select a benchmark winner, activate a GPU
+    consumer, bypass shared arbitration or enable paid fallback. t-015 retains
+    default-engine selection and all live benchmark prerequisites; t-017 retains
+    shared GPU ownership and safety acceptance.
   acceptance: >-
     Additive private durable storage and authorized API; priority, deadline, not-before, model/provider, attempt, claim lease, heartbeat, cancellation, retry, result and provenance. Reuse text provider normalization; Ollama and Comfy adapters, local-only default; no implicit cloud cost.
 
