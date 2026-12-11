@@ -2492,11 +2492,11 @@ tasks:
   - id: t-155
     milestone: m8
     title: "ACE arcade soundtrack generation: ingest a completed track and verify cabinet playback integration"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261211T070800Z-kr-arcade-t155-decode-48baf3
     claimed_at: '2026-12-11T07:08:00Z'
-    updated: '2026-12-11T07:08:00Z'
+    updated: '2026-12-11T07:10:00Z'
     passes: 0
     stakes: reversible
     approved_by_human: true
@@ -2506,6 +2506,8 @@ tasks:
       KR worker/kr-arcade-t155-audio-audit-25be81 at 4805c2e211f4e7270e3b7d58483c6b979800dc28 adds a read-only trusted-main receipt audit patterned on the existing Checkmate media workflow. Reads existing cue queue, matches completed job and ArtImage IDs/designer, validates audio via ffprobe and full ffmpeg decode, records hash and public availability. No enqueue, publish, credential changes, raw audio artifacts or activation. PR fixtures and main production read evidence required; actual reviewed cue ingestion still remains.
 
       KR #7128 merged dd1e7f8d72796ff150e5fe6c744ad0064948555d with 15 green checks on 79534b9e4b83d0e8a92425799cf7b9b58d83befd; trusted-main run 48725028964 verified jobs 39006-39027 all DONE and matching receipts, but all 22 failed at decode. Investigate format/decoder/tool availability and preserve actual bytes evidence without secrets. No duplicate render submissions or activation yet.
+
+      KR worker/kr-arcade-t155-decode-48baf3 at 20f0dbf748c4341b040a868da8cbf1776842e51d rejects nonaudio MIME/signature fallback responses, tries same-origin authenticated and canonical record media, reports safe receipt ID/type/signature/size diagnostics, and tests full ffmpeg decode with real PCM fixture. Explicit decoder tool availability in CI. Existing 22 jobs DONE, no duplicate enqueue or production writes. Fresh trusted-main live audit required; no activation claimed.
   - id: t-156
     milestone: m8
     title: "Achievements: three per game with badge art, an achievements section, and a refreshed jellybean catalog"

@@ -160,11 +160,11 @@ tasks:
 - id: t-019
   milestone: m8
   title: "Implement authenticated private task workflows"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261211-serendipity-t019-38a4db
   claimed_at: '2026-12-11T07:05:49.383Z'
-  updated: '2026-12-11T07:05:49.383Z'
+  updated: '2026-12-11T07:07:06.867Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -186,6 +186,8 @@ tasks:
     Partial implementation: additive nullable unique request key and batch hash on existing Todo model, atomic confirmed batch creation with requester ownership, deduplicated receipts, narrowly tagged administrator Worker read/completion APIs, archive preservation and CI contract tests. Kind Robots commit b084d123ddcef253254afcdf8dd763b561ea92ec. Dispatch creation defaults disabled until Worker scripts are integrated and verified. Schema-affecting; no migration executed. CI pending. Return to ready after merge.
 
     Kind Robots PR #7133 merged at cef1349d3b57364756c3d30894204919f3a33930; all required exact-head checks passed including disposable MariaDB migration replay, production image build and contract shards. Dispatch remains disabled by default; Worker script integration, UI submission and command mappings remain. Production migration and deployment not verified.
+
+    Partial implementation: existing Worker fetch/complete scripts integrate the narrowly scoped Serendipity dispatch API, preserve requester attribution, deduplicate and prioritize combined queue, verify completion receipts and avoid credential redirects or ambiguous write retries. Mocked tests and Worker instructions included. Commit c9241c7123b6552cafcbd37a12533ed14e56c7e4. CI pending. Front-end submission, command mapping and live dispatch verification remain.
 
 - id: t-020
   milestone: m8

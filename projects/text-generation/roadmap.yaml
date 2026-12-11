@@ -301,11 +301,11 @@ tasks:
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261211T070900Z-text-generation-t013-a28d715e
   claimed_at: '2026-12-11T07:09:00Z'
-  updated: '2026-12-11T07:09:00Z'
+  updated: '2026-12-11T07:12:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -339,6 +339,8 @@ tasks:
     Kind Robots branch worker/text-generation-t013-fb8d39c2 commit 1b94698f012c6e66d5e9144f75dc8253d27a6232 makes verified Resources authoritative for language model deduplication even after history deletion, adds serializable enqueue with bounded conflict retries, shared manifest identity and receipt checks, retry guard, and explicit alreadyOwned response without returning lease tokens. Regression coverage added. Partial t-013: trusted upstream discovery/admin UI and host/API integration verification remain. Return to ready after merge.
 
     kind_robots#7132 merged fd1048f238798ba1a397f85e913d373ebb9f4425 after 16 successful latest-head checks and one conditional autofix skip on 6d57110f105e294674122b0ae99fdb196584d665. Verified Resource identity deduplication delivered. Partial scope: trusted discovery/admin UI and real host/API verification remain; return to ready.
+
+    Kind Robots branch worker/text-generation-t013-a28d715e commit b8b5b1e5e134137e3e38622dfd32457612c0cb05 adds admin-only Resources language models tab, fixed-source publisher GGUF discovery for Qwen3 4B and 8B with immutable revision/LFS metadata and license validation, installed and queued status, and reviewed explicit Ollama manifest entry. Regression coverage and safe network bounds added. Partial t-013: automated Ollama registry discovery, live UI and Ferngrotto end-to-end verification remain. Return to ready after merge.
 
 - id: t-014
   milestone: m4

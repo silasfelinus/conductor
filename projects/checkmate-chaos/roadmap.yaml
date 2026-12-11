@@ -348,11 +348,8 @@ tasks:
   - id: t-021
     milestone: m6
     title: "Full adversarial game and device QA"
-    status: review
-    owner: worker
-    claimed_by: 20261211T043722604Z-checkmate-chaos-t021-1bdc93a7
-    claimed_at: '2026-12-11T04:37:22.604Z'
-    updated: '2026-12-11T04:38:59.824Z'
+    status: ready
+    updated: '2026-12-11T07:07:30.752Z'
     passes: 0
     stakes: reversible
     depends_on: [t-010, t-012, t-013, t-016, t-018, t-023]
@@ -368,6 +365,8 @@ tasks:
       Kind Robots #7120 merged at 441d0060f20a32bbbc113e766d6288952a1dddad after 14 non-skipped latest-head checks passed on 1391cbc1e84c126765aacf0a39603df0bd0bd3fb. Four viewport nonorthodox Chess960 checkmate and reload passed. Return ready for final gameplay acceptance; no production changes.
 
       KR head 76eb6af9396e81c9c7373d4f3213e82c271e8fe1 replaces static collection mock with actual production collection service backed by isolated CAS table. Four viewport matrix checks disclosed odds, five-card booster with committed lost reply, reload and same-request recovery, duplicate classification and sale, achievement and daily quest claim, revision/balance/receipt exactness and account isolation. CI pending. Partial QA; no production writes. Return ready after green merge unless remaining acceptance is verified.
+
+      KR #7130 merged a0974d6c7027d6bc2e202ba0ea6d2e9fbd41ffcb; all 14 applicable latest-head checks passed on 2f69747ff0ada4ce39d46a1c0fd571921342cc42, including four viewport browser matrix. Collection lost-response recovery, same request receipt, exact wallet revision, duplicate sale, award and daily quest claim verified. Return ready for remaining final gameplay/device acceptance. No production writes.
   - id: t-022
     milestone: m6
     title: "Reconcile project and graduate to human playtesting"
