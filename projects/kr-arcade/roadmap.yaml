@@ -86,6 +86,11 @@ milestones:
     weight: 80
     status: done
 
+  - id: m13
+    title: "PAINTED CABINETS — generated gameplay art replaces code-drawn sprites and scenery"
+    weight: 40
+    status: in-progress
+
 tasks:
   - id: t-001
     milestone: m1
@@ -3081,3 +3086,13 @@ tasks:
       Full history: projects/kr-arcade/HISTORY.md#t-191
     claimed_by: 20261127T103046Z-kr-arcade-t191-handoff-4e9b2d
     claimed_at: '2026-11-27T10:30:46Z'
+  - id: t-192
+    milestone: m13
+    title: "Painted gameplay art for the 31 code-drawn cabinets: backdrops, player, foes and pickups through the shared painted-art layer"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    updated: '2026-12-11T13:30:00Z'
+    note: |-
+      Silas, 2026-12-11 PT, in session, after the readiness audit found 32 of 33 cabinets draw gameplay entirely in code: "yes actually on doing art, it'll only take 30 -60 minutes to generate". Extends his 2026-11-25 PT direction (t-191) that painted art replace every canvas-drawn slot. Scope: every catalog cabinet except Superkate's Spectrum (already painted) and Zuzu: Ghost Trail (t-162). Per cabinet, 1-3 playfield backdrops plus player, main foes/obstacles and key pickups on white ground keyed by utils/arcade/paintedArt.ts, drawn through drawPainted with the existing code-drawn art as fallback; presentation only, no gameplay, hitbox, timing or RNG change. Ledgers: projects/kr-arcade/art/CABINET-PAINTED-{A,B,C,D}.yaml. Done when renders are delivered, reviewed, wired, and each cabinet is screenshot-checked in play at phone and desktop widths.
