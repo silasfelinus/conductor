@@ -1908,6 +1908,7 @@ tasks:
       See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
 
       2026-12-06 PT: CI smoke coverage exists (Android emulator, iPhone/iPad simulators, Windows runner) in the KR Slime City apps workflow. Physical-device gameplay/account QA and in-app Google sign-in return not started; payments wait on t-125.
+      2026-12-11 PT: blocked on owner gates. It needs physical-device QA on Silas's phones, tablet and PCs, plus t-125, which needs the t-121 migration approval and sandbox credentials.
     updated: '2026-12-06T19:30:00Z'
 
   - id: t-119
@@ -1922,8 +1923,10 @@ tasks:
       Owner-directed 2026-12-04 PT. Provide internal artifact links, reproducible versioning, store metadata drafts, privacy/review checklist and exact remaining human signing/release gates. Do not publish or mark signed artifacts delivered without evidence.
       See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
 
-      KR #6634 merged 2026-12-06 as 54fdaa9222 after all 21 final-head checks passed on 198ee187. Downloads live in Game Settings > GET THE APP (website only, per Silas's correction; no header tab), reading the public slime-city-apps release; Silas approved auto-publish on merge. Handoff drafted at projects/slime-city/APP-RELEASE-READINESS-2026-12-06.md. Waits on t-118; open checklist: iOS privacy manifest, Play Data safety, in-app account deletion link, fundraising link review.
-    updated: '2026-12-06T19:30:00Z'
+      KR #6634 merged 2026-12-06 as 54fdaa9222 after all 21 final-head checks passed on 198ee187. Downloads live in Game Settings > GET THE APP (website only, per Silas's correction; no header tab), reading the public slime-city-apps release; Silas approved auto-publish on merge. Handoff drafted at projects/slime-city/APP-RELEASE-READINESS-2026-12-06.md.
+
+      2026-12-11 PT: agent-owned checklist items delivered in KR #7143: iOS PrivacyInfo.xcprivacy in the App target (checked in the simulator bundle by ios-smoke.sh) and in-app DELETE ACCOUNT under Settings > ACCOUNT & SAVE (existing self-delete endpoint, username confirmation; browser-verified with mocked API at phone and desktop). The app bundle's routes contain no fundraising or donation links. Remaining is owner-only: Play Data safety and content rating forms, App Store privacy label, signing, store accounts and submission; also waits on t-118.
+    updated: '2026-12-11T20:00:00Z'
 
   - id: t-120
     milestone: m4

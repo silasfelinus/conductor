@@ -151,11 +151,12 @@ def test_ecotone_graduated_to_playtest_normal():
     assert overrides["weird-humboldt"]["priority"] == "normal"
 
 
-def test_slime_city_reactivated_at_normal_for_app_completion():
+def test_slime_city_back_in_playtest_at_normal_after_app_gates():
     """Silas 2026-11-09 PT made Slime City the top project; 2026-11-19 PT he directed its
     playtest handoff ("normal priority and set for 'playtest'") once every non-human task
     was handled. 2026-12-09 PT he reactivated it for finite standalone app completion at
-    normal priority, keeping its existing queue position."""
+    normal priority, keeping its existing queue position. 2026-12-11 PT he asked to close
+    its roadmap issue once agent work reached human gates, so it returns to playtest."""
     priority = yaml.safe_load(PRIORITY.read_text(encoding="utf-8")) or {}
     order = priority.get("order") or []
     assert order.count("slime-city") == 1
@@ -165,8 +166,9 @@ def test_slime_city_reactivated_at_normal_for_app_completion():
 
     raw = yaml.safe_load(OVERRIDES.read_text(encoding="utf-8")) or {}
     overrides = {item["slug"]: item for item in raw.get("overrides", [])}
-    assert overrides["slime-city"]["status"] == "active"
+    assert overrides["slime-city"]["status"] == "playtest"
     assert overrides["slime-city"]["priority"] == "normal"
+    assert not overrides["slime-city"].get("keep_master_issue_open")
 
 
 def test_emperor_of_dust_back_in_playtest_after_remaining_art():
@@ -237,9 +239,10 @@ def test_remaining_creative_focus_projects_are_active_and_high_priority():
     assert overrides["shifting-desks"]["priority"] == "normal"
     assert overrides["weird-humboldt"]["status"] == "playtest"
     assert overrides["weird-humboldt"]["priority"] == "normal"
-    # 2026-12-09 PT: Slime City reactivated at normal priority, outside the focus tier.
-    assert overrides["slime-city"]["status"] == "active"
+    # 2026-12-11 PT: Slime City back in playtest at normal priority, outside the focus tier.
+    assert overrides["slime-city"]["status"] == "playtest"
     assert overrides["slime-city"]["priority"] == "normal"
+    assert not overrides["slime-city"].get("keep_master_issue_open")
 
 
 def test_control_priority_band_matches_priority_queue():

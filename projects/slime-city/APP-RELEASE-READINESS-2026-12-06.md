@@ -44,10 +44,10 @@ See the "Slime City apps" workflow run on PR #6634 for the artifact links and sc
 - [x] Android backup disabled so the sign-in token is not copied to cloud backups.
 - [x] No remote web content gets the native bridge; links outside the game open in the system browser.
 - [x] Randomized pack odds disclosed before purchase (Apple 3.1.1, Google Play loot-box policy).
-- [ ] iOS privacy manifest (`PrivacyInfo.xcprivacy`) and App Store privacy label (needs Xcode).
+- [x] iOS privacy manifest (`PrivacyInfo.xcprivacy`) in the App target, verified in the simulator bundle (KR #7143, 2026-12-11). The App Store privacy label is still entered by Silas in App Store Connect.
 - [ ] Google Play Data safety form and content rating questionnaire.
-- [ ] Account deletion path reachable from the app (Apple 5.1.1(v), Google Play): confirm the existing Kind Robots account deletion flow and link it from Settings.
-- [ ] Fundraising link (Against Malaria) is kept out of the store builds or reviewed for platform rules before submission.
+- [x] Account deletion reachable from the app (Apple 5.1.1(v), Google Play): Settings > ACCOUNT & SAVE > DELETE ACCOUNT calls the existing self-delete endpoint after the player types their username (KR #7143, 2026-12-11). Play Console also needs a web deletion URL; kindrobots.org has no standalone page for it yet, so supply one at submission.
+- [x] Fundraising link (Against Malaria) kept out of the store builds: the bundle ships only `/`, `/play/slime-city`, `/play/slime-city-pvp` and `/login`, none of which link to donations (checked 2026-12-11). Radio audio is not a link, but listen for donation calls before submission.
 - [ ] Apple 4.2 review risk: the app is a bundled native client with lifecycle, deep links and offline handling, but approval is not guaranteed.
 
 ## Owner gates (not agent work)
