@@ -14,6 +14,7 @@ import os
 import sys
 import urllib.error
 import urllib.request
+from urllib.parse import urljoin, urlsplit
 
 import yaml
 from PIL import Image
@@ -44,18 +45,65 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 OPENER = urllib.request.build_opener(NoRedirect())
 
 
-def get(path, token):
+def media_redirect(url, location, token):
+    """Follow only the documented media routes; never leak credentials."""
+    target = urljoin(url, location)
+    parts = urlsplit(target)
+    if (
+        parts.scheme != "https"
+        or parts.netloc not in ("kindrobots.org", "media.acrocatranch.com")
+        or not parts.path.startswith("/images/")
+        or parts.fragment
+    ):
+        raise ValueError("unapproved media redirect")
+    # Same-origin /images is itself access-controlled. External media only
+    # receives the server-issued URL, never the API credential.
+    headers = {"Authorization": "Bearer " + token} if parts.netloc == "kindrobots.org" and token else {}
+    return urllib.request.Request(target, headers=headers, method="GET")
+
+
+def verify_redirect_policy():
+    origin = BASE + "/api/art/images/1/file"
+    token = "fixture-not-a-secret"
+    same = media_redirect(origin, "/images/generated/artimage-1.webp?v=2", token)
+    assert same.get_header("Authorization") == "Bearer " + token
+    external = media_redirect(same.full_url, "https://media.acrocatranch.com/images/a.webp", token)
+    assert not external.has_header("Authorization")
+    for bad in ("https://example.org/images/a.webp", "http://kindrobots.org/images/a.webp",
+                "https://kindrobots.org@other.test/images/a.webp", "/api/achievements"):
+        try:
+            media_redirect(origin, bad, token)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("unsafe redirect accepted")
+
+
+def get(path, token, *, image=False):
     if not path.startswith("/api/") or "://" in path:
         raise ValueError("unexpected API path")
     request = urllib.request.Request(
         BASE + path, headers={"Authorization": "Bearer " + token},
         method="GET",
     )
-    with OPENER.open(request, timeout=20) as response:
-        body = response.read(MAX_BYTES + 1)
-        if len(body) > MAX_BYTES:
-            raise ValueError("response exceeds size limit")
-        return response.headers.get_content_type(), body
+    for hop in range(4):
+        try:
+            with OPENER.open(request, timeout=20) as response:
+                body = response.read(MAX_BYTES + 1)
+                if len(body) > MAX_BYTES:
+                    raise ValueError("response exceeds size limit")
+                return response.headers.get_content_type(), body
+        except urllib.error.HTTPError as error:
+            if not image or error.code not in (301, 302, 303, 307, 308) or hop == 3:
+                raise
+            location = error.headers.get("Location")
+            error.close()
+            if not location:
+                raise ValueError("redirect without destination")
+            # Once off-origin, never reattach authorization on a later hop.
+            request = media_redirect(request.full_url, location,
+                                     token if urlsplit(request.full_url).netloc == "kindrobots.org" and request.has_header("Authorization") else "")
+    raise ValueError("too many redirects")
 
 
 def data(path, token):
@@ -90,7 +138,7 @@ def inventory():
 def decode_image(image_id, token):
     if not isinstance(image_id, int) or image_id <= 0:
         raise ValueError("missing image ID")
-    mime, raw = get(f"/api/art/images/{image_id}/file", token)
+    mime, raw = get(f"/api/art/images/{image_id}/file", token, image=True)
     if not mime.startswith("image/"):
         raise ValueError("non-image response")
     with Image.open(BytesIO(raw)) as picture:
@@ -146,6 +194,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", action="store_true")
     args = parser.parse_args()
+    verify_redirect_policy()
     rows = inventory()
     if args.inventory:
         print(f"Inventory: {len(rows)} unique completed image IDs; 12 badge job IDs.")
