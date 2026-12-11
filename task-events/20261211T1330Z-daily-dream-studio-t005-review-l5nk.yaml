@@ -1,0 +1,17 @@
+version: 1
+project: daily-dream-studio
+task: t-005
+operation: review
+owner: worker
+session: ddstudio-t005-20261211T1245Z-l5nk
+updated: 2026-12-11T13:30:00+00:00
+note: >-
+  Kind Robots #7172 (branch claude/inspiring-pascal-59j219, head 1c1e43cb): Pacific-day fair
+  queue with per-owner order, per-stage daily capacity, ETA, retry backoff and DST-safe day keys;
+  additive lease/claim-receipt/worker-heartbeat schema; admin or render-box-only claim,
+  heartbeat and release routes with compare-and-set leases; one local lease at a time and LoRA
+  GPU yield; no provider calls in the queue (no paid fallback); explicit owner reroute and
+  retry; owner schedule with provider state; strict structured pitch result contract. Local
+  contracts and full vue-tsc pass; CI pending. Canonical TextJob (text-generation t-016) is not
+  live, so no second scheduler was added; concrete generation workers submit pitches via t-006.
+  No database, production or live worker verification.
