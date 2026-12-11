@@ -47,3 +47,9 @@ Retain the original report, requirements inputs, selected index, pip version and
 5. If a staged dependency is incompatible, stop and preserve evidence. Do not update live ComfyUI. Rollback consists of leaving the isolated installation stopped; preserve models and logs, remove only explicitly approved isolated files later.
 
 Remaining: physical staging, exact Python dependency lock, actual text/JSON/release results and safe return to art. No host command has been executed by this implementation.
+
+## Pinned dependency resolution inputs
+
+The exact upstream core and node `requirements.txt` files were checked at the pinned commits. Their Git blob IDs are `942822a7aba4cc04b2c2386fa5e775712be45ecc` and `d7a9cb4f36e284e54366bc581599be98be8dbfa6`. The core pins frontend 1.55.17, workflow templates 0.11.84, embedded docs 0.5.14, comfy-kitchen 0.2.37 and comfy-aimdo 0.5.6. The node requires aiohttp, numpy, Pillow, psutil and requests with minimum versions, not a second embedded llama runtime.
+
+`resolve_comfy_text_dependencies.py --torch <exact CUDA wheel version>` prints the isolated dry-run command without executing it. The CUDA torch build is an explicit choice after driver verification, not inferred from the llama.cpp CUDA DLLs. The explicit `--resolve` option validates the staged requirement blob IDs, checks native Windows CPython 3.13.7 and the dedicated venv, removes inherited pip/Python configuration, resolves wheels only, and stores the report, validated hash lock and resolution inputs in a new isolated directory. It never installs a package or starts a service. A dry run can still consume network/disk resources; execute only on the authorized host. The actual wheel resolution is not yet captured.
