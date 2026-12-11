@@ -274,11 +274,11 @@ tasks:
 - id: t-012
   milestone: m4
   title: 'Prepare isolated ComfyUI LLM benchmark backend on local D:'
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261211T084600Z-text-generation-t012-837d2fa1
   claimed_at: '2026-12-11T08:46:00Z'
-  updated: '2026-12-11T08:46:00Z'
+  updated: '2026-12-11T08:49:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -300,6 +300,8 @@ tasks:
     Branch worker/text-generation-t012-6ca3e517 commit 99c77af78d4b2a2c5204b0e644646ca342b88066 pins actual upstream core/node requirement Git blobs, checks frontend and other core pins, requires an explicit CUDA torch version from the official wheel host, and adds a plan-only by default guarded isolated Windows dry-run resolution runner plus tests. No physical resolution, installation or host changes. Partial t-012; actual resolved host wheel lock, physical staging and GPU acceptance remain. Return to ready after merge.
 
     conductor#8672 merged afba63759556998a5c9acdd92a84f67ab7ad4671 after all 21 exact-head checks passed on 99c77af78d4b2a2c5204b0e644646ca342b88066. Pinned requirements and isolated resolution runner delivered. Actual host resolution, staging and GPU acceptance remain; partial scope, return to ready.
+
+    Branch worker/text-generation-t012-837d2fa1 commit 5072eb47c7d9110b458a472f8dc8c56330b7bd3b adds plan-only by default isolated wheelhouse staging from the validated report and exact lock, bounded downloads from approved hosts without redirects, disk reserve, hash verification and verified reuse; strengthens CPython 3.13 ABI validation. Regression tests and runbook updated. No Windows execution, installation or GPU activity. Partial scope, return to ready after merge; physical staging and text/JSON/GPU acceptance remain.
 
 - id: t-013
   milestone: m4

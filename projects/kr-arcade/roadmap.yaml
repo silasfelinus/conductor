@@ -2593,19 +2593,21 @@ tasks:
   - id: t-162
     milestone: m9
     title: "Ghost Trail Gen-2 animation: Zuzu and enemy pose-to-pose WAN atlases"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261211T084300Z-kr-arcade-t162-left-poses-2f901b
     claimed_at: '2026-12-11T08:43:00Z'
     passes: 0
     stakes: reversible
-    updated: '2026-12-11T08:43:00Z'
+    updated: '2026-12-11T08:44:00Z'
     note: |-
       Replace the code-drawn Zuzu with a painted, many-frame atlas (CAMPAIGN-BLUEPRINT.md action list: idle 6, walk 8, jump 3, fall 2, attack 5, throw 4, crouch 2, hit 4, poncho-loss 6, death 8) using white-ground key poses plus WAN first/last-frame clips (GEN2-STANDARD.md section 6; the zuzu-pinball T019 croc recipe). Canon guardrails: koala, stern, kasa, rust poncho with orange zigzag, katana hilt over the RIGHT shoulder; never mirror a frame that flips the katana.
 
       KR worker/kr-arcade-t162-atlas-5e1b94 at d92da068a3f51a93d3be654f0105e366b91fb5c5 adds reviewed-atlas playback with exact facing and poncho state matching, frame counts, foot pivot, dimension validation, procedural fallback, and tests. The manifest intentionally has no unreviewed assets; 36 hero poses and eight enemy design images are DONE in round 2 but lack review and delivered clips. Actual WAN animations, enemy atlas integration and verified delivery remain. No token available for private ArtImage review. CI required; partial scope.
 
       KR #7106 merged 6f0626e4734f261218b6c0875c2e013a457b7a51. Exact head 74aee385e8402c2a961c226a945b149508b92463 passed 21 checks. Playback infrastructure merged; reviewed delivered WAN hero and enemy atlases still required.
+
+      Conductor worker/kr-arcade-t162-left-poses-2f901b at a8f5e8b1d15b3117739691f8d90f3766f9c2168b adds a 36-cell auto-submit Kontext ledger for all missing left-facing Zuzu poses, two unique seeds per action, same locked source 242395, correct anatomical right shoulder on far side, no mirroring. Original DONE right-facing ledger untouched. Render/review receipts and WAN atlas integration remain; no generated clips or completed asset claim.
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
