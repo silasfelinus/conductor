@@ -1196,7 +1196,7 @@ tasks:
   - id: t-055
     milestone: m6
     title: "Gen-2 4-castle: Clocktop Big Wheel"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1206,7 +1206,9 @@ tasks:
       KR branch worker/save-the-plumber-t055-clocktop-b6e3f1 at 97e4cf636e692758181a868d03b1e88e29ab78b9 inserts a 40-column wheel chamber before the original Gen-1 castle gate, six rideable elliptical gondolas, brass hub/spokes and upper dock checkpoint. Preserves old course, gear and arena coordinates relative to shifted gate. Adds real-input boarding and ascent regression in a local encounter fixture with only initial spawn relocated, not a connected replay. CI pending. Partial t-055: hub Gear relocation, Clock Stops Wildwater, Duchess phase changes, mandatory full traversal, pacing, original art and device acceptance remain.
 
       KR #7152 merged b0494f0853158d14d5d482dac7fb391eca26df74 with 18 latest-head checks passed and formatter skipped. Real-input gondola and upper dock checkpoint verified. Partial; hub Gear, Wildwater clock stop, Duchess phases, connected traversal, pacing, art and device acceptance remain.
-    updated: '2026-12-11T11:15:00Z'
+
+      KR branch worker/save-the-plumber-t055-duchess-2bd831 at c2f195d4c3b3e94aa39dd4a7689effdc86ca7617 adds explicit Duchess four-chime countdown and visible warning lights; phase two introduces two arena clockwork rollers that move then rewind to their spawn marks on the third warning, without reviving defeated enemies or duplicating rewards. Fourth chime remains the swing. Input-driven arena test earns first hit and checks both swings, intervening foe movement and reset. Prior #7152 verified maker run 48760174728 and merged b0494f08, branch gone. Partial t-055; phase-three free wheel, hub Gear, Clock Stops Wildwater, full connected traversal, pacing and art/device acceptance remain. CI pending.
+    updated: '2026-12-11T11:19:00Z'
     owner: worker
     claimed_by: 2026-12-11T111500Z-plumber-duchess-2bd831
     claimed_at: '2026-12-11T11:15:00Z'
