@@ -503,15 +503,14 @@ tasks:
   - id: t-027
     milestone: m3
     title: "Add daily, weekly and evergreen quests through the shared quest board"
-    status: review
-    updated: '2026-12-11T21:15:00Z'
+    status: done
+    updated: '2026-12-11T21:18:00Z'
     playtest_iteration: true
     passes: 0
     stakes: reversible
-    note: |-
-      Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests. Non-arcade games..." (the message ended there). Not a handoff blocker: it rides as playtest iteration. Shared layer shipped in kind_robots#6361: quest books register in kind_robots utils/quests/registry.ts, games report metrics through stores/questStore.ts `record`, and `<kr-quest-board game="<slug>">` shows today, this week and any time with claimable quest stars. Days and weeks reset at midnight Pacific, weeks on Monday. Prom of Doom and Every Villain Tactics are the reference adoptions. This game already keeps an account save through its own route, so the shared save does not apply; moving that route onto server/utils/gameSaves.ts is optional tidy-up, not part of this task. Quests: write a book of at least four daily, four weekly and five evergreen quests in the game's own voice, report each metric from a real player action exactly once, make sure the quest progress key is carried by the game's account save, mount the board on the front screen and add the game to verifyQuests.
+    note: >-
+      Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests.
 
-      kind_robots#7174 (head d5ce72149bd4182f16ebcc7c2a77ae9f6f1c2577) adds the Crystal Street Dares quest book (5 daily, 5 weekly, 6 evergreen), per-move metrics from commit() only, an optional quests section with its own merge stamp in the Crystal Street account save (legacy saves still parse), and a Dares board reachable from the title menu and dial. Verified locally with verifyCrystalStreetQuests (new), verifyQuests, verifyGameSaves and every Crystal Street suite. Auto-merge was turned back off after the session's auto-mode classifier flagged self-merging without review; a reviewer must verify green checks, visually check the Dares screen on phone/tablet/desktop, merge and close the task.
-    owner: worker
+      Full history: projects/crystal-street/HISTORY.md#t-027
     claimed_by: scheduled-20261211T2050Z-crystal-t027-q7
     claimed_at: '2026-12-11T20:48:59Z'

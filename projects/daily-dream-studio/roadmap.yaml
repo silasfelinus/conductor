@@ -102,16 +102,18 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Implement fair daily queue and explicit text-provider routing"
-    status: claimed
+    status: review
     owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-004]
-    note: >-
+    note: |-
       Pacific-day schedule and ETA, per-user ordering, bounded capacity, idempotent claims/leases and retries; agent and local TextJob adapters, structured validation, no automatic paid fallback, unavailable provider state and GPU arbitration.
+
+      Kind Robots #7172 is open for review with the queue and lease implementation. Latest head 0a5e03a5 has passed TypeScript and migration replay; contract shards and production image checks are pending. No production operations performed.
     claimed_by: ddstudio-t005-20261211T1245Z-l5nk
     claimed_at: '2026-12-11T20:11:59Z'
-    updated: '2026-12-11T20:11:59Z'
+    updated: '2026-12-11T21:10:00Z'
   - id: t-006
     milestone: m2
     title: "Generate text-only pitches and persist selection/comments"
