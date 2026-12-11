@@ -35,10 +35,11 @@ def local_path(path):
     return path
 
 
-def verify_ollama_root(root=ollama.MODEL_ROOT, request=ollama.local_json):
+def verify_ollama_root(root=ollama.MODEL_ROOT, request=ollama.local_json, *, expected=None):
     """Corroborate at least one live library manifest against the local D: store.
 
     An empty or unverifiable store is not eligible for unattended downloads.
+    When expected is provided, corroborate that exact tag and digest on D:.
     This is an additional check, not a substitute for host setup verification.
     """
     local_path(root)
@@ -55,6 +56,8 @@ def verify_ollama_root(root=ollama.MODEL_ROOT, request=ollama.local_json):
         if not isinstance(tag, str) or not ollama.TAG.fullmatch(tag):
             continue
         if not isinstance(digest, str) or not ollama.HEX_SHA.fullmatch(digest):
+            continue
+        if expected is not None and (tag != expected.tag or digest != expected.digest):
             continue
         name, version = tag.split(":")
         manifest = root / "manifests" / "registry.ollama.ai" / "library" / name / version
@@ -152,7 +155,7 @@ def download_receipt(manifest):
         spec = ollama.LibrarySpec(tag=manifest["tag"], digest=manifest["digest"], **metadata)
         verify_ollama_root()
         result = ollama.pull_library_model(spec)
-        verify_ollama_root()
+        verify_ollama_root(expected=spec)
         return {
             "kind": kind, "digest": result.digest, "sizeBytes": result.size_bytes,
             "tag": result.tag, "quantization": result.quantization,
@@ -191,7 +194,9 @@ def process_one(api, capabilities, log, download=download_receipt, lock=host_loc
                 if not isinstance(manifest, dict) or manifest.get("kind") not in capabilities:
                     raise ValueError("claim does not match worker capability")
                 receipt = download(manifest)
-                heartbeat.renew()
+            # Join the background renewer before the final fence. A renewal
+            # failure during shutdown must not be hidden by a concurrent success.
+            heartbeat.renew()
         except LeaseLost:
             log(f"language download {request_id}: lease lost; receipt withheld")
             return True

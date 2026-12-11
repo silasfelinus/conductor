@@ -318,6 +318,10 @@ module.exports = {
         // themselves; this also covers the tools they subprocess out to.
         PYTHONIOENCODING: 'utf-8',
         KR_DOWNLOAD_POLL_SECONDS: process.env.KR_DOWNLOAD_POLL_SECONDS || '30',
+        // Disabled unless the operator explicitly opts into verified local
+        // model downloads. Never infer capability from existing art roots.
+        KR_LANGUAGE_DOWNLOAD_CAPABILITIES:
+          process.env.KR_LANGUAGE_DOWNLOAD_CAPABILITIES || '',
         // Follow the same credential precedence as lora_import_agent.py.
         // Older Windows installs already set CIVITAI_TOKEN for the scanner.
         KR_CIVITAI_TOKEN:
