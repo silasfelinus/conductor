@@ -211,7 +211,7 @@ tasks:
   depends_on:
   - t-014
   acceptance: >-
-    Restore the canonical Serendipity front end under Projects, visible only to signed-in ADMIN or FAMILY users. Use logged-in account identity, show its private agent work orders and support viewing, adding and connecting commands, without requiring the local Windows runtime for account workflows. Keep the optional Windows connection separate from account identity; no Alexa input. Update navigation, placement, permissions, API access and Voice Lab documentation; validate direct navigation, auth and phone/tablet/desktop layout. Restore Project presentation through the Kind Robots owner path, not projection writes.
+    Restore the canonical Serendipity front end under Projects, visible only to signed-in ADMIN or FAMILY users. Use logged-in account identity, show its private agent work orders and support viewing, adding and connecting commands, without requiring the local Windows runtime for account workflows. Keep the optional Windows connection separate from account identity; no Alexa input. Provide optional per-account desktop microphone button toggled in Serendipity settings for signed-in FAMILY/ADMIN; explicit start/pause, recognized commands to the authenticated loopback relay. Implement one exclusive expiring microphone ownership lease per runtime shared by native and browser, covering wake/capture/recognition and command dispatch, with lease renewal, fail-closed stop, no automatic takeover, and stale lease rejection. Browser input is local/private by default; no silent cloud STT fallback. Preserve signed-in identity for private commands. Update navigation, placement, permissions, API access and Voice Lab documentation; validate direct navigation, auth and phone/tablet/desktop layout. Restore Project presentation through the Kind Robots owner path, not projection writes.
   note: |-
     Restored active Admin placement and updated Windows-first Voice Lab, browser bridge fixed to loopback with session-only credential, authenticated polling, boot-aware cursor baselines, retry and disconnect guards. Kind Robots commit 52cd7812341fadb05b540762a64c49bcde0b8001. Route and transport contract assertions updated. CI and real Windows-browser layout/connection verification pending; projection presentation fields not changed by this partial implementation.
 
@@ -259,7 +259,7 @@ tasks:
   depends_on:
   - t-021
   acceptance: >-
-    Run Windows install/restart and actual Ferngrotto microphone-to-wake-to-STT-to-intent-to-task receipt-to-TTS tests, including read-only chat/status, confirmed private Todo, art draft, invalid/unauthorized request, false wake, mute, offline recovery, duplicate prevention and unchanged neighboring PM2 services. Record actual test evidence and remaining physical-access blockers; private handoff only.
+    Run Windows install/restart and actual Ferngrotto microphone-to-wake-to-STT-to-intent-to-task receipt-to-TTS tests, including read-only chat/status, confirmed private Todo, art draft, invalid/unauthorized request, false wake, mute, offline recovery, duplicate prevention, Family/Admin desktop microphone toggle, browser permission denial, browser-tab/native contention, pause/release, lease expiry and runtime restart, and unchanged neighboring PM2 services. Record actual test evidence and remaining physical-access blockers; private handoff only.
 
 - id: t-023
   milestone: m9
