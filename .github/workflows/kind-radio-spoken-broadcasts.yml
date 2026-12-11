@@ -1,0 +1,55 @@
+name: Kind Radio Spoken Broadcasts
+
+# One-time owner approval, 2026-12-11: render the 133 existing missing
+# spoken broadcasts. No schedule, new scripts, forced renders or retries.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kind-radio-spoken-broadcasts.yml'
+      - 'scripts/render_kind_radio_speech.py'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Render remaining approved broadcasts (false = plan only)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kind-radio-spoken-broadcasts
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify approved scope and no-repeat contract
+        run: python -m unittest discover -s tests -p test_render_kind_radio_speech.py
+      - name: Render owner-approved existing voice scripts
+        env:
+          KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+          APPLY: ${{ github.event_name == 'push' || inputs.apply }}
+        shell: bash
+        run: |
+          args=()
+          if [ "$APPLY" = "true" ]; then args+=(--apply); fi
+          python -u scripts/render_kind_radio_speech.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/kind-radio-spoken-receipts.jsonl"
+      - name: Preserve completed voice receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kind-radio-spoken-receipts
+          path: ${{ runner.temp }}/kind-radio-spoken-receipts.jsonl
+          if-no-files-found: warn
+          retention-days: 14
