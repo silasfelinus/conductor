@@ -1,0 +1,27 @@
+version: 1
+project: daily-dream-studio
+task: t-004
+operation: done
+verify_pr: silasfelinus/kind_robots#7165
+updated: 2026-12-11T12:30:00+00:00
+note: >-
+  Kind Robots #7165 merged as 9995dea0 at 12:27 UTC; all 22 latest-head checks on d4f88ff4
+  completed successfully or skipped (one Build production image heap OOM was transient, passed
+  on rerun and had passed on the prior head). With #7140 and #7160 this completes t-004:
+  additive request, output and pitch models (DailyDreamRequest, DailyDreamOutput,
+  DailyDreamPitch, submittedAt), Family/admin owner-only routes, private and non-mature
+  defaults, shared and per-output Facets and fixed/random references, a single lifecycle
+  state machine with direct and pitch paths, revalidating submit, in-flight-aware
+  cancellation, owner pitch selection with optional comment and compare-and-set revisions.
+  Reorder is t-009; pitch writing, regenerate and defer are t-006. No production migration,
+  database or device verification.
+learning:
+  date: 2026-12-11
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: >-
+    Keep lifecycle transitions in one pure module with contract tests and lock the parent row
+    first in multi-row owner transactions, so later worker tasks reuse one state machine.
