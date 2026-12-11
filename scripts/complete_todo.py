@@ -13,11 +13,15 @@ import urllib.error
 
 from fetch_todos import API_URL, DISPATCH_URL, request_json
 
+# Retain the public compatibility constant; the shared caller owns the
+# canonical https://kindrobots.org origin for both queue operations.
+API_BASE = API_URL
+
 
 def complete(todo_id, token, *, dispatched=False):
     if type(todo_id) is not int or todo_id <= 0:
         raise ValueError("Invalid Todo ID")
-    base = DISPATCH_URL if dispatched else API_URL
+    base = DISPATCH_URL if dispatched else API_BASE
     try:
         data = request_json(f"{base}/{todo_id}", token, payload={"status": "DONE"})
     except urllib.error.HTTPError as exc:
