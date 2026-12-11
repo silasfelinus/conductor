@@ -314,11 +314,11 @@ tasks:
   - id: t-020
     milestone: m6
     title: "Deliver and bind all art and audio"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261211T072927503Z-checkmate-chaos-t020-rook-a94c71e2
     claimed_at: '2026-12-11T07:29:27.503Z'
-    updated: '2026-12-11T07:29:27.503Z'
+    updated: '2026-12-11T07:32:14.959Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-018, t-019]
@@ -348,6 +348,8 @@ tasks:
       Production audit 48686311396 completed 224/224 decoded; artifact 16473404738 confirmed old workspace thumbnail dimensions and an ambiguous Ashen black rook. KR head d4b92f00ebe8575c1659120078f249a4f57db2ea implements exact private workspace derivatives at 256x256, 512x768, 1280x720 from original receipts, separately signed fixed variant endpoints, cache separation, and exact audit fixtures. No public visibility changes or production writes. Return ready after green merge for live dimension acceptance and Ashen replacement art.
 
       KR #7125 merged 5f725b0726a1fceceec0cf2625346dfc42f3b995 after 26 applicable latest-head checks passed on 3358ebd4123dc70e6bfd728119b59dcd1feea7b8. Conductor #8668 merged 6cc1cd08bcab569f5c2f7d0b3831e85bf1f30551 with 17 passing checks; corrected private Ashen atlas ArtJob 82491 submitted PENDING. Return ready for live exact-size workspace verification and rendered atlas visual acceptance plus runtime binding. No production data or visibility changes.
+
+      Production audit 48714591155 attempt 2 succeeded 224/224 live images including exact workspace derivatives; evidence 16496382209. All six original scores previously delivered/decoded. ArtJob 82491 still pending; instead of requiring an entire rerender, visually inspected original atlas from artifact 16473404738 and derived a corrected 256x512 dark rook by extracting ivory tower cell and selectively darkening its stone texture, preserving background. KR head f392d4c41cd3826f64298592dbfaad72c8c587fb binds embedded WebP only for Ashen black rook across shared settings store; source/derivative hashes recorded, actual decode and four viewport browser sprite assertions added. Existing shared Chessweeper atlas is untouched; pending generated atlas is optional alternative, not claimed delivered. Review after green CI and close t-020 if corrected runtime binding verified. No production writes or publication.
   - id: t-021
     milestone: m6
     title: "Full adversarial game and device QA"
