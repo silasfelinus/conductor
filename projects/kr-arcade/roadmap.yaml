@@ -2624,11 +2624,11 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-12-11T10:17:00Z'
+    updated: '2026-12-11 11:30:00+00:00'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2695,9 +2695,8 @@ tasks:
       KR #7148 merged a600567d6f8482f3e5ef51890e94c2e788571882; exact head abaee395a2903a4f0fb65600e881a76e21fd7120 passed 17 checks with optional autofix skipped, including cabinet viewport job 149866823760. Showdown actual fight rotation covered. Remaining Memory Dungeon square-grid acceptance and any uncovered device/zoom criteria; no physical-device claim. Partial scope, return ready.
 
       KR worker/kr-arcade-t164-square-f8a2e4 at 6b190e00445272853348f70d5dd2f25312677106 makes warm/night Hoshimori eight-by-eight maps square with a bounded pan viewport and minimum 44px cells. Extends actual-stage browser fixture across eight phone/tablet/desktop profiles with DPR1/2/3, final-cell reachability, no document overflow, keyboard progress and screenshots. Scoped four-file change, fresh browser CI required. Briar, independent match-grid and literal browser zoom acceptance not claimed; partial scope unless additional evidence satisfies them.
-    owner: worker
-    claimed_by: 20261211T101500Z-kr-arcade-t164-square-f8a2e4
-    claimed_at: '2026-12-11T10:15:00Z'
+
+      Reviewer merged kind_robots#7157 (Memory Dungeon square, touch-sized Hoshimori warm/night 8x8 maps) as c9eee641f3b0fdb2518c9eeb4e06066dc1bcf91f from exact head f087fd4bd5adaab3325c25aea583a6c9b9864c2e; all 16 latest-head checks completed (15 success, Prettier autofix skipped). Partial t-164: Briar maps, the independent match-grid and literal browser-zoom acceptance remain, so the task returns to ready. Production and physical-device layout unverified.
 
   - id: t-165
     milestone: m10

@@ -66,11 +66,8 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Share compact resource prompt composition with existing art generator"
-    status: review
-    owner: worker
-    claimed_by: ddstudio-t003-20261211-0943-5d3e7b92
-    claimed_at: '2026-12-11T09:43:30Z'
-    updated: '2026-12-11T09:45:00Z'
+    status: ready
+    updated: '2026-12-11T11:00:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -82,14 +79,16 @@ tasks:
       Kind Robots #7131 merged (0ed074fd5f5ddc34cba8f6411c4edbd0554733f1); all 17 latest-head checks completed successfully or skipped. Compact random objects and fixed/random Facets shipped. Remaining: fixed non-Facet selector and server-authorized references/provenance, combined budget. No production verification.
 
       Partial implementation on worker/daily-dream-studio-t003-0943-5d3e7b92 (6774468d). Exact fixed public non-mature catalog IDs resolve in existing batch planner alongside random references and share the occurrence budget. Invalid or unavailable fixed IDs fail closed. Added parser and batch contract tests. Remaining graphical picker, enqueue-time authorized durable provenance, private/mature references and combined Facet budget; return to ready after merge.
+
+      Kind Robots #7153 merged (644894e0d805feb7ee56cd9fa569be6cfd7ea721); 14 checks passed and autofix skipped on ae952e32. Branch absent after merge. Fixed public safe reference tokens shipped; graphical picker, enqueue provenance, privacy and combined budget still outstanding.
   - id: t-004
     milestone: m2
     title: "Implement durable member request, output, pitch and batch state"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: ddstudio-t004-20261211-1100-6a1f92c8
     claimed_at: '2026-12-11T11:00:30Z'
-    updated: '2026-12-11T11:00:30Z'
+    updated: '2026-12-11T11:06:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -99,6 +98,8 @@ tasks:
       Partial slice: additive persistent request draft model, versioned input with stable output keys and shared/per-output Facet IDs, explicit provider/pitch count, private/non-mature defaults, owner-only Family/admin create/list/edit/cancel routes and atomic revision checking. Prisma generation and CI pending. Pitch/batch state, reference validation, composer wiring and execution remain. Return to ready after merge.
 
       Kind Robots #7140 merged at 09:37 UTC (19f49c953b49cd65225b8071d2b869cfd4b60cae); 23 checks passed and autofix skipped on head 22db9b1f. Additive request drafts, generated client and composer/store wiring landed. Pitch/batch state and fixed/random reference validation remain; not done. No production schema or device verification.
+
+      Partial slice on worker/daily-dream-studio-t004-1100-6a1f92c8 (e973dce4). Persist shared and per-output fixed/random catalog descriptors in compatible request input; validate eligible fixed IDs and nonempty random kinds, including Dream Vibe/Location subtypes, public-only references and Facets for public intent, and maturity. Preserve draft edits and old idempotency; add contract tests. No schema change. Pitch/batch state, actual sampling and execution remain; return to ready after merge.
   - id: t-005
     milestone: m2
     title: "Implement fair daily queue and explicit text-provider routing"
