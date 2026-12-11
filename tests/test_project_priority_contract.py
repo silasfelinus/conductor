@@ -169,12 +169,13 @@ def test_slime_city_reactivated_at_normal_for_app_completion():
     assert overrides["slime-city"]["priority"] == "normal"
 
 
-def test_emperor_of_dust_reopened_at_normal_for_remaining_art():
+def test_emperor_of_dust_back_in_playtest_after_remaining_art():
     """Silas 2026-10-21 put Emperor of Dust in the creative focus tier; in the 2026-11-21 PT
     session he directed its playtest handoff once non-human work was done ("the kind robots
     project should be swapped to normal 'playtest' priority"). On 2026-12-10 PT Silas
     directed reopening incomplete roadmaps; concrete missing quest paintings require
-    development. Keep the existing priority and queue placement."""
+    development. On 2026-12-11 PT every missing plate shipped and was verified live, so it
+    returns to playtest. Keep the existing priority and queue placement."""
     priority = yaml.safe_load(PRIORITY.read_text(encoding="utf-8")) or {}
     order = priority.get("order") or []
     assert order.count("emperor-of-dust") == 1
@@ -182,7 +183,7 @@ def test_emperor_of_dust_reopened_at_normal_for_remaining_art():
 
     raw = yaml.safe_load(OVERRIDES.read_text(encoding="utf-8")) or {}
     overrides = {item["slug"]: item for item in raw.get("overrides", [])}
-    assert overrides["emperor-of-dust"]["status"] == "active"
+    assert overrides["emperor-of-dust"]["status"] == "playtest"
     assert overrides["emperor-of-dust"]["priority"] == "normal"
 
 
