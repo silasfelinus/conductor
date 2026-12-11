@@ -421,7 +421,7 @@ tasks:
     depends_on: [t-022]
     implementation_pr: 'silasfelinus/kind_robots#7151'
     note: >-
-      Owner-directed final audit (Silas, 2026-12-11 PT: assess that planned tasks were actually met and fill gaps before closing). Re-checking every applicable main-game standard row against merged code found three unmet original requirements that t-022 had waived or missed. Row 4: all 12 achievements and every daily/weekly quest were collection-only, so CPU story, puzzle and solo-run play earned nothing. Row 2: settings lacked volume levels, text size and reset progress with confirmation. Row 11: one move click played for every event. These were original build requirements, not playtest iteration.
+      Owner-directed final audit (Silas, 2026-12-11 PT: assess that planned tasks were actually met and fill gaps before closing).
 
-      KR #7151 merged a029a1ed273093c5705dc5e260277645426dd277. It adds server-verified solo play credit: the journal is replayed from its seed, every CPU reply must equal the deterministic CPU's choice, and forged replies are rejected. It adds nine gameplay awards (21 total) whose badges reuse existing commissioned plates by ArtImage ID, with no new renders, and eight puzzle/chapter/run play quests across all three tiers. It also adds music and effects volume, three text sizes, reset with confirmation that never touches the server-owned economy, and six distinct turn cues. Reduced motion and reading speed are not applicable (no animation or timed text). Row 7 (customizable characters) is recorded as optional owner feedback in PLAYTEST-HANDOFF-2026-12-11.md. Project remains playtest/normal; master issue #6555 stays flagged and closed. No deployment, publication or schema change.
+      Full history: projects/checkmate-chaos/HISTORY.md#t-027
 

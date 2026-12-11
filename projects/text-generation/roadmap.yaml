@@ -309,11 +309,8 @@ tasks:
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
-  status: review
-  owner: worker
-  claimed_by: 20261211T100400Z-text-generation-t013-afe7c20b
-  claimed_at: '2026-12-11T10:04:00Z'
-  updated: '2026-12-11T10:06:00Z'
+  status: ready
+  updated: '2026-12-11T11:00:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -357,6 +354,8 @@ tasks:
     kind_robots#7146 merged 6bb34dca0592e0bce1dc803fb68d6774c241ca23; 16 checks successful and conditional autofix skipped on b1ae4ca31aa6ac6e5a5d9c106411411b1af4c761. Automatic Ollama discovery delivered; visual and live registry/host acceptance remain.
 
     Branch worker/text-generation-t013-afe7c20b commit 3a5ef11e60adca458465222c29d890f72ac20597 corroborates the exact requested Ollama manifest under D: before completion, joins the heartbeat thread before the final lease fence, forwards explicit disabled-by-default PM2 capability, and adds fixture integration tests for actual GGUF staging and Ollama installed-model verification through claim/receipt lifecycle. Partial scope: actual Ferngrotto and deployed API verification remain; return to ready after merge.
+
+    conductor#8688 merged f4034c668bd5661fd4f665545917f79436567366; all 21 latest-head checks succeeded on 3a5ef11e60adca458465222c29d890f72ac20597. Exact Ollama model verification, final lease fence and fixture integration delivered. Actual host and deployed API acceptance remain; return to ready.
 
 - id: t-014
   milestone: m4
