@@ -121,11 +121,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Generate text-only pitches and persist selection/comments"
-    status: review
-    owner: worker
-    claimed_by: ddstudio-t006-20261211T225703Z-5e8b
-    claimed_at: '2026-12-11T22:57:03Z'
-    updated: '2026-12-11T22:59:48Z'
+    status: ready
+    updated: '2026-12-11T23:22:34.467Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
@@ -133,6 +130,8 @@ tasks:
       N concepts per resource, shared and per-output Facets and fixed/random references; pitch review with selected alternatives, optional comments, regenerate/defer and direct bypass; no catalog records or ArtJobs at pitch stage.
 
       Partial implementation on Kind Robots worker/daily-dream-studio-t006-225703-5e8b (408f8b7b): worker-only transactional pitch completion with live-lease CAS, assertDailyDreamLease, exact normalized output cardinality, next-round rows and replay receipt; owner regenerate/defer, persisted history/comments, store actions and documented agent/local pull protocol. Tests extended for CI; no local checkout or live execution. Keep Submit hidden until owner-scoped resolved Facet/reference context and actual worker execution are verified. Return to ready after merge, not done.
+
+      silasfelinus/kind_robots#7177 merged as 532a64c1721dddde16b9568738bd2b1b74cb0558. Leased pitch completion, owner review and worker protocol merged after eleven green workflows. Resolved reference context, durable random selection and worker execution remain.
   - id: t-007
     milestone: m2
     title: "Materialize selected or direct linked catalog resources and enqueue art"
