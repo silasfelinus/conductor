@@ -27,6 +27,8 @@ DOWNLOAD_HOSTS = {
     "cdn-lfs-eu-1.hf.co",
     "cdn-lfs.hf.co",
     "cas-bridge.xethub.hf.co",
+    # Observed 2026-12-11: Xet-backed repos now 302 to this regional CDN.
+    "us.aws.cdn.hf.co",
 }
 
 

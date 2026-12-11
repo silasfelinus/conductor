@@ -15,6 +15,68 @@ LEASE_TOKEN = re.compile(
     r"[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\Z"
 )
 LOCK_ROOT = Path("D:/language-models")
+# hf.co/<owner>/<repo>:<tag> models Ollama pulled from Hugging Face. Accepted
+# only to corroborate that the live daemon uses the D: store, never as a
+# download target.
+HF_TAG = re.compile(
+    r"hf\.co/([A-Za-z0-9][A-Za-z0-9._-]{0,99})/([A-Za-z0-9][A-Za-z0-9._-]{0,99})"
+    r":([A-Za-z0-9][A-Za-z0-9._-]{0,99})\Z"
+)
+# Fixed messages raised by this lane and its helpers. They carry no URL,
+# token or manifest value, so they are safe to log as a failure reason.
+SAFE_REASONS = frozenset({
+    "claim does not match worker capability",
+    "unsupported language model manifest",
+    "language-model root is missing or redirected",
+    "Ollama local store unavailable",
+    "invalid Ollama listing",
+    "live Ollama listing does not corroborate local D: manifests",
+    "unapproved GGUF download destination",
+    "unexpected compressed GGUF response",
+    "remote GGUF size differs from manifest",
+    "insufficient disk space for GGUF plus safety reserve",
+    "GGUF exceeds expected size",
+    "GGUF size or SHA-256 mismatch",
+    "not a GGUF header",
+    "unsupported GGUF version",
+    "existing model path is not the expected file",
+    "existing model digest mismatch; refusing overwrite",
+    "local Ollama model store is unavailable",
+    "insufficient disk space for model plus safety reserve",
+    "Ollama pull did not report success",
+    "Ollama download API failed",
+    "Ollama endpoint redirect refused",
+    "Ollama response exceeds limit",
+    "invalid Ollama model listing",
+    "ambiguous installed model tag",
+    "requested model missing after pull",
+    "installed model does not match trusted catalog receipt",
+    "invalid language download capability configuration",
+    "redirected language-model lock path",
+    "language download lease no longer valid",
+    "language download API did not acknowledge operation",
+    "language download heartbeat lost",
+    "malformed language download claim",
+    "expected an explicit Hugging Face owner/model repository",
+    "model revision must be a full immutable commit SHA",
+    "expected a single GGUF filename",
+    "expected a full lowercase SHA-256 digest",
+    "invalid expected GGUF size",
+    "explicit license identifier required",
+    "explicit quantization required",
+    "explicit Ollama library tag required",
+    "expected full registry manifest SHA-256",
+    "invalid expected installed size",
+    "unsupported download API operation",
+})
+
+
+def failure_reason(exc):
+    """A loggable reason: a known fixed message, else only the class name."""
+    message = str(exc)
+    if message in SAFE_REASONS:
+        return message
+    return type(exc).__name__
 
 
 def configured_capabilities(env, platform=sys.platform):
@@ -53,14 +115,20 @@ def verify_ollama_root(root=ollama.MODEL_ROOT, request=ollama.local_json, *, exp
             continue
         tag = row.get("name") or row.get("model")
         digest = row.get("digest")
-        if not isinstance(tag, str) or not ollama.TAG.fullmatch(tag):
+        if not isinstance(tag, str):
             continue
         if not isinstance(digest, str) or not ollama.HEX_SHA.fullmatch(digest):
             continue
         if expected is not None and (tag != expected.tag or digest != expected.digest):
             continue
-        name, version = tag.split(":")
-        manifest = root / "manifests" / "registry.ollama.ai" / "library" / name / version
+        if ollama.TAG.fullmatch(tag):
+            name, version = tag.split(":")
+            manifest = root / "manifests" / "registry.ollama.ai" / "library" / name / version
+        elif expected is None and (hf := HF_TAG.fullmatch(tag)):
+            owner, repo, version = hf.groups()
+            manifest = root / "manifests" / "hf.co" / owner / repo / version
+        else:
+            continue
         if manifest.resolve() != manifest or not manifest.is_file():
             continue
         if manifest.stat().st_size > 4 * 1024**2:
@@ -200,14 +268,16 @@ def process_one(api, capabilities, log, download=download_receipt, lock=host_loc
         except LeaseLost:
             log(f"language download {request_id}: lease lost; receipt withheld")
             return True
-        except Exception:
-            # Do not leak URLs, tokens, manifest values or exception details.
+        except Exception as exc:
+            # Do not leak URLs, tokens, manifest values or exception details:
+            # log only a fixed known message or the exception class name.
+            reason = failure_reason(exc)
             try:
                 checked_response(api, {"operation": "fail", **identity})
             except Exception:
-                log(f"language download {request_id}: failure report not acknowledged")
+                log(f"language download {request_id}: failure report not acknowledged ({reason})")
             else:
-                log(f"language download {request_id}: download or verification failed")
+                log(f"language download {request_id}: download or verification failed ({reason})")
             return True
 
         # A lost completion response is ambiguous, not evidence of failure.
