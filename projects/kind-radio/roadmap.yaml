@@ -166,11 +166,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "KIND FM on air"
-    status: review
-    owner: worker
-    claimed_by: 20261211T001900Z-kind-radio-t010-throughput-62ce91
-    claimed_at: '2026-12-11T00:19:00Z'
-    updated: '2026-12-11T00:19:00Z'
+    status: ready
+    updated: '2026-12-11T00:57:22Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -198,6 +195,8 @@ tasks:
       Conductor #8645 merged at 57408fab with four green checks. Fixed catalog drain active, eight submissions/run and twelve in-flight cap, through Dec 23 UTC. KIND FM jobs 82206–82213 confirmed, first four finished. Verify live receipts and playback; voice generation and final QA remain.
 
       Owner requested larger submissions. Latest authenticated run shows 52 songs DONE before eight more accepted (82275–82282), zero in flight at batch start, and 16 procedural bumpers DONE after the run. Raise music batch to 32, outstanding radio music cap to 40, procedural batch to 24. Preserve fixed targets, fresh checks, no paid speech, no forced retries. Actual accelerated run and playback verification pending.
+
+      Conductor #8662 merged at 2c1357d8; all four checks passed at 04b85bda. Full finite catalog submission with no queue-depth throttle now on main. Verify live ArtJob receipts, finished recordings and playback before closing.
   - id: t-011
     milestone: m3
     title: "MONSTRIQUE stations on air (4)"

@@ -314,11 +314,8 @@ tasks:
   - id: t-020
     milestone: m6
     title: "Deliver and bind all art and audio"
-    status: review
-    owner: worker
-    claimed_by: 20261210T235006999Z-checkmate-chaos-t020-7f9a2c61
-    claimed_at: '2026-12-10T23:50:06.999Z'
-    updated: '2026-12-10T23:52:19.252Z'
+    status: ready
+    updated: '2026-12-11T00:58:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-018, t-019]
@@ -342,6 +339,8 @@ tasks:
       Partial delivery merged in silasfelinus/kind_robots#7094 (reviewer session_01L5NKxcYdhzHhpZETWKbM81, latest-head checks green). Remaining per PR: verify production media, exact derivative dimensions and visual atlas composition.
 
       Kind Robots head 9d84a43546ed0ef664a03dcec1fcd2809227f625 adds a main-only read-only production media workflow using the existing CI credential, signed thumbnail manifest, exact runtime path list, bounded decode and dimension validation, and public atlas evidence. PR fixture validates source restrictions and corrupt/undersized image handling without credentials. No production data changes or visibility changes. Return ready after merge until live delivery, exact workspace derivative sizes and visual atlas composition are verified.
+
+      Kind Robots #7113 merged at 7a9f4ea7f56ce24bb30f48776acf6cb9d15df676; 14 latest-head non-skipped checks including media fixture and contract verifiers passed on d70b3f16c58f176b69428c3fae5aac7329824943. Live production audit now triggered on main. Return ready for production decode, exact workspace derivatives and visual atlas acceptance; no production writes or visibility changes.
   - id: t-021
     milestone: m6
     title: "Full adversarial game and device QA"
