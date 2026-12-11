@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from render_kind_radio_bumpers import MAX_BUMPERS, eligible, render_batch
+from render_kind_radio_bumpers import MAX_BUMPERS, TARGET, eligible, render_batch
 
 
 def bumper(id, **changes):
@@ -47,8 +47,10 @@ class BumperBatchTest(unittest.TestCase):
         self.rows[0]["audioStatus"] = "DONE"
         self.rows[1]["doc"] = {"script": [{"speaker": "ami", "text": "hi"}]}
         receipts = render_batch(self.request, lambda _: None)
-        self.assertEqual(self.posts, list(range(3, 3 + MAX_BUMPERS)))
-        self.assertEqual(len(receipts), MAX_BUMPERS)
+        # Rows 3..35 are eligible; one row is already covered toward TARGET.
+        expected = list(range(3, 36))[:min(MAX_BUMPERS, TARGET - 1)]
+        self.assertEqual(self.posts, expected)
+        self.assertEqual(len(receipts), len(expected))
 
     def test_rechecks_script_before_render(self):
         gets = 0
