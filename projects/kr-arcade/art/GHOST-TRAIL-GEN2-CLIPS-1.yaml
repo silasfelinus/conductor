@@ -1,0 +1,479 @@
+# kr-arcade t-162, Ghost Trail Gen-2 motion round 1 (GEN2-STANDARD.md section 6; CAMPAIGN-BLUEPRINT.md action list).
+# WAN 2.2 A14B first/last-frame clips between key poses approved in GHOST-TRAIL-GEN2-REVIEW.yaml (2026-12-11 PT
+# frame review), the route proven by zuzu-pinball T019-CROC-CLIPS round 3 and Save the Plumber GEN2-PIP-MOTION.
+# Every clip pins two keys that FACE THE SAME WAY AS RENDERED (Kontext ignored the requested facing on about half the
+# ROUND-2 / LEFT-KEYS cells, so a left clip may pair a ROUND-2 key with a LEFT-KEYS key). No frame is ever mirrored:
+# the hilt stays over his anatomical right shoulder in both facings. Walk is two half-cycle clips (contact->passing,
+# passing->contact) played back to back, as the Pip run does. Death and poncho-loss are two chained clips each.
+# atlas_frames is the frame count the blueprint wants cut from that clip (idle 6, walk 8, jump 3, fall 2, throw 4,
+# crouch 2, hit 4, poncho-loss 6, death 8).
+# Not covered here, waiting on GHOST-TRAIL-GEN2-KEYS-3.yaml (no approved key yet): cut/attack in both facings (all 8
+# cut keys carried a second sword), right crouch, right hit, right poncho-loss, right exposed walk, and the enemy
+# tell/attack/dive poses. The foe loops below animate the approved enemy keys in place; enemies may be mirrored.
+# Sequence after render: review every clip frame (on-model, one katana, hilt side stable, white held); matte the
+# white; align foot pivots; pack one atlas per (facing, poncho, action); register in kind_robots
+# utils/arcade/ghostTrail/heroAtlas.ts VERIFIED_HERO_ATLASES. Private motion sources, not delivered game art.
+round: ghost-trail-gen2-clips-1
+project_slug: kr-arcade
+designer: Kind Robots Arcade
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, turning around, morphing, face drift, off-model, outfit
+    change, second sword, extra katana, sword hilt switching shoulders, missing limb, extra limb, extra fingers, duplicated
+    body, text, letters, watermark, photo, 3d render, blur, background scenery, heavy shadow, cropping
+subjects:
+- key: gt2c-left-idle-loop
+  entity: zuzu-animation
+  title: Zuzu idle breathing, facing left (loop)
+  size: 640x640
+  seed: 82401
+  facing: left
+  atlas_action: idle
+  atlas_frames: 6
+  source_image_id: 251904
+  last_image_id: 251904
+  duration: 2
+  loop: true
+  prompt_prose: 'Zuzu the koala ronin in left-facing view on a flat white background. He stands at rest, breathing slowly,
+    his chest rising and falling and the poncho hem swaying slightly, then settles back exactly as he began. He keeps his
+    exact look: a short stocky grey koala with a stern face, the wide straw kasa with its orange band, the rust-brown poncho
+    with orange zigzag trim, the orange neckerchief and sash, dark brown trousers, and one sheathed katana strapped across
+    his back with its hilt above his right shoulder. His body stays centred at one height. Camera and white background do
+    not move. Inked western comic animation.'
+- key: gt2c-left-walk-a
+  entity: zuzu-animation
+  title: 'Zuzu walk, facing left: contact to passing'
+  size: 640x640
+  seed: 82402
+  facing: left
+  atlas_action: walk
+  atlas_frames: 4
+  source_image_id: 251906
+  last_image_id: 288794
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in left-facing view on a flat white background. He walks steadily toward the left:
+    his back foot lifts and swings forward past the planted foot while his arms swing in opposition. He keeps his exact
+    look: a short stocky grey koala with a stern face, the wide straw kasa with its orange band, the rust-brown poncho with
+    orange zigzag trim, the orange neckerchief and sash, dark brown trousers, and one sheathed katana strapped across his
+    back with its hilt above his right shoulder. His body stays centred at one height. Camera and white background do not
+    move. Inked western comic animation.'
+- key: gt2c-left-walk-b
+  entity: zuzu-animation
+  title: 'Zuzu walk, facing left: passing to contact'
+  size: 640x640
+  seed: 82403
+  facing: left
+  atlas_action: walk
+  atlas_frames: 4
+  source_image_id: 288794
+  last_image_id: 251906
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in left-facing view on a flat white background. He walks steadily toward the left:
+    his swinging foot reaches forward and plants heel first while his arms swing in opposition. He keeps his exact look:
+    a short stocky grey koala with a stern face, the wide straw kasa with its orange band, the rust-brown poncho with orange
+    zigzag trim, the orange neckerchief and sash, dark brown trousers, and one sheathed katana strapped across his back
+    with its hilt above his right shoulder. His body stays centred at one height. Camera and white background do not move.
+    Inked western comic animation.'
+- key: gt2c-left-jump
+  entity: zuzu-animation
+  title: Zuzu jump take-off, facing left
+  size: 640x640
+  seed: 82404
+  facing: left
+  atlas_action: jump
+  atlas_frames: 3
+  source_image_id: 288796
+  last_image_id: 251913
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in left-facing view on a flat white background. He springs up out of his low crouch,
+    legs driving him off the ground into the air, arms flung up, the poncho flaring. He keeps his exact look: a short stocky
+    grey koala with a stern face, the wide straw kasa with its orange band, the rust-brown poncho with orange zigzag trim,
+    the orange neckerchief and sash, dark brown trousers, and one sheathed katana strapped across his back with its hilt
+    above his right shoulder. His body stays centred at one height. Camera and white background do not move. Inked western
+    comic animation.'
+- key: gt2c-left-fall
+  entity: zuzu-animation
+  title: Zuzu fall to landing crouch, facing left
+  size: 640x640
+  seed: 82405
+  facing: left
+  atlas_action: fall
+  atlas_frames: 2
+  source_image_id: 251913
+  last_image_id: 288796
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in left-facing view on a flat white background. He drops down out of the air, legs
+    reaching for the ground, and lands into a low crouch, the poncho billowing up. He keeps his exact look: a short stocky
+    grey koala with a stern face, the wide straw kasa with its orange band, the rust-brown poncho with orange zigzag trim,
+    the orange neckerchief and sash, dark brown trousers, and one sheathed katana strapped across his back with its hilt
+    above his right shoulder. His body stays centred at one height. Camera and white background do not move. Inked western
+    comic animation.'
+- key: gt2c-left-throw
+  entity: zuzu-animation
+  title: Zuzu throw, facing left
+  size: 640x640
+  seed: 82406
+  facing: left
+  atlas_action: throw
+  atlas_frames: 4
+  source_image_id: 288802
+  last_image_id: 251918
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in left-facing view on a flat white background. He draws his throwing arm back with
+    a small blade in his paw and flings it hard toward the left, his arm whipping forward and the blade spinning away. He
+    keeps his exact look: a short stocky grey koala with a stern face, the wide straw kasa with its orange band, the rust-brown
+    poncho with orange zigzag trim, the orange neckerchief and sash, dark brown trousers, and one sheathed katana strapped
+    across his back with its hilt above his right shoulder. His body stays centred at one height. Camera and white background
+    do not move. Inked western comic animation.'
+- key: gt2c-left-crouch
+  entity: zuzu-animation
+  title: Zuzu crouch down, facing left
+  size: 640x640
+  seed: 82407
+  facing: left
+  atlas_action: crouch
+  atlas_frames: 2
+  source_image_id: 251904
+  last_image_id: 251924
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in left-facing view on a flat white background. He bends his knees and drops low into
+    a wary crouch, paws resting on his knees. He keeps his exact look: a short stocky grey koala with a stern face, the
+    wide straw kasa with its orange band, the rust-brown poncho with orange zigzag trim, the orange neckerchief and sash,
+    dark brown trousers, and one sheathed katana strapped across his back with its hilt above his right shoulder. His body
+    stays centred at one height. Camera and white background do not move. Inked western comic animation.'
+- key: gt2c-left-hit
+  entity: zuzu-animation
+  title: Zuzu takes a hit, facing left
+  size: 640x640
+  seed: 82408
+  facing: left
+  atlas_action: hit
+  atlas_frames: 4
+  source_image_id: 288791
+  last_image_id: 288812
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in left-facing view on a flat white background. He is struck from the front and jolts
+    backward, flinching, arms thrown up, one foot stumbling back. He keeps his exact look: a short stocky grey koala with
+    a stern face, the wide straw kasa with its orange band, the rust-brown poncho with orange zigzag trim, the orange neckerchief
+    and sash, dark brown trousers, and one sheathed katana strapped across his back with its hilt above his right shoulder.
+    His body stays centred at one height. Camera and white background do not move. Inked western comic animation.'
+- key: gt2c-left-poncho-tear
+  entity: zuzu-animation
+  title: Zuzu poncho torn loose, facing left
+  size: 640x640
+  seed: 82409
+  facing: left
+  atlas_action: poncho-loss
+  atlas_frames: 3
+  source_image_id: 288812
+  last_image_id: 251929
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in left-facing view on a flat white background. Still reeling from the blow, the force
+    rips his poncho loose and it billows up off his shoulders behind him. He keeps his exact look: a short stocky grey koala
+    with a stern face, the wide straw kasa with its orange band, the rust-brown poncho with orange zigzag trim, the orange
+    neckerchief and sash, dark brown trousers, and one sheathed katana strapped across his back with its hilt above his
+    right shoulder. His body stays centred at one height. Camera and white background do not move. Inked western comic animation.'
+- key: gt2c-left-poncho-drop
+  entity: zuzu-animation
+  title: Zuzu poncho and kasa fly off, facing left
+  size: 640x640
+  seed: 82410
+  facing: left
+  atlas_action: poncho-loss
+  atlas_frames: 3
+  source_image_id: 251929
+  last_image_id: 251931
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in left-facing view on a flat white background. The torn poncho and his straw kasa
+    fly off behind him and out of the picture, leaving him standing wary in his dark tunic and orange sash. He keeps his
+    exact look: a short stocky grey koala with a stern face, bare grey head and round fuzzy ears, a plain dark tunic with
+    the orange sash, dark brown trousers, and one sheathed katana strapped across his back with its hilt above his right
+    shoulder. His body stays centred at one height. Camera and white background do not move. Inked western comic animation.'
+- key: gt2c-left-exposed-idle-loop
+  entity: zuzu-animation
+  title: Zuzu exposed idle breathing, facing left (loop)
+  size: 640x640
+  seed: 82411
+  facing: left
+  atlas_action: idle
+  atlas_frames: 6
+  source_image_id: 251931
+  last_image_id: 251931
+  duration: 2
+  loop: true
+  prompt_prose: 'Zuzu the koala ronin in left-facing view on a flat white background. He stands at rest, wary, breathing
+    slowly, his chest rising and falling, then settles back exactly as he began. He keeps his exact look: a short stocky
+    grey koala with a stern face, bare grey head and round fuzzy ears, a plain dark tunic with the orange sash, dark brown
+    trousers, and one sheathed katana strapped across his back with its hilt above his right shoulder. His body stays centred
+    at one height. Camera and white background do not move. Inked western comic animation.'
+- key: gt2c-left-exposed-walk-loop
+  entity: zuzu-animation
+  title: Zuzu exposed walk cycle, facing left (loop)
+  size: 640x640
+  seed: 82412
+  facing: left
+  atlas_action: walk
+  atlas_frames: 8
+  source_image_id: 251932
+  last_image_id: 251932
+  duration: 1
+  loop: true
+  prompt_prose: 'Zuzu the koala ronin in left-facing view on a flat white background. He walks steadily toward the left
+    in place, taking two full steps, legs and arms swinging in opposition, and returns to the same stride he began in. He
+    keeps his exact look: a short stocky grey koala with a stern face, bare grey head and round fuzzy ears, a plain dark
+    tunic with the orange sash, dark brown trousers, and one sheathed katana strapped across his back with its hilt above
+    his right shoulder. His body stays centred at one height. Camera and white background do not move. Inked western comic
+    animation.'
+- key: gt2c-left-death-kneel
+  entity: zuzu-animation
+  title: Zuzu sinks to his knees, facing left
+  size: 640x640
+  seed: 82413
+  facing: left
+  atlas_action: death
+  atlas_frames: 4
+  source_image_id: 251931
+  last_image_id: 251936
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in left-facing view on a flat white background. He staggers, exhausted, and sinks
+    down onto both knees, head bowed, one paw dropping to the ground. He keeps his exact look: a short stocky grey koala
+    with a stern face, bare grey head and round fuzzy ears, a plain dark tunic with the orange sash, dark brown trousers,
+    and one sheathed katana strapped across his back with its hilt above his right shoulder. His body stays centred at one
+    height. Camera and white background do not move. Inked western comic animation.'
+- key: gt2c-left-death-down
+  entity: zuzu-animation
+  title: Zuzu collapses, facing left
+  size: 640x640
+  seed: 82414
+  facing: left
+  atlas_action: death
+  atlas_frames: 4
+  source_image_id: 251936
+  last_image_id: 251938
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in left-facing view on a flat white background. Kneeling and spent, he slumps forward
+    and sags down onto the ground, propped on his forearms, eyes half closed. He keeps his exact look: a short stocky grey
+    koala with a stern face, bare grey head and round fuzzy ears, a plain dark tunic with the orange sash, dark brown trousers,
+    and one sheathed katana strapped across his back with its hilt above his right shoulder. His body stays centred at one
+    height. Camera and white background do not move. Inked western comic animation.'
+- key: gt2c-right-idle-loop
+  entity: zuzu-animation
+  title: Zuzu idle breathing, facing right (loop)
+  size: 640x640
+  seed: 82415
+  facing: right
+  atlas_action: idle
+  atlas_frames: 6
+  source_image_id: 251905
+  last_image_id: 251905
+  duration: 2
+  loop: true
+  prompt_prose: 'Zuzu the koala ronin in right-facing view on a flat white background. He stands at rest, breathing slowly,
+    his chest rising and falling and the poncho hem swaying slightly, then settles back exactly as he began. He keeps his
+    exact look: a short stocky grey koala with a stern face, the wide straw kasa with its orange band, the rust-brown poncho
+    with orange zigzag trim, the orange neckerchief and sash, dark brown trousers, and one sheathed katana strapped across
+    his back with its hilt above his right shoulder. His body stays centred at one height. Camera and white background do
+    not move. Inked western comic animation.'
+- key: gt2c-right-walk-a
+  entity: zuzu-animation
+  title: 'Zuzu walk, facing right: contact to passing'
+  size: 640x640
+  seed: 82416
+  facing: right
+  atlas_action: walk
+  atlas_frames: 4
+  source_image_id: 251908
+  last_image_id: 288795
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in right-facing view on a flat white background. He walks steadily toward the right:
+    his back foot lifts and swings forward past the planted foot while his arms swing in opposition. He keeps his exact
+    look: a short stocky grey koala with a stern face, the wide straw kasa with its orange band, the rust-brown poncho with
+    orange zigzag trim, the orange neckerchief and sash, dark brown trousers, and one sheathed katana strapped across his
+    back with its hilt above his right shoulder. His body stays centred at one height. Camera and white background do not
+    move. Inked western comic animation.'
+- key: gt2c-right-walk-b
+  entity: zuzu-animation
+  title: 'Zuzu walk, facing right: passing to contact'
+  size: 640x640
+  seed: 82417
+  facing: right
+  atlas_action: walk
+  atlas_frames: 4
+  source_image_id: 288795
+  last_image_id: 251908
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in right-facing view on a flat white background. He walks steadily toward the right:
+    his swinging foot reaches forward and plants heel first while his arms swing in opposition. He keeps his exact look:
+    a short stocky grey koala with a stern face, the wide straw kasa with its orange band, the rust-brown poncho with orange
+    zigzag trim, the orange neckerchief and sash, dark brown trousers, and one sheathed katana strapped across his back
+    with its hilt above his right shoulder. His body stays centred at one height. Camera and white background do not move.
+    Inked western comic animation.'
+- key: gt2c-right-jump
+  entity: zuzu-animation
+  title: Zuzu jump take-off, facing right
+  size: 640x640
+  seed: 82418
+  facing: right
+  atlas_action: jump
+  atlas_frames: 3
+  source_image_id: 288797
+  last_image_id: 288798
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in right-facing view on a flat white background. He springs up out of his low wide
+    stance, legs driving him off the ground into the air, one arm flung up, the poncho flaring. He keeps his exact look:
+    a short stocky grey koala with a stern face, the wide straw kasa with its orange band, the rust-brown poncho with orange
+    zigzag trim, the orange neckerchief and sash, dark brown trousers, and one sheathed katana strapped across his back
+    with its hilt above his right shoulder. His body stays centred at one height. Camera and white background do not move.
+    Inked western comic animation.'
+- key: gt2c-right-fall
+  entity: zuzu-animation
+  title: Zuzu fall, facing right
+  size: 640x640
+  seed: 82419
+  facing: right
+  atlas_action: fall
+  atlas_frames: 2
+  source_image_id: 288798
+  last_image_id: 251914
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in right-facing view on a flat white background. At the top of his jump he starts
+    to drop, arms spreading wide for balance and knees tucking up, the poncho billowing upward. He keeps his exact look:
+    a short stocky grey koala with a stern face, the wide straw kasa with its orange band, the rust-brown poncho with orange
+    zigzag trim, the orange neckerchief and sash, dark brown trousers, and one sheathed katana strapped across his back
+    with its hilt above his right shoulder. His body stays centred at one height. Camera and white background do not move.
+    Inked western comic animation.'
+- key: gt2c-right-throw
+  entity: zuzu-animation
+  title: Zuzu throw, facing right
+  size: 640x640
+  seed: 82420
+  facing: right
+  atlas_action: throw
+  atlas_frames: 4
+  source_image_id: 251905
+  last_image_id: 288804
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in right-facing view on a flat white background. He snaps his throwing arm back with
+    a small blade in his paw, then flings it hard toward the right, his arm whipping forward and the blade spinning away.
+    He keeps his exact look: a short stocky grey koala with a stern face, the wide straw kasa with its orange band, the
+    rust-brown poncho with orange zigzag trim, the orange neckerchief and sash, dark brown trousers, and one sheathed katana
+    strapped across his back with its hilt above his right shoulder. His body stays centred at one height. Camera and white
+    background do not move. Inked western comic animation.'
+- key: gt2c-right-exposed-idle-loop
+  entity: zuzu-animation
+  title: Zuzu exposed idle breathing, facing right (loop)
+  size: 640x640
+  seed: 82421
+  facing: right
+  atlas_action: idle
+  atlas_frames: 6
+  source_image_id: 251930
+  last_image_id: 251930
+  duration: 2
+  loop: true
+  prompt_prose: 'Zuzu the koala ronin in right-facing view on a flat white background. He stands at rest, wary, breathing
+    slowly, his chest rising and falling, then settles back exactly as he began. He keeps his exact look: a short stocky
+    grey koala with a stern face, bare grey head and round fuzzy ears, a plain dark tunic with the orange sash, dark brown
+    trousers, and one sheathed katana strapped across his back with its hilt above his right shoulder. His body stays centred
+    at one height. Camera and white background do not move. Inked western comic animation.'
+- key: gt2c-right-death-kneel
+  entity: zuzu-animation
+  title: Zuzu sinks to his knees, facing right
+  size: 640x640
+  seed: 82422
+  facing: right
+  atlas_action: death
+  atlas_frames: 4
+  source_image_id: 251930
+  last_image_id: 251937
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in right-facing view on a flat white background. He staggers, exhausted, and sinks
+    down onto both knees, head bowed, both paws dropping to the ground. He keeps his exact look: a short stocky grey koala
+    with a stern face, bare grey head and round fuzzy ears, a plain dark tunic with the orange sash, dark brown trousers,
+    and one sheathed katana strapped across his back with its hilt above his right shoulder. His body stays centred at one
+    height. Camera and white background do not move. Inked western comic animation.'
+- key: gt2c-right-death-down
+  entity: zuzu-animation
+  title: Zuzu collapses, facing right
+  size: 640x640
+  seed: 82423
+  facing: right
+  atlas_action: death
+  atlas_frames: 4
+  source_image_id: 251937
+  last_image_id: 251939
+  duration: 1
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin in right-facing view on a flat white background. Kneeling and spent, he slumps forward
+    and lies down flat on his front on the ground, head resting on his folded paws. He keeps his exact look: a short stocky
+    grey koala with a stern face, bare grey head and round fuzzy ears, a plain dark tunic with the orange sash, dark brown
+    trousers, and one sheathed katana strapped across his back with its hilt above his right shoulder. His body stays centred
+    at one height. Camera and white background do not move. Inked western comic animation.'
+- key: gt2c-foe-bone-coyote-prowl-loop
+  entity: foe-animation
+  title: Bone coyote prowl, facing left (loop)
+  size: 640x640
+  seed: 82451
+  facing: left
+  source_image_id: 251956
+  last_image_id: 251956
+  duration: 2
+  loop: true
+  prompt_prose: A spectral skeleton coyote in a battered cowboy hat and red bandana prowls in place in left-facing side
+    view on a flat white background, head low, shoulder blades rolling and paws lifting in a slow stalking gait, its flaming
+    tail flickering, and returns to the same stance it began in. Camera and white background do not move. Inked western
+    comic animation.
+- key: gt2c-foe-grave-ghost-float-loop
+  entity: foe-animation
+  title: Grave ghost hover, facing left (loop)
+  size: 640x640
+  seed: 82452
+  facing: left
+  source_image_id: 252159
+  last_image_id: 252159
+  duration: 2
+  loop: true
+  prompt_prose: A hooded grave ghost with an empty dark hood, two cyan pinpoint eyes and long bony claws hovers in place
+    facing left on a flat white background, its ragged shroud rippling and trailing wisps of dust, its claws flexing, the
+    lantern swaying gently, and drifts back to the same pose it began in. Camera and white background do not move. Inked
+    western comic animation.
+- key: gt2c-foe-gunslinger-aim-loop
+  entity: foe-animation
+  title: Skeleton gunslinger aiming, facing left (loop)
+  size: 640x640
+  seed: 82453
+  facing: left
+  source_image_id: 252078
+  last_image_id: 252078
+  duration: 2
+  loop: true
+  prompt_prose: A skeleton gunslinger in a long coat and cowboy hat stands aiming his revolver toward the left on a flat
+    white background, his coat tails stirring, his skull tilting as he steadies his aim and the faint cyan glow at the muzzle
+    pulsing, then settles back to the same pose he began in. Camera and white background do not move. Inked western comic
+    animation.

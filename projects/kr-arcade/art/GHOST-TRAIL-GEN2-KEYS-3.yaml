@@ -1,0 +1,433 @@
+# kr-arcade t-162, Ghost Trail Gen-2 key poses round 3: the gaps GHOST-TRAIL-GEN2-REVIEW.yaml (2026-12-11 PT) left.
+# Lessons from ROUND-2 / LEFT-KEYS: (1) Kontext re-posing the FRONT-view 242395 ignored "facing right/left" on about
+# half the cells, so every Zuzu cell here edits an approved key that already faces the wanted way (right: 251905 intact,
+# 251930 exposed; left: 251904) and asks Kontext to keep that facing. (2) All eight cut keys came back with a drawn
+# katana PLUS a sheathed one, because the prompt asked to keep the sheathed katana; the cut cells here say the one
+# katana is drawn and the scabbard on his back is empty. Hilt over his anatomical right shoulder; never mirrored.
+# Enemies: the storm crow cells clean up 252160 (frame border, lantern) into a flying key and a dive; the coyote, ghost
+# and gunslinger get the tell/attack (or walk/fire) poses foeArt.ts needs. Enemies face left and may be mirrored.
+# Review these, then add their WAN clips (cut, right crouch/hit/poncho-loss/exposed walk, foe tell/attack) as
+# GHOST-TRAIL-GEN2-CLIPS-2.yaml. Two seeds per pose. Private.
+round: ghost-trail-gen2-keys-3
+project_slug: kr-arcade
+designer: Kind Robots Arcade
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext-poses
+  label: Flux Kontext dev (fp8), re-posed from same-facing approved keys
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: gt2k3-zuzu-right-cut-ready-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right-facing cut ready (katana drawn, raised) (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82501
+  source_image_id: 251905
+  prompt_prose: 'Show him having just drawn his katana: knees bent in a ready stance, the blade raised high over his front
+    shoulder, pointing back, eyes narrowed. Keep him facing the same way as in the picture, at the same camera distance
+    and scale. Keep the same koala character, the same stern face, the same short stocky build, the rust-brown poncho with
+    the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief and sash and the dark brown
+    trousers. He holds his one katana, now drawn, in both paws; its black scabbard stays strapped across his back, empty,
+    its open mouth above his right shoulder. Keep the plain white background all around him with a wide white margin, his
+    whole body in view, and the same inked western comic art style.'
+- key: gt2k3-zuzu-right-cut-ready-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right-facing cut ready (katana drawn, raised) (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82502
+  source_image_id: 251905
+  prompt_prose: 'Show him having just drawn his katana: knees bent in a ready stance, the blade raised high over his front
+    shoulder, pointing back, eyes narrowed. Keep him facing the same way as in the picture, at the same camera distance
+    and scale. Keep the same koala character, the same stern face, the same short stocky build, the rust-brown poncho with
+    the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief and sash and the dark brown
+    trousers. He holds his one katana, now drawn, in both paws; its black scabbard stays strapped across his back, empty,
+    its open mouth above his right shoulder. Keep the plain white background all around him with a wide white margin, his
+    whole body in view, and the same inked western comic art style.'
+- key: gt2k3-zuzu-right-cut-slash-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right-facing cut slash (follow-through) (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82503
+  source_image_id: 251905
+  prompt_prose: 'Show him at the end of a fierce slash: lunging forward, front knee bent, the blade swept down and out in
+    front of him at waist height, the poncho flaring. Keep him facing the same way as in the picture, at the same camera
+    distance and scale. Keep the same koala character, the same stern face, the same short stocky build, the rust-brown
+    poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief and sash and the
+    dark brown trousers. He holds his one katana, now drawn, in both paws; its black scabbard stays strapped across his
+    back, empty, its open mouth above his right shoulder. Keep the plain white background all around him with a wide white
+    margin, his whole body in view, and the same inked western comic art style.'
+- key: gt2k3-zuzu-right-cut-slash-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right-facing cut slash (follow-through) (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82504
+  source_image_id: 251905
+  prompt_prose: 'Show him at the end of a fierce slash: lunging forward, front knee bent, the blade swept down and out in
+    front of him at waist height, the poncho flaring. Keep him facing the same way as in the picture, at the same camera
+    distance and scale. Keep the same koala character, the same stern face, the same short stocky build, the rust-brown
+    poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief and sash and the
+    dark brown trousers. He holds his one katana, now drawn, in both paws; its black scabbard stays strapped across his
+    back, empty, its open mouth above his right shoulder. Keep the plain white background all around him with a wide white
+    margin, his whole body in view, and the same inked western comic art style.'
+- key: gt2k3-zuzu-right-crouch-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right-facing crouch (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82505
+  source_image_id: 251905
+  prompt_prose: Show him dropped low into a wary crouch, knees deeply bent, paws resting on his knees, head level, watchful.
+    Keep him facing the same way as in the picture, at the same camera distance and scale. Keep the same koala character,
+    the same stern face, the same short stocky build, the rust-brown poncho with the orange zigzag trim, the wide straw
+    kasa with the orange band, the orange neckerchief and sash and the dark brown trousers. Keep the one sheathed katana
+    strapped across his back exactly where it is, its hilt above his right shoulder. Keep the plain white background all
+    around him with a wide white margin, his whole body in view, and the same inked western comic art style.
+- key: gt2k3-zuzu-right-crouch-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right-facing crouch (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82506
+  source_image_id: 251905
+  prompt_prose: Show him dropped low into a wary crouch, knees deeply bent, paws resting on his knees, head level, watchful.
+    Keep him facing the same way as in the picture, at the same camera distance and scale. Keep the same koala character,
+    the same stern face, the same short stocky build, the rust-brown poncho with the orange zigzag trim, the wide straw
+    kasa with the orange band, the orange neckerchief and sash and the dark brown trousers. Keep the one sheathed katana
+    strapped across his back exactly where it is, its hilt above his right shoulder. Keep the plain white background all
+    around him with a wide white margin, his whole body in view, and the same inked western comic art style.
+- key: gt2k3-zuzu-right-hit-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right-facing hit recoil (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82507
+  source_image_id: 251905
+  prompt_prose: 'Show him jolted backward by a blow from the front: flinching, leaning back, arms thrown up, one foot stumbling
+    behind him. Keep him facing the same way as in the picture, at the same camera distance and scale. Keep the same koala
+    character, the same stern face, the same short stocky build, the rust-brown poncho with the orange zigzag trim, the
+    wide straw kasa with the orange band, the orange neckerchief and sash and the dark brown trousers. Keep the one sheathed
+    katana strapped across his back exactly where it is, its hilt above his right shoulder. Keep the plain white background
+    all around him with a wide white margin, his whole body in view, and the same inked western comic art style.'
+- key: gt2k3-zuzu-right-hit-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right-facing hit recoil (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82508
+  source_image_id: 251905
+  prompt_prose: 'Show him jolted backward by a blow from the front: flinching, leaning back, arms thrown up, one foot stumbling
+    behind him. Keep him facing the same way as in the picture, at the same camera distance and scale. Keep the same koala
+    character, the same stern face, the same short stocky build, the rust-brown poncho with the orange zigzag trim, the
+    wide straw kasa with the orange band, the orange neckerchief and sash and the dark brown trousers. Keep the one sheathed
+    katana strapped across his back exactly where it is, its hilt above his right shoulder. Keep the plain white background
+    all around him with a wide white margin, his whole body in view, and the same inked western comic art style.'
+- key: gt2k3-zuzu-right-poncho-tear-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right-facing poncho torn loose (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82509
+  source_image_id: 251905
+  prompt_prose: Show him reeling from a blow while his poncho rips loose and billows up off his shoulders behind him, the
+    straw kasa tipping off the back of his head. Keep him facing the same way as in the picture, at the same camera distance
+    and scale. Keep the same koala character, the same stern face, the same short stocky build, the rust-brown poncho with
+    the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief and sash and the dark brown
+    trousers. Keep the one sheathed katana strapped across his back exactly where it is, its hilt above his right shoulder.
+    Keep the plain white background all around him with a wide white margin, his whole body in view, and the same inked
+    western comic art style.
+- key: gt2k3-zuzu-right-poncho-tear-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right-facing poncho torn loose (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82510
+  source_image_id: 251905
+  prompt_prose: Show him reeling from a blow while his poncho rips loose and billows up off his shoulders behind him, the
+    straw kasa tipping off the back of his head. Keep him facing the same way as in the picture, at the same camera distance
+    and scale. Keep the same koala character, the same stern face, the same short stocky build, the rust-brown poncho with
+    the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief and sash and the dark brown
+    trousers. Keep the one sheathed katana strapped across his back exactly where it is, its hilt above his right shoulder.
+    Keep the plain white background all around him with a wide white margin, his whole body in view, and the same inked
+    western comic art style.
+- key: gt2k3-zuzu-right-exposed-walk-contact-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right-facing exposed walk contact (seed 1)'
+  set: exposed
+  size: 1024x1024
+  seed: 82511
+  source_image_id: 251930
+  prompt_prose: 'Show him walking forward mid-stride: front heel striking the ground, back foot pushing off on its toes,
+    arms swinging in opposition, wary. Keep him facing the same way as in the picture, at the same camera distance and scale.
+    Keep the same koala character, the same stern face, the same short stocky build, his bare grey head and round fuzzy
+    ears, the plain dark tunic with the orange sash and the dark brown trousers. Keep the one sheathed katana strapped across
+    his back exactly where it is, its hilt above his right shoulder. Keep the plain white background all around him with
+    a wide white margin, his whole body in view, and the same inked western comic art style.'
+- key: gt2k3-zuzu-right-exposed-walk-contact-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right-facing exposed walk contact (seed 2)'
+  set: exposed
+  size: 1024x1024
+  seed: 82512
+  source_image_id: 251930
+  prompt_prose: 'Show him walking forward mid-stride: front heel striking the ground, back foot pushing off on its toes,
+    arms swinging in opposition, wary. Keep him facing the same way as in the picture, at the same camera distance and scale.
+    Keep the same koala character, the same stern face, the same short stocky build, his bare grey head and round fuzzy
+    ears, the plain dark tunic with the orange sash and the dark brown trousers. Keep the one sheathed katana strapped across
+    his back exactly where it is, its hilt above his right shoulder. Keep the plain white background all around him with
+    a wide white margin, his whole body in view, and the same inked western comic art style.'
+- key: gt2k3-zuzu-left-cut-ready-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: left-facing cut ready (katana drawn, raised) (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82513
+  source_image_id: 251904
+  prompt_prose: 'Show him having just drawn his katana: knees bent in a ready stance, the blade raised high over his front
+    shoulder, pointing back, eyes narrowed. Keep him facing the same way as in the picture, at the same camera distance
+    and scale. Keep the same koala character, the same stern face, the same short stocky build, the rust-brown poncho with
+    the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief and sash and the dark brown
+    trousers. He holds his one katana, now drawn, in both paws; its black scabbard stays strapped across his back, empty,
+    its open mouth above his right shoulder. Keep the plain white background all around him with a wide white margin, his
+    whole body in view, and the same inked western comic art style.'
+- key: gt2k3-zuzu-left-cut-ready-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: left-facing cut ready (katana drawn, raised) (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82514
+  source_image_id: 251904
+  prompt_prose: 'Show him having just drawn his katana: knees bent in a ready stance, the blade raised high over his front
+    shoulder, pointing back, eyes narrowed. Keep him facing the same way as in the picture, at the same camera distance
+    and scale. Keep the same koala character, the same stern face, the same short stocky build, the rust-brown poncho with
+    the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief and sash and the dark brown
+    trousers. He holds his one katana, now drawn, in both paws; its black scabbard stays strapped across his back, empty,
+    its open mouth above his right shoulder. Keep the plain white background all around him with a wide white margin, his
+    whole body in view, and the same inked western comic art style.'
+- key: gt2k3-zuzu-left-cut-slash-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: left-facing cut slash (follow-through) (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 82515
+  source_image_id: 251904
+  prompt_prose: 'Show him at the end of a fierce slash: lunging forward, front knee bent, the blade swept down and out in
+    front of him at waist height, the poncho flaring. Keep him facing the same way as in the picture, at the same camera
+    distance and scale. Keep the same koala character, the same stern face, the same short stocky build, the rust-brown
+    poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief and sash and the
+    dark brown trousers. He holds his one katana, now drawn, in both paws; its black scabbard stays strapped across his
+    back, empty, its open mouth above his right shoulder. Keep the plain white background all around him with a wide white
+    margin, his whole body in view, and the same inked western comic art style.'
+- key: gt2k3-zuzu-left-cut-slash-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: left-facing cut slash (follow-through) (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 82516
+  source_image_id: 251904
+  prompt_prose: 'Show him at the end of a fierce slash: lunging forward, front knee bent, the blade swept down and out in
+    front of him at waist height, the poncho flaring. Keep him facing the same way as in the picture, at the same camera
+    distance and scale. Keep the same koala character, the same stern face, the same short stocky build, the rust-brown
+    poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief and sash and the
+    dark brown trousers. He holds his one katana, now drawn, in both paws; its black scabbard stays strapped across his
+    back, empty, its open mouth above his right shoulder. Keep the plain white background all around him with a wide white
+    margin, his whole body in view, and the same inked western comic art style.'
+- key: gt2k3-foe-storm-crow-fly-1
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: storm crow, wings spread, clean (seed 1)'
+  size: 1024x1024
+  seed: 82551
+  source_image_id: 252160
+  prompt_prose: Remove the black frame around the picture and the lantern. Keep the same large ragged black storm crow facing
+    left with its wings spread mid-flap, the cyan sparks on its feather edges, the bright amber eye and curled talons. One
+    single figure on a plain white background with a wide white margin on every side, its whole body in view, in the same
+    inked comic art style.
+- key: gt2k3-foe-storm-crow-fly-2
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: storm crow, wings spread, clean (seed 2)'
+  size: 1024x1024
+  seed: 82552
+  source_image_id: 252160
+  prompt_prose: Remove the black frame around the picture and the lantern. Keep the same large ragged black storm crow facing
+    left with its wings spread mid-flap, the cyan sparks on its feather edges, the bright amber eye and curled talons. One
+    single figure on a plain white background with a wide white margin on every side, its whole body in view, in the same
+    inked comic art style.
+- key: gt2k3-foe-storm-crow-dive-1
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: storm crow diving (seed 1)'
+  size: 1024x1024
+  seed: 82553
+  source_image_id: 252160
+  prompt_prose: Remove the black frame around the picture and the lantern. Show the same large ragged black storm crow diving
+    steeply down toward the left, wings swept back, talons thrust forward, beak open, the cyan sparks on its feather edges
+    and the bright amber eye unchanged. One single figure on a plain white background with a wide white margin on every
+    side, its whole body in view, in the same inked comic art style.
+- key: gt2k3-foe-storm-crow-dive-2
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: storm crow diving (seed 2)'
+  size: 1024x1024
+  seed: 82554
+  source_image_id: 252160
+  prompt_prose: Remove the black frame around the picture and the lantern. Show the same large ragged black storm crow diving
+    steeply down toward the left, wings swept back, talons thrust forward, beak open, the cyan sparks on its feather edges
+    and the bright amber eye unchanged. One single figure on a plain white background with a wide white margin on every
+    side, its whole body in view, in the same inked comic art style.
+- key: gt2k3-foe-bone-coyote-tell-1
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: bone coyote tell (crouched to pounce) (seed 1)'
+  size: 1024x1024
+  seed: 82555
+  source_image_id: 251956
+  prompt_prose: Show the same skeleton coyote facing left crouched low to pounce, hindquarters raised, jaws parted, its
+    flaming tail flared high. Keep its battered cowboy hat, red bandana and bone colours. One single figure on a plain white
+    background with a wide white margin on every side, its whole body in view, in the same inked comic art style.
+- key: gt2k3-foe-bone-coyote-tell-2
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: bone coyote tell (crouched to pounce) (seed 2)'
+  size: 1024x1024
+  seed: 82556
+  source_image_id: 251956
+  prompt_prose: Show the same skeleton coyote facing left crouched low to pounce, hindquarters raised, jaws parted, its
+    flaming tail flared high. Keep its battered cowboy hat, red bandana and bone colours. One single figure on a plain white
+    background with a wide white margin on every side, its whole body in view, in the same inked comic art style.
+- key: gt2k3-foe-bone-coyote-attack-1
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: bone coyote attack (lunge) (seed 1)'
+  size: 1024x1024
+  seed: 82557
+  source_image_id: 251956
+  prompt_prose: Show the same skeleton coyote facing left in mid-leap, lunging forward with jaws wide open and forelegs
+    stretched out, its flaming tail streaming behind. Keep its battered cowboy hat, red bandana and bone colours. One single
+    figure on a plain white background with a wide white margin on every side, its whole body in view, in the same inked
+    comic art style.
+- key: gt2k3-foe-bone-coyote-attack-2
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: bone coyote attack (lunge) (seed 2)'
+  size: 1024x1024
+  seed: 82558
+  source_image_id: 251956
+  prompt_prose: Show the same skeleton coyote facing left in mid-leap, lunging forward with jaws wide open and forelegs
+    stretched out, its flaming tail streaming behind. Keep its battered cowboy hat, red bandana and bone colours. One single
+    figure on a plain white background with a wide white margin on every side, its whole body in view, in the same inked
+    comic art style.
+- key: gt2k3-foe-grave-ghost-tell-1
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: grave ghost tell (rearing up) (seed 1)'
+  size: 1024x1024
+  seed: 82559
+  source_image_id: 252159
+  prompt_prose: Show the same hooded grave ghost facing left rearing up and back, both long bony claws raised high, its
+    cyan eyes blazing in the empty hood, the lantern swinging. Keep its ragged dark shroud trailing into wisps of dust.
+    One single figure on a plain white background with a wide white margin on every side, its whole body in view, in the
+    same inked comic art style.
+- key: gt2k3-foe-grave-ghost-tell-2
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: grave ghost tell (rearing up) (seed 2)'
+  size: 1024x1024
+  seed: 82560
+  source_image_id: 252159
+  prompt_prose: Show the same hooded grave ghost facing left rearing up and back, both long bony claws raised high, its
+    cyan eyes blazing in the empty hood, the lantern swinging. Keep its ragged dark shroud trailing into wisps of dust.
+    One single figure on a plain white background with a wide white margin on every side, its whole body in view, in the
+    same inked comic art style.
+- key: gt2k3-foe-grave-ghost-attack-1
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: grave ghost attack (clawing lunge) (seed 1)'
+  size: 1024x1024
+  seed: 82561
+  source_image_id: 252159
+  prompt_prose: Show the same hooded grave ghost facing left lunging forward, both long bony claws slashing out in front
+    of it, its shroud streaming behind, its cyan eyes blazing in the empty hood. Keep the lantern in its other hand. One
+    single figure on a plain white background with a wide white margin on every side, its whole body in view, in the same
+    inked comic art style.
+- key: gt2k3-foe-grave-ghost-attack-2
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: grave ghost attack (clawing lunge) (seed 2)'
+  size: 1024x1024
+  seed: 82562
+  source_image_id: 252159
+  prompt_prose: Show the same hooded grave ghost facing left lunging forward, both long bony claws slashing out in front
+    of it, its shroud streaming behind, its cyan eyes blazing in the empty hood. Keep the lantern in its other hand. One
+    single figure on a plain white background with a wide white margin on every side, its whole body in view, in the same
+    inked comic art style.
+- key: gt2k3-foe-gunslinger-walk-1
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: skeleton gunslinger walking, holstered (seed 1)'
+  size: 1024x1024
+  seed: 82563
+  source_image_id: 252078
+  prompt_prose: Show the same skeleton gunslinger facing left walking forward mid-stride, his revolver holstered at his
+    hip, one bony hand resting on the grip, coat tails swinging. Keep his long dark coat, cowboy hat and boots. One single
+    figure on a plain white background with a wide white margin on every side, its whole body in view, in the same inked
+    comic art style.
+- key: gt2k3-foe-gunslinger-walk-2
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: skeleton gunslinger walking, holstered (seed 2)'
+  size: 1024x1024
+  seed: 82564
+  source_image_id: 252078
+  prompt_prose: Show the same skeleton gunslinger facing left walking forward mid-stride, his revolver holstered at his
+    hip, one bony hand resting on the grip, coat tails swinging. Keep his long dark coat, cowboy hat and boots. One single
+    figure on a plain white background with a wide white margin on every side, its whole body in view, in the same inked
+    comic art style.
+- key: gt2k3-foe-gunslinger-fire-1
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: skeleton gunslinger firing (seed 1)'
+  size: 1024x1024
+  seed: 82565
+  source_image_id: 252078
+  prompt_prose: Show the same skeleton gunslinger facing left firing his revolver toward the left, his arm kicking up with
+    the recoil, a bright cyan muzzle flash at the barrel. Keep his long dark coat, cowboy hat and boots. One single figure
+    on a plain white background with a wide white margin on every side, its whole body in view, in the same inked comic
+    art style.
+- key: gt2k3-foe-gunslinger-fire-2
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Ghost Trail foe key: skeleton gunslinger firing (seed 2)'
+  size: 1024x1024
+  seed: 82566
+  source_image_id: 252078
+  prompt_prose: Show the same skeleton gunslinger facing left firing his revolver toward the left, his arm kicking up with
+    the recoil, a bright cyan muzzle flash at the barrel. Keep his long dark coat, cowboy hat and boots. One single figure
+    on a plain white background with a wide white margin on every side, its whole body in view, in the same inked comic
+    art style.
