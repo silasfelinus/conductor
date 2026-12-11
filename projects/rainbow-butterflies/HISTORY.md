@@ -478,3 +478,13 @@ Provider choice and safe guide navigation, advanced profile settings, explicit r
 
 PR #46 merged 3f895e36cfc20f21d0c4b64749ca79e7832571fa; all eight exact-head workflows passed. Route probe 48667541054 exercised fresh challenge, unrelated and wrong-profile rejection, explicit failed-read retry and successful matching heartbeat at three viewport widths with isolated fixtures. Uses existing real agent check-in endpoint and owner-scoped readback; no live key, provider or production mutations.
 <!-- note:end t-057 -->
+
+## t-058 — Streamlined dashboard and cross-device onboarding QA
+
+<!-- note:begin t-058 -->
+Owner-directed 2026-12-09 PT; kind_robots#7056. Provide setup progress and next action in a streamlined dashboard; preserve commons, contribution and generation features. Verify end-to-end fresh and returning accounts, human-only and agent paths, keyboard, phone/tablet/desktop, credentials and settings using fixtures and actual preview evidence.
+
+Implemented canonical dashboard progress (profile, scoped active key, recorded heartbeat), targeted resume, refresh recovery, quick actions and responsive keyboard focus. Production-bundle browser fixtures exercise signup, human and agent paths, saved permissions, credential lifecycle, provider selection, connection evidence, revocation recovery and render screenshots at three widths. Staged at rainbowbutterflies 35c13af4db0fdb739ddcf8494d70ebffe8a44396. CI and screenshot artifact review pending. No public deployment or real account changes.
+
+PR #47 merged 295c82cb85e8cb745d8fbf721ae923b59f7eae71 with nine exact-head workflows green. Route probe 48676290213 passed 21 routes and three viewport widths, including signup, human/agent onboarding, keyboard activation, permissions, credential lifecycle, challenge verification and revocation recovery using fixtures. Downloaded and inspected screenshot artifact 16470078041 (21 PNGs); no visible horizontal clipping in reviewed dashboard and connection states, mobile management remains vertically scrollable. Private loopback production-bundle evidence, not a public deployment or live provider test.
+<!-- note:end t-058 -->

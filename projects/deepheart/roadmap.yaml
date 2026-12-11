@@ -764,7 +764,7 @@ tasks:
   - id: t-047
     milestone: m8
     title: "Interesting-choices pass: gear renown vs burn, ripening monsters, 15-card cap, trading rooms, King timing"
-    status: review
+    status: claimed
     stakes: reversible
     passes: 0
     depends_on: [t-039, t-040]
@@ -821,10 +821,12 @@ tasks:
       KR #7115 merged d8c697b6dc0339fff2b0cefa5c1218feab4af8ad at exact head ff4390c1c5b0a1b47f898fe723b63fc8aa758600, 21 successful checks including prune and security, one skipped autofix; branch absent. Matrix 48681541116 (1680 matches): A/B/C/D all-field max win 82.92/72.92/76.25/75%, gear 47.5/60.42/76.25/54.17%, dead combat 18.38/15.71/16.21/17.97%, King 52.62/55.48/55/49.76%, margin .439/.466/.450/.443. Competitive-only max 74.375/59.375/66.875/62.5%, gear 26.25/44.375/66.875/33.75%, margin .265/.263/.304/.268, dead combat 14.93/11.39/9.89/14.03%, meaningful 98.81/99.08/99.96/98.91%. Small discount did not materially improve balance. Keep original targets; next isolate score-leader advantage in actual format A, rather than more tiny price changes. No deployment verified.
 
       KR worker/deepheart-t047-72c1f9a4 head 8ba5718014f792eb38dc77297a92aa61802980cf gives the lowest-renown crew at least four points behind two gold and two guard at the actual start of its turn, once per turn, with a visible table status. No renown awarded; older snapshot and projection shapes unchanged. Regressions cover threshold, ties, legacy, payment resources and ordinary actions with crew passives. This is a more direct anti-snowball experiment after the marginal merchant price pass. Full CI and matrix pending; partial t-047.
-    updated: '2026-12-11T01:00:00Z'
+
+      KR #7119 merged bd9240ad1df9d240c51d80a80a6d2861ec5cf91e, exact head 177869d834f0ee9971f2fdce09985e4fad4ad561, 21 successful checks including prune and security and one skipped autofix. Matrix 48688047212: all-field A/B/C/D max win 79.17/73.75/82.92/74.58%, gear 60/73.75/82.92/62.92%, dead combat 16.31/13.54/12.22/15.14%, King 55.48/56.90/58.57/55.24%, margins .363/.364/.382/.355. Competitive-only max 68.75/61.875/75.625/62.5%, gear 44.375/61.875/75.625/52.5%, margins .206/.206/.252/.205, dead combat 13.63/9.77/7.86/11.38%, lead changes 3.23/3.34/3.365/3.41. Supplies materially improve closeness and choices; strategy spread remains too high. Continue actual format A tuning, preserve original targets. No deployment verified.
+    updated: '2026-12-11T02:39:00Z'
     owner: worker
-    claimed_by: 20261211T005700Z-deepheart-t047-72c1f9a4
-    claimed_at: '2026-12-11T00:57:00Z'
+    claimed_by: 20261211T023900Z-deepheart-t047-f193a2e6
+    claimed_at: '2026-12-11T02:39:00Z'
 
   - id: t-048
     milestone: m8

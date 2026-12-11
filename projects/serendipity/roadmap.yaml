@@ -160,11 +160,11 @@ tasks:
 - id: t-019
   milestone: m8
   title: "Implement authenticated private task workflows"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261211-serendipity-t019-6df028
   claimed_at: '2026-12-11T02:37:46.912Z'
-  updated: '2026-12-11T02:37:46.912Z'
+  updated: '2026-12-11T02:39:35.222Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -178,6 +178,8 @@ tasks:
     Partial implementation: JWT-only account-owned bounded Todo read endpoint, no admin-wide access or delegated/service keys, explicit private/no-store, source contract checks and documentation. Kind Robots commit a1348171c5c830afe3fc13a3861c86a073921e65. CI pending. Native session binding, private transcript isolation and confirmed idempotent writes remain; return to ready after merge.
 
     Kind Robots PR #7118 merged at 3e48c37221884ad45edaa854da8767d6c13bed05; all required exact-head checks passed, conditional autofix skipped. Private JWT-only agent queue retrieval with Worker priority order delivered. Owner clarification merged via Conductor #8666. Native account binding, private response isolation and confirmed idempotent work order creation remain.
+
+    Partial implementation: native Windows account-bound private agent queue reads, fixed HTTPS endpoint, in-memory JWT, exact read-intent routing without relay publication, generic spoken acknowledgement, disconnect and mismatch handling, mocked protocol tests. Voice commit 8a9813d5a709ad79fc5503e3fdb228cfa3e20b5d. CI pending; durable work-order creation, batch/deduplication and confirmation remain. Return to ready after green merge.
 
 - id: t-020
   milestone: m8

@@ -1,8 +1,0 @@
-version: 1
-project: kr-arcade
-task: t-155
-operation: review
-session: 20261211T024000Z-kr-arcade-t155-audio-audit-25be81
-updated: '2026-12-11T02:42:00Z'
-note: >-
-  KR worker/kr-arcade-t155-audio-audit-25be81 at 4805c2e211f4e7270e3b7d58483c6b979800dc28 adds a read-only trusted-main receipt audit patterned on the existing Checkmate media workflow. Reads existing cue queue, matches completed job and ArtImage IDs/designer, validates audio via ffprobe and full ffmpeg decode, records hash and public availability. No enqueue, publish, credential changes, raw audio artifacts or activation. PR fixtures and main production read evidence required; actual reviewed cue ingestion still remains.

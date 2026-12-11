@@ -2493,16 +2493,18 @@ tasks:
   - id: t-155
     milestone: m8
     title: "ACE arcade soundtrack generation: ingest a completed track and verify cabinet playback integration"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261211T024000Z-kr-arcade-t155-audio-audit-25be81
     claimed_at: '2026-12-11T02:40:00Z'
-    updated: '2026-12-11T02:40:00Z'
+    updated: '2026-12-11T02:42:00Z'
     passes: 0
     stakes: reversible
     approved_by_human: true
     note: |-
       ACE-Step soundtrack: Silas authorized internal generation without per-cue approval 2026-10-19. #5663 merged 989b6f37 all-green, admin enqueue is deduplicated and no longer requires retired approval/env/relay gates. Rainbow jobs 40796–40816 historical, do not duplicate. Remaining: ingest an actual completed track, activate its cue and verify playback integration through review and applicable automated tests. Audible production playback is a nonblocking post-roadmap observation; no automatic deploy. Earlier detail T155-HISTORY.md. Full prior note: ROADMAP-HISTORY-2026-11-26.md#t-155.
+
+      KR worker/kr-arcade-t155-audio-audit-25be81 at 4805c2e211f4e7270e3b7d58483c6b979800dc28 adds a read-only trusted-main receipt audit patterned on the existing Checkmate media workflow. Reads existing cue queue, matches completed job and ArtImage IDs/designer, validates audio via ffprobe and full ffmpeg decode, records hash and public availability. No enqueue, publish, credential changes, raw audio artifacts or activation. PR fixtures and main production read evidence required; actual reviewed cue ingestion still remains.
     implementation_pr: 'silasfelinus/kind_robots#5663'
   - id: t-156
     milestone: m8
@@ -2642,14 +2644,11 @@ tasks:
   - id: t-164
     milestone: m10
     title: "Cross-game responsive resolution, render-budget and character-readability contract (issue #4062)"
-    status: review
-    owner: worker
-    claimed_by: 20261210T235100Z-kr-arcade-t164-ghost-6c18f4
-    claimed_at: '2026-12-10T23:51:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     source_issue: silasfelinus/kind_robots#4062
-    updated: '2026-12-10T23:53:00Z'
+    updated: '2026-12-11T02:38:00Z'
     note: |-
       Silas-directed 2026-10-23. Begin with shared Arcade display fit and backing-pixel budget, actual height/width responsive bounds and regression tests at phone landscape/portrait, tablet and desktop DPRs. Follow with genre-specific camera and sprite legibility improvements for Save the Plumber, Rainbow Princess, Ghost Trail, Zuzu Showdown, classic cabinets and Memory Dungeon, without changing deterministic gameplay or forcing square memory boards into 16:9. Full acceptance and per-game follow-up specification: kind_robots issue #4062.
 
@@ -2708,6 +2707,8 @@ tasks:
       KR #7091 merged bee2467b4f8e0cf8a0256096d5261a4cd438fdeb. Verified exact head c53fa6372c18584466569eb559f639c1552f2ba1: 14 substantive checks passed, optional autofix skipped. Real cabinet viewport job 149508081206 passed live Rainbow rotation at DPR 1/2/3. Remaining cross-game QA; no deployment or human-device acceptance claimed.
 
       KR worker/kr-arcade-t164-ghost-6c18f4 at 8f31acd60939f21483b4e7f6d7b03d008839fc35 enters the actual first Ghost Trail level through the map, dismisses its title card normally, verifies same live engine and advancing simulation across portrait-landscape-portrait at DPR 1/2/3, stage/control bounds and backing cap, real keyboard movement after each rotation and screenshot capture. JavaScript helper parsed; real browser CI required. Partial t-164 scope.
+
+      KR #7121 merged f8da2f46bd9bef0f58ed6ed7b23db955ce20ba6b; exact head 8f31acd60939f21483b4e7f6d7b03d008839fc35 passed 15 checks including Chromium cabinet-viewport job 149651288872. Real live Ghost Trail rotation and keyboard movement at DPR 1/2/3 delivered. Remaining cross-game/device acceptance; no physical device or deployment claimed.
 
   - id: t-165
     milestone: m10
