@@ -31,6 +31,7 @@ Run via pm2 as the `kr-download` app (see ecosystem.config.js). Env:
   KR_LORA_DIR         optional override for the LoRA/LyCORIS directory
   KR_CHECKPOINT_DIR   optional override for the checkpoint directory
   KR_DOWNLOAD_POLL_SECONDS  default 30
+  KR_LANGUAGE_DOWNLOAD_CAPABILITIES  optional gguf,ollama; Windows only, off by default
   CIVITAI_TOKEN or KR_CIVITAI_TOKEN  optional Civitai credentials (same precedence as scanner)
 """
 
@@ -371,13 +372,47 @@ def main():
         f"{POLL_SECONDS}s (model_root={MODEL_ROOT})"
     )
 
+    language_lane = None
+    language_capabilities = []
+    if os.environ.get("KR_LANGUAGE_DOWNLOAD_CAPABILITIES", "").strip():
+        try:
+            import relay_language_download as language_lane
+            language_capabilities = language_lane.configured_capabilities(os.environ)
+        except Exception:
+            relay.log("language download lane configuration invalid; disabled")
+
+    def language_api(body):
+        return relay.http_json(
+            "POST",
+            f"{relay.KR_BASE_URL}/api/lora/download/language-model",
+            body,
+            bearer=relay.KR_RELAY_TOKEN,
+            timeout=30,
+        )
+
+    # Alternate lanes when enabled so neither can starve the other.
+    prefer_language = False
     while True:
         request = None
         try:
+            if language_capabilities and prefer_language:
+                prefer_language = False
+                try:
+                    if language_lane.process_one(language_api, language_capabilities, relay.log):
+                        continue
+                except Exception:
+                    relay.log("language download lane unavailable; continuing art downloads")
             request = claim_download()
             if request:
                 process_download(request)
+                prefer_language = True
                 continue
+            if language_capabilities:
+                try:
+                    if language_lane.process_one(language_api, language_capabilities, relay.log):
+                        continue
+                except Exception:
+                    relay.log("language download lane unavailable; continuing art downloads")
         except KeyboardInterrupt:
             raise
         except Exception as error:  # noqa: BLE001 - agent must survive failures
