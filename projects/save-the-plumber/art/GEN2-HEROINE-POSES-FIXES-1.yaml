@@ -1,0 +1,97 @@
+# Save the Plumber, t-025 (2026-12-11 PT): fixes for the two GEN2-HEROINE-POSES-1 rejects.
+# The 2026-12-11 frame review kept 16 of 18 Marisol/Tala key poses. Rejected: Marisol climb right-hand-high 288451
+# (three-quarter body toward the viewer, both boots planted, drawn larger than its partner 288452) and Tala
+# run-passing 288455 (repeats the contact stride instead of legs passing under the hips). Each fix runs two seeds
+# on Krea 2 so one review pass can pick a keeper. The climb fix must match 288452 (right-facing side view, left
+# fist high, knee raised) in facing and scale; the passing fix must narrow the silhouette under the hips.
+# 2 subjects x 2 seeds x 1 lane = 4 cells. auto_submit: true. Private. Queued is not rendered; rendered is not
+# shipped. Keepers feed GEN2-MARISOL-MOTION-1 climb halves and a Tala run clip.
+round: save-the-plumber-gen2-heroine-poses-fixes-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2 (won the Pip and Marisol/Tala pose sets)
+  engine: krea2
+  prompt: prose
+subjects:
+- key: gen2-marisol-pose-climb-reach-right-fix1a
+  entity: heroine-pose
+  title: 'Marisol key pose: climb, right hand high (fix 1a)'
+  size: 1024x1024
+  seed: 82341
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background
+    scenery, shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung,
+    handle, held object, front view, three-quarter view, facing the viewer, both feet on the ground
+  prompt_prose: Cartoon game character sprite mid-climb, drawn in strict side profile facing right like a paper
+    cut-out, like a mime pulling herself up an imaginary ladder. Her right arm is stretched high overhead with the
+    fist closed at the top, her left fist is tucked at chest height, her left knee is lifted high toward her chest
+    and her right leg hangs straight beneath with the boot toe pointed down, so only one boot is low. Her eyes look
+    straight up and her chest and hips point to the right edge of the picture. The character is Marisol, an adult
+    Afro-Latina woman in her mid-twenties with a slim athletic build, warm brown skin and big dark curly hair tied up
+    with a coral bandana, brass goggles on her forehead, teal overalls over a cream shirt with rolled sleeves, a coral
+    scarf, brown work gloves, sturdy red boots and a small wrench on her belt. Single small character centred on a
+    flat pure white background with generous margin on every side, original storybook platformer game character,
+    bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent proportions
+  jobs: {}
+- key: gen2-marisol-pose-climb-reach-right-fix1b
+  entity: heroine-pose
+  title: 'Marisol key pose: climb, right hand high (fix 1b)'
+  size: 1024x1024
+  seed: 82342
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background
+    scenery, shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung,
+    handle, held object, front view, three-quarter view, facing the viewer, both feet on the ground
+  prompt_prose: Cartoon game character sprite mid-climb, drawn in strict side profile facing right like a paper
+    cut-out, like a mime pulling herself up an imaginary ladder. Her right arm is stretched high overhead with the
+    fist closed at the top, her left fist is tucked at chest height, her left knee is lifted high toward her chest
+    and her right leg hangs straight beneath with the boot toe pointed down, so only one boot is low. Her eyes look
+    straight up and her chest and hips point to the right edge of the picture. The character is Marisol, an adult
+    Afro-Latina woman in her mid-twenties with a slim athletic build, warm brown skin and big dark curly hair tied up
+    with a coral bandana, brass goggles on her forehead, teal overalls over a cream shirt with rolled sleeves, a coral
+    scarf, brown work gloves, sturdy red boots and a small wrench on her belt. Single small character centred on a
+    flat pure white background with generous margin on every side, original storybook platformer game character,
+    bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent proportions
+  jobs: {}
+- key: gen2-tala-pose-run-passing-fix1a
+  entity: heroine-pose
+  title: 'Tala key pose: run-passing (fix 1a)'
+  size: 1024x1024
+  seed: 82343
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background
+    scenery, shadow, photorealistic, 3d render, blurry, deformed, wide stride, lunge, both feet apart, front foot
+    ahead of the body
+  prompt_prose: Full body side view facing right, caught at the middle of a running step. One boot is flat on the
+    ground directly beneath her hips with that leg straight; the other foot is lifted just off the ground and tucked
+    beside the standing ankle with the knee bent, so her two legs overlap into one narrow column. Her arms are close
+    to her sides mid-swing and she leans slightly forward, scarf and braid trailing. The character is Tala, a tall
+    fat Samoan woman in her thirties with a big round full-figured body, broad shoulders and thick strong arms and
+    legs, warm tan-brown skin, long black hair in one thick braid with a red hibiscus clip, brass goggles on her
+    forehead, sunflower yellow overalls over a white t-shirt, a turquoise scarf, chunky brown work boots and a small
+    wrench on her belt. Single character centred on a flat pure white background with generous margin, original
+    storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm
+    saturated colours, consistent proportions
+  jobs: {}
+- key: gen2-tala-pose-run-passing-fix1b
+  entity: heroine-pose
+  title: 'Tala key pose: run-passing (fix 1b)'
+  size: 1024x1024
+  seed: 82344
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background
+    scenery, shadow, photorealistic, 3d render, blurry, deformed, wide stride, lunge, both feet apart, front foot
+    ahead of the body
+  prompt_prose: Full body side view facing right, caught at the middle of a running step. One boot is flat on the
+    ground directly beneath her hips with that leg straight; the other foot is lifted just off the ground and tucked
+    beside the standing ankle with the knee bent, so her two legs overlap into one narrow column. Her arms are close
+    to her sides mid-swing and she leans slightly forward, scarf and braid trailing. The character is Tala, a tall
+    fat Samoan woman in her thirties with a big round full-figured body, broad shoulders and thick strong arms and
+    legs, warm tan-brown skin, long black hair in one thick braid with a red hibiscus clip, brass goggles on her
+    forehead, sunflower yellow overalls over a white t-shirt, a turquoise scarf, chunky brown work boots and a small
+    wrench on her belt. Single character centred on a flat pure white background with generous margin, original
+    storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm
+    saturated colours, consistent proportions
+  jobs: {}

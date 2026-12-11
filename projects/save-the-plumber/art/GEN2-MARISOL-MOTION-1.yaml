@@ -1,0 +1,114 @@
+# Save the Plumber, t-025 (2026-12-11 PT): first Marisol sprite-motion source round.
+# Endpoints are the KEEP poses from the 2026-12-11 GEN2-HEROINE-POSES-1 review: idle 288444, run-contact 288445,
+# run-passing 288446, jump-rise 288447, jump-fall 288448, skid 288449, hurt 288450. Climb waits for a matched
+# right-hand-high partner (GEN2-HEROINE-POSES-FIXES-1) for left-hand-high 288452. Same clip set, timing and
+# prompt structure as Pip's GEN2-PIP-MOTION-1/2. Private motion sources only; not an atlas or delivered animation.
+# Next: frame review, matte, pivots, atlas export (generalise scripts/export_plumber_pip_atlas.py per heroine), runtime per-heroine atlas.
+round: save-the-plumber-gen2-marisol-motion-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, morphing, face drift, off-model hair, outfit change,
+    missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo, 3d render, blur, background
+    scenery, heavy shadow, cropping
+subjects:
+- key: gen2-marisol-motion-idle
+  entity: heroine-animation
+  title: Marisol idle breathing, seamless loop
+  size: 640x640
+  seed: 82351
+  source_image_id: 288444
+  last_image_id: 288444
+  duration: 2
+  loop: true
+  prompt_prose: Marisol, a young woman with big dark curly hair in a coral bandana, brass goggles, teal overalls, cream
+    shirt, coral scarf, brown work gloves and red boots, stands facing right in profile on a plain white background. Her
+    shoulders rise and fall softly as she breathes, her curls and coral scarf sway gently and her expression stays steady.
+    Her boots remain fixed at the same position. Complete body stays visible, camera and white background do not move.
+- key: gen2-marisol-motion-run-forward
+  entity: heroine-animation
+  title: Marisol run cycle, foot contact to passing
+  size: 640x640
+  seed: 82352
+  source_image_id: 288445
+  last_image_id: 288446
+  duration: 1
+  loop: false
+  prompt_prose: Marisol runs toward the right in side view on a flat white background, moving from a forward foot strike
+    to the legs passing under her body. Her red boots alternate support, arms pump naturally in opposition, body leans forward
+    and her curls and coral scarf stream backward. The body remains centred and the ground contact stays at a consistent
+    height. Her outfit keeps its exact appearance.
+- key: gen2-marisol-motion-run-return
+  entity: heroine-animation
+  title: Marisol run cycle, passing to foot contact
+  size: 640x640
+  seed: 82353
+  source_image_id: 288446
+  last_image_id: 288445
+  duration: 1
+  loop: false
+  prompt_prose: Marisol runs toward the right in exact side profile on a plain white background, continuing from the passing
+    stride into the next forward foot strike. Legs and arms move in a coordinated alternating run; her curls and coral scarf
+    follow her motion while the torso and hip anchor remain level. Her outfit and red boots remain unchanged. The camera
+    stays still.
+- key: gen2-marisol-motion-jump
+  entity: heroine-animation
+  title: Marisol airborne rise to descending pose
+  size: 640x640
+  seed: 82354
+  source_image_id: 288447
+  last_image_id: 288448
+  duration: 1
+  loop: false
+  prompt_prose: Marisol in exact right-facing side view rises from a knee-tucked leap, then stretches her legs and red boots
+    downward in preparation to land. Her curls and coral scarf change from trailing below her shoulders to floating above
+    them while her arms rebalance in mid-air. Her face and outfit remain perfectly consistent. Her whole body is visible
+    against a fixed pure white background.
+- key: gen2-marisol-motion-landing
+  entity: heroine-animation
+  title: Marisol landing recovery to idle
+  size: 640x640
+  seed: 82355
+  source_image_id: 288448
+  last_image_id: 288444
+  duration: 1
+  loop: false
+  prompt_prose: Marisol descends in side profile facing right, her red boots meet the same ground plane and her knees bend
+    gently to absorb the landing before she stands upright. Her curls and coral scarf settle and her brass goggles remain
+    on her head. Keep her body proportions and outfit constant. Plain white background, full character in view, stationary
+    camera.
+- key: gen2-marisol-motion-skid
+  entity: heroine-animation
+  title: Marisol skid, run-contact into a hard stop
+  size: 640x640
+  seed: 82356
+  source_image_id: 288445
+  last_image_id: 288449
+  duration: 1
+  loop: false
+  prompt_prose: Marisol runs toward the right in side view on a flat white background, then slams on the brakes. Her torso
+    tips back, both knees bend low, both red boots plant forward with the heels digging in, her arms fling up for balance
+    and a puff of tan dust bursts in front of her toes. Her face turns startled. The body stays centred and the ground contact
+    stays at one height. Camera and white background do not move.
+- key: gen2-marisol-motion-hurt
+  entity: heroine-animation
+  title: Marisol hurt, knocked back into a tumble
+  size: 640x640
+  seed: 82357
+  source_image_id: 288444
+  last_image_id: 288450
+  duration: 1
+  loop: false
+  prompt_prose: Marisol stands facing right in side view on a flat white background, then gets bumped hard from the front.
+    She flinches, her body tips backward off her feet, her red boots kick up and her arms flail as she tumbles back into
+    the air with a dazed cartoon expression. Her outfit keeps its exact appearance. Complete body stays visible, camera
+    and white background do not move.
