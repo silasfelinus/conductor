@@ -382,8 +382,8 @@ tasks:
   - id: t-024
     milestone: m6
     title: "Full adversarial, balance, security and device QA"
-    status: ready
-    updated: '2026-12-11T01:03:00Z'
+    status: claimed
+    updated: '2026-12-11T01:10:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-010, t-017, t-018, t-021, t-022, t-023, t-027, t-032, t-033, t-034]
@@ -393,6 +393,9 @@ tasks:
       Audit all main-game-standard rows against executable current main, not drafts or previous prototype. No human playtest or subjective approval prerequisite. Record device/live observations unavailable as nonblocking only after automated checks and required assets/bindings are complete.
 
       Merged Conductor #8659 at 06d94aee7a24aa141a1bca833cf69ade5972feab after checking 21 completed successful latest-head check runs. Removed draft and verified branch cleanup. Main triggered read-only delivery audit 48686813770; result pending. This is a partial QA delivery only. Inspect actual raster decoding (173 generated assets plus 12 achievement badges), predecessor static art and runtime bindings, then address simulation residuals and complete the main-game-standard audit before closing t-024. No deployment or publication performed.
+    owner: worker
+    claimed_by: 20261211T011000Z-superfamous-t024-5f9a3c2e
+    claimed_at: '2026-12-11T01:10:00Z'
   - id: t-025
     milestone: m6
     title: "Graduate Superfamous to playtest and close the master issue"
