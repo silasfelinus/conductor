@@ -66,11 +66,8 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Share compact resource prompt composition with existing art generator"
-    status: review
-    owner: worker
-    claimed_by: ddstudio-t003-20261211T225242Z-93a7
-    claimed_at: '2026-12-11T22:52:42Z'
-    updated: '2026-12-11T22:55:16Z'
+    status: ready
+    updated: '2026-12-11T23:29:53.341Z'
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -90,6 +87,8 @@ tasks:
       Reviewer merged kind_robots#7161 (squash 73603f6) after all latest-head checks completed green: searchable, paginated fixed resource picker in the art generator batch panel, exposing only active public non-mature catalog entries and image IDs, sharing the batch planner's visibility predicate. Partial t-003 scope remains per the PR; no live visual verification was claimed.
 
       Partial t-003 implementation on Kind Robots worker/daily-dream-studio-t003-225242-93a7 (8eaeb994): allocate a single engine-specific compact reference budget across rolled/fixed placeholders and selected Facets, carry the remaining Facet budget through enqueue and selection updates, and extend compact prompt regression contracts. CI pending; no local checkout, database or live verification. Enqueue-time authorized provenance and private/mature fixed reference support remain; return to ready after merge.
+
+      silasfelinus/kind_robots#7176 merged as 8a76003021fd35da9059001b7e540b2df9428b08. The shared compact reference and Facet budget merged after green CI. Durable reference provenance and private or mature fixed reference support remain.
   - id: t-004
     milestone: m2
     title: "Implement durable member request, output, pitch and batch state"
