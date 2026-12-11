@@ -93,6 +93,8 @@ def test_reject_invalid_manifest(field, value):
     "https://huggingface.co:444/model",
     "https://127.0.0.1/model",
     "https://user:pass@huggingface.co/model",
+    "https://us.aws.cdn.hf.co.evil.example/model",
+    "https://eu.aws.cdn.hf.co/model",
 ])
 def test_reject_unapproved_download_destination(url):
     with pytest.raises(ValueError):
@@ -107,6 +109,9 @@ def test_pinned_url_and_known_cdn():
     assert models.validate_download_url(
         "https://cas-bridge.xethub.hf.co/file?signature=example"
     ).startswith("https://cas-bridge.xethub.hf.co/")
+    assert models.validate_download_url(
+        "https://us.aws.cdn.hf.co/xet-bridge-us/abc?Signature=example"
+    ).startswith("https://us.aws.cdn.hf.co/")
 
 
 def test_redirect_is_checked_before_following():

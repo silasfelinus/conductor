@@ -45,3 +45,14 @@ Unauthenticated, read-only metadata fetches from a cloud session (no weights dow
 The reviewed manifest, model and license prefixes still match the live registry. The registry returned no `Docker-Content-Digest` header, so only the locally computed raw-manifest hash binds the revision; the parser already accepts a null header. This verifies discovery against the real upstream responses, not the Resources UI, deployed API, Windows runtime or a real pull.
 
 **Benchmark consequence (t-015):** Ollama library blobs are *not* the Qwen GGUF bytes. The 4B Q4_K_M files differ by 224 bytes and have different hashes (metadata only); the 8B Q4_K_M files differ by about 198 MB (different tensor quantization mix). Comparing a library pull with the Hugging Face GGUF in Comfy would confound engine and weights. For the matched run, stage the verified HF GGUF once and import those same bytes into Ollama (`ollama create` from a Modelfile `FROM` the staged digest path, with the template and parameters recorded), or document the library build as a separate, non-matched data point.
+
+## First real Ferngrotto queue attempt (2026-12-11)
+
+The owner queued Ollama `qwen3:4b`/`qwen3:8b` and HF `Qwen3-4B-Q4_K_M.gguf`/`Qwen3-8B-Q4_K_M.gguf` from Admin > Resources and enabled `KR_LANGUAGE_DOWNLOAD_CAPABILITIES=gguf,ollama` via `TextGen-3-EnableLanguageDownloads.ps1`. kr-download claimed requests 112–115 and reported each as failed to the API within one second (`download or verification failed`); nothing was written to `D:\language-models\gguf` and no tag was pulled. That proves claim → fail reporting end to end on the real host, but not a download.
+
+Two fail-closed causes, both reproduced from a cloud session:
+
+- **GGUF:** Hugging Face now answers `resolve/<rev>/<file>` for both Qwen3 GGUF repos with a 302 to `us.aws.cdn.hf.co/xet-bridge-us/…`, which was not in `DOWNLOAD_HOSTS`, so the restricted redirect refused it. The exact host is now allowed; other regional hosts stay refused until observed.
+- **Ollama:** the pre-pull D:-store corroboration only read `registry.ollama.ai/library` manifests. The only installed model was `hf.co/lmstudio-community/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M`, so the check could not corroborate the store. Pre-pull corroboration now also reads `manifests/hf.co/<owner>/<repo>/<tag>`; the post-pull check still requires the exact library tag and catalog digest.
+
+Failure lines now carry a safe reason: a fixed message raised by the lane or its helpers, else only the exception class name (never URLs, tokens or manifest values). Requeue the four Resources after the fix reaches Ferngrotto (`git pull`, then `pm2 restart kr-download` — no config change, so a restart is enough).

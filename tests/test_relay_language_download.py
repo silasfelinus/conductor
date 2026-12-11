@@ -243,3 +243,78 @@ def test_background_failure_at_exit_withholds_receipt(monkeypatch):
     assert lane.process_one(fake_api(calls), ["gguf"], lambda _: None,
                             download=lambda _: RECEIPT, lock=acquired)
     assert [row["operation"] for row in calls] == ["claim", "heartbeat"]
+
+
+def test_hf_co_manifest_corroborates_d_store_but_not_a_target(tmp_path):
+    tag = "hf.co/lmstudio-community/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M"
+    manifest = tmp_path / "manifests/hf.co/lmstudio-community/Qwen3-4B-Instruct-2507-GGUF/Q4_K_M"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_bytes(b"hf manifest")
+    digest = hashlib.sha256(b"hf manifest").hexdigest()
+
+    def request(_):
+        return {"models": [{"name": tag, "digest": digest}]}
+
+    lane.verify_ollama_root(tmp_path, request)
+    spec = lane.ollama.LibrarySpec("qwen3:4b", digest, 100, "apache-2.0", "Q4_K_M")
+    with pytest.raises(RuntimeError, match="corroborate"):
+        lane.verify_ollama_root(tmp_path, request, expected=spec)
+    manifest.write_bytes(b"other")
+    with pytest.raises(RuntimeError, match="corroborate"):
+        lane.verify_ollama_root(tmp_path, request)
+
+
+@pytest.mark.parametrize("tag", [
+    "hf.co/../evil:latest",
+    "hf.co/owner/repo/extra:tag",
+    "example.com/owner/repo:tag",
+    "hf.co/owner/repo",
+])
+def test_unrecognised_hf_tags_do_not_corroborate(tmp_path, tag):
+    def request(_):
+        return {"models": [{"name": tag, "digest": "a" * 64}]}
+
+    with pytest.raises(RuntimeError, match="corroborate"):
+        lane.verify_ollama_root(tmp_path, request)
+
+
+def test_failure_reason_logs_fixed_messages_or_class_only():
+    assert lane.failure_reason(ValueError("unapproved GGUF download destination")) == (
+        "unapproved GGUF download destination"
+    )
+    leaky = OSError("https://huggingface.co/x?token=secret failed")
+    assert lane.failure_reason(leaky) == "OSError"
+
+
+def test_safe_reasons_match_fixed_raise_messages():
+    import re
+    root = Path(lane.__file__).parent
+    source = "".join(
+        (root / name).read_text(encoding="utf-8")
+        for name in ("relay_language_download.py", "language_model_download.py", "ollama_model_download.py")
+    )
+    assert lane.SAFE_REASONS == set(re.findall(r'raise \w+\("([^"]+)"\)', source))
+
+
+def test_failed_download_logs_safe_reason():
+    logs = []
+    calls = []
+
+    def api(body):
+        calls.append(body["operation"])
+        if body["operation"] == "claim":
+            return 200, {"success": True, "data": {"request": {
+                "id": 9, "leaseToken": TOKEN, "manifest": {"kind": "gguf"},
+            }}}
+        return 200, {"success": True}
+
+    def download(_):
+        raise ValueError("unapproved GGUF download destination")
+
+    @contextmanager
+    def lock():
+        yield True
+
+    assert lane.process_one(api, ["gguf"], logs.append, download=download, lock=lock)
+    assert calls[-1] == "fail"
+    assert logs == ["language download 9: download or verification failed (unapproved GGUF download destination)"]
