@@ -66,11 +66,11 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Share compact resource prompt composition with existing art generator"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: ddstudio-t003-20261211-1104-83d20c5a
     claimed_at: '2026-12-11T11:04:00Z'
-    updated: '2026-12-11T11:04:00Z'
+    updated: '2026-12-11T11:07:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -84,6 +84,8 @@ tasks:
       Partial implementation on worker/daily-dream-studio-t003-0943-5d3e7b92 (6774468d). Exact fixed public non-mature catalog IDs resolve in existing batch planner alongside random references and share the occurrence budget. Invalid or unavailable fixed IDs fail closed. Added parser and batch contract tests. Remaining graphical picker, enqueue-time authorized durable provenance, private/mature references and combined Facet budget; return to ready after merge.
 
       Kind Robots #7153 merged (644894e0d805feb7ee56cd9fa569be6cfd7ea721); 14 checks passed and autofix skipped on ae952e32. Branch absent after merge. Fixed public safe reference tokens shipped; graphical picker, enqueue provenance, privacy and combined budget still outstanding.
+
+      Partial implementation on worker/daily-dream-studio-t003-1104-83d20c5a (4c83d69f). Searchable art-first public-safe fixed resource picker in the generator, guarded primary image URLs, paginated compact reference preview, fixed ID token insertion, common visibility predicate with planner and regression contracts. No production or device verification. Enqueue-time provenance, private/mature reference support and combined fixed-Facet budget remain; return to ready after merge.
   - id: t-004
     milestone: m2
     title: "Implement durable member request, output, pitch and batch state"
