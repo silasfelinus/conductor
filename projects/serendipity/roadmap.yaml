@@ -160,11 +160,8 @@ tasks:
 - id: t-019
   milestone: m8
   title: "Implement authenticated private task workflows"
-  status: review
-  owner: worker
-  claimed_by: 20261211-serendipity-t019-bf61c8
-  claimed_at: '2026-12-11T10:28:23.703Z'
-  updated: '2026-12-11T10:30:06.513Z'
+  status: ready
+  updated: '2026-12-11T12:05:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -196,6 +193,8 @@ tasks:
     silasfelinus/serendipity-voice PR #36 merged at bebc31be70d807ceb17b749cdb74aed802b70d27; exact-head required checks passed. Native confirmed voice delegation and same-request retry delivered. Persistent command mappings and live verification remain.
 
     Account-owned persistent command registry, allowlisted mappings, JWT Family/Admin read/save, explicit run routing and Projects command editor implemented in Kind Robots commit fe3177298f449831bd0793ee144d99c86976d284. Additive table migration and DB-free contract coverage included. CI pending. Native alias resolution and live verification remain. Saving a command does not execute or queue work.
+
+    Reviewer merged kind_robots#7158 (squash fe3f216) after all latest-head checks completed green: account-owned Serendipity command mappings (additive SerendipityCommand table migration, no data change), Family/Admin JWT read/save APIs with an action allowlist and 100-entry limit, and a Projects Commands panel; saving never executes an action. Partial t-019 scope: native alias resolution and live API/visual verification remain.
 
 - id: t-020
   milestone: m8

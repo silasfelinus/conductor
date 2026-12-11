@@ -279,7 +279,7 @@ tasks:
   milestone: m4
   title: 'Prepare isolated ComfyUI LLM benchmark backend on local D:'
   status: ready
-  updated: '2026-12-11T11:50:00Z'
+  updated: '2026-12-11T11:50:52+00:00'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -310,11 +310,13 @@ tasks:
 
     Reviewer merged conductor#8693 (squash 43b6bde) after all latest-head checks completed green: guarded read-only plan plus explicit hash-locked offline install into a fresh isolated D: venv with attempt marker, pip check and inventory receipt, with regression fixtures; t-014 re-scoped to offline mock harness (ready) and t-015 now carries the t-010/t-012 prerequisites. Partial t-012 scope: physical staging on the host, actual text/JSON/model-release/rollback verification and exclusive-window GPU checks remain; no live host changes were made.
 
+    conductor#8693 merged 43b6bded8fa0df68b841b593758efbab34ae7f97 after all 21 checks on d865f7f3c35e7932f5cd7015f9479f096b7c25ed succeeded. Offline isolated install planning/receipt delivered and t-014 separated as mock-only. Partial scope: actual Ferngrotto staging, install receipt and text/JSON/GPU release acceptance remain; return to ready.
+
 - id: t-013
   milestone: m4
   title: Add language models to Resources and existing download relay
   status: ready
-  updated: '2026-12-11T11:55:00Z'
+  updated: '2026-12-11T11:50:52+00:00'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -364,6 +366,8 @@ tasks:
     Live upstream metadata verification: public registry.ollama.ai qwen3:4b/8b manifests and Hugging Face Qwen3-4B/8B-GGUF metadata accepted by unmodified kind_robots main parsers (reviewed prefixes still match; no Docker-Content-Digest header, parser handles null). Finding: Ollama library blobs differ from official Qwen Q4_K_M GGUF bytes (4B by 224 bytes, 8B by ~198 MB), so t-015 matched runs must import the staged HF GGUF into Ollama. Recorded in LANGUAGE-MODEL-INGEST.md and BENCHMARK-PLAN.md. Partial t-013: Resources UI visual check, deployed API and real Ferngrotto pull/import remain. Return to ready after merge.
 
     Reviewer merged conductor#8694 (squash b728de0) after all latest-head checks completed green: live upstream metadata for registry.ollama.ai qwen3:4b/8b and HF Qwen3-4B/8B-GGUF accepted by the unmodified kind_robots parsers; recorded that Ollama library blobs differ from the official Q4_K_M GGUFs so t-015 matched runs import the staged HF GGUF. Partial t-013 scope: Resources UI visual check, deployed API acceptance and a real Ferngrotto pull/import remain.
+
+    conductor#8694 merged b728de0a57e5538451e73800e1e200180d7a84d9; all completed checks on 6479b783b99942c41bd941a6c7cadc6e76270968 succeeded (handoff validator skipped for non-worker branch). Live upstream metadata verified against main parsers; Ollama library blobs differ from official GGUF bytes (shared finding kind_robots#7009 comment 7619229727). Partial scope: Resources UI visual check, deployed API and real Ferngrotto pull/import remain; return to ready.
 
 - id: t-014
   milestone: m4
