@@ -1,0 +1,10 @@
+version: 1
+project: game-of-captains
+task: t-056
+operation: done
+updated: '2026-12-11T02:55:00Z'
+implementation_pr: 'silasfelinus/kind_robots#7117'
+note: >-
+  Reopened acceptance verified on production. KR Space Couch art delivery run 48685913731: board job 149648489069 reports "Space Couch live board: 53/53 destination cards visibly painted over 14 seeded loads", including 262338, 262352, 277072 and 276978 from the owner screenshot. Art job initially reported 127/129 only because it ran before the scheduled deploy picked up #7117 (Gravity Refund Office 288580). The live onboarding-art manifest now lists the key, and rerun job 149699730816 decoded 129/129 real card images. Blank-card cause fixed in #7086 with strict fixture regression and live audit job; planet paintings delivered in #7103 and #7117. The earlier expand/balance/art scope was already recorded as met (KR #6771, #6802, #6812).
+learning: >-
+  Push-triggered live delivery audits that skip the deploy wait report false undelivered art; rerun after deploy before treating as a regression.
