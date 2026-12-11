@@ -1,0 +1,1831 @@
+# kr-arcade t-192, art group B: painted gameplay art for the code-drawn cabinets kind-pinball (2D table),
+# seed-burst, kindness-gauntlet, rescue-rally, station-sweep, glitch-garden, pixel-hop and rain-catcher.
+# Owner direction (Silas, 2026-12-11 PT, in session): painted art for the cabinets whose gameplay is drawn
+# in code; the arcade stays 16-bit premium. Private (is_public: false). Kind Robots draws each asset through
+# utils/arcade/paintedArt.ts `drawPainted` with the existing code-drawn art as the fallback, so nothing
+# changes in play until a file is live.
+#
+# DELIVERY. This is a destination-bound REQUEST ledger (the `requests:` shape of projects/art-prompts.yaml),
+# not a lanes/subjects round ledger, on purpose: the served path is set by each row's `image_path`, which
+# consume_art_queue.py copies into the ArtJob payload as `imagePath`; the relay then writes the render to
+# /images/arcade/<cabinet>/<name>.webp on the media host (verified 2026-12-11: ArtJob 76806's payload
+# imagePath public/images/arcade/superkate-spectrum/boss-pruner.webp -> ArtImage 279389 served 200 at
+# https://kindrobots.org/images/arcade/superkate-spectrum/boss-pruner.webp). A lanes/subjects ledger goes
+# through POST /api/art/enqueue, which carries no imagePath, so its renders land in
+# /images/generated/YYYY/MM/artimage-<id>-<hash>.webp (e.g. GHOST-TRAIL-GEN2-ROUND-1 ArtImage 251289), and
+# an `asset:` field there is bookkeeping only.
+#
+# Submit (records last_art_job_id here; leaves rows pending until the media path is live):
+#   python scripts/consume_art_requests_to_media.py --live --submit-only --limit 0 \
+#     --queue-file projects/kr-arcade/art/CABINET-PAINTED-B.yaml --id-prefix kr-arcade-painted-
+# Prompt contract (run before submitting):
+#   python scripts/check_art_prompts_live_contract.py  (art-prompts.yaml only; this file was checked with
+#   the same checkArtPromptContract runner over these rows, 0 violations)
+#
+# kind: sprite rows are single subjects on a plain white ground (keyed at runtime by matteWhiteGround);
+# plate rows are full backdrops at the cabinet's logical aspect; floor rows are top-down ground plates.
+# auto_submit is recorded for the reader; the auto_submit sweep (sweep_art_ledgers.py) only takes
+# lanes/subjects ledgers, so this file is submitted with the command above.
+round: kr-arcade-cabinet-painted-b
+project_slug: kr-arcade
+designer: Kind Robots Arcade
+is_public: false
+is_mature: false
+auto_submit: true
+requests:
+- id: kr-arcade-painted-kind-pinball-playfield
+  last_art_job_id: 82604
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/kind-pinball/playfield.webp
+  source_url: /images/arcade/kind-pinball/playfield.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Kind Pinball: printed playfield art'
+  engine: krea2
+  size: 704x1088
+  seed: 192200
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: plate
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: 'Portrait flat storybook illustration seen straight on: a starry indigo night sky fading to deep plum,
+    a warm golden sunburst glow in the upper middle, a soft six-colour rainbow arching low over a small riverside
+    village of round thatched huts with glowing windows, fireflies over gentle dark hills, the lower third darker
+    and calmer, teal, pink, purple and gold palette, lavish hand-painted 16-bit console game background in a polished
+    western animation style, soft painterly brushwork, clear readable shapes, an unpeopled deserted backdrop layer,
+    every surface bare and unmarked, one single uncropped scene reaching every edge'
+- id: kr-arcade-painted-kind-pinball-village-dark
+  last_art_job_id: 82605
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/kind-pinball/village-dark.webp
+  source_url: /images/arcade/kind-pinball/village-dark.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Kind Pinball: village hut, unlit'
+  engine: krea2
+  size: 768x768
+  seed: 192201
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One small round village hut at night with a cone-shaped thatched roof in dusky purple, mud-brick walls
+    in deep brown, two dark shuttered windows and a closed wooden door, quiet and unlit, front view, centered isolated
+    subject on a seamless pure white ground with a wide white margin all round, the whole subject visible, flat
+    even studio light, bold clean dark ink outline, polished 16-bit console game sprite art in a hand-painted western
+    animation style, cel shading with a lit edge and a shadow edge, saturated jewel colours
+- id: kr-arcade-painted-kind-pinball-village-lit
+  last_art_job_id: 82606
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/kind-pinball/village-lit.webp
+  source_url: /images/arcade/kind-pinball/village-lit.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Kind Pinball: village hut, lit'
+  engine: krea2
+  size: 768x768
+  seed: 192202
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One small round village hut with a cone-shaped thatched roof in rosy pink, warm mud-brick walls, two windows
+    glowing bright gold, a pale blue mosquito net draped over the open doorway, a little lantern by the door, cheerful,
+    front view, centered isolated subject on a seamless pure white ground with a wide white margin all round, the
+    whole subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit console game sprite
+    art in a hand-painted western animation style, cel shading with a lit edge and a shadow edge, saturated jewel
+    colours
+- id: kr-arcade-painted-kind-pinball-ami
+  last_art_job_id: 82607
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/kind-pinball/ami.webp
+  source_url: /images/arcade/kind-pinball/ami.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Kind Pinball: AMI mascot print'
+  engine: krea2
+  size: 768x768
+  seed: 192203
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'AMI, a friendly round robot mascot head: a glossy teal dome face inside a purple rim, two big cream oval
+    eyes, glowing gold cheek lights, a small pink smile, a short antenna with a gold bead, front view, centered
+    isolated subject on a seamless pure white ground with a wide white margin all round, the whole subject visible,
+    flat even studio light, bold clean dark ink outline, polished 16-bit console game sprite art in a hand-painted
+    western animation style, cel shading with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-kind-pinball-bumper
+  last_art_job_id: 82608
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/kind-pinball/bumper.webp
+  source_url: /images/arcade/kind-pinball/bumper.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Kind Pinball: pop bumper cap'
+  engine: krea2
+  size: 768x768
+  seed: 192204
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One round arcade pop bumper seen from straight above: a glossy candy-pink dome cap with a gold star in
+    the middle, a polished chrome ring and a teal skirt around it, circular top view, centered isolated subject
+    on a seamless pure white ground with a wide white margin all round, the whole subject visible, flat even studio
+    light, bold clean dark ink outline, polished 16-bit console game sprite art in a hand-painted western animation
+    style, cel shading with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-kind-pinball-net
+  last_art_job_id: 82609
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/kind-pinball/net.webp
+  source_url: /images/arcade/kind-pinball/net.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Kind Pinball: flying mosquito net'
+  engine: krea2
+  size: 768x640
+  seed: 192205
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One rolled-up pale sky-blue mosquito net bundle tied with a pink ribbon bow, carried by a tiny pair of
+    white feathered wings, flying, side view, centered isolated subject on a seamless pure white ground with a wide
+    white margin all round, the whole subject visible, flat even studio light, bold clean dark ink outline, polished
+    16-bit console game sprite art in a hand-painted western animation style, cel shading with a lit edge and a
+    shadow edge, saturated jewel colours
+- id: kr-arcade-painted-seed-burst-ground-spring
+  last_art_job_id: 82610
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/seed-burst/ground-spring.webp
+  source_url: /images/arcade/seed-burst/ground-spring.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Seed Burst: Spring Kitchen Allotment lawn'
+  engine: krea2
+  size: 1024x992
+  seed: 192206
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: floor
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: A kitchen-garden lawn of mown grass in alternating light and dark green stripes, clover, a few tiny daisies
+    and buttercups, soft spring morning light, an even all-over top-down game floor seen straight down from directly
+    above, lavish hand-painted 16-bit console game art in a polished western animation style, soft painterly brushwork,
+    an unpeopled empty floor, every surface bare and unmarked, one single uncropped image reaching every edge
+- id: kr-arcade-painted-seed-burst-ground-summer
+  last_art_job_id: 82611
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/seed-burst/ground-summer.webp
+  source_url: /images/arcade/seed-burst/ground-summer.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Seed Burst: Summer Glasshouse Rows floor'
+  engine: krea2
+  size: 1024x992
+  seed: 192207
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: floor
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: Warm terracotta glasshouse floor tiles in a square grid with thin lines of fresh grass between them, dappled
+    summer sunlight falling through glass, a few scattered petals, an even all-over top-down game floor seen straight
+    down from directly above, lavish hand-painted 16-bit console game art in a polished western animation style,
+    soft painterly brushwork, an unpeopled empty floor, every surface bare and unmarked, one single uncropped image
+    reaching every edge
+- id: kr-arcade-painted-seed-burst-ground-autumn
+  last_art_job_id: 82612
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/seed-burst/ground-autumn.webp
+  source_url: /images/arcade/seed-burst/ground-autumn.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Seed Burst: Autumn allotment lawn'
+  engine: krea2
+  size: 1024x992
+  seed: 192208
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: floor
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: An autumn allotment lawn of golden-brown grass scattered with fallen maple and oak leaves in amber, rust
+    and red, low warm afternoon light, an even all-over top-down game floor seen straight down from directly above,
+    lavish hand-painted 16-bit console game art in a polished western animation style, soft painterly brushwork,
+    an unpeopled empty floor, every surface bare and unmarked, one single uncropped image reaching every edge
+- id: kr-arcade-painted-seed-burst-gardener-1
+  last_art_job_id: 82613
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/seed-burst/gardener-1.webp
+  source_url: /images/arcade/seed-burst/gardener-1.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Seed Burst: gardener bot, seat 1 (sky blue)'
+  engine: krea2
+  size: 768x768
+  seed: 192209
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One small round gardener robot seen from a high three-quarter angle: a sky-blue enamel body, a woven
+    straw sun hat, a friendly screen face with big eyes, a little green trowel in one hand, a seed pouch on a belt,
+    stubby legs, centered isolated subject on a seamless pure white ground with a wide white margin all round, the
+    whole subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit console game sprite
+    art in a hand-painted western animation style, cel shading with a lit edge and a shadow edge, saturated jewel
+    colours'
+- id: kr-arcade-painted-seed-burst-gardener-2
+  last_art_job_id: 82614
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/seed-burst/gardener-2.webp
+  source_url: /images/arcade/seed-burst/gardener-2.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Seed Burst: gardener bot, seat 2 (pink)'
+  engine: krea2
+  size: 768x768
+  seed: 192210
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One small round gardener robot seen from a high three-quarter angle: a rose-pink enamel body, a flowered
+    bucket hat, a friendly screen face with big eyes, a tiny watering can in one hand, a seed pouch on a belt, stubby
+    legs, centered isolated subject on a seamless pure white ground with a wide white margin all round, the whole
+    subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit console game sprite art
+    in a hand-painted western animation style, cel shading with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-seed-burst-hedge
+  last_art_job_id: 82615
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/seed-burst/hedge.webp
+  source_url: /images/arcade/seed-burst/hedge.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Seed Burst: hedge block'
+  engine: krea2
+  size: 768x768
+  seed: 192211
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One square clipped boxwood hedge block seen from a high three-quarter angle, dense glossy green leaves,
+    a few tiny white blossoms, a chunky cube shape with softly rounded edges, centered isolated subject on a seamless
+    pure white ground with a wide white margin all round, the whole subject visible, flat even studio light, bold
+    clean dark ink outline, polished 16-bit console game sprite art in a hand-painted western animation style, cel
+    shading with a lit edge and a shadow edge, saturated jewel colours
+- id: kr-arcade-painted-seed-burst-seed-pod
+  last_art_job_id: 82616
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/seed-burst/seed-pod.webp
+  source_url: /images/arcade/seed-burst/seed-pod.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Seed Burst: seed pod'
+  engine: krea2
+  size: 768x768
+  seed: 192212
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One plump round seed pod, a striped green and gold husk, a curling sprout fuse on top glowing at its tip,
+    cute and about to burst, centered isolated subject on a seamless pure white ground with a wide white margin
+    all round, the whole subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit console
+    game sprite art in a hand-painted western animation style, cel shading with a lit edge and a shadow edge, saturated
+    jewel colours
+- id: kr-arcade-painted-seed-burst-slug
+  last_art_job_id: 82617
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/seed-burst/slug.webp
+  source_url: /images/arcade/seed-burst/slug.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Seed Burst: slug grump'
+  engine: krea2
+  size: 768x640
+  seed: 192213
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One grumpy cartoon garden slug, lime green and soft, frowning eyes on stalks, a glossy back, side view
+    facing right, centered isolated subject on a seamless pure white ground with a wide white margin all round,
+    the whole subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit console game
+    sprite art in a hand-painted western animation style, cel shading with a lit edge and a shadow edge, saturated
+    jewel colours
+- id: kr-arcade-painted-seed-burst-mole
+  last_art_job_id: 82618
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/seed-burst/mole.webp
+  source_url: /images/arcade/seed-burst/mole.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Seed Burst: mole grump'
+  engine: krea2
+  size: 768x768
+  seed: 192214
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One grumpy cartoon mole standing upright, velvety brown fur, a pink star nose, big pale digging claws,
+    squinting cross eyes, front view, centered isolated subject on a seamless pure white ground with a wide white
+    margin all round, the whole subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit
+    console game sprite art in a hand-painted western animation style, cel shading with a lit edge and a shadow
+    edge, saturated jewel colours
+- id: kr-arcade-painted-kindness-gauntlet-floor-vault
+  last_art_job_id: 82619
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/kindness-gauntlet/floor-vault.webp
+  source_url: /images/arcade/kindness-gauntlet/floor-vault.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Kindness Gauntlet: Punch-Card Vault floor'
+  engine: krea2
+  size: 1024x1024
+  seed: 192215
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: floor
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: 'The floor of an old computer archive vault: dark navy metal floor panels with brass rivets, faint glowing
+    teal circuit traces between the panels, gently worn plates, an even all-over top-down game floor seen straight
+    down from directly above, lavish hand-painted 16-bit console game art in a polished western animation style,
+    soft painterly brushwork, an unpeopled empty floor, every surface bare and unmarked, one single uncropped image
+    reaching every edge'
+- id: kr-arcade-painted-kindness-gauntlet-floor-tapes
+  last_art_job_id: 82620
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/kindness-gauntlet/floor-tapes.webp
+  source_url: /images/arcade/kindness-gauntlet/floor-tapes.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Kindness Gauntlet: Tape Library floor'
+  engine: krea2
+  size: 1024x1024
+  seed: 192216
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: floor
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: 'The floor of a retro tape library: deep burgundy carpet with a woven gold diamond pattern, soft warm
+    lamplight pooling across it, an even all-over top-down game floor seen straight down from directly above, lavish
+    hand-painted 16-bit console game art in a polished western animation style, soft painterly brushwork, an unpeopled
+    empty floor, every surface bare and unmarked, one single uncropped image reaching every edge'
+- id: kr-arcade-painted-kindness-gauntlet-bot-hugs
+  last_art_job_id: 82621
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/kindness-gauntlet/bot-hugs.webp
+  source_url: /images/arcade/kindness-gauntlet/bot-hugs.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Kindness Gauntlet: Hugs (power)'
+  engine: krea2
+  size: 768x768
+  seed: 192217
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One friendly repair robot named Hugs, full body front view: a round screen head with a kind face, a sturdy
+    sunset-orange enamel body, big padded hugging arms held open, a cream face plate, short legs, centered isolated
+    subject on a seamless pure white ground with a wide white margin all round, the whole subject visible, flat
+    even studio light, bold clean dark ink outline, polished 16-bit console game sprite art in a hand-painted western
+    animation style, cel shading with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-kindness-gauntlet-bot-fix
+  last_art_job_id: 82622
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/kindness-gauntlet/bot-fix.webp
+  source_url: /images/arcade/kindness-gauntlet/bot-fix.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Kindness Gauntlet: Fix (armor)'
+  engine: krea2
+  size: 768x768
+  seed: 192218
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One friendly repair robot named Fix, full body front view: a round screen head with a kind face, a teal
+    enamel body with square armoured shoulder pads, small tank treads instead of feet, a wrench on its hip, centered
+    isolated subject on a seamless pure white ground with a wide white margin all round, the whole subject visible,
+    flat even studio light, bold clean dark ink outline, polished 16-bit console game sprite art in a hand-painted
+    western animation style, cel shading with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-kindness-gauntlet-bot-sage
+  last_art_job_id: 82623
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/kindness-gauntlet/bot-sage.webp
+  source_url: /images/arcade/kindness-gauntlet/bot-sage.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Kindness Gauntlet: Sage (magic)'
+  engine: krea2
+  size: 768x768
+  seed: 192219
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One friendly repair robot named Sage, full body front view: a round screen head with a calm face, a violet
+    enamel body with a long robe-like skirt, a tall antenna topped with a glowing lilac orb, centered isolated subject
+    on a seamless pure white ground with a wide white margin all round, the whole subject visible, flat even studio
+    light, bold clean dark ink outline, polished 16-bit console game sprite art in a hand-painted western animation
+    style, cel shading with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-kindness-gauntlet-bot-zip
+  last_art_job_id: 82624
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/kindness-gauntlet/bot-zip.webp
+  source_url: /images/arcade/kindness-gauntlet/bot-zip.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Kindness Gauntlet: Zip (speed)'
+  engine: krea2
+  size: 768x768
+  seed: 192220
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One friendly repair robot named Zip, full body front view: a round screen head with an eager face, a
+    slim bright green enamel body, a swept tail fin, balancing on a single sporty wheel, centered isolated subject
+    on a seamless pure white ground with a wide white margin all round, the whole subject visible, flat even studio
+    light, bold clean dark ink outline, polished 16-bit console game sprite art in a hand-painted western animation
+    style, cel shading with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-kindness-gauntlet-glitch
+  last_art_job_id: 82625
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/kindness-gauntlet/glitch.webp
+  source_url: /images/arcade/kindness-gauntlet/glitch.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Kindness Gauntlet: glitch'
+  engine: krea2
+  size: 768x768
+  seed: 192221
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One small glitch creature: a mischievous blob of magenta and cyan static with jagged pixel edges, a toothy
+    grin and two mismatched glowing eyes, floating, centered isolated subject on a seamless pure white ground with
+    a wide white margin all round, the whole subject visible, flat even studio light, bold clean dark ink outline,
+    polished 16-bit console game sprite art in a hand-painted western animation style, cel shading with a lit edge
+    and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-kindness-gauntlet-generator
+  last_art_job_id: 82626
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/kindness-gauntlet/generator.webp
+  source_url: /images/arcade/kindness-gauntlet/generator.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Kindness Gauntlet: glitch generator'
+  engine: krea2
+  size: 768x768
+  seed: 192222
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One broken glitch generator machine: a squat old computer server cabinet with a cracked green screen,
+    sparking loose cables, purple static leaking from its vent, front view, centered isolated subject on a seamless
+    pure white ground with a wide white margin all round, the whole subject visible, flat even studio light, bold
+    clean dark ink outline, polished 16-bit console game sprite art in a hand-painted western animation style, cel
+    shading with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-kindness-gauntlet-key
+  last_art_job_id: 82627
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/kindness-gauntlet/key.webp
+  source_url: /images/arcade/kindness-gauntlet/key.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Kindness Gauntlet: brass key'
+  engine: krea2
+  size: 768x768
+  seed: 192223
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One ornate brass key with a heart-shaped bow set with a teal gem, polished and gleaming, lying diagonally,
+    centered isolated subject on a seamless pure white ground with a wide white margin all round, the whole subject
+    visible, flat even studio light, bold clean dark ink outline, polished 16-bit console game sprite art in a hand-painted
+    western animation style, cel shading with a lit edge and a shadow edge, saturated jewel colours
+- id: kr-arcade-painted-rescue-rally-floor-plaza
+  last_art_job_id: 82628
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rescue-rally/floor-plaza.webp
+  source_url: /images/arcade/rescue-rally/floor-plaza.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rescue Rally: Neon Plaza floor'
+  engine: krea2
+  size: 1024x768
+  seed: 192224
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: floor
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: 'A neon city plaza floor at night: polished dark slate tiles with glowing pink and teal inlaid lines,
+    a large circular mosaic ring in the centre, small round planters at the edges, an even all-over top-down game
+    floor seen straight down from directly above, lavish hand-painted 16-bit console game art in a polished western
+    animation style, soft painterly brushwork, an unpeopled empty floor, every surface bare and unmarked, one single
+    uncropped image reaching every edge'
+- id: kr-arcade-painted-rescue-rally-floor-factory
+  last_art_job_id: 82629
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rescue-rally/floor-factory.webp
+  source_url: /images/arcade/rescue-rally/floor-factory.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rescue Rally: Toy Factory floor'
+  engine: krea2
+  size: 1024x768
+  seed: 192225
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: floor
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: 'A cheerful toy factory floor: warm honey wooden floorboards and teal painted steel plates with rivets,
+    a few scattered tiny gears and wooden building blocks along the edges, an even all-over top-down game floor
+    seen straight down from directly above, lavish hand-painted 16-bit console game art in a polished western animation
+    style, soft painterly brushwork, an unpeopled empty floor, every surface bare and unmarked, one single uncropped
+    image reaching every edge'
+- id: kr-arcade-painted-rescue-rally-hero
+  last_art_job_id: 82630
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rescue-rally/hero.webp
+  source_url: /images/arcade/rescue-rally/hero.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rescue Rally: android hero'
+  engine: krea2
+  size: 768x768
+  seed: 192226
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One heroic android rescuer seen from a high three-quarter angle: a teal armour suit with gold trim, a
+    pink visor over a brave smiling face, a glowing kindness beam emitter on one forearm, a running pose, centered
+    isolated subject on a seamless pure white ground with a wide white margin all round, the whole subject visible,
+    flat even studio light, bold clean dark ink outline, polished 16-bit console game sprite art in a hand-painted
+    western animation style, cel shading with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-rescue-rally-drone
+  last_art_job_id: 82631
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rescue-rally/drone.webp
+  source_url: /images/arcade/rescue-rally/drone.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rescue Rally: glitched drone'
+  engine: krea2
+  size: 768x768
+  seed: 192227
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One glitched hover drone robot: a round steel shell with one angry red eye, crackling purple glitch static
+    around it, four stubby rotor arms, seen from a high three-quarter angle, centered isolated subject on a seamless
+    pure white ground with a wide white margin all round, the whole subject visible, flat even studio light, bold
+    clean dark ink outline, polished 16-bit console game sprite art in a hand-painted western animation style, cel
+    shading with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-rescue-rally-stomper
+  last_art_job_id: 82632
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rescue-rally/stomper.webp
+  source_url: /images/arcade/rescue-rally/stomper.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rescue Rally: stomper'
+  engine: krea2
+  size: 768x768
+  seed: 192228
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One giant wind-up toy robot stomper: a dented red and silver tin robot with a big brass wind-up key in
+    its back, heavy boots raised mid-stomp, clumsy and grumpy, front view, centered isolated subject on a seamless
+    pure white ground with a wide white margin all round, the whole subject visible, flat even studio light, bold
+    clean dark ink outline, polished 16-bit console game sprite art in a hand-painted western animation style, cel
+    shading with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-rescue-rally-person-1
+  last_art_job_id: 82633
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rescue-rally/person-1.webp
+  source_url: /images/arcade/rescue-rally/person-1.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rescue Rally: rescuee, child'
+  engine: krea2
+  size: 768x768
+  seed: 192229
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One child about eight years old with dark brown skin and puffy black hair in two buns, a yellow raincoat
+    and red boots, waving for help, full body front view, centered isolated subject on a seamless pure white ground
+    with a wide white margin all round, the whole subject visible, flat even studio light, bold clean dark ink outline,
+    polished 16-bit console game sprite art in a hand-painted western animation style, cel shading with a lit edge
+    and a shadow edge, saturated jewel colours
+- id: kr-arcade-painted-rescue-rally-person-2
+  last_art_job_id: 82634
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rescue-rally/person-2.webp
+  source_url: /images/arcade/rescue-rally/person-2.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rescue Rally: rescuee, elder'
+  engine: krea2
+  size: 768x768
+  seed: 192230
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One elderly woman with light skin, silver hair in a bun, round glasses, a lavender cardigan and a walking
+    cane, worried but hopeful, full body front view, centered isolated subject on a seamless pure white ground with
+    a wide white margin all round, the whole subject visible, flat even studio light, bold clean dark ink outline,
+    polished 16-bit console game sprite art in a hand-painted western animation style, cel shading with a lit edge
+    and a shadow edge, saturated jewel colours
+- id: kr-arcade-painted-rescue-rally-person-3
+  last_art_job_id: 82635
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rescue-rally/person-3.webp
+  source_url: /images/arcade/rescue-rally/person-3.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rescue Rally: rescuee, young man'
+  engine: krea2
+  size: 768x768
+  seed: 192231
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One young man with medium brown skin and a short beard, a red hoodie, jeans and sneakers, waving both
+    arms for help, full body front view, centered isolated subject on a seamless pure white ground with a wide white
+    margin all round, the whole subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit
+    console game sprite art in a hand-painted western animation style, cel shading with a lit edge and a shadow
+    edge, saturated jewel colours
+- id: kr-arcade-painted-rescue-rally-cat
+  last_art_job_id: 82636
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rescue-rally/cat.webp
+  source_url: /images/arcade/rescue-rally/cat.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rescue Rally: rescuee, cat'
+  engine: krea2
+  size: 768x768
+  seed: 192232
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One small orange tabby cat sitting upright, big worried eyes, curled tail, front view, centered isolated
+    subject on a seamless pure white ground with a wide white margin all round, the whole subject visible, flat
+    even studio light, bold clean dark ink outline, polished 16-bit console game sprite art in a hand-painted western
+    animation style, cel shading with a lit edge and a shadow edge, saturated jewel colours
+- id: kr-arcade-painted-rescue-rally-dog
+  last_art_job_id: 82637
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rescue-rally/dog.webp
+  source_url: /images/arcade/rescue-rally/dog.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rescue Rally: rescuee, puppy'
+  engine: krea2
+  size: 768x640
+  seed: 192233
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One small scruffy brown puppy with floppy ears and a red collar, standing and wagging, side view facing
+    right, centered isolated subject on a seamless pure white ground with a wide white margin all round, the whole
+    subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit console game sprite art
+    in a hand-painted western animation style, cel shading with a lit edge and a shadow edge, saturated jewel colours
+- id: kr-arcade-painted-station-sweep-space
+  last_art_job_id: 82638
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/station-sweep/space.webp
+  source_url: /images/arcade/station-sweep/space.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Station Sweep: space outside the windows'
+  engine: krea2
+  size: 1024x768
+  seed: 192234
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: plate
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: 'Deep outer space: a soft violet and teal nebula, scattered bright stars, a pastel ringed gas giant on
+    the right, calm and dark, lavish hand-painted 16-bit console game background in a polished western animation
+    style, soft painterly brushwork, clear readable shapes, an unpeopled deserted backdrop layer, every surface
+    bare and unmarked, one single uncropped scene reaching every edge'
+- id: kr-arcade-painted-station-sweep-mop
+  last_art_job_id: 82639
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/station-sweep/mop.webp
+  source_url: /images/arcade/station-sweep/mop.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Station Sweep: Mop the cleaning robot'
+  engine: krea2
+  size: 768x768
+  seed: 192235
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'Mop, a cheerful cleaning robot, side view facing right: a rounded white and teal body on one sturdy wheel,
+    a lidded bin on its back, a vacuum nozzle arm held forward, a friendly screen face, centered isolated subject
+    on a seamless pure white ground with a wide white margin all round, the whole subject visible, flat even studio
+    light, bold clean dark ink outline, polished 16-bit console game sprite art in a hand-painted western animation
+    style, cel shading with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-station-sweep-crew-1
+  last_art_job_id: 82640
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/station-sweep/crew-1.webp
+  source_url: /images/arcade/station-sweep/crew-1.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Station Sweep: crewmate'
+  engine: krea2
+  size: 768x768
+  seed: 192236
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One space station crewmate, a woman with deep brown skin and short natural hair, an orange jumpsuit with
+    tool pockets, full body side view facing right, relieved smile, centered isolated subject on a seamless pure
+    white ground with a wide white margin all round, the whole subject visible, flat even studio light, bold clean
+    dark ink outline, polished 16-bit console game sprite art in a hand-painted western animation style, cel shading
+    with a lit edge and a shadow edge, saturated jewel colours
+- id: kr-arcade-painted-station-sweep-crew-2
+  last_art_job_id: 82641
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/station-sweep/crew-2.webp
+  source_url: /images/arcade/station-sweep/crew-2.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Station Sweep: crewmate, older'
+  engine: krea2
+  size: 768x768
+  seed: 192237
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One older space station crewmate with pale skin, a grey moustache and a bald head, a blue jumpsuit and
+    magnetic boots, full body side view facing right, holding a small tablet, kind expression, centered isolated
+    subject on a seamless pure white ground with a wide white margin all round, the whole subject visible, flat
+    even studio light, bold clean dark ink outline, polished 16-bit console game sprite art in a hand-painted western
+    animation style, cel shading with a lit edge and a shadow edge, saturated jewel colours
+- id: kr-arcade-painted-station-sweep-sac
+  last_art_job_id: 82642
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/station-sweep/sac.webp
+  source_url: /images/arcade/station-sweep/sac.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Station Sweep: critter egg sac'
+  engine: krea2
+  size: 768x768
+  seed: 192238
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One glitch critter egg sac: a wobbly translucent lime-green pod with the soft shapes of tiny babies inside,
+    a sticky goo puddle at its base, centered isolated subject on a seamless pure white ground with a wide white
+    margin all round, the whole subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit
+    console game sprite art in a hand-painted western animation style, cel shading with a lit edge and a shadow
+    edge, saturated jewel colours'
+- id: kr-arcade-painted-station-sweep-roller
+  last_art_job_id: 82643
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/station-sweep/roller.webp
+  source_url: /images/arcade/station-sweep/roller.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Station Sweep: roller critter'
+  engine: krea2
+  size: 768x768
+  seed: 192239
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One baby glitch critter roller: a round fuzzy purple ball creature with big shiny eyes and tiny feet,
+    curled up and cute, side view, centered isolated subject on a seamless pure white ground with a wide white margin
+    all round, the whole subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit console
+    game sprite art in a hand-painted western animation style, cel shading with a lit edge and a shadow edge, saturated
+    jewel colours'
+- id: kr-arcade-painted-station-sweep-crawler
+  last_art_job_id: 82644
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/station-sweep/crawler.webp
+  source_url: /images/arcade/station-sweep/crawler.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Station Sweep: crawler critter'
+  engine: krea2
+  size: 768x640
+  seed: 192240
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One little glitch crawler critter: a six-legged teal bug with a striped round shell and big cute eyes,
+    side view facing right, centered isolated subject on a seamless pure white ground with a wide white margin all
+    round, the whole subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit console
+    game sprite art in a hand-painted western animation style, cel shading with a lit edge and a shadow edge, saturated
+    jewel colours'
+- id: kr-arcade-painted-station-sweep-puffer
+  last_art_job_id: 82645
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/station-sweep/puffer.webp
+  source_url: /images/arcade/station-sweep/puffer.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Station Sweep: puffer critter'
+  engine: krea2
+  size: 768x768
+  seed: 192241
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One spore puffer critter: a round pink puffball creature floating, a few tiny glowing spores drifting
+    off it, sleepy eyes, centered isolated subject on a seamless pure white ground with a wide white margin all
+    round, the whole subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit console
+    game sprite art in a hand-painted western animation style, cel shading with a lit edge and a shadow edge, saturated
+    jewel colours'
+- id: kr-arcade-painted-glitch-garden-lawn-kitchen
+  last_art_job_id: 82646
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/glitch-garden/lawn-kitchen.webp
+  source_url: /images/arcade/glitch-garden/lawn-kitchen.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Glitch Garden: Kitchen Plot lawn'
+  engine: krea2
+  size: 768x976
+  seed: 192242
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: floor
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: A garden lawn of mown grass in light and dark green stripes, scattered clover and a few small pebbles,
+    soft spring light, an even all-over top-down game floor seen straight down from directly above, lavish hand-painted
+    16-bit console game art in a polished western animation style, soft painterly brushwork, an unpeopled empty
+    floor, every surface bare and unmarked, one single uncropped image reaching every edge
+- id: kr-arcade-painted-glitch-garden-lawn-orchard
+  last_art_job_id: 82647
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/glitch-garden/lawn-orchard.webp
+  source_url: /images/arcade/glitch-garden/lawn-orchard.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Glitch Garden: Orchard Rows lawn'
+  engine: krea2
+  size: 768x976
+  seed: 192243
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: floor
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: An orchard lawn of soft green grass with fallen pink apple blossom petals, dappled shade from trees at
+    the edges, an even all-over top-down game floor seen straight down from directly above, lavish hand-painted
+    16-bit console game art in a polished western animation style, soft painterly brushwork, an unpeopled empty
+    floor, every surface bare and unmarked, one single uncropped image reaching every edge
+- id: kr-arcade-painted-glitch-garden-lawn-sunflower
+  last_art_job_id: 82648
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/glitch-garden/lawn-sunflower.webp
+  source_url: /images/arcade/glitch-garden/lawn-sunflower.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Glitch Garden: Sunflower Maze lawn'
+  engine: krea2
+  size: 768x976
+  seed: 192244
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: floor
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: A summer meadow lawn of warm golden-green grass with scattered yellow sunflower petals and soft trodden
+    paths through it, an even all-over top-down game floor seen straight down from directly above, lavish hand-painted
+    16-bit console game art in a polished western animation style, soft painterly brushwork, an unpeopled empty
+    floor, every surface bare and unmarked, one single uncropped image reaching every edge
+- id: kr-arcade-painted-glitch-garden-lamp
+  last_art_job_id: 82649
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/glitch-garden/lamp.webp
+  source_url: /images/arcade/glitch-garden/lamp.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Glitch Garden: mushroom lamp'
+  engine: krea2
+  size: 768x768
+  seed: 192245
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One glitchy mushroom lamp: a plump mushroom with a glowing teal cap speckled with soft pixel static,
+    a cream stem with a tiny brass lamp switch, cute, front view, centered isolated subject on a seamless pure white
+    ground with a wide white margin all round, the whole subject visible, flat even studio light, bold clean dark
+    ink outline, polished 16-bit console game sprite art in a hand-painted western animation style, cel shading
+    with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-glitch-garden-worm-head
+  last_art_job_id: 82650
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/glitch-garden/worm-head.webp
+  source_url: /images/arcade/glitch-garden/worm-head.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Glitch Garden: glitch-worm head'
+  engine: krea2
+  size: 768x768
+  seed: 192246
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One glitch-worm head seen from above: a round caterpillar-like robot head in magenta and purple with
+    circuit-line patterns, two springy antennae, cheeky glowing eyes, centered isolated subject on a seamless pure
+    white ground with a wide white margin all round, the whole subject visible, flat even studio light, bold clean
+    dark ink outline, polished 16-bit console game sprite art in a hand-painted western animation style, cel shading
+    with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-glitch-garden-worm-segment
+  last_art_job_id: 82651
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/glitch-garden/worm-segment.webp
+  source_url: /images/arcade/glitch-garden/worm-segment.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Glitch Garden: glitch-worm segment'
+  engine: krea2
+  size: 768x768
+  seed: 192247
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One glitch-worm body segment seen from above: a round magenta and purple robot caterpillar segment with
+    glowing circuit lines and two tiny legs on each side, centered isolated subject on a seamless pure white ground
+    with a wide white margin all round, the whole subject visible, flat even studio light, bold clean dark ink outline,
+    polished 16-bit console game sprite art in a hand-painted western animation style, cel shading with a lit edge
+    and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-glitch-garden-beetle
+  last_art_job_id: 82652
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/glitch-garden/beetle.webp
+  source_url: /images/arcade/glitch-garden/beetle.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Glitch Garden: beetle'
+  engine: krea2
+  size: 768x768
+  seed: 192248
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One mischievous garden beetle bot seen from above: a glossy green and gold shell, six little legs, nibbling
+    jaws, centered isolated subject on a seamless pure white ground with a wide white margin all round, the whole
+    subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit console game sprite art
+    in a hand-painted western animation style, cel shading with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-glitch-garden-moth
+  last_art_job_id: 82653
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/glitch-garden/moth.webp
+  source_url: /images/arcade/glitch-garden/moth.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Glitch Garden: moth'
+  engine: krea2
+  size: 768x768
+  seed: 192249
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One dusty moth bot seen from above with wide lavender wings spread, feathery antennae and a small seed
+    bag hanging beneath it, centered isolated subject on a seamless pure white ground with a wide white margin all
+    round, the whole subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit console
+    game sprite art in a hand-painted western animation style, cel shading with a lit edge and a shadow edge, saturated
+    jewel colours
+- id: kr-arcade-painted-glitch-garden-sprayer
+  last_art_job_id: 82654
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/glitch-garden/sprayer.webp
+  source_url: /images/arcade/glitch-garden/sprayer.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Glitch Garden: fix-it sprayer'
+  engine: krea2
+  size: 768x768
+  seed: 192250
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One cheerful sprayer robot gardener seen from a three-quarter view from behind: a squat polished brass
+    body on small wheels, a nozzle pointing straight up, green leaf accents, centered isolated subject on a seamless
+    pure white ground with a wide white margin all round, the whole subject visible, flat even studio light, bold
+    clean dark ink outline, polished 16-bit console game sprite art in a hand-painted western animation style, cel
+    shading with a lit edge and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-pixel-hop-sky-candy
+  last_art_job_id: 82655
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/pixel-hop/sky-candy.webp
+  source_url: /images/arcade/pixel-hop/sky-candy.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Pixel Hop: Candy Comet sky'
+  engine: krea2
+  size: 1024x960
+  seed: 192251
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: plate
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: 'Outer space sky: a pastel pink and mint candy nebula, a candy-striped comet streaking across the upper
+    sky, sprinkle-coloured stars, a distant marshmallow-white planet low on one side, lavish hand-painted 16-bit
+    console game background in a polished western animation style, soft painterly brushwork, clear readable shapes,
+    an unpeopled deserted backdrop layer, every surface bare and unmarked, one single uncropped scene reaching every
+    edge'
+- id: kr-arcade-painted-pixel-hop-sky-glacier
+  last_art_job_id: 82656
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/pixel-hop/sky-glacier.webp
+  source_url: /images/arcade/pixel-hop/sky-glacier.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Pixel Hop: Glacier Moon sky'
+  engine: krea2
+  size: 1024x960
+  seed: 192252
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: plate
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: 'Outer space sky above an icy moon: pale blue and green aurora ribbons, frosty glittering stars, the curve
+    of a cracked blue glacier moon along the bottom edge, lavish hand-painted 16-bit console game background in
+    a polished western animation style, soft painterly brushwork, clear readable shapes, an unpeopled deserted backdrop
+    layer, every surface bare and unmarked, one single uncropped scene reaching every edge'
+- id: kr-arcade-painted-pixel-hop-sky-clockwork
+  last_art_job_id: 82657
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/pixel-hop/sky-clockwork.webp
+  source_url: /images/arcade/pixel-hop/sky-clockwork.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Pixel Hop: Clockwork Planet sky'
+  engine: krea2
+  size: 1024x960
+  seed: 192253
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: plate
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: 'Outer space sky: a brass clockwork planet with great turning gears in the distance, a copper and amber
+    nebula, warm twinkling stars, lavish hand-painted 16-bit console game background in a polished western animation
+    style, soft painterly brushwork, clear readable shapes, an unpeopled deserted backdrop layer, every surface
+    bare and unmarked, one single uncropped scene reaching every edge'
+- id: kr-arcade-painted-pixel-hop-pip
+  last_art_job_id: 82658
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/pixel-hop/pip.webp
+  source_url: /images/arcade/pixel-hop/pip.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Pixel Hop: Pip'
+  engine: krea2
+  size: 768x768
+  seed: 192254
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: Pip, a small round tangerine-orange pixel-bot with a snorkel-shaped nose, big round white eyes and big
+    purple sneakers, mid-hop, side view facing right, centered isolated subject on a seamless pure white ground
+    with a wide white margin all round, the whole subject visible, flat even studio light, bold clean dark ink outline,
+    polished 16-bit console game sprite art in a hand-painted western animation style, cel shading with a lit edge
+    and a shadow edge, saturated jewel colours
+- id: kr-arcade-painted-pixel-hop-boing
+  last_art_job_id: 82659
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/pixel-hop/boing.webp
+  source_url: /images/arcade/pixel-hop/boing.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Pixel Hop: Boing'
+  engine: krea2
+  size: 768x768
+  seed: 192255
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: Boing, a grumpy round purple robot head with frowning eyebrows sitting on a coiled steel spring, side
+    view, centered isolated subject on a seamless pure white ground with a wide white margin all round, the whole
+    subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit console game sprite art
+    in a hand-painted western animation style, cel shading with a lit edge and a shadow edge, saturated jewel colours
+- id: kr-arcade-painted-pixel-hop-gumball
+  last_art_job_id: 82660
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/pixel-hop/gumball.webp
+  source_url: /images/arcade/pixel-hop/gumball.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Pixel Hop: red gumball'
+  engine: krea2
+  size: 640x640
+  seed: 192256
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One shiny cherry-red gumball with a bright white highlight, a perfect sphere, centered isolated subject
+    on a seamless pure white ground with a wide white margin all round, the whole subject visible, flat even studio
+    light, bold clean dark ink outline, polished 16-bit console game sprite art in a hand-painted western animation
+    style, cel shading with a lit edge and a shadow edge, saturated jewel colours
+- id: kr-arcade-painted-pixel-hop-gremlin
+  last_art_job_id: 82661
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/pixel-hop/gremlin.webp
+  source_url: /images/arcade/pixel-hop/gremlin.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Pixel Hop: repaint gremlin'
+  engine: krea2
+  size: 768x768
+  seed: 192257
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One repaint gremlin: a tiny mischievous lime-green imp with pointed ears, grinning, holding a dripping
+    paintbrush, mid-hop, centered isolated subject on a seamless pure white ground with a wide white margin all
+    round, the whole subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit console
+    game sprite art in a hand-painted western animation style, cel shading with a lit edge and a shadow edge, saturated
+    jewel colours'
+- id: kr-arcade-painted-pixel-hop-disc
+  last_art_job_id: 82662
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/pixel-hop/disc.webp
+  source_url: /images/arcade/pixel-hop/disc.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Pixel Hop: floating disc'
+  engine: krea2
+  size: 768x640
+  seed: 192258
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One floating hover disc seen from slightly above: a flat round platform with a rainbow rim of lights
+    and a soft glow underneath, centered isolated subject on a seamless pure white ground with a wide white margin
+    all round, the whole subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit console
+    game sprite art in a hand-painted western animation style, cel shading with a lit edge and a shadow edge, saturated
+    jewel colours'
+- id: kr-arcade-painted-rain-catcher-sky-orchard
+  last_art_job_id: 82663
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rain-catcher/sky-orchard.webp
+  source_url: /images/arcade/rain-catcher/sky-orchard.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rain Catcher: Orchard Hills'
+  engine: krea2
+  size: 1024x768
+  seed: 192259
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: plate
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: 'A wide garden landscape at a stormy dusk: rolling orchard hills with blossoming apple trees on the horizon,
+    dark blue-violet storm clouds filling the upper sky, warm light low along the skyline, the bottom fifth a flat
+    green grassy strip, lavish hand-painted 16-bit console game background in a polished western animation style,
+    soft painterly brushwork, clear readable shapes, an unpeopled deserted backdrop layer, every surface bare and
+    unmarked, one single uncropped scene reaching every edge'
+- id: kr-arcade-painted-rain-catcher-sky-paddies
+  last_art_job_id: 82664
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rain-catcher/sky-paddies.webp
+  source_url: /images/arcade/rain-catcher/sky-paddies.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rain Catcher: Terrace Paddies'
+  engine: krea2
+  size: 1024x768
+  seed: 192260
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: plate
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: A wide landscape of terraced rice paddies stepping down green hills, silver water in the terraces, heavy
+    slate-grey storm clouds filling the upper sky, the bottom fifth a flat green grassy strip, lavish hand-painted
+    16-bit console game background in a polished western animation style, soft painterly brushwork, clear readable
+    shapes, an unpeopled deserted backdrop layer, every surface bare and unmarked, one single uncropped scene reaching
+    every edge
+- id: kr-arcade-painted-rain-catcher-sky-oasis
+  last_art_job_id: 82665
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rain-catcher/sky-oasis.webp
+  source_url: /images/arcade/rain-catcher/sky-oasis.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rain Catcher: Desert Oasis'
+  engine: krea2
+  size: 1024x768
+  seed: 192261
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: plate
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, game HUD, interface, characters, people,
+    creatures, animals, robots, photorealistic, photograph, 3d render, blurry, collage, grid, multiple panels, border,
+    frame
+  prompt: 'A wide desert oasis landscape: palm trees and a still pool among golden dunes on the horizon, a stormy
+    purple and amber sky above, the bottom fifth a flat sandy strip with a little grass, lavish hand-painted 16-bit
+    console game background in a polished western animation style, soft painterly brushwork, clear readable shapes,
+    an unpeopled deserted backdrop layer, every surface bare and unmarked, one single uncropped scene reaching every
+    edge'
+- id: kr-arcade-painted-rain-catcher-hail
+  last_art_job_id: 82666
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rain-catcher/hail.webp
+  source_url: /images/arcade/rain-catcher/hail.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rain Catcher: hailstone'
+  engine: krea2
+  size: 640x640
+  seed: 192262
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One big chunk of hailstone ice, pale blue and white, faceted and frosty, a cartoon storm pellet, centered
+    isolated subject on a seamless pure white ground with a wide white margin all round, the whole subject visible,
+    flat even studio light, bold clean dark ink outline, polished 16-bit console game sprite art in a hand-painted
+    western animation style, cel shading with a lit edge and a shadow edge, saturated jewel colours
+- id: kr-arcade-painted-rain-catcher-goose
+  last_art_job_id: 82667
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rain-catcher/goose.webp
+  source_url: /images/arcade/rain-catcher/goose.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rain Catcher: thunder-goose'
+  engine: krea2
+  size: 1024x640
+  seed: 192263
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One grumpy thunder-goose flying with wings spread wide, storm-cloud grey feathers, an orange beak holding
+    a tiny yellow lightning bolt, side view facing right, centered isolated subject on a seamless pure white ground
+    with a wide white margin all round, the whole subject visible, flat even studio light, bold clean dark ink outline,
+    polished 16-bit console game sprite art in a hand-painted western animation style, cel shading with a lit edge
+    and a shadow edge, saturated jewel colours
+- id: kr-arcade-painted-rain-catcher-launcher
+  last_art_job_id: 82668
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rain-catcher/launcher.webp
+  source_url: /images/arcade/rain-catcher/launcher.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rain Catcher: sprout launcher'
+  engine: krea2
+  size: 768x768
+  seed: 192264
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One sprout launcher: a terracotta flower pot holding a big leafy sprout whose two leaves cup a rolled
+    rainbow umbrella ready to launch, front view, centered isolated subject on a seamless pure white ground with
+    a wide white margin all round, the whole subject visible, flat even studio light, bold clean dark ink outline,
+    polished 16-bit console game sprite art in a hand-painted western animation style, cel shading with a lit edge
+    and a shadow edge, saturated jewel colours'
+- id: kr-arcade-painted-rain-catcher-bed
+  last_art_job_id: 82669
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rain-catcher/bed.webp
+  source_url: /images/arcade/rain-catcher/bed.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rain Catcher: seedling bed'
+  engine: krea2
+  size: 1024x640
+  seed: 192265
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: One small rectangular wooden raised garden bed with rich dark soil and a neat row of bright green seedlings,
+    front view, centered isolated subject on a seamless pure white ground with a wide white margin all round, the
+    whole subject visible, flat even studio light, bold clean dark ink outline, polished 16-bit console game sprite
+    art in a hand-painted western animation style, cel shading with a lit edge and a shadow edge, saturated jewel
+    colours
+- id: kr-arcade-painted-rain-catcher-sprite
+  last_art_job_id: 82670
+  source: kr-arcade
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  project_slug: kr-arcade
+  lane: arcade
+  image_path: public/images/arcade/rain-catcher/sprite.webp
+  source_url: /images/arcade/rain-catcher/sprite.webp
+  page_url: https://kindrobots.org/arcade
+  variant: image
+  label: 'Rain Catcher: lightning sprite'
+  engine: krea2
+  size: 768x768
+  seed: 192266
+  priority: 120
+  is_public: false
+  is_mature: false
+  kind: sprite
+  negative_prompt: text, letters, words, numbers, logo, watermark, signature, interface, border, frame, background
+    scenery, floor, ground plane, cast shadow, drop shadow, multiple subjects, duplicate, sprite sheet, collage,
+    grid, photorealistic, photograph, 3d render, blurry, cropped
+  prompt: 'One zippy lightning sprite: a small mischievous creature made of bright yellow electric zigzags with
+    a cheeky grin and two dot eyes, crackling, centered isolated subject on a seamless pure white ground with a
+    wide white margin all round, the whole subject visible, flat even studio light, bold clean dark ink outline,
+    polished 16-bit console game sprite art in a hand-painted western animation style, cel shading with a lit edge
+    and a shadow edge, saturated jewel colours'
