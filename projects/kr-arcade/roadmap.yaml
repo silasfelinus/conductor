@@ -2492,11 +2492,11 @@ tasks:
   - id: t-155
     milestone: m8
     title: "ACE arcade soundtrack generation: ingest a completed track and verify cabinet playback integration"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261211T090100Z-kr-arcade-t155-activate-b2a9c1
     claimed_at: '2026-12-11T09:01:00Z'
-    updated: '2026-12-11T09:01:00Z'
+    updated: '2026-12-11T09:04:00Z'
     passes: 0
     stakes: reversible
     approved_by_human: true
@@ -2510,6 +2510,8 @@ tasks:
       KR worker/kr-arcade-t155-decode-48baf3 at 20f0dbf748c4341b040a868da8cbf1776842e51d rejects nonaudio MIME/signature fallback responses, tries same-origin authenticated and canonical record media, reports safe receipt ID/type/signature/size diagnostics, and tests full ffmpeg decode with real PCM fixture. Explicit decoder tool availability in CI. Existing 22 jobs DONE, no duplicate enqueue or production writes. Fresh trusted-main live audit required; no activation claimed.
 
       KR #7145 merged 28511cf387d7f7253389ec30240aa7717abe5d37; exact head 545e1bbbe582b16d4a2efde57228118c2e5398b1 passed 14 substantive checks including real PCM fixture, optional autofix skipped. Trusted-main audit 48749578149 pending. No cue activation yet.
+
+      KR worker/kr-arcade-t155-activate-b2a9c1 at 35ba38f83bea503678125bd5e822f45f94c82d65 integrates all 18 public ACE music receipts from successful main run 48749578149, ArtJobs 39006-39023, ArtImages 247148-247165, exact SHA256 values. Four 10-second SFX stay on short fallbacks. Credential-free public-route hash/full decode verification and actual Gloom cabinet Chromium playback using verified MP3 bytes, at three viewports, are required in PR CI. Technical activation, no claim of listening verdict, no regeneration or production writes.
   - id: t-156
     milestone: m8
     title: "Achievements: three per game with badge art, an achievements section, and a refreshed jellybean catalog"
