@@ -365,8 +365,7 @@ tasks:
 - id: t-016
   milestone: m5
   title: Add durable TextJob contract and provider adapters
-  status: review
-  owner: worker
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -383,11 +382,11 @@ tasks:
     silasfelinus/kind_robots#7190 merged as 76e147537d29684a8ca0680b0c161f5eb773c704. The pinned offline Comfy adapter passed all nine workflows after the TypeScript test repair. Host fixture validation and relay integration remain.
 
     Branch worker/text-generation-t016-relay-7dbe21 commit 912c1df154987f49982fbaa09dacadbe637b08e3 adds offline scheduler-owned TextJob relay lifecycle seam with explicit single-provider inventory, admission-before-claim, heartbeats, cancellation/deadline checks, sanitized failure and uncertain lease handling. Eight fake-transport tests; no live consumer, transport wiring or GPU activation. Partial t-016; actual engine execution integration and validated fixture remain.
+
+    Conductor #8726 merged as 399a4b90a28f07d54d28a7c40ed30bff00b1e17b after all four workflows passed. The scheduler-owned relay lifecycle is in main. Real executor and transport wiring, host fixture validation and scheduler recovery remain.
   acceptance: >-
     Additive private durable storage and authorized API; priority, deadline, not-before, model/provider, attempt, claim lease, heartbeat, cancellation, retry, result and provenance. Reuse text provider normalization; Ollama and Comfy adapters, local-only default; no implicit cloud cost.
-  updated: '2026-12-12T04:55:09Z'
-  claimed_by: 20261212T045333Z-text-generation-t016-relay-7dbe21
-  claimed_at: '2026-12-12T04:53:33Z'
+  updated: '2026-12-12T05:02:36.883Z'
 
 - id: t-017
   milestone: m5
