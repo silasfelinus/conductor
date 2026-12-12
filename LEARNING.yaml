@@ -20663,3 +20663,13 @@ records:
   failure_category: null
   lesson: Ollama-side GPU use is invisible to ComfyUI idle checks; a host-wide OS lock (freed on process
     death) is the only fence that covers every consumer without ever stealing a stale lease.
+- date: '2026-12-12'
+  project: text-generation
+  task: t-018
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: 'Production now auto-deploys merged main (api/version moved to #7208''s commit on its own),
+    so a local MariaDB + dev-server run is the pre-deploy layout and end-to-end check for admin pages.'
