@@ -115,3 +115,67 @@ summary:
   - every cut key (8 of 8) shows a drawn katana plus a second sheathed one
   - Kontext rendered the requested facing only about half the time, so facing is recorded as rendered
   - several left-facing exposed keys kept the poncho/kasa or changed the trousers
+
+# ---- 2026-12-12 review: CLIPS-1 (26 WAN clips) and KEYS-3 (32 Kontext keys), every frame viewed on filmstrips ----
+# Same rules as above. Clip verdict: approve (usable as cut) | partial (usable frames named) | reject.
+# Packed atlases (kind_robots PR 7206): poncho-on idle, walk, jump, fall and ground throw, both facings.
+clips_1_review:
+  289098: {key: gt2c-left-idle-loop, verdict: approve, note: 'frames 0-27 used (6), clean breathing loop'}
+  289099: {key: gt2c-left-walk-a, verdict: approve, note: 'frames 0,4,8,12 used; 3/4 stride, on-model'}
+  289100: {key: gt2c-left-walk-b, verdict: approve, note: 'frames 0,4,8,12 used'}
+  289101: {key: gt2c-left-jump, verdict: approve, note: 'airborne frames 7,11,15 used; frames 0-5 are the take-off crouch'}
+  289102: {key: gt2c-left-fall, verdict: approve, note: 'frames 0 and 3 used; from frame ~5 he lands in a crouch'}
+  289103: {key: gt2c-left-throw, verdict: approve, note: 'frames 3,7,11,15 used'}
+  289104: {key: gt2c-left-crouch, verdict: approve, note: 'usable; crouch not yet drawn at runtime'}
+  289105: {key: gt2c-left-hit, verdict: approve, note: 'usable; hit not yet drawn at runtime'}
+  289106: {key: gt2c-left-poncho-tear, verdict: partial, note: 'frames 2-6 smeared by motion blur; frames 8-16 usable'}
+  289107: {key: gt2c-left-poncho-drop, verdict: partial, note: 'frames 0-4 blurred, frame ~4 cropped at the left edge; frames 6-16 usable'}
+  289108: {key: gt2c-left-exposed-idle-loop, verdict: approve, note: 'usable'}
+  289109: {key: gt2c-left-exposed-walk-loop, verdict: approve, note: 'usable; no right-facing partner yet'}
+  289110: {key: gt2c-left-death-kneel, verdict: partial, note: 'frames ~4-7 show a second katana; the orange neckerchief returns on the exposed set from ~frame 12'}
+  289111: {key: gt2c-left-death-down, verdict: partial, note: 'frame ~2 blurred; neckerchief visible on the exposed set'}
+  289112: {key: gt2c-right-idle-loop, verdict: approve, note: 'frames 0-27 used (6)'}
+  289127: {key: gt2c-right-walk-a, verdict: approve, note: 'frames 0,4,8,12 used'}
+  289138: {key: gt2c-right-walk-b, verdict: approve, note: 'frames 0,4,8,12 used'}
+  289139: {key: gt2c-right-jump, verdict: approve, note: 'airborne frames 7,11,15 used'}
+  289140: {key: gt2c-right-fall, verdict: approve, note: 'frames 4 and 12 used'}
+  289141: {key: gt2c-right-throw, verdict: approve, note: 'frames 3,7,11,15 used'}
+  289142: {key: gt2c-right-exposed-idle-loop, verdict: approve, note: 'usable'}
+  289143: {key: gt2c-right-death-kneel, verdict: partial, note: 'neckerchief returns on the exposed set in the last third'}
+  289144: {key: gt2c-right-death-down, verdict: partial, note: 'neckerchief visible on the exposed set; final prone frames clean'}
+  289145: {key: gt2c-foe-bone-coyote-prowl-loop, verdict: approve, note: 'subtle loop, on-model'}
+  289180: {key: gt2c-foe-grave-ghost-float-loop, verdict: approve, note: 'subtle loop, on-model'}
+  289181: {key: gt2c-foe-gunslinger-aim-loop, verdict: approve, note: 'subtle loop, on-model'}
+keys_3_review:
+  289148: {key: gt2k3-zuzu-right-cut-ready-1, verdict: reject, facing: right, note: 'drawn katana in the paw while a capped hilt stays on his back (second sword)'}
+  289149: {key: gt2k3-zuzu-right-cut-ready-2, verdict: reject, facing: right, note: 'a sword in each paw'}
+  289150: {key: gt2k3-zuzu-right-cut-slash-1, verdict: reject, facing: right, note: 'drawn blade plus a capped hilt still on his back'}
+  289151: {key: gt2k3-zuzu-right-cut-slash-2, verdict: reject, facing: right, note: 'two blades'}
+  289152: {key: gt2k3-zuzu-right-crouch-1, verdict: approve, facing: left, note: 'clean crouch, faces left as rendered'}
+  289153: {key: gt2k3-zuzu-right-crouch-2, verdict: approve, facing: right, note: 'clean crouch'}
+  289154: {key: gt2k3-zuzu-right-hit-1, verdict: reject, facing: front, note: 'front-on view'}
+  289155: {key: gt2k3-zuzu-right-hit-2, verdict: approve, facing: right, note: 'recoil reads'}
+  289156: {key: gt2k3-zuzu-right-poncho-tear-1, verdict: approve, facing: right, note: 'poncho tearing away behind him'}
+  289157: {key: gt2k3-zuzu-right-poncho-tear-2, verdict: approve, facing: right, note: 'poncho tearing away behind him'}
+  289158: {key: gt2k3-zuzu-right-exposed-walk-contact-1, verdict: approve, facing: right, note: 'exposed set, one hilt on the far side'}
+  289159: {key: gt2k3-zuzu-right-exposed-walk-contact-2, verdict: reject, facing: front, note: 'front-on view with two hilts on his back'}
+  289160: {key: gt2k3-zuzu-left-cut-ready-1, verdict: reject, facing: left, note: 'drawn katana plus a capped hilt on his back'}
+  289161: {key: gt2k3-zuzu-left-cut-ready-2, verdict: reject, facing: left, note: 'drawn katana plus a capped hilt on his back'}
+  289162: {key: gt2k3-zuzu-left-cut-slash-1, verdict: reject, facing: left, note: 'empty paw, no blade in the swing'}
+  289163: {key: gt2k3-zuzu-left-cut-slash-2, verdict: reject, facing: left, note: 'empty paw, no blade in the swing'}
+  289164: {key: gt2k3-foe-storm-crow-fly-1, verdict: approve, facing: left, note: 'on-model'}
+  289165: {key: gt2k3-foe-storm-crow-fly-2, verdict: approve, facing: left, note: 'on-model'}
+  289166: {key: gt2k3-foe-storm-crow-dive-1, verdict: approve, facing: left, note: 'on-model'}
+  289167: {key: gt2k3-foe-storm-crow-dive-2, verdict: reject, facing: left, note: 'body crushed to a flat black silhouette, detail lost'}
+  289168: {key: gt2k3-foe-bone-coyote-tell-1, verdict: approve, facing: left, note: 'on-model'}
+  289169: {key: gt2k3-foe-bone-coyote-tell-2, verdict: approve, facing: left, note: 'on-model'}
+  289170: {key: gt2k3-foe-bone-coyote-attack-1, verdict: approve, facing: left, note: 'on-model'}
+  289171: {key: gt2k3-foe-bone-coyote-attack-2, verdict: approve, facing: left, note: 'on-model'}
+  289172: {key: gt2k3-foe-grave-ghost-tell-1, verdict: approve, facing: left, note: 'on-model'}
+  289173: {key: gt2k3-foe-grave-ghost-tell-2, verdict: approve, facing: left, note: 'on-model'}
+  289174: {key: gt2k3-foe-grave-ghost-attack-1, verdict: reject, facing: left, note: 'grew legs and boots; the ghost floats'}
+  289175: {key: gt2k3-foe-grave-ghost-attack-2, verdict: reject, facing: left, note: 'grew legs and boots and holds a spine'}
+  289176: {key: gt2k3-foe-gunslinger-walk-1, verdict: approve, facing: left, note: 'on-model'}
+  289177: {key: gt2k3-foe-gunslinger-walk-2, verdict: approve, facing: left, note: 'on-model'}
+  289178: {key: gt2k3-foe-gunslinger-fire-1, verdict: approve, facing: left, note: 'on-model'}
+  289179: {key: gt2k3-foe-gunslinger-fire-2, verdict: approve, facing: left, note: 'on-model'}
