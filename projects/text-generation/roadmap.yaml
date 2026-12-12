@@ -364,8 +364,7 @@ tasks:
 - id: t-017
   milestone: m5
   title: Integrate shared scheduler with existing ArtJob relay
-  status: claimed
-  owner: worker
+  status: done
   passes: 0
   stakes: reversible
   gate_human: false
@@ -375,12 +374,16 @@ tasks:
     One shared GPU lease across all local consumers including direct chat; safe handoffs and bounded batching, model affinity, deadline escalation, fairness, restart recovery and queue controls. Art-only regression tests and safe rollback; protect existing media paths.
   claimed_by: session_01L5NKxb5dU3BVFDdJ86bj64
   claimed_at: '2026-12-12T12:14:51Z'
-  updated: '2026-12-12T12:14:51Z'
+  updated: '2026-12-12T12:48:34+00:00'
+  note: >-
+    Shared GPU scheduler delivered offline.
+
+    Full history: projects/text-generation/HISTORY.md#t-017
 
 - id: t-018
   milestone: m5
   title: Extend ArtJob admin console with text queue and result retrieval
-  status: waiting
+  status: ready
   owner: null
   passes: 0
   stakes: reversible

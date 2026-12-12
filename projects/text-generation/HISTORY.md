@@ -237,3 +237,9 @@ Branch worker/text-generation-t016-comfy-68cdaf commit 96fdab0aa6e5b1bf76872031e
 
 Conductor #8741 merged as 39e3ed8c52600fa5e311d3dc015abad52585dcf3; all 19 latest-head jobs passed on 66af24010038021947d3c4667536f76fdd75a5b4. Durable TextJob API, local-only Ollama and Comfy adapters, bounded worker transport and relay executor lifecycle are delivered. t-015 host benchmark selected Ollama and verified both engines; the exact queued Comfy workflow remains to be exercised. Runtime activation, shared GPU admission, recovery and mixed workload verification belong to t-017/t-021. No live consumer activated.
 <!-- note:end t-016 -->
+
+## t-017 — Integrate shared scheduler with existing ArtJob relay
+
+<!-- note:begin t-017 -->
+Shared GPU scheduler delivered offline. Conductor #8746 merged as 2c0705d (22/22 latest-head checks green; full local suite 5731 passed). kind_robots #7208 merged as 24fc47e (16/16 green): text-lane pause (QueueControl id 2), read-only worker `summary`, paused-claim gate. Acceptance: one host-wide OS-lock GPU lease taken by art jobs (when enabled), text batches, the LoRA trainer and the benchmark window; direct local chat only via interactive TextJobs (user servers block loopback; kr-ollama loopback-only); safe handoff (lease, ComfyUI idle + /free, VRAM headroom) and bounded same-model warm batches (model affinity); deadline escalation, art-idle and starvation-after-art-quantum fairness; verified unload + VRAM recovery else quarantine marker blocking art and text; restart recovery; lane/art queue controls. Art-only regression drives the real relay main loop; rollback is unsetting KR_TEXT_JOBS_ENABLED (default off). Documented in projects/text-generation/GPU-SCHEDULER.md. Not activated: activation and mixed-load verification are owner/t-021 steps.
+<!-- note:end t-017 -->

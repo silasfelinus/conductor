@@ -20653,3 +20653,13 @@ records:
     it validated node sockets, cache behavior and release semantics, and surfaced missing usage counts,
     so the real window needed no workflow fixes. Host failures that remained were Windows-environment
     ones (pm2 .ps1 shim, tempfile ACLs); preflight them before pausing art.'
+- date: '2026-12-12'
+  project: text-generation
+  task: t-017
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Ollama-side GPU use is invisible to ComfyUI idle checks; a host-wide OS lock (freed on process
+    death) is the only fence that covers every consumer without ever stealing a stale lease.
