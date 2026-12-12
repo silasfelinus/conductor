@@ -1,0 +1,51 @@
+# Save the Plumber, t-025/t-026 (2026-12-12 PT): fix for the GEN2-TITLE-POSES-1 salute reject.
+# The 2026-12-12 frame review kept the ready stance 289092 and rejected the salute 289093: Pip was on model, but
+# Krea 2 painted a different garden (stilted water tower, moved valve and pipes), so a first/last WAN clip between
+# the two would morph the scenery. These cells edit keeper 289092 with Flux Kontext so the background, camera,
+# framing and Pip's scale stay pixel-matched and only her right arm moves. Two seeds so one review picks a keeper.
+# 1 subject x 2 seeds x 1 lane = 2 cells. auto_submit: true. Private. Queued is not rendered; rendered is not
+# shipped. Next: review the salute against 289092 (background unchanged, one wrench, five fingers), then the
+# GEN2-TITLE-MOTION-1 WAN halves (ready -> salute, salute -> ready) for scripts/export_plumber_title_motion.
+round: save-the-plumber-gen2-title-poses-fixes-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext-poses
+  label: Flux Kontext dev (fp8), re-posed from keeper 289092
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: gen2-title-pip-salute-fix1a
+  entity: cinematic
+  lane: kontext-poses
+  title: 'Pip title performance: wrench salute (fix 1a)'
+  size: 1344x768
+  seed: 82411
+  source_image_id: 289092
+  prompt_prose: 'Change only her right arm: bend her right elbow and lift the same small brass wrench up beside her
+    right shoulder in a confident salute, the wrench head pointing up, her fingers wrapped around the handle. Keep
+    her left hand on her hip, both navy boots planted on the same stone step, the same determined smile and her eyes
+    toward the uphill water. Keep the same woman, the same magenta bob, brass goggles, freckles, white scarf, lavender
+    shirt and mustard yellow overalls, at the same position, size and three-quarter view. Keep the whole background
+    exactly the same: the brass valve and teal copper pipes, the bluebells, the stone steps, the pond and the round
+    brick pump tower, with the same camera, framing, light and painterly storybook art style, every surface bare and unmarked.'
+- key: gen2-title-pip-salute-fix1b
+  entity: cinematic
+  lane: kontext-poses
+  title: 'Pip title performance: wrench salute (fix 1b)'
+  size: 1344x768
+  seed: 82412
+  source_image_id: 289092
+  prompt_prose: 'Change only her right arm: bend her right elbow and lift the same small brass wrench up beside her
+    right shoulder in a confident salute, the wrench head pointing up, her fingers wrapped around the handle. Keep
+    her left hand on her hip, both navy boots planted on the same stone step, the same determined smile and her eyes
+    toward the uphill water. Keep the same woman, the same magenta bob, brass goggles, freckles, white scarf, lavender
+    shirt and mustard yellow overalls, at the same position, size and three-quarter view. Keep the whole background
+    exactly the same: the brass valve and teal copper pipes, the bluebells, the stone steps, the pond and the round
+    brick pump tower, with the same camera, framing, light and painterly storybook art style, every surface bare and unmarked.'
