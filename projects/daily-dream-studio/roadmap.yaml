@@ -190,7 +190,7 @@ tasks:
   - id: t-010
     milestone: m4
     title: "Implement durable art-set planning and resource image-set attachment"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
@@ -200,7 +200,9 @@ tasks:
       Partial t-010 on Kind Robots worker/daily-dream-studio-t010-plan-73c8e1 (f63899c7). Additive owner-scoped ArtSet plan storage, Family-only idempotent plan API, existing catalog pools and compatible checkpoint authority, compact Facets, deterministic 10/50 image plans with globally distinct seeds and bounded chunks of 25. Tests cover deterministic sampling, visibility, bounds and no enqueue side effects. Exact stored-reference read/dispatch revalidation, per-image ArtJob receipts, location-specific selection and image-set attachment remain. No migration run or production generation. Return to ready after green merge.
 
       Kind Robots #7219 merged as 35715ba9f7b7e1e9b98681341120f5609b3aa340; all 17 latest-head workflows passed, including regenerated client. Durable plan storage delivered; dispatch, attachment, and exact replay remain.
-    updated: '2026-12-12T21:15:22.364Z'
+
+      Partial t-010 on Kind Robots worker/daily-dream-studio-t010-dispatch-5df721 (f1d2faf0). Canonical art enqueue accepts only owner-scoped set ID, image ordinal and explicit retry receipt. Revalidates checkpoint, frozen random IDs/clauses/visibility, fixed Facets and composed prompt; parent-row transaction lock deduplicates concurrent per-image dispatch and stale retry replay. Reserved request namespace, existing free-generation gate, status-only owner receipt endpoint. Executable receipt contracts added. No live render or production mutation. Resource image-set attachment, location-specific selection, preview and live concurrent DB acceptance remain. Return to ready after green merge.
+    updated: '2026-12-12T21:20:38.677Z'
     owner: worker
     claimed_by: ddstudio-t010-dispatch-20261212-5df721
     claimed_at: '2026-12-12T21:15:22.364Z'
