@@ -121,6 +121,12 @@ advance `daily_last_completed` to make the selector green. For animation-manager
 "a creation shipped" means the new Screen FX component merged, is registered in the catalog,
 and is tryable. If no buildable pitch can safely ship, record the reason, advance only
 `daily_last_checked`, re-arm, and let the digest's release-age signal remain visibly stale.
+When it did ship, record it with one command after the merge:
+`python scripts/record_animation_release.py <pitch-id> --component <path> --pr
+silasfelinus/kind_robots#<n> --merge-sha <sha> --released-at <UTC ISO> --verification "..."`
+(add `--title`/`--surprise` for a newly authored pitch). It appends the PITCHES.yaml `builds`
+entry and advances both daily dates together; commit both files in the same commit. Never
+advance `daily_last_completed` by hand (animation-manager/t-022).
 
 
 ### A capability gate defers the gated part, not the session
