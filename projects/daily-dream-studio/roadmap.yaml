@@ -190,7 +190,7 @@ tasks:
   - id: t-010
     milestone: m4
     title: "Implement durable art-set planning and resource image-set attachment"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
@@ -200,7 +200,10 @@ tasks:
       Partial t-010 on Kind Robots worker/daily-dream-studio-t010-plan-73c8e1 (f63899c7). Additive owner-scoped ArtSet plan storage, Family-only idempotent plan API, existing catalog pools and compatible checkpoint authority, compact Facets, deterministic 10/50 image plans with globally distinct seeds and bounded chunks of 25. Tests cover deterministic sampling, visibility, bounds and no enqueue side effects. Exact stored-reference read/dispatch revalidation, per-image ArtJob receipts, location-specific selection and image-set attachment remain. No migration run or production generation. Return to ready after green merge.
 
       Kind Robots #7219 merged as 35715ba9f7b7e1e9b98681341120f5609b3aa340; all 17 latest-head workflows passed, including regenerated client. Durable plan storage delivered; dispatch, attachment, and exact replay remain.
-    updated: '2026-12-12T21:14:13.005Z'
+    updated: '2026-12-12T21:15:22.364Z'
+    owner: worker
+    claimed_by: ddstudio-t010-dispatch-20261212-5df721
+    claimed_at: '2026-12-12T21:15:22.364Z'
   - id: t-011
     milestone: m4
     title: "Build Art Sets console and live delivery progress"
