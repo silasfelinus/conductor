@@ -137,3 +137,26 @@ Mixed-load verification is t-021 ([MIXED-LOAD.md](MIXED-LOAD.md)).
 - `tests/test_relay_text_executor.py`: the warm-batch executor.
 - `tests/test_lora_train_agent.py` and `tests/test_text_benchmark_window.py`: lease integration for the trainer and the window.
 - The kind_robots contract test covers the summary shape and the paused-claim gate.
+
+
+## Dream Studio local pitch integration (daily-dream-studio/t-006)
+
+The existing scheduler can optionally make one metadata-only pitch reconciliation
+call at the normal poll boundary, after successful recovery and a nonempty
+installed-model inventory and before its ordinary TextJob summary. The server
+resumes the worker's current live parent lease or claims one fair local pitch
+request; it enqueues or reconciles the existing private TextJobs and returns only
+a status. It never calls inference itself. The regular scheduler still owns GPU
+admission, execution, cancellation and verified unload.
+
+This integration is disabled by default on both sides. After Kind Robots #7221
+is merged and the shared scheduler has passed live-host acceptance, the owner can
+explicitly configure the server's `DAILY_DREAM_LOCAL_PITCH_ENABLED=true` and
+verified `TEXT_JOB_DEFAULT_OLLAMA_MODEL` (exact installed tag), and set
+`KR_DREAM_LOCAL_PITCH_ENABLED=1` on the relay alongside its existing
+`KR_TEXT_JOBS_ENABLED=1`. No flags were changed by this code patch. Missing
+models, disabled server or failed metadata requests do not block normal art or
+text; the parent lease is recoverable after expiry. Unset the Dream-specific flag
+and restart the relay to stop new reconciliation without disabling ordinary text.
+Long art jobs may exceed the 15-minute parent lease; live mixed-workload
+acceptance must cover recovery. No second GPU consumer or paid fallback is added.

@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ops/home-server"))
 from relay_text_job import ExecutionFailed
-from relay_text_executor import OllamaExecutor, UnsafeEngineState, make_worker_post
+from relay_text_executor import OllamaExecutor, UnsafeEngineState, make_worker_post, make_dream_pitch_post
 
 JOB = {"provider": "ollama", "model": "qwen", "request": {
     "messages": [{"role": "user", "content": "private"}],
@@ -164,3 +164,17 @@ def test_unload_all_and_inventory():
                            clock=iter(range(0, 1000, 10)).__next__, sleep=lambda s: None)
     with pytest.raises(UnsafeEngineState):
         stuck.unload_all()
+
+
+def test_dream_pitch_transport_uses_fixed_authenticated_path():
+    client = Client([reply({"success": True, "data": {"status": "idle"}})])
+    post = make_dream_pitch_post("https://kindrobots.org", "test-token", client)
+    payload = {"workerId": "relay-text", "models": ["qwen:4b"]}
+    assert post(payload)[0] == 200
+    req, timeout = client.requests[0]
+    assert req.full_url == "https://kindrobots.org/api/daily-dream-studio/queue/local-pitch-tick"
+    assert req.get_header("Authorization") == "Bearer test-token"
+    assert json.loads(req.data) == payload
+    assert timeout == 5
+    with pytest.raises(ValueError):
+        make_dream_pitch_post("https://example.com/path", "test-token")

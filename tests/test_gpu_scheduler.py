@@ -419,3 +419,51 @@ def test_gpu_report_text_is_printable_and_bounded(tmp_path):
     sched._set_gpu("hold", "busy\n\x00" + "x" * 300, 7)
     assert sched.gpu["reason"].startswith("busy") and len(sched.gpu["reason"]) == 160
     assert "\n" not in sched.gpu["reason"] and sched.gpu["batchModel"] is None
+
+
+def test_dream_tick_enqueues_before_summary_and_uses_existing_text_lane(tmp_path):
+    scheduler, api, clock, logs = make(tmp_path)
+    ticks = []
+
+    def tick(body):
+        ticks.append(body)
+        assert scheduler.recovered
+        assert api.calls == []
+        api.jobs.extend(jobs(1))
+        return 200, {"success": True, "data": {"status": "pending"}}
+
+    scheduler.dream_tick = tick
+    assert scheduler.turn(True) == "text"
+    assert ticks == [{"workerId": "ferngrotto-text",
+                      "models": ["qwen3:4b", "qwen3:8b"]}]
+    assert api.calls[0] == "summary"
+    assert "complete" in api.calls
+    assert scheduler.executor.resident == []
+    assert scheduler.executor.events.count(("run", 1)) == 1
+
+
+def test_dream_tick_failure_does_not_stop_art(tmp_path):
+    scheduler, api, clock, logs = make(tmp_path)
+
+    def tick(body):
+        raise OSError("private error details")
+
+    scheduler.dream_tick = tick
+    assert scheduler.turn(False) == "art"
+    assert api.calls == ["summary"]
+    assert all("private error details" not in line for line in logs)
+
+
+def test_dream_tick_not_called_without_inventory_or_while_quarantined(tmp_path):
+    scheduler, api, clock, logs = make(tmp_path)
+    ticks = []
+    scheduler.dream_tick = ticks.append
+    scheduler.executor.installed = lambda: []
+    assert scheduler.turn(True) == "art"
+    assert not ticks
+    scheduler.executor.fail_unload = True
+    scheduler.recovered = False
+    scheduler._quarantine("test")
+    clock.sleep(100)
+    assert scheduler.turn(True) == "hold"
+    assert not ticks
