@@ -99,3 +99,68 @@ def test_unverified_release_is_unsafe_not_retryable():
     client = Client([reply({"models": []}), stream(row("{}", True)), OSError("offline")])
     with pytest.raises(UnsafeEngineState, match="release not verified"):
         OllamaExecutor(client)(JOB, lambda: None)
+
+
+# ---- warm-batch mode (t-017)
+
+def test_warm_batch_keeps_one_model_and_releases_once():
+    client = Client([
+        reply({"models": []}),                                   # begin_batch
+        reply({"models": []}), stream(row("{}", True)),          # job 1 (cold)
+        reply({"models": [{"name": "qwen:latest"}]}), stream(row("[]", True)),  # job 2 warm
+        reply({}), reply({"models": []}),                        # end_batch verified
+    ])
+    executor = OllamaExecutor(client)
+    executor.begin_batch("qwen")
+    assert executor(JOB, lambda: None)["text"] == "{}"
+    assert executor(JOB, lambda: None)["text"] == "[]"
+    assert executor.batch_model == "qwen"
+    executor.end_batch()
+    assert executor.batch_model is None
+    paths = [req.full_url.rsplit("/", 1)[1] for req, _ in client.requests]
+    assert paths == ["ps", "ps", "chat", "ps", "chat", "generate", "ps"]
+    chat = json.loads(client.requests[2][0].data)
+    assert chat["keep_alive"] == "2m"
+    unload = json.loads(client.requests[5][0].data)
+    assert unload == {"model": "qwen", "keep_alive": 0, "stream": False}
+
+
+def test_warm_batch_refuses_other_model_and_foreign_residency():
+    executor = OllamaExecutor(Client([reply({"models": []})]))
+    executor.begin_batch("qwen")
+    with pytest.raises(ExecutionFailed, match="outside the open batch"):
+        executor({**JOB, "model": "other"}, lambda: None)
+    executor.client = Client([reply({"models": [{"name": "other:latest"}]})])
+    with pytest.raises(UnsafeEngineState):
+        executor(JOB, lambda: None)
+
+
+def test_begin_batch_requires_empty_engine():
+    executor = OllamaExecutor(Client([reply({"models": [{"name": "qwen:latest"}]})]))
+    with pytest.raises(UnsafeEngineState):
+        executor.begin_batch("qwen")
+    assert executor.batch_model is None
+
+
+def test_failure_inside_batch_ends_it_with_verified_release():
+    client = Client([reply({"models": []}), reply({"models": []}), stream(row("partial")),
+                     reply({}), reply({"models": []})])
+    executor = OllamaExecutor(client)
+    executor.begin_batch("qwen")
+    with pytest.raises(ExecutionFailed):
+        executor(JOB, lambda: None)
+    assert executor.batch_model is None
+    assert [r.full_url.rsplit("/", 1)[1] for r, _ in client.requests][-2:] == ["generate", "ps"]
+
+
+def test_unload_all_and_inventory():
+    client = Client([reply({"models": [{"name": "a:1"}]}), reply({}), reply({"models": []}),
+                     reply({"models": [{"name": "qwen3:4b"}, {"name": 7}, "bad"]})])
+    executor = OllamaExecutor(client, sleep=lambda s: None)
+    executor.unload_all()
+    assert executor.installed() == ["qwen3:4b"]
+    stuck = OllamaExecutor(Client([reply({"models": [{"name": "a"}]}), reply({})]
+                                  + [reply({"models": [{"name": "a"}]})] * 100),
+                           clock=iter(range(0, 1000, 10)).__next__, sleep=lambda s: None)
+    with pytest.raises(UnsafeEngineState):
+        stuck.unload_all()

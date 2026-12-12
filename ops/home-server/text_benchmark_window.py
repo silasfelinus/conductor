@@ -34,6 +34,7 @@ import time
 import urllib.request
 import uuid
 
+from gpu_lease import GpuLease
 import text_benchmark_harness as h
 
 ROOT = Path("D:/comfy-text-benchmark")
@@ -413,7 +414,7 @@ def _utc():
 
 def run_window(host, engines, models, workloads, limits, session, authorization, *, cycles=3,
                repeats=2, stop_live=True, recovery_wait_s=1200, lock_path=h.LOCK_PATH,
-               clock=time.monotonic, sleep=time.sleep):
+               gpu_lease=None, clock=time.monotonic, sleep=time.sleep):
     report = WindowReport(session, authorization, started_utc=_utc())
     handoff = h.ExclusiveGpuHandoff(host, None, limits, session, clock, sleep)
     stopped_live = False
@@ -423,6 +424,12 @@ def run_window(host, engines, models, workloads, limits, session, authorization,
             preflight = getattr(host, "preflight", None)
             if preflight:
                 preflight()
+            # Shared host-wide GPU lease (t-017): fences the relay's art jobs
+            # and TextJob batches, and the LoRA trainer, for the whole window.
+            if gpu_lease is not None and not gpu_lease.acquire(
+                    f"text benchmark window {session}", limits.idle_wait_s, limits.poll_s):
+                holder = (gpu_lease.holder() or {}).get("owner") or "another consumer"
+                raise h.HandoffAborted(f"shared GPU lease held by {holder}")
             if stop_live:
                 def take_gpu():
                     nonlocal stopped_live
@@ -450,7 +457,10 @@ def run_window(host, engines, models, workloads, limits, session, authorization,
                 report.bench_stopped = host.stop_bench()
             if report.release_failed or (bench_started and not report.bench_stopped):
                 report.stopped_early = (report.stopped_early or "") + "; art left paused for diagnosis"
+                # The lease is held until this process exits, fencing the GPU.
             else:
+                if gpu_lease is not None and gpu_lease.held:
+                    gpu_lease.release()
                 _restore_art(host, report, handoff, stopped_live, recovery_wait_s, clock, sleep)
     report.finished_utc = _utc()
     return report
@@ -771,7 +781,8 @@ def main(argv=None):
     print(f"[{_utc()}] window {session} starting: pausing art, waiting for the current ComfyUI job",
           flush=True)
     report = run_window(host, engines, MODELS, WORKLOADS, h.Limits(), session, args.authorize_window,
-                        cycles=args.cycles, repeats=args.repeats, stop_live=not args.keep_live_comfy)
+                        cycles=args.cycles, repeats=args.repeats, stop_live=not args.keep_live_comfy,
+                        gpu_lease=GpuLease(f"text benchmark window {session}"))
     out = {"report": asdict(report), "summary": summarize(report), "decoding": DECODING,
            "models": [asdict(m) for m in MODELS],
            "workloads": [{"name": w.name, "prompt": w.prompt, "schema": w.schema} for w in WORKLOADS]}

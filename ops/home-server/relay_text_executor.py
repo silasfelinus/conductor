@@ -17,6 +17,10 @@ MAX_BODY = 4 * 1024 * 1024
 MAX_TEXT = 400_000
 IO_TIMEOUT = 15
 GENERATION_TIMEOUT = 600
+# Warm-batch residency (t-017): long enough to bridge two claims of the same
+# model inside one bounded batch, short enough that a crashed scheduler's
+# model leaves on its own. end_batch() still unloads explicitly and verifies.
+BATCH_KEEP_ALIVE = "2m"
 
 
 class UnsafeEngineState(RuntimeError):
@@ -87,12 +91,66 @@ class OllamaExecutor:
     A socket timeout is a failed attempt, not permission to resume the GPU.
     Failure to verify an empty Ollama model list raises UnsafeEngineState.
     The scheduler must additionally verify VRAM recovery before admitting art.
+
+    Default mode unloads after every job. Warm-batch mode (begin_batch/
+    end_batch, t-017) keeps exactly one model resident between same-model
+    jobs of one bounded batch and unloads once, verified, at end_batch. Any
+    exception inside a batch ends it with an immediate verified release.
     """
 
     def __init__(self, opener=None, clock=time.monotonic, sleep=time.sleep):
         self.client = opener or _opener()
         self.clock = clock
         self.sleep = sleep
+        self.batch_model = None
+
+    def begin_batch(self, model):
+        """Start a same-model batch. Ollama must be empty first."""
+        if self.batch_model is not None:
+            raise UnsafeEngineState("Ollama batch already open")
+        if not isinstance(model, str) or not model:
+            raise ValueError("Batch model required")
+        try:
+            resident = self._models()
+        except Exception:
+            raise UnsafeEngineState("Ollama residency unavailable") from None
+        if resident:
+            raise UnsafeEngineState("Ollama was not empty before admission")
+        self.batch_model = model
+
+    def end_batch(self):
+        """Close the batch with a verified unload (no-op if none is open)."""
+        model, self.batch_model = self.batch_model, None
+        if model is not None:
+            self._release(model)
+
+    def installed(self):
+        """Exact local Ollama inventory (tag names) for claim capability."""
+        models = self._json("/api/tags").get("models")
+        if not isinstance(models, list):
+            raise ValueError("Invalid Ollama inventory")
+        return [m["name"] for m in models if isinstance(m, dict) and isinstance(m.get("name"), str)]
+
+    def unload_all(self):
+        """Recovery: ask every resident model to leave, then verify empty.
+        Raises UnsafeEngineState when emptiness cannot be verified."""
+        self.batch_model = None
+        try:
+            for name in self.resident_names():
+                if isinstance(name, str) and name:
+                    self._json("/api/generate", {"model": name, "keep_alive": 0, "stream": False})
+            until = self.clock() + 45
+            while self.clock() < until:
+                if self._models() == []:
+                    return
+                self.sleep(1)
+        except Exception:
+            pass
+        raise UnsafeEngineState("Ollama release not verified") from None
+
+    def resident_names(self):
+        """Names of resident Ollama models (raises on an invalid receipt)."""
+        return [m.get("name") or m.get("model") for m in self._models() if isinstance(m, dict)]
 
     def _json(self, path, body=None):
         with self.client.open(_request(OLLAMA + path, body), timeout=IO_TIMEOUT) as response:
@@ -134,30 +192,42 @@ class OllamaExecutor:
                 or (temperature is not None and
                     (type(temperature) not in (int, float) or not 0 <= temperature <= 2))):
             raise ExecutionFailed("Invalid Ollama request")
+        batch = self.batch_model
+        if batch is not None and model != batch:
+            raise ExecutionFailed("Claim outside the open batch model")
         try:
-            if self._models():
-                raise UnsafeEngineState("Ollama was not empty before admission")
-        except UnsafeEngineState:
-            raise
+            resident = self._models()
         except Exception:
             raise UnsafeEngineState("Ollama residency unavailable") from None
+        if resident and (batch is None or any(
+                not isinstance(m, dict) or not _model_matches(batch, m.get("name") or m.get("model"))
+                for m in resident)):
+            raise UnsafeEngineState("Ollama was not empty before admission")
 
         checkpoint()
         options = {"num_ctx": 4096, "num_predict": max_tokens}
         if temperature is not None:
             options["temperature"] = temperature
-        body = {"model": model, "messages": messages, "stream": True,
-                "think": False, "keep_alive": 0, "options": options}
+        body = {"model": model, "messages": messages, "stream": True, "think": False,
+                "keep_alive": BATCH_KEEP_ALIVE if batch is not None else 0,
+                "options": options}
         if fmt == "json":
             body["format"] = "json"
+        ok = False
         try:
             result = self._generate(model, body, checkpoint)
+            ok = True
         except (Cancelled, DeadlineExpired, LeaseLost):
             raise
         except Exception:
             raise ExecutionFailed("Ollama generation failed") from None
         finally:
-            self._release(model)
+            if batch is None:
+                self._release(model)
+            elif not ok:
+                # Unknown engine state mid-batch: end the batch now, verified.
+                self.batch_model = None
+                self._release(model)
         return result
 
     def _generate(self, model, body, checkpoint):

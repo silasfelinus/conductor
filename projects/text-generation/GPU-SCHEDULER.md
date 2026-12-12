@@ -1,0 +1,117 @@
+# Shared GPU scheduler (t-017)
+
+How Ferngrotto's single RTX 3060 is shared between ArtJobs (ComfyUI, via
+`kr-relay`) and TextJobs (Ollama, default engine per t-015). Offline-built and
+tested; **not activated**. Turning it on is a host change for the owner (see
+[Activation](#activation-owner-step)).
+
+## Pieces
+
+| Piece | Where | Role |
+| --- | --- | --- |
+| Shared GPU lease | `ops/home-server/gpu_lease.py` | One host-wide OS lock (`~/.kind-robots/gpu.lease`, override `KR_GPU_LEASE_FILE`). Released by the OS if the holder dies, so it is never stolen. Sidecar `gpu.lease.owner.json` names the holder (diagnostics only). |
+| Scheduler | `ops/home-server/gpu_scheduler.py` | Pure policy `decide()` plus `TextScheduler`, which runs inside the existing relay loop at art-job boundaries. |
+| Relay hook | `ops/home-server/relay_agent.py` `main()` | `build_text_scheduler()` returns `None` unless `KR_TEXT_JOBS_ENABLED=1`. With `None`, the loop is the art-only loop. |
+| Warm batch | `ops/home-server/relay_text_executor.py` | `OllamaExecutor.begin_batch/end_batch`: one model stays resident across a bounded batch, with one verified unload at the end. Default per-job mode is unchanged. |
+| LoRA trainer | `ops/home-server/lora_train_agent.py` | After its existing art pause and ComfyUI idle wait, also waits for the shared lease. Ollama batches are invisible to the ComfyUI idle check. |
+| Benchmark window | `ops/home-server/text_benchmark_window.py` | `--live` holds the shared lease for the whole window. |
+| Queue summary | kind_robots `/api/text-jobs/worker` `summary` | Read-only. For the work this worker could claim now, returns pending count, max priority, earliest deadline and oldest job per provider/model. Claims nothing. |
+| Text-lane control | kind_robots `GET/POST /api/text-jobs/control` | Pauses or resumes TextJob claims (QueueControl row id 2). It is independent of the art queue pause (row id 1). |
+
+## Every GPU consumer goes through one lease
+
+- **Art relay:** with the scheduler enabled, each art claim and render runs inside `art_lease()`. With it disabled, art takes no lease, exactly as before.
+- **Text batches:** these hold the lease from handoff until VRAM is verified back.
+- **LoRA trainer:** holds the lease for the whole training.
+- **Benchmark window:** holds the lease for the whole window.
+- **Direct chat:** direct chat on the local GPU goes through TextJobs only. Interactive requests are TextJobs with a short `deadlineAt` (2 minutes or more), and deadline escalation serves them at the next art boundary.
+  - User-registered text servers cannot reach Ferngrotto: kind_robots blocks loopback for user URLs (`server/utils/networkSafety.ts`), and `kr-ollama` binds `127.0.0.1` only.
+  - **Keep `kr-ollama` loopback-only.** Exposing it would create a path around the lease.
+  - A manual `ollama run` on the box is the remaining bypass. The scheduler then refuses to start a batch (Ollama must be empty), and startup recovery unloads leftovers.
+
+## Turn at each art-job boundary
+
+The relay asks `turn(art_idle)` before every art claim. Preemption happens only
+at job boundaries: a running art or text job is never interrupted.
+
+1. **Quarantined?** Hold both art and text. Every 60 s, try recovery under the lease: unload everything Ollama has resident, verify it is empty, then clear the marker.
+2. Read the TextJob summary at most every `KR_TEXT_POLL_SECONDS`. Inventory is the exact Ollama `/api/tags` list, and groups outside it are dropped.
+3. **`decide()`** picks the first rule that matches:
+   - No summary, lane paused, or no work: **art**. Text never blocks art.
+   - Art queue paused by its owner (LoRA trainer, benchmark window or human): **hold**. Text yields too.
+   - A group's earliest deadline is within `KR_TEXT_ESCALATE_SECONDS`: **text**, earliest deadline first. This is deadline escalation.
+   - The last art claim came back empty (art idle): **text**, in order of deadline, then priority, then age.
+   - The oldest text job is at least `KR_TEXT_STARVATION_SECONDS` old, and art has had `KR_TEXT_ART_QUANTUM_JOBS` jobs since the last text batch: **text**. This is fairness both ways.
+   - Otherwise: **art**.
+4. **Text handoff.**
+   - Take the lease. If another holder has it, hold.
+   - ComfyUI must be idle. Then call ComfyUI `/free`.
+   - Free VRAM must reach `KR_TEXT_MIN_FREE_VRAM_MIB` within 60 s; otherwise hold. Nothing has been claimed at this point.
+5. **Bounded warm batch (model affinity).**
+   - `begin_batch(model)` requires Ollama to be empty.
+   - Claims name only that model, up to `KR_TEXT_BATCH_MAX_JOBS` jobs or `KR_TEXT_BATCH_MAX_SECONDS`.
+   - Any job failure ends the batch with an immediate verified unload.
+6. **Return the GPU.**
+   - `end_batch()` unloads and verifies that Ollama is empty.
+   - Used VRAM must return to within `KR_TEXT_VRAM_TOLERANCE_MIB` of the pre-load baseline.
+   - Only then is the lease released and the art quantum counter reset.
+   - **Any unverified step quarantines** (marker `~/.kind-robots/gpu.quarantine`, override `KR_GPU_QUARANTINE_FILE`). Art does not resume on an uncertain release.
+
+## Restart recovery
+
+- The quarantine marker survives restarts. A restarted relay starts quarantined and clears the marker only after a verified unload.
+- On first enable, before any text, the relay unloads anything resident in Ollama under the lease and verifies it is empty.
+- A crashed batch's TextJob leases expire server-side (5 min) and are reclaimed; attempts count, and deadlines still apply.
+- A crashed lease holder frees the OS lock with its process.
+
+## Queue controls
+
+| Control | Effect |
+| --- | --- |
+| `POST /api/text-jobs/control {"paused": true, "note": "…"}` (admin or server key) | Stops text claims. Queued TextJobs stay. The scheduler sees `paused` and gives the GPU to art. |
+| `POST /api/art/queue/control {"paused": true}` | Unchanged art pause. With text work queued, the scheduler also holds text. |
+| TextJob cancel (`/api/text-jobs/{id}/cancel`) | Unchanged. Cooperative cancellation is checked at heartbeats. |
+
+## Tuning (all optional; clamped)
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `KR_TEXT_JOBS_ENABLED` | unset (off) | `1` enables the scheduler. **Unset is the rollback.** |
+| `KR_TEXT_WORKER_ID` | `<AGENT_ID>-text` | TextJob lease owner |
+| `KR_TEXT_POLL_SECONDS` | 15 | Summary read interval |
+| `KR_TEXT_ESCALATE_SECONDS` | 600 | Deadline horizon for escalation |
+| `KR_TEXT_STARVATION_SECONDS` | 1200 | Text age that forces a turn |
+| `KR_TEXT_ART_QUANTUM_JOBS` | 3 | Art jobs guaranteed between starving text batches |
+| `KR_TEXT_BATCH_MAX_JOBS` / `_SECONDS` | 8 / 300 | Batch bounds |
+| `KR_TEXT_MIN_FREE_VRAM_MIB` | 7168 | Headroom before loading a model (8B Q4_K_M peaked at about 6.3 GiB) |
+| `KR_TEXT_VRAM_TOLERANCE_MIB` | 768 | Allowed used-VRAM drift after release |
+
+## Rollback
+
+1. Remove `KR_TEXT_JOBS_ENABLED` from `kr-relay`'s environment, or set it to `0`.
+2. Run `pm2 restart kr-relay --update-env`.
+
+The relay is then the art-only loop: it builds no scheduler and takes no lease, and `tests/test_relay_agent_scheduler.py` pins that sequence. Optionally, also pause the text lane, so queued TextJobs simply wait or expire by deadline.
+
+The LoRA trainer and benchmark window keep taking the lease. With no other holder, it is immediate.
+
+## Activation (owner step)
+
+Not done by t-017. Activating means real text inference on the shared GPU, so
+the owner decides when.
+
+1. On Ferngrotto, pull the repo.
+2. Add `KR_TEXT_JOBS_ENABLED=1` to `kr-relay`'s PM2 environment.
+3. Restart with `--update-env`.
+4. Watch the `kr-relay` log for `text scheduler ENABLED` and the first `text batch … GPU back to art` line.
+
+Mixed-load verification is t-021.
+
+## Tests
+
+- `tests/test_gpu_lease.py`: exclusivity across processes, release on kill, deadlines.
+- `tests/test_gpu_scheduler.py`: policy rules and every handoff, bound, quarantine and recovery path.
+- `tests/test_relay_agent_scheduler.py`: art-only regression and the turn/lease gate in the real `main()` loop.
+- `tests/test_relay_text_executor.py`: the warm-batch executor.
+- `tests/test_lora_train_agent.py` and `tests/test_text_benchmark_window.py`: lease integration for the trainer and the window.
+- The kind_robots contract test covers the summary shape and the paused-claim gate.
