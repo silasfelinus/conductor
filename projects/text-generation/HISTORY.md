@@ -208,3 +208,9 @@ conductor#8710 merged after all 23 completed checks on 3fcf271a3b647e1f5332bbf0b
 
 conductor#8736 merged after all 20 completed checks succeeded (handoff validator skipped); runner in #8719/#8723/#8724. Owner-authorized exclusive window 2026-12-12 07:40-08:08 UTC on Ferngrotto: isolated ComfyUI 0.41.0 + comfyui-llamacpp 0.4.0 + llama.cpp b9957 CUDA served the verified Qwen3 4B/8B Q4_K_M GGUFs; text and strict JSON-schema output validated, 6/6 node releases verified (port closed, VRAM recovered), isolated backend stopped, live ComfyUI restored and art resumed with a completion observed. Live ComfyUI dependencies untouched.
 <!-- note:end t-012 -->
+
+## t-015 — Run matched dual-engine benchmarks and record default decision
+
+<!-- note:begin t-015 -->
+conductor#8736 merged after all 20 completed checks succeeded (handoff validator skipped). Dependencies t-010, t-012, t-013, t-014 are done. Owner-authorized exclusive window 2026-12-12 07:40-08:08 UTC, receipt t015-window-window-20261212T074017Z.json: same HF GGUF bytes in both engines (Ollama import digest-verified), Qwen3 4B and 8B Q4_K_M, context 4096, greedy seed 7, thinking off, 3 cycles x 2 repeats x 3 workloads = 72 requests with 0 errors and 12/12 verified releases. Compared cold load, TTFT, decode and end-to-end rates, structured accuracy, peak VRAM, release and art-to-text-to-art recovery. Decision from evidence: default Ollama, comfyui-llamacpp retained as alternate adapter. Limits recorded: mixed art+text throughput deferred to t-021, prompt rate engine-reported for Ollama only, 4B Ollama free-text leaked reasoning (validator tightened).
+<!-- note:end t-015 -->

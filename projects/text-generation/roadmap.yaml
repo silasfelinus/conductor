@@ -24,7 +24,7 @@ milestones:
 - id: m4
   title: Ferngrotto dual-engine setup and comparative benchmark
   weight: 30
-  status: in-progress
+  status: done
 - id: m5
   title: Shared scheduling and durable private text processing
   weight: 30
@@ -323,8 +323,7 @@ tasks:
 - id: t-015
   milestone: m4
   title: Run matched dual-engine benchmarks and record default decision
-  status: ready
-  owner: null
+  status: done
   passes: 0
   stakes: reversible
   gate_human: false
@@ -335,6 +334,11 @@ tasks:
   - t-014
   acceptance: >-
     Same GGUF bytes or verified equivalent weights, quantization, context, task inputs and decoding where supported. Compare cold/warm load, prompt and output rates, structured output accuracy, memory, art-to-text-to-art recovery, mixed throughput, errors; report differences and limits. At least two compatible model sizes and repeated trials. Select default from evidence; retain alternate adapter. No fabricated machine results.
+  updated: '2026-12-12T10:23:02+00:00'
+  note: >-
+    conductor#8736 merged after all 20 completed checks succeeded (handoff validator skipped).
+
+    Full history: projects/text-generation/HISTORY.md#t-015
 
 - id: t-016
   milestone: m5
