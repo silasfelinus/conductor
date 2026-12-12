@@ -1,0 +1,86 @@
+# Cottongear Coaster (t-050): original course-specific painted cues.
+# Existing Gen-1 4-2 stage background and World 4 tiles are reused.
+# Gameplay owns rail paths, fork signals, deck contact, bounce and collision.
+# Private render candidates only; review before delivery.
+round: save-the-plumber-cottongear-coaster
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: cottongear-coaster-car
+  entity: prop
+  title: Cottongear Coaster Cotton Line car
+  size: 1024x512
+  seed: 83581
+  negative: text, letters, logo, watermark, interface, people, characters, scenery, cast shadow, cropped object,
+    perspective, photorealism
+  prompt_prose: Isolated original painted storybook platformer coaster car hull, strict side elevation, a
+    shallow crimson and ivory candy-striped wooden vehicle with brass wheel housings and a broad flat upper
+    edge. Compact clockwork fittings, simple distinct silhouette, whole object centered with ample padding
+    on flat vivid magenta chroma-key background. The upper edge remains level so the game can draw the ride
+    contact surface.
+- key: cottongear-sugar-car
+  entity: prop
+  title: Cottongear Coaster Sugar Line car
+  size: 1024x512
+  seed: 83582
+  negative: text, letters, logo, watermark, interface, people, characters, scenery, cast shadow, cropped object,
+    perspective, photorealism
+  prompt_prose: Isolated original painted storybook platformer coaster vehicle hull, strict side elevation,
+    shallow turquoise and cream body, raspberry accent stripes, scalloped brass fittings and two wheel
+    housings. Broad flat upper edge and compact profile. Entire silhouette centered with ample padding
+    on flat vivid magenta chroma-key background. Match the scale and simple side-on construction of a
+    carnival coaster carriage.
+- key: cottongear-maintenance-tunnel
+  entity: prop
+  title: Cottongear maintenance tunnel interior
+  size: 1344x768
+  seed: 83583
+  negative: text, letters, logo, watermark, interface, characters, people, foreground collision platforms,
+    coins, hazards, photorealism, collage, border
+  prompt_prose: Wide side-on original painted storybook platformer backdrop, a clockwork carnival maintenance
+    tunnel with subdued brass gearing and copper service pipes mounted against dark crimson timber walls.
+    Warm amber lantern light, quiet central travel corridor and layered distant details. Keep the foreground
+    open for the actual moving car, loot, rail and authored ceiling geometry.
+- key: cottongear-broken-loop
+  entity: prop
+  title: Cottongear broken-loop distant framework
+  size: 1344x768
+  seed: 83584
+  negative: text, letters, logo, watermark, interface, characters, people, foreground collision platforms,
+    photorealism, collage, border
+  prompt_prose: Wide side-on original painted storybook fairground scenery, monumental weathered brass
+    coaster support lattice far behind the travel lane, distant rounded iron arches and ribbons of festive
+    bunting, red cream and turquoise palette. Quiet upper middle and open foreground where the actual rails,
+    gaps and secret ledge will be rendered by the game. Atmospheric depth and broad readable shapes.
+- key: cottongear-station-canopy
+  entity: prop
+  title: Cottongear Station decorative canopy
+  size: 1024x512
+  seed: 83585
+  negative: text, letters, logo, watermark, interface, characters, scenery, cast shadow, cropped object,
+    perspective, photorealism
+  prompt_prose: Isolated wide shallow striped carnival station canopy, strict side elevation, red and ivory
+    fabric with turquoise brass-edged scalloped valance and compact decorative finials. Open space beneath
+    the canopy. Entire silhouette centered with ample padding on flat vivid magenta chroma-key background.
+    Original storybook platformer prop, readable at small sizes.
+- key: cottongear-spun-sugar-cloud
+  entity: prop
+  title: Spun Sugar spring cloud
+  size: 512x512
+  seed: 83586
+  negative: text, letters, logo, watermark, interface, scenery, cast shadow, multiple objects, cropped object,
+    photorealism
+  prompt_prose: Single isolated low wide fluffy candy-floss cloud, side-on original painted storybook
+    platformer spring prop. Rounded raspberry pink and pale cream lobes with a broad gently curved top,
+    soft turquoise highlights and clean compact silhouette. Entire cloud centered with generous padding
+    on flat vivid magenta chroma-key background. The game supplies the squash animation and bounce cue.
