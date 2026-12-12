@@ -16,6 +16,7 @@ server's overwrite transaction.
 """
 
 import base64
+import contextlib
 import hashlib
 import io
 import json
@@ -1774,6 +1775,35 @@ def process(job):
     log(f"job {job_id}: DONE ({kind} ArtImage {final_art_image_id})")
 
 
+def build_text_scheduler():
+    """t-017 shared GPU scheduler, or None (art-only) unless explicitly enabled.
+
+    A scheduler that fails to build leaves the relay art-only: text must never
+    be able to stop art from running.
+    """
+    try:
+        import gpu_scheduler
+    except Exception as error:  # noqa: BLE001
+        if os.environ.get("KR_TEXT_JOBS_ENABLED", "").strip():
+            log(f"text scheduler unavailable ({type(error).__name__}); art-only")
+        return None
+    if not gpu_scheduler.enabled_from_env():
+        return None
+    try:
+        scheduler = gpu_scheduler.build_from_env(
+            agent_id=AGENT_ID, base_url=KR_BASE_URL, token=KR_RELAY_TOKEN, log=log
+        )
+    except Exception as error:  # noqa: BLE001
+        log(f"text scheduler failed to start ({type(error).__name__}); art-only")
+        return None
+    log(
+        f"text scheduler ENABLED as {scheduler.worker_id}: shared GPU lease "
+        f"{scheduler.lease.path}; batches <= {scheduler.policy.batch_max_jobs} "
+        f"jobs / {scheduler.policy.batch_max_s}s"
+    )
+    return scheduler
+
+
 def main():
     if not KR_RELAY_TOKEN or not KR_RELAY_USER_ID:
         log("KR_RELAY_TOKEN and KR_RELAY_USER_ID are required - exiting")
@@ -1808,6 +1838,11 @@ def main():
             "engine gate disabled (KR_ENGINE_GATE=0) - jobs will be claimed "
             "even if ComfyUI is down"
         )
+    # Shared GPU scheduler for TextJobs (t-017). None unless
+    # KR_TEXT_JOBS_ENABLED=1; with None every line below behaves exactly as
+    # the art-only relay did. Unsetting the flag and restarting is the rollback.
+    scheduler = build_text_scheduler()
+    art_idle = False
     while True:
         job = None
         try:
@@ -1825,15 +1860,30 @@ def main():
                 time.sleep(POLL_SECONDS)
                 continue
 
-            job = claim_job()
-            if job:
-                global _in_flight_job_id
-                _in_flight_job_id = job["id"]
-                try:
-                    process(job)
-                finally:
-                    _in_flight_job_id = None
-                continue
+            if scheduler is not None:
+                turn = scheduler.turn(art_idle)
+                if turn == "text":
+                    continue
+                if turn != "art":
+                    time.sleep(POLL_SECONDS)
+                    continue
+            with (scheduler.art_lease() if scheduler is not None
+                  else contextlib.nullcontext(True)) as gpu_held:
+                if not gpu_held:
+                    time.sleep(POLL_SECONDS)
+                    continue
+                job = claim_job()
+                art_idle = job is None
+                if job:
+                    global _in_flight_job_id
+                    _in_flight_job_id = job["id"]
+                    try:
+                        process(job)
+                    finally:
+                        _in_flight_job_id = None
+                        if scheduler is not None:
+                            scheduler.note_art_job()
+                    continue
         except KeyboardInterrupt:
             raise
         except Exception as error:  # noqa: BLE001 - relay must survive failures

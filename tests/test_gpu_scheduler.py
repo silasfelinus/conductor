@@ -1,0 +1,390 @@
+"""Shared GPU scheduler (t-017): pure policy plus every handoff/failure path,
+with in-memory fakes for ComfyUI, nvidia-smi, Ollama and the TextJob API."""
+import sys
+import uuid
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ops/home-server"))
+import gpu_scheduler as gs
+from gpu_lease import GpuLease
+from relay_text_executor import UnsafeEngineState
+
+NOW = datetime(2026, 12, 12, 20, 0, tzinfo=timezone.utc)
+POLICY = gs.Policy()
+
+
+def iso(minutes):
+    return (NOW + timedelta(minutes=minutes)).isoformat().replace("+00:00", "Z")
+
+
+def group(model, pending=1, priority=0, deadline=None, age_min=1):
+    return gs.Group("ollama", model, pending, priority,
+                    NOW + timedelta(minutes=deadline) if deadline is not None else None,
+                    NOW - timedelta(minutes=age_min))
+
+
+def decide(groups, paused=False, art_paused=False, art_idle=False, since=0, summary=True):
+    s = gs.Summary(paused, tuple(groups)) if summary else None
+    return gs.decide(s, art_paused=art_paused, art_idle=art_idle,
+                     art_jobs_since_text=since, policy=POLICY, now=NOW)
+
+
+# ------------------------------------------------------------------ policy
+
+def test_no_text_work_never_blocks_art():
+    assert decide([]).action == "art"
+    assert decide([group("a")], paused=True).action == "art"
+    assert decide([], summary=False).action == "art"
+    assert decide([], art_paused=True).action == "art"
+
+
+def test_art_paused_by_owner_holds_text():
+    d = decide([group("a", deadline=1)], art_paused=True, art_idle=True)
+    assert d.action == "hold"
+
+
+def test_deadline_escalation_beats_busy_art():
+    d = decide([group("slow", age_min=50), group("chat", deadline=2)], art_idle=False)
+    assert (d.action, d.model, d.reason) == ("text", "chat", "deadline escalation")
+    assert d.max_jobs == POLICY.batch_max_jobs and d.max_s == POLICY.batch_max_s
+    far = decide([group("chat", deadline=120)], art_idle=False)
+    assert far.action == "art"
+
+
+def test_art_idle_serves_text_in_deadline_priority_age_order():
+    d = decide([group("old", age_min=30), group("hi", priority=9), group("due", deadline=60)],
+               art_idle=True)
+    assert d.model == "due" and d.reason == "art idle"
+    d = decide([group("old", age_min=30), group("hi", priority=9)], art_idle=True)
+    assert d.model == "hi"
+
+
+def test_starvation_needs_art_quantum_first():
+    starving = [group("fresh"), group("old", age_min=25)]
+    assert decide(starving, since=POLICY.art_quantum_jobs - 1).action == "art"
+    d = decide(starving, since=POLICY.art_quantum_jobs)
+    assert (d.action, d.model, d.reason) == ("text", "old", "starvation after art quantum")
+    assert decide([group("young", age_min=5)], since=99).action == "art"
+
+
+def test_parse_summary_trusts_only_declared_inventory():
+    data = {"paused": False, "total": 3, "groups": [
+        {"provider": "ollama", "model": "qwen3:4b", "pending": 2, "maxPriority": 1,
+         "earliestDeadlineAt": iso(5), "oldestCreatedAt": iso(-3)},
+        {"provider": "ollama", "model": "not-installed", "pending": 1, "maxPriority": 0,
+         "earliestDeadlineAt": None, "oldestCreatedAt": iso(-1)},
+        {"provider": "comfy", "model": "qwen3:4b", "pending": 1, "maxPriority": 0,
+         "earliestDeadlineAt": None, "oldestCreatedAt": iso(-1)}]}
+    summary = gs.parse_summary(data, ["qwen3:4b"])
+    assert [g.model for g in summary.groups] == ["qwen3:4b"]
+    assert summary.groups[0].earliest_deadline == NOW + timedelta(minutes=5)
+    for bad in [None, {"paused": "no", "groups": []}, {"paused": False, "groups": {}},
+                {"paused": False, "groups": [{"provider": "ollama", "model": "qwen3:4b",
+                                              "pending": 0, "maxPriority": 0}]}]:
+        with pytest.raises(ValueError):
+            gs.parse_summary(bad, ["qwen3:4b"])
+
+
+def test_env_flag_policy_clamps_and_rollback():
+    assert gs.enabled_from_env({}) is False
+    assert gs.enabled_from_env({"KR_TEXT_JOBS_ENABLED": "0"}) is False
+    assert gs.enabled_from_env({"KR_TEXT_JOBS_ENABLED": "1"}) is True
+    p = gs.Policy.from_env({"KR_TEXT_BATCH_MAX_JOBS": "999", "KR_TEXT_POLL_SECONDS": "x",
+                            "KR_TEXT_ESCALATE_SECONDS": "1"})
+    assert (p.batch_max_jobs, p.poll_s, p.escalate_s) == (50, 15, 30)
+    assert gs.build_from_env(agent_id="box", base_url="https://kindrobots.org", token="t",
+                             log=print, env={}) is None
+
+
+# ------------------------------------------------------------------ runner fakes
+
+class Clock:
+    def __init__(self):
+        self.t = 1000.0
+
+    def __call__(self):
+        return self.t
+
+    def sleep(self, s):
+        self.t += s
+
+
+class Host:
+    def __init__(self):
+        self.idle, self.paused, self.frees = True, False, 0
+        self.memory = [(9000, 3000)]  # (free, used) MiB, last value repeats
+
+    def comfy_idle(self):
+        return self.idle
+
+    def comfy_free(self):
+        self.frees += 1
+
+    def gpu_memory(self):
+        return self.memory.pop(0) if len(self.memory) > 1 else self.memory[0]
+
+    def queue_state(self):
+        return {"paused": self.paused}
+
+
+class Executor:
+    def __init__(self):
+        self.batch_model = None
+        self.resident = []
+        self.events = []
+        self.fail_end = False
+        self.fail_unload = False
+
+    def installed(self):
+        return ["qwen3:4b", "qwen3:8b"]
+
+    def begin_batch(self, model):
+        if self.resident:
+            raise UnsafeEngineState("Ollama was not empty before admission")
+        self.batch_model = model
+        self.events.append(("begin", model))
+
+    def end_batch(self):
+        model, self.batch_model = self.batch_model, None
+        self.events.append(("end", model))
+        if self.fail_end:
+            self.resident = [model]
+            raise UnsafeEngineState("Ollama release not verified")
+        self.resident = []
+
+    def resident_names(self):
+        return list(self.resident)
+
+    def unload_all(self):
+        self.events.append(("unload_all",))
+        if self.fail_unload:
+            raise UnsafeEngineState("Ollama release not verified")
+        self.resident = []
+
+    def __call__(self, job, checkpoint):
+        assert self.batch_model == job["model"]
+        self.resident = [job["model"]]
+        self.events.append(("run", job["id"]))
+        return {"provider": "ollama", "model": job["model"], "text": "ok"}
+
+
+class Api:
+    """In-memory /api/text-jobs/worker."""
+
+    def __init__(self, jobs=(), paused=False):
+        self.jobs = list(jobs)
+        self.paused = paused
+        self.calls = []
+        self.leases = {}
+
+    def __call__(self, body):
+        op = body["operation"]
+        self.calls.append(op)
+        if op == "summary":
+            groups = {}
+            for job in self.jobs:
+                if job["model"] in body["models"]:
+                    g = groups.setdefault(job["model"], {
+                        "provider": "ollama", "model": job["model"], "pending": 0,
+                        "maxPriority": -100, "earliestDeadlineAt": None,
+                        "oldestCreatedAt": iso(-job.get("age", 1))})
+                    g["pending"] += 1
+                    g["maxPriority"] = max(g["maxPriority"], job.get("priority", 0))
+                    if job.get("deadline") is not None:
+                        g["earliestDeadlineAt"] = iso(job["deadline"])
+            return 200, {"success": True, "data": {"paused": self.paused, "total": len(self.jobs),
+                                                   "groups": list(groups.values())}}
+        if op == "claim":
+            for job in self.jobs:
+                if job["model"] in body["models"] and not self.paused:
+                    self.jobs.remove(job)
+                    token = str(uuid.uuid4())
+                    self.leases[job["id"]] = token
+                    return 200, {"success": True, "data": {"job": {
+                        "id": job["id"], "provider": "ollama", "model": job["model"],
+                        "request": {}, "leaseToken": token, "deadlineAt": None}}}
+            return 200, {"success": True, "data": {"job": None}}
+        if op == "heartbeat":
+            return 200, {"success": True, "data": {
+                "cancelRequested": False, "leaseExpiresAt": iso(5)}}
+        if op == "complete":
+            return 200, {"success": True, "data": {"id": body["id"], "status": "DONE"}}
+        if op == "fail":
+            return 200, {"success": True, "data": {"id": body["id"], "status": "PENDING"}}
+        raise AssertionError(op)
+
+
+def make(tmp_path, jobs=(), policy=POLICY, **kw):
+    clock = Clock()
+    api = Api(jobs, kw.pop("paused", False))
+    logs = []
+    sched = gs.TextScheduler(
+        worker_id="ferngrotto-text", post=api, executor=kw.pop("executor", Executor()),
+        host=kw.pop("host", Host()), lease=GpuLease("relay", tmp_path / "gpu.lease"),
+        policy=policy, quarantine_path=tmp_path / "gpu.quarantine", log=logs.append,
+        clock=clock, sleep=clock.sleep, now=lambda: NOW)
+    return sched, api, clock, logs
+
+
+def jobs(n, model="qwen3:4b", **extra):
+    return [{"id": i + 1, "model": model, **extra} for i in range(n)]
+
+
+# ------------------------------------------------------------------ runner
+
+def test_idle_art_hands_gpu_to_a_bounded_warm_batch(tmp_path):
+    sched, api, clock, logs = make(tmp_path, jobs(3))
+    sched.art_jobs_since_text = 4
+    assert sched.turn(art_idle=True) == "text"
+    ex = sched.executor
+    assert ex.events == [("unload_all",), ("begin", "qwen3:4b"), ("run", 1), ("run", 2),
+                         ("run", 3), ("end", "qwen3:4b")]
+    assert sched.host.frees == 1
+    assert api.calls.count("complete") == 3
+    assert sched.art_jobs_since_text == 0
+    assert not sched.lease.held
+    assert GpuLease("probe", tmp_path / "gpu.lease").try_acquire("x")  # released to art
+    assert any("GPU back to art" in line for line in logs)
+
+
+def test_batch_respects_job_and_time_bounds(tmp_path):
+    sched, api, _, _ = make(tmp_path, jobs(5), policy=gs.Policy(batch_max_jobs=2))
+    assert sched.turn(art_idle=True) == "text"
+    assert [e for e in sched.executor.events if e[0] == "run"] == [("run", 1), ("run", 2)]
+    assert len(api.jobs) == 3
+
+    sched, api, clock, _ = make(tmp_path / "t", jobs(5), policy=gs.Policy(batch_max_s=30))
+
+    class Slow(Executor):
+        def __call__(self, job, checkpoint):
+            clock.t += 20
+            return super().__call__(job, checkpoint)
+    sched.executor = Slow()
+    assert sched.turn(art_idle=True) == "text"
+    assert len(api.jobs) == 3  # two 20 s jobs crossed the 30 s bound
+
+
+def test_affinity_claims_only_the_batch_model(tmp_path):
+    sched, api, _, _ = make(tmp_path, jobs(1, "qwen3:8b", deadline=1) + [
+        {"id": 9, "model": "qwen3:4b"}, {"id": 10, "model": "qwen3:8b"}])
+    assert sched.turn(art_idle=False) == "text"
+    assert [e for e in sched.executor.events if e[0] == "run"] == [("run", 1), ("run", 10)]
+    assert [j["id"] for j in api.jobs] == [9]
+
+
+def test_busy_art_and_no_due_text_stays_art(tmp_path):
+    sched, api, clock, _ = make(tmp_path, jobs(2))
+    assert sched.turn(art_idle=False) == "art"
+    assert "claim" not in api.calls
+    # Throttled: the next boundary inside poll_s does not even read the summary.
+    calls = len(api.calls)
+    assert sched.turn(art_idle=True) == "art"
+    assert len(api.calls) == calls
+    clock.t += POLICY.poll_s
+    assert sched.turn(art_idle=True) == "text"
+
+
+def test_paused_lane_and_paused_art(tmp_path):
+    sched, api, _, _ = make(tmp_path, jobs(2), paused=True)
+    assert sched.turn(art_idle=True) == "art"
+    assert "claim" not in api.calls
+    host = Host()
+    host.paused = True
+    sched, api, _, logs = make(tmp_path / "b", jobs(2), host=host)
+    assert sched.turn(art_idle=True) == "hold"
+    assert "claim" not in api.calls and any("art queue paused" in line for line in logs)
+
+
+def test_other_lease_holder_comfy_busy_or_low_vram_hold_without_claiming(tmp_path):
+    sched, api, _, _ = make(tmp_path, jobs(2))
+    sched.recovered = True
+    trainer = GpuLease("trainer", tmp_path / "gpu.lease")
+    assert trainer.try_acquire("training")
+    assert sched.turn(art_idle=True) == "hold"
+    trainer.release()
+
+    host = Host()
+    host.idle = False
+    sched, api, _, _ = make(tmp_path / "c", jobs(2), host=host)
+    assert sched.turn(art_idle=True) == "hold"
+    assert "claim" not in api.calls and host.frees == 0
+
+    host = Host()
+    host.memory = [(2000, 10000)]
+    sched, api, _, _ = make(tmp_path / "v", jobs(2), host=host)
+    assert sched.turn(art_idle=True) == "hold"
+    assert host.frees == 1 and ("begin", "qwen3:4b") not in sched.executor.events
+    assert "claim" not in api.calls
+
+
+def test_unverified_release_quarantines_art_and_text_until_verified(tmp_path):
+    sched, api, clock, logs = make(tmp_path, jobs(2))
+    sched.executor.fail_end = True
+    assert sched.turn(art_idle=True) == "hold"
+    assert sched.quarantined
+    assert (tmp_path / "gpu.quarantine").exists()
+    with sched.art_lease() as held:
+        assert held is False  # art must not resume on an uncertain release
+    sched.executor.fail_unload = True
+    clock.t += POLICY.recovery_retry_s
+    assert sched.turn(art_idle=True) == "hold"
+    assert sched.quarantined
+    sched.executor.fail_unload = False
+    sched.executor.fail_end = False
+    clock.t += POLICY.recovery_retry_s
+    assert sched.turn(art_idle=True) in ("text", "art")
+    assert not sched.quarantined and not (tmp_path / "gpu.quarantine").exists()
+    assert any("quarantine cleared" in line for line in logs)
+
+
+def test_vram_not_recovered_quarantines(tmp_path):
+    host = Host()
+    host.memory = [(9000, 3000), (3000, 9000)]
+    sched, _, _, _ = make(tmp_path, jobs(1), host=host)
+    assert sched.turn(art_idle=True) == "hold"
+    assert "VRAM did not recover" in sched.quarantined
+
+
+def test_restart_recovery_reads_marker_and_unloads_leftovers(tmp_path):
+    (tmp_path / "gpu.quarantine").write_text('{"reason": "crash mid batch"}')
+    ex = Executor()
+    ex.resident = ["qwen3:8b"]  # left warm by a crashed relay
+    sched, api, _, logs = make(tmp_path, jobs(1), executor=ex)
+    assert sched.quarantined == "crash mid batch"
+    assert sched.turn(art_idle=True) == "text"
+    assert ex.events[0] == ("unload_all",)
+    assert not sched.quarantined
+
+
+def test_startup_unload_failure_quarantines(tmp_path):
+    ex = Executor()
+    ex.resident = ["qwen3:8b"]
+    ex.fail_unload = True
+    sched, _, _, _ = make(tmp_path, jobs(1), executor=ex)
+    assert sched.turn(art_idle=True) == "hold"
+    assert sched.quarantined
+
+
+def test_summary_failure_or_empty_inventory_keeps_art(tmp_path):
+    sched, api, _, _ = make(tmp_path, jobs(1))
+    sched.post = lambda body: (500, {"success": False})
+    assert sched.turn(art_idle=True) == "art"
+    sched, _, _, _ = make(tmp_path / "e", jobs(1))
+    sched.executor.installed = lambda: []
+    assert sched.turn(art_idle=True) == "art"
+
+
+def test_art_lease_fences_other_consumers(tmp_path):
+    sched, _, _, _ = make(tmp_path)
+    other = GpuLease("bench", tmp_path / "gpu.lease")
+    with sched.art_lease() as held:
+        assert held is True
+        assert other.try_acquire("window") is False
+    assert other.try_acquire("window") is True
+    with sched.art_lease() as held:
+        assert held is False
+    sched.note_art_job()
+    assert sched.art_jobs_since_text == 1

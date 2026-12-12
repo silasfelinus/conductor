@@ -63,6 +63,11 @@ from pathlib import Path
 from urllib.parse import quote
 
 try:
+    import gpu_lease as shared_gpu_lease  # host-wide GPU lease (t-017)
+except Exception:  # pragma: no cover - the lease is additive protection
+    shared_gpu_lease = None
+
+try:
     import relay_agent as relay
 except Exception:  # pragma: no cover - tests import pieces without the relay env
     relay = None
@@ -464,6 +469,7 @@ class GpuLease:
         self.reporter = reporter
         self.paused_here = False
         self.stopped_relay = False
+        self.shared = None
 
     def __enter__(self):
         try:
@@ -489,6 +495,22 @@ class GpuLease:
             idle_checks = idle_checks + 1 if comfy_idle() else 0
             time.sleep(20)
             self.reporter.post()
+        # The shared lease also fences TextJob batches (Ollama), which the
+        # ComfyUI idle check above cannot see. A crashed holder frees it.
+        if shared_gpu_lease is not None:
+            lease = shared_gpu_lease.GpuLease(f"{AGENT_ID} LoRA trainer")
+            self.reporter.phase("waiting for the GPU", "Waiting for the shared GPU lease.")
+            if not lease.acquire(
+                f"training LoRA #{self.training['id']}",
+                max(0.0, deadline - time.monotonic()),
+                poll_s=10,
+                should_stop=lambda: self.reporter.cancelled,
+            ):
+                if self.reporter.cancelled:
+                    raise Cancelled()
+                holder = (lease.holder() or {}).get("owner") or "another consumer"
+                raise TrainingError(f"Shared GPU lease stayed held by {holder}.", retryable=True)
+            self.shared = lease
         if STOP_RELAY:
             pm2("stop", "kr-relay")
             self.stopped_relay = True
@@ -499,6 +521,9 @@ class GpuLease:
         return self
 
     def __exit__(self, *exc):
+        if self.shared is not None:
+            self.shared.release()
+            self.shared = None
         if self.stopped_relay:
             pm2("start", "kr-relay")
         if self.paused_here:

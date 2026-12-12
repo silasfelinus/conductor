@@ -1,0 +1,405 @@
+"""Shared GPU scheduler for the home relay: ArtJobs and TextJobs (t-017).
+
+Off unless KR_TEXT_JOBS_ENABLED=1. With it off, relay_agent.main never builds
+a scheduler, never takes the GPU lease and claims art exactly as before: that
+is the rollback.
+
+With it on, the relay loop asks `turn()` at every art-job boundary:
+
+* "art"  - claim art as usual (inside `art_lease()`, the host-wide GPU lease);
+* "text" - a bounded same-model TextJob batch just ran; loop again;
+* "hold" - neither: another owner has the GPU, the art queue is paused, or
+  the scheduler is quarantined after an unverified release.
+
+Handoff to text: the GPU lease is taken, ComfyUI must be idle, ComfyUI is asked
+to free its models, and free VRAM must reach the configured headroom. The batch
+keeps one Ollama model warm (model affinity) for at most N jobs / S seconds,
+then unloads it, verifies Ollama is empty and VRAM came back, and only then
+releases the lease to art. Any unverified release quarantines the scheduler:
+no art and no text are claimed by this relay until a later verified unload
+clears it (the marker file survives restarts). TextJob leases that a crash
+abandoned expire server-side and are reclaimed.
+
+Preemption is at job boundaries only: a running art job (or a running text
+job) is never interrupted. Deadline escalation, starvation protection and the
+art quantum are pure policy in `decide()`.
+"""
+
+from contextlib import contextmanager, nullcontext
+from dataclasses import dataclass
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import time
+
+from gpu_lease import GpuLease
+from relay_text_job import LeaseLost, run_one_text_job
+from relay_text_executor import UnsafeEngineState
+
+PROVIDER = "ollama"  # the live scheduler serves the default engine (t-015)
+
+
+def _env_int(env, name, default, low, high):
+    raw = str(env.get(name, "")).strip()
+    try:
+        value = int(raw) if raw else default
+    except ValueError:
+        value = default
+    return min(max(value, low), high)
+
+
+def enabled_from_env(env=None):
+    env = os.environ if env is None else env
+    return str(env.get("KR_TEXT_JOBS_ENABLED", "")).strip().lower() in ("1", "true", "yes", "on")
+
+
+@dataclass(frozen=True)
+class Policy:
+    poll_s: int = 15                 # how often to read the TextJob summary
+    escalate_s: int = 600            # deadline within this -> text at next boundary
+    starvation_s: int = 1200         # oldest text this old -> text after art quantum
+    art_quantum_jobs: int = 3        # art jobs guaranteed between starving text batches
+    batch_max_jobs: int = 8
+    batch_max_s: int = 300
+    min_free_vram_mib: int = 7168    # headroom before loading a text model
+    vram_tolerance_mib: int = 768    # used VRAM after release vs. before load
+    settle_s: int = 60               # wait for ComfyUI /free to take effect
+    release_wait_s: int = 30         # wait for VRAM to come back after unload
+    recovery_retry_s: int = 60
+
+    @classmethod
+    def from_env(cls, env=None):
+        env = os.environ if env is None else env
+        return cls(
+            poll_s=_env_int(env, "KR_TEXT_POLL_SECONDS", 15, 5, 600),
+            escalate_s=_env_int(env, "KR_TEXT_ESCALATE_SECONDS", 600, 30, 86400),
+            starvation_s=_env_int(env, "KR_TEXT_STARVATION_SECONDS", 1200, 60, 86400),
+            art_quantum_jobs=_env_int(env, "KR_TEXT_ART_QUANTUM_JOBS", 3, 0, 100),
+            batch_max_jobs=_env_int(env, "KR_TEXT_BATCH_MAX_JOBS", 8, 1, 50),
+            batch_max_s=_env_int(env, "KR_TEXT_BATCH_MAX_SECONDS", 300, 30, 3600),
+            min_free_vram_mib=_env_int(env, "KR_TEXT_MIN_FREE_VRAM_MIB", 7168, 1024, 49152),
+            vram_tolerance_mib=_env_int(env, "KR_TEXT_VRAM_TOLERANCE_MIB", 768, 128, 8192),
+        )
+
+
+@dataclass(frozen=True)
+class Group:
+    provider: str
+    model: str
+    pending: int
+    max_priority: int
+    earliest_deadline: datetime | None
+    oldest: datetime
+
+
+@dataclass(frozen=True)
+class Summary:
+    paused: bool
+    groups: tuple
+
+
+@dataclass(frozen=True)
+class Decision:
+    action: str          # "art" | "text" | "hold"
+    reason: str
+    model: str | None = None
+    max_jobs: int = 0
+    max_s: int = 0
+
+
+def _time(value):
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        raise ValueError("timestamp")
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        raise ValueError("timestamp without zone")
+    return parsed
+
+
+def parse_summary(data, inventory):
+    """Validate the worker `summary` payload. Groups outside the declared
+    provider/inventory are dropped, never trusted."""
+    if not isinstance(data, dict) or not isinstance(data.get("paused"), bool):
+        raise ValueError("Invalid TextJob summary")
+    raw = data.get("groups")
+    if not isinstance(raw, list) or len(raw) > 200:
+        raise ValueError("Invalid TextJob summary groups")
+    groups = []
+    for row in raw:
+        if not isinstance(row, dict):
+            raise ValueError("Invalid TextJob summary group")
+        pending, priority = row.get("pending"), row.get("maxPriority")
+        if type(pending) is not int or pending < 1 or type(priority) is not int:
+            raise ValueError("Invalid TextJob summary counts")
+        if row.get("provider") != PROVIDER or row.get("model") not in inventory:
+            continue
+        groups.append(Group(PROVIDER, row["model"], pending, priority,
+                            _time(row.get("earliestDeadlineAt")), _time(row.get("oldestCreatedAt"))))
+    return Summary(data["paused"], tuple(groups))
+
+
+def _order(group):
+    deadline = group.earliest_deadline.timestamp() if group.earliest_deadline else float("inf")
+    return (deadline, -group.max_priority, group.oldest.timestamp())
+
+
+def decide(summary, *, art_paused, art_idle, art_jobs_since_text, policy, now):
+    """Pure policy. Never blocks art when there is no runnable text work."""
+    if summary is None:
+        return Decision("art", "text summary unavailable")
+    if summary.paused:
+        return Decision("art", "text lane paused")
+    if not summary.groups:
+        return Decision("art", "no text work")
+    if art_paused:
+        return Decision("hold", "art queue paused by its owner; text yields too")
+    groups = sorted(summary.groups, key=_order)
+    urgent = [g for g in groups if g.earliest_deadline is not None
+              and (g.earliest_deadline - now).total_seconds() <= policy.escalate_s]
+    if urgent:
+        pick, reason = urgent[0], "deadline escalation"
+    elif art_idle:
+        pick, reason = groups[0], "art idle"
+    else:
+        oldest = min(groups, key=lambda g: g.oldest)
+        starving = (now - oldest.oldest).total_seconds() >= policy.starvation_s
+        if starving and art_jobs_since_text >= policy.art_quantum_jobs:
+            pick, reason = oldest, "starvation after art quantum"
+        else:
+            return Decision("art", "art first; text not yet due")
+    return Decision("text", reason, pick.model, policy.batch_max_jobs, policy.batch_max_s)
+
+
+def default_quarantine_path(env=None):
+    env = os.environ if env is None else env
+    configured = str(env.get("KR_GPU_QUARANTINE_FILE", "")).strip()
+    return Path(configured) if configured else Path.home() / ".kind-robots" / "gpu.quarantine"
+
+
+class TextScheduler:
+    """Relay-side runner. Dependencies are injected so the policy and every
+    handoff/failure path are testable without a GPU, Ollama or network.
+
+    host: comfy_idle(), comfy_free(), gpu_memory() -> (free, used),
+          queue_state() -> art queue control dict
+    executor: OllamaExecutor-like (begin_batch, end_batch, __call__,
+              resident_names, unload_all, installed)
+    post: TextJob worker transport (make_worker_post)
+    """
+
+    def __init__(self, *, worker_id, post, executor, host, lease, policy,
+                 quarantine_path, log, clock=time.monotonic, sleep=time.sleep,
+                 now=lambda: datetime.now(timezone.utc)):
+        self.worker_id, self.post, self.executor, self.host = worker_id, post, executor, host
+        self.lease, self.policy, self.log = lease, policy, log
+        self.quarantine_path = Path(quarantine_path)
+        self.clock, self.sleep, self.now = clock, sleep, now
+        self.art_jobs_since_text = 0
+        self.next_poll = 0.0
+        self.next_recovery = 0.0
+        self.recovered = False
+        self.last_hold = None
+        self.quarantined = self._read_quarantine()
+
+    # ---------------------------------------------------------- quarantine
+    def _read_quarantine(self):
+        try:
+            text = self.quarantine_path.read_text(encoding="utf-8")
+        except OSError:
+            return None
+        try:
+            return str(json.loads(text).get("reason") or "previous unverified release")
+        except (ValueError, AttributeError):
+            return "previous unverified release"
+
+    def _quarantine(self, reason):
+        self.quarantined = reason
+        try:
+            self.quarantine_path.parent.mkdir(parents=True, exist_ok=True)
+            self.quarantine_path.write_text(json.dumps(
+                {"reason": reason, "since": self.now().isoformat()}), encoding="utf-8")
+        except OSError:
+            pass  # in-memory quarantine still holds for this process
+        self.log(f"gpu scheduler QUARANTINED: {reason}; no art or text will be claimed "
+                 "until a verified unload clears it")
+
+    def _recover(self):
+        """Startup/quarantine recovery under the lease: unload anything
+        resident in Ollama, verify empty, then clear the marker."""
+        if self.clock() < self.next_recovery:
+            return False
+        self.next_recovery = self.clock() + self.policy.recovery_retry_s
+        with self.lease.hold("gpu scheduler recovery") as held:
+            if not held:
+                return False
+            try:
+                self.executor.unload_all()
+                if self.executor.resident_names():
+                    raise UnsafeEngineState("Ollama still resident")
+            except Exception:
+                if not self.quarantined:
+                    self._quarantine("startup found Ollama models it could not unload")
+                return False
+        if self.quarantined:
+            self.log(f"gpu scheduler quarantine cleared after verified unload ({self.quarantined})")
+        self.quarantined = None
+        try:
+            self.quarantine_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+        self.recovered = True
+        return True
+
+    # ---------------------------------------------------------- relay hooks
+    @contextmanager
+    def art_lease(self):
+        """Wrap each art claim+render. Yields False when art must not run."""
+        if self.quarantined:
+            yield False
+            return
+        with self.lease.hold("art job") as held:
+            yield held
+
+    def note_art_job(self):
+        self.art_jobs_since_text += 1
+
+    def _hold(self, reason):
+        if reason != self.last_hold:
+            self.log(f"gpu scheduler: hold ({reason})")
+            self.last_hold = reason
+        return "hold"
+
+    def turn(self, art_idle):
+        if self.quarantined or not self.recovered:
+            if not self._recover():
+                return self._hold(self.quarantined) if self.quarantined else "art"
+        if self.clock() < self.next_poll:
+            return "art"
+        self.next_poll = self.clock() + self.policy.poll_s
+        try:
+            inventory = [m for m in self.executor.installed() if isinstance(m, str) and m][:50]
+        except Exception:
+            inventory = []
+        if not inventory:
+            return "art"
+        try:
+            status, response = self.post({"operation": "summary", "workerId": self.worker_id,
+                                          "providers": [PROVIDER], "models": inventory})
+            if status != 200 or not isinstance(response, dict) or response.get("success") is not True:
+                raise ValueError("summary not confirmed")
+            summary = parse_summary(response.get("data"), inventory)
+        except Exception:
+            summary = None
+        art_paused = False
+        if summary is not None and summary.groups and not summary.paused:
+            try:
+                art_paused = bool((self.host.queue_state() or {}).get("paused"))
+            except Exception:
+                return self._hold("art queue state unavailable")
+        decision = decide(summary, art_paused=art_paused, art_idle=art_idle,
+                          art_jobs_since_text=self.art_jobs_since_text,
+                          policy=self.policy, now=self.now())
+        if decision.action == "art":
+            self.last_hold = None
+            return "art"
+        if decision.action == "hold":
+            return self._hold(decision.reason)
+        return self.run_batch(decision)
+
+    # ---------------------------------------------------------- text batch
+    def _wait_free(self, minimum, seconds):
+        deadline = self.clock() + seconds
+        while True:
+            free, used = self.host.gpu_memory()
+            if free >= minimum:
+                return used
+            if self.clock() >= deadline:
+                return None
+            self.sleep(2)
+
+    def run_batch(self, decision):
+        with self.lease.hold(f"text batch {decision.model}") as held:
+            if not held:
+                return self._hold("GPU lease held by another consumer")
+            if not self.host.comfy_idle():
+                return self._hold("ComfyUI busy at the boundary")
+            self.host.comfy_free()
+            baseline = self._wait_free(self.policy.min_free_vram_mib, self.policy.settle_s)
+            if baseline is None:
+                return self._hold("insufficient free VRAM after ComfyUI /free")
+            try:
+                self.executor.begin_batch(decision.model)
+            except UnsafeEngineState as error:
+                self._quarantine(str(error))
+                return "hold"
+            self.last_hold = None
+            self.log(f"gpu scheduler: text batch {decision.model} ({decision.reason}; "
+                     f"<= {decision.max_jobs} jobs / {decision.max_s}s)")
+            started, done, outcomes = self.clock(), 0, {}
+            try:
+                while done < decision.max_jobs and self.clock() - started < decision.max_s:
+                    outcome = run_one_text_job(
+                        enabled=True, admission=lambda: nullcontext(True), post=self.post,
+                        execute=self.executor, worker_id=self.worker_id,
+                        models={PROVIDER: [decision.model]}, now=self.now)
+                    if outcome in ("empty", "not-admitted", "disabled"):
+                        break
+                    done += 1
+                    outcomes[outcome] = outcomes.get(outcome, 0) + 1
+                    if self.executor.batch_model is None:
+                        break  # executor ended the batch after a failure
+            except UnsafeEngineState as error:
+                self._quarantine(str(error))
+                return "hold"
+            except LeaseLost:
+                self.log("gpu scheduler: TextJob lease or API lost; ending batch")
+            except Exception as error:  # noqa: BLE001 - must reach verified release
+                self.log(f"gpu scheduler: batch error {type(error).__name__}; ending batch")
+            try:
+                self.executor.end_batch()
+                if self.executor.resident_names():
+                    raise UnsafeEngineState("Ollama still resident after batch")
+            except Exception:
+                self._quarantine("Ollama release not verified after text batch")
+                return "hold"
+            if self._wait_used(baseline + self.policy.vram_tolerance_mib) is None:
+                self._quarantine("VRAM did not recover after text batch")
+                return "hold"
+            self.art_jobs_since_text = 0
+            self.log(f"gpu scheduler: text batch {decision.model} done "
+                     f"{dict(sorted(outcomes.items()))} in {self.clock() - started:.1f}s; GPU back to art")
+            return "text"
+
+    def _wait_used(self, ceiling):
+        deadline = self.clock() + self.policy.release_wait_s
+        while True:
+            free, used = self.host.gpu_memory()
+            if used <= ceiling:
+                return used
+            if self.clock() >= deadline:
+                return None
+            self.sleep(2)
+
+
+def build_from_env(*, agent_id, base_url, token, log, env=None):
+    """The relay's only entry point. Returns None (art-only) unless enabled."""
+    env = os.environ if env is None else env
+    if not enabled_from_env(env):
+        return None
+    from relay_text_executor import OllamaExecutor, make_worker_post
+    from text_benchmark_harness import LiveHost
+
+    worker_id = str(env.get("KR_TEXT_WORKER_ID", "")).strip() or f"{agent_id}-text"[:80]
+    return TextScheduler(
+        worker_id=worker_id,
+        post=make_worker_post(base_url, token),
+        executor=OllamaExecutor(),
+        host=LiveHost(),
+        lease=GpuLease(f"{agent_id} relay"),
+        policy=Policy.from_env(env),
+        quarantine_path=default_quarantine_path(env),
+        log=log,
+    )

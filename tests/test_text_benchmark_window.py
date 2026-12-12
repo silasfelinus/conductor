@@ -225,3 +225,35 @@ def test_capped_response_is_not_valid(tmp_path):
     engine.generate = capped
     report = window(host, [engine], tmp_path)
     assert report.trials and not any(t["valid"] for t in report.trials)
+
+
+def test_window_takes_and_returns_the_shared_gpu_lease(tmp_path):
+    from gpu_lease import GpuLease
+    path = tmp_path / "gpu.lease"
+    host = w._SimHost()
+    lease = GpuLease("window", path)
+    seen = {}
+    engine = w._SimEngine("ollama", host, 3000)
+    original = engine.generate
+
+    def generate(*args, **kwargs):
+        seen["fenced"] = not GpuLease("relay", path).try_acquire("art job")
+        return original(*args, **kwargs)
+    engine.generate = generate
+    report = window(host, [engine], tmp_path, gpu_lease=lease)
+    assert report.art_resumed and seen["fenced"] is True
+    assert not lease.held and GpuLease("relay", path).try_acquire("art job")
+
+
+def test_window_refuses_while_another_consumer_holds_the_lease(tmp_path):
+    from gpu_lease import GpuLease
+    path = tmp_path / "gpu.lease"
+    trainer = GpuLease("ferngrotto LoRA trainer", path)
+    assert trainer.try_acquire("training")
+    host = w._SimHost()
+    report = window(host, [w._SimEngine("ollama", host, 3000)], tmp_path,
+                    gpu_lease=GpuLease("window", path, clock=iter(range(0, 999, 5)).__next__,
+                                       sleep=lambda s: None))
+    assert "shared GPU lease held by ferngrotto LoRA trainer" in report.stopped_early
+    assert host.queue["paused"] is False and host.live_up and not report.trials
+    trainer.release()

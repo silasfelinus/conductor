@@ -181,3 +181,75 @@ class ImportResultTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SharedGpuLeaseTests(unittest.TestCase):
+    """t-017: the trainer also takes the host-wide lease that fences TextJob
+    batches (Ollama), which the ComfyUI idle check cannot see."""
+
+    class Reporter:
+        cancelled = False
+
+        def phase(self, *args):
+            pass
+
+        def post(self):
+            pass
+
+    def setUp(self):
+        import os
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self.tmp.name) / "gpu.lease"
+        self.saved = {name: getattr(agent, name) for name in
+                      ("queue_control", "set_queue_paused", "comfy_idle", "comfy_json", "pm2")}
+        agent.queue_control = lambda: {"paused": False}
+        agent.set_queue_paused = lambda paused, note=None: None
+        agent.comfy_idle = lambda: True
+        agent.comfy_json = lambda *a, **k: None
+        agent.pm2 = lambda *a: None
+        self.saved_sleep = agent.time.sleep
+        agent.time.sleep = lambda s: None
+        self.saved_env = os.environ.get("KR_GPU_LEASE_FILE")
+        os.environ["KR_GPU_LEASE_FILE"] = str(self.path)
+
+    def tearDown(self):
+        import os
+        for name, value in self.saved.items():
+            setattr(agent, name, value)
+        agent.time.sleep = self.saved_sleep
+        if self.saved_env is None:
+            os.environ.pop("KR_GPU_LEASE_FILE", None)
+        else:
+            os.environ["KR_GPU_LEASE_FILE"] = self.saved_env
+        self.tmp.cleanup()
+
+    def test_training_holds_and_returns_the_shared_lease(self):
+        from gpu_lease import GpuLease
+        with agent.GpuLease(training(), self.Reporter()):
+            self.assertFalse(GpuLease("relay", self.path).try_acquire("text batch"))
+        probe = GpuLease("relay", self.path)
+        self.assertTrue(probe.try_acquire("text batch"))
+        probe.release()
+
+    def test_lease_held_by_a_text_batch_is_a_retryable_wait(self):
+        from gpu_lease import GpuLease
+        relay_lease = GpuLease("ferngrotto relay", self.path)
+        self.assertTrue(relay_lease.try_acquire("text batch qwen3:4b"))
+        import types
+        import gpu_lease
+        ticks = iter(range(0, 10_000, 10))
+        fast = types.SimpleNamespace(GpuLease=lambda owner: gpu_lease.GpuLease(
+            owner, clock=lambda: next(ticks), sleep=lambda s: None))
+        saved, saved_module = agent.IDLE_WAIT_MINUTES, agent.shared_gpu_lease
+        agent.IDLE_WAIT_MINUTES = 1
+        agent.shared_gpu_lease = fast
+        try:
+            with self.assertRaises(agent.TrainingError) as caught:
+                with agent.GpuLease(training(), self.Reporter()):
+                    pass
+            self.assertIn("ferngrotto relay", str(caught.exception))
+            self.assertTrue(caught.exception.retryable)
+        finally:
+            agent.IDLE_WAIT_MINUTES = saved
+            agent.shared_gpu_lease = saved_module
+            relay_lease.release()
