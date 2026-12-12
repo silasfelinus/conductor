@@ -1,0 +1,264 @@
+# kr-arcade t-162, Ghost Trail Gen-2 key poses round 4: take the sword off his back before re-posing the cut.
+# Why: every KEYS-3 cut key and both CLIPS-2 cut clips (289198, 289199) drew the blade in his paws while a second hilt
+# stayed over his shoulder. Kontext keeps what the source shows, and every source key shows a sheathed katana, so
+# prompting "the scabbard is empty" was not enough. This round edits only that: the four clean idle keys (right 251905,
+# left 251904, right exposed 251930, left exposed 251931), each facing its own way (never mirrored), two edits each:
+# "unarmed" removes sword and scabbard entirely; "empty-sheath" removes only the hilt so the scabbard is empty.
+# Two seeds per edit. Review: approve the cleanest of each source (no hilt, no stray strap, face and costume unchanged).
+# Next: GHOST-TRAIL-GEN2-KEYS-5 poses cut ready/slash from the approved sword-free keys (one katana, in the paws), then
+# GHOST-TRAIL-GEN2-CLIPS-3 animates the cut between them. Private.
+round: ghost-trail-gen2-keys-4
+project_slug: kr-arcade
+designer: Kind Robots Arcade
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext-poses
+  label: Flux Kontext dev (fp8), sword removed from approved idle keys
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: gt2k4-zuzu-right-unarmed-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: right idle, sword and scabbard removed (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 84101
+  source_image_id: 251905
+  prompt_prose: 'He faces right in his poncho and kasa. Take the katana off him entirely: the wrapped hilt that juts up
+    behind the brim of his straw hat is gone, the long black scabbard angled down behind his poncho is gone, and the rust-brown
+    cloth drapes clean over both shoulders with no strap. Keep everything else exactly as it is: the same standing pose,
+    facing the same way he faces now, at the same camera distance and scale. Keep the same koala character, the same stern
+    face, the same short stocky build, the rust-brown poncho with the orange zigzag trim, the wide straw kasa with the orange
+    band, the orange neckerchief and sash and the dark brown trousers. Keep the plain white background all around him with
+    a wide white margin, his whole body in view, and the same inked western comic art style.'
+- key: gt2k4-zuzu-right-unarmed-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: right idle, sword and scabbard removed (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 84102
+  source_image_id: 251905
+  prompt_prose: 'He faces right in his poncho and kasa. Take the katana off him entirely: the wrapped hilt that juts up
+    behind the brim of his straw hat is gone, the long black scabbard angled down behind his poncho is gone, and the rust-brown
+    cloth drapes clean over both shoulders with no strap. Keep everything else exactly as it is: the same standing pose,
+    facing the same way he faces now, at the same camera distance and scale. Keep the same koala character, the same stern
+    face, the same short stocky build, the rust-brown poncho with the orange zigzag trim, the wide straw kasa with the orange
+    band, the orange neckerchief and sash and the dark brown trousers. Keep the plain white background all around him with
+    a wide white margin, his whole body in view, and the same inked western comic art style.'
+- key: gt2k4-zuzu-right-empty-sheath-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: right idle, empty scabbard, no hilt (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 84103
+  source_image_id: 251905
+  prompt_prose: 'He faces right in his poncho and kasa. Pull the sword out of its sheath and away: the dark wrapped grip
+    and round guard poking up beside his hat brim disappear, while the black lacquered scabbard stays slung diagonally across
+    his back, hollow, its open mouth showing just above the poncho. Keep everything else exactly as it is: the same standing
+    pose, facing the same way he faces now, at the same camera distance and scale. Keep the same koala character, the same
+    stern face, the same short stocky build, the rust-brown poncho with the orange zigzag trim, the wide straw kasa with
+    the orange band, the orange neckerchief and sash and the dark brown trousers. Keep the plain white background all around
+    him with a wide white margin, his whole body in view, and the same inked western comic art style.'
+- key: gt2k4-zuzu-right-empty-sheath-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: right idle, empty scabbard, no hilt (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 84104
+  source_image_id: 251905
+  prompt_prose: 'He faces right in his poncho and kasa. Pull the sword out of its sheath and away: the dark wrapped grip
+    and round guard poking up beside his hat brim disappear, while the black lacquered scabbard stays slung diagonally across
+    his back, hollow, its open mouth showing just above the poncho. Keep everything else exactly as it is: the same standing
+    pose, facing the same way he faces now, at the same camera distance and scale. Keep the same koala character, the same
+    stern face, the same short stocky build, the rust-brown poncho with the orange zigzag trim, the wide straw kasa with
+    the orange band, the orange neckerchief and sash and the dark brown trousers. Keep the plain white background all around
+    him with a wide white margin, his whole body in view, and the same inked western comic art style.'
+- key: gt2k4-zuzu-left-unarmed-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: left idle, sword and scabbard removed (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 84105
+  source_image_id: 251904
+  prompt_prose: 'He faces left in his poncho and kasa. Erase the katana completely: no handle rising behind the straw brim,
+    no black sheath slanting behind his far hip, no cord or strap, so the zigzag-trimmed poncho hangs plainly over a back
+    that carries nothing. Keep everything else exactly as it is: the same standing pose, facing the same way he faces now,
+    at the same camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build,
+    the rust-brown poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief
+    and sash and the dark brown trousers. Keep the plain white background all around him with a wide white margin, his whole
+    body in view, and the same inked western comic art style.'
+- key: gt2k4-zuzu-left-unarmed-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: left idle, sword and scabbard removed (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 84106
+  source_image_id: 251904
+  prompt_prose: 'He faces left in his poncho and kasa. Erase the katana completely: no handle rising behind the straw brim,
+    no black sheath slanting behind his far hip, no cord or strap, so the zigzag-trimmed poncho hangs plainly over a back
+    that carries nothing. Keep everything else exactly as it is: the same standing pose, facing the same way he faces now,
+    at the same camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build,
+    the rust-brown poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief
+    and sash and the dark brown trousers. Keep the plain white background all around him with a wide white margin, his whole
+    body in view, and the same inked western comic art style.'
+- key: gt2k4-zuzu-left-empty-sheath-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: left idle, empty scabbard, no hilt (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 84107
+  source_image_id: 251904
+  prompt_prose: 'He faces left in his poncho and kasa. Draw the blade away out of the picture: the grip and guard that rise
+    behind his hat vanish, and the empty black sheath alone stays slung across his back, its hollow open end peeking out
+    above the poncho''s shoulder. Keep everything else exactly as it is: the same standing pose, facing the same way he
+    faces now, at the same camera distance and scale. Keep the same koala character, the same stern face, the same short
+    stocky build, the rust-brown poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange
+    neckerchief and sash and the dark brown trousers. Keep the plain white background all around him with a wide white margin,
+    his whole body in view, and the same inked western comic art style.'
+- key: gt2k4-zuzu-left-empty-sheath-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: left idle, empty scabbard, no hilt (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 84108
+  source_image_id: 251904
+  prompt_prose: 'He faces left in his poncho and kasa. Draw the blade away out of the picture: the grip and guard that rise
+    behind his hat vanish, and the empty black sheath alone stays slung across his back, its hollow open end peeking out
+    above the poncho''s shoulder. Keep everything else exactly as it is: the same standing pose, facing the same way he
+    faces now, at the same camera distance and scale. Keep the same koala character, the same stern face, the same short
+    stocky build, the rust-brown poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange
+    neckerchief and sash and the dark brown trousers. Keep the plain white background all around him with a wide white margin,
+    his whole body in view, and the same inked western comic art style.'
+- key: gt2k4-zuzu-right-exposed-unarmed-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: right exposed idle, sword and scabbard removed (seed 1)'
+  set: exposed
+  size: 1024x1024
+  seed: 84109
+  source_image_id: 251930
+  prompt_prose: 'He faces right in his bare dark tunic without the poncho or hat. Remove the sword and its sheath from him:
+    the hilt standing up beside his round fuzzy ear is gone, the black scabbard and its strap across the tunic are gone,
+    leaving his grey shoulders and plain back bare. Keep everything else exactly as it is: the same standing pose, facing
+    the same way he faces now, at the same camera distance and scale. Keep the same koala character, the same stern face,
+    the same short stocky build, his bare grey head and round fuzzy ears, the plain dark tunic with the orange sash and
+    the dark brown trousers. Keep the plain white background all around him with a wide white margin, his whole body in
+    view, and the same inked western comic art style.'
+- key: gt2k4-zuzu-right-exposed-unarmed-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: right exposed idle, sword and scabbard removed (seed 2)'
+  set: exposed
+  size: 1024x1024
+  seed: 84110
+  source_image_id: 251930
+  prompt_prose: 'He faces right in his bare dark tunic without the poncho or hat. Remove the sword and its sheath from him:
+    the hilt standing up beside his round fuzzy ear is gone, the black scabbard and its strap across the tunic are gone,
+    leaving his grey shoulders and plain back bare. Keep everything else exactly as it is: the same standing pose, facing
+    the same way he faces now, at the same camera distance and scale. Keep the same koala character, the same stern face,
+    the same short stocky build, his bare grey head and round fuzzy ears, the plain dark tunic with the orange sash and
+    the dark brown trousers. Keep the plain white background all around him with a wide white margin, his whole body in
+    view, and the same inked western comic art style.'
+- key: gt2k4-zuzu-right-exposed-empty-sheath-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: right exposed idle, empty scabbard, no hilt (seed 1)'
+  set: exposed
+  size: 1024x1024
+  seed: 84111
+  source_image_id: 251930
+  prompt_prose: 'He faces right in his bare dark tunic without the poncho or hat. Slide the katana fully out and away so
+    no grip, wrapping or guard stands beside his fuzzy grey ear; the black scabbard keeps hanging on its strap diagonally
+    over the tunic, empty, its open throat visible behind his shoulder. Keep everything else exactly as it is: the same
+    standing pose, facing the same way he faces now, at the same camera distance and scale. Keep the same koala character,
+    the same stern face, the same short stocky build, his bare grey head and round fuzzy ears, the plain dark tunic with
+    the orange sash and the dark brown trousers. Keep the plain white background all around him with a wide white margin,
+    his whole body in view, and the same inked western comic art style.'
+- key: gt2k4-zuzu-right-exposed-empty-sheath-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: right exposed idle, empty scabbard, no hilt (seed 2)'
+  set: exposed
+  size: 1024x1024
+  seed: 84112
+  source_image_id: 251930
+  prompt_prose: 'He faces right in his bare dark tunic without the poncho or hat. Slide the katana fully out and away so
+    no grip, wrapping or guard stands beside his fuzzy grey ear; the black scabbard keeps hanging on its strap diagonally
+    over the tunic, empty, its open throat visible behind his shoulder. Keep everything else exactly as it is: the same
+    standing pose, facing the same way he faces now, at the same camera distance and scale. Keep the same koala character,
+    the same stern face, the same short stocky build, his bare grey head and round fuzzy ears, the plain dark tunic with
+    the orange sash and the dark brown trousers. Keep the plain white background all around him with a wide white margin,
+    his whole body in view, and the same inked western comic art style.'
+- key: gt2k4-zuzu-left-exposed-unarmed-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: left exposed idle, sword and scabbard removed (seed 1)'
+  set: exposed
+  size: 1024x1024
+  seed: 84113
+  source_image_id: 251931
+  prompt_prose: 'He faces left in his bare dark tunic without the poncho or hat. Strip off the sword altogether: no handle
+    beside his big round ear, no lacquered sheath behind his back, no strap crossing the tunic, only the koala''s grey shoulders
+    over the orange sash. Keep everything else exactly as it is: the same standing pose, facing the same way he faces now,
+    at the same camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build,
+    his bare grey head and round fuzzy ears, the plain dark tunic with the orange sash and the dark brown trousers. Keep
+    the plain white background all around him with a wide white margin, his whole body in view, and the same inked western
+    comic art style.'
+- key: gt2k4-zuzu-left-exposed-unarmed-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: left exposed idle, sword and scabbard removed (seed 2)'
+  set: exposed
+  size: 1024x1024
+  seed: 84114
+  source_image_id: 251931
+  prompt_prose: 'He faces left in his bare dark tunic without the poncho or hat. Strip off the sword altogether: no handle
+    beside his big round ear, no lacquered sheath behind his back, no strap crossing the tunic, only the koala''s grey shoulders
+    over the orange sash. Keep everything else exactly as it is: the same standing pose, facing the same way he faces now,
+    at the same camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build,
+    his bare grey head and round fuzzy ears, the plain dark tunic with the orange sash and the dark brown trousers. Keep
+    the plain white background all around him with a wide white margin, his whole body in view, and the same inked western
+    comic art style.'
+- key: gt2k4-zuzu-left-exposed-empty-sheath-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: left exposed idle, empty scabbard, no hilt (seed 1)'
+  set: exposed
+  size: 1024x1024
+  seed: 84115
+  source_image_id: 251931
+  prompt_prose: 'He faces left in his bare dark tunic without the poncho or hat. The katana has been drawn and is gone from
+    the image: nothing sticks up past his round ear, while the black sheath still hangs on its strap behind him, hollow,
+    its mouth open above his shoulder. Keep everything else exactly as it is: the same standing pose, facing the same way
+    he faces now, at the same camera distance and scale. Keep the same koala character, the same stern face, the same short
+    stocky build, his bare grey head and round fuzzy ears, the plain dark tunic with the orange sash and the dark brown
+    trousers. Keep the plain white background all around him with a wide white margin, his whole body in view, and the same
+    inked western comic art style.'
+- key: gt2k4-zuzu-left-exposed-empty-sheath-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key: left exposed idle, empty scabbard, no hilt (seed 2)'
+  set: exposed
+  size: 1024x1024
+  seed: 84116
+  source_image_id: 251931
+  prompt_prose: 'He faces left in his bare dark tunic without the poncho or hat. The katana has been drawn and is gone from
+    the image: nothing sticks up past his round ear, while the black sheath still hangs on its strap behind him, hollow,
+    its mouth open above his shoulder. Keep everything else exactly as it is: the same standing pose, facing the same way
+    he faces now, at the same camera distance and scale. Keep the same koala character, the same stern face, the same short
+    stocky build, his bare grey head and round fuzzy ears, the plain dark tunic with the orange sash and the dark brown
+    trousers. Keep the plain white background all around him with a wide white margin, his whole body in view, and the same
+    inked western comic art style.'
