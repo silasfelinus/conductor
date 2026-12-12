@@ -105,8 +105,8 @@ The ArtJob dashboard tab now has an **Art queue | Text queue** lane switch (`?la
 
 ## Rollback
 
-1. Remove `KR_TEXT_JOBS_ENABLED` from `kr-relay`'s environment, or set it to `0`.
-2. Run `pm2 restart kr-relay --update-env`.
+1. Remove `KR_TEXT_JOBS_ENABLED` from the user environment, or set it to `0` (see Activation).
+2. From a new shell, run `pm2 restart ecosystem.config.js --only kr-relay --update-env` in `ops\home-server`.
 
 The relay is then the art-only loop: it builds no scheduler and takes no lease, and `tests/test_relay_agent_scheduler.py` pins that sequence. Optionally, also pause the text lane, so queued TextJobs simply wait or expire by deadline.
 
@@ -117,12 +117,17 @@ The LoRA trainer and benchmark window keep taking the lease. With no other holde
 Not done by t-017. Activating means real text inference on the shared GPU, so
 the owner decides when.
 
-1. On Ferngrotto, pull the repo.
-2. Add `KR_TEXT_JOBS_ENABLED=1` to `kr-relay`'s PM2 environment.
-3. Restart with `--update-env`.
-4. Watch the `kr-relay` log for `text scheduler ENABLED` and the first `text batch … GPU back to art` line.
+Run on Ferngrotto (PowerShell), one line at a time:
 
-Mixed-load verification is t-021.
+1. `git -C D:\code\Conductor pull --ff-only origin main`
+2. `[Environment]::SetEnvironmentVariable('KR_TEXT_JOBS_ENABLED','1','User')`
+3. Open a new PowerShell tab, so it inherits the variable.
+4. `cd D:\code\Conductor\ops\home-server; pm2 restart ecosystem.config.js --only kr-relay --update-env`. kr-relay's env block passes `KR_TEXT_JOBS_ENABLED` through explicitly.
+5. `pm2 logs kr-relay --lines 60 --nostream`, then look for `text scheduler ENABLED` and, after the first job, `text batch … GPU back to art`.
+
+Rollback: `[Environment]::SetEnvironmentVariable('KR_TEXT_JOBS_ENABLED',$null,'User')`, then step 4 again from a new tab.
+
+Mixed-load verification is t-021 ([MIXED-LOAD.md](MIXED-LOAD.md)).
 
 ## Tests
 
