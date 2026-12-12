@@ -66,11 +66,8 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Share compact resource prompt composition with existing art generator"
-    status: review
-    owner: worker
-    claimed_by: ddstudio-t003-20261212T012401Z-d8c4
-    claimed_at: '2026-12-12T01:24:01Z'
-    updated: '2026-12-12T01:26:21Z'
+    status: ready
+    updated: '2026-12-12T01:43:28.934Z'
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -94,6 +91,8 @@ tasks:
       silasfelinus/kind_robots#7176 merged as 8a76003021fd35da9059001b7e540b2df9428b08. The shared compact reference and Facet budget merged after green CI. Durable reference provenance and private or mature fixed reference support remain.
 
       Partial t-003 on Kind Robots worker/daily-dream-studio-t003-provenance-d8c4 (dfb0cca4): carry reference IDs and template from batch planning, re-resolve current authorized pools at enqueue, reconstruct canonical prompt, recompute combined budget, verify rolled LoRAs attached, force private output for private picks, persist server-derived ArtJob provenance. Fixed typed tokens now honor current ACL and maturity; graphical picker remains public-safe. CI pending. Remaining scoped graphical picker, actual checkpoint family verification and integration/security coverage. Return to ready after merge.
+
+      silasfelinus/kind_robots#7185 merged as 26b496fd53b8154a4875c2f9a471e64726b8c7e2. Enqueue-time validation and persisted randomized art references merged after fourteen green workflows. Scoped gallery and integration verification remain.
   - id: t-004
     milestone: m2
     title: "Implement durable member request, output, pitch and batch state"
