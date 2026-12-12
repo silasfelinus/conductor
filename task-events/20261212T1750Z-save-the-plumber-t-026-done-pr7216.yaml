@@ -1,0 +1,19 @@
+version: 1
+project: save-the-plumber
+task: t-026
+operation: done
+session: session_01L5NKxaRiBNYyELMRNrdFPQ
+verify_pr: silasfelinus/kind_robots#7216
+note: >-
+  Final acceptance verified. kind_robots #7216 (title clip landscape crop) merged at
+  2026-12-12T16:17Z as 317f5e4c from head 13d80c54; together with #7215 (reviewed WAN title
+  performance 82902/82903 -> ArtImages 289200/289201) and #7073 (four GEN2-CLIPS-1 cutscenes)
+  the full scope is delivered. Production Playwright check of /play/save-the-plumber on
+  2026-12-12 ~09:50 PT: at 844x390 and 667x375 the single title video is muted, playing
+  (readyState 4), object-position 50% 12%, and the screenshot shows Pip's head and raised wrench
+  fully in frame; 390x844 and 1280x800 play one video with no horizontal overflow and zero
+  animated SVG elements. Known caveat, carried from review: wrench recolors silver to brass mid
+  clip. Issue kind_robots#4081 already closed.
+learning: >-
+  A centered object-fit cover crop that works in portrait can behead the subject in short
+  landscape; check focal anchoring per aspect class, not just per breakpoint.
