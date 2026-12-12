@@ -29,10 +29,10 @@ update its row and the log, and note any studio keeper that is ready to wire in.
 | medieval | 3 → 4 | done pass 2 (Rainbow PR 63, merged) | wire backdrop art once reviewed | art: medieval-backdrop (rendered) |
 | sarcastic | 3 → 4 | done pass 3 (Rainbow PR 65) | optional: a sigh sound variety pass | none yet |
 | maximalist | 3 → 4 | done pass 3 (Rainbow PR 65) | optional: chant sound at level 9 | none yet |
-| sappy | 4 | **next** | name entry for a dedication; music-box tune via synth | none yet |
-| rude | 4 | **next** | keyword roasts; shred animation for excuses | none yet |
-| kawaii | 4 | queued | star-tap ULTRA form | none yet |
-| punk | 4 | queued | a payoff when the wall fills | none yet |
+| sappy | 4 | done (PR 66) | dedication tag with copyable words; original lullaby music box | none yet |
+| rude | 4 | done (PR 66) | keyword-matched roasts; excuses fall out in shredder strips | none yet |
+| kawaii | 4 | **next** | star-tap ULTRA form | none yet |
+| punk | 4 | **next** | a payoff when the wall fills | none yet |
 | minimalist | 4 | queued | keep minimal; one quiet reveal | none yet |
 | backrooms | 4 | queued | a few uncanny random events | none yet |
 | pigeon | 4 | queued | tailored reply to what the reader writes | none yet |
@@ -81,3 +81,7 @@ classic and ransom now have optional synth sound.
 - 2026-12-12T09:40Z: pass 3 (unattended, so its PR is left open for a merge). Sarcastic gained an enthusiasm meter
   that cracks the memo at 100%; maximalist brings a new system online at each level, including a net ticker
   (Rainbow PR 65). Renders still unreviewed: Kind Robots hosts are blocked from these sessions. Next: sappy and rude.
+- 2026-12-12T09:55Z: pass 4. Sappy gained a dedication tag (name stays on the page, words can be copied) and a
+  music box playing an original lullaby; rude now matches typed excuses to fitting roasts and shows each excuse
+  falling out of the shredder in strips (Rainbow PR 66). Polish PRs now merge on a green run without asking.
+  Next: kawaii and punk.
