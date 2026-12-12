@@ -96,3 +96,21 @@ Kind Robots worker/daily-dream-studio-t003-integration-4c7e19 (f14dd84b). Shared
 
 Kind Robots #7210 merged as 2eeab6d93650e1a924d79408550afb1762ff20cc. The original-owner reference validator and claim wiring passed all fourteen workflows. Live DB, render and device acceptance remain tracked under t-013.
 <!-- note:end t-003 -->
+
+## t-010 — Implement durable art-set planning and resource image-set attachment
+
+<!-- note:begin t-010 -->
+Compatible checkpoint, theme/style, fixed or random eligible resources, seeded variation provenance, 10/50 examples through bounded chunks (existing cap 25), per-image ArtJobs, retries/partial success and authorized image set append without replacing primary art.
+
+Partial t-010 on Kind Robots worker/daily-dream-studio-t010-plan-73c8e1 (f63899c7). Additive owner-scoped ArtSet plan storage, Family-only idempotent plan API, existing catalog pools and compatible checkpoint authority, compact Facets, deterministic 10/50 image plans with globally distinct seeds and bounded chunks of 25. Tests cover deterministic sampling, visibility, bounds and no enqueue side effects. Exact stored-reference read/dispatch revalidation, per-image ArtJob receipts, location-specific selection and image-set attachment remain. No migration run or production generation. Return to ready after green merge.
+
+Kind Robots #7219 merged as 35715ba9f7b7e1e9b98681341120f5609b3aa340; all 17 latest-head workflows passed, including regenerated client. Durable plan storage delivered; dispatch, attachment, and exact replay remain.
+
+Partial t-010 on Kind Robots worker/daily-dream-studio-t010-dispatch-5df721 (f1d2faf0). Canonical art enqueue accepts only owner-scoped set ID, image ordinal and explicit retry receipt. Revalidates checkpoint, frozen random IDs/clauses/visibility, fixed Facets and composed prompt; parent-row transaction lock deduplicates concurrent per-image dispatch and stale retry replay. Reserved request namespace, existing free-generation gate, status-only owner receipt endpoint. Executable receipt contracts added. No live render or production mutation. Resource image-set attachment, location-specific selection, preview and live concurrent DB acceptance remain. Return to ready after green merge.
+
+Kind Robots #7228 merged as e038935062ef77bcbdc96a4a521edf6ebe7ccf81 after all 16 latest-head workflows passed. Durable per-image dispatch, replay checks and receipts delivered. Resource image-set attachment, location-specific selection, authorized preview and live concurrency acceptance remain.
+
+Partial t-010 on Kind Robots #7232, 5ce28eea. Owner-only append of explicit completed ordinals to existing catalog galleries and eligible collections, with exact visibility/maturity matching, latest ArtJob receipt validation, idempotent joins, serializable transaction and no primary-art changes. Fixed and random object:location use actual LOCATION Dream rows under existing ACL and replay guards; bare location remains a Facet alias. Pure attachment and 50-location sampling contracts included. No live production changes. Authorized plan preview and live concurrent DB acceptance remain.
+
+Kind Robots #7232 merged as 5c74b00647d59ab39497d4156294cc000c9bcda2; all 11 latest-head application workflows passed, plus branch janitor. Durable 10/50 plans, bounded preview, exact resource/Facet replay, per-image dispatch and retry, explicit location selection and idempotent owner-scoped gallery append delivered. Live database concurrency and rendering acceptance remain in t-013; no production generation invoked.
+<!-- note:end t-010 -->
