@@ -657,7 +657,7 @@ tasks:
     stakes: reversible
     passes: 0
     source_issue: "silasfelinus/kind_robots#4081"
-    updated: '2026-12-12T14:10:00Z'
+    updated: '2026-12-12T14:55:00Z'
     note: |-
       FROM GITHUB ISSUE silasfelinus/kind_robots#4081 (https://github.com/silasfelinus/kind_robots/issues/4081), opened by @silasfelinus on 2026-10-23. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#4081`) so it closes on merge; the bridge closes it otherwise once this task is done.
 
@@ -709,6 +709,8 @@ tasks:
       Partial t-026 (2026-12-12 PT): key pose review of GEN2-TITLE-POSES-1 (fetched with the owner-authenticated file route). KEEP ready stance 289092 (job 82856). REJECT salute 289093 (job 82857): Pip on model, but a different garden (stilted water tower, moved valve and pipes), so first/last WAN would morph the scenery. Staged GEN2-TITLE-POSES-FIXES-1: two private Flux Kontext re-poses of keeper 289092 (seeds 82411/82412) that change only the wrench arm. Auto-submit requested; no ArtJob, render or review claimed. Next: review the salute keeper, then GEN2-TITLE-MOTION-1 WAN halves, export, title wiring, device checks. Return ready, not done.
 
       Partial t-026 (2026-12-12 PT): frame review of GEN2-TITLE-POSES-FIXES-1 against keeper 289092 (owner-authenticated file route). KEEP salute 289146 (job 82882, fix 1a): on model, same garden, wrench clear of her head, best alignment scale 1.00 with ~30 px (~2%) horizontal drift; caveat, the wrench recolors silver to brass as it rises. ALT 289147 (job 82883) aligned but wrench over goggles; not used. Staged GEN2-TITLE-MOTION-1: private WAN A14B halves gen2-title-pip-outbound (289092 -> 289146) and gen2-title-pip-return (289146 -> 289092), 832x480, 16 fps, duration 2, seeds 83271/83272, matching scripts/export_plumber_title.py. Enqueue dry run lists both cells; auto-submit requested, no ArtJob, render or review claimed. Next: review both halves, export, title wiring, device checks. Return ready, not done.
+
+      Partial t-026 (2026-12-12 PT): GEN2-TITLE-MOTION-1 rendered and reviewed. WAN jobs 82902 -> ArtImage 289200 (outbound) and 82903 -> 289201 (return), both DONE, 832x480, 33 frames each. Frame review: KEEP both; Pip on model (face, hands, goggles, scarf, overalls, boots planted), garden static, no duplicated limbs or wrench; seam deltas 5.2/6.0 mean RGB vs typical in-clip step 3.9-5.6. Caveat inherited from 289146: wrench recolors silver to brass. Exported with scripts/export_plumber_title.py (58 frames; WebM 503 KB, MP4 623 KB, poster 81 KB) and delivered in silasfelinus/kind_robots#7215 (head eb4eb1e3) with a reviewed hash-pinned manifest and PLUMBER_TITLE_PERFORMANCE enabled. verifySavePlumberCinematics passes; Chromium decoded the WebM at 390x844, 844x390 and 1280x800. Remaining: merge, production deploy and full-page device check. Return ready, not done.
   - id: t-027
     title: "Save the Plumber Maker: playable level editor, saves, sharing, ratings, Mario Maker and Geometry Dash parity"
     status: ready
