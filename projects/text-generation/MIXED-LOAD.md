@@ -64,7 +64,7 @@ Text waits for an art boundary unless a deadline forces it: the urgent jobs jump
 4. Start the stub: `python3 fault_ollama.py $DRILL_OUT/requests.log`.
 5. Run the drill: `DRILL_OUT=<dir> python3 drill.py <conductor checkout> <token file> all`.
 
-The mixed phase takes about 3 minutes. The fault phase takes about 12, because it waits out the real 5-minute lease with no clock tricks. The report is written to `$DRILL_OUT/report-<run>.json`.
+`restart` runs the same-id restart case alone (about a minute). The mixed phase takes about 3 minutes. The fault phase takes about 12, because it waits out the real 5-minute lease with no clock tricks. The report is written to `$DRILL_OUT/report-<run>.json`.
 
 ## 2. Host run on Ferngrotto (owner step)
 
@@ -87,4 +87,14 @@ The receipt `t021-mixed-<stamp>.json` holds aggregates only (no prompts or outpu
 
 Activation and rollback are in GPU-SCHEDULER.md, "Activation (owner step)". The mixed run needs `KR_TEXT_JOBS_ENABLED=1` in place before it will start.
 
-Host receipt: pending the owner's Ferngrotto run.
+### First host receipt (Ferngrotto, run 20261212T200734Z)
+
+Passed: cancelled job never ran, all jobs terminal, every DONE job ran on a local provider and worker, relay restart recovered, no GPU quarantine. Text: 12 jobs, 11 DONE, 1 FAILED, 22 jobs/h; urgent median 18.8 s.
+
+It did not pass. Three findings, all fixed:
+
+1. **urgent_deadlines_met false, 1 FAILED (product defect).** kr-relay restarts under a stable worker id. A text job it was running at the restart stayed CLAIMED for the full 5-minute lease. When the lease expired, the urgent job's 5-minute deadline had also passed, so the reaper failed it. Fixed in kind_robots: a worker runs one TextJob at a time and polls only between jobs, so its next claim or summary poll releases any lease it still holds. The new drill case `same_id_restart` (phase `restart`) fails on the old code (still CLAIMED after 45 s) and passes with the fix (DONE on attempt 2 in 15 s). The drill's lost-completion case changed for the same reason: the worker's next poll re-runs that job at once instead of waiting out the lease.
+2. **Art deliveries 0.0/h in both windows (collector bug).** kr-relay runs `relay_media_agent.py`, whose DONE line ends `; media <destination>)`. The collector's pattern accepted only the bare `relay_agent.py` form, so it counted no live receipt, although ArtJobs 82904 and 82905 rendered in the window. The pattern now accepts the suffix, with a test.
+3. **qwen3:8b at 6.3 tokens/s (metric artifact).** Each text batch starts from an empty Ollama, so its first job pays the cold load, about 15 s for 8B. `durationMs` was Ollama's `total_duration`, load included. Short replies divided by that read as 6 tokens/s for a model that decodes at about 54 (BENCHMARK-RESULTS-2026-12-12). `durationMs` now excludes `load_duration`. The load still shows in queue latency.
+
+The receipt rows now carry the server's error for any job that did not finish (reason only, never output).

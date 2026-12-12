@@ -285,7 +285,14 @@ class OllamaExecutor:
             raise ValueError("Empty generation")
         if body.get("format") == "json":
             json.loads(text)
+        # Generation time only: a batch starts from an empty Ollama, so its
+        # first job also pays the cold load (about 15 s for 8B on Ferngrotto).
+        # That is arbitration cost, visible in queue latency; counting it here
+        # made tokens/s read 6 for a model that decodes at 54 (t-021 receipt).
         duration = _count(terminal.get("total_duration"))
+        load = _count(terminal.get("load_duration"))
+        if duration is not None and load is not None and load <= duration:
+            duration -= load
         reason = terminal.get("done_reason")
         return {"provider": "ollama", "model": model, "text": text,
                 "finishReason": reason[:40] if isinstance(reason, str) else None,

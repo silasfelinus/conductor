@@ -22,8 +22,12 @@ TRAIN_LOG = "kr-lora-train.out.log"
 MAX_LOG_BYTES = 16 * 1024**2
 MAX_JSON_BYTES = 32 * 1024**2
 MARKER_BYTES = 256
+# relay_agent.py logs "DONE (image ArtImage 9)"; relay_media_agent.py, which
+# kr-relay actually runs, appends "; media <destination>" inside the parens.
+# The suffix excludes parens, so the pattern stays linear.
 DONE = re.compile(
-    r"\brelay job ([0-9]+): DONE \((image|video|audio) ArtImage ([0-9]+)\)\s*$"
+    r"\brelay job ([0-9]+): DONE \((image|video|audio) ArtImage ([0-9]+)"
+    r"(?:; media [^()\r\n]{1,1024})?\)[ \t]*$"
 )
 
 

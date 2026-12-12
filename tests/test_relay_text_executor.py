@@ -178,3 +178,12 @@ def test_dream_pitch_transport_uses_fixed_authenticated_path():
     assert timeout == 5
     with pytest.raises(ValueError):
         make_dream_pitch_post("https://example.com/path", "test-token")
+
+
+def test_ollama_duration_excludes_cold_load():
+    terminal = {"done": True, "done_reason": "stop", "eval_count": 64,
+                "total_duration": 16_000_000_000, "load_duration": 15_000_000_000}
+    client = Client([reply({"models": []}), stream(row('{"ok":'), {**row("true}", True), **terminal}),
+                     reply({"done": True}), reply({"models": []})])
+    result = OllamaExecutor(client)(JOB, lambda: None)
+    assert result["durationMs"] == 1000

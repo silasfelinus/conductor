@@ -163,6 +163,33 @@ def mixed():
             "art": json.loads(art_out) if art_out.strip() else None}
 
 
+def same_id_restart():
+    """kr-relay restarts under its stable worker id (t-021 Ferngrotto receipt).
+
+    Its next claim proves it holds no live job, so the abandoned lease must be
+    released at once. Waiting out the 5-minute lease let a 5-minute urgent
+    deadline expire first.
+    """
+    _, job, _ = enqueue(f"same-{RUN}", directives="[slow:6]", due_min=3, priority=50)
+    w = worker("drill-same", 60)
+    for _ in range(40):
+        if job_rows([job])[job]["status"] == "CLAIMED":
+            break
+        time.sleep(1)
+    time.sleep(3)
+    w.kill()  # hard restart mid-generation
+    w.wait()
+    started = time.monotonic()
+    w = worker("drill-same", 60)
+    r = wait_terminal([job], 45)[job]
+    w.terminate()
+    elapsed = round(time.monotonic() - started, 1)
+    check("same-id restart: abandoned lease released at once, DONE on attempt 2 "
+          "well inside the 3-minute deadline",
+          r["status"] == "DONE" and r["attempts"] == 2 and elapsed < 45,
+          json.dumps({**r, "recoveredInS": elapsed}))
+
+
 def faults():
     print("== faults", flush=True)
     report = {}
@@ -185,7 +212,9 @@ def faults():
               r["status"] == "FAILED" and r["attempts"] == 1 and r["error"] == "Local text generation failed", json.dumps(r))
     log = (OUT / f"drill-t-{RUN}.log").read_text()
     check("GPU released after each failure (no quarantine)", "quarantine" not in log.lower(), "")
-    # Lost completion (request never arrives) and restart mid-job: both recover by lease expiry.
+    # Lost completion (request never arrives): the worker's next poll releases
+    # its own abandoned lease, so it re-runs at once. Restart mid-job under a new
+    # worker id still recovers only by lease expiry.
     _, lost, _ = enqueue(f"lost-{RUN}")
     w = worker("drill-drop", 25, drop_complete=1)
     time.sleep(27)
@@ -200,7 +229,10 @@ def faults():
     w.kill()  # hard restart mid-generation
     w.wait()
     rows = job_rows([lost, crash])
-    check("lost completion leaves the job CLAIMED, not falsely DONE", rows[lost]["status"] == "CLAIMED", json.dumps(rows[lost]))
+    check("lost completion: never falsely DONE on attempt 1; the worker's next poll "
+          "releases it and it is DONE on attempt 2",
+          rows[lost]["status"] == "DONE" and rows[lost]["attempts"] == 2
+          and generations(f"lost-{RUN}").get(f"lost-{RUN}") == 2, json.dumps(rows[lost]))
     check("killed worker leaves its job CLAIMED under lease", rows[crash]["status"] == "CLAIMED", json.dumps(rows[crash]))
     # The OS lock dies with the process: a new holder gets the GPU at once.
     sys.path.insert(0, str(Path(CONDUCTOR) / "ops" / "home-server"))
@@ -221,15 +253,14 @@ def faults():
     # Stale lease token is refused.
     st, body = api("POST", "/api/text-jobs/worker", {"operation": "heartbeat", "id": crash, "leaseToken": "f" * 64})
     check("stale/forged lease token refused", st in (400, 409), f"HTTP {st}")
+    same_id_restart()
     print("   waiting for the 5-minute lease to expire (no clock tricks)...", flush=True)
     time.sleep(5 * 60 + 10)
     w = worker("drill-recover", 90)
-    rows = wait_terminal([lost, crash], 100)
+    r = wait_terminal([crash], 100)[crash]
     w.terminate()
-    for name, jid, tag in (("lost completion", lost, f"lost-{RUN}"), ("worker restart", crash, f"crash-{RUN}")):
-        r = rows[jid]
-        check(f"{name} recovers after lease expiry: DONE on attempt 2 by a new worker",
-              r["status"] == "DONE" and r["attempts"] == 2 and r["owner"] == "drill-recover", json.dumps(r))
+    check("worker restart under a new id recovers after lease expiry: DONE on attempt 2",
+          r["status"] == "DONE" and r["attempts"] == 2 and r["owner"] == "drill-recover", json.dumps(r))
     # Deadline timeout while paused: reaper fails it, it never runs.
     api("POST", "/api/text-jobs/control", {"paused": True, "note": "drill"})
     _, late, _ = enqueue(f"late-{RUN}", due_min=2)
@@ -254,6 +285,8 @@ if PHASE in ("mixed", "all"):
     report["mixed"] = mixed()
 if PHASE in ("faults", "all"):
     report["faults"] = faults()
+if PHASE == "restart":  # same-id restart case alone, about a minute
+    same_id_restart()
 report["checks"] = checks
 report["passed"] = sum(c["ok"] for c in checks)
 report["failed"] = sum(not c["ok"] for c in checks)
