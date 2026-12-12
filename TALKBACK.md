@@ -12958,3 +12958,11 @@ kind_robots #5517 (canon-art quarantine) made `comicIntroArt` return null for `m
 
 - `select_role.py` flagged `claude/focused-johnson-x5ie8c` (tip 3d218360, 2026-12-10 11:46 PT) as STRANDED. Its 7 unique commits are a local `scratch-merge` of `worker/reopen-active-roadmap-masters-20261210-7b3a`, `worker/roadmap-closure-reconciliation-20261210-7b3a` and `worker/journal-live-progress-7e1c0f49`. All three landed as squash merges #8633, #8634 and #8635. A tree diff against current main shows no content the branch has that main lacks: only `tests/test_project_progress_history.py` differs, and that is because main has a newer test. The branch has no open PR.
 - Verdict: superseded, safe to discard. This session's ref deletion was refused, so `branch-janitor.yml` should retire it with `force_delete_branches=claude/focused-johnson-x5ie8c`.
+
+## 2026-12-11 PT | branch-medic (scheduled agent) | three stranded kind_robots branches are superseded
+
+- `select_role.py` flagged three kind_robots branches as STRANDED (about 27 hours old). None has an open PR.
+- `worker/shifting-desks-t048-20261210`: PR #7095 merged. Its two later commits are already on main: the Under review stamp next to the heading, and the medal-size `frame="size-14 sm:size-16"`, both in `components/shifting-desks/`.
+- `worker/shifting-desks-t060-20261210`: PR #7085 merged. Its one later commit is the same stamp fix, already on main.
+- `worker/zuzu-shifting-lands-t-054-20261210`: PR #7083 was closed in favour of #7089, which merged. Its later commit 1d1d37b5 ("drop the scouting daily") assumed only V7/V8 journeys could scout. That is no longer true. On current main, `canPrepareTrial` and `prepareTrial` accept versions 7 through 10, and the Scout panel shows for `ledger.version >= 7`. `journeyQuestMetrics` counts `route-scouted` from the `prepared` list. So the daily can be completed, and the commit should not be ported.
+- Verdict: all three are safe to discard. This session's request to delete the refs was refused. `branch-janitor` should retire them with `force_delete_branches` set to the three names above.
