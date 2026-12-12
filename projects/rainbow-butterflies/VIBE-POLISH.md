@@ -25,10 +25,10 @@ update its row and the log, and note any studio keeper that is ready to wire in.
 | --- | --- | --- | --- | --- |
 | classic | 2 → 4 | done pass 1 (Rainbow PR 56) | wire hero art once a keeper exists | art: classic-hero, classic-bed-tile |
 | ransom | 2 → 4 | done pass 1 (Rainbow PR 56) | wire pranksters art; second swat round | art: ransom-pranksters, ransom-butterfly-free; anim: butterfly flutter loop from the free keeper |
-| noir | 3 | **next** | accusation line-up: pick the culprit mosquito | art: noir-backdrop |
-| medieval | 3 | **next** | catapult nets onto the village, with an aim slider | art: medieval-backdrop |
-| sarcastic | 3 | queued | enthusiasm meter that actually moves with clicks | none yet |
-| maximalist | 3 | queued | each level adds a new system, not just more stuff | none yet |
+| noir | 3 → 4 | done pass 2 (Rainbow PR 63) | wire backdrop art once reviewed | art: noir-backdrop (rendered) |
+| medieval | 3 → 4 | done pass 2 (Rainbow PR 63) | wire backdrop art once reviewed | art: medieval-backdrop (rendered) |
+| sarcastic | 3 | **next** | enthusiasm meter that actually moves with clicks | none yet |
+| maximalist | 3 | **next** | each level adds a new system, not just more stuff | none yet |
 | sappy | 4 | queued | name entry for a dedication; music-box tune via synth | none yet |
 | rude | 4 | queued | keyword roasts; shred animation for excuses | none yet |
 | kawaii | 4 | queued | star-tap ULTRA form | none yet |
@@ -56,7 +56,10 @@ classic and ransom now have optional synth sound.
 ## Open studio requests
 
 - `art/VIBE-ART-BACKLOG-2026-12-12.yaml`, round `rainbow-butterflies-vibe-art-2026-12-12`: 10 Krea 2
-  illustrations (ransom x3, classic x3, noir, medieval, documentary, zen). Queued, not rendered.
+  illustrations (ransom x3, classic x3, noir, medieval, documentary, zen). All 10 rendered (art ledger shows
+  DONE, image ids 289128 to 289137) but none reviewed yet: the cloud sessions doing this polish can't reach
+  Kind Robots to download the files. Review each at full size, record a keep or hold verdict in the YAML, then
+  copy keepers into the Rainbow repo and wire them in. This needs a session with Kind Robots network access.
   Briefs: no text in images, no pastiche of real artworks or brands, no weapons, dignified people.
 - Animation (after a keeper is reviewed): a WAN idle loop of the freed butterfly for ransom, and a slow net
   settling over the bed for classic. File these as an ANIM backlog with the keeper's `source_image_id`.
@@ -69,3 +72,7 @@ classic and ransom now have optional synth sound.
 - 2026-12-12T02:50Z: pass 1. Audit of all 26 vibes; deepened classic (room of beds, quick amounts, tuck-in
   pop, optional sound) and ransom (kidnapper negotiation, moving mosquitoes, sting-to-kazoo sound); filed
   the first art round. Next: noir and medieval.
+- 2026-12-12T06:40Z: pass 2 (run from the vibe task's thread, because the routine's own runs can't push).
+  Noir gained a four-suspect line-up with alibis; medieval gained a net catapult game with wind (Rainbow PR 63,
+  left open for merge because this was an unattended run). All 10 renders show DONE but couldn't be fetched
+  for review here. Next: sarcastic and maximalist.
