@@ -343,7 +343,8 @@ tasks:
 - id: t-016
   milestone: m5
   title: Add durable TextJob contract and provider adapters
-  status: ready
+  status: claimed
+  owner: worker
   passes: 0
   stakes: reversible
   gate_human: false
@@ -364,7 +365,9 @@ tasks:
     Conductor #8726 merged as 399a4b90a28f07d54d28a7c40ed30bff00b1e17b after all four workflows passed. The scheduler-owned relay lifecycle is in main. Real executor and transport wiring, host fixture validation and scheduler recovery remain.
   acceptance: >-
     Additive private durable storage and authorized API; priority, deadline, not-before, model/provider, attempt, claim lease, heartbeat, cancellation, retry, result and provenance. Reuse text provider normalization; Ollama and Comfy adapters, local-only default; no implicit cloud cost.
-  updated: '2026-12-12T05:02:36.883Z'
+  updated: '2026-12-12T10:27:21Z'
+  claimed_by: 20261212T102721Z-text-generation-t016-exec-e5b2c9
+  claimed_at: '2026-12-12T10:27:21Z'
 
 - id: t-017
   milestone: m5
