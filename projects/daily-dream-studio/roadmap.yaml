@@ -136,8 +136,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Generate text-only pitches and persist selection/comments"
-    status: ready
-    updated: '2026-12-12T01:31:54.477Z'
+    status: claimed
+    updated: '2026-12-12T08:00:46.813Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
@@ -155,6 +155,9 @@ tasks:
       Partial t-006 on Kind Robots worker/daily-dream-studio-t006-execution-f4c8 (a593f375): bounded per-output prompt, stable request/output/round/content idempotency, canonical local TextJob enqueue/reconciliation under owner ID, strict aggregate completion, bounded terminal retry slots, lease-checked trusted agent callback and mock contracts. No activation, no new scheduler or provider call. Shared GPU scheduler and queued TextJob ACL revalidation/cancellation integration plus actual trusted agent/local execution remain. Return to ready after merge.
 
       silasfelinus/kind_robots#7184 merged as f53165f3179f20b50a874af2fcba99cbc0926db4. The canonical TextJob and trusted agent adapters merged after nine green workflows. Scheduler integration, stale job handling and authorized live verification remain.
+    owner: worker
+    claimed_by: ddstudio-t006-claimguard-20261212T0801Z-46d8aa
+    claimed_at: '2026-12-12T08:00:46.813Z'
   - id: t-007
     milestone: m2
     title: "Materialize selected or direct linked catalog resources and enqueue art"
