@@ -72,6 +72,23 @@ at job boundaries: a running art or text job is never interrupted.
 | `POST /api/art/queue/control {"paused": true}` | Unchanged art pause. With text work queued, the scheduler also holds text. |
 | TextJob cancel (`/api/text-jobs/{id}/cancel`) | Unchanged. Cooperative cancellation is checked at heartbeats. |
 
+## Admin console (t-018)
+
+The ArtJob dashboard tab now has an **Art queue | Text queue** lane switch (`?lane=text` opens the text lane directly). The text lane, `components/art/textjob-queue-browser.vue`, shows:
+
+- **Status filters** with counts, plus the oldest pending job.
+- **Results** (text, tokens, duration, finish reason) and **errors**, with cancel for pending or claimed jobs.
+- **Pause/resume** for the text lane, and an **art paused** indicator.
+- **GPU status**: what the scheduler last reported on its summary poll. The values are `art`, `text · <model>`, `hold` or `quarantined`, with the reason in the tooltip. It reads **no text worker** when no scheduler has polled in 2 minutes. The status is held in memory (`server/utils/textWorkerRegistry.ts`) and resets on server restart.
+- **New job form**:
+  - Model choices come only from active, private, verified `LANGUAGE_MODEL` Resources (`GET /api/text-jobs/models`). GGUF Resources are listed but disabled, because the live scheduler serves Ollama only.
+  - Due targets run from 2 minutes to 5 days.
+  - Priority runs from −100 to 100.
+  - Max tokens is capped at 2048, under the executor's 4096 limit.
+  - Output is text or JSON.
+
+`GET /api/text-jobs/status` (admin) backs the overview.
+
 ## Tuning (all optional; clamped)
 
 | Variable | Default | Meaning |
