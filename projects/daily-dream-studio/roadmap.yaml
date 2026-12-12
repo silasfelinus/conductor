@@ -186,13 +186,16 @@ tasks:
   - id: t-010
     milestone: m4
     title: "Implement durable art-set planning and resource image-set attachment"
-    status: ready
-    owner: null
+    status: claimed
+    owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
     note: >-
       Compatible checkpoint, theme/style, fixed or random eligible resources, seeded variation provenance, 10/50 examples through bounded chunks (existing cap 25), per-image ArtJobs, retries/partial success and authorized image set append without replacing primary art.
+    claimed_by: ddstudio-t010-plan-20261212-73c8e1
+    claimed_at: '2026-12-12T20:11:59.015Z'
+    updated: '2026-12-12T20:11:59.015Z'
   - id: t-011
     milestone: m4
     title: "Build Art Sets console and live delivery progress"
