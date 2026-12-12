@@ -1076,7 +1076,7 @@ tasks:
   - id: t-049
     milestone: m6
     title: "Gen-2 4-2: Strongman Alley"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1124,10 +1124,9 @@ tasks:
       silasfelinus/conductor#8721 merged as 31ffe27e4680f2f5f03a3023536220eb47814721. Nine private Strongman Alley art requests passed all three workflows after prompt repairs. Render review, asset wiring and device verification remain.
 
       Partial t-049: silasfelinus/kind_robots#7230 (branch claude/youthful-faraday-hmqkg2, head 345d9d5b82e1ac133b4094dc20a2f1dce2bd3969, squash auto-merge enrolled on required TypeScript, Contract verifiers and verify) wires the nine DONE STRONGMAN-ALLEY renders (jobs 82863-82871, images 289118-289126) as opt-in STRONGMAN_DELIVERY_CANDIDATES and 4-alley art slots: act backdrops (midway, finale, encore) crossfading at columns 330 and 662, Big Top Gravity plate, mirrored Funhouse hall panels, weigh-in canopy behind the roof, striker mast, rotated seesaw plank and pivot. All slots keep code-drawn fallbacks; no collision, bell, seesaw, crate, belt or pacing change. verifySavePlumberArt, verifySavePlumberPreview and verifyCabinetSavePlumberStrongmanAlley (123.55 s, 1306 columns) pass locally. verifySavePlumberLevels fails identically on unmodified main (expects ['1-3']). Return ready after verified merge; visual review of renders, curated delivery and device evidence remain.
-    updated: '2026-12-12T22:30:00Z'
-    owner: worker
-    claimed_by: 20261212T2150Z-t049-artwire-hmqkg2
-    claimed_at: '2026-12-12T21:46:43Z'
+
+      KR #7230 squash-merged e56484b963734e124aeaf24863bed1c3a41f60f3 via auto-merge from exact head 345d9d5b82e1ac133b4094dc20a2f1dce2bd3969; required TypeScript, Contract verifiers and verify plus maker-contract, contract shards 1-4, Changed-file Prettier, layout-contract and cabinet-viewport succeeded (Prettier autofix skipped; an unrelated Rainbow cabinet Chromium job still running at merge). Nine STRONGMAN-ALLEY renders (jobs 82863-82871, images 289118-289126) are wired as opt-in STRONGMAN_DELIVERY_CANDIDATES and 4-alley slots with code-drawn fallbacks: act backdrops crossfading at columns 330 and 662, Big Top plate, mirrored Funhouse panels, weigh-in canopy, striker mast, rotated seesaw plank and pivot. Partial t-049. Remaining: visual review of the renders, curated media delivery and device evidence.
+    updated: '2026-12-12T23:15:00Z'
   - id: t-050
     milestone: m6
     title: "Gen-2 4-3: Cottongear Coaster"
