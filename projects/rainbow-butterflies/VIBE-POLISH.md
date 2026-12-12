@@ -35,10 +35,10 @@ update its row and the log, and note any studio keeper that is ready to wire in.
 | punk | 4 | done (PR 67) | wall coverage meter; gig flyer payoff at 100% | none yet |
 | minimalist | 4 | done (PR 68) | canopy line draws over the dot when complete | none yet |
 | backrooms | 4 | done (PR 68) | six polite uncanny events while walking | none yet |
-| pigeon | 4 | **next** | tailored reply to what the reader writes | none yet |
-| telegraph | 4 | **next** | guided "send NET" challenge | none yet |
-| cyberpunk | 4 | queued | a real failure state in the hack | none yet |
-| artistic | 4 | queued | placard built from what the reader painted | none yet |
+| pigeon | 4 | done (PR 69) | reply now answers the note first (cost, trust, kids, how, help, hello, coo) | none yet |
+| telegraph | 4 | done (PR 69) | operator challenge: NET, SOS, AMI, with fact telegrams and a certificate | none yet |
+| cyberpunk | 4 | **next** | a real failure state in the hack | none yet |
+| artistic | 4 | **next** | placard built from what the reader painted | none yet |
 | documentary | 4 | queued | darkening sky plus synth crickets | art: documentary-dusk |
 | infomercial | 4 | queued | drag the net dome over the bed | none yet |
 | corporate | 4 | queued | speaker notes that call bingo words | none yet |
@@ -90,3 +90,5 @@ classic and ransom now have optional synth sound.
   (Rainbow PR 67). Silas restated in the vibe thread that green PRs always merge. Next: minimalist and backrooms.
 - 2026-12-12T15:35Z: pass 6. Minimalist gained one quiet reveal (a single line draws a canopy over the dot);
   backrooms gained six polite uncanny events while walking (Rainbow PR 68). Next: pigeon and telegraph.
+- 2026-12-12T18:45Z: pass 7. Pigeon's reply now answers what the reader wrote before the facts; telegraph gained a
+  three-word operator challenge (NET, SOS, AMI) with letter cards and a certificate (Rainbow PR 69). Next: cyberpunk and artistic.
