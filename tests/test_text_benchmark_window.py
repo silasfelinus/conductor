@@ -213,3 +213,15 @@ def test_preflight_failure_never_pauses_art(tmp_path):
     report = window(host, [w._SimEngine("ollama", host, 3000)], tmp_path)
     assert "nothing was paused" in report.stopped_early
     assert host.events == [] and host.queue == {"paused": False, "note": None}
+
+
+def test_capped_response_is_not_valid(tmp_path):
+    host = w._SimHost()
+    engine = w._SimEngine("ollama", host, 3000)
+    original = engine.generate
+
+    def capped(model, workload):
+        return {**original(model, workload), "finish_reason": "length"}
+    engine.generate = capped
+    report = window(host, [engine], tmp_path)
+    assert report.trials and not any(t["valid"] for t in report.trials)

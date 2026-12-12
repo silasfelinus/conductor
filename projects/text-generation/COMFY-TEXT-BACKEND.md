@@ -72,7 +72,7 @@ Owner ran `TextGen-2-StageComfyText.ps1` on Ferngrotto, receipt `D:\text-generat
 - Offline `--no-index --no-deps --require-hashes` install: all 87 packages, `pip check` "No broken requirements found", exact inventory verified, receipt written with `engine_launch_authorized: false` and `gpu_tested: false`.
 - Preflight: ComfyUI, isolated Python, custom node and llama-server present; `D:\language-models\gguf` is not created until the t-013 downloads. No engine was launched; live ComfyUI, PM2 and the GPU were untouched.
 
-Remaining t-012 acceptance: the [acceptance run](#acceptance-run-not-yet-executed) with a verified GGUF in an authorized exclusive window (text, structured JSON, verified release and return to art).
+Remaining t-012 acceptance: met on 2026-12-12; see [BENCHMARK-RESULTS-2026-12-12.md](BENCHMARK-RESULTS-2026-12-12.md#t-012-acceptance-isolated-comfyui-backend).
 
 ## Windows ACL on staged trees (2026-12-12)
 

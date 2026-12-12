@@ -172,3 +172,45 @@ conductor#8694 merged b728de0a57e5538451e73800e1e200180d7a84d9; all completed ch
 
 conductor#8716 merged after all 16 completed checks succeeded (handoff validator skipped); builds on #8714 (HF regional CDN host, hf.co store corroboration, safe failure reasons). Real Ferngrotto receipt: owner queued Ollama qwen3:4b/qwen3:8b and HF Qwen3 4B/8B Q4_K_M GGUF via Admin > Resources; kr-download claimed, retried and completed #112-#115 through the deployed API; ollama list shows 359d7dd4bcda and 500a1f067a9f; D:\language-models\gguf holds the digest-named GGUFs at the exact pinned sizes. Taxonomy, safe sources, provenance, disk/digest/install verification, retry, D: destination and the existing admin surface are all exercised; art downloads unaffected.
 <!-- note:end t-013 -->
+
+## t-012 — Prepare isolated ComfyUI LLM benchmark backend on local D:
+
+<!-- note:begin t-012 -->
+Candidate ComfyUI llama.cpp Suite 0.4.0 pinned to f330463e2d077707b73082c7717dd23803ff5f58, upstream Windows reference Comfy 0.41.0/Python 3.13.7/llama.cpp b9957. Added isolated D: manifest, read-only presence preflight, guard tests and acceptance/rollback runbook. Partial scope: exact core/artifact hashes, dependency lock, physical staging and actual text/JSON/release verification remain; no live host changes.
+
+conductor#8624 merged 40151bc79595eab306ae032558e4e6437c4f9ef2; all 21 exact-head checks passed. Isolated candidate configuration and offline preflight are delivered; physical staging, dependency locks, text/JSON and GPU release verification remain. No host activation.
+
+Exact ComfyUI v0.41.0 commit and llama.cpp b9957 official CUDA 13.3 Windows binary/runtime sizes and SHA-256 pinned from upstream release API. Added plan-only-by-default staging CLI for detached source checkouts and verified archive extraction to isolated D:, disk reserve, no-overwrite guards and regression tests. Partial scope: host staging, isolated Python/frontend dependency lock and real GPU acceptance remain. No host commands executed.
+
+conductor#8628 merged 846477757289a73c63b107e513c3ac91e47a4588 after all 21 latest-head checks passed. Pinned source and binary staging script delivered; physical staging, Python lock and actual text/JSON/GPU release tests remain. No host changes.
+
+Branch worker/text-generation-t012-1f6e98ba commit b2117a6b0d61b6ee42b1c94dbe3abbe7112f8aa0 adds offline Windows CPython 3.13.7 pip dry-run report validation and deterministic exact-version SHA-256 wheel lock output, with malformed/source/target/duplicate regressions and isolated installation runbook. Partial scope: real host report, exact resolved lock, physical staging, text/JSON and GPU release verification remain. No dependency installation or host execution. Return to ready after merge, not done.
+
+conductor#8665 merged fd581472b0892e11d8a10081e295b8f1b7728008; all 21 checks on b2117a6b0d61b6ee42b1c94dbe3abbe7112f8aa0 succeeded. Offline dependency report lock tool delivered; real Windows resolution, physical staging and text/JSON/GPU release acceptance remain. Partial scope, return to ready.
+
+Branch worker/text-generation-t012-6ca3e517 commit 99c77af78d4b2a2c5204b0e644646ca342b88066 pins actual upstream core/node requirement Git blobs, checks frontend and other core pins, requires an explicit CUDA torch version from the official wheel host, and adds a plan-only by default guarded isolated Windows dry-run resolution runner plus tests. No physical resolution, installation or host changes. Partial t-012; actual resolved host wheel lock, physical staging and GPU acceptance remain. Return to ready after merge.
+
+conductor#8672 merged afba63759556998a5c9acdd92a84f67ab7ad4671 after all 21 exact-head checks passed on 99c77af78d4b2a2c5204b0e644646ca342b88066. Pinned requirements and isolated resolution runner delivered. Actual host resolution, staging and GPU acceptance remain; partial scope, return to ready.
+
+Branch worker/text-generation-t012-837d2fa1 commit 5072eb47c7d9110b458a472f8dc8c56330b7bd3b adds plan-only by default isolated wheelhouse staging from the validated report and exact lock, bounded downloads from approved hosts without redirects, disk reserve, hash verification and verified reuse; strengthens CPython 3.13 ABI validation. Regression tests and runbook updated. No Windows execution, installation or GPU activity. Partial scope, return to ready after merge; physical staging and text/JSON/GPU acceptance remain.
+
+conductor#8681 merged f9677d5863c430710a9e81ad54b2403a269e13eb; all 21 latest-head checks succeeded on 5072eb47c7d9110b458a472f8dc8c56330b7bd3b. Wheelhouse staging delivered. Actual isolated host installation and text/JSON/GPU acceptance remain.
+
+Branch worker/text-generation-t012-33b6d8a9 commit 4f5a20bd98d6958cefa6988ed398dbe198fd867d adds read-only installation planning, explicit isolated offline wheelhouse install, fresh-venv and failed-attempt guards, disk budget, pip check and exact package receipt with tests. Clarifies t-014 offline-only mock harness eligibility independently of physical t-010/t-012 receipts; t-015 retains all live dependencies and authorized GPU window, t-016 still waits for benchmark decision. No host or production changes; actual installation and hardware tests remain. Partial t-012, return to ready after merge.
+
+Reviewer merged conductor#8693 (squash 43b6bde) after all latest-head checks completed green: guarded read-only plan plus explicit hash-locked offline install into a fresh isolated D: venv with attempt marker, pip check and inventory receipt, with regression fixtures; t-014 re-scoped to offline mock harness (ready) and t-015 now carries the t-010/t-012 prerequisites. Partial t-012 scope: physical staging on the host, actual text/JSON/model-release/rollback verification and exclusive-window GPU checks remain; no live host changes were made.
+
+conductor#8693 merged 43b6bded8fa0df68b841b593758efbab34ae7f97 after all 21 checks on d865f7f3c35e7932f5cd7015f9479f096b7c25ed succeeded. Offline isolated install planning/receipt delivered and t-014 separated as mock-only. Partial scope: actual Ferngrotto staging, install receipt and text/JSON/GPU release acceptance remain; return to ready.
+
+Owner-run receipt 2026-12-11 (t012-stage-20261211T220050Z): pinned sources and llama.cpp b9957 staged on D:, Python 3.13.7 venv, resolution dependency-resolution-zm_3y5cj with torch 2.15.0+cu132, lock 12942fa4...388d, 87 wheels 2,872,359,519 bytes, offline hash-locked install, pip check clean, install receipt gpu_tested false. Fix conductor#8709 allowed official download-r2.pytorch.org. Recorded in COMFY-TEXT-BACKEND.md. Partial: text/JSON/release acceptance needs a verified GGUF (t-013) and an authorized exclusive window; return to ready after merge.
+
+conductor#8710 merged after all 23 completed checks on 3fcf271a3b647e1f5332bbf0b9ddd2ac541eae10 succeeded (handoff validator skipped). Owner-run physical staging, lock and offline install receipt recorded. Partial scope: text/JSON/release acceptance needs a verified GGUF from t-013 and an authorized exclusive window; return to ready.
+
+conductor#8736 merged after all 20 completed checks succeeded (handoff validator skipped); runner in #8719/#8723/#8724. Owner-authorized exclusive window 2026-12-12 07:40-08:08 UTC on Ferngrotto: isolated ComfyUI 0.41.0 + comfyui-llamacpp 0.4.0 + llama.cpp b9957 CUDA served the verified Qwen3 4B/8B Q4_K_M GGUFs; text and strict JSON-schema output validated, 6/6 node releases verified (port closed, VRAM recovered), isolated backend stopped, live ComfyUI restored and art resumed with a completion observed. Live ComfyUI dependencies untouched.
+<!-- note:end t-012 -->
+
+## t-015 — Run matched dual-engine benchmarks and record default decision
+
+<!-- note:begin t-015 -->
+conductor#8736 merged after all 20 completed checks succeeded (handoff validator skipped). Dependencies t-010, t-012, t-013, t-014 are done. Owner-authorized exclusive window 2026-12-12 07:40-08:08 UTC, receipt t015-window-window-20261212T074017Z.json: same HF GGUF bytes in both engines (Ollama import digest-verified), Qwen3 4B and 8B Q4_K_M, context 4096, greedy seed 7, thinking off, 3 cycles x 2 repeats x 3 workloads = 72 requests with 0 errors and 12/12 verified releases. Compared cold load, TTFT, decode and end-to-end rates, structured accuracy, peak VRAM, release and art-to-text-to-art recovery. Decision from evidence: default Ollama, comfyui-llamacpp retained as alternate adapter. Limits recorded: mixed art+text throughput deferred to t-021, prompt rate engine-reported for Ollama only, 4B Ollama free-text leaked reasoning (validator tightened).
+<!-- note:end t-015 -->

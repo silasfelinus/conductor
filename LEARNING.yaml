@@ -20641,3 +20641,15 @@ records:
   failure_category: null
   lesson: Keep text generation behind an explicit leased pull contract until the canonical scheduler is
     available; verify the full CI head rather than only mergeability.
+- date: '2026-12-12'
+  project: text-generation
+  task: t-015
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: 'Run a CPU replica of a pinned ComfyUI custom-node stack in the cloud session before a GPU window:
+    it validated node sockets, cache behavior and release semantics, and surfaced missing usage counts,
+    so the real window needed no workflow fixes. Host failures that remained were Windows-environment
+    ones (pm2 .ps1 shim, tempfile ACLs); preflight them before pausing art.'
