@@ -54,7 +54,7 @@ def _read_json(response):
     return value
 
 
-def make_worker_post(base_url, token, opener=None):
+def _make_api_post(base_url, token, path, opener=None, timeout=IO_TIMEOUT):
     """Use the configured Kind Robots HTTPS origin, never a job-supplied URL."""
     parsed = urllib.parse.urlsplit(base_url)
     if (parsed.scheme != "https" or not parsed.hostname or parsed.username
@@ -63,18 +63,31 @@ def make_worker_post(base_url, token, opener=None):
         raise ValueError("Trusted HTTPS API origin required")
     if not isinstance(token, str) or not token.strip() or any(c.isspace() for c in token):
         raise ValueError("Worker credential required")
-    endpoint = base_url.rstrip("/") + "/api/text-jobs/worker"
+    endpoint = base_url.rstrip("/") + path
     client = opener or _opener()
 
     def post(body):
         try:
-            with client.open(_request(endpoint, body, token), timeout=IO_TIMEOUT) as response:
+            with client.open(_request(endpoint, body, token), timeout=timeout) as response:
                 return response.status, _read_json(response)
         except urllib.error.HTTPError as error:
             # Do not reflect server payloads (may contain private request data).
             error.close()
             return error.code, {}
     return post
+
+
+def make_worker_post(base_url, token, opener=None):
+    return _make_api_post(base_url, token, "/api/text-jobs/worker", opener)
+
+
+def make_dream_pitch_post(base_url, token, opener=None):
+    # Fixed API path, same no-redirect authenticated transport. Keep optional
+    # Dream reconciliation from delaying the ordinary scheduler unnecessarily.
+    return _make_api_post(
+        base_url, token, "/api/daily-dream-studio/queue/local-pitch-tick",
+        opener, timeout=5,
+    )
 
 
 def _model_matches(requested, actual):

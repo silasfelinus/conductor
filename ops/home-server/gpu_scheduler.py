@@ -192,7 +192,8 @@ class TextScheduler:
 
     def __init__(self, *, worker_id, post, executor, host, lease, policy,
                  quarantine_path, log, clock=time.monotonic, sleep=time.sleep,
-                 now=lambda: datetime.now(timezone.utc)):
+                 now=lambda: datetime.now(timezone.utc), dream_tick=None):
+        self.dream_tick = dream_tick
         self.worker_id, self.post, self.executor, self.host = worker_id, post, executor, host
         self.lease, self.policy, self.log = lease, policy, log
         self.quarantine_path = Path(quarantine_path)
@@ -322,6 +323,14 @@ class TextScheduler:
         self.inventory = inventory
         if not inventory:
             return "art"
+        # Reconcile the parent Dream request before reading the TextJob summary.
+        # This is metadata-only: no GPU claim, inference, or second worker.
+        # A Dream API outage must never stop ordinary art or text.
+        if self.dream_tick is not None:
+            try:
+                self.dream_tick({"workerId": self.worker_id, "models": inventory})
+            except Exception:
+                self.log("gpu scheduler: Dream pitch reconciliation unavailable")
         try:
             status, response = self._summary(inventory)
             if status != 200 or not isinstance(response, dict) or response.get("success") is not True:
@@ -429,7 +438,7 @@ def build_from_env(*, agent_id, base_url, token, log, env=None):
     env = os.environ if env is None else env
     if not enabled_from_env(env):
         return None
-    from relay_text_executor import OllamaExecutor, make_worker_post
+    from relay_text_executor import OllamaExecutor, make_worker_post, make_dream_pitch_post
     from text_benchmark_harness import LiveHost
 
     worker_id = str(env.get("KR_TEXT_WORKER_ID", "")).strip() or f"{agent_id}-text"[:80]
@@ -442,4 +451,7 @@ def build_from_env(*, agent_id, base_url, token, log, env=None):
         policy=Policy.from_env(env),
         quarantine_path=default_quarantine_path(env),
         log=log,
+        dream_tick=make_dream_pitch_post(base_url, token)
+        if str(env.get("KR_DREAM_LOCAL_PITCH_ENABLED", "")).strip() == "1"
+        else None,
     )
