@@ -653,69 +653,15 @@ tasks:
     claimed_at: '2026-12-11T10:48:30Z'
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     source_issue: "silasfelinus/kind_robots#4081"
-    updated: '2026-12-12T20:08:37.151Z'
-    note: |-
-      FROM GITHUB ISSUE silasfelinus/kind_robots#4081 (https://github.com/silasfelinus/kind_robots/issues/4081), opened by @silasfelinus on 2026-10-23. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#4081`) so it closes on merge; the bridge closes it otherwise once this task is done.
+    updated: '2026-12-12T20:10:42.336Z'
+    note: >-
+      FROM GITHUB ISSUE silasfelinus/kind_robots#4081 (https://github.com/silasfelinus/kind_robots/issues/4081), opened by @silasfelinus on 2026-10-23.
 
-      ## Player-facing problem
-      Silas (2026-10-23) flags the Save the Plumber page's janky SVG animation as higher priority than its webapp layout. A single-screen handheld-console shell is implemented in PR #4080. That PR swaps the SVG title for shipped painted WAN motion **map** loops as a concrete first-pass improvement, but those are top-down overworld animations, not a bespoke title cinematic or animated heroine. This issue tracks the actual illustrated-motion delivery, not another vector placeholder.
-
-      ## Ready source art; export these before requesting duplicates
-      Conductor `projects/save-the-plumber/art/GEN2-CLIPS-1.yaml` reports all four existing WAN 2.2 clips DONE:
-      - Opening discovery (uphill rain/copper pipes): job 43383, ArtImage **251358**
-      - Opening capture (machinery and Teo): job 43384, ArtImage **251359**
-      - Finale reversal: job 43385, ArtImage **251360**
-      - Credits vista: job 43386, ArtImage **251361**
-
-      These **are not yet bundled at the public app asset paths**. Export/import reviewed encoded motion to `public/save-the-plumber/cinematics/` as WebM and H.264 MP4 with poster WebP, or equivalent storage backed by verified URLs. Respect private art metadata and media-host publication boundaries; no broken placeholder URLs. Use actual painted/video art on the title and prologue, not SVG motion, CSS-bobbing paper dolls or a fallback stuck forever.
-
-      ## Next art round
-      Develop an original adult heroine character-led title performance with readable silhouette and a short purposeful animation (entrance/idle/wrench stance), consistent pose/identity across frames and title, using reviewed original keys and WAN first/last-frame recipe from save-the-plumber t-025. Avoid melting faces, drifting hands, moving camera, duplicated limbs, watermark/text from AI. Encode mobile-friendly loop, poster and reduced-motion fallback. The first real art delivery outranks cosmetic UI refinements.
-
-      ## Acceptance
-      - Title cinematic and story beats display the **rendered opening cutscene**, with actual decoded video in a fresh production browser; no active animated SVG.
-      - Continuity, face/hand integrity, loop seam, safe color/contrast, portrait/landscape crop tested at 390×844, 844×390 and tablet/desktop.
-      - Missing clip: immediate legible poster, not blank.
-      - Automatic playback silent/playsinline, reduced-motion static, no uncontrolled bandwidth or multiple simultaneous videos.
-      - Character joins/title motion distinguished from overworld motion; a screen-to-screen console layout remains intact.
-      - State exactly which art jobs were queued, completed, reviewed, exported and deployed. No "submitted" claim without a real job/ledger reference.
-
-      Related: PR #4080, issue #4062, conductor/save-the-plumber t-025.
-
-      Conductor commit 3f19d3ff7f61970deb5e034fb7fa7f7b6f95c2fe, planned branch worker/save-the-plumber-t026-cinematic-export-91c4b8. Adds offline private cinematic candidate exporter pinned to four DONE WAN clips (43383–43386 / ArtImages 251358–251361). Validates animated WebP dimensions and timing, encodes WebM/MP4 via existing map encoder, creates still posters and hash-stamped unreviewed manifest, refuses public paths/overwrites. Adds synthetic source and manifest tests. Actual clips are not available here; no visual approval, export, delivery, publication or runtime playback claimed. Partial t-026; CI pending.
-
-      Conductor #8390 merged 9a52a7872373333939b6165bf77108f1fe5eac70 after all 22 substantive exact-head checks succeeded on 3f19d3ff7f61970deb5e034fb7fa7f7b6f95c2fe. Private pinned cinematic exporter and synthetic regression tests shipped. Actual source curation, real encoding and runtime delivery remain; production unverified. Partial t-026.
-
-      Kind Robots #7073 (branch claude/youthful-faraday-dccx11, head 473642cb) ships the four GEN2-CLIPS-1 WAN cutscene loops 251358-251361, fetched with the owner-authenticated file route, frame-reviewed and exported by scripts/export_plumber_cinematics.py, to public/save-the-plumber/cinematics as WebM/MP4/poster with a hash-pinned reviewed manifest. The story, finale and credits draw the loop, falling back to the still plate and then the poster. Calm motion draws the still, and only one loop plays at a time. Chromium decoded all four WebMs. Local tests passed (cinematics, credits, reading, preview, art, front page, animations). CI pending. Partial t-026. The title animated heroine performance and the device check remain.
-
-      Kind Robots #7073 merged by Silas as e3d70c61c6f0f84898fea79f232b7dea5ec15665 from exact head 473642cb5daff34c9e63ac724328a257a2f920d9. All 19 latest-head checks succeeded, including maker-contract with the new verifySavePlumberCinematics step, TypeScript, contract shards 1-4, layout and cabinet viewport. The Prettier autofix was skipped. Delivered the four reviewed GEN2-CLIPS-1 WAN cutscene loops (43383-43386 / 251358-251361) as WebM/MP4/poster under public/save-the-plumber/cinematics. The story, finale and credits play them, with the still fallback and calm motion held still. Production deploy and the phone/tablet/desktop check are unverified. Partial t-026. The animated adult heroine title performance is not delivered: it needs new key poses plus WAN. Issue #4081 was already closed as a duplicate on 2026-11-07.
-
-      Partial t-026: commit 3ed8d4a239ad2d584eda02062b14c0564c3b4e39 on worker/save-the-plumber-t026-title-9f21c7 stages GEN2-TITLE-POSES-1, two private Krea 2 title performance key poses for Pip (ready stance and wrench salute). Auto-submit requested; no ArtJob or visual review claimed. After render, review endpoint continuity before WAN, export reviewed loop and poster, wire the title's existing single video slot and verify device crops. Do not close t-026 or release t-025 dependencies.
-
-      Conductor #8705 merged as ba561b4cbcebfbe30f44a10349e37f173b3631ce after all three latest-head workflows passed. The private GEN2-TITLE-POSES-1 ledger is in main. Render receipts, key pose review, WAN motion, title integration and device checks remain. Partial t-026.
-
-      Partial t-026: branch worker/save-the-plumber-t026-export-6e59c2 commit 44594b6efc355aaf20a4e7dbfa98cfbac5e47f19 adds private two-half title exporter and regression tests. Requires GEN2-TITLE-MOTION-1 ledger round save-the-plumber-gen2-title-motion-1 with gen2-title-pip-outbound and gen2-title-pip-return subjects, completed distinct WAN jobs and reversed endpoints, 832x480 16 fps approximately two-second halves. Hash-pinned unreviewed MP4/WebM/poster bundle. Synthetic Pillow join probe passed; full CI pending. Existing title key ledger 82856 DONE/289092, 82857 RUNNING at inspection. KR_API_TOKEN absent and media DNS unavailable; no keeper review or WAN submission claimed. Return ready after merge, not done; t-025 dependencies remain held.
-
-      silasfelinus/conductor#8712 merged as 09eec212d4bb186d7c85557c90fc2e8569f48c33. The offline two-pose WAN exporter and synthetic tests are in main. Render review, live export, title integration and device checks remain.
-
-      Partial t-026: Kind Robots branch worker/save-the-plumber-t026-title-runtime-e81b7c commit d4f4c1bdaae9aaf38d5d4f52e9bd190e148ab01b prepares the title video slot for a reviewed delivery manifest, uses the shipped intro cinematics on the story menu, preserves a visible poster until playback and honors calm motion. Added contract checks; CI pending. Actual title assets remain disabled pending reviewed WAN delivery and device QA. Return ready after merge, not done.
-
-      silasfelinus/kind_robots#7181 merged as 22bbee39c33e4f92037d480c207bcaf24e991d60. The single menu video slot and reviewed prologue playback merged after all thirteen workflows passed. Reviewed title WAN delivery and device verification remain.
-
-      Partial t-026 (2026-12-12 PT): key pose review of GEN2-TITLE-POSES-1 (fetched with the owner-authenticated file route). KEEP ready stance 289092 (job 82856). REJECT salute 289093 (job 82857): Pip on model, but a different garden (stilted water tower, moved valve and pipes), so first/last WAN would morph the scenery. Staged GEN2-TITLE-POSES-FIXES-1: two private Flux Kontext re-poses of keeper 289092 (seeds 82411/82412) that change only the wrench arm. Auto-submit requested; no ArtJob, render or review claimed. Next: review the salute keeper, then GEN2-TITLE-MOTION-1 WAN halves, export, title wiring, device checks. Return ready, not done.
-
-      Partial t-026 (2026-12-12 PT): frame review of GEN2-TITLE-POSES-FIXES-1 against keeper 289092 (owner-authenticated file route). KEEP salute 289146 (job 82882, fix 1a): on model, same garden, wrench clear of her head, best alignment scale 1.00 with ~30 px (~2%) horizontal drift; caveat, the wrench recolors silver to brass as it rises. ALT 289147 (job 82883) aligned but wrench over goggles; not used. Staged GEN2-TITLE-MOTION-1: private WAN A14B halves gen2-title-pip-outbound (289092 -> 289146) and gen2-title-pip-return (289146 -> 289092), 832x480, 16 fps, duration 2, seeds 83271/83272, matching scripts/export_plumber_title.py. Enqueue dry run lists both cells; auto-submit requested, no ArtJob, render or review claimed. Next: review both halves, export, title wiring, device checks. Return ready, not done.
-
-      Partial t-026 (2026-12-12 PT): GEN2-TITLE-MOTION-1 rendered and reviewed. WAN jobs 82902 -> ArtImage 289200 (outbound) and 82903 -> 289201 (return), both DONE, 832x480, 33 frames each. Frame review: KEEP both; Pip on model (face, hands, goggles, scarf, overalls, boots planted), garden static, no duplicated limbs or wrench; seam deltas 5.2/6.0 mean RGB vs typical in-clip step 3.9-5.6. Caveat inherited from 289146: wrench recolors silver to brass. Exported with scripts/export_plumber_title.py (58 frames; WebM 503 KB, MP4 623 KB, poster 81 KB) and delivered in silasfelinus/kind_robots#7215 (head eb4eb1e3) with a reviewed hash-pinned manifest and PLUMBER_TITLE_PERFORMANCE enabled. verifySavePlumberCinematics passes; Chromium decoded the WebM at 390x844, 844x390 and 1280x800. Remaining: merge, production deploy and full-page device check. Return ready, not done.
-
-      Partial t-026 (2026-12-12 PT): silasfelinus/kind_robots#7215 merged by Silas as 546edcb0e59c78d83df2b8c993cb705aa7bdf690 from exact head eb4eb1e36593b994383df7d158e146dcad54f366; all latest-head checks succeeded (optional Prettier autofix skipped). Production serves /save-the-plumber/cinematics/title-performance.{json,webm,mp4,webp} (200, sizes match manifest). Production Playwright check of /play/save-the-plumber at 390x844, 844x390, 820x1180 and 1280x800: one muted playsinline WebM loop playing (readyState 4, 832 wide), no animated SVG, no horizontal overflow; reduced motion shows the poster with no video. Defect found: at 844x390 the centered cover crop cut off Pip's head and wrench. Fix in silasfelinus/kind_robots#7216 (head 13d80c544a08e1aed780d19969a4a9f1cdc94918) anchors only the title clip at center 12% in short landscape; verified by injecting the crop into production at 844x390, 667x375 and 932x430. All 18 latest-head checks succeeded; the merge was not run because this session's merge permission was denied, so it awaits merge. After it merges and deploys, re-check phone landscape and then t-026 can close.
-
-      Final t-026 acceptance pass: #7216 merged 317f5e4c63057598f6ab4e7731f959d58aadc575, all latest-head workflows passed and production image published. Branch worker/save-the-plumber-t026-live-4e98d2 head 468dfe82b0d96d6e27cc407c1962e526d1f0d4cc adds read-only production browser verification of the actual title video and landscape crop at six viewports plus reduced-motion poster, with screenshot artifacts. Production DNS unavailable in this connector session. Close only after actual live workflow passes and screenshots confirm the corrected crop; no release or new feature.
-    owner: worker
+      Full history: projects/save-the-plumber/HISTORY.md#t-026
     claimed_by: 20261212T200800Z-plumber-t026-live-4e98d2
     claimed_at: '2026-12-12T20:07:34.027Z'
   - id: t-027
