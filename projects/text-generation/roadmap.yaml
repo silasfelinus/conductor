@@ -443,7 +443,9 @@ tasks:
   status: needs-human
   passes: 0
   stakes: reversible
-  gate_human: false
+  gate_human: true
+  gate_reason: physical-access
+  gate_rechecked: '2026-12-12'
   depends_on:
   - t-019
   - t-020
@@ -453,4 +455,4 @@ tasks:
   claimed_at: '2026-12-12T14:06:45Z'
   updated: '2026-12-12T14:39:01+00:00'
   soft_gate: false
-  note: 'Agent-owned scope is verified. Local mixed drill (real routes, scheduler, executor and GpuLease): 24/24 DONE, 0 lease overlaps, urgent 4/4 met. Fault drill: 15/15 after kind_robots#7214 (paused-lane reaper fix). Owner gate: activating live inference is the owner''s call. On Ferngrotto, set KR_TEXT_JOBS_ENABLED=1, restart kr-relay (projects/text-generation/GPU-SCHEDULER.md, Activation), then run ops/home-server/TextGen-5-MixedLoad.ps1 -RestartRelay. Done when the t021-mixed receipt passes; it carries the art-baseline comparison and the latency/throughput that only the real GPU can measure (projects/text-generation/MIXED-LOAD.md).'
+  note: 'Agent-owned scope is verified. Local mixed drill (real routes, scheduler, executor and GpuLease): 24/24 DONE, 0 lease overlaps, urgent 4/4 met. Fault drill: 15/15 after kind_robots#7214 (paused-lane reaper fix). Owner gate: activating live inference is the owner''s call. On Ferngrotto, set KR_TEXT_JOBS_ENABLED=1, restart kr-relay (projects/text-generation/GPU-SCHEDULER.md, Activation), then run ops/home-server/TextGen-5-MixedLoad.ps1 -RestartRelay. Done when the t021-mixed receipt passes; it carries the art-baseline comparison and the latency/throughput that only the real GPU can measure (projects/text-generation/MIXED-LOAD.md). Gate rechecked 2026-12-12: genuine physical-access gate; the activation is an owner-run host change on Ferngrotto (GPU-SCHEDULER.md Activation, owner step) with no agent-reachable path.'

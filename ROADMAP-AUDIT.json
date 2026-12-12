@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-12T03:27:10.232619+00:00",
+  "generated_at": "2026-12-12T19:48:13.482841+00:00",
   "summary": {
     "roadmaps": 105,
     "active_projects": 5,
     "continuous_projects": 15,
     "playtest_projects": 22,
     "tasks": 3629,
-    "ready": 168,
-    "waiting": 112,
-    "needs_human": 29,
-    "in_progress": 2,
-    "done": 3134,
+    "ready": 163,
+    "waiting": 105,
+    "needs_human": 30,
+    "in_progress": 3,
+    "done": 3144,
     "errors": 0,
-    "warnings": 14,
-    "info": 135
+    "warnings": 15,
+    "info": 136
   },
   "projects": [
     {
@@ -25,16 +25,16 @@
       "task_count": 106,
       "counts": {
         "done": 51,
-        "ready": 39,
-        "review": 1,
+        "ready": 38,
+        "review": 2,
         "waiting": 15
       },
       "open_count": 55,
       "human_attention": 0,
-      "ready": 39,
+      "ready": 38,
       "waiting": 15,
       "claimed": 0,
-      "review": 1,
+      "review": 2,
       "done": 51
     },
     {
@@ -85,16 +85,16 @@
       "task_count": 192,
       "counts": {
         "cancelled": 1,
-        "done": 189,
-        "ready": 2
+        "done": 190,
+        "ready": 1
       },
-      "open_count": 2,
+      "open_count": 1,
       "human_attention": 0,
-      "ready": 2,
+      "ready": 1,
       "waiting": 0,
       "claimed": 0,
       "review": 0,
-      "done": 189
+      "done": 190
     },
     {
       "slug": "zuzu-showdown",
@@ -748,17 +748,16 @@
       "autonomous": false,
       "task_count": 21,
       "counts": {
-        "done": 13,
-        "ready": 2,
-        "waiting": 6
+        "done": 20,
+        "needs-human": 1
       },
-      "open_count": 8,
-      "human_attention": 0,
-      "ready": 2,
-      "waiting": 6,
+      "open_count": 1,
+      "human_attention": 1,
+      "ready": 0,
+      "waiting": 0,
       "claimed": 0,
       "review": 0,
-      "done": 13
+      "done": 20
     },
     {
       "slug": "serendipity",
@@ -788,17 +787,17 @@
       "autonomous": false,
       "task_count": 13,
       "counts": {
-        "done": 4,
+        "done": 5,
         "ready": 3,
-        "waiting": 6
+        "waiting": 5
       },
-      "open_count": 9,
+      "open_count": 8,
       "human_attention": 0,
       "ready": 3,
-      "waiting": 6,
+      "waiting": 5,
       "claimed": 0,
       "review": 0,
-      "done": 4
+      "done": 5
     },
     {
       "slug": "kindrobots-unraid",
@@ -1140,17 +1139,17 @@
       "task_count": 12,
       "counts": {
         "blocked": 1,
-        "done": 5,
-        "ready": 3,
+        "done": 6,
+        "ready": 2,
         "waiting": 3
       },
-      "open_count": 7,
+      "open_count": 6,
       "human_attention": 0,
-      "ready": 3,
+      "ready": 2,
       "waiting": 3,
       "claimed": 0,
       "review": 0,
-      "done": 5
+      "done": 6
     },
     {
       "slug": "pocket-pet-robot",
@@ -2110,6 +2109,13 @@
     {
       "severity": "warning",
       "code": "POSSIBLY_UNNECESSARY_GATE",
+      "project": "text-generation",
+      "task": "t-021",
+      "message": "Reversible software task is human-gated without an obvious hard-gate reason in its note."
+    },
+    {
+      "severity": "warning",
+      "code": "POSSIBLY_UNNECESSARY_GATE",
       "project": "tzaddik-gallery",
       "task": "t-013",
       "message": "Reversible software task is human-gated without an obvious hard-gate reason in its note."
@@ -2904,6 +2910,13 @@
       "project": "text-generation",
       "task": null,
       "message": "Roadmap has no friendly goal/definition of done."
+    },
+    {
+      "severity": "info",
+      "code": "NEEDS_HUMAN_NOTE_FORMAT",
+      "project": "text-generation",
+      "task": "t-021",
+      "message": "needs-human note does not use the AGENTS.md FOR SILAS action format."
     },
     {
       "severity": "info",
