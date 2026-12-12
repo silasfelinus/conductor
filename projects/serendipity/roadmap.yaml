@@ -127,11 +127,11 @@ tasks:
 - id: t-018
   milestone: m8
   title: "Restore existing voice adapters independently of Alexa"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261212T204028Z-serendipity-t018-dream-f31a8c
   claimed_at: '2026-12-12T20:40:28Z'
-  updated: '2026-12-12T20:40:28Z'
+  updated: '2026-12-12T20:41:41Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -163,6 +163,8 @@ tasks:
     Voice branch worker/serendipity-t018-local-chat-a03e5c commit 551b9d788380ef1eaedb60fabff164dadabbef9f replaces botcafe generation with private Ollama TextJob enqueue and bounded receipt lookup, configurable model, honest queued or unknown response, no paid fallback. Chat/character tests adapted; Dream integration remains. Return ready after green merge. No live inference or deployment.
 
     serendipity-voice#40 merged as 094dfc5323299f9637597846cf66f73e31280950 after both Windows and Ubuntu exact-head jobs passed. Chat and character use local TextJobs, no paid fallback. Remaining Dream adapter and bounded result delivery; partial, return ready.
+
+    Voice branch worker/serendipity-t018-dream-f31a8c commit 4adaf47b97be77add135ed31a1c1ef69cfe87560 adds named public Dream story draft generation through the same local TextJob queue, opt-in gates and bounded receipt polling for chat/character/Dream, one enqueue only, honest pending status and no Dream mutation. Updated regression fixtures and env documentation. Final offline t-018 adapter scope, subject to green CI; actual host acceptance is t-022.
 
 - id: t-019
   milestone: m8
