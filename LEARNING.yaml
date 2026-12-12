@@ -20684,3 +20684,13 @@ records:
   lesson: Materializing schedules from existing worker/admin polls (throttled, single-flight) avoided
     a new cron while keeping every occurrence auditable; the receipt unique key is what makes concurrent
     polls safe.
+- date: '2026-12-12'
+  project: text-generation
+  task: t-020
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Todo creation had no shared permission helper (each route copied the owner check); extracting
+    one and reusing it in POST /api/todos is what made "through the canonical path" checkable.
