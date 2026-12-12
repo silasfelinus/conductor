@@ -1,0 +1,77 @@
+# text-generation t-022: Text Manager admin splash + nav card (requests shape).
+# Submitted once with:
+#   python scripts/consume_art_requests_to_media.py --live --submit-only \
+#     --limit 0 --queue-file projects/text-generation/text-manager-art.yaml \
+#     --id-prefix tm-
+# The consumer records last_art_job_id; never re-submit a row that has one.
+requests:
+- id: tm-splash-a
+  last_art_job_id: 82904
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  image_path: public/images/admin/text-manager/splash-a.webp
+  source_url: /images/admin/text-manager/splash-a.webp
+  variant: image
+  label: Text Manager splash A
+  engine: krea2
+  size: 1536x640
+  prompt: >-
+    Wide painterly illustration of a friendly brass-and-teal robot scribe at a
+    long workbench in a cozy night workshop, holding a quill of light.
+    Ribbons of glowing abstract light flow from the quill into floating paper
+    slips, every surface bare and unmarked, that drift that queue up in a gentle
+    arc toward a warm glowing furnace-like machine on the right, its vents
+    shared with a canvas easel, half the light painting colour, half spinning
+    silver thread. Rainbow accent lights, deep indigo shadows, warm amber lamp glow,
+    storybook gouache texture, cinematic wide composition, lots of breathing
+    room on the left third.
+- id: tm-splash-b
+  last_art_job_id: 82905
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  image_path: public/images/admin/text-manager/splash-b.webp
+  source_url: /images/admin/text-manager/splash-b.webp
+  variant: image
+  label: Text Manager splash B
+  engine: krea2
+  size: 1536x640
+  prompt: >-
+    Wide whimsical scene inside a giant library-workshop where small kind
+    robots sort glowing blank tiles and rolled paper scrolls on a conveyor of light,
+    feeding them into a central humming engine with a softly glowing core.
+    Tiny luminous orbs drift in the air like fireflies; every
+    surface bare and unmarked. One robot in a cardigan checks a stack of colourful blank cards.
+    Saturated jewel tones, teal and magenta with golden highlights, painterly
+    concept art, soft volumetric light, panoramic composition.
+- id: tm-splash-c
+  last_art_job_id: 82906
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  image_path: public/images/admin/text-manager/splash-c.webp
+  source_url: /images/admin/text-manager/splash-c.webp
+  variant: image
+  label: Text Manager splash C
+  engine: krea2
+  size: 1536x640
+  prompt: >-
+    Panoramic illustration of a cheerful robot artisan at an antique
+    press rebuilt with glowing circuitry, pressing blank sheets that bloom
+    into origami birds and tiny paper lanterns
+    flying across a twilight sky full of soft rainbow aurora. Every surface bare and
+    unmarked. Warm lamplight versus cool dusk, painterly
+    storybook style, rich colour, wide cinematic framing with calm open space
+    on the left.
+- id: tm-nav-card
+  last_art_job_id: 82907
+  status: pending
+  target_repo: silasfelinus/kind_robots
+  image_path: public/images/channels/admin/text-manager.webp
+  source_url: /images/channels/admin/text-manager.webp
+  variant: image
+  label: Text Manager · admin card
+  engine: krea2
+  prompt: >-
+    A friendly brass-and-teal robot scribe holding a glowing quill, ribbons of
+    abstract light spiralling into floating blank paper slips, every surface
+    bare and unmarked, warm amber lamp and rainbow accent light, deep indigo
+    background, storybook gouache illustration, centered square composition.
