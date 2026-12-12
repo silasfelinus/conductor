@@ -73,3 +73,7 @@ Owner ran `TextGen-2-StageComfyText.ps1` on Ferngrotto, receipt `D:\text-generat
 - Preflight: ComfyUI, isolated Python, custom node and llama-server present; `D:\language-models\gguf` is not created until the t-013 downloads. No engine was launched; live ComfyUI, PM2 and the GPU were untouched.
 
 Remaining t-012 acceptance: the [acceptance run](#acceptance-run-not-yet-executed) with a verified GGUF in an authorized exclusive window (text, structured JSON, verified release and return to art).
+
+## Windows ACL on staged trees (2026-12-12)
+
+`stage_comfy_text.py` builds checkouts and binaries inside `tempfile.TemporaryDirectory` and then moves them into place. Current Python versions give temp directories a restrictive Windows ACL, so the staged `ComfyUI` and `llama.cpp-b9957` trees were readable only by the staging account, not by the PM2 daemon. The first window failed safely: the isolated backend could not open `main.py`, so the run cleaned up, live ComfyUI restarted and art resumed. One-time fix: `icacls <tree> /reset /T /C /Q` on those two isolated trees only, so they inherit `D:\comfy-text-benchmark`'s permissions. The window now proves it can read the backend, node, binary and GGUFs before pausing art.

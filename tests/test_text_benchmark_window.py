@@ -202,3 +202,14 @@ def test_pm2_executable_prefers_cmd_shim(tmp_path):
     assert w.pm2_executable(str(tmp_path / "pm2"), which=lambda _: None) == str(cmd)
     assert w.pm2_executable(None, which=lambda n: str(cmd) if n == "pm2.cmd" else None) == str(cmd)
     assert w.pm2_executable(None, which=lambda _: None) == "pm2.cmd"
+
+
+def test_preflight_failure_never_pauses_art(tmp_path):
+    host = w._SimHost()
+
+    def denied():
+        raise h.HandoffAborted("cannot read main.py; nothing was paused")
+    host.preflight = denied
+    report = window(host, [w._SimEngine("ollama", host, 3000)], tmp_path)
+    assert "nothing was paused" in report.stopped_early
+    assert host.events == [] and host.queue == {"paused": False, "note": None}

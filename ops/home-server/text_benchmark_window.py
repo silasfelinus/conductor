@@ -287,7 +287,24 @@ class WindowHost(h.LiveHost):
         self.pm2 = pm2_executable(os.environ.get("KR_PM2_CMD"))
 
     def _pm2(self, *args):
-        return subprocess.run([self.pm2, *args], capture_output=True, text=True, timeout=120).returncode
+        return subprocess.run([self.pm2, *args], capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=120).returncode
+
+    def preflight(self):
+        """Prove this process can read the isolated backend before art is paused."""
+        bench = Path(self.bench_dir)
+        files = [Path(self.bench_python), bench / "main.py",
+                 bench / "custom_nodes" / "comfyui-llamacpp" / "__init__.py", ROOT / "llama.cpp-b9957" / "llama-server.exe"]
+        for path in files:
+            try:
+                with path.open("rb") as handle:
+                    handle.read(1)
+            except OSError as error:
+                raise h.HandoffAborted(f"cannot read {path} from the window's account ({error.strerror}); "
+                                       "nothing was paused") from None
+        for model in MODELS:
+            if not (GGUF_ROOT / model.gguf_name).is_file():
+                raise h.HandoffAborted(f"staged GGUF missing: {model.gguf_name}; nothing was paused")
 
     def stop_live_comfy(self):
         if self._pm2("stop", "comfyui") != 0:
@@ -403,6 +420,9 @@ def run_window(host, engines, models, workloads, limits, session, authorization,
     bench_started = False
     with h.HostLock(lock_path):
         try:
+            preflight = getattr(host, "preflight", None)
+            if preflight:
+                preflight()
             if stop_live:
                 def take_gpu():
                     nonlocal stopped_live
