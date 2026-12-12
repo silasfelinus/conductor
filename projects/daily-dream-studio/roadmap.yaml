@@ -108,8 +108,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Generate text-only pitches and persist selection/comments"
-    status: claimed
-    updated: '2026-12-12T20:39:42.759Z'
+    status: review
+    updated: '2026-12-12T20:42:21.972Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
@@ -135,6 +135,8 @@ tasks:
       Partial t-006 on Kind Robots worker/daily-dream-studio-t006-relay-9a3c7b (f35c8132). Server-key-only opt-in local pitch reconciliation API; receipt replay, provider-specific completion, active TextJob heartbeat and completion revocation, claim eligibility CAS and deferred-job backoff. Existing shared scheduler must call the route after verified deployment opt-in; no live worker activation, GPU access, or generation. Regression assertions added. Scheduler integration and live execution remain; return to ready after green merge.
 
       Kind Robots #7204 merged as d024e46f6f5bca375368b1d7e71fcc41972978a8. The opt-in local pitch reconciliation and active-job revocation passed all eleven workflows. Verified scheduler integration remains.
+
+      Partial t-006 on Kind Robots worker/daily-dream-studio-t006-scheduler-9b46fa (2fa05d24). Server-key-only opt-in local scheduler tick resumes current parent lease or claims fair queued pitch work, verifies installed default Ollama model, renews lease and reconciles durable TextJobs. Redacted status response and retry handling; correct incompatible 4096 token request to 2048. Capability and wiring tests added. Shared scheduler transport call and trusted agent live execution remain. No GPU activation or production inference. Return to ready after green merge.
     owner: worker
     claimed_by: ddstudio-t006-scheduler-20261212-9b46fa
     claimed_at: '2026-12-12T20:39:42.759Z'
