@@ -485,6 +485,9 @@ def _run_cycles(host, engines, models, workloads, limits, report, handoff, cycle
                     row["min_ram_free_mib"] = sampler.min_ram_free
                     report.cycles.append(row)
                     _release(engine, host, limits, row, handoff, clock)
+                    print(f"[{_utc()}] cycle {cycle} {model.label} {engine.name}: load {row.get('load_s')}s, "
+                          f"release {row.get('release_s')}s{', ' + row['error'] if row.get('error') else ''}",
+                          flush=True)
 
 
 class _Call:
@@ -509,7 +512,8 @@ def _trial(engine, model, workload, cycle, repeat, limits, clock):
             row["error"] = "trial exceeded the fail-safe"
             return row
         row.update(metrics)
-        row["valid"] = validate(workload, metrics.get("output"))
+        # A capped response (e.g. leaked reasoning) is not a valid answer, whatever its length.
+        row["valid"] = validate(workload, metrics.get("output")) and metrics.get("finish_reason") != "length"
         tokens = metrics.get("output_tokens")
         row["e2e_output_tps"] = round(tokens / row["e2e_s"], 2) if tokens and row["e2e_s"] else None
         row["ok"] = True
