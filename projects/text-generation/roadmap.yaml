@@ -272,8 +272,8 @@ tasks:
 - id: t-012
   milestone: m4
   title: 'Prepare isolated ComfyUI LLM benchmark backend on local D:'
-  status: claimed
-  updated: '2026-12-12T01:01:51Z'
+  status: ready
+  updated: '2026-12-12T02:55:07Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -309,9 +309,6 @@ tasks:
     Owner-run receipt 2026-12-11 (t012-stage-20261211T220050Z): pinned sources and llama.cpp b9957 staged on D:, Python 3.13.7 venv, resolution dependency-resolution-zm_3y5cj with torch 2.15.0+cu132, lock 12942fa4...388d, 87 wheels 2,872,359,519 bytes, offline hash-locked install, pip check clean, install receipt gpu_tested false. Fix conductor#8709 allowed official download-r2.pytorch.org. Recorded in COMFY-TEXT-BACKEND.md. Partial: text/JSON/release acceptance needs a verified GGUF (t-013) and an authorized exclusive window; return to ready after merge.
 
     conductor#8710 merged after all 23 completed checks on 3fcf271a3b647e1f5332bbf0b9ddd2ac541eae10 succeeded (handoff validator skipped). Owner-run physical staging, lock and offline install receipt recorded. Partial scope: text/JSON/release acceptance needs a verified GGUF from t-013 and an authorized exclusive window; return to ready.
-  owner: worker
-  claimed_by: session_01L5NKxb5dU3BVFDdJ86bj64
-  claimed_at: '2026-12-12T01:01:51Z'
 
 - id: t-013
   milestone: m4
@@ -368,8 +365,7 @@ tasks:
 - id: t-016
   milestone: m5
   title: Add durable TextJob contract and provider adapters
-  status: claimed
-  owner: worker
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -398,9 +394,7 @@ tasks:
     fixture) and opt-in relay worker integration remain. Stays ready.
   acceptance: >-
     Additive private durable storage and authorized API; priority, deadline, not-before, model/provider, attempt, claim lease, heartbeat, cancellation, retry, result and provenance. Reuse text provider normalization; Ollama and Comfy adapters, local-only default; no implicit cloud cost.
-  claimed_by: 20261212T011958Z-text-generation-t016-8f4c29
-  claimed_at: '2026-12-12T01:19:58Z'
-  updated: '2026-12-12T01:19:58Z'
+  updated: '2026-12-12T02:55:07Z'
 
 - id: t-017
   milestone: m5
