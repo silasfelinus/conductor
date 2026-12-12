@@ -190,7 +190,7 @@ tasks:
   - id: t-010
     milestone: m4
     title: "Implement durable art-set planning and resource image-set attachment"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
@@ -204,7 +204,10 @@ tasks:
       Partial t-010 on Kind Robots worker/daily-dream-studio-t010-dispatch-5df721 (f1d2faf0). Canonical art enqueue accepts only owner-scoped set ID, image ordinal and explicit retry receipt. Revalidates checkpoint, frozen random IDs/clauses/visibility, fixed Facets and composed prompt; parent-row transaction lock deduplicates concurrent per-image dispatch and stale retry replay. Reserved request namespace, existing free-generation gate, status-only owner receipt endpoint. Executable receipt contracts added. No live render or production mutation. Resource image-set attachment, location-specific selection, preview and live concurrent DB acceptance remain. Return to ready after green merge.
 
       Kind Robots #7228 merged as e038935062ef77bcbdc96a4a521edf6ebe7ccf81 after all 16 latest-head workflows passed. Durable per-image dispatch, replay checks and receipts delivered. Resource image-set attachment, location-specific selection, authorized preview and live concurrency acceptance remain.
-    updated: '2026-12-12T22:22:48.512Z'
+    updated: '2026-12-12T22:23:28.476Z'
+    owner: worker
+    claimed_by: ddstudio-t010-attach-20261212-cf74a1
+    claimed_at: '2026-12-12T22:23:28.476Z'
   - id: t-011
     milestone: m4
     title: "Build Art Sets console and live delivery progress"
