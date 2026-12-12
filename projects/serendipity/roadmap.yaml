@@ -127,11 +127,11 @@ tasks:
 - id: t-018
   milestone: m8
   title: "Restore existing voice adapters independently of Alexa"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261212T201400Z-serendipity-t018-a03e5c
   claimed_at: '2026-12-12T20:14:00Z'
-  updated: '2026-12-12T20:14:00Z'
+  updated: '2026-12-12T20:15:16Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -159,6 +159,8 @@ tasks:
     Scoped roadmap dependency correction at 5e4dd35055335fd3d345cfa090e0cde34a131b38: allow deterministic private task workflows and optional output device routing to proceed independently of the unfinished shared text scheduler. No acceptance criteria removed. t-018 remains incomplete until the local text integration is implemented.
 
     Conductor PR #8661 merged at f8af2f3335778c10a40a187ea06ffa5ae1b34e30; all exact-head checks passed. Private task and optional output dependencies separated. Shared text scheduler integration remains open, so return t-018 to ready.
+
+    Voice branch worker/serendipity-t018-local-chat-a03e5c commit 551b9d788380ef1eaedb60fabff164dadabbef9f replaces botcafe generation with private Ollama TextJob enqueue and bounded receipt lookup, configurable model, honest queued or unknown response, no paid fallback. Chat/character tests adapted; Dream integration remains. Return ready after green merge. No live inference or deployment.
 
 - id: t-019
   milestone: m8

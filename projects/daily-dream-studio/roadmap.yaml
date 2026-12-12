@@ -186,16 +186,18 @@ tasks:
   - id: t-010
     milestone: m4
     title: "Implement durable art-set planning and resource image-set attachment"
-    status: claimed
+    status: review
     owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
-    note: >-
+    note: |-
       Compatible checkpoint, theme/style, fixed or random eligible resources, seeded variation provenance, 10/50 examples through bounded chunks (existing cap 25), per-image ArtJobs, retries/partial success and authorized image set append without replacing primary art.
+
+      Partial t-010 on Kind Robots worker/daily-dream-studio-t010-plan-73c8e1 (f63899c7). Additive owner-scoped ArtSet plan storage, Family-only idempotent plan API, existing catalog pools and compatible checkpoint authority, compact Facets, deterministic 10/50 image plans with globally distinct seeds and bounded chunks of 25. Tests cover deterministic sampling, visibility, bounds and no enqueue side effects. Exact stored-reference read/dispatch revalidation, per-image ArtJob receipts, location-specific selection and image-set attachment remain. No migration run or production generation. Return to ready after green merge.
     claimed_by: ddstudio-t010-plan-20261212-73c8e1
     claimed_at: '2026-12-12T20:11:59.015Z'
-    updated: '2026-12-12T20:11:59.015Z'
+    updated: '2026-12-12T20:14:29.720Z'
   - id: t-011
     milestone: m4
     title: "Build Art Sets console and live delivery progress"
