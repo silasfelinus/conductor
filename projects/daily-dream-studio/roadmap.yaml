@@ -66,11 +66,11 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Share compact resource prompt composition with existing art generator"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: ddstudio-t003-20261212T025538Z-94bc
     claimed_at: '2026-12-12T02:55:38Z'
-    updated: '2026-12-12T02:55:38Z'
+    updated: '2026-12-12T02:57:01Z'
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -100,6 +100,8 @@ tasks:
       Kind Robots worker/daily-dream-studio-t003-gallery-e6a1 (7387c47b): shared object ACL predicate for fixed/random pools and scoped graphical picker, explicit authorized private/mature scope, safe thumbnail withholding, synchronous viewer-change cache and batch invalidation; server-resolved actual named checkpoint family at planning/enqueue, conservative unknown checkpoint budget, replay rejects family mismatch. Tests added. CI pending, no live visual or integration verification; review remaining acceptance and fixed-Facet privacy/consent before done.
 
       Kind Robots #7187 merged as 3d08b6fb704fcb4220d7a330e52d7c0203df5196; latest head bdaace607d19131cd308adf14727220070df96e6 passed TypeScript and all contract shards. Scoped gallery and checkpoint budget landed. Fixed-Facet privacy and integration contract acceptance remain.
+
+      Kind Robots worker/daily-dream-studio-t003-facets-94bc (2389d03c): resolve fixed Facets as original ArtJob owner with current roles and maturity opt-in, preserve reference visibility taint and compact budget on edit/re-enqueue, omit restricted thumbnail paths and add pure privacy contracts. CI pending; prior random reference revocation across retry and live integration verification not claimed. Review remaining acceptance before done.
   - id: t-004
     milestone: m2
     title: "Implement durable member request, output, pitch and batch state"

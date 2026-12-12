@@ -365,7 +365,7 @@ tasks:
 - id: t-016
   milestone: m5
   title: Add durable TextJob contract and provider adapters
-  status: claimed
+  status: review
   owner: worker
   passes: 0
   stakes: reversible
@@ -374,28 +374,14 @@ tasks:
   - t-002
   - t-004
   - t-005
-  note: >-
-    Owner direction 2026-12-11 PT: implement the private contract and both
-    adapters offline with a configurable local default, independently of the
-    hardware benchmark. Do not select a benchmark winner, activate a GPU
-    consumer, bypass shared arbitration or enable paid fallback. t-015 retains
-    default-engine selection and all live benchmark prerequisites; t-017 retains
-    shared GPU ownership and safety acceptance.
+  note: |-
+    Owner direction 2026-12-11 PT: implement the private contract and both adapters offline with a configurable local default, independently of the hardware benchmark. Do not select a benchmark winner, activate a GPU consumer, bypass shared arbitration or enable paid fallback. t-015 retains default-engine selection and all live benchmark prerequisites; t-017 retains shared GPU ownership and safety acceptance.
+    kind_robots#7178 merged ba1e18db82b2d04ff3166742e1cf2187a151b013 after all 21 latest-head checks succeeded on 2a31fef1 (TypeScript, MariaDB migration replay, contract shards, production image). Delivered additive TextJob table with priority, deadline, not-before, provider/model, attempts, expiring lease token, heartbeat, cancellation, retry backoff, result and provenance; admin enqueue/list, owner-or-admin read/cancel, admin/server-key worker claim/heartbeat/complete/fail with compare-and-set leases; local-only providers with configurable TEXT_JOB_DEFAULT_* (cloud refused); pure Ollama adapter reusing textGenerationDispatch. No worker enabled, no consumer or deployment. Partial t-016: Comfy adapter (needs validated t-012 workflow fixture) and opt-in relay worker integration remain. Stays ready.
 
-    kind_robots#7178 merged ba1e18db82b2d04ff3166742e1cf2187a151b013 after all
-    21 latest-head checks succeeded on 2a31fef1 (TypeScript, MariaDB migration
-    replay, contract shards, production image). Delivered additive TextJob table
-    with priority, deadline, not-before, provider/model, attempts, expiring lease
-    token, heartbeat, cancellation, retry backoff, result and provenance; admin
-    enqueue/list, owner-or-admin read/cancel, admin/server-key worker
-    claim/heartbeat/complete/fail with compare-and-set leases; local-only
-    providers with configurable TEXT_JOB_DEFAULT_* (cloud refused); pure Ollama
-    adapter reusing textGenerationDispatch. No worker enabled, no consumer or
-    deployment. Partial t-016: Comfy adapter (needs validated t-012 workflow
-    fixture) and opt-in relay worker integration remain. Stays ready.
+    Kind Robots branch worker/text-generation-t016-comfy-8f4c29 commit d7e65923bcce16aa391c7a00f3a3a3f8e25d24e7 adds pure fixed Comfy graph builder and strict prompt/history parsing against pinned upstream node source, with contract regressions. No live submit or GPU use. Candidate graph requires host fixture and scheduler validation; relay integration remains. Partial t-016, return to ready after green merge.
   acceptance: >-
     Additive private durable storage and authorized API; priority, deadline, not-before, model/provider, attempt, claim lease, heartbeat, cancellation, retry, result and provenance. Reuse text provider normalization; Ollama and Comfy adapters, local-only default; no implicit cloud cost.
-  updated: '2026-12-12T02:56:33Z'
+  updated: '2026-12-12T02:56:50Z'
   claimed_by: 20261212T025633Z-text-generation-t016-8f4c29
   claimed_at: '2026-12-12T02:56:33Z'
 
