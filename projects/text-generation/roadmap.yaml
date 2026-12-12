@@ -440,8 +440,8 @@ tasks:
 - id: t-021
   milestone: m6
   title: Verify mixed-load reliability and complete operational handoff
-  status: ready
-  owner: null
+  status: claimed
+  owner: worker
   passes: 0
   stakes: reversible
   gate_human: false
@@ -450,3 +450,6 @@ tasks:
   - t-020
   acceptance: >-
     Sustained mixed workload including restarts, lost completion, timeouts, malformed output, duplicate prevention and no GPU contention; compare art baseline and report latency/throughput; verify admin UI and local-only/privacy policy. No production deployment or external publication without required approval.
+  claimed_by: session_01L5NKxb5dU3BVFDdJ86bj64
+  claimed_at: '2026-12-12T14:06:45Z'
+  updated: '2026-12-12T14:06:45Z'
