@@ -343,7 +343,8 @@ tasks:
 - id: t-016
   milestone: m5
   title: Add durable TextJob contract and provider adapters
-  status: ready
+  status: claimed
+  owner: worker
   passes: 0
   stakes: reversible
   gate_human: false
@@ -368,7 +369,9 @@ tasks:
     Conductor #8738 merged as 216e9fe178b2970d20d0cee752fad57173527f37; all 19 latest-head jobs succeeded (four workflows). Verified relay_text_executor.py on main. Partial scope; Comfy executor and integration remain.
   acceptance: >-
     Additive private durable storage and authorized API; priority, deadline, not-before, model/provider, attempt, claim lease, heartbeat, cancellation, retry, result and provenance. Reuse text provider normalization; Ollama and Comfy adapters, local-only default; no implicit cloud cost.
-  updated: '2026-12-12T11:15:16Z'
+  updated: '2026-12-12T11:15:52Z'
+  claimed_by: 20261212T111552Z-text-generation-t016-comfy-68cdaf
+  claimed_at: '2026-12-12T11:15:52Z'
 
 - id: t-017
   milestone: m5
