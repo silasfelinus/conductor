@@ -1,0 +1,132 @@
+# Rainbow Butterflies "pick your vibe" Against Malaria pitches (/malaria/<vibe>), studio art request round 1,
+# 2026-12-12 UTC. Silas (2026-12-12): "feel free to submit art and animation, sound request etc to the modelers".
+# Tracker: projects/rainbow-butterflies/VIBE-POLISH.md. First the two weakest vibes (ransom, classic), then one
+# backdrop each for noir, medieval, documentary and zen. Rules for every subject: pure illustration with no text,
+# letters, numbers, signs, logos or watermarks; no pastiche of a real artwork, artist, studio, film or brand; no
+# weapons; insects are friendly cartoons; people are shown with dignity, never as poverty imagery. The ransom vibe
+# is "dark humor that collapses into kindness": the butterfly is never in danger. Private. Queued is not rendered:
+# each keeper is reviewed at full size before a vibe uses it. Animation follows only from reviewed keepers (see
+# the tracker); no sound engine is in the studio yet, so sound stays in the page's own tiny synth.
+round: rainbow-butterflies-vibe-art-2026-12-12
+project_slug: rainbow-butterflies
+designer: Rainbow Butterflies vibe polish
+is_public: false
+is_mature: false
+cast_loras: false
+priority: 500
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2, text-only illustrations for the vibe pages
+  engine: krea2
+  prompt: prose
+  negative: text, letters, words, numbers, signs, logos, watermarks, signatures, weapons, guns, blood, injury,
+    photorealism, gore, scary insects, extra limbs, distorted faces
+subjects:
+- key: ransom-pranksters-1
+  lane: krea2
+  entity: vibe-art
+  title: Ransom vibe, the two soft-hearted would-be kidnappers
+  asset: rainbow-butterflies/malaria/ransom/pranksters
+  size: 1344x768
+  seed: 1212101
+  prompt_prose: 'Two clumsy, soft-hearted cartoon raccoons in oversized striped sweaters and knitted beanies stand
+    under a single warm desk lamp in a cozy dim room. The tall one holds a small red flyswatter behind its back and
+    looks guilty; the short one gazes in delight at a big blue butterfly resting calmly on its nose. A scatter of
+    paper scraps and a glue pot on the table. Gentle comic mood, warm amber light, deep plum shadows, flat-colour
+    storybook illustration with soft rounded shapes and clean outlines.'
+- key: ransom-pranksters-2
+  lane: krea2
+  entity: vibe-art
+  title: Ransom vibe, the two soft-hearted would-be kidnappers
+  asset: rainbow-butterflies/malaria/ransom/pranksters
+  size: 1344x768
+  seed: 1212102
+  prompt_prose: 'Two bashful cartoon raccoons in baggy knitted sweaters sit on a worn sofa under one warm lamp,
+    sheepishly holding out a tiny bouquet of daisies to a large blue butterfly hovering in front of them, a small
+    red flyswatter dropped on the floor and forgotten. Cozy, apologetic, funny. Warm amber and plum palette, flat
+    colour storybook illustration with soft rounded shapes and clean outlines.'
+- key: ransom-butterfly-free
+  lane: krea2
+  entity: vibe-art
+  title: Ransom vibe, the butterfly flying free at dawn
+  asset: rainbow-butterflies/malaria/ransom/free
+  size: 1344x768
+  seed: 1212103
+  prompt_prose: 'A single bright blue butterfly flutters out of an open window into a soft pink and gold dawn sky
+    over gentle green hills, two small raccoon silhouettes waving from the windowsill. Hopeful, light, airy. Flat
+    colour storybook illustration with soft gradients and clean outlines.'
+- key: classic-hero-1
+  lane: krea2
+  entity: vibe-art
+  title: Classic vibe hero, a child asleep under a bed net
+  asset: rainbow-butterflies/malaria/classic/hero
+  size: 1344x768
+  seed: 1212104
+  prompt_prose: 'A young child asleep peacefully on a neatly made wooden bed under a white long-lasting mosquito
+    net that hangs from a ring above, the net''s edge tucked under the mattress. A parent kneels beside the bed,
+    smiling, smoothing the net. A tidy, colourful home at dusk, warm lamp light, a patterned blanket. Calm, safe,
+    dignified and warm. Soft painterly digital illustration in gentle lavender, sky blue and warm gold.'
+- key: classic-hero-2
+  lane: krea2
+  entity: vibe-art
+  title: Classic vibe hero, a child asleep under a bed net
+  asset: rainbow-butterflies/malaria/classic/hero
+  size: 1344x768
+  seed: 1212105
+  prompt_prose: 'Two siblings asleep side by side under a large white mosquito net draped over a bed, moonlight
+    through a window with patterned curtains, a small lamp glowing low, outside a few tiny cartoon mosquitoes bump
+    harmlessly against the net. Calm, safe, dignified and warm. Soft painterly digital illustration in gentle
+    lavender, sky blue and warm gold.'
+- key: classic-bed-tile
+  lane: krea2
+  entity: vibe-icon
+  title: Classic vibe bed tile, one bed under a net (for the room grid)
+  asset: rainbow-butterflies/malaria/classic/bed-tile
+  size: 768x768
+  seed: 1212106
+  prompt_prose: 'A single small wooden bed with a white pillow and a patterned blanket, a white mosquito net draped
+    over it in a soft dome, centred on a plain pale lavender background, simple flat vector-style icon with clean
+    outlines and soft shading, on an empty plain backdrop.'
+- key: noir-backdrop
+  lane: krea2
+  entity: vibe-art
+  title: Noir vibe backdrop, a rain-slicked street at night
+  asset: rainbow-butterflies/malaria/noir/backdrop
+  size: 1344x768
+  seed: 1212107
+  prompt_prose: 'A rain-slicked night street seen from a detective''s office window, venetian blind shadows across
+    the frame, a single streetlamp making a cone of light where one small cartoon mosquito hovers like a suspect,
+    puddles reflecting the lamp. Moody, playful, original. Muted blue-grey with one warm amber accent, inky
+    graphic-novel illustration with bold shadows.'
+- key: medieval-backdrop
+  lane: krea2
+  entity: vibe-art
+  title: Medieval vibe backdrop, a friendly castle courtyard with a net catapult
+  asset: rainbow-butterflies/malaria/medieval/backdrop
+  size: 1344x768
+  seed: 1212108
+  prompt_prose: 'A sunny storybook castle courtyard where cheerful villagers load rolled-up white bed nets into a
+    small wooden catapult aimed at a distant village of round thatched houses, banners in plain jewel colours,
+    bright sky. Whimsical and kind. Flat colour illustration inspired by illuminated manuscript borders
+    in general, with gold leaf accents and clean outlines.'
+- key: documentary-dusk
+  lane: krea2
+  entity: vibe-art
+  title: Documentary vibe, dusk falling over a village
+  asset: rainbow-butterflies/malaria/documentary/dusk
+  size: 1344x768
+  seed: 1212109
+  prompt_prose: 'A wide nature-documentary view of a village of homes at dusk beside a calm river, the sky shading
+    from orange to deep indigo, the first stars, warm lights in windows, a faint shimmer of tiny insects over the
+    water. Quiet and respectful, seen from far across the water. Realistic painterly landscape illustration, soft focus.'
+- key: zen-garden
+  lane: krea2
+  entity: vibe-art
+  title: Zen vibe, a raked sand garden seen from above
+  asset: rainbow-butterflies/malaria/zen/garden
+  size: 1344x768
+  seed: 1212110
+  prompt_prose: 'A raked sand garden seen from directly above, smooth concentric ripples around three grey stones,
+    a few green moss patches, one white butterfly resting on the edge, soft morning light. Calm, spacious, minimal.
+    Soft watercolour illustration with lots of empty space.'

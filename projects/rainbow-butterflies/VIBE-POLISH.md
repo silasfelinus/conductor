@@ -1,0 +1,71 @@
+# Rainbow Butterflies: vibe pitch polish tracker
+
+The "pick your vibe" Against Malaria pitches live at `/malaria/<slug>` on the Rainbow site
+(`silasfelinus/rainbowbutterflies`, one component per vibe at `app/components/malaria/vibe-<slug>.vue`).
+Silas (2026-12-12 UTC): work on these independently, and submit art, animation and sound requests to the studio.
+
+This file is the hand-off for the "Rainbow vibe pitch polish" routine (every 3 hours). Each run: pick the next
+vibe marked `next` below, deepen it in one scoped Rainbow PR, merge when checks pass (Silas's standing rule),
+update its row and the log, and note any studio keeper that is ready to wire in. One or two vibes per run.
+
+## Rules every vibe keeps
+
+- Root `<main id="main-content" class="<slug>">`, `min-height:100dvh`, bottom padding at least 110px.
+- Uses `useMalariaPitch()` facts only. No invented statistics, never "a net saves a life".
+- Fundraiser link plus the visible fundraiser label, the AMF / never-handles-money note, AMI named as an AI.
+- Interactive with real buttons (keyboard works), `prefers-reduced-motion` respected, random markup only in `onMounted`.
+- Sound only after a click, through `useTinySynth()`; default sound off on calm vibes.
+- No external assets until a studio keeper is reviewed and copied into the Rainbow repo.
+- Ransom vibe: dark humor must collapse into kindness. Its contract test bans weapon and harm words.
+- Checks: `npm run typecheck`, `npm run build`, `npx tsx utils/scripts/*.test.ts`, the route probe.
+
+## Status (scores from the 2026-12-12 audit, 1 to 5)
+
+| Vibe | Score | Status | Next code improvement | Studio request |
+| --- | --- | --- | --- | --- |
+| classic | 2 → 4 | done pass 1 (Rainbow PR 56) | wire hero art once a keeper exists | art: classic-hero, classic-bed-tile |
+| ransom | 2 → 4 | done pass 1 (Rainbow PR 56) | wire pranksters art; second swat round | art: ransom-pranksters, ransom-butterfly-free; anim: butterfly flutter loop from the free keeper |
+| noir | 3 | **next** | accusation line-up: pick the culprit mosquito | art: noir-backdrop |
+| medieval | 3 | **next** | catapult nets onto the village, with an aim slider | art: medieval-backdrop |
+| sarcastic | 3 | queued | enthusiasm meter that actually moves with clicks | none yet |
+| maximalist | 3 | queued | each level adds a new system, not just more stuff | none yet |
+| sappy | 4 | queued | name entry for a dedication; music-box tune via synth | none yet |
+| rude | 4 | queued | keyword roasts; shred animation for excuses | none yet |
+| kawaii | 4 | queued | star-tap ULTRA form | none yet |
+| punk | 4 | queued | a payoff when the wall fills | none yet |
+| minimalist | 4 | queued | keep minimal; one quiet reveal | none yet |
+| backrooms | 4 | queued | a few uncanny random events | none yet |
+| pigeon | 4 | queued | tailored reply to what the reader writes | none yet |
+| telegraph | 4 | queued | guided "send NET" challenge | none yet |
+| cyberpunk | 4 | queued | a real failure state in the hack | none yet |
+| artistic | 4 | queued | placard built from what the reader painted | none yet |
+| documentary | 4 | queued | darkening sky plus synth crickets | art: documentary-dusk |
+| infomercial | 4 | queued | drag the net dome over the bed | none yet |
+| corporate | 4 | queued | speaker notes that call bingo words | none yet |
+| zen | 4 | queued | synth chimes and draggable stones | art: zen-garden |
+| quiz-show | 4 | queued | shuffle answer order each round | none yet |
+| heartstrings | 5 | polish only | dawn coda after the story | none yet |
+| cartoon | 5 | polish only | small game after the song | none yet |
+| terminal | 5 | polish only | PLAY text adventure | none yet |
+| sports | 5 | polish only | crowd waves and a best score | none yet |
+| mission-control | 5 | polish only | net parachutes on the drop | none yet |
+
+Seven vibes had no sound at the audit (classic, minimalist, terminal, artistic, documentary, zen, ransom);
+classic and ransom now have optional synth sound.
+
+## Open studio requests
+
+- `art/VIBE-ART-BACKLOG-2026-12-12.yaml`, round `rainbow-butterflies-vibe-art-2026-12-12`: 10 Krea 2
+  illustrations (ransom x3, classic x3, noir, medieval, documentary, zen). Queued, not rendered.
+  Briefs: no text in images, no pastiche of real artworks or brands, no weapons, dignified people.
+- Animation (after a keeper is reviewed): a WAN idle loop of the freed butterfly for ransom, and a slow net
+  settling over the bed for classic. File these as an ANIM backlog with the keeper's `source_image_id`.
+- Sound: the studio has no sound engine in the backlog format today, so sound stays in each page's tiny synth.
+  If one appears, the first requests are a ransom sting that collapses into a kazoo, a sappy music box,
+  documentary crickets at dusk, and zen chimes.
+
+## Log
+
+- 2026-12-12T02:50Z: pass 1. Audit of all 26 vibes; deepened classic (room of beds, quick amounts, tuck-in
+  pop, optional sound) and ransom (kidnapper negotiation, moving mosquitoes, sting-to-kazoo sound); filed
+  the first art round. Next: noir and medieval.
