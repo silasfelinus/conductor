@@ -57,12 +57,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._send({"model": model, "done": True})
         if self.path != "/api/chat":
             return self._send({"error": "not found"}, 404)
-        prompt = body.get("messages", [{}])[-1].get("content", "")
-        tag = re.search(r"\[job:([^\]]+)\]", prompt)
+        prompt = str(body.get("messages", [{}])[-1].get("content", ""))[:4096]
+        tag = re.search(r"\[job:([A-Za-z0-9._-]{1,64})\]", prompt)
         note(path="/api/chat", model=model, job=tag.group(1) if tag else None)
         with lock:
             resident.add(model)
-        slow = re.search(r"\[slow:(\d+(?:\.\d+)?)\]", prompt)
+        slow = re.search(r"\[slow:(\d{1,4}(?:\.\d{1,3})?)\]", prompt)
         delay = float(slow.group(1)) if slow else 0.0
         fmt = body.get("format")
         if fmt == "json" and "[malformed]" in prompt:
