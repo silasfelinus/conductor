@@ -207,8 +207,7 @@ tasks:
 - id: t-022
   milestone: m9
   title: "Verify real end-to-end voice flow and deliver handoff"
-  status: claimed
-  owner: worker
+  status: needs-human
   passes: 0
   stakes: reversible
   gate_human: false
@@ -218,7 +217,10 @@ tasks:
     Run Windows install/restart and actual Ferngrotto microphone-to-wake-to-STT-to-intent-to-task receipt-to-TTS tests, including read-only chat/status, confirmed private Todo, art draft, invalid/unauthorized request, false wake, mute, offline recovery, duplicate prevention, Family/Admin desktop microphone toggle, browser permission denial, browser-tab/native contention, pause/release, lease expiry and runtime restart, and unchanged neighboring PM2 services. Record actual test evidence and remaining physical-access blockers; private handoff only.
   claimed_by: 20261212T223238Z-serendipity-t022-b1f6e2
   claimed_at: '2026-12-12T22:32:38Z'
-  updated: '2026-12-12T22:32:38Z'
+  updated: '2026-12-12T23:35:13Z'
+  soft_gate: false
+  gate_reason: physical-access
+  note: 'FOR SILAS: Software handoff is complete; voice #44 merged as e7ec9c7aa3f6b5a44d0169e175189d44d4b1c801 after both exact-head Windows and Linux runtime checks passed, including authenticated typed and leased local TextJob requests, replay deduplication, public Dream drafts and art confirmation. Installer #42, scoped PM2/recovery #43 and Kind Robots header #7226 are landed. Use the private voice repository RUNTIME.md and the Windows CI artifact. TO APPROVE: Actual host installation and coexistence, shared text activation (text-generation/t-021), microphone/wake/STT/TTS, browser/native contention and private Todo receipt tests require the existing Ferngrotto owner session and physical input/output. Run the documented read-only preflight before any authorized cutover; send sanitized pass/fail receipts, not credentials or transcripts. No live deployment, GPU activation, host changes or physical test results are claimed. This is an actual physical-access gate, not a subjective playtest verdict; no remaining independent agent implementation is identified. Close t-022 when the actual host acceptance evidence is recorded.'
 
 - id: t-023
   milestone: m9
