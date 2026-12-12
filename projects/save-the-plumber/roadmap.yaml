@@ -646,11 +646,11 @@ tasks:
     claimed_at: '2026-12-11T10:48:30Z'
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     source_issue: "silasfelinus/kind_robots#4081"
-    updated: '2026-12-12T00:21:00Z'
+    updated: '2026-12-12T00:24:00Z'
     note: |-
       FROM GITHUB ISSUE silasfelinus/kind_robots#4081 (https://github.com/silasfelinus/kind_robots/issues/4081), opened by @silasfelinus on 2026-10-23. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#4081`) so it closes on merge; the bridge closes it otherwise once this task is done.
 
@@ -694,6 +694,8 @@ tasks:
       Partial t-026: branch worker/save-the-plumber-t026-export-6e59c2 commit 44594b6efc355aaf20a4e7dbfa98cfbac5e47f19 adds private two-half title exporter and regression tests. Requires GEN2-TITLE-MOTION-1 ledger round save-the-plumber-gen2-title-motion-1 with gen2-title-pip-outbound and gen2-title-pip-return subjects, completed distinct WAN jobs and reversed endpoints, 832x480 16 fps approximately two-second halves. Hash-pinned unreviewed MP4/WebM/poster bundle. Synthetic Pillow join probe passed; full CI pending. Existing title key ledger 82856 DONE/289092, 82857 RUNNING at inspection. KR_API_TOKEN absent and media DNS unavailable; no keeper review or WAN submission claimed. Return ready after merge, not done; t-025 dependencies remain held.
 
       silasfelinus/conductor#8712 merged as 09eec212d4bb186d7c85557c90fc2e8569f48c33. The offline two-pose WAN exporter and synthetic tests are in main. Render review, live export, title integration and device checks remain.
+
+      Partial t-026: Kind Robots branch worker/save-the-plumber-t026-title-runtime-e81b7c commit d4f4c1bdaae9aaf38d5d4f52e9bd190e148ab01b prepares the title video slot for a reviewed delivery manifest, uses the shipped intro cinematics on the story menu, preserves a visible poster until playback and honors calm motion. Added contract checks; CI pending. Actual title assets remain disabled pending reviewed WAN delivery and device QA. Return ready after merge, not done.
     owner: worker
     claimed_by: 2026-12-12T002100Z-t026-title-runtime-e81b7c
     claimed_at: '2026-12-12T00:21:00Z'
