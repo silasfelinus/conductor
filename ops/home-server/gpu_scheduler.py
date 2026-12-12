@@ -202,7 +202,11 @@ class TextScheduler:
         self.next_recovery = 0.0
         self.recovered = False
         self.last_hold = None
+        self.inventory = []
+        self.gpu = {"state": "art", "reason": None, "batchModel": None}
         self.quarantined = self._read_quarantine()
+        if self.quarantined:
+            self._set_gpu("quarantined", self.quarantined)
 
     # ---------------------------------------------------------- quarantine
     def _read_quarantine(self):
@@ -215,8 +219,32 @@ class TextScheduler:
         except (ValueError, AttributeError):
             return "previous unverified release"
 
+    def _set_gpu(self, state, reason=None, model=None):
+        """What the console shows as GPU status (t-018): printable, bounded."""
+        def clean(value):
+            if not isinstance(value, str):
+                return None
+            text = "".join(c for c in value if " " <= c <= "~")[:160].strip()
+            return text or None
+        self.gpu = {"state": state, "reason": clean(reason), "batchModel": clean(model)}
+
+    def _summary(self, inventory):
+        """Summary poll; it also carries this scheduler's GPU status."""
+        return self.post({"operation": "summary", "workerId": self.worker_id,
+                          "providers": [PROVIDER], "models": inventory, "gpu": dict(self.gpu)})
+
+    def _report(self):
+        """Best-effort status-only poll (quarantine, batch start)."""
+        if not self.inventory:
+            return
+        try:
+            self._summary(self.inventory)
+        except Exception:
+            pass
+
     def _quarantine(self, reason):
         self.quarantined = reason
+        self._set_gpu("quarantined", reason)
         try:
             self.quarantine_path.parent.mkdir(parents=True, exist_ok=True)
             self.quarantine_path.write_text(json.dumps(
@@ -246,6 +274,7 @@ class TextScheduler:
         if self.quarantined:
             self.log(f"gpu scheduler quarantine cleared after verified unload ({self.quarantined})")
         self.quarantined = None
+        self._set_gpu("art", "recovered after verified unload")
         try:
             self.quarantine_path.unlink(missing_ok=True)
         except OSError:
@@ -267,6 +296,8 @@ class TextScheduler:
         self.art_jobs_since_text += 1
 
     def _hold(self, reason):
+        if not self.quarantined:
+            self._set_gpu("hold", reason)
         if reason != self.last_hold:
             self.log(f"gpu scheduler: hold ({reason})")
             self.last_hold = reason
@@ -275,7 +306,12 @@ class TextScheduler:
     def turn(self, art_idle):
         if self.quarantined or not self.recovered:
             if not self._recover():
-                return self._hold(self.quarantined) if self.quarantined else "art"
+                if self.quarantined:
+                    if self.clock() >= self.next_poll:
+                        self.next_poll = self.clock() + self.policy.poll_s
+                        self._report()
+                    return self._hold(self.quarantined)
+                return "art"
         if self.clock() < self.next_poll:
             return "art"
         self.next_poll = self.clock() + self.policy.poll_s
@@ -283,11 +319,11 @@ class TextScheduler:
             inventory = [m for m in self.executor.installed() if isinstance(m, str) and m][:50]
         except Exception:
             inventory = []
+        self.inventory = inventory
         if not inventory:
             return "art"
         try:
-            status, response = self.post({"operation": "summary", "workerId": self.worker_id,
-                                          "providers": [PROVIDER], "models": inventory})
+            status, response = self._summary(inventory)
             if status != 200 or not isinstance(response, dict) or response.get("success") is not True:
                 raise ValueError("summary not confirmed")
             summary = parse_summary(response.get("data"), inventory)
@@ -304,6 +340,7 @@ class TextScheduler:
                           policy=self.policy, now=self.now())
         if decision.action == "art":
             self.last_hold = None
+            self._set_gpu("art", decision.reason)
             return "art"
         if decision.action == "hold":
             return self._hold(decision.reason)
@@ -336,6 +373,8 @@ class TextScheduler:
                 self._quarantine(str(error))
                 return "hold"
             self.last_hold = None
+            self._set_gpu("text", decision.reason, decision.model)
+            self._report()
             self.log(f"gpu scheduler: text batch {decision.model} ({decision.reason}; "
                      f"<= {decision.max_jobs} jobs / {decision.max_s}s)")
             started, done, outcomes = self.clock(), 0, {}
@@ -369,6 +408,7 @@ class TextScheduler:
                 self._quarantine("VRAM did not recover after text batch")
                 return "hold"
             self.art_jobs_since_text = 0
+            self._set_gpu("art", "text batch finished; GPU back to art")
             self.log(f"gpu scheduler: text batch {decision.model} done "
                      f"{dict(sorted(outcomes.items()))} in {self.clock() - started:.1f}s; GPU back to art")
             return "text"

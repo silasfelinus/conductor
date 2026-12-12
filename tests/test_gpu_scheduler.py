@@ -178,11 +178,14 @@ class Api:
         self.jobs = list(jobs)
         self.paused = paused
         self.calls = []
+        self.gpu_reports = []
         self.leases = {}
 
     def __call__(self, body):
         op = body["operation"]
         self.calls.append(op)
+        if op == "summary":
+            self.gpu_reports.append(body.get("gpu"))
         if op == "summary":
             groups = {}
             for job in self.jobs:
@@ -388,3 +391,31 @@ def test_art_lease_fences_other_consumers(tmp_path):
         assert held is False
     sched.note_art_job()
     assert sched.art_jobs_since_text == 1
+
+
+def test_summary_polls_carry_gpu_status_for_the_console(tmp_path):
+    sched, api, clock, _ = make(tmp_path, jobs(1))
+    assert sched.turn(art_idle=True) == "text"
+    # First poll reports the startup state, the batch start reports "text".
+    assert api.gpu_reports[0] == {"state": "art", "reason": "recovered after verified unload",
+                                  "batchModel": None}
+    assert api.gpu_reports[1] == {"state": "text", "reason": "art idle", "batchModel": "qwen3:4b"}
+    assert sched.gpu["state"] == "art"
+
+    sched.executor.fail_end = True
+    api.jobs.extend(jobs(1))
+    clock.t += POLICY.poll_s
+    assert sched.turn(art_idle=True) == "hold"
+    clock.t += POLICY.poll_s
+    sched.executor.fail_unload = True
+    clock.t += POLICY.recovery_retry_s
+    assert sched.turn(art_idle=True) == "hold"
+    assert api.gpu_reports[-1]["state"] == "quarantined"
+    assert "release not verified" in api.gpu_reports[-1]["reason"]
+
+
+def test_gpu_report_text_is_printable_and_bounded(tmp_path):
+    sched, _, _, _ = make(tmp_path)
+    sched._set_gpu("hold", "busy\n\x00" + "x" * 300, 7)
+    assert sched.gpu["reason"].startswith("busy") and len(sched.gpu["reason"]) == 160
+    assert "\n" not in sched.gpu["reason"] and sched.gpu["batchModel"] is None
