@@ -20673,3 +20673,14 @@ records:
   failure_category: null
   lesson: 'Production now auto-deploys merged main (api/version moved to #7208''s commit on its own),
     so a local MariaDB + dev-server run is the pre-deploy layout and end-to-end check for admin pages.'
+- date: '2026-12-12'
+  project: text-generation
+  task: t-019
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Materializing schedules from existing worker/admin polls (throttled, single-flight) avoided
+    a new cron while keeping every occurrence auditable; the receipt unique key is what makes concurrent
+    polls safe.
