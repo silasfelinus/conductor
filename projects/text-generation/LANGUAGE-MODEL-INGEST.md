@@ -56,3 +56,16 @@ Two fail-closed causes, both reproduced from a cloud session:
 - **Ollama:** the pre-pull D:-store corroboration only read `registry.ollama.ai/library` manifests. The only installed model was `hf.co/lmstudio-community/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M`, so the check could not corroborate the store. Pre-pull corroboration now also reads `manifests/hf.co/<owner>/<repo>/<tag>`; the post-pull check still requires the exact library tag and catalog digest.
 
 Failure lines now carry a safe reason: a fixed message raised by the lane or its helpers, else only the exception class name (never URLs, tokens or manifest values). Requeue the four Resources after the fix reaches Ferngrotto (`git pull`, then `pm2 restart kr-download` — no config change, so a restart is enough).
+
+## Real Ferngrotto download receipt (2026-12-11, after #8714)
+
+After `git pull` and `pm2 restart kr-download` on Ferngrotto, the same four requests were retried through Admin > Resources and completed one at a time under the host lock. The owner's Downloads-tab screenshot (16:17 PT) shows all four as `Completed`, with no queued or claimed rows:
+
+| Request | Resource | Completed (PT) | Host evidence |
+| --- | --- | --- | --- |
+| #112 | Ollama `qwen3:4b` | 15:40:09 | `ollama list`: `qwen3:4b  359d7dd4bcda  2.5 GB` |
+| #113 | Ollama `qwen3:8b` | 15:57:11 | `ollama list`: `qwen3:8b  500a1f067a9f  5.2 GB` |
+| #114 | HF `Qwen3-8B-Q4_K_M.gguf` | 16:05:23 | `D:\language-models\gguf\d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785.gguf`, 5,027,783,488 bytes |
+| #115 | HF `Qwen3-4B-Q4_K_M.gguf` | 16:09:42 | `D:\language-models\gguf\7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5.gguf`, 2,497,280,256 bytes |
+
+The installed Ollama IDs match the reviewed registry manifest prefixes, and the GGUF names and sizes match the pinned Hugging Face digests and sizes in the table above. Each was SHA-256 and size verified by the lane before `complete`. The kr-download log shows `verified Resource completion` for each request. No `.part` file remains. The existing `hf.co/...` Ollama model and the art download queue were untouched; art downloads kept completing (110 done). This closes the real-host gap: the deployed API (claim, heartbeat, fail, retry, complete), the existing admin surface, the D: destinations and the install verification were all exercised on Ferngrotto. No model was loaded into GPU memory.
