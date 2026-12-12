@@ -51,3 +51,28 @@ The t-015 benchmark still needs an owner-authorized GPU maintenance window after
 `ops/home-server/text_benchmark_harness.py` implements the handoff used by every benchmark trial. It takes a host-wide lock file (a stale lock is never stolen) and refuses if the art queue is already paused by another owner such as LoRA training. Otherwise it pauses through the canonical `/api/art/queue/control` with a `kr-text-bench <session>` note and waits for two consecutive idle ComfyUI polls. It then calls ComfyUI `/free` and requires at least 6 GiB of free VRAM and RAM with no resident Ollama model. Each trial is bounded by a wall-clock fail-safe and samples peak VRAM and minimum free RAM. Afterwards the engine is unloaded (Ollama `keep_alive: 0`) and the release is verified. Art is resumed only if our own pause is still in place. If the release cannot be verified, art stays paused for diagnosis and the series stops. Output is JSON per trial: idle wait, settle, trial and release times, load time, prompt and output token rates, memory extremes, errors and the restore state.
 
 Default is a dry-run plan; `--simulate` runs the full handoff against mock host and engine objects. `--live` is hard-disabled (`LIVE_EXECUTION_ENABLED = False`) until t-015 has the t-010/t-012 receipts, verified t-013 models and an authorized exclusive window. A Comfy llama.cpp engine adapter is added in t-015 alongside the staged backend. Callers get the GPU only through this lease; there is no direct chat path.
+
+## Exclusive window runner (t-012 acceptance + t-015 series)
+
+`ops/home-server/TextGen-4-BenchmarkWindow.ps1` imports the two staged Qwen3 Q4_K_M GGUFs into Ollama as `kr-bench-qwen3-4b-q4km` and `kr-bench-qwen3-8b-q4km`. The import is disk-only, and the Ollama blob digest must equal the staged HF digest. Each import takes its chat template and stop parameters from the library `qwen3:4b`/`qwen3:8b` tags. The script then launches `text_benchmark_window.py --live` as a one-shot PM2 app (`kr-text-bench`, autorestart off), so an SSH drop cannot strand the host.
+
+The window runs these steps:
+1. Takes the host lock, then pauses art, refusing if another owner holds the pause.
+2. Waits for the current ComfyUI job, then stops live ComfyUI with PM2.
+3. Starts the isolated ComfyUI 0.41.0 as a CPU-only process on loopback 8190, whose comfyui-llamacpp node owns llama-server on 8191.
+4. Runs `cycles × models × engines` with cold load, warm repeats of three fixed synthetic workloads (free text, schema-constrained to-do JSON, schema-constrained sentiment JSON) and a verified release each time.
+5. Stops the isolated backend, restarts live ComfyUI, resumes art only under its own pause note and times the first new art completion.
+
+An unverified release stops the run and leaves art paused and live ComfyUI stopped.
+
+Both engines use the same decoding: greedy, seed 7, context 4096, 256 output tokens max, thinking off, repeat penalty 1.0. Structured output uses the same JSON Schema in both engines (Ollama `format`, node `json_schema` strict). Metric definitions:
+
+| Metric | Ollama | comfy-llamacpp |
+| --- | --- | --- |
+| Decode rate | `eval_count / eval_duration` | response tokens re-counted by the node's tokenizer ÷ (generation − first-chunk) seconds |
+| TTFT | load + prompt eval | node first-chunk time |
+| End-to-end | harness wall clock per request (includes Comfy queue overhead for the Comfy route) | same |
+
+Prompt-processing rate is only engine-reported for Ollama. The node's result carries no usage counts for streamed llama-server responses, so it is not measured for the Comfy route.
+
+The ComfyUI API workflow was validated against `/object_info` of the pinned ComfyUI `98cc0bf` and node `f330463`, then run end to end on a CPU llama.cpp b9957 build with Qwen3-0.6B Q8_0. All three workloads validated, the release node returned terminal `complete`, and port 8191 closed after release. The sanitized fixture is `ops/home-server/fixtures/comfy-llamacpp-todo-json-api.json`. Mixed art and text throughput is out of scope for one window: art is stopped for the series and its recovery is timed instead.
