@@ -25,12 +25,12 @@ update its row and the log, and note any studio keeper that is ready to wire in.
 | --- | --- | --- | --- | --- |
 | classic | 2 → 4 | done pass 1 (Rainbow PR 56) | wire hero art once a keeper exists | art: classic-hero, classic-bed-tile |
 | ransom | 2 → 4 | done pass 1 (Rainbow PR 56) | wire pranksters art; second swat round | art: ransom-pranksters, ransom-butterfly-free; anim: butterfly flutter loop from the free keeper |
-| noir | 3 → 4 | done pass 2 (Rainbow PR 63) | wire backdrop art once reviewed | art: noir-backdrop (rendered) |
-| medieval | 3 → 4 | done pass 2 (Rainbow PR 63) | wire backdrop art once reviewed | art: medieval-backdrop (rendered) |
-| sarcastic | 3 | **next** | enthusiasm meter that actually moves with clicks | none yet |
-| maximalist | 3 | **next** | each level adds a new system, not just more stuff | none yet |
-| sappy | 4 | queued | name entry for a dedication; music-box tune via synth | none yet |
-| rude | 4 | queued | keyword roasts; shred animation for excuses | none yet |
+| noir | 3 → 4 | done pass 2 (Rainbow PR 63, merged) | wire backdrop art once reviewed | art: noir-backdrop (rendered) |
+| medieval | 3 → 4 | done pass 2 (Rainbow PR 63, merged) | wire backdrop art once reviewed | art: medieval-backdrop (rendered) |
+| sarcastic | 3 → 4 | done pass 3 (Rainbow PR 65) | optional: a sigh sound variety pass | none yet |
+| maximalist | 3 → 4 | done pass 3 (Rainbow PR 65) | optional: chant sound at level 9 | none yet |
+| sappy | 4 | **next** | name entry for a dedication; music-box tune via synth | none yet |
+| rude | 4 | **next** | keyword roasts; shred animation for excuses | none yet |
 | kawaii | 4 | queued | star-tap ULTRA form | none yet |
 | punk | 4 | queued | a payoff when the wall fills | none yet |
 | minimalist | 4 | queued | keep minimal; one quiet reveal | none yet |
@@ -76,3 +76,8 @@ classic and ransom now have optional synth sound.
   Noir gained a four-suspect line-up with alibis; medieval gained a net catapult game with wind (Rainbow PR 63,
   left open for merge because this was an unattended run). All 10 renders show DONE but couldn't be fetched
   for review here. Next: sarcastic and maximalist.
+- 2026-12-12T06:34Z: Rainbow PR 63 and this tracker's pass 2 were merged after the coordinator relayed Silas's
+  standing merge rule.
+- 2026-12-12T09:40Z: pass 3 (unattended, so its PR is left open for a merge). Sarcastic gained an enthusiasm meter
+  that cracks the memo at 100%; maximalist brings a new system online at each level, including a net ticker
+  (Rainbow PR 65). Renders still unreviewed: Kind Robots hosts are blocked from these sessions. Next: sappy and rude.
