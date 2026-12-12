@@ -58,6 +58,20 @@ def test_delivery_count_deduplicates_and_does_not_echo_lines():
     assert observer.delivery_summary(None, 1800) is None
 
 
+def test_media_agent_receipts_count():
+    """kr-relay runs relay_media_agent.py; its DONE line names the media path."""
+    lines = [
+        "Dec 12 12:30:00PM relay job 82904: DONE (image ArtImage 501; media D:\\kr\\images\\admin\\splash-a.webp)",
+        "Dec 12 12:41:00PM relay job 82905: DONE (video ArtImage 502; media /srv/v.mp4)",
+        "Dec 12 12:42:00PM relay job 82906: DONE (image ArtImage 503; media (x))",
+        "Dec 12 12:43:00PM relay job 82907: DONE (image ArtImage 504) trailing",
+    ]
+    result = observer.delivery_summary(lines, 3600)
+    assert result["unique_delivered_jobs"] == 2
+    assert result["by_output_kind"] == {"image": 1, "video": 1}
+    assert result["observed_deliveries_per_hour"] == 2.0
+
+
 def test_engine_probe_is_read_only_and_missing_is_not_zero():
     def request(name):
         if name == "ollama":

@@ -64,7 +64,7 @@ Text waits for an art boundary unless a deadline forces it: the urgent jobs jump
 4. Start the stub: `python3 fault_ollama.py $DRILL_OUT/requests.log`.
 5. Run the drill: `DRILL_OUT=<dir> python3 drill.py <conductor checkout> <token file> all`.
 
-The mixed phase takes about 3 minutes. The fault phase takes about 12, because it waits out the real 5-minute lease with no clock tricks. The report is written to `$DRILL_OUT/report-<run>.json`.
+`restart` and `cold` run the same-id restart and cold 8B load cases alone (about a minute each). The mixed phase takes about 3 minutes. The fault phase takes about 12, because it waits out the real 5-minute lease with no clock tricks. The report is written to `$DRILL_OUT/report-<run>.json`.
 
 ## 2. Host run on Ferngrotto (owner step)
 
@@ -87,4 +87,15 @@ The receipt `t021-mixed-<stamp>.json` holds aggregates only (no prompts or outpu
 
 Activation and rollback are in GPU-SCHEDULER.md, "Activation (owner step)". The mixed run needs `KR_TEXT_JOBS_ENABLED=1` in place before it will start.
 
-Host receipt: pending the owner's Ferngrotto run.
+### First host receipt (Ferngrotto, run 20261212T200734Z)
+
+Passed: cancelled job never ran, all jobs terminal, every DONE job ran on a local provider and worker, relay restart recovered, no GPU quarantine. Text: 12 jobs, 11 DONE, 1 FAILED, 22 jobs/h; urgent median 18.8 s.
+
+It did not pass. The per-job rows showed the urgent qwen3:8b job FAILED on attempt 1 at 341 s (past its 300 s deadline), two other 8B jobs DONE only on attempt 2, and cold-looking 8B rates (1.7, 4.2, 6.3 tokens/s) against 35–37 for warm 8B jobs. Four findings, all fixed:
+
+1. **Abandoned lease after the relay restart (product defect).** kr-relay restarts under a stable worker id. A text job it was running at the restart stayed CLAIMED for the full 5-minute lease. When the lease expired, the urgent job's 5-minute deadline had also passed, so the reaper failed it. Fixed in kind_robots: a worker runs one TextJob at a time and polls only between jobs, so its next claim or summary poll releases any lease it still holds. The drill case `same_id_restart` (phase `restart`) fails on the old code (still CLAIMED after 45 s) and passes with the fix (DONE on attempt 2 in 15 s). The drill's lost-completion case changed for the same reason: the worker's next poll re-runs that job at once instead of waiting out the lease.
+2. **Cold 8B load inside the 15 s stream timeout (executor defect).** Ollama sends no bytes until a cold load finishes. The median cold 8B load on Ferngrotto is 17.4 s (BENCHMARK-RESULTS-2026-12-12; 4B is 10.8 s), past the executor's 15 s stream timeout. Every first 8B attempt of a batch therefore failed; the retry usually succeeded because the weights were by then in the OS file cache. The executor now loads a non-resident model with a prompt-less `/api/generate` under its own 180 s budget, then streams. The drill stub now blocks 18 s on a cold qwen3:8b, as Ollama does. The new case `cold_load` (phase `cold`) fails on the old executor (attempt 1 failed, attempt 2 still loading at 75 s) and passes with the fix (DONE on attempt 1 in 21 s).
+3. **Art deliveries 0.0/h in both windows (collector bug).** kr-relay runs `relay_media_agent.py`, whose DONE line ends `; media <destination>)`. The collector's pattern accepted only the bare `relay_agent.py` form, so it counted no live receipt, although ArtJobs 82904 and 82905 rendered in the window. The pattern now accepts the suffix, with a test.
+4. **tokens/s counted the model load (metric).** `durationMs` was Ollama's `total_duration`, load included. It now excludes `load_duration`; the load still shows in queue latency.
+
+The receipt rows now carry the server's error for any job that did not finish (reason only, never output).

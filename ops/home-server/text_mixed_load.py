@@ -238,6 +238,8 @@ def main(argv=None):
             "tok_per_s": round(tokens / (duration / 1000), 1) if tokens and duration else None,
             "local": prov.get("provider") in LOCAL_PROVIDERS and prov.get("workerId") in receipt["worker_ids"],
             "text_chars": len(result.get("text") or ""),
+            # Server-side reason only (e.g. lease or deadline), never output.
+            "error": (job.get("error") or "")[:160] if job.get("status") != "DONE" else "",
             "id": entry["id"],
         })
     done = [r for r in rows if r["status"] == "DONE"]

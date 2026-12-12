@@ -5,11 +5,17 @@ Directives inside the user prompt:
   [malformed]   json-format job gets non-JSON text
   [wrongmodel]  stream rows name a different model
   TODOS         json-format job gets a valid {"todos": [...]} payload
-Serves /api/tags, /api/ps, /api/generate (keep_alive 0 unload), /api/chat.
+Serves /api/tags, /api/ps, /api/generate (prompt-less load, or keep_alive 0
+unload), /api/chat.
+Cold load: like Ollama, a request for a model that is not resident sends no
+bytes until the load finishes. COLD_LOAD_S mirrors Ferngrotto's measured median
+cold 8B load (17.4 s); FAULT_COLD_LOAD="model=seconds,..." overrides it, and an
+empty value disables it.
 Every request is appended to requests.log (path, model, prompt tag) so the
 drill can count generations per job.
 """
 import json
+import os
 import re
 import sys
 import threading
@@ -20,6 +26,22 @@ from pathlib import Path
 LOG = Path(sys.argv[1] if len(sys.argv) > 1 else "requests.log")
 resident = set()
 lock = threading.Lock()
+COLD_LOAD_S = {"qwen3:8b": 18.0}
+if "FAULT_COLD_LOAD" in os.environ:
+    COLD_LOAD_S = {}
+    for item in filter(None, os.environ["FAULT_COLD_LOAD"].split(",")):
+        name, _, seconds = item.partition("=")
+        COLD_LOAD_S[name.strip()] = float(seconds)
+
+
+def ensure_loaded(model):
+    """Block like a cold Ollama load when the model is not resident."""
+    with lock:
+        warm = model in resident
+    if not warm:
+        time.sleep(COLD_LOAD_S.get(model, 0.0))
+    with lock:
+        resident.add(model)
 
 
 def note(**row):
@@ -54,14 +76,16 @@ class Handler(BaseHTTPRequestHandler):
             if body.get("keep_alive") == 0:
                 with lock:
                     resident.discard(model)
-            return self._send({"model": model, "done": True})
+                return self._send({"model": model, "done": True, "done_reason": "unload"})
+            note(path="/api/generate", model=model, job=None)
+            ensure_loaded(model)
+            return self._send({"model": model, "done": True, "done_reason": "load"})
         if self.path != "/api/chat":
             return self._send({"error": "not found"}, 404)
         prompt = str(body.get("messages", [{}])[-1].get("content", ""))[:4096]
         tag = re.search(r"\[job:([A-Za-z0-9._-]{1,64})\]", prompt)
         note(path="/api/chat", model=model, job=tag.group(1) if tag else None)
-        with lock:
-            resident.add(model)
+        ensure_loaded(model)
         slow = re.search(r"\[slow:(\d{1,4}(?:\.\d{1,3})?)\]", prompt)
         delay = float(slow.group(1)) if slow else 0.0
         fmt = body.get("format")
