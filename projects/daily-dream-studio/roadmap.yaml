@@ -66,48 +66,15 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Share compact resource prompt composition with existing art generator"
-    status: review
-    updated: '2026-12-12T12:28:44.621Z'
+    status: done
+    updated: '2026-12-12T13:05:21.974Z'
     passes: 0
     stakes: reversible
     depends_on: [t-002]
-    note: |-
+    note: >-
       Use a shared resolver for fixed Add Resource and randomizer object references; safe fallback, deduplication, engine-aware conservative budget, provenance, ACL/maturity, tests; no full long prompt fallback.
 
-      Partial slice: shared compact reference clause resolver, random object/Facet pools and fixed Facet composer, conservative aggregate budgets, source/maturity preservation and contract tests. Fixed non-Facet catalog selector and server provenance remain; return to ready after merge unless full scope completed.
-
-      Kind Robots #7131 merged (0ed074fd5f5ddc34cba8f6411c4edbd0554733f1); all 17 latest-head checks completed successfully or skipped. Compact random objects and fixed/random Facets shipped. Remaining: fixed non-Facet selector and server-authorized references/provenance, combined budget. No production verification.
-
-      Partial implementation on worker/daily-dream-studio-t003-0943-5d3e7b92 (6774468d). Exact fixed public non-mature catalog IDs resolve in existing batch planner alongside random references and share the occurrence budget. Invalid or unavailable fixed IDs fail closed. Added parser and batch contract tests. Remaining graphical picker, enqueue-time authorized durable provenance, private/mature references and combined Facet budget; return to ready after merge.
-
-      Kind Robots #7153 merged (644894e0d805feb7ee56cd9fa569be6cfd7ea721); 14 checks passed and autofix skipped on ae952e32. Branch absent after merge. Fixed public safe reference tokens shipped; graphical picker, enqueue provenance, privacy and combined budget still outstanding.
-
-      Partial implementation on worker/daily-dream-studio-t003-1104-83d20c5a (4c83d69f). Searchable art-first public-safe fixed resource picker in the generator, guarded primary image URLs, paginated compact reference preview, fixed ID token insertion, common visibility predicate with planner and regression contracts. No production or device verification. Enqueue-time provenance, private/mature reference support and combined fixed-Facet budget remain; return to ready after merge.
-
-      Reviewer merged kind_robots#7161 (squash 73603f6) after all latest-head checks completed green: searchable, paginated fixed resource picker in the art generator batch panel, exposing only active public non-mature catalog entries and image IDs, sharing the batch planner's visibility predicate. Partial t-003 scope remains per the PR; no live visual verification was claimed.
-
-      Partial t-003 implementation on Kind Robots worker/daily-dream-studio-t003-225242-93a7 (8eaeb994): allocate a single engine-specific compact reference budget across rolled/fixed placeholders and selected Facets, carry the remaining Facet budget through enqueue and selection updates, and extend compact prompt regression contracts. CI pending; no local checkout, database or live verification. Enqueue-time authorized provenance and private/mature fixed reference support remain; return to ready after merge.
-
-      silasfelinus/kind_robots#7176 merged as 8a76003021fd35da9059001b7e540b2df9428b08. The shared compact reference and Facet budget merged after green CI. Durable reference provenance and private or mature fixed reference support remain.
-
-      Partial t-003 on Kind Robots worker/daily-dream-studio-t003-provenance-d8c4 (dfb0cca4): carry reference IDs and template from batch planning, re-resolve current authorized pools at enqueue, reconstruct canonical prompt, recompute combined budget, verify rolled LoRAs attached, force private output for private picks, persist server-derived ArtJob provenance. Fixed typed tokens now honor current ACL and maturity; graphical picker remains public-safe. CI pending. Remaining scoped graphical picker, actual checkpoint family verification and integration/security coverage. Return to ready after merge.
-
-      silasfelinus/kind_robots#7185 merged as 26b496fd53b8154a4875c2f9a471e64726b8c7e2. Enqueue-time validation and persisted randomized art references merged after fourteen green workflows. Scoped gallery and integration verification remain.
-
-      Kind Robots worker/daily-dream-studio-t003-gallery-e6a1 (7387c47b): shared object ACL predicate for fixed/random pools and scoped graphical picker, explicit authorized private/mature scope, safe thumbnail withholding, synchronous viewer-change cache and batch invalidation; server-resolved actual named checkpoint family at planning/enqueue, conservative unknown checkpoint budget, replay rejects family mismatch. Tests added. CI pending, no live visual or integration verification; review remaining acceptance and fixed-Facet privacy/consent before done.
-
-      Kind Robots #7187 merged as 3d08b6fb704fcb4220d7a330e52d7c0203df5196; latest head bdaace607d19131cd308adf14727220070df96e6 passed TypeScript and all contract shards. Scoped gallery and checkpoint budget landed. Fixed-Facet privacy and integration contract acceptance remain.
-
-      Kind Robots worker/daily-dream-studio-t003-facets-94bc (2389d03c): resolve fixed Facets as original ArtJob owner with current roles and maturity opt-in, preserve reference visibility taint and compact budget on edit/re-enqueue, omit restricted thumbnail paths and add pure privacy contracts. CI pending; prior random reference revocation across retry and live integration verification not claimed. Review remaining acceptance before done.
-
-      silasfelinus/kind_robots#7189 merged as 34d2ac3da02d83b136c12a4b2cb02211fa0eada4. Fixed Facet privacy and compact budgets passed all fifteen workflows. Random-reference revocation on retry and live integration remain unverified.
-
-      Partial slice on Kind Robots branch worker/daily-dream-studio-t003-retry-fb9e62, commit a7966f91e460f2f40b23899ccf70158848cd505b. Revalidate server-stored random picks against original owner access and maturity at relay claim, including retry claims; reject changed or missing sources and preserve visibility restrictions. Added pure matching regression and claim contract assertion. CI pending; live integration remains. Return to ready after green merge, not done.
-
-      Kind Robots #7194 merged as 13c45038fc5123534488a812d4cf1b0e6d7a4d8c after all fourteen workflows passed. Randomized reference revalidation at relay claim is in main. Live ACL and retry integration verification remains.
-
-      Kind Robots worker/daily-dream-studio-t003-integration-4c7e19 (f14dd84b). Shared executable claim validation contract for stored random picks and fixed Facets, re-resolving original owner ACL and current compact clauses at every relay claim. Missing, revoked and changed sources fail closed; transient catalog errors leave the job claimable. Adversarial DB-free tests exercise the exact shared validator. All software scope delivered subject to CI; live database, actual render and cross-device acceptance remain under t-013. Close t-003 after green merge if contract verification succeeds.
-    owner: worker
+      Full history: projects/daily-dream-studio/HISTORY.md#t-003
     claimed_by: ddstudio-t003-integration-20261212-4c7e19
     claimed_at: '2026-12-12T12:26:03.873Z'
   - id: t-004
@@ -219,7 +186,7 @@ tasks:
   - id: t-010
     milestone: m4
     title: "Implement durable art-set planning and resource image-set attachment"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
