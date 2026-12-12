@@ -140,3 +140,35 @@ Partial implementation on kind_robots branch claude/ecstatic-wright-6b5hvd (4374
 
 kind_robots#7168 merged (squash 580ab95) after all latest-head checks completed green (production image build passed on re-run after repo-wide heap OOM flakes also seen on main). Delivered the optional per-account Family/Admin desktop microphone button, explicit start/pause, on-device-only browser speech, browser adoption of the relay-owned lease merged in serendipity-voice#38 (native adoption included there), fail-closed handling and docs. Together with earlier merged Projects placement, account identity, private queue, command editor and auth work, the t-020 scope is complete. Headless checks covered navigation, auth, lease contention and phone/tablet/desktop layout; physical microphone, browser permission denial and Ferngrotto evidence are t-022 acceptance items.
 <!-- note:end t-020 -->
+
+## t-018 — Restore existing voice adapters independently of Alexa
+
+<!-- note:begin t-018 -->
+Partial implementation: restored optional read-only public Conductor projection adapter with current goal/source/sync fields, no false gate claims, degraded state and HTTP auth/replay tests. Commit f5c20d2bd8f374a2f44c521e56cf0175e913698c. Chat/character, Dream, durable art queue, music playback and scoped auth remain open; return task to ready after this PR merges, not done.
+
+PR #29 merged at 710c93b2c9a5c86e313f386664d865a87d117bd7; all three checks passed. Public project read adapter delivered. Chat/character, Dream, durable art queue, local playback and receipt handling remain open; partial task returned to ready.
+
+Partial implementation: canonical private ArtJob enqueue adapter, trusted confirmation boundary, user/scoped credential, stable request key, strict receipt validation and no automatic voice art submission, commit db3d007eda3ed5733e14db163592ef9930e6d1d9. CI pending. Return to ready after merge; local text/Dream and music remain. Trusted end-user confirmation transport belongs to t-019.
+
+Voice PR #32 merged at 3f337f5ff6897353c4392bbea923b080f14bdbd6; all three checks passed. Confirmed private ArtJob adapter delivered; local chat/character, Dream, and music playback remain. Return partial task to ready.
+
+Partial implementation: optional read-only public Dream context, honest story drafts and unavailable project readouts, no obsolete Alexa snapshots, and runtime-config-bound bounded local music discovery. Commit eff57211a05f253cb548abbd59cff16cd034c3cb. CI pending. Return to ready after merge; local text scheduler integration and actual music playback remain.
+
+Voice PR #33 merged at 245452faa341a965e38d46be4bee5b585ec438ab; all three checks passed. Public Dream context and configured music discovery delivered. Shared local text integration and actual music playback remain. Return partial task to ready.
+
+Partial implementation: Windows approved-library music playback, one-use unique-track receipt, bounded discovery and root/path validation, optional automatic playback, stop/mute and microphone/speech interlocks. Commit 7e2cec6ec9ef226409380efa92b63253da534cc3. Windows/Linux CI pending. Return to ready after green merge; shared text scheduler integration remains dependent on text-generation/t-016 and t-017. Actual decoder and speaker tests remain t-022.
+
+Voice PR #34 merged at 4e641341d86db896c8ea6a18fe056c3cc078f36d; all four checks passed. Windows playback and discovery safety delivered. Shared text integration remains.
+
+Scoped roadmap dependency correction at 5e4dd35055335fd3d345cfa090e0cde34a131b38: allow deterministic private task workflows and optional output device routing to proceed independently of the unfinished shared text scheduler. No acceptance criteria removed. t-018 remains incomplete until the local text integration is implemented.
+
+Conductor PR #8661 merged at f8af2f3335778c10a40a187ea06ffa5ae1b34e30; all exact-head checks passed. Private task and optional output dependencies separated. Shared text scheduler integration remains open, so return t-018 to ready.
+
+Voice branch worker/serendipity-t018-local-chat-a03e5c commit 551b9d788380ef1eaedb60fabff164dadabbef9f replaces botcafe generation with private Ollama TextJob enqueue and bounded receipt lookup, configurable model, honest queued or unknown response, no paid fallback. Chat/character tests adapted; Dream integration remains. Return ready after green merge. No live inference or deployment.
+
+serendipity-voice#40 merged as 094dfc5323299f9637597846cf66f73e31280950 after both Windows and Ubuntu exact-head jobs passed. Chat and character use local TextJobs, no paid fallback. Remaining Dream adapter and bounded result delivery; partial, return ready.
+
+Voice branch worker/serendipity-t018-dream-f31a8c commit 4adaf47b97be77add135ed31a1c1ef69cfe87560 adds named public Dream story draft generation through the same local TextJob queue, opt-in gates and bounded receipt polling for chat/character/Dream, one enqueue only, honest pending status and no Dream mutation. Updated regression fixtures and env documentation. Final offline t-018 adapter scope, subject to green CI; actual host acceptance is t-022.
+
+Voice #41 merged as 3dfc03e88da3cf5373237dc0e6334a443a86e2ab; both Windows and Ubuntu jobs passed on 4adaf47b97be77add135ed31a1c1ef69cfe87560. Chat, character and public Dream drafts use shared local TextJobs with bounded result wait, no paid fallback or second GPU owner. Previously landed adapters preserved. Offline integration complete; real activation and end-to-end microphone tests remain t-022. No production changes.
+<!-- note:end t-018 -->
