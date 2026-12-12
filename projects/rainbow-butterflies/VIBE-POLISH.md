@@ -33,10 +33,10 @@ update its row and the log, and note any studio keeper that is ready to wire in.
 | rude | 4 | done (PR 66) | keyword-matched roasts; excuses fall out in shredder strips | none yet |
 | kawaii | 4 | done (PR 67) | Star Tap Bedtime in ULTRA form: tuck in six friends | none yet |
 | punk | 4 | done (PR 67) | wall coverage meter; gig flyer payoff at 100% | none yet |
-| minimalist | 4 | **next** | keep minimal; one quiet reveal | none yet |
-| backrooms | 4 | **next** | a few uncanny random events | none yet |
-| pigeon | 4 | queued | tailored reply to what the reader writes | none yet |
-| telegraph | 4 | queued | guided "send NET" challenge | none yet |
+| minimalist | 4 | done (PR 68) | canopy line draws over the dot when complete | none yet |
+| backrooms | 4 | done (PR 68) | six polite uncanny events while walking | none yet |
+| pigeon | 4 | **next** | tailored reply to what the reader writes | none yet |
+| telegraph | 4 | **next** | guided "send NET" challenge | none yet |
 | cyberpunk | 4 | queued | a real failure state in the hack | none yet |
 | artistic | 4 | queued | placard built from what the reader painted | none yet |
 | documentary | 4 | queued | darkening sky plus synth crickets | art: documentary-dusk |
@@ -88,3 +88,5 @@ classic and ransom now have optional synth sound.
 - 2026-12-12T12:35Z: pass 5. Kawaii's ULTRA form gained Star Tap Bedtime (tap a star over each of six friends to
   shoo the mosquito and tuck them in); punk's wall gained a coverage meter and a gig flyer payoff when full
   (Rainbow PR 67). Silas restated in the vibe thread that green PRs always merge. Next: minimalist and backrooms.
+- 2026-12-12T15:35Z: pass 6. Minimalist gained one quiet reveal (a single line draws a canopy over the dot);
+  backrooms gained six polite uncanny events while walking (Rainbow PR 68). Next: pigeon and telegraph.
