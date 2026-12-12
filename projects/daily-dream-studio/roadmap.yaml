@@ -108,8 +108,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Generate text-only pitches and persist selection/comments"
-    status: review
-    updated: '2026-12-12T20:42:21.972Z'
+    status: ready
+    updated: '2026-12-12T21:14:15.031Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
@@ -137,9 +137,8 @@ tasks:
       Kind Robots #7204 merged as d024e46f6f5bca375368b1d7e71fcc41972978a8. The opt-in local pitch reconciliation and active-job revocation passed all eleven workflows. Verified scheduler integration remains.
 
       Partial t-006 on Kind Robots worker/daily-dream-studio-t006-scheduler-9b46fa (2fa05d24). Server-key-only opt-in local scheduler tick resumes current parent lease or claims fair queued pitch work, verifies installed default Ollama model, renews lease and reconciles durable TextJobs. Redacted status response and retry handling; correct incompatible 4096 token request to 2048. Capability and wiring tests added. Shared scheduler transport call and trusted agent live execution remain. No GPU activation or production inference. Return to ready after green merge.
-    owner: worker
-    claimed_by: ddstudio-t006-scheduler-20261212-9b46fa
-    claimed_at: '2026-12-12T20:39:42.759Z'
+
+      Kind Robots #7221 merged as b49d08a946ba1891919e94cbde2a1b8b9bd0c8f5 with all 12 workflows green; Conductor #8757 merged as 2970baa77fad7e0c8792edfb82de38e9d62e0b8e with all four workflows green. Local scheduler API and relay integration delivered. Trusted agent worker invocation and live acceptance remain; no host activation.
   - id: t-007
     milestone: m2
     title: "Materialize selected or direct linked catalog resources and enqueue art"
@@ -191,8 +190,7 @@ tasks:
   - id: t-010
     milestone: m4
     title: "Implement durable art-set planning and resource image-set attachment"
-    status: review
-    owner: worker
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
@@ -200,9 +198,9 @@ tasks:
       Compatible checkpoint, theme/style, fixed or random eligible resources, seeded variation provenance, 10/50 examples through bounded chunks (existing cap 25), per-image ArtJobs, retries/partial success and authorized image set append without replacing primary art.
 
       Partial t-010 on Kind Robots worker/daily-dream-studio-t010-plan-73c8e1 (f63899c7). Additive owner-scoped ArtSet plan storage, Family-only idempotent plan API, existing catalog pools and compatible checkpoint authority, compact Facets, deterministic 10/50 image plans with globally distinct seeds and bounded chunks of 25. Tests cover deterministic sampling, visibility, bounds and no enqueue side effects. Exact stored-reference read/dispatch revalidation, per-image ArtJob receipts, location-specific selection and image-set attachment remain. No migration run or production generation. Return to ready after green merge.
-    claimed_by: ddstudio-t010-plan-20261212-73c8e1
-    claimed_at: '2026-12-12T20:11:59.015Z'
-    updated: '2026-12-12T20:14:29.720Z'
+
+      Kind Robots #7219 merged as 35715ba9f7b7e1e9b98681341120f5609b3aa340; all 17 latest-head workflows passed, including regenerated client. Durable plan storage delivered; dispatch, attachment, and exact replay remain.
+    updated: '2026-12-12T21:14:13.005Z'
   - id: t-011
     milestone: m4
     title: "Build Art Sets console and live delivery progress"
