@@ -1,0 +1,136 @@
+"""Offline TextJob lifecycle seam for the existing home relay (t-016).
+
+No network, process creation, timers, or main loop here. The future shared
+scheduler (t-017) supplies admission, authenticated API transport and a local
+executor. Do not call from a second worker process.
+"""
+
+from datetime import datetime, timezone
+import re
+
+
+class LeaseLost(RuntimeError):
+    """Stop execution; never publish using an uncertain lease."""
+
+
+class Cancelled(RuntimeError):
+    """Cooperative cancellation requested by the server."""
+
+
+class DeadlineExpired(RuntimeError):
+    """A claimed job exceeded its deadline."""
+
+
+class ExecutionFailed(RuntimeError):
+    """An executor may raise this after safe cleanup."""
+
+
+TOKEN = re.compile(r"[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}")
+WORKER = re.compile(r"[A-Za-z0-9._-]{1,80}")
+
+
+def _call(post, body):
+    # Transport is injected; it must use the trusted worker endpoint and
+    # bounded request timeout. Never propagate an upstream body into logs.
+    try:
+        status, response = post(body)
+    except Exception:
+        raise LeaseLost("TextJob API transport unavailable") from None
+    if status != 200 or not isinstance(response, dict) or response.get("success") is not True:
+        raise LeaseLost("TextJob API did not confirm operation")
+    data = response.get("data")
+    if not isinstance(data, dict):
+        raise LeaseLost("TextJob API response invalid")
+    return data
+
+
+def run_one_text_job(*, enabled, admission, post, execute, worker_id, models,
+                     now=lambda: datetime.now(timezone.utc)):
+    """Claim and process at most one job inside the scheduler's GPU admission.
+
+    admission() is a context manager yielding True only while exclusive GPU
+    ownership is held; it must fail closed on uncertain release. execute(job,
+    checkpoint) must call checkpoint during bounded polling (at least every
+    30 seconds), stop on any exception, and return/raise only after verified
+    engine cleanup. An uncertain engine cleanup must escape as an exception
+    other than ExecutionFailed, so the scheduler can quarantine GPU ownership.
+    The caller must not enable this seam until t-017 provides those guarantees.
+    """
+    if enabled is not True:
+        return "disabled"
+    if not isinstance(worker_id, str) or not WORKER.fullmatch(worker_id):
+        raise ValueError("Invalid worker identity")
+    # Each claim advertises one provider and exact verified inventory to
+    # avoid the API's independent provider/model filters creating a cross product.
+    if not isinstance(models, dict) or len(models) != 1:
+        raise ValueError("Exactly one local provider is required per claim")
+    provider, inventory = next(iter(models.items()))
+    if (provider not in ("ollama", "comfy") or not isinstance(inventory, (list, tuple))
+            or not 1 <= len(inventory) <= 50
+            or any(not isinstance(m, str) or not m for m in inventory)):
+        raise ValueError("Explicit verified local model inventory required")
+    with admission() as admitted:
+        if admitted is not True:
+            return "not-admitted"
+        data = _call(post, {
+            "operation": "claim", "workerId": worker_id,
+            "providers": [provider], "models": list(inventory),
+        })
+        job = data.get("job")
+        if job is None and "job" in data:
+            return "empty"
+        if not isinstance(job, dict):
+            raise LeaseLost("Invalid claimed TextJob")
+        job_id, token = job.get("id"), job.get("leaseToken")
+        if (type(job_id) is not int or job_id <= 0
+                or not isinstance(token, str) or not TOKEN.fullmatch(token)):
+            raise LeaseLost("Invalid TextJob lease identity")
+        identity = {"id": job_id, "leaseToken": token}
+
+        def operation(name, **fields):
+            return _call(post, {"operation": name, **identity, **fields})
+
+        def checkpoint():
+            receipt = operation("heartbeat")
+            if receipt.get("cancelRequested") is True:
+                raise Cancelled("TextJob cancelled")
+            if receipt.get("cancelRequested") is not False:
+                raise LeaseLost("Invalid TextJob heartbeat")
+            try:
+                expires = datetime.fromisoformat(receipt["leaseExpiresAt"].replace("Z", "+00:00"))
+                deadline = job.get("deadlineAt")
+                deadline = datetime.fromisoformat(deadline.replace("Z", "+00:00")) if deadline else None
+                instant = now()
+                if expires <= instant:
+                    raise LeaseLost("TextJob lease expired")
+                if deadline is not None and deadline <= instant:
+                    raise DeadlineExpired("TextJob deadline passed")
+            except (KeyError, ValueError, TypeError, AttributeError):
+                raise LeaseLost("Invalid TextJob time receipt") from None
+
+        try:
+            if (job.get("provider") != provider or job.get("model") not in inventory
+                    or not isinstance(job.get("request"), dict)):
+                raise ExecutionFailed("Claim outside worker capability")
+            checkpoint()
+            result = execute(job, checkpoint)
+            checkpoint()
+            if (not isinstance(result, dict) or result.get("provider") != provider
+                    or result.get("model") != job["model"]
+                    or not isinstance(result.get("text"), str)):
+                raise ExecutionFailed("Invalid executor result")
+        except Cancelled:
+            operation("fail", cancelled=True, retryable=False, error="TextJob cancelled")
+            return "cancelled"
+        except DeadlineExpired:
+            operation("fail", retryable=False, error="TextJob deadline passed")
+            return "expired"
+        except ExecutionFailed:
+            # Do not include prompts, tokens, raw responses or exception text.
+            operation("fail", retryable=True, error="Local text generation failed")
+            return "failed"
+        # Completion errors are uncertain; do not issue a second terminal write.
+        receipt = operation("complete", result=result)
+        if receipt.get("id") != job_id or receipt.get("status") != "DONE":
+            raise LeaseLost("TextJob completion not confirmed")
+        return "done"
