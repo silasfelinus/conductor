@@ -136,8 +136,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Generate text-only pitches and persist selection/comments"
-    status: review
-    updated: '2026-12-12T10:29:27.471Z'
+    status: ready
+    updated: '2026-12-12T11:05:00.640Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
@@ -161,9 +161,8 @@ tasks:
       silasfelinus/kind_robots#7201 merged as 326c066f64872ae533897dc2ef6b3dd21bb1ec47. The local pitch claim guard passed all nine workflows. Shared scheduler execution, active-job revocation and authorized integration verification remain.
 
       Partial t-006 on Kind Robots worker/daily-dream-studio-t006-relay-9a3c7b (f35c8132). Server-key-only opt-in local pitch reconciliation API; receipt replay, provider-specific completion, active TextJob heartbeat and completion revocation, claim eligibility CAS and deferred-job backoff. Existing shared scheduler must call the route after verified deployment opt-in; no live worker activation, GPU access, or generation. Regression assertions added. Scheduler integration and live execution remain; return to ready after green merge.
-    owner: worker
-    claimed_by: ddstudio-t006-relay-20261212T1028Z-9a3c7b
-    claimed_at: '2026-12-12T10:27:37.257Z'
+
+      Kind Robots #7204 merged as d024e46f6f5bca375368b1d7e71fcc41972978a8. The opt-in local pitch reconciliation and active-job revocation passed all eleven workflows. Verified scheduler integration remains.
   - id: t-007
     milestone: m2
     title: "Materialize selected or direct linked catalog resources and enqueue art"
