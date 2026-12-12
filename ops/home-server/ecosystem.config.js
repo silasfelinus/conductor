@@ -191,6 +191,9 @@ module.exports = {
       env: {
         KR_RELAY_TOKEN: process.env.KR_RELAY_TOKEN || '',
         KR_RELAY_USER_ID: process.env.KR_RELAY_USER_ID || '',
+        // Shared GPU text scheduler (text-generation t-017/t-021). Off unless
+        // the owner sets KR_TEXT_JOBS_ENABLED=1; empty keeps the relay art-only.
+        KR_TEXT_JOBS_ENABLED: process.env.KR_TEXT_JOBS_ENABLED || '',
         // Reuse the running ComfyUI's input directory: no second worker,
         // API token, or daemon is required for VACE motion pilots.
         KR_VACE_INPUT_DIR: process.env.KR_VACE_INPUT_DIR || `${COMFY_DIR}/input`,
