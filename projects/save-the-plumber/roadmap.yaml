@@ -46,6 +46,13 @@ notes_from_silas: |
   released by resolve_deps when t-025 is done. Do not resume level, Maker or
   world-integration work before then unless Silas lifts the hold. Resume
   handoff: kind_robots#4873 comment of 2026-12-11.
+  2026-12-11 PT, latest owner direction (supersedes the temporary hold above):
+  It is fine to start other worlds, but prioritize roadmap closure and avoid
+  excessive spreading out or feature creep. While PRs are in review or work
+  is blocked, advance independent future tasks. World 4 remains the preferred
+  focus, not a hard gate on later worlds. Keep animation t-025/t-026 open until
+  complete; final campaign acceptance still depends on both. Remove only the
+  temporary animation hold edges, not genuine task prerequisites.
 # Playtest-readiness requirements: docs/agents/main-game-standard.md (project acceptance ownership).
 milestones:
   - id: m1
@@ -701,7 +708,7 @@ tasks:
     claimed_at: '2026-12-12T00:21:00Z'
   - id: t-027
     title: "Save the Plumber Maker: playable level editor, saves, sharing, ratings, Mario Maker and Geometry Dash parity"
-    status: waiting
+    status: ready
     updated: '''2026-12-11T12:30:00Z'''
     stakes: reversible
     passes: 0
@@ -779,7 +786,7 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    depends_on: [t-025]
+    depends_on: []
   - id: t-030
     milestone: m2
     title: "Add one water-traversal fixture that runs every heroine and the speed-route pilot through Tidecoat swimming"
@@ -1042,8 +1049,8 @@ tasks:
   - id: t-048
     milestone: m6
     title: "Gen-2 4-1: Parade Street"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
     note: |-
@@ -1098,8 +1105,8 @@ tasks:
   - id: t-049
     milestone: m6
     title: "Gen-2 4-2: Strongman Alley"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
     note: |-
@@ -1144,8 +1151,8 @@ tasks:
   - id: t-050
     milestone: m6
     title: "Gen-2 4-3: Cottongear Coaster"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
     note: |-
@@ -1176,8 +1183,8 @@ tasks:
   - id: t-051
     milestone: m6
     title: "Gen-2 4-h: Mirror Ticket Hall"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
     note: |-
@@ -1200,8 +1207,8 @@ tasks:
   - id: t-052
     milestone: m6
     title: "Gen-2 4-c: Cobalt Chapel"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
     note: |-
@@ -1224,8 +1231,8 @@ tasks:
   - id: t-053
     milestone: m6
     title: "Gen-2 4-f: Calliope Keep"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
     note: |-
@@ -1245,8 +1252,8 @@ tasks:
   - id: t-054
     milestone: m6
     title: "Gen-2 4-4: Big Top Rigging"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
     note: |-
@@ -1266,8 +1273,8 @@ tasks:
   - id: t-055
     milestone: m6
     title: "Gen-2 4-castle: Clocktop Big Wheel"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
     note: |-
@@ -1302,8 +1309,8 @@ tasks:
   - id: t-057
     milestone: m6
     title: "Gen-2 5-1: Ropeway Home"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
     note: |-
@@ -1322,8 +1329,8 @@ tasks:
   - id: t-058
     milestone: m6
     title: "Gen-2 5-2: Windmill Platform"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1342,8 +1349,8 @@ tasks:
   - id: t-059
     milestone: m6
     title: "Gen-2 5-h: The Becalmed Inn"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1362,8 +1369,8 @@ tasks:
   - id: t-060
     milestone: m6
     title: "Gen-2 5-3: Airship Sorting Yard"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1382,8 +1389,8 @@ tasks:
   - id: t-061
     milestone: m6
     title: "Gen-2 5-f: Gondola Keep"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1402,8 +1409,8 @@ tasks:
   - id: t-062
     milestone: m6
     title: "Gen-2 5-4: Lightning Rod Run"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1422,8 +1429,8 @@ tasks:
   - id: t-063
     milestone: m6
     title: "Gen-2 5-castle: Thunder Station"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1454,8 +1461,8 @@ tasks:
   - id: t-065
     milestone: m6
     title: "Gen-2 6-1: Silica Steps"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1474,8 +1481,8 @@ tasks:
   - id: t-066
     milestone: m6
     title: "Gen-2 6-2: Glowpipe Caverns"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1494,8 +1501,8 @@ tasks:
   - id: t-067
     milestone: m6
     title: "Gen-2 6-c: Rose Chapel"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
     note: |-
@@ -1518,8 +1525,8 @@ tasks:
   - id: t-068
     milestone: m6
     title: "Gen-2 6-h: Hall of Hums"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1538,8 +1545,8 @@ tasks:
   - id: t-069
     milestone: m6
     title: "Gen-2 6-3: Echo Sluice"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1558,8 +1565,8 @@ tasks:
   - id: t-070
     milestone: m6
     title: "Gen-2 6-f: Quartz Keep"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1578,8 +1585,8 @@ tasks:
   - id: t-071
     milestone: m6
     title: "Gen-2 6-4: The Long Drop"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1598,8 +1605,8 @@ tasks:
   - id: t-072
     milestone: m6
     title: "Gen-2 6-castle: The Geode Filter"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1630,8 +1637,8 @@ tasks:
   - id: t-074
     milestone: m6
     title: "Gen-2 7-1: Neon Tiles"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1650,8 +1657,8 @@ tasks:
   - id: t-075
     milestone: m6
     title: "Gen-2 7-2: Chimney Lantern Chase"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1670,8 +1677,8 @@ tasks:
   - id: t-076
     milestone: m6
     title: "Gen-2 7-3: Midnight Plumbing Bazaar"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1690,8 +1697,8 @@ tasks:
   - id: t-077
     milestone: m6
     title: "Gen-2 7-h: The Paper Lantern Teahouse"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1710,8 +1717,8 @@ tasks:
   - id: t-078
     milestone: m6
     title: "Gen-2 7-f: Pagoda Keep"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1730,8 +1737,8 @@ tasks:
   - id: t-079
     milestone: m6
     title: "Gen-2 7-4: Laundry Line Leap"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1750,8 +1757,8 @@ tasks:
   - id: t-080
     milestone: m6
     title: "Gen-2 7-castle: Market Clock Spire"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1782,8 +1789,8 @@ tasks:
   - id: t-082
     milestone: m6
     title: "Gen-2 8-1: Reservoir Assault"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1802,8 +1809,8 @@ tasks:
   - id: t-083
     milestone: m6
     title: "Gen-2 8-2: The Pump Archives"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1822,8 +1829,8 @@ tasks:
   - id: t-084
     milestone: m6
     title: "Gen-2 8-h: The Curator's Gallery"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1855,8 +1862,8 @@ tasks:
   - id: t-086
     milestone: m6
     title: "Gen-2 8-3: The Sky Siphon"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1875,8 +1882,8 @@ tasks:
   - id: t-087
     milestone: m6
     title: "Gen-2 8-castle: Valveheart"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
@@ -1907,8 +1914,8 @@ tasks:
   - id: t-089
     milestone: m6
     title: "Gen-2 sky-1: Lamplight Rapids"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-034, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020, t-034]
     passes: 0
     stakes: reversible
     note: |-
@@ -1937,8 +1944,8 @@ tasks:
   - id: t-090
     milestone: m6
     title: "Gen-2 sky-2: Orchard Updraft"
-    status: waiting
-    depends_on: [t-002, t-011, t-020, t-043, t-025]
+    status: ready
+    depends_on: [t-002, t-011, t-020, t-043]
     owner: null
     passes: 0
     stakes: reversible
