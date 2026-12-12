@@ -136,8 +136,8 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Generate text-only pitches and persist selection/comments"
-    status: review
-    updated: '2026-12-12T08:03:20.836Z'
+    status: ready
+    updated: '2026-12-12T08:23:26.807Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
@@ -157,9 +157,8 @@ tasks:
       silasfelinus/kind_robots#7184 merged as f53165f3179f20b50a874af2fcba99cbc0926db4. The canonical TextJob and trusted agent adapters merged after nine green workflows. Scheduler integration, stale job handling and authorized live verification remain.
 
       Partial t-006 on Kind Robots worker/daily-dream-studio-t006-claimguard-46d8aa (68d66cfa). Gate reserved Dream pitch TextJob claims on current owner, local route, output round, live parent lease, current reference/Facet ACL, exact reconstructed prompt and parent revision. Obsolete jobs cancel with redacted reason; temporary lease loss defers without attempts. Added pure key, payload and parent-state regressions. Shared scheduler execution, active-job revocation and live verification remain. Return to ready after green merge.
-    owner: worker
-    claimed_by: ddstudio-t006-claimguard-20261212T0801Z-46d8aa
-    claimed_at: '2026-12-12T08:00:46.813Z'
+
+      silasfelinus/kind_robots#7201 merged as 326c066f64872ae533897dc2ef6b3dd21bb1ec47. The local pitch claim guard passed all nine workflows. Shared scheduler execution, active-job revocation and authorized integration verification remain.
   - id: t-007
     milestone: m2
     title: "Materialize selected or direct linked catalog resources and enqueue art"
