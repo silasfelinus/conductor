@@ -120,11 +120,11 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Generate text-only pitches and persist selection/comments"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: ddstudio-t006-20261212T002401Z-c5e2
     claimed_at: '2026-12-12T00:24:01Z'
-    updated: '2026-12-12T00:24:01Z'
+    updated: '2026-12-12T00:26:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
@@ -134,6 +134,8 @@ tasks:
       Partial implementation on Kind Robots worker/daily-dream-studio-t006-225703-5e8b (408f8b7b): worker-only transactional pitch completion with live-lease CAS, assertDailyDreamLease, exact normalized output cardinality, next-round rows and replay receipt; owner regenerate/defer, persisted history/comments, store actions and documented agent/local pull protocol. Tests extended for CI; no local checkout or live execution. Keep Submit hidden until owner-scoped resolved Facet/reference context and actual worker execution are verified. Return to ready after merge, not done.
 
       silasfelinus/kind_robots#7177 merged as 532a64c1721dddde16b9568738bd2b1b74cb0558. Leased pitch completion, owner review and worker protocol merged after eleven green workflows. Resolved reference context, durable random selection and worker execution remain.
+
+      Partial t-006 on Kind Robots worker/daily-dream-studio-t006-context-c5e2 (2956b27a): resolve Facets/references against current owner access at claim, persist stable random IDs with lease CAS in existing JSON, fail closed on revoked selections, hide server metadata from owner API, and prohibit external-model disclosure in worker context. Regression tests added. No live execution, no schema migration. Actual trusted agent/local worker implementation and verification remain; return to ready after merge.
   - id: t-007
     milestone: m2
     title: "Materialize selected or direct linked catalog resources and enqueue art"
