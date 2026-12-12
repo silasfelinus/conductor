@@ -4,10 +4,8 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
-import pytest
-import yaml
-
 import record_animation_release as rar
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
