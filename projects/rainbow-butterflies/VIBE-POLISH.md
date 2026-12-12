@@ -37,10 +37,10 @@ update its row and the log, and note any studio keeper that is ready to wire in.
 | backrooms | 4 | done (PR 68) | six polite uncanny events while walking | none yet |
 | pigeon | 4 | done (PR 69) | reply now answers the note first (cost, trust, kids, how, help, hello, coo) | none yet |
 | telegraph | 4 | done (PR 69) | operator challenge: NET, SOS, AMI, with fact telegrams and a certificate | none yet |
-| cyberpunk | 4 | **next** | a real failure state in the hack | none yet |
-| artistic | 4 | **next** | placard built from what the reader painted | none yet |
-| documentary | 4 | queued | darkening sky plus synth crickets | art: documentary-dusk |
-| infomercial | 4 | queued | drag the net dome over the bed | none yet |
+| cyberpunk | 4 | done (PR 70) | trace meter; third miss traces you, shards re-encrypt, jack back in | none yet |
+| artistic | 4 | done (PR 70) | placard written from the painting's colours, brushes and marks | none yet |
+| documentary | 4 | **next** | darkening sky plus synth crickets | art: documentary-dusk |
+| infomercial | 4 | **next** | drag the net dome over the bed | none yet |
 | corporate | 4 | queued | speaker notes that call bingo words | none yet |
 | zen | 4 | queued | synth chimes and draggable stones | art: zen-garden |
 | quiz-show | 4 | queued | shuffle answer order each round | none yet |
@@ -92,3 +92,5 @@ classic and ransom now have optional synth sound.
   backrooms gained six polite uncanny events while walking (Rainbow PR 68). Next: pigeon and telegraph.
 - 2026-12-12T18:45Z: pass 7. Pigeon's reply now answers what the reader wrote before the facts; telegraph gained a
   three-word operator challenge (NET, SOS, AMI) with letter cards and a certificate (Rainbow PR 69). Next: cyberpunk and artistic.
+- 2026-12-12T21:40Z: pass 8. Cyberpunk gained a real failure state (trace meter, third miss re-encrypts the shards);
+  artistic's placard is now written from what was painted (Rainbow PR 70). Next: documentary and infomercial.
