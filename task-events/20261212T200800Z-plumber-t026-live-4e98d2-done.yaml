@@ -1,0 +1,11 @@
+version: 1
+project: save-the-plumber
+task: t-026
+operation: done
+session: 20261212T200800Z-plumber-t026-live-4e98d2
+updated: '2026-12-12T20:10:42.336Z'
+verify_pr: silasfelinus/kind_robots#7216
+note: >-
+  Full original acceptance is satisfied by merged kind_robots#7073 (four reviewed cutscenes), kind_robots#7215 (reviewed WAN title performance, jobs 82902/82903 and ArtImages 289200/289201) and kind_robots#7216 (landscape crop, merge 317f5e4c). Independently confirmed the last PR merged and all exact-head workflows passed. Recovered the prior worker's explicit final production Playwright receipt from task-events/20261212T1750Z-save-the-plumber-t-026-done-pr7216.yaml: at 844x390 and 667x375 the real title video was muted, playing, readyState 4, CSS object-position 50% 12%, with face and wrench fully in frame; 390x844 and 1280x800 had one video, zero horizontal overflow and no animated SVG. Earlier production receipt verifies tablet and reduced-motion still. The wrench recolor caveat is documented and not a blocking defect. The prior done event failed solely because its closed source issue reference was parsed as a PR. The separate live verification harness PR 7218 adds repeatable QA, not an unmet original scope dependency. No public launch claimed.
+learning: >-
+  Record source issue numbers as issue URLs or bare issue numbers rather than repository-number shorthand in done notes, because the task-event parser treats shorthand as PRs. Verify landscape video crop on live devices.
