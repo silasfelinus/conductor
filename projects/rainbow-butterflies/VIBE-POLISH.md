@@ -31,10 +31,10 @@ update its row and the log, and note any studio keeper that is ready to wire in.
 | maximalist | 3 → 4 | done pass 3 (Rainbow PR 65) | optional: chant sound at level 9 | none yet |
 | sappy | 4 | done (PR 66) | dedication tag with copyable words; original lullaby music box | none yet |
 | rude | 4 | done (PR 66) | keyword-matched roasts; excuses fall out in shredder strips | none yet |
-| kawaii | 4 | **next** | star-tap ULTRA form | none yet |
-| punk | 4 | **next** | a payoff when the wall fills | none yet |
-| minimalist | 4 | queued | keep minimal; one quiet reveal | none yet |
-| backrooms | 4 | queued | a few uncanny random events | none yet |
+| kawaii | 4 | done (PR 67) | Star Tap Bedtime in ULTRA form: tuck in six friends | none yet |
+| punk | 4 | done (PR 67) | wall coverage meter; gig flyer payoff at 100% | none yet |
+| minimalist | 4 | **next** | keep minimal; one quiet reveal | none yet |
+| backrooms | 4 | **next** | a few uncanny random events | none yet |
 | pigeon | 4 | queued | tailored reply to what the reader writes | none yet |
 | telegraph | 4 | queued | guided "send NET" challenge | none yet |
 | cyberpunk | 4 | queued | a real failure state in the hack | none yet |
@@ -85,3 +85,6 @@ classic and ransom now have optional synth sound.
   music box playing an original lullaby; rude now matches typed excuses to fitting roasts and shows each excuse
   falling out of the shredder in strips (Rainbow PR 66). Polish PRs now merge on a green run without asking.
   Next: kawaii and punk.
+- 2026-12-12T12:35Z: pass 5. Kawaii's ULTRA form gained Star Tap Bedtime (tap a star over each of six friends to
+  shoo the mosquito and tuck them in); punk's wall gained a coverage meter and a gig flyer payoff when full
+  (Rainbow PR 67). Silas restated in the vibe thread that green PRs always merge. Next: minimalist and backrooms.
