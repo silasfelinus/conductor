@@ -1,0 +1,57 @@
+name: Rainbow Homepage Styler
+
+# Processes members' "restyle my page" notes from the Kind Robots queue.
+# Rule-based: no model API is called, so scheduled runs spend no API credits.
+# Uses only RAINBOW_PAGE_WORKER_TOKEN, which Kind Robots accepts for the
+# homepage queue and nothing else. See projects/rainbow-butterflies/HOMEPAGE-STYLER.md.
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      max_notes:
+        description: "Most notes to process in this run"
+        required: false
+        default: "25"
+      dry_run:
+        description: "Plan only; leases expire and notes return to the queue"
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: rainbow-homepage-styler
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  style:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KR_BASE_URL: https://kindrobots.org
+    steps:
+      - name: Check out the styler
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts
+            tests
+          sparse-checkout-cone-mode: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Process waiting notes
+        env:
+          RAINBOW_PAGE_WORKER_TOKEN: ${{ secrets.RAINBOW_PAGE_WORKER_TOKEN }}
+          MAX_NOTES: ${{ inputs.max_notes || '25' }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          case "$MAX_NOTES" in ''|*[!0-9]*) MAX_NOTES=25 ;; esac
+          python scripts/rainbow_homepage_styler.py run --max-notes "$MAX_NOTES" $DRY_RUN
