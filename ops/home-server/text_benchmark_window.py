@@ -284,8 +284,7 @@ class WindowHost(h.LiveHost):
         self.bench_python, self.bench_dir = str(bench_python), str(bench_dir)
         self.yaml_path, self.log_path = str(yaml_path), Path(log_path)
         self.bench = None
-        self.pm2 = (os.environ.get("KR_PM2_CMD") or shutil.which("pm2") or shutil.which("pm2.cmd")
-                    or "pm2")
+        self.pm2 = pm2_executable(os.environ.get("KR_PM2_CMD"))
 
     def _pm2(self, *args):
         return subprocess.run([self.pm2, *args], capture_output=True, text=True, timeout=120).returncode
@@ -338,6 +337,19 @@ class WindowHost(h.LiveHost):
             # Only the isolated backend runs llama-server on this host.
             subprocess.run(["taskkill", "/F", "/IM", "llama-server.exe"], capture_output=True, timeout=60)
         return exited and not port_open(8190) and not port_open(LLAMA_PORT)
+
+
+def pm2_executable(configured=None, which=shutil.which):
+    """A CreateProcess-runnable pm2: npm's .ps1 and extensionless shims are not (WinError 193)."""
+    candidates = [configured, which("pm2.cmd"), which("pm2")]
+    for candidate in filter(None, candidates):
+        path = Path(candidate)
+        if path.suffix.lower() in (".cmd", ".exe", ".bat"):
+            return str(path)
+        sibling = path.with_suffix(".cmd")
+        if sibling.is_file():
+            return str(sibling)
+    return "pm2.cmd"
 
 
 def relay_token_from_user_env():
