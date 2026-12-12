@@ -34,7 +34,7 @@ Faults live only in the harness (`drill_worker.py` flags and stub directives), n
 
 Text waits for an art boundary unless a deadline forces it: the urgent jobs jumped the queue, while normal jobs waited for art idle or the starvation quantum. This is the designed behaviour (GPU-SCHEDULER.md).
 
-### Fault phase
+### Fault phase (run 142158, with kind_robots#7214: 15/15 pass)
 
 | Fault | Expected | Result |
 | --- | --- | --- |
@@ -48,11 +48,11 @@ Text waits for an art boundary unless a deadline forces it: the urgent jobs jump
 | Lost `complete` response (server got it) | DONE once, single generation | PASS |
 | Forged lease token | refused (HTTP 400) | PASS |
 | Lost completion, after the real 5-minute lease | DONE on attempt 2 by a new worker | PASS |
-| Worker restart, after the real 5-minute lease | DONE on attempt 2 by a new worker | RESULT_RESTART |
-| Paused lane, job passes its deadline | FAILED by the reaper, never generated | RESULT_DEADLINE |
+| Worker restart, after the real 5-minute lease | DONE on attempt 2 by a new worker | PASS |
+| Paused lane, job passes its deadline | FAILED by the reaper, never generated | PASS (`attempts 0`, 0 generations) |
 | Stuck jobs | none CLAIMED past their lease | PASS |
 
-**Defect found and fixed:** the reaper ran only inside `claimTextJob`, and a paused lane skips claiming. A job whose deadline passed during a pause therefore stayed PENDING (`attempts 0`) until the next claim. It could never run late, because the claim filter excludes past-deadline rows, but the queue showed it stale. Fixed in kind_robots#7214: summary and paused polls now reap too.
+**Defect found and fixed:** the reaper ran only inside `claimTextJob`, and a paused lane skips claiming. A job whose deadline passed during a pause therefore stayed PENDING (`attempts 0`) until the next claim. It could never run late, because the claim filter excludes past-deadline rows, but the queue showed it stale. Fixed in kind_robots#7214: summary and paused polls now reap too. The first run (140629) recorded `PENDING, attempts 0`; the rerun with the fix recorded `FAILED`.
 
 **Harness bug found and fixed:** the first restart drill gave the crash job `[slow:20]`. The executor's 15 s stream I/O timeout correctly failed the recovered attempt. The drill now uses `[slow:6]`, which still kills the worker mid-generation.
 
@@ -87,4 +87,4 @@ The receipt `t021-mixed-<stamp>.json` holds aggregates only (no prompts or outpu
 
 Activation and rollback are in GPU-SCHEDULER.md, "Activation (owner step)". The mixed run needs `KR_TEXT_JOBS_ENABLED=1` in place before it will start.
 
-Host receipt: HOST_RESULT
+Host receipt: pending the owner's Ferngrotto run.
