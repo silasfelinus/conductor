@@ -66,8 +66,8 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Share compact resource prompt composition with existing art generator"
-    status: review
-    updated: '2026-12-12T05:10:01.450Z'
+    status: ready
+    updated: '2026-12-12T05:42:59.785Z'
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -103,9 +103,8 @@ tasks:
       silasfelinus/kind_robots#7189 merged as 34d2ac3da02d83b136c12a4b2cb02211fa0eada4. Fixed Facet privacy and compact budgets passed all fifteen workflows. Random-reference revocation on retry and live integration remain unverified.
 
       Partial slice on Kind Robots branch worker/daily-dream-studio-t003-retry-fb9e62, commit a7966f91e460f2f40b23899ccf70158848cd505b. Revalidate server-stored random picks against original owner access and maturity at relay claim, including retry claims; reject changed or missing sources and preserve visibility restrictions. Added pure matching regression and claim contract assertion. CI pending; live integration remains. Return to ready after green merge, not done.
-    owner: worker
-    claimed_by: ddstudio-t003-retry-20261212T0506Z-fb9e62
-    claimed_at: '2026-12-12T05:05:52.970Z'
+
+      Kind Robots #7194 merged as 13c45038fc5123534488a812d4cf1b0e6d7a4d8c after all fourteen workflows passed. Randomized reference revalidation at relay claim is in main. Live ACL and retry integration verification remains.
   - id: t-004
     milestone: m2
     title: "Implement durable member request, output, pitch and batch state"
