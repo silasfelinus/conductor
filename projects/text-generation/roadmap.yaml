@@ -365,7 +365,8 @@ tasks:
 - id: t-016
   milestone: m5
   title: Add durable TextJob contract and provider adapters
-  status: ready
+  status: claimed
+  owner: worker
   passes: 0
   stakes: reversible
   gate_human: false
@@ -382,7 +383,9 @@ tasks:
     silasfelinus/kind_robots#7190 merged as 76e147537d29684a8ca0680b0c161f5eb773c704. The pinned offline Comfy adapter passed all nine workflows after the TypeScript test repair. Host fixture validation and relay integration remain.
   acceptance: >-
     Additive private durable storage and authorized API; priority, deadline, not-before, model/provider, attempt, claim lease, heartbeat, cancellation, retry, result and provenance. Reuse text provider normalization; Ollama and Comfy adapters, local-only default; no implicit cloud cost.
-  updated: '2026-12-12T03:21:58.447Z'
+  updated: '2026-12-12T04:53:33Z'
+  claimed_by: 20261212T045333Z-text-generation-t016-relay-7dbe21
+  claimed_at: '2026-12-12T04:53:33Z'
 
 - id: t-017
   milestone: m5
