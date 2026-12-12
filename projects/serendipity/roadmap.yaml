@@ -184,11 +184,11 @@ tasks:
 - id: t-021
   milestone: m9
   title: "Package Windows installer and Ferngrotto PM2 setup"
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261212T222246Z-serendipity-t021-pm2-9fa2c7
   claimed_at: '2026-12-12T22:22:46Z'
-  updated: '2026-12-12T22:22:46Z'
+  updated: '2026-12-12T22:24:57Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -204,6 +204,8 @@ tasks:
     Voice branch worker/serendipity-t021-package-a9c61f commit 51aa497cd5c5bfe2545eaea3ad85fdcda19c2010 adds versioned win-x64 installer ZIP assembly, commit/SDK manifest, per-file and ZIP SHA-256, extracted-package install smoke and Actions artifact upload. No release publication or host changes. Partial t-021; scoped PM2 cutover and logon recovery remain. Return ready after green merge.
 
     Voice #42 merged as 5fb2f6dedb4ec5113cc327800eb0b6549c02932a. Windows desktop build/package/install tests and Windows/Linux runtime CI all passed. Actions artifact 16638333454 exists (46 MB, not expired); no public release or host installation. Partial t-021; scoped PM2 and logon recovery remain.
+
+    Voice PR #43 head 00f6361a65cac5b709c8aaa19cf9e4bf06130c6b delivers scoped PM2 cutover, explicit one-instance config, loopback and neighbor verification, credential presence-only validation, optional idempotent logon recovery and rollback documentation. No host changes or tunnel stop. Residual PM2 daemon-crash race documented. Final offline t-021 scope after installer #42; Windows CI pending, actual Ferngrotto installation/logon verification belongs to t-022.
 
 - id: t-022
   milestone: m9
