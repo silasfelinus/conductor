@@ -66,11 +66,11 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Share compact resource prompt composition with existing art generator"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: ddstudio-t003-20261212T012401Z-d8c4
     claimed_at: '2026-12-12T01:24:01Z'
-    updated: '2026-12-12T01:24:01Z'
+    updated: '2026-12-12T01:26:21Z'
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -92,6 +92,8 @@ tasks:
       Partial t-003 implementation on Kind Robots worker/daily-dream-studio-t003-225242-93a7 (8eaeb994): allocate a single engine-specific compact reference budget across rolled/fixed placeholders and selected Facets, carry the remaining Facet budget through enqueue and selection updates, and extend compact prompt regression contracts. CI pending; no local checkout, database or live verification. Enqueue-time authorized provenance and private/mature fixed reference support remain; return to ready after merge.
 
       silasfelinus/kind_robots#7176 merged as 8a76003021fd35da9059001b7e540b2df9428b08. The shared compact reference and Facet budget merged after green CI. Durable reference provenance and private or mature fixed reference support remain.
+
+      Partial t-003 on Kind Robots worker/daily-dream-studio-t003-provenance-d8c4 (dfb0cca4): carry reference IDs and template from batch planning, re-resolve current authorized pools at enqueue, reconstruct canonical prompt, recompute combined budget, verify rolled LoRAs attached, force private output for private picks, persist server-derived ArtJob provenance. Fixed typed tokens now honor current ACL and maturity; graphical picker remains public-safe. CI pending. Remaining scoped graphical picker, actual checkpoint family verification and integration/security coverage. Return to ready after merge.
   - id: t-004
     milestone: m2
     title: "Implement durable member request, output, pitch and batch state"
