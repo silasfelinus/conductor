@@ -2590,7 +2590,7 @@ tasks:
     status: ready
     passes: 0
     stakes: reversible
-    updated: '2026-12-12T11:51:26Z'
+    updated: '2026-12-12T21:07:24Z'
     note: |-
       Replace the code-drawn Zuzu with a painted, many-frame atlas (CAMPAIGN-BLUEPRINT.md action list: idle 6, walk 8, jump 3, fall 2, attack 5, throw 4, crouch 2, hit 4, poncho-loss 6, death 8) using white-ground key poses plus WAN first/last-frame clips (GEN2-STANDARD.md section 6; the zuzu-pinball T019 croc recipe). Canon guardrails: koala, stern, kasa, rust poncho with orange zigzag, katana hilt over the RIGHT shoulder; never mirror a frame that flips the katana.
 
@@ -2623,6 +2623,14 @@ tasks:
       facings, and a single-katana cut retry. Next: merge #7206 when green; once CLIPS-2
       renders, review, pack the poncho-off atlases (add a poncho argument to hero()) and cut;
       then wire enemy atlases via foeArt.ts from the approved foe loops and keys.
+
+      2026-12-12 PT: CLIPS-2 reviewed (GHOST-TRAIL-GEN2-REVIEW.yaml clips_2_review): 5
+      approved, both cuts rejected (blade drawn while a second hilt stays on his back). KR
+      #7223 registers the ten poncho-off atlases (idle, walk, jump, fall, throw, both
+      facings), so all movement art for both costumes is painted. Cut stays code-drawn. Next:
+      GHOST-TRAIL-GEN2-KEYS-4 removes the sword from the four clean idle keys, KEYS-5 poses
+      cut ready/slash from the approved sword-free keys, then CLIPS-3 animates the cut.
+      Crouch/hit/poncho-loss/death are not used at runtime.
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
