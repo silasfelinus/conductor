@@ -2590,7 +2590,7 @@ tasks:
     status: ready
     passes: 0
     stakes: reversible
-    updated: '2026-12-11T21:17:11+00:00'
+    updated: '2026-12-12T11:51:26Z'
     note: |-
       Replace the code-drawn Zuzu with a painted, many-frame atlas (CAMPAIGN-BLUEPRINT.md action list: idle 6, walk 8, jump 3, fall 2, attack 5, throw 4, crouch 2, hit 4, poncho-loss 6, death 8) using white-ground key poses plus WAN first/last-frame clips (GEN2-STANDARD.md section 6; the zuzu-pinball T019 croc recipe). Canon guardrails: koala, stern, kasa, rust poncho with orange zigzag, katana hilt over the RIGHT shoulder; never mirror a frame that flips the katana.
 
@@ -2607,6 +2607,22 @@ tasks:
       KR worker/kr-arcade-t162-pose-contract-98c4f7e2 at d2a30d176a66129924410a867ed73ac17ca77741 extends ZuzuPose and the minimum-frame atlas contract for crouch, hit, poncho-loss and death, with clamped one-shot progress and exact-facing/poncho tests. Partial scope: no unreviewed atlas registration. Auto Art Generate run 48778816528 confirmed submission of 26 WAN ArtJobs 82546–82571 and 32 Kontext ArtJobs 82572–82603; scheduled run 48805045179 still reported all pending at 14:51Z. Latest committed ledgers have no ArtImage IDs. Sandbox cannot resolve the media host, KR_API_TOKEN absent; no resubmissions. Actual clip review, packing, enemy atlas wiring, CLIPS-2 and runtime transition integration still required.
 
       Kind Robots #7173 merged as 75bb859a3d9cd38d60409d85691b91348e671a9a after all 12 latest-head workflows passed. The one-shot hero atlas pose contract is in main. Reviewed art delivery and atlas registration remain. Partial t-162.
+
+      2026-12-12 PT: all 58 CLIPS-1/KEYS-3 ArtJobs are DONE. Every clip frame and key was
+      reviewed (art/GHOST-TRAIL-GEN2-REVIEW.yaml clips_1_review, keys_3_review). KR #7206
+      (branch claude/dreamy-euler-o9c6xy, head 3bbf272a) registers the first ten
+      VERIFIED_HERO_ATLASES: poncho-on idle 6, walk 8, jump 3 and fall 2 (airborne-only
+      frames), ground throw 4. Each facing comes from its own clip, never mirrored. White
+      ground and shadow are keyed out, cells are 160x144 with the foot pivot at (80, 138), and
+      scale 0.25 gives the 30 px hero. Idle runs at tick/10 and jump/fall at tick/8. A new
+      test checks every registered file. Seen in play in Chromium at 390x844 and 1440x900, on-
+      model. Still code-drawn: cut (all 8 KEYS-3 cut keys drew a second sword or an empty
+      paw), airborne throw, crouch/hit/poncho-loss/death (not drawn at runtime yet), and every
+      poncho-off action. art/GHOST-TRAIL-GEN2-CLIPS-2.yaml (auto_submit, 7 WAN clips,
+      preflight clean) targets right exposed walk, exposed jump/fall and throw in both
+      facings, and a single-katana cut retry. Next: merge #7206 when green; once CLIPS-2
+      renders, review, pack the poncho-off atlases (add a poncho argument to hero()) and cut;
+      then wire enemy atlases via foeArt.ts from the approved foe loops and keys.
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
@@ -3024,10 +3040,27 @@ tasks:
     passes: 0
     stakes: reversible
     depends_on: []
-    updated: '2026-12-11T20:48:00Z'
+    updated: '2026-12-12T11:51:26Z'
     note: |-
       Silas, 2026-12-11 PT, in session, after the readiness audit found 32 of 33 cabinets draw gameplay entirely in code: "yes actually on doing art, it'll only take 30 -60 minutes to generate". Extends his 2026-11-25 PT direction (t-191) that painted art replace every canvas-drawn slot. Scope: every catalog cabinet except Superkate's Spectrum (already painted) and Zuzu: Ghost Trail (t-162). Per cabinet, 1-3 playfield backdrops plus player, main foes/obstacles and key pickups on white ground keyed by utils/arcade/paintedArt.ts, drawn through drawPainted with the existing code-drawn art as fallback; presentation only, no gameplay, hitbox, timing or RNG change. Ledgers: projects/kr-arcade/art/CABINET-PAINTED-{A,B,C,D}.yaml. Done when renders are delivered, reviewed, wired, and each cabinet is screenshot-checked in play at phone and desktop widths.
 
       2026-12-11 PT status: all 252 requests submitted by hand (consume_art_requests_to_media.py --live --submit-only; never re-submit) and by 15:00Z every ArtJob was DONE. Groups B and D (128) are delivered at /images/arcade/<cabinet>/<name>.webp (GET 200; HEAD returns 404 there, always use GET). Groups A and C (124) were DONE but still 404 at the arcade path: check whether media offload lagged or stalled (ArtImage imagePath null -> inline-image file route per reference notes) before re-delivering. KR draft PR #7171 (branch claude/modest-faraday-3ybxfg) holds all wiring for 31 cabinets via utils/arcade/paintedArt.ts drawPainted with code-drawn fallback, plus per-group manifest tests pinned to these ledgers; presentation only. Group D reviewed 29 renders (battery-maze, brick-bloom, burrow-buddy, part of gloom-invaders), none rejected. Remaining: rebase #7171 on main; fold paintedPixelSprite.ts and paintedSpriteBox.ts into paintedArt.ts with opaque-bounds trimming; download and review every render (reject text, wrong subject, non-white sprite ground); screenshot each cabinet in play at 390x844 and 1440x900 (serve /images locally from downloaded files) and tune framing; merge when green; then mark done and close m13.
 
       2026-12-11 PT connector checkpoint: KR #7171 remains draft. Commits 72126eec0, f6d6a641 and fd43b6ad consolidate paintedPixelSprite.ts and paintedSpriteBox.ts into paintedArt.ts, remove the old modules, migrate all A/B callsites and remove fixed growth padding (preserve health-dependent scale). CI queued/in progress at fd43b6ad; no merge. Main was already an ancestor at inspection. GET attempts to kindrobots.org and media.acrocatranch.com failed DNS (HTTP 000) in this sandbox, not evidence of a production 404. No duplicate submission or re-delivery. A/C offload diagnosis, actual render review and phone/desktop in-play screenshots remain required.
+
+      2026-12-12 PT: ROOT CAUSE of the A/B/C 404s found. All 252 ArtJobs are DONE and every
+      file is at its /images/arcade path, but groups A, B and C (191 ArtImages) were saved
+      isPublic false, as their ledgers say (is_public: false). The /images route gates by
+      ArtImage and answers 404 to signed-out players, so guests get the code-drawn fallback.
+      Group D was saved public and serves. All 252 renders were downloaded (A/B/C with the KR
+      token) and reviewed on contact sheets: 251 approved, 1 rejected (sink-suds pest-sponge
+      reads as a famous cartoon sponge; that pest keeps its code-drawn sprite; KR #7171 commit
+      730eb9d6 drops it). Record: art/CABINET-PAINTED-REVIEW.yaml with every ArtImage id. All
+      31 cabinets were played through the real cabinet fixture in headless Chromium with the
+      renders served locally, at 390x844 and 1440x900: painted art draws in play with no page
+      errors and no framing faults (Kind Pinball opens on its 3D table, so its painted 2D
+      table was not exercised). KR #7171 marked ready; every latest-head check at 730eb9d6
+      green. Remaining: merge #7171 (an auto-mode merge was refused pending owner approval)
+      and set isPublic true on the 190 approved A/B/C ArtImages (PATCH /api/art/image/{id};
+      ids in CABINET-PAINTED-REVIEW.yaml with public: false; the production write is waiting
+      on owner approval). Then mark A/B/C rows done, close t-192 and m13.
