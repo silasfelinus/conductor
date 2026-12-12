@@ -343,7 +343,7 @@ tasks:
 - id: t-016
   milestone: m5
   title: Add durable TextJob contract and provider adapters
-  status: claimed
+  status: review
   owner: worker
   passes: 0
   stakes: reversible
@@ -367,9 +367,11 @@ tasks:
     Branch worker/text-generation-t016-exec-e5b2c9 commit 0e5f2bf3764df58c3b0a5b9b633ff9031ded2587 delivers authenticated bounded HTTPS worker transport and loopback Ollama streaming executor with local-only requests, reasoning disabled, bounded output, model identity checks, explicit unload and empty residency verification. Fake HTTP regression tests. The benchmark (t-015 done) selects Ollama; actual Comfy executor and scheduler admission/VRAM recovery remain. No live consumer activation; return ready after green merge.
 
     Conductor #8738 merged as 216e9fe178b2970d20d0cee752fad57173527f37; all 19 latest-head jobs succeeded (four workflows). Verified relay_text_executor.py on main. Partial scope; Comfy executor and integration remain.
+
+    Branch worker/text-generation-t016-comfy-68cdaf commit 96fdab0aa6e5b1bf76872031e6295c304b5c5408 adds isolated Comfy executor using pinned node inputs, benchmark start/release settings, explicit local model inventory, prompt-ID correlation, terminal history, JSON validation, queue/port release checks and quarantine on ambiguous submission or interruption. Eight fake-engine tests. No live activation. Partial t-016; runtime integration and shared scheduler recovery remain.
   acceptance: >-
     Additive private durable storage and authorized API; priority, deadline, not-before, model/provider, attempt, claim lease, heartbeat, cancellation, retry, result and provenance. Reuse text provider normalization; Ollama and Comfy adapters, local-only default; no implicit cloud cost.
-  updated: '2026-12-12T11:15:52Z'
+  updated: '2026-12-12T11:17:21Z'
   claimed_by: 20261212T111552Z-text-generation-t016-comfy-68cdaf
   claimed_at: '2026-12-12T11:15:52Z'
 
