@@ -653,11 +653,11 @@ tasks:
     claimed_at: '2026-12-11T10:48:30Z'
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
-    status: ready
+    status: claimed
     stakes: reversible
     passes: 0
     source_issue: "silasfelinus/kind_robots#4081"
-    updated: '2026-12-12T14:55:00Z'
+    updated: '2026-12-12T20:07:34.027Z'
     note: |-
       FROM GITHUB ISSUE silasfelinus/kind_robots#4081 (https://github.com/silasfelinus/kind_robots/issues/4081), opened by @silasfelinus on 2026-10-23. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#4081`) so it closes on merge; the bridge closes it otherwise once this task is done.
 
@@ -713,6 +713,9 @@ tasks:
       Partial t-026 (2026-12-12 PT): GEN2-TITLE-MOTION-1 rendered and reviewed. WAN jobs 82902 -> ArtImage 289200 (outbound) and 82903 -> 289201 (return), both DONE, 832x480, 33 frames each. Frame review: KEEP both; Pip on model (face, hands, goggles, scarf, overalls, boots planted), garden static, no duplicated limbs or wrench; seam deltas 5.2/6.0 mean RGB vs typical in-clip step 3.9-5.6. Caveat inherited from 289146: wrench recolors silver to brass. Exported with scripts/export_plumber_title.py (58 frames; WebM 503 KB, MP4 623 KB, poster 81 KB) and delivered in silasfelinus/kind_robots#7215 (head eb4eb1e3) with a reviewed hash-pinned manifest and PLUMBER_TITLE_PERFORMANCE enabled. verifySavePlumberCinematics passes; Chromium decoded the WebM at 390x844, 844x390 and 1280x800. Remaining: merge, production deploy and full-page device check. Return ready, not done.
 
       Partial t-026 (2026-12-12 PT): silasfelinus/kind_robots#7215 merged by Silas as 546edcb0e59c78d83df2b8c993cb705aa7bdf690 from exact head eb4eb1e36593b994383df7d158e146dcad54f366; all latest-head checks succeeded (optional Prettier autofix skipped). Production serves /save-the-plumber/cinematics/title-performance.{json,webm,mp4,webp} (200, sizes match manifest). Production Playwright check of /play/save-the-plumber at 390x844, 844x390, 820x1180 and 1280x800: one muted playsinline WebM loop playing (readyState 4, 832 wide), no animated SVG, no horizontal overflow; reduced motion shows the poster with no video. Defect found: at 844x390 the centered cover crop cut off Pip's head and wrench. Fix in silasfelinus/kind_robots#7216 (head 13d80c544a08e1aed780d19969a4a9f1cdc94918) anchors only the title clip at center 12% in short landscape; verified by injecting the crop into production at 844x390, 667x375 and 932x430. All 18 latest-head checks succeeded; the merge was not run because this session's merge permission was denied, so it awaits merge. After it merges and deploys, re-check phone landscape and then t-026 can close.
+    owner: worker
+    claimed_by: 20261212T200800Z-plumber-t026-live-4e98d2
+    claimed_at: '2026-12-12T20:07:34.027Z'
   - id: t-027
     title: "Save the Plumber Maker: playable level editor, saves, sharing, ratings, Mario Maker and Geometry Dash parity"
     status: ready
