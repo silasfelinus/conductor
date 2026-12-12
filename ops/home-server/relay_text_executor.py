@@ -1,0 +1,211 @@
+"""Bounded, private TextJob transport and default Ollama executor.
+
+The scheduler must own exclusive GPU admission before invoking the executor.
+This module does not register a worker, run a loop, or start an engine.
+"""
+
+import json
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+from relay_text_job import Cancelled, DeadlineExpired, ExecutionFailed, LeaseLost
+
+OLLAMA = "http://127.0.0.1:11434"
+MAX_BODY = 4 * 1024 * 1024
+MAX_TEXT = 400_000
+IO_TIMEOUT = 15
+GENERATION_TIMEOUT = 600
+
+
+class UnsafeEngineState(RuntimeError):
+    """The scheduler must quarantine ownership, not resume art."""
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _opener():
+    return urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+
+
+def _request(url, body=None, token=None):
+    headers = {"Content-Type": "application/json"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    data = None if body is None else json.dumps(body).encode("utf-8")
+    return urllib.request.Request(url, data=data, headers=headers)
+
+
+def _read_json(response):
+    raw = response.read(MAX_BODY + 1)
+    if len(raw) > MAX_BODY:
+        raise ValueError("Text response exceeded bound")
+    value = json.loads(raw)
+    if not isinstance(value, dict):
+        raise ValueError("Invalid text response")
+    return value
+
+
+def make_worker_post(base_url, token, opener=None):
+    """Use the configured Kind Robots HTTPS origin, never a job-supplied URL."""
+    parsed = urllib.parse.urlsplit(base_url)
+    if (parsed.scheme != "https" or not parsed.hostname or parsed.username
+            or parsed.password or parsed.query or parsed.fragment
+            or parsed.path not in ("", "/")):
+        raise ValueError("Trusted HTTPS API origin required")
+    if not isinstance(token, str) or not token.strip() or any(c.isspace() for c in token):
+        raise ValueError("Worker credential required")
+    endpoint = base_url.rstrip("/") + "/api/text-jobs/worker"
+    client = opener or _opener()
+
+    def post(body):
+        try:
+            with client.open(_request(endpoint, body, token), timeout=IO_TIMEOUT) as response:
+                return response.status, _read_json(response)
+        except urllib.error.HTTPError as error:
+            # Do not reflect server payloads (may contain private request data).
+            error.close()
+            return error.code, {}
+    return post
+
+
+def _model_matches(requested, actual):
+    return actual == requested or (":" not in requested and actual == requested + ":latest")
+
+
+def _count(value):
+    return value if type(value) is int and value >= 0 else None
+
+
+class OllamaExecutor:
+    """Execute a claimed job with no cloud fallback and verified model unload.
+
+    A socket timeout is a failed attempt, not permission to resume the GPU.
+    Failure to verify an empty Ollama model list raises UnsafeEngineState.
+    The scheduler must additionally verify VRAM recovery before admitting art.
+    """
+
+    def __init__(self, opener=None, clock=time.monotonic, sleep=time.sleep):
+        self.client = opener or _opener()
+        self.clock = clock
+        self.sleep = sleep
+
+    def _json(self, path, body=None):
+        with self.client.open(_request(OLLAMA + path, body), timeout=IO_TIMEOUT) as response:
+            return _read_json(response)
+
+    def _models(self):
+        models = self._json("/api/ps").get("models")
+        if not isinstance(models, list):
+            raise ValueError("Invalid Ollama residency receipt")
+        return models
+
+    def _release(self, model):
+        try:
+            self._json("/api/generate", {"model": model, "keep_alive": 0, "stream": False})
+            until = self.clock() + 45
+            while self.clock() < until:
+                if self._models() == []:
+                    return
+                self.sleep(1)
+        except Exception:
+            pass
+        raise UnsafeEngineState("Ollama release not verified") from None
+
+    def __call__(self, job, checkpoint):
+        request = job["request"]
+        model = job["model"]
+        if job.get("provider") != "ollama" or not isinstance(model, str) or not model:
+            raise ExecutionFailed("Not an Ollama claim")
+        messages = request.get("messages")
+        max_tokens = request.get("maxTokens")
+        temperature = request.get("temperature")
+        fmt = request.get("format")
+        if (not isinstance(messages, list) or not messages or len(messages) > 64
+                or any(not isinstance(m, dict) or m.get("role") not in ("system", "user", "assistant")
+                       or not isinstance(m.get("content"), str) for m in messages)
+                or sum(len(m["content"]) for m in messages) > 200_000
+                or type(max_tokens) is not int or not 1 <= max_tokens < 4096
+                or fmt not in ("text", "json")
+                or (temperature is not None and
+                    (type(temperature) not in (int, float) or not 0 <= temperature <= 2))):
+            raise ExecutionFailed("Invalid Ollama request")
+        try:
+            if self._models():
+                raise UnsafeEngineState("Ollama was not empty before admission")
+        except UnsafeEngineState:
+            raise
+        except Exception:
+            raise UnsafeEngineState("Ollama residency unavailable") from None
+
+        checkpoint()
+        options = {"num_ctx": 4096, "num_predict": max_tokens}
+        if temperature is not None:
+            options["temperature"] = temperature
+        body = {"model": model, "messages": messages, "stream": True,
+                "think": False, "keep_alive": 0, "options": options}
+        if fmt == "json":
+            body["format"] = "json"
+        try:
+            result = self._generate(model, body, checkpoint)
+        except (Cancelled, DeadlineExpired, LeaseLost):
+            raise
+        except Exception:
+            raise ExecutionFailed("Ollama generation failed") from None
+        finally:
+            self._release(model)
+        return result
+
+    def _generate(self, model, body, checkpoint):
+        started = self.clock()
+        last_heartbeat = started
+        chunks = []
+        count = 0
+        total_bytes = 0
+        terminal = None
+        with self.client.open(_request(OLLAMA + "/api/chat", body), timeout=IO_TIMEOUT) as response:
+            while True:
+                now = self.clock()
+                if now - started >= GENERATION_TIMEOUT:
+                    raise ValueError("Generation deadline")
+                if now - last_heartbeat >= 10:
+                    checkpoint()
+                    last_heartbeat = self.clock()
+                raw = response.readline(MAX_BODY + 1)
+                if not raw:
+                    break
+                total_bytes += len(raw)
+                if total_bytes > MAX_BODY:
+                    raise ValueError("Text response exceeded bound")
+                row = json.loads(raw)
+                if not isinstance(row, dict) or row.get("error") or not _model_matches(model, row.get("model")):
+                    raise ValueError("Invalid Ollama response")
+                msg = row.get("message")
+                if not isinstance(msg, dict) or not isinstance(msg.get("content"), str):
+                    raise ValueError("Invalid Ollama message")
+                text = msg["content"]
+                count += len(text)
+                if count > MAX_TEXT:
+                    raise ValueError("Text exceeded bound")
+                chunks.append(text)
+                if row.get("done") is True:
+                    terminal = row
+                    break
+        if terminal is None:
+            raise ValueError("No terminal Ollama receipt")
+        text = "".join(chunks)
+        if not text.strip():
+            raise ValueError("Empty generation")
+        if body.get("format") == "json":
+            json.loads(text)
+        duration = _count(terminal.get("total_duration"))
+        reason = terminal.get("done_reason")
+        return {"provider": "ollama", "model": model, "text": text,
+                "finishReason": reason[:40] if isinstance(reason, str) else None,
+                "usage": {"promptTokens": _count(terminal.get("prompt_eval_count")),
+                          "completionTokens": _count(terminal.get("eval_count"))},
+                "durationMs": round(duration / 1_000_000) if duration is not None else None}
