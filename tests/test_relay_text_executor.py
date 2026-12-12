@@ -63,7 +63,7 @@ def test_worker_refuses_untrusted_origin_shape(origin):
 
 
 def test_ollama_stream_and_verified_release():
-    client = Client([reply({"models": []}), stream(row('{"ok":'), row("true}", True)),
+    client = Client([reply({"models": []}), reply({"done": True, "done_reason": "load"}), stream(row('{"ok":'), row("true}", True)),
                      reply({"done": True}), reply({"models": []})])
     checkpoints = []
     result = OllamaExecutor(client)(JOB, lambda: checkpoints.append(True))
@@ -72,9 +72,14 @@ def test_ollama_stream_and_verified_release():
     assert result["durationMs"] == 2
     assert checkpoints
     paths = [req.full_url for req, _ in client.requests]
-    assert paths == ["http://127.0.0.1:11434/api/ps", "http://127.0.0.1:11434/api/chat",
+    assert paths == ["http://127.0.0.1:11434/api/ps", "http://127.0.0.1:11434/api/generate",
+                     "http://127.0.0.1:11434/api/chat",
                      "http://127.0.0.1:11434/api/generate", "http://127.0.0.1:11434/api/ps"]
-    body = json.loads(client.requests[1][0].data)
+    load, load_timeout = client.requests[1]
+    assert json.loads(load.data) == {"model": "qwen", "keep_alive": "2m", "stream": False}
+    assert load_timeout == 180
+    assert client.requests[2][1] == 15
+    body = json.loads(client.requests[2][0].data)
     assert body["think"] is False and body["keep_alive"] == 0 and body["format"] == "json"
     assert body["options"]["temperature"] == 0
 
@@ -89,14 +94,22 @@ def test_foreign_residency_not_unloaded():
 @pytest.mark.parametrize("response", [stream(row("partial")), stream(row("not json", True)),
                                      stream(row("{}", True, "wrong")), OSError("private")])
 def test_failed_generation_still_releases(response):
-    client = Client([reply({"models": []}), response, reply({}), reply({"models": []})])
+    client = Client([reply({"models": []}), reply({"done": True, "done_reason": "load"}), response, reply({}), reply({"models": []})])
     with pytest.raises(ExecutionFailed, match="Ollama generation failed"):
         OllamaExecutor(client)(JOB, lambda: None)
-    assert len(client.requests) == 4
+    assert len(client.requests) == 5
+
+
+@pytest.mark.parametrize("load", [OSError("timed out"), reply({"done": False})])
+def test_failed_load_fails_the_attempt_and_releases(load):
+    client = Client([reply({"models": []}), load, reply({}), reply({"models": []})])
+    with pytest.raises(ExecutionFailed, match="Ollama generation failed"):
+        OllamaExecutor(client)(JOB, lambda: None)
+    assert [r.full_url.rsplit("/", 1)[1] for r, _ in client.requests] == ["ps", "generate", "generate", "ps"]
 
 
 def test_unverified_release_is_unsafe_not_retryable():
-    client = Client([reply({"models": []}), stream(row("{}", True)), OSError("offline")])
+    client = Client([reply({"models": []}), reply({"done": True, "done_reason": "load"}), stream(row("{}", True)), OSError("offline")])
     with pytest.raises(UnsafeEngineState, match="release not verified"):
         OllamaExecutor(client)(JOB, lambda: None)
 
@@ -106,7 +119,7 @@ def test_unverified_release_is_unsafe_not_retryable():
 def test_warm_batch_keeps_one_model_and_releases_once():
     client = Client([
         reply({"models": []}),                                   # begin_batch
-        reply({"models": []}), stream(row("{}", True)),          # job 1 (cold)
+        reply({"models": []}), reply({"done": True, "done_reason": "load"}), stream(row("{}", True)),  # job 1 (cold load)
         reply({"models": [{"name": "qwen:latest"}]}), stream(row("[]", True)),  # job 2 warm
         reply({}), reply({"models": []}),                        # end_batch verified
     ])
@@ -118,10 +131,10 @@ def test_warm_batch_keeps_one_model_and_releases_once():
     executor.end_batch()
     assert executor.batch_model is None
     paths = [req.full_url.rsplit("/", 1)[1] for req, _ in client.requests]
-    assert paths == ["ps", "ps", "chat", "ps", "chat", "generate", "ps"]
-    chat = json.loads(client.requests[2][0].data)
+    assert paths == ["ps", "ps", "generate", "chat", "ps", "chat", "generate", "ps"]
+    chat = json.loads(client.requests[3][0].data)
     assert chat["keep_alive"] == "2m"
-    unload = json.loads(client.requests[5][0].data)
+    unload = json.loads(client.requests[6][0].data)
     assert unload == {"model": "qwen", "keep_alive": 0, "stream": False}
 
 
@@ -143,7 +156,7 @@ def test_begin_batch_requires_empty_engine():
 
 
 def test_failure_inside_batch_ends_it_with_verified_release():
-    client = Client([reply({"models": []}), reply({"models": []}), stream(row("partial")),
+    client = Client([reply({"models": []}), reply({"models": []}), reply({"done": True, "done_reason": "load"}), stream(row("partial")),
                      reply({}), reply({"models": []})])
     executor = OllamaExecutor(client)
     executor.begin_batch("qwen")
@@ -183,7 +196,7 @@ def test_dream_pitch_transport_uses_fixed_authenticated_path():
 def test_ollama_duration_excludes_cold_load():
     terminal = {"done": True, "done_reason": "stop", "eval_count": 64,
                 "total_duration": 16_000_000_000, "load_duration": 15_000_000_000}
-    client = Client([reply({"models": []}), stream(row('{"ok":'), {**row("true}", True), **terminal}),
+    client = Client([reply({"models": []}), reply({"done": True, "done_reason": "load"}), stream(row('{"ok":'), {**row("true}", True), **terminal}),
                      reply({"done": True}), reply({"models": []})])
     result = OllamaExecutor(client)(JOB, lambda: None)
     assert result["durationMs"] == 1000

@@ -163,6 +163,22 @@ def mixed():
             "art": json.loads(art_out) if art_out.strip() else None}
 
 
+def cold_load():
+    """A cold 8B load outlasts the 15 s stream timeout (t-021 Ferngrotto run).
+
+    The stub blocks 18 s on a non-resident qwen3:8b, as Ollama does. The executor
+    must load with its own budget, so the first attempt succeeds.
+    """
+    _, job, _ = enqueue(f"cold-{RUN}", model="qwen3:8b", due_min=5)
+    started = time.monotonic()
+    w = worker("drill-cold", 80)
+    r = wait_terminal([job], 75)[job]
+    w.terminate()
+    elapsed = round(time.monotonic() - started, 1)
+    check("cold 8B load (18 s, past the 15 s stream timeout): DONE on attempt 1",
+          r["status"] == "DONE" and r["attempts"] == 1, json.dumps({**r, "doneInS": elapsed}))
+
+
 def same_id_restart():
     """kr-relay restarts under its stable worker id (t-021 Ferngrotto receipt).
 
@@ -254,6 +270,7 @@ def faults():
     st, body = api("POST", "/api/text-jobs/worker", {"operation": "heartbeat", "id": crash, "leaseToken": "f" * 64})
     check("stale/forged lease token refused", st in (400, 409), f"HTTP {st}")
     same_id_restart()
+    cold_load()
     print("   waiting for the 5-minute lease to expire (no clock tricks)...", flush=True)
     time.sleep(5 * 60 + 10)
     w = worker("drill-recover", 90)
@@ -287,6 +304,8 @@ if PHASE in ("faults", "all"):
     report["faults"] = faults()
 if PHASE == "restart":  # same-id restart case alone, about a minute
     same_id_restart()
+if PHASE == "cold":  # cold 8B load case alone, about a minute
+    cold_load()
 report["checks"] = checks
 report["passed"] = sum(c["ok"] for c in checks)
 report["failed"] = sum(not c["ok"] for c in checks)

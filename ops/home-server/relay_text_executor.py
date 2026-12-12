@@ -17,6 +17,10 @@ MAX_BODY = 4 * 1024 * 1024
 MAX_TEXT = 400_000
 IO_TIMEOUT = 15
 GENERATION_TIMEOUT = 600
+# Ollama streams no bytes until a cold load finishes, so the load gets its own
+# budget: the median cold 8B load on Ferngrotto is 17.4 s, past IO_TIMEOUT, and
+# a load from disk instead of the file cache runs longer (t-021 receipt).
+LOAD_TIMEOUT = 180
 # Warm-batch residency (t-017): long enough to bridge two claims of the same
 # model inside one bounded batch, short enough that a crashed scheduler's
 # model leaves on its own. end_batch() still unloads explicitly and verifies.
@@ -175,6 +179,19 @@ class OllamaExecutor:
             raise ValueError("Invalid Ollama residency receipt")
         return models
 
+    def _load(self, model):
+        """Load the model with an explicit budget before streaming.
+
+        A prompt-less /api/generate loads and returns once resident. Without it
+        the first chat request of a batch waited out the load inside the 15 s
+        stream timeout, failing every cold 8B attempt (t-021 Ferngrotto run).
+        """
+        body = {"model": model, "keep_alive": BATCH_KEEP_ALIVE, "stream": False}
+        with self.client.open(_request(OLLAMA + "/api/generate", body), timeout=LOAD_TIMEOUT) as response:
+            receipt = _read_json(response)
+        if receipt.get("done") is not True:
+            raise ValueError("Ollama load not confirmed")
+
     def _release(self, model):
         try:
             self._json("/api/generate", {"model": model, "keep_alive": 0, "stream": False})
@@ -228,6 +245,9 @@ class OllamaExecutor:
             body["format"] = "json"
         ok = False
         try:
+            if not resident:
+                self._load(model)
+                checkpoint()
             result = self._generate(model, body, checkpoint)
             ok = True
         except (Cancelled, DeadlineExpired, LeaseLost):
