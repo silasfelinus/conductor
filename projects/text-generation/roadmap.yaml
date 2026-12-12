@@ -365,7 +365,7 @@ tasks:
 - id: t-016
   milestone: m5
   title: Add durable TextJob contract and provider adapters
-  status: claimed
+  status: review
   owner: worker
   passes: 0
   stakes: reversible
@@ -381,9 +381,11 @@ tasks:
     Kind Robots branch worker/text-generation-t016-comfy-8f4c29 commit d7e65923bcce16aa391c7a00f3a3a3f8e25d24e7 adds pure fixed Comfy graph builder and strict prompt/history parsing against pinned upstream node source, with contract regressions. No live submit or GPU use. Candidate graph requires host fixture and scheduler validation; relay integration remains. Partial t-016, return to ready after green merge.
 
     silasfelinus/kind_robots#7190 merged as 76e147537d29684a8ca0680b0c161f5eb773c704. The pinned offline Comfy adapter passed all nine workflows after the TypeScript test repair. Host fixture validation and relay integration remain.
+
+    Branch worker/text-generation-t016-relay-7dbe21 commit 912c1df154987f49982fbaa09dacadbe637b08e3 adds offline scheduler-owned TextJob relay lifecycle seam with explicit single-provider inventory, admission-before-claim, heartbeats, cancellation/deadline checks, sanitized failure and uncertain lease handling. Eight fake-transport tests; no live consumer, transport wiring or GPU activation. Partial t-016; actual engine execution integration and validated fixture remain.
   acceptance: >-
     Additive private durable storage and authorized API; priority, deadline, not-before, model/provider, attempt, claim lease, heartbeat, cancellation, retry, result and provenance. Reuse text provider normalization; Ollama and Comfy adapters, local-only default; no implicit cloud cost.
-  updated: '2026-12-12T04:53:33Z'
+  updated: '2026-12-12T04:55:09Z'
   claimed_by: 20261212T045333Z-text-generation-t016-relay-7dbe21
   claimed_at: '2026-12-12T04:53:33Z'
 
