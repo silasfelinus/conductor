@@ -66,8 +66,8 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Share compact resource prompt composition with existing art generator"
-    status: claimed
-    updated: '2026-12-12T12:26:03.873Z'
+    status: review
+    updated: '2026-12-12T12:28:44.621Z'
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -105,6 +105,8 @@ tasks:
       Partial slice on Kind Robots branch worker/daily-dream-studio-t003-retry-fb9e62, commit a7966f91e460f2f40b23899ccf70158848cd505b. Revalidate server-stored random picks against original owner access and maturity at relay claim, including retry claims; reject changed or missing sources and preserve visibility restrictions. Added pure matching regression and claim contract assertion. CI pending; live integration remains. Return to ready after green merge, not done.
 
       Kind Robots #7194 merged as 13c45038fc5123534488a812d4cf1b0e6d7a4d8c after all fourteen workflows passed. Randomized reference revalidation at relay claim is in main. Live ACL and retry integration verification remains.
+
+      Kind Robots worker/daily-dream-studio-t003-integration-4c7e19 (f14dd84b). Shared executable claim validation contract for stored random picks and fixed Facets, re-resolving original owner ACL and current compact clauses at every relay claim. Missing, revoked and changed sources fail closed; transient catalog errors leave the job claimable. Adversarial DB-free tests exercise the exact shared validator. All software scope delivered subject to CI; live database, actual render and cross-device acceptance remain under t-013. Close t-003 after green merge if contract verification succeeds.
     owner: worker
     claimed_by: ddstudio-t003-integration-20261212-4c7e19
     claimed_at: '2026-12-12T12:26:03.873Z'
