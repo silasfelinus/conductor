@@ -1,0 +1,61 @@
+# Save the Plumber, t-026 (2026-12-12 PT): title performance WAN halves for scripts/export_plumber_title.py.
+# 2026-12-12 PT frame review of GEN2-TITLE-POSES-FIXES-1 against keeper ready stance 289092 (job 82856), fetched
+# with the owner-authenticated file route:
+#   KEEP 289146 (job 82882, fix 1a): Pip on model (magenta bob, goggles, freckles, scarf, lavender shirt, mustard
+#     overalls, navy boots), same garden, valve, pipes, pump tower, steps and pond. Wrench raised clear of her head;
+#     left hand stays on hip; boots planted. Best grayscale alignment with 289092 is scale 1.00 and a ~30 px
+#     horizontal shift at 1344 wide (about 2%), which reads as a slight camera drift, not scenery morphing.
+#     Caveat: the wrench recolors from the small silver wrench at her side to a larger brass one as it rises.
+#   ALT 289147 (job 82883, fix 1b): equally on model and aligned (~24 px), but the wrench lies across the top of
+#     her head over the goggles, a muddier salute silhouette. Not used.
+# Two halves, ready -> salute then salute -> ready, play back to back as one title loop (the exporter requires
+# reversed endpoints and distinct jobs). 832x480, 16 fps, duration 2 (about 33 frames each, inside the exporter's
+# 24-44 frame window). Private motion sources only: queued is not rendered, rendered is not reviewed or shipped.
+# Next: review both halves (seam, face/hands, wrench, drift), run export_plumber_title.py, wire the title's
+# reviewed video slot (kind_robots#7181) and verify phone/tablet/desktop crops.
+round: save-the-plumber-gen2-title-motion-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, scenery change, morphing, melting, face drift,
+    off-model hair, outfit change, missing limb, extra limb, extra fingers, second wrench, duplicated body, flicker,
+    text, letters, watermark, logo, photo, 3d render, blur
+subjects:
+- key: gen2-title-pip-outbound
+  entity: cinematic
+  title: 'Pip title performance: ready stance to wrench salute'
+  size: 832x480
+  seed: 83271
+  source_image_id: 289092
+  last_image_id: 289146
+  duration: 2
+  loop: false
+  prompt_prose: In the rainy storybook garden, Pip stands on the stone step with her left hand on her hip, then
+    bends her right elbow and lifts the wrench up beside her shoulder in a confident salute, smiling toward the
+    uphill water. Her magenta bob, brass goggles, white scarf, lavender shirt and mustard overalls keep their exact
+    appearance, and both navy boots stay planted. Bluebells sway gently and light rain falls. The camera, valve,
+    pipes, pump tower, steps and pond do not move. Smooth, calm painterly cartoon animation.
+- key: gen2-title-pip-return
+  entity: cinematic
+  title: 'Pip title performance: wrench salute back to ready stance'
+  size: 832x480
+  seed: 83272
+  source_image_id: 289146
+  last_image_id: 289092
+  duration: 2
+  loop: false
+  prompt_prose: In the rainy storybook garden, Pip lowers the raised wrench from her salute back down to her side
+    in a relaxed ready stance, her left hand staying on her hip, smiling toward the uphill water. Her magenta bob,
+    brass goggles, white scarf, lavender shirt and mustard overalls keep their exact appearance, and both navy boots
+    stay planted. Bluebells sway gently and light rain falls. The camera, valve, pipes, pump tower, steps and pond
+    do not move. Smooth, calm painterly cartoon animation.
