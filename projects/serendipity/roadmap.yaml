@@ -207,8 +207,8 @@ tasks:
 - id: t-022
   milestone: m9
   title: "Verify real end-to-end voice flow and deliver handoff"
-  status: ready
-  owner: null
+  status: claimed
+  owner: worker
   passes: 0
   stakes: reversible
   gate_human: false
@@ -216,6 +216,9 @@ tasks:
   - t-021
   acceptance: >-
     Run Windows install/restart and actual Ferngrotto microphone-to-wake-to-STT-to-intent-to-task receipt-to-TTS tests, including read-only chat/status, confirmed private Todo, art draft, invalid/unauthorized request, false wake, mute, offline recovery, duplicate prevention, Family/Admin desktop microphone toggle, browser permission denial, browser-tab/native contention, pause/release, lease expiry and runtime restart, and unchanged neighboring PM2 services. Record actual test evidence and remaining physical-access blockers; private handoff only.
+  claimed_by: 20261212T223238Z-serendipity-t022-b1f6e2
+  claimed_at: '2026-12-12T22:32:38Z'
+  updated: '2026-12-12T22:32:38Z'
 
 - id: t-023
   milestone: m9
