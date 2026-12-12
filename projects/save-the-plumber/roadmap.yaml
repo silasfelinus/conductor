@@ -273,7 +273,7 @@ tasks:
     milestone: m5
     title: "Whole-campaign playtests, fairness and device verification"
     status: waiting
-    depends_on: [t-005, t-010, t-011, t-012, t-021, t-022, t-023, t-024, t-025, t-026, t-027, t-028, t-029, t-030]
+    depends_on: [t-005, t-010, t-011, t-012, t-021, t-022, t-023, t-024, t-025, t-026, t-027, t-028, t-029, t-030, t-107, t-108]
     owner: null
     passes: 0
     stakes: reversible
@@ -2041,3 +2041,23 @@ tasks:
       Full history: projects/save-the-plumber/HISTORY.md#t-096
     claimed_by: 2026-12-10T012900Z-plumber-quests-5c68a1
     claimed_at: '2026-12-10T01:29:00Z'
+  - id: t-107
+    milestone: m6
+    title: "Golden Gear modifier unlocks and sandbox play"
+    status: ready
+    depends_on: [t-002, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Silas, 2026-12-12 PT: add special unlockable mods such as high gravity, big head and no damage, unlocked by existing collectibles such as Golden Gears. Use unique Gear discoveries in the persistent album, not a spendable currency or repeated farming. Initial suggested thresholds: 3 Big Head (cosmetic only, fixed hitbox), 6 Heavy Gravity, 9 Low Gravity, 12 No Damage (contact damage only; pits and genuine fail states remain). Tune as needed against the existing campaign. Add a discoverable compact modifiers pane with locked descriptions, thresholds, active indicator and reset; permit compatible combinations, make gravity options mutually exclusive. Default off; apply changes only before a course starts. Keep modified attempts separate from normal campaign records, Gear unlocks, quest/achievement rewards and leaderboard eligibility, with an isolated replay/sandbox path and no save contamination. Verify locked/tampered options, old-save compatibility, deterministic physics, recovery from death, normal-mode parity, phone/tablet/desktop and explicit unranked labels. No new art generation unless necessary; no release gate inferred.
+  - id: t-108
+    milestone: m6
+    title: "Per-course unmodified best-time leaderboards and personal records"
+    status: waiting
+    depends_on: [t-107, t-011, t-020]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >-
+      Silas, 2026-12-12 PT: best-time leaderboards for each level, excluding all mod use including cosmetic mods. Reuse the shared Arcade account/leaderboard infrastructure where suitable, but keep elapsed time ascending and separate from the existing high-score boards. Key by stable authored map node and ruleset/course revision, distinguish normal exits from shortcuts and cache variants, and cover every playable authored level including optional courses. Add personal bests and top times with map/course access and a restartable standardized fresh-start time-trial using the same base movement, fixed loadout/seed and normal in-course pickups; exclude Maker, demo, autopilot, endless, checkpoint resumes and any modifier-enabled attempt. Freeze eligibility for the entire attempt; turning mods off mid-run cannot restore it. Count active simulation time from start to valid finish (not menu/pause/loading), invalidate death/restart attempts, preserve unmodified personal records across save/cloud reload, and never synthesize old times from aggregate play time. Use authenticated server-side validation and bounded replay verification (or equivalent trusted simulation), rate limits, account-safe attribution and deterministic tie ordering; do not imply a client boolean is cheat-proof. No public exposure before game release approval. Verify ordinary clears, invalid/modified submissions, tampering, ordering, course identity, revision compatibility, persistence and responsive UI before handoff.
