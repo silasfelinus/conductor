@@ -191,3 +191,14 @@ def test_live_requires_windows_and_authorization(monkeypatch, capsys):
 def test_simulate_cli(capsys):
     assert w.main(["--simulate"]) == 0
     assert '"art_resumed": true' in capsys.readouterr().out
+
+
+def test_pm2_executable_prefers_cmd_shim(tmp_path):
+    ps1 = tmp_path / "pm2.ps1"
+    cmd = tmp_path / "pm2.cmd"
+    ps1.write_text("")
+    cmd.write_text("")
+    assert w.pm2_executable(str(ps1), which=lambda _: None) == str(cmd)
+    assert w.pm2_executable(str(tmp_path / "pm2"), which=lambda _: None) == str(cmd)
+    assert w.pm2_executable(None, which=lambda n: str(cmd) if n == "pm2.cmd" else None) == str(cmd)
+    assert w.pm2_executable(None, which=lambda _: None) == "pm2.cmd"

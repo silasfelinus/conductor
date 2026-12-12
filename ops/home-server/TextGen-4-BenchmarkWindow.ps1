@@ -53,7 +53,8 @@ Log "-- import staged GGUFs into Ollama (digest-verified, no GPU)"
 & $Python (Join-Path $ops 'text_benchmark_window.py') --prepare-ollama 2>&1 | ForEach-Object { Log "$_" }
 if ($LASTEXITCODE -ne 0) { Log 'STOPPED: Ollama import failed; nothing was paused.'; exit 1 }
 
-$pm2Cmd = (Get-Command pm2 -ErrorAction SilentlyContinue).Source
+# pm2.cmd, not pm2.ps1: Python's CreateProcess cannot run a PowerShell shim (WinError 193).
+$pm2Cmd = (Get-Command pm2.cmd -ErrorAction SilentlyContinue).Source
 if (-not $pm2Cmd) { Log 'STOPPED: pm2 not found on PATH; nothing was paused.'; exit 1 }
 $config = Join-Path $ReceiptDir 'kr-text-bench.pm2.json'
 $app = [ordered]@{
