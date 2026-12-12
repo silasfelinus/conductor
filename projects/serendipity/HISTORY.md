@@ -172,3 +172,15 @@ Voice branch worker/serendipity-t018-dream-f31a8c commit 4adaf47b97be77add135ed3
 
 Voice #41 merged as 3dfc03e88da3cf5373237dc0e6334a443a86e2ab; both Windows and Ubuntu jobs passed on 4adaf47b97be77add135ed31a1c1ef69cfe87560. Chat, character and public Dream drafts use shared local TextJobs with bounded result wait, no paid fallback or second GPU owner. Previously landed adapters preserved. Offline integration complete; real activation and end-to-end microphone tests remain t-022. No production changes.
 <!-- note:end t-018 -->
+
+## t-021 — Package Windows installer and Ferngrotto PM2 setup
+
+<!-- note:begin t-021 -->
+Voice branch worker/serendipity-t021-package-a9c61f commit 51aa497cd5c5bfe2545eaea3ad85fdcda19c2010 adds versioned win-x64 installer ZIP assembly, commit/SDK manifest, per-file and ZIP SHA-256, extracted-package install smoke and Actions artifact upload. No release publication or host changes. Partial t-021; scoped PM2 cutover and logon recovery remain. Return ready after green merge.
+
+Voice #42 merged as 5fb2f6dedb4ec5113cc327800eb0b6549c02932a. Windows desktop build/package/install tests and Windows/Linux runtime CI all passed. Actions artifact 16638333454 exists (46 MB, not expired); no public release or host installation. Partial t-021; scoped PM2 and logon recovery remain.
+
+Voice PR #43 head 00f6361a65cac5b709c8aaa19cf9e4bf06130c6b delivers scoped PM2 cutover, explicit one-instance config, loopback and neighbor verification, credential presence-only validation, optional idempotent logon recovery and rollback documentation. No host changes or tunnel stop. Residual PM2 daemon-crash race documented. Final offline t-021 scope after installer #42; Windows CI pending, actual Ferngrotto installation/logon verification belongs to t-022.
+
+Voice #43 merged as c8ec8489d5c267c195dc92927f3e806d770cc81a; Windows and Ubuntu exact-head CI passed. Together with #42 this delivers the versioned installer artifact, scoped PM2 setup, optional logon recovery and rollback instructions. No host installation or tunnel stop performed; actual Ferngrotto evidence remains t-022.
+<!-- note:end t-021 -->
