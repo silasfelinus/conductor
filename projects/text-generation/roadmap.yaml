@@ -343,8 +343,7 @@ tasks:
 - id: t-016
   milestone: m5
   title: Add durable TextJob contract and provider adapters
-  status: review
-  owner: worker
+  status: done
   passes: 0
   stakes: reversible
   gate_human: false
@@ -352,33 +351,20 @@ tasks:
   - t-002
   - t-004
   - t-005
-  note: |-
-    Owner direction 2026-12-11 PT: implement the private contract and both adapters offline with a configurable local default, independently of the hardware benchmark. Do not select a benchmark winner, activate a GPU consumer, bypass shared arbitration or enable paid fallback. t-015 retains default-engine selection and all live benchmark prerequisites; t-017 retains shared GPU ownership and safety acceptance.
-    kind_robots#7178 merged ba1e18db82b2d04ff3166742e1cf2187a151b013 after all 21 latest-head checks succeeded on 2a31fef1 (TypeScript, MariaDB migration replay, contract shards, production image). Delivered additive TextJob table with priority, deadline, not-before, provider/model, attempts, expiring lease token, heartbeat, cancellation, retry backoff, result and provenance; admin enqueue/list, owner-or-admin read/cancel, admin/server-key worker claim/heartbeat/complete/fail with compare-and-set leases; local-only providers with configurable TEXT_JOB_DEFAULT_* (cloud refused); pure Ollama adapter reusing textGenerationDispatch. No worker enabled, no consumer or deployment. Partial t-016: Comfy adapter (needs validated t-012 workflow fixture) and opt-in relay worker integration remain. Stays ready.
+  note: >-
+    Owner direction 2026-12-11 PT: implement the private contract and both adapters offline with a configurable local default, independently of the hardware benchmark.
 
-    Kind Robots branch worker/text-generation-t016-comfy-8f4c29 commit d7e65923bcce16aa391c7a00f3a3a3f8e25d24e7 adds pure fixed Comfy graph builder and strict prompt/history parsing against pinned upstream node source, with contract regressions. No live submit or GPU use. Candidate graph requires host fixture and scheduler validation; relay integration remains. Partial t-016, return to ready after green merge.
-
-    silasfelinus/kind_robots#7190 merged as 76e147537d29684a8ca0680b0c161f5eb773c704. The pinned offline Comfy adapter passed all nine workflows after the TypeScript test repair. Host fixture validation and relay integration remain.
-
-    Branch worker/text-generation-t016-relay-7dbe21 commit 912c1df154987f49982fbaa09dacadbe637b08e3 adds offline scheduler-owned TextJob relay lifecycle seam with explicit single-provider inventory, admission-before-claim, heartbeats, cancellation/deadline checks, sanitized failure and uncertain lease handling. Eight fake-transport tests; no live consumer, transport wiring or GPU activation. Partial t-016; actual engine execution integration and validated fixture remain.
-
-    Conductor #8726 merged as 399a4b90a28f07d54d28a7c40ed30bff00b1e17b after all four workflows passed. The scheduler-owned relay lifecycle is in main. Real executor and transport wiring, host fixture validation and scheduler recovery remain.
-
-    Branch worker/text-generation-t016-exec-e5b2c9 commit 0e5f2bf3764df58c3b0a5b9b633ff9031ded2587 delivers authenticated bounded HTTPS worker transport and loopback Ollama streaming executor with local-only requests, reasoning disabled, bounded output, model identity checks, explicit unload and empty residency verification. Fake HTTP regression tests. The benchmark (t-015 done) selects Ollama; actual Comfy executor and scheduler admission/VRAM recovery remain. No live consumer activation; return ready after green merge.
-
-    Conductor #8738 merged as 216e9fe178b2970d20d0cee752fad57173527f37; all 19 latest-head jobs succeeded (four workflows). Verified relay_text_executor.py on main. Partial scope; Comfy executor and integration remain.
-
-    Branch worker/text-generation-t016-comfy-68cdaf commit 96fdab0aa6e5b1bf76872031e6295c304b5c5408 adds isolated Comfy executor using pinned node inputs, benchmark start/release settings, explicit local model inventory, prompt-ID correlation, terminal history, JSON validation, queue/port release checks and quarantine on ambiguous submission or interruption. Eight fake-engine tests. No live activation. Partial t-016; runtime integration and shared scheduler recovery remain.
+    Full history: projects/text-generation/HISTORY.md#t-016
   acceptance: >-
     Additive private durable storage and authorized API; priority, deadline, not-before, model/provider, attempt, claim lease, heartbeat, cancellation, retry, result and provenance. Reuse text provider normalization; Ollama and Comfy adapters, local-only default; no implicit cloud cost.
-  updated: '2026-12-12T11:17:21Z'
+  updated: '2026-12-12T11:23:23Z'
   claimed_by: 20261212T111552Z-text-generation-t016-comfy-68cdaf
   claimed_at: '2026-12-12T11:15:52Z'
 
 - id: t-017
   milestone: m5
   title: Integrate shared scheduler with existing ArtJob relay
-  status: waiting
+  status: ready
   owner: null
   passes: 0
   stakes: reversible
