@@ -122,7 +122,7 @@ tasks:
   - id: t-007
     milestone: m2
     title: "Materialize selected or direct linked catalog resources and enqueue art"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-006]
@@ -132,7 +132,9 @@ tasks:
       Partial t-007 on Kind Robots worker/daily-dream-studio-t007-writer-62e1c7 (269c6f2b). Validated selected/direct creation plan binds current owner context, exact selected round, comments and Facets, structured text and compact art. Transactional variable-bundle writer creates all five catalog kinds with real Facet and owned-vibe relations, stable slugs, lease/revision CAS and required matching ArtJob receipts before commit. Existing mismatched/cross-owner vibes are inspiration only. Art-workflow enqueue adapter, worker completion endpoints and delivery reconciliation still required; no live generation or production writes. Return to ready after green merge.
 
       Kind Robots #7243 merged as 5784cf78147538538ac5e588cef3243ff5049ae3; all 15 application workflows plus janitor passed. Variable transactional writer and local Krea2 art adapter, receipt identity and current-owner context claim guard delivered. Delivery reconciliation and creation worker completion routes remain. No live generation.
-    updated: '2026-12-13T02:16:10.133Z'
+
+      Partial t-007, Kind Robots worker/daily-dream-studio-t007-delivery-7c3b92 aa1e6e3f. Post-completion callback and owner-scoped reconcile endpoint check frozen receipt, current catalog scope and exact destination, attach through existing entity art completion path without overwriting an intervening primary. Parent settles only after all outputs settle; explicit failed render retry resets existing receipt without recreating resources, preserves successful siblings, and rejects generic reenqueue override. Regression tests included; CI and live DB acceptance pending. Agent/local creation completion routes remain disabled until wired. No live generation or production writes.
+    updated: '2026-12-13T02:17:55.536Z'
     owner: worker
     claimed_by: ddstudio-t007-delivery-20261213-7c3b92
     claimed_at: '2026-12-13T02:16:10.133Z'
