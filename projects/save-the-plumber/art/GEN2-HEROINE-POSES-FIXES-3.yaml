@@ -1,0 +1,92 @@
+# Save the Plumber, t-025 (2026-12-13 PT): a different method for Tala's climb partner.
+# Text-only Krea 2 prompts for a far-arm-high Tala climb pose failed in two rounds (288461, then FIXES-2 289317/289318):
+# the raised arm keeps coming back as the near arm, the same depth as keeper 288460, so the WAN climb loop reads
+# one-armed. This round edits instead of re-prompting, with Flux Kontext:
+#   (a) a masked edit of 288461, which already has the right legs (near knee lifted, far leg hanging), the right
+#       facing, scale and palette; only the upper body box may change, moving the raised arm behind the head;
+#   (b) a reference-stitched edit: Marisol's working far-arm-high keeper 288452 on the left, Tala keeper 288460 on
+#       the right, so Kontext re-poses Tala to Marisol's arm and leg arrangement (Kind Robots' kombine trick).
+# 2 methods x 2 seeds x 1 lane = 4 cells. auto_submit: true. Private. Queued is not rendered. Review against 288460
+# for facing, scale and on-model detail; the keeper feeds a Tala climb clip re-run (288460 <-> keeper).
+round: save-the-plumber-gen2-heroine-poses-fixes-3
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext-climb
+  label: Flux Kontext dev, Tala climb partner edited from reviewed keepers
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: gen2-tala-pose-climb-far-arm-edit-a1
+  lane: kontext-climb
+  entity: heroine-pose
+  title: 'Tala key pose: climb, far hand high (Kontext masked edit of 288461, seed 1)'
+  size: 1024x1024
+  seed: 83701
+  source_image_id: 288461
+  source_margin: 0.04
+  mask_box: [0.2, 0.0, 0.85, 0.6]
+  prompt_prose: 'Change only her arms. Her raised arm becomes the arm on the far side of her body: it reaches high
+    overhead from the far shoulder, passing behind her head and braid, so the head and braid overlap the upper arm
+    and only the forearm and closed fist show above her head. Her near arm, the one closest to the viewer, is bent
+    with that fist tucked at chest height in front of her overall bib, with the white t-shirt sleeve fully visible.
+    Keep the same woman exactly: Tala in strict side profile facing right, her round full-figured body, warm tan-brown
+    skin, black braid with the red hibiscus clip, brass goggles, sunflower yellow overalls, turquoise scarf, brown
+    boots, the same lifted knee and hanging leg, the same scale, the same bold dark outline and cel shading, and the
+    same flat pure white background.'
+  jobs: {}
+- key: gen2-tala-pose-climb-far-arm-edit-a2
+  lane: kontext-climb
+  entity: heroine-pose
+  title: 'Tala key pose: climb, far hand high (Kontext masked edit of 288461, seed 2)'
+  size: 1024x1024
+  seed: 83702
+  source_image_id: 288461
+  source_margin: 0.04
+  mask_box: [0.2, 0.0, 0.85, 0.6]
+  prompt_prose: 'Redraw only her arms so they swap depth. The arm stretched overhead now comes from her far shoulder,
+    behind her body, and is partly hidden behind the back of her head and her thick black braid, with just the
+    forearm and fist rising above. The arm nearest the viewer drops and bends, its fist held at chest height over
+    the yellow overall bib. Everything else stays exactly the same: Tala facing right in side profile, her face,
+    goggles, hibiscus clip, turquoise scarf, overalls, boots, raised knee, hanging leg, size, outline, cel shading
+    and the plain white background.'
+  jobs: {}
+- key: gen2-tala-pose-climb-far-arm-ref-b1
+  lane: kontext-climb
+  entity: heroine-pose
+  title: 'Tala key pose: climb, far hand high (Kontext reference stitch 288452 -> 288460, seed 1)'
+  size: 1024x1024
+  seed: 83703
+  source_image_id: 288460
+  reference_image_id: 288452
+  source_margin: 0.04
+  prompt_prose: 'Show only the woman from the right picture, alone, as a single character. Re-pose her so her arms and legs match the climbing pose of the woman in the left picture:
+    the far arm stretched high overhead behind her head with the fist closed, the near fist pulled down to the
+    shoulder, the near knee lifted high and the far leg hanging straight with the boot toe pointed down. Keep the
+    woman on the right exactly as she is: Tala, a tall fat Samoan woman with a round full-figured body, warm
+    tan-brown skin, a black braid with a red hibiscus clip, brass goggles, sunflower yellow overalls over a white
+    t-shirt, a turquoise scarf and brown boots, in strict side profile facing right at the same size, with the same
+    bold outline, cel shading and flat white background. Do not copy the left woman''s face, hair, colours or outfit.'
+  jobs: {}
+- key: gen2-tala-pose-climb-far-arm-ref-b2
+  lane: kontext-climb
+  entity: heroine-pose
+  title: 'Tala key pose: climb, far hand high (Kontext reference stitch 288452 -> 288460, seed 2)'
+  size: 1024x1024
+  seed: 83704
+  source_image_id: 288460
+  reference_image_id: 288452
+  source_margin: 0.04
+  prompt_prose: 'Show only the figure from the right picture, alone, as a single character, and give her the left picture''s climbing pose: the arm on her far side reaches
+    up behind her head, the near arm bends with its fist at the shoulder, the near knee comes up toward the chest
+    and the far leg hangs straight below. The right-hand figure keeps her own identity and design unchanged: Tala
+    with her round full figure, tan-brown skin, black braid and hibiscus clip, goggles, yellow overalls, white
+    t-shirt, turquoise scarf and brown boots, facing right in side profile, same scale, same cartoon outline and
+    shading, on plain white. Do not take on the left figure''s face, curls, colours or clothing.'
+  jobs: {}
