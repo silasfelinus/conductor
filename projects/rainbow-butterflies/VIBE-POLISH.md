@@ -39,10 +39,10 @@ update its row and the log, and note any studio keeper that is ready to wire in.
 | telegraph | 4 | done (PR 69) | operator challenge: NET, SOS, AMI, with fact telegrams and a certificate | none yet |
 | cyberpunk | 4 | done (PR 70) | trace meter; third miss traces you, shards re-encrypt, jack back in | none yet |
 | artistic | 4 | done (PR 70) | placard written from the painting's colours, brushes and marks | none yet |
-| documentary | 4 | **next** | darkening sky plus synth crickets | art: documentary-dusk |
-| infomercial | 4 | **next** | drag the net dome over the bed | none yet |
-| corporate | 4 | queued | speaker notes that call bingo words | none yet |
-| zen | 4 | queued | synth chimes and draggable stones | art: zen-garden |
+| documentary | 4 | done (PR 71) | sky darkens per sighting, stars and windows; synth crickets toggle | art: documentary-dusk (render not wired) |
+| infomercial | 4 | done (PR 71) | TRY IT AT HOME: drag the net dome over the bed, BOINK | none yet |
+| corporate | 4 | **next** | speaker notes that call bingo words | none yet |
+| zen | 4 | **next** | synth chimes and draggable stones | art: zen-garden |
 | quiz-show | 4 | queued | shuffle answer order each round | none yet |
 | heartstrings | 5 | polish only | dawn coda after the story | none yet |
 | cartoon | 5 | polish only | small game after the song | none yet |
@@ -94,3 +94,5 @@ classic and ransom now have optional synth sound.
   three-word operator challenge (NET, SOS, AMI) with letter cards and a certificate (Rainbow PR 69). Next: cyberpunk and artistic.
 - 2026-12-12T21:40Z: pass 8. Cyberpunk gained a real failure state (trace meter, third miss re-encrypts the shards);
   artistic's placard is now written from what was painted (Rainbow PR 70). Next: documentary and infomercial.
+- 2026-12-13T00:40Z: pass 9. Documentary's evening deepens per sighting with optional synth crickets; infomercial gained a
+  drag-the-dome TRY IT AT HOME stage (Rainbow PR 71). Next: corporate and zen.
