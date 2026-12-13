@@ -1,0 +1,51 @@
+# Save the Plumber, t-025 (2026-12-13 PT): second Marisol sprite-motion source round, prop-free climb.
+# The 2026-12-13 frame review of GEN2-HEROINE-POSES-FIXES-1 kept 288826 (right hand high, correct arm depth)
+# as the partner for the left-hand-high keeper 288452, which is 95% of its height and drawn in the same profile and palette.
+# Two half-cycles, 288452->288826 then 288826->288452, play back to back as one climb loop, the same way
+# Pip's GEN2-PIP-MOTION-3 pair does. Private motion sources only; not an atlas or delivered animation.
+# Next: frame review (confirm the raised arm actually swaps), matte, pivots, per-heroine atlas export, runtime.
+round: save-the-plumber-gen2-marisol-motion-2
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, morphing, face drift, off-model hair, outfit
+    change, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo, 3d render,
+    blur, background scenery, heavy shadow, cropping
+subjects:
+- key: gen2-marisol-motion-climb-a
+  entity: heroine-animation
+  title: Marisol prop-free climb half-cycle, left hand high to right hand high
+  size: 640x640
+  seed: 83611
+  source_image_id: 288452
+  last_image_id: 288826
+  duration: 1
+  loop: false
+  prompt_prose: 'Marisol climbs an invisible ladder in exact right-facing side view on a plain white background,
+    holding nothing, moving from left hand high to right hand high: the high fist pulls down to chest height while
+    the low fist reaches straight overhead, and the raised knee drops while the other knee lifts. Her body rises
+    slightly and stays centred. Her curls, coral bandana, coral scarf, teal overalls and red boots stay consistent.
+    Camera and white background do not move.'
+- key: gen2-marisol-motion-climb-b
+  entity: heroine-animation
+  title: Marisol prop-free climb half-cycle, right hand high to left hand high
+  size: 640x640
+  seed: 83612
+  source_image_id: 288826
+  last_image_id: 288452
+  duration: 1
+  loop: false
+  prompt_prose: 'Marisol climbs an invisible ladder in exact right-facing side view on a plain white background,
+    holding nothing, moving from right hand high to left hand high: the high fist pulls down to chest height while
+    the low fist reaches straight overhead, and the raised knee drops while the other knee lifts. Her body rises
+    slightly and stays centred. Her curls, coral bandana, coral scarf, teal overalls and red boots stay consistent.
+    Camera and white background do not move.'
