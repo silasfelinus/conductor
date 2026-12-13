@@ -3228,3 +3228,18 @@ pitches:
         verification:
           - headless Chromium harness render at 1280x800 and 390x844 with sky and water clicks and hover, no page errors
           - standalone strict tsc (noUncheckedIndexedAccess, noUnused*) clean; registered in stores/animationCatalog.ts; 11 checks green and 1 skipped on head b0778aca
+  - id: saguaro-desert-moonrise
+    title: Saguaro Desert Moonrise
+    status: shipped
+    priority: 104
+    surprise: A Sonoran twilight deepens into night as a giant moon rises and sets behind distant mesas; night-blooming saguaro flowers open in the moonlight, elf owls peek from trunk holes and fly hunting loops, long-nosed bats hover-feed at the blooms shedding pollen, jackrabbits hop between creosote bushes with moonlit ears, tumbleweeds bounce across the flats and shooting stars slide over; hover freezes nearby jackrabbits (too close and they bolt), click a saguaro to call its owl out with a hoot, the sand to roll a tumbleweed, or the sky to send bats to the flowers.
+    builds:
+      - version: 1
+        status: shipped
+        component: components/screenfx/saguaro-desert-moonrise.vue
+        pull_request: silasfelinus/kind_robots#7271
+        merge_sha: '43f73e3'
+        released_at: '2026-12-13T14:00:00Z'
+        verification:
+          - headless Chromium harness render at 1280x800 and 390x844 with hover, sky and sand clicks plus a reduced-motion still frame, no page errors
+          - standalone strict tsc (noUncheckedIndexedAccess, noUnused*) and prettier clean; registered in stores/animationCatalog.ts; 11 checks green and 1 skipped on head ef5f74c3
