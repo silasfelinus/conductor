@@ -150,11 +150,8 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Build queue management, pitch review and social interactions"
-    status: review
-    owner: worker
-    claimed_by: ddstudio-t009-submit-20261213-d9a4c1
-    claimed_at: '2026-12-13T10:52:54.760Z'
-    updated: '2026-12-13T10:54:31.121Z'
+    status: ready
+    updated: '2026-12-13T12:46:01.542Z'
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-008]
@@ -166,6 +163,8 @@ tasks:
       Pitch review and owner queue controls #7264 merged, all 11 application workflows and janitor passed. Queue reordering/editing, submission, social interactions and live verification remain. Merge e68751f88a5dbc6ad8ac8ea05e99873954e94768. No live production acceptance.
 
       Partial t-009 on Kind Robots worker/daily-dream-studio-t009-submit-d9a4c1 (fa512ab6). Explicit saved-draft submission and save-and-submit, owner-only pre-first-claim queued direction/reference/provider/scope edits preserving output shape and pitch count, revision-checked same-owner/stage/provider two-row reorder transaction, account-epoch guards and regression contracts. Both creation providers are implemented on main; no production generation invoked. Social comments/reactions/votes and live device acceptance remain. Return to ready after green merge.
+
+      PR #7273 merged; 11 application workflows and branch janitor passed. Submission, pre-first-claim edit and atomic queue reorder delivered. Social interactions remain. Merge f6c239dcf598e58225fa02e53fb5de7e1ca84b51. No live acceptance.
   - id: t-010
     milestone: m4
     title: "Implement durable art-set planning and resource image-set attachment"
@@ -197,11 +196,8 @@ tasks:
   - id: t-012
     milestone: m5
     title: "Integrate completed creations into dated archive and next creation digest"
-    status: review
-    claimed_by: ddstudio-t012-feed-20261213-2c8a65
-    claimed_at: '2026-12-13T10:55:33.640Z'
-    updated: '2026-12-13T10:57:30.501Z'
-    owner: worker
+    status: ready
+    updated: '2026-12-13T12:46:05.186Z'
     passes: 0
     stakes: reversible
     depends_on: [t-007, t-010]
@@ -209,6 +205,8 @@ tasks:
       Single authorized completion feed and exact Pacific-day attribution, report each creation once, link delivered art and real entity IDs; preserve historical archive, journal report-only behavior and independent Slime City lane; no generation in digest.
 
       Partial t-012 on Kind Robots worker/daily-dream-studio-t012-feed-2c8a65 (1e17cb90). Owner-scoped read-only catalog delivery feed using exact Pacific civil-day boundaries, stable output identity, bounded cursor, current owner/visibility/maturity and exact completed-art provenance checks. Successful siblings included independently; no generation, journal modification or cross-owner access. DST and receipt mismatch contracts included. Remaining Art Set completion rows and archive/next-creation digest consumers; return to ready after green merge.
+
+      PR #7274 merged; 11 application workflows and branch janitor passed. Owner-only Pacific-day catalog completion feed delivered. Art Set completion and archive/digest consumers remain. Merge 4050c41b236ebed0c90f71af4e7929738507a939. No live acceptance.
   - id: t-013
     milestone: m5
     title: "Verify security, idempotency, migrations, delivery and cross-device UI"
