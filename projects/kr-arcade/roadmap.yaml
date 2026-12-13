@@ -2590,7 +2590,7 @@ tasks:
     status: ready
     passes: 0
     stakes: reversible
-    updated: '2026-12-13T04:38:36Z'
+    updated: '2026-12-13T12:27:10Z'
     note: |-
       Replace the code-drawn Zuzu with a painted, many-frame atlas (CAMPAIGN-BLUEPRINT.md action list: idle 6, walk 8, jump 3, fall 2, attack 5, throw 4, crouch 2, hit 4, poncho-loss 6, death 8) using white-ground key poses plus WAN first/last-frame clips (GEN2-STANDARD.md section 6; the zuzu-pinball T019 croc recipe). Canon guardrails: koala, stern, kasa, rust poncho with orange zigzag, katana hilt over the RIGHT shoulder; never mirror a frame that flips the katana.
 
@@ -2642,6 +2642,12 @@ tasks:
       poncho cell drew a second sword or guard. CLIPS-3 animates the cut for those three
       (first and last frame = the ready key). KEYS-6 retries right-poncho ready keys one-
       handed from unarmed 289206. Then pack and register the four cut atlases.
+
+      2026-12-13 PT: CLIPS-3 reviewed (clips_3_review). KR #7266 merged c915b86c: poncho-off
+      katana cut atlases live for both facings (289283 right, 289291 left), one blade every
+      frame. Left-poncho cut 289281 is packed and waits for its right pair (the atlas test
+      requires both facings). KEYS-6 reviewed (keys_6_review): 289303 approved. CLIPS-4
+      animates the right-poncho cut from it; then ship the poncho-on pair and close t-162.
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"

@@ -1,0 +1,65 @@
+# kr-arcade t-162, Ghost Trail Gen-2 motion round 4: the right-facing poncho-on katana cut, the last missing cut.
+# KEYS-5 never gave a clean right-with-poncho ready key (two guards or two blades); KEYS-6 retried with a one-handed
+# grip and 289303 passed keys_6_review: facing right, one curved katana held across his body, nothing on his back.
+# Same recipe as CLIPS-3: each clip starts AND ends on 289303, so the only sword in frame is the one he holds; WAN
+# animates the swing and the return. Two seeds. Review: one blade every frame, nothing on his back, never turned
+# left. Pack 5 frames on 160x144 cells, foot pivot (80, 138), and register right-poncho-cut with left-poncho-cut
+# (CLIPS-3 289281) as action 'cut' in kind_robots heroAtlas.ts. Never mirrored. Private.
+round: ghost-trail-gen2-clips-4
+project_slug: kr-arcade
+designer: Kind Robots Arcade
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, turning around, morphing, face drift, off-model,
+    outfit change, second sword, extra katana, two swords, scabbard, sheath, sword on his back, sword hilt switching
+    shoulders, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo, 3d render,
+    blur, background scenery, heavy shadow, cropping
+subjects:
+- key: gt2c4-right-cut-1
+  entity: zuzu-animation
+  title: Zuzu katana cut, right with poncho (seed 1)
+  size: 640x640
+  seed: 84501
+  facing: right
+  atlas_action: cut
+  atlas_frames: 5
+  source_image_id: 289303
+  last_image_id: 289303
+  duration: 2
+  loop: false
+  prompt_prose: 'Zuzu the koala ronin facing right in his poncho and straw kasa, on a flat white background, holding one curved
+    katana across his body. He raises the one katana over his shoulder, slashes it down and forward in a single
+    fast diagonal cut toward the right, the poncho hem snapping behind him, then settles back into the same cross-body
+    guard he started in. There is only one sword, always in his paws, and nothing on his back. He keeps his
+    exact look: a short stocky grey koala with a stern face, the wide straw kasa with its orange band, the rust-brown
+    poncho with orange zigzag trim, the orange neckerchief and sash, dark brown trousers. His feet stay
+    planted and his body stays centred at one height. Camera and white background do not move. Inked western comic
+    animation.'
+- key: gt2c4-right-cut-2
+  entity: zuzu-animation
+  title: Zuzu katana cut, right with poncho (seed 2)
+  size: 640x640
+  seed: 84502
+  facing: right
+  atlas_action: cut
+  atlas_frames: 5
+  source_image_id: 289303
+  last_image_id: 289303
+  duration: 2
+  loop: false
+  prompt_prose: 'On plain white, Zuzu the koala ronin in his rust poncho and kasa faces right with a single curved katana held
+    low across his chest. He coils, sweeps the blade out in one quick level cut to the right at waist height, lets
+    the follow-through carry the steel past his front foot, and returns it to that same low cross-body guard. One
+    sword only, in his grip the whole time, with no scabbard or hilt on his back. He keeps his exact look: a short
+    stocky grey koala with a stern face, the wide straw kasa with its orange band, the rust-brown poncho with
+    orange zigzag trim, the orange neckerchief and sash, dark brown trousers. He never turns away from the right.
+    Camera and white background do not move. Inked western comic animation.'
