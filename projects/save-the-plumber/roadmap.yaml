@@ -1128,7 +1128,7 @@ tasks:
   - id: t-050
     milestone: m6
     title: "Gen-2 4-3: Cottongear Coaster"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1168,10 +1168,10 @@ tasks:
       Partial t-050: Kind Robots #7207 merged 063964c51499f2142fc8ace829819d2544d77eeb from head 42a8635e1ac1ac3fd63a1c4547d62281686aa457 via auto-merge after required checks passed. Wires the six DONE COTTONGEAR-COASTER renders (jobs 82884-82889, images 289182-289187) as opt-in COTTONGEAR_DELIVERY_CANDIDATES and stage 4-2 art slots, namely Cotton/Sugar Line car hulls per line, maintenance tunnel wall under the authored roof, broken-loop framework behind the apex (cover-cropped), station canopy, and Spun Sugar clouds. All slots keep code-drawn fallbacks; no collision, rail, fork or bounce change. verifySavePlumberArt, Cottongear and Windfall regressions passed locally. Remaining are visual review of the renders, curated media delivery and device evidence. Stale branch worker/save-the-plumber-t050-art-ae93f2 (PR #8737 merged, main strictly ahead) still exists; deletion was not permitted from this session.
 
       Branch worker/save-the-plumber-t050-art-verify-8fb03a head 189eea9ccc7b4a660dd41bc99830cc4d00a34869 adds Cottongear final art evidence pipeline for six pinned DONE originals 82884-82889 / 289182-289187. Cabinet witness covers both cars, tunnel, loop, station and Spun Sugar cloud at three device sizes with synthetic control and trusted-main original and installed-image audits. Actual delivery and visual acceptance remain unverified; no production writes or human approval claimed. Existing gameplay unchanged. CI pending.
-    updated: '2026-12-12T22:27:47.687Z'
-    owner: worker
-    claimed_by: 20261212-plumber-t050-art-verify-8fb03a
-    claimed_at: '2026-12-12T22:26:35.740Z'
+
+      Merged 3abf36f0 from afa404b8; all latest-head PR workflows and janitor passed. Main audit 49037710073 passed 18 actual original-art cabinet draws across three device sizes but failed installed-media audit: all six assets would-write. Artifact 16643612323. Remaining visual curation and actual installation plus installed evidence; no new generation needed.
+    updated: '2026-12-13T00:12:20.657Z'
+    implementation_pr: 'silasfelinus/kind_robots#7233'
   - id: t-051
     milestone: m6
     title: "Gen-2 4-h: Mirror Ticket Hall"
@@ -1226,7 +1226,7 @@ tasks:
   - id: t-053
     milestone: m6
     title: "Gen-2 4-f: Calliope Keep"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1242,12 +1242,15 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '''2026-12-11T12:30:00Z'''
+    updated: '2026-12-13T00:12:16.243Z'
+    owner: worker
+    claimed_by: 20261212-calliope-musicbox-81e45c
+    claimed_at: '2026-12-13T00:12:16.243Z'
 
   - id: t-054
     milestone: m6
     title: "Gen-2 4-4: Big Top Rigging"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1269,10 +1272,10 @@ tasks:
       Kind Robots #7209 merged as 46e1e95100d909a86234abe64af5599c1e57306e. The optional high-wire Golden Gear and jump witness passed all twelve workflows. The connected climb, remaining encounters, art and device checks remain.
 
       Partial t-054: branch worker/save-the-plumber-t054-climb-2c8b1f head 4d3d7f19c915992404e139a25f12d8443b5d6433 adds the Tent Collapse Wildwater tap and continuous ballast-sensitive canvas trampoline, visible state, Pearl registration and cleanup on completion/death. Extends the existing first-tier input witness through all five tiers to the high-wire Gear and exit without teleportation; separate localized Tent Collapse input witness. CI pending; do not infer the connected route passes until maker contract succeeds. Trapeze platform/chime, tent pole subroom, pacing, original art and device evidence remain. Return ready after verified merge.
-    updated: '2026-12-12T23:31:07.611Z'
-    owner: worker
-    claimed_by: 20261212T223900Z-plumber-t054-climb-2c8b1f
-    claimed_at: '2026-12-12T22:39:39.115Z'
+
+      Merged 9f8c1afc from e981e902; all latest-head workflows and janitor passed including maker 49041035025. Connected five-tier route, Gear, exit and Tent Collapse delivered. Trapeze/chime, pole room, pacing and original art/device evidence remain.
+    updated: '2026-12-13T00:12:18.341Z'
+    implementation_pr: 'silasfelinus/kind_robots#7239'
 
   - id: t-055
     milestone: m6

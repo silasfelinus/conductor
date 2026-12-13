@@ -122,13 +122,16 @@ tasks:
   - id: t-007
     milestone: m2
     title: "Materialize selected or direct linked catalog resources and enqueue art"
-    status: ready
-    owner: null
+    status: claimed
+    owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-006]
     note: >-
       Canonical transactional writer/API supports variable bundles under new or existing vibes, real relations and Facets, request/output idempotency keys, selected text/comments, privacy/maturity and art receipts. Preserve legacy records; do not reactivate legacy cron.
+    claimed_by: ddstudio-t007-writer-20261213-62e1c7
+    claimed_at: '2026-12-13T00:12:04.618Z'
+    updated: '2026-12-13T00:12:04.618Z'
   - id: t-008
     milestone: m3
     title: "Build Projects Studio shell, archive and art-forward request composer"
