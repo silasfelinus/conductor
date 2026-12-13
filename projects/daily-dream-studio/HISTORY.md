@@ -148,3 +148,35 @@ Kind Robots #7238 (fdc91695) delivers minimal trusted agent lease receipts, owne
 
 Kind Robots #7238 merged as da51f9ab4440ff5a7f8c4acef156f61d12bc876e; all 11 application workflows and branch janitor passed. Trusted agent plan/lease/completion protocol and existing local scheduler adapter delivered; selection, regenerate and defer state already on main. Actual trusted agent and local GPU inference remain t-013 acceptance. No paid fallback or live activation.
 <!-- note:end t-006 -->
+
+## t-008 — Build Projects Studio shell, archive and art-forward request composer
+
+<!-- note:begin t-008 -->
+Reuse existing archive and gallery components; one conductorSlug and Projects placement, tabs, own queue and shared view; output and reference cards, effective facet preview, provider/pitch/visibility/maturity controls, original art, responsive shell.
+
+Independent composer slice while t-003 and t-006 are in CI: add selectable fixed and random references, effective Facet preview, and bounded catalog gallery using existing authorized contracts. Keep Submit hidden.
+
+Partial composer slice on Kind Robots worker/daily-dream-studio-t008-231529-b78e (ddd265d3): shared and per-output fixed/random resource gallery across eight kinds, Family-scoped catalog search using draft ACL/maturity policy, public safe thumbnails, scope/count limits, effective Facet preview, no artwork request or Submit from draft composer. Contract coverage added. CI and device visual verification pending; shared request view and original per-output art remain. Return to ready after merge, not done.
+
+silasfelinus/kind_robots#7179 merged as cc255471677dfe82a3607fa1916b968938f254df. The scoped resource gallery and effective Facet preview merged after eleven green workflows. Remaining draft persistence and preview verification stay open.
+
+Partial slice on Kind Robots worker/daily-dream-studio-t008-7e3b19 (2f584d0c): rename visible workshop to Dream Studio, dedicated raster header wordmark, correct tutorial draft persistence, show returned queue schedule and clear draft state on Family access loss. Stable slug, route and API retained. Regression assertions added; live UI, shared request view and original per-output art remain. Return to ready after merge.
+
+Kind Robots #7192 merged as 2712fa47f0b96a88a4e51c02d01435521728be7f. All eleven latest-head workflows and branch janitor passed. Dream Studio branding, upcoming schedule details, corrected tutorial and access revocation landed. Shared request view, output artwork and device verification remain.
+
+Partial t-008 on Kind Robots worker/daily-dream-studio-t008-shared-39c2ab (20ed9d28). Family-scoped Shared tab with paginated submitted public request summaries, server-side maturity filter, explicit safe DTO, and synchronous viewer cache invalidation. No draft, private prompt, pitch, owner comment or lease disclosure. Added regression assertions. CI, device verification and original per-output artwork remain; return to ready after merge.
+
+silasfelinus/kind_robots#7199 merged as ceac54709278aea56aa87d8d757b5bc3f5f8bb4d. The Family workshop shared request summaries passed all twelve workflows. Original output artwork and device preview verification remain.
+
+Partial t-008 on Conductor worker/daily-dream-studio-t008-art-0fae32 (b12d4d6d). Five distinct Krea 2 private, non-mature original output-card art candidates for Dream Vibe, Location, Character, Reward and Scenario; stable seeds, 1024x512 format, auto_submit via existing durable ledger sweep. No ArtJob IDs yet; visual review, authorized delivery, UI wiring and device verification remain. Return to ready after green merge.
+
+Reviewer merged silasfelinus/conductor#8739 as 7de0b7d5c845a1a348ad73d14be27fb9b3129ec0 after all seventeen latest-head checks passed. Five private Krea 2 output-card art candidates are queued through the durable ledger sweep. ArtJob receipts, visual review, authorized delivery, UI wiring and device verification remain; partial, returned to ready.
+
+Kind Robots worker/daily-dream-studio-t008-cards-6f52a9 a59c735f wires the five DONE commissioned output-card ArtJob/ArtImage pairs into Family-only composer card delivery, exact receipt checks, explicit non-mature active private source, no general private image lookup or visibility mutation, no-store WebP and resilient visual fallback. Tests cover wrong receipt, revoked image state and route shape. Source image bytes and device preview not accessible in this connector session; retain visual verification for t-013 rather than claiming it occurred. CI pending.
+
+Kind Robots #7240 merged as 7c47a908739beaca0f05e28cbb9989172ca78a05; all 11 application workflows passed. Five original commissioned output cards wired to Family-only delivery. Source-byte/visual proof still missing (ledger explicitly requires visual review); path-only rows currently fall back. Verify delivery and responsive UI before closure. No public visibility mutation.
+
+Kind Robots worker/daily-dream-studio-t008-media-4e5b9a (3399eab1) handles both inline and offloaded commissioned image bytes with exact existing receipt/role checks, root-confined bounded file reads, and post-read visibility CAS. Art-led add-output choices, bounded viewport and persistent save controls. Filesystem escape and missing-media tests added. Actual production bytes and device rendering not verified; retain t-013 acceptance. No production writes or public visibility changes.
+
+Kind Robots #7246 merged as a005f14669b9dfb6587173d0ec31927760ed6fc3; all eleven application workflows and janitor passed. Original art, private offload-aware delivery, responsive bounded composer and persistent save controls implemented. All five art receipts DONE. Actual private source-byte and cross-device visual acceptance not verified; explicitly retain these in t-013, with existing fallback. Software implementation complete.
+<!-- note:end t-008 -->
