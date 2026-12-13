@@ -392,14 +392,15 @@ tasks:
 - id: t-027
   milestone: m5
   title: 'Fix SSR hydration mismatches on shared shell pages'
-  status: ready
-  owner: null
+  status: claimed
+  owner: worker
   passes: 0
   stakes: reversible
   note: >-
     Source: scheduled kindrobots.org visual audit 2026-12-06 (design-fidelity lens, docs/agents/frontend-verification.md). Console logs 'Hydration completed but contains mismatches.' on /, /about, /giving, /sanctuary, /navigation, /register, /cart, /privacy and /play/memory at 390 and 1440 widths. Likely shared shell/header state that differs between server and client (auth/user avatar, time, random). Find the cause, wrap client-only parts in <ClientOnly> or defer them to onMounted, and verify in the browser console that the warning is gone.
-  claimed_by: null
-  updated: '2026-12-06T00:00:00Z'
+  claimed_by: session_01L5NKxazFmN4NFgD1PFXS7X
+  updated: '2026-12-13T10:49:34Z'
+  claimed_at: '2026-12-13T10:49:34Z'
 - id: t-028
   milestone: m5
   title: "Shorten 3-7s 'Building Kind Robots' loader on direct page loads"
