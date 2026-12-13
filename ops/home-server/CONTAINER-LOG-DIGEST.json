@@ -1,224 +1,638 @@
 {
-  "generated_at": "2026-12-12T15:00:01.522883+00:00",
+  "generated_at": "2026-12-13T15:00:01.760144+00:00",
   "host": "alexandria",
   "new": [
     {
       "baseline": null,
-      "container": "prowlarr",
-      "count": 1,
-      "fingerprint": "b5ec76718240",
-      "sample": "[Error] Cardigann: An error occurred while processing indexer feed. [https://1337x.to/sort-search/Teen%20Titans%20Go%20S09E47/time/desc/1/]",
+      "container": "proxysql",
+      "count": 7,
+      "fingerprint": "6f8227df0c64",
+      "sample": "`backstory` = COALESCE(NULLIF(TRIM(`backstory`), ''), 'Wove forbidden symphonies into sails.'),",
+      "severity": "other",
+      "skeleton": "`backstory` = coalesce(nullif(trim(`backstory`), <str>), <str>),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 4,
+      "fingerprint": "a76c689fb4c6",
+      "sample": "`voice` = COALESCE(NULLIF(TRIM(`voice`), ''), 'Waste is a theological error. Would anyone care for a sip? No? Inconsistent.'),",
       "severity": "error",
-      "skeleton": "[error] cardigann: an error occurred while processing indexer feed. [<url>"
+      "skeleton": "`voice` = coalesce(nullif(trim(`voice`), <str>), <str>),"
     },
     {
       "baseline": null,
-      "container": "prowlarr",
-      "count": 1,
-      "fingerprint": "ab44c5b3a158",
-      "sample": "FeedUrl: https://www.torrentdownload.info/searchd?q=Fatal%20Games%201984",
-      "severity": "fatal",
-      "skeleton": "feedurl: <url>"
-    },
-    {
-      "baseline": null,
-      "container": "qbit",
-      "count": 1,
-      "fingerprint": "86cf10446e1d",
-      "sample": "2026-12-11 15:35:04 [warn] vpn: tunnel down (openvpn RECONNECTING); traffic stays blocked while it recovers",
+      "container": "proxysql",
+      "count": 4,
+      "fingerprint": "93f81fcac1c3",
+      "sample": "`quirks` = COALESCE(NULLIF(TRIM(`quirks`), ''), 'Secret power: Translates earthquakes into warnings.'),",
       "severity": "warn",
-      "skeleton": "<ts> [warn] vpn: tunnel down (openvpn reconnecting); traffic stays blocked while it recovers"
+      "skeleton": "`quirks` = coalesce(nullif(trim(`quirks`), <str>), <str>),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 4,
+      "fingerprint": "7fcbe2df3a69",
+      "sample": "`artPrompt` = COALESCE(NULLIF(TRIM(`artPrompt`), ''), 'Original illustrated alien character: indigo spider in porcelain mask; distinct silhouette and facial expression, wearing the SAME brilliant red ",
+      "severity": "other",
+      "skeleton": "`artprompt` = coalesce(nullif(trim(`artprompt`), <str>), <str>),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 3,
+      "fingerprint": "3e86e0ea7c9d",
+      "sample": "`drive` = COALESCE(NULLIF(TRIM(`drive`), ''), 'Restore the missing final note of an ignored disaster warning.'),",
+      "severity": "warn",
+      "skeleton": "`drive` = coalesce(nullif(trim(`drive`), <str>), <str>),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 2,
+      "fingerprint": "7adf4d12e643",
+      "sample": "`backstory` = COALESCE(NULLIF(TRIM(`backstory`), ''), 'Miss Hemlock Stitch was Granny Mayhem''s first self-aware knitted housekeeper and argues that her creator cannot own the neighborhood.'),",
+      "severity": "other",
+      "skeleton": "`backstory` = coalesce(nullif(trim(`backstory`), <str>), <str><str>),"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "e59786c8f7cd",
-      "sample": "[2026-12-11 07:06:13.191] INFO: [SocketAuthority] Socket st5Pf7VDZIR1Zqr3AACj disconnected from client \"superkate\" after 170290ms (Reason: ping timeout)",
+      "fingerprint": "c670d3c1f738",
+      "sample": "[2026-12-12 16:53:20.409] INFO: [SocketAuthority] Socket 3pp3CXXQf1JAWuECAAAB disconnected from client \"superkate\" after 95126ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket st5pf7vdzir1zqr3aacj disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket 3pp3cxxqf1jawuecaaab disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "c7d0fb135e45",
-      "sample": "[2026-12-11 07:09:29.673] INFO: [SocketAuthority] Socket pxmIJUzkIssKY4aZAACl disconnected from client \"superkate\" after 94926ms (Reason: ping timeout)",
+      "fingerprint": "9d9188be52c7",
+      "sample": "[2026-12-12 18:23:20.271] INFO: [SocketAuthority] Socket HrqvH6HZWp4S2rruAAAF disconnected from client \"superkate\" after 120629ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket pxmijuzkissky4azaacl disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket hrqvh6hzwp4s2rruaaaf disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "fe75fdd79d89",
-      "sample": "[2026-12-11 07:50:18.035] INFO: [SocketAuthority] Socket hSeNgw35Kj94aoskAACn disconnected from client \"superkate\" after 120685ms (Reason: ping timeout)",
+      "fingerprint": "e08b30ec7f06",
+      "sample": "[2026-12-12 18:30:15.597] INFO: [SocketAuthority] Socket wDLiLRbT9tjiaDwKAAAH disconnected from client \"superkate\" after 95095ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket hsengw35kj94aoskaacn disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket wdlilrbt9tjiadwkaaah disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "73d420ba60a9",
-      "sample": "[2026-12-11 07:58:48.177] INFO: [SocketAuthority] Socket 0uEilAUdLLcdKjxWAACp disconnected from client \"superkate\" after 95096ms (Reason: ping timeout)",
+      "fingerprint": "41150dab9efd",
+      "sample": "[2026-12-12 19:15:41.640] INFO: [SocketAuthority] Socket UKt02IicFSiI0b6lAAAL disconnected from client \"superkate\" after 95705ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket 0ueilaudllcdkjxwaacp disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket ukt02iicfsii0b6laaal disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "4b4da63d0ba9",
-      "sample": "[2026-12-11 15:13:46.902] INFO: [SocketAuthority] Socket KzQ9-_N8DqW8HPmKAACz disconnected from client \"superkate\" after 197456ms (Reason: ping timeout)",
+      "fingerprint": "3dbc9cf259d2",
+      "sample": "[2026-12-12 19:21:20.480] INFO: [SocketAuthority] Socket CZE-6Lb_KZ3aeR_QAAAN disconnected from client \"superkate\" after 221336ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket kzq9-_n8dqw8hpmkaacz disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket cze-6lb_kz3aer_qaaan disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "60a55390ec41",
-      "sample": "[2026-12-11 15:16:23.707] INFO: [SocketAuthority] Socket 0nrTwFvN1bluZKpoAAC3 disconnected from client \"superkate\" after 69996ms (Reason: ping timeout)",
+      "fingerprint": "adc3d441c2b9",
+      "sample": "[2026-12-12 22:01:24.038] INFO: [SocketAuthority] Socket 7QdP9ehohFj-RVxaAAAP disconnected from client \"poopyloopy\" after 147453ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket 0nrtwfvn1bluzkpoaac3 disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket 7qdp9ehohfj-rvxaaaap disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "b1b9b63474bb",
-      "sample": "[2026-12-11 15:37:41.539] INFO: [SocketAuthority] Socket 2KkBQUIvDFu5iq1TAAC5 disconnected from client \"superkate\" after 120916ms (Reason: ping timeout)",
+      "fingerprint": "c0ea524f3773",
+      "sample": "[2026-12-13 06:52:15.917] INFO: [SocketAuthority] Socket zbDed9Wiw2jQOyCgAAAT disconnected from client \"superkate\" after 95007ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket 2kkbquivdfu5iq1taac5 disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket zbded9wiw2jqoycgaaat disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
-      "container": "audiobookshelf",
+      "container": "proxysql",
       "count": 1,
-      "fingerprint": "07b76115cdf4",
-      "sample": "[2026-12-11 15:40:34.140] INFO: [SocketAuthority] Socket AHGA5Z-GAg41Wv3EAAC7 disconnected from client \"superkate\" after 95058ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket ahga5z-gag41wv3eaac7 disconnected from client <str> after <num> (reason: ping timeout)"
+      "fingerprint": "f175d4da3eaf",
+      "sample": "2026-12-12 19:05:53 MySQL_Session.cpp:9060:handler___status_WAITING_CLIENT_DATA___STATE_SLEEP___MYSQL_COM_QUERY_qpo(): [WARNING] Unable to parse multi-statements command with SET statement from client",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_session.cpp<ip>handler___status_waiting_client_data___state_sleep___mysql_com_query_qpo(): [warning] unable to parse multi-statements command with set statement from client <ip>: setting lock hostgroup. command: -- cast backfill wave: space-couch (space couch captains, crew, redshirts, ne"
     },
     {
       "baseline": null,
-      "container": "audiobookshelf",
+      "container": "proxysql",
       "count": 1,
-      "fingerprint": "7715b15e5e4f",
-      "sample": "[2026-12-11 20:10:10.031] INFO: [SocketAuthority] Socket yoZe0yqPoGlZS8kuAAC_ disconnected from client \"superkate\" after 245839ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket yoze0yqpoglzs8kuaac_ disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "83b3e8884cc0",
-      "sample": "[2026-12-11 22:02:08.709] INFO: [SocketAuthority] Socket dSta_racuk4L5hYDAADB disconnected from client \"superkate\" after 120412ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket dsta_racuk4l5hydaadb disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "a61d58d3ab5e",
-      "sample": "[2026-12-11 22:06:07.791] INFO: [SocketAuthority] Socket SFosUzQutFd72K07AADD disconnected from client \"superkate\" after 95073ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket sfosuzqutfd72k07aadd disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "42c8355cdf2d",
-      "sample": "[2026-12-11 22:45:05.569] INFO: [SocketAuthority] Socket 6BVdGDSjTnrM84p8AADF disconnected from client \"poopyloopy\" after 347485ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket 6bvdgdsjtnrm84p8aadf disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "flaresolverr",
-      "count": 1,
-      "fingerprint": "5ea5cef33d35",
-      "sample": "2026-12-11 15:08:51 ERROR    Error: Error solving the challenge. Message: invalid session id; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troublesho",
+      "fingerprint": "9d4765b1a5b2",
+      "sample": "`backstory` = COALESCE(NULLIF(TRIM(`backstory`), ''), 'Once the galaxy''s youngest theoretical physicist, now its most wanted appliance vandal. This neon-haired genius punkette reverse-engineered a ju",
       "severity": "error",
-      "skeleton": "<ts> error error: error solving the challenge. message: invalid session id; for documentation on this error, please visit: <url> <hex> <unknown>\\n#<num> <hex> <unknown>\\n#<num> <hex> <unknown>\\n#<num> <hex> <unknown>\\n#<num> <hex> <unknown>\\n#<num> <hex> <unknown>\\n#<num> <hex> <unknown>\\n#<num> <he"
+      "skeleton": "`backstory` = coalesce(nullif(trim(`backstory`), <str>), <str>'s youngest theoretical physicist, now its most wanted appliance vandal. this neon-haired genius punkette reverse-engineered a jump field from a karaoke machine, a confiscated traffic light, and sheer contempt for licensing. she joins neg"
     },
     {
       "baseline": null,
-      "container": "flaresolverr",
+      "container": "proxysql",
       "count": 1,
-      "fingerprint": "eb3022fc9576",
-      "sample": "2026-12-12 11:20:03 INFO     Incoming request => POST /v1 body: {'maxTimeout': 60000, 'cmd': 'request.get', 'url': 'https://1337x.to/sort-search/Fatal%20Games%201984/time/desc/1/', 'proxy': {}}",
+      "fingerprint": "7cd0d4891bca",
+      "sample": "`sampleResponse` = COALESCE(NULLIF(TRIM(`sampleResponse`), ''), 'Waste is a theological error. Would anyone care for a sip? No? Inconsistent.'),",
+      "severity": "error",
+      "skeleton": "`sampleresponse` = coalesce(nullif(trim(`sampleresponse`), <str>), <str>),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "c2af6cb93ccb",
+      "sample": "`backstory` = COALESCE(NULLIF(TRIM(`backstory`), ''), 'Vela refused to classify a refugee patient as cargo. An emergency treatment she invented is now being sold to the people who helped prove it work",
+      "severity": "other",
+      "skeleton": "`backstory` = coalesce(nullif(trim(`backstory`), <str>), 'vela refused to classify a refugee patient as cargo. an emergency treatment she invented is now being sold to the people who helped prove it worked."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "0e5e836e12a7",
+      "sample": "`backstory` = COALESCE(NULLIF(TRIM(`backstory`), ''), 'Rue translated the treaty that denied citizenship to people without an official home address. Rue wrote one of the contested clauses.",
+      "severity": "other",
+      "skeleton": "`backstory` = coalesce(nullif(trim(`backstory`), <str>), 'rue translated the treaty that denied citizenship to people without an official home address. rue wrote one of the contested clauses."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "48b97cbbce16",
+      "sample": "Crisis: Reopen a whole treaty or grant a narrow emergency exception.'),",
+      "severity": "error",
+      "skeleton": "crisis: reopen a whole treaty or grant a narrow emergency exception.'),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "0631680f329c",
+      "sample": "`personality` = COALESCE(NULLIF(TRIM(`personality`), ''), 'A musician who wrote six national anthems, accidentally started two ceasefires, and is now forbidden to play them.",
+      "severity": "other",
+      "skeleton": "`personality` = coalesce(nullif(trim(`personality`), <str>), 'a musician who wrote six national anthems, accidentally started two ceasefires, and is now forbidden to play them."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "28d5243714c7",
+      "sample": "`backstory` = COALESCE(NULLIF(TRIM(`backstory`), ''), 'A false thermal ballot ended a long peace. Taal can detect manipulated votes but cannot make the assembly trust one another.",
+      "severity": "other",
+      "skeleton": "`backstory` = coalesce(nullif(trim(`backstory`), <str>), 'a false thermal ballot ended a long peace. taal can detect manipulated votes but cannot make the assembly trust one another."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "9bfd36fa16da",
+      "sample": "`compactArtPrompt` = COALESCE(NULLIF(TRIM(`compactArtPrompt`), ''), 'Original illustrated alien character: indigo spider in porcelain mask; distinct silhouette and facial expression, wearing the SAME ",
+      "severity": "other",
+      "skeleton": "`compactartprompt` = coalesce(nullif(trim(`compactartprompt`), <str>), <str>),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "a55d16f4639d",
+      "sample": "-- Panic Finch (alien, panic-finch): utils/gameOfCaptains/alienSpecies.ts ALIEN_SPECIES",
       "severity": "fatal",
-      "skeleton": "<ts> info incoming request => post /v1 body: {<str>: <num>, <str>: <str>, <str>: <str>proxy': {}}"
+      "skeleton": "-- panic finch (alien, panic-finch): utils/gameofcaptains/alienspecies.ts alien_species"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "da3748f28e5e",
+      "sample": "SET @cid := COALESCE(@cid, (SELECT MIN(`id`) FROM `Character` WHERE `slug` IN ('space-couch-alien-panic-finch')));",
+      "severity": "fatal",
+      "skeleton": "set @cid := coalesce(@cid, (select min(`id`) from `character` where `slug` in (<str>)));"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "de649018619d",
+      "sample": "SET @cid := COALESCE(@cid, (SELECT MIN(`id`) FROM `Character` WHERE `name` = 'Panic Finch' AND `isPublic` = TRUE HAVING COUNT(*) = 1));",
+      "severity": "fatal",
+      "skeleton": "set @cid := coalesce(@cid, (select min(`id`) from `character` where `name` = <str> and `ispublic` = true having count(*) = <num>));"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "e1143923a812",
+      "sample": "SELECT 'Panic Finch', 'space-couch-alien-panic-finch', 'game-of-captains', 'Space Couch', TRUE, (SELECT `id` FROM `User` WHERE `id` = 1), CURRENT_TIMESTAMP(3) FROM DUAL WHERE @cid IS NULL;",
+      "severity": "fatal",
+      "skeleton": "select <str>, <str>, <str>, <str>, true, (select `id` from `user` where `id` = <num>), current_timestamp(<num>) from dual where @cid is null;"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "4f22a37f66aa",
+      "sample": "SET @cid := COALESCE(@cid, (SELECT `id` FROM `Character` WHERE `slug` = 'space-couch-alien-panic-finch'));",
+      "severity": "fatal",
+      "skeleton": "set @cid := coalesce(@cid, (select `id` from `character` where `slug` = <str>));"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "bf59e3fc38cd",
+      "sample": "`slug` = COALESCE(`slug`, 'space-couch-alien-panic-finch')",
+      "severity": "fatal",
+      "skeleton": "`slug` = coalesce(`slug`, <str>)"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "1a535b26ad7f",
+      "sample": "SELECT 'character', @cid, 'game-of-captains', 'alien', 'panic-finch', 'WIRED', 'BACKFILL', (SELECT MIN(`id`) FROM `Project` WHERE `conductorSlug` = 'game-of-captains'), CURRENT_TIMESTAMP(3) FROM DUAL ",
+      "severity": "fatal",
+      "skeleton": "select <str>, @cid, <str>, <str>, <str>, <str>, <str>, (select min(`id`) from `project` where `conductorslug` = <str>), current_timestamp(<num>) from dual where @cid is not null"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "ba3c4b4ec283",
+      "sample": "2026-12-12 19:45:50 MySQL_Session.cpp:9060:handler___status_WAITING_CLIENT_DATA___STATE_SLEEP___MYSQL_COM_QUERY_qpo(): [WARNING] Unable to parse multi-statements command with SET statement from client",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_session.cpp<ip>handler___status_waiting_client_data___state_sleep___mysql_com_query_qpo(): [warning] unable to parse multi-statements command with set statement from client <ip>: setting lock hostgroup. command: -- cast backfill wave: comet-city (comet city identities, henchman captains, "
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "54b83ecbab92",
+      "sample": "`backstory` = COALESCE(NULLIF(TRIM(`backstory`), ''), 'Dez used to work the last shift at a kitchen where the grill never cooled. After a gas explosion, he was the only person who walked out of the wr",
+      "severity": "other",
+      "skeleton": "`backstory` = coalesce(nullif(trim(`backstory`), <str>), 'dez used to work the last shift at a kitchen where the grill never cooled. after a gas explosion, he was the only person who walked out of the wreckage. the doctors could not find a burn on him, although the bedclothes caught fire. he still c"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "1389ec16317a",
+      "sample": "`personality` = COALESCE(NULLIF(TRIM(`personality`), ''), 'He cannot hug his little sister without oven mitts and is terrified of hurting someone who trusts him.",
+      "severity": "other",
+      "skeleton": "`personality` = coalesce(nullif(trim(`personality`), <str>), 'he cannot hug his little sister without oven mitts and is terrified of hurting someone who trusts him."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "701dad4a594b",
+      "sample": "Origin: A failing chemistry major who drank a beaker of unlabeled lab sludge on a dare. She woke three days later able to out-calculate a supercomputer.'),",
+      "severity": "other",
+      "skeleton": "origin: a failing chemistry major who drank a beaker of unlabeled lab sludge on a dare. she woke three days later able to out-calculate a supercomputer.'),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "320defe407b6",
+      "sample": "`personality` = COALESCE(NULLIF(TRIM(`personality`), ''), 'They cannot tell whether their new friends like them or just heard them humming.",
+      "severity": "other",
+      "skeleton": "`personality` = coalesce(nullif(trim(`personality`), <str>), 'they cannot tell whether their new friends like them or just heard them humming."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "02adcbb5212d",
+      "sample": "`backstory` = COALESCE(NULLIF(TRIM(`backstory`), ''), 'At fifteen, Ruby started shedding warm ash whenever she healed. The doctors were initially delighted, until her first broken bone mended so viole",
+      "severity": "other",
+      "skeleton": "`backstory` = coalesce(nullif(trim(`backstory`), <str>), 'at fifteen, ruby started shedding warm ash whenever she healed. the doctors were initially delighted, until her first broken bone mended so violently that she woke in a room full of burning feathers. her family learned to keep a spare firepro"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "a9fc9cb12ee4",
+      "sample": "As a hero: Walks into fatal disasters and carries out people who should not have survived, then forgets their faces.",
+      "severity": "fatal",
+      "skeleton": "as a hero: walks into fatal disasters and carries out people who should not have survived, then forgets their faces."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "4d47782ec2a4",
+      "sample": "`quirks` = COALESCE(NULLIF(TRIM(`quirks`), ''), 'Murmuration: fly, and call the city''s birds into sweeping shapes of warning and rescue.",
+      "severity": "warn",
+      "skeleton": "`quirks` = coalesce(nullif(trim(`quirks`), <str>), <str>'s birds into sweeping shapes of warning and rescue."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "7f2ebbd6183f",
+      "sample": "`backstory` = COALESCE(NULLIF(TRIM(`backstory`), ''), 'Lucky was the most popular child in every foster home he lived in. It took him years to realize that his skin produces a chemical that makes stra",
+      "severity": "other",
+      "skeleton": "`backstory` = coalesce(nullif(trim(`backstory`), <str>), 'lucky was the most popular child in every foster home he lived in. it took him years to realize that his skin produces a chemical that makes strangers want to trust him. a friend once confessed that she could not remember why she liked him, a"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "3058a79cd80d",
+      "sample": "`personality` = COALESCE(NULLIF(TRIM(`personality`), ''), 'He counts minutes everywhere, not just in the air, and cannot relax.",
+      "severity": "other",
+      "skeleton": "`personality` = coalesce(nullif(trim(`personality`), <str>), 'he counts minutes everywhere, not just in the air, and cannot relax."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "20aa495943fc",
+      "sample": "`backstory` = COALESCE(NULLIF(TRIM(`backstory`), ''), 'Nalani was studying marine biology when her uncle drowned during a rescue that the coast guard no longer had the budget to undertake. She rebuilt",
+      "severity": "other",
+      "skeleton": "`backstory` = coalesce(nullif(trim(`backstory`), <str>), 'nalani was studying marine biology when her uncle drowned during a rescue that the coast guard no longer had the budget to undertake. she rebuilt an oceanographic diving suit for the job nobody had been able to do. the suit is not particularl"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "962db4174d9a",
+      "sample": "Origin: Mavis Mayhew spent six decades raising children, unionizing demolition crews and removing unsafe buildings from the Comet City skyline. When a condemned boarding house refused to fall, she dis",
+      "severity": "other",
+      "skeleton": "origin: mavis mayhew spent six decades raising children, unionizing demolition crews and removing unsafe buildings from the comet city skyline. when a condemned boarding house refused to fall, she discovered her grandmother'<str><str>),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "f3db22cb9f91",
+      "sample": "`backstory` = COALESCE(NULLIF(TRIM(`backstory`), ''), 'Ada grew up among mountain mystics who taught that every gesture had a consequence in the unseen world. She was expelled after opening the order'",
+      "severity": "other",
+      "skeleton": "`backstory` = coalesce(nullif(trim(`backstory`), <str>), <str><str>' wisdom or a remarkably literal expression of her own impatience with authority."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "4e213ba37a6a",
+      "sample": "Origin: Raised by an order of warrior-mystics in the mountains above Comet City. She left when they refused to shelter refugees from the valley.'),",
+      "severity": "other",
+      "skeleton": "origin: raised by an order of warrior-mystics in the mountains above comet city. she left when they refused to shelter refugees from the valley.'),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "dc855bec047f",
+      "sample": "Cost: One error in the math turns the sigil against him.",
+      "severity": "error",
+      "skeleton": "cost: one error in the math turns the sigil against him."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "c7e4828e261e",
+      "sample": "`backstory` = COALESCE(NULLIF(TRIM(`backstory`), ''), 'Quillon was halfway through negotiating a treaty when a dimensional breach dropped them into an elevator. Their body is a cloud, and the diplomat",
+      "severity": "other",
+      "skeleton": "`backstory` = coalesce(nullif(trim(`backstory`), <str>), <str>'s inhabitants spend a surprising amount of time arguing about territory for creatures who all share the same air. quillon is attempting to finish the treaty, although the other signatories are a universe away."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "b089a254c8bb",
+      "sample": "Cost: Away from salt water too long, she fades and cannot speak.",
+      "severity": "other",
+      "skeleton": "cost: away from salt water too long, she fades and cannot speak."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "aaef2ac0f4b6",
+      "sample": "Origin: A scientist from a hyper-advanced civilization, exiled for sharing forbidden technology with \"primitive\" worlds. Comet City is his punishment and his laboratory.'),",
+      "severity": "other",
+      "skeleton": "origin: a scientist from a hyper-advanced civilization, exiled for sharing forbidden technology with <str> worlds. comet city is his punishment and his laboratory.'),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "cb40deaa7a5f",
+      "sample": "As a villain: Decides humanity cannot handle its own future and quietly takes over every lab, patent office and power grid for its own good.'),",
+      "severity": "other",
+      "skeleton": "as a villain: decides humanity cannot handle its own future and quietly takes over every lab, patent office and power grid for its own good.'),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "1ab66712e2c3",
+      "sample": "Cost: His inventions run on rules this universe barely follows and fail at random.",
+      "severity": "other",
+      "skeleton": "cost: his inventions run on rules this universe barely follows and fail at random."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "b24e58d0139e",
+      "sample": "`backstory` = COALESCE(NULLIF(TRIM(`backstory`), ''), 'Rafa took geology because stones seemed reassuringly uncomplicated. Then a cornerstone at city hall told him about the people who had laid it, th",
+      "severity": "other",
+      "skeleton": "`backstory` = coalesce(nullif(trim(`backstory`), <str>), 'rafa took geology because stones seemed reassuringly uncomplicated. then a cornerstone at city hall told him about the people who had laid it, the arguments they had had and a promise none of them had kept. now the memories of buildings appea"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "2b45532b5d63",
+      "sample": "`personality` = COALESCE(NULLIF(TRIM(`personality`), ''), 'He wears gloves everywhere and cannot shake a hand without hearing someone''s past.",
+      "severity": "other",
+      "skeleton": "`personality` = coalesce(nullif(trim(`personality`), <str>), <str>'s past."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "606fb600f8b0",
+      "sample": "`personality` = COALESCE(NULLIF(TRIM(`personality`), ''), 'He cannot tell where his feelings end and everyone else''s begin.",
+      "severity": "other",
+      "skeleton": "`personality` = coalesce(nullif(trim(`personality`), <str>), <str>'s begin."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "d1c70bea1e67",
+      "sample": "Cost: She cannot switch it off, and every conversation feels like a fight.",
+      "severity": "other",
+      "skeleton": "cost: she cannot switch it off, and every conversation feels like a fight."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "2408afb31d88",
+      "sample": "As a hero: Warns rescue teams minutes before disaster strikes and keeps warning even when nobody listens.",
+      "severity": "warn",
+      "skeleton": "as a hero: warns rescue teams minutes before disaster strikes and keeps warning even when nobody listens."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "45b1b412daec",
+      "sample": "As a villain: Stops warning people and starts selling prophecy: what you will lose, and what you will pay to avoid it.'),",
+      "severity": "warn",
+      "skeleton": "as a villain: stops warning people and starts selling prophecy: what you will lose, and what you will pay to avoid it.'),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "6adc8008ff94",
+      "sample": "Cost: Visions arrive uninvited, and she cannot always tell them from memories.",
+      "severity": "other",
+      "skeleton": "cost: visions arrive uninvited, and she cannot always tell them from memories."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "ef7f3d158430",
+      "sample": "`quirks` = COALESCE(NULLIF(TRIM(`quirks`), ''), 'Mark a delayed error burst on an exact set of tiles.",
+      "severity": "error",
+      "skeleton": "`quirks` = coalesce(nullif(trim(`quirks`), <str>), 'mark a delayed error burst on an exact set of tiles."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "7af5ece19a5a",
+      "sample": "`presentation` = COALESCE(NULLIF(TRIM(`presentation`), ''), 'Walking domino tiles with glowing warning dots'),",
+      "severity": "warn",
+      "skeleton": "`presentation` = coalesce(nullif(trim(`presentation`), <str>), <str>),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "88723779bd42",
+      "sample": "`personality` = COALESCE(NULLIF(TRIM(`personality`), ''), 'When routed: \u201cClause nine is the right to repair. The rest of the warranty cannot erase it.\u201d",
+      "severity": "other",
+      "skeleton": "`personality` = coalesce(nullif(trim(`personality`), <str>), 'when routed: \u201cclause nine is the right to repair. the rest of the warranty cannot erase it.\u201d"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "ec57d034c4f7",
+      "sample": "`sampleResponse` = COALESCE(NULLIF(TRIM(`sampleResponse`), ''), 'Clause nine is the right to repair. The rest of the warranty cannot erase it.",
+      "severity": "other",
+      "skeleton": "`sampleresponse` = coalesce(nullif(trim(`sampleresponse`), <str>), 'clause nine is the right to repair. the rest of the warranty cannot erase it."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "a785749527cd",
+      "sample": "`personality` = COALESCE(NULLIF(TRIM(`personality`), ''), 'When routed: \u201cEven a perfect proof can begin with the wrong assumption. Let mercy be the exception.\u201d",
+      "severity": "error",
+      "skeleton": "`personality` = coalesce(nullif(trim(`personality`), <str>), 'when routed: \u201ceven a perfect proof can begin with the wrong assumption. let mercy be the exception.\u201d"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "a370cd64fba9",
+      "sample": "`sampleResponse` = COALESCE(NULLIF(TRIM(`sampleResponse`), ''), 'Even a perfect proof can begin with the wrong assumption. Let mercy be the exception.",
+      "severity": "error",
+      "skeleton": "`sampleresponse` = coalesce(nullif(trim(`sampleresponse`), <str>), 'even a perfect proof can begin with the wrong assumption. let mercy be the exception."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "9d86873d9957",
+      "sample": "`personality` = COALESCE(NULLIF(TRIM(`personality`), ''), 'When routed: \u201cThe exception clause is signed. No family has to surrender its home.\u201d",
+      "severity": "error",
+      "skeleton": "`personality` = coalesce(nullif(trim(`personality`), <str>), 'when routed: \u201cthe exception clause is signed. no family has to surrender its home.\u201d"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "378899a6a5ea",
+      "sample": "Their crew, standing down: \u201cMist filed the exception. I''m withdrawing the annexation.\u201d'),",
+      "severity": "error",
+      "skeleton": "their crew, standing down: \u201cmist filed the exception. i'<str>),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "9cb892ed92ac",
+      "sample": "`sampleResponse` = COALESCE(NULLIF(TRIM(`sampleResponse`), ''), 'The exception clause is signed. No family has to surrender its home.",
+      "severity": "error",
+      "skeleton": "`sampleresponse` = coalesce(nullif(trim(`sampleresponse`), <str>), 'the exception clause is signed. no family has to surrender its home."
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "9067585f8d0d",
+      "sample": "Mist filed the exception. I''m withdrawing the annexation.'),",
+      "severity": "error",
+      "skeleton": "mist filed the exception. i'<str>),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "cc436dc7ae85",
+      "sample": "Counter: Grab their warning receipt before the cords tighten.'),",
+      "severity": "warn",
+      "skeleton": "counter: grab their warning receipt before the cords tighten.'),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "ca20c39e9e27",
+      "sample": "Any properly filed correction rewrites the public record and reshuffles reality around it, but people remember both versions. Clem is trying to unmake one disastrous graduation and cannot admit which ",
+      "severity": "other",
+      "skeleton": "any properly filed correction rewrites the public record and reshuffles reality around it, but people remember both versions. clem is trying to unmake one disastrous graduation and cannot admit which student died in the original.'),"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 1,
+      "fingerprint": "2a981a847afb",
+      "sample": "2026-12-12 20:46:01 MySQL_Session.cpp:9060:handler___status_WAITING_CLIENT_DATA___STATE_SLEEP___MYSQL_COM_QUERY_qpo(): [WARNING] Unable to parse multi-statements command with SET statement from client",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_session.cpp<ip>handler___status_waiting_client_data___state_sleep___mysql_com_query_qpo(): [warning] unable to parse multi-statements command with set statement from client <ip>: setting lock hostgroup. command: -- cast backfill wave: space-princess (rainbow bullet hell space princess pil"
     }
   ],
   "quiet": [
     {
-      "baseline": 4174.0,
+      "baseline": 3149.0,
       "container": "kapowarr",
       "count": 0,
       "fingerprint": "512bc9539252",
       "sample": "\u001b[1;31:40m[07:42:28][WARNING] GET request failed for url https://comicvine.gamespot.<REDACTED-BLOB>.jpg (ConnectionTimeoutError: Connection timeout to host https://comicvine.gamespot.<REDACTED-BLOB>.j",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request failed for url <url> (connectiontimeouterror: connection timeout to host <url> retrying for round <num>..."
-    },
-    {
-      "baseline": 435.0,
-      "container": "qbit",
-      "count": 0,
-      "fingerprint": "33efb81c8953",
-      "sample": "2026-12-10 15:06:41 AEAD Decrypt error: bad packet ID (may be a replay): [ #156667 ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings",
-      "severity": "error",
-      "skeleton": "<ts> aead decrypt error: bad packet id (may be a replay): [ #<num> ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings"
-    },
-    {
-      "baseline": 111.0,
-      "container": "requests",
-      "count": 0,
-      "fingerprint": "b0b22d3dd961",
-      "sample": "2026-12-11T12:34:17.692Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to get TV show using the external TVDB ID: No show returned from API for ID 322438\",\"title\"",
-      "severity": "error",
-      "skeleton": "<ts> [error][sonarr scan]: failed to process sonarr media {<str>:<str>,<str>:<str>}"
-    },
-    {
-      "baseline": 24.0,
-      "container": "kapowarr",
-      "count": 0,
-      "fingerprint": "aa4df17ab706",
-      "sample": "\u001b[1;31:40m[07:46:10][WARNING] Orphaned downloads:     e.g. /app/temp_downloads/Ultimate.Spider-Man.004._Shan-Empire_.cbz-xpost.30/Ultimate.Spider-Man.004.(Shan-Empire).cbz",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: e.g. <path>"
-    },
-    {
-      "baseline": 19.5,
-      "container": "radarr",
-      "count": 0,
-      "fingerprint": "58e854eb0a46",
-      "sample": "---> System.Net.Sockets.SocketException (111): Connection refused",
-      "severity": "other",
-      "skeleton": "---> system.net.sockets.socketexception (<num>): connection refused"
-    },
-    {
-      "baseline": 19.5,
-      "container": "radarr",
-      "count": 0,
-      "fingerprint": "7cd62f8babce",
-      "sample": "[v7.0.3.10918] System.Net.Http.HttpRequestException: One or more errors occurred. (Connection refused) (192.168.7.172:8080)",
-      "severity": "error",
-      "skeleton": "[v7.<num>.<num>] system.net.http.httprequestexception: one or more errors occurred. (connection refused) (<ip>)"
-    },
-    {
-      "baseline": 19.5,
-      "container": "radarr",
-      "count": 0,
-      "fingerprint": "ad9cdf990298",
-      "sample": "---> System.AggregateException: One or more errors occurred. (Connection refused)",
-      "severity": "error",
-      "skeleton": "---> system.aggregateexception: one or more errors occurred. (connection refused)"
     },
     {
       "baseline": 19.0,
@@ -230,7 +644,43 @@
       "skeleton": "[warn] downloadmonitoringservice: unable to retrieve queue and history items from qbtorrent"
     },
     {
-      "baseline": 16.0,
+      "baseline": 19.0,
+      "container": "radarr",
+      "count": 0,
+      "fingerprint": "58e854eb0a46",
+      "sample": "---> System.Net.Sockets.SocketException (111): Connection refused",
+      "severity": "other",
+      "skeleton": "---> system.net.sockets.socketexception (<num>): connection refused"
+    },
+    {
+      "baseline": 19.0,
+      "container": "radarr",
+      "count": 0,
+      "fingerprint": "7cd62f8babce",
+      "sample": "[v7.0.3.10918] System.Net.Http.HttpRequestException: One or more errors occurred. (Connection refused) (192.168.7.172:8080)",
+      "severity": "error",
+      "skeleton": "[v7.<num>.<num>] system.net.http.httprequestexception: one or more errors occurred. (connection refused) (<ip>)"
+    },
+    {
+      "baseline": 19.0,
+      "container": "radarr",
+      "count": 0,
+      "fingerprint": "ad9cdf990298",
+      "sample": "---> System.AggregateException: One or more errors occurred. (Connection refused)",
+      "severity": "error",
+      "skeleton": "---> system.aggregateexception: one or more errors occurred. (connection refused)"
+    },
+    {
+      "baseline": 18.0,
+      "container": "kapowarr",
+      "count": 0,
+      "fingerprint": "aa4df17ab706",
+      "sample": "\u001b[1;31:40m[07:46:10][WARNING] Orphaned downloads:     e.g. /app/temp_downloads/Ultimate.Spider-Man.004._Shan-Empire_.cbz-xpost.30/Ultimate.Spider-Man.004.(Shan-Empire).cbz",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: e.g. <path>"
+    },
+    {
+      "baseline": 13.0,
       "container": "kapowarr",
       "count": 0,
       "fingerprint": "9dfcdf588b86",
@@ -239,7 +689,7 @@
       "skeleton": "traceback (most recent call last):"
     },
     {
-      "baseline": 13.5,
+      "baseline": 12.0,
       "container": "requests",
       "count": 0,
       "fingerprint": "add56e5cdd71",
@@ -253,91 +703,227 @@
     "containers_scanned": 45,
     "containers_total": 45,
     "high_cardinality": [],
-    "lines_matched": 11197,
-    "lines_read": 113136,
-    "signatures_total": 150,
+    "lines_matched": 18069,
+    "lines_read": 155258,
+    "signatures_total": 204,
     "truncated": []
   },
-  "spiking": [],
+  "spiking": [
+    {
+      "baseline": 31.0,
+      "container": "qbit",
+      "count": 5095,
+      "fingerprint": "33efb81c8953",
+      "sample": "2026-12-13 10:41:43 AEAD Decrypt error: bad packet ID (may be a replay): [ #2044308 ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings",
+      "severity": "error",
+      "skeleton": "<ts> aead decrypt error: bad packet id (may be a replay): [ #<num> ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings"
+    },
+    {
+      "baseline": 398.0,
+      "container": "scoopspress",
+      "count": 2265,
+      "fingerprint": "6497ddc377f6",
+      "sample": "[Sat Dec 12 07:01:23.031387 2026] [php:warn] [pid 721:tid 721] [client 45.138.12.89:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90",
+      "severity": "warn",
+      "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>"
+    },
+    {
+      "baseline": 0.0,
+      "container": "sonarr",
+      "count": 129,
+      "fingerprint": "39069f455224",
+      "sample": "[Warn] HttpClient: HTTP Error - Res: HTTP/2.0 [GET] https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>: 510.NotExtended (1983 bytes)",
+      "severity": "warn",
+      "skeleton": "[warn] httpclient: http error - res: http/<num> [get] <url> <num>.notextended (<num> bytes)"
+    },
+    {
+      "baseline": 0.0,
+      "container": "sonarr",
+      "count": 129,
+      "fingerprint": "55b528497e1f",
+      "sample": "[v4.0.20.3014] NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
+      "severity": "error",
+      "skeleton": "[v4.<num>.<num>] nzbdrone.common.http.httpexception: http request failed: [<num>:notextended] [get] at [<url>"
+    },
+    {
+      "baseline": 0.0,
+      "container": "sonarr",
+      "count": 43,
+      "fingerprint": "95a902660124",
+      "sample": "[Error] Sabnzbd: Downloading nzb for episode 'Sabrina.the.Teenage.Witch.S06E17.The.Competition.1080p.UPSCALED.DD.2.0.x265-edge2020' failed (https://prowlarr.acrocatranch.com/27/download?apikey=<REDACT",
+      "severity": "error",
+      "skeleton": "[error] sabnzbd: downloading nzb for episode <str> failed (<url>"
+    },
+    {
+      "baseline": 0.0,
+      "container": "sonarr",
+      "count": 43,
+      "fingerprint": "c52d93b2c84c",
+      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release 'Sabrina.the.Teenage.Witch.S06E17.The.Competition.1080p.UPSCALED.DD.2.0.x265-edge2020' from Indexer NzbPlanet (Prowlarr) to download queue.",
+      "severity": "warn",
+      "skeleton": "[warn] processdownloaddecisions: couldn't add release <str> from indexer nzbplanet (prowlarr) to download queue."
+    },
+    {
+      "baseline": 0.0,
+      "container": "sonarr",
+      "count": 43,
+      "fingerprint": "d746d3ecb830",
+      "sample": "[v4.0.20.3014] NzbDrone.Core.Exceptions.ReleaseDownloadException: Downloading nzb failed",
+      "severity": "error",
+      "skeleton": "[v4.<num>.<num>] nzbdrone.core.exceptions.releasedownloadexception: downloading nzb failed"
+    },
+    {
+      "baseline": 0.0,
+      "container": "sonarr",
+      "count": 43,
+      "fingerprint": "67cb04f05066",
+      "sample": "---> NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
+      "severity": "error",
+      "skeleton": "---> nzbdrone.common.http.httpexception: http request failed: [<num>:notextended] [get] at [<url>"
+    },
+    {
+      "baseline": 3.0,
+      "container": "sonarr",
+      "count": 43,
+      "fingerprint": "e75ce1720010",
+      "sample": "--- End of inner exception stack trace ---",
+      "severity": "error",
+      "skeleton": "--- end of inner exception stack trace ---"
+    },
+    {
+      "baseline": 0.0,
+      "container": "proxysql",
+      "count": 40,
+      "fingerprint": "9119c28722e8",
+      "sample": "2026-12-12 14:11:03 MySQL_Variables.cpp:415:validate_charset(): [WARNING] Server doesn't support collation (255) utf8mb4_0900_ai_ci. Replacing it with the configured default (33) utf8_general_ci. Clie",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_variables.cpp<ip>validate_charset(): [warning] server doesn't support collation (<num>) utf8mb4_0900_ai_ci. replacing it with the configured default (<num>) utf8_general_ci. client <ip>"
+    }
+  ],
   "top": [
     {
       "baseline": null,
-      "container": "jellyfin",
-      "count": 3850,
-      "fingerprint": "7f642122dd3d",
-      "sample": "[vist#0:0/h264 @ 0x1521a10b9480] [dec:h264 @ 0x1521a109d640] Error submitting packet to decoder: Invalid data found when processing input",
+      "container": "qbit",
+      "count": 5095,
+      "fingerprint": "33efb81c8953",
+      "sample": "2026-12-13 10:41:43 AEAD Decrypt error: bad packet ID (may be a replay): [ #2044308 ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings",
       "severity": "error",
-      "skeleton": "[vist#<num>:<num>/h264 @ <hex>] [dec:h264 @ <hex>] error submitting packet to decoder: invalid data found when processing input"
+      "skeleton": "<ts> aead decrypt error: bad packet id (may be a replay): [ #<num> ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings"
     },
     {
       "baseline": null,
       "container": "jellyfin",
-      "count": 3849,
+      "count": 3851,
       "fingerprint": "0adacf397c67",
-      "sample": "[h264 @ 0x1521a10cf500] Error splitting the input into NAL units.",
+      "sample": "[h264 @ 0x1549f88cf500] Error splitting the input into NAL units.",
       "severity": "error",
       "skeleton": "[h264 @ <hex>] error splitting the input into nal units."
     },
     {
       "baseline": null,
-      "container": "critical-mass",
-      "count": 1435,
-      "fingerprint": "82f1df2d2f65",
-      "sample": "2026-12-11 07:01:00: \u274c \ud83d\udcca Scorecard journal write failed type=prediction err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); ",
+      "container": "jellyfin",
+      "count": 3851,
+      "fingerprint": "7f642122dd3d",
+      "sample": "[vist#0:0/h264 @ 0x1549f88b9480] [dec:h264 @ 0x1549f889d640] Error submitting packet to decoder: Invalid data found when processing input",
       "severity": "error",
-      "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=prediction err=scorecard maintenance lock <path>"
+      "skeleton": "[vist#<num>:<num>/h264 @ <hex>] [dec:h264 @ <hex>] error submitting packet to decoder: invalid data found when processing input"
     },
     {
       "baseline": null,
       "container": "scoopspress",
-      "count": 396,
+      "count": 2265,
       "fingerprint": "6497ddc377f6",
-      "sample": "[Fri Dec 11 08:28:36.072603 2026] [php:warn] [pid 717:tid 717] [client 158.51.98.143:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90",
+      "sample": "[Sat Dec 12 07:01:23.031387 2026] [php:warn] [pid 721:tid 721] [client 45.138.12.89:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90",
       "severity": "warn",
       "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>"
     },
     {
       "baseline": null,
+      "container": "critical-mass",
+      "count": 557,
+      "fingerprint": "82f1df2d2f65",
+      "sample": "2026-12-12 21:40:08: \u274c \ud83d\udcca Scorecard journal write failed type=prediction err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); ",
+      "severity": "error",
+      "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=prediction err=scorecard maintenance lock <path>"
+    },
+    {
+      "baseline": null,
       "container": "proxysql",
-      "count": 394,
+      "count": 492,
       "fingerprint": "a9cfc33818b3",
-      "sample": "2026-12-11 13:30:56 MySQL_Thread.cpp:5190:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:53882 , user 'kindrobot_migrate' , hostgroup 30 , connection 136920",
+      "sample": "2026-12-12 07:20:47 MySQL_Thread.cpp:5190:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:55662 , user 'kindrobot_migrate' , hostgroup 30 , connection 170116",
       "severity": "warn",
       "skeleton": "<ts> mysql_thread.cpp<ip>processallsessions_healthy0(): [warning] closing unhealthy client connection <ip> , user <str> , hostgroup <num> , connection <num>"
     },
     {
       "baseline": null,
       "container": "critical-mass",
-      "count": 207,
+      "count": 137,
       "fingerprint": "66e5e147a739",
-      "sample": "2026-12-11 07:01:00: \u274c \ud83d\udcca Scorecard journal write failed type=outcome err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); if ",
+      "sample": "2026-12-12 21:41:08: \u274c \ud83d\udcca Scorecard journal write failed type=outcome err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); if ",
       "severity": "error",
       "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=outcome err=scorecard maintenance lock <path>"
     },
     {
       "baseline": null,
+      "container": "sonarr",
+      "count": 129,
+      "fingerprint": "39069f455224",
+      "sample": "[Warn] HttpClient: HTTP Error - Res: HTTP/2.0 [GET] https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>: 510.NotExtended (1983 bytes)",
+      "severity": "warn",
+      "skeleton": "[warn] httpclient: http error - res: http/<num> [get] <url> <num>.notextended (<num> bytes)"
+    },
+    {
+      "baseline": null,
+      "container": "sonarr",
+      "count": 129,
+      "fingerprint": "55b528497e1f",
+      "sample": "[v4.0.20.3014] NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
+      "severity": "error",
+      "skeleton": "[v4.<num>.<num>] nzbdrone.common.http.httpexception: http request failed: [<num>:notextended] [get] at [<url>"
+    },
+    {
+      "baseline": null,
       "container": "netdata",
-      "count": 143,
+      "count": 126,
       "fingerprint": "2107195e439a",
-      "sample": "2026-12-12T01:41:18.363871Z  WARN ThreadId(09) journal_registry::registry::monitor: 23: Failed to send file system event: receiver dropped (channel closed)",
+      "sample": "2026-12-13T01:41:13.775232Z  WARN ThreadId(09) journal_registry::registry::monitor: 23: Failed to send file system event: receiver dropped (channel closed)",
       "severity": "error",
       "skeleton": "<ts> warn threadid(<num>) journal_registry<ip>registry<ip>monitor: <num>: failed to send file system event: receiver dropped (channel closed)"
     },
     {
       "baseline": null,
+      "container": "requests",
+      "count": 102,
+      "fingerprint": "b0b22d3dd961",
+      "sample": "2026-12-13T12:34:22.354Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to get TV show using the external TVDB ID: No show returned from API for ID 254765\",\"title\"",
+      "severity": "error",
+      "skeleton": "<ts> [error][sonarr scan]: failed to process sonarr media {<str>:<str>,<str>:<str>}"
+    },
+    {
+      "baseline": null,
+      "container": "qbit",
+      "count": 94,
+      "fingerprint": "781a7cbe7f66",
+      "sample": "2026-12-13 11:16:10 AEAD Decrypt error: bad packet ID (may be a replay): [ #12327436 ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings",
+      "severity": "error",
+      "skeleton": "<ts> aead decrypt error: bad packet id (may be a replay): [ #<hex> ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings"
+    },
+    {
+      "baseline": null,
       "container": "netdata",
-      "count": 100,
+      "count": 88,
       "fingerprint": "24756dae8afd",
-      "sample": "time=2026-12-11T17:41:26.408-08:00 comm=spawn-unnamed source=collector level=warning tid=3992875  msg=\"SPAWN SERVER: child with pid 3992876 (request 1) exited with exit code 1: /usr/libexec/netdata/pl",
+      "sample": "time=2026-12-12T17:41:21.353-08:00 comm=spawn-unnamed source=collector level=warning tid=1871961  msg=\"SPAWN SERVER: child with pid 1871962 (request 1) exited with exit code 1: /usr/libexec/netdata/pl",
       "severity": "warn",
       "skeleton": "time=<ts> comm=spawn-unnamed source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
     },
     {
       "baseline": null,
       "container": "netdata",
-      "count": 69,
+      "count": 55,
       "fingerprint": "8ef3774a1987",
-      "sample": "time=2026-12-11T17:42:23.280-08:00 comm=apps.plugin source=collector level=error errno=\"3, No such process\" tid=3990152  msg=\"Cannot process /host/proc/4007143/status (command 'mariadbd-safe')\"",
+      "sample": "time=2026-12-12T18:48:19.505-08:00 comm=apps.plugin source=collector level=error errno=\"3, No such process\" tid=1869422  msg=\"Cannot process /host/proc/2748519/status (command 'mariadbd-safe')\"",
       "severity": "error",
       "skeleton": "time=<ts> comm=apps.plugin source=collector level=error errno=<str> tid=<num> msg=\"cannot process <path>"
     },
@@ -346,7 +932,7 @@
       "container": "jellyfin",
       "count": 55,
       "fingerprint": "88ae24b890c7",
-      "sample": "[03:02:05] [ERR] [162] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
+      "sample": "[03:02:10] [ERR] [78] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
       "severity": "error",
       "skeleton": "[<ts>] [err] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: error creating trickplay images."
     },
@@ -364,7 +950,7 @@
       "container": "jellyfin",
       "count": 55,
       "fingerprint": "1216e7532b7e",
-      "sample": "[03:02:05] [WRN] [162] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Pruning trickplay files for /personal/silas/video/vids/badfamilypov.25.06.28.the.best.stepdaughters.have.an.oral.fixa",
+      "sample": "[03:02:10] [WRN] [78] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Pruning trickplay files for /personal/silas/video/vids/badfamilypov.25.06.28.the.best.stepdaughters.have.an.oral.fixat",
       "severity": "warn",
       "skeleton": "[<ts>] [wrn] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: pruning trickplay files for <path>"
     },
@@ -373,7 +959,7 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "aa2b230dac1a",
-      "sample": "[vost#0:0/mjpeg @ 0x14e76aeb8100] [enc:mjpeg @ 0x14e76ae09480] Error submitting video frame to the encoder",
+      "sample": "[vost#0:0/mjpeg @ 0x14c3450b8100] [enc:mjpeg @ 0x14c345009480] Error submitting video frame to the encoder",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error submitting video frame to the encoder"
     },
@@ -382,7 +968,7 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "62765883ae17",
-      "sample": "[vost#0:0/mjpeg @ 0x14e76aeb8100] [enc:mjpeg @ 0x14e76ae09480] Error encoding a frame: Invalid argument",
+      "sample": "[vost#0:0/mjpeg @ 0x14c3450b8100] [enc:mjpeg @ 0x14c345009480] Error encoding a frame: Invalid argument",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error encoding a frame: invalid argument"
     },
@@ -391,99 +977,54 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "baa3f4eb44ca",
-      "sample": "[vost#0:0/mjpeg @ 0x14e76aeb8100] Task finished with error code: -22 (Invalid argument)",
+      "sample": "[vost#0:0/mjpeg @ 0x14c3450b8100] Task finished with error code: -22 (Invalid argument)",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] task finished with error code: -<num> (invalid argument)"
     },
     {
       "baseline": null,
-      "container": "netdata",
-      "count": 42,
-      "fingerprint": "29a758d0ae5d",
-      "sample": "time=2026-12-11T17:41:15.792-08:00 comm=tc-qos-helper.sh source=collector level=warning tid=3990223 thread=tc-qos-helper request=\"'/usr/libexec/netdata/plugins.d/tc-qos-helper.sh' '1' \" msg=\"FireQOS i",
-      "severity": "warn",
-      "skeleton": "time=<ts> comm=tc-qos-helper.sh source=collector level=warning tid=<num> thread=tc-qos-helper request=\"'<path>"
-    },
-    {
-      "baseline": null,
-      "container": "netdata",
-      "count": 40,
-      "fingerprint": "b4a4f3c0319b",
-      "sample": "time=2026-12-11T17:41:15.763-08:00 comm=spawn-plugins source=collector level=warning tid=3988867  msg=\"SPAWN SERVER: child with pid 3990200 (request 12) exited with exit code 1: /bin/sh -c \\\"exec /usr",
-      "severity": "warn",
-      "skeleton": "time=<ts> comm=spawn-plugins source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
-    },
-    {
-      "baseline": null,
-      "container": "jellyfin",
-      "count": 26,
-      "fingerprint": "bfb1668042a1",
-      "sample": "[03:02:22] [WRN] [162] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Video width 240 is smaller than trickplay setting 320, using video width for thumbnails",
-      "severity": "warn",
-      "skeleton": "[<ts>] [wrn] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: video width <num> is smaller than trickplay setting <num>, using video width for thumbnails"
-    },
-    {
-      "baseline": null,
-      "container": "critical-mass",
-      "count": 21,
-      "fingerprint": "fdc467da6935",
-      "sample": "2026-12-11 07:02:00: \u274c \ud83d\udcca Scorecard journal write failed type=weights err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); if ",
+      "container": "sonarr",
+      "count": 43,
+      "fingerprint": "95a902660124",
+      "sample": "[Error] Sabnzbd: Downloading nzb for episode 'Sabrina.the.Teenage.Witch.S06E17.The.Competition.1080p.UPSCALED.DD.2.0.x265-edge2020' failed (https://prowlarr.acrocatranch.com/27/download?apikey=<REDACT",
       "severity": "error",
-      "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=weights err=scorecard maintenance lock <path>"
+      "skeleton": "[error] sabnzbd: downloading nzb for episode <str> failed (<url>"
     },
     {
       "baseline": null,
-      "container": "scoopspress",
-      "count": 17,
-      "fingerprint": "4798ff1f70e0",
-      "sample": "[Sat Dec 12 01:23:09.374173 2026] [php:warn] [pid 715:tid 715] [client 129.221.231.234:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90, ref",
+      "container": "sonarr",
+      "count": 43,
+      "fingerprint": "c52d93b2c84c",
+      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release 'Sabrina.the.Teenage.Witch.S06E17.The.Competition.1080p.UPSCALED.DD.2.0.x265-edge2020' from Indexer NzbPlanet (Prowlarr) to download queue.",
       "severity": "warn",
-      "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>, referer: <url>"
+      "skeleton": "[warn] processdownloaddecisions: couldn't add release <str> from indexer nzbplanet (prowlarr) to download queue."
     },
     {
       "baseline": null,
-      "container": "books",
-      "count": 10,
-      "fingerprint": "e46d2fea9b5a",
-      "sample": "update-alternatives: warning: skip creation of /usr/share/man/man1/lzma.1.gz because associated file /usr/share/man/man1/xz.1.gz (of link group lzma) doesn't exist",
-      "severity": "warn",
-      "skeleton": "update-alternatives: warning: skip creation of <path>"
-    },
-    {
-      "baseline": null,
-      "container": "netdata",
-      "count": 9,
-      "fingerprint": "28346e8a5fd3",
-      "sample": "time=2026-12-11T20:16:00.819-08:00 comm=netdata source=health level=warning tid=3990142 thread=HEALTH <REDACTED-BLOB> node=9e4fc0dbf893 instance=net_drops.shim-br0 context=net.drops code=0 alert_id=17",
-      "severity": "warn",
-      "skeleton": "time=<ts> comm=netdata source=health level=warning tid=<num> thread=health <redacted-blob> node=<hex> instance=net_drops.shim-br0 context=net.drops code=<num> alert_id=<hex> alert_unique_id=<hex> alert_event_id=<num> <redacted-blob> <redacted-blob> alert=inbound_packets_dropped_ratio alert_class=err"
-    },
-    {
-      "baseline": null,
-      "container": "radarr",
-      "count": 9,
-      "fingerprint": "83d95d9043e3",
-      "sample": "[Warn] HttpClient: HTTP Error - Res: HTTP/2.0 [GET] https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&r=(removed) 510.NotExtended (1983 bytes)",
-      "severity": "warn",
-      "skeleton": "[warn] httpclient: http error - res: http/<num> [get] <url> <num>.notextended (<num> bytes)"
-    },
-    {
-      "baseline": null,
-      "container": "radarr",
-      "count": 9,
-      "fingerprint": "fe213a16a3b9",
-      "sample": "[v7.0.3.10918] NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&r=(removed)   at NzbDrone.Common.Http.HttpClient.",
+      "container": "sonarr",
+      "count": 43,
+      "fingerprint": "d746d3ecb830",
+      "sample": "[v4.0.20.3014] NzbDrone.Core.Exceptions.ReleaseDownloadException: Downloading nzb failed",
       "severity": "error",
-      "skeleton": "[v7.<num>.<num>] nzbdrone.common.http.httpexception: http request failed: [<num>:notextended] [get] at [<url> at nzbdrone.common.http.httpclient.executeasync(httprequest request) in .<path>"
+      "skeleton": "[v4.<num>.<num>] nzbdrone.core.exceptions.releasedownloadexception: downloading nzb failed"
     },
     {
       "baseline": null,
-      "container": "netdata",
-      "count": 8,
-      "fingerprint": "5a6c77dd1b06",
-      "sample": "time=2026-12-11T18:01:08.444-08:00 level=warn msg=\"collect failed: getting system info: Get \\\"http://%2Fvar%2Frun%2Fdocker.sock/v1.47/info\\\": context deadline exceeded\" plugin=go.d collector=docker jo",
-      "severity": "warn",
-      "skeleton": "time=<ts> level=warn msg=<str><url> context deadline exceeded<str>stock/file reader\""
+      "container": "sonarr",
+      "count": 43,
+      "fingerprint": "67cb04f05066",
+      "sample": "---> NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
+      "severity": "error",
+      "skeleton": "---> nzbdrone.common.http.httpexception: http request failed: [<num>:notextended] [get] at [<url>"
+    },
+    {
+      "baseline": null,
+      "container": "sonarr",
+      "count": 43,
+      "fingerprint": "e75ce1720010",
+      "sample": "--- End of inner exception stack trace ---",
+      "severity": "error",
+      "skeleton": "--- end of inner exception stack trace ---"
     }
   ],
   "version": 1,
