@@ -1,0 +1,51 @@
+# Save the Plumber, t-025 (2026-12-13 PT): second Tala sprite-motion source round, run cycle.
+# The 2026-12-13 frame review of GEN2-HEROINE-POSES-FIXES-1 kept 288829 as Tala's passing pose. It is compact,
+# with the standing boot under her hips, and distinct from run-contact 288454. Two half-cycles, contact->passing
+# then passing->contact, form the run loop, matching Marisol's and Pip's run pairs. Prompts stress a single
+# stride per clip because the 2026-12-13 review found Marisol's run clips doubled their cadence.
+# Private motion sources only; not an atlas or delivered animation.
+# Next: frame review, matte, pivots, per-heroine atlas export, runtime.
+round: save-the-plumber-gen2-tala-motion-2
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, morphing, face drift, off-model hair, outfit
+    change, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo, 3d render,
+    blur, background scenery, heavy shadow, cropping
+subjects:
+- key: gen2-tala-motion-run-forward
+  entity: heroine-animation
+  title: Tala run cycle, foot contact to passing
+  size: 640x640
+  seed: 83613
+  source_image_id: 288454
+  last_image_id: 288829
+  duration: 1
+  loop: false
+  prompt_prose: Tala runs toward the right in exact side profile on a flat white background. She takes one single
+    stride, slowly and evenly, from a forward boot strike to the moment her legs pass under her hips. Her arms swing
+    in opposition, her body leans slightly forward and her braid and turquoise scarf trail behind. The body stays
+    centred and the ground contact stays at a consistent height. Her yellow overalls and brown boots keep their
+    exact appearance. The camera stays still.
+- key: gen2-tala-motion-run-return
+  entity: heroine-animation
+  title: Tala run cycle, passing to foot contact
+  size: 640x640
+  seed: 83614
+  source_image_id: 288829
+  last_image_id: 288454
+  duration: 1
+  loop: false
+  prompt_prose: Tala runs toward the right in exact side profile on a plain white background. She takes one single
+    stride, slowly and evenly, from the passing position, with her legs under her hips, into the next forward boot
+    strike. Arms and legs move in a coordinated alternating run. Her braid and turquoise scarf follow her motion
+    while the torso and hip anchor stay level. Her outfit and brown boots remain unchanged. The camera stays still.
