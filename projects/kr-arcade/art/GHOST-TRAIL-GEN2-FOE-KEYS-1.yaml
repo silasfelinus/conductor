@@ -1,0 +1,73 @@
+# kr-arcade t-162, Ghost Trail Gen-2 enemy key round 1: the gunslinger's hip-fire draw.
+# foes.ts fires his bullet at chest height (y - 14 on a 36 px skeleton, x + 10 ahead) and the code-drawn tell aims
+# from the hip (muzzle about 16 px up). The approved aim key 252078 and fire key 289178 raise the gun to shoulder
+# height (about 30 px up), so a painted shot would leave well below the barrel. These edits lower the revolver to a
+# hip draw, barrel level and pointing left at belly height. Two from the standing aim key 252078, two from the walk
+# key 289176. Approve one, then animate its aim loop and shot (first and last frame = that key). Private.
+round: ghost-trail-gen2-foe-keys-1
+project_slug: kr-arcade
+designer: Kind Robots Arcade
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext-poses
+  label: Flux Kontext dev (fp8), gunslinger hip draw
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: gt2fk1-gunslinger-hip-draw-1
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Gunslinger key pose: hip draw, facing left (variant 1)'
+  size: 1024x1024
+  seed: 84701
+  source_image_id: 252078
+  prompt_prose: 'Lower his gun arm: he now holds the revolver at his right hip with the elbow bent close to his side, the
+    barrel level and pointing straight ahead to the left at belly height, ready to fire from the hip. His other
+    bony hand hangs loose by the coat. Feet planted shoulder width apart. Keep the same skeleton gunslinger, the
+    same grinning skull, the black wide-brimmed hat, the long dark-red duster coat, the blue shirt and trousers
+    and the brown boots. Keep him facing left at the same camera distance and scale, the plain white background
+    with a wide white margin all around, his whole body in view, and the same inked western comic art style.'
+- key: gt2fk1-gunslinger-hip-draw-2
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Gunslinger key pose: hip draw, facing left (variant 2)'
+  size: 1024x1024
+  seed: 84702
+  source_image_id: 252078
+  prompt_prose: 'Bring the revolver down from shoulder height to a gunfighter''s hip draw: the grip tucked against his hip,
+    forearm forward and horizontal, the barrel aimed level toward the left at waist height. He leans slightly
+    forward over it. Keep the same skeleton gunslinger, the same grinning skull, the black wide-brimmed hat, the
+    long dark-red duster coat, the blue shirt and trousers and the brown boots. Keep him facing left at the same
+    camera distance and scale, the plain white background with a wide white margin all around, his whole body in
+    view, and the same inked western comic art style.'
+- key: gt2fk1-gunslinger-hip-draw-3
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Gunslinger key pose: hip draw, facing left (variant 3)'
+  size: 1024x1024
+  seed: 84703
+  source_image_id: 289176
+  prompt_prose: 'Stop him mid-stride and plant both boots: he draws the revolver up to his hip and aims it level toward the
+    left at belly height, elbow bent at his side, barrel pointing straight ahead, his free hand open by his coat.
+    Keep the same skeleton gunslinger, the same grinning skull, the black wide-brimmed hat, the long dark-red
+    duster coat, the blue shirt and trousers and the brown boots. Keep him facing left at the same camera distance
+    and scale, the plain white background with a wide white margin all around, his whole body in view, and the
+    same inked western comic art style.'
+- key: gt2fk1-gunslinger-hip-draw-4
+  entity: foe-pose
+  lane: kontext-poses
+  title: 'Gunslinger key pose: hip draw, facing left (variant 4)'
+  size: 1024x1024
+  seed: 84704
+  source_image_id: 289176
+  prompt_prose: 'Set his feet square and raise the low revolver until it points straight out to the left at waist height, held
+    from the hip with the forearm level and the elbow tucked, a classic quick-draw stance. Keep the same skeleton
+    gunslinger, the same grinning skull, the black wide-brimmed hat, the long dark-red duster coat, the blue shirt
+    and trousers and the brown boots. Keep him facing left at the same camera distance and scale, the plain white
+    background with a wide white margin all around, his whole body in view, and the same inked western comic art
+    style.'
