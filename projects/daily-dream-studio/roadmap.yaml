@@ -191,16 +191,18 @@ tasks:
   - id: t-011
     milestone: m4
     title: "Build Art Sets console and live delivery progress"
-    status: claimed
+    status: review
     claimed_by: ddstudio-t011-console-20261213-b3c7af
     claimed_at: '2026-12-13T07:18:31.233Z'
-    updated: '2026-12-13T07:18:31.233Z'
+    updated: '2026-12-13T07:20:07.275Z'
     owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-010]
-    note: >-
+    note: |-
       Art-first plan preview, count/variation/checkpoint, resource gallery, progress, cancellation, per-image retry and attachments; private/mature enforcement and standalone sets.
+
+      Partial t-011 on Kind Robots worker/daily-dream-studio-t011-console-b3c7af (5e670228). Replaces Art Sets placeholder with owner-scoped saved plan directory, fixed resource gallery and random resource tokens, engine/checkpoint ID, Facets, seed and 1–50 count, immutable paginated preview, receipt progress, bounded sequential per-page dispatch, individual retry, stop remaining submissions and synchronous account invalidation. No production ArtJobs submitted. CI pending; remaining actual image previews, gallery attachment, checkpoint picker, job cancellation and device acceptance. Return to ready after green merge.
   - id: t-012
     milestone: m5
     title: "Integrate completed creations into dated archive and next creation digest"
