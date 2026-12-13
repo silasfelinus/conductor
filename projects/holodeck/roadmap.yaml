@@ -172,7 +172,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -184,10 +184,9 @@ tasks:
       Holodeck PR #4 merged at 1d105080ec5a53ab6680059e95e32158110d47d5; bootstrap/GLB tests, client build/typecheck and security green. Actual GPU and texture/rig quality measurements, final engine/license and host storage evidence remain. No production writes or benchmark inference claimed.
 
       Scoped benchmark receipt helper and tests on worker/holodeck-t012-7e89c2 at 6f015abe0cf5060b4053d37a73130a9854e86e2f. Hashes reference bytes, inspects successful GLB, validates measured host metadata and preserves missing measurements and failed attempts. No real GPU results claimed. Return ready after green merge for physical host evidence.
-    updated: '2026-12-13T20:00:40.145Z'
-    owner: worker
-    claimed_by: holodeck-t012-20261213-7e89c2
-    claimed_at: '2026-12-13T19:59:23.216Z'
+
+      Holodeck PR #6 merged at 9ef1c77c3d7c6aa47c23adaafa044a5adf679fc7. Latest head 10edc7051bd2249e14c37a7b8d961d1a193603f5 passed bootstrap-tests, client-build and GitGuardian. Benchmark receipt CLI and four tests are on main. Actual Ferngrotto GPU runs, quality comparison, storage and provider decision remain; no host inference or production changes claimed.
+    updated: '2026-12-13T20:07:42.542Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
