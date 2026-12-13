@@ -20738,3 +20738,14 @@ records:
   failure_category: null
   lesson: Two-file bookkeeping invariants (release ledger + daily date) belong in one script that writes
     both and re-checks the invariant, not in prose reminders.
+- date: '2026-12-13'
+  project: text-generation
+  task: t-021
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: A host receipt's metric anomalies (0 deliveries, 6 tok/s) were collector and timing artifacts
+    hiding a real timeout; read per-job rows before tuning, and make the drill stub reproduce the host's
+    measured latencies (cold load) so timeouts are exercised locally.
