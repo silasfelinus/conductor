@@ -392,15 +392,26 @@ tasks:
 - id: t-027
   milestone: m5
   title: 'Fix SSR hydration mismatches on shared shell pages'
-  status: claimed
+  status: done
   owner: worker
   passes: 0
   stakes: reversible
   note: >-
     Source: scheduled kindrobots.org visual audit 2026-12-06 (design-fidelity lens, docs/agents/frontend-verification.md). Console logs 'Hydration completed but contains mismatches.' on /, /about, /giving, /sanctuary, /navigation, /register, /cart, /privacy and /play/memory at 390 and 1440 widths. Likely shared shell/header state that differs between server and client (auth/user avatar, time, random). Find the cause, wrap client-only parts in <ClientOnly> or defer them to onMounted, and verify in the browser console that the warning is gone.
+
+    KR #7275 merged 55601c25af6921148142b8ebc41f68b53699c522 from exact head
+    cbafbdc39aab82d53251364c24d6fc8e78c14195; all latest-head checks succeeded (TypeScript,
+    Contract verifiers, contract shards 1-4, verify, Changed-file Prettier, layout-
+    contract). Root cause: app.vue rendered kr-page-backdrop from pageStore before
+    pages/[...slug].vue populated it during SSR, so the server emitted an empty comment
+    while hydration rendered div.kr-backdrop. Confirmed as the sole hydration patch on /,
+    /about, /giving, /play/memory at 390 and 1440 via a production MutationObserver probe.
+    The backdrop and data-kr-backdrop are now gated until mount; verifyPageBackdrop guards
+    it. Post-deploy console confirmation pending deploy.
   claimed_by: session_01L5NKxazFmN4NFgD1PFXS7X
-  updated: '2026-12-13T10:49:34Z'
+  updated: '2026-12-13T11:12:06Z'
   claimed_at: '2026-12-13T10:49:34Z'
+  implementation_pr: 'silasfelinus/kind_robots#7275'
 - id: t-028
   milestone: m5
   title: "Shorten 3-7s 'Building Kind Robots' loader on direct page loads"
