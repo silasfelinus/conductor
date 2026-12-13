@@ -1,20 +1,20 @@
 # Roadmap Audit
 
-Generated: `2026-12-13T02:04:26.150477+00:00`
+Generated: `2026-12-13T04:38:27.365782+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
-- **105** roadmaps, **4** active + **23** playtest + **15** continuous projects, **3632** tasks
-- **155 ready**, **103 waiting**, **30 needs-human**, **5 claimed/review**, **3155 done**
-- Findings: **0 errors**, **16 warnings**, **135 informational**
+- **106** roadmaps, **4** active + **23** playtest + **15** continuous projects, **3657** tasks
+- **159 ready**, **126 waiting**, **29 needs-human**, **3 claimed/review**, **3156 done**
+- Findings: **0 errors**, **15 warnings**, **135 informational**
 
 ## Project inventory
 
 | # | Project | State | Kind | Ready | Waiting | Human | In progress | Done / Total |
 |---:|---|---|---|---:|---:|---:|---:|---:|
-| 1 | `save-the-plumber` | active | software | 36 | 16 | 0 | 3 | 53 / 108 |
+| 1 | `save-the-plumber` | active | software | 38 | 16 | 0 | 1 | 53 / 108 |
 | 2 | `kind-pinball` | finished | software | 0 | 0 | 0 | 0 | 35 / 35 |
 | 3 | `zuzu-lair` | paused | software | 1 | 4 | 2 | 0 | 8 / 15 |
 | 4 | `kr-arcade` | active | software | 1 | 0 | 0 | 0 | 190 / 192 |
@@ -46,45 +46,46 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 30 | `weird-humboldt` | playtest | software | 1 | 0 | 0 | 0 | 78 / 80 |
 | 31 | `slime-city` | playtest | software | 0 | 6 | 1 | 0 | 116 / 125 |
 | 32 | `emperor-of-dust` | playtest | software | 0 | 0 | 0 | 0 | 77 / 77 |
-| 33 | `game-of-captains` | playtest | software | 0 | 0 | 0 | 0 | 56 / 57 |
+| 33 | `game-of-captains` | playtest | software | 0 | 1 | 0 | 0 | 56 / 58 |
 | 34 | `rainbow-bullet-hell-space-princess` | playtest | software | 1 | 0 | 0 | 0 | 65 / 68 |
 | 35 | `zuzu-pinball` | finished | software | 4 | 1 | 1 | 0 | 16 / 22 |
 | 36 | `tzaddik-gallery` | finished | software | 1 | 1 | 1 | 0 | 31 / 34 |
 | 37 | `scene-animator` | finished | software | 0 | 0 | 0 | 0 | 11 / 11 |
-| 38 | `text-generation` | playtest | software | 0 | 0 | 0 | 0 | 22 / 22 |
-| 39 | `serendipity` | active | software | 0 | 0 | 1 | 0 | 10 / 11 |
+| 38 | `text-generation` | finished | software | 0 | 0 | 0 | 0 | 22 / 22 |
+| 39 | `serendipity` | playtest | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 40 | `daily-dream-studio` | active | software | 0 | 4 | 0 | 2 | 7 / 13 |
-| 41 | `kindrobots-unraid` | paused | software | 1 | 6 | 2 | 0 | 14 / 23 |
-| 42 | `lora-ingestion` | finished | infrastructure | 1 | 0 | 0 | 0 | 16 / 17 |
-| 43 | `conductor` | finished | software | 1 | 0 | 0 | 0 | 222 / 223 |
-| 44 | `storybook` | finished | software | 5 | 2 | 0 | 0 | 63 / 70 |
-| 45 | `coat-dance` | paused | content | 1 | 4 | 0 | 0 | 7 / 17 |
-| 46 | `conductor-app` | retired | software | 0 | 0 | 0 | 0 | 14 / 15 |
-| 47 | `media-watchlist` | finished | software | 0 | 0 | 0 | 0 | 20 / 20 |
-| 48 | `ruler-hooked` | playtest | software | 1 | 0 | 0 | 0 | 77 / 79 |
-| 49 | `brainstorm` | finished | software | 4 | 0 | 1 | 0 | 33 / 38 |
-| 50 | `dead-air` | continuous | software | 5 | 0 | 1 | 0 | 5 / 12 |
-| 51 | `animation-manager` | continuous | software | 2 | 0 | 0 | 0 | 23 / 26 |
-| 52 | `comic-creator` | retired | software | 0 | 0 | 0 | 0 | 11 / 23 |
-| 53 | `kr-adventures` | retired | software | 0 | 0 | 0 | 0 | 3 / 11 |
-| 54 | `evolve-rebel-button` | finished | software | 0 | 0 | 0 | 0 | 3 / 3 |
-| 55 | `robot-mashup-flipbook` | retired | software | 0 | 0 | 0 | 0 | 1 / 5 |
-| 56 | `rebel-button` | finished | software | 0 | 0 | 0 | 0 | 5 / 5 |
-| 57 | `kr-solitaire` | continuous | software | 4 | 2 | 0 | 0 | 5 / 11 |
-| 58 | `kind-oracle` | continuous | software | 2 | 3 | 0 | 0 | 6 / 12 |
-| 59 | `pocket-pet-robot` | continuous | software | 3 | 4 | 0 | 0 | 4 / 11 |
-| 60 | `robot-sound-garden` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
-| 61 | `kind-trivia-trail` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
-| 62 | `kind-lantern-garden` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
-| 63 | `robot-species-sorting-quiz` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
-| 64 | `kind-daily-riddle` | continuous | software | 2 | 1 | 0 | 0 | 2 / 5 |
-| 65 | `kind-nonogram-gallery` | continuous | software | 4 | 1 | 0 | 0 | 1 / 6 |
-| 66 | `robot-paper-boat-regatta` | continuous | software | 3 | 1 | 0 | 0 | 2 / 6 |
-| 67 | `kind-sliding-tile-gallery` | continuous | software | 4 | 0 | 0 | 0 | 1 / 5 |
-| 68 | `deepheart` | playtest | software | 0 | 0 | 0 | 0 | 45 / 49 |
-| 69 | `chessweeper` | playtest | software | 0 | 0 | 0 | 0 | 11 / 11 |
-| 70 | `hopeful-hues` | playtest | software | 0 | 0 | 0 | 0 | 14 / 14 |
-| 71 | `dream-cycle` | continuous | software | 2 | 1 | 0 | 0 | 37 / 45 |
+| 41 | `holodeck` | active | software | 2 | 22 | 0 | 0 | 0 / 24 |
+| 42 | `kindrobots-unraid` | paused | software | 1 | 6 | 2 | 0 | 14 / 23 |
+| 43 | `lora-ingestion` | finished | infrastructure | 1 | 0 | 0 | 0 | 16 / 17 |
+| 44 | `conductor` | finished | software | 1 | 0 | 0 | 0 | 222 / 223 |
+| 45 | `storybook` | finished | software | 5 | 2 | 0 | 0 | 63 / 70 |
+| 46 | `coat-dance` | paused | content | 1 | 4 | 0 | 0 | 7 / 17 |
+| 47 | `conductor-app` | retired | software | 0 | 0 | 0 | 0 | 14 / 15 |
+| 48 | `media-watchlist` | finished | software | 0 | 0 | 0 | 0 | 20 / 20 |
+| 49 | `ruler-hooked` | playtest | software | 1 | 0 | 0 | 0 | 77 / 79 |
+| 50 | `brainstorm` | finished | software | 4 | 0 | 1 | 0 | 33 / 38 |
+| 51 | `dead-air` | continuous | software | 5 | 0 | 1 | 0 | 5 / 12 |
+| 52 | `animation-manager` | continuous | software | 2 | 0 | 0 | 0 | 23 / 26 |
+| 53 | `comic-creator` | retired | software | 0 | 0 | 0 | 0 | 11 / 23 |
+| 54 | `kr-adventures` | retired | software | 0 | 0 | 0 | 0 | 3 / 11 |
+| 55 | `evolve-rebel-button` | finished | software | 0 | 0 | 0 | 0 | 3 / 3 |
+| 56 | `robot-mashup-flipbook` | retired | software | 0 | 0 | 0 | 0 | 1 / 5 |
+| 57 | `rebel-button` | finished | software | 0 | 0 | 0 | 0 | 5 / 5 |
+| 58 | `kr-solitaire` | continuous | software | 4 | 2 | 0 | 0 | 5 / 11 |
+| 59 | `kind-oracle` | continuous | software | 2 | 3 | 0 | 0 | 6 / 12 |
+| 60 | `pocket-pet-robot` | continuous | software | 3 | 4 | 0 | 0 | 4 / 11 |
+| 61 | `robot-sound-garden` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
+| 62 | `kind-trivia-trail` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
+| 63 | `kind-lantern-garden` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
+| 64 | `robot-species-sorting-quiz` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
+| 65 | `kind-daily-riddle` | continuous | software | 2 | 1 | 0 | 0 | 2 / 5 |
+| 66 | `kind-nonogram-gallery` | continuous | software | 4 | 1 | 0 | 0 | 1 / 6 |
+| 67 | `robot-paper-boat-regatta` | continuous | software | 3 | 1 | 0 | 0 | 2 / 6 |
+| 68 | `kind-sliding-tile-gallery` | continuous | software | 4 | 0 | 0 | 0 | 1 / 5 |
+| 69 | `deepheart` | playtest | software | 0 | 0 | 0 | 0 | 45 / 49 |
+| 70 | `chessweeper` | playtest | software | 0 | 0 | 0 | 0 | 11 / 11 |
+| 71 | `hopeful-hues` | playtest | software | 0 | 0 | 0 | 0 | 14 / 14 |
+| 72 | `dream-cycle` | continuous | software | 2 | 1 | 0 | 0 | 37 / 45 |
 | — | `ai-art-academy` | finished | software | 0 | 0 | 0 | 0 | 79 / 79 |
 | — | `alexa-integration` | paused | software | 0 | 0 | 1 | 0 | 21 / 22 |
 | — | `animation-studio` | retired | software | 0 | 0 | 0 | 0 | 4 / 8 |
@@ -126,7 +127,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 
 _None._
 
-### Warning (16)
+### Warning (15)
 
 - **POSSIBLY_UNNECESSARY_GATE** — `comic-film` / `t-009`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kind-economy` / `t-017`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
@@ -135,7 +136,6 @@ _None._
 - **GATED_DONE_WITHOUT_APPROVAL** — `kindrobots-unraid` / `t-015`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kindrobots-unraid` / `t-017`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kindrobots-unraid` / `t-018`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
-- **SOFT_NEEDS_HUMAN** — `serendipity` / `t-022`: needs-human has no obvious hard-gate marker; consider returning it to ready, setting soft_gate: true, or documenting the actual gate.
 - **GATED_DONE_WITHOUT_APPROVAL** — `slime-city` / `t-014`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `slime-city` / `t-015`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `text-generation` / `t-021`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
