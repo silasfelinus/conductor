@@ -1,0 +1,258 @@
+# Owner-directed new software project, 2026-12-12 PT. See DESIGN-BRIEF.md and kind_robots#7258.
+project: holodeck
+kind: software
+goal: >-
+  A persistent shared VR and non-VR world on Ferngrotto, integrated with Kind Robots locations,
+  characters, chat, local AI and agent Todos, with reusable local 3D asset generation and validated
+  real-time conversational scene editing, ready for private human playtests on two Quest 2 headsets
+  and ordinary screens.
+notes_from_silas: >-
+  Owner direction 2026-12-12 PT: persistent VR space across multiple screens including non-VR,
+  Ferngrotto server connected to local text and chat, character chatbot avatars and human social
+  interaction, admin location-backed chat room creation/editing. Interim authored scenes/tableaux
+  with AI-recorded requests completed by Todo agents; ultimate verbal real-time LLM scene creation
+  and rewriting. Engine choice delegated; existing Unreal assets available. Add general 3D asset
+  generation, Admin management and existing ArtJob queue integration; assets offline in Kind Robots
+  folder. No priority elevation requested. See DESIGN-BRIEF.md.
+milestones:
+  - id: m1
+    title: "FOUNDATION — private shell and engine proof"
+    weight: 10
+    status: not-started
+  - id: m2
+    title: "WORLD — persistent shared rooms and presence"
+    weight: 20
+    status: not-started
+  - id: m3
+    title: "SOCIAL — avatars, voice and local intelligence"
+    weight: 15
+    status: not-started
+  - id: m4
+    title: "ASSETS — reusable local 3D generation"
+    weight: 20
+    status: not-started
+  - id: m5
+    title: "DIRECTOR — authored and evolving worlds"
+    weight: 25
+    status: not-started
+  - id: m6
+    title: "READINESS — security, comfort and playtest handoff"
+    weight: 10
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Audit Kind Robots integration and Ferngrotto constraints"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    note: >-
+      Inspect actual location/character/chat/auth/Todo/TextJob/ArtJob/relay contracts, asset storage, GPU contention, network and existing project placement; record interfaces and dependencies, no changes to closed roadmaps.
+  - id: t-002
+    milestone: m1
+    title: "Build designed private Holodeck Admin landing and room console"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    note: >-
+      Admin-only route/nav and polished designed shell with location-backed room cards, scene preview, server status, create/edit entry points, original art and tutorial; do not expose unfinished writes or claim service connected.
+  - id: t-003
+    milestone: m1
+    title: "Prototype XR and flat client; settle engine and transport"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      One scene in Babylon.js/WebXR with desktop controls; secure-context WSS test, Quest 2 capability/performance targets, WebGL fallback, assess Godot native and Unreal export where useful; record evidence and decision, simulated XR explicitly distinguished from physical.
+  - id: t-004
+    milestone: m2
+    title: "Implement versioned engine-neutral room and scene contracts"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001, t-003]
+    note: >-
+      Validated location-backed rooms, character and asset references, transforms, interaction metadata, permissions and immutable scene versions; additive data-preserving persistence, snapshots and optimistic concurrency.
+  - id: t-005
+    milestone: m2
+    title: "Build Ferngrotto authoritative room server and integration adapter"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    note: >-
+      Local service packaging/runbook, authenticated membership, scoped tokens, health, heartbeat, snapshot/event sync, reconnect and restart recovery; no new public exposure or live deployment without approval.
+  - id: t-006
+    milestone: m2
+    title: "Deliver Admin room editor and persistence integration"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-004, t-005]
+    note: >-
+      Create/edit rooms based on actual existing locations, place objects and characters, configure access/spawn/environment, version preview/restore and validation; real CRUD, role tests and scoped undo.
+  - id: t-007
+    milestone: m2
+    title: "Implement shared VR and non-VR room client"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-005]
+    note: >-
+      Same room on headset and browser, local rendering, keyboard/touch/controller controls, teleport/snap turn and comfort settings, reconnect and missing-asset fallback.
+  - id: t-008
+    milestone: m2
+    title: "Synchronize player avatars, presence and shared interactions"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007]
+    note: >-
+      Head/hand pose interpolation, desktop embodiment, join/leave and object interaction ownership, collision and authoritative state; test concurrent clients, packet loss and stale revisions.
+  - id: t-009
+    milestone: m3
+    title: "Implement human text and spatial voice chat"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008, t-001]
+    note: >-
+      Reuse authorized chat identity; text, private room voice transport, push-to-talk, mute, captions and audio device controls, consent and no default raw audio persistence.
+  - id: t-010
+    milestone: m3
+    title: "Build character-linked conversational avatars"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008, t-001]
+    note: >-
+      Bind existing character identities, lore and authorized assets to embodied NPCs; animate idle/talk and basic gaze, avoid invented canon; support text interaction and multiple clients.
+  - id: t-011
+    milestone: m3
+    title: "Integrate local LLM and speech pipeline"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009, t-010]
+    note: >-
+      Reuse existing local text/chat and STT/TTS where feasible, scoped context and speaker identity, explicit addressing, stream replies, subtitles/lip sync, cancellation and GPU scheduling; no paid or implicit cloud fallback.
+  - id: t-012
+    milestone: m4
+    title: "Benchmark local 3D generation candidates and asset contract"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Compare image-to-3D and text-to-3D providers for actual GPU fit, license, speed and mesh quality; define versioned GLB metadata, provenance, target budgets and storage root; no unapproved installs.
+  - id: t-013
+    milestone: m4
+    title: "Extend existing ArtJob queue and relay for 3D output"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-012]
+    note: >-
+      New compatible 3D job type, priority/lease/retry/cancel, worker adapter, progress and completion receipts, local downloader and immutable output validation; preserve current image/audio jobs and arbitration.
+  - id: t-014
+    milestone: m4
+    title: "Build reusable Admin 3D asset catalog and job management"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-013]
+    note: >-
+      Prompt/image references, queue status, 3D preview and thumbnails, approval/reject, job controls, asset versions and links to locations/characters/resources; role checks and existing ArtJob visibility.
+  - id: t-015
+    milestone: m4
+    title: "Build automated Blender validation and optimization"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-012, t-013]
+    note: >-
+      Headless GLB conversion and inspection, safe imports, units/pivot/UV/materials, texture and geometry budgets, LOD/collision and optional rigging; validate malicious/malformed inputs, store locally.
+  - id: t-016
+    milestone: m4
+    title: "Produce representative scene, props and rigged characters"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014, t-015, t-010]
+    note: >-
+      Generate/reuse approved assets for first real location, props and character avatars; optimize for Quest 2 budgets, animate and verify in both clients; record actual ArtJob receipts and manifests.
+  - id: t-017
+    milestone: m5
+    title: "Create authored world scenes and tableau editor"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-006, t-008, t-016]
+    note: >-
+      Location-backed authored scenes, object placement, staging and lighting, reusable presets, versioned transitions and recovery; initial usable rooms with actual assets.
+  - id: t-018
+    milestone: m5
+    title: "Capture verbal scene requests as durable agent Todos"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-011, t-017]
+    note: >-
+      Explicit director command mode, attributed room/revision and requested changes, existing Todo API, dedupe, permission checks, receipt/status and audit; no claims of completed action at submission.
+  - id: t-019
+    milestone: m5
+    title: "Apply agent-authored scene revisions and notify room participants"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-018]
+    note: >-
+      Verified Todo-to-scene revision contract, preview and authorized apply, status and notifications, compare/rollback, stale change conflicts; durable restart and all clients synchronize.
+  - id: t-020
+    milestone: m5
+    title: "Implement structured LLM scene-command interpreter"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-011, t-017]
+    note: >-
+      Typed allowlisted commands for room-scoped spawn/move/remove, lighting and transitions; permissions, schema/range checks, rate limits, transaction/undo and prompt injection tests; no arbitrary code.
+  - id: t-021
+    milestone: m5
+    title: "Deliver real-time scene direction and asynchronous asset synthesis"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-019, t-020, t-013]
+    note: >-
+      Explicit spoken and typed commands apply versioned updates live, reuse approved assets, enqueue missing assets with progress and safe placeholder/rollback, resolve stale requests; measure latency and preserve shared deterministic state.
+  - id: t-022
+    milestone: m6
+    title: "Verify privacy, authorization, security and recovery"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-021, t-009, t-014]
+    note: >-
+      Adversarial cross-room access, role loss, prompt injection, malicious asset paths, moderation/mute, microphone consent, reconnect/restart, queue interruption, data-preserving rollback.
+  - id: t-023
+    milestone: m6
+    title: "Verify cross-device performance and local workload coexistence"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-021, t-016]
+    note: >-
+      Desktop/mobile browser and XR emulator tests, multiplayer soak, Quest 2 frame and memory budgets, mixed LLM/art/3D load and degradation; physical two-headset testing if available, otherwise explicit checklist and evidence gap.
+  - id: t-024
+    milestone: m6
+    title: "Prepare private Holodeck playtest handoff"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-022, t-023]
+    note: >-
+      Document setup, service startup/recovery, secure LAN access, authorized asset paths, user instructions and two Quest 2 plus desktop scenario; automated end-to-end receipts and known limitations. No publication, live deployment or nonblocking human verdict task.
