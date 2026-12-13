@@ -29,7 +29,7 @@ milestones:
   - id: m4
     title: "ART SETS — compact references and batch production"
     weight: 20
-    status: not-started
+    status: done
   - id: m5
     title: "DELIVERY — digest, security and end-to-end QA"
     weight: 10
@@ -182,22 +182,17 @@ tasks:
   - id: t-011
     milestone: m4
     title: "Build Art Sets console and live delivery progress"
-    status: review
-    owner: worker
+    status: done
     claimed_by: ddstudio-t011-deliver-20261213-e81a42
     claimed_at: '2026-12-13T12:46:39.886Z'
-    updated: '2026-12-13T12:48:16.240Z'
+    updated: '2026-12-13T19:37:50.972Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-010]
-    note: |-
+    note: >-
       Art-first plan preview, count/variation/checkpoint, resource gallery, progress, cancellation, per-image retry and attachments; private/mature enforcement and standalone sets.
 
-      Partial t-011 on Kind Robots worker/daily-dream-studio-t011-console-b3c7af (5e670228). Replaces Art Sets placeholder with owner-scoped saved plan directory, fixed resource gallery and random resource tokens, engine/checkpoint ID, Facets, seed and 1–50 count, immutable paginated preview, receipt progress, bounded sequential per-page dispatch, individual retry, stop remaining submissions and synchronous account invalidation. No production ArtJobs submitted. CI pending; remaining actual image previews, gallery attachment, checkpoint picker, job cancellation and device acceptance. Return to ready after green merge.
-
-      PR #7270 merged 20d3ed543860908b1c31ed5d5e00910685f0bc2f; 11 application workflows and branch janitor green. Durable plan directory, preview and rendering console delivered. Gallery attachment controls, render thumbnails, checkpoint picker and job cancellation remain.
-
-      Kind Robots worker/daily-dream-studio-t011-deliver-e81a42 (d4b1f2b9). Adds owner-scoped completed render thumbnails with exact receipt and current maturity/visibility checks, confined offloaded media reads, compatible catalog checkpoint picker, pending-only owner cancellation CAS, and selected completed-image append to owned matching-scope resource gallery by type/ID. Primary art preserved. Contract tests added. CI pending; live device and media verification remains t-013. Destination picker currently uses resource IDs; improve with named owner gallery picker if needed before closing.
+      Full history: projects/daily-dream-studio/HISTORY.md#t-011
   - id: t-012
     milestone: m5
     title: "Integrate completed creations into dated archive and next creation digest"

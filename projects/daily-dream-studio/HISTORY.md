@@ -202,3 +202,17 @@ Kind Robots worker/daily-dream-studio-t007-local-59a7cb (259decec) connects loca
 
 PR #7268 merged f0c222bc4c0f2d7f6543198bdd8151e3cceeda2b; 11 application workflows and branch janitor green. Both provider adapters, variable-bundle writer, canonical local art queue, delivery reconciliation and retries on main. Live provider/database/media acceptance remains t-013.
 <!-- note:end t-007 -->
+
+## t-011 — Build Art Sets console and live delivery progress
+
+<!-- note:begin t-011 -->
+Art-first plan preview, count/variation/checkpoint, resource gallery, progress, cancellation, per-image retry and attachments; private/mature enforcement and standalone sets.
+
+Partial t-011 on Kind Robots worker/daily-dream-studio-t011-console-b3c7af (5e670228). Replaces Art Sets placeholder with owner-scoped saved plan directory, fixed resource gallery and random resource tokens, engine/checkpoint ID, Facets, seed and 1–50 count, immutable paginated preview, receipt progress, bounded sequential per-page dispatch, individual retry, stop remaining submissions and synchronous account invalidation. No production ArtJobs submitted. CI pending; remaining actual image previews, gallery attachment, checkpoint picker, job cancellation and device acceptance. Return to ready after green merge.
+
+PR #7270 merged 20d3ed543860908b1c31ed5d5e00910685f0bc2f; 11 application workflows and branch janitor green. Durable plan directory, preview and rendering console delivered. Gallery attachment controls, render thumbnails, checkpoint picker and job cancellation remain.
+
+Kind Robots worker/daily-dream-studio-t011-deliver-e81a42 (d4b1f2b9). Adds owner-scoped completed render thumbnails with exact receipt and current maturity/visibility checks, confined offloaded media reads, compatible catalog checkpoint picker, pending-only owner cancellation CAS, and selected completed-image append to owned matching-scope resource gallery by type/ID. Primary art preserved. Contract tests added. CI pending; live device and media verification remains t-013. Destination picker currently uses resource IDs; improve with named owner gallery picker if needed before closing.
+
+Kind Robots #7277 merged 367b06bc00ba601517e7e872a8bffe10bbf63fe6; all 11 application workflows and janitor passed. Completed render thumbnails, checkpoint picker, pending cancellation, named owner-only gallery chooser and append controls implemented. Live image and device acceptance remain t-013.
+<!-- note:end t-011 -->
