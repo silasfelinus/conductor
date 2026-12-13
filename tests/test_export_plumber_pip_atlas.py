@@ -117,3 +117,60 @@ def test_frame_range_selects_and_validates(tmp_path):
             exporter.sample_clip(path, bad)
     with pytest.raises(ValueError):
         exporter.sample_clip(path, (14, 16))  # too short to animate
+
+
+def write_heroine_sources(directory, heroine, count=17):
+    for ids in exporter.HEROINES[heroine]["clips"].values():
+        for image_id in ids:
+            frames = [frame(i % 3) for i in range(count)]
+            frames[0].save(
+                directory / f"{image_id}.webp",
+                save_all=True,
+                append_images=frames[1:],
+                duration=63,
+                lossless=True,
+                loop=0,
+            )
+
+
+@pytest.mark.parametrize("heroine", ["marisol", "tala"])
+def test_heroine_atlas_uses_own_pins_and_asset_name(tmp_path, heroine):
+    write_heroine_sources(tmp_path, heroine)
+    output = tmp_path / "review"
+    manifest = exporter.export(tmp_path, output, heroine=heroine)
+    pins = exporter.HEROINES[heroine]
+    pip_ids = {i for ids in exporter.PIP_CLIPS.values() for i in ids}
+    assert manifest["heroine"] == heroine
+    assert manifest["asset"] == f"{heroine}-motion.webp"
+    assert (output / f"{heroine}-motion.webp").exists()
+    assert (output / f"{heroine}-motion.json").exists()
+    assert not (output / "pip-motion.webp").exists()
+    assert list(manifest["clips"]) == list(pins["clips"])
+    # Run and climb wait for the reviewed MOTION-2 replacements.
+    assert "run" not in manifest["clips"] and "climb" not in manifest["clips"]
+    for name, clip in manifest["clips"].items():
+        assert clip["sourceImageIds"] == list(pins["clips"][name])
+        assert pip_ids.isdisjoint(clip["sourceImageIds"])
+    assert manifest["clips"]["hurt"]["sourceFrames"] == {
+        str(pins["clips"]["hurt"][0]): [3, 16]
+    }
+
+
+def test_tala_skid_trim_and_heroine_validation(tmp_path):
+    write_heroine_sources(tmp_path, "tala")
+    manifest = exporter.export(tmp_path, tmp_path / "out", heroine="tala")
+    skid = manifest["clips"]["skid"]
+    assert skid["sourceFrames"] == {"289094": [2, 12]}
+    assert skid["count"] == round(11 * 63 * 16 / 1000)
+    with pytest.raises(ValueError):
+        exporter.export(tmp_path, tmp_path / "bad", heroine="nobody")
+    with pytest.raises(ValueError):
+        exporter.export(tmp_path, tmp_path / "bad", omit=("run",), heroine="tala")
+
+
+def test_pip_default_unchanged(tmp_path):
+    write_sources(tmp_path)
+    manifest = exporter.export(tmp_path, tmp_path / "out")
+    assert manifest["heroine"] == "pip"
+    assert manifest["asset"] == "pip-motion.webp"
+    assert exporter.HEROINES["pip"]["clips"] is exporter.CLIPS
