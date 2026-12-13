@@ -1,0 +1,74 @@
+# World 4 Big Top Rigging (t-054): original painted cues for the vertical tent climb.
+# Existing World 4 tiles, sky and vista are not re-requested. Trampoline bounce,
+# trapeze arc and chime timing, high-wire collision, tent-pole doors and the
+# Tent Collapse sheet's physics stay code-owned; art only dresses them.
+# Public by owner direction (2026-12-13 PT): Plumber game art need not be private.
+round: save-the-plumber-big-top-rigging
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: rigging-big-top-interior
+  entity: location
+  title: Big Top Rigging tent interior backdrop
+  size: 1344x768
+  seed: 83711
+  negative: text, letters, logo, watermark, interface, characters, people, audience faces, animals, photorealism,
+    fisheye, cropped
+  prompt_prose: Original painted storybook side-scrolling platformer background, the inside of an enormous empty
+    circus big top seen from within its upper rigging. Crimson and cream striped canvas sweeping up to a central
+    king pole, crisscrossing hemp ropes, brass pulleys, rope ladders, a distant safety net and warm amber spotlight
+    beams through dusty air. Deep plum shadows at the edges, gold highlights. Calm, readable mid-tones with a quiet
+    open middle band where the game draws platforms; no foreground objects.
+- key: rigging-tent-pole-interior
+  entity: location
+  title: Inside the hollow tent pole
+  size: 768x1344
+  seed: 83712
+  negative: text, letters, logo, watermark, interface, characters, people, photorealism, cropped, fisheye
+  prompt_prose: Original painted storybook platformer background, the inside of a giant hollow wooden circus tent
+    pole seen straight on as a tall vertical shaft. Curved varnished oak staves bound with brass hoops, a spiral of
+    small iron rungs, warm lantern light from little brass portholes, sawdust motes drifting. Honey, umber and brass
+    palette with soft plum shadow. Even, low-contrast surfaces so game ledges read clearly on top.
+- key: rigging-trapeze-bar
+  entity: prop
+  title: Circus trapeze bar
+  size: 1024x512
+  seed: 83713
+  negative: text, letters, logo, watermark, interface, characters, hands, ropes above the bar, scenery, cast shadow,
+    perspective, photorealism, cropped object
+  prompt_prose: Isolated original painted storybook platformer prop, a single circus trapeze bar in strict side
+    elevation, a straight horizontal turned wooden bar wrapped in red and gold ribbon with polished brass end caps
+    and two short brass rope rings at the ends. The whole bar is centered with wide margin on flat vivid magenta
+    chroma-key background, closed simple silhouette that reads at small sprite size.
+- key: rigging-trampoline-drum
+  entity: prop
+  title: Big Top trampoline drum
+  size: 1024x512
+  seed: 83714
+  negative: text, letters, logo, watermark, interface, characters, scenery, cast shadow, perspective, photorealism,
+    cropped object, holes, open frame
+  prompt_prose: Isolated original painted storybook platformer prop, a low round circus trampoline drum in strict side
+    elevation, a taut cream canvas top with a flat straight upper edge, a solid drum body of crimson and gold
+    vertical stripes with brass rivets and a sturdy brass rim. Solid closed body with no gaps between the legs. The
+    whole drum is centered with margin on flat vivid magenta chroma-key background.
+- key: rigging-collapse-canvas
+  entity: prop
+  title: Tent Collapse trampoline sheet
+  size: 1024x512
+  seed: 83715
+  negative: text, letters, logo, watermark, interface, characters, scenery, cast shadow, perspective, photorealism,
+    cropped object, holes
+  prompt_prose: Isolated original painted storybook platformer prop, a fallen circus tent canvas pulled taut into one
+    long springy sheet, strict side elevation, a broad flat straight upper edge of crimson and cream stripes with a
+    scalloped gold-trimmed valance hanging beneath and brass grommets along its length. Solid closed silhouette,
+    centered with margin on flat vivid magenta chroma-key background.
