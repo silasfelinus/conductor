@@ -45,31 +45,34 @@ tasks:
   - id: t-001
     milestone: m1
     title: "Audit Kind Robots integration and Ferngrotto constraints"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: []
-    note: |-
+    note: >-
       Inspect actual location/character/chat/auth/Todo/TextJob/ArtJob/relay contracts, asset storage, GPU contention, network and existing project placement; record interfaces and dependencies, no changes to closed roadmaps.
 
-      Source audit delivered on Holodeck worker/holodeck-t001-8c29f1 at e4e4d3b15fd1be6233f4a77cb927bd9db4b6340a; documents verified catalog, auth, chat, Todo, TextJob, ArtJob, relay, storage, GPU and presentation contracts with pinned source links. Live host/network/device verification belongs to subsequent implementation and QA tasks. No production writes.
-    owner: worker
+      Full history: projects/holodeck/HISTORY.md#t-001
     claimed_by: holodeck-t001-20261213-8c29f1
     claimed_at: '2026-12-13T04:24:15.629Z'
-    updated: '2026-12-13T04:26:18.397Z'
+    updated: '2026-12-13T04:27:26.335Z'
   - id: t-002
     milestone: m1
     title: "Build designed private Holodeck Admin landing and room console"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
     note: >-
       Admin-only route/nav and polished designed shell with location-backed room cards, scene preview, server status, create/edit entry points, original art and tutorial; do not expose unfinished writes or claim service connected.
+    owner: worker
+    claimed_by: holodeck-t002-20261213-b7d31a
+    claimed_at: '2026-12-13T04:27:00.613Z'
+    updated: '2026-12-13T04:27:00.613Z'
   - id: t-003
     milestone: m1
     title: "Prototype XR and flat client; settle engine and transport"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -150,7 +153,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
