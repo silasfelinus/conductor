@@ -100,6 +100,22 @@ It did not pass. The per-job rows showed the urgent qwen3:8b job FAILED on attem
 
 The receipt rows now carry the server's error for any job that did not finish (reason only, never output).
 
+### Passing host receipt (Ferngrotto, run 20261212T233235Z)
+
+Run after conductor#8761 and kind_robots#7231 (production e0389350 includes it), with `-RestartRelay`.
+
+All 9 checks true: Ollama loopback only, unauthenticated read refused, duplicate key returns the same job, cancelled job never ran, all jobs terminal, every DONE job on a local provider and worker, urgent deadlines met, relay restart recovered, no GPU quarantine.
+
+| | qwen3:4b | qwen3:8b |
+| --- | --- | --- |
+| Jobs | 6 DONE | 6 DONE |
+| Attempts | 1, except the job the relay restart interrupted (2, deadline met) | 1 for every job |
+| Median tokens/s | 84.6 | 42.2 (first receipt: 6.3) |
+
+Latency is dominated by waiting for an art boundary, as designed: 4B jobs 55–63 s, 8B jobs 124–127 s, the restart-recovered job 172 s. The relay log shows the 8B batch running 6 jobs in 27.1 s.
+
+Art: the baseline window counted 8.0 deliveries/h (2 relay deliveries, 3 ComfyUI completions in 15 minutes). The mixed window counted 0.0 because the art queue was empty, not blocked. The GPU was in the art state for 111 of 118 polls, ComfyUI ran in 0 of 110 samples, and after the restart the relay logged `text batch qwen3:4b (art idle)`, which it does only after an art claim returns no job. Art jobs 82908–82923 had rendered up to 3:36 PM PT, including straight across the relay restart. Art-under-load throughput was therefore not exercised on the host. The local drill covers it: 96 art renders during the text load with no overlapping GPU lease holds, 23/23 checks. The `claim failed: HTTP 502` lines in that log fall in the windows when Unraid swapped production containers, and each claim retried.
+
 ### Rerun receipt integrity
 
 The first receipt is superseded for acceptance, not erased. The corrected
