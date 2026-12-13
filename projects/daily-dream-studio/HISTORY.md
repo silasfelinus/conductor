@@ -114,3 +114,37 @@ Partial t-010 on Kind Robots #7232, 5ce28eea. Owner-only append of explicit comp
 
 Kind Robots #7232 merged as 5c74b00647d59ab39497d4156294cc000c9bcda2; all 11 latest-head application workflows passed, plus branch janitor. Durable 10/50 plans, bounded preview, exact resource/Facet replay, per-image dispatch and retry, explicit location selection and idempotent owner-scoped gallery append delivered. Live database concurrency and rendering acceptance remain in t-013; no production generation invoked.
 <!-- note:end t-010 -->
+
+## t-006 — Generate text-only pitches and persist selection/comments
+
+<!-- note:begin t-006 -->
+N concepts per resource, shared and per-output Facets and fixed/random references; pitch review with selected alternatives, optional comments, regenerate/defer and direct bypass; no catalog records or ArtJobs at pitch stage.
+
+Partial implementation on Kind Robots worker/daily-dream-studio-t006-225703-5e8b (408f8b7b): worker-only transactional pitch completion with live-lease CAS, assertDailyDreamLease, exact normalized output cardinality, next-round rows and replay receipt; owner regenerate/defer, persisted history/comments, store actions and documented agent/local pull protocol. Tests extended for CI; no local checkout or live execution. Keep Submit hidden until owner-scoped resolved Facet/reference context and actual worker execution are verified. Return to ready after merge, not done.
+
+silasfelinus/kind_robots#7177 merged as 532a64c1721dddde16b9568738bd2b1b74cb0558. Leased pitch completion, owner review and worker protocol merged after eleven green workflows. Resolved reference context, durable random selection and worker execution remain.
+
+Partial t-006 on Kind Robots worker/daily-dream-studio-t006-context-c5e2 (2956b27a): resolve Facets/references against current owner access at claim, persist stable random IDs with lease CAS in existing JSON, fail closed on revoked selections, hide server metadata from owner API, and prohibit external-model disclosure in worker context. Regression tests added. No live execution, no schema migration. Actual trusted agent/local worker implementation and verification remain; return to ready after merge.
+
+silasfelinus/kind_robots#7182 merged as e703d06320b19e879d34d21c466cf3441afaa20d. Owner-scoped context resolution and pinned random references passed all eleven workflows. Trusted agent and local execution adapters remain.
+
+Partial t-006 on Kind Robots worker/daily-dream-studio-t006-execution-f4c8 (a593f375): bounded per-output prompt, stable request/output/round/content idempotency, canonical local TextJob enqueue/reconciliation under owner ID, strict aggregate completion, bounded terminal retry slots, lease-checked trusted agent callback and mock contracts. No activation, no new scheduler or provider call. Shared GPU scheduler and queued TextJob ACL revalidation/cancellation integration plus actual trusted agent/local execution remain. Return to ready after merge.
+
+silasfelinus/kind_robots#7184 merged as f53165f3179f20b50a874af2fcba99cbc0926db4. The canonical TextJob and trusted agent adapters merged after nine green workflows. Scheduler integration, stale job handling and authorized live verification remain.
+
+Partial t-006 on Kind Robots worker/daily-dream-studio-t006-claimguard-46d8aa (68d66cfa). Gate reserved Dream pitch TextJob claims on current owner, local route, output round, live parent lease, current reference/Facet ACL, exact reconstructed prompt and parent revision. Obsolete jobs cancel with redacted reason; temporary lease loss defers without attempts. Added pure key, payload and parent-state regressions. Shared scheduler execution, active-job revocation and live verification remain. Return to ready after green merge.
+
+silasfelinus/kind_robots#7201 merged as 326c066f64872ae533897dc2ef6b3dd21bb1ec47. The local pitch claim guard passed all nine workflows. Shared scheduler execution, active-job revocation and authorized integration verification remain.
+
+Partial t-006 on Kind Robots worker/daily-dream-studio-t006-relay-9a3c7b (f35c8132). Server-key-only opt-in local pitch reconciliation API; receipt replay, provider-specific completion, active TextJob heartbeat and completion revocation, claim eligibility CAS and deferred-job backoff. Existing shared scheduler must call the route after verified deployment opt-in; no live worker activation, GPU access, or generation. Regression assertions added. Scheduler integration and live execution remain; return to ready after green merge.
+
+Kind Robots #7204 merged as d024e46f6f5bca375368b1d7e71fcc41972978a8. The opt-in local pitch reconciliation and active-job revocation passed all eleven workflows. Verified scheduler integration remains.
+
+Partial t-006 on Kind Robots worker/daily-dream-studio-t006-scheduler-9b46fa (2fa05d24). Server-key-only opt-in local scheduler tick resumes current parent lease or claims fair queued pitch work, verifies installed default Ollama model, renews lease and reconciles durable TextJobs. Redacted status response and retry handling; correct incompatible 4096 token request to 2048. Capability and wiring tests added. Shared scheduler transport call and trusted agent live execution remain. No GPU activation or production inference. Return to ready after green merge.
+
+Kind Robots #7221 merged as b49d08a946ba1891919e94cbde2a1b8b9bd0c8f5 with all 12 workflows green; Conductor #8757 merged as 2970baa77fad7e0c8792edfb82de38e9d62e0b8e with all four workflows green. Local scheduler API and relay integration delivered. Trusted agent worker invocation and live acceptance remain; no host activation.
+
+Kind Robots #7238 (fdc91695) delivers minimal trusted agent lease receipts, owner-scoped plan retrieval and renewal, exact content-addressed plan keys, provider authentication and revision-checked atomic pitch completion with replay. Documented session-driven worker execution; no external model disclosure or implicit paid fallback. CI pending. Live authorized agent/local execution belongs in t-013; no production changes. Close only after latest-head green merge and verification of software scope.
+
+Kind Robots #7238 merged as da51f9ab4440ff5a7f8c4acef156f61d12bc876e; all 11 application workflows and branch janitor passed. Trusted agent plan/lease/completion protocol and existing local scheduler adapter delivered; selection, regenerate and defer state already on main. Actual trusted agent and local GPU inference remain t-013 acceptance. No paid fallback or live activation.
+<!-- note:end t-006 -->
