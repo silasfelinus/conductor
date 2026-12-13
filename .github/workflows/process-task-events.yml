@@ -50,9 +50,12 @@ jobs:
       # replay the whole thing against fresh origin/main instead of committing on a
       # stale base and hoping the push lands. See conductor/challenge-center t-020
       # requirement 5: fetch main immediately before committing, never force-push,
-      # retry exactly once on a clean race by re-running the processor against the
-      # new main, and otherwise fail with the event left unconsumed on origin.
-      - name: Process queued events and commit (one conflict retry)
+      # retry on a clean race by re-running the processor against the new main,
+      # and otherwise fail with the event left unconsumed on origin. One retry
+      # (the original limit) lost the race on most red runs 2026-12-10..13, when
+      # main took several pushes a minute, so replay up to 4 times with a short
+      # random pause; each replay still re-reads the new main from scratch.
+      - name: Process queued events and commit (conflict replays)
         env:
           # The push below needs a usable credential in *this* step. The remote
           # URL baked in the checkout step was not reaching the push (git failed
@@ -64,7 +67,7 @@ jobs:
           set -e
           python3 -m pip install --disable-pip-version-check --quiet pyyaml
           had_error=0
-          max_attempts=2
+          max_attempts=5
 
           push_url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
@@ -139,6 +142,8 @@ jobs:
             fi
 
             echo "origin/main moved during processing; discarding this attempt's commit and replaying against the new main (no force-push)."
+            sleep $(( (RANDOM % 6) + 2 ))
+            git fetch --quiet origin main
             git reset --hard origin/main
           done
 
