@@ -149,9 +149,9 @@ def main(argv=None):
     receipt["worker_ids"] = sorted(w.get("workerId") for w in workers)
     status, body = api(base, token, "GET", "/api/text-jobs/models")
     served = {m["model"] for m in (body.get("data") or {}).get("models", []) if m.get("served")}
-    models = [m for m in args.models.split(",") if m in served]
-    if not models:
-        print(f"None of {args.models} is a served verified model ({sorted(served)}).")
+    models = list(dict.fromkeys(m.strip() for m in args.models.split(",") if m.strip()))
+    if not models or not set(models).issubset(served):
+        print(f"Requested verified models unavailable: {sorted(set(models) - served)}.")
         return 2
     receipt["models"] = models
 
@@ -175,16 +175,18 @@ def main(argv=None):
     observer.start()
     started = time.monotonic()
     jobs = []
-    for item in plan(models, args.jobs, stamp):
+    workload = plan(models, args.jobs, stamp)
+    for item in workload:
         status, body = api(base, token, "POST", "/api/text-jobs", item["body"])
         job = (body.get("data") or {}).get("job") if status in (200, 201) else None
         jobs.append({"kind": item["kind"], "id": job.get("id") if job else None,
                      "deadline": item["body"]["deadlineAt"], "enqueue_status": status})
-    first = plan(models, args.jobs, stamp)[0]["body"]
+    first = workload[0]["body"]
     status, body = api(base, token, "POST", "/api/text-jobs", first)
     dup = (body.get("data") or {})
     checks["duplicate_key_returns_same_job"] = (
-        (dup.get("job") or {}).get("id") == jobs[0]["id"] and dup.get("created") is False)
+        status == 200 and jobs[0]["id"] is not None
+        and (dup.get("job") or {}).get("id") == jobs[0]["id"] and dup.get("created") is False)
     status, body = api(base, token, "POST", "/api/text-jobs", {
         "provider": "ollama", "model": models[0], "prompt": "Cancelled before it runs.",
         "format": "text", "maxTokens": 16, "deadlineAt": utc(30),
@@ -221,7 +223,9 @@ def main(argv=None):
 
     status, body = api(base, token, "GET", f"/api/text-jobs/{cancel_id}") if cancel_id else (0, {})
     cancelled = (body.get("data") or {}).get("job") or {}
-    checks["cancelled_job_never_ran"] = cancelled.get("status") == "CANCELLED" and not cancelled.get("result")
+    checks["cancelled_job_never_ran"] = (
+        cancelled.get("status") == "CANCELLED"
+        and cancelled.get("attempts") == 0 and not cancelled.get("result"))
 
     rows = []
     for entry in jobs:
@@ -244,6 +248,9 @@ def main(argv=None):
         })
     done = [r for r in rows if r["status"] == "DONE"]
     checks["all_jobs_terminal"] = all(r["status"] in TERMINAL for r in rows)
+    checks["all_jobs_done"] = len(done) == args.jobs
+    checks["unique_job_ids"] = all(r["id"] is not None for r in rows) and len({r["id"] for r in rows}) == args.jobs
+    checks["all_requested_models_completed"] = {r["model"] for r in done} == set(models)
     checks["all_done_local_provider_and_worker"] = bool(done) and all(r["local"] for r in done)
     urgent = [r for r in rows if r["kind"] == "urgent"]
     checks["urgent_deadlines_met"] = bool(urgent) and all(r["deadline_met"] for r in urgent)
@@ -257,7 +264,8 @@ def main(argv=None):
             ok.append(status == 200)
         checks["json_todos_pass_t020_schema_preview"] = bool(ok) and all(ok)
     mixed = observer.result or {}
-    checks["no_gpu_quarantine_reported"] = not gpu_states.get("quarantine")
+    checks["gpu_telemetry_observed"] = bool(set(gpu_states) - {"unknown"})
+    checks["no_gpu_quarantine_reported"] = checks["gpu_telemetry_observed"] and not gpu_states.get("quarantine")
     receipt["mixed_art"] = mixed or {"error": observer.error}
     receipt["gpu_state_polls"] = gpu_states
     by_kind = {}
@@ -277,11 +285,22 @@ def main(argv=None):
     mixed_rate = ((mixed.get("relay_deliveries") or {}) if mixed else {}).get("observed_deliveries_per_hour")
     receipt["art_comparison"] = {"baseline_deliveries_per_hour": base_rate,
                                  "mixed_deliveries_per_hour": mixed_rate}
+    checks["art_rates_measured"] = base_rate is not None and mixed_rate is not None
+    checks["art_delivered_in_both_windows"] = bool(base_rate and mixed_rate)
+    # Diagnostic runs may omit restart or Todo preview, but cannot be mistaken
+    # for full acceptance. Passive sampling alone never proves GPU exclusivity.
+    receipt["acceptance_coverage"] = {
+        "restart_requested": args.restart_relay,
+        "todo_preview_requested": bool(args.todo_project),
+        "both_default_models": {"qwen3:4b", "qwen3:8b"}.issubset(models),
+    }
+    receipt["checks_passed"] = all(v is True for v in checks.values())
+    receipt["full_acceptance_candidate"] = receipt["checks_passed"] and all(receipt["acceptance_coverage"].values())
     out = Path(args.receipt_dir) / f"t021-mixed-{stamp}.json"
     out.write_text(json.dumps(receipt, indent=2), encoding="utf-8")
     print(json.dumps({"receipt": str(out), "checks": checks, "text": {k: v for k, v in receipt["text"].items() if k != "rows"},
                       "art_comparison": receipt["art_comparison"], "gpu_state_polls": gpu_states}, indent=2))
-    hard = [k for k, v in checks.items() if v is False]
+    hard = [k for k, v in checks.items() if v is not True]
     return 1 if hard else 0
 
 
