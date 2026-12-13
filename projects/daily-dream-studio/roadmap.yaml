@@ -122,20 +122,22 @@ tasks:
   - id: t-007
     milestone: m2
     title: "Materialize selected or direct linked catalog resources and enqueue art"
-    status: claimed
+    status: review
     owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-006]
-    note: >-
+    note: |-
       Canonical transactional writer/API supports variable bundles under new or existing vibes, real relations and Facets, request/output idempotency keys, selected text/comments, privacy/maturity and art receipts. Preserve legacy records; do not reactivate legacy cron.
+
+      Partial t-007 on Kind Robots worker/daily-dream-studio-t007-writer-62e1c7 (269c6f2b). Validated selected/direct creation plan binds current owner context, exact selected round, comments and Facets, structured text and compact art. Transactional variable-bundle writer creates all five catalog kinds with real Facet and owned-vibe relations, stable slugs, lease/revision CAS and required matching ArtJob receipts before commit. Existing mismatched/cross-owner vibes are inspiration only. Art-workflow enqueue adapter, worker completion endpoints and delivery reconciliation still required; no live generation or production writes. Return to ready after green merge.
     claimed_by: ddstudio-t007-writer-20261213-62e1c7
     claimed_at: '2026-12-13T00:12:04.618Z'
-    updated: '2026-12-13T00:12:04.618Z'
+    updated: '2026-12-13T00:15:06.550Z'
   - id: t-008
     milestone: m3
     title: "Build Projects Studio shell, archive and art-forward request composer"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-004]
@@ -161,10 +163,9 @@ tasks:
       Reviewer merged silasfelinus/conductor#8739 as 7de0b7d5c845a1a348ad73d14be27fb9b3129ec0 after all seventeen latest-head checks passed. Five private Krea 2 output-card art candidates are queued through the durable ledger sweep. ArtJob receipts, visual review, authorized delivery, UI wiring and device verification remain; partial, returned to ready.
 
       Kind Robots worker/daily-dream-studio-t008-cards-6f52a9 a59c735f wires the five DONE commissioned output-card ArtJob/ArtImage pairs into Family-only composer card delivery, exact receipt checks, explicit non-mature active private source, no general private image lookup or visibility mutation, no-store WebP and resilient visual fallback. Tests cover wrong receipt, revoked image state and route shape. Source image bytes and device preview not accessible in this connector session; retain visual verification for t-013 rather than claiming it occurred. CI pending.
-    updated: '2026-12-12T23:38:10.759Z'
-    owner: worker
-    claimed_by: ddstudio-t008-cards-20261213-6f52a9
-    claimed_at: '2026-12-12T23:35:56.420Z'
+
+      Kind Robots #7240 merged as 7c47a908739beaca0f05e28cbb9989172ca78a05; all 11 application workflows passed. Five original commissioned output cards wired to Family-only delivery. Source-byte/visual proof still missing (ledger explicitly requires visual review); path-only rows currently fall back. Verify delivery and responsive UI before closure. No public visibility mutation.
+    updated: '2026-12-13T00:16:19.071Z'
   - id: t-009
     milestone: m3
     title: "Build queue management, pitch review and social interactions"
