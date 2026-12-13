@@ -1,0 +1,1269 @@
+# Space Couch cast intros and Brady Bunch idles, round 1 (task t-058).
+# Silas 2026-12-12 PT: captain and crew selection are underwhelming. Each captain and officer should pop up
+# like a sitcom / Next Generation / Galaxy Quest opening: going about an interaction, then looking at the
+# screen or changing emotion and freezing, with their name and the (fictional) actor who plays them; and on
+# the select screen every portrait idles Brady Bunch style, glancing at its neighbours. Redshirts get a
+# shorter cameo card with no clip.
+# Intros: captains loop from and back to the shipped v3 selection painting (CAPTAIN_SELECTION_ART), so the
+# freeze lands on the card; crew go from the v2 primary to their defiant or vulnerable plate
+# (COUCH_EXPRESSION_ART_IDS), so the freeze is the emotional change. Glances: same still at both ends, one
+# clip per direction the choreography can ask for (captain strip left/right, crew grid all four).
+# Kind Robots plays a painted freeze-frame fallback until a clip ships (utils/gameOfCaptains/castClips.ts).
+# Next: review frames (on-model face/costume, no scene morph, glance direction reads, loop seam), mark
+# keep/redo, export keeps with scripts/export_couch_cast_clips.py into a PRIVATE directory, then ship the
+# reviewed files under kind_robots public/game-of-captains/clips/ and list their keys in COUCH_CAST_CLIPS.
+# Risk to watch: crew primary and expression plates differ in pose; redo any morphing intro as a
+# primary-to-primary loop. Queued is not rendered; rendered is not reviewed or shipped.
+round: space-couch-cast-intros-1
+project_slug: game-of-captains
+designer: Space Couch opening-credits selection screens (Silas 2026-12-12 PT request)
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image cast motion, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, scene change, morphing, melting, face drift, off-model costume, changing hair,
+    extra limbs, extra fingers, duplicated character, second couch, starship interior, cockpit, text, letters, watermark,
+    photo, 3d render, blur, flicker
+subjects:
+- key: sc-cast-intro-captain-fluke
+  entity: cast-intro
+  title: Captain Fluke opening-credits intro
+  asset: game-of-captains/clips/intro/captain-fluke
+  size: 480x704
+  seed: 1058001
+  source_image_id: 278424
+  last_image_id: 278424
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Captain Fluke, a rumpled middle-aged
+    man with wild grey hair and stubble, a patched teal dress coat, mismatched shoes and a brass pocket watch with thirteen
+    hands. He frowns at the thirteen-hand pocket watch, shakes it, holds it to his ear, then lifts his weary eyes to the
+    viewer as if he has just realized the scene is being filmed again. The moment ends back in the exact pose of the first
+    frame, eyes on the viewer, ready for a freeze-frame. The long button-tufted scarlet velvet couch floats in its faint
+    transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-intro-captain-vale
+  entity: cast-intro
+  title: Captain Vale opening-credits intro
+  asset: game-of-captains/clips/intro/captain-vale
+  size: 480x704
+  seed: 1058002
+  source_image_id: 278426
+  last_image_id: 278426
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Captain Vale, a wiry young woman
+    with asymmetric electric green and pink hair shaved on one side, a patched black leather jacket and a brass soldering
+    gauntlet. She solders a tiny sparking gadget with her gauntlet; it pops with a puff of smoke, she blows the smoke away,
+    and then she grins straight at the viewer. The moment ends back in the exact pose of the first frame, eyes on the viewer,
+    ready for a freeze-frame. The long button-tufted scarlet velvet couch floats in its faint transparent bubble among distant
+    stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-intro-captain-solace
+  entity: cast-intro
+  title: Captain Solace opening-credits intro
+  asset: game-of-captains/clips/intro/captain-solace
+  size: 480x704
+  seed: 1058003
+  source_image_id: 278429
+  last_image_id: 278429
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Captain Solace, a tired Black
+    adult with close-cropped hair in grey janitor coveralls with a hand-sewn gold captain patch, holding a mop and laminated
+    maps. They mop the cushion, hear a noise off to one side, freeze mid-stroke, and slowly turn wide alert eyes toward
+    the viewer. The moment ends back in the exact pose of the first frame, eyes on the viewer, ready for a freeze-frame.
+    The long button-tufted scarlet velvet couch floats in its faint transparent bubble among distant stars behind them.
+    The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-intro-captain-rex
+  entity: cast-intro
+  title: Captain Rex opening-credits intro
+  asset: game-of-captains/clips/intro/captain-rex
+  size: 480x704
+  seed: 1058004
+  source_image_id: 278431
+  last_image_id: 278431
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Captain Rex, a broad older man
+    with a square jaw and a silver pompadour in a crimson hero uniform with oversized gold medals and a long gold cape blown
+    by a small chrome desk fan. His cape billows heroically, the desk fan sputters and the cape sags, he notices the viewer
+    and snaps back into a huge confident grin. The moment ends back in the exact pose of the first frame, eyes on the viewer,
+    ready for a freeze-frame. The long button-tufted scarlet velvet couch floats in its faint transparent bubble among distant
+    stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-intro-captain-quill
+  entity: cast-intro
+  title: Captain Quill opening-credits intro
+  asset: game-of-captains/clips/intro/captain-quill
+  size: 480x704
+  seed: 1058005
+  source_image_id: 278433
+  last_image_id: 278433
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Captain Quill, a tall pale man
+    with slicked black hair in a matte black sealed bodysuit with a clear collar ring, holding a dented silver flask with
+    a thin drinking tube. He sips through the flask tube, realizes he is being watched, lowers the flask very slowly and
+    raises it to the viewer in a dry, unimpressed toast. The moment ends back in the exact pose of the first frame, eyes
+    on the viewer, ready for a freeze-frame. The long button-tufted scarlet velvet couch floats in its faint transparent
+    bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-intro-captain-ro
+  entity: cast-intro
+  title: Captain Ro opening-credits intro
+  asset: game-of-captains/clips/intro/captain-ro
+  size: 480x704
+  seed: 1058006
+  source_image_id: 278435
+  last_image_id: 278435
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Captain Ro, a slender brown-skinned
+    adult with a tall swept black coiffure in a black velvet suit with silver rings and a jet brooch, holding a gilt-edged
+    envelope, low stage fog at the ankles. They read the gilt-edged envelope, gasp theatrically with a hand at the brooch,
+    and turn to the viewer with a delighted, macabre smile. The moment ends back in the exact pose of the first frame, eyes
+    on the viewer, ready for a freeze-frame. The long button-tufted scarlet velvet couch floats in its faint transparent
+    bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-intro-crew-pell
+  entity: cast-intro
+  title: Bosun Pell opening-credits intro
+  asset: game-of-captains/clips/intro/crew-pell
+  size: 640x640
+  seed: 1058007
+  source_image_id: 257815
+  last_image_id: 257816
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Bosun Pell, a short stocky red-skinned
+    man with a shaved scalp, dark freckles and a steel prosthetic forearm, in oil-stained grey coveralls, with a brass wind-up
+    beetle on his shoulder. He tightens a bolt with his prosthetic hand, the brass beetle crawls onto the wrench and startles
+    him, then he sets his jaw and squares up to the viewer. The moment ends on a defiant expression, ready for a freeze-frame.
+    The long button-tufted scarlet velvet couch floats in its faint transparent bubble among distant stars behind them.
+    The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-intro-crew-vela
+  entity: cast-intro
+  title: Dr. Vela Sorn opening-credits intro
+  asset: game-of-captains/clips/intro/crew-vela
+  size: 640x640
+  seed: 1058008
+  source_image_id: 257818
+  last_image_id: 257819
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Dr. Vela Sorn, a broad lilac-skinned
+    alien woman with small pointed ears in a sea-green coral-printed surgical mantle, a brass hand bell on her belt. She
+    rings her brass hand bell to call the next patient, it keeps ringing on its own, and she stills it with a firm hand
+    and a no-nonsense look at the viewer. The moment ends on a defiant expression, ready for a freeze-frame. The long button-tufted
+    scarlet velvet couch floats in its faint transparent bubble among distant stars behind them. The camera does not move
+    and the couch, bubble and stars stay fixed.
+- key: sc-cast-intro-crew-tess
+  entity: cast-intro
+  title: Tess Helio opening-credits intro
+  asset: game-of-captains/clips/intro/crew-tess
+  size: 640x640
+  seed: 1058009
+  source_image_id: 257821
+  last_image_id: 257822
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Tess Helio, a lean East Asian
+    woman with shoulder-length black hair, silver goggles pushed up on her forehead and a navy bomber jacket embroidered
+    with star maps. She points confidently at a star, the star drifts away, she does a double take and then meets the viewer
+    with a challenging look. The moment ends on a defiant expression, ready for a freeze-frame. The long button-tufted scarlet
+    velvet couch floats in its faint transparent bubble among distant stars behind them. The camera does not move and the
+    couch, bubble and stars stay fixed.
+- key: sc-cast-intro-crew-rue
+  entity: cast-intro
+  title: Rue Aster opening-credits intro
+  asset: game-of-captains/clips/intro/crew-rue
+  size: 640x640
+  seed: 1058010
+  source_image_id: 257824
+  last_image_id: 257825
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Rue Aster, a tall dark-brown-skinned
+    adult with long silver braids and thin angular glasses in a tan wrap robe sewn with paper slips, holding a small wooden
+    gavel. They tap the wooden gavel, a paper slip flutters off the collar, they catch it neatly and turn to the viewer
+    with dignified resolve. The moment ends on a defiant expression, ready for a freeze-frame. The long button-tufted scarlet
+    velvet couch floats in its faint transparent bubble among distant stars behind them. The camera does not move and the
+    couch, bubble and stars stay fixed.
+- key: sc-cast-intro-crew-mox
+  entity: cast-intro
+  title: Mox-9 opening-credits intro
+  asset: game-of-captains/clips/intro/crew-mox
+  size: 640x640
+  seed: 1058011
+  source_image_id: 257827
+  last_image_id: 257828
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Mox-9, a slim silver android with
+    transparent chest plates over blue wiring, one eye with a blue lid and one with an orange lid. It scans the surroundings,
+    blinking its blue and orange eyelids out of sync, notices the viewer and narrows one eyelid in pointed disapproval.
+    The moment ends on a defiant expression, ready for a freeze-frame. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-intro-crew-jex
+  entity: cast-intro
+  title: Jex Marr opening-credits intro
+  asset: game-of-captains/clips/intro/crew-jex
+  size: 640x640
+  seed: 1058012
+  source_image_id: 257830
+  last_image_id: 257832
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Jex Marr, a golden-skinned alien
+    man with wavy dark hair and small pointed lower ears in a turquoise vest, holding a polished wooden string instrument.
+    He strums a bright chord, a string snaps with a twang, and he looks at the viewer with a wince and a soft, embarrassed
+    smile. The moment ends on a vulnerable expression, ready for a freeze-frame. The long button-tufted scarlet velvet couch
+    floats in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble
+    and stars stay fixed.
+- key: sc-cast-intro-crew-sora
+  entity: cast-intro
+  title: Sora Quen opening-credits intro
+  asset: game-of-captains/clips/intro/crew-sora
+  size: 640x640
+  seed: 1058013
+  source_image_id: 257833
+  last_image_id: 257834
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Sora Quen, a tall grey-violet
+    alien woman with six jointed arms, large dark eyes and a smooth oval head in charcoal overalls with orange patches.
+    She juggles six tools with six arms, catches every one at once and turns to the viewer with proud, steady confidence.
+    The moment ends on a defiant expression, ready for a freeze-frame. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-intro-crew-kivo
+  entity: cast-intro
+  title: Kivo Drift opening-credits intro
+  asset: game-of-captains/clips/intro/crew-kivo
+  size: 640x640
+  seed: 1058014
+  source_image_id: 257836
+  last_image_id: 257838
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Kivo Drift, a small slim alien
+    with dusty blue skin, a crest of pale teal feathers and long thin wrists in grey pressure sleeves, in an amber-and-grey
+    scout jacket. They rush in breathless with a parcel, feathers ruffled, then slow down and look at the viewer with tired,
+    hopeful eyes. The moment ends on a vulnerable expression, ready for a freeze-frame. The long button-tufted scarlet velvet
+    couch floats in its faint transparent bubble among distant stars behind them. The camera does not move and the couch,
+    bubble and stars stay fixed.
+- key: sc-cast-intro-crew-taal
+  entity: cast-intro
+  title: Taal Venn opening-credits intro
+  asset: game-of-captains/clips/intro/crew-taal
+  size: 640x640
+  seed: 1058015
+  source_image_id: 257839
+  last_image_id: 257841
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Taal Venn, an amphibious alien
+    man with ivory segmented shell plates, a broad smooth face, black oval eyes and webbed fingers, in a navy envoy coat
+    with a pale-blue shawl. He offers a steaming cup with a polite bow, it bubbles over his webbed fingers, and he looks
+    at the viewer gently mortified. The moment ends on a vulnerable expression, ready for a freeze-frame. The long button-tufted
+    scarlet velvet couch floats in its faint transparent bubble among distant stars behind them. The camera does not move
+    and the couch, bubble and stars stay fixed.
+- key: sc-cast-intro-crew-brin
+  entity: cast-intro
+  title: Brin Thistle opening-credits intro
+  asset: game-of-captains/clips/intro/crew-brin
+  size: 640x640
+  seed: 1058016
+  source_image_id: 257842
+  last_image_id: 257844
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Brin Thistle, a tall green-skinned
+    mycelial woman with fern-frond hair, small pink mushrooms at her shoulders and a leafy living respirator, in an olive
+    field jacket. She waters a mushroom on her shoulder, it puffs a soft cloud of spores, she sneezes, and she looks at
+    the viewer with a shy, tender smile. The moment ends on a vulnerable expression, ready for a freeze-frame. The long
+    button-tufted scarlet velvet couch floats in its faint transparent bubble among distant stars behind them. The camera
+    does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-intro-crew-omi
+  entity: cast-intro
+  title: Omi Six-Bells opening-credits intro
+  asset: game-of-captains/clips/intro/crew-omi
+  size: 640x640
+  seed: 1058017
+  source_image_id: 257845
+  last_image_id: 257846
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Omi Six-Bells, a small faceted
+    slate-grey stone being with a tapered crystal head, two amber eyes, a brass chest resonator and six small brass bells
+    on ribbons. Its six bells chime one after another as it tilts its crystal head toward a distant signal, then it turns
+    its amber eyes to the viewer, certain and resolute. The moment ends on a defiant expression, ready for a freeze-frame.
+    The long button-tufted scarlet velvet couch floats in its faint transparent bubble among distant stars behind them.
+    The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-intro-crew-fen
+  entity: cast-intro
+  title: Fen Rho opening-credits intro
+  asset: game-of-captains/clips/intro/crew-fen
+  size: 640x640
+  seed: 1058018
+  source_image_id: 257848
+  last_image_id: 257849
+  duration: 3
+  loop: false
+  prompt_prose: Opening-credits character moment from a painted comic space-opera sitcom. Fen Rho, a broad-shouldered man
+    with deep tan skin, short black hair and a thin scar under the right eyebrow, in a plain navy jacket and scuffed black
+    guard boots. He waves invisible passengers to safety, checks the edge of the cushion, and turns to the viewer with a
+    stern, protective nod. The moment ends on a defiant expression, ready for a freeze-frame. The long button-tufted scarlet
+    velvet couch floats in its faint transparent bubble among distant stars behind them. The camera does not move and the
+    couch, bubble and stars stay fixed.
+- key: sc-cast-glance-captain-fluke-left
+  entity: cast-glance
+  title: Captain Fluke Brady glance left
+  asset: game-of-captains/clips/glance/captain-fluke-left
+  size: 480x704
+  seed: 1058019
+  source_image_id: 278424
+  last_image_id: 278424
+  duration: 2
+  loop: true
+  prompt_prose: Captain Fluke, a rumpled middle-aged man with wild grey hair and stubble, a patched teal dress coat, mismatched
+    shoes and a brass pocket watch with thirteen hands, holds their pose and turns head and eyes toward the viewer's left,
+    as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-captain-fluke-right
+  entity: cast-glance
+  title: Captain Fluke Brady glance right
+  asset: game-of-captains/clips/glance/captain-fluke-right
+  size: 480x704
+  seed: 1058020
+  source_image_id: 278424
+  last_image_id: 278424
+  duration: 2
+  loop: true
+  prompt_prose: Captain Fluke, a rumpled middle-aged man with wild grey hair and stubble, a patched teal dress coat, mismatched
+    shoes and a brass pocket watch with thirteen hands, holds their pose and turns head and eyes toward the viewer's right,
+    as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-captain-vale-left
+  entity: cast-glance
+  title: Captain Vale Brady glance left
+  asset: game-of-captains/clips/glance/captain-vale-left
+  size: 480x704
+  seed: 1058021
+  source_image_id: 278426
+  last_image_id: 278426
+  duration: 2
+  loop: true
+  prompt_prose: Captain Vale, a wiry young woman with asymmetric electric green and pink hair shaved on one side, a patched
+    black leather jacket and a brass soldering gauntlet, holds their pose and turns head and eyes toward the viewer's left,
+    as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-captain-vale-right
+  entity: cast-glance
+  title: Captain Vale Brady glance right
+  asset: game-of-captains/clips/glance/captain-vale-right
+  size: 480x704
+  seed: 1058022
+  source_image_id: 278426
+  last_image_id: 278426
+  duration: 2
+  loop: true
+  prompt_prose: Captain Vale, a wiry young woman with asymmetric electric green and pink hair shaved on one side, a patched
+    black leather jacket and a brass soldering gauntlet, holds their pose and turns head and eyes toward the viewer's right,
+    as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-captain-solace-left
+  entity: cast-glance
+  title: Captain Solace Brady glance left
+  asset: game-of-captains/clips/glance/captain-solace-left
+  size: 480x704
+  seed: 1058023
+  source_image_id: 278429
+  last_image_id: 278429
+  duration: 2
+  loop: true
+  prompt_prose: Captain Solace, a tired Black adult with close-cropped hair in grey janitor coveralls with a hand-sewn gold
+    captain patch, holding a mop and laminated maps, holds their pose and turns head and eyes toward the viewer's left,
+    as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-captain-solace-right
+  entity: cast-glance
+  title: Captain Solace Brady glance right
+  asset: game-of-captains/clips/glance/captain-solace-right
+  size: 480x704
+  seed: 1058024
+  source_image_id: 278429
+  last_image_id: 278429
+  duration: 2
+  loop: true
+  prompt_prose: Captain Solace, a tired Black adult with close-cropped hair in grey janitor coveralls with a hand-sewn gold
+    captain patch, holding a mop and laminated maps, holds their pose and turns head and eyes toward the viewer's right,
+    as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-captain-rex-left
+  entity: cast-glance
+  title: Captain Rex Brady glance left
+  asset: game-of-captains/clips/glance/captain-rex-left
+  size: 480x704
+  seed: 1058025
+  source_image_id: 278431
+  last_image_id: 278431
+  duration: 2
+  loop: true
+  prompt_prose: Captain Rex, a broad older man with a square jaw and a silver pompadour in a crimson hero uniform with oversized
+    gold medals and a long gold cape blown by a small chrome desk fan, holds their pose and turns head and eyes toward the
+    viewer's left, as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back
+    to face the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet
+    couch floats in its faint transparent bubble among distant stars behind them. The camera does not move and the couch,
+    bubble and stars stay fixed.
+- key: sc-cast-glance-captain-rex-right
+  entity: cast-glance
+  title: Captain Rex Brady glance right
+  asset: game-of-captains/clips/glance/captain-rex-right
+  size: 480x704
+  seed: 1058026
+  source_image_id: 278431
+  last_image_id: 278431
+  duration: 2
+  loop: true
+  prompt_prose: Captain Rex, a broad older man with a square jaw and a silver pompadour in a crimson hero uniform with oversized
+    gold medals and a long gold cape blown by a small chrome desk fan, holds their pose and turns head and eyes toward the
+    viewer's right, as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back
+    to face the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet
+    couch floats in its faint transparent bubble among distant stars behind them. The camera does not move and the couch,
+    bubble and stars stay fixed.
+- key: sc-cast-glance-captain-quill-left
+  entity: cast-glance
+  title: Captain Quill Brady glance left
+  asset: game-of-captains/clips/glance/captain-quill-left
+  size: 480x704
+  seed: 1058027
+  source_image_id: 278433
+  last_image_id: 278433
+  duration: 2
+  loop: true
+  prompt_prose: Captain Quill, a tall pale man with slicked black hair in a matte black sealed bodysuit with a clear collar
+    ring, holding a dented silver flask with a thin drinking tube, holds their pose and turns head and eyes toward the viewer's
+    left, as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face
+    the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-captain-quill-right
+  entity: cast-glance
+  title: Captain Quill Brady glance right
+  asset: game-of-captains/clips/glance/captain-quill-right
+  size: 480x704
+  seed: 1058028
+  source_image_id: 278433
+  last_image_id: 278433
+  duration: 2
+  loop: true
+  prompt_prose: Captain Quill, a tall pale man with slicked black hair in a matte black sealed bodysuit with a clear collar
+    ring, holding a dented silver flask with a thin drinking tube, holds their pose and turns head and eyes toward the viewer's
+    right, as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face
+    the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-captain-ro-left
+  entity: cast-glance
+  title: Captain Ro Brady glance left
+  asset: game-of-captains/clips/glance/captain-ro-left
+  size: 480x704
+  seed: 1058029
+  source_image_id: 278435
+  last_image_id: 278435
+  duration: 2
+  loop: true
+  prompt_prose: Captain Ro, a slender brown-skinned adult with a tall swept black coiffure in a black velvet suit with silver
+    rings and a jet brooch, holding a gilt-edged envelope, low stage fog at the ankles, holds their pose and turns head
+    and eyes toward the viewer's left, as if catching the eye of a neighbour in the next frame, gives a small amused reaction,
+    then turns back to face the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted
+    scarlet velvet couch floats in its faint transparent bubble among distant stars behind them. The camera does not move
+    and the couch, bubble and stars stay fixed.
+- key: sc-cast-glance-captain-ro-right
+  entity: cast-glance
+  title: Captain Ro Brady glance right
+  asset: game-of-captains/clips/glance/captain-ro-right
+  size: 480x704
+  seed: 1058030
+  source_image_id: 278435
+  last_image_id: 278435
+  duration: 2
+  loop: true
+  prompt_prose: Captain Ro, a slender brown-skinned adult with a tall swept black coiffure in a black velvet suit with silver
+    rings and a jet brooch, holding a gilt-edged envelope, low stage fog at the ankles, holds their pose and turns head
+    and eyes toward the viewer's right, as if catching the eye of a neighbour in the next frame, gives a small amused reaction,
+    then turns back to face the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted
+    scarlet velvet couch floats in its faint transparent bubble among distant stars behind them. The camera does not move
+    and the couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-pell-left
+  entity: cast-glance
+  title: Bosun Pell Brady glance left
+  asset: game-of-captains/clips/glance/crew-pell-left
+  size: 640x640
+  seed: 1058031
+  source_image_id: 257815
+  last_image_id: 257815
+  duration: 2
+  loop: true
+  prompt_prose: Bosun Pell, a short stocky red-skinned man with a shaved scalp, dark freckles and a steel prosthetic forearm,
+    in oil-stained grey coveralls, with a brass wind-up beetle on his shoulder, holds their pose and turns head and eyes
+    toward the viewer's left, as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then
+    turns back to face the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet
+    velvet couch floats in its faint transparent bubble among distant stars behind them. The camera does not move and the
+    couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-pell-right
+  entity: cast-glance
+  title: Bosun Pell Brady glance right
+  asset: game-of-captains/clips/glance/crew-pell-right
+  size: 640x640
+  seed: 1058032
+  source_image_id: 257815
+  last_image_id: 257815
+  duration: 2
+  loop: true
+  prompt_prose: Bosun Pell, a short stocky red-skinned man with a shaved scalp, dark freckles and a steel prosthetic forearm,
+    in oil-stained grey coveralls, with a brass wind-up beetle on his shoulder, holds their pose and turns head and eyes
+    toward the viewer's right, as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then
+    turns back to face the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet
+    velvet couch floats in its faint transparent bubble among distant stars behind them. The camera does not move and the
+    couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-pell-up
+  entity: cast-glance
+  title: Bosun Pell Brady glance up
+  asset: game-of-captains/clips/glance/crew-pell-up
+  size: 640x640
+  seed: 1058033
+  source_image_id: 257815
+  last_image_id: 257815
+  duration: 2
+  loop: true
+  prompt_prose: Bosun Pell, a short stocky red-skinned man with a shaved scalp, dark freckles and a steel prosthetic forearm,
+    in oil-stained grey coveralls, with a brass wind-up beetle on his shoulder, holds their pose and tips head and eyes
+    up toward the top of the frame, as if catching the eye of a neighbour above, gives a small amused reaction, then turns
+    back to face the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet
+    couch floats in its faint transparent bubble among distant stars behind them. The camera does not move and the couch,
+    bubble and stars stay fixed.
+- key: sc-cast-glance-crew-pell-down
+  entity: cast-glance
+  title: Bosun Pell Brady glance down
+  asset: game-of-captains/clips/glance/crew-pell-down
+  size: 640x640
+  seed: 1058034
+  source_image_id: 257815
+  last_image_id: 257815
+  duration: 2
+  loop: true
+  prompt_prose: Bosun Pell, a short stocky red-skinned man with a shaved scalp, dark freckles and a steel prosthetic forearm,
+    in oil-stained grey coveralls, with a brass wind-up beetle on his shoulder, holds their pose and tips head and eyes
+    down toward the bottom of the frame, as if catching the eye of a neighbour below, gives a small amused reaction, then
+    turns back to face the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet
+    velvet couch floats in its faint transparent bubble among distant stars behind them. The camera does not move and the
+    couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-vela-left
+  entity: cast-glance
+  title: Dr. Vela Sorn Brady glance left
+  asset: game-of-captains/clips/glance/crew-vela-left
+  size: 640x640
+  seed: 1058035
+  source_image_id: 257818
+  last_image_id: 257818
+  duration: 2
+  loop: true
+  prompt_prose: Dr. Vela Sorn, a broad lilac-skinned alien woman with small pointed ears in a sea-green coral-printed surgical
+    mantle, a brass hand bell on her belt, holds their pose and turns head and eyes toward the viewer's left, as if catching
+    the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the viewer exactly
+    as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its faint
+    transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-vela-right
+  entity: cast-glance
+  title: Dr. Vela Sorn Brady glance right
+  asset: game-of-captains/clips/glance/crew-vela-right
+  size: 640x640
+  seed: 1058036
+  source_image_id: 257818
+  last_image_id: 257818
+  duration: 2
+  loop: true
+  prompt_prose: Dr. Vela Sorn, a broad lilac-skinned alien woman with small pointed ears in a sea-green coral-printed surgical
+    mantle, a brass hand bell on her belt, holds their pose and turns head and eyes toward the viewer's right, as if catching
+    the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the viewer exactly
+    as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its faint
+    transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-vela-up
+  entity: cast-glance
+  title: Dr. Vela Sorn Brady glance up
+  asset: game-of-captains/clips/glance/crew-vela-up
+  size: 640x640
+  seed: 1058037
+  source_image_id: 257818
+  last_image_id: 257818
+  duration: 2
+  loop: true
+  prompt_prose: Dr. Vela Sorn, a broad lilac-skinned alien woman with small pointed ears in a sea-green coral-printed surgical
+    mantle, a brass hand bell on her belt, holds their pose and tips head and eyes up toward the top of the frame, as if
+    catching the eye of a neighbour above, gives a small amused reaction, then turns back to face the viewer exactly as
+    at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its faint transparent
+    bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-vela-down
+  entity: cast-glance
+  title: Dr. Vela Sorn Brady glance down
+  asset: game-of-captains/clips/glance/crew-vela-down
+  size: 640x640
+  seed: 1058038
+  source_image_id: 257818
+  last_image_id: 257818
+  duration: 2
+  loop: true
+  prompt_prose: Dr. Vela Sorn, a broad lilac-skinned alien woman with small pointed ears in a sea-green coral-printed surgical
+    mantle, a brass hand bell on her belt, holds their pose and tips head and eyes down toward the bottom of the frame,
+    as if catching the eye of a neighbour below, gives a small amused reaction, then turns back to face the viewer exactly
+    as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its faint
+    transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-tess-left
+  entity: cast-glance
+  title: Tess Helio Brady glance left
+  asset: game-of-captains/clips/glance/crew-tess-left
+  size: 640x640
+  seed: 1058039
+  source_image_id: 257821
+  last_image_id: 257821
+  duration: 2
+  loop: true
+  prompt_prose: Tess Helio, a lean East Asian woman with shoulder-length black hair, silver goggles pushed up on her forehead
+    and a navy bomber jacket embroidered with star maps, holds their pose and turns head and eyes toward the viewer's left,
+    as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-tess-right
+  entity: cast-glance
+  title: Tess Helio Brady glance right
+  asset: game-of-captains/clips/glance/crew-tess-right
+  size: 640x640
+  seed: 1058040
+  source_image_id: 257821
+  last_image_id: 257821
+  duration: 2
+  loop: true
+  prompt_prose: Tess Helio, a lean East Asian woman with shoulder-length black hair, silver goggles pushed up on her forehead
+    and a navy bomber jacket embroidered with star maps, holds their pose and turns head and eyes toward the viewer's right,
+    as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-tess-up
+  entity: cast-glance
+  title: Tess Helio Brady glance up
+  asset: game-of-captains/clips/glance/crew-tess-up
+  size: 640x640
+  seed: 1058041
+  source_image_id: 257821
+  last_image_id: 257821
+  duration: 2
+  loop: true
+  prompt_prose: Tess Helio, a lean East Asian woman with shoulder-length black hair, silver goggles pushed up on her forehead
+    and a navy bomber jacket embroidered with star maps, holds their pose and tips head and eyes up toward the top of the
+    frame, as if catching the eye of a neighbour above, gives a small amused reaction, then turns back to face the viewer
+    exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its
+    faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay
+    fixed.
+- key: sc-cast-glance-crew-tess-down
+  entity: cast-glance
+  title: Tess Helio Brady glance down
+  asset: game-of-captains/clips/glance/crew-tess-down
+  size: 640x640
+  seed: 1058042
+  source_image_id: 257821
+  last_image_id: 257821
+  duration: 2
+  loop: true
+  prompt_prose: Tess Helio, a lean East Asian woman with shoulder-length black hair, silver goggles pushed up on her forehead
+    and a navy bomber jacket embroidered with star maps, holds their pose and tips head and eyes down toward the bottom
+    of the frame, as if catching the eye of a neighbour below, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-rue-left
+  entity: cast-glance
+  title: Rue Aster Brady glance left
+  asset: game-of-captains/clips/glance/crew-rue-left
+  size: 640x640
+  seed: 1058043
+  source_image_id: 257824
+  last_image_id: 257824
+  duration: 2
+  loop: true
+  prompt_prose: Rue Aster, a tall dark-brown-skinned adult with long silver braids and thin angular glasses in a tan wrap
+    robe sewn with paper slips, holding a small wooden gavel, holds their pose and turns head and eyes toward the viewer's
+    left, as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face
+    the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-rue-right
+  entity: cast-glance
+  title: Rue Aster Brady glance right
+  asset: game-of-captains/clips/glance/crew-rue-right
+  size: 640x640
+  seed: 1058044
+  source_image_id: 257824
+  last_image_id: 257824
+  duration: 2
+  loop: true
+  prompt_prose: Rue Aster, a tall dark-brown-skinned adult with long silver braids and thin angular glasses in a tan wrap
+    robe sewn with paper slips, holding a small wooden gavel, holds their pose and turns head and eyes toward the viewer's
+    right, as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face
+    the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-rue-up
+  entity: cast-glance
+  title: Rue Aster Brady glance up
+  asset: game-of-captains/clips/glance/crew-rue-up
+  size: 640x640
+  seed: 1058045
+  source_image_id: 257824
+  last_image_id: 257824
+  duration: 2
+  loop: true
+  prompt_prose: Rue Aster, a tall dark-brown-skinned adult with long silver braids and thin angular glasses in a tan wrap
+    robe sewn with paper slips, holding a small wooden gavel, holds their pose and tips head and eyes up toward the top
+    of the frame, as if catching the eye of a neighbour above, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-rue-down
+  entity: cast-glance
+  title: Rue Aster Brady glance down
+  asset: game-of-captains/clips/glance/crew-rue-down
+  size: 640x640
+  seed: 1058046
+  source_image_id: 257824
+  last_image_id: 257824
+  duration: 2
+  loop: true
+  prompt_prose: Rue Aster, a tall dark-brown-skinned adult with long silver braids and thin angular glasses in a tan wrap
+    robe sewn with paper slips, holding a small wooden gavel, holds their pose and tips head and eyes down toward the bottom
+    of the frame, as if catching the eye of a neighbour below, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-mox-left
+  entity: cast-glance
+  title: Mox-9 Brady glance left
+  asset: game-of-captains/clips/glance/crew-mox-left
+  size: 640x640
+  seed: 1058047
+  source_image_id: 257827
+  last_image_id: 257827
+  duration: 2
+  loop: true
+  prompt_prose: Mox-9, a slim silver android with transparent chest plates over blue wiring, one eye with a blue lid and
+    one with an orange lid, holds their pose and turns head and eyes toward the viewer's left, as if catching the eye of
+    a neighbour in the next frame, gives a small amused reaction, then turns back to face the viewer exactly as at the start.
+    Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its faint transparent bubble
+    among distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-mox-right
+  entity: cast-glance
+  title: Mox-9 Brady glance right
+  asset: game-of-captains/clips/glance/crew-mox-right
+  size: 640x640
+  seed: 1058048
+  source_image_id: 257827
+  last_image_id: 257827
+  duration: 2
+  loop: true
+  prompt_prose: Mox-9, a slim silver android with transparent chest plates over blue wiring, one eye with a blue lid and
+    one with an orange lid, holds their pose and turns head and eyes toward the viewer's right, as if catching the eye of
+    a neighbour in the next frame, gives a small amused reaction, then turns back to face the viewer exactly as at the start.
+    Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its faint transparent bubble
+    among distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-mox-up
+  entity: cast-glance
+  title: Mox-9 Brady glance up
+  asset: game-of-captains/clips/glance/crew-mox-up
+  size: 640x640
+  seed: 1058049
+  source_image_id: 257827
+  last_image_id: 257827
+  duration: 2
+  loop: true
+  prompt_prose: Mox-9, a slim silver android with transparent chest plates over blue wiring, one eye with a blue lid and
+    one with an orange lid, holds their pose and tips head and eyes up toward the top of the frame, as if catching the eye
+    of a neighbour above, gives a small amused reaction, then turns back to face the viewer exactly as at the start. Only
+    the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its faint transparent bubble among
+    distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-mox-down
+  entity: cast-glance
+  title: Mox-9 Brady glance down
+  asset: game-of-captains/clips/glance/crew-mox-down
+  size: 640x640
+  seed: 1058050
+  source_image_id: 257827
+  last_image_id: 257827
+  duration: 2
+  loop: true
+  prompt_prose: Mox-9, a slim silver android with transparent chest plates over blue wiring, one eye with a blue lid and
+    one with an orange lid, holds their pose and tips head and eyes down toward the bottom of the frame, as if catching
+    the eye of a neighbour below, gives a small amused reaction, then turns back to face the viewer exactly as at the start.
+    Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its faint transparent bubble
+    among distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-jex-left
+  entity: cast-glance
+  title: Jex Marr Brady glance left
+  asset: game-of-captains/clips/glance/crew-jex-left
+  size: 640x640
+  seed: 1058051
+  source_image_id: 257830
+  last_image_id: 257830
+  duration: 2
+  loop: true
+  prompt_prose: Jex Marr, a golden-skinned alien man with wavy dark hair and small pointed lower ears in a turquoise vest,
+    holding a polished wooden string instrument, holds their pose and turns head and eyes toward the viewer's left, as if
+    catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the viewer
+    exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its
+    faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay
+    fixed.
+- key: sc-cast-glance-crew-jex-right
+  entity: cast-glance
+  title: Jex Marr Brady glance right
+  asset: game-of-captains/clips/glance/crew-jex-right
+  size: 640x640
+  seed: 1058052
+  source_image_id: 257830
+  last_image_id: 257830
+  duration: 2
+  loop: true
+  prompt_prose: Jex Marr, a golden-skinned alien man with wavy dark hair and small pointed lower ears in a turquoise vest,
+    holding a polished wooden string instrument, holds their pose and turns head and eyes toward the viewer's right, as
+    if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the viewer
+    exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its
+    faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay
+    fixed.
+- key: sc-cast-glance-crew-jex-up
+  entity: cast-glance
+  title: Jex Marr Brady glance up
+  asset: game-of-captains/clips/glance/crew-jex-up
+  size: 640x640
+  seed: 1058053
+  source_image_id: 257830
+  last_image_id: 257830
+  duration: 2
+  loop: true
+  prompt_prose: Jex Marr, a golden-skinned alien man with wavy dark hair and small pointed lower ears in a turquoise vest,
+    holding a polished wooden string instrument, holds their pose and tips head and eyes up toward the top of the frame,
+    as if catching the eye of a neighbour above, gives a small amused reaction, then turns back to face the viewer exactly
+    as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its faint
+    transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-jex-down
+  entity: cast-glance
+  title: Jex Marr Brady glance down
+  asset: game-of-captains/clips/glance/crew-jex-down
+  size: 640x640
+  seed: 1058054
+  source_image_id: 257830
+  last_image_id: 257830
+  duration: 2
+  loop: true
+  prompt_prose: Jex Marr, a golden-skinned alien man with wavy dark hair and small pointed lower ears in a turquoise vest,
+    holding a polished wooden string instrument, holds their pose and tips head and eyes down toward the bottom of the frame,
+    as if catching the eye of a neighbour below, gives a small amused reaction, then turns back to face the viewer exactly
+    as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its faint
+    transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-sora-left
+  entity: cast-glance
+  title: Sora Quen Brady glance left
+  asset: game-of-captains/clips/glance/crew-sora-left
+  size: 640x640
+  seed: 1058055
+  source_image_id: 257833
+  last_image_id: 257833
+  duration: 2
+  loop: true
+  prompt_prose: Sora Quen, a tall grey-violet alien woman with six jointed arms, large dark eyes and a smooth oval head
+    in charcoal overalls with orange patches, holds their pose and turns head and eyes toward the viewer's left, as if catching
+    the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the viewer exactly
+    as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its faint
+    transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-sora-right
+  entity: cast-glance
+  title: Sora Quen Brady glance right
+  asset: game-of-captains/clips/glance/crew-sora-right
+  size: 640x640
+  seed: 1058056
+  source_image_id: 257833
+  last_image_id: 257833
+  duration: 2
+  loop: true
+  prompt_prose: Sora Quen, a tall grey-violet alien woman with six jointed arms, large dark eyes and a smooth oval head
+    in charcoal overalls with orange patches, holds their pose and turns head and eyes toward the viewer's right, as if
+    catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the viewer
+    exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its
+    faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay
+    fixed.
+- key: sc-cast-glance-crew-sora-up
+  entity: cast-glance
+  title: Sora Quen Brady glance up
+  asset: game-of-captains/clips/glance/crew-sora-up
+  size: 640x640
+  seed: 1058057
+  source_image_id: 257833
+  last_image_id: 257833
+  duration: 2
+  loop: true
+  prompt_prose: Sora Quen, a tall grey-violet alien woman with six jointed arms, large dark eyes and a smooth oval head
+    in charcoal overalls with orange patches, holds their pose and tips head and eyes up toward the top of the frame, as
+    if catching the eye of a neighbour above, gives a small amused reaction, then turns back to face the viewer exactly
+    as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its faint
+    transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-sora-down
+  entity: cast-glance
+  title: Sora Quen Brady glance down
+  asset: game-of-captains/clips/glance/crew-sora-down
+  size: 640x640
+  seed: 1058058
+  source_image_id: 257833
+  last_image_id: 257833
+  duration: 2
+  loop: true
+  prompt_prose: Sora Quen, a tall grey-violet alien woman with six jointed arms, large dark eyes and a smooth oval head
+    in charcoal overalls with orange patches, holds their pose and tips head and eyes down toward the bottom of the frame,
+    as if catching the eye of a neighbour below, gives a small amused reaction, then turns back to face the viewer exactly
+    as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its faint
+    transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay fixed.
+- key: sc-cast-glance-crew-kivo-left
+  entity: cast-glance
+  title: Kivo Drift Brady glance left
+  asset: game-of-captains/clips/glance/crew-kivo-left
+  size: 640x640
+  seed: 1058059
+  source_image_id: 257836
+  last_image_id: 257836
+  duration: 2
+  loop: true
+  prompt_prose: Kivo Drift, a small slim alien with dusty blue skin, a crest of pale teal feathers and long thin wrists
+    in grey pressure sleeves, in an amber-and-grey scout jacket, holds their pose and turns head and eyes toward the viewer's
+    left, as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face
+    the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-kivo-right
+  entity: cast-glance
+  title: Kivo Drift Brady glance right
+  asset: game-of-captains/clips/glance/crew-kivo-right
+  size: 640x640
+  seed: 1058060
+  source_image_id: 257836
+  last_image_id: 257836
+  duration: 2
+  loop: true
+  prompt_prose: Kivo Drift, a small slim alien with dusty blue skin, a crest of pale teal feathers and long thin wrists
+    in grey pressure sleeves, in an amber-and-grey scout jacket, holds their pose and turns head and eyes toward the viewer's
+    right, as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face
+    the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-kivo-up
+  entity: cast-glance
+  title: Kivo Drift Brady glance up
+  asset: game-of-captains/clips/glance/crew-kivo-up
+  size: 640x640
+  seed: 1058061
+  source_image_id: 257836
+  last_image_id: 257836
+  duration: 2
+  loop: true
+  prompt_prose: Kivo Drift, a small slim alien with dusty blue skin, a crest of pale teal feathers and long thin wrists
+    in grey pressure sleeves, in an amber-and-grey scout jacket, holds their pose and tips head and eyes up toward the top
+    of the frame, as if catching the eye of a neighbour above, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-kivo-down
+  entity: cast-glance
+  title: Kivo Drift Brady glance down
+  asset: game-of-captains/clips/glance/crew-kivo-down
+  size: 640x640
+  seed: 1058062
+  source_image_id: 257836
+  last_image_id: 257836
+  duration: 2
+  loop: true
+  prompt_prose: Kivo Drift, a small slim alien with dusty blue skin, a crest of pale teal feathers and long thin wrists
+    in grey pressure sleeves, in an amber-and-grey scout jacket, holds their pose and tips head and eyes down toward the
+    bottom of the frame, as if catching the eye of a neighbour below, gives a small amused reaction, then turns back to
+    face the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch
+    floats in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble
+    and stars stay fixed.
+- key: sc-cast-glance-crew-taal-left
+  entity: cast-glance
+  title: Taal Venn Brady glance left
+  asset: game-of-captains/clips/glance/crew-taal-left
+  size: 640x640
+  seed: 1058063
+  source_image_id: 257839
+  last_image_id: 257839
+  duration: 2
+  loop: true
+  prompt_prose: Taal Venn, an amphibious alien man with ivory segmented shell plates, a broad smooth face, black oval eyes
+    and webbed fingers, in a navy envoy coat with a pale-blue shawl, holds their pose and turns head and eyes toward the
+    viewer's left, as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back
+    to face the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet
+    couch floats in its faint transparent bubble among distant stars behind them. The camera does not move and the couch,
+    bubble and stars stay fixed.
+- key: sc-cast-glance-crew-taal-right
+  entity: cast-glance
+  title: Taal Venn Brady glance right
+  asset: game-of-captains/clips/glance/crew-taal-right
+  size: 640x640
+  seed: 1058064
+  source_image_id: 257839
+  last_image_id: 257839
+  duration: 2
+  loop: true
+  prompt_prose: Taal Venn, an amphibious alien man with ivory segmented shell plates, a broad smooth face, black oval eyes
+    and webbed fingers, in a navy envoy coat with a pale-blue shawl, holds their pose and turns head and eyes toward the
+    viewer's right, as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back
+    to face the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet
+    couch floats in its faint transparent bubble among distant stars behind them. The camera does not move and the couch,
+    bubble and stars stay fixed.
+- key: sc-cast-glance-crew-taal-up
+  entity: cast-glance
+  title: Taal Venn Brady glance up
+  asset: game-of-captains/clips/glance/crew-taal-up
+  size: 640x640
+  seed: 1058065
+  source_image_id: 257839
+  last_image_id: 257839
+  duration: 2
+  loop: true
+  prompt_prose: Taal Venn, an amphibious alien man with ivory segmented shell plates, a broad smooth face, black oval eyes
+    and webbed fingers, in a navy envoy coat with a pale-blue shawl, holds their pose and tips head and eyes up toward the
+    top of the frame, as if catching the eye of a neighbour above, gives a small amused reaction, then turns back to face
+    the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-taal-down
+  entity: cast-glance
+  title: Taal Venn Brady glance down
+  asset: game-of-captains/clips/glance/crew-taal-down
+  size: 640x640
+  seed: 1058066
+  source_image_id: 257839
+  last_image_id: 257839
+  duration: 2
+  loop: true
+  prompt_prose: Taal Venn, an amphibious alien man with ivory segmented shell plates, a broad smooth face, black oval eyes
+    and webbed fingers, in a navy envoy coat with a pale-blue shawl, holds their pose and tips head and eyes down toward
+    the bottom of the frame, as if catching the eye of a neighbour below, gives a small amused reaction, then turns back
+    to face the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet
+    couch floats in its faint transparent bubble among distant stars behind them. The camera does not move and the couch,
+    bubble and stars stay fixed.
+- key: sc-cast-glance-crew-brin-left
+  entity: cast-glance
+  title: Brin Thistle Brady glance left
+  asset: game-of-captains/clips/glance/crew-brin-left
+  size: 640x640
+  seed: 1058067
+  source_image_id: 257842
+  last_image_id: 257842
+  duration: 2
+  loop: true
+  prompt_prose: Brin Thistle, a tall green-skinned mycelial woman with fern-frond hair, small pink mushrooms at her shoulders
+    and a leafy living respirator, in an olive field jacket, holds their pose and turns head and eyes toward the viewer's
+    left, as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face
+    the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-brin-right
+  entity: cast-glance
+  title: Brin Thistle Brady glance right
+  asset: game-of-captains/clips/glance/crew-brin-right
+  size: 640x640
+  seed: 1058068
+  source_image_id: 257842
+  last_image_id: 257842
+  duration: 2
+  loop: true
+  prompt_prose: Brin Thistle, a tall green-skinned mycelial woman with fern-frond hair, small pink mushrooms at her shoulders
+    and a leafy living respirator, in an olive field jacket, holds their pose and turns head and eyes toward the viewer's
+    right, as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face
+    the viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-brin-up
+  entity: cast-glance
+  title: Brin Thistle Brady glance up
+  asset: game-of-captains/clips/glance/crew-brin-up
+  size: 640x640
+  seed: 1058069
+  source_image_id: 257842
+  last_image_id: 257842
+  duration: 2
+  loop: true
+  prompt_prose: Brin Thistle, a tall green-skinned mycelial woman with fern-frond hair, small pink mushrooms at her shoulders
+    and a leafy living respirator, in an olive field jacket, holds their pose and tips head and eyes up toward the top of
+    the frame, as if catching the eye of a neighbour above, gives a small amused reaction, then turns back to face the viewer
+    exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its
+    faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay
+    fixed.
+- key: sc-cast-glance-crew-brin-down
+  entity: cast-glance
+  title: Brin Thistle Brady glance down
+  asset: game-of-captains/clips/glance/crew-brin-down
+  size: 640x640
+  seed: 1058070
+  source_image_id: 257842
+  last_image_id: 257842
+  duration: 2
+  loop: true
+  prompt_prose: Brin Thistle, a tall green-skinned mycelial woman with fern-frond hair, small pink mushrooms at her shoulders
+    and a leafy living respirator, in an olive field jacket, holds their pose and tips head and eyes down toward the bottom
+    of the frame, as if catching the eye of a neighbour below, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-omi-left
+  entity: cast-glance
+  title: Omi Six-Bells Brady glance left
+  asset: game-of-captains/clips/glance/crew-omi-left
+  size: 640x640
+  seed: 1058071
+  source_image_id: 257845
+  last_image_id: 257845
+  duration: 2
+  loop: true
+  prompt_prose: Omi Six-Bells, a small faceted slate-grey stone being with a tapered crystal head, two amber eyes, a brass
+    chest resonator and six small brass bells on ribbons, holds their pose and turns head and eyes toward the viewer's left,
+    as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-omi-right
+  entity: cast-glance
+  title: Omi Six-Bells Brady glance right
+  asset: game-of-captains/clips/glance/crew-omi-right
+  size: 640x640
+  seed: 1058072
+  source_image_id: 257845
+  last_image_id: 257845
+  duration: 2
+  loop: true
+  prompt_prose: Omi Six-Bells, a small faceted slate-grey stone being with a tapered crystal head, two amber eyes, a brass
+    chest resonator and six small brass bells on ribbons, holds their pose and turns head and eyes toward the viewer's right,
+    as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-omi-up
+  entity: cast-glance
+  title: Omi Six-Bells Brady glance up
+  asset: game-of-captains/clips/glance/crew-omi-up
+  size: 640x640
+  seed: 1058073
+  source_image_id: 257845
+  last_image_id: 257845
+  duration: 2
+  loop: true
+  prompt_prose: Omi Six-Bells, a small faceted slate-grey stone being with a tapered crystal head, two amber eyes, a brass
+    chest resonator and six small brass bells on ribbons, holds their pose and tips head and eyes up toward the top of the
+    frame, as if catching the eye of a neighbour above, gives a small amused reaction, then turns back to face the viewer
+    exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its
+    faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay
+    fixed.
+- key: sc-cast-glance-crew-omi-down
+  entity: cast-glance
+  title: Omi Six-Bells Brady glance down
+  asset: game-of-captains/clips/glance/crew-omi-down
+  size: 640x640
+  seed: 1058074
+  source_image_id: 257845
+  last_image_id: 257845
+  duration: 2
+  loop: true
+  prompt_prose: Omi Six-Bells, a small faceted slate-grey stone being with a tapered crystal head, two amber eyes, a brass
+    chest resonator and six small brass bells on ribbons, holds their pose and tips head and eyes down toward the bottom
+    of the frame, as if catching the eye of a neighbour below, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-fen-left
+  entity: cast-glance
+  title: Fen Rho Brady glance left
+  asset: game-of-captains/clips/glance/crew-fen-left
+  size: 640x640
+  seed: 1058075
+  source_image_id: 257848
+  last_image_id: 257848
+  duration: 2
+  loop: true
+  prompt_prose: Fen Rho, a broad-shouldered man with deep tan skin, short black hair and a thin scar under the right eyebrow,
+    in a plain navy jacket and scuffed black guard boots, holds their pose and turns head and eyes toward the viewer's left,
+    as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-fen-right
+  entity: cast-glance
+  title: Fen Rho Brady glance right
+  asset: game-of-captains/clips/glance/crew-fen-right
+  size: 640x640
+  seed: 1058076
+  source_image_id: 257848
+  last_image_id: 257848
+  duration: 2
+  loop: true
+  prompt_prose: Fen Rho, a broad-shouldered man with deep tan skin, short black hair and a thin scar under the right eyebrow,
+    in a plain navy jacket and scuffed black guard boots, holds their pose and turns head and eyes toward the viewer's right,
+    as if catching the eye of a neighbour in the next frame, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
+- key: sc-cast-glance-crew-fen-up
+  entity: cast-glance
+  title: Fen Rho Brady glance up
+  asset: game-of-captains/clips/glance/crew-fen-up
+  size: 640x640
+  seed: 1058077
+  source_image_id: 257848
+  last_image_id: 257848
+  duration: 2
+  loop: true
+  prompt_prose: Fen Rho, a broad-shouldered man with deep tan skin, short black hair and a thin scar under the right eyebrow,
+    in a plain navy jacket and scuffed black guard boots, holds their pose and tips head and eyes up toward the top of the
+    frame, as if catching the eye of a neighbour above, gives a small amused reaction, then turns back to face the viewer
+    exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats in its
+    faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and stars stay
+    fixed.
+- key: sc-cast-glance-crew-fen-down
+  entity: cast-glance
+  title: Fen Rho Brady glance down
+  asset: game-of-captains/clips/glance/crew-fen-down
+  size: 640x640
+  seed: 1058078
+  source_image_id: 257848
+  last_image_id: 257848
+  duration: 2
+  loop: true
+  prompt_prose: Fen Rho, a broad-shouldered man with deep tan skin, short black hair and a thin scar under the right eyebrow,
+    in a plain navy jacket and scuffed black guard boots, holds their pose and tips head and eyes down toward the bottom
+    of the frame, as if catching the eye of a neighbour below, gives a small amused reaction, then turns back to face the
+    viewer exactly as at the start. Only the head, eyes and face move. The long button-tufted scarlet velvet couch floats
+    in its faint transparent bubble among distant stars behind them. The camera does not move and the couch, bubble and
+    stars stay fixed.
