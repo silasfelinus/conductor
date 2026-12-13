@@ -1,0 +1,11 @@
+version: 1
+project: text-generation
+task: t-021
+operation: done
+session: session_01L5NKxb5dU3BVFDdJ86bj64
+updated: '2026-12-13T00:23:03.000Z'
+verify_pr: silasfelinus/conductor#8761
+note: >-
+  Ferngrotto owner run 20261212T233235Z (TextGen-5-MixedLoad.ps1 -RestartRelay) after conductor#8761 (cold-load budget, art-receipt collector, duration metric, drill cases) and kind_robots#7231 (a worker poll releases its own abandoned lease; production e0389350 includes it). All 9 checks true: ollama loopback only, unauthenticated read refused, duplicate key returns same job, cancelled job never ran, all jobs terminal, all DONE on a local provider and worker, urgent deadlines met, relay restart recovered, no GPU quarantine. Text: 12/12 DONE; every 8B job on attempt 1; the 4B job interrupted by the relay restart recovered on attempt 2 within deadline; tokens/s median qwen3:4b 84.6, qwen3:8b 42.2 (was 6.3). Art: baseline 8.0 deliveries/h (2 relay deliveries, 3 engine completions in 15 min); mixed window 0.0 because the art queue was empty, not blocked: GPU in the art state 111 of 118 polls, ComfyUI 0 running samples, relay logged "text batch (art idle)" at 3:50:20 PM after the restart, and art jobs 82908-82923 rendered across the earlier relay restart. Art-under-load throughput was therefore not exercised on the host; the local drill covers it (96 art renders during text load, no overlapping GPU lease holds; 23/23 checks). First receipt 20261212T200734Z failed (urgent 8B FAILED after the restart, 8B cold-load timeouts, art counted 0); all three causes fixed and recorded in MIXED-LOAD.md. Admin UI (t-018/t-022) and local-only policy verified; no publication.
+learning: >-
+  A host receipt's metric anomalies (0 deliveries, 6 tok/s) were collector and timing artifacts hiding a real timeout; read per-job rows before tuning, and make the drill stub reproduce the host's measured latencies (cold load) so timeouts are exercised locally.
