@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-12T19:48:13.482841+00:00",
+  "generated_at": "2026-12-13T02:04:26.150477+00:00",
   "summary": {
     "roadmaps": 105,
-    "active_projects": 5,
+    "active_projects": 4,
     "continuous_projects": 15,
-    "playtest_projects": 22,
-    "tasks": 3629,
-    "ready": 163,
-    "waiting": 105,
+    "playtest_projects": 23,
+    "tasks": 3632,
+    "ready": 155,
+    "waiting": 103,
     "needs_human": 30,
-    "in_progress": 3,
-    "done": 3144,
+    "in_progress": 5,
+    "done": 3155,
     "errors": 0,
-    "warnings": 15,
-    "info": 136
+    "warnings": 16,
+    "info": 135
   },
   "projects": [
     {
@@ -22,20 +22,20 @@
       "override_status": "active",
       "priority_index": 1,
       "autonomous": true,
-      "task_count": 106,
+      "task_count": 108,
       "counts": {
-        "done": 51,
-        "ready": 38,
-        "review": 2,
-        "waiting": 15
+        "done": 53,
+        "ready": 36,
+        "review": 3,
+        "waiting": 16
       },
       "open_count": 55,
       "human_attention": 0,
-      "ready": 38,
-      "waiting": 15,
+      "ready": 36,
+      "waiting": 16,
       "claimed": 0,
-      "review": 2,
-      "done": 51
+      "review": 3,
+      "done": 53
     },
     {
       "slug": "kind-pinball",
@@ -104,17 +104,16 @@
       "autonomous": false,
       "task_count": 32,
       "counts": {
-        "done": 29,
-        "ready": 2,
-        "review": 1
+        "done": 30,
+        "ready": 2
       },
-      "open_count": 3,
+      "open_count": 2,
       "human_attention": 0,
       "ready": 2,
       "waiting": 0,
       "claimed": 0,
-      "review": 1,
-      "done": 29
+      "review": 0,
+      "done": 30
     },
     {
       "slug": "memory-dungeon",
@@ -743,21 +742,20 @@
     {
       "slug": "text-generation",
       "kind": "software",
-      "override_status": "active",
+      "override_status": "playtest",
       "priority_index": 38,
       "autonomous": false,
-      "task_count": 21,
+      "task_count": 22,
       "counts": {
-        "done": 20,
-        "needs-human": 1
+        "done": 22
       },
-      "open_count": 1,
-      "human_attention": 1,
+      "open_count": 0,
+      "human_attention": 0,
       "ready": 0,
       "waiting": 0,
       "claimed": 0,
       "review": 0,
-      "done": 20
+      "done": 22
     },
     {
       "slug": "serendipity",
@@ -767,17 +765,16 @@
       "autonomous": false,
       "task_count": 11,
       "counts": {
-        "done": 8,
-        "ready": 1,
-        "waiting": 2
+        "done": 10,
+        "needs-human": 1
       },
-      "open_count": 3,
-      "human_attention": 0,
-      "ready": 1,
-      "waiting": 2,
+      "open_count": 1,
+      "human_attention": 1,
+      "ready": 0,
+      "waiting": 0,
       "claimed": 0,
       "review": 0,
-      "done": 8
+      "done": 10
     },
     {
       "slug": "daily-dream-studio",
@@ -787,17 +784,17 @@
       "autonomous": false,
       "task_count": 13,
       "counts": {
-        "done": 5,
-        "ready": 3,
-        "waiting": 5
+        "done": 7,
+        "review": 2,
+        "waiting": 4
       },
-      "open_count": 8,
+      "open_count": 6,
       "human_attention": 0,
-      "ready": 3,
-      "waiting": 5,
+      "ready": 0,
+      "waiting": 4,
       "claimed": 0,
-      "review": 0,
-      "done": 5
+      "review": 2,
+      "done": 7
     },
     {
       "slug": "kindrobots-unraid",
@@ -1006,16 +1003,16 @@
       "task_count": 26,
       "counts": {
         "blocked": 1,
-        "done": 22,
-        "ready": 3
+        "done": 23,
+        "ready": 2
       },
-      "open_count": 4,
+      "open_count": 3,
       "human_attention": 0,
-      "ready": 3,
+      "ready": 2,
       "waiting": 0,
       "claimed": 0,
       "review": 0,
-      "done": 22
+      "done": 23
     },
     {
       "slug": "comic-creator",
@@ -1259,17 +1256,17 @@
       "autonomous": false,
       "task_count": 5,
       "counts": {
-        "done": 1,
-        "ready": 3,
+        "done": 2,
+        "ready": 2,
         "waiting": 1
       },
-      "open_count": 4,
+      "open_count": 3,
       "human_attention": 0,
-      "ready": 3,
+      "ready": 2,
       "waiting": 1,
       "claimed": 0,
       "review": 0,
-      "done": 1
+      "done": 2
     },
     {
       "slug": "kind-nonogram-gallery",
@@ -2094,6 +2091,13 @@
     },
     {
       "severity": "warning",
+      "code": "SOFT_NEEDS_HUMAN",
+      "project": "serendipity",
+      "task": "t-022",
+      "message": "needs-human has no obvious hard-gate marker; consider returning it to ready, setting soft_gate: true, or documenting the actual gate."
+    },
+    {
+      "severity": "warning",
       "code": "GATED_DONE_WITHOUT_APPROVAL",
       "project": "slime-city",
       "task": "t-014",
@@ -2108,10 +2112,10 @@
     },
     {
       "severity": "warning",
-      "code": "POSSIBLY_UNNECESSARY_GATE",
+      "code": "GATED_DONE_WITHOUT_APPROVAL",
       "project": "text-generation",
       "task": "t-021",
-      "message": "Reversible software task is human-gated without an obvious hard-gate reason in its note."
+      "message": "Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect."
     },
     {
       "severity": "warning",
@@ -2910,13 +2914,6 @@
       "project": "text-generation",
       "task": null,
       "message": "Roadmap has no friendly goal/definition of done."
-    },
-    {
-      "severity": "info",
-      "code": "NEEDS_HUMAN_NOTE_FORMAT",
-      "project": "text-generation",
-      "task": "t-021",
-      "message": "needs-human note does not use the AGENTS.md FOR SILAS action format."
     },
     {
       "severity": "info",

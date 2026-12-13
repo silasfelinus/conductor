@@ -25,9 +25,9 @@ names and adult-only art wording honest.
 
 `art/CHARACTER-DOSSIERS-ROUND-1.yaml` turns each card character into three
 prompts (`look` + `scenes[level]`), 603 subjects with the live image each would
-replace. It is a draft with `auto_submit` set to false; nothing is queued until
-Silas chooses which characters to repaint. Likely first picks are the paintings
-that already drift from their character between levels.
+replace. Silas chose to repaint all 201 on 2026-12-12, so it is queued
+with `auto_submit: true`. Keepers still need wiring into kind_robots
+`utils/slimeCity/artManifest.ts`.
 
 ## For the World explorer backfill
 
