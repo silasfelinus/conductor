@@ -122,10 +122,7 @@ tasks:
   - id: t-007
     milestone: m2
     title: "Materialize selected or direct linked catalog resources and enqueue art"
-    status: review
-    owner: worker
-    claimed_by: ddstudio-t007-worker-20261213-2e9c71
-    claimed_at: '2026-12-13T04:22:40.184Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-006]
@@ -141,7 +138,9 @@ tasks:
       Kind Robots #7254 merged as 1fc2b162c789aeaf4691211afed54e93f45aa125; all 13 application workflows and branch janitor passed. Owner-scoped delivery reconciliation, exact receipt/target validation, append-safe attachment and render retry are on main. Creation worker routes and provider completion remain; return to ready.
 
       Partial t-007 on Kind Robots worker/daily-dream-studio-t007-worker-2e9c71 (52fcbd66). Trusted admin agent creation claims, lease-bound current-owner plan with exact content key, strict completion input and provider-bound transactional materializer/replay. No external provider or generation invoked. Local creation claims still disabled pending local TextJob adapter and claim guard. CI and actual live acceptance pending; return to ready after green merge.
-    updated: '2026-12-13T04:23:37.639Z'
+
+      Trusted agent creation worker #7262 merged, all 11 application workflows and janitor passed. Local TextJob creation adapter and scheduler still needed. Merge 61aed77d32698124ac5ab756b07b516a03037b1f. No live production acceptance.
+    updated: '2026-12-13T07:14:38.400Z'
   - id: t-008
     milestone: m3
     title: "Build Projects Studio shell, archive and art-forward request composer"
@@ -159,11 +158,8 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Build queue management, pitch review and social interactions"
-    status: review
-    claimed_by: ddstudio-t009-queue-20261213-9d3c82
-    claimed_at: '2026-12-13T04:28:40.637Z'
-    updated: '2026-12-13T04:30:00.846Z'
-    owner: worker
+    status: ready
+    updated: '2026-12-13T07:14:40.801Z'
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-008]
@@ -171,6 +167,8 @@ tasks:
       Upcoming dates, status, edit/reorder/cancel own queued items, choose/refine pitches, retry/defer, shared comments/reactions/vote with server authorization and privacy; no community auto-selection.
 
       Partial t-009 on Kind Robots worker/daily-dream-studio-t009-queue-9d3c82 (aa18e4b1). Replaces pitch review placeholder with current-round concepts, optional private refinement, owner selection and regenerate/defer. Upcoming cards expose lifecycle-gated cancel, retry and reroute. Member-list no-store and synchronous viewer cache invalidation. Contract tests included. Submit remains gated until local creation adapter; queue reorder, shared comments/reactions and live UI acceptance remain. Return to ready after green merge.
+
+      Pitch review and owner queue controls #7264 merged, all 11 application workflows and janitor passed. Queue reordering/editing, submission, social interactions and live verification remain. Merge e68751f88a5dbc6ad8ac8ea05e99873954e94768. No live production acceptance.
   - id: t-010
     milestone: m4
     title: "Implement durable art-set planning and resource image-set attachment"
