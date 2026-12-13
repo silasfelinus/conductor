@@ -47,21 +47,22 @@ class Clock:
         self.t += s
 
 
-def fake_api(worker="box-text", lose=False):
+def fake_api(worker="box-text", lose=False, fail_normal=False, unknown_gpu=False, missing_model=False):
     jobs, calls = {}, []
 
     def api(base, token, method, path, body=None, timeout=30):
         calls.append((method, path))
         if path == "/api/text-jobs/status":
             return 200, {"data": {"lane": {"paused": False}, "workers": [
-                {"workerId": worker, "live": True, "gpu": {"state": "text"}}]}}
+                {"workerId": worker, "live": True, "gpu": {"state": "unknown" if unknown_gpu else "text"}}]}}
         if path == "/api/text-jobs/models":
             return 200, {"data": {"models": [{"model": "qwen3:4b", "served": True},
-                                             {"model": "qwen3:8b", "served": True}]}}
+                                             {"model": "qwen3:8b", "served": not missing_model}]}}
         if method == "POST" and path == "/api/text-jobs":
             key = body["idempotencyKey"]
             for job in jobs.values():
                 if job["key"] == key:
+                    assert job["body"] == body, "duplicate must replay exact payload"
                     return 200, {"data": {"job": {"id": job["id"]}, "created": False}}
             jid = len(jobs) + 1
             jobs[jid] = {"id": jid, "key": key, "body": body, "cancel": False}
@@ -72,9 +73,9 @@ def fake_api(worker="box-text", lose=False):
         if method == "GET" and path.startswith("/api/text-jobs/"):
             job = jobs[int(path.rsplit("/", 1)[1])]
             if job["cancel"]:
-                return 200, {"data": {"job": {"id": job["id"], "status": "CANCELLED"}}}
+                return 200, {"data": {"job": {"id": job["id"], "status": "CANCELLED", "attempts": 0}}}
             return 200, {"data": {"job": {
-                "id": job["id"], "status": "DONE", "attempts": 1, "model": job["body"]["model"],
+                "id": job["id"], "status": "FAILED" if fail_normal and job["id"] == 2 else "DONE", "attempts": 1, "model": job["body"]["model"],
                 "createdAt": "2026-12-12T10:00:00Z", "finishedAt": "2026-12-12T10:01:00Z",
                 "result": {"text": "ok", "durationMs": 2000, "usage": {"completionTokens": 40}},
                 "provenance": {"provider": "ollama", "workerId": "elsewhere" if lose else worker}}}}
@@ -117,6 +118,8 @@ def test_full_run_passes_and_writes_aggregate_receipt(run):
                  "unauthenticated_read_refused", "ollama_loopback_only", "no_gpu_quarantine_reported"):
         assert checks[name] is True, name
     assert receipt["text"]["done"] == 6
+    assert receipt["checks_passed"] is True
+    assert receipt["full_acceptance_candidate"] is False  # no restart or preview
     assert receipt["art_comparison"] == {"baseline_deliveries_per_hour": 30.0,
                                          "mixed_deliveries_per_hour": 30.0}
     # Aggregate only: no generated text is stored.
@@ -143,3 +146,42 @@ def test_relay_ecosystem_passes_text_flag_through():
     relay = config[config.index("name: 'kr-relay'"):]
     relay = relay[: relay.index("\n    },\n    {")] if "\n    },\n    {" in relay else relay
     assert "KR_TEXT_JOBS_ENABLED: process.env.KR_TEXT_JOBS_ENABLED || ''" in relay
+
+def test_nonurgent_failed_job_cannot_pass(run):
+    api, _ = fake_api(fail_normal=True)
+    code, receipt = run(api)
+    assert code == 1
+    assert receipt["checks"]["all_jobs_terminal"] is True
+    assert receipt["checks"]["all_jobs_done"] is False
+    assert receipt["full_acceptance_candidate"] is False
+
+
+def test_unknown_gpu_state_cannot_pass(run):
+    api, _ = fake_api(unknown_gpu=True)
+    code, receipt = run(api)
+    assert code == 1
+    assert receipt["checks"]["gpu_telemetry_observed"] is False
+
+
+def test_missing_art_measurement_cannot_pass(run, monkeypatch):
+    monkeypatch.setattr(ml, "collect", lambda *a: {"relay_deliveries": None})
+    api, _ = fake_api()
+    code, receipt = run(api)
+    assert code == 1
+    assert receipt["checks"]["art_rates_measured"] is False
+
+
+def test_unknown_loopback_cannot_pass(run, monkeypatch):
+    monkeypatch.setattr(ml, "loopback_only", lambda: None)
+    api, _ = fake_api()
+    code, receipt = run(api)
+    assert code == 1
+    assert receipt["checks"]["ollama_loopback_only"] is None
+
+
+def test_missing_requested_model_refuses_before_enqueue(monkeypatch, tmp_path):
+    monkeypatch.setenv("KR_RELAY_TOKEN", "test-token")
+    api, calls = fake_api(missing_model=True)
+    monkeypatch.setattr(ml, "api", api)
+    assert ml.main(["--receipt-dir", str(tmp_path)]) == 2
+    assert not any(method == "POST" for method, _ in calls)

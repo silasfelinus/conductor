@@ -99,3 +99,19 @@ It did not pass. The per-job rows showed the urgent qwen3:8b job FAILED on attem
 4. **tokens/s counted the model load (metric).** `durationMs` was Ollama's `total_duration`, load included. It now excludes `load_duration`; the load still shows in queue latency.
 
 The receipt rows now carry the server's error for any job that did not finish (reason only, never output).
+
+### Rerun receipt integrity
+
+The first receipt is superseded for acceptance, not erased. The corrected
+collector replays the exact first enqueue body for the idempotency probe,
+requires every requested model and every workload job to finish, verifies
+zero cancelled-job attempts, rejects unknown loopback/GPU observations and
+requires measurable art deliveries in both windows. A quiet art queue or
+missing log is inconclusive, not a passing coexistence test. Run during normal
+art activity. The optional `-TodoProject <existing project id>` wrapper
+argument performs **preview only**, never creates Todos. For full acceptance
+include `-RestartRelay` and `-TodoProject` and both default models; a receipt
+without either optional probe is diagnostic. Check the receipt's
+`full_acceptance_candidate` plus the actual workload/lease evidence before
+closing t-021; passive engine samples do not independently prove exclusivity.
+The host rerun is still outstanding.

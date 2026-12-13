@@ -25,6 +25,7 @@ param(
   [int]$Minutes = 30,
   [int]$BaselineMinutes = 15,
   [switch]$RestartRelay,
+  [ValidateRange(0, 2147483647)][int]$TodoProject = 0,
   [string]$ReceiptDir = 'D:\text-generation-receipts'
 )
 $ErrorActionPreference = 'Continue'
@@ -50,6 +51,7 @@ if (pm2 ls 2>&1 | ForEach-Object { "$_" } | Select-String -Pattern 'kr-text-mixe
 $pm2Cmd = (Get-Command pm2.cmd -ErrorAction SilentlyContinue).Source
 $argsList = @('--jobs', "$Jobs", '--minutes', "$Minutes", '--baseline-minutes', "$BaselineMinutes", '--receipt-dir', $ReceiptDir)
 if ($RestartRelay) { $argsList += '--restart-relay' }
+if ($TodoProject -gt 0) { $argsList += @('--todo-project', "$TodoProject") }
 $config = Join-Path $ReceiptDir 'kr-text-mixed.pm2.json'
 $app = [ordered]@{
   name = 'kr-text-mixed'
