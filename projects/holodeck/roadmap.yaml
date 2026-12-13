@@ -77,7 +77,7 @@ tasks:
   - id: t-003
     milestone: m1
     title: "Prototype XR and flat client; settle engine and transport"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -91,7 +91,10 @@ tasks:
       Browser/WSS verification slice on Holodeck worker/holodeck-t003-f20c71 at 24409d052576d8a6c59c327093912f49f8365ad8; Chromium rendered motion/reset, secure isolated test certificate, WSS echo/reconnect/origin rejection, and lockfile receipt CI. Physical Quest and live Ferngrotto checks remain unverified. Await actual CI evidence before closure.
 
       Holodeck PR #5 merged at 71017edea27b077575c96ab92aec4c3c8ca99583 after pinning Ubuntu 24.04 and committing the actual CI-resolved dependency lockfile. Latest-head e4782ac3ae4252be623cf8b89e39cfd9711a8e29 passed bootstrap-tests, client-build and GitGuardian. Job 151215625256 explicitly passed rendered desktop WebGL motion/reset, XR-unavailable fallback, trusted WSS roundtrip/reconnect and foreign-origin rejection. Remaining: immersive XR emulation and final documented engine/transport decision; actual Quest performance and live host checks are playtest evidence gaps, not a human verdict gate. No deployment claimed.
-    updated: '2026-12-13T20:01:08.870Z'
+    updated: '2026-12-13T20:04:45.669Z'
+    owner: worker
+    claimed_by: holodeck-t003-20261213-c6f42e
+    claimed_at: '2026-12-13T20:04:45.669Z'
   - id: t-004
     milestone: m2
     title: "Implement versioned engine-neutral room and scene contracts"
