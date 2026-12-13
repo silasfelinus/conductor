@@ -1,6 +1,6 @@
 # Roadmap Audit
 
-Generated: `2026-12-13T12:52:06.427777+00:00`
+Generated: `2026-12-13T16:48:39.641260+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
