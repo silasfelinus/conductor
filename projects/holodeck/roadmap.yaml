@@ -11,7 +11,9 @@ notes_from_silas: >-
   Ferngrotto server connected to local text and chat, character chatbot avatars and human social
   interaction, admin location-backed chat room creation/editing. Interim authored scenes/tableaux
   with AI-recorded requests completed by Todo agents; ultimate verbal real-time LLM scene creation
-  and rewriting. Engine choice delegated; existing Unreal assets available. Add general 3D asset
+  and rewriting. Owner approves browser-first Babylon.js/WebXR + Blender/glTF with measured Godot fallback;
+  standalone greenfield GitHub repository (proposed private silasfelinus/holodeck), not an existing repo;
+  Kind Robots retains Admin and integration APIs. Existing Unreal assets available. Add general 3D asset
   generation, Admin management and existing ArtJob queue integration; assets offline in Kind Robots
   folder. No priority elevation requested. See DESIGN-BRIEF.md.
 milestones:
@@ -66,7 +68,7 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      One scene in Babylon.js/WebXR with desktop controls; secure-context WSS test, Quest 2 capability/performance targets, WebGL fallback, assess Godot native and Unreal export where useful; record evidence and decision, simulated XR explicitly distinguished from physical.
+      Verify/bootstrap the new private standalone Holodeck repository before runtime implementation; add its own AGENTS, README, CI and workspace boundaries. Do not repurpose another repo. One scene in Babylon.js/WebXR with desktop controls; secure-context WSS test, Quest 2 capability/performance targets, WebGL fallback, assess Godot native and Unreal export where useful; record evidence and decision, simulated XR explicitly distinguished from physical.
   - id: t-004
     milestone: m2
     title: "Implement versioned engine-neutral room and scene contracts"
