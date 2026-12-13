@@ -180,3 +180,25 @@ Kind Robots worker/daily-dream-studio-t008-media-4e5b9a (3399eab1) handles both 
 
 Kind Robots #7246 merged as a005f14669b9dfb6587173d0ec31927760ed6fc3; all eleven application workflows and janitor passed. Original art, private offload-aware delivery, responsive bounded composer and persistent save controls implemented. All five art receipts DONE. Actual private source-byte and cross-device visual acceptance not verified; explicitly retain these in t-013, with existing fallback. Software implementation complete.
 <!-- note:end t-008 -->
+
+## t-007 — Materialize selected or direct linked catalog resources and enqueue art
+
+<!-- note:begin t-007 -->
+Canonical transactional writer/API supports variable bundles under new or existing vibes, real relations and Facets, request/output idempotency keys, selected text/comments, privacy/maturity and art receipts. Preserve legacy records; do not reactivate legacy cron.
+
+Partial t-007 on Kind Robots worker/daily-dream-studio-t007-writer-62e1c7 (269c6f2b). Validated selected/direct creation plan binds current owner context, exact selected round, comments and Facets, structured text and compact art. Transactional variable-bundle writer creates all five catalog kinds with real Facet and owned-vibe relations, stable slugs, lease/revision CAS and required matching ArtJob receipts before commit. Existing mismatched/cross-owner vibes are inspiration only. Art-workflow enqueue adapter, worker completion endpoints and delivery reconciliation still required; no live generation or production writes. Return to ready after green merge.
+
+Kind Robots #7243 merged as 5784cf78147538538ac5e588cef3243ff5049ae3; all 15 application workflows plus janitor passed. Variable transactional writer and local Krea2 art adapter, receipt identity and current-owner context claim guard delivered. Delivery reconciliation and creation worker completion routes remain. No live generation.
+
+Partial t-007, Kind Robots worker/daily-dream-studio-t007-delivery-7c3b92 aa1e6e3f. Post-completion callback and owner-scoped reconcile endpoint check frozen receipt, current catalog scope and exact destination, attach through existing entity art completion path without overwriting an intervening primary. Parent settles only after all outputs settle; explicit failed render retry resets existing receipt without recreating resources, preserves successful siblings, and rejects generic reenqueue override. Regression tests included; CI and live DB acceptance pending. Agent/local creation completion routes remain disabled until wired. No live generation or production writes.
+
+Kind Robots #7254 merged as 1fc2b162c789aeaf4691211afed54e93f45aa125; all 13 application workflows and branch janitor passed. Owner-scoped delivery reconciliation, exact receipt/target validation, append-safe attachment and render retry are on main. Creation worker routes and provider completion remain; return to ready.
+
+Partial t-007 on Kind Robots worker/daily-dream-studio-t007-worker-2e9c71 (52fcbd66). Trusted admin agent creation claims, lease-bound current-owner plan with exact content key, strict completion input and provider-bound transactional materializer/replay. No external provider or generation invoked. Local creation claims still disabled pending local TextJob adapter and claim guard. CI and actual live acceptance pending; return to ready after green merge.
+
+Trusted agent creation worker #7262 merged, all 11 application workflows and janitor passed. Local TextJob creation adapter and scheduler still needed. Merge 61aed77d32698124ac5ab756b07b516a03037b1f. No live production acceptance.
+
+Kind Robots worker/daily-dream-studio-t007-local-59a7cb (259decec) connects local creation to the existing opt-in shared scheduler poll. One private content-addressed Ollama TextJob per output, bounded retry slots, current original-owner reference/lease/model/prompt validation at claim, heartbeat and completion, full-bundle JSON validation and canonical atomic materializer. Existing agent creation and art delivery paths unchanged. No new queue, paid fallback or live inference. CI pending. After green merge, software t-007 is complete; live provider/DB/media acceptance remains t-013.
+
+PR #7268 merged f0c222bc4c0f2d7f6543198bdd8151e3cceeda2b; 11 application workflows and branch janitor green. Both provider adapters, variable-bundle writer, canonical local art queue, delivery reconciliation and retries on main. Live provider/database/media acceptance remains t-013.
+<!-- note:end t-007 -->

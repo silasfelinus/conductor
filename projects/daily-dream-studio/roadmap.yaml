@@ -21,7 +21,7 @@ milestones:
   - id: m2
     title: "BUILD — safe catalog and generation pipeline"
     weight: 40
-    status: not-started
+    status: done
   - id: m3
     title: "WORKSHOP — member-facing request and review console"
     weight: 20
@@ -122,30 +122,17 @@ tasks:
   - id: t-007
     milestone: m2
     title: "Materialize selected or direct linked catalog resources and enqueue art"
-    status: review
-    owner: worker
+    status: done
     claimed_by: ddstudio-t007-local-20261213-59a7cb
     claimed_at: '2026-12-13T07:15:11.544Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-006]
-    note: |-
-      Canonical transactional writer/API supports variable bundles under new or existing vibes, real relations and Facets, request/output idempotency keys, selected text/comments, privacy/maturity and art receipts. Preserve legacy records; do not reactivate legacy cron.
+    note: >-
+      Canonical transactional writer/API supports variable bundles under new or existing vibes, real relations and Facets, request/output idempotency keys, selected text/comments, privacy/maturity and art receipts.
 
-      Partial t-007 on Kind Robots worker/daily-dream-studio-t007-writer-62e1c7 (269c6f2b). Validated selected/direct creation plan binds current owner context, exact selected round, comments and Facets, structured text and compact art. Transactional variable-bundle writer creates all five catalog kinds with real Facet and owned-vibe relations, stable slugs, lease/revision CAS and required matching ArtJob receipts before commit. Existing mismatched/cross-owner vibes are inspiration only. Art-workflow enqueue adapter, worker completion endpoints and delivery reconciliation still required; no live generation or production writes. Return to ready after green merge.
-
-      Kind Robots #7243 merged as 5784cf78147538538ac5e588cef3243ff5049ae3; all 15 application workflows plus janitor passed. Variable transactional writer and local Krea2 art adapter, receipt identity and current-owner context claim guard delivered. Delivery reconciliation and creation worker completion routes remain. No live generation.
-
-      Partial t-007, Kind Robots worker/daily-dream-studio-t007-delivery-7c3b92 aa1e6e3f. Post-completion callback and owner-scoped reconcile endpoint check frozen receipt, current catalog scope and exact destination, attach through existing entity art completion path without overwriting an intervening primary. Parent settles only after all outputs settle; explicit failed render retry resets existing receipt without recreating resources, preserves successful siblings, and rejects generic reenqueue override. Regression tests included; CI and live DB acceptance pending. Agent/local creation completion routes remain disabled until wired. No live generation or production writes.
-
-      Kind Robots #7254 merged as 1fc2b162c789aeaf4691211afed54e93f45aa125; all 13 application workflows and branch janitor passed. Owner-scoped delivery reconciliation, exact receipt/target validation, append-safe attachment and render retry are on main. Creation worker routes and provider completion remain; return to ready.
-
-      Partial t-007 on Kind Robots worker/daily-dream-studio-t007-worker-2e9c71 (52fcbd66). Trusted admin agent creation claims, lease-bound current-owner plan with exact content key, strict completion input and provider-bound transactional materializer/replay. No external provider or generation invoked. Local creation claims still disabled pending local TextJob adapter and claim guard. CI and actual live acceptance pending; return to ready after green merge.
-
-      Trusted agent creation worker #7262 merged, all 11 application workflows and janitor passed. Local TextJob creation adapter and scheduler still needed. Merge 61aed77d32698124ac5ab756b07b516a03037b1f. No live production acceptance.
-
-      Kind Robots worker/daily-dream-studio-t007-local-59a7cb (259decec) connects local creation to the existing opt-in shared scheduler poll. One private content-addressed Ollama TextJob per output, bounded retry slots, current original-owner reference/lease/model/prompt validation at claim, heartbeat and completion, full-bundle JSON validation and canonical atomic materializer. Existing agent creation and art delivery paths unchanged. No new queue, paid fallback or live inference. CI pending. After green merge, software t-007 is complete; live provider/DB/media acceptance remains t-013.
-    updated: '2026-12-13T07:16:42.422Z'
+      Full history: projects/daily-dream-studio/HISTORY.md#t-007
+    updated: '2026-12-13T10:52:27.148Z'
   - id: t-008
     milestone: m3
     title: "Build Projects Studio shell, archive and art-forward request composer"
@@ -194,11 +181,8 @@ tasks:
   - id: t-011
     milestone: m4
     title: "Build Art Sets console and live delivery progress"
-    status: review
-    claimed_by: ddstudio-t011-console-20261213-b3c7af
-    claimed_at: '2026-12-13T07:18:31.233Z'
-    updated: '2026-12-13T07:20:07.275Z'
-    owner: worker
+    status: ready
+    updated: '2026-12-13T10:52:29.860Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-010]
@@ -206,10 +190,12 @@ tasks:
       Art-first plan preview, count/variation/checkpoint, resource gallery, progress, cancellation, per-image retry and attachments; private/mature enforcement and standalone sets.
 
       Partial t-011 on Kind Robots worker/daily-dream-studio-t011-console-b3c7af (5e670228). Replaces Art Sets placeholder with owner-scoped saved plan directory, fixed resource gallery and random resource tokens, engine/checkpoint ID, Facets, seed and 1–50 count, immutable paginated preview, receipt progress, bounded sequential per-page dispatch, individual retry, stop remaining submissions and synchronous account invalidation. No production ArtJobs submitted. CI pending; remaining actual image previews, gallery attachment, checkpoint picker, job cancellation and device acceptance. Return to ready after green merge.
+
+      PR #7270 merged 20d3ed543860908b1c31ed5d5e00910685f0bc2f; 11 application workflows and branch janitor green. Durable plan directory, preview and rendering console delivered. Gallery attachment controls, render thumbnails, checkpoint picker and job cancellation remain.
   - id: t-012
     milestone: m5
     title: "Integrate completed creations into dated archive and next creation digest"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
