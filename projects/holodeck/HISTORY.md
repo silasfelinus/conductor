@@ -18,3 +18,21 @@ Source audit delivered on Holodeck worker/holodeck-t001-8c29f1 at e4e4d3b15fd1be
 
 Holodeck PR #2 merged at a004622af678536b41e7499768227ab63bc9c54e after successful bootstrap-tests and GitGuardian checks. Source-level integration audit complete in docs/kind-robots-integration-audit.md; actual host, network, device and delivery checks remain in existing implementation/QA tasks.
 <!-- note:end t-001 -->
+
+## t-003 — Prototype XR and flat client; settle engine and transport
+
+<!-- note:begin t-003 -->
+Verify/bootstrap the new private standalone Holodeck repository before runtime implementation; add its own AGENTS, README, CI and workspace boundaries. Do not repurpose another repo. One scene in Babylon.js/WebXR with desktop controls; secure-context WSS test, Quest 2 capability/performance targets, WebGL fallback, assess Godot native and Unreal export where useful; record evidence and decision, simulated XR explicitly distinguished from physical.
+
+Partial browser/XR prototype on Holodeck worker/holodeck-t003-5f02ba at c6b67ad1a94c340d5c8a16fdc0bdeba6ac5176b5: Babylon WebGL Threshold room, desktop controls, secure-context immersive VR capability path, FPS/reset and CI build/typecheck. Lockfile, rendered smoke, WSS transport probe and measured Quest performance remain; return ready after green merge. No live deployment or physical headset claims.
+
+Holodeck PR #3 merged at b74a780c02c0d6fbeafb2d6e3fc9793b510231b1 after CSS type declaration repair and green client build/typecheck, bootstrap and security checks. Remaining lockfile, rendered browser/XR smoke, WSS probe and engine/transport evidence. No deployment or physical Quest test claimed.
+
+Browser/WSS verification slice on Holodeck worker/holodeck-t003-f20c71 at 24409d052576d8a6c59c327093912f49f8365ad8; Chromium rendered motion/reset, secure isolated test certificate, WSS echo/reconnect/origin rejection, and lockfile receipt CI. Physical Quest and live Ferngrotto checks remain unverified. Await actual CI evidence before closure.
+
+Holodeck PR #5 merged at 71017edea27b077575c96ab92aec4c3c8ca99583 after pinning Ubuntu 24.04 and committing the actual CI-resolved dependency lockfile. Latest-head e4782ac3ae4252be623cf8b89e39cfd9711a8e29 passed bootstrap-tests, client-build and GitGuardian. Job 151215625256 explicitly passed rendered desktop WebGL motion/reset, XR-unavailable fallback, trusted WSS roundtrip/reconnect and foreign-origin rejection. Remaining: immersive XR emulation and final documented engine/transport decision; actual Quest performance and live host checks are playtest evidence gaps, not a human verdict gate. No deployment claimed.
+
+Quest 2 emulation test and final browser-first engine/transport decision on worker/holodeck-t003-c6f42e at c207699bc2d95f8c0b11a4eea2815fa9e10af014. CI-only pinned Meta IWER bundle, isolated browser with no external requests, immersive rendering and pose tracking, app/system exit and desktop recovery. Built-in controller profiles avoid network dependency. Actual physical Quest and Ferngrotto verification explicitly remains t-023/t-024. Close t-003 only after latest-head CI passes.
+
+Holodeck PR #7 squash merged at d66eb27b6a1edaf61a3c58b71b0075be35aa3e9c. Latest head 0ec7f1fec43d5c84db4ca7d8d7bc9cc890c697b4 passed bootstrap-tests, client-build and GitGuardian. Job 151250394401 explicitly passed desktop WebGL motion/reset, trusted HTTPS/WSS roundtrip/reconnect/origin rejection, isolated Quest 2 emulator installation, immersive rendering, tracked pose, exit/re-entry and desktop recovery. Fixed native runtime detection and disabled optional remote hand mesh loading for controller-first offline prototype. Browser-first Babylon/WebXR, WSS and GLB decision documented. Physical headset and live Ferngrotto evidence remain t-023/t-024, not claimed. Unlock t-004.
+<!-- note:end t-003 -->
