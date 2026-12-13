@@ -77,7 +77,7 @@ tasks:
   - id: t-003
     milestone: m1
     title: "Prototype XR and flat client; settle engine and transport"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -91,7 +91,9 @@ tasks:
       Browser/WSS verification slice on Holodeck worker/holodeck-t003-f20c71 at 24409d052576d8a6c59c327093912f49f8365ad8; Chromium rendered motion/reset, secure isolated test certificate, WSS echo/reconnect/origin rejection, and lockfile receipt CI. Physical Quest and live Ferngrotto checks remain unverified. Await actual CI evidence before closure.
 
       Holodeck PR #5 merged at 71017edea27b077575c96ab92aec4c3c8ca99583 after pinning Ubuntu 24.04 and committing the actual CI-resolved dependency lockfile. Latest-head e4782ac3ae4252be623cf8b89e39cfd9711a8e29 passed bootstrap-tests, client-build and GitGuardian. Job 151215625256 explicitly passed rendered desktop WebGL motion/reset, XR-unavailable fallback, trusted WSS roundtrip/reconnect and foreign-origin rejection. Remaining: immersive XR emulation and final documented engine/transport decision; actual Quest performance and live host checks are playtest evidence gaps, not a human verdict gate. No deployment claimed.
-    updated: '2026-12-13T20:04:45.669Z'
+
+      Quest 2 emulation test and final browser-first engine/transport decision on worker/holodeck-t003-c6f42e at c207699bc2d95f8c0b11a4eea2815fa9e10af014. CI-only pinned Meta IWER bundle, isolated browser with no external requests, immersive rendering and pose tracking, app/system exit and desktop recovery. Built-in controller profiles avoid network dependency. Actual physical Quest and Ferngrotto verification explicitly remains t-023/t-024. Close t-003 only after latest-head CI passes.
+    updated: '2026-12-13T20:07:05.829Z'
     owner: worker
     claimed_by: holodeck-t003-20261213-c6f42e
     claimed_at: '2026-12-13T20:04:45.669Z'
