@@ -137,7 +137,7 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Build Projects Studio shell, archive and art-forward request composer"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-004]
@@ -165,7 +165,9 @@ tasks:
       Kind Robots worker/daily-dream-studio-t008-cards-6f52a9 a59c735f wires the five DONE commissioned output-card ArtJob/ArtImage pairs into Family-only composer card delivery, exact receipt checks, explicit non-mature active private source, no general private image lookup or visibility mutation, no-store WebP and resilient visual fallback. Tests cover wrong receipt, revoked image state and route shape. Source image bytes and device preview not accessible in this connector session; retain visual verification for t-013 rather than claiming it occurred. CI pending.
 
       Kind Robots #7240 merged as 7c47a908739beaca0f05e28cbb9989172ca78a05; all 11 application workflows passed. Five original commissioned output cards wired to Family-only delivery. Source-byte/visual proof still missing (ledger explicitly requires visual review); path-only rows currently fall back. Verify delivery and responsive UI before closure. No public visibility mutation.
-    updated: '2026-12-13T00:20:24.681Z'
+
+      Kind Robots worker/daily-dream-studio-t008-media-4e5b9a (3399eab1) handles both inline and offloaded commissioned image bytes with exact existing receipt/role checks, root-confined bounded file reads, and post-read visibility CAS. Art-led add-output choices, bounded viewport and persistent save controls. Filesystem escape and missing-media tests added. Actual production bytes and device rendering not verified; retain t-013 acceptance. No production writes or public visibility changes.
+    updated: '2026-12-13T00:21:39.808Z'
     owner: worker
     claimed_by: ddstudio-t008-media-20261213-4e5b9a
     claimed_at: '2026-12-13T00:20:24.681Z'
