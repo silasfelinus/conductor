@@ -196,11 +196,11 @@ tasks:
   - id: t-012
     milestone: m5
     title: "Integrate completed creations into dated archive and next creation digest"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: ddstudio-t012-archive-20261213-47c9b2
     claimed_at: '2026-12-13T19:38:47.020Z'
-    updated: '2026-12-13T19:38:47.020Z'
+    updated: '2026-12-13T19:40:20.064Z'
     passes: 0
     stakes: reversible
     depends_on: [t-007, t-010]
@@ -210,6 +210,8 @@ tasks:
       Partial t-012 on Kind Robots worker/daily-dream-studio-t012-feed-2c8a65 (1e17cb90). Owner-scoped read-only catalog delivery feed using exact Pacific civil-day boundaries, stable output identity, bounded cursor, current owner/visibility/maturity and exact completed-art provenance checks. Successful siblings included independently; no generation, journal modification or cross-owner access. DST and receipt mismatch contracts included. Remaining Art Set completion rows and archive/next-creation digest consumers; return to ready after green merge.
 
       PR #7274 merged; 11 application workflows and branch janitor passed. Owner-only Pacific-day catalog completion feed delivered. Art Set completion and archive/digest consumers remain. Merge 4050c41b236ebed0c90f71af4e7929738507a939. No live acceptance.
+
+      Kind Robots worker/daily-dream-studio-t012-archive-47c9b2 (e6bbb135). Dated owner-only creation digest consumes catalog and standalone Art Set completion receipts, preserves historical archive, defaults to prior Pacific day, deduplicates stable keys and supports paginated date navigation. Scoped private thumbnail route checks catalog receipt and confined file bytes. Art Sets use ArtImage creation instant plus exact latest DONE receipt. No journal, email, generation or production mutation. CI pending. External digest consumer if required and live acceptance remain; previous-day in-app digest delivered.
   - id: t-013
     milestone: m5
     title: "Verify security, idempotency, migrations, delivery and cross-device UI"
