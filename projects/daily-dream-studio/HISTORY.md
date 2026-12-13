@@ -216,3 +216,17 @@ Kind Robots worker/daily-dream-studio-t011-deliver-e81a42 (d4b1f2b9). Adds owner
 
 Kind Robots #7277 merged 367b06bc00ba601517e7e872a8bffe10bbf63fe6; all 11 application workflows and janitor passed. Completed render thumbnails, checkpoint picker, pending cancellation, named owner-only gallery chooser and append controls implemented. Live image and device acceptance remain t-013.
 <!-- note:end t-011 -->
+
+## t-012 — Integrate completed creations into dated archive and next creation digest
+
+<!-- note:begin t-012 -->
+Single authorized completion feed and exact Pacific-day attribution, report each creation once, link delivered art and real entity IDs; preserve historical archive, journal report-only behavior and independent Slime City lane; no generation in digest.
+
+Partial t-012 on Kind Robots worker/daily-dream-studio-t012-feed-2c8a65 (1e17cb90). Owner-scoped read-only catalog delivery feed using exact Pacific civil-day boundaries, stable output identity, bounded cursor, current owner/visibility/maturity and exact completed-art provenance checks. Successful siblings included independently; no generation, journal modification or cross-owner access. DST and receipt mismatch contracts included. Remaining Art Set completion rows and archive/next-creation digest consumers; return to ready after green merge.
+
+PR #7274 merged; 11 application workflows and branch janitor passed. Owner-only Pacific-day catalog completion feed delivered. Art Set completion and archive/digest consumers remain. Merge 4050c41b236ebed0c90f71af4e7929738507a939. No live acceptance.
+
+Kind Robots worker/daily-dream-studio-t012-archive-47c9b2 (e6bbb135). Dated owner-only creation digest consumes catalog and standalone Art Set completion receipts, preserves historical archive, defaults to prior Pacific day, deduplicates stable keys and supports paginated date navigation. Scoped private thumbnail route checks catalog receipt and confined file bytes. Art Sets use ArtImage creation instant plus exact latest DONE receipt. No journal, email, generation or production mutation. CI pending. External digest consumer if required and live acceptance remain; previous-day in-app digest delivered.
+
+Kind Robots #7283 merged 3197d56f7ecf1ae89b2a48d6d519c78100619d19; all 11 application workflows and branch janitor passed. Dated in-app next creation digest and archive integrate delivered catalog and Art Set receipts with exact owner media guard and stable keys. Historical archive preserved; no morning journal changes. External delivery not activated; live acceptance remains t-013.
+<!-- note:end t-012 -->
