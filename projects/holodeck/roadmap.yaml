@@ -77,7 +77,7 @@ tasks:
   - id: t-003
     milestone: m1
     title: "Prototype XR and flat client; settle engine and transport"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -89,10 +89,9 @@ tasks:
       Holodeck PR #3 merged at b74a780c02c0d6fbeafb2d6e3fc9793b510231b1 after CSS type declaration repair and green client build/typecheck, bootstrap and security checks. Remaining lockfile, rendered browser/XR smoke, WSS probe and engine/transport evidence. No deployment or physical Quest test claimed.
 
       Browser/WSS verification slice on Holodeck worker/holodeck-t003-f20c71 at 24409d052576d8a6c59c327093912f49f8365ad8; Chromium rendered motion/reset, secure isolated test certificate, WSS echo/reconnect/origin rejection, and lockfile receipt CI. Physical Quest and live Ferngrotto checks remain unverified. Await actual CI evidence before closure.
-    owner: worker
-    claimed_by: holodeck-t003-20261213-f20c71
-    claimed_at: '2026-12-13T12:49:49.660Z'
-    updated: '2026-12-13T12:50:54.625Z'
+
+      Holodeck PR #5 merged at 71017edea27b077575c96ab92aec4c3c8ca99583 after pinning Ubuntu 24.04 and committing the actual CI-resolved dependency lockfile. Latest-head e4782ac3ae4252be623cf8b89e39cfd9711a8e29 passed bootstrap-tests, client-build and GitGuardian. Job 151215625256 explicitly passed rendered desktop WebGL motion/reset, XR-unavailable fallback, trusted WSS roundtrip/reconnect and foreign-origin rejection. Remaining: immersive XR emulation and final documented engine/transport decision; actual Quest performance and live host checks are playtest evidence gaps, not a human verdict gate. No deployment claimed.
+    updated: '2026-12-13T20:01:08.870Z'
   - id: t-004
     milestone: m2
     title: "Implement versioned engine-neutral room and scene contracts"
@@ -168,7 +167,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -178,7 +177,9 @@ tasks:
       Partial t-012 on Holodeck worker/holodeck-t012-c17e8b at 1f8860f1c42d37dac86d2ebe19eac324e6aaf494: upstream model/license screening, matched benchmark and draft asset contract, executable read-only GLB metrics and synthetic fixture tests. Actual GPU inference, final license/engine decision and host storage verification remain. Return ready after green merge.
 
       Holodeck PR #4 merged at 1d105080ec5a53ab6680059e95e32158110d47d5; bootstrap/GLB tests, client build/typecheck and security green. Actual GPU and texture/rig quality measurements, final engine/license and host storage evidence remain. No production writes or benchmark inference claimed.
-    updated: '2026-12-13T19:59:23.216Z'
+
+      Scoped benchmark receipt helper and tests on worker/holodeck-t012-7e89c2 at 6f015abe0cf5060b4053d37a73130a9854e86e2f. Hashes reference bytes, inspects successful GLB, validates measured host metadata and preserves missing measurements and failed attempts. No real GPU results claimed. Return ready after green merge for physical host evidence.
+    updated: '2026-12-13T20:00:40.145Z'
     owner: worker
     claimed_by: holodeck-t012-20261213-7e89c2
     claimed_at: '2026-12-13T19:59:23.216Z'
