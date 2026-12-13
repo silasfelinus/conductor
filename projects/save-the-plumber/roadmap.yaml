@@ -1014,74 +1014,10 @@ tasks:
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    note: |-
-      Canonical beat sheet: GEN2-WORLDS.md 4-1; extend Gen-1 spine 4-1 without confusing it with node ID 4-1. 4-1 Parade Street (level, Gen-1 4-1, auto-scroll, 4 min). Introduce auto-scroll on conveyor floats. Mid: the bandstand float. Sub: float interiors, rooms that ride along with the scroll. Secret: the Gear is on a balloon float, reached by a brass-block upper route or a well-timed hop off a stilt-walker. Wildwater, "Parade Reversal": the floats turn round and the scroll reverses. Test: float-hopping past gasket golems. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 4-1; extend Gen-1 spine 4-1 without confusing it with node ID 4-1.
 
-      Kind Robots #6961 (branch claude/youthful-faraday-ulbexn, head 011c2b7f) adds the 4-1 Parade Street intro beat: a 72-column parade street before the goal with a forced scroll and five conveyor floats rolling slower than the scroll (paradeFloats stage field, float platform kind, autopilot fixed-float fallback). Real-input regression verifyCabinetSavePlumberParadeStreet (wired into maker-contract): parade waits, carries a rider, idle rider caught by scroll and respawns with parade reset, float-hop clear 1149 ticks (19.1 s) with 0 deaths; 4-1 autopilot clear 57.9 s. All 47 maker-contract steps passed locally; CI pending. Partial: bandstand mid, float-interior subs, balloon-float Gear, Parade Reversal, gasket-golem Test, 4-minute length, art and devices remain.
-
-      Kind Robots #6961 merged at 070fb73c4be3d1a983ba8efb3bef159e3de07ed7 from exact head 011c2b7f; all 19 latest-head checks succeeded (maker-contract, TypeScript, contract shards 1-4, Chromium cabinet, Prettier autofix skipped). Delivered the 4-1 intro beat: parade street before the goal with forced scroll and five conveyor floats rolling slower than the scroll (paradeFloats, float platform kind, autopilot fixed-float line). Real-input float-hop clear 19.1 s, 0 deaths; idle rider caught by scroll; autopilot 4-1 clear 57.9 s. Partial, return to ready. Remaining: bandstand float mid checkpoint, float-interior sub rooms, balloon-float Gear (brass-block route / stilt-walker hop), Wildwater Parade Reversal, gasket-golem float-hopping Test, 4-minute length, original art and device evidence. Note: full (non-CI) verifySavePlumberLevels fails on a pre-existing 1-3 assertion and full verifySavePlumberGears exceeds 25 min on main too.
-
-      Kind Robots worker/save-the-plumber-t048-bandstand-9df2a6 head 2c433b0cd96df4009f1cea55a8728454af78c0d1 implements the central moving bandstand checkpoint: boarding saves convoy offset, death restores deck positions and safe rider spawn; checkpoint pennant follows the deck. Adds actual-input regression for boarding, fall, respawn and finish, preserving prior intro and autopilot test. Scoped diff inspected; CI pending. Partial t-048; remaining subrooms, Gear, Wildwater, Test, pacing, art and devices.
-
-      Intent audit 2026-12-09 reconciliation. The task was set to review at 11:32 UTC, but no PR was ever opened. Kind Robots branch worker/save-the-plumber-t048-bandstand-9df2a6 is 1 commit ahead and 5 behind main. Its last commit, at 11:36 UTC, is "Plumber: save progress on the moving parade bandstand". Nothing has happened in 6 hours. Released so a worker can continue from that branch (rebase, open a PR and run CI) or supersede it.
-
-      Resumed prior bandstand branch after audit release. Merged current Kind Robots main a6479aa4dca3be2b8f89af7545d590029f37d846 into worker/save-the-plumber-t048-bandstand-9df2a6 without force; new head f2af7cfd3cc1f40cd70fff11d117287eebb2290c. All original patch hunks matched exactly and diff remains the same three files, 89 additions and one deletion. Actual-input checkpoint regression awaits CI; no task closure yet.
-
-      Kind Robots #6988 merged at 421ba397a7832dab807bfa1f2a0de1a54b130297 from exact head f2af7cfd3cc1f40cd70fff11d117287eebb2290c. All 13 PR workflows succeeded, including maker-contract 48400477857 job 148648475360 Parade Street regression; branch janitor 48404924893 succeeded and branch absence verified. Bandstand checkpoint complete; partial t-048. Float interiors, balloon Gear, Parade Reversal, gasket-golem challenge, pacing, art and device evidence remain. Return ready.
-
-      Kind Robots branch worker/save-the-plumber-t048-interiors-bc7f29 head af8915b5223a277aaf0a5946a6a029d66ff08dc6 adds two optional moving float compartments, deck-local movement, two tokens per compartment with no repeat awards on death, hatch entry and exit, active forced scroll, cutaway fallback and actual-input regression. Scoped three-file diff inspected; CI pending. Partial t-048; balloon Gear, Parade Reversal, gasket-golem Test, pacing, art and devices remain.
-
-      Kind Robots #7004 merged 9713a9b8531b92e0eef4714042a61a1862d34b6b from final head 7fb77f56b0b378586eff2fa3b532dabf5143bd0a; all 13 PR workflows succeeded including maker-contract 48424365590, branch janitor 48428514137 succeeded. Two moving float interiors and regression delivered. Partial t-048: balloon Gear, Parade Reversal, gasket-golem Test, pacing, art and devices remain.
-
-      Kind Robots branch worker/save-the-plumber-t048-balloon-b9a41e head 3f9c51850049778a272017324d23fdeb0a40a0d7 adds lead-float balloon, two moving brass ledges and deck-relative Golden Gear, checkpoint restoration and real-input upper-route regression. Legacy pilot/static marker preserved. Scoped three-file diff inspected; runtime CI pending. Partial t-048; stilt-walker alternate route, Parade Reversal, gasket-golem Test, pacing, original art and devices remain.
-
-      Kind Robots #7017 merged b899c9a75adae42eb3feb749989acb6882ab5c0b from head 2d7a05f1798b92ad0a2d29d1f63f6350f42f97a0. All 13 PR workflows succeeded including maker-contract 48439069818; branch janitor 48443539908 succeeded. Balloon Gear and brass upper route delivered. Partial; stilt-walker alternate route, Parade Reversal, gasket-golem Test, pacing, art and devices remain.
-
-      Kind Robots worker/save-the-plumber-t048-stilt-870768 head 1c9b8c72bcc558dfaf9255f4b4de5b43f841ecef adds the 4-1 stilt-walker alternate Gear route: a stilt-walker striding in the hop behind the balloon float, bobbing hat-brim perch moving with the parade and restored with the bandstand checkpoint; a hop off it collects the balloon Gear with no brass step used. Real-input regression added to verifyCabinetSavePlumberParadeStreet (local pass; float-hop clear unchanged 1149 ticks, autopilot 57.9 s). CI pending. Partial t-048; Parade Reversal, gasket-golem Test, pacing, original art and devices remain.
-
-      Kind Robots #7032 merged 453a69242c4a7448260e337846774e3b29da847d from head 1c9b8c72bcc558dfaf9255f4b4de5b43f841ecef; 17 latest-head checks succeeded including maker-contract (Parade Street stilt-walker real-input regression), TypeScript, contract shards 1-4 and verify. Stilt-walker alternate balloon-Gear route delivered (bobbing perch in the hop behind the balloon float, checkpoint-restored, no brass needed). Partial; Wildwater Parade Reversal, gasket-golem float-hopping Test, 4-minute pacing, original generated art (walker currently canvas-drawn) and device evidence remain. Return ready.
-
-      Kind Robots branch worker/save-the-plumber-t048-reversal-5a9c7e at 552eb4bd5bd006bccd93fca10f3b1a74c43394e0 implements optional Parade Reversal: east-stand Wild Tap, westbound float and camera motion, mirrored trailing-edge hazard, Pearl on the west stand and return to forward traversal. Adds real-input roundtrip regression to existing maker contract. CI and visual verification pending; gasket-golem Test, pacing, original art and devices remain. Partial t-048.
-
-      Kind Robots #7044 merged fe2dba1b3eeb9ad48398851683005249e0da48a1 from head 178187a5feb53c18a18c51c4a3103078358aece9; all 13 PR workflows succeeded including rerun maker-contract 48488765407, and branch janitor 48492556336 succeeded. CI fixer added the east-stand boarding hop to the regression. Parade Reversal delivered with westbound floats and scroll, Pearl and normal forward exit. Partial t-048; gasket-golem float-hopping Test, pacing, original art and device acceptance remain.
-
-      Kind Robots branch worker/save-the-plumber-t048-golems-8d4f2c at 796b7c11da4663dafd3d63ad7e5364c6c4d07c4a adds two gasket golems patrolling float decks 1 and 3, deck-local offset and armor/stun behavior, carrying with both directions of scroll and checkpoint positioning, and real-input float-hop/wrench regression. Existing isolated mechanics regressions preserved. CI pending. Partial t-048; pacing, original art and device acceptance remain.
-
-      Kind Robots #7055 merged b151642dc5844be536c2c439d24b1b27a48a2b3d from exact head 796b7c11da4663dafd3d63ad7e5364c6c4d07c4a; all 13 PR workflows and 18 checks succeeded, optional autofix skipped. Maker-contract run 48496186251 includes real-input float-hopping past gasket golems. Authored encounter shipped. Remaining: course pacing expansion, original art and device acceptance. Return ready.
-
-      Kind Robots branch worker/save-the-plumber-t048-pacing-4d71ac at e8942a6140fabde25c2194d91242caf74cf44541 extends Parade Street with six 144-column themed midway acts, varying stair grades, opposing belts, crawl awnings, optional moving-platform prizes, enemies and two checkpoints. Original spine and parade mechanics retained; parade start derived from approach length. Added structural and full autopilot timing regression targeting medium expert pacing (115-205 seconds). CI measurement pending; do not equate autopilot with human first-clear evidence. Original art/device acceptance remains.
-
-      KR #7065 merged b54a8e41e6c5ac7e98f20326e8520eba33201b9d from verified latest head 1f09c97a40e3d6e7dbdca5c258569d0cebae8985, all 11 workflows passed, 16 checks successful and optional Prettier autofix skipped. Maker-contract 48513392641 job 149037421140 measured 169.5 s, zero deaths, 1337 columns; real-input float stand-to-goal 19.1 s, all parade mechanics regressions green. Medium expert pacing achieved (previous 57.9 s). This is autopilot expert-route floor, not human first-clear proof. Remaining original art, device and connected real-input acceptance. Return ready.
-
-      KR branch worker/save-the-plumber-t048-replay-b73e2a at b6524805350417bfd2eb8447510b3593c4a0dc8f adds connected saved-adventure Parade Street regression: actual World 4 map entry, full original and extended approach with ordinary pilot-generated button frames and all enemies live, moving float hop with golem combat, medium pacing, checkpoint, clear, map unlock and save/reload assertions. No runtime change. CI pending; original art and device evidence remain.
-
-      kind_robots#7079 merged at 7ec0969cacb6b9109e3bc6ff0056414924ff8ebe. All 14 latest-head checks passed, including maker-contract. Connected route replay delivered; original art/device acceptance remain.
-
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-
-      Partial t-048: branch worker/save-the-plumber-t048-art-77f0b2 commit ad0b5f5dc00ef870ebf0489e70e9181a610709e5 stages PARADE-STREET.yaml, five original private Krea 2 prop requests for standard, bandstand and balloon float hulls, stilt-walker upper body, and interior compartment. Existing stage background, tiles and gasket golem art already have requests and are not duplicated. Preserve existing tested geometry and hazard cues. Auto-submit requested, no new receipts or visual review yet. Return ready after merge; review, delivery, runtime binding and device QA remain.
-
-      silasfelinus/conductor#8720 merged as 9787421481720009a25169e013ba2aa1d3bd014d. The five private Parade Street prop art requests passed all three workflows. Render review, asset wiring and device verification remain.
-
-      Partial t-048: Kind Robots branch worker/save-the-plumber-t048-bind-5a72de head d206dfb8e31da334440fbfd00b0815bbd38d2fe0 binds five DONE Parade Street candidates 82858-82862 / ArtImages 289113-289117 to fixed opt-in delivery paths and uses them on float hulls, the stilt upper body and moving interior cutaway. Existing collision surfaces, animated wheels, deck treads, perch, pennant and loot cues preserved; fallback retained for unloaded art, high contrast, custom and endless. Contract tests added; CI and actual visual review/delivery/device evidence pending. No keeper approval or asset install claimed. Return ready after merge.
-
-      Kind Robots #7203 merged as df3e898ccb2fad44d07f40beefdfca8c72e0d06f. The five opt-in Parade Street prop pins passed all thirteen workflows. Keeper review, installation and device verification remain.
-
-      Latest maker-contract 49023322070 recorded 169.35s connected actual-input full clear with zero deaths. Branch worker/save-the-plumber-t048-accept-7a15ef head 338129347520c903e8a93c1f994c52c814af9b34 adds the remaining five candidate original and installed-media device witnesses with private-main read-only original fetch, exact pinned delivery receipts and public hash checks, and 15 actual-art cabinet screenshots per phase. Uses existing restricted credential mechanism only on trusted main; no production writes or keeper approval claimed. PR fixture CI pending, then original and installed audit and visual review remain. No new gameplay scope.
-
-      PR 7227 merged 1cd06c219a9faabf7dde11e773866f4507ae6f05, all latest-head PR workflows and branch janitor passed. Trusted-main run 49034256520 fetched all five exact private originals and passed all 15 three-size cabinet draws. Downloaded artifact 16642865224 and inspected all 15 captures: hulls, stilt and compartment readable at each size, no visible chroma backgrounds. Installed-media step failed specifically because all five pinned assets return would-write, not already-delivered. Existing source art is ready for curated delivery; no production writes attempted. KR_API_TOKEN absent from local environment and direct DNS unavailable. Original gameplay proof remains green at 169.35s. Return ready pending exact media installation and final receipt audit, not another gameplay or render task.
-
-      2026-12-13 PT: Silas approved installing the reviewed World 4 keepers (receipt
-      art/approvals/2026-12-13-world4-keepers.json; standing approval for reviewed Plumber
-      art). All five Parade Street keepers (82858-82862 / 289113-289117) written through the
-      pinned art-deliver route; live SHA-256 matched for every URL. Trusted-main installed-
-      media cabinet audit run 49162390807 succeeded (actual originals and installed art drawn
-      at 390/768/1440). Gameplay previously verified (169.35 s connected real-input clear, 0
-      deaths). Full scope met; done.
+      Full history: projects/save-the-plumber/HISTORY.md#t-048
     updated: '2026-12-13T20:57:53Z'
     implementation_pr: 'silasfelinus/kind_robots#7227'
   - id: t-049
@@ -1151,54 +1087,10 @@ tasks:
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    note: |-
-      Canonical beat sheet: GEN2-WORLDS.md 4-3; extend Gen-1 spine 4-2 without confusing it with node ID 4-3. 4-3 Cottongear Coaster (level, Gen-1 4-2, auto-scroll, 4.5 min). Combine: the boots weigh a car down so it takes the lower track at forks, and it rides light without them. Mid: the station. Sub: a maintenance tunnel. Secret: the Gear is at the broken loop's apex. Wildwater, "Spun Sugar": the tracks dissolve into candy-floss clouds she bounces between. Test: a five-fork switch sequence at speed. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 4-3; extend Gen-1 spine 4-2 without confusing it with node ID 4-3.
 
-      First slice in silasfelinus/kind_robots#6986 (branch claude/youthful-faraday-alsllb, head 0827a5ed). Gen-1 code 4-2 spine extended with a coaster yard: Ballast Boots prize shelf, weighed Cotton Line fork (boots take the lower track through a roofed maintenance tunnel, a light car climbs the broken loop), Golden Gear moved to the loop apex snapped rail, Cottongear Station mid checkpoint, Sugar Line to goal. Real-input test verifyCabinetSavePlumberCottongear passes; autopilot clears 4-2 in 74.9 s with 0 deaths. Auto-merge enrolled. Remaining after merge: five-fork Test, Spun Sugar Wildwater, 4.5 min timing, coaster art, device evidence.
-
-      Partial: silasfelinus/kind_robots#6986 merged (squash e8478ffa, head 1eae02a0) after TypeScript, Contract verifiers and maker-contract passed on the latest head. Gen-1 4-2 spine now ends in the Cottongear yard: Ballast Boots prize shelf, weighed Cotton Line fork (CartLine.switch.weighed; booted rider takes the lower track through the roofed maintenance tunnel, light car climbs the broken loop), Golden Gear moved to the loop apex snapped rail, Cottongear Station mid checkpoint, Sugar Line to goal. verifyCabinetSavePlumberCottongear is in save-plumber-maker-contract CI; autopilot clears 4-2 in 74.9 s with 0 deaths. Remaining: five-fork switch Test at speed, Spun Sugar Wildwater with Pearl, measured 4.5 min first clear, original coaster car and loop art (cars still draw as orchard carts), device evidence.
-
-      Partial: silasfelinus/kind_robots#6987 merged (squash 6c5c3199, head 90d12def) via auto-merge after TypeScript, Contract verifiers, verify and maker-contract passed on the latest head. Five-fork switch Test at speed: CartLine.forks (weighed forks decided per fork as the cart arrives: booted rider aboard drops low, airborne/bootless rides the line) and CartSnag.fork; Sugar Line rebuilt as the Test (speed 1.7, forks heavy/light/heavy/heavy/light, signed with the clear track, hanging bough over heavy forks, low bough under light forks), station Ballast Boots before boarding. verifyCabinetSavePlumberCottongear covers clean read (0 hits, clears), wrong read and bootless hits; all 49 maker-contract scripts pass. Remaining: Spun Sugar Wildwater with Pearl, measured 4.5 min first clear, original coaster car and loop art, device evidence.
-
-      KR branch worker/save-the-plumber-t050-sugar-3c5e91 at 9c5dc3b79d974acecf9f257b394b6946cd459e6d adds Spun Sugar optional Wild Tap at Cottongear Station: Sugar Line rails, cart deck and snags vanish while 19 bouncing candy-floss clouds span the gap, Pearl at far platform restores normal track and removes clouds. Existing five-fork Test unaffected outside Wildwater. Real-input cloud-by-cloud crossing and clear regression added; CI pending. Temporary canvas cloud visuals; timing, original art and device acceptance remain.
-
-      KR #7068 was merged by another worker/automation at 16:59 UTC, squash 96ca8b8bf44a1eb52d7da4c2532bb5dd1181071c from head fe2c1ef102f8c6250dbc9a82735dba9fd746ae65 (format-only amendment). Maker-contract 48532833873 job 149104801804 explicitly reports Cottongear Coaster all checks passed. Twelve PR workflows succeeded; Layout Contract 48532833697 reported failure, investigate separately rather than representing all checks green. Branch janitor succeeded. Spun Sugar implemented and gameplay verified; pacing, original art and device evidence remain. Return ready.
-
-      KR branch worker/save-the-plumber-t050-pacing-7c2f9a at efe65ccdb96a66e0a67a0e8d6eb99d4331c73768 adds five 152-column fairground maintenance acts after the Gen-1 scrolling spine and before the weighed coaster yard, with rising terraces, crawl tunnels, open three-column pits, prize platforms, opposing belts, foes and two checkpoints. All existing coaster and Spun Sugar coordinates shift together. Course grows 709 to 1469 columns. Added structural and full autopilot 115-205 s pacing test; CI pending. Original art/device/connected real-input acceptance remain.
-
-      KR #7093 merged 566bbe38d2074ffe8b1449bf1c38a3a4308cf78d from exact head 42182bccef2de36c824a8d2c4b1f86bc4e9c1ada. All 13 workflows successful including branch janitor; 18 checks successful, optional autofix skipped. Maker-contract 48660139072 job 149558533247 measured 190.5 s, 1 death, 1269 columns; all Cottongear regressions passed. Five maintenance acts retained after CI reduced width from 152 to 112 each. Medium pacing met, not deathless or full connected real-input acceptance. Branch absent. Remaining connected replay, original art and device evidence; return ready.
-
-      Partial delivery merged in silasfelinus/kind_robots#7093 (reviewer session_01L5NKxcYdhzHhpZETWKbM81, latest-head checks green). Remaining per PR: original art, device verification and connected real-input acceptance.
-
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-
-      Partial t-050: Kind Robots branch worker/save-the-plumber-t050-replay-8c5e71 head e63d7b3f3f40a755084bd9c966e31a0aac7e99a3 extends actual map-entry regression through the whole approach with live foes and ordinary pilot input, weighed Cotton Line, station checkpoint, five-fork Sugar Line, goal, map unlock and save/reload. No runtime changes. CI execution and measured connected time pending; original art and device acceptance remain. Return ready after verified green merge.
-
-      Kind Robots #7198 merged f69f0bea5e4d79b4075bd4b865bc2349fe9b46b8 from exact head 0405bb0f338fa3518817b5b1706fcc92b12ce4b6; all 10 workflows including branch janitor succeeded, 15 checks passed and optional autofix skipped. Maker-contract 48951206647 job 150558627901 measured connected real-input clear 150.90 s, 0 deaths (autopilot 190.5 s, 1 death, 1269 columns). Connected replay delivered; original art and device verification remain. Partial t-050.
-
-      Partial t-050: branch worker/save-the-plumber-t050-art-ae93f2 commit e398d410eb78d6e7556edc19682780038cb3c421 stages COTTONGEAR-COASTER.yaml, six private auto-submit Krea 2 candidates for Cotton Line and Sugar Line car hulls, maintenance tunnel, broken-loop distant framework, station canopy and Spun Sugar cloud. Reuses existing 4-2 Gen-1 stage background and World 4 terrain. Actual ride surfaces, track/fork cues, bounce and collision remain code-owned. No gameplay changes, art job IDs or visual approval claimed. Return ready after green merge; render review, runtime binding, delivery and device checks remain.
-
-      Conductor #8737 merged bd97a269985d2b805b4445875b2f5489f8ec3ae3 from recorded head ab3f63bace0bf3dd20fd66542abfb3ffad925c6f; all 17 latest-head checks passed. Verified six-subject COTTONGEAR-COASTER.yaml present on main. Render receipts, visual review, runtime wiring, delivery and device evidence remain. Partial t-050.
-
-      Partial t-050: Kind Robots #7207 merged 063964c51499f2142fc8ace829819d2544d77eeb from head 42a8635e1ac1ac3fd63a1c4547d62281686aa457 via auto-merge after required checks passed. Wires the six DONE COTTONGEAR-COASTER renders (jobs 82884-82889, images 289182-289187) as opt-in COTTONGEAR_DELIVERY_CANDIDATES and stage 4-2 art slots, namely Cotton/Sugar Line car hulls per line, maintenance tunnel wall under the authored roof, broken-loop framework behind the apex (cover-cropped), station canopy, and Spun Sugar clouds. All slots keep code-drawn fallbacks; no collision, rail, fork or bounce change. verifySavePlumberArt, Cottongear and Windfall regressions passed locally. Remaining are visual review of the renders, curated media delivery and device evidence. Stale branch worker/save-the-plumber-t050-art-ae93f2 (PR #8737 merged, main strictly ahead) still exists; deletion was not permitted from this session.
-
-      Branch worker/save-the-plumber-t050-art-verify-8fb03a head 189eea9ccc7b4a660dd41bc99830cc4d00a34869 adds Cottongear final art evidence pipeline for six pinned DONE originals 82884-82889 / 289182-289187. Cabinet witness covers both cars, tunnel, loop, station and Spun Sugar cloud at three device sizes with synthetic control and trusted-main original and installed-image audits. Actual delivery and visual acceptance remain unverified; no production writes or human approval claimed. Existing gameplay unchanged. CI pending.
-
-      Merged 3abf36f0 from afa404b8; all latest-head PR workflows and janitor passed. Main audit 49037710073 passed 18 actual original-art cabinet draws across three device sizes but failed installed-media audit: all six assets would-write. Artifact 16643612323. Remaining visual curation and actual installation plus installed evidence; no new generation needed.
-
-      Partial t-050. Conductor
-
-      2026-12-13 PT: Silas approved installing the reviewed World 4 keepers (receipt
-      art/approvals/2026-12-13-world4-keepers.json). All six Cottongear Coaster keepers
-      (82884-82889 / 289182-289187) written through the pinned art-deliver route; live SHA-256
-      matched for every URL. Trusted-main installed-media cabinet audit run 49162392949
-      succeeded (actual originals and installed art drawn at 390/768/1440). Gameplay
-      previously verified (150.90 s connected real-input clear, 0 deaths; five-fork Test, Spun
-      Sugar Wildwater). Full scope met; done.
+      Full history: projects/save-the-plumber/HISTORY.md#t-050
     updated: '2026-12-13T20:58:02Z'
   - id: t-051
     milestone: m6

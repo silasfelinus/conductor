@@ -230,3 +230,21 @@ Kind Robots worker/daily-dream-studio-t012-archive-47c9b2 (e6bbb135). Dated owne
 
 Kind Robots #7283 merged 3197d56f7ecf1ae89b2a48d6d519c78100619d19; all 11 application workflows and branch janitor passed. Dated in-app next creation digest and archive integrate delivered catalog and Art Set receipts with exact owner media guard and stable keys. Historical archive preserved; no morning journal changes. External delivery not activated; live acceptance remains t-013.
 <!-- note:end t-012 -->
+
+## t-009 — Build queue management, pitch review and social interactions
+
+<!-- note:begin t-009 -->
+Upcoming dates, status, edit/reorder/cancel own queued items, choose/refine pitches, retry/defer, shared comments/reactions/vote with server authorization and privacy; no community auto-selection.
+
+Partial t-009 on Kind Robots worker/daily-dream-studio-t009-queue-9d3c82 (aa18e4b1). Replaces pitch review placeholder with current-round concepts, optional private refinement, owner selection and regenerate/defer. Upcoming cards expose lifecycle-gated cancel, retry and reroute. Member-list no-store and synchronous viewer cache invalidation. Contract tests included. Submit remains gated until local creation adapter; queue reorder, shared comments/reactions and live UI acceptance remain. Return to ready after green merge.
+
+Pitch review and owner queue controls #7264 merged, all 11 application workflows and janitor passed. Queue reordering/editing, submission, social interactions and live verification remain. Merge e68751f88a5dbc6ad8ac8ea05e99873954e94768. No live production acceptance.
+
+Partial t-009 on Kind Robots worker/daily-dream-studio-t009-submit-d9a4c1 (fa512ab6). Explicit saved-draft submission and save-and-submit, owner-only pre-first-claim queued direction/reference/provider/scope edits preserving output shape and pitch count, revision-checked same-owner/stage/provider two-row reorder transaction, account-epoch guards and regression contracts. Both creation providers are implemented on main; no production generation invoked. Social comments/reactions/votes and live device acceptance remain. Return to ready after green merge.
+
+PR #7273 merged; 11 application workflows and branch janitor passed. Submission, pre-first-claim edit and atomic queue reorder delivered. Social interactions remain. Merge f6c239dcf598e58225fa02e53fb5de7e1ca84b51. No live acceptance.
+
+Kind Robots worker/daily-dream-studio-t009-social-8f43d2 (4911cc7d). Additive schema for separate request-level single changeable vote/reaction and idempotent comments; public submitted Family/Admin workshop scope and maturity guard in serializable read/write transactions, active eligible author filter, no queue or pitch mutation. Lazy per-card UI with synchronous viewer invalidation and strict parser/count contracts. CI and live migration/device acceptance pending; no production operations. After green merge t-009 software scope complete; t-013 remains.
+
+PR kind_robots#7286 merged as d883faf6a371e5e628cf6de02e5345839029efbf; final head 112bdadbb4657fc56065c017f2f38d6dbdd964cd verified 23 successful checks, one conditional autofix skipped, including TypeScript, four contract shards, MariaDB migration replay, production image build and branch prune. Shared votes, reactions and comments complete the implementation scope after #7264 and #7273. Schema-affecting additive migration; live deployment, schema and device acceptance remain t-013. No production mutations performed in this session.
+<!-- note:end t-009 -->

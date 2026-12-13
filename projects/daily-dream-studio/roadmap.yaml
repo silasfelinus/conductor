@@ -25,7 +25,7 @@ milestones:
   - id: m3
     title: "WORKSHOP — member-facing request and review console"
     weight: 20
-    status: not-started
+    status: done
   - id: m4
     title: "ART SETS — compact references and batch production"
     weight: 20
@@ -150,26 +150,17 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Build queue management, pitch review and social interactions"
-    status: review
-    owner: worker
+    status: done
     claimed_by: ddstudio-t009-social-20261213-8f43d2
     claimed_at: '2026-12-13T20:11:08.849Z'
-    updated: '2026-12-13T20:12:48.270Z'
+    updated: '2026-12-13T21:37:37.209Z'
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-008]
-    note: |-
+    note: >-
       Upcoming dates, status, edit/reorder/cancel own queued items, choose/refine pitches, retry/defer, shared comments/reactions/vote with server authorization and privacy; no community auto-selection.
 
-      Partial t-009 on Kind Robots worker/daily-dream-studio-t009-queue-9d3c82 (aa18e4b1). Replaces pitch review placeholder with current-round concepts, optional private refinement, owner selection and regenerate/defer. Upcoming cards expose lifecycle-gated cancel, retry and reroute. Member-list no-store and synchronous viewer cache invalidation. Contract tests included. Submit remains gated until local creation adapter; queue reorder, shared comments/reactions and live UI acceptance remain. Return to ready after green merge.
-
-      Pitch review and owner queue controls #7264 merged, all 11 application workflows and janitor passed. Queue reordering/editing, submission, social interactions and live verification remain. Merge e68751f88a5dbc6ad8ac8ea05e99873954e94768. No live production acceptance.
-
-      Partial t-009 on Kind Robots worker/daily-dream-studio-t009-submit-d9a4c1 (fa512ab6). Explicit saved-draft submission and save-and-submit, owner-only pre-first-claim queued direction/reference/provider/scope edits preserving output shape and pitch count, revision-checked same-owner/stage/provider two-row reorder transaction, account-epoch guards and regression contracts. Both creation providers are implemented on main; no production generation invoked. Social comments/reactions/votes and live device acceptance remain. Return to ready after green merge.
-
-      PR #7273 merged; 11 application workflows and branch janitor passed. Submission, pre-first-claim edit and atomic queue reorder delivered. Social interactions remain. Merge f6c239dcf598e58225fa02e53fb5de7e1ca84b51. No live acceptance.
-
-      Kind Robots worker/daily-dream-studio-t009-social-8f43d2 (4911cc7d). Additive schema for separate request-level single changeable vote/reaction and idempotent comments; public submitted Family/Admin workshop scope and maturity guard in serializable read/write transactions, active eligible author filter, no queue or pitch mutation. Lazy per-card UI with synchronous viewer invalidation and strict parser/count contracts. CI and live migration/device acceptance pending; no production operations. After green merge t-009 software scope complete; t-013 remains.
+      Full history: projects/daily-dream-studio/HISTORY.md#t-009
   - id: t-010
     milestone: m4
     title: "Implement durable art-set planning and resource image-set attachment"
@@ -215,7 +206,7 @@ tasks:
   - id: t-013
     milestone: m5
     title: "Verify security, idempotency, migrations, delivery and cross-device UI"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
