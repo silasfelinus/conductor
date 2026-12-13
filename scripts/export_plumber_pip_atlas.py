@@ -25,6 +25,10 @@ keep frames 3-16 (0-2 are unchanged idle) and Tala skid 289094 keeps frames
 2-12 (frame 0 off-style, 1 smeared, 13-16 ghosting). Their run and climb clips
 are absent until the GEN2-*-MOTION-2 replacements pass review, so the runtime
 falls back to painted art for those states.
+
+GEN2-*-MOTION-2 review, 2026-12-13 PT: Marisol climb 289313/289314 KEEP whole
+(the raised arm swaps; whole-clip seams 3.8/5.0) and is pinned. Tala run-forward
+289315 still doubles its stride (REJECT), so Tala run and climb stay absent.
 """
 
 from __future__ import annotations
@@ -65,6 +69,7 @@ HEROINES = {
             "landing": (289086,),
             "skid": (289087,),
             "hurt": (289088,),
+            "climb": (289313, 289314),
         },
         "source_frames": {289088: (3, 16)},
     },

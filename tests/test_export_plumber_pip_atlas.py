@@ -146,8 +146,14 @@ def test_heroine_atlas_uses_own_pins_and_asset_name(tmp_path, heroine):
     assert (output / f"{heroine}-motion.json").exists()
     assert not (output / "pip-motion.webp").exists()
     assert list(manifest["clips"]) == list(pins["clips"])
-    # Run and climb wait for the reviewed MOTION-2 replacements.
-    assert "run" not in manifest["clips"] and "climb" not in manifest["clips"]
+    # Run (both) and Tala's climb wait for reviewed replacements; Marisol's
+    # climb pair passed the 2026-12-13 MOTION-2 review.
+    assert "run" not in manifest["clips"]
+    if heroine == "marisol":
+        assert manifest["clips"]["climb"]["sourceImageIds"] == [289313, 289314]
+        assert manifest["clips"]["climb"]["loop"] is True
+    else:
+        assert "climb" not in manifest["clips"]
     for name, clip in manifest["clips"].items():
         assert clip["sourceImageIds"] == list(pins["clips"][name])
         assert pip_ids.isdisjoint(clip["sourceImageIds"])
