@@ -1,0 +1,55 @@
+# kr-arcade t-162, Ghost Trail Gen-2 enemy motion round 1: the foe animation the game actually draws.
+# foes.ts phases for the four Gen-2 designs: grave ghost rise/walk/sink (CLIPS-1 float loop 289180 covers it), bone
+# coyote walk only (CLIPS-1 prowl loop 289145), storm crow flight only, gunslinger walk -> aim (the tell; CLIPS-1 aim
+# loop 289181) -> fire -> rest. Missing: the crow flight loop and the gunslinger walk loop, each animated on a KEYS-3
+# key that passed keys_3_review (facing left). His aim and shot wait on FOE-KEYS-1: the approved aim/fire keys hold
+# the gun at shoulder height while the game fires from the hip. Tell/attack clips for foes whose
+# behaviour has no such phase are deliberately not made. Review: on-model every frame, white ground, one body. Pack
+# per foe phase on fixed cells and register in kind_robots foeArt.ts; foes may mirror for the right-facing side (no
+# handedness canon). Private.
+round: ghost-trail-gen2-foe-clips-1
+project_slug: kr-arcade
+designer: Kind Robots Arcade
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, turning around, morphing, face drift, off-model,
+    extra limb, missing limb, extra head, duplicated body, second creature, legs on the ghost, lantern on the crow, text, letters, watermark, photo, 3d render, blur, background scenery, heavy shadow, ground patch, cropping
+subjects:
+- key: gt2fc1-storm-crow-fly-loop
+  entity: foe-animation
+  title: Storm crow flight, facing left (loop)
+  size: 640x640
+  seed: 84601
+  facing: left
+  source_image_id: 289164
+  last_image_id: 289164
+  duration: 2
+  loop: true
+  prompt_prose: 'A black storm crow flecked with tiny starry blue lights in its feathers, with a glowing amber eye and a sharp
+    black beak, flies in place facing left on a flat white background, its spread wings beating down and up in a
+    full flap cycle, tail fanning and talons tucked, and returns to the same spread-wing pose it began in. Its
+    body stays at one height in the centre. Camera and white background do not move. Inked western comic
+    animation.'
+- key: gt2fc1-gunslinger-walk-loop
+  entity: foe-animation
+  title: Skeleton gunslinger walk, facing left (loop)
+  size: 640x640
+  seed: 84605
+  facing: left
+  source_image_id: 289176
+  last_image_id: 289176
+  duration: 2
+  loop: true
+  prompt_prose: 'A skeleton gunslinger in a long dark-red duster coat, black hat and boots walks in place toward the left on a
+    flat white background with a slow bow-legged swagger, his revolver held low in his bony right hand, boots
+    stepping heel to toe and coat tails swinging, and comes back to the same stride it began in. One skeleton, two
+    legs, body centred at one height. Camera and white background do not move. Inked western comic animation.'

@@ -2590,7 +2590,7 @@ tasks:
     status: ready
     passes: 0
     stakes: reversible
-    updated: '2026-12-13T12:27:10Z'
+    updated: '2026-12-13T19:59:52Z'
     note: |-
       Replace the code-drawn Zuzu with a painted, many-frame atlas (CAMPAIGN-BLUEPRINT.md action list: idle 6, walk 8, jump 3, fall 2, attack 5, throw 4, crouch 2, hit 4, poncho-loss 6, death 8) using white-ground key poses plus WAN first/last-frame clips (GEN2-STANDARD.md section 6; the zuzu-pinball T019 croc recipe). Canon guardrails: koala, stern, kasa, rust poncho with orange zigzag, katana hilt over the RIGHT shoulder; never mirror a frame that flips the katana.
 
@@ -2648,6 +2648,23 @@ tasks:
       frame. Left-poncho cut 289281 is packed and waits for its right pair (the atlas test
       requires both facings). KEYS-6 reviewed (keys_6_review): 289303 approved. CLIPS-4
       animates the right-poncho cut from it; then ship the poncho-on pair and close t-162.
+
+      2026-12-13 PT: CLIPS-4 reviewed (clips_4_review): 289311 approved. KR #7281 merged
+      bc91141e: poncho-on katana cut atlases live, so Zuzu's painted hero set is complete
+      for both costumes and facings (idle, walk, jump, fall, throw, cut; crouch/hit/poncho-
+      loss/death are not drawn at runtime). t-162 stays open for its enemy half: no foe
+      atlas is wired yet (foeArt.ts is all code-drawn). Enemy scope, from foes.ts phases of
+      the four Gen-2 designs: ghost float (rise/walk/sink), coyote prowl (walk), crow flight
+      (walk), gunslinger walk, aim tell and fire/rest. CLIPS-1 already has approved ghost
+      float 289180 and coyote prowl 289145 (both packed). GHOST-TRAIL-GEN2-FOE-CLIPS-1 makes
+      the crow flight loop and gunslinger walk loop. The gunslinger's approved aim loop
+      289181 and fire key hold the gun at shoulder height (~30 px) while foes.ts fires at
+      chest height (y-14) from a hip-draw tell, so GHOST-TRAIL-GEN2-FOE-KEYS-1 makes hip-draw
+      keys; a FOE-CLIPS-2 round then animates his hip aim loop and shot. Then: review, pack
+      per foe phase, add a foe atlas path in foeArt.ts with the code-drawn foe as fallback
+      (mirroring allowed for foes; muzzle tell glint re-anchored to the painted gun; the
+      painted crow carries the existing bundle bake), verify in play, close t-162. The ten
+      campaign-roster foes have no Gen-2 designs and stay code-drawn (not in t-162).
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
