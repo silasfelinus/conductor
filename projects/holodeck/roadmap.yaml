@@ -77,7 +77,7 @@ tasks:
   - id: t-003
     milestone: m1
     title: "Prototype XR and flat client; settle engine and transport"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -87,10 +87,12 @@ tasks:
       Partial browser/XR prototype on Holodeck worker/holodeck-t003-5f02ba at c6b67ad1a94c340d5c8a16fdc0bdeba6ac5176b5: Babylon WebGL Threshold room, desktop controls, secure-context immersive VR capability path, FPS/reset and CI build/typecheck. Lockfile, rendered smoke, WSS transport probe and measured Quest performance remain; return ready after green merge. No live deployment or physical headset claims.
 
       Holodeck PR #3 merged at b74a780c02c0d6fbeafb2d6e3fc9793b510231b1 after CSS type declaration repair and green client build/typecheck, bootstrap and security checks. Remaining lockfile, rendered browser/XR smoke, WSS probe and engine/transport evidence. No deployment or physical Quest test claimed.
+
+      Browser/WSS verification slice on Holodeck worker/holodeck-t003-f20c71 at 24409d052576d8a6c59c327093912f49f8365ad8; Chromium rendered motion/reset, secure isolated test certificate, WSS echo/reconnect/origin rejection, and lockfile receipt CI. Physical Quest and live Ferngrotto checks remain unverified. Await actual CI evidence before closure.
     owner: worker
     claimed_by: holodeck-t003-20261213-f20c71
     claimed_at: '2026-12-13T12:49:49.660Z'
-    updated: '2026-12-13T12:49:49.660Z'
+    updated: '2026-12-13T12:50:54.625Z'
   - id: t-004
     milestone: m2
     title: "Implement versioned engine-neutral room and scene contracts"
