@@ -63,6 +63,9 @@ CLOSED_OPERATIONS = {"done", "blocked"}
 HANDOFF_DOC_RE = re.compile(r"projects/[a-z0-9][a-z0-9-]*/docs/[A-Za-z0-9_.-]+\.md")
 
 
+CLOSED_TASK_STATUSES = ("done", "cancelled")
+
+
 class TaskEventCollision(Exception):
     """A claim (or later transition) that lost a race to another session.
 
@@ -702,6 +705,43 @@ def playtest_reopen_ops(task: dict[str, Any], project: str, operation: str) -> l
     return []
 
 
+def open_task_count(roadmap: dict[str, Any]) -> int:
+    return sum(
+        1
+        for task in roadmap.get("tasks") or []
+        if isinstance(task, dict) and task.get("status") not in CLOSED_TASK_STATUSES
+    )
+
+
+def empties_active_project_reason(
+    project: str, task_id: str, before: dict[str, Any], after: dict[str, Any]
+) -> str | None:
+    """Hold an event that would close the last open task of an `active` project.
+
+    validate_roadmaps.py rejects an active project with no open tasks, and the
+    processor commits all events together, so applying such an event failed
+    every run and stranded every unrelated queued event until someone changed
+    the project's lifecycle (zuzu-shifting-lands 2026-12-10, game-of-captains
+    2026-12-11, text-generation 2026-12-13). Choosing playtest/finished/paused
+    is a lifecycle decision the processor must not infer, so the event waits,
+    alone, for the PR that makes it.
+    """
+    overrides_path = ROOT / "project-overrides.yaml"
+    overrides = load_project_overrides(overrides_path) if overrides_path.exists() else {}
+    # Mirror validate_roadmaps.py: the check only applies when overrides exist.
+    if not overrides or str(overrides.get(project, {}).get("status", "active")) != "active":
+        return None
+    if open_task_count(before) == 0 or open_task_count(after) > 0:
+        return None
+    return (
+        f"HELD {project}/{task_id}: applying this event would leave active project "
+        f"{project} with no open tasks, which validate_roadmaps.py rejects. The event "
+        "stays queued and unrelated events still apply. Reconcile the project in a PR "
+        "(set its lifecycle in project-overrides.yaml, or add real work) and close "
+        f"{task_id} there or let this event apply afterwards."
+    )
+
+
 def process(path: Path, dry_run: bool) -> str:
     try:
         event, project, task_id, operation = parse_event_shape(path)
@@ -819,16 +859,24 @@ def process(path: Path, dry_run: bool) -> str:
     )
     ci_fields = continuous_improvement_fields(effective_event)
 
+    new_text = roadmap_text
+    if ops:
+        new_text = apply_task_field_ops(new_text, task_id, ops)
+    if ci_fields is not None:
+        lane, pr_ref = ci_fields
+        run_value = effective_event.get("updated") or "now"
+        new_text = bump_continuous_improvement_text(new_text, task_id, lane, pr_ref, run_value)
+    new_roadmap = yaml.safe_load(new_text) if new_text != roadmap_text else roadmap
+    hold = empties_active_project_reason(project, task_id, roadmap, new_roadmap)
+    if hold is not None:
+        # Raise before writing anything: the event stays queued, this run still
+        # fails visibly (workflow-medic signal), and every unrelated event in the
+        # batch still applies and commits instead of being stranded by the
+        # validator's all-or-nothing "active project has no open tasks" check.
+        raise ValueError(hold)
+
     if not dry_run:
-        new_text = roadmap_text
-        if ops:
-            new_text = apply_task_field_ops(new_text, task_id, ops)
-        if ci_fields is not None:
-            lane, pr_ref = ci_fields
-            run_value = effective_event.get("updated") or "now"
-            new_text = bump_continuous_improvement_text(new_text, task_id, lane, pr_ref, run_value)
         if new_text != roadmap_text:
-            yaml.safe_load(new_text)  # re-parse to confirm the edit produced valid YAML
             roadmap_path.write_text(new_text, encoding="utf-8")
         if learning_record is not None:
             write_learning_record(learning_record)

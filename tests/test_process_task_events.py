@@ -131,6 +131,78 @@ class TaskEventProcessorTests(unittest.TestCase):
         self.assertEqual(task["status"], "ready")
         self.assertNotIn("playtest_iteration", task)
 
+    def _single_open_task_project(self, lifecycle):
+        path = self.root / "projects" / "demo" / "roadmap.yaml"
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data["tasks"] = [
+            {"id": "t-001", "title": "Shipped", "status": "done"},
+            {"id": "t-002", "title": "Last open", "status": "ready"},
+        ]
+        path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+        (self.root / "project-overrides.yaml").write_text(
+            yaml.safe_dump({"overrides": [{"slug": "demo", "status": lifecycle}]}),
+            encoding="utf-8",
+        )
+        return self.write_event(
+            "done.yaml",
+            {"version": 1, "project": "demo", "task": "t-002", "operation": "done"},
+        )
+
+    def test_done_that_empties_active_project_is_held_without_writing(self):
+        event = self._single_open_task_project("active")
+        before = (self.root / "projects" / "demo" / "roadmap.yaml").read_text(encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "HELD demo/t-002"):
+            MODULE.process(event, dry_run=False)
+        after = (self.root / "projects" / "demo" / "roadmap.yaml").read_text(encoding="utf-8")
+        self.assertEqual(before, after)
+        self.assertTrue(event.exists())
+
+    def test_held_event_does_not_block_unrelated_events(self):
+        held = self._single_open_task_project("active")
+        (self.root / "projects" / "other").mkdir()
+        (self.root / "projects" / "other" / "roadmap.yaml").write_text(
+            yaml.safe_dump(
+                {"project": "other", "tasks": [{"id": "t-001", "title": "x", "status": "ready"}]},
+                sort_keys=False,
+            ),
+            encoding="utf-8",
+        )
+        claim = self.write_event(
+            "zz-claim.yaml",
+            {"version": 1, "project": "other", "task": "t-001", "operation": "claim", "session": "s"},
+        )
+        original_resolver = MODULE.run_resolver
+        MODULE.run_resolver = lambda dry_run: None
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
+                argv = sys.argv
+                sys.argv = ["process_task_events.py"]
+                try:
+                    code = MODULE.main()
+                finally:
+                    sys.argv = argv
+        finally:
+            MODULE.run_resolver = original_resolver
+        self.assertEqual(code, 1)
+        self.assertIn("HELD demo/t-002", err.getvalue())
+        self.assertTrue(held.exists())
+        self.assertFalse(claim.exists())
+        other = yaml.safe_load((self.root / "projects" / "other" / "roadmap.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(other["tasks"][0]["status"], "claimed")
+
+    def test_done_that_empties_non_active_project_applies(self):
+        event = self._single_open_task_project("playtest")
+        self.assertEqual(MODULE.process(event, dry_run=False), "demo/t-002: done")
+        self.assertEqual(self.roadmap()["tasks"][-1]["status"], "done")
+
+    def test_done_with_other_open_tasks_in_active_project_applies(self):
+        event = self._single_open_task_project("active")
+        path = self.root / "projects" / "demo" / "roadmap.yaml"
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data["tasks"].append({"id": "t-003", "title": "Still open", "status": "waiting"})
+        path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+        self.assertEqual(MODULE.process(event, dry_run=False), "demo/t-002: done")
+
     def test_claim_requires_session_field(self):
         # conductor/#1036: a claim with no session can't be told apart from a rival
         # concurrent claim, so the processor refuses it (surfaced for diagnosis).
