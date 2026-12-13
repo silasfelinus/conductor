@@ -2590,7 +2590,7 @@ tasks:
     status: ready
     passes: 0
     stakes: reversible
-    updated: '2026-12-12T21:07:24Z'
+    updated: '2026-12-13T02:50:49Z'
     note: |-
       Replace the code-drawn Zuzu with a painted, many-frame atlas (CAMPAIGN-BLUEPRINT.md action list: idle 6, walk 8, jump 3, fall 2, attack 5, throw 4, crouch 2, hit 4, poncho-loss 6, death 8) using white-ground key poses plus WAN first/last-frame clips (GEN2-STANDARD.md section 6; the zuzu-pinball T019 croc recipe). Canon guardrails: koala, stern, kasa, rust poncho with orange zigzag, katana hilt over the RIGHT shoulder; never mirror a frame that flips the katana.
 
@@ -2631,6 +2631,11 @@ tasks:
       GHOST-TRAIL-GEN2-KEYS-4 removes the sword from the four clean idle keys, KEYS-5 poses
       cut ready/slash from the approved sword-free keys, then CLIPS-3 animates the cut.
       Crouch/hit/poncho-loss/death are not used at runtime.
+
+      2026-12-13 PT: KEYS-4 reviewed (keys_4_review): all 8 'unarmed' edits clean, all 8
+      'empty-sheath' edits failed. KEYS-5 poses cut ready/slash (one katana, in the paws,
+      nothing on his back) from unarmed idles 289206, 289210, 289214, 289218. KR #7223 merged
+      e0dbcd8e: poncho-off movement atlases live. Next: review KEYS-5, then CLIPS-3.
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
