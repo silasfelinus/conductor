@@ -1231,7 +1231,7 @@ tasks:
   - id: t-053
     milestone: m6
     title: "Gen-2 4-f: Calliope Keep"
-    status: ready
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1251,7 +1251,9 @@ tasks:
       Partial t-053: branch worker/save-the-plumber-t053-musicbox-81e45c head 9aeae8ab2c17a09dcf3efd6fe2060bdda09e35df adds Music Box Wildwater with a paused beat clock while the heroine stands still, movement-driven piston timing, phase-continuous resumption, audio/countdown alignment and persistent Pearl registration. Extends existing cadence test with actual-input tap, idle, crossing, Pearl and resume checks. CI pending. Bellows room, off-beat Gear, Calliope boss, full connected traversal/pacing, art and device acceptance remain. Return ready after verified merge.
 
       KR #7242 verified merged 546188fd3e7fc7fe6d2ef2f52c084c4f7e5d8753 from exact head 1071668f57e5cd19b99c39da306c60e5f4555c4f; all latest-head checks succeeded (optional Prettier autofix skipped), including maker-contract and branch prune. Music Box Wildwater delivered. Partial: bellows room, off-beat Gear, boss, full connected traversal/pacing, original art and devices remain.
-    updated: '2026-12-13T07:14:50Z'
+
+      KR worker/save-the-plumber-t053-bellows-a19c7e head 43059947b96639e85c1664aa73f1d8bce1d9fa7b adds the organ-loft approach door and sealed bellows service chamber with two timed steam vents, tokens and raised ledges. Localized real-input fixture exercises both vent crossings in each direction and returns without damage or course clear. Existing Music Box and tempo tests preserved. CI pending. Partial: off-beat Gear, Calliope mid-boss, connected traversal/pacing, art and device acceptance remain. Return ready after verified merge.
+    updated: '2026-12-13T07:15:37.003Z'
 
   - id: t-054
     milestone: m6
@@ -1289,7 +1291,7 @@ tasks:
   - id: t-055
     milestone: m6
     title: "Gen-2 4-castle: Clocktop Big Wheel"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1315,10 +1317,9 @@ tasks:
       KR #7244 verified merged b6796a09d59083d1ae91dabfa9c20982f029747a from exact head f3875251fca9440c428877b4a0586222daa2a538; all latest-head checks succeeded (optional Prettier autofix skipped), including maker-contract and branch prune. Partial. Duchess finale wheel and actual-input third-phase regression delivered. Remaining hub Gear, Clock Stops, connected castle clear/pacing and original art/device acceptance.
 
       KR branch worker/save-the-plumber-t055-hub-df710c head ad4f8360a94e8ce03f58e696fccf814823d03fe2 relocates the single Golden Gear from legacy approach onto a small hub ledge inside the working wheel. Adds structural uniqueness/location checks and localized ordinary-input descent from the upper dock to collect the Gear. Existing wheel ride and boss tests preserved; CI pending. Partial: Clock Stops, full connected clear/pacing, art and device acceptance remain. Return ready after verified merge.
-    updated: '2026-12-13T04:29:47.005Z'
-    owner: worker
-    claimed_by: 20261213-clocktop-hub-df710c
-    claimed_at: '2026-12-13T04:28:34.241Z'
+
+      KR #7263 merged 00d9d1af91f3286d6979b2648f6056f3cd753244 from exact head 17f2cbebdafc97719a9c1bca304290528ad32551. All latest-head checks passed, optional autofix skipped, including maker-contract and branch prune. Hub Gear and input collection witness delivered. Partial: Clock Stops, full connected castle clear/pacing and original art/device acceptance remain.
+    updated: '2026-12-13T07:15:03.791Z'
   - id: t-056
     milestone: m6
     title: "Gen-2 Clockwork Fair: world integration and acceptance"
