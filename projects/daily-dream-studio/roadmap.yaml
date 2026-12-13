@@ -122,7 +122,10 @@ tasks:
   - id: t-007
     milestone: m2
     title: "Materialize selected or direct linked catalog resources and enqueue art"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: ddstudio-t007-local-20261213-59a7cb
+    claimed_at: '2026-12-13T07:15:11.544Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-006]
@@ -140,7 +143,7 @@ tasks:
       Partial t-007 on Kind Robots worker/daily-dream-studio-t007-worker-2e9c71 (52fcbd66). Trusted admin agent creation claims, lease-bound current-owner plan with exact content key, strict completion input and provider-bound transactional materializer/replay. No external provider or generation invoked. Local creation claims still disabled pending local TextJob adapter and claim guard. CI and actual live acceptance pending; return to ready after green merge.
 
       Trusted agent creation worker #7262 merged, all 11 application workflows and janitor passed. Local TextJob creation adapter and scheduler still needed. Merge 61aed77d32698124ac5ab756b07b516a03037b1f. No live production acceptance.
-    updated: '2026-12-13T07:14:38.400Z'
+    updated: '2026-12-13T07:15:11.544Z'
   - id: t-008
     milestone: m3
     title: "Build Projects Studio shell, archive and art-forward request composer"
