@@ -1,0 +1,262 @@
+# kr-arcade t-162, Ghost Trail Gen-2 key poses round 5: the katana cut, posed from keys with no sword on his back.
+# KEYS-4 (GHOST-TRAIL-GEN2-REVIEW.yaml keys_4_review) proved Kontext removes the sword cleanly when asked to take it
+# away entirely; every "empty scabbard" edit failed. So each cut key here starts from an approved unarmed idle (right
+# 289206, left 289210, right exposed 289214, left exposed 289218) and adds exactly one katana, in his paws. Each facing
+# edits its own key; never mirrored. Two poses (ready, slash) x two seeds per source. Review: one blade only, in the
+# paws, nothing on his back, facing kept. Next: GHOST-TRAIL-GEN2-CLIPS-3 animates ready -> slash with WAN, and the
+# packer cuts a 5-frame cut atlas per facing and costume. Private.
+round: ghost-trail-gen2-keys-5
+project_slug: kr-arcade
+designer: Kind Robots Arcade
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext-poses
+  label: Flux Kontext dev (fp8), cut poses from the sword-free KEYS-4 keys
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: gt2k5-zuzu-right-cut-ready-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right cut ready (one katana raised) (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 84201
+  source_image_id: 289206
+  prompt_prose: 'Put one bare katana in his paws and coil him to strike toward the right: wide low stance, both fists wrapped
+    around the long grip held high beside his kasa, the curved steel slanting back over his shoulder, poncho hem swinging.
+    Nothing is strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces now, at
+    the same camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build,
+    the rust-brown poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief
+    and sash and the dark brown trousers. Keep the plain white background all around him with a wide white margin, his whole
+    body in view, and the same inked western comic art style.'
+- key: gt2k5-zuzu-right-cut-ready-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right cut ready (one katana raised) (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 84202
+  source_image_id: 289206
+  prompt_prose: 'Put one bare katana in his paws and coil him to strike toward the right: wide low stance, both fists wrapped
+    around the long grip held high beside his kasa, the curved steel slanting back over his shoulder, poncho hem swinging.
+    Nothing is strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces now, at
+    the same camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build,
+    the rust-brown poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief
+    and sash and the dark brown trousers. Keep the plain white background all around him with a wide white margin, his whole
+    body in view, and the same inked western comic art style.'
+- key: gt2k5-zuzu-right-cut-slash-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right cut slash (follow-through) (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 84203
+  source_image_id: 289206
+  prompt_prose: 'He has just cut toward the right with his one katana: lunging onto the forward foot, both arms flung out
+    level in front of his chest, the gleaming blade trailing a flat arc ahead of him, poncho corners flaring from the swing.
+    Nothing is strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces now, at
+    the same camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build,
+    the rust-brown poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief
+    and sash and the dark brown trousers. Keep the plain white background all around him with a wide white margin, his whole
+    body in view, and the same inked western comic art style.'
+- key: gt2k5-zuzu-right-cut-slash-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right cut slash (follow-through) (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 84204
+  source_image_id: 289206
+  prompt_prose: 'He has just cut toward the right with his one katana: lunging onto the forward foot, both arms flung out
+    level in front of his chest, the gleaming blade trailing a flat arc ahead of him, poncho corners flaring from the swing.
+    Nothing is strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces now, at
+    the same camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build,
+    the rust-brown poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief
+    and sash and the dark brown trousers. Keep the plain white background all around him with a wide white margin, his whole
+    body in view, and the same inked western comic art style.'
+- key: gt2k5-zuzu-left-cut-ready-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: left cut ready (one katana raised) (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 84205
+  source_image_id: 289210
+  prompt_prose: 'He grips one drawn katana and winds up to strike toward the left: knees bent deep, both paws locked on
+    the wrapped handle raised beside the straw brim, its long steel pointing back behind him, the poncho bunched over his
+    elbows. Nothing is strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces
+    now, at the same camera distance and scale. Keep the same koala character, the same stern face, the same short stocky
+    build, the rust-brown poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief
+    and sash and the dark brown trousers. Keep the plain white background all around him with a wide white margin, his whole
+    body in view, and the same inked western comic art style.'
+- key: gt2k5-zuzu-left-cut-ready-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: left cut ready (one katana raised) (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 84206
+  source_image_id: 289210
+  prompt_prose: 'He grips one drawn katana and winds up to strike toward the left: knees bent deep, both paws locked on
+    the wrapped handle raised beside the straw brim, its long steel pointing back behind him, the poncho bunched over his
+    elbows. Nothing is strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces
+    now, at the same camera distance and scale. Keep the same koala character, the same stern face, the same short stocky
+    build, the rust-brown poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief
+    and sash and the dark brown trousers. Keep the plain white background all around him with a wide white margin, his whole
+    body in view, and the same inked western comic art style.'
+- key: gt2k5-zuzu-left-cut-slash-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: left cut slash (follow-through) (seed 1)'
+  set: intact
+  size: 1024x1024
+  seed: 84207
+  source_image_id: 289210
+  prompt_prose: 'Finish a fierce sweeping cut toward the left with the single katana in his paws: weight thrown onto his
+    front leg, arms stretched forward at waist height, the curved edge flashing past in front of him, poncho whipping sideways.
+    Nothing is strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces now, at
+    the same camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build,
+    the rust-brown poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief
+    and sash and the dark brown trousers. Keep the plain white background all around him with a wide white margin, his whole
+    body in view, and the same inked western comic art style.'
+- key: gt2k5-zuzu-left-cut-slash-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: left cut slash (follow-through) (seed 2)'
+  set: intact
+  size: 1024x1024
+  seed: 84208
+  source_image_id: 289210
+  prompt_prose: 'Finish a fierce sweeping cut toward the left with the single katana in his paws: weight thrown onto his
+    front leg, arms stretched forward at waist height, the curved edge flashing past in front of him, poncho whipping sideways.
+    Nothing is strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces now, at
+    the same camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build,
+    the rust-brown poncho with the orange zigzag trim, the wide straw kasa with the orange band, the orange neckerchief
+    and sash and the dark brown trousers. Keep the plain white background all around him with a wide white margin, his whole
+    body in view, and the same inked western comic art style.'
+- key: gt2k5-zuzu-right-exposed-cut-ready-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right exposed cut ready (one katana raised) (seed 1)'
+  set: exposed
+  size: 1024x1024
+  seed: 84209
+  source_image_id: 289214
+  prompt_prose: 'Give him a single katana held in both grey paws, raised high near his fuzzy ear as he crouches to strike
+    toward the right, feet planted wide, the tunic sleeves pulled tight, the blade angled back over his head. Nothing is
+    strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces now, at the same
+    camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build, his bare
+    grey head and round fuzzy ears, the plain dark tunic with the crossed brown straps, the orange sash and the dark brown
+    trousers. Keep the plain white background all around him with a wide white margin, his whole body in view, and the same
+    inked western comic art style.'
+- key: gt2k5-zuzu-right-exposed-cut-ready-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right exposed cut ready (one katana raised) (seed 2)'
+  set: exposed
+  size: 1024x1024
+  seed: 84210
+  source_image_id: 289214
+  prompt_prose: 'Give him a single katana held in both grey paws, raised high near his fuzzy ear as he crouches to strike
+    toward the right, feet planted wide, the tunic sleeves pulled tight, the blade angled back over his head. Nothing is
+    strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces now, at the same
+    camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build, his bare
+    grey head and round fuzzy ears, the plain dark tunic with the crossed brown straps, the orange sash and the dark brown
+    trousers. Keep the plain white background all around him with a wide white margin, his whole body in view, and the same
+    inked western comic art style.'
+- key: gt2k5-zuzu-right-exposed-cut-slash-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right exposed cut slash (follow-through) (seed 1)'
+  set: exposed
+  size: 1024x1024
+  seed: 84211
+  source_image_id: 289214
+  prompt_prose: 'Show the follow-through of a hard horizontal cut toward the right: his one katana swept out at arm''s length
+    in front of him, bare grey arms straight, back heel lifting, the sash tails flying, tunic creased by the twist. Nothing
+    is strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces now, at the same
+    camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build, his bare
+    grey head and round fuzzy ears, the plain dark tunic with the crossed brown straps, the orange sash and the dark brown
+    trousers. Keep the plain white background all around him with a wide white margin, his whole body in view, and the same
+    inked western comic art style.'
+- key: gt2k5-zuzu-right-exposed-cut-slash-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: right exposed cut slash (follow-through) (seed 2)'
+  set: exposed
+  size: 1024x1024
+  seed: 84212
+  source_image_id: 289214
+  prompt_prose: 'Show the follow-through of a hard horizontal cut toward the right: his one katana swept out at arm''s length
+    in front of him, bare grey arms straight, back heel lifting, the sash tails flying, tunic creased by the twist. Nothing
+    is strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces now, at the same
+    camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build, his bare
+    grey head and round fuzzy ears, the plain dark tunic with the crossed brown straps, the orange sash and the dark brown
+    trousers. Keep the plain white background all around him with a wide white margin, his whole body in view, and the same
+    inked western comic art style.'
+- key: gt2k5-zuzu-left-exposed-cut-ready-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: left exposed cut ready (one katana raised) (seed 1)'
+  set: exposed
+  size: 1024x1024
+  seed: 84213
+  source_image_id: 289218
+  prompt_prose: 'Place one unsheathed katana in his grey paws as he braces to strike toward the left: deep crouch, hilt
+    lifted high next to his round ear, the curved blade reaching back past his shoulder, the orange sash tight around his
+    waist. Nothing is strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces
+    now, at the same camera distance and scale. Keep the same koala character, the same stern face, the same short stocky
+    build, his bare grey head and round fuzzy ears, the plain dark tunic with the crossed brown straps, the orange sash
+    and the dark brown trousers. Keep the plain white background all around him with a wide white margin, his whole body
+    in view, and the same inked western comic art style.'
+- key: gt2k5-zuzu-left-exposed-cut-ready-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: left exposed cut ready (one katana raised) (seed 2)'
+  set: exposed
+  size: 1024x1024
+  seed: 84214
+  source_image_id: 289218
+  prompt_prose: 'Place one unsheathed katana in his grey paws as he braces to strike toward the left: deep crouch, hilt
+    lifted high next to his round ear, the curved blade reaching back past his shoulder, the orange sash tight around his
+    waist. Nothing is strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces
+    now, at the same camera distance and scale. Keep the same koala character, the same stern face, the same short stocky
+    build, his bare grey head and round fuzzy ears, the plain dark tunic with the crossed brown straps, the orange sash
+    and the dark brown trousers. Keep the plain white background all around him with a wide white margin, his whole body
+    in view, and the same inked western comic art style.'
+- key: gt2k5-zuzu-left-exposed-cut-slash-1
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: left exposed cut slash (follow-through) (seed 1)'
+  set: exposed
+  size: 1024x1024
+  seed: 84215
+  source_image_id: 289218
+  prompt_prose: 'Catch the instant after a swift cut toward the left: his single blade carried level and far out ahead,
+    both bare arms extended, front knee bent hard, the sash ends streaming behind him and his round ears pinned back. Nothing
+    is strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces now, at the same
+    camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build, his bare
+    grey head and round fuzzy ears, the plain dark tunic with the crossed brown straps, the orange sash and the dark brown
+    trousers. Keep the plain white background all around him with a wide white margin, his whole body in view, and the same
+    inked western comic art style.'
+- key: gt2k5-zuzu-left-exposed-cut-slash-2
+  entity: zuzu-pose
+  lane: kontext-poses
+  title: 'Zuzu key pose: left exposed cut slash (follow-through) (seed 2)'
+  set: exposed
+  size: 1024x1024
+  seed: 84216
+  source_image_id: 289218
+  prompt_prose: 'Catch the instant after a swift cut toward the left: his single blade carried level and far out ahead,
+    both bare arms extended, front knee bent hard, the sash ends streaming behind him and his round ears pinned back. Nothing
+    is strapped to his back: the only sword is the one in his paws. Keep him facing the same way he faces now, at the same
+    camera distance and scale. Keep the same koala character, the same stern face, the same short stocky build, his bare
+    grey head and round fuzzy ears, the plain dark tunic with the crossed brown straps, the orange sash and the dark brown
+    trousers. Keep the plain white background all around him with a wide white margin, his whole body in view, and the same
+    inked western comic art style.'
