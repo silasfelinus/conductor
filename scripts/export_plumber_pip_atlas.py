@@ -1,7 +1,9 @@
-"""Build a private review atlas from Pip's reviewed WAN motion clips.
+"""Build a private review atlas from a heroine's reviewed WAN motion clips.
 
 Place the original animated WebPs in INPUT as <ArtImage id>.webp.
-Run: python scripts/export_plumber_pip_atlas.py INPUT NEW_OUTPUT
+Run: python scripts/export_plumber_pip_atlas.py INPUT NEW_OUTPUT [--heroine NAME]
+The heroine defaults to Pip; HEROINES lists every pinned roster atlas and the
+output is <heroine>-motion.{webp,json}.
 No network, credentials, source changes or media-share writes. The output is
 a candidate for visual review, not a shipped game asset.
 
@@ -15,6 +17,14 @@ review, 2026-12-07 PT, tightened in the 2026-12-10 PT atlas frame review: skid
 287808 keeps frames 6-16 (frame 5 is an upright pose that pops against the lean)
 and hurt 287809 keeps frames 8-16 (the dazed sit-down in 15-16 reads smaller,
 but dropping it would fall under the 500 ms animated-source floor). Trims apply to decoded source frames before 16 fps sampling.
+
+Marisol and Tala pins come from the 2026-12-13 PT frame review of
+GEN2-MARISOL-MOTION-1 and GEN2-TALA-MOTION-1 (verdicts per cell in those
+ledgers). Only KEEP clips are pinned: Marisol hurt 289088 and Tala hurt 289095
+keep frames 3-16 (0-2 are unchanged idle) and Tala skid 289094 keeps frames
+2-12 (frame 0 off-style, 1 smeared, 13-16 ghosting). Their run and climb clips
+are absent until the GEN2-*-MOTION-2 replacements pass review, so the runtime
+falls back to painted art for those states.
 """
 
 from __future__ import annotations
@@ -31,7 +41,7 @@ FPS = 16
 CELL = 160
 COLS = 12
 PIVOT = (80, 152)
-CLIPS = {
+PIP_CLIPS = {
     "idle": (279510,),
     "run": (279511, 279512),
     "jump": (279513,),
@@ -42,10 +52,36 @@ CLIPS = {
 }
 LOOPING = {"idle", "run", "climb"}
 # Reviewed inclusive source-frame ranges; sources not listed are used whole.
-SOURCE_FRAMES = {
+PIP_SOURCE_FRAMES = {
     287808: (6, 16),
     287809: (8, 16),
 }
+HEROINES = {
+    "pip": {"clips": PIP_CLIPS, "source_frames": PIP_SOURCE_FRAMES},
+    "marisol": {
+        "clips": {
+            "idle": (288830,),
+            "jump": (289085,),
+            "landing": (289086,),
+            "skid": (289087,),
+            "hurt": (289088,),
+        },
+        "source_frames": {289088: (3, 16)},
+    },
+    "tala": {
+        "clips": {
+            "idle": (289089,),
+            "jump": (289090,),
+            "landing": (289091,),
+            "skid": (289094,),
+            "hurt": (289095,),
+        },
+        "source_frames": {289094: (2, 12), 289095: (3, 16)},
+    },
+}
+# Pip aliases kept for existing callers and tests.
+CLIPS = PIP_CLIPS
+SOURCE_FRAMES = PIP_SOURCE_FRAMES
 
 
 def matte(frame: Image.Image) -> Image.Image:
@@ -146,21 +182,26 @@ def export(
     output_dir: Path,
     omit: tuple[str, ...] = (),
     reviewed: str | None = None,
+    heroine: str = "pip",
 ) -> dict:
+    if heroine not in HEROINES:
+        raise ValueError(f"Unknown heroine {heroine!r}; pinned: {sorted(HEROINES)}")
+    clip_ids = HEROINES[heroine]["clips"]
+    source_frames = HEROINES[heroine]["source_frames"]
     if output_dir.exists():
         raise FileExistsError("Use a new output directory; never overwrite a review")
-    unknown = set(omit) - set(CLIPS)
-    if unknown or set(omit) >= set(CLIPS) or "idle" in omit:
+    unknown = set(omit) - set(clip_ids)
+    if unknown or set(omit) >= set(clip_ids) or "idle" in omit:
         raise ValueError(f"Cannot omit {sorted(omit)}; idle and one clip are required")
     cells = []
     clips = {}
-    for name, ids in CLIPS.items():
+    for name, ids in clip_ids.items():
         if name in omit:
             continue
         first = len(cells)
         for image_id in ids:
             cells.extend(
-                sample_clip(input_dir / f"{image_id}.webp", SOURCE_FRAMES.get(image_id))
+                sample_clip(input_dir / f"{image_id}.webp", source_frames.get(image_id))
             )
         clips[name] = {
             "first": first,
@@ -170,16 +211,18 @@ def export(
             "sourceImageIds": list(ids),
         }
         trims = {
-            str(image_id): list(SOURCE_FRAMES[image_id])
+            str(image_id): list(source_frames[image_id])
             for image_id in ids
-            if image_id in SOURCE_FRAMES
+            if image_id in source_frames
         }
         if trims:
             clips[name]["sourceFrames"] = trims
     atlas = pack_frames(cells)
+    asset = f"{heroine}-motion"
     manifest = {
         "status": "reviewed" if reviewed else "unreviewed",
-        "asset": "pip-motion.webp",
+        "heroine": heroine,
+        "asset": f"{asset}.webp",
         "cell": CELL,
         "cols": COLS,
         "rows": atlas.height // CELL,
@@ -189,8 +232,8 @@ def export(
     if reviewed:
         manifest["review"] = {"note": reviewed, "omitted": sorted(omit)}
     output_dir.mkdir(parents=True, exist_ok=False)
-    atlas.save(output_dir / "pip-motion.webp", "WEBP", lossless=True)
-    (output_dir / "pip-motion.json").write_text(
+    atlas.save(output_dir / f"{asset}.webp", "WEBP", lossless=True)
+    (output_dir / f"{asset}.json").write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
     )
     return manifest
@@ -200,13 +243,24 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--omit", action="append", default=[], choices=sorted(CLIPS))
+    parser.add_argument("--heroine", default="pip", choices=sorted(HEROINES))
+    parser.add_argument(
+        "--omit",
+        action="append",
+        default=[],
+        choices=sorted({name for h in HEROINES.values() for name in h["clips"]}),
+    )
     parser.add_argument(
         "--reviewed", help="Reviewer and note; marks the manifest reviewed"
     )
     args = parser.parse_args()
-    result = export(args.input, args.output, tuple(args.omit), args.reviewed)
-    print(f"{result['status'].title()} Pip atlas: {result['rows']} atlas rows")
+    result = export(
+        args.input, args.output, tuple(args.omit), args.reviewed, args.heroine
+    )
+    print(
+        f"{result['status'].title()} {args.heroine.title()} atlas: "
+        f"{result['rows']} atlas rows"
+    )
     return 0
 
 

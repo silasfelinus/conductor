@@ -1,13 +1,13 @@
 # Roadmap Audit
 
-Generated: `2026-12-13T04:38:27.365782+00:00`
+Generated: `2026-12-13T12:52:06.427777+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
 - **106** roadmaps, **4** active + **23** playtest + **15** continuous projects, **3657** tasks
-- **159 ready**, **126 waiting**, **29 needs-human**, **3 claimed/review**, **3156 done**
+- **160 ready**, **121 waiting**, **29 needs-human**, **3 claimed/review**, **3160 done**
 - Findings: **0 errors**, **15 warnings**, **135 informational**
 
 ## Project inventory
@@ -53,8 +53,8 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 37 | `scene-animator` | finished | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 38 | `text-generation` | finished | software | 0 | 0 | 0 | 0 | 22 / 22 |
 | 39 | `serendipity` | playtest | software | 0 | 0 | 0 | 0 | 11 / 11 |
-| 40 | `daily-dream-studio` | active | software | 0 | 4 | 0 | 2 | 7 / 13 |
-| 41 | `holodeck` | active | software | 2 | 22 | 0 | 0 | 0 / 24 |
+| 40 | `daily-dream-studio` | active | software | 2 | 1 | 0 | 1 | 9 / 13 |
+| 41 | `holodeck` | active | software | 2 | 20 | 0 | 1 | 1 / 24 |
 | 42 | `kindrobots-unraid` | paused | software | 1 | 6 | 2 | 0 | 14 / 23 |
 | 43 | `lora-ingestion` | finished | infrastructure | 1 | 0 | 0 | 0 | 16 / 17 |
 | 44 | `conductor` | finished | software | 1 | 0 | 0 | 0 | 222 / 223 |
@@ -100,7 +100,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | — | `ecosystem-map` | finished | software | 0 | 0 | 0 | 0 | 8 / 8 |
 | — | `engagement` | finished | software | 0 | 0 | 0 | 0 | 3 / 3 |
 | — | `every-villain-tactics` | retired | software | 0 | 0 | 0 | 0 | 34 / 67 |
-| — | `global-ui` | finished | software | 5 | 0 | 0 | 0 | 27 / 32 |
+| — | `global-ui` | finished | software | 4 | 0 | 0 | 0 | 28 / 32 |
 | — | `humboldt-impropriety-calendar` | retired | brainstorm | 0 | 0 | 0 | 0 | 0 / 6 |
 | — | `humboldt-scoop` | finished | software | 0 | 0 | 0 | 0 | 8 / 8 |
 | — | `kapowarr` | finished | software | 0 | 0 | 0 | 0 | 71 / 71 |
@@ -181,7 +181,7 @@ _None._
 - **APPROVAL_WITHOUT_GATE** — `game-of-captains` / `t-016`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `game-of-captains` / `t-018`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `game-of-captains` / `t-019`: approved_by_human is set on a task that is not human-gated.
-- **INACTIVE_PROJECT_HAS_READY_TASKS** — `global-ui`: Inactive project retains 5 ready task(s); harmless but misleading in generated status.
+- **INACTIVE_PROJECT_HAS_READY_TASKS** — `global-ui`: Inactive project retains 4 ready task(s); harmless but misleading in generated status.
 - **INACTIVE_PROJECT_HAS_READY_TASKS** — `humboldt-scoop-cms`: Inactive project retains 1 ready task(s); harmless but misleading in generated status.
 - **NEEDS_HUMAN_NOTE_FORMAT** — `humboldt-scoop-cms` / `t-042`: needs-human note does not use the AGENTS.md FOR SILAS action format.
 - **APPROVAL_WITHOUT_GATE** — `humboldt-scoop-cms` / `t-045`: approved_by_human is set on a task that is not human-gated.
