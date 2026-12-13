@@ -194,6 +194,7 @@ module.exports = {
         // Shared GPU text scheduler (text-generation t-017/t-021). Off unless
         // the owner sets KR_TEXT_JOBS_ENABLED=1; empty keeps the relay art-only.
         KR_TEXT_JOBS_ENABLED: process.env.KR_TEXT_JOBS_ENABLED || '',
+        KR_TEXT_POLL_SECONDS: process.env.KR_TEXT_POLL_SECONDS || '1',
         KR_DREAM_LOCAL_PITCH_ENABLED: process.env.KR_DREAM_LOCAL_PITCH_ENABLED || '',
         // Reuse the running ComfyUI's input directory: no second worker,
         // API token, or daemon is required for VACE motion pilots.

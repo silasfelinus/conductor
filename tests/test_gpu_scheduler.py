@@ -94,7 +94,7 @@ def test_env_flag_policy_clamps_and_rollback():
     assert gs.enabled_from_env({"KR_TEXT_JOBS_ENABLED": "1"}) is True
     p = gs.Policy.from_env({"KR_TEXT_BATCH_MAX_JOBS": "999", "KR_TEXT_POLL_SECONDS": "x",
                             "KR_TEXT_ESCALATE_SECONDS": "1"})
-    assert (p.batch_max_jobs, p.poll_s, p.escalate_s) == (50, 15, 30)
+    assert (p.batch_max_jobs, p.poll_s, p.escalate_s) == (50, 1, 30)
     assert gs.build_from_env(agent_id="box", base_url="https://kindrobots.org", token="t",
                              log=print, env={}) is None
 
@@ -467,3 +467,36 @@ def test_dream_tick_not_called_without_inventory_or_while_quarantined(tmp_path):
     clock.sleep(100)
     assert scheduler.turn(True) == "hold"
     assert not ticks
+
+
+def test_interactive_poll_default_and_bounds():
+    assert gs.Policy().poll_s == gs.Policy.from_env({}).poll_s == 1
+    assert gs.Policy.from_env({"KR_TEXT_POLL_SECONDS": "0"}).poll_s == 1
+    assert gs.Policy.from_env({"KR_TEXT_POLL_SECONDS": "5"}).poll_s == 5
+    assert gs.Policy.from_env({"KR_TEXT_POLL_SECONDS": "999"}).poll_s == 600
+
+
+def test_new_job_seen_at_next_second_boundary(tmp_path):
+    scheduler, api, clock, _ = make(tmp_path)
+    assert scheduler.turn(True) == "art"
+    api.jobs.extend(jobs(1, deadline=2))
+    clock.t += 0.5
+    assert scheduler.turn(True) == "art"
+    assert "claim" not in api.calls
+    clock.t += 0.5
+    assert scheduler.turn(True) == "text"
+    assert "complete" in api.calls
+
+
+def test_fast_summary_does_not_accelerate_dream_reconciliation(tmp_path):
+    scheduler, api, clock, _ = make(tmp_path)
+    ticks = []
+    scheduler.dream_tick = ticks.append
+    assert scheduler.turn(True) == "art"
+    clock.t += 1
+    assert scheduler.turn(True) == "art"
+    assert api.calls.count("summary") == 2
+    assert len(ticks) == 1
+    clock.t += 14
+    assert scheduler.turn(True) == "art"
+    assert len(ticks) == 2
