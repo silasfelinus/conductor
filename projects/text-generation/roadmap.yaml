@@ -440,7 +440,7 @@ tasks:
 - id: t-021
   milestone: m6
   title: Verify mixed-load reliability and complete operational handoff
-  status: needs-human
+  status: done
   passes: 0
   stakes: reversible
   gate_human: true
@@ -453,9 +453,11 @@ tasks:
     Sustained mixed workload including restarts, lost completion, timeouts, malformed output, duplicate prevention and no GPU contention; compare art baseline and report latency/throughput; verify admin UI and local-only/privacy policy. No production deployment or external publication without required approval.
   claimed_by: session_01L5NKxb5dU3BVFDdJ86bj64
   claimed_at: '2026-12-12T14:06:45Z'
-  updated: '2026-12-12T14:39:01+00:00'
-  soft_gate: false
-  note: 'Agent-owned scope is verified. Local mixed drill (real routes, scheduler, executor and GpuLease): 24/24 DONE, 0 lease overlaps, urgent 4/4 met. Fault drill: 15/15 after kind_robots#7214 (paused-lane reaper fix). Owner gate: activating live inference is the owner''s call. On Ferngrotto, set KR_TEXT_JOBS_ENABLED=1, restart kr-relay (projects/text-generation/GPU-SCHEDULER.md, Activation), then run ops/home-server/TextGen-5-MixedLoad.ps1 -RestartRelay. Done when the t021-mixed receipt passes; it carries the art-baseline comparison and the latency/throughput that only the real GPU can measure (projects/text-generation/MIXED-LOAD.md). Gate rechecked 2026-12-12: genuine physical-access gate; the activation is an owner-run host change on Ferngrotto (GPU-SCHEDULER.md Activation, owner step) with no agent-reachable path.'
+  updated: '2026-12-13T00:23:03.000Z'
+  note: |-
+    Agent-owned scope is verified. Local mixed drill (real routes, scheduler, executor and GpuLease): 24/24 DONE, 0 lease overlaps, urgent 4/4 met. Fault drill: 15/15 after kind_robots#7214 (paused-lane reaper fix). Owner gate: activating live inference is the owner's call. On Ferngrotto, set KR_TEXT_JOBS_ENABLED=1, restart kr-relay (projects/text-generation/GPU-SCHEDULER.md, Activation), then run ops/home-server/TextGen-5-MixedLoad.ps1 -RestartRelay. Done when the t021-mixed receipt passes; it carries the art-baseline comparison and the latency/throughput that only the real GPU can measure (projects/text-generation/MIXED-LOAD.md). Gate rechecked 2026-12-12: genuine physical-access gate; the activation is an owner-run host change on Ferngrotto (GPU-SCHEDULER.md Activation, owner step) with no agent-reachable path.
+
+    Ferngrotto owner run 20261212T233235Z (TextGen-5-MixedLoad.ps1 -RestartRelay) after conductor#8761 (cold-load budget, art-receipt collector, duration metric, drill cases) and kind_robots#7231 (a worker poll releases its own abandoned lease; production e0389350 includes it). All 9 checks true: ollama loopback only, unauthenticated read refused, duplicate key returns same job, cancelled job never ran, all jobs terminal, all DONE on a local provider and worker, urgent deadlines met, relay restart recovered, no GPU quarantine. Text: 12/12 DONE; every 8B job on attempt 1; the 4B job interrupted by the relay restart recovered on attempt 2 within deadline; tokens/s median qwen3:4b 84.6, qwen3:8b 42.2 (was 6.3). Art: baseline 8.0 deliveries/h (2 relay deliveries, 3 engine completions in 15 min); mixed window 0.0 because the art queue was empty, not blocked: GPU in the art state 111 of 118 polls, ComfyUI 0 running samples, relay logged "text batch (art idle)" at 3:50:20 PM after the restart, and art jobs 82908-82923 rendered across the earlier relay restart. Art-under-load throughput was therefore not exercised on the host; the local drill covers it (96 art renders during text load, no overlapping GPU lease holds; 23/23 checks). First receipt 20261212T200734Z failed (urgent 8B FAILED after the restart, 8B cold-load timeouts, art counted 0); all three causes fixed and recorded in MIXED-LOAD.md. Admin UI (t-018/t-022) and local-only policy verified; no publication.
 - id: t-022
   milestone: m6
   title: Admin Text Manager front end
