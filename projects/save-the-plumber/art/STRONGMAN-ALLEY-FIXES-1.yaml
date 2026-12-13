@@ -1,0 +1,41 @@
+# t-049 Strongman Alley fixes: replacements for two REJECTed props from STRONGMAN-ALLEY.yaml
+# (agent review of actual cabinet captures, kind_robots run 49107785590 artifact 16674025219).
+# The runtime keyer removes only border-connected magenta, so each silhouette must be one solid
+# closed shape with no openings, gaps or holes that could trap chroma background.
+# Bell, puck, pad and plank stay code-drawn. All images are private candidates; review before delivery.
+round: save-the-plumber-strongman-alley-fixes-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: strongman-striker-mast-fix1
+  entity: prop
+  title: Strongman high-striker mast (solid shaft, no bell)
+  size: 512x1024
+  seed: 83571
+  negative: text, letters, logo, watermark, interface, characters, people, cropped object, photorealism, duplicate
+    objects, cast shadow, bell, chime, hanging ornaments, rope, gaps, holes, openings, lattice, scaffold, ladder
+  prompt_prose: Isolated straight vertical carnival high-striker mast, strict side elevation, one solid continuous
+    red lacquered timber shaft with brass bands and a small brass cap at the top, a single closed silhouette with
+    no openings or gaps. Whole mast centered with padding on flat vivid magenta chroma-key background. No bell
+    and nothing hanging from it; the game draws the bell, striker and pad.
+- key: strongman-seesaw-pivot-fix1
+  entity: prop
+  title: Strongman seesaw pivot (solid block, no openings)
+  size: 512x512
+  seed: 83572
+  negative: text, letters, logo, watermark, interface, characters, people, cropped object, photorealism, duplicate
+    objects, cast shadow, open frame, a-frame, legs, gaps, holes, openings, lattice, truss, plank
+  prompt_prose: Isolated squat solid wedge-shaped seesaw support, strict side elevation, one filled block of
+    painted timber with brass rivets and a rounded brass pivot cap on top, level base, a single closed silhouette
+    with no openings, gaps or see-through areas. Original painted storybook carnival engineering, large readable
+    shapes, centered with padding on flat vivid magenta chroma-key background. No plank or moving parts.
