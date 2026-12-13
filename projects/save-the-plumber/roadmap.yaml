@@ -1095,7 +1095,7 @@ tasks:
   - id: t-051
     milestone: m6
     title: "Gen-2 4-h: Mirror Ticket Hall"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1135,7 +1135,24 @@ tasks:
       Partial t-051: conductor#8784 stages projects/save-the-plumber/art/MIRROR-TICKET-HALL.yaml, six private auto-submit Krea 2 requests (seeds 83591-83596): symmetric reflection chamber backdrop, ticket-window booth, cracked floor-mirror panel, hall-of-mirrors gallery loop backdrop, standing mirror prop and Hall of Two pressure plate. Stage 4-3 keeps its existing Gen-1 plate and World 4 tiles; mirrored collision, six-turn logic, exit, twin, plates, portals and break remain code-owned. Changed-art live preflight 6/6 passed. No job IDs or visual approval claimed. Remaining: render review, Kind Robots slot wiring, delivery, connected clear/pacing and device evidence.
 
       Partial t-051 (art wiring). Agent frame review of the six DONE MIRROR-TICKET-HALL renders recorded in art/MIRROR-TICKET-HALL.yaml: KEEP chamber 83632/289285, floor panel 83634/289287 (no painted fractures; crack stays code-drawn), gallery loop 83635/289288, standing mirror 83636/289289 (sealed scrollwork keyed with pocketArea 12); REJECT ticket booth 83633/289286 (light-magenta enclosed window survives keying) and Hall of Two plate 83637/289290 (magenta spill under plinth, photoreal). Kind Robots #7289 squash-merged 609ff65c5ef08e9027f6efe13fc040103ad219b2 via auto-merge from head 1742d88c686e49a8c8a58919c4f0da11b8b6bd8b; required checks green (TypeScript, Contract verifiers, shards 1-4, Changed-file Prettier, cabinet-viewport, layout-contract, verify). Pins the four keepers as opt-in MIRROR_HALL_DELIVERY_CANDIDATES; stage 4-3 draws chamber behind the final hall, gallery inside the sealed loop, standing mirror at both turn points and the panel under the code-drawn crack, with code-drawn fallbacks. Local Chromium cabinet captures with the real originals at 390x844 and 1440x900 drew all three scenes with no page errors (fixture, not production or physical devices). No production writes. Remaining: booth and plate rerenders if wanted, owner-approved curated media install, trusted-main cabinet/installed evidence, connected clear and pacing. Stray branch worker/save-the-plumber-t051-mirror-art-k7q2 (same commit) could not be deleted from this session (proxy 403); branch janitor may remove it.
-    updated: '2026-12-13T22:15:00+00:00'
+
+      Done t-051. Final pieces: (1) curated install of the four reviewed keepers
+      mirrorReflectionHall, mirrorCrackedFloor, mirrorGalleryLoop and mirrorStandingFrame
+      (jobs 83632/83634/83635/83636, images 289285/289287/289288/289289) via art-deliver
+      curated write under the owner's standing approval; every written URL matched its source
+      SHA-256 live. (2) KR #7292 squash-merged 776f3643: the 16-booth Reflection Arcade before
+      the hall, plus a connected clear from map node 4-h (predictive pilot through approach
+      and arcade, ordinary input for six ticket turns and the reflected exit) at 122.78 s with
+      0 deaths, inside the 115-205 s band. (3) KR #7293 squash-merged 450e25a1: save-plumber-
+      mirror-cabinet workflow. Trusted-main run 49168089297 succeeded: it fetched the four
+      pinned originals, drew them at 390/768/1440 in Chromium, audited installed media against
+      the pinned receipts, then drew the installed art at all three widths. Every authored
+      beat is delivered and verified by real-input regression: reflection exit logic, ticket-
+      window mid, hall-of-mirrors loop, cracked-mirror Bypass Valve, Hall of Two
+      Wildwater/Pearl, six-turn Test. The ticket booth and Hall of Two plate stay code-drawn
+      per the REJECT verdicts; rerenders were optional.
+    updated: '2026-12-13T22:01:12Z'
+    implementation_pr: 'silasfelinus/kind_robots#7293'
   - id: t-052
     milestone: m6
     title: "Gen-2 4-c: Cobalt Chapel"
