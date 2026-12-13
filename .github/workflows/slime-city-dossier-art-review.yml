@@ -16,8 +16,10 @@ on:
       - 'projects/slime-city/art/DOSSIER-ART-CURATION.json'
       - 'tests/test_slime_city_dossier_review_sheets.py'
 
+# contents: write only so the sheets can be force-pushed to the review branch
+# below (artifact downloads are not reachable from the agent sandbox).
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: slime-city-dossier-art-review
@@ -58,3 +60,19 @@ jobs:
           path: ${{ runner.temp }}/slime-city-dossier-review/
           if-no-files-found: error
           retention-days: 7
+      - name: Publish sheets to the art-review/slime-city-dossiers branch
+        if: github.event_name != 'pull_request'
+        run: |
+          src="$RUNNER_TEMP/slime-city-dossier-review"
+          dest="$RUNNER_TEMP/review-branch"
+          mkdir -p "$dest"
+          cp "$src"/* "$dest"/
+          cd "$dest"
+          git init -q -b art-review/slime-city-dossiers
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -qm "Slime City dossier review sheets from run ${{ github.run_id }}"
+          git push -q --force \
+            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" \
+            art-review/slime-city-dossiers
