@@ -122,7 +122,10 @@ tasks:
   - id: t-007
     milestone: m2
     title: "Materialize selected or direct linked catalog resources and enqueue art"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: ddstudio-t007-worker-20261213-2e9c71
+    claimed_at: '2026-12-13T04:22:40.184Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-006]
@@ -136,7 +139,7 @@ tasks:
       Partial t-007, Kind Robots worker/daily-dream-studio-t007-delivery-7c3b92 aa1e6e3f. Post-completion callback and owner-scoped reconcile endpoint check frozen receipt, current catalog scope and exact destination, attach through existing entity art completion path without overwriting an intervening primary. Parent settles only after all outputs settle; explicit failed render retry resets existing receipt without recreating resources, preserves successful siblings, and rejects generic reenqueue override. Regression tests included; CI and live DB acceptance pending. Agent/local creation completion routes remain disabled until wired. No live generation or production writes.
 
       Kind Robots #7254 merged as 1fc2b162c789aeaf4691211afed54e93f45aa125; all 13 application workflows and branch janitor passed. Owner-scoped delivery reconciliation, exact receipt/target validation, append-safe attachment and render retry are on main. Creation worker routes and provider completion remain; return to ready.
-    updated: '2026-12-13T04:22:07.557Z'
+    updated: '2026-12-13T04:22:40.184Z'
   - id: t-008
     milestone: m3
     title: "Build Projects Studio shell, archive and art-forward request composer"
