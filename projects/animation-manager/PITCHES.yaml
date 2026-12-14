@@ -3243,3 +3243,18 @@ pitches:
         verification:
           - headless Chromium harness render at 1280x800 and 390x844 with hover, sky and sand clicks plus a reduced-motion still frame, no page errors
           - standalone strict tsc (noUncheckedIndexedAccess, noUnused*) and prettier clean; registered in stores/animationCatalog.ts; 11 checks green and 1 skipped on head ef5f74c3
+  - id: meerkat-mob-sunrise
+    title: Meerkat Mob Sunrise
+    status: shipped
+    priority: 105
+    surprise: A time-lapse Kalahari day on red sand; at dawn meerkats pop out of their burrow mounds to sunbathe, then forage tails-up, dig and kick sand while pups tumble together, a rotating sentinel stands guard on a termite mound and weaver birds fly to their acacia nest; a passing hawk's shadow sets off the alarm and the whole mob dives underground, peeking back out once the sky is clear, and at dusk they head home under the stars; hover makes nearby meerkats stand and stare (too close and they dive), click a burrow to pop meerkats out, a meerkat to make it peep, the sand to drop a beetle for the nearest forager, or the sky to send a hawk over.
+    builds:
+      - version: 1
+        status: shipped
+        component: components/screenfx/meerkat-mob-sunrise.vue
+        pull_request: silasfelinus/kind_robots#7346
+        merge_sha: 'fd493d6'
+        released_at: '2026-12-14T14:00:00Z'
+        verification:
+          - headless Chromium harness render at 1280x800 and 390x844 with hover, sand, burrow and sky (hawk) clicks plus a reduced-motion still frame, no page errors
+          - standalone strict tsc (noUncheckedIndexedAccess, noUnused*) and prettier clean; registered in stores/animationCatalog.ts; 11 checks green and 1 skipped on head 8762fc93
