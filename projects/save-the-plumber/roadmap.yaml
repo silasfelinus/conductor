@@ -1345,7 +1345,7 @@ tasks:
   - id: t-068
     milestone: m6
     title: "Gen-2 6-h: Hall of Hums"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1360,7 +1360,35 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '2026-12-14T07:53:25Z'
+
+      Closed 2026-12-14 PT. Course (#7336, merged c5e7397d): Hush House at 6-h reusing the
+      house rooms; each door hums a pitch (DO/RE/MI/SOL/LA with its own colour and cue) and
+      the exit is the door matching the chipped haunt's note while a plain haunt sings a
+      decoy; upright walking or hard landings wake the wallpaper shades on that quiet floor,
+      crouch-walking stays silent; Organ Alcove mid checkpoint with a pipe climb to the loft;
+      sealed Whispering Gallery sub with the Gear behind a storm vent; secret: the Listening
+      Room's no-echo wall opens to the Bypass Valve with a Bottled Storm gust (wired like 3-3
+      to sky-2; sky-4 itself is t-092); Hush Breaks Wildwater wakes every haunt and shade into
+      a chase to the Pearl in the loft; Test: the Score Room sings LA-DO-MI and the next two
+      rooms must be answered from memory while a shade stalks her. New cues all 0.5 s or less.
+      verifyCabinetSavePlumberHallOfHums (maker-contract): connected first clear from the map
+      154.73 s, 0 deaths, 0 shade wakes, road to 6-3 opens; secret route 91.27 s, 0 deaths;
+      respawn at the Organ Alcove; Test witness with a wrong door returning to the Score Room;
+      Hush Breaks to the Pearl 5.93 s, 0 hits. Original art (ledger HALL-OF-HUMS, conductor
+      #8862: 4 KEEP, 1 REJECT): gallery backdrop across the hall rooms (darker in the
+      whispering gallery), organ alcove behind the loft and mid checkpoint, humming door with
+      code-drawn pitch tint and rings on top, teacup haunt for all haunts with a drawn chip
+      and CHIPPED label on the true singer; the wallpaper shade render 289692 was faceless and
+      is not installed (shade stays code-drawn). Wiring #7343 (dc46d959); delivered
+      props/hall-of-hums-{gallery,organ-alcove,door,haunt}.webp, live SHA MATCH each; cabinet
+      audit save-plumber-hall-of-hums-cabinet run 49256869745 green at 390/768/1440 widths.
+      Browser/deterministic evidence, not physical-device play. Pre-existing nit: on the
+      lowest door the DO note label overlaps the down-door hint.
+    updated: '2026-12-14T09:45:00Z'
+    owner: null
+    claimed_by: null
+    claimed_at: null
+    implementation_pr: 'silasfelinus/kind_robots#7343'
   - id: t-069
     milestone: m6
     title: "Gen-2 6-3: Echo Sluice"
