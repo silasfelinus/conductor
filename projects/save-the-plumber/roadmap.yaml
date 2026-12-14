@@ -1338,40 +1338,17 @@ tasks:
   - id: t-069
     milestone: m6
     title: "Gen-2 6-3: Echo Sluice"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 6-3; extend Gen-1 spine 6-3 without confusing it with node ID 6-3.
-      6-3 Echo Sluice (level, Gen-1 6-3, water, 5 min). Subvert noise: gates open to sound (pound, Ballast landing, Bottled Storm), but noise wakes puddle mimics. Mid: the sluice control. Sub: a flooded gallery for the Tidecoat. Secret: the Gear is behind the quietest gate, opened by a single dropped crate. Wildwater, "Sound Made Solid": her footsteps leave solid ring-waves she can stand on. Test: a noise-gate sequence over open water.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 6-3; extend Gen-1 spine 6-3 without confusing it with node ID 6-3. 6-3 Echo Sluice (level, Gen-1 6-3, water, 5 min). Subvert noise: gates open to sound (pound, Ballast landing, Bottled Storm), but noise wakes puddle mimics. Mid: the sluice control. Sub: a flooded gallery for the Tidecoat. Secret: the Gear is behind the quietest gate, opened by a single dropped crate. Wildwater, "Sound Made Solid": her footsteps leave solid ring-waves she can stand on. Test: a noise-gate sequence over open water. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
+      2026-12-14 PT handoff: kind_robots#7338 is a DRAFT on worker/save-the-plumber-t069-fd1c (head 7614a51f, main merged at 39e12e6b), not merged, auto-merge off. It extends Gen-1 6-3 in place (splice at col 286, 1358 cols): yard, lock steps, culvert, spill locks, bell chain, bell tower, long shot, aqueduct, cistern, loft, marsh, drain shafts, Wildwater bay, Test; normal exit to 6-f. Noise gates lift on a Ballast landing, Bottled Storm gust or Tala's pound and wake nearby puddle mimics. Mid: sluice control checkpoint. Sub: Tidecoat flooded gallery. Secret: Gear behind the hush gate (one dropped crate, loud noise shuts it). Wildwater Sound Made Solid: landings leave solid ring-waves that climb to the Pearl. Test: noise-gate sequence over open water. verifyCabinetSavePlumberEchoSluice (in maker-contract): connected first clear from the map 162.87 s, 0 deaths, two heroines, plus every secret/respawn/return replay; passes after the main merge. Gears test updated for noise/hush gates. Remaining: run the shared suites (Preview, Overworld, Maker, MovementReplay, Art, Audio, CampaignSegment, Glowpipe, SilicaSteps, ScalePlates, CarryLantern, Springfruit share sluice/crate/gust code) plus a 6-3 Levels autopilot check and Gears --secret-exits-only; mark #7338 ready, enable auto-merge, see CI green; art ledger ECHO-SLUICE.yaml (seeds 83841-83845) not started; then render review, wiring, delivery and close.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-
-      2026-12-14 PT handoff: kind_robots#7338 is a DRAFT on worker/save-the-plumber-t069-fd1c
-      (head 7614a51f, main merged at 39e12e6b), not merged, auto-merge off. It extends Gen-1
-      6-3 in place (splice at col 286, 1358 cols): yard, lock steps, culvert, spill locks,
-      bell chain, bell tower, long shot, aqueduct, cistern, loft, marsh, drain shafts,
-      Wildwater bay, Test; normal exit to 6-f. Noise gates lift on a Ballast landing, Bottled
-      Storm gust or Tala's pound and wake nearby puddle mimics. Mid: sluice control
-      checkpoint. Sub: Tidecoat flooded gallery. Secret: Gear behind the hush gate (one
-      dropped crate, loud noise shuts it). Wildwater Sound Made Solid: landings leave solid
-      ring-waves that climb to the Pearl. Test: noise-gate sequence over open water.
-      verifyCabinetSavePlumberEchoSluice (in maker-contract): connected first clear from the
-      map 162.87 s, 0 deaths, two heroines, plus every secret/respawn/return replay; passes
-      after the main merge. Gears test updated for noise/hush gates. Remaining: run the shared
-      suites (Preview, Overworld, Maker, MovementReplay, Art, Audio, CampaignSegment,
-      Glowpipe, SilicaSteps, ScalePlates, CarryLantern, Springfruit share sluice/crate/gust
-      code) plus a 6-3 Levels autopilot check and Gears --secret-exits-only; mark #7338 ready,
-      enable auto-merge, see CI green; art ledger ECHO-SLUICE.yaml (seeds 83841-83845) not
-      started; then render review, wiring, delivery and close.
-    updated: '2026-12-14T10:50:23Z'
+      Verified gameplay PR kind_robots#7338 merged at ffc085a5 and maker-contract run 49249664026 passed, including Echo Sluice and shared regression suites. Five original Krea 2 assets authored on conductor worker/save-the-plumber-t069-art-c7e9b52a using reserved seeds 83841-83845. Ledger CI, generated-art review, delivery wiring and live cabinet verification remain; not done.
+    updated: '2026-12-14T10:51:26Z'
     implementation_pr: 'silasfelinus/kind_robots#7338'
     owner: worker
     claimed_by: 20261214T105023Z-plumber-t069-c7e9b52a

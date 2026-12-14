@@ -56,3 +56,13 @@ Holodeck worker/holodeck-t005-b311cd at 9889550fe17e9a2d3b41c89f924eb1c82ef0457d
 
 Holodeck PR #9 squash merged at 66bf2c43944212c2fe39f2a2c9b6c0feb5f74c83. Latest head 9889550fe17e9a2d3b41c89f924eb1c82ef0457d passed all three checks; job 151355603833 verified 14 foundation tests and two actual HTTP/WS integration tests (auth, two peers, isolation, conflict, revoked ACL/catalog, restart, restore). Client regression and GitGuardian green. Real KR API/host deployment and headset validation remain downstream; asset authorization intentionally denies until catalog. Unlock t-007.
 <!-- note:end t-005 -->
+
+## t-007 — Implement shared VR and non-VR room client
+
+<!-- note:begin t-007 -->
+Same room on headset and browser, local rendering, keyboard/touch/controller controls, teleport/snap turn and comfort settings, reconnect and missing-asset fallback.
+
+Holodeck worker/holodeck-t007-5b9a1c at 7ff678eeca171999dcce5152ec25207c5582ea57 implements authenticated room connection, validated revision rendering, local placeholders, touch movement, snap turn and desktop comfort speed, bounded reconnect and private scene clearing. Extended actual HTTPS/WSS browser integration suite for concurrent desktop/emulated Quest and restart. Await full CI; no physical device or production verification claimed. Admin launch and authorized mesh delivery downstream.
+
+Holodeck PR #10 squash merged at 0330f2c64b843ab5baf478164532a804b0c083d0. Latest head bcb20985412269f87a09155cd61b4b511c448a84 passed all three completed checks. Browser job 151582211299 explicitly passed shared touch movement/authored spawn reset, simultaneous desktop and immersive emulated Quest authoritative revisions, XR pose and exit/re-entry, private-scene clearing and restart reconnect. Bootstrap and security green. Unlock t-008. Physical headset, authenticated production KR and actual mesh loading remain downstream; no deployment claimed.
+<!-- note:end t-007 -->
