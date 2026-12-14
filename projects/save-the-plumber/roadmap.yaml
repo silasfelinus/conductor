@@ -501,16 +501,37 @@ tasks:
   - id: t-022
     milestone: m6
     title: "Gen-2 Worlds 2–4: campaign segment acceptance"
-    status: claimed
+    status: done
     depends_on: [t-038, t-047, t-056]
-    owner: worker
+    owner: null
     passes: 0
     stakes: reversible
-    updated: '2026-12-14T05:11:31Z'
+    updated: '2026-12-14T05:57:31Z'
     note: >-
       Former umbrella delivery scope is delegated to individual course and world acceptance tasks below; retain this stable checkpoint for campaign-level progression and verify the connected three-world route and receipts. Original directive is preserved in Git history. Do not duplicate course authoring.
-    claimed_by: 2026-12-14T06-20-00-plumber-closer-t-022
-    claimed_at: '2026-12-14T05:11:31Z'
+
+      Closed 2026-12-14 PT. Connected campaign segment (#7334,
+      verifyCabinetSavePlumberCampaignSegment in maker-contract run 49219985099 job
+      151419256111): one save from w2-start with World 1 cleared walks the map by real presses
+      through all 21 normal-road courses of Worlds 2-4 with ordinary input, each castle's
+      WORLD N CLEAR! interlude and one-press warp, ending at w5-start; it reloads from the
+      serialized save after every course and warp. World 2 1156.73 s, World 3 1221.02 s, World
+      4 1071.18 s, total 3448.93 s, 0 deaths. Map progress, score, lives, tokens, power,
+      reserve, Tool Roll, pearls, clears, Gears and album persist; nothing unlocks early; the
+      normal road needs no secret or side node; earlier worlds stay complete; Halfway There
+      earned at 4-castle. Shared driver table savePlumberCampaignRoutes.ts now feeds the World
+      2/3 replays. Receipts: fresh trusted-main per-course audits for World 2 (Wharves
+      49218308750, Kelpglass 49218311189, Boneyard 49218313845, Moonpool 49218318923, Bulwark
+      49218321440, Drydock 49218324203) passed; stale Lighthouse/Lantern audits fixed
+      (9-argument drawImage hook only, no game change) and passed on main (49221651755,
+      49221651928, 49221651771); new read-only aggregate audit save-plumber-
+      worlds-2-4-receipts run 49221651886 job 151424417041: all 71 World 2-4 keepers installed
+      and served. No world-boundary progression bug found. Noted, not fixed: the Dry Run
+      (deathless-world) achievement counts deaths only in memory, so a player who saves and
+      reloads between courses never earns it; needs a design call and a save field.
+    claimed_by: null
+    claimed_at: null
+    implementation_pr: 'silasfelinus/kind_robots#7334'
   - id: t-023
     milestone: m6
     title: "Gen-2 Worlds 5–8 and Upstream Sky: campaign segment acceptance"
