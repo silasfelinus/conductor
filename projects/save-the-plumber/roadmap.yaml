@@ -1405,9 +1405,9 @@ tasks:
   - id: t-071
     milestone: m6
     title: "Gen-2 6-4: The Long Drop"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
+    owner: null
     passes: 0
     stakes: reversible
     note: >-
@@ -1423,9 +1423,26 @@ tasks:
       remove t-025 from depends_on and set status ready.
 
       Rose Chapel obligation (recorded 2026-12-14 PT when t-067 closed, kind_robots#7337): 6-4 The Long Drop must add switchBlocks: roseRails(...) spanning its chase gaps at the walking surface, gated by roseRailsPowered (ROSE_CHAPEL_CODE / ROSE_RAIL_NODES in savePlumberLevels.ts), with an ordinary-input witness that the rail carries her only after 6-c is cleared; verifyCabinetSavePlumberRoseChapel fails until this course is wired.
-    updated: '2026-12-14T06:55:14Z'
-    claimed_by: 2026-12-14T09-10-00-plumber-closer-t-071
-    claimed_at: '2026-12-14T06:55:14Z'
+
+      2026-12-14 PT handoff audit (no code yet): build as a new course code (e.g. '6-drop',
+      LONG_DROP_NODE_ID='6-4') registered via NODE_COURSES like 5-windmill/5-airship, then
+      WILDWATER_COURSE_CODES and GEAR_COURSE_CODES; overworld layout already has '6-4': [310,
+      78]. The '6-4' StageDef in WORLD_SIX is the Gen-1 castle played at 6-castle, so do not
+      reuse it. Template: 6-h Hall of Hums (kind_robots c5e7397d) for the block layout, music
+      cues, overworld hook and maker-contract wiring. Camera: tall stages already follow
+      vertically (cameraTargetY in savePlumberPreview.ts, 55% framing); smallest change is a
+      StageDef descent flag lowering that to about 0.3. Falling Up can reuse
+      WildwaterDef.throughPool {from,to,roof} gravity reversal (6-1). Crystal floors do not
+      exist: smallest addition is a crystalFloors span field broken only on the
+      power==='ballast' landing slam (landingSpeed >= BALLAST_SLAM). Existing pieces: '~' wind
+      columns/windAt, '7' Bellows Glider and '5' Ballast Boots pickups (one power at a time,
+      so add swap points), 'i' puddle mimic, 'K', 'E', '*'. Rose rails:
+      roseRails/roseRailsPowered near the Rose Chapel block; update
+      verifyCabinetSavePlumberRoseChapel, which asserts 6-4 is unbuilt. Art seeds reserved
+      83881-83885 for LONG-DROP.yaml. Whole beat sheet remains.
+    updated: '2026-12-14T09:05:37Z'
+    claimed_by: null
+    claimed_at: null
   - id: t-072
     milestone: m6
     title: "Gen-2 6-castle: The Geode Filter"
