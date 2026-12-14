@@ -1414,7 +1414,7 @@ tasks:
   - id: t-060
     milestone: m6
     title: "Gen-2 5-3: Airship Sorting Yard"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
@@ -1430,7 +1430,21 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '''2026-12-11T12:30:00Z'''
+
+      Closed 2026-12-14 PT. Course (kind_robots#7300, merged cd9446e3): Gen-1 5-3 spine
+      extended at col 440 into two moored airships whose crate decks rest then fall, the
+      sorting crane mid checkpoint with swinging hook, the bow-hatch cargo hold sub, the Gear
+      parcel carried from the hold across ship one and the crane to ship two's sorting bay,
+      Cargo Rains Up Wildwater lifting crates to the rigging-walk Pearl, and the final sorting
+      chute Test to the bin goal; ordinary-input replays for the connected clear (137.67 s),
+      secrets, respawn and return. Original art (kind_robots#7308, ledger AIRSHIP-SORTING-
+      YARD, all five KEEP): sky backdrop, cargo hold interior, deck crate, Gear parcel and
+      crane hook delivered to production (live SHA MATCH each); cabinet audit run 49186799862
+      green, including pinned originals and installed media at 390/768/1440 widths.
+    updated: '2026-12-14T00:59:17Z'
+    claimed_by: null
+    claimed_at: null
+    implementation_pr: 'silasfelinus/kind_robots#7308'
   - id: t-061
     milestone: m6
     title: "Gen-2 5-f: Gondola Keep"
