@@ -1884,6 +1884,11 @@ def main():
                         if scheduler is not None:
                             scheduler.note_art_job()
                     continue
+            if scheduler is not None:
+                # Empty art claim: promptly check interactive text again,
+                # outside the GPU lease. Preserve art-only and error backoff.
+                time.sleep(min(POLL_SECONDS, scheduler.policy.poll_s))
+                continue
         except KeyboardInterrupt:
             raise
         except Exception as error:  # noqa: BLE001 - relay must survive failures

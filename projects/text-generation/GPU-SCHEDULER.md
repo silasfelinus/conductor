@@ -35,7 +35,7 @@ The relay asks `turn(art_idle)` before every art claim. Preemption happens only
 at job boundaries: a running art or text job is never interrupted.
 
 1. **Quarantined?** Hold both art and text. Every 60 s, try recovery under the lease: unload everything Ollama has resident, verify it is empty, then clear the marker.
-2. Read the TextJob summary at most every `KR_TEXT_POLL_SECONDS`. Inventory is the exact Ollama `/api/tags` list, and groups outside it are dropped.
+2. Read the TextJob summary at most every `KR_TEXT_POLL_SECONDS` (default 1 s; relay idle loop and network latency still apply). Inventory is the exact Ollama `/api/tags` list, and groups outside it are dropped.
 3. **`decide()`** picks the first rule that matches:
    - No summary, lane paused, or no work: **art**. Text never blocks art.
    - Art queue paused by its owner (LoRA trainer, benchmark window or human): **hold**. Text yields too.
@@ -95,7 +95,7 @@ The ArtJob dashboard tab now has an **Art queue | Text queue** lane switch (`?la
 | --- | --- | --- |
 | `KR_TEXT_JOBS_ENABLED` | unset (off) | `1` enables the scheduler. **Unset is the rollback.** |
 | `KR_TEXT_WORKER_ID` | `<AGENT_ID>-text` | TextJob lease owner |
-| `KR_TEXT_POLL_SECONDS` | 15 | Summary read interval |
+| `KR_TEXT_POLL_SECONDS` | 1 | Summary read interval (1–600 seconds); actual polling occurs at relay boundaries |
 | `KR_TEXT_ESCALATE_SECONDS` | 600 | Deadline horizon for escalation |
 | `KR_TEXT_STARVATION_SECONDS` | 1200 | Text age that forces a turn |
 | `KR_TEXT_ART_QUANTUM_JOBS` | 3 | Art jobs guaranteed between starving text batches |
@@ -142,7 +142,7 @@ Mixed-load verification is t-021 ([MIXED-LOAD.md](MIXED-LOAD.md)).
 ## Dream Studio local pitch integration (daily-dream-studio/t-006)
 
 The existing scheduler can optionally make one metadata-only pitch reconciliation
-call at the normal poll boundary, after successful recovery and a nonempty
+call at a normal poll boundary (at most once every 15 seconds, or the configured text poll interval if longer), after successful recovery and a nonempty
 installed-model inventory and before its ordinary TextJob summary. The server
 resumes the worker's current live parent lease or claims one fair local pitch
 request; it enqueues or reconciles the existing private TextJobs and returns only

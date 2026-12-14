@@ -56,7 +56,7 @@ def enabled_from_env(env=None):
 
 @dataclass(frozen=True)
 class Policy:
-    poll_s: int = 15                 # how often to read the TextJob summary
+    poll_s: int = 1                 # how often to read the TextJob summary
     escalate_s: int = 600            # deadline within this -> text at next boundary
     starvation_s: int = 1200         # oldest text this old -> text after art quantum
     art_quantum_jobs: int = 3        # art jobs guaranteed between starving text batches
@@ -72,7 +72,7 @@ class Policy:
     def from_env(cls, env=None):
         env = os.environ if env is None else env
         return cls(
-            poll_s=_env_int(env, "KR_TEXT_POLL_SECONDS", 15, 5, 600),
+            poll_s=_env_int(env, "KR_TEXT_POLL_SECONDS", 1, 1, 600),
             escalate_s=_env_int(env, "KR_TEXT_ESCALATE_SECONDS", 600, 30, 86400),
             starvation_s=_env_int(env, "KR_TEXT_STARVATION_SECONDS", 1200, 60, 86400),
             art_quantum_jobs=_env_int(env, "KR_TEXT_ART_QUANTUM_JOBS", 3, 0, 100),
@@ -200,6 +200,7 @@ class TextScheduler:
         self.clock, self.sleep, self.now = clock, sleep, now
         self.art_jobs_since_text = 0
         self.next_poll = 0.0
+        self.next_dream_poll = 0.0
         self.next_recovery = 0.0
         self.recovered = False
         self.last_hold = None
@@ -326,7 +327,8 @@ class TextScheduler:
         # Reconcile the parent Dream request before reading the TextJob summary.
         # This is metadata-only: no GPU claim, inference, or second worker.
         # A Dream API outage must never stop ordinary art or text.
-        if self.dream_tick is not None:
+        if self.dream_tick is not None and self.clock() >= self.next_dream_poll:
+            self.next_dream_poll = self.clock() + max(15, self.policy.poll_s)
             try:
                 self.dream_tick({"workerId": self.worker_id, "models": inventory})
             except Exception:
