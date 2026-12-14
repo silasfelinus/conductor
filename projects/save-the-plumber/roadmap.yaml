@@ -1338,7 +1338,7 @@ tasks:
   - id: t-069
     milestone: m6
     title: "Gen-2 6-3: Echo Sluice"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1348,17 +1348,14 @@ tasks:
       2026-12-14 PT handoff: kind_robots#7338 is a DRAFT on worker/save-the-plumber-t069-fd1c (head 7614a51f, main merged at 39e12e6b), not merged, auto-merge off. It extends Gen-1 6-3 in place (splice at col 286, 1358 cols): yard, lock steps, culvert, spill locks, bell chain, bell tower, long shot, aqueduct, cistern, loft, marsh, drain shafts, Wildwater bay, Test; normal exit to 6-f. Noise gates lift on a Ballast landing, Bottled Storm gust or Tala's pound and wake nearby puddle mimics. Mid: sluice control checkpoint. Sub: Tidecoat flooded gallery. Secret: Gear behind the hush gate (one dropped crate, loud noise shuts it). Wildwater Sound Made Solid: landings leave solid ring-waves that climb to the Pearl. Test: noise-gate sequence over open water. verifyCabinetSavePlumberEchoSluice (in maker-contract): connected first clear from the map 162.87 s, 0 deaths, two heroines, plus every secret/respawn/return replay; passes after the main merge. Gears test updated for noise/hush gates. Remaining: run the shared suites (Preview, Overworld, Maker, MovementReplay, Art, Audio, CampaignSegment, Glowpipe, SilicaSteps, ScalePlates, CarryLantern, Springfruit share sluice/crate/gust code) plus a 6-3 Levels autopilot check and Gears --secret-exits-only; mark #7338 ready, enable auto-merge, see CI green; art ledger ECHO-SLUICE.yaml (seeds 83841-83845) not started; then render review, wiring, delivery and close.
 
       Verified gameplay PR kind_robots#7338 merged at ffc085a5 and maker-contract run 49249664026 passed, including Echo Sluice and shared regression suites. Five original Krea 2 assets authored on conductor worker/save-the-plumber-t069-art-c7e9b52a using reserved seeds 83841-83845. Ledger CI, generated-art review, delivery wiring and live cabinet verification remain; not done.
-    updated: '2026-12-14T10:51:26Z'
-    implementation_pr: 'silasfelinus/kind_robots#7338'
-    owner: worker
-    claimed_by: 20261214T105023Z-plumber-t069-c7e9b52a
-    claimed_at: '2026-12-14T10:50:23Z'
+
+      Conductor PR #8872 merged with all three workflows successful. ArtJobs 83731–83735 recorded DONE in the main ledger. Partial progress only. Review five rendered assets, wire keepers, deliver and verify cabinet.
+    updated: '2026-12-14T11:57:13Z'
   - id: t-070
     milestone: m6
     title: "Gen-2 6-f: Quartz Keep"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
@@ -1368,9 +1365,9 @@ tasks:
       2026-12-14 PT handoff audit (no code since slice 1): mid-boss pattern is a StageDef field (like Gondola Keep's weathercock) with a case 'boss' spawn block, an updateBoss branch (wait/walk/tell/burst/recover/hurt/defeat, playPlumberCue, hitBoss), midArenaEnd and an open...Wall() on defeat, plus a render branch; Echo Warden needs the same plus cues of 0.5 s or less. Ducking already shortens the hitbox, so high shockwaves can be ducked and low ones jumped. Sketch: record her last 3 jump/duck actions in the arena; idle, tilt (tell + cue), ring; if 3+ varied actions since the last ring it backfires for a hit (3 HP), else one shockwave per recorded action. Crystal Growth: model on Dead Calm's {from,to} section rule; a landing plants a 2-wide crystal that grows 2 rows once she leaves it, building ledges to a Pearl out of plain-jump reach, shattering on leaving the section, Pearl or death. Echo corridor Test: fixed-cadence echo bells that tilt before ringing, with a localized witness. Halls take about 5.5 s each; Warden ~30 s plus a 3-part corridor ~40 s puts the clear near 165 s. The existing test pilots the whole clear; pilot only to the arena gate and script the fight, Test and goal walk with ordinary input as Gondola Keep does, and update the slice-1 assertion stage.gate === null. Art seeds reserved 83861-83865 for QUARTZ-KEEP.yaml (keep interior, cutting room or geode vault, Echo Warden bosses/<slug>-idle.webp).
 
       Five original Krea 2 assets authored with reserved seeds 83861-83865 on worker/save-the-plumber-t070-art-91a7f0c2. Partial art preparation only; Echo Warden encounter, Crystal Growth Wildwater, echo corridor Test, art delivery and full timed verification remain.
-    updated: '2026-12-14T10:54:17Z'
-    claimed_by: 20261214T1053Z-plumber-t070-91a7f0c2
-    claimed_at: '2026-12-14T10:52:46Z'
+
+      Conductor PR #8873 merged with all three workflows successful. ArtJobs 83736–83740 recorded DONE in the main ledger. Partial progress only. Implement Echo Warden, Crystal Growth and corridor Test; review/deliver art and verify full timing.
+    updated: '2026-12-14T11:57:13Z'
   - id: t-071
     milestone: m6
     title: "Gen-2 6-4: The Long Drop"
