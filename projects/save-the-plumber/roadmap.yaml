@@ -1216,33 +1216,8 @@ tasks:
     stakes: reversible
     note: >-
       Canonical beat sheet: GEN2-WORLDS.md 5-f; new authored course, not a reused placeholder.
-      5-f Gondola Keep (fortress, new, 5 min). Wind direction changes room by room. Mid: the winch room. Sub: an outside walkway. Secret: the Gear is upwind, reachable only with Ballast Boots. Wildwater, "Dead Calm": all wind stops, the glider routes fail, and the keep becomes a precise jump course. Mid-boss The Weathercock: its tail rattles before it spins and changes the wind. The boots hold her in place, and Bottled Storm jams its pivot. Test: crossing the windmill blades.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-
-      Closed 2026-12-14 PT. Course (#7327, stage 5-f): fortress whose wind direction changes
-      room by room (windRooms), updraft hall, winch room mid checkpoint with a gondola car,
-      outside walkway sub where the Gear sits upwind against a steady gale and is reachable
-      only with Ballast Boots; Dead Calm Wildwater stops all wind and updrafts so the glider
-      route fails and a precise step path leads to the Pearl; mid-boss The Weathercock rattles
-      its tail before it spins and reverses the wind, Ballast Boots hold her in place and
-      Bottled Storm jams its pivot for the stomp; Test: crossing the windmill blades. New cues
-      tailRattle, vaneSpin, pivotJam, deadCalm within the audio caps. Connected ordinary-input
-      clear from the map 179.57 s, 0 deaths, in the 150-300 s band (yard/updraft 9.1,
-      winch/walkway 7.7, wind rooms 132.7, Weathercock 20.1, Test 9.4 s); respawn from the
-      winch checkpoint 178.6 s with 1 death; Dead Calm Pearl, walkway Gear, Weathercock and
-      Test witnesses (verifyCabinetSavePlumberGondolaKeep). Original art (#7332, ledger
-      GONDOLA-KEEP, five KEEP): sky backdrop, winch room interior, painted Weathercock body
-      with code-drawn tells, gondola cars in the winch room and nine wind-room wells, rotating
-      windmill blades in the Test; delivered (live SHA MATCH each) and cabinet audit run
-      49224540897 green at 390/768/1440 widths. Playtest note: the 18 wind rooms alternate two
-      authored patterns to reach the band and may read as repetitive.
+      Full history: projects/save-the-plumber/HISTORY.md#t-061
     updated: '2026-12-14T06:10:37Z'
     owner: null
     claimed_by: null
@@ -1283,18 +1258,15 @@ tasks:
   - id: t-064
     milestone: m6
     title: "Gen-2 Cloudrail Commons: world integration and acceptance"
-    status: claimed
+    status: ready
     depends_on: [t-057, t-058, t-059, t-060, t-061, t-062, t-063, t-021]
-    owner: worker
     passes: 0
     stakes: reversible
     note: >-
       Verify every Cloudrail Commons course task and the full connected map; finish hub nodes 5-b Kitemaker's Loft, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
       Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
       Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
-    claimed_by: 2026-12-14T08-30-00-plumber-closer-t-064
-    claimed_at: '2026-12-14T06:19:00Z'
-    updated: '2026-12-14T06:19:00Z'
+    updated: '2026-12-14T07:53:25Z'
   - id: t-065
     milestone: m6
     title: "Gen-2 6-1: Silica Steps"
@@ -1334,41 +1306,10 @@ tasks:
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    note: |-
-      Canonical beat sheet: GEN2-WORLDS.md 6-c; new authored course, not a reused placeholder. 6-c Rose (pink) | 6-2 ⇢ the dead glowpipe | Crystal bridges that stay solid unlit; chase rails | 6-2, 6-4, 7-2, 7-4, 8-3, sky-4 | Verify switch and permanent saved effect, cache revisit and chapel-free routes; target 60–90 seconds. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 6-c; new authored course, not a reused placeholder.
 
-      App branch worker/save-the-plumber-t-067-rose-48cd3a at b29ce06e replaces 72-column Rose prototype with 670-column course, six timed crystal spans, six checkpoints, permanent pink rails and persistent effects in Glowpipe Caverns, Chimney Lantern Chase and Sky Siphon. Real-input timing and saved dark-phase regressions added; scoped diff and stage geometry inspected, CI pending. Partial: remaining cache revisit, unbuilt 6-4/7-4/sky-4 integration, artwork and full device/route acceptance.
-
-      2026-11-29 PT: kind_robots#6201 merged at 14e17ba5 after all 18 applicable exact-head checks on 6a714c81 completed successfully (Prettier autofix skipped), including Contract verifiers, cabinet-viewport and Chromium saves. 670-column Rose course, timed crystal spans and persistent pink rails delivered. Remaining: cache revisit, 6-4/7-4/sky-4 integration, artwork and device/route acceptance. Partial; returned to ready.
-
-      App branch worker/save-the-plumber-t-067-cache-bf704c at 996079f2 adds a post-clear reward room with two permanently powered pink bridge spans, one-time 20 tokens/1-up/Sailwing vial, save/consume/revisit regressions and dedicated stage plate binding. Conductor branch worker/save-the-plumber-t-067-art-bf704c at a60c8973 stages original Krea 2 crystal nave art. Scoped diffs inspected; runtime CI and render receipt pending. Remaining 6-4/7-4/sky-4 course integrations and artwork delivery. Partial scope.
-
-      Verified merged kind_robots#6227 at 1ed42605; exact head 996079f2 has 19 successful checks and one skipped check. Conductor#8255 merged at 45e252ba with applicable validation successful; art prompt staged, not proof of delivery. Rose cache and Sailwing vial shipped; remaining 6-4/7-4/sky-4 integrations, art and device acceptance. Reviewer reconciliation; production deployment unverified.
-
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-
-      Closed 2026-12-14 PT. Course (#6201): 670-column Rose chapel with six timed crystal
-      spans and six checkpoints; clearing it permanently powers pink rails that stay solid
-      unlit. Cache (#6227): post-clear reward room with two powered spans and a one-time 20
-      tokens / 1-up / Sailwing vial, consumed and revisited. #7337:
-      verifyCabinetSavePlumberRoseChapel earns the 6-2 glowstone secret from the map, walks to
-      6-c and clears it with ordinary input in 67.0 s, 0 deaths (target 60-90 s), saves the
-      switch, revisits the cache (paid once, next visit plays the chapel) and returns to the
-      map. Rail effect witnessed by ordinary input in 6-2 (cols 87-91, unaffected by the #7328
-      insert), 7-2 and 8-3: with Rose cleared she crosses the unlit rail, without it she
-      falls; normal routes clear either way (chapel-free). Fixed a #6201 bug: 7-2 and 8-3
-      rails sat at the pit floor (row 21), trapping her; they now span the pits at the walking
-      surface (row 14). Art: crystal nave ArtImage 283049 (job 79710, art-prompts.yaml save-
-      the-plumber-stage-6-c-rose-chapel) reviewed KEEP, already served byte-for-byte at
-      stages/6-c-rose-chapel.webp and wired as chapel and cache backdrop; save-plumber-rose-
-      cabinet.yml passed on main including the read-only installed check, drawing at
-      390/768/1440. Future obligations recorded on t-071 (6-4), t-079 (7-4) and t-092 (sky-4):
-      add switchBlocks: roseRails(...) at the walking surface using ROSE_CHAPEL_CODE /
-      roseRailsPowered; the Rose test fails once any is built without it.
+      Full history: projects/save-the-plumber/HISTORY.md#t-067
     updated: '2026-12-14T06:53:07Z'
     owner: null
     claimed_by: null
@@ -1377,9 +1318,8 @@ tasks:
   - id: t-068
     milestone: m6
     title: "Gen-2 6-h: Hall of Hums"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -1393,15 +1333,12 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '2026-12-14T05:02:44Z'
-    claimed_by: 2026-12-14T06-05-00-plumber-closer-t-068
-    claimed_at: '2026-12-14T05:02:44Z'
+    updated: '2026-12-14T07:53:25Z'
   - id: t-069
     milestone: m6
     title: "Gen-2 6-3: Echo Sluice"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -1415,9 +1352,7 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '2026-12-14T05:57:49Z'
-    claimed_by: 2026-12-14T07-45-00-plumber-closer-t-069
-    claimed_at: '2026-12-14T05:57:49Z'
+    updated: '2026-12-14T07:53:25Z'
   - id: t-070
     milestone: m6
     title: "Gen-2 6-f: Quartz Keep"
