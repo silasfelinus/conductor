@@ -1210,7 +1210,7 @@ tasks:
   - id: t-061
     milestone: m6
     title: "Gen-2 5-f: Gondola Keep"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1225,7 +1225,29 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '2026-12-14T04:07:41Z'
+
+      Closed 2026-12-14 PT. Course (#7327, stage 5-f): fortress whose wind direction changes
+      room by room (windRooms), updraft hall, winch room mid checkpoint with a gondola car,
+      outside walkway sub where the Gear sits upwind against a steady gale and is reachable
+      only with Ballast Boots; Dead Calm Wildwater stops all wind and updrafts so the glider
+      route fails and a precise step path leads to the Pearl; mid-boss The Weathercock rattles
+      its tail before it spins and reverses the wind, Ballast Boots hold her in place and
+      Bottled Storm jams its pivot for the stomp; Test: crossing the windmill blades. New cues
+      tailRattle, vaneSpin, pivotJam, deadCalm within the audio caps. Connected ordinary-input
+      clear from the map 179.57 s, 0 deaths, in the 150-300 s band (yard/updraft 9.1,
+      winch/walkway 7.7, wind rooms 132.7, Weathercock 20.1, Test 9.4 s); respawn from the
+      winch checkpoint 178.6 s with 1 death; Dead Calm Pearl, walkway Gear, Weathercock and
+      Test witnesses (verifyCabinetSavePlumberGondolaKeep). Original art (#7332, ledger
+      GONDOLA-KEEP, five KEEP): sky backdrop, winch room interior, painted Weathercock body
+      with code-drawn tells, gondola cars in the winch room and nine wind-room wells, rotating
+      windmill blades in the Test; delivered (live SHA MATCH each) and cabinet audit run
+      49224540897 green at 390/768/1440 widths. Playtest note: the 18 wind rooms alternate two
+      authored patterns to reach the band and may read as repetitive.
+    updated: '2026-12-14T06:10:37Z'
+    owner: null
+    claimed_by: null
+    claimed_at: null
+    implementation_pr: 'silasfelinus/kind_robots#7332'
   - id: t-062
     milestone: m6
     title: "Gen-2 5-4: Lightning Rod Run"
