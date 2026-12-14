@@ -1356,9 +1356,9 @@ tasks:
   - id: t-070
     milestone: m6
     title: "Gen-2 6-f: Quartz Keep"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
+    owner: null
     passes: 0
     stakes: reversible
     note: >-
@@ -1381,9 +1381,27 @@ tasks:
       heroines; vault Gear, respawn and return replays. Remaining: The Echo Warden mid-boss, Crystal
       Growth Wildwater/Pearl, the echo corridor Test (bringing the clear into the 150-300 s fortress
       band), original art and device evidence. Partial; stays ready.
-    updated: '2026-12-14T06:55:12Z'
-    claimed_by: 2026-12-14T09-10-00-plumber-closer-t-070
-    claimed_at: '2026-12-14T06:55:12Z'
+
+      2026-12-14 PT handoff audit (no code since slice 1): mid-boss pattern is a StageDef
+      field (like Gondola Keep's weathercock) with a case 'boss' spawn block, an updateBoss
+      branch (wait/walk/tell/burst/recover/hurt/defeat, playPlumberCue, hitBoss), midArenaEnd
+      and an open...Wall() on defeat, plus a render branch; Echo Warden needs the same plus
+      cues of 0.5 s or less. Ducking already shortens the hitbox, so high shockwaves can be
+      ducked and low ones jumped. Sketch: record her last 3 jump/duck actions in the arena;
+      idle, tilt (tell + cue), ring; if 3+ varied actions since the last ring it backfires for
+      a hit (3 HP), else one shockwave per recorded action. Crystal Growth: model on Dead
+      Calm's {from,to} section rule; a landing plants a 2-wide crystal that grows 2 rows once
+      she leaves it, building ledges to a Pearl out of plain-jump reach, shattering on leaving
+      the section, Pearl or death. Echo corridor Test: fixed-cadence echo bells that tilt
+      before ringing, with a localized witness. Halls take about 5.5 s each; Warden ~30 s plus
+      a 3-part corridor ~40 s puts the clear near 165 s. The existing test pilots the whole
+      clear; pilot only to the arena gate and script the fight, Test and goal walk with
+      ordinary input as Gondola Keep does, and update the slice-1 assertion stage.gate ===
+      null. Art seeds reserved 83861-83865 for QUARTZ-KEEP.yaml (keep interior, cutting room
+      or geode vault, Echo Warden bosses/<slug>-idle.webp).
+    updated: '2026-12-14T09:05:34Z'
+    claimed_by: null
+    claimed_at: null
   - id: t-071
     milestone: m6
     title: "Gen-2 6-4: The Long Drop"
