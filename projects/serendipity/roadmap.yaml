@@ -328,11 +328,8 @@ tasks:
 - id: t-027
   milestone: m10
   title: Benchmark and integrate local ComfyUI speech generation
-  status: review
-  owner: worker
-  claimed_by: serendipity-t027-20261214102224845-fa63
-  claimed_at: '2026-12-14T10:22:24.845Z'
-  updated: '2026-12-14T10:24:57.988Z'
+  status: ready
+  updated: '2026-12-14T10:46:32.956Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -345,7 +342,10 @@ tasks:
     audio generation through the existing ArtJob/media pipeline and GPU lease;
     no separate competing worker, paid fallback or implicit network speech.
     Installation and real GPU trials require owner-authorized host access.
-  note: 'Partial implementation at 2116179182eb9625becc3704b1d329d8ad54b3ca: pinned QwenTTS candidate, verified upstream main weight hashes, offline workflow generator and schema/hash preflight with tests. No host staging, GPU trial, dependency lock or production audio route verified.'
+  note: |-
+    Partial implementation at 2116179182eb9625becc3704b1d329d8ad54b3ca: pinned QwenTTS candidate, verified upstream main weight hashes, offline workflow generator and schema/hash preflight with tests. No host staging, GPU trial, dependency lock or production audio route verified.
+
+    Conductor #8870 merged with all 21 latest-head checks successful. Offline benchmark fixture and candidate pins landed; isolated staging, full integrity, GPU tests and durable audio integration remain outstanding.
 - id: t-028
   milestone: m10
   title: Shared character voice resources and optional audio LoRA
