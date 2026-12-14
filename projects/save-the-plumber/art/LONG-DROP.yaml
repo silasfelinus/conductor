@@ -1,0 +1,79 @@
+# World 6 The Long Drop (t-071): painted cues for the descending shaft at 6-4.
+# Reuse the shared Crystal Underworks tiles, Bellows Glider, Ballast Boots,
+# Rose rails and puddle mimics. Camera, wind, collision, breakable crystal
+# floors and the Falling Up reversal remain code-owned.
+# Public by owner direction (2026-12-13 PT).
+round: save-the-plumber-long-drop
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: long-drop-shaft
+  entity: location
+  title: The Long Drop crystal shaft backdrop
+  size: 1344x768
+  seed: 83881
+  negative: text, letters, numbers, logo, watermark, interface, characters, people, animals, photorealism, fisheye,
+    cropped, letterbox bars, foreground platforms
+  prompt_prose: Original painted storybook side-scrolling platformer background, a deep vertical mine shaft
+    seen straight on. Faint copper pipework, old timber braces and narrow veins of lavender quartz cling to
+    the far walls, fading downward into deep teal and indigo darkness. Restrained amber lantern highlights,
+    navy ink outlines, soft atmospheric depth and a quiet open central band for the falling heroine and
+    gameplay platforms. No foreground objects.
+- key: long-drop-side-cave
+  entity: location
+  title: Hidden windward cave backdrop
+  size: 1344x768
+  seed: 83882
+  negative: text, letters, numbers, logo, watermark, interface, characters, people, animals, photorealism, fisheye,
+    cropped, letterbox bars, foreground platforms
+  prompt_prose: Original painted storybook side-scrolling platformer background, a little side cave sheltered
+    beside a vast crystal shaft, seen straight on. Rounded stone recesses, violet geodes and a weathered bronze
+    ventilation grate along the back wall, pale blue dust streaming toward a distant opening. Soft muted slate,
+    turquoise and lilac mid-tones with a few warm lantern glints, quiet middle band for game ledges, no
+    foreground objects.
+- key: long-drop-crystal-floor
+  entity: prop
+  title: Fracturable quartz floor panel
+  size: 1024x512
+  seed: 83883
+  negative: text, letters, numbers, logo, watermark, interface, characters, scenery, cast shadow, perspective,
+    photorealism, cropped object, holes, separate floating shards
+  prompt_prose: Isolated original painted storybook platformer prop, one wide thin solid quartz floor slab
+    in strict side elevation, with a perfectly straight flat upper walking edge and a network of fine lavender
+    fracture lines within the pale translucent stone. Dark copper retaining strip beneath the crystal, crisp
+    navy outlines and a compact closed silhouette readable at sprite size. Centered with wide margin on flat
+    vivid magenta chroma-key background.
+- key: long-drop-wind-vent
+  entity: prop
+  title: Shaft wind vent
+  size: 1024x512
+  seed: 83884
+  negative: text, letters, numbers, logo, watermark, interface, characters, scenery, cast shadow, perspective,
+    photorealism, cropped object, wind trails
+  prompt_prose: Isolated original painted storybook platformer prop, one broad rectangular brass ventilation
+    fixture in strict side elevation, a sealed dark teal metal housing with four pale copper louvres angled
+    toward the shaft and rounded riveted corners. Strong simple closed silhouette readable at small sprite
+    size; the animated wind will be drawn by the game. Centered with wide margin on flat vivid magenta
+    chroma-key background.
+- key: long-drop-mid-ledge
+  entity: prop
+  title: Mid-shaft inspection ledge
+  size: 1024x512
+  seed: 83885
+  negative: text, letters, numbers, logo, watermark, interface, characters, scenery, cast shadow, perspective,
+    photorealism, cropped object, holes
+  prompt_prose: Isolated original painted storybook platformer prop, one short horizontal mine inspection
+    ledge in strict side elevation, a flat sturdy timber deck reinforced by copper brackets underneath
+    and small pale violet crystal deposits along its underside. A clean straight standing surface, navy ink
+    outlines, warm amber and purple palette, simple closed silhouette centered with wide margin on flat
+    vivid magenta chroma-key background.
