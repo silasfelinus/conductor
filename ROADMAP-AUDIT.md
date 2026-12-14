@@ -1,20 +1,20 @@
 # Roadmap Audit
 
-Generated: `2026-12-14T01:59:34.538482+00:00`
+Generated: `2026-12-14T03:40:53.956504+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
 - **106** roadmaps, **4** active + **23** playtest + **15** continuous projects, **3664** tasks
-- **151 ready**, **118 waiting**, **29 needs-human**, **4 claimed/review**, **3178 done**
+- **151 ready**, **117 waiting**, **29 needs-human**, **4 claimed/review**, **3179 done**
 - Findings: **0 errors**, **15 warnings**, **135 informational**
 
 ## Project inventory
 
 | # | Project | State | Kind | Ready | Waiting | Human | In progress | Done / Total |
 |---:|---|---|---|---:|---:|---:|---:|---:|
-| 1 | `save-the-plumber` | active | software | 28 | 14 | 0 | 2 | 64 / 108 |
+| 1 | `save-the-plumber` | active | software | 27 | 13 | 0 | 3 | 65 / 108 |
 | 2 | `kind-pinball` | finished | software | 0 | 0 | 0 | 0 | 35 / 35 |
 | 3 | `zuzu-lair` | paused | software | 1 | 4 | 2 | 0 | 8 / 15 |
 | 4 | `kr-arcade` | active | software | 1 | 0 | 0 | 0 | 190 / 192 |
@@ -52,7 +52,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 36 | `tzaddik-gallery` | finished | software | 1 | 1 | 1 | 0 | 31 / 34 |
 | 37 | `scene-animator` | finished | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 38 | `text-generation` | finished | software | 0 | 0 | 0 | 0 | 22 / 22 |
-| 39 | `serendipity` | active | software | 4 | 2 | 0 | 1 | 11 / 18 |
+| 39 | `serendipity` | active | software | 5 | 2 | 0 | 0 | 11 / 18 |
 | 40 | `daily-dream-studio` | playtest | software | 0 | 0 | 0 | 0 | 13 / 13 |
 | 41 | `holodeck` | active | software | 2 | 18 | 0 | 1 | 3 / 24 |
 | 42 | `kindrobots-unraid` | paused | software | 1 | 6 | 2 | 0 | 14 / 23 |
