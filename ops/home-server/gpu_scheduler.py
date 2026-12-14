@@ -39,6 +39,30 @@ from relay_text_job import LeaseLost, run_one_text_job
 from relay_text_executor import UnsafeEngineState
 
 PROVIDER = "ollama"  # the live scheduler serves the default engine (t-015)
+CONVERSATION_TTL_MS = 30_000
+CONVERSATION_BATCH_S = 90
+
+
+def conversation_model(path, now):
+    """Local intent only: never a GPU lock or a client-provided job."""
+    try:
+        with Path(path).open(encoding="utf-8") as stream:
+            value = json.loads(stream.read(4096))
+        expiry = value.get("expiresAtMs")
+        model = value.get("model")
+        if (value.get("version") != 1 or type(expiry) is not int
+                or not 0 < expiry - int(now.timestamp() * 1000) <= CONVERSATION_TTL_MS
+                or not isinstance(model, str) or not model or len(model) > 200):
+            return None
+        return model
+    except (OSError, ValueError, AttributeError, TypeError):
+        return None
+
+
+def conversation_request_path(env=None):
+    env = os.environ if env is None else env
+    configured = str(env.get("KR_CONVERSATION_REQUEST_FILE", "")).strip()
+    return Path(configured) if configured else Path.home() / ".kind-robots" / "conversation-request.json"
 
 
 def _env_int(env, name, default, low, high):
@@ -193,10 +217,12 @@ class TextScheduler:
 
     def __init__(self, *, worker_id, post, executor, host, lease, policy,
                  quarantine_path, log, clock=time.monotonic, sleep=time.sleep,
-                 now=lambda: datetime.now(timezone.utc), dream_tick=None, telemetry_post=None):
+                 now=lambda: datetime.now(timezone.utc), dream_tick=None, telemetry_post=None, conversation_request=None):
         self.dream_tick = dream_tick
         self.telemetry_post = telemetry_post
         self.telemetry_thread = None
+        self.conversation_request = conversation_request
+        self.conversation_yield = False
         self.worker_id, self.post, self.executor, self.host = worker_id, post, executor, host
         self.lease, self.policy, self.log = lease, policy, log
         self.quarantine_path = Path(quarantine_path)
@@ -349,6 +375,12 @@ class TextScheduler:
             self.last_hold = reason
         return "hold"
 
+    def requested_conversation(self):
+        if self.conversation_request is None:
+            return None
+        model = conversation_model(self.conversation_request, self.now())
+        return model if model in self.inventory else None
+
     def turn(self, art_idle):
         if self.quarantined or not self.recovered:
             if not self._recover():
@@ -358,6 +390,10 @@ class TextScheduler:
                         self._report()
                     return self._hold(self.quarantined)
                 return "art"
+        if self.conversation_yield:
+            self.conversation_yield = False
+            self._set_gpu("art", "conversation yielded an art boundary")
+            return "art"
         if self.clock() < self.next_poll:
             return "art"
         self.next_poll = self.clock() + self.policy.poll_s
@@ -384,12 +420,21 @@ class TextScheduler:
             summary = parse_summary(response.get("data"), inventory)
         except Exception:
             summary = None
+        dedicated = self.requested_conversation()
         art_paused = False
-        if summary is not None and summary.groups and not summary.paused:
+        if summary is not None and (summary.groups or dedicated) and not summary.paused:
             try:
                 art_paused = bool((self.host.queue_state() or {}).get("paused"))
             except Exception:
                 return self._hold("art queue state unavailable")
+        if dedicated and summary is not None and not summary.paused and not art_paused:
+            decision = Decision("text", "dedicated conversation", dedicated,
+                                self.policy.batch_max_jobs,
+                                min(self.policy.batch_max_s, CONVERSATION_BATCH_S))
+            try:
+                return self.run_batch(decision, dedicated=True)
+            finally:
+                self.conversation_yield = True
         decision = decide(summary, art_paused=art_paused, art_idle=art_idle,
                           art_jobs_since_text=self.art_jobs_since_text,
                           policy=self.policy, now=self.now())
@@ -412,7 +457,7 @@ class TextScheduler:
                 return None
             self.sleep(2)
 
-    def run_batch(self, decision):
+    def run_batch(self, decision, dedicated=False):
         with self.lease.hold(f"text batch {decision.model}") as held:
             if not held:
                 return self._hold("GPU lease held by another consumer")
@@ -435,10 +480,23 @@ class TextScheduler:
             started, done, outcomes = self.clock(), 0, {}
             try:
                 while done < decision.max_jobs and self.clock() - started < decision.max_s:
+                    if dedicated and self.requested_conversation() != decision.model:
+                        break
                     outcome = run_one_text_job(
                         enabled=True, admission=lambda: nullcontext(True), post=self.post,
                         execute=self.executor, worker_id=self.worker_id,
                         models={PROVIDER: [decision.model]}, now=self.now)
+                    if outcome == "empty" and dedicated:
+                        # No job owns a TextJob lease at this point. Recheck lane
+                        # controls before holding a warm model for another turn.
+                        status, response = self._summary(self.inventory)
+                        if (status != 200 or not isinstance(response, dict)
+                                or response.get("success") is not True
+                                or parse_summary(response.get("data"), self.inventory).paused
+                                or bool((self.host.queue_state() or {}).get("paused"))):
+                            break
+                        self.sleep(self.policy.poll_s)
+                        continue
                     if outcome in ("empty", "not-admitted", "disabled"):
                         break
                     done += 1
@@ -492,6 +550,7 @@ def build_from_env(*, agent_id, base_url, token, log, env=None):
         worker_id=worker_id,
         post=make_worker_post(base_url, token),
         telemetry_post=make_worker_post(base_url, token),
+        conversation_request=conversation_request_path(env),
         executor=OllamaExecutor(),
         host=LiveHost(),
         lease=GpuLease(f"{agent_id} relay"),

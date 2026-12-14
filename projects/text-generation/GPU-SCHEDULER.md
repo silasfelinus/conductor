@@ -171,3 +171,23 @@ release a job lease, run schedule reconciliation, or probe hardware. Older
 servers may reject the new operation until the corresponding Kind Robots
 update is deployed; ordinary scheduling remains unchanged. A fresh heartbeat
 means the relay is alive, not that the GPU is idle or inference has succeeded.
+
+
+### Dedicated conversation window
+
+A same-user local Serendipity runtime may request a short conversation window
+with an atomic JSON file at `~/.kind-robots/conversation-request.json` (override
+both processes with `KR_CONVERSATION_REQUEST_FILE`). The file contains only
+version 1, the configured Ollama model, and an integer UTC expiry in milliseconds.
+Missing, malformed, expired, future-dated beyond 30 seconds, or uninstalled-model
+requests are ignored. This is an intent, not the GPU lock.
+
+At a safe art boundary, with both queues unpaused and a confirmed summary,
+the scheduler admits the selected model under the existing OS GPU lease and
+keeps the batch open across empty claims while the request remains valid.
+After the first inference the model stays warm. No speculative preload.
+Each window is bounded by the existing batch job limit and 90 seconds (a
+running inference finishes normally); release verifies model unload and VRAM
+recovery, then yields an art admission boundary even if the request renewed.
+Disconnect/expiry or pause ends the window at a safe boundary.
+No request means unchanged shared scheduling.
