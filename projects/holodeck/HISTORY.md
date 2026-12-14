@@ -46,3 +46,13 @@ Holodeck worker/holodeck-t004-a8e29c at e23db4e6b6e7d15fb4681092c886a3c44e1b1f8a
 
 Holodeck PR #8 merged at a1d47a726db9ec7d2ae7ffc7d12a9d14dd13b20d. Latest head e23db4e6b6e7d15fb4681092c886a3c44e1b1f8a passed all three checks; bootstrap job 151253866612 explicitly passed 14/14 including four new schema/persistence/ACL/conflict test groups; browser build 151253866237 passed. Unlock t-005; live host/auth transport downstream.
 <!-- note:end t-004 -->
+
+## t-005 — Build Ferngrotto authoritative room server and integration adapter
+
+<!-- note:begin t-005 -->
+Local service packaging/runbook, authenticated membership, scoped tokens, health, heartbeat, snapshot/event sync, reconnect and restart recovery; no new public exposure or live deployment without approval.
+
+Holodeck worker/holodeck-t005-b311cd at 9889550fe17e9a2d3b41c89f924eb1c82ef0457d implements authenticated private room service, authorized revision broadcast, single-use tickets, heartbeat, reconnect and restart, startup runbook and socket integration tests. Refreshed claim after stale cleanup; no live host or production auth verification claimed. Await CI.
+
+Holodeck PR #9 squash merged at 66bf2c43944212c2fe39f2a2c9b6c0feb5f74c83. Latest head 9889550fe17e9a2d3b41c89f924eb1c82ef0457d passed all three checks; job 151355603833 verified 14 foundation tests and two actual HTTP/WS integration tests (auth, two peers, isolation, conflict, revoked ACL/catalog, restart, restore). Client regression and GitGuardian green. Real KR API/host deployment and headset validation remain downstream; asset authorization intentionally denies until catalog. Unlock t-007.
+<!-- note:end t-005 -->

@@ -1749,3 +1749,58 @@ Canonical beat sheet: GEN2-WORLDS.md 5-h; new authored course, not a reused plac
 HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 Closed 2026-12-14 PT. Course (#7302): Hush House where no wind blows indoors, weathervanes over doors pointing the true route only while a window is open, Dining Room checkpoint, bell-tower sub, the Gear across a window draught, normal exit only, Storm Indoors Wildwater with flying furniture platforms to the Pearl, and the four-room window relay Test; connected ordinary-input clear 126.07 s, 0 deaths. #7316 makes it a Bellows Glider course as the beat sheet requires: draughts push the glider and pumps bite only inside a draught (witnessed both ways). Original art (#7313, ledger BECALMED-INN, five KEEP): dining-room backdrop cropped to its painted band, bell-tower interior, door weathervanes, open windows, sliced flying furniture; delivered (live SHA MATCH each) and cabinet audit run 49193519882 green at 390/768/1440 widths.
 <!-- note:end t-059 -->
+
+## t-055 — Gen-2 4-castle: Clocktop Big Wheel
+
+<!-- note:begin t-055 -->
+Canonical beat sheet: GEN2-WORLDS.md 4-castle; extend Gen-1 spine 4-4 without confusing it with node ID 4-castle. 4-castle Clocktop Big Wheel (castle, Gen-1 4-4, 6 min). Ride the wheel's gondolas up to the clock. Mid: the top gondola. Secret: the Gear is on the hub. Wildwater, "Clock Stops": everything freezes except her, and frozen enemies become platforms until the clock restarts. Boss Tick-Tock Duchess: her chimes count down, and the fourth chime is always the swing. In phase two she rewinds the enemies. In phase three the wheel spins free. Test: the boss. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+KR branch worker/save-the-plumber-t055-clocktop-b6e3f1 at 97e4cf636e692758181a868d03b1e88e29ab78b9 inserts a 40-column wheel chamber before the original Gen-1 castle gate, six rideable elliptical gondolas, brass hub/spokes and upper dock checkpoint. Preserves old course, gear and arena coordinates relative to shifted gate. Adds real-input boarding and ascent regression in a local encounter fixture with only initial spawn relocated, not a connected replay. CI pending. Partial t-055: hub Gear relocation, Clock Stops Wildwater, Duchess phase changes, mandatory full traversal, pacing, original art and device acceptance remain.
+
+KR #7152 merged b0494f0853158d14d5d482dac7fb391eca26df74 with 18 latest-head checks passed and formatter skipped. Real-input gondola and upper dock checkpoint verified. Partial; hub Gear, Wildwater clock stop, Duchess phases, connected traversal, pacing, art and device acceptance remain.
+
+KR branch worker/save-the-plumber-t055-duchess-2bd831 at c2f195d4c3b3e94aa39dd4a7689effdc86ca7617 adds explicit Duchess four-chime countdown and visible warning lights; phase two introduces two arena clockwork rollers that move then rewind to their spawn marks on the third warning, without reviving defeated enemies or duplicating rewards. Fourth chime remains the swing. Input-driven arena test earns first hit and checks both swings, intervening foe movement and reset. Prior #7152 verified maker run 48760174728 and merged b0494f08, branch gone. Partial t-055; phase-three free wheel, hub Gear, Clock Stops Wildwater, full connected traversal, pacing and art/device acceptance remain. CI pending.
+
+Reviewer merged kind_robots#7163 (squash 9b41ee8) after all latest-head checks completed green: Duchess four visible chimes, fourth-chime swing and phase-two clockwork rollers that rewind on the third warning, with an input-driven arena regression. Partial t-055 scope: free-spinning phase three, hub Gear, Clock Stops Wildwater, connected traversal, pacing, original art and device acceptance remain.
+
+HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+remove t-025 from depends_on and set status ready.
+
+Partial t-055: branch worker/save-the-plumber-t055-finale-8c7e2d head 45bf2a1021c0e53a539ed5ff6c07e72aea67fcc2 releases a faster four-deck wheel inside the boss arena when the second hit earns phase three, with real moving collision platforms and visual spokes/chime guidance. Extends ordinary-input boss witness to the earned third phase and moving decks. CI pending; hub Gear, Clock Stops, connected castle clear/pacing and original art/device acceptance remain. Return ready after verified merge.
+
+KR #7244 verified merged b6796a09d59083d1ae91dabfa9c20982f029747a from exact head f3875251fca9440c428877b4a0586222daa2a538; all latest-head checks succeeded (optional Prettier autofix skipped), including maker-contract and branch prune. Partial. Duchess finale wheel and actual-input third-phase regression delivered. Remaining hub Gear, Clock Stops, connected castle clear/pacing and original art/device acceptance.
+
+KR branch worker/save-the-plumber-t055-hub-df710c head ad4f8360a94e8ce03f58e696fccf814823d03fe2 relocates the single Golden Gear from legacy approach onto a small hub ledge inside the working wheel. Adds structural uniqueness/location checks and localized ordinary-input descent from the upper dock to collect the Gear. Existing wheel ride and boss tests preserved; CI pending. Partial: Clock Stops, full connected clear/pacing, art and device acceptance remain. Return ready after verified merge.
+
+KR #7263 merged 00d9d1af91f3286d6979b2648f6056f3cd753244 from exact head 17f2cbebdafc97719a9c1bca304290528ad32551. All latest-head checks passed, optional autofix skipped, including maker-contract and branch prune. Hub Gear and input collection witness delivered. Partial: Clock Stops, full connected castle clear/pacing and original art/device acceptance remain.
+
+KR worker/save-the-plumber-t055-clockstop-e9b3c2 head fb1576a934794a70309e583cf87919867c4cbe62 adds Clock Stops tap, frozen foe collision platforms, paused machinery and hazard movement, Pearl gated on frozen platform landing and cleanup/resume. Localized ordinary-input regression submitted. CI pending. Partial: connected castle clear/pacing and original art/device evidence remain.
+
+Reconciled 2026-12-13 by the Plumber roadmap closer: KR #7285 merged
+0ef160ece2ad4ac9d9727a62173d82ae3a1300f8 at 21:25 UTC from head
+088130cc4dde1d3c4323072fbbf3dce15299e62d. Clock Stops Wildwater (frozen foe platforms,
+paused machinery, Pearl) delivered. Partial t-055, return to ready. Remaining: connected
+castle clear/pacing and original art/device evidence.
+
+Closed 2026-12-14 PT. Course: wheel chamber with rideable gondolas and upper-dock
+checkpoint (#7152), Tick-Tock Duchess four-chime countdown with the fourth chime always
+the swing and phase-two rewinding rollers (#7163), phase-three free-spinning wheel decks
+(#7244), Gear on the hub (#7263), Clock Stops Wildwater with frozen-foe platforms and
+the Pearl (#7285), clockwork galleries plus the connected ordinary-input castle clear
+from the map (#7301): 203.98 s, 0 deaths, asserted in the 180-360 s band, top gondola
+mid reached on the way. Original art (#7318, ledger CLOCKTOP-BIG-WHEEL, four KEEP):
+wheel interior backdrop, clockwork gallery behind all 31 bays, gondola sprite for the
+wheel and free-wheel decks, clock face behind the hub; delivered to production (live SHA
+MATCH each) and cabinet audit run 49198434587 green at 390/768/1440 widths.
+<!-- note:end t-055 -->
+
+## t-062 — Gen-2 5-4: Lightning Rod Run
+
+<!-- note:begin t-062 -->
+Canonical beat sheet: GEN2-WORLDS.md 5-4; new authored course, not a reused placeholder. 5-4 Lightning Rod Run (level, new, vertical, 4.5 min). Combine a storm-tower climb with lightning strikes, each telegraphed by a humming rod. The boots attract strikes, so wearing them is a risk. Mid: the transformer landing. Sub: the tower's coil room. Secret: the Gear is on the top rod, reached in the gap between two strikes. Wildwater, "Charged": she is magnetized to every metal surface and walks walls and ceilings. Test: a climb of four rods in a strike sequence. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
+Closed 2026-12-14 PT. Course (#7315, stage 5-rod at node 5-4): vertical climb of two 16-storey iron towers with 54 humming rods (60-tick hum glow, floor patch and rodHum cue before each 16-tick strike); Ballast Boots draw strikes from 5 tiles instead of 2 and still hold her in gallery gusts; transformer landing mid checkpoint; coil room sub; Gear on the top rod between two strikes; Charged Wildwater walking iron walls and ceilings to the Pearl; four-rod strike-sequence Test. Connected ordinary-input clear from the map 172.10 s, 0 deaths, in the 135-270 s band, with respawn, secret, Wildwater and Test replays (verifyCabinetSavePlumberLightningRod). #7317 keeps the rodHum note within the 0.5 s audio cap. Original art (#7321, ledger LIGHTNING-ROD-RUN, five KEEP): storm-towers sky, coil-room interior cropped inside its frame, painted rods on all 54 rods, transformer on the landing, storm girders; delivered (live SHA MATCH each) and cabinet audit run 49206150061 green at 390/768/1440 widths.
+<!-- note:end t-062 -->

@@ -282,11 +282,11 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: claimed
+  status: review
   owner: worker
   claimed_by: serendipity-t025-20261214040536990-b7e4
   claimed_at: '2026-12-14T04:05:36.990Z'
-  updated: '2026-12-14T04:05:36.990Z'
+  updated: '2026-12-14T04:07:19.084Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -303,6 +303,8 @@ tasks:
     Partial implementation: voice branch worker/serendipity-t025-reply-receipt-6f3d at 2ef4e06d7fc47b15abcfb4cb80ecd507d2fbca71 adds authenticated origin-scoped reply retrieval, coalesced reads, browser session following and HTTP tests. Dedicated GPU reservation and automatic speech remain outstanding.
 
     Voice PR #48 merged as 1e44b5a148ae65b80d8c5668465131e8c23a849f after Windows, Ubuntu and security checks passed. Local cockpit follows confirmed TextJob receipts, with no duplicate generation. Dedicated reservation and automatic spoken delivery remain to be built; partial task returned to ready.
+
+    Dedicated mode scheduler branch worker/serendipity-t025-dedicated-scheduler-b7e4 at eed433a1926a2c0dba8722b25e436846c5ab97f5: local expiring intent, bounded warm batch, safe lease release and art fairness; runtime control companion in progress. No speculative model load or live host claims. Automatic spoken reply still outstanding.
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
