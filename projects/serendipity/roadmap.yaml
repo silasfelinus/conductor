@@ -349,11 +349,11 @@ tasks:
 - id: t-028
   milestone: m10
   title: Shared character voice resources and optional audio LoRA
-  status: claimed
+  status: review
   owner: worker
   claimed_by: serendipity-t028-20261214104713479-5a83
   claimed_at: '2026-12-14T10:47:13.479Z'
-  updated: '2026-12-14T10:47:13.479Z'
+  updated: '2026-12-14T10:48:53.155Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -366,6 +366,7 @@ tasks:
     migrations. Support preview, versioning, fallback, rights and private scope.
     Benchmark actual supported audio LoRA training/loading before labeling it
     LoRA; a reference embedding is not a trained adapter.
+  note: 'Partial implementation in kind_robots branch worker/serendipity-t028-voice-profile-5a83 at a84242b6ab150d688ac3116993b4bad9807c3db5. Versioned shared voice identity contract, existing radio card adapter, explicit engine and rights validation, refusal of unavailable references and unverified audio adapters, no implicit paid fallback in the new resolver. Storage/API, UI, model verification and actual adapter training remain outstanding.'
 - id: t-029
   milestone: m10
   title: Reuse character voice profiles for Kind Radio podcasts and dialogue
