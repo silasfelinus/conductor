@@ -1258,7 +1258,7 @@ tasks:
   - id: t-064
     milestone: m6
     title: "Gen-2 Cloudrail Commons: world integration and acceptance"
-    status: ready
+    status: done
     depends_on: [t-057, t-058, t-059, t-060, t-061, t-062, t-063, t-021]
     passes: 0
     stakes: reversible
@@ -1266,7 +1266,35 @@ tasks:
       Verify every Cloudrail Commons course task and the full connected map; finish hub nodes 5-b Kitemaker's Loft, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
       Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
       Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
-    updated: '2026-12-14T07:53:25Z'
+
+      Closed 2026-12-14 PT. World 5 integration (#7339, merged cf569bfd, 21 checks green incl.
+      maker-contract): connected saved-adventure replay by map presses and ordinary input
+      through 5-1 119.20, 5-2 120.75, 5-h 126.07, 5-3 135.70, 5-f 178.12, 5-4 178.13, 5-castle
+      206.88 s = 1064.85 s, 0 deaths, deterministic, Bellows Glider kept across reload; normal
+      route needs no secret or chapel. Alternate route: 5-2 secret exit (120.98 s, 0 deaths)
+      opens the sky-3 Cloudwell link, walked there and back with reloads, then the rest of the
+      world at the same times: 7/7 stages, 1/1 secret. Castle plays WORLD 5 CLEAR naming World
+      6 and warps to w6-start with 6-1 reachable. 5-b Kitemaker's Loft built: hold the kite
+      ribbon, reel with Up/Down through seeded rings; 8+ rings pays a Bellows vial, 16+ adds a
+      Spare Heart, once per World 5 stock (new validated kitemaker save field; revisits are
+      free practice, stock refills after the next 5-h clear, no duplicates on reload); never
+      counts as a stage. The repaired Admiral Gust hosts after 5-castle using only the
+      established bosses/admiral-gust-idle.webp, gentler rings and four rotating jokes. Map
+      fix: 5-b moved below 5-2, so every authored World 5 path is one press each way (5-2 to
+      sky-3 stays shut until its secret, as intended). Tests verifyCabinetSavePlumberKitemaker
+      and verifyCabinetSavePlumberWorldFive in maker-contract. Art receipts: read-only
+      verifyPlumberWorldFiveInstalled + save-plumber-world-5-receipts.yml (main run
+      49248773989 green, all 35 World 5 keepers installed and served); trusted-main cabinet
+      audits ropeway 49230079672, windmill 49230082316, inn 49230085151, airship 49230088346,
+      gondola 49230092524, lightning 49230095498, thunder 49230098321, all green at
+      390/768/1440 widths. Browser/deterministic evidence, not physical-device play. The loft,
+      kite and rings are code-drawn (no painted loft art). sky-3 itself is unbuilt (t-093
+      scope).
+    updated: '2026-12-14T09:04:40Z'
+    owner: null
+    claimed_by: null
+    claimed_at: null
+    implementation_pr: 'silasfelinus/kind_robots#7339'
   - id: t-065
     milestone: m6
     title: "Gen-2 6-1: Silica Steps"
