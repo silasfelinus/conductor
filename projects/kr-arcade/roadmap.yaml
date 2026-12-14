@@ -70,7 +70,7 @@ milestones:
   - id: m9
     title: "GHOST TRAIL GEN 2 — SMW-depth Bell Road overworld, memory, layered stages, N64-bar animation"
     weight: 60
-    status: in-progress
+    status: done
 
   - id: m10
     title: "DISPLAY QUALITY — responsive viewport and render budgets across game genres"
@@ -2587,10 +2587,10 @@ tasks:
   - id: t-162
     milestone: m9
     title: "Ghost Trail Gen-2 animation: Zuzu and enemy pose-to-pose WAN atlases"
-    status: ready
+    status: done
     passes: 0
     stakes: reversible
-    updated: '2026-12-13T19:59:52Z'
+    updated: '2026-12-14T02:45:00Z'
     note: |-
       Replace the code-drawn Zuzu with a painted, many-frame atlas (CAMPAIGN-BLUEPRINT.md action list: idle 6, walk 8, jump 3, fall 2, attack 5, throw 4, crouch 2, hit 4, poncho-loss 6, death 8) using white-ground key poses plus WAN first/last-frame clips (GEN2-STANDARD.md section 6; the zuzu-pinball T019 croc recipe). Canon guardrails: koala, stern, kasa, rust poncho with orange zigzag, katana hilt over the RIGHT shoulder; never mirror a frame that flips the katana.
 
@@ -2665,6 +2665,18 @@ tasks:
       (mirroring allowed for foes; muzzle tell glint re-anchored to the painted gun; the
       painted crow carries the existing bundle bake), verify in play, close t-162. The ten
       campaign-roster foes have no Gen-2 designs and stay code-drawn (not in t-162).
+
+      2026-12-14 PT: DONE. Enemy half delivered. FOE-CLIPS-1 crow flight loop 289484 approved;
+      KR #7303 merged b7364cca (crow-fly atlas, centre pivot, bundle hung from the painted
+      talons). Gunslinger walk 289495 and all four FOE-KEYS-1 hip-draw keys rejected
+      (foe_clips_1_review, foe_keys_1_review: Kontext kept the gun at chest/shoulder height),
+      so FOE-CLIPS-2 re-rolled the walk and FOE-CLIPS-3 animated the hip aim and shot from
+      the approved walk keys, which already hold the gun at the hip. Approved walk 289523,
+      aim 289525, shot 289539 (foe_clips_2_review, foe_clips_3_review). KR #7320 merged
+      59d8c4f6: slinger-walk/aim/fire on one cell and pivot, muzzle tell on the painted barrel
+      at the bullet's spawn height, shot over the 24-tick smoke beat; verified in Chromium at
+      390 and 1440. All four Gen-2 foe designs and Zuzu's full hero set now draw painted
+      atlases with code art as fallback. m9 closes with it.
   - id: t-163
     milestone: m9
     title: "Arcade save sync: account-backed progress across devices for every existing cabinet"
