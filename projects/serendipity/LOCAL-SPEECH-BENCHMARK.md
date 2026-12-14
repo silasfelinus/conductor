@@ -83,3 +83,32 @@ have been performed by the connector agent.
 Pinned source inventories:
 - https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice/tree/85e237c12c027371202489a0ec509ded67b5e4b5
 - https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice/tree/0c0e3051f131929182e2c023b9537f8b1c68adfe
+
+
+## Cross-project reuse (2026-12-14, owner feedback)
+
+Do not reinstall the text-generation stack. Its owner-run receipts in
+[COMFY-TEXT-BACKEND.md](../text-generation/COMFY-TEXT-BACKEND.md),
+[BENCHMARK-RESULTS-2026-12-12.md](../text-generation/BENCHMARK-RESULTS-2026-12-12.md)
+and [MIXED-LOAD.md](../text-generation/MIXED-LOAD.md) establish the existing
+D:/comfy-text-benchmark ComfyUI 0.41.0 checkout, Python 3.13.7, hash-locked
+87-wheel environment (torch 2.15.0+cu132), digest-verified Qwen3 4B/8B GGUFs,
+Ollama default, 72 benchmark requests with no errors and 12 verified releases.
+Reuse the shared GPU lease, benchmark harness, verified dependency tooling
+and ArtJob media path. Check speech-node compatibility against the existing
+isolated environment before deciding on any additional dependency installation;
+do not modify the working art or text installation. A separate speech process
+does not imply a duplicate checkpoint or Python installation.
+
+The GGUF language models are not Qwen3-TTS CustomVoice snapshots. The current
+receipts do not establish whether speech weights already exist on Ferngrotto.
+The speech staging utility now provides `--inventory`, a local, read-only,
+network-free inspection of the three known engine roots. `--verify` and
+`--stage` check for existing complete snapshots at those roots first. A
+verified existing snapshot is reused by path; no copy or redownload. A present
+but invalid snapshot blocks duplicate downloads for review. Missing in known
+roots is not proof of absence elsewhere (including a custom tts path or HF
+cache). Check any additional owner-confirmed model location before authorizing
+downloads. Point the isolated speech process at the verified existing TTS
+root only after confirming compatible dependencies and exclusive GPU ownership.
+No actual host discovery was run by the connector agent.
