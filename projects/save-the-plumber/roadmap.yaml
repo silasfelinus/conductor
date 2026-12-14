@@ -1356,7 +1356,7 @@ tasks:
   - id: t-070
     milestone: m6
     title: "Gen-2 6-f: Quartz Keep"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1389,11 +1389,24 @@ tasks:
       art delivery and device evidence. Local note: verifySavePlumberLevels '1-3 is cleared by
       the autopilot' fails identically on unmodified main, so it is unrelated to this slice.
       Partial, back to ready.
-    updated: '2026-12-14T17:46:13Z'
-    owner: worker
-    implementation_pr: 'silasfelinus/kind_robots#7352'
-    claimed_by: 20261214T174300Z-t070-corridor-k7q
-    claimed_at: '2026-12-14T17:46:13Z'
+      2026-12-14 PT (scheduled Conductor agent session 20261214T174300Z-t070-corridor-k7q):
+      kind_robots#7353 merged at 2a5a202a (head 7fdacfd7). The required TypeScript, Contract
+      verifiers and verify checks passed, along with 17 checks in all. It adds the echo
+      corridor Test: StageDef.echoBells are bells on a fixed cadence that tilt for 0.5 s (a
+      rocking bell, a lit band at the coming height and a DUCK/JUMP label), then ring a
+      shockwave both ways that dies at its chamber walls. There are 13 bell chambers past the
+      Warden: 4 low peals (jump), 4 high peals (duck) and 5 changing peals, where each tilt names
+      the next height. Two halls moved ahead of the cutting room so it stays mid-course. The
+      Quartz Keep regression adds layout checks, localized witnesses (stand, hop or duck for
+      each height; changing peals named by their tilt; rings confined to their chamber) and the
+      connected clear from the map for two heroines: 154.13 s, inside the 150-300 s fortress
+      band, with the cutting room at 47.38 s, 0 bell hits and 0 deaths. All 74 npx tsx steps of
+      save-plumber-maker-contract pass locally. Remaining: original art delivery (seeds
+      83861-83865, QUARTZ-KEEP.yaml), including painted bells to replace the canvas fallback,
+      and device evidence. Partial, back to ready.
+    updated: '2026-12-14T18:25:00Z'
+    owner: null
+    implementation_pr: 'silasfelinus/kind_robots#7353'
   - id: t-071
     milestone: m6
     title: "Gen-2 6-4: The Long Drop"
