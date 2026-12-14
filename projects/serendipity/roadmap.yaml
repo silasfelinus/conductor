@@ -336,11 +336,8 @@ tasks:
 - id: t-027
   milestone: m10
   title: Benchmark and integrate local ComfyUI speech generation
-  status: review
-  owner: worker
-  claimed_by: serendipity-t027-20261214205256875-9b21
-  claimed_at: '2026-12-14T20:52:56.875Z'
-  updated: '2026-12-14T20:54:54.077Z'
+  status: ready
+  updated: '2026-12-14T21:27:42.526Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -359,6 +356,8 @@ tasks:
     Conductor #8870 merged with all 21 latest-head checks successful. Offline benchmark fixture and candidate pins landed; isolated staging, full integrity, GPU tests and durable audio integration remain outstanding.
 
     Private Qwen speech ArtJob builder and revision-specific claim gate on kind_robots worker/serendipity-t027-speech-artjob-9b21; exact pinned stock workflow, private outputs, rejects wrong-model and ordinary audio relays. No actual enqueue, staged models or capable worker yet. CI pending.
+
+    Kind Robots #7358 merged at bd615edf0ed4a4be15eeb566b119919e05d67167 after 19 applicable latest-head checks passed and optional autofix skipped. Private Qwen ArtJob builder and exact revision claim gate landed. Host preflight, relay execution and verified delivery remain outstanding.
 - id: t-028
   milestone: m10
   title: Shared character voice resources and optional audio LoRA
