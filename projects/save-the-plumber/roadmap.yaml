@@ -1330,7 +1330,7 @@ tasks:
   - id: t-067
     milestone: m6
     title: "Gen-2 6-c: Rose Chapel"
-    status: claimed
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1350,10 +1350,30 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '2026-12-14T05:50:28Z'
-    owner: worker
-    claimed_by: 2026-12-14T07-05-00-plumber-closer-t-067
-    claimed_at: '2026-12-14T05:50:28Z'
+
+      Closed 2026-12-14 PT. Course (#6201): 670-column Rose chapel with six timed crystal
+      spans and six checkpoints; clearing it permanently powers pink rails that stay solid
+      unlit. Cache (#6227): post-clear reward room with two powered spans and a one-time 20
+      tokens / 1-up / Sailwing vial, consumed and revisited. #7337:
+      verifyCabinetSavePlumberRoseChapel earns the 6-2 glowstone secret from the map, walks to
+      6-c and clears it with ordinary input in 67.0 s, 0 deaths (target 60-90 s), saves the
+      switch, revisits the cache (paid once, next visit plays the chapel) and returns to the
+      map. Rail effect witnessed by ordinary input in 6-2 (cols 87-91, unaffected by the #7328
+      insert), 7-2 and 8-3: with Rose cleared she crosses the unlit rail, without it she
+      falls; normal routes clear either way (chapel-free). Fixed a #6201 bug: 7-2 and 8-3
+      rails sat at the pit floor (row 21), trapping her; they now span the pits at the walking
+      surface (row 14). Art: crystal nave ArtImage 283049 (job 79710, art-prompts.yaml save-
+      the-plumber-stage-6-c-rose-chapel) reviewed KEEP, already served byte-for-byte at
+      stages/6-c-rose-chapel.webp and wired as chapel and cache backdrop; save-plumber-rose-
+      cabinet.yml passed on main including the read-only installed check, drawing at
+      390/768/1440. Future obligations recorded on t-071 (6-4), t-079 (7-4) and t-092 (sky-4):
+      add switchBlocks: roseRails(...) at the walking surface using ROSE_CHAPEL_CODE /
+      roseRailsPowered; the Rose test fails once any is built without it.
+    updated: '2026-12-14T06:53:07Z'
+    owner: null
+    claimed_by: null
+    claimed_at: null
+    implementation_pr: 'silasfelinus/kind_robots#7337'
   - id: t-068
     milestone: m6
     title: "Gen-2 6-h: Hall of Hums"
