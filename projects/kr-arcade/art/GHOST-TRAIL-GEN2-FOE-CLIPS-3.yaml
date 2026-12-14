@@ -1,0 +1,115 @@
+# kr-arcade t-162, Ghost Trail Gen-2 enemy motion round 3: the gunslinger's hip aim and hip shot.
+# FOE-KEYS-1 failed (foe_keys_1_review): every Kontext hip-draw edit left the revolver at chest or shoulder height.
+# The two approved walk keys already hold it low at the hip, barrel forward, right on the code tell's muzzle (about
+# 16 px up and 16 px ahead on a 32 px skeleton; the bullet leaves at y - 14). So both clips start and end on those
+# keys: an aim loop for the 42-tick tell (he holds still, gun steady) and a shot for the rest phase (flash, kick,
+# settle back to the key). One of each per key; ship the pair that matches the approved FOE-CLIPS-2 walk loop.
+# Review: on-model every frame, one gun, gun stays at the hip, crisp inked colour, white ground. Private.
+round: ghost-trail-gen2-foe-clips-3
+project_slug: kr-arcade
+designer: Kind Robots Arcade
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, turning around, morphing, face drift, off-model,
+    extra limb, missing limb, extra head, duplicated body, second skeleton, second gun, raising the gun to the shoulder,
+    arm lifting, walking away, noise, grain, dithering, crosshatch texture, washed-out colour, faded, low contrast,
+    grey background, text, letters, watermark, photo, 3d render, blur, background scenery, heavy shadow, ground
+    patch, cropping
+subjects:
+- key: gt2fc3-gunslinger-hip-aim-loop-1
+  entity: foe-animation
+  title: Skeleton gunslinger hip aim, facing left (loop, key 289176)
+  size: 640x640
+  seed: 84621
+  facing: left
+  source_image_id: 289176
+  last_image_id: 289176
+  duration: 2
+  loop: true
+  prompt_prose: A skeleton gunslinger in a long dark-red duster coat, black wide-brimmed hat, blue shirt and brown
+    boots stands his ground facing left on a flat pure white background, his revolver held low and steady at his
+    hip in his bony right hand, the barrel level and pointing ahead. He does not walk; only his coat tails stir
+    and his skull tilts a little as he takes aim, and he ends in exactly the pose he began in. One skeleton, one
+    gun. Crisp black ink lines and the same flat saturated colours in every frame. Camera and white background do
+    not move. Inked western comic animation.
+  jobs:
+    wan-clips: 83697
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null
+- key: gt2fc3-gunslinger-hip-aim-loop-2
+  entity: foe-animation
+  title: Skeleton gunslinger hip aim, facing left (loop, key 289177)
+  size: 640x640
+  seed: 84622
+  facing: left
+  source_image_id: 289177
+  last_image_id: 289177
+  duration: 2
+  loop: true
+  prompt_prose: A skeleton gunslinger in a long dark-red duster coat, black wide-brimmed hat, blue shirt and brown
+    boots stands his ground facing left on a flat pure white background, his revolver held low and steady at his
+    hip in his bony right hand, the barrel level and pointing ahead. He does not walk; only his coat tails stir
+    and his skull tilts a little as he takes aim, and he ends in exactly the pose he began in. One skeleton, one
+    gun. Crisp black ink lines and the same flat saturated colours in every frame. Camera and white background do
+    not move. Inked western comic animation.
+  jobs:
+    wan-clips: 83698
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null
+- key: gt2fc3-gunslinger-hip-shot-1
+  entity: foe-animation
+  title: Skeleton gunslinger hip shot, facing left (key 289176)
+  size: 640x640
+  seed: 84631
+  facing: left
+  source_image_id: 289176
+  last_image_id: 289176
+  duration: 2
+  loop: false
+  prompt_prose: A skeleton gunslinger in a long dark-red duster coat, black wide-brimmed hat, blue shirt and brown
+    boots, facing left on a flat pure white background, fires his revolver from the hip. A short bright muzzle flash
+    bursts from the barrel tip, the gun kicks up a little with the recoil, a thin wisp of grey smoke curls from
+    the barrel, and the gun settles back to the hip in exactly the pose he began in. He does not walk. One skeleton,
+    one gun. Crisp black ink lines and the same flat saturated colours in every frame. Camera and white background
+    do not move. Inked western comic animation.
+  jobs:
+    wan-clips: 83699
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null
+- key: gt2fc3-gunslinger-hip-shot-2
+  entity: foe-animation
+  title: Skeleton gunslinger hip shot, facing left (key 289177)
+  size: 640x640
+  seed: 84632
+  facing: left
+  source_image_id: 289177
+  last_image_id: 289177
+  duration: 2
+  loop: false
+  prompt_prose: A skeleton gunslinger in a long dark-red duster coat, black wide-brimmed hat, blue shirt and brown
+    boots, facing left on a flat pure white background, fires his revolver from the hip. A short bright muzzle flash
+    bursts from the barrel tip, the gun kicks up a little with the recoil, a thin wisp of grey smoke curls from
+    the barrel, and the gun settles back to the hip in exactly the pose he began in. He does not walk. One skeleton,
+    one gun. Crisp black ink lines and the same flat saturated colours in every frame. Camera and white background
+    do not move. Inked western comic animation.
+  jobs:
+    wan-clips: 83700
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null

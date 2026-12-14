@@ -1,0 +1,120 @@
+# World 5 The Becalmed Inn (t-059): original painted cues for the Hush House node 5-h,
+# a windless inn where the Sailwing only catches the draught at an open window. Existing
+# World 5 tiles, sky and vista are not re-requested. Window timers, weathervane reads,
+# the bell-tower subroom, the loft Gear, the Storm Indoors furniture and the four-room
+# window relay stay code-owned; art only dresses them.
+# Public by owner direction (2026-12-13 PT): Plumber game art need not be private.
+round: save-the-plumber-becalmed-inn
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: becalmed-inn-interior
+  entity: location
+  title: The Becalmed Inn dining room and corridor backdrop
+  size: 1344x768
+  seed: 83751
+  negative: text, letters, logo, watermark, interface, characters, people, animals, photorealism, fisheye, cropped
+  prompt_prose: Original painted storybook side-scrolling platformer background, the hushed inside of an old hillside
+    coaching inn, seen straight on. Long timber-beamed room with dark wainscot, tall shuttered windows closed against
+    a still grey sky, a cold hearth, candle sconces, a long dining table under linen and a stair rail running into
+    shadow. Muted sage, oak and dusk-blue palette with navy ink outlines and soft butter-yellow candle glints. Calm,
+    low-contrast surfaces with a quiet open middle band where the game draws ledges; no foreground objects.
+  jobs:
+    krea2: 83675
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 289505
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-13 of the original; beamed dining room, cold hearth, sconces, shuttered
+      windows and stair, quiet middle band. Black letterbox bands top and bottom: the wiring must crop the source to
+      the painted band.'
+- key: becalmed-inn-bell-tower
+  entity: location
+  title: Inside the Becalmed Inn bell tower
+  size: 1344x768
+  seed: 83752
+  negative: text, letters, logo, watermark, interface, characters, people, animals, photorealism, fisheye, cropped
+  prompt_prose: Original painted storybook platformer background, the narrow inside of a wooden inn bell tower seen
+    straight on as a side-scrolling room. Tall plank walls, crossed timber braces, a rope ladder, small louvred
+    openings showing pale still sky, and a dull bronze bell hanging high under the roof beams. Warm oak and dusk-blue
+    palette with navy shadow. Even, low-contrast surfaces so game ledges read clearly on top; no foreground objects.
+  jobs:
+    krea2: 83676
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 289506
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-13 of the original; plank tower with crossed braces, louvres, rope ladder
+      and bronze bell; even surfaces.'
+- key: becalmed-inn-weathervane
+  entity: prop
+  title: Becalmed Inn door weathervane
+  size: 1024x512
+  seed: 83753
+  negative: text, letters, logo, watermark, interface, characters, scenery, cast shadow, perspective, photorealism,
+    cropped object, compass letters
+  prompt_prose: Isolated original painted storybook platformer prop, one small brass weathervane in strict side
+    elevation, a slim arrow with a curled tail fin on a short upright spindle and a little round base plate, the
+    arrow pointing horizontally. Closed simple silhouette that reads at small sprite size, centered with wide margin
+    on flat vivid magenta chroma-key background.
+  jobs:
+    krea2: 83677
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 289507
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-13 of the original; brass arrow weathervane in side elevation, closed
+      silhouette on magenta.'
+- key: becalmed-inn-open-window
+  entity: prop
+  title: Becalmed Inn window thrown open
+  size: 1024x512
+  seed: 83754
+  negative: text, letters, logo, watermark, interface, characters, scenery through the window, cast shadow, perspective,
+    photorealism, cropped object
+  prompt_prose: Isolated original painted storybook platformer prop, one tall inn window seen straight on with its
+    two wooden shutters swung wide open and a pale curtain lifting sideways in a draught, a latch cord with a tassel
+    hanging below the sill. Sage green shutters, oak frame, cream curtain, navy ink outlines. Solid closed silhouette,
+    the window pane area left flat, centered with margin on flat vivid magenta chroma-key background.
+  jobs:
+    krea2: 83678
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 289508
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-13 of the original; shuttered window thrown open with lifting curtain and
+      tassel; the pane is keyed magenta, so it needs a sealed-pocket area.'
+- key: becalmed-inn-flying-furniture
+  entity: prop
+  title: Storm Indoors flying furniture
+  size: 1024x512
+  seed: 83755
+  negative: text, letters, logo, watermark, interface, characters, scenery, cast shadow, perspective, photorealism,
+    cropped object, broken pieces
+  prompt_prose: Isolated original painted storybook platformer props, three pieces of inn furniture in strict side
+    elevation set in a row with clear space between them, a ladder-back chair, a small square oak table and a low
+    dresser, each with a flat sturdy top that reads as a platform. Oak and sage palette with navy ink outlines.
+    Closed simple silhouettes, centered with wide margin on flat vivid magenta chroma-key background.
+  jobs:
+    krea2: 83679
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 289509
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-13 of the original; chair, table and dresser in a row with clear gaps and
+      flat tops; slice the sheet into three sprites.'

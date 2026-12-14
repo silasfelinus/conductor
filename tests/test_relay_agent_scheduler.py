@@ -3,6 +3,7 @@ unset behaves exactly as before) and the scheduler's turn/lease contract."""
 import contextlib
 import importlib.util
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -26,6 +27,7 @@ def relay(monkeypatch):
     monkeypatch.setattr(module, "share_available", lambda: True)
     monkeypatch.setattr(module, "engine_available", lambda: True)
     module.events = []
+    module.sleep_durations = []
     monkeypatch.setattr(module, "log", lambda message: module.events.append(("log", message)))
     return module
 
@@ -40,6 +42,7 @@ def drive(relay, monkeypatch, claims, ticks=8):
     sleeps = iter(range(ticks))
 
     def sleep(seconds):
+        relay.sleep_durations.append(seconds)
         relay.events.append(("sleep",))
         if next(sleeps, None) is None:
             raise Stop()
@@ -79,6 +82,7 @@ class FakeScheduler:
     def __init__(self, turns, leases):
         self.turns, self.leases = iter(turns), iter(leases)
         self.idle_seen, self.art_jobs = [], 0
+        self.policy = SimpleNamespace(poll_s=1)
 
     def turn(self, art_idle):
         self.idle_seen.append(art_idle)
@@ -102,3 +106,18 @@ def test_scheduler_turns_gate_art_claims(relay, monkeypatch):
     assert fake.art_jobs == 1
     assert fake.idle_seen[:5] == [False, False, False, False, False]
     assert fake.idle_seen[5] is True
+
+
+def test_empty_art_claim_uses_fast_text_poll_interval(relay, monkeypatch):
+    monkeypatch.setattr(relay, "POLL_SECONDS", 2)
+    fake = FakeScheduler(["hold", "art"], [True])
+    monkeypatch.setattr(relay, "build_text_scheduler", lambda: fake)
+    drive(relay, monkeypatch, [None], ticks=2)
+    assert relay.sleep_durations[:2] == [2, 1]
+
+
+def test_art_only_idle_keeps_configured_interval(relay, monkeypatch):
+    monkeypatch.setattr(relay, "POLL_SECONDS", 2)
+    monkeypatch.setattr(relay, "build_text_scheduler", lambda: None)
+    drive(relay, monkeypatch, [None], ticks=1)
+    assert relay.sleep_durations[0] == 2

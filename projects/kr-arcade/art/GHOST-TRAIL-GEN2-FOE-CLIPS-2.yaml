@@ -1,0 +1,69 @@
+# kr-arcade t-162, Ghost Trail Gen-2 enemy motion round 2: re-roll the gunslinger walk loop.
+# FOE-CLIPS-1 walk loop 289495 was rejected (the clip dissolved into a grainy crosshatch texture though its key
+# 289176 is clean). Two fresh rolls: the same key on a new seed, and the second approved walk key 289177. Both keys
+# hold the revolver low at the hip, barrel forward, which matches the code tell's muzzle (about 16 px up, 16 px
+# ahead), so the walk flows straight into the hip aim. The aim loop and shot follow in a later round from the
+# approved FOE-KEYS-1 hip-draw key. Review: on-model every frame, crisp inked colour, white ground, one body. Private.
+round: ghost-trail-gen2-foe-clips-2
+project_slug: kr-arcade
+designer: Kind Robots Arcade
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, turning around, morphing, face drift, off-model,
+    extra limb, missing limb, extra head, duplicated body, second skeleton, second gun, noise, grain, dithering,
+    crosshatch texture, washed-out colour, faded, low contrast, grey background, text, letters, watermark, photo,
+    3d render, blur, background scenery, heavy shadow, ground patch, cropping
+subjects:
+- key: gt2fc2-gunslinger-walk-loop-1
+  entity: foe-animation
+  title: Skeleton gunslinger walk, facing left (loop, re-roll on key 289176)
+  size: 640x640
+  seed: 84611
+  facing: left
+  source_image_id: 289176
+  last_image_id: 289176
+  duration: 2
+  loop: true
+  prompt_prose: A skeleton gunslinger in a long dark-red duster coat, black wide-brimmed hat, blue shirt and brown
+    boots walks in place toward the left on a flat pure white background, his revolver held low at his hip in his
+    bony right hand with the barrel pointing ahead, boots stepping heel to toe and coat tails swinging, and comes
+    back to the same stride it began in. One skeleton, two legs, body centred at one height. Crisp black ink lines
+    and the same flat saturated colours in every frame. Camera and white background do not move. Inked western comic
+    animation.
+  jobs:
+    wan-clips: 83693
+  art:
+    wan-clips:
+      status: DONE
+      art_image_id: 289523
+- key: gt2fc2-gunslinger-walk-loop-2
+  entity: foe-animation
+  title: Skeleton gunslinger walk, facing left (loop, key 289177)
+  size: 640x640
+  seed: 84612
+  facing: left
+  source_image_id: 289177
+  last_image_id: 289177
+  duration: 2
+  loop: true
+  prompt_prose: A skeleton gunslinger in a long dark-red duster coat, black wide-brimmed hat, blue shirt and brown
+    boots walks in place toward the left on a flat pure white background, his revolver held low at his hip in his
+    bony right hand with the barrel pointing ahead, boots stepping heel to toe and coat tails swinging, and comes
+    back to the same stride it began in. One skeleton, two legs, body centred at one height. Crisp black ink lines
+    and the same flat saturated colours in every frame. Camera and white background do not move. Inked western comic
+    animation.
+  jobs:
+    wan-clips: 83694
+  art:
+    wan-clips:
+      status: RUNNING
+      art_image_id: null

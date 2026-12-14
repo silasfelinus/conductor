@@ -538,8 +538,8 @@ tasks:
   - id: t-025
     milestone: m6
     title: "Gen-2 animation: pose-to-pose WAN sprite clips, atlases and animated cinematics"
-    status: claimed
-    updated: '2026-12-13T22:47:55Z'
+    status: ready
+    updated: '2026-12-13T23:05:00Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -654,9 +654,8 @@ tasks:
       2026-12-13 PT (scheduled Conductor agent session 20261213T1550Z-t025-motion2-review-k7): Frame-reviewed all six MOTION-2/FIXES-2 renders via the authenticated file route; verdicts recorded per cell in the ledgers. Marisol climb 289313/289314 KEEP whole: the raised arm genuinely swaps and the whole-clip seams are clean (3.8/5.0; trimming the one-frame frame-15 boot smear would pop at 13.7/18.1). Pinned as Marisol climb in scripts/export_plumber_pip_atlas.py, with an updated exporter test (10 pass). The offline candidate Marisol atlas is now 1920x1760, 132 frames; climb is 34 frames looping at 16 fps, and the matte is clean on green. It is unreviewed scratch output, not shipped. Tala run-forward 289315 REJECT: it still doubles its stride (contact, passing, a full extended stride, passing), the scarf flips across the chest, and the true half-stride (frames 0-6, 434 ms) is under the 500 ms floor. Tala run-return 289316 KEEP but is unpinned without a forward half. Tala climb fix poses 289317/289318 REJECT: the raised arm is still the near arm, over the braid with its sleeve over the strap, the same depth as keeper 288460. Far-arm prompt wording has now failed in two rounds, so no same-prompt requeue was made. Remaining: a different method for Tala's climb partner (e.g. an edit/inpaint of 288460 or a mirrored-arm render) and a Tala run-forward source that holds one stride; mark and ship the reviewed Marisol/Tala atlases; runtime per-heroine atlas loading in kind_robots; the other five heroines; enemy families; device check in play. Partial t-025, back to ready.
       2026-12-13 PT (scheduled Conductor agent session 20261213T1743Z-t025-kontext-climb-r3): Took the different method the 15:50Z review called for. Queued art/GEN2-HEROINE-POSES-FIXES-3.yaml, four private auto_submit Flux Kontext cells for Tala's far-arm-high climb partner: (a) two masked edits of 288461 (legs, facing and scale already right; only the upper-body box [0.2,0,0.85,0.6] may change, moving the raised arm behind the head and the near fist to the chest) and (b) two reference-stitched edits re-posing keeper 288460 to Marisol's working far-arm-high keeper 288452. Dry run composes all four; changed-art contract and ledger authoring checks pass. No ArtJob IDs or renders claimed. The private ArtImage file route was not available to this session, so no frame review or atlas ship was attempted. Remaining: review the four Kontext renders against 288460 and re-run the Tala climb clips from the keeper; a Tala run-forward source that holds one stride; mark and ship the reviewed Marisol/Tala atlases; runtime per-heroine atlas loading in kind_robots; the other five heroines; enemy families; device check in play. Partial t-025, back to ready.
       2026-12-13 PT (scheduled Conductor agent session 20261213T1943Z-t025-heroine-runtime-c4): kind_robots#7284 (branch worker/save-the-plumber-t025-heroine-atlas-runtime-c41e9a, head f8d0c2b726a228b45f048b9b34e852f68cd2294c) generalises the Pip atlas runtime to per-heroine manifests: parseHeroineMotionManifest/drawHeroineMotion pinned to the exporter HEROINES sources for Pip, Marisol and Tala, exporter packing order accepted, roster manifests must name their heroine, and the DELIVERED_MOTION_HEROINES allowlist (currently pip only) gates requests so undelivered atlases cost no 404 and keep the painted fallback. The preview draw path uses isMotionHeroine(member.key). verifySavePlumberAnimations passes locally with new Marisol/Tala assertions. CI is pending, and auto-merge enrollment was not permitted in this session, so the PR awaits normal review/merge. Shipping a reviewed Marisol/Tala atlas now means committing <heroine>-motion.{json,webp} and adding the heroine to the allowlist. Remaining: merge #7284; review the four Kontext Tala climb renders; a Tala run-forward source that holds one stride; mark and ship the reviewed Marisol/Tala atlases; the other five heroines; enemy families; device check in play. Partial t-025, back to ready.
-    owner: worker
-    claimed_by: 20261213T2250Z-t025-kontext-review-fj
-    claimed_at: '2026-12-13T22:47:55Z'
+      2026-12-13 PT (scheduled Conductor agent session 20261213T2250Z-t025-kontext-review-fj): Frame-reviewed all four GEN2-HEROINE-POSES-FIXES-3 Flux Kontext renders against keeper 288460, fetching them with the authenticated file route; verdicts are recorded per cell in the ledger. All four are REJECT. Masked edit 289468 raises both arms, crossed overhead, and 289469 is unchanged from its source 288461. The reference stitches swap the arm correctly but bleed Marisol's look into Tala: 289415 gets her gloves, wrist cuff and headband and turns its torso toward the viewer, and 289416 gets her curls and bandana. Kontext keeps a pose well and changes one badly, so the edit is inverted: queued art/GEN2-HEROINE-POSES-FIXES-4.yaml, two private auto_submit Kontext identity edits of Marisol's far-arm-high keeper 288452 into Tala (pose kept, identity and outfit changed). Ledger authoring checks pass. No ArtJob IDs or renders claimed. Remaining: review FIXES-4 for Tala's identity, full figure and scale against 288460, then re-run the Tala climb clips from the keeper; a Tala run-forward source that holds one stride; mark and ship the reviewed Marisol/Tala atlases; the other five heroines; enemy families; device check in play. Partial t-025, back to ready.
+    owner: null
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
     status: done
@@ -1233,7 +1232,7 @@ tasks:
   - id: t-054
     milestone: m6
     title: "Gen-2 4-4: Big Top Rigging"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1267,7 +1266,19 @@ tasks:
       KR #7272 merged ab10ef5170f488f29a805bb376fce88be9b025c6 from exact head 0a2f96416d0f4bc614a5ebe77bce26fab6fc3d68. Rideable trapeze, chimes and boarding regression delivered. Partial: connected pacing, original art and device acceptance remain.
 
       KR #7280 merged 171b64c5e4679a96e547f659eb5baafa6f0c36bd from exact head 26b25de7e88161cd04cf510417aad2c0f41dba32; all 18 latest-head checks succeeded, including maker-contract and contract shards 1-4; Prettier autofix was skipped. Connected pacing delivered: the summit no longer ends 4-4. She hops the tent-pole roof and crosses eleven themed acts, each a sandbag staircase down to the sawdust and then a Ballast-Boots-then-light trampoline climb back to the high rigging. Checkpoints sit at acts 3, 6 and 9. All prior tier, pole, trapeze, Gear and Tent Collapse coordinates are unchanged. Real-input connected clear: 130.2 s (previously 14 s), 0 deaths, 1277 columns, asserted in the 120-240 s window. This is an expert-route floor, not a human first clear. Partial: original art and device acceptance remain. Return ready.
-    updated: '2026-12-13T19:20:00Z'
+
+      Closed 2026-12-13 by the Plumber roadmap closer. KR #7297 squash-merged
+      5936247360609205b5d4a5dd7eaefa40e94ab897: five reviewed BIG-TOP-RIGGING keepers (images
+      289485 tent interior, 289486 tent-pole interior, 289487 trapeze bar, 289489 trampoline
+      drum, 289490 Tent Collapse sheet) drawn on stage 4-rigging with code fallbacks;
+      installed in production after deploy, live SHA-256 MATCH on all five. Device evidence:
+      save-plumber-rigging-cabinet run 49174547818 on main succeeded (originals and installed
+      media drawn at 390/768/1440, installed receipts verified). Gameplay delivered earlier
+      (#7255 pole, #7272 trapeze/chime, #7280 connected pacing 130.2 s, 0 deaths). All beats,
+      art/cues and device evidence complete.
+    updated: '2026-12-13T22:52:25Z'
+    owner: null
+    implementation_pr: 'silasfelinus/kind_robots#7297'
 
   - id: t-055
     milestone: m6
@@ -1328,7 +1339,7 @@ tasks:
   - id: t-057
     milestone: m6
     title: "Gen-2 5-1: Ropeway Home"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1344,7 +1355,22 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '''2026-12-11T12:30:00Z'''
+
+      Closed 2026-12-13 by the Plumber roadmap closer (the 2026-12-11 HOLD paragraph above is
+      stale: status was ready and t-025 was not in depends_on). KR #7296 merged 3f3be2d4:
+      front-door hanging homes with two enclosed rooms, cable-running Gear on the haul cable,
+      Cables Snap Loose skipping-rope rhythm climb to the Pearl, umbrella-mite rain Test over
+      a seven-car gorge, station checkpoint/respawn, new cues cableBell and ropeWhip. Real-
+      input connected clear from map node 5-1: 122.20 s, 0 deaths, 600 columns (115-205 s
+      band). KR #7298 merged d78f951d: four reviewed ROPEWAY-HOME keepers (images 289491 cliff
+      backdrop, 289492 home interior, 289493 cable car, 289494 station booth) with code
+      fallbacks; installed in production, live SHA-256 MATCH on all four. Device evidence:
+      save-plumber-ropeway-cabinet run 49178254202 on main succeeded (originals and installed
+      media drawn at 390/768/1440, receipts verified). All beats, cues, art and device
+      evidence complete.
+    updated: '2026-12-13T23:30:47Z'
+    owner: null
+    implementation_pr: 'silasfelinus/kind_robots#7298'
   - id: t-058
     milestone: m6
     title: "Gen-2 5-2: Windmill Platform"
@@ -1428,9 +1454,9 @@ tasks:
   - id: t-062
     milestone: m6
     title: "Gen-2 5-4: Lightning Rod Run"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -1444,13 +1470,15 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '''2026-12-11T12:30:00Z'''
+    updated: '2026-12-13T23:49:20Z'
+    claimed_by: 2026-12-13T22-40-00-plumber-closer-t-0xx
+    claimed_at: '2026-12-13T23:49:20Z'
   - id: t-063
     milestone: m6
     title: "Gen-2 5-castle: Thunder Station"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -1464,7 +1492,9 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '''2026-12-11T12:30:00Z'''
+    updated: '2026-12-13T23:49:22Z'
+    claimed_by: 2026-12-13T22-40-00-plumber-closer-t-0xx
+    claimed_at: '2026-12-13T23:49:22Z'
   - id: t-064
     milestone: m6
     title: "Gen-2 Cloudrail Commons: world integration and acceptance"

@@ -1,0 +1,64 @@
+# Save the Plumber, t-025 (2026-12-13 PT): a fourth method for Tala's climb partner.
+# FIXES-3 failed both ways. Masked edits of 288461 either changed nothing (289469) or raised both arms (289468).
+# Reference stitches with Marisol's keeper bled Marisol's gloves, hair and headband into Tala (289415/289416).
+# Kontext is good at keeping a pose and weak at changing one, so this round inverts the edit. It starts from
+# Marisol's working far-arm-high climb keeper 288452, which already has the far arm behind the head, the near fist
+# at the shoulder, the near knee lifted and the far leg hanging. Only her identity and outfit change to Tala.
+# 1 subject x 2 seeds x 1 lane = 2 cells. auto_submit: true. Private. Queued is not rendered. Review against 288460
+# for Tala's identity, her round full figure and the scale match. The keeper feeds a Tala climb clip re-run
+# (288460 <-> keeper).
+round: save-the-plumber-gen2-heroine-poses-fixes-4
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext-climb
+  label: Flux Kontext dev, Tala restyled onto Marisol's reviewed climb pose
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: gen2-tala-pose-climb-far-arm-restyle-c1
+  lane: kontext-climb
+  entity: heroine-pose
+  title: 'Tala key pose: climb, far hand high (Kontext identity edit of Marisol keeper 288452, seed 1)'
+  size: 1024x1024
+  seed: 83705
+  source_image_id: 288452
+  source_margin: 0.04
+  prompt_prose: Keep the exact pose, facing, limb positions and outline style. Change only who she is and what she
+    wears. She becomes Tala, a tall, fat Samoan woman with a round, full-figured body and warm tan-brown skin. Her
+    long black hair is in one thick braid down her back with a red hibiscus clip. She wears brass goggles pushed
+    up on her forehead, sunflower-yellow overalls over a white t-shirt, a turquoise scarf and brown lace-up boots.
+    Her hands are bare, with no gloves. Remove the curly hair, the red bandana, the gloves and the teal overalls.
+    Same bold dark outline and cel shading, flat pure white background.
+  jobs:
+    kontext-climb: 83695
+  art:
+    kontext-climb:
+      status: PENDING
+      art_image_id: null
+- key: gen2-tala-pose-climb-far-arm-restyle-c2
+  lane: kontext-climb
+  entity: heroine-pose
+  title: 'Tala key pose: climb, far hand high (Kontext identity edit of Marisol keeper 288452, seed 2)'
+  size: 1024x1024
+  seed: 83706
+  source_image_id: 288452
+  source_margin: 0.04
+  prompt_prose: 'Redraw this climbing woman as a different character in the same pose. The far arm stays raised
+    behind her head, the near fist stays at her shoulder, the near knee stays lifted and the far leg stays hanging,
+    facing right in side profile. The new character is Tala: a round, full-figured, heavyset Samoan woman with tan-brown
+    skin, a single black braid with a red hibiscus clip, brass goggles, a white t-shirt under sunflower-yellow overalls
+    with a wrench in the bib pocket, a turquoise scarf, brown boots and bare hands. No curls, no bandana, no gloves,
+    no teal or red clothing. Bold cartoon outline, cel shading, plain white background.'
+  jobs:
+    kontext-climb: 83696
+  art:
+    kontext-climb:
+      status: PENDING
+      art_image_id: null
