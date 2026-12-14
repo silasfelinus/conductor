@@ -2091,13 +2091,25 @@ tasks:
   - id: t-107
     milestone: m6
     title: "Golden Gear modifier unlocks and sandbox play"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     owner: null
     passes: 0
     stakes: reversible
     note: >-
       Silas, 2026-12-12 PT: add special unlockable mods such as high gravity, big head and no damage, unlocked by existing collectibles such as Golden Gears. Use unique Gear discoveries in the persistent album, not a spendable currency or repeated farming. Initial suggested thresholds: 3 Big Head (cosmetic only, fixed hitbox), 6 Heavy Gravity, 9 Low Gravity, 12 No Damage (contact damage only; pits and genuine fail states remain). Tune as needed against the existing campaign. Add a discoverable compact modifiers pane with locked descriptions, thresholds, active indicator and reset; permit compatible combinations, make gravity options mutually exclusive. Default off; apply changes only before a course starts. Keep modified attempts separate from normal campaign records, Gear unlocks, quest/achievement rewards and leaderboard eligibility, with an isolated replay/sandbox path and no save contamination. Verify locked/tampered options, old-save compatibility, deterministic physics, recovery from death, normal-mode parity, phone/tablet/desktop and explicit unranked labels. No new art generation unless necessary; no release gate inferred.
+
+      Closed 2026-12-14 PT: modifiers, pane, unlocks (Big Head 3 / Heavy 6 / Low 9 / No Damage
+      12 unique Gears), unranked isolation and tests shipped in kind_robots#7299. Tuned
+      against the Gen 1 campaign in kind_robots#7307: a jump-arc geometry scan of all 32
+      stages showed Heavy at 1.25 broke the running-jump gaps in 1-4, 2-3, 4-2, 8-2, 8-3 and
+      8-4; Heavy is now 1.1 (jump peak 4.6 tiles vs 5.1, every authored gap clears) and the
+      modifier test guards it below 1.15. The autopilot was not used as evidence because its
+      jump planning assumes normal gravity.
+    updated: '2026-12-14T00:07:11Z'
+    claimed_by: null
+    claimed_at: null
+    implementation_pr: 'silasfelinus/kind_robots#7307'
   - id: t-108
     milestone: m6
     title: "Per-course unmodified best-time leaderboards and personal records"
