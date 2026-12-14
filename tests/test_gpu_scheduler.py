@@ -1,6 +1,7 @@
 """Shared GPU scheduler (t-017): pure policy plus every handoff/failure path,
 with in-memory fakes for ComfyUI, nvidia-smi, Ollama and the TextJob API."""
 import sys
+import json
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -528,3 +529,64 @@ def test_telemetry_failure_does_not_change_scheduler_state(tmp_path):
     assert not scheduler.report_telemetry()
     assert scheduler.gpu == before
     assert api.calls == []
+
+
+def request_conversation(path, instant, model="qwen3:4b", ttl=30_000):
+    path.write_text(json.dumps({"version": 1, "model": model,
+                                "expiresAtMs": int(instant.timestamp() * 1000) + ttl}),
+                    encoding="utf-8")
+
+
+def test_conversation_request_rejects_expired_future_and_malformed(tmp_path):
+    path = tmp_path / "request.json"
+    assert gs.conversation_model(path, NOW) is None
+    for ttl in (0, -1, 30_001):
+        request_conversation(path, NOW, ttl=ttl)
+        assert gs.conversation_model(path, NOW) is None
+    request_conversation(path, NOW)
+    assert gs.conversation_model(path, NOW) == "qwen3:4b"
+    path.write_text("not json", encoding="utf-8")
+    assert gs.conversation_model(path, NOW) is None
+
+
+def test_dedicated_window_keeps_model_until_expiry_and_yields_art(tmp_path):
+    scheduler, api, clock, _ = make(tmp_path, jobs(1))
+    scheduler.now = lambda: NOW + timedelta(seconds=clock.t - 1000)
+    path = tmp_path / "request.json"
+    scheduler.conversation_request = path
+    request_conversation(path, NOW, ttl=3_000)
+    assert scheduler.turn(False) == "text"
+    assert clock.t == 1003
+    assert api.calls.count("complete") == 1
+    assert scheduler.executor.events == [("unload_all",), ("begin", "qwen3:4b"),
+                                         ("run", 1), ("end", "qwen3:4b")]
+    assert scheduler.executor.resident == []
+    assert not scheduler.lease.held
+    assert scheduler.turn(False) == "art"
+
+
+def test_dedicated_window_honors_pause_and_inventory(tmp_path):
+    scheduler, api, _, _ = make(tmp_path, paused=True)
+    path = tmp_path / "request.json"
+    scheduler.conversation_request = path
+    request_conversation(path, NOW)
+    assert scheduler.turn(False) == "art"
+    assert "claim" not in api.calls
+    scheduler, api, _, _ = make(tmp_path)
+    scheduler.conversation_request = path
+    request_conversation(path, NOW, model="missing")
+    assert scheduler.turn(False) == "art"
+    assert "claim" not in api.calls
+
+
+def test_dedicated_release_failure_quarantines(tmp_path):
+    scheduler, api, clock, _ = make(tmp_path, jobs(1))
+    scheduler.now = lambda: NOW + timedelta(seconds=clock.t - 1000)
+    path = tmp_path / "request.json"
+    scheduler.conversation_request = path
+    request_conversation(path, NOW, ttl=1_000)
+    scheduler.executor.fail_end = True
+    assert scheduler.turn(False) == "hold"
+    assert scheduler.quarantined
+    with scheduler.art_lease() as held:
+        assert not held
