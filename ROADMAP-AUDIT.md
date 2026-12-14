@@ -1,20 +1,20 @@
 # Roadmap Audit
 
-Generated: `2026-12-13T16:48:39.641260+00:00`
+Generated: `2026-12-14T01:59:34.538482+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
-- **106** roadmaps, **4** active + **23** playtest + **15** continuous projects, **3657** tasks
-- **160 ready**, **121 waiting**, **29 needs-human**, **3 claimed/review**, **3160 done**
+- **106** roadmaps, **4** active + **23** playtest + **15** continuous projects, **3664** tasks
+- **151 ready**, **118 waiting**, **29 needs-human**, **4 claimed/review**, **3178 done**
 - Findings: **0 errors**, **15 warnings**, **135 informational**
 
 ## Project inventory
 
 | # | Project | State | Kind | Ready | Waiting | Human | In progress | Done / Total |
 |---:|---|---|---|---:|---:|---:|---:|---:|
-| 1 | `save-the-plumber` | active | software | 38 | 16 | 0 | 1 | 53 / 108 |
+| 1 | `save-the-plumber` | active | software | 28 | 14 | 0 | 2 | 64 / 108 |
 | 2 | `kind-pinball` | finished | software | 0 | 0 | 0 | 0 | 35 / 35 |
 | 3 | `zuzu-lair` | paused | software | 1 | 4 | 2 | 0 | 8 / 15 |
 | 4 | `kr-arcade` | active | software | 1 | 0 | 0 | 0 | 190 / 192 |
@@ -52,9 +52,9 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 36 | `tzaddik-gallery` | finished | software | 1 | 1 | 1 | 0 | 31 / 34 |
 | 37 | `scene-animator` | finished | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 38 | `text-generation` | finished | software | 0 | 0 | 0 | 0 | 22 / 22 |
-| 39 | `serendipity` | playtest | software | 0 | 0 | 0 | 0 | 11 / 11 |
-| 40 | `daily-dream-studio` | active | software | 2 | 1 | 0 | 1 | 9 / 13 |
-| 41 | `holodeck` | active | software | 2 | 20 | 0 | 1 | 1 / 24 |
+| 39 | `serendipity` | active | software | 4 | 2 | 0 | 1 | 11 / 18 |
+| 40 | `daily-dream-studio` | playtest | software | 0 | 0 | 0 | 0 | 13 / 13 |
+| 41 | `holodeck` | active | software | 2 | 18 | 0 | 1 | 3 / 24 |
 | 42 | `kindrobots-unraid` | paused | software | 1 | 6 | 2 | 0 | 14 / 23 |
 | 43 | `lora-ingestion` | finished | infrastructure | 1 | 0 | 0 | 0 | 16 / 17 |
 | 44 | `conductor` | finished | software | 1 | 0 | 0 | 0 | 222 / 223 |
@@ -80,7 +80,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 64 | `robot-species-sorting-quiz` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
 | 65 | `kind-daily-riddle` | continuous | software | 2 | 1 | 0 | 0 | 2 / 5 |
 | 66 | `kind-nonogram-gallery` | continuous | software | 4 | 1 | 0 | 0 | 1 / 6 |
-| 67 | `robot-paper-boat-regatta` | continuous | software | 3 | 1 | 0 | 0 | 2 / 6 |
+| 67 | `robot-paper-boat-regatta` | continuous | software | 2 | 1 | 0 | 0 | 3 / 6 |
 | 68 | `kind-sliding-tile-gallery` | continuous | software | 4 | 0 | 0 | 0 | 1 / 5 |
 | 69 | `deepheart` | playtest | software | 0 | 0 | 0 | 0 | 45 / 49 |
 | 70 | `chessweeper` | playtest | software | 0 | 0 | 0 | 0 | 11 / 11 |
