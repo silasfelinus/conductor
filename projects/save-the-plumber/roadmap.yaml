@@ -1513,23 +1513,17 @@ tasks:
   - id: t-076
     milestone: m6
     title: "Gen-2 7-3: Midnight Plumbing Bazaar"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 7-3; extend Gen-1 spine 7-3 without confusing it with node ID 7-3.
-      7-3 Midnight Plumbing Bazaar (level, Gen-1 7-3, 5 min). Three-way trade: at the pennant, three vendors each sell a route. The high road costs her current power, the middle road costs Gurgle (he waits at the node), and the low road costs a heart. Secret (⇢ sky-5): refuse all three. A fourth route through the drain grate under the stalls leads to the Bypass Valve on the water tower. Sub: each route is its own room chain. Gear: on the middle route. Wildwater, "Market Folds Up": the stalls fold into one tall tower. Test: whichever route she chose, each ends in its own beat.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 7-3; extend Gen-1 spine 7-3 without confusing it with node ID 7-3. 7-3 Midnight Plumbing Bazaar (level, Gen-1 7-3, 5 min). Three-way trade: at the pennant, three vendors each sell a route. The high road costs her current power, the middle road costs Gurgle (he waits at the node), and the low road costs a heart. Secret (⇢ sky-5): refuse all three. A fourth route through the drain grate under the stalls leads to the Bypass Valve on the water tower. Sub: each route is its own room chain. Gear: on the middle route. Wildwater, "Market Folds Up": the stalls fold into one tall tower. Test: whichever route she chose, each ends in its own beat. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-    updated: '2026-12-14T23:53:18.651Z'
+      Kind Robots 98733f57 adds the separate drain grate and sealed water tower with four ascending decks, relocates the Bypass Valve from the existing Gear room, retains the normal route, and adds two-heroine localized real-input secret witnesses to maker CI. Partial only: vendor choices and costs, middle-route Gear and all room chains, Market Folds Up, connected timing, art and device acceptance remain. No local execution claimed.
+    updated: '2026-12-14T23:55:24.258Z'
     claimed_by: 20261214T235318651Z-plumber-t076-f9c82b
     claimed_at: '2026-12-14T23:53:18.651Z'
   - id: t-077
