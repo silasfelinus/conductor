@@ -1801,6 +1801,7 @@ def build_text_scheduler():
         f"{scheduler.lease.path}; batches <= {scheduler.policy.batch_max_jobs} "
         f"jobs / {scheduler.policy.batch_max_s}s"
     )
+    scheduler.start_telemetry()
     return scheduler
 
 

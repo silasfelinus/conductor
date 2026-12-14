@@ -32,6 +32,7 @@ import json
 import os
 from pathlib import Path
 import time
+import threading
 
 from gpu_lease import GpuLease
 from relay_text_job import LeaseLost, run_one_text_job
@@ -192,8 +193,10 @@ class TextScheduler:
 
     def __init__(self, *, worker_id, post, executor, host, lease, policy,
                  quarantine_path, log, clock=time.monotonic, sleep=time.sleep,
-                 now=lambda: datetime.now(timezone.utc), dream_tick=None):
+                 now=lambda: datetime.now(timezone.utc), dream_tick=None, telemetry_post=None):
         self.dream_tick = dream_tick
+        self.telemetry_post = telemetry_post
+        self.telemetry_thread = None
         self.worker_id, self.post, self.executor, self.host = worker_id, post, executor, host
         self.lease, self.policy, self.log = lease, policy, log
         self.quarantine_path = Path(quarantine_path)
@@ -244,6 +247,45 @@ class TextScheduler:
         except Exception:
             pass
 
+    def report_telemetry(self):
+        """Metadata-only heartbeat; safe even while a live TextJob owns a lease.
+
+        Read immutable snapshots, never probe the GPU, claim, reap or call the
+        ordinary summary operation. A separate transport owns this thread.
+        """
+        if self.telemetry_post is None:
+            return False
+        inventory = list(self.inventory)
+        gpu = dict(self.gpu)
+        if not inventory and gpu["state"] == "art":
+            gpu = {"state": "hold", "reason": "waiting for model inventory", "batchModel": None}
+        body = {"operation": "telemetry", "workerId": self.worker_id,
+                "providers": [PROVIDER], "gpu": gpu}
+        if inventory:
+            body["models"] = inventory
+        try:
+            status, payload = self.telemetry_post(body)
+            return status == 200 and isinstance(payload, dict) and payload.get("success") is True
+        except Exception:
+            return False
+
+    def start_telemetry(self, interval_s=30):
+        """Daemon heartbeat independent of long art renders and text batches."""
+        if self.telemetry_post is None or self.telemetry_thread is not None:
+            return
+        def loop():
+            previous = None
+            while True:
+                ok = self.report_telemetry()
+                if ok != previous:
+                    self.log("gpu scheduler: telemetry confirmed" if ok else
+                             "gpu scheduler: telemetry unavailable (server update or connection required)")
+                    previous = ok
+                time.sleep(interval_s)
+        self.telemetry_thread = threading.Thread(
+            target=loop, name="text-worker-telemetry", daemon=True)
+        self.telemetry_thread.start()
+
     def _quarantine(self, reason):
         self.quarantined = reason
         self._set_gpu("quarantined", reason)
@@ -292,6 +334,8 @@ class TextScheduler:
             yield False
             return
         with self.lease.hold("art job") as held:
+            if held:
+                self._set_gpu("art", "art lane owns GPU lease")
             yield held
 
     def note_art_job(self):
@@ -447,6 +491,7 @@ def build_from_env(*, agent_id, base_url, token, log, env=None):
     return TextScheduler(
         worker_id=worker_id,
         post=make_worker_post(base_url, token),
+        telemetry_post=make_worker_post(base_url, token),
         executor=OllamaExecutor(),
         host=LiveHost(),
         lease=GpuLease(f"{agent_id} relay"),

@@ -160,3 +160,14 @@ text; the parent lease is recoverable after expiry. Unset the Dream-specific fla
 and restart the relay to stop new reconciliation without disabling ordinary text.
 Long art jobs may exceed the 15-minute parent lease; live mixed-workload
 acceptance must cover recovery. No second GPU consumer or paid fallback is added.
+
+
+### Independent worker liveness
+
+The relay reports its cached model inventory and GPU state through the
+authenticated TextJob worker `telemetry` operation every 30 seconds, including
+during long art renders or inference. This does not perform a summary poll,
+release a job lease, run schedule reconciliation, or probe hardware. Older
+servers may reject the new operation until the corresponding Kind Robots
+update is deployed; ordinary scheduling remains unchanged. A fresh heartbeat
+means the relay is alive, not that the GPU is idle or inference has succeeded.

@@ -500,3 +500,31 @@ def test_fast_summary_does_not_accelerate_dream_reconciliation(tmp_path):
     clock.t += 14
     assert scheduler.turn(True) == "art"
     assert len(ticks) == 2
+
+
+def test_telemetry_is_independent_of_live_job_lease(tmp_path):
+    scheduler, api, _, _ = make(tmp_path)
+    sent = []
+    scheduler.telemetry_post = lambda body: (sent.append(body) or (200, {"success": True}))
+    assert scheduler.report_telemetry()
+    assert sent[-1]["operation"] == "telemetry"
+    assert sent[-1]["gpu"]["state"] == "hold"
+    assert "models" not in sent[-1]
+    scheduler.inventory = ["qwen3:4b"]
+    scheduler._set_gpu("text", "active batch", "qwen3:4b")
+    api.leases[1] = "active-lease"
+    assert scheduler.report_telemetry()
+    assert sent[-1]["models"] == ["qwen3:4b"]
+    assert sent[-1]["gpu"]["batchModel"] == "qwen3:4b"
+    assert api.calls == []
+    assert api.leases == {1: "active-lease"}
+
+
+def test_telemetry_failure_does_not_change_scheduler_state(tmp_path):
+    scheduler, api, _, _ = make(tmp_path)
+    scheduler.telemetry_post = lambda body: (400, {})
+    scheduler._set_gpu("quarantined", "release not verified")
+    before = dict(scheduler.gpu)
+    assert not scheduler.report_telemetry()
+    assert scheduler.gpu == before
+    assert api.calls == []
