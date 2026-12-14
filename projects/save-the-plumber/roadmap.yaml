@@ -1352,13 +1352,32 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '2026-12-14T07:53:25Z'
+
+      2026-12-14 PT handoff: kind_robots#7338 is a DRAFT on worker/save-the-plumber-t069-fd1c
+      (head 7614a51f, main merged at 39e12e6b), not merged, auto-merge off. It extends Gen-1
+      6-3 in place (splice at col 286, 1358 cols): yard, lock steps, culvert, spill locks,
+      bell chain, bell tower, long shot, aqueduct, cistern, loft, marsh, drain shafts,
+      Wildwater bay, Test; normal exit to 6-f. Noise gates lift on a Ballast landing, Bottled
+      Storm gust or Tala's pound and wake nearby puddle mimics. Mid: sluice control
+      checkpoint. Sub: Tidecoat flooded gallery. Secret: Gear behind the hush gate (one
+      dropped crate, loud noise shuts it). Wildwater Sound Made Solid: landings leave solid
+      ring-waves that climb to the Pearl. Test: noise-gate sequence over open water.
+      verifyCabinetSavePlumberEchoSluice (in maker-contract): connected first clear from the
+      map 162.87 s, 0 deaths, two heroines, plus every secret/respawn/return replay; passes
+      after the main merge. Gears test updated for noise/hush gates. Remaining: run the shared
+      suites (Preview, Overworld, Maker, MovementReplay, Art, Audio, CampaignSegment,
+      Glowpipe, SilicaSteps, ScalePlates, CarryLantern, Springfruit share sluice/crate/gust
+      code) plus a 6-3 Levels autopilot check and Gears --secret-exits-only; mark #7338 ready,
+      enable auto-merge, see CI green; art ledger ECHO-SLUICE.yaml (seeds 83841-83845) not
+      started; then render review, wiring, delivery and close.
+    updated: '2026-12-14T09:05:44Z'
+    implementation_pr: 'silasfelinus/kind_robots#7338'
   - id: t-070
     milestone: m6
     title: "Gen-2 6-f: Quartz Keep"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
+    owner: null
     passes: 0
     stakes: reversible
     note: >-
@@ -1381,15 +1400,33 @@ tasks:
       heroines; vault Gear, respawn and return replays. Remaining: The Echo Warden mid-boss, Crystal
       Growth Wildwater/Pearl, the echo corridor Test (bringing the clear into the 150-300 s fortress
       band), original art and device evidence. Partial; stays ready.
-    updated: '2026-12-14T06:55:12Z'
-    claimed_by: 2026-12-14T09-10-00-plumber-closer-t-070
-    claimed_at: '2026-12-14T06:55:12Z'
+
+      2026-12-14 PT handoff audit (no code since slice 1): mid-boss pattern is a StageDef
+      field (like Gondola Keep's weathercock) with a case 'boss' spawn block, an updateBoss
+      branch (wait/walk/tell/burst/recover/hurt/defeat, playPlumberCue, hitBoss), midArenaEnd
+      and an open...Wall() on defeat, plus a render branch; Echo Warden needs the same plus
+      cues of 0.5 s or less. Ducking already shortens the hitbox, so high shockwaves can be
+      ducked and low ones jumped. Sketch: record her last 3 jump/duck actions in the arena;
+      idle, tilt (tell + cue), ring; if 3+ varied actions since the last ring it backfires for
+      a hit (3 HP), else one shockwave per recorded action. Crystal Growth: model on Dead
+      Calm's {from,to} section rule; a landing plants a 2-wide crystal that grows 2 rows once
+      she leaves it, building ledges to a Pearl out of plain-jump reach, shattering on leaving
+      the section, Pearl or death. Echo corridor Test: fixed-cadence echo bells that tilt
+      before ringing, with a localized witness. Halls take about 5.5 s each; Warden ~30 s plus
+      a 3-part corridor ~40 s puts the clear near 165 s. The existing test pilots the whole
+      clear; pilot only to the arena gate and script the fight, Test and goal walk with
+      ordinary input as Gondola Keep does, and update the slice-1 assertion stage.gate ===
+      null. Art seeds reserved 83861-83865 for QUARTZ-KEEP.yaml (keep interior, cutting room
+      or geode vault, Echo Warden bosses/<slug>-idle.webp).
+    updated: '2026-12-14T09:05:34Z'
+    claimed_by: null
+    claimed_at: null
   - id: t-071
     milestone: m6
     title: "Gen-2 6-4: The Long Drop"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
+    owner: null
     passes: 0
     stakes: reversible
     note: >-
@@ -1405,9 +1442,26 @@ tasks:
       remove t-025 from depends_on and set status ready.
 
       Rose Chapel obligation (recorded 2026-12-14 PT when t-067 closed, kind_robots#7337): 6-4 The Long Drop must add switchBlocks: roseRails(...) spanning its chase gaps at the walking surface, gated by roseRailsPowered (ROSE_CHAPEL_CODE / ROSE_RAIL_NODES in savePlumberLevels.ts), with an ordinary-input witness that the rail carries her only after 6-c is cleared; verifyCabinetSavePlumberRoseChapel fails until this course is wired.
-    updated: '2026-12-14T06:55:14Z'
-    claimed_by: 2026-12-14T09-10-00-plumber-closer-t-071
-    claimed_at: '2026-12-14T06:55:14Z'
+
+      2026-12-14 PT handoff audit (no code yet): build as a new course code (e.g. '6-drop',
+      LONG_DROP_NODE_ID='6-4') registered via NODE_COURSES like 5-windmill/5-airship, then
+      WILDWATER_COURSE_CODES and GEAR_COURSE_CODES; overworld layout already has '6-4': [310,
+      78]. The '6-4' StageDef in WORLD_SIX is the Gen-1 castle played at 6-castle, so do not
+      reuse it. Template: 6-h Hall of Hums (kind_robots c5e7397d) for the block layout, music
+      cues, overworld hook and maker-contract wiring. Camera: tall stages already follow
+      vertically (cameraTargetY in savePlumberPreview.ts, 55% framing); smallest change is a
+      StageDef descent flag lowering that to about 0.3. Falling Up can reuse
+      WildwaterDef.throughPool {from,to,roof} gravity reversal (6-1). Crystal floors do not
+      exist: smallest addition is a crystalFloors span field broken only on the
+      power==='ballast' landing slam (landingSpeed >= BALLAST_SLAM). Existing pieces: '~' wind
+      columns/windAt, '7' Bellows Glider and '5' Ballast Boots pickups (one power at a time,
+      so add swap points), 'i' puddle mimic, 'K', 'E', '*'. Rose rails:
+      roseRails/roseRailsPowered near the Rose Chapel block; update
+      verifyCabinetSavePlumberRoseChapel, which asserts 6-4 is unbuilt. Art seeds reserved
+      83881-83885 for LONG-DROP.yaml. Whole beat sheet remains.
+    updated: '2026-12-14T09:05:37Z'
+    claimed_by: null
+    claimed_at: null
   - id: t-072
     milestone: m6
     title: "Gen-2 6-castle: The Geode Filter"
