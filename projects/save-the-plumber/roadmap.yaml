@@ -1128,18 +1128,42 @@ tasks:
   - id: t-056
     milestone: m6
     title: "Gen-2 Clockwork Fair: world integration and acceptance"
-    status: claimed
+    status: done
     depends_on: [t-048, t-049, t-050, t-051, t-052, t-053, t-054, t-055, t-021]
-    owner: worker
+    owner: null
     passes: 0
     stakes: reversible
     note: >-
       Verify every Clockwork Fair course task and the full connected map; finish hub nodes 4-s Prize Booth, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
       Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
       Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
-    claimed_by: 2026-12-14T04-10-00-plumber-closer-t-056
-    claimed_at: '2026-12-14T03:48:08Z'
-    updated: '2026-12-14T03:48:08Z'
+
+      Closed 2026-12-14 PT. World 4 integration (#7326, maker-contract run 49211000330 job
+      151390440411): connected saved-adventure replay by real map presses and ordinary input
+      through 4-1 169.35, 4-2 123.55, 4-3 150.82, 4-h 122.40, 4-f 171.13, 4-4 129.02, 4-castle
+      204.92 s = 1071.18 s, 0 deaths, reload after every course; normal route needs no secret,
+      chapel or booth; The Calliope (three returned volleys) and the Duchess beaten by input.
+      Alternate route: forked save breaks the 4-h cracked floor-mirror with Ballast Boots
+      (23.65 s), clears Cobalt Chapel's four basins (69.55 s, 0 deaths, persisted), returns
+      and finishes 4-h, 4-f, 4-4 and the castle: 8/8 stages, 1/1 secret; every authored World
+      4 path is one arrow press both ways (fixes 4-h being stranded once the 4-c secret
+      opened). 4-s Prize Booth built: tickets buy Ballast vial (20), Plumb Bob (15, new Tool
+      Roll item marking unfound valves/Gears/Pearls for one map walk) and Spare Heart (15);
+      opens on 4-2's normal clear, never counts as a stage, refuses on a full Tool Roll or too
+      few tickets; Ticket Barker hosts before the castle, the repaired Tick-Tock Duchess
+      after, with stable jokes and no refund or duplicate prize on reload. Castle plays the
+      WORLD 4 CLEAR! interlude, earns the halfway feat and warps to w5-start with World 5 open
+      and earlier clears kept. Art receipts: trusted-main audits Parade 49211021698, Strongman
+      49211023903, Cottongear 49211026101, Mirror 49211028736, Calliope 49211031090, Rigging
+      49211033358, Clocktop 49211035452 (37 installed hashes) and Cobalt Chapel 49216093112
+      after #7330 fixed its drawImage hook, all at 390x844, 768x1024, 1440x900.
+      Browser/deterministic evidence, not physical-device play. Booth and Plumb Bob are code-
+      drawn. Noted for later worlds: #6920 one-press map gaps outside World 4 (2-4 to 2-h, 5-2
+      to 5-b, 6-1 to 6-2, some after secret exits).
+    claimed_by: null
+    claimed_at: null
+    updated: '2026-12-14T05:02:26Z'
+    implementation_pr: 'silasfelinus/kind_robots#7330'
   - id: t-057
     milestone: m6
     title: "Gen-2 5-1: Ropeway Home"
