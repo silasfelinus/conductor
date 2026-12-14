@@ -21,6 +21,8 @@ from comfy_speech_benchmark import MODELS, NODE_COMMIT
 
 ROOT = Path("D:/comfy-speech-benchmark")
 MODEL_SUBDIR = Path("models/TTS/Qwen3-TTS")
+# These are the existing engine trees recorded in the text-generation handoff.
+KNOWN_ROOTS = (ROOT, Path("D:/comfy/comfy-fast"), Path("D:/comfy-text-benchmark/ComfyUI"))
 CHUNK = 1024 * 1024
 RESERVE = 10 * 1024**3
 MAX_SNAPSHOT_BYTES = 6 * 1024**3
@@ -161,6 +163,32 @@ def verify_snapshot(target, manifest):
     return True
 
 
+def existing_snapshots(size, roots):
+    """Bounded, read-only inventory; no recursive drive scan or model load."""
+    name = MODELS[size]["repo"].split("/")[-1]
+    found = []
+    for root in roots:
+        target = root / MODEL_SUBDIR / name
+        assert_plain_path(target)
+        if target.exists():
+            found.append(target)
+    return found
+
+
+def reuse_snapshot(size, roots, manifest):
+    """An existing complete snapshot wins. Never download around corrupt data."""
+    candidates = existing_snapshots(size, roots)
+    for target in candidates:
+        try:
+            verify_snapshot(target, manifest)
+        except (OSError, ValueError):
+            continue
+        return target
+    if candidates:
+        raise ValueError("existing speech snapshot requires review; refusing duplicate download")
+    return None
+
+
 def stage_snapshot(size, root, manifest, opener=public_open, disk_usage=shutil.disk_usage):
     pin = MODELS[size]
     assert_plain_path(root)
@@ -196,7 +224,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--stage", action="store_true", help="download pinned public snapshots")
-    mode.add_argument("--verify", action="store_true", help="fetch pinned tree metadata, verify local files only")
+    mode.add_argument("--verify", action="store_true", help="fetch pinned tree metadata, verify existing snapshots only")
+    mode.add_argument("--inventory", action="store_true", help="list known local model directories without network or hashing")
     parser.add_argument("--authorize-staging", default="", help="owner authorization for isolated model downloads")
     parser.add_argument("--size", choices=["0.6B", "1.7B", "both"], default="both")
     args = parser.parse_args(argv)
@@ -204,7 +233,7 @@ def main(argv=None):
     report = {"root": str(ROOT), "nodeRevision": NODE_COMMIT, "models": [],
               "gpuTrialVerified": False, "workerReady": False,
               "productionModified": False}
-    if not (args.stage or args.verify):
+    if not (args.stage or args.verify or args.inventory):
         report["models"] = [MODELS[size] for size in sizes]
         report["mode"] = "plan"
         print(json.dumps(report, indent=2))
@@ -215,19 +244,27 @@ def main(argv=None):
     if args.stage and not args.authorize_staging.strip():
         print("Explicit owner authorization for model downloads is required.", file=sys.stderr)
         return 2
-    report["mode"] = "stage" if args.stage else "verify"
+    report["mode"] = "inventory" if args.inventory else "stage" if args.stage else "verify"
     try:
         for size in sizes:
+            if args.inventory:
+                candidates = existing_snapshots(size, KNOWN_ROOTS)
+                report["models"].append({"size": size, "revision": MODELS[size]["revision"],
+                                         "candidates": [str(path) for path in candidates],
+                                         "outcome": "present-unverified" if candidates else "not-found-in-known-roots"})
+                continue
             manifest = read_manifest(size)
-            target = ROOT / MODEL_SUBDIR / MODELS[size]["repo"].split("/")[-1]
-            if args.stage:
+            target = reuse_snapshot(size, KNOWN_ROOTS, manifest)
+            if target is not None:
+                outcome = "existing snapshot verified; reuse without downloading"
+            elif args.stage:
                 outcome = stage_snapshot(size, ROOT, manifest)
+                target = ROOT / MODEL_SUBDIR / MODELS[size]["repo"].split("/")[-1]
             else:
-                verify_snapshot(target, manifest)
-                outcome = "verified"
+                raise ValueError("speech snapshot not found in known roots")
             report["models"].append({"size": size, "revision": MODELS[size]["revision"],
                                      "files": len(manifest), "bytes": sum(r["size"] for r in manifest.values()),
-                                     "outcome": outcome})
+                                     "path": str(target), "outcome": outcome})
     except (OSError, ValueError, KeyError, TypeError) as error:
         report["error"] = type(error).__name__
         # Do not print HTTP errors or signed redirect URLs.

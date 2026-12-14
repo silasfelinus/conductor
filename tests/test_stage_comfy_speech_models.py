@@ -81,3 +81,29 @@ def test_stage_rejects_low_space_and_redirected_path(tmp_path, snapshot):
         pytest.skip("symlinks unavailable on this runner")
     with pytest.raises(ValueError, match="redirected"):
         stage.assert_plain_path(target)
+
+
+def test_reuse_existing_production_snapshot_without_download(tmp_path, snapshot):
+    files, rows = snapshot
+    manifest = stage.validate_manifest("0.6B", rows)
+    isolated = tmp_path / "isolated"
+    existing = tmp_path / "existing-comfy"
+    name = stage.MODELS["0.6B"]["repo"].split("/")[-1]
+    target = existing / stage.MODEL_SUBDIR / name
+    for path, data in files.items():
+        destination = target / path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(data)
+    assert stage.existing_snapshots("0.6B", (isolated, existing)) == [target]
+    assert stage.reuse_snapshot("0.6B", (isolated, existing), manifest) == target
+    assert not isolated.exists()
+    (target / "config.json").write_bytes(b"broken")
+    with pytest.raises(ValueError, match="refusing duplicate download"):
+        stage.reuse_snapshot("0.6B", (isolated, existing), manifest)
+    assert not isolated.exists()
+
+
+def test_inventory_missing_does_not_create_directories(tmp_path):
+    root = tmp_path / "absent"
+    assert stage.existing_snapshots("0.6B", (root,)) == []
+    assert not root.exists()
