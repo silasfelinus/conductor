@@ -1,0 +1,395 @@
+# Save the Plumber, t-025 (2026-12-14 PT): Gen-2 key poses for the next two roster heroines, Ji-woo and Odette.
+# Pip, Marisol and Tala atlases ship from WAN first/last clips between reviewed Krea 2 white-ground poses. This round
+# paints the same nine poses for Ji-woo and Odette, reusing the exact wording that produced keepers: run-passing from
+# Tala fix 1b (288829), the near-arm climb half from Marisol fix 1a (288826, strict paper-cut-out profile), the
+# far-arm climb half from Marisol 288452, and the fix-3 analogy prompts for skid and hurt. Tala's far-arm climb half
+# failed in six cells (FIXES-2..4), so each climb half runs two seeds and one review pass can pick a matched pair.
+# Descriptions come from the roster portraits in projects/art-prompts.yaml (cast/heroine-<key>), with boots or
+# sneakers per character. 2 heroines x (7 poses + 2 climb halves x 2 seeds) x 1 lane = 22 cells. auto_submit: true.
+# Private. Queued is not rendered; rendered is not shipped. Next: frame review, then GEN2-<HEROINE>-MOTION-1 WAN
+# ledgers between keepers, atlas export per heroine and runtime wiring.
+round: save-the-plumber-gen2-heroine-poses-2
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2 (won the Pip, Marisol and Tala pose sets)
+  engine: krea2
+  prompt: prose
+subjects:
+- key: gen2-jiwoo-pose-idle
+  entity: heroine-pose
+  title: 'Ji-woo key pose: idle'
+  size: 1024x1024
+  seed: 83901
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, standing relaxed, weight on one leg, breathing calmly, arms loose at her
+    sides, one hand resting on her hip and an easy, ready grin. The character is Ji-woo, a short, stocky and very muscular
+    Korean woman in her late twenties with powerful shoulders and arms, light skin, a black undercut hairstyle with a teal-dyed
+    top, small silver earrings, brass goggles on her forehead, a bright safety-orange work jumpsuit with sleeves rolled
+    to the shoulder, a charcoal scarf, black steel-toe boots and a small wrench on her belt. Single character centred on
+    a flat pure white background with generous margin, original storybook platformer game character, bold clean dark outline,
+    cel-shaded with soft painterly highlights, warm saturated colours, consistent proportions
+- key: gen2-jiwoo-pose-run-contact
+  entity: heroine-pose
+  title: 'Ji-woo key pose: run-contact'
+  size: 1024x1024
+  seed: 83902
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, mid-run, the front boot striking the ground ahead of her body, the back
+    leg pushing off, arms pumping, scarf trailing behind. The character is Ji-woo, a short, stocky and very muscular Korean
+    woman in her late twenties with powerful shoulders and arms, light skin, a black undercut hairstyle with a teal-dyed
+    top, small silver earrings, brass goggles on her forehead, a bright safety-orange work jumpsuit with sleeves rolled
+    to the shoulder, a charcoal scarf, black steel-toe boots and a small wrench on her belt. Single character centred on
+    a flat pure white background with generous margin, original storybook platformer game character, bold clean dark outline,
+    cel-shaded with soft painterly highlights, warm saturated colours, consistent proportions
+- key: gen2-jiwoo-pose-run-passing
+  entity: heroine-pose
+  title: 'Ji-woo key pose: run-passing'
+  size: 1024x1024
+  seed: 83903
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, wide stride, lunge, both feet apart, front foot ahead of the body
+  prompt_prose: Full body side view facing right, caught at the middle of a running step. One boot is flat on the ground
+    directly beneath her hips with that leg straight; the other foot is lifted just off the ground and tucked beside the
+    standing ankle with the knee bent, so her two legs overlap into one narrow column. Her arms are close to her sides mid-swing
+    and she leans slightly forward, scarf trailing. The character is Ji-woo, a short, stocky and very muscular Korean woman
+    in her late twenties with powerful shoulders and arms, light skin, a black undercut hairstyle with a teal-dyed top,
+    small silver earrings, brass goggles on her forehead, a bright safety-orange work jumpsuit with sleeves rolled to the
+    shoulder, a charcoal scarf, black steel-toe boots and a small wrench on her belt. Single character centred on a flat
+    pure white background with generous margin, original storybook platformer game character, bold clean dark outline, cel-shaded
+    with soft painterly highlights, warm saturated colours, consistent proportions
+- key: gen2-jiwoo-pose-jump-rise
+  entity: heroine-pose
+  title: 'Ji-woo key pose: jump-rise'
+  size: 1024x1024
+  seed: 83904
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, leaping upward, knees tucked, one fist raised overhead, scarf streaming
+    down, the soles of her boots showing as her heels kick up behind her. The character is Ji-woo, a short, stocky and very
+    muscular Korean woman in her late twenties with powerful shoulders and arms, light skin, a black undercut hairstyle
+    with a teal-dyed top, small silver earrings, brass goggles on her forehead, a bright safety-orange work jumpsuit with
+    sleeves rolled to the shoulder, a charcoal scarf, black steel-toe boots and a small wrench on her belt. Single character
+    centred on a flat pure white background with generous margin, original storybook platformer game character, bold clean
+    dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent proportions
+- key: gen2-jiwoo-pose-jump-fall
+  entity: heroine-pose
+  title: 'Ji-woo key pose: jump-fall'
+  size: 1024x1024
+  seed: 83905
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, falling, legs reaching down for a landing, arms out for balance, scarf
+    trailing up. The character is Ji-woo, a short, stocky and very muscular Korean woman in her late twenties with powerful
+    shoulders and arms, light skin, a black undercut hairstyle with a teal-dyed top, small silver earrings, brass goggles
+    on her forehead, a bright safety-orange work jumpsuit with sleeves rolled to the shoulder, a charcoal scarf, black steel-toe
+    boots and a small wrench on her belt. Her powerful arms spread wide like a gymnast sticking a landing, the teal-dyed
+    top of her undercut flips upward and her black steel-toe boots point down, ready to take the impact. Single character
+    centred on a flat pure white background with generous margin, original storybook platformer game character, bold clean
+    dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent proportions
+- key: gen2-jiwoo-pose-skid
+  entity: heroine-pose
+  title: 'Ji-woo key pose: skid'
+  size: 1024x1024
+  seed: 83906
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, walking, stepping, mid-stride, one foot raised, knee lifted, running,
+    upright torso, leaning forward, smiling, calm expression, rope, tow rope, handle
+  prompt_prose: 'Cartoon game character sprite of a hard skid to a stop, like a water-skier leaning back: a startled wide-eyed
+    face with gritted teeth, the torso tilted back about forty-five degrees, both knees bent low, both boot soles flat on
+    the ground and pushed forward together, the heels digging in, arms flung up and backwards for balance. Full body side
+    view facing right. The character is Ji-woo, a short, stocky and very muscular Korean woman in her late twenties with
+    powerful shoulders and arms, light skin, a black undercut hairstyle with a teal-dyed top, small silver earrings, brass
+    goggles on her forehead, a bright safety-orange work jumpsuit with sleeves rolled to the shoulder, a charcoal scarf,
+    black steel-toe boots and a small wrench on her belt. Her scarf swings forward past her face from the sudden stop. A
+    spray of tan dust clouds and two short skid marks in front of the boot toes. Single character centred on a flat pure
+    white background with generous margin, original storybook platformer game character, bold clean dark outline, cel-shaded
+    with soft painterly highlights, warm saturated colours, consistent proportions'
+- key: gen2-jiwoo-pose-hurt
+  entity: heroine-pose
+  title: 'Ji-woo key pose: hurt'
+  size: 1024x1024
+  seed: 83907
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, upright, kneeling, smiling, calm expression, palm pushing forward,
+    arm reaching forward, walking, standing
+  prompt_prose: 'Cartoon game character sprite of a classic platformer hurt pose, a dizzy tumble backwards after a bonk:
+    dazed face, mouth open in an "ow" yelp, a little sweat drop flying off. The body is tilted far back and off balance,
+    tipping over to the left, feet kicked up and off the ground in front, arms flailing loosely up above the head. Full
+    body side view facing right. The character is Ji-woo, a short, stocky and very muscular Korean woman in her late twenties
+    with powerful shoulders and arms, light skin, a black undercut hairstyle with a teal-dyed top, small silver earrings,
+    brass goggles on her forehead, a bright safety-orange work jumpsuit with sleeves rolled to the shoulder, a charcoal
+    scarf, black steel-toe boots and a small wrench on her belt. Her goggles are knocked crooked. A small white impact star
+    near her chest and a ring of tiny yellow cartoon stars circling her head. Single character centred on a flat pure white
+    background with generous margin, original storybook platformer game character, bold clean dark outline, cel-shaded with
+    soft painterly highlights, warm saturated colours, consistent proportions'
+- key: gen2-jiwoo-pose-climb-reach-right-a
+  entity: heroine-pose
+  title: 'Ji-woo key pose: climb, right hand high (seed a)'
+  size: 1024x1024
+  seed: 83908
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object,
+    front view, three-quarter view, facing the viewer, both feet on the ground
+  prompt_prose: Cartoon game character sprite mid-climb, drawn in strict side profile facing right like a paper cut-out,
+    like a mime pulling herself up an imaginary ladder. Her right arm is stretched high overhead with the fist closed at
+    the top, her left fist is tucked at chest height, her left knee is lifted high toward her chest and her right leg hangs
+    straight beneath with the boot toe pointed down, so only one boot is low. Her eyes look straight up and her chest and
+    hips point to the right, the same way as her raised knee. The character is Ji-woo, a short, stocky and very muscular
+    Korean woman in her late twenties with powerful shoulders and arms, light skin, a black undercut hairstyle with a teal-dyed
+    top, small silver earrings, brass goggles on her forehead, a bright safety-orange work jumpsuit with sleeves rolled
+    to the shoulder, a charcoal scarf, black steel-toe boots and a small wrench on her belt. Her thick muscular forearms
+    are bare to the shoulder where the orange sleeves are rolled, and her silver earrings catch the light. Single small
+    character centred on a flat pure white background with generous margin on every side, original storybook platformer
+    game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent
+    proportions
+- key: gen2-jiwoo-pose-climb-reach-right-b
+  entity: heroine-pose
+  title: 'Ji-woo key pose: climb, right hand high (seed b)'
+  size: 1024x1024
+  seed: 83909
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object,
+    front view, three-quarter view, facing the viewer, both feet on the ground
+  prompt_prose: Cartoon game character sprite mid-climb, drawn in strict side profile facing right like a paper cut-out,
+    like a mime pulling herself up an imaginary ladder. Her right arm is stretched high overhead with the fist closed at
+    the top, her left fist is tucked at chest height, her left knee is lifted high toward her chest and her right leg hangs
+    straight beneath with the boot toe pointed down, so only one boot is low. Her eyes look straight up and her chest and
+    hips point to the right, the same way as her raised knee. The character is Ji-woo, a short, stocky and very muscular
+    Korean woman in her late twenties with powerful shoulders and arms, light skin, a black undercut hairstyle with a teal-dyed
+    top, small silver earrings, brass goggles on her forehead, a bright safety-orange work jumpsuit with sleeves rolled
+    to the shoulder, a charcoal scarf, black steel-toe boots and a small wrench on her belt. Her broad stocky back is braced,
+    the charcoal scarf hangs straight down and her black steel-toe boot sole shows under the lifted knee. Single small character
+    centred on a flat pure white background with generous margin on every side, original storybook platformer game character,
+    bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent proportions
+- key: gen2-jiwoo-pose-climb-reach-left-a
+  entity: heroine-pose
+  title: 'Ji-woo key pose: climb, left hand high (seed a)'
+  size: 1024x1024
+  seed: 83910
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object,
+    front view, three-quarter view, facing the viewer, both feet on the ground
+  prompt_prose: 'Cartoon game character sprite mid-climb, drawn in strict side profile facing right like a paper cut-out,
+    like a mime hauling herself up an imaginary ladder: a determined face with eyes looking straight up, the left arm stretched
+    high overhead with the fist closed at the top, the right fist pulled down to the shoulder, the right knee lifted high
+    toward the chest and the left leg hanging straight beneath with the boot toe pointed down. Body upright and slightly
+    pressed forward, holding nothing. The character is Ji-woo, a short, stocky and very muscular Korean woman in her late
+    twenties with powerful shoulders and arms, light skin, a black undercut hairstyle with a teal-dyed top, small silver
+    earrings, brass goggles on her forehead, a bright safety-orange work jumpsuit with sleeves rolled to the shoulder, a
+    charcoal scarf, black steel-toe boots and a small wrench on her belt. Her strong shoulders bunch with the pull, the
+    teal-dyed top of her undercut falls back from her lifted chin and the orange jumpsuit creases at the hip. Single small
+    character centred on a flat pure white background with generous margin on every side, original storybook platformer
+    game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent
+    proportions'
+- key: gen2-jiwoo-pose-climb-reach-left-b
+  entity: heroine-pose
+  title: 'Ji-woo key pose: climb, left hand high (seed b)'
+  size: 1024x1024
+  seed: 83911
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object,
+    front view, three-quarter view, facing the viewer, both feet on the ground
+  prompt_prose: 'Cartoon game character sprite mid-climb, drawn in strict side profile facing right like a paper cut-out,
+    like a mime hauling herself up an imaginary ladder: a determined face with eyes looking straight up, the left arm stretched
+    high overhead with the fist closed at the top, the right fist pulled down to the shoulder, the right knee lifted high
+    toward the chest and the left leg hanging straight beneath with the boot toe pointed down. Body upright and slightly
+    pressed forward, holding nothing. The character is Ji-woo, a short, stocky and very muscular Korean woman in her late
+    twenties with powerful shoulders and arms, light skin, a black undercut hairstyle with a teal-dyed top, small silver
+    earrings, brass goggles on her forehead, a bright safety-orange work jumpsuit with sleeves rolled to the shoulder, a
+    charcoal scarf, black steel-toe boots and a small wrench on her belt. Her stocky frame is compact and coiled, the charcoal
+    scarf tail swings below her elbow and the belt wrench hangs against her thigh. Single small character centred on a flat
+    pure white background with generous margin on every side, original storybook platformer game character, bold clean dark
+    outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent proportions'
+- key: gen2-odette-pose-idle
+  entity: heroine-pose
+  title: 'Odette key pose: idle'
+  size: 1024x1024
+  seed: 83912
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, standing relaxed, weight on one leg, breathing calmly, arms loose at her
+    sides, one hand resting on her hip and an easy, ready grin. The character is Odette, a spry Black grandmother in her
+    sixties with a soft sturdy rounded build, deep brown skin, silver-grey locs gathered up in a bun, round gold-rimmed
+    glasses and a warm grin, brass goggles resting on her locs, a plum knitted cardigan over denim overalls, a mustard scarf,
+    green sneakers and a small wrench on her belt. Single character centred on a flat pure white background with generous
+    margin, original storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly highlights,
+    warm saturated colours, consistent proportions
+- key: gen2-odette-pose-run-contact
+  entity: heroine-pose
+  title: 'Odette key pose: run-contact'
+  size: 1024x1024
+  seed: 83913
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, mid-run, the front sneaker striking the ground ahead of her body, the
+    back leg pushing off, arms pumping, scarf and cardigan hem trailing behind. The character is Odette, a spry Black grandmother
+    in her sixties with a soft sturdy rounded build, deep brown skin, silver-grey locs gathered up in a bun, round gold-rimmed
+    glasses and a warm grin, brass goggles resting on her locs, a plum knitted cardigan over denim overalls, a mustard scarf,
+    green sneakers and a small wrench on her belt. Single character centred on a flat pure white background with generous
+    margin, original storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly highlights,
+    warm saturated colours, consistent proportions
+- key: gen2-odette-pose-run-passing
+  entity: heroine-pose
+  title: 'Odette key pose: run-passing'
+  size: 1024x1024
+  seed: 83914
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, wide stride, lunge, both feet apart, front foot ahead of the body
+  prompt_prose: Full body side view facing right, caught at the middle of a running step. One sneaker is flat on the ground
+    directly beneath her hips with that leg straight; the other foot is lifted just off the ground and tucked beside the
+    standing ankle with the knee bent, so her two legs overlap into one narrow column. Her arms are close to her sides mid-swing
+    and she leans slightly forward, scarf trailing. The character is Odette, a spry Black grandmother in her sixties with
+    a soft sturdy rounded build, deep brown skin, silver-grey locs gathered up in a bun, round gold-rimmed glasses and a
+    warm grin, brass goggles resting on her locs, a plum knitted cardigan over denim overalls, a mustard scarf, green sneakers
+    and a small wrench on her belt. Single character centred on a flat pure white background with generous margin, original
+    storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated
+    colours, consistent proportions
+- key: gen2-odette-pose-jump-rise
+  entity: heroine-pose
+  title: 'Odette key pose: jump-rise'
+  size: 1024x1024
+  seed: 83915
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, leaping upward, knees tucked, one fist raised overhead, scarf streaming
+    down, the soles of her sneakers showing as her heels kick up behind her. The character is Odette, a spry Black grandmother
+    in her sixties with a soft sturdy rounded build, deep brown skin, silver-grey locs gathered up in a bun, round gold-rimmed
+    glasses and a warm grin, brass goggles resting on her locs, a plum knitted cardigan over denim overalls, a mustard scarf,
+    green sneakers and a small wrench on her belt. Single character centred on a flat pure white background with generous
+    margin, original storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly highlights,
+    warm saturated colours, consistent proportions
+- key: gen2-odette-pose-jump-fall
+  entity: heroine-pose
+  title: 'Odette key pose: jump-fall'
+  size: 1024x1024
+  seed: 83916
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed
+  prompt_prose: Full body side view facing right, falling, legs reaching down for a landing, arms out for balance, scarf
+    trailing up. The character is Odette, a spry Black grandmother in her sixties with a soft sturdy rounded build, deep
+    brown skin, silver-grey locs gathered up in a bun, round gold-rimmed glasses and a warm grin, brass goggles resting
+    on her locs, a plum knitted cardigan over denim overalls, a mustard scarf, green sneakers and a small wrench on her
+    belt. Her plum cardigan billows open like a little parachute, one hand pins her round gold-rimmed glasses to her nose
+    and her green sneakers reach down for the floor. Single character centred on a flat pure white background with generous
+    margin, original storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly highlights,
+    warm saturated colours, consistent proportions
+- key: gen2-odette-pose-skid
+  entity: heroine-pose
+  title: 'Odette key pose: skid'
+  size: 1024x1024
+  seed: 83917
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, walking, stepping, mid-stride, one foot raised, knee lifted, running,
+    upright torso, leaning forward, smiling, calm expression, rope, tow rope, handle
+  prompt_prose: 'Cartoon game character sprite of a hard skid to a stop, like a water-skier leaning back: a startled wide-eyed
+    face with gritted teeth, the torso tilted back about forty-five degrees, both knees bent low, both sneaker soles flat
+    on the ground and pushed forward together, the heels digging in, arms flung up and backwards for balance. Full body
+    side view facing right. The character is Odette, a spry Black grandmother in her sixties with a soft sturdy rounded
+    build, deep brown skin, silver-grey locs gathered up in a bun, round gold-rimmed glasses and a warm grin, brass goggles
+    resting on her locs, a plum knitted cardigan over denim overalls, a mustard scarf, green sneakers and a small wrench
+    on her belt. Her scarf swings forward past her face from the sudden stop. A spray of tan dust clouds and two short skid
+    marks in front of the sneaker toes. Single character centred on a flat pure white background with generous margin, original
+    storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated
+    colours, consistent proportions'
+- key: gen2-odette-pose-hurt
+  entity: heroine-pose
+  title: 'Odette key pose: hurt'
+  size: 1024x1024
+  seed: 83918
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, upright, kneeling, smiling, calm expression, palm pushing forward,
+    arm reaching forward, walking, standing
+  prompt_prose: 'Cartoon game character sprite of a classic platformer hurt pose, a dizzy tumble backwards after a bonk:
+    dazed face, mouth open in an "ow" yelp, a little sweat drop flying off. The body is tilted far back and off balance,
+    tipping over to the left, feet kicked up and off the ground in front, arms flailing loosely up above the head. Full
+    body side view facing right. The character is Odette, a spry Black grandmother in her sixties with a soft sturdy rounded
+    build, deep brown skin, silver-grey locs gathered up in a bun, round gold-rimmed glasses and a warm grin, brass goggles
+    resting on her locs, a plum knitted cardigan over denim overalls, a mustard scarf, green sneakers and a small wrench
+    on her belt. Her goggles are knocked crooked. A small white impact star near her chest and a ring of tiny yellow cartoon
+    stars circling her head. Single character centred on a flat pure white background with generous margin, original storybook
+    platformer game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours,
+    consistent proportions'
+- key: gen2-odette-pose-climb-reach-right-a
+  entity: heroine-pose
+  title: 'Odette key pose: climb, right hand high (seed a)'
+  size: 1024x1024
+  seed: 83919
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object,
+    front view, three-quarter view, facing the viewer, both feet on the ground
+  prompt_prose: Cartoon game character sprite mid-climb, drawn in strict side profile facing right like a paper cut-out,
+    like a mime pulling herself up an imaginary ladder. Her right arm is stretched high overhead with the fist closed at
+    the top, her left fist is tucked at chest height, her left knee is lifted high toward her chest and her right leg hangs
+    straight beneath with the sneaker toe pointed down, so only one sneaker is low. Her eyes look straight up and her chest
+    and hips point to the right, the same way as her raised knee. The character is Odette, a spry Black grandmother in her
+    sixties with a soft sturdy rounded build, deep brown skin, silver-grey locs gathered up in a bun, round gold-rimmed
+    glasses and a warm grin, brass goggles resting on her locs, a plum knitted cardigan over denim overalls, a mustard scarf,
+    green sneakers and a small wrench on her belt. Her round gold-rimmed glasses tilt up toward the climb, her silver-grey
+    locs bun bobs and the plum cardigan sleeve slips to the elbow. Single small character centred on a flat pure white background
+    with generous margin on every side, original storybook platformer game character, bold clean dark outline, cel-shaded
+    with soft painterly highlights, warm saturated colours, consistent proportions
+- key: gen2-odette-pose-climb-reach-right-b
+  entity: heroine-pose
+  title: 'Odette key pose: climb, right hand high (seed b)'
+  size: 1024x1024
+  seed: 83920
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object,
+    front view, three-quarter view, facing the viewer, both feet on the ground
+  prompt_prose: Cartoon game character sprite mid-climb, drawn in strict side profile facing right like a paper cut-out,
+    like a mime pulling herself up an imaginary ladder. Her right arm is stretched high overhead with the fist closed at
+    the top, her left fist is tucked at chest height, her left knee is lifted high toward her chest and her right leg hangs
+    straight beneath with the sneaker toe pointed down, so only one sneaker is low. Her eyes look straight up and her chest
+    and hips point to the right, the same way as her raised knee. The character is Odette, a spry Black grandmother in her
+    sixties with a soft sturdy rounded build, deep brown skin, silver-grey locs gathered up in a bun, round gold-rimmed
+    glasses and a warm grin, brass goggles resting on her locs, a plum knitted cardigan over denim overalls, a mustard scarf,
+    green sneakers and a small wrench on her belt. Her soft rounded build leans into the pull, the mustard scarf hangs straight
+    down and the green sneaker sole shows under the lifted knee. Single small character centred on a flat pure white background
+    with generous margin on every side, original storybook platformer game character, bold clean dark outline, cel-shaded
+    with soft painterly highlights, warm saturated colours, consistent proportions
+- key: gen2-odette-pose-climb-reach-left-a
+  entity: heroine-pose
+  title: 'Odette key pose: climb, left hand high (seed a)'
+  size: 1024x1024
+  seed: 83921
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object,
+    front view, three-quarter view, facing the viewer, both feet on the ground
+  prompt_prose: 'Cartoon game character sprite mid-climb, drawn in strict side profile facing right like a paper cut-out,
+    like a mime hauling herself up an imaginary ladder: a determined face with eyes looking straight up, the left arm stretched
+    high overhead with the fist closed at the top, the right fist pulled down to the shoulder, the right knee lifted high
+    toward the chest and the left leg hanging straight beneath with the sneaker toe pointed down. Body upright and slightly
+    pressed forward, holding nothing. The character is Odette, a spry Black grandmother in her sixties with a soft sturdy
+    rounded build, deep brown skin, silver-grey locs gathered up in a bun, round gold-rimmed glasses and a warm grin, brass
+    goggles resting on her locs, a plum knitted cardigan over denim overalls, a mustard scarf, green sneakers and a small
+    wrench on her belt. She grins with effort behind her round gold-rimmed glasses, the plum cardigan stretches across her
+    back and the denim overall strap pulls tight. Single small character centred on a flat pure white background with generous
+    margin on every side, original storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly
+    highlights, warm saturated colours, consistent proportions'
+- key: gen2-odette-pose-climb-reach-left-b
+  entity: heroine-pose
+  title: 'Odette key pose: climb, left hand high (seed b)'
+  size: 1024x1024
+  seed: 83922
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object,
+    front view, three-quarter view, facing the viewer, both feet on the ground
+  prompt_prose: 'Cartoon game character sprite mid-climb, drawn in strict side profile facing right like a paper cut-out,
+    like a mime hauling herself up an imaginary ladder: a determined face with eyes looking straight up, the left arm stretched
+    high overhead with the fist closed at the top, the right fist pulled down to the shoulder, the right knee lifted high
+    toward the chest and the left leg hanging straight beneath with the sneaker toe pointed down. Body upright and slightly
+    pressed forward, holding nothing. The character is Odette, a spry Black grandmother in her sixties with a soft sturdy
+    rounded build, deep brown skin, silver-grey locs gathered up in a bun, round gold-rimmed glasses and a warm grin, brass
+    goggles resting on her locs, a plum knitted cardigan over denim overalls, a mustard scarf, green sneakers and a small
+    wrench on her belt. Her sturdy grandmotherly frame is steady and practised, the mustard scarf tail flutters below her
+    elbow and the brass goggles sit on her silver locs. Single small character centred on a flat pure white background with
+    generous margin on every side, original storybook platformer game character, bold clean dark outline, cel-shaded with
+    soft painterly highlights, warm saturated colours, consistent proportions'
