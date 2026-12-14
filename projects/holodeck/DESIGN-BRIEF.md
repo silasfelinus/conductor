@@ -49,3 +49,22 @@ Initial private playtest adds travel between two authorized Dream-backed rooms, 
 
 ## Exit criteria
 A private, usable playtest candidate: users join the same persistent room from VR and non-VR, see each other, talk to humans and existing AI characters, and return to the same world after reconnect/restart. Admin can edit location-backed rooms and generate/manage reusable 3D assets through ArtJobs. A spoken request can create an attributable Todo and later applied scene update; supported live commands modify the shared scene coherently with rollback and queued new assets. Test isolation, permissions, safe fallbacks, comfort, network failure and GPU coexistence. No arbitrary LLM execution, no destructive mutations outside room scope, no automatic paid fallback.
+
+
+## Headless asset production direction (2026-12-14 PT)
+
+Owner directs automatic end-to-end asset construction without a manual ComfyUI
+frontend test. The native local Hunyuan3D MV Turbo and v2.1 checkpoints and mesh
+nodes are registered on Ferngrotto; Blender portable on E: exports GLB, and the
+Alexandria share passed the interactive atomic storage probe. Implement the
+ArtJob queue and Blender validation paths now, in parallel with actual measured
+benchmarking. Use existing priority/lease/recovery; do not interrupt normal art,
+open a second scheduler, or invoke paid provider nodes. Generate, bake and
+validate on D:, transfer completed files with read-back digest verification to
+private Alexandria storage. Actual benchmark evidence remains required before
+final readiness, not a prerequisite to coding the automation.
+
+Initial hub concept: the Nexus Port, a modular interdimensional transit station
+with authorized Dream portals and initially empty character spaces; the Infinite
+Archive, a multilevel doors-and-stairs destination, can reuse the same travel
+contract. Populate with existing characters as embodied assets become available.
