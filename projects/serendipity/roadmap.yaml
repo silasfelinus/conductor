@@ -262,11 +262,8 @@ tasks:
 - id: t-024
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
-  status: review
-  owner: worker
-  claimed_by: serendipity-t024-20261214023823028-2af9
-  claimed_at: '2026-12-14T02:38:23.028Z'
-  updated: '2026-12-14T02:38:51.861Z'
+  status: ready
+  updated: '2026-12-14T03:04:21Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -278,7 +275,10 @@ tasks:
     generated/spoken words, record cold/warm queue, handoff, first-token and speech
     timing. Goal under three seconds to first spoken answer, not a claim of
     measured attainment. Preserve durable jobs and shared GPU safety.
-  note: 'Partial implementation: Kind Robots worker/serendipity-t024-telemetry-2af9 at d83f4966c742c20f4cd938481b9847ba12e70a3f adds an authenticated telemetry-only worker operation without releasing live inference leases. Relay heartbeat sender, host diagnostic and latency evidence remain outstanding.'
+  note: |-
+    Partial implementation: Kind Robots worker/serendipity-t024-telemetry-2af9 at d83f4966c742c20f4cd938481b9847ba12e70a3f adds an authenticated telemetry-only worker operation without releasing live inference leases. Relay heartbeat sender, host diagnostic and latency evidence remain outstanding.
+
+    Merged the telemetry-only endpoint (kind_robots#7322) and the separate worker heartbeat (conductor#8838) after CI passed. Live worker visibility and latency measurements on Ferngrotto remain to be verified.
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
