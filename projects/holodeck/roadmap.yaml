@@ -146,7 +146,7 @@ tasks:
   - id: t-008
     milestone: m2
     title: "Synchronize player avatars, presence and shared interactions"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -158,10 +158,9 @@ tasks:
       Holodeck PR #11 merged at 35f0a51396605172d6b4be778a54c612b7696c51. Repaired Node 24 unsupported TypeScript parameter property in the interaction lease constructor. Latest head b77eb0465fd8b7bde8cd158c5281c3a8916ee784 passed bootstrap-tests, client-build (including browser integration), and GitGuardian; workflow 49361264075 succeeded. Remaining desktop/XR interaction controls and collision/pose verification; partial only, no physical headset or deployment claims.
 
       Holodeck worker/holodeck-t008-b83e71 at 4918a57747c6c8d9f83971f86a0b6a281e412b0c adds lease-backed client placement, desktop/touch directional controls, shared pointer-picking path, authoritative confirmation and scoped viewer denial. Browser integration test extended for owner move and viewer denial. Await CI; immersive controller picking and richer collision/pose evidence remain. No physical or deployment claim.
-    updated: '2026-12-14T20:20:02.318Z'
-    owner: worker
-    claimed_by: holodeck-t008-20261214T2017Z-b83e71
-    claimed_at: '2026-12-14T20:17:10.605Z'
+
+      Holodeck PR #12 merged at 6654dda00b25a6ffd7eaf5032db15adfe14c9891; latest head 4918a57747c6c8d9f83971f86a0b6a281e412b0c passed bootstrap-tests, client-build and GitGuardian, workflow 49383598843 succeeded. Browser smoke confirmed viewer move denial without disconnect, owner placement updates both clients, shared immersive revision, reconnect and restart recovery. Direct immersive controller placement and remaining collision/pose verification are not yet independently tested; partial t-008 only, no physical device/deployment claim.
+    updated: '2026-12-14T20:22:00.275Z'
   - id: t-009
     milestone: m3
     title: "Implement human text and spatial voice chat"
