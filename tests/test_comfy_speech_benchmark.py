@@ -46,6 +46,8 @@ def test_schema_validation():
     schema[speech.NODE]["input"]["required"]["device"] = [["cpu"]]
     with pytest.raises(ValueError, match="unsupported option"):
         speech.validate_graph(graph, schema)
+    schema[speech.NODE]["input"]["required"]["device"] = ["STRING"]
+    assert speech.validate_graph(graph, schema)
     del schema["SaveAudio"]
     with pytest.raises(ValueError, match="required node unavailable"):
         speech.validate_graph(graph, schema)
