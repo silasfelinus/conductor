@@ -1376,42 +1376,19 @@ tasks:
   - id: t-071
     milestone: m6
     title: "Gen-2 6-4: The Long Drop"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 6-4; new authored course, not a reused placeholder.
-      6-4 The Long Drop (level, new, descent, 4 min). Introduce a course that goes down. The camera frames below her. The Bellows Glider slows the fall, and Ballast Boots break through crystal floors. Mid: a mid-shaft ledge. Sub: a side cave entered mid-fall. Secret: the Gear is in that cave, entered by gliding against the shaft wind. Wildwater, "Falling Up": gravity reverses and she falls back up the shaft through routes she passed. Test: a choice between gliding and dropping through a field of mimic puddles.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
-
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 6-4; new authored course, not a reused placeholder. 6-4 The Long Drop (level, new, descent, 4 min). Introduce a course that goes down. The camera frames below her. The Bellows Glider slows the fall, and Ballast Boots break through crystal floors. Mid: a mid-shaft ledge. Sub: a side cave entered mid-fall. Secret: the Gear is in that cave, entered by gliding against the shaft wind. Wildwater, "Falling Up": gravity reverses and she falls back up the shaft through routes she passed. Test: a choice between gliding and dropping through a field of mimic puddles. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
       Rose Chapel obligation (recorded 2026-12-14 PT when t-067 closed, kind_robots#7337): 6-4 The Long Drop must add switchBlocks: roseRails(...) spanning its chase gaps at the walking surface, gated by roseRailsPowered (ROSE_CHAPEL_CODE / ROSE_RAIL_NODES in savePlumberLevels.ts), with an ordinary-input witness that the rail carries her only after 6-c is cleared; verifyCabinetSavePlumberRoseChapel fails until this course is wired.
+      2026-12-14 PT handoff audit (no code yet): build as a new course code (e.g. '6-drop', LONG_DROP_NODE_ID='6-4') registered via NODE_COURSES like 5-windmill/5-airship, then WILDWATER_COURSE_CODES and GEAR_COURSE_CODES; overworld layout already has '6-4': [310, 78]. The '6-4' StageDef in WORLD_SIX is the Gen-1 castle played at 6-castle, so do not reuse it. Template: 6-h Hall of Hums (kind_robots c5e7397d) for the block layout, music cues, overworld hook and maker-contract wiring. Camera: tall stages already follow vertically (cameraTargetY in savePlumberPreview.ts, 55% framing); smallest change is a StageDef descent flag lowering that to about 0.3. Falling Up can reuse WildwaterDef.throughPool {from,to,roof} gravity reversal (6-1). Crystal floors do not exist: smallest addition is a crystalFloors span field broken only on the power==='ballast' landing slam (landingSpeed >= BALLAST_SLAM). Existing pieces: '~' wind columns/windAt, '7' Bellows Glider and '5' Ballast Boots pickups (one power at a time, so add swap points), 'i' puddle mimic, 'K', 'E', '*'. Rose rails: roseRails/roseRailsPowered near the Rose Chapel block; update verifyCabinetSavePlumberRoseChapel, which asserts 6-4 is unbuilt. Art seeds reserved 83881-83885 for LONG-DROP.yaml. Whole beat sheet remains.
 
-      2026-12-14 PT handoff audit (no code yet): build as a new course code (e.g. '6-drop',
-      LONG_DROP_NODE_ID='6-4') registered via NODE_COURSES like 5-windmill/5-airship, then
-      WILDWATER_COURSE_CODES and GEAR_COURSE_CODES; overworld layout already has '6-4': [310,
-      78]. The '6-4' StageDef in WORLD_SIX is the Gen-1 castle played at 6-castle, so do not
-      reuse it. Template: 6-h Hall of Hums (kind_robots c5e7397d) for the block layout, music
-      cues, overworld hook and maker-contract wiring. Camera: tall stages already follow
-      vertically (cameraTargetY in savePlumberPreview.ts, 55% framing); smallest change is a
-      StageDef descent flag lowering that to about 0.3. Falling Up can reuse
-      WildwaterDef.throughPool {from,to,roof} gravity reversal (6-1). Crystal floors do not
-      exist: smallest addition is a crystalFloors span field broken only on the
-      power==='ballast' landing slam (landingSpeed >= BALLAST_SLAM). Existing pieces: '~' wind
-      columns/windAt, '7' Bellows Glider and '5' Ballast Boots pickups (one power at a time,
-      so add swap points), 'i' puddle mimic, 'K', 'E', '*'. Rose rails:
-      roseRails/roseRailsPowered near the Rose Chapel block; update
-      verifyCabinetSavePlumberRoseChapel, which asserts 6-4 is unbuilt. Art seeds reserved
-      83881-83885 for LONG-DROP.yaml. Whole beat sheet remains.
-    updated: '2026-12-14T12:02:12Z'
+      Prepared five original Krea 2 Long Drop assets with reserved seeds 83881-83885 on worker/save-the-plumber-t071-art-28cbe71a. Partial art intake only; course construction, Rose rails, Falling Up, replays and delivery remain.
+    updated: '2026-12-14T12:03:29Z'
     claimed_by: 20261214T1202Z-plumber-t071-28cbe71a
     claimed_at: '2026-12-14T12:02:12Z'
   - id: t-072
