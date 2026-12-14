@@ -349,11 +349,11 @@ tasks:
 - id: t-028
   milestone: m10
   title: Shared character voice resources and optional audio LoRA
-  status: claimed
+  status: review
   owner: worker
   claimed_by: serendipity-t028-20261214183218131-4c91
   claimed_at: '2026-12-14T18:32:18.131Z'
-  updated: '2026-12-14T18:32:18.131Z'
+  updated: '2026-12-14T18:34:25.335Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -374,6 +374,8 @@ tasks:
     Partial implementation in kind_robots branch worker/serendipity-t028-voice-storage-e17c at e8ca080e99a25a6aec456301c4e0f57d6ddb10e9. Additive account-private voice setting table and revision-checked Family/Admin read/save endpoints; accessible active catalog subject validation; reference and adapter persistence rejected pending verified audio resources. Editor, renderer, and resource integration remain outstanding.
 
     Kind Robots #7348 merged; 23 latest-head checks successful and optional autofix skipped, including MariaDB migration replay and production image build. Private voice settings API and additive storage landed. Editor, shared defaults, verified audio Resources and inference remain outstanding; live deployment/schema not verified.
+
+    Partial voice editor on kind_robots worker/serendipity-t028-voice-editor-4c91: private searchable catalog, account-bound receipts, revision-aware saves, local-device and pinned Qwen stock selection, rate/pitch presets and acting direction. Existing Serendipity panel, no audio invocation. CI and visual checks pending; shared defaults, verified Resources and runtime playback remain outstanding.
 - id: t-029
   milestone: m10
   title: Reuse character voice profiles for Kind Radio podcasts and dialogue
