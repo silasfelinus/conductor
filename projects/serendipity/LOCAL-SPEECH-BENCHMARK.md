@@ -53,3 +53,33 @@ Use Base for reference-derived identity and 1.7B VoiceDesign for original
 voice creation in the next phase; neither is in this initial benchmark.
 A reference voice is not an audio LoRA. Training compatibility, rights,
 dependency lock, full hashes and physical trial remain unverified.
+
+## Isolated pinned snapshot staging
+
+The model node's local lookup accepts any nonempty model directory. Do not
+use directory existence as a readiness check. The explicit model staging tool
+`ops/home-server/stage_comfy_speech_models.py` uses the two pinned upstream
+tree revisions. It checks the complete 13-file inventory (including four
+speech-tokenizer files), matches the committed main weight SHA256, validates
+both weight SHA256 digests and all regular Git blob hashes, and publishes a
+model directory only after verifying every file. It refuses unexpected files,
+redirected paths, insufficient free space or a corrupt existing snapshot.
+Public metadata is fetched fresh from the exact revision; the API response
+is not a substitute for a cryptographically signed manifest.
+
+Default invocation is plan-only. On Ferngrotto, after explicit authorization
+for the isolated download, `--stage --authorize-staging "<owner receipt>"`
+stages both snapshots (approximately 7 GB together, plus 10 GiB free reserve).
+`--verify` fetches public metadata and hashes existing files without downloading
+weights. Both accept `--size 0.6B` or `--size 1.7B`. Models are staged under
+D:/comfy-speech-benchmark/models/TTS/Qwen3-TTS/<model-name>.
+Configure only the isolated ComfyUI instance's tts path to
+D:/comfy-speech-benchmark/models/TTS before running it. Do not point production
+ComfyUI at this directory or load the node until isolated dependencies are
+locked and the GPU window authorized. No runtime capability is advertised by
+this tool, even after successful staging. No model downloads or actual inference
+have been performed by the connector agent.
+
+Pinned source inventories:
+- https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice/tree/85e237c12c027371202489a0ec509ded67b5e4b5
+- https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice/tree/0c0e3051f131929182e2c023b9537f8b1c68adfe
