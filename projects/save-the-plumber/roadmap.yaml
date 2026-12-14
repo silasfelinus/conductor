@@ -1338,7 +1338,7 @@ tasks:
   - id: t-069
     milestone: m6
     title: "Gen-2 6-3: Echo Sluice"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1352,8 +1352,10 @@ tasks:
       Conductor PR #8872 merged with all three workflows successful. ArtJobs 83731–83735 recorded DONE in the main ledger. Partial progress only. Review five rendered assets, wire keepers, deliver and verify cabinet.
 
       2026-12-14 PT (scheduled Conductor agent session 20261214T1350Z-t069-artreview-k7): Frame-reviewed all five ECHO-SLUICE Krea 2 renders (ArtImages 289839-289843) via the authenticated file route. All five are KEEP, with verdicts recorded per cell in the ledger. kind_robots#7351 (worker/save-the-plumber-t069-art-wire-k7) wires them as opt-in ECHO_SLUICE_DELIVERY_CANDIDATES. It adds the aqueduct fade over the 6-3 insert, the flooded gallery inside its sealed room (translucent over the water cells), painted closed noise gates (plate at the bottom, ribs repeated to the top), stacked padded hush-gate panels, and the lever pedestal over the control wheel with a state indicator. Code fallbacks stay for unloaded art, high contrast, custom levels and endless. It also adds the Echo Sluice cabinet workflow, originals fetch, installed check and browser capture, plus verifySavePlumberEchoSluiceArt in test:arcade-engine. The browser capture passes at phone, tablet and desktop with the real originals. Auto-merge is enrolled. Remaining: merge #7351; main-branch originals and installed checks; admin delivery of the five opt-in keepers and live cabinet verification. Partial t-069, back to ready.
-    updated: '2026-12-14T14:35:00Z'
-    owner: null
+    updated: '2026-12-14T14:52:43Z'
+    owner: worker
+    claimed_by: 20261214T1505Z-t069-deliver-q9
+    claimed_at: '2026-12-14T14:52:43Z'
   - id: t-070
     milestone: m6
     title: "Gen-2 6-f: Quartz Keep"
