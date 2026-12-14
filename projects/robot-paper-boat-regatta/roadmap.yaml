@@ -76,19 +76,10 @@ tasks:
     passes: 0
     stakes: reversible
     depends_on: [t-001]
-    note: |-
-      Per DESIGN-BRIEF.md build plan step 1: pure simulation (part traits, lane
-      rules, two scripted rivals, tick log) plus unit tests. No UI yet.
+    note: >-
+      Per DESIGN-BRIEF.md build plan step 1: pure simulation (part traits, lane rules, two scripted rivals, tick log) plus unit tests.
 
-      2026-12-13 PT (session 20261213T2150Z-regatta-sim-f2m7): kind_robots#7295 (branch claude/youthful-faraday-f2m7fg, head 906dc20daa7687f843c2108005e21306c4583a1a, squash auto-merge enrolled) adds utils/paperBoatRegatta/simulation.ts. Parts: three sails, three hulls, three cargo plus an empty hold; overload costs speed. Willow Run stream (length 120) with Fast Run, Slow Reach and Eddy Bend lanes of contiguous current segments. Rules: fast gives +2 and boats with steadiness under 2 lose it every other tick; slow drifts, with +1 breeze for big sails; eddy gives +1 at steadiness 4 or more and otherwise spins at 1. Two scripted rivals, Bolt Gull (kite/canoe, Fast Run) and Tug Tock (square/barge/acorn, Eddy Bend). It also has a per-tick log, deterministic tie-breaks, a ribbon flag and positionsAt for replay. verifyPaperBoatRegatta.test.ts (npm run test:paper-boat-regatta, contract shard 4) passes locally, covering an exhaustive 108-entry sweep: 10 entries win, across all lanes and sails. ESLint, Prettier and strict tsc are clean on the new files. CI pending at handoff. Done after verified merge (full t-003 scope); balance readability is a playtest question, and the builder UI and race page are t-004/t-005.
-
-      kind_robots#7295 squash-merged d53910a003df0b96d0d943729f2968a28d5857ee at
-      2026-12-13T22:14Z from head fb7ce472009f3908f698f8f8f97da7727b728066. A CI fixer commit
-      on that head satisfied noUncheckedIndexedAccess in the simulation and test. All latest-
-      head checks succeeded: TypeScript, contract shards 1-4 (shard 4 runs test:paper-boat-
-      regatta), Contract verifiers, Changed-file Prettier, layout-contract and the production
-      image build; prune was still running. Full t-003 scope delivered: a pure deterministic
-      simulation plus tests, with no UI. The builder UI and race page continue in t-004/t-005.
+      Full history: projects/robot-paper-boat-regatta/HISTORY.md#t-003
     implementation_pr: 'silasfelinus/kind_robots#7295'
     claimed_by: 20261213T2150Z-regatta-sim-f2m7
     claimed_at: '2026-12-13T21:46:22Z'

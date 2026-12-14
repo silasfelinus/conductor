@@ -36,3 +36,13 @@ Quest 2 emulation test and final browser-first engine/transport decision on work
 
 Holodeck PR #7 squash merged at d66eb27b6a1edaf61a3c58b71b0075be35aa3e9c. Latest head 0ec7f1fec43d5c84db4ca7d8d7bc9cc890c697b4 passed bootstrap-tests, client-build and GitGuardian. Job 151250394401 explicitly passed desktop WebGL motion/reset, trusted HTTPS/WSS roundtrip/reconnect/origin rejection, isolated Quest 2 emulator installation, immersive rendering, tracked pose, exit/re-entry and desktop recovery. Fixed native runtime detection and disabled optional remote hand mesh loading for controller-first offline prototype. Browser-first Babylon/WebXR, WSS and GLB decision documented. Physical headset and live Ferngrotto evidence remain t-023/t-024, not claimed. Unlock t-004.
 <!-- note:end t-003 -->
+
+## t-004 — Implement versioned engine-neutral room and scene contracts
+
+<!-- note:begin t-004 -->
+Validated location-backed rooms, character and asset references, transforms, interaction metadata, permissions and immutable scene versions; additive data-preserving persistence, snapshots and optimistic concurrency.
+
+Holodeck worker/holodeck-t004-a8e29c at e23db4e6b6e7d15fb4681092c886a3c44e1b1f8a implements strict typed v1 scene and ACL parsing, bounded transforms and stable catalog references, append-only atomic exclusive snapshot publication, optimistic concurrency, read/commit authorization callback, restoration without reverting current ACL, and tests for invalid inputs, restart, concurrent conflict, permission and corruption. Real auth adapter, host filesystem, WSS and device integration belong to downstream tasks. Await latest-head CI before closure.
+
+Holodeck PR #8 merged at a1d47a726db9ec7d2ae7ffc7d12a9d14dd13b20d. Latest head e23db4e6b6e7d15fb4681092c886a3c44e1b1f8a passed all three checks; bootstrap job 151253866612 explicitly passed 14/14 including four new schema/persistence/ACL/conflict test groups; browser build 151253866237 passed. Unlock t-005; live host/auth transport downstream.
+<!-- note:end t-004 -->

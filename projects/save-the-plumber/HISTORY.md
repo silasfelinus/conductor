@@ -1474,3 +1474,208 @@ succeeded (actual originals and installed art drawn at 390/768/1440). Gameplay
 previously verified (150.90 s connected real-input clear, 0 deaths; five-fork Test, Spun
 Sugar Wildwater). Full scope met; done.
 <!-- note:end t-050 -->
+
+## t-049 — Gen-2 4-2: Strongman Alley
+
+<!-- note:begin t-049 -->
+Canonical beat sheet: GEN2-WORLDS.md 4-2; new authored course, not a reused placeholder. 4-2 Strongman Alley (level, new, 4 min). Introduce Ballast Boots: high-striker bells she rings by landing, seesaws, cracked floors and belts that cannot push her. Mid: the weigh-in tent. Sub: an under-stage basement through a cracked floor. Secret: the Gear tops the tallest high-striker. Pour Springstep from the Thermos to make the jump after ringing it, which teaches power swapping. Wildwater, "Big Top Gravity": gravity triples and every jump is tiny, but the boots smash through anything. Test: a seesaw launch chain using a gasket golem as the counterweight. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+Partial delivery merged: silasfelinus/kind_robots#6985 (squash 165fa737, all required checks green; TypeScript fix by CI fixer reviewed). Node 4-2 now plays new course 4-alley Strongman Alley (340 cols): Ballast Boots intro before the belts, belts no longer push a booted heroine (engine beltUnder), cracked strongman-stage boards a boots slam breaks into an optional under-stage basement with one-way hatch back up, weigh-in tent mid checkpoint, gasket golems, Golden Gear atop the tallest high-striker reachable only with Springstep (boots banked in reserve). Real-input test verifyCabinetSavePlumberStrongmanAlley.test.ts in maker-contract; map-entry autopilot expert clear 31.23 s, 0 deaths. Remaining: high-striker bells rung by landing, seesaws, gasket-golem seesaw-launch Test, Big Top Gravity Wildwater/Pearl, full 4-minute length, original art/cues, device captures.
+
+Partial delivery merged: silasfelinus/kind_robots#6994 (squash 99e47a73, all required
+checks green). High-striker bells rung by a Ballast Boots landing (new StageDef.strikers
++ PlumberRun.ringStriker): a practice striker on the midway before the belts, and the
+tallest striker's bell now raises the high ledge, so the Gear route is ring, then pour
+Springstep, then climb. A second boots stall past the weigh-in tent keeps the Gear
+reachable after a checkpoint respawn. Canvas striker as a fallback until original art
+arrives. Real-input checks in verifyCabinetSavePlumberStrongmanAlley.test.ts; expert
+clear unchanged at 31.23 s. Remaining: seesaws, the gasket-golem seesaw-launch Test, Big
+Top Gravity Wildwater/Pearl, full 4-minute length, original art/cues, device captures.
+
+Partial delivery merged: silasfelinus/kind_robots#7007 (squash 5d5ec19f, head 58044336;
+16 checks green at merge, maker-contract still running). StageDef.seesaws: one-way plank
+ends flipped by a Ballast Boots landing (or a tossed gasket golem landing) on the raised
+end, launching the heroine (SEESAW_LAUNCH) or tossing a golem on the other end. Golem
+catapult Test past the Gear mast (cols 300-317, boots stall at 300): boots landing
+tosses the golem, it lands on the raised east end and launches her to the row-8 prize
+ledge. Real-input checks in verifyCabinetSavePlumberStrongmanAlley.test.ts; expert clear
+31.45 s. Catapult is an optional branch. Remaining: Big Top Gravity Wildwater/Pearl,
+full 4-minute length, original seesaw/striker art and cues, device captures.
+
+KR worker/plumber-t049-bigtop-fq7s at 8c7b39e13893328784eb70417d7b064d054c8561 adds the Big Top Gravity Wildwater/Pearl between the strongman stage and the weigh-in tent: fresh Ballast Boots, the Wild Tap (boots only), a three-high crate wall and the Pearl's crate cage. Wildwater triples her gravity (hop rises 2 rows vs 4+), boots smash crates walked into or landed on, Pearl/death restores gravity; golem moved 180 -> 222. Real-input checks added to verifyCabinetSavePlumberStrongmanAlley.test.ts (passes locally; expert clear 31.72 s). Remaining: full 4-minute length, original seesaw/striker/Big Top art and cues, device captures. Return to ready after green merge.
+
+KR #7052 merged 0797ab68bd375048f8221eee65b71d9127fbaf0d at verified head 8c7b39e1 (18 successful checks, one skipped autofix; branch absent). Big Top Gravity Wildwater/Pearl shipped: boots-only tap triples gravity, boots smash crate wall and Pearl cage side-on or on landing, Pearl/death restores gravity. Real-input checks in verifyCabinetSavePlumberStrongmanAlley.test.ts; expert clear 31.72 s. Remaining: full 4-minute length, original seesaw/striker/Big Top art and cues, device captures.
+
+KR #7067 merged 2af2b42d2ad77df0ac63d80cde8d631675212538 via auto-merge from exact head 8b3038067ac6387c44167a4c1467d9d1c2da6894; required TypeScript, Contract verifiers and verify plus contract shards 1-4, Changed-file Prettier, layout-contract and cabinet-viewport succeeded (maker-contract still running at merge; passed locally). Strongman Alley grows from 340 to 706 columns with four authored fairground finale acts east of the golem catapult: Ring-Toss Row (stall roofs over sawdust pits), Barker Belts (opposing belts, fresh Ballast Boots, golems), the Funhouse (second checkpoint, cracked boards over a mirror hall of tokens, one-way hatch) and the Ferris Steps before the gate. Real-input checks in verifyCabinetSavePlumberStrongmanAlley.test.ts; deathless expert clear 66.47 s (was 31.72 s). Partial, return to ready. Remaining: more length toward the 4-minute first clear, original seesaw/striker/Big Top/finale art and cues, device captures.
+
+KR #7074 squash-merged 23a4f39f9524bd7daa01d84b1e1823b1678341c5 from exact head 586ecbb286a0bd375291dfa08d9873ed1fd5ae21; all 17 latest-head checks succeeded (maker-contract job 149424035907, TypeScript, contract shards 1-4, Changed-file Prettier, layout/cabinet-viewport, Chromium cabinets; Prettier autofix skipped). Sideshow encore: five authored 120-column acts between the Ferris Steps and the gate (Carousel Rise, Dunk Tank Row, Tightrope Trestles with the third checkpoint, Calliope Belts with fresh boots, Coconut Shy). Course 706 -> 1306 columns. Real-input pilot regression for the encore; full map-entry expert clear now asserted in the 115-205 s medium pacing band, measured 123.55 s in CI, 0 deaths (was 66.47 s). Autopilot floor, not human first-clear proof. Remaining: original seesaw/striker/Big Top/finale/encore art and cues, device captures. Partial t-049.
+
+HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+remove t-025 from depends_on and set status ready.
+
+Partial t-049: branch worker/save-the-plumber-t049-art-3cb9a1 commit 53604ae34159998a78414b6a0fe0df18a09e092d stages STRONGMAN-ALLEY.yaml, nine private Krea 2 requests covering original stage backdrop, striker mast, separate seesaw plank and pivot, weigh-in canopy, Big Top Gravity, finale, funhouse and encore. Existing terrain, enemies and powerup art reused; no mechanics or pacing changes. Auto-submit requested; no job IDs or visual review claimed. Return ready after merge; review, runtime bindings and device verification remain.
+
+silasfelinus/conductor#8721 merged as 31ffe27e4680f2f5f03a3023536220eb47814721. Nine private Strongman Alley art requests passed all three workflows after prompt repairs. Render review, asset wiring and device verification remain.
+
+Partial t-049: silasfelinus/kind_robots#7230 (branch claude/youthful-faraday-hmqkg2, head 345d9d5b82e1ac133b4094dc20a2f1dce2bd3969, squash auto-merge enrolled on required TypeScript, Contract verifiers and verify) wires the nine DONE STRONGMAN-ALLEY renders (jobs 82863-82871, images 289118-289126) as opt-in STRONGMAN_DELIVERY_CANDIDATES and 4-alley art slots: act backdrops (midway, finale, encore) crossfading at columns 330 and 662, Big Top Gravity plate, mirrored Funhouse hall panels, weigh-in canopy behind the roof, striker mast, rotated seesaw plank and pivot. All slots keep code-drawn fallbacks; no collision, bell, seesaw, crate, belt or pacing change. verifySavePlumberArt, verifySavePlumberPreview and verifyCabinetSavePlumberStrongmanAlley (123.55 s, 1306 columns) pass locally. verifySavePlumberLevels fails identically on unmodified main (expects ['1-3']). Return ready after verified merge; visual review of renders, curated delivery and device evidence remain.
+
+KR #7230 squash-merged e56484b963734e124aeaf24863bed1c3a41f60f3 via auto-merge from exact head 345d9d5b82e1ac133b4094dc20a2f1dce2bd3969; required TypeScript, Contract verifiers and verify plus maker-contract, contract shards 1-4, Changed-file Prettier, layout-contract and cabinet-viewport succeeded (Prettier autofix skipped; an unrelated Rainbow cabinet Chromium job still running at merge). Nine STRONGMAN-ALLEY renders (jobs 82863-82871, images 289118-289126) are wired as opt-in STRONGMAN_DELIVERY_CANDIDATES and 4-alley slots with code-drawn fallbacks: act backdrops crossfading at columns 330 and 662, Big Top plate, mirrored Funhouse panels, weigh-in canopy, striker mast, rotated seesaw plank and pivot. Partial t-049. Remaining: visual review of the renders, curated media delivery and device evidence.
+
+Partial t-049: silasfelinus/kind_robots#7276 (branch claude/youthful-faraday-p5vbbg, head 12875a3df43edbfe53916b55f943d5034736d032, squash auto-merge enrolled) adds Strongman Alley original-art evidence on the Cottongear/Parade pattern: save-plumber-strongman-cabinet workflow, trusted-main read-only fetch of the nine pinned DONE originals 82863-82871 / 289118-289126, cabinet witness of all nine slots (midway/finale/encore backdrops, striker mast, seesaw plank and pivot, weigh-in tent, Big Top Gravity, Funhouse panels) at 390, 768 and 1440 widths, and installed-media audit against dry-run delivery receipts. Synthetic fixture passed locally, 27/27 draws, no page errors. No gameplay, runtime or production writes; no keeper verdict claimed. After merge, the trusted-main run supplies original captures for visual review. Installed audit is expected to fail with would-write until curated delivery. Return ready after verified merge.
+
+kind_robots#7276 squash-merged e6b42a7b7691d533596d1de331921fb8b28354fa from exact head 12875a3df43edbfe53916b55f943d5034736d032 via auto-merge; all required checks succeeded including strongman, TypeScript, contract shards 1-4, Contract verifiers and Changed-file Prettier (non-required Chromium cabinet job still running at merge). Trusted-main run 49107785590 fetched all nine pinned originals 82863-82871 and passed all 27 actual-art cabinet draws at 390/768/1440; artifact 16674025219 inspected. Installed-media audit failed as expected: all nine would-write, not already-delivered. Agent visual review recorded in art/STRONGMAN-ALLEY.yaml: seven KEEP (three act backdrops, plank, weigh-in tent, Big Top, Funhouse); striker mast 82864 and seesaw pivot 82866 REJECT for enclosed magenta chroma surviving the border-connected key (mast also duplicates the code-drawn bell). Two private auto-submit replacements queued in art/STRONGMAN-ALLEY-FIXES-1.yaml with solid closed silhouettes. Remaining: review and rebind the two replacements, curated delivery of keepers and installed/device evidence. Return ready.
+
+Done t-049. Final pieces: (1) KR #7290 squash-merged 97ca412b: strongmanStrikerMast and
+strongmanSeesawPivot rebound to the reviewed KEEP replacements (jobs 83647/83648, images
+289308/289309) in savePlumberArtDelivery.ts, the originals fetch script and
+verifySavePlumberArt. (2) Curated install of all nine Strongman keepers under the
+owner's standing approval (2026-12-13 PT): seven earlier (Backdrop, SeesawPlank,
+WeighInTent, BigTop, Finale, Funhouse, Encore), then mast and pivot once production
+served 450e25a1; every written URL matched its source SHA-256 live. (3) Trusted-main
+save-plumber-strongman-cabinet run 49169912737 (main e6a096b0) succeeded: it fetched the
+nine originals, drew them at 390/768/1440, audited installed media against the pinned
+receipts, then drew the installed art at all three widths. Every authored beat is
+verified by real-input regression in verifyCabinetSavePlumberStrongmanAlley: Ballast
+Boots intro, strikers rung by landing, seesaws, weigh-in tent mid, under-stage basement,
+Gear atop the tallest striker via Springstep swap, Big Top Gravity Wildwater/Pearl,
+gasket-golem seesaw Test. Connected expert clear 123.55 s, 0 deaths.
+<!-- note:end t-049 -->
+
+## t-051 — Gen-2 4-h: Mirror Ticket Hall
+
+<!-- note:begin t-051 -->
+Canonical beat sheet: GEN2-WORLDS.md 4-h; extend Gen-1 spine 4-3 without confusing it with node ID 4-h. 4-h Mirror Ticket Hall (Hush House, Gen-1 4-3, 4.5 min). Exit logic: every time she turns around, the room mirrors left to right. The true exit appears only in reflections. Mid: the ticket window. Sub: a hall-of-mirrors loop. Secret (⇢ 4-c): a cracked floor-mirror, broken with Ballast Boots, drops her into the mirror side, where the Bypass Valve stands. Wildwater, "Hall of Two": a mirror twin copies her moves on the other side, and both must stand on plates at once. Test: a corridor that must be crossed with exactly six turns. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+Kind Robots branch worker/save-the-plumber-t051-mirror-f782c1 head 7a8bad604c862ace7a44da680f144c3b5421dfb4 inserts a 32-column reflection chamber in the existing 4-3 spine, with arrival checkpoint, mirrored one-way ledges and true exit indicated only in one mirror. Direction reversal swaps the collision geometry and active exit; false mirror does not clear. Preserves existing secret coordinates and autopilot legacy route. Adds actual-input regression to maker-contract CI. Scoped four-file diff inspected; runtime CI pending. Partial t-051; ticket-window midpoint, hall-of-mirrors loop, boots/cracked mirror secret, six-turn test, Wildwater twin, pacing, original art and devices remain.
+
+Kind Robots #7015 merged 8e08eda1571c37b222a4ef34151143c8be9b4d58 from head 7a8bad604c862ace7a44da680f144c3b5421dfb4. All 13 PR workflows succeeded including maker-contract 48436679528; branch janitor 48441342966 succeeded. Reflection chamber and exit delivered. Partial; six-turn Test, ticket-window midpoint, hall loop, cracked mirror secret, Wildwater twin, pacing, art and devices remain.
+
+KR branch worker/save-the-plumber-t051-six-turns-9e51da at 49dd92effd1eea25c20b121911577ebc669f0c53 implements the authored six-turn Test in Mirror Ticket Hall: alternating east/west ticket mirrors, premature turns reset the sequence, reflected exit requires six valid turns, visible progress and cues, existing reflected collision geometry and autopilot route preserved. Real-input regression rejects an early reflected exit and a wrong turn, traverses six marked turns and clears. CI pending. Remaining ticket-window midpoint, hall loop, cracked mirror secret, Hall of Two Wildwater, pacing, art/device acceptance.
+
+KR #7101 merged d24a55b5538238460e0acfb5e265d1859f768f42 from exact head 60d7a0af1e3c1f5830d6d0bc70a7ea3765de6ccf. All 13 workflows passed; 18 successful checks, optional autofix skipped. Six-turn Test delivered; maker-contract 48662308168 passed. Remaining midpoint, hall loop, cracked mirror secret, Hall of Two, pacing, original art/device evidence.
+
+HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+remove t-025 from depends_on and set status ready.
+
+Partial t-051: Kind Robots branch worker/save-the-plumber-t051-ticket-99c2e8 head df254fcc4f239ddfd158461aaf3650c5574ac85b adds the authored midpoint ticket-window checkpoint at safe existing approach column 200, original collision geometry unchanged, visible ticket-window cue, and real-input checkpoint/fall/respawn regression. CI execution pending. Remaining hall loop, cracked mirror secret, Hall of Two Wildwater, pacing, original art and device acceptance. Return ready after verified green merge.
+
+Kind Robots #7200 merged 073a0aa93e7897d06eef29185046a0e50a334933 from exact head c407c91dd3b2fd73897cc90e3023649745d3e3c7; all 14 workflows including maker-contract 48950201963 and branch janitor succeeded. 19 checks passed and optional autofix skipped. Midpoint ticket-window checkpoint and respawn regression delivered. Hall loop, cracked mirror secret, Hall of Two Wildwater, pacing, art and device evidence remain. Partial t-051.
+
+Partial t-051: Kind Robots branch worker/save-the-plumber-t051-crack-c3f92a head ac6f62a20a343b1ea90237f5d22adf0d4277be14 replaces the exposed secret valve with a sealed three-cell floor mirror near the midpoint, nearby collectible Ballast Boots, safe lower pocket and revealed Bypass Valve. Existing jump/Down hard landing is the only opening mechanic; ordinary traversal and six-turn test preserved. Structural and localized real-input map secret/save assertions added; no full connected secret-route replay or CI result claimed yet. Remaining hall loop, Hall of Two Wildwater, pacing, original art/device verification. Return ready after verified green merge.
+
+Kind Robots PR 7217 merged as 9a7707c70ba223249ab8b17a858e93aeebcbd591 from 7f328a6dcc14d427f09580805886cf70a8086af1. All 14 latest-head workflows passed including maker-contract 49023322070 and branch janitor. Ballast Boots mirror slam, Cobalt bypass and save/exit witness delivered; reachability tests explicitly open the already-earned mirror for their geometric witness. Remaining hall loop, Hall of Two Wildwater, full connected clear and pacing, original art and device evidence. Partial, return ready.
+
+Partial t-051: branch worker/save-the-plumber-t051-twin-5d19ae head afcba77477aebd4080551763dfc2cea885d815bb adds the authored Hall of Two Wildwater tap, reflected heroine twin, simultaneous grounded pressure plates with a brief hold to unlock the Pearl, visible progress and reset on stage reload, plus localized ordinary-input regression. Existing six-ticket exit and secret logic untouched. CI pending; hall loop, connected route and pacing, original art/device evidence remain. Return ready after verified merge.
+
+Kind Robots PR 7235 merged d389bfdc61507325adc8ff07642a434b8fa82c8c from 28099e4421e635b47e2af05031bf1a01e66ea7d1. All thirteen latest-head PR workflows succeeded including maker contract 49037833472. Hall of Two reflected heroine, paired grounded plates, progress and Wild Pearl collection delivered. Remaining hall-of-mirrors loop, connected clear and pacing, original art and device acceptance. Partial, return ready.
+
+Partial t-051: branch worker/save-the-plumber-t051-loop-1f7b9e head 5acc7f59f9384dfedc61b075ed0d8f9983974d4a adds a sealed optional mirror gallery with paired portals at opposite sides of the reflection hall, symmetric high token ledges and a two-way loop without bypassing ticket exit logic. Existing pipe mechanism reused; localized actual-input round-trip test and no-free-ticket/clear checks. CI pending; full connected route/pacing and original art/device acceptance remain. Return ready after verified merge.
+
+KR #7247 squash-merged f8845c449f1308202b6461162a8ee4549ed11ac2 from exact head d9c93d658421dbc0aacc6ad633ad299955e0b1df. Seventeen latest-head checks succeeded, optional Prettier autofix skipped; maker-contract and cabinet viewport passed. Mirror gallery and paired two-way doors verified by CI. Partial: connected clear/pacing, original art and device acceptance remain.
+
+Partial t-051: conductor#8784 stages projects/save-the-plumber/art/MIRROR-TICKET-HALL.yaml, six private auto-submit Krea 2 requests (seeds 83591-83596): symmetric reflection chamber backdrop, ticket-window booth, cracked floor-mirror panel, hall-of-mirrors gallery loop backdrop, standing mirror prop and Hall of Two pressure plate. Stage 4-3 keeps its existing Gen-1 plate and World 4 tiles; mirrored collision, six-turn logic, exit, twin, plates, portals and break remain code-owned. Changed-art live preflight 6/6 passed. No job IDs or visual approval claimed. Remaining: render review, Kind Robots slot wiring, delivery, connected clear/pacing and device evidence.
+
+Partial t-051 (art wiring). Agent frame review of the six DONE MIRROR-TICKET-HALL renders recorded in art/MIRROR-TICKET-HALL.yaml: KEEP chamber 83632/289285, floor panel 83634/289287 (no painted fractures; crack stays code-drawn), gallery loop 83635/289288, standing mirror 83636/289289 (sealed scrollwork keyed with pocketArea 12); REJECT ticket booth 83633/289286 (light-magenta enclosed window survives keying) and Hall of Two plate 83637/289290 (magenta spill under plinth, photoreal). Kind Robots #7289 squash-merged 609ff65c5ef08e9027f6efe13fc040103ad219b2 via auto-merge from head 1742d88c686e49a8c8a58919c4f0da11b8b6bd8b; required checks green (TypeScript, Contract verifiers, shards 1-4, Changed-file Prettier, cabinet-viewport, layout-contract, verify). Pins the four keepers as opt-in MIRROR_HALL_DELIVERY_CANDIDATES; stage 4-3 draws chamber behind the final hall, gallery inside the sealed loop, standing mirror at both turn points and the panel under the code-drawn crack, with code-drawn fallbacks. Local Chromium cabinet captures with the real originals at 390x844 and 1440x900 drew all three scenes with no page errors (fixture, not production or physical devices). No production writes. Remaining: booth and plate rerenders if wanted, owner-approved curated media install, trusted-main cabinet/installed evidence, connected clear and pacing. Stray branch worker/save-the-plumber-t051-mirror-art-k7q2 (same commit) could not be deleted from this session (proxy 403); branch janitor may remove it.
+
+Done t-051. Final pieces: (1) curated install of the four reviewed keepers
+mirrorReflectionHall, mirrorCrackedFloor, mirrorGalleryLoop and mirrorStandingFrame
+(jobs 83632/83634/83635/83636, images 289285/289287/289288/289289) via art-deliver
+curated write under the owner's standing approval; every written URL matched its source
+SHA-256 live. (2) KR #7292 squash-merged 776f3643: the 16-booth Reflection Arcade before
+the hall, plus a connected clear from map node 4-h (predictive pilot through approach
+and arcade, ordinary input for six ticket turns and the reflected exit) at 122.78 s with
+0 deaths, inside the 115-205 s band. (3) KR #7293 squash-merged 450e25a1: save-plumber-
+mirror-cabinet workflow. Trusted-main run 49168089297 succeeded: it fetched the four
+pinned originals, drew them at 390/768/1440 in Chromium, audited installed media against
+the pinned receipts, then drew the installed art at all three widths. Every authored
+beat is delivered and verified by real-input regression: reflection exit logic, ticket-
+window mid, hall-of-mirrors loop, cracked-mirror Bypass Valve, Hall of Two
+Wildwater/Pearl, six-turn Test. The ticket booth and Hall of Two plate stay code-drawn
+per the REJECT verdicts; rerenders were optional.
+<!-- note:end t-051 -->
+
+## t-054 — Gen-2 4-4: Big Top Rigging
+
+<!-- note:begin t-054 -->
+Canonical beat sheet: GEN2-WORLDS.md 4-4; new authored course, not a reused placeholder. 4-4 Big Top Rigging (level, new, vertical, 4.5 min). Subvert trampolines: Ballast Boots kill a bounce, so she switches between heavy and light while climbing the tent. Mid: the trapeze platform. Sub: inside a tent pole. Secret: the Gear is on the high wire. Wildwater, "Tent Collapse": the canvas drops into one huge trampoline sheet. Test: trapeze swings timed to a chime. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+KR branch worker/save-the-plumber-t054-rigging-8d13bc at b27f17e0332f283a358f6d0c8fe1f5dfbeb58be7 introduces node-bound Big Top Rigging (4-4, course code 4-rigging), five ascending tiers, four Ballast-sensitive trampolines, light-power vials and midpoint checkpoint. Ballast Boots suppress bounce only for marked springs, visible heavy/light cue. Real-input regression collects boots, walks across trampoline, switches to lighter power, bounces and lands on next tier. CI pending; remaining full connected clear, trapeze, pole subroom, high-wire Gear, Tent Collapse, pacing, art/device evidence.
+
+Owner-directed review takeover: kind_robots#7111 merged 3960437b4b44af7bb3e3e8595cee815e49b7457b from exact head faa63f459d4f39326e75d160f724660d76b31f78; all 13 workflows and 18 checks passed, optional autofix skipped. Maker run 48683305353 job 149639511534 passed the real-input heavy/light trampoline and first-tier ascent regression. Worker branch absent after merge. Partial foundation only; full connected ascent, trapeze, tent pole subroom, high-wire Gear, Tent Collapse, timed test, pacing, delivered art and device evidence remain. Return to ready, not done.
+
+HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+remove t-025 from depends_on and set status ready.
+
+Partial t-054: Kind Robots branch worker/save-the-plumber-t054-highwire-9e73cf head dbedbdb57ddbbd0191947844388e5cd61e7306c7 adds the optional high-wire Golden Gear on a one-way summit ledge, registers its course for save validation, and adds a localized real-input jump witness plus structural checks. Connected climb, trapeze, tent pole subroom, Tent Collapse, timed test, pacing, art and device acceptance remain. CI pending; return ready after verified merge.
+
+Kind Robots #7209 merged as 46e1e95100d909a86234abe64af5599c1e57306e. The optional high-wire Golden Gear and jump witness passed all twelve workflows. The connected climb, remaining encounters, art and device checks remain.
+
+Partial t-054: branch worker/save-the-plumber-t054-climb-2c8b1f head 4d3d7f19c915992404e139a25f12d8443b5d6433 adds the Tent Collapse Wildwater tap and continuous ballast-sensitive canvas trampoline, visible state, Pearl registration and cleanup on completion/death. Extends the existing first-tier input witness through all five tiers to the high-wire Gear and exit without teleportation; separate localized Tent Collapse input witness. CI pending; do not infer the connected route passes until maker contract succeeds. Trapeze platform/chime, tent pole subroom, pacing, original art and device evidence remain. Return ready after verified merge.
+
+Merged 9f8c1afc from e981e902; all latest-head workflows and janitor passed including maker 49041035025. Connected five-tier route, Gear, exit and Tent Collapse delivered. Trapeze/chime, pole room, pacing and original art/device evidence remain.
+
+Kind Robots worker/save-the-plumber-t054-pole-b8e4d9 head fa1e3f89e8ef97626057d8105715c512b10b7e6c adds the sealed tent-pole subroom, paired entry/return at the midpoint, alternating ledges and token rewards, with real-input entry and return in the existing connected course clear test. Scoped two-file diff. CI pending. Partial: trapeze/chime, pacing and original art/device acceptance remain. Return ready after verified merge.
+
+KR #7255 merged 4753e96741e1dbca536c26923c0d53d9ec5b1303 from exact head b68110fa5f6156eeb3f3154d53e860509fae3616. All latest-head checks succeeded (optional autofix skipped), including maker-contract and branch prune. Tent-pole chamber and connected input round-trip delivered. Partial; trapeze/chime, pacing and art/device evidence remain.
+
+KR worker/save-the-plumber-t054-trapeze-fc739a head 4b67cbd0ba027efe741bdb89dc851d713526feb2 adds a rideable midpoint pendulum with live collision, endpoint chimes and visible timing cue. Localized ordinary-input boarding and riding regression exercises movement and chime; connected five-tier regression retained. CI pending. Partial: measured pacing, original art and device evidence remain. Return ready after verified merge.
+
+KR #7272 merged ab10ef5170f488f29a805bb376fce88be9b025c6 from exact head 0a2f96416d0f4bc614a5ebe77bce26fab6fc3d68. Rideable trapeze, chimes and boarding regression delivered. Partial: connected pacing, original art and device acceptance remain.
+
+KR #7280 merged 171b64c5e4679a96e547f659eb5baafa6f0c36bd from exact head 26b25de7e88161cd04cf510417aad2c0f41dba32; all 18 latest-head checks succeeded, including maker-contract and contract shards 1-4; Prettier autofix was skipped. Connected pacing delivered: the summit no longer ends 4-4. She hops the tent-pole roof and crosses eleven themed acts, each a sandbag staircase down to the sawdust and then a Ballast-Boots-then-light trampoline climb back to the high rigging. Checkpoints sit at acts 3, 6 and 9. All prior tier, pole, trapeze, Gear and Tent Collapse coordinates are unchanged. Real-input connected clear: 130.2 s (previously 14 s), 0 deaths, 1277 columns, asserted in the 120-240 s window. This is an expert-route floor, not a human first clear. Partial: original art and device acceptance remain. Return ready.
+
+Closed 2026-12-13 by the Plumber roadmap closer. KR #7297 squash-merged
+5936247360609205b5d4a5dd7eaefa40e94ab897: five reviewed BIG-TOP-RIGGING keepers (images
+289485 tent interior, 289486 tent-pole interior, 289487 trapeze bar, 289489 trampoline
+drum, 289490 Tent Collapse sheet) drawn on stage 4-rigging with code fallbacks;
+installed in production after deploy, live SHA-256 MATCH on all five. Device evidence:
+save-plumber-rigging-cabinet run 49174547818 on main succeeded (originals and installed
+media drawn at 390/768/1440, installed receipts verified). Gameplay delivered earlier
+(#7255 pole, #7272 trapeze/chime, #7280 connected pacing 130.2 s, 0 deaths). All beats,
+art/cues and device evidence complete.
+<!-- note:end t-054 -->
+
+## t-057 — Gen-2 5-1: Ropeway Home
+
+<!-- note:begin t-057 -->
+Canonical beat sheet: GEN2-WORLDS.md 5-1; extend Gen-1 spine 5-1 without confusing it with node ID 5-1. 5-1 Ropeway Home (level, Gen-1 5-1, vertical, 4 min). Introduce cable-car lifts up a cliff of hanging homes. Mid: the cable station. Sub: cliffside homes through their front doors. Secret: the Gear is reached by running along the cable itself. Wildwater, "Cables Snap Loose": the cables whip like skipping ropes, giving a rhythm climb. Test: lift timing while umbrella mites rain on her. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+KR branch claude/zealous-heisenberg-ego948 at d27b0816bab5ffcd9df6842dd0a2435ee3c3a847 makes node 5-1 play Ropeway Home: the Gen-1 street spine (Gen-1 goal removed, brass switch blocks and Gear kept, lifted 21 rows) is the foot of a cliff of hanging homes. New StageDef.cableCars / platform kind 'cable' with an eased dock-to-dock schedule; three cars carry her to the first home porch, the cable station mid checkpoint and up a shaft to the summit goal on the cliff top. Misses land on a porch or the valley floor, never a pit; plain and Springstep jumps rise 5.1/7.3 rows against 11-row climbs. Real-input regression verifyCabinetSavePlumberRopeway (boarding, riding, checkpoint, summit clear in 2053 ticks, 0 deaths) wired into maker-contract; overworld, maker, movement replay, Rigging, Parade Street and inventory suites pass locally; tsc, Prettier and ESLint clean; canvas render checked in Chromium. Partial t-057: cliffside home subrooms, cable-running Gear, Cables Snap Loose Wildwater/Pearl, umbrella-mite rain Test, 4-minute pacing, original art and device evidence remain. CI pending.
+
+KR #7164 squash-merged 18cf3284355ef715491a2321348b14656103cb69 from exact head d27b0816bab5ffcd9df6842dd0a2435ee3c3a847; all latest-head checks succeeded (TypeScript, Contract verifiers, verify, contract shards 1-4, maker-contract incl. new Ropeway regression, layout-contract, cabinet-viewport, Chromium cabinets, Changed-file Prettier; autofix skipped). Node 5-1 plays Ropeway Home: Gen-1 spine at the foot of a cliff of hanging homes, three cable cars (StageDef.cableCars) to the first porch, the cable station mid checkpoint and the summit goal. Partial; return to ready. Remaining: cliffside home subrooms through front doors, cable-running Gear secret, Cables Snap Loose Wildwater/Pearl, umbrella-mite rain Test, connected 4-minute pacing, original art/cues and device evidence.
+
+HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+remove t-025 from depends_on and set status ready.
+
+Closed 2026-12-13 by the Plumber roadmap closer (the 2026-12-11 HOLD paragraph above is
+stale: status was ready and t-025 was not in depends_on). KR #7296 merged 3f3be2d4:
+front-door hanging homes with two enclosed rooms, cable-running Gear on the haul cable,
+Cables Snap Loose skipping-rope rhythm climb to the Pearl, umbrella-mite rain Test over
+a seven-car gorge, station checkpoint/respawn, new cues cableBell and ropeWhip. Real-
+input connected clear from map node 5-1: 122.20 s, 0 deaths, 600 columns (115-205 s
+band). KR #7298 merged d78f951d: four reviewed ROPEWAY-HOME keepers (images 289491 cliff
+backdrop, 289492 home interior, 289493 cable car, 289494 station booth) with code
+fallbacks; installed in production, live SHA-256 MATCH on all four. Device evidence:
+save-plumber-ropeway-cabinet run 49178254202 on main succeeded (originals and installed
+media drawn at 390/768/1440, receipts verified). All beats, cues, art and device
+evidence complete.
+<!-- note:end t-057 -->
+
+## t-107 — Golden Gear modifier unlocks and sandbox play
+
+<!-- note:begin t-107 -->
+Silas, 2026-12-12 PT: add special unlockable mods such as high gravity, big head and no damage, unlocked by existing collectibles such as Golden Gears. Use unique Gear discoveries in the persistent album, not a spendable currency or repeated farming. Initial suggested thresholds: 3 Big Head (cosmetic only, fixed hitbox), 6 Heavy Gravity, 9 Low Gravity, 12 No Damage (contact damage only; pits and genuine fail states remain). Tune as needed against the existing campaign. Add a discoverable compact modifiers pane with locked descriptions, thresholds, active indicator and reset; permit compatible combinations, make gravity options mutually exclusive. Default off; apply changes only before a course starts. Keep modified attempts separate from normal campaign records, Gear unlocks, quest/achievement rewards and leaderboard eligibility, with an isolated replay/sandbox path and no save contamination. Verify locked/tampered options, old-save compatibility, deterministic physics, recovery from death, normal-mode parity, phone/tablet/desktop and explicit unranked labels. No new art generation unless necessary; no release gate inferred.
+Closed 2026-12-14 PT: modifiers, pane, unlocks (Big Head 3 / Heavy 6 / Low 9 / No Damage 12 unique Gears), unranked isolation and tests shipped in kind_robots#7299. Tuned against the Gen 1 campaign in kind_robots#7307: a jump-arc geometry scan of all 32 stages showed Heavy at 1.25 broke the running-jump gaps in 1-4, 2-3, 4-2, 8-2, 8-3 and 8-4; Heavy is now 1.1 (jump peak 4.6 tiles vs 5.1, every authored gap clears) and the modifier test guards it below 1.15. The autopilot was not used as evidence because its jump planning assumes normal gravity.
+<!-- note:end t-107 -->

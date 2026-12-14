@@ -59,7 +59,7 @@ tasks:
   - id: t-002
     milestone: m1
     title: "Build designed private Holodeck Admin landing and room console"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -75,10 +75,9 @@ tasks:
       Conductor PR #8788 merged at 362c65077d7bc7530ed74ca580426ecc0d8ab72e. Admin illustration jobs 83645 and 83646 recorded PENDING in canonical ledger; delivery and attachment remain, as do project presentation and rendered QA.
 
       Admin illustration ledger now DONE for ArtJobs 83645/83646, ArtImages 289466/289467. Kind Robots worker/holodeck-t002-62af31 at 395d894dcb49ccaa45bfcfa2bdf22638a3569340 wires both into the ADMIN console through existing authorized art metadata and file APIs, retaining a local fallback and clearing stale private art on identity change. No live asset delivery or rendered QA claimed; verify CI and return ready for actual delivery, project presentation and rendered QA.
-    updated: '2026-12-13T21:40:03.868Z'
-    owner: worker
-    claimed_by: holodeck-t002-20261213-62af31
-    claimed_at: '2026-12-13T21:38:17.736Z'
+
+      Kind Robots PR #7294 merged at e6a096b0fac48ffa88ab61f3ea45dfbe05a4a2ab. Latest head 5036befc579af25495aca44128f5fa294587fe6a passed TypeScript, Prettier, all four contract shards, layout/navigation/security and remaining checks. ArtJobs 83645/83646 done; private ArtImages 289466/289467 wired. Remaining actual authorized delivery and rendered QA plus project presentation. No deployment or visual acceptance claimed.
+    updated: '2026-12-14T00:59:30.520Z'
   - id: t-003
     milestone: m1
     title: "Prototype XR and flat client; settle engine and transport"
@@ -96,22 +95,21 @@ tasks:
   - id: t-004
     milestone: m2
     title: "Implement versioned engine-neutral room and scene contracts"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-003]
-    note: |-
+    note: >-
       Validated location-backed rooms, character and asset references, transforms, interaction metadata, permissions and immutable scene versions; additive data-preserving persistence, snapshots and optimistic concurrency.
 
-      Holodeck worker/holodeck-t004-a8e29c at e23db4e6b6e7d15fb4681092c886a3c44e1b1f8a implements strict typed v1 scene and ACL parsing, bounded transforms and stable catalog references, append-only atomic exclusive snapshot publication, optimistic concurrency, read/commit authorization callback, restoration without reverting current ACL, and tests for invalid inputs, restart, concurrent conflict, permission and corruption. Real auth adapter, host filesystem, WSS and device integration belong to downstream tasks. Await latest-head CI before closure.
-    owner: worker
+      Full history: projects/holodeck/HISTORY.md#t-004
     claimed_by: holodeck-t004-20261213-a8e29c
     claimed_at: '2026-12-13T21:47:24.104Z'
-    updated: '2026-12-13T21:50:10.722Z'
+    updated: '2026-12-14T00:59:30.520Z'
   - id: t-005
     milestone: m2
     title: "Build Ferngrotto authoritative room server and integration adapter"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-004]
