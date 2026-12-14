@@ -1473,23 +1473,17 @@ tasks:
   - id: t-074
     milestone: m6
     title: "Gen-2 7-1: Neon Tiles"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 7-1; extend Gen-1 spine 7-1 without confusing it with node ID 7-1.
-      7-1 Neon Tiles (level, Gen-1 7-1, 4 min). Introduce rooftop speed: momentum on tiles, with sign letters as blinking platforms. Mid: the noodle-stand roof. Sub: attic laundries. Secret: the Gear is up a brass-block high road, or reached with a full-speed long jump. Wildwater, "Neon Rush": the signs come alive and slide, giving a forced-speed rhythm sprint. Test: a blink-timed sign run at full speed.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 7-1; extend Gen-1 spine 7-1 without confusing it with node ID 7-1. 7-1 Neon Tiles (level, Gen-1 7-1, 4 min). Introduce rooftop speed: momentum on tiles, with sign letters as blinking platforms. Mid: the noodle-stand roof. Sub: attic laundries. Secret: the Gear is up a brass-block high road, or reached with a full-speed long jump. Wildwater, "Neon Rush": the signs come alive and slide, giving a forced-speed rhythm sprint. Test: a blink-timed sign run at full speed. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-    updated: '2026-12-14T21:29:15Z'
+      First Neon Tiles gameplay slice committed at kind_robots 1caa167e on worker/save-the-plumber-t074-neon-8d2e1c6a: retain Gen-1 spine, extend by six 40-column glazed rooftop modules, use shared momentum physics and pulse bridge collision with readable neon letter signs, add input witnesses for lit/dark support, momentum and complete extension. CI pending. Full connected timing, noodle-stand midpoint, attic/alternate Gear route, Neon Rush and authored Test, art installation and device evidence remain. Partial only.
+    updated: '2026-12-14T21:31:30Z'
     claimed_by: 20261214T212915Z-plumber-t074-8d2e1c6a
     claimed_at: '2026-12-14T21:29:15Z'
   - id: t-075
