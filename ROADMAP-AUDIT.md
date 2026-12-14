@@ -1,26 +1,26 @@
 # Roadmap Audit
 
-Generated: `2026-12-14T03:40:53.956504+00:00`
+Generated: `2026-12-14T09:47:21.854272+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
-- **106** roadmaps, **4** active + **23** playtest + **15** continuous projects, **3664** tasks
-- **151 ready**, **117 waiting**, **29 needs-human**, **4 claimed/review**, **3179 done**
+- **106** roadmaps, **3** active + **24** playtest + **15** continuous projects, **3665** tasks
+- **145 ready**, **113 waiting**, **29 needs-human**, **2 claimed/review**, **3192 done**
 - Findings: **0 errors**, **15 warnings**, **135 informational**
 
 ## Project inventory
 
 | # | Project | State | Kind | Ready | Waiting | Human | In progress | Done / Total |
 |---:|---|---|---|---:|---:|---:|---:|---:|
-| 1 | `save-the-plumber` | active | software | 27 | 13 | 0 | 3 | 65 / 108 |
+| 1 | `save-the-plumber` | active | software | 23 | 10 | 0 | 0 | 75 / 108 |
 | 2 | `kind-pinball` | finished | software | 0 | 0 | 0 | 0 | 35 / 35 |
 | 3 | `zuzu-lair` | paused | software | 1 | 4 | 2 | 0 | 8 / 15 |
-| 4 | `kr-arcade` | active | software | 1 | 0 | 0 | 0 | 190 / 192 |
+| 4 | `kr-arcade` | playtest | software | 0 | 0 | 0 | 0 | 191 / 192 |
 | 5 | `zuzu-showdown` | paused | software | 2 | 0 | 0 | 0 | 30 / 32 |
 | 6 | `memory-dungeon` | playtest | software | 0 | 0 | 0 | 0 | 86 / 87 |
-| 7 | `cthulhuquarium` | playtest | software | 1 | 0 | 0 | 0 | 107 / 111 |
+| 7 | `cthulhuquarium` | playtest | software | 0 | 0 | 0 | 0 | 108 / 111 |
 | 8 | `kind-economy` | paused | software | 1 | 4 | 1 | 0 | 22 / 28 |
 | 9 | `butterfly-gallery` | finished | software | 1 | 0 | 0 | 0 | 34 / 35 |
 | 10 | `art-archive` | finished | software | 2 | 2 | 0 | 0 | 40 / 44 |
@@ -52,9 +52,9 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 36 | `tzaddik-gallery` | finished | software | 1 | 1 | 1 | 0 | 31 / 34 |
 | 37 | `scene-animator` | finished | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 38 | `text-generation` | finished | software | 0 | 0 | 0 | 0 | 22 / 22 |
-| 39 | `serendipity` | active | software | 5 | 2 | 0 | 0 | 11 / 18 |
+| 39 | `serendipity` | active | software | 4 | 2 | 0 | 1 | 11 / 18 |
 | 40 | `daily-dream-studio` | playtest | software | 0 | 0 | 0 | 0 | 13 / 13 |
-| 41 | `holodeck` | active | software | 2 | 18 | 0 | 1 | 3 / 24 |
+| 41 | `holodeck` | active | software | 2 | 17 | 0 | 1 | 4 / 24 |
 | 42 | `kindrobots-unraid` | paused | software | 1 | 6 | 2 | 0 | 14 / 23 |
 | 43 | `lora-ingestion` | finished | infrastructure | 1 | 0 | 0 | 0 | 16 / 17 |
 | 44 | `conductor` | finished | software | 1 | 0 | 0 | 0 | 222 / 223 |
@@ -100,7 +100,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | — | `ecosystem-map` | finished | software | 0 | 0 | 0 | 0 | 8 / 8 |
 | — | `engagement` | finished | software | 0 | 0 | 0 | 0 | 3 / 3 |
 | — | `every-villain-tactics` | retired | software | 0 | 0 | 0 | 0 | 34 / 67 |
-| — | `global-ui` | finished | software | 4 | 0 | 0 | 0 | 28 / 32 |
+| — | `global-ui` | finished | software | 5 | 0 | 0 | 0 | 28 / 33 |
 | — | `humboldt-impropriety-calendar` | retired | brainstorm | 0 | 0 | 0 | 0 | 0 / 6 |
 | — | `humboldt-scoop` | finished | software | 0 | 0 | 0 | 0 | 8 / 8 |
 | — | `kapowarr` | finished | software | 0 | 0 | 0 | 0 | 71 / 71 |
@@ -181,7 +181,7 @@ _None._
 - **APPROVAL_WITHOUT_GATE** — `game-of-captains` / `t-016`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `game-of-captains` / `t-018`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `game-of-captains` / `t-019`: approved_by_human is set on a task that is not human-gated.
-- **INACTIVE_PROJECT_HAS_READY_TASKS** — `global-ui`: Inactive project retains 4 ready task(s); harmless but misleading in generated status.
+- **INACTIVE_PROJECT_HAS_READY_TASKS** — `global-ui`: Inactive project retains 5 ready task(s); harmless but misleading in generated status.
 - **INACTIVE_PROJECT_HAS_READY_TASKS** — `humboldt-scoop-cms`: Inactive project retains 1 ready task(s); harmless but misleading in generated status.
 - **NEEDS_HUMAN_NOTE_FORMAT** — `humboldt-scoop-cms` / `t-042`: needs-human note does not use the AGENTS.md FOR SILAS action format.
 - **APPROVAL_WITHOUT_GATE** — `humboldt-scoop-cms` / `t-045`: approved_by_human is set on a task that is not human-gated.
