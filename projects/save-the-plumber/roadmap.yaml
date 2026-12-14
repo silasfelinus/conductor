@@ -1344,29 +1344,10 @@ tasks:
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    note: |-
-      Canonical beat sheet: GEN2-WORLDS.md 6-3; extend Gen-1 spine 6-3 without confusing it with node ID 6-3. 6-3 Echo Sluice (level, Gen-1 6-3, water, 5 min). Subvert noise: gates open to sound (pound, Ballast landing, Bottled Storm), but noise wakes puddle mimics. Mid: the sluice control. Sub: a flooded gallery for the Tidecoat. Secret: the Gear is behind the quietest gate, opened by a single dropped crate. Wildwater, "Sound Made Solid": her footsteps leave solid ring-waves she can stand on. Test: a noise-gate sequence over open water. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
-      2026-12-14 PT handoff: kind_robots#7338 is a DRAFT on worker/save-the-plumber-t069-fd1c (head 7614a51f, main merged at 39e12e6b), not merged, auto-merge off. It extends Gen-1 6-3 in place (splice at col 286, 1358 cols): yard, lock steps, culvert, spill locks, bell chain, bell tower, long shot, aqueduct, cistern, loft, marsh, drain shafts, Wildwater bay, Test; normal exit to 6-f. Noise gates lift on a Ballast landing, Bottled Storm gust or Tala's pound and wake nearby puddle mimics. Mid: sluice control checkpoint. Sub: Tidecoat flooded gallery. Secret: Gear behind the hush gate (one dropped crate, loud noise shuts it). Wildwater Sound Made Solid: landings leave solid ring-waves that climb to the Pearl. Test: noise-gate sequence over open water. verifyCabinetSavePlumberEchoSluice (in maker-contract): connected first clear from the map 162.87 s, 0 deaths, two heroines, plus every secret/respawn/return replay; passes after the main merge. Gears test updated for noise/hush gates. Remaining: run the shared suites (Preview, Overworld, Maker, MovementReplay, Art, Audio, CampaignSegment, Glowpipe, SilicaSteps, ScalePlates, CarryLantern, Springfruit share sluice/crate/gust code) plus a 6-3 Levels autopilot check and Gears --secret-exits-only; mark #7338 ready, enable auto-merge, see CI green; art ledger ECHO-SLUICE.yaml (seeds 83841-83845) not started; then render review, wiring, delivery and close.
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 6-3; extend Gen-1 spine 6-3 without confusing it with node ID 6-3.
 
-      Verified gameplay PR kind_robots#7338 merged at ffc085a5 and maker-contract run 49249664026 passed, including Echo Sluice and shared regression suites. Five original Krea 2 assets authored on conductor worker/save-the-plumber-t069-art-c7e9b52a using reserved seeds 83841-83845. Ledger CI, generated-art review, delivery wiring and live cabinet verification remain; not done.
-
-      Conductor PR #8872 merged with all three workflows successful. ArtJobs 83731–83735 recorded DONE in the main ledger. Partial progress only. Review five rendered assets, wire keepers, deliver and verify cabinet.
-
-      2026-12-14 PT (scheduled Conductor agent session 20261214T1350Z-t069-artreview-k7): Frame-reviewed all five ECHO-SLUICE Krea 2 renders (ArtImages 289839-289843) via the authenticated file route. All five are KEEP, with verdicts recorded per cell in the ledger. kind_robots#7351 (worker/save-the-plumber-t069-art-wire-k7) wires them as opt-in ECHO_SLUICE_DELIVERY_CANDIDATES. It adds the aqueduct fade over the 6-3 insert, the flooded gallery inside its sealed room (translucent over the water cells), painted closed noise gates (plate at the bottom, ribs repeated to the top), stacked padded hush-gate panels, and the lever pedestal over the control wheel with a state indicator. Code fallbacks stay for unloaded art, high contrast, custom levels and endless. It also adds the Echo Sluice cabinet workflow, originals fetch, installed check and browser capture, plus verifySavePlumberEchoSluiceArt in test:arcade-engine. The browser capture passes at phone, tablet and desktop with the real originals. Auto-merge is enrolled. Remaining: merge #7351; main-branch originals and installed checks; admin delivery of the five opt-in keepers and live cabinet verification. Partial t-069, back to ready.
-
-      2026-12-14 PT (scheduled Conductor agent session 20261214T1505Z-t069-deliver-q9):
-      Delivered the five ECHO-SLUICE keepers. Production /api/version reported d192f7da (the
-      #7351 merge). The art-deliver dry-run returned would-write for all five keys, and the
-      curated write returned written for ArtJobs 83731-83735 / ArtImages 289839-289843 at
-      /images/arcade/save-the-plumber/props/echo-sluice-{backdrop,flooded-gallery,noise-
-      gate,hush-gate,control}.webp. Each live URL's bytes and SHA-256 match the receipt. The
-      first push run of the Echo Sluice cabinet workflow (49305828418) failed because the keys
-      were not yet delivered. The dispatched main run 49314575900 passed: originals at
-      390/768/1440, installed media against pinned receipts, and installed art at
-      390/768/1440. Gameplay came from kind_robots#7338 (first clear 162.87 s, 0 deaths, all
-      secret/respawn/return replays; maker-contract 49249664026). Device evidence is headless-
-      browser capture only, not physical-device play.
+      Full history: projects/save-the-plumber/HISTORY.md#t-069
     updated: '2026-12-14T14:56:56Z'
     owner: null
     claimed_by: null
@@ -1416,9 +1397,9 @@ tasks:
   - id: t-071
     milestone: m6
     title: "Gen-2 6-4: The Long Drop"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: |-
@@ -1434,8 +1415,10 @@ tasks:
       2026-12-14T12:07Z at 5fa3a260. The claim had sat in review with no open PR. Partial art
       intake only; course construction, Rose rails, Falling Up, replays and delivery remain.
       Back to ready.
-    updated: '2026-12-14T16:47:42Z'
+    updated: '2026-12-14T18:31:17Z'
     implementation_pr: 'silasfelinus/conductor#8874'
+    claimed_by: 20261214T1830Z-plumber-t071-a2d9e6b3
+    claimed_at: '2026-12-14T18:31:17Z'
   - id: t-072
     milestone: m6
     title: "Gen-2 6-castle: The Geode Filter"

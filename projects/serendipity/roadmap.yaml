@@ -349,11 +349,8 @@ tasks:
 - id: t-028
   milestone: m10
   title: Shared character voice resources and optional audio LoRA
-  status: review
-  owner: worker
-  claimed_by: serendipity-t028-20261214113651589-e17c
-  claimed_at: '2026-12-14T11:36:51.589Z'
-  updated: '2026-12-14T11:38:34.856Z'
+  status: ready
+  updated: '2026-12-14T18:31:35.071Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -372,6 +369,8 @@ tasks:
     Kind Robots #7347 merged; latest-head checks all successful except optional autofix skipped. Shared voice profile contract and radio compatibility tests landed. Persistence, editor, reference access and actual adapter capability remain outstanding.
 
     Partial implementation in kind_robots branch worker/serendipity-t028-voice-storage-e17c at e8ca080e99a25a6aec456301c4e0f57d6ddb10e9. Additive account-private voice setting table and revision-checked Family/Admin read/save endpoints; accessible active catalog subject validation; reference and adapter persistence rejected pending verified audio resources. Editor, renderer, and resource integration remain outstanding.
+
+    Kind Robots #7348 merged; 23 latest-head checks successful and optional autofix skipped, including MariaDB migration replay and production image build. Private voice settings API and additive storage landed. Editor, shared defaults, verified audio Resources and inference remain outstanding; live deployment/schema not verified.
 - id: t-029
   milestone: m10
   title: Reuse character voice profiles for Kind Radio podcasts and dialogue
