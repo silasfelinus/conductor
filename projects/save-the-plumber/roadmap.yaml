@@ -1437,23 +1437,17 @@ tasks:
   - id: t-072
     milestone: m6
     title: "Gen-2 6-castle: The Geode Filter"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 6-castle; extend Gen-1 spine 6-4 without confusing it with node ID 6-castle.
-      6-castle The Geode Filter (castle, Gen-1 6-4, 6 min). Mid: the filter bed. Secret: the Gear is in a prism alcove. Wildwater, "Prism Split": she splits into three coloured copies under one control, each lighting a different bridge. Boss Prism Mole: light bends toward the spot it will burrow up through. It digs faster in each phase, and in the last phase it splits the light four ways. Test: the boss.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 6-castle; extend Gen-1 spine 6-4 without confusing it with node ID 6-castle. 6-castle The Geode Filter (castle, Gen-1 6-4, 6 min). Mid: the filter bed. Secret: the Gear is in a prism alcove. Wildwater, "Prism Split": she splits into three coloured copies under one control, each lighting a different bridge. Boss Prism Mole: light bends toward the spot it will burrow up through. It digs faster in each phase, and in the last phase it splits the light four ways. Test: the boss. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-    updated: '2026-12-14T18:37:00Z'
+      Authored five original Krea 2 castle assets on worker/save-the-plumber-t072-art-d14e81c6, seed block 83901-83905 following the World 6 ledgers: filter-castle backdrop, inspection bed, prism alcove, tintable bridge and burrow marker. Reuse existing Prism Mole base art. Partial art intake only; course, boss, Wildwater, replays and delivery remain.
+    updated: '2026-12-14T18:39:23Z'
     claimed_by: 20261214T1837Z-plumber-t072-d14e81c6
     claimed_at: '2026-12-14T18:37:00Z'
   - id: t-073
