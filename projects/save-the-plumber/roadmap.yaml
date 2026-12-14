@@ -1375,7 +1375,7 @@ tasks:
   - id: t-070
     milestone: m6
     title: "Gen-2 6-f: Quartz Keep"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1390,16 +1390,20 @@ tasks:
       Conductor PR #8873 merged with all three workflows successful. ArtJobs 83736–83740 recorded DONE in the main ledger. Partial progress only. Implement Echo Warden, Crystal Growth and corridor Test; review/deliver art and verify full timing.
 
       Echo Warden gameplay slice committed at 34b45850 on kind_robots worker/save-the-plumber-t070-warden-b6a1e94f: authored arena, three-action history, readable tilt, repeated-action shockwaves, varied-action backfires, east wall unlock, pilot and regression tests. CI pending; Crystal Growth, corridor Test, timing and art delivery remain.
-    updated: '2026-12-14T12:00:58Z'
-    owner: worker
-    claimed_by: 20261214T1158Z-plumber-t070-b6a1e94f
-    claimed_at: '2026-12-14T11:58:07Z'
+
+      2026-12-14 PT (scheduled Conductor reviewer session 20261214T1643Z-recon-w6-bmxfww):
+      Verified kind_robots#7349 (Echo Warden action-echo encounter) merged 2026-12-14T12:30Z
+      at c83c3802. The claim had sat in review with no open PR. Partial delivery; Crystal
+      Growth, the corridor Test, measured timing and art delivery remain. Back to ready.
+    updated: '2026-12-14T16:47:19Z'
+    owner: null
+    implementation_pr: 'silasfelinus/kind_robots#7349'
   - id: t-071
     milestone: m6
     title: "Gen-2 6-4: The Long Drop"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
+    owner: null
     passes: 0
     stakes: reversible
     note: |-
@@ -1409,9 +1413,14 @@ tasks:
       2026-12-14 PT handoff audit (no code yet): build as a new course code (e.g. '6-drop', LONG_DROP_NODE_ID='6-4') registered via NODE_COURSES like 5-windmill/5-airship, then WILDWATER_COURSE_CODES and GEAR_COURSE_CODES; overworld layout already has '6-4': [310, 78]. The '6-4' StageDef in WORLD_SIX is the Gen-1 castle played at 6-castle, so do not reuse it. Template: 6-h Hall of Hums (kind_robots c5e7397d) for the block layout, music cues, overworld hook and maker-contract wiring. Camera: tall stages already follow vertically (cameraTargetY in savePlumberPreview.ts, 55% framing); smallest change is a StageDef descent flag lowering that to about 0.3. Falling Up can reuse WildwaterDef.throughPool {from,to,roof} gravity reversal (6-1). Crystal floors do not exist: smallest addition is a crystalFloors span field broken only on the power==='ballast' landing slam (landingSpeed >= BALLAST_SLAM). Existing pieces: '~' wind columns/windAt, '7' Bellows Glider and '5' Ballast Boots pickups (one power at a time, so add swap points), 'i' puddle mimic, 'K', 'E', '*'. Rose rails: roseRails/roseRailsPowered near the Rose Chapel block; update verifyCabinetSavePlumberRoseChapel, which asserts 6-4 is unbuilt. Art seeds reserved 83881-83885 for LONG-DROP.yaml. Whole beat sheet remains.
 
       Prepared five original Krea 2 Long Drop assets with reserved seeds 83881-83885 on worker/save-the-plumber-t071-art-28cbe71a. Partial art intake only; course construction, Rose rails, Falling Up, replays and delivery remain.
-    updated: '2026-12-14T12:03:29Z'
-    claimed_by: 20261214T1202Z-plumber-t071-28cbe71a
-    claimed_at: '2026-12-14T12:02:12Z'
+
+      2026-12-14 PT (scheduled Conductor reviewer session 20261214T1643Z-recon-w6-bmxfww):
+      Verified conductor#8874 (Long Drop asset ledger, seeds 83881-83885) merged
+      2026-12-14T12:07Z at 5fa3a260. The claim had sat in review with no open PR. Partial art
+      intake only; course construction, Rose rails, Falling Up, replays and delivery remain.
+      Back to ready.
+    updated: '2026-12-14T16:47:42Z'
+    implementation_pr: 'silasfelinus/conductor#8874'
   - id: t-072
     milestone: m6
     title: "Gen-2 6-castle: The Geode Filter"
