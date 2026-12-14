@@ -473,6 +473,14 @@ tasks:
   claimed_by: 2026-12-06T114631Z-gui032-22842
   updated: '2026-12-09T10:52:00Z'
   claimed_at: '2026-12-06T11:46:32Z'
+- id: t-033
+  milestone: m5
+  title: 'Fix /giving donate button overflowing its card at 390px width'
+  status: ready
+  passes: 0
+  stakes: reversible
+  note: |-
+    Source: scheduled kindrobots.org visual audit 2026-12-13 (design-fidelity lens, docs/agents/frontend-verification.md). At 390x844 the 'Donate at againstmalaria.com/amibot' button on /giving is wider than its hero card: it pokes past the card's right padding/edge and wraps to two lines. Fix: make the button max-width:100% with box-sizing border-box, allow the label to shorten ('Donate to AMF') and keep the URL as small caption text. Also on /about (Support) and /giving at 1440 the pages still carry explanatory paragraph blocks and a second About/Giving/Gift Shop tab row inside the page (rules 2 and 4); move copy to the tutorial sidebar and fold the tabs into the header menu. Verify at 390/768/1440.
 
 milestones:
 - id: m1
