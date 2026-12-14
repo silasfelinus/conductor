@@ -1,0 +1,77 @@
+# World 6 The Geode Filter (t-072): original painted cues for the final castle.
+# Reuse the shared Crystal Underworks tiles, prisms and existing boss art.
+# Prism Split copies, timed bridges, light telegraphs and boss hitboxes are code-owned.
+# Public by owner direction (2026-12-13 PT).
+round: save-the-plumber-geode-filter
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: geode-filter-backdrop
+  entity: location
+  title: Geode Filter castle interior
+  size: 1344x768
+  seed: 83901
+  negative: text, letters, numbers, logo, watermark, interface, characters, people, animals, photorealism, fisheye,
+    cropped, letterbox bars, foreground platforms
+  prompt_prose: Original painted storybook side-scrolling platformer background, a great subterranean filtration
+    castle inside an immense geode, seen straight on. Giant rounded violet crystal clusters enclose old copper
+    water pipes and distant arched sluices, with softened lamplight and a few delicate pale cyan reflections on
+    far walls. Dark navy ink outlines, slate and lilac mid-tones, open quiet middle band for gameplay ledges,
+    no foreground objects.
+- key: geode-filter-bed
+  entity: location
+  title: Geode Filter inspection bed backdrop
+  size: 1344x768
+  seed: 83902
+  negative: text, letters, numbers, logo, watermark, interface, characters, people, animals, photorealism, fisheye,
+    cropped, letterbox bars, foreground platforms
+  prompt_prose: Original painted storybook side-scrolling platformer background, a broad underground filter-bed
+    maintenance chamber seen straight on. Tiers of fine gravel and quartz behind thick bronze inspection windows
+    along the far wall, copper shutoff valves, old stone vaulting and narrow reflected ribbons of violet light.
+    Restrained warm amber accents against muted blue and purple, quiet middle band for moving characters and
+    platforms, no foreground objects.
+- key: geode-filter-prism-alcove
+  entity: location
+  title: Hidden prism alcove backdrop
+  size: 1344x768
+  seed: 83903
+  negative: text, letters, numbers, logo, watermark, interface, characters, people, animals, photorealism, fisheye,
+    cropped, letterbox bars, foreground platforms
+  prompt_prose: Original painted storybook side-scrolling platformer background, a secret little alcove
+    lined with clear violet quartz prisms set into an old stone apse. A quiet dark slate recess in the center,
+    soft bands of muted refracted cyan and rose light along the far walls, copper fixtures and rounded
+    architectural shapes. Straight-on elevation, calm middle band for gameplay, no foreground objects.
+- key: geode-filter-prism-bridge
+  entity: prop
+  title: Prism Split bridge segment
+  size: 1024x512
+  seed: 83904
+  negative: text, letters, numbers, logo, watermark, interface, characters, scenery, cast shadow, perspective,
+    photorealism, cropped object, holes
+  prompt_prose: Isolated original painted storybook platformer prop, one broad horizontal transparent quartz
+    bridge segment in strict side elevation. Neutral pale lilac translucent stone with a perfectly flat walking
+    edge, broad facets, sturdy copper end brackets and navy outlines. Keep the interior of the stone fairly
+    neutral so game code can tint it three distinct colors. Single closed silhouette centered with wide margin
+    on flat vivid magenta chroma-key background.
+- key: geode-filter-burrow-marker
+  entity: prop
+  title: Prism Mole burrow warning marker
+  size: 1024x512
+  seed: 83905
+  negative: text, letters, numbers, logo, watermark, interface, characters, scenery, cast shadow, perspective,
+    photorealism, cropped object, light rays, loose floating shards
+  prompt_prose: Isolated original painted storybook platformer prop, a shallow wide cracked quartz mound in
+    strict side elevation. An unmistakable compact dark opening with small pale violet facets around its rim,
+    a little fractured copper flange sunk into the stone and clean navy outlines. The luminous warning rays
+    and motion are drawn by game code. One closed silhouette centered with wide margin on flat vivid magenta
+    chroma-key background.
