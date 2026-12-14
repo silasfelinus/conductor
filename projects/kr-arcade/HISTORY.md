@@ -2432,3 +2432,93 @@ failures). All 251 approved renders are now live to guests; the rejected sink-su
 sponge stays private and its pest stays code-drawn. A/B/C ledger rows are marked done.
 m13 closed.
 <!-- note:end t-192 -->
+
+## t-162 — Ghost Trail Gen-2 animation: Zuzu and enemy pose-to-pose WAN atlases
+
+<!-- note:begin t-162 -->
+Replace the code-drawn Zuzu with a painted, many-frame atlas (CAMPAIGN-BLUEPRINT.md action list: idle 6, walk 8, jump 3, fall 2, attack 5, throw 4, crouch 2, hit 4, poncho-loss 6, death 8) using white-ground key poses plus WAN first/last-frame clips (GEN2-STANDARD.md section 6; the zuzu-pinball T019 croc recipe). Canon guardrails: koala, stern, kasa, rust poncho with orange zigzag, katana hilt over the RIGHT shoulder; never mirror a frame that flips the katana.
+
+KR worker/kr-arcade-t162-atlas-5e1b94 at d92da068a3f51a93d3be654f0105e366b91fb5c5 adds reviewed-atlas playback with exact facing and poncho state matching, frame counts, foot pivot, dimension validation, procedural fallback, and tests. The manifest intentionally has no unreviewed assets; 36 hero poses and eight enemy design images are DONE in round 2 but lack review and delivered clips. Actual WAN animations, enemy atlas integration and verified delivery remain. No token available for private ArtImage review. CI required; partial scope.
+
+KR #7106 merged 6f0626e4734f261218b6c0875c2e013a457b7a51. Exact head 74aee385e8402c2a961c226a945b149508b92463 passed 21 checks. Playback infrastructure merged; reviewed delivered WAN hero and enemy atlases still required.
+
+Conductor worker/kr-arcade-t162-left-poses-2f901b at a8f5e8b1d15b3117739691f8d90f3766f9c2168b adds a 36-cell auto-submit Kontext ledger for all missing left-facing Zuzu poses, two unique seeds per action, same locked source 242395, correct anatomical right shoulder on far side, no mirroring. Original DONE right-facing ledger untouched. Render/review receipts and WAN atlas integration remain; no generated clips or completed asset claim.
+
+Conductor #8682 merged 1f331205cbf252e16be18614afe14d13962c4b9b; exact head 14b181b8fbbd1fcb08c6b62518a00ac270b034a6 passed all 17 checks including authoritative art prompt preflight. 36 left-facing pose requests are in main; actual render receipts, review and WAN atlas delivery remain. Partial scope, return ready.
+
+2026-12-11 PT: Conductor #8697 merged b7a41cf2: review of all 77 delivered key/enemy images (projects/kr-arcade/art/GHOST-TRAIL-GEN2-REVIEW.yaml: hero 34 approved/35 rejected, enemies 4/4; every cut key drew two swords; Kontext ignored requested facing on ~half the cells, so pairs are same-facing as rendered, never mirrored; katana hilt rises behind the back on the side away from the face, as locked profile 242193), GHOST-TRAIL-GEN2-CLIPS-1.yaml (26 WAN 2.2 A14B first/last-frame clips, auto_submit) and GHOST-TRAIL-GEN2-KEYS-3.yaml (32 Kontext gap-fill keys incl. single-katana cut). These are lanes/subjects ledgers: renders land at /images/generated/..., fetch by ArtImage id. Remaining: confirm the sweep submitted both ledgers, review every clip frame, matte white, align foot pivots, pack one atlas per facing/poncho/action and register in VERIFIED_HERO_ATLASES (heroArt.ts; ZuzuPose lacks crouch/hit/poncho-loss/death, needs a small contract extension), wire enemy atlases via foeArt.ts, then author CLIPS-2 from KEYS-3 (cut both facings, right crouch/hit/poncho-loss/exposed walk, enemy tell/attack). Do not wire static keys as repeated frames. Silas 2026-12-11 PT: table the Arcade close until this animation exists.
+
+KR worker/kr-arcade-t162-pose-contract-98c4f7e2 at d2a30d176a66129924410a867ed73ac17ca77741 extends ZuzuPose and the minimum-frame atlas contract for crouch, hit, poncho-loss and death, with clamped one-shot progress and exact-facing/poncho tests. Partial scope: no unreviewed atlas registration. Auto Art Generate run 48778816528 confirmed submission of 26 WAN ArtJobs 82546–82571 and 32 Kontext ArtJobs 82572–82603; scheduled run 48805045179 still reported all pending at 14:51Z. Latest committed ledgers have no ArtImage IDs. Sandbox cannot resolve the media host, KR_API_TOKEN absent; no resubmissions. Actual clip review, packing, enemy atlas wiring, CLIPS-2 and runtime transition integration still required.
+
+Kind Robots #7173 merged as 75bb859a3d9cd38d60409d85691b91348e671a9a after all 12 latest-head workflows passed. The one-shot hero atlas pose contract is in main. Reviewed art delivery and atlas registration remain. Partial t-162.
+
+2026-12-12 PT: all 58 CLIPS-1/KEYS-3 ArtJobs are DONE. Every clip frame and key was
+reviewed (art/GHOST-TRAIL-GEN2-REVIEW.yaml clips_1_review, keys_3_review). KR #7206
+(branch claude/dreamy-euler-o9c6xy, head 3bbf272a) registers the first ten
+VERIFIED_HERO_ATLASES: poncho-on idle 6, walk 8, jump 3 and fall 2 (airborne-only
+frames), ground throw 4. Each facing comes from its own clip, never mirrored. White
+ground and shadow are keyed out, cells are 160x144 with the foot pivot at (80, 138), and
+scale 0.25 gives the 30 px hero. Idle runs at tick/10 and jump/fall at tick/8. A new
+test checks every registered file. Seen in play in Chromium at 390x844 and 1440x900, on-
+model. Still code-drawn: cut (all 8 KEYS-3 cut keys drew a second sword or an empty
+paw), airborne throw, crouch/hit/poncho-loss/death (not drawn at runtime yet), and every
+poncho-off action. art/GHOST-TRAIL-GEN2-CLIPS-2.yaml (auto_submit, 7 WAN clips,
+preflight clean) targets right exposed walk, exposed jump/fall and throw in both
+facings, and a single-katana cut retry. Next: merge #7206 when green; once CLIPS-2
+renders, review, pack the poncho-off atlases (add a poncho argument to hero()) and cut;
+then wire enemy atlases via foeArt.ts from the approved foe loops and keys.
+
+2026-12-12 PT: CLIPS-2 reviewed (GHOST-TRAIL-GEN2-REVIEW.yaml clips_2_review): 5
+approved, both cuts rejected (blade drawn while a second hilt stays on his back). KR
+#7223 registers the ten poncho-off atlases (idle, walk, jump, fall, throw, both
+facings), so all movement art for both costumes is painted. Cut stays code-drawn. Next:
+GHOST-TRAIL-GEN2-KEYS-4 removes the sword from the four clean idle keys, KEYS-5 poses
+cut ready/slash from the approved sword-free keys, then CLIPS-3 animates the cut.
+Crouch/hit/poncho-loss/death are not used at runtime.
+
+2026-12-13 PT: KEYS-4 reviewed (keys_4_review): all 8 'unarmed' edits clean, all 8
+'empty-sheath' edits failed. KEYS-5 poses cut ready/slash (one katana, in the paws,
+nothing on his back) from unarmed idles 289206, 289210, 289214, 289218. KR #7223 merged
+e0dbcd8e: poncho-off movement atlases live. Next: review KEYS-5, then CLIPS-3.
+
+2026-12-13 PT: KEYS-5 reviewed (keys_5_review): 9 approved, clean single-blade ready
+keys for left (289259), right exposed (289263) and left exposed (289267); every right-
+poncho cell drew a second sword or guard. CLIPS-3 animates the cut for those three
+(first and last frame = the ready key). KEYS-6 retries right-poncho ready keys one-
+handed from unarmed 289206. Then pack and register the four cut atlases.
+
+2026-12-13 PT: CLIPS-3 reviewed (clips_3_review). KR #7266 merged c915b86c: poncho-off
+katana cut atlases live for both facings (289283 right, 289291 left), one blade every
+frame. Left-poncho cut 289281 is packed and waits for its right pair (the atlas test
+requires both facings). KEYS-6 reviewed (keys_6_review): 289303 approved. CLIPS-4
+animates the right-poncho cut from it; then ship the poncho-on pair and close t-162.
+
+2026-12-13 PT: CLIPS-4 reviewed (clips_4_review): 289311 approved. KR #7281 merged
+bc91141e: poncho-on katana cut atlases live, so Zuzu's painted hero set is complete
+for both costumes and facings (idle, walk, jump, fall, throw, cut; crouch/hit/poncho-
+loss/death are not drawn at runtime). t-162 stays open for its enemy half: no foe
+atlas is wired yet (foeArt.ts is all code-drawn). Enemy scope, from foes.ts phases of
+the four Gen-2 designs: ghost float (rise/walk/sink), coyote prowl (walk), crow flight
+(walk), gunslinger walk, aim tell and fire/rest. CLIPS-1 already has approved ghost
+float 289180 and coyote prowl 289145 (both packed). GHOST-TRAIL-GEN2-FOE-CLIPS-1 makes
+the crow flight loop and gunslinger walk loop. The gunslinger's approved aim loop
+289181 and fire key hold the gun at shoulder height (~30 px) while foes.ts fires at
+chest height (y-14) from a hip-draw tell, so GHOST-TRAIL-GEN2-FOE-KEYS-1 makes hip-draw
+keys; a FOE-CLIPS-2 round then animates his hip aim loop and shot. Then: review, pack
+per foe phase, add a foe atlas path in foeArt.ts with the code-drawn foe as fallback
+(mirroring allowed for foes; muzzle tell glint re-anchored to the painted gun; the
+painted crow carries the existing bundle bake), verify in play, close t-162. The ten
+campaign-roster foes have no Gen-2 designs and stay code-drawn (not in t-162).
+
+2026-12-14 PT: DONE. Enemy half delivered. FOE-CLIPS-1 crow flight loop 289484 approved;
+KR #7303 merged b7364cca (crow-fly atlas, centre pivot, bundle hung from the painted
+talons). Gunslinger walk 289495 and all four FOE-KEYS-1 hip-draw keys rejected
+(foe_clips_1_review, foe_keys_1_review: Kontext kept the gun at chest/shoulder height),
+so FOE-CLIPS-2 re-rolled the walk and FOE-CLIPS-3 animated the hip aim and shot from
+the approved walk keys, which already hold the gun at the hip. Approved walk 289523,
+aim 289525, shot 289539 (foe_clips_2_review, foe_clips_3_review). KR #7320 merged
+59d8c4f6: slinger-walk/aim/fire on one cell and pivot, muzzle tell on the painted barrel
+at the bullet's spawn height, shot over the 24-tick smoke beat; verified in Chromium at
+390 and 1440. All four Gen-2 foe designs and Zuzu's full hero set now draw painted
+atlases with code art as fallback. m9 closes with it.
+<!-- note:end t-162 -->

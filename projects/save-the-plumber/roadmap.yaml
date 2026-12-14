@@ -508,27 +508,9 @@ tasks:
     stakes: reversible
     updated: '2026-12-14T05:57:31Z'
     note: >-
-      Former umbrella delivery scope is delegated to individual course and world acceptance tasks below; retain this stable checkpoint for campaign-level progression and verify the connected three-world route and receipts. Original directive is preserved in Git history. Do not duplicate course authoring.
+      Former umbrella delivery scope is delegated to individual course and world acceptance tasks below; retain this stable checkpoint for campaign-level progression and verify the connected three-world route and receipts.
 
-      Closed 2026-12-14 PT. Connected campaign segment (#7334,
-      verifyCabinetSavePlumberCampaignSegment in maker-contract run 49219985099 job
-      151419256111): one save from w2-start with World 1 cleared walks the map by real presses
-      through all 21 normal-road courses of Worlds 2-4 with ordinary input, each castle's
-      WORLD N CLEAR! interlude and one-press warp, ending at w5-start; it reloads from the
-      serialized save after every course and warp. World 2 1156.73 s, World 3 1221.02 s, World
-      4 1071.18 s, total 3448.93 s, 0 deaths. Map progress, score, lives, tokens, power,
-      reserve, Tool Roll, pearls, clears, Gears and album persist; nothing unlocks early; the
-      normal road needs no secret or side node; earlier worlds stay complete; Halfway There
-      earned at 4-castle. Shared driver table savePlumberCampaignRoutes.ts now feeds the World
-      2/3 replays. Receipts: fresh trusted-main per-course audits for World 2 (Wharves
-      49218308750, Kelpglass 49218311189, Boneyard 49218313845, Moonpool 49218318923, Bulwark
-      49218321440, Drydock 49218324203) passed; stale Lighthouse/Lantern audits fixed
-      (9-argument drawImage hook only, no game change) and passed on main (49221651755,
-      49221651928, 49221651771); new read-only aggregate audit save-plumber-
-      worlds-2-4-receipts run 49221651886 job 151424417041: all 71 World 2-4 keepers installed
-      and served. No world-boundary progression bug found. Noted, not fixed: the Dry Run
-      (deathless-world) achievement counts deaths only in memory, so a player who saves and
-      reloads between courses never earns it; needs a design call and a save field.
+      Full history: projects/save-the-plumber/HISTORY.md#t-022
     claimed_by: null
     claimed_at: null
     implementation_pr: 'silasfelinus/kind_robots#7334'
@@ -1157,31 +1139,8 @@ tasks:
     stakes: reversible
     note: >-
       Verify every Clockwork Fair course task and the full connected map; finish hub nodes 4-s Prize Booth, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
-      Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
-      Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
 
-      Closed 2026-12-14 PT. World 4 integration (#7326, maker-contract run 49211000330 job
-      151390440411): connected saved-adventure replay by real map presses and ordinary input
-      through 4-1 169.35, 4-2 123.55, 4-3 150.82, 4-h 122.40, 4-f 171.13, 4-4 129.02, 4-castle
-      204.92 s = 1071.18 s, 0 deaths, reload after every course; normal route needs no secret,
-      chapel or booth; The Calliope (three returned volleys) and the Duchess beaten by input.
-      Alternate route: forked save breaks the 4-h cracked floor-mirror with Ballast Boots
-      (23.65 s), clears Cobalt Chapel's four basins (69.55 s, 0 deaths, persisted), returns
-      and finishes 4-h, 4-f, 4-4 and the castle: 8/8 stages, 1/1 secret; every authored World
-      4 path is one arrow press both ways (fixes 4-h being stranded once the 4-c secret
-      opened). 4-s Prize Booth built: tickets buy Ballast vial (20), Plumb Bob (15, new Tool
-      Roll item marking unfound valves/Gears/Pearls for one map walk) and Spare Heart (15);
-      opens on 4-2's normal clear, never counts as a stage, refuses on a full Tool Roll or too
-      few tickets; Ticket Barker hosts before the castle, the repaired Tick-Tock Duchess
-      after, with stable jokes and no refund or duplicate prize on reload. Castle plays the
-      WORLD 4 CLEAR! interlude, earns the halfway feat and warps to w5-start with World 5 open
-      and earlier clears kept. Art receipts: trusted-main audits Parade 49211021698, Strongman
-      49211023903, Cottongear 49211026101, Mirror 49211028736, Calliope 49211031090, Rigging
-      49211033358, Clocktop 49211035452 (37 installed hashes) and Cobalt Chapel 49216093112
-      after #7330 fixed its drawImage hook, all at 390x844, 768x1024, 1440x900.
-      Browser/deterministic evidence, not physical-device play. Booth and Plumb Bob are code-
-      drawn. Noted for later worlds: #6920 one-press map gaps outside World 4 (2-4 to 2-h, 5-2
-      to 5-b, 6-1 to 6-2, some after secret exits).
+      Full history: projects/save-the-plumber/HISTORY.md#t-056
     claimed_by: null
     claimed_at: null
     updated: '2026-12-14T05:02:26Z'
@@ -1292,29 +1251,8 @@ tasks:
     stakes: reversible
     note: >-
       Canonical beat sheet: GEN2-WORLDS.md 5-castle; extend Gen-1 spine 5-4 without confusing it with node ID 5-castle.
-      5-castle Thunder Station (castle, Gen-1 5-4, 6 min). Mid: the signal house. Secret: the Gear is on the storm mast. Wildwater, "Eye of the Storm": dead calm with zero gravity, and everything floats. Boss Admiral Gust: his sails fill and creak before each gale. In phase two the station rotates. In phase three the fight moves inside the eye. Test: the boss.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-
-      Closed 2026-12-14 PT. Course (#7314): Gen-1 5-4 extended in place (splice col 400,
-      1492-col insert) with storm galleries, the signal house mid checkpoint, the Gear on the
-      storm mast, Eye of the Storm Wildwater (dead calm, zero gravity) to the Pearl, and boss
-      Admiral Gust: sails creak three times before each gale, phase two rotates the deck
-      square, phase three is fought weightless inside the eye. Connected ordinary-input clear
-      205.48 s, 0 deaths, with secret, Wildwater and respawn replays
-      (verifyCabinetSavePlumberThunderStation). Original art (#7319, ledger THUNDER-STATION):
-      storm sky over the extension, signal house interior, storm mast behind the Gear ladder,
-      storm gauge as the Wildwater tap; delivered (live SHA MATCH each) and cabinet audit run
-      49209991387 green at 390/768/1440 widths. #7323 keeps Admiral Gust's established storm-
-      cloud boss stills (idle and tell, already installed and used on the map, intros and
-      cast) instead of the second design 289529, which delivery refused to overwrite; that
-      render is not installed.
+      Full history: projects/save-the-plumber/HISTORY.md#t-063
     updated: '2026-12-14T04:10:25Z'
     owner: null
     claimed_by: null
@@ -1341,32 +1279,8 @@ tasks:
     stakes: reversible
     note: >-
       Canonical beat sheet: GEN2-WORLDS.md 6-1; extend Gen-1 spine 6-1 without confusing it with node ID 6-1.
-      6-1 Silica Steps (level, Gen-1 6-1, 4 min). Introduce reflection guidance: some platforms show only in the pool's reflection, and Bottled Storm ricochets off crystal faces. Mid: the quartz arch. Sub: the drip cave. Secret: the Gear is visible only in reflection, so she jumps "blind" by reading the pool. Wildwater, "Through the Pool": she steps into the reflection and plays the course upside down. Test: a ricochet puzzle under a time limit.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-
-      Closed 2026-12-14 PT. Course (#7325): Gen-1 6-1 extended in place (insert spliced at col
-      370, Gen-1 finish follows, old Gear removed). Reflection guidance: 15 crystal step bays
-      plus the mirror pool whose stones are solid ledges drawn only in its reflection; Bottled
-      Storm gusts ricochet off crystal faces into prism locks (one-face yard lock, two-face
-      bay with a decoy face); quartz arch mid checkpoint; drip cave sub via the arch-deck
-      pipe; the Gear drawn only in the pool's reflection and taken blind; Through the Pool
-      Wildwater reuses reversed gravity to walk the crystal roof's underside to the Pearl;
-      Test routes three prisms through five faces and a decoy, each lit 5.5 s, the door open
-      only while all three are lit. New cues crystalPing and prismRing within the audio caps.
-      Connected ordinary-input clear from the map 145.12 s, 0 deaths, in the 120-240 s band,
-      with drip cave/heart, Pearl, Gear, pool death respawning at the quartz arch and return-
-      to-map replays (verifyCabinetSavePlumberSilicaSteps); 6-2 and 6-b open afterwards.
-      Original art (#7329, ledger SILICA-STEPS, five KEEP): cavern backdrop over the insert,
-      drip cave interior cropped inside its frame, crystal faces (mirrored per orientation),
-      prisms with code-drawn glow and timer ring, quartz arch over the mid flag; delivered
-      (live SHA MATCH each) and cabinet audit run 49217617779 green at 390/768/1440 widths.
+      Full history: projects/save-the-plumber/HISTORY.md#t-065
     updated: '2026-12-14T05:15:36Z'
     owner: null
     claimed_by: null
@@ -1381,34 +1295,8 @@ tasks:
     stakes: reversible
     note: >-
       Canonical beat sheet: GEN2-WORLDS.md 6-2; extend Gen-1 spine 6-2 without confusing it with node ID 6-2.
-      6-2 Glowpipe Caverns (level, Gen-1 6-2, 4.5 min). Combine crystal bridges that stay solid only while the glowpipes pulse with reflections. Mid: the miners' lamp room. Sub: a lower mine. Secret (⇢ 6-c): carry a glowstone (Pocket Lift) to the dead glowpipe at a dead end. Lit, it reveals the Bypass Valve. Gear: a bridge run of three pulses. Wildwater, "Blackout Beat": the light pulses to the music, so she plays by rhythm. Test: a pulse bridge with a puddle mimic at its far end.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-
-      Closed 2026-12-14 PT. Course (#7328): Gen-1 6-2 extended in place (867-column insert at
-      col 388, Gen-1 finish follows, old Gear and secret removed). Twenty pulse-gallery bays
-      of crystal bridges solid only while their glowpipes pulse (the existing 180-of-270-tick
-      cycle), eight of them drawn only as reflections in still pools; miners' lamp room mid
-      checkpoint with Pocket Lift vial; lower mine sub through a pipe door with ore carts, a
-      puddle mimic, tokens and a heart; secret to 6-c: only Pocket Lift carries the glowstone
-      to the dead glowpipe at the spur's dead end, lighting it reveals the Bypass Valve (map
-      Down refused until lit); Gear across three 24-tile sections needing three distinct
-      pulses; Blackout Beat Wildwater with bridges standing only on a 50-tick beat of the 144
-      bpm Wildwater score and her light shrinking between pulses, Pearl on the last post;
-      Test: 18-tile pulse bridge with a puddle mimic at the far end. Cues: pulses follow the
-      existing bridge timing and the Wildwater score; no new sound cues were needed. Connected
-      ordinary-input clear from the map 162.95 s, 0 deaths, in the 135-270 s band, plus
-      secret, Pearl, Gear, lamp-room respawn and return-to-map replays
-      (verifyCabinetSavePlumberGlowpipe). Original art (#7333, ledger GLOWPIPE-CAVERNS, five
-      KEEP): cavern backdrop over the insert, lamp room interior (dimmed for the lower mine),
-      all 44 glowpipes dimmed when unlit, glowstone, dead glowpipe that relights; delivered
-      (live SHA MATCH each) and cabinet audit run 49221985252 green at 390/768/1440 widths.
+      Full history: projects/save-the-plumber/HISTORY.md#t-066
     updated: '2026-12-14T05:50:12Z'
     owner: null
     claimed_by: null
