@@ -282,11 +282,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: review
-  owner: worker
-  claimed_by: serendipity-t025-20261214060711825-c8f2
-  claimed_at: '2026-12-14T06:07:11.825Z'
-  updated: '2026-12-14T06:08:20.930Z'
+  status: ready
+  updated: '2026-12-14T10:21:53.195Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -309,6 +306,8 @@ tasks:
     Dedicated scheduler conductor#8844 and cockpit serendipity-voice#49 merged with all required checks green. Local renewable reservation and bounded warm batches implemented; actual GPU handoff, native/Family controls and spoken reply delivery remain outstanding. Return to ready for further work.
 
     Voice branch worker/serendipity-t025-auto-speech-c8f2 at 9226fd1e3680ddd7918fa9afb605711233a761cc adds opt-in automatic playback for completed text receipts, exclusive playback interlock with microphone leases, expiry and cancellation. Native and Family/Admin integration and physical verification still outstanding.
+
+    Voice #50 merged at b27d77c306fe72e645110eecd894ece92b4dfe5d after all three checks passed. Local cockpit automatic speech and playback exclusion implemented; native and Family/Admin controls and measured physical timing remain outstanding.
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
