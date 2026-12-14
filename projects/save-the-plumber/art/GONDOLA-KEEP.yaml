@@ -1,0 +1,80 @@
+# World 5 Gondola Keep (t-061): original painted cues for the cable-line fortress at
+# node 5-f. Existing World 5 tiles, sky and vista are not re-requested. The room-by-room
+# wind, the updraft hall, the winch gondolas, the walkway gale, The Weathercock's rattle,
+# spin and jammed pivot, the Dead Calm jump course and the windmill-blade Test stay
+# code-owned; art only dresses them.
+# Public by owner direction (2026-12-13 PT): Plumber game art need not be private.
+round: save-the-plumber-gondola-keep
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: gondola-keep-sky
+  entity: location
+  title: Gondola Keep cable-line fortress backdrop
+  size: 1344x768
+  seed: 83791
+  negative: text, letters, logo, watermark, interface, characters, people, animals, photorealism, fisheye, cropped,
+    letterbox bars, flags with emblems
+  prompt_prose: Original painted storybook side-scrolling platformer background, a tall stone keep perched on a
+    cliff above the clouds with weathervanes on every turret, thick haul cables strung from its towers across the
+    sky with little painted gondola cabins hanging from them, a pair of windmills turning on a far ridge. Breezy
+    periwinkle and seafoam sky with streaks of wind-blown cloud, warm sandstone walls, navy ink outlines and
+    butter-yellow highlights. Calm readable mid-tones with a quiet open middle band where the game draws platforms;
+    no foreground objects.
+- key: gondola-keep-winch-room
+  entity: location
+  title: Inside the keep's winch room
+  size: 1344x768
+  seed: 83792
+  negative: text, letters, logo, watermark, interface, characters, people, animals, photorealism, fisheye, cropped,
+    letterbox bars, gauges with numbers
+  prompt_prose: Original painted storybook platformer background, the inside of a stone winch room in a cliff keep,
+    seen straight on as a side-scrolling room. A huge wooden winch drum wound with thick cable on an iron frame,
+    big toothed brass gears and a lever along the back wall, a tall arched window full of windy sky, coils of rope
+    and a hanging lantern. Sandstone, oak and periwinkle palette with navy shadow. Even, low-contrast surfaces so
+    game ledges read clearly on top; no foreground objects.
+- key: gondola-keep-weathercock
+  entity: boss
+  title: The Weathercock, a brass rooster weathervane
+  size: 1024x512
+  seed: 83793
+  negative: text, letters, compass letters, numbers, logo, watermark, interface, people, scenery, cast shadow, perspective,
+    photorealism, cropped object, real chicken
+  prompt_prose: Isolated original painted storybook platformer boss, a proud brass rooster weathervane in strict
+    side elevation facing right, a fan of tall riveted tail feathers, a red tin comb and wattle, a sharp little beak
+    and a stern painted eye, standing on a short iron pivot rod with a crossed compass arm under its feet. Polished
+    gold and verdigris highlights. Bold closed silhouette that reads at small sprite size, centered with wide margin
+    on flat vivid magenta chroma-key background.
+- key: gondola-keep-gondola
+  entity: prop
+  title: Winch gondola cabin
+  size: 1024x512
+  seed: 83794
+  negative: text, letters, numbers, logo, watermark, interface, characters, scenery, cast shadow, perspective, photorealism,
+    cropped object, cable beyond the hanger
+  prompt_prose: Isolated original painted storybook platformer prop, a small open cable-car gondola in strict side
+    elevation, a flat wooden deck with a low painted railing, a curved brass hanger arm rising to a grooved pulley
+    wheel on top, a short stub of cable through the wheel. Periwinkle paint with butter-yellow trim and brass rivets.
+    Simple closed silhouette whose deck top reads as a flat standing line at small sprite size, centered with wide
+    margin on flat vivid magenta chroma-key background.
+- key: gondola-keep-windmill-blade
+  entity: prop
+  title: Windmill blade deck for the Test
+  size: 1024x512
+  seed: 83795
+  negative: text, letters, numbers, logo, watermark, interface, characters, scenery, cast shadow, perspective, photorealism,
+    cropped object, whole windmill
+  prompt_prose: Isolated original painted storybook platformer prop, the tip of one windmill sail in strict side
+    elevation, a short lattice of pale oak slats with cream canvas stretched across it and a flat wooden board fixed
+    along its top edge to stand on, iron bolts at the joins. Simple closed silhouette that reads at small sprite size,
+    centered with wide margin on flat vivid magenta chroma-key background.
