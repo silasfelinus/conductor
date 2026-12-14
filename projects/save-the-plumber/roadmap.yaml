@@ -1247,7 +1247,7 @@ tasks:
   - id: t-062
     milestone: m6
     title: "Gen-2 5-4: Lightning Rod Run"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1262,7 +1262,24 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '2026-12-14T02:39:12Z'
+
+      Closed 2026-12-14 PT. Course (#7315, stage 5-rod at node 5-4): vertical climb of two
+      16-storey iron towers with 54 humming rods (60-tick hum glow, floor patch and rodHum cue
+      before each 16-tick strike); Ballast Boots draw strikes from 5 tiles instead of 2 and
+      still hold her in gallery gusts; transformer landing mid checkpoint; coil room sub; Gear
+      on the top rod between two strikes; Charged Wildwater walking iron walls and ceilings to
+      the Pearl; four-rod strike-sequence Test. Connected ordinary-input clear from the map
+      172.10 s, 0 deaths, in the 135-270 s band, with respawn, secret, Wildwater and Test
+      replays (verifyCabinetSavePlumberLightningRod). #7317 keeps the rodHum note within the
+      0.5 s audio cap. Original art (#7321, ledger LIGHTNING-ROD-RUN, five KEEP): storm-towers
+      sky, coil-room interior cropped inside its frame, painted rods on all 54 rods,
+      transformer on the landing, storm girders; delivered (live SHA MATCH each) and cabinet
+      audit run 49206150061 green at 390/768/1440 widths.
+    updated: '2026-12-14T03:37:15Z'
+    owner: null
+    claimed_by: null
+    claimed_at: null
+    implementation_pr: 'silasfelinus/kind_robots#7321'
   - id: t-063
     milestone: m6
     title: "Gen-2 5-castle: Thunder Station"
