@@ -288,7 +288,7 @@ def test_silas_october_high_priority_projects_have_high_registry_priority():
     On 2026-10-21 workspace lifecycle synchronization paused Zuzu Lair and
     Zuzu Showdown, and set Lair's priority to normal. Those later explicit
     lifecycle records supersede this test's older active-only assumption.
-    The arcade remains active at normal priority after the workspace sync.
+    The arcade enters playtest at normal priority after its roadmap closes.
     """
     overrides_raw = yaml.safe_load(OVERRIDES.read_text(encoding="utf-8")) or {}
     entries = {
@@ -299,7 +299,7 @@ def test_silas_october_high_priority_projects_have_high_registry_priority():
     expected = {
         "kind-pinball": ("finished", "high"),
         "zuzu-lair": ("paused", "normal"),
-        "kr-arcade": ("active", "normal"),
+        "kr-arcade": ("playtest", "normal"),
         "zuzu-showdown": ("paused", "high"),
     }
     for slug, (status, priority) in expected.items():
