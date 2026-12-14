@@ -1,0 +1,77 @@
+# World 6 Silica Steps (t-065): original painted cues for the crystal cave course
+# that opens the Crystal Underworks. Existing World 6 tiles, sky and vista are not
+# re-requested. The reflection-only stepping stones, the mirror-pool Gear, crystal
+# face ricochets, prism timing, Through the Pool and the drip-cave icicles stay
+# code-owned; art only dresses them.
+# Public by owner direction (2026-12-13 PT): Plumber game art need not be private.
+round: save-the-plumber-silica-steps
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: silica-cave-backdrop
+  entity: location
+  title: Silica Steps crystal cave backdrop
+  size: 1344x768
+  seed: 83801
+  negative: text, letters, logo, watermark, interface, characters, people, animals, photorealism, fisheye, cropped,
+    letterbox bars, foreground objects
+  prompt_prose: Original painted storybook side-scrolling platformer background, a deep crystal cave where pale quartz
+    rises in natural stair-stepped terraces, clusters of lavender and ice-blue crystals glowing softly from within,
+    and still mirror pools on the terraces holding perfect reflections of the crystals above. Dusky violet and teal
+    palette with cool cyan glints and navy ink outlines. Calm readable mid-tones with a quiet open middle band where
+    the game draws platforms; no foreground objects.
+- key: silica-drip-cave
+  entity: location
+  title: The drip cave under the quartz arch
+  size: 1344x768
+  seed: 83802
+  negative: text, letters, logo, watermark, interface, characters, people, animals, photorealism, fisheye, cropped,
+    letterbox bars, foreground objects
+  prompt_prose: Original painted storybook platformer background, a low hollow chamber inside a quartz arch seen straight
+    on as a side-scrolling room. Milky quartz walls, slender crystal stalactites along the ceiling with bright drops
+    of water gathering at their tips, small glittering puddles on a flat stone floor and a faint blue glow from cracks
+    in the back wall. Cool teal and pearl palette with navy shadow. Even, low-contrast surfaces so game ledges read
+    clearly on top; no foreground objects.
+- key: silica-crystal-face
+  entity: prop
+  title: Ricochet crystal face
+  size: 1024x512
+  seed: 83803
+  negative: text, letters, numbers, logo, watermark, interface, characters, scenery, cast shadow, perspective, photorealism,
+    cropped object, multiple crystals
+  prompt_prose: Isolated original painted storybook platformer prop, one flat slab of clear ice-blue crystal set at
+    a steep diagonal like a mirror, its polished face catching a bright white highlight and a small cluster of quartz
+    at its base holding it upright. Strict side elevation, solid closed silhouette that reads at small sprite size,
+    centered with wide margin on flat vivid magenta chroma-key background.
+- key: silica-prism
+  entity: prop
+  title: Hanging prism lock
+  size: 1024x512
+  seed: 83804
+  negative: text, letters, numbers, logo, watermark, interface, characters, scenery, cast shadow, perspective, photorealism,
+    cropped object, chain, rope
+  prompt_prose: Isolated original painted storybook platformer prop, a faceted diamond-shaped prism crystal hanging
+    point down from a small knob of pale quartz, cool lavender glass with a warm golden glow beginning in its heart
+    and thin rainbow glints on its facets. Strict side elevation, chunky closed silhouette that reads at small sprite
+    size, centered with wide margin on flat vivid magenta chroma-key background.
+- key: silica-quartz-arch
+  entity: prop
+  title: The quartz arch
+  size: 1024x512
+  seed: 83805
+  negative: text, letters, numbers, logo, watermark, interface, characters, scenery, cast shadow, perspective, photorealism,
+    cropped object, broken arch, ruins
+  prompt_prose: Isolated original painted storybook platformer prop, a natural arch of milky white quartz in strict
+    side elevation, a broad flat walkable top on two sturdy crystal legs with a dark rounded hollow underneath, small
+    lavender crystal clusters sprouting along its edges and a faint inner glow. Solid closed silhouette that reads
+    at small sprite size, centered with wide margin on flat vivid magenta chroma-key background.
