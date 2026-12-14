@@ -315,11 +315,8 @@ tasks:
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
-  status: review
-  owner: worker
-  claimed_by: serendipity-t026-20261214214650550-ab72
-  claimed_at: '2026-12-14T21:46:50.550Z'
-  updated: '2026-12-14T21:51:23.151Z'
+  status: ready
+  updated: '2026-12-14T22:37:06.665Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -338,14 +335,16 @@ tasks:
     Kind Robots #7356 merged; all latest-head checks completed successfully, optional autofix skipped, prune successful. Local voice preview with exclusive playback lease landed. Physical preview, portraits and conversation integration remain outstanding.
 
     Owner playtest feedback addressed on kind_robots worker/serendipity-t026-cockpit-feedback-ab72 at 0224c5d7669e0503b1f17b400dfa65f1265da576: main default Companion with Serendipity identity and existing project artwork, selected portrait and voice controls, scrollable paginated authorized bot/character gallery, interim and final local transcription before wake-word routing, capture activity and errors, persistent opt-out of pause on hidden tab/minimized window with lease expiry and disconnect safeguards intact. CI and live device/visual verification pending. General assistant spoken replies and missing catalog artwork remain separate unfinished work.
+
+    Kind Robots #7361 merged; latest-head contract, TypeScript, canonical route and security checks passed, optional autofix skipped. Owner playtest cockpit and local transcript/background policy landed. Physical testing and general assistant spoken replies remain.
 - id: t-027
   milestone: m10
   title: Benchmark and integrate local ComfyUI speech generation
-  status: claimed
+  status: review
   owner: worker
   claimed_by: serendipity-t027-20261214223623360-b4d2
   claimed_at: '2026-12-14T22:36:23.360Z'
-  updated: '2026-12-14T22:36:23.360Z'
+  updated: '2026-12-14T22:37:06.665Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -370,6 +369,8 @@ tasks:
     Isolated Qwen model staging tool on worker/serendipity-t027-stage-speech-models-6fd2 at c4f325d9aa8c27079c3fee36cf92121c34a5181f. Pinned upstream inventory verified against both model trees; checks all 13 files, SHA256 weights and Git blob IDs, stages atomically on D: only with explicit authorization and rejects corrupt existing data. Added synthetic download/integrity tests. No actual model bytes downloaded, engine launched or runtime capability advertised; host dependency lock, GPU trials and relay execution remain outstanding.
 
     Conductor #8888 merged c5a34552a2581a56c8242f42ab57d29477f89445 with all 21 latest-head checks successful, including Python tests. Isolated snapshot staging tooling landed; actual host staging, dependency lock and GPU/render verification remain outstanding.
+
+    Owner feedback: reuse verified Text Generation infrastructure and check existing TTS snapshots before download. Branch worker/serendipity-t027-reuse-speech-inventory-b4d2 at d6cdde1e3d87df30dc104ef53fac39eaf5d56ccc adds read-only known-root inventory, verified reuse and duplicate-download refusal plus cross-project receipts and regression tests. No live host scan or download.
 - id: t-028
   milestone: m10
   title: Shared character voice resources and optional audio LoRA
