@@ -1418,9 +1418,9 @@ tasks:
   - id: t-071
     milestone: m6
     title: "Gen-2 6-4: The Long Drop"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
+    owner: null
     passes: 0
     stakes: reversible
     note: |-
@@ -1438,16 +1438,21 @@ tasks:
       Back to ready.
 
       Long Drop first gameplay slice at kind_robots ab77252d: separate 6-drop code bound to 6-4, ten descending terraces, downward camera framing, Bellows windward Gear shelf, three shatterable crystal floors, inspection checkpoint and two optional Rose rails. Added map-entry/clear/rail input witnesses and updated the Rose Chapel contract. ArtJobs 83741-83745 DONE. CI pending; validate gameplay, Falling Up, glider-only Gear route, mimic Test, timing, art installation and device evidence before closure.
-    updated: '2026-12-14T18:35:54Z'
-    implementation_pr: 'silasfelinus/conductor#8874'
-    claimed_by: 20261214T1830Z-plumber-t071-a2d9e6b3
-    claimed_at: '2026-12-14T18:31:17Z'
+
+      Verified kind_robots#7355 merged as 3a92426e with all 14 PR workflows green on 03e5d53f.
+      Initial descent only. The Gear can be collected from below, so fix the windward shelf
+      and verify both routes before acceptance. Falling Up, mimic Test, timing, art and device
+      checks remain.
+    updated: '2026-12-14T20:58:57Z'
+    implementation_pr: 'silasfelinus/kind_robots#7355'
+    claimed_by: null
+    claimed_at: null
   - id: t-072
     milestone: m6
     title: "Gen-2 6-castle: The Geode Filter"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
+    owner: null
     passes: 0
     stakes: reversible
     note: |-
@@ -1455,9 +1460,14 @@ tasks:
       HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 
       Authored five original Krea 2 castle assets on worker/save-the-plumber-t072-art-d14e81c6, seed block 83901-83905 following the World 6 ledgers: filter-castle backdrop, inspection bed, prism alcove, tintable bridge and burrow marker. Reuse existing Prism Mole base art. Partial art intake only; course, boss, Wildwater, replays and delivery remain.
-    updated: '2026-12-14T18:39:23Z'
-    claimed_by: 20261214T1837Z-plumber-t072-d14e81c6
-    claimed_at: '2026-12-14T18:37:00Z'
+
+      Verified conductor#8882 merged as d17e36d with all three checks green. The reviewer
+      event in #8883 was consumed without returning the task to ready. Castle art ledger only.
+      Course, boss, Prism Split, replays, installation and device checks remain.
+    updated: '2026-12-14T20:59:14Z'
+    claimed_by: null
+    claimed_at: null
+    implementation_pr: 'silasfelinus/conductor#8882'
   - id: t-073
     milestone: m6
     title: "Gen-2 Crystal Underworks: world integration and acceptance"
