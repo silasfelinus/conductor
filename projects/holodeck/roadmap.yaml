@@ -160,16 +160,18 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Implement human text and spatial voice chat"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
-    note: >-
+    note: |-
       Reuse authorized chat identity; text, private room voice transport, push-to-talk, mute, captions and audio device controls, consent and no default raw audio persistence.
+
+      Holodeck worker/holodeck-t009-c4e8a2 at a7ecaaface2951e1ea1861e833036f11b5d4461e adds bounded authenticated live room text, recipient revalidation, rate limit, receipt, literal browser rendering and local mute/unmute. Socket and browser tests extend isolation, revocation, sender spoofing, no history replay and reconnect cleanup. Await CI. Partial t-009: actual private spatial voice, push-to-talk, audio devices, immersive chat and local captions remain.
     owner: worker
     claimed_by: holodeck-t009-20261214T212713Z-c4e8a2
     claimed_at: '2026-12-14T21:27:15.900Z'
-    updated: '2026-12-14T21:27:15.900Z'
+    updated: '2026-12-14T21:29:02.436Z'
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
