@@ -1356,50 +1356,19 @@ tasks:
   - id: t-070
     milestone: m6
     title: "Gen-2 6-f: Quartz Keep"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 6-f; new authored course, not a reused placeholder.
-      6-f Quartz Keep (fortress, new, 5 min). Ricochet halls. Mid: the cutting room. Sub: a geode vault. Secret: the Gear is behind a three-bounce ricochet. Wildwater, "Crystal Growth": crystals grow where she lands, leaving ledges for the rest of that section. Mid-boss The Echo Warden: it tilts before ringing and repeats her last three actions back at her as shockwaves. Vary your moves and it hits itself. Test: the echo corridor.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 6-f; new authored course, not a reused placeholder. 6-f Quartz Keep (fortress, new, 5 min). Ricochet halls. Mid: the cutting room. Sub: a geode vault. Secret: the Gear is behind a three-bounce ricochet. Wildwater, "Crystal Growth": crystals grow where she lands, leaving ledges for the rest of that section. Mid-boss The Echo Warden: it tilts before ringing and repeats her last three actions back at her as shockwaves. Vary your moves and it hits itself. Test: the echo corridor. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
+      2026-12-14 PT slice 1: kind_robots#7335 merged at cc753624 (head b0beafad, 18 checks successful, Prettier autofix skipped) makes node 6-f play Quartz Keep: 14 ricochet halls (one-face, two-face with decoy, back-west layouts; crystal doors opened only by prisms), cutting room mid checkpoint, floor pipe to the sealed geode vault, and the Gear behind a three-bounce ricochet that no jump shot can shortcut. verifyCabinetSavePlumberQuartzKeep.test.ts: connected map clear 86.9 s, 0 deaths, two heroines; vault Gear, respawn and return replays. Remaining: The Echo Warden mid-boss, Crystal Growth Wildwater/Pearl, the echo corridor Test (bringing the clear into the 150-300 s fortress band), original art and device evidence. Partial; stays ready.
+      2026-12-14 PT handoff audit (no code since slice 1): mid-boss pattern is a StageDef field (like Gondola Keep's weathercock) with a case 'boss' spawn block, an updateBoss branch (wait/walk/tell/burst/recover/hurt/defeat, playPlumberCue, hitBoss), midArenaEnd and an open...Wall() on defeat, plus a render branch; Echo Warden needs the same plus cues of 0.5 s or less. Ducking already shortens the hitbox, so high shockwaves can be ducked and low ones jumped. Sketch: record her last 3 jump/duck actions in the arena; idle, tilt (tell + cue), ring; if 3+ varied actions since the last ring it backfires for a hit (3 HP), else one shockwave per recorded action. Crystal Growth: model on Dead Calm's {from,to} section rule; a landing plants a 2-wide crystal that grows 2 rows once she leaves it, building ledges to a Pearl out of plain-jump reach, shattering on leaving the section, Pearl or death. Echo corridor Test: fixed-cadence echo bells that tilt before ringing, with a localized witness. Halls take about 5.5 s each; Warden ~30 s plus a 3-part corridor ~40 s puts the clear near 165 s. The existing test pilots the whole clear; pilot only to the arena gate and script the fight, Test and goal walk with ordinary input as Gondola Keep does, and update the slice-1 assertion stage.gate === null. Art seeds reserved 83861-83865 for QUARTZ-KEEP.yaml (keep interior, cutting room or geode vault, Echo Warden bosses/<slug>-idle.webp).
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-
-      2026-12-14 PT slice 1: kind_robots#7335 merged at cc753624 (head b0beafad, 18 checks successful,
-      Prettier autofix skipped) makes node 6-f play Quartz Keep: 14 ricochet halls (one-face, two-face with decoy,
-      back-west layouts; crystal doors opened only by prisms), cutting room mid checkpoint, floor pipe
-      to the sealed geode vault, and the Gear behind a three-bounce ricochet that no jump shot can
-      shortcut. verifyCabinetSavePlumberQuartzKeep.test.ts: connected map clear 86.9 s, 0 deaths, two
-      heroines; vault Gear, respawn and return replays. Remaining: The Echo Warden mid-boss, Crystal
-      Growth Wildwater/Pearl, the echo corridor Test (bringing the clear into the 150-300 s fortress
-      band), original art and device evidence. Partial; stays ready.
-
-      2026-12-14 PT handoff audit (no code since slice 1): mid-boss pattern is a StageDef
-      field (like Gondola Keep's weathercock) with a case 'boss' spawn block, an updateBoss
-      branch (wait/walk/tell/burst/recover/hurt/defeat, playPlumberCue, hitBoss), midArenaEnd
-      and an open...Wall() on defeat, plus a render branch; Echo Warden needs the same plus
-      cues of 0.5 s or less. Ducking already shortens the hitbox, so high shockwaves can be
-      ducked and low ones jumped. Sketch: record her last 3 jump/duck actions in the arena;
-      idle, tilt (tell + cue), ring; if 3+ varied actions since the last ring it backfires for
-      a hit (3 HP), else one shockwave per recorded action. Crystal Growth: model on Dead
-      Calm's {from,to} section rule; a landing plants a 2-wide crystal that grows 2 rows once
-      she leaves it, building ledges to a Pearl out of plain-jump reach, shattering on leaving
-      the section, Pearl or death. Echo corridor Test: fixed-cadence echo bells that tilt
-      before ringing, with a localized witness. Halls take about 5.5 s each; Warden ~30 s plus
-      a 3-part corridor ~40 s puts the clear near 165 s. The existing test pilots the whole
-      clear; pilot only to the arena gate and script the fight, Test and goal walk with
-      ordinary input as Gondola Keep does, and update the slice-1 assertion stage.gate ===
-      null. Art seeds reserved 83861-83865 for QUARTZ-KEEP.yaml (keep interior, cutting room
-      or geode vault, Echo Warden bosses/<slug>-idle.webp).
-    updated: '2026-12-14T10:52:46Z'
+      Five original Krea 2 assets authored with reserved seeds 83861-83865 on worker/save-the-plumber-t070-art-91a7f0c2. Partial art preparation only; Echo Warden encounter, Crystal Growth Wildwater, echo corridor Test, art delivery and full timed verification remain.
+    updated: '2026-12-14T10:54:17Z'
     claimed_by: 20261214T1053Z-plumber-t070-91a7f0c2
     claimed_at: '2026-12-14T10:52:46Z'
   - id: t-071
