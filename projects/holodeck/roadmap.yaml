@@ -192,7 +192,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -208,7 +208,10 @@ tasks:
       Holodeck PR #6 merged at 9ef1c77c3d7c6aa47c23adaafa044a5adf679fc7. Latest head 10edc7051bd2249e14c37a7b8d961d1a193603f5 passed bootstrap-tests, client-build and GitGuardian. Benchmark receipt CLI and four tests are on main. Actual Ferngrotto GPU runs, quality comparison, storage and provider decision remain; no host inference or production changes claimed.
 
       Owner terminal inventory 2026-12-14 13:50 PT on Ferngrotto (Silas-PC): Node 24.14.1, npm 11.21.3, Git 2.51.1, gh and FFmpeg present; Python path requires version verification; Blender not on PATH (installation unknown). RTX 3060 12288 MiB with 9295 MiB used and GPU utilization 100%; driver 610.88; host RAM usage 91.4%; D: 173288271872 bytes free. ComfyUI, kr-ollama, kr-relay, kr-download, kr-lora-train and serendipity-voice online. Current resource snapshot is not an inference benchmark; do not interrupt active workloads. Owner given read-only Blender and Comfy 3D model/node inventory and isolated Holodeck checkout/server setup instructions. No provider install, private storage verification, GPU inference, source change or deployment performed. Remain ready for actual leased benchmark.
-    updated: '2026-12-14T21:51:02.702Z'
+    updated: '2026-12-14T21:59:15.995Z'
+    owner: worker
+    claimed_by: holodeck-t012-20261214T2157Z-af52c9
+    claimed_at: '2026-12-14T21:59:15.995Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
