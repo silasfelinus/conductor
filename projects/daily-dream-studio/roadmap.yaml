@@ -206,10 +206,28 @@ tasks:
   - id: t-013
     milestone: m5
     title: "Verify security, idempotency, migrations, delivery and cross-device UI"
-    status: ready
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-009, t-011, t-012]
     note: >-
       Adversarial access/maturity leaks including media, random pools and digest; test pitch/direct, agent/local on available engine, crash/retry, batch 50, relations, art delivery final URLs, archive and desktop/tablet/phone; verify projection and handoff. No human verdict task.
+
+      kind_robots#7305 merged as 5e013188e3102a123f04232bc3bb4b2bb468cc72 after all 24 latest-
+      head checks passed (TypeScript, four contract shards, MariaDB migration replay,
+      production image). Playtest-readiness pass: Studio creations, including private and
+      mature ones, reach the dated digest and archive for Family and admins with by/visibility
+      credit and a guarded Family art route; mature still needs the viewer's own adult
+      preference and CHILD never sees it. Per-pitch reactions, family pitch view, the single-
+      screen art-first Studio (kr-panes, no nested scrolls) with a modal kr-gallery Resources
+      picker, the Art Set console's Resources browser, and the agent text handoff (AGENT Todo
+      plus scripts/dream_studio_agent.py). Additive migration
+      20261214210000_daily_dream_pitch_reactions. Verified locally on a throwaway MariaDB
+      across admin, Family adult, Family child and visitor accounts: access and maturity leaks
+      including media and digest, pitch and direct paths, agent claim/plan/complete,
+      crash/retry backoff, random reference pool, batch-50 Art Set idempotency, relations,
+      delivery reconcile, and 1440/768/390 layouts. Local engine (Ollama) not exercised;
+      production deploy, live schema and live rendering acceptance remain owner-side playtest.
+    updated: '2026-12-14T00:11:46Z'
+    implementation_pr: 'silasfelinus/kind_robots#7305'
