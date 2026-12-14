@@ -315,11 +315,11 @@ tasks:
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
-  status: claimed
+  status: review
   owner: worker
   claimed_by: serendipity-t026-20261214214650550-ab72
   claimed_at: '2026-12-14T21:46:50.550Z'
-  updated: '2026-12-14T21:46:50.550Z'
+  updated: '2026-12-14T21:51:23.151Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -336,6 +336,8 @@ tasks:
     Kind Robots worker/serendipity-t026-voice-preview-d92b at e86d456c8fa453bcfce4d4e0f5d1acadd135c37a adds safe device voice preview using the existing exclusive relay playback lease, real local voice selection, rate/pitch and cancellation; pure validation tests and source contract assertions. Physical audio, portraits, visual and full conversation integration remain outstanding.
 
     Kind Robots #7356 merged; all latest-head checks completed successfully, optional autofix skipped, prune successful. Local voice preview with exclusive playback lease landed. Physical preview, portraits and conversation integration remain outstanding.
+
+    Owner playtest feedback addressed on kind_robots worker/serendipity-t026-cockpit-feedback-ab72 at 0224c5d7669e0503b1f17b400dfa65f1265da576: main default Companion with Serendipity identity and existing project artwork, selected portrait and voice controls, scrollable paginated authorized bot/character gallery, interim and final local transcription before wake-word routing, capture activity and errors, persistent opt-out of pause on hidden tab/minimized window with lease expiry and disconnect safeguards intact. CI and live device/visual verification pending. General assistant spoken replies and missing catalog artwork remain separate unfinished work.
 - id: t-027
   milestone: m10
   title: Benchmark and integrate local ComfyUI speech generation
