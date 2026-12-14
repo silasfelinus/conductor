@@ -1354,7 +1354,7 @@ tasks:
   - id: t-066
     milestone: m6
     title: "Gen-2 6-2: Glowpipe Caverns"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1369,7 +1369,30 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '2026-12-14T04:07:41Z'
+
+      Closed 2026-12-14 PT. Course (#7328): Gen-1 6-2 extended in place (867-column insert at
+      col 388, Gen-1 finish follows, old Gear and secret removed). Twenty pulse-gallery bays
+      of crystal bridges solid only while their glowpipes pulse (the existing 180-of-270-tick
+      cycle), eight of them drawn only as reflections in still pools; miners' lamp room mid
+      checkpoint with Pocket Lift vial; lower mine sub through a pipe door with ore carts, a
+      puddle mimic, tokens and a heart; secret to 6-c: only Pocket Lift carries the glowstone
+      to the dead glowpipe at the spur's dead end, lighting it reveals the Bypass Valve (map
+      Down refused until lit); Gear across three 24-tile sections needing three distinct
+      pulses; Blackout Beat Wildwater with bridges standing only on a 50-tick beat of the 144
+      bpm Wildwater score and her light shrinking between pulses, Pearl on the last post;
+      Test: 18-tile pulse bridge with a puddle mimic at the far end. Cues: pulses follow the
+      existing bridge timing and the Wildwater score; no new sound cues were needed. Connected
+      ordinary-input clear from the map 162.95 s, 0 deaths, in the 135-270 s band, plus
+      secret, Pearl, Gear, lamp-room respawn and return-to-map replays
+      (verifyCabinetSavePlumberGlowpipe). Original art (#7333, ledger GLOWPIPE-CAVERNS, five
+      KEEP): cavern backdrop over the insert, lamp room interior (dimmed for the lower mine),
+      all 44 glowpipes dimmed when unlit, glowstone, dead glowpipe that relights; delivered
+      (live SHA MATCH each) and cabinet audit run 49221985252 green at 390/768/1440 widths.
+    updated: '2026-12-14T05:50:12Z'
+    owner: null
+    claimed_by: null
+    claimed_at: null
+    implementation_pr: 'silasfelinus/kind_robots#7333'
   - id: t-067
     milestone: m6
     title: "Gen-2 6-c: Rose Chapel"
