@@ -146,7 +146,7 @@ tasks:
   - id: t-008
     milestone: m2
     title: "Synchronize player avatars, presence and shared interactions"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -160,7 +160,10 @@ tasks:
       Holodeck worker/holodeck-t008-b83e71 at 4918a57747c6c8d9f83971f86a0b6a281e412b0c adds lease-backed client placement, desktop/touch directional controls, shared pointer-picking path, authoritative confirmation and scoped viewer denial. Browser integration test extended for owner move and viewer denial. Await CI; immersive controller picking and richer collision/pose evidence remain. No physical or deployment claim.
 
       Holodeck PR #12 merged at 6654dda00b25a6ffd7eaf5032db15adfe14c9891; latest head 4918a57747c6c8d9f83971f86a0b6a281e412b0c passed bootstrap-tests, client-build and GitGuardian, workflow 49383598843 succeeded. Browser smoke confirmed viewer move denial without disconnect, owner placement updates both clients, shared immersive revision, reconnect and restart recovery. Direct immersive controller placement and remaining collision/pose verification are not yet independently tested; partial t-008 only, no physical device/deployment claim.
-    updated: '2026-12-14T20:22:00.275Z'
+    updated: '2026-12-14T20:51:41.381Z'
+    owner: worker
+    claimed_by: holodeck-t008-20261214T205138Z-7da913
+    claimed_at: '2026-12-14T20:51:41.381Z'
   - id: t-009
     milestone: m3
     title: "Implement human text and spatial voice chat"
