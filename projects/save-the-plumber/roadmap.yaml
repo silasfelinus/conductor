@@ -1503,23 +1503,17 @@ tasks:
   - id: t-075
     milestone: m6
     title: "Gen-2 7-2: Chimney Lantern Chase"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 7-2; extend Gen-1 spine 7-2 without confusing it with node ID 7-2.
-      7-2 Chimney Lantern Chase (level, Gen-1 7-2, chase, 4.5 min). Introduce the pursuer: a soot tide rises from the chimneys while chimney spirits arc soot across the climb. Mid: the bell roof, where the tide pauses. Sub: a flue climb. Secret: the Gear is a short detour that costs exactly the slack the tide allows. Wildwater, "Lanterns Fly": every paper lantern lifts off, and she rides the swarm upward ahead of the soot. Test: the last climb, where the tide speeds up.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 7-2; extend Gen-1 spine 7-2 without confusing it with node ID 7-2. 7-2 Chimney Lantern Chase (level, Gen-1 7-2, chase, 4.5 min). Introduce the pursuer: a soot tide rises from the chimneys while chimney spirits arc soot across the climb. Mid: the bell roof, where the tide pauses. Sub: a flue climb. Secret: the Gear is a short detour that costs exactly the slack the tide allows. Wildwater, "Lanterns Fly": every paper lantern lifts off, and she rides the swarm upward ahead of the soot. Test: the last climb, where the tide speeds up. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-    updated: '2026-12-14T22:33:52Z'
+      Chimney Lantern Chase gameplay slice d79d0b5c on worker/plumber-t075-chimney-3eaf62: six ascending roofs, rising soot hazard, bell checkpoint with respite, faster final rise, ordinary-input climb and idle-death witnesses. Retains earlier Rose rails. CI pending; connected clear/timing, lantern Wildwater, flue/Gear route, art and device acceptance remain.
+    updated: '2026-12-14T22:38:59Z'
     claimed_by: 20261214T223352Z-plumber-t075-3eaf62075
     claimed_at: '2026-12-14T22:33:52Z'
   - id: t-076
