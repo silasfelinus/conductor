@@ -66,3 +66,21 @@ Holodeck worker/holodeck-t007-5b9a1c at 7ff678eeca171999dcce5152ec25207c5582ea57
 
 Holodeck PR #10 squash merged at 0330f2c64b843ab5baf478164532a804b0c083d0. Latest head bcb20985412269f87a09155cd61b4b511c448a84 passed all three completed checks. Browser job 151582211299 explicitly passed shared touch movement/authored spawn reset, simultaneous desktop and immersive emulated Quest authoritative revisions, XR pose and exit/re-entry, private-scene clearing and restart reconnect. Bootstrap and security green. Unlock t-008. Physical headset, authenticated production KR and actual mesh loading remain downstream; no deployment claimed.
 <!-- note:end t-007 -->
+
+## t-008 — Synchronize player avatars, presence and shared interactions
+
+<!-- note:begin t-008 -->
+Head/hand pose interpolation, desktop embodiment, join/leave and object interaction ownership, collision and authoritative state; test concurrent clients, packet loss and stale revisions.
+
+Holodeck worker/holodeck-t008-76ce1b at eeba5146758b263c4cb79a1d1c0ec82040984259 delivers bounded ephemeral head/controller presence, interpolated avatars, stale/spoofed/cross-room rejection, disconnect cleanup, exclusive revision-scoped object leases and collision-checked durable moves, with socket and browser test extensions. Await full CI. Partial until desktop/XR interaction controls and remaining collision/pose verification; no physical device or live deployment claims.
+
+Holodeck PR #11 merged at 35f0a51396605172d6b4be778a54c612b7696c51. Repaired Node 24 unsupported TypeScript parameter property in the interaction lease constructor. Latest head b77eb0465fd8b7bde8cd158c5281c3a8916ee784 passed bootstrap-tests, client-build (including browser integration), and GitGuardian; workflow 49361264075 succeeded. Remaining desktop/XR interaction controls and collision/pose verification; partial only, no physical headset or deployment claims.
+
+Holodeck worker/holodeck-t008-b83e71 at 4918a57747c6c8d9f83971f86a0b6a281e412b0c adds lease-backed client placement, desktop/touch directional controls, shared pointer-picking path, authoritative confirmation and scoped viewer denial. Browser integration test extended for owner move and viewer denial. Await CI; immersive controller picking and richer collision/pose evidence remain. No physical or deployment claim.
+
+Holodeck PR #12 merged at 6654dda00b25a6ffd7eaf5032db15adfe14c9891; latest head 4918a57747c6c8d9f83971f86a0b6a281e412b0c passed bootstrap-tests, client-build and GitGuardian, workflow 49383598843 succeeded. Browser smoke confirmed viewer move denial without disconnect, owner placement updates both clients, shared immersive revision, reconnect and restart recovery. Direct immersive controller placement and remaining collision/pose verification are not yet independently tested; partial t-008 only, no physical device/deployment claim.
+
+Holodeck worker/holodeck-t008-7da913 at 481999bbfb2cc409df92d8548073386a428c2340 adds native XR trigger ray placement, deduplicated desktop picking, pinned IWER controller-trigger browser test, silent pose expiry/recovery and stale lease socket assertions. Await full CI. Existing collision checks are bounded proxy placement, not arbitrary mesh physics; physical headset testing remains a later readiness check.
+
+Holodeck PR #13 merged at c3bf18a611708b5ff7ee6eb7a018c4c5488805dc; latest head 481999bbfb2cc409df92d8548073386a428c2340 passed all three checks in workflow 49390363667. The pinned IWER Quest 2 scenario drove native controller trigger selection and placement, verified exact durable coordinates and desktop revision propagation; socket tests passed lost tracking expiry/recovery, stale lease rejection, viewer denial, exclusive ownership and conservative proxy collision. Existing desktop/touch placement, avatar interpolation and join/leave coverage remain green. Scope complete for t-008; arbitrary mesh physics and physical two-headset readiness are not claimed. No live deployment.
+<!-- note:end t-008 -->
