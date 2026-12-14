@@ -543,8 +543,8 @@ tasks:
   - id: t-025
     milestone: m6
     title: "Gen-2 animation: pose-to-pose WAN sprite clips, atlases and animated cinematics"
-    status: ready
-    updated: '2026-12-14T16:05:00Z'
+    status: claimed
+    updated: '2026-12-14T20:59:45Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -663,7 +663,9 @@ tasks:
       2026-12-14 PT (scheduled Conductor agent session 20261214T0450Z-t025-fixes4-review-q3): Frame-reviewed both GEN2-HEROINE-POSES-FIXES-4 Kontext identity edits of Marisol keeper 288452 via the authenticated file route; verdicts recorded per cell. Both REJECT: 289532 and 289538 keep Tala's identity but drop the climb pose entirely (front-on standing, feet planted; hand on hip / both hands behind head). Kontext has now failed Tala's far-arm climb partner in four method variants, so no requeue was made. Exported, frame-reviewed on green and marked reviewed the Marisol atlas (1920x1760, 132 frames: idle, jump, landing, skid, hurt 3-16, climb 289313+289314) and the Tala atlas (1920x1280, 92 frames: idle, jump, landing, skid 2-12, hurt 3-16); reviewed exports are pixel-identical to the inspected candidates. kind_robots#7331 ships both atlases and adds marisol/tala to DELIVERED_MOTION_HEROINES; run (both) and climb (Tala) keep the painted fallback, with regressions. Remaining: merge/deploy check of #7331; a Tala far-arm climb partner by a non-Kontext method (e.g. a fresh Krea 2 pose from a far-arm-high reference sketch) and single-stride run sources for Marisol and Tala; the other five heroines; enemy families; device check in play. Partial t-025, back to ready.
 
       2026-12-14 PT (scheduled Conductor agent session 20261214T1600Z-t025-poses2-mz): Verified kind_robots#7331 (Marisol/Tala atlases) merged 2026-12-14T05:08Z. Queued art/GEN2-HEROINE-POSES-2.yaml: Krea 2 key poses for the next two roster heroines, Ji-woo and Odette (descriptions from cast/heroine-jiwoo and cast/heroine-odette), 22 private auto_submit cells: idle, run-contact, run-passing, jump-rise, jump-fall, skid, hurt, and two seeds for each climb half. Prompts reuse the wording that produced keepers (run-passing from Tala fix 1b 288829, near-arm climb from Marisol fix 1a 288826, far-arm climb from Marisol 288452, skid/hurt analogy prompts). Ledger authoring checks pass. No ArtJob IDs or renders claimed. Remaining: frame review of POSES-2, then GEN2-JIWOO/ODETTE-MOTION-1 WAN ledgers, atlases and runtime wiring; a Tala far-arm climb partner by a non-Kontext method; single-stride run sources for Marisol and Tala; Hodan, Priya and Nova; enemy families; device check in play. Partial t-025, back to ready.
-    owner: null
+    owner: worker
+    claimed_by: 20261214T205934Z-t025-poses2-80be1
+    claimed_at: '2026-12-14T20:59:45Z'
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
     status: done
