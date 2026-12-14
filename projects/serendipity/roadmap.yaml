@@ -278,11 +278,11 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: claimed
+  status: review
   owner: worker
   claimed_by: serendipity-t025-20261214005916723-6f3d
   claimed_at: '2026-12-14T00:59:16.723Z'
-  updated: '2026-12-14T00:59:16.723Z'
+  updated: '2026-12-14T01:00:45.643Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -295,6 +295,7 @@ tasks:
     initial HTTP wait; prevent stale speech, duplicate jobs, and microphone
     feedback. Distinguish waiting for GPU, warming, generating and speaking.
     Test cancellation, disconnect, reboot, expiry, backlog and fair recovery.
+  note: 'Partial implementation: voice branch worker/serendipity-t025-reply-receipt-6f3d at 2ef4e06d7fc47b15abcfb4cb80ecd507d2fbca71 adds authenticated origin-scoped reply retrieval, coalesced reads, browser session following and HTTP tests. Dedicated GPU reservation and automatic speech remain outstanding.'
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
