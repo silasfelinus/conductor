@@ -282,11 +282,11 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: claimed
+  status: review
   owner: worker
   claimed_by: serendipity-t025-20261214201807937-e8b4
   claimed_at: '2026-12-14T20:18:07.937Z'
-  updated: '2026-12-14T20:18:07.937Z'
+  updated: '2026-12-14T20:19:51.971Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -311,6 +311,8 @@ tasks:
     Voice branch worker/serendipity-t025-auto-speech-c8f2 at 9226fd1e3680ddd7918fa9afb605711233a761cc adds opt-in automatic playback for completed text receipts, exclusive playback interlock with microphone leases, expiry and cancellation. Native and Family/Admin integration and physical verification still outstanding.
 
     Voice #50 merged at b27d77c306fe72e645110eecd894ece92b4dfe5d after all three checks passed. Local cockpit automatic speech and playback exclusion implemented; native and Family/Admin controls and measured physical timing remain outstanding.
+
+    Kind Robots worker/serendipity-t025-character-replies-e8b4 at efe46e0463ab06a79be892bb8aff239915c1efae adds explicit saved-bot conversation, original receipt polling, matching bot/job validation, optional saved local voice playback and cancellation. Website typed character conversations only; native microphone, dedicated website mode and physical performance remain outstanding.
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
