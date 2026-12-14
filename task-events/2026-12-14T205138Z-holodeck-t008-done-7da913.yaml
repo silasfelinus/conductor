@@ -1,0 +1,12 @@
+version: 1
+project: holodeck
+task: t-008
+operation: done
+session: holodeck-t008-20261214T205138Z-7da913
+updated: '2026-12-14T20:56:03.747Z'
+note: >-
+  Holodeck PR #13 merged at c3bf18a611708b5ff7ee6eb7a018c4c5488805dc; latest head 481999bbfb2cc409df92d8548073386a428c2340 passed all three checks in workflow 49390363667. The pinned IWER Quest 2 scenario drove native controller trigger selection and placement, verified exact durable coordinates and desktop revision propagation; socket tests passed lost tracking expiry/recovery, stale lease rejection, viewer denial, exclusive ownership and conservative proxy collision. Existing desktop/touch placement, avatar interpolation and join/leave coverage remain green. Scope complete for t-008; arbitrary mesh physics and physical two-headset readiness are not claimed. No live deployment.
+learning:
+  kind: software
+  stakes: reversible
+  lesson: Native WebXR select and real emulated controller input verify authoritative shared placement more reliably than simulated DOM clicks; retain explicit packet-expiry and revision tests.
