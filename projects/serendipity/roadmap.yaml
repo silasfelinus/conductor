@@ -12,14 +12,18 @@ notes_from_silas: >-
   Owner clarification 2026-12-10 PT: Todos are AI work orders, not human reminders.
   Every interaction produces an immediate action, response, or one or more
   durable Todos for future Conductor agents; use the existing Worker queue.
+  Owner follow-up 2026-12-13 PT: retain a target of under three seconds to first spoken response;
+  expose dedicated conversation mode, character selection, voice selection and presets.
+  Build shared local ComfyUI speech generation for Serendipity and Kind Radio, including
+  reusable character voice profiles and optional verified audio LoRA adapters.
 milestones:
 - id: m6
   title: Windows-first independent voice runtime and protocol
-  weight: 20
+  weight: 14
   status: done
 - id: m7
   title: Windows microphone app and spoken interaction
-  weight: 30
+  weight: 21
   status: done
 - id: m8
   title: Kind Robots and Conductor integration
@@ -29,6 +33,10 @@ milestones:
   title: Packaging, Ferngrotto verification and handoff
   weight: 20
   status: done
+- id: m10
+  title: Live conversation responsiveness and shared character voices
+  weight: 30
+  status: in-progress
 tasks:
 - id: t-013
   milestone: m6
@@ -250,3 +258,129 @@ tasks:
     Windows speech and approved-library music playback are already merged in serendipity-voice PRs #31 and #34.
 
     Full history: projects/serendipity/HISTORY.md#t-023
+
+- id: t-024
+  milestone: m10
+  title: Restore live worker visibility and instrument conversational latency
+  status: ready
+  owner: worker
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  acceptance: >-
+    Diagnose observed failed TextJobs 28 and 29 and missing worker status despite
+    scheduler activation. Verify poll visibility during long art jobs and idle
+    periods; surface sanitized failure reasons. Integrate merged one-second poll
+    change (conductor#8821), distinguish queued acknowledgement from actual first
+    generated/spoken words, record cold/warm queue, handoff, first-token and speech
+    timing. Goal under three seconds to first spoken answer, not a claim of
+    measured attainment. Preserve durable jobs and shared GPU safety.
+- id: t-025
+  milestone: m10
+  title: Implement dedicated conversation mode and automatic reply delivery
+  status: ready
+  owner: worker
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  acceptance: >-
+    Explicit persisted setting on the Serendipity console; shared scheduler owns
+    bounded renewable conversation reservation, model residency, expiry, release
+    and verified GPU handback. Prioritize interactive work at safe boundaries,
+    never bypass the lease or silently interrupt art. Automatically deliver
+    completed replies exactly once to the requesting session, even beyond the
+    initial HTTP wait; prevent stale speech, duplicate jobs, and microphone
+    feedback. Distinguish waiting for GPU, warming, generating and speaking.
+    Test cancellation, disconnect, reboot, expiry, backlog and fair recovery.
+- id: t-026
+  milestone: m10
+  title: Single-screen character-first cockpit and functional voice presets
+  status: ready
+  owner: worker
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  acceptance: >-
+    Remodel localhost cockpit and private Family/Admin Serendipity surface;
+    approved existing character portraits or durable ArtJobs with verified
+    delivery, character selector using actual catalog identity, conversation
+    panel, local voice selector, named presets, sample playback, rate/pitch
+    controls where supported, listen/pause and dedicated-mode status.
+    Compact settings and diagnostics, bounded scrolling only, no page-scroll
+    dashboard on desktop; check phone, tablet and desktop. Preserve authentication,
+    account attribution, command routing and native/browser microphone lease.
+- id: t-027
+  milestone: m10
+  title: Benchmark and integrate local ComfyUI speech generation
+  status: ready
+  owner: worker
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  acceptance: >-
+    Inspect existing audio workflows and Resources, evaluate a pinned Qwen3-TTS
+    ComfyUI candidate (0.6B and 1.7B as supported) against a lightweight local
+    speech fallback. Stage on D: without changing live dependencies; verify
+    licenses, model hashes, RAM/VRAM, cold/warm first audio and full render time,
+    quality, reference voice persistence and failure recovery. Route durable
+    audio generation through the existing ArtJob/media pipeline and GPU lease;
+    no separate competing worker, paid fallback or implicit network speech.
+    Installation and real GPU trials require owner-authorized host access.
+- id: t-028
+  milestone: m10
+  title: Shared character voice resources and optional audio LoRA
+  status: ready
+  owner: worker
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  acceptance: >-
+    One reusable voice profile per character with optional overrides/presets;
+    distinguish engine voice ID, reference audio/transcript or embedding, acting
+    instructions, rate, pitch, language, model version and genuine compatible
+    trained adapter. Use original synthetic voices or consented licensed sources.
+    Extend Resources and existing character/LoRA interfaces without destructive
+    migrations. Support preview, versioning, fallback, rights and private scope.
+    Benchmark actual supported audio LoRA training/loading before labeling it
+    LoRA; a reference embedding is not a trained adapter.
+- id: t-029
+  milestone: m10
+  title: Reuse character voice profiles for Kind Radio podcasts and dialogue
+  status: ready
+  owner: worker
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-027
+  - t-028
+  acceptance: >-
+    Map existing Kind Radio voice cards onto shared voice profiles with stable
+    character identity and per-line acting direction. Render a private multi-
+    speaker podcast through local ComfyUI and durable media delivery, preserve
+    existing published tracks and explicit publication controls. Verify
+    intelligibility, consistent speaker identity, ordered audio, retries and
+    no implicit paid TTS calls. Keep Serendipity's low-latency local speech
+    fallback independent of bulk podcast rendering.
+- id: t-030
+  milestone: m10
+  title: Close commissioning defects and verify physical voice pipeline
+  status: ready
+  owner: worker
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-024
+  - t-025
+  - t-026
+  - t-027
+  - t-028
+  - t-029
+  acceptance: >-
+    Resolve PM2 inventory and visible Node console defect, preserve seven
+    services and repaired resurrection task. Verify reboot recovery, native
+    mic, spoken response, character selection/preset, dedicated mode release,
+    representative mixed art/text/audio workloads, and measured latency
+    distributions. Record under-three-second goal versus actual results and
+    remaining physical acceptance honestly; do not manufacture pass receipts.

@@ -19,3 +19,19 @@ Owner-directed closure, 2026-12-12 PT. Development readiness only; no physical r
 - [ ] Optional explicit output-device trial; never required for the core assistant.
 
 Record sanitized pass/fail receipts only, not credentials, ambient audio or private transcripts. No new production changes or deployment authorization follows from roadmap closure.
+
+## Commissioning observations, 2026-12-13 PT
+
+Owner supplied terminal and cockpit receipts: all seven PM2 services online,
+runtime diagnostic 12/12 passed (no inference or microphone tested), canonical
+kindrobots.org API accepted TextJobs 28 and 29, Ollama exposed five installed
+models, scheduler flag restored and relay logged activation. The disabled
+PM2 Resurrect task was repaired, enabled, and manually executed at 14:35 PT
+with exit code 0; actual reboot recovery is still untested. Later queue
+screenshot shows zero pending/claimed, 24 done, three failed and no recent
+text worker; do not infer successful inference from scheduler startup.
+One-second scheduler poll PR conductor#8821 merged, host install unverified.
+Owner requested dedicated conversation mode, character/voice selectors,
+presets and local ComfyUI voice generation including reusable character
+voice resources and optional actual audio LoRA. Reopened tasks t-024–t-030.
+Target <3 s to first spoken response; not measured or guaranteed.
