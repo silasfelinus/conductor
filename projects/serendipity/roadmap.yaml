@@ -311,11 +311,11 @@ tasks:
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
-  status: claimed
+  status: review
   owner: worker
   claimed_by: serendipity-t026-20261214185051005-d92b
   claimed_at: '2026-12-14T18:50:51.005Z'
-  updated: '2026-12-14T18:50:51.005Z'
+  updated: '2026-12-14T18:52:23.907Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -328,6 +328,7 @@ tasks:
     Compact settings and diagnostics, bounded scrolling only, no page-scroll
     dashboard on desktop; check phone, tablet and desktop. Preserve authentication,
     account attribution, command routing and native/browser microphone lease.
+  note: 'Kind Robots worker/serendipity-t026-voice-preview-d92b at e86d456c8fa453bcfce4d4e0f5d1acadd135c37a adds safe device voice preview using the existing exclusive relay playback lease, real local voice selection, rate/pitch and cancellation; pure validation tests and source contract assertions. Physical audio, portraits, visual and full conversation integration remain outstanding.'
 - id: t-027
   milestone: m10
   title: Benchmark and integrate local ComfyUI speech generation
