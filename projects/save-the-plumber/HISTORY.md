@@ -1687,3 +1687,65 @@ Canonical beat sheet: GEN2-WORLDS.md 5-3; extend Gen-1 spine 5-3 without confusi
 HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 Closed 2026-12-14 PT. Course (kind_robots#7300, merged cd9446e3): Gen-1 5-3 spine extended at col 440 into two moored airships whose crate decks rest then fall, the sorting crane mid checkpoint with swinging hook, the bow-hatch cargo hold sub, the Gear parcel carried from the hold across ship one and the crane to ship two's sorting bay, Cargo Rains Up Wildwater lifting crates to the rigging-walk Pearl, and the final sorting chute Test to the bin goal; ordinary-input replays for the connected clear (137.67 s), secrets, respawn and return. Original art (kind_robots#7308, ledger AIRSHIP-SORTING- YARD, all five KEEP): sky backdrop, cargo hold interior, deck crate, Gear parcel and crane hook delivered to production (live SHA MATCH each); cabinet audit run 49186799862 green, including pinned originals and installed media at 390/768/1440 widths.
 <!-- note:end t-060 -->
+
+## t-053 — Gen-2 4-f: Calliope Keep
+
+<!-- note:begin t-053 -->
+Canonical beat sheet: GEN2-WORLDS.md 4-f; new authored course, not a reused placeholder. 4-f Calliope Keep (fortress, new, 5 min). Platforms move only on the beat. Mid: the organ loft. Sub: the bellows room. Secret: the Gear is behind an off-beat door. Wildwater, "Music Box": the keep winds down like a music box, and platforms move only while she moves. Mid-boss The Calliope: its pipes light in sequence before each volley of note-shaped steam puffs. Stomp its keys to play the volley back at it. Test: a beat corridor at double tempo. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+KR branch worker/save-the-plumber-t053-beat-19a6f3 at d8d01c26545c36b9d3494eb837d870da7cb19313 creates distinct node 4-f Calliope Keep foundation: eight piston crossings with discrete beat changes, normal and double tempo separated by organ loft checkpoint, audio and visible countdown cues, CI structural and live update cadence regression. No full clear or final boss claimed. Remaining actual-input traversal, bellows room, off-beat Gear, Music Box Wildwater, Calliope boss, pacing, original art/device acceptance.
+
+KR #7105 merged b60916c3fecc54a93c00700665dcd8af1b6118d3 from exact head 87141a6051abf84aa4d91f8bafc06ebd2db750a9; all 13 workflows passed, 18 checks successful and optional autofix skipped. Maker-contract 48669491863 passed. Beat-platform foundation delivered. Remaining full traversal, bellows room, off-beat Gear, Music Box, Calliope boss, pacing, art/device evidence.
+
+HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+remove t-025 from depends_on and set status ready.
+
+Partial t-053: branch worker/save-the-plumber-t053-musicbox-81e45c head 9aeae8ab2c17a09dcf3efd6fe2060bdda09e35df adds Music Box Wildwater with a paused beat clock while the heroine stands still, movement-driven piston timing, phase-continuous resumption, audio/countdown alignment and persistent Pearl registration. Extends existing cadence test with actual-input tap, idle, crossing, Pearl and resume checks. CI pending. Bellows room, off-beat Gear, Calliope boss, full connected traversal/pacing, art and device acceptance remain. Return ready after verified merge.
+
+KR #7242 verified merged 546188fd3e7fc7fe6d2ef2f52c084c4f7e5d8753 from exact head 1071668f57e5cd19b99c39da306c60e5f4555c4f; all latest-head checks succeeded (optional Prettier autofix skipped), including maker-contract and branch prune. Music Box Wildwater delivered. Partial: bellows room, off-beat Gear, boss, full connected traversal/pacing, original art and devices remain.
+
+KR worker/save-the-plumber-t053-bellows-a19c7e head 43059947b96639e85c1664aa73f1d8bce1d9fa7b adds the organ-loft approach door and sealed bellows service chamber with two timed steam vents, tokens and raised ledges. Localized real-input fixture exercises both vent crossings in each direction and returns without damage or course clear. Existing Music Box and tempo tests preserved. CI pending. Partial: off-beat Gear, Calliope mid-boss, connected traversal/pacing, art and device acceptance remain. Return ready after verified merge.
+
+KR #7267 merged 430678100b8e80a623a086b7efd162d3b21c89d9 from exact head c8e23cb929d3a6795b698e92dae41a786967da3d. Bellows room and input regression delivered. Partial: off-beat Gear, mid-boss, connected traversal/pacing, art and device acceptance remain.
+
+KR worker/save-the-plumber-t053-offbeat-6c4d12 head 0ab575d4357effa0e316773a20559b9fbde0baea adds sealed Gear chamber, an entrance that opens between beats with visible timing cue, and unconditional return. Localized input regression checks locked and open entrance, Gear collection and return. Bellows and Music Box regressions retained. CI pending. Partial: mid-boss, connected traversal/pacing, art and device acceptance remain.
+
+Reconciled 2026-12-13 by scheduled Conductor agent: KR #7278 merged 56a55e9b0fdfd8b1e568e582958d15bc11db37ab at 13:38 UTC from exact head d900ab5486d98010c7d39265326ec0873e7b68e2; 19 latest-head checks succeeded, one skipped. Off-beat Gear chamber delivered. The claim sat in review about 5 hours after the merge. Partial t-053, return to ready. Remaining: The Calliope mid-boss, double-tempo beat corridor Test, connected traversal/pacing, original art and device acceptance.
+
+KR worker/save-the-plumber-t053-boss-7ae91f head cabe95f7cb609d05ba4fcfc79672a24fabc987f0 adds The Calliope mid-boss arena with sequential pipe warning lights, moving note volleys, stompable keys that reflect the notes, exclusive returned-note damage and a localized ordinary-input three-hit clear witness. Preserves existing optional rooms and keeps gate and camera scoped to main arena. CI pending. Partial: connected traversal/pacing, original art and device acceptance remain.
+
+Reconciled 2026-12-13 by the Plumber roadmap closer: KR #7282 merged
+740a0a93da8ebf69078bca92275c03431f181a47 at 20:36 UTC from head
+8f6c8993ec476673c69ce8e36e1926006ad60189. The Calliope mid-boss arena and ordinary-input
+three-hit witness delivered. Partial t-053, return to ready. Remaining: double-tempo
+beat corridor Test, connected traversal/pacing, original art and device acceptance.
+
+Closed 2026-12-14 PT. Course: beat platforms with audio/visible countdown cues and the
+Music Box Wildwater, bellows room sub (#7267), off-beat Gear door (#7278), The Calliope
+mid-boss with lit-pipe tells and key-stomp volley returns (#7282), and the double-tempo
+beat corridor Test plus connected ordinary-input traversal through the organ-loft
+checkpoint (#7304, merged by Silas): measured clear 171.13 s; four pre-boss pits run at
+the normal beat. Original art (#7309, ledger CALLIOPE-KEEP, four KEEP): organ-loft
+backdrop, bellows-room interior in both pipe rooms, painted organ front for The
+Calliope, beat-piston platform; delivered to production (live SHA MATCH each) and
+cabinet audit run 49193521808 green at 390/768/1440 widths.
+<!-- note:end t-053 -->
+
+## t-058 — Gen-2 5-2: Windmill Platform
+
+<!-- note:begin t-058 -->
+Canonical beat sheet: GEN2-WORLDS.md 5-2; extend Gen-1 spine 5-2 without confusing it with node ID 5-2. 5-2 Windmill Platform (level, Gen-1 5-2, 4.5 min). Introduce the Bellows Glider in wind corridors. Mid: the miller's deck. Sub: windmill interiors whose gear rooms rotate. Secret (⇢ sky-3): ride the updraft above the top sail into the cloud bank, where the Bypass Valve sits on a cloud island. Gear: inside the sail hub. Wildwater, "Tailwind": every corridor reverses into a tailwind and the course becomes a high-speed glide race. Test: a crosswind glide over a gap, with paper kites. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
+Closed 2026-12-14 PT. Course (#7306): Gen-1 5-2 spine extended with wind corridors, the miller's deck checkpoint, windmill interiors whose gear wheels turn her to the loft, the Gear inside the sail hub, the updraft above the top sail into the cloud bank with the Bypass Valve (to sky-3) on a cloud island, Tailwind glide-race Wildwater, and the crosswind gap Test with paper kites; connected ordinary-input clear 119.72 s, 0 deaths. Bellows Glider power (#7311): hold to glide, tap to pump lifts that drain a pressure gauge, refill on ground or in updrafts, mite rain soaks it for 3 s, paper kites tangle it, no carrying while gliding; Windmill hands it out and its regression witnesses every rule, plus a dedicated Bellows lab test. Original art (#7310, ledger WINDMILL-PLATFORM, five KEEP): country backdrop, gear-room interior, tower, rotating sail blades, cloud island; delivered (live SHA MATCH each) and cabinet audit run 49193517959 green at 390/768/1440 widths. Glider pickup/pose art is not yet painted (code-drawn).
+<!-- note:end t-058 -->
+
+## t-059 — Gen-2 5-h: The Becalmed Inn
+
+<!-- note:begin t-059 -->
+Canonical beat sheet: GEN2-WORLDS.md 5-h; new authored course, not a reused placeholder. 5-h The Becalmed Inn (Hush House, new, 4.5 min). Exit logic: no wind blows indoors, so the glider is dead weight except at open windows. Weathervanes over the doors point to the true route, but only while a window is open. Mid: the dining room. Sub: the bell tower. Gear: the far side of a window draught. Normal exit only. Wildwater, "Storm Indoors": the windows burst and the furniture flies as platforms. Test: a window relay crossing four rooms on one breath of the glider. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
+Closed 2026-12-14 PT. Course (#7302): Hush House where no wind blows indoors, weathervanes over doors pointing the true route only while a window is open, Dining Room checkpoint, bell-tower sub, the Gear across a window draught, normal exit only, Storm Indoors Wildwater with flying furniture platforms to the Pearl, and the four-room window relay Test; connected ordinary-input clear 126.07 s, 0 deaths. #7316 makes it a Bellows Glider course as the beat sheet requires: draughts push the glider and pumps bite only inside a draught (witnessed both ways). Original art (#7313, ledger BECALMED-INN, five KEEP): dining-room backdrop cropped to its painted band, bell-tower interior, door weathervanes, open windows, sliced flying furniture; delivered (live SHA MATCH each) and cabinet audit run 49193519882 green at 390/768/1440 widths.
+<!-- note:end t-059 -->
