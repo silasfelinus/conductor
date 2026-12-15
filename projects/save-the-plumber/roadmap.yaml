@@ -1422,7 +1422,7 @@ tasks:
   - id: t-072
     milestone: m6
     title: "Gen-2 6-castle: The Geode Filter"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1451,7 +1451,10 @@ tasks:
       KR c61af622 adds actual-input boss-death/checkpoint recovery and re-clear test, and repairs missing Long Drop and Geode Filter test-only PR triggers for Maker gameplay CI. Previous #7389 merged with applicable checks green but did not trigger Maker gameplay workflow; connected timing remains unmeasured by that workflow. #7385 Maker log 152331845863 verifies Long Drop 193.78/194.18 s, zero deaths. No local execution, no art delivery or timing acceptance claimed.
 
       KR #7394 merged c19bc3b5. Maker run 49500005391 job 152387761195 successful, including boss-death checkpoint respawn and re-clear; connected heroine 0 82.78 s and heroine 3 88.35 s, zero deaths. Castle expert target approximately four minutes; route expansion needed, then original art wiring/install/device verification. No repeat respawn work.
-    updated: '2026-12-15T11:22:10.330Z'
+    updated: '2026-12-15T11:23:10.376Z'
+    owner: worker
+    claimed_by: plumber-t072-timing-20261215-ae491b7c
+    claimed_at: '2026-12-15T11:23:10.376Z'
   - id: t-073
     milestone: m6
     title: "Gen-2 Crystal Underworks: world integration and acceptance"
