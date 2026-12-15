@@ -1,0 +1,47 @@
+# Bounded private source-image fidelity pilot. Identical prompt/seed per pair;
+# compare denoise only. Do not automatically approve the resulting portraits.
+round: serendipity-sabrina-portrait-fidelity-pilot-1
+project_slug: serendipity
+task: t-032
+designer: Serendipity companion expression benchmark
+auto_submit: true
+priority: 5
+is_public: false
+is_mature: true
+cast_loras: false
+lanes:
+- key: krea2-source-edit
+  label: Local Krea 2 Turbo source portrait variation
+  engine: krea2
+  prompt: prose
+  steps: 8
+  cfg: 1
+  sampler: euler
+  scheduler: simple
+subjects:
+- key: sabrina-attentive-low
+  title: sabrina attentive expression low denoise
+  entity: illustration
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  denoise: 0.22
+  seed: 812802
+  asset: serendipity/narrators/sabrina-attentive-low-pilot-1
+  pass: Recognizably the same adult character with a subtle expression change and consistent hair, body, outfit and lighting.
+  fail: Identity drift, reversed hair colors, altered body proportions, distorted facial anatomy or unchanged expression.
+  prompt_prose: >-
+    Sabrina Casanova, mature adult gothic cabaret storyteller with warm olive skin, violet almond-shaped eyes, arched dark eyebrows, high cheekbones, a softly squared chin, freckles and elegant smile lines. Platinum-white shoulder-length waves with a broad raven-black forelock. Generously curvy mature figure, burgundy velvet tailored jacket, black satin lapels, gold fastenings and ruby-toned earrings. Her lips form a subtle amused closed-mouth smile, one eyebrow rises slightly and her head tilts a little to her right. Upper-thigh portrait, relaxed shoulders, both eyes visible, original clothing and hair shape, oxblood Art Deco cabaret lounge with plum highlights and warm amber rim light, hand-painted animated adventure character design with refined linework and painterly shading.
+- key: sabrina-attentive-moderate
+  title: sabrina attentive expression moderate denoise
+  entity: illustration
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  denoise: 0.34
+  seed: 812802
+  asset: serendipity/narrators/sabrina-attentive-moderate-pilot-1
+  pass: Recognizably the same adult character with a subtle expression change and consistent hair, body, outfit and lighting.
+  fail: Identity drift, reversed hair colors, altered body proportions, distorted facial anatomy or unchanged expression.
+  prompt_prose: >-
+    Sabrina Casanova, mature adult gothic cabaret storyteller with warm olive skin, violet almond-shaped eyes, arched dark eyebrows, high cheekbones, a softly squared chin, freckles and elegant smile lines. Platinum-white shoulder-length waves with a broad raven-black forelock. Generously curvy mature figure, burgundy velvet tailored jacket, black satin lapels, gold fastenings and ruby-toned earrings. Her lips form a subtle amused closed-mouth smile, one eyebrow rises slightly and her head tilts a little to her right. Upper-thigh portrait, relaxed shoulders, both eyes visible, original clothing and hair shape, oxblood Art Deco cabaret lounge with plum highlights and warm amber rim light, hand-painted animated adventure character design with refined linework and painterly shading.
