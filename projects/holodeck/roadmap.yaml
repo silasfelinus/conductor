@@ -239,7 +239,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -269,7 +269,10 @@ tasks:
       Kind Robots worker/holodeck-t013-f8c3a6d1 at 424bcf738b358fc4a50f33db75ecb028b55f95fe adds capability-gated mesh claims inside the same ArtQueue priority/affinity selection, profile-aware affinity, same-attempt recovery before further claims and heartbeat CAS. Generic stale reaping, image completion/failure, deletion and running cancellation cannot reset an admitted mesh attempt. Admission remains off by default; recovery remains available after disabling it. Owner clarification recorded in master issue #7258: exactly one ComfyUI execution lane via existing GPU lease, existing Conductor relay/downloader extension for 3D model/asset delivery, actual private Admin 3D Asset Gallery under t-014. No new queue/service or live inference. Return ready after green merge for relay dispatch, persistent prompt recovery, typed delivery and reconciled completion; host lease and mixed workload verification still required.
 
       Kind Robots PR #7390 merged at 23c2138ebaebfa822135e79d6e775de79599ad2d; latest head 041b297ebf9d97a61b62904312cdf05c1432a26f passed TypeScript, formatting, all four contract shards, Contract verifiers, security and remaining premerge checks (19 successful, autofix skipped; post-merge prune in progress). Shared priority/affinity and same-attempt recovery are on main, with mixed-media regression tests. Admission off by default. Remaining existing relay dispatch, persistent GPU recovery, validated delivery and completion. No live inference or deployment.
-    updated: '2026-12-15T07:41:11.045Z'
+    updated: '2026-12-15T07:41:53.741Z'
+    owner: worker
+    claimed_by: holodeck-t013-20261215-0742Z-19d8c4a7
+    claimed_at: '2026-12-15T07:41:53.741Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
