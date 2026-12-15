@@ -385,16 +385,18 @@ tasks:
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-008]
-    note: >-
+    note: |-
       One server-authoritative room-scoped playback state (item ID, play/pause, media time, server timestamp, revision, host/control policy), authenticated recipient checks at every browse/stream/share operation, explicit invitation/opt-in, late join, drift correction, buffering, host transfer and disconnect/revocation handling. Share a specific authorized item or album, never grant a whole parent directory or bypass recipient rights. Private personal sessions by default; no media bytes in world log or over presence messages.
+
+      Holodeck worker/holodeck-t028-5e61fa 8fa1570b04eb155708b329bea2317926e4a421f1 adds ephemeral room-scoped server-authoritative media timeline, exact command parsing, explicit authorized invitations and opt-in, revisioned host-only controls and transfer, file version checks, late join, departure and periodic revocation, plus unit and WebSocket integration tests. Remaining browser playback synchronization, clock offset, drift/buffering, visible controls and room-scoped playback lifecycle. Return ready after green merge. No live media or deployment.
     owner: worker
     claimed_by: holodeck-t028-20261215-5e61fa
     claimed_at: '2026-12-15T05:02:27.641Z'
-    updated: '2026-12-15T05:02:27.641Z'
+    updated: '2026-12-15T05:03:58.638Z'
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
