@@ -353,16 +353,18 @@ tasks:
   - id: t-025
     milestone: m1
     title: "Integrate and validate Eidoverse as a replaceable world runtime"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
-    note: >-
+    note: |-
       Owner-approved 2026-12-14 architecture split: Kind Robots/Holodeck owns Dream canon, interaction policy, permissions and agent commands; Eidoverse supplies deterministic physics, presence, world log and transport where verified. Audit pinned upstream eidoverse-worlds/video, AGPL obligations and individual asset rights; use CC0 protocol or separately hosted integration where appropriate, no copying or deployment before licensing/security checks. Implement narrow adapter with one authoritative mutation path, authenticated scoped KR identity, replay/reconnect and rejection tests; preserve existing Babylon/WebXR path until measured desktop and Quest 2-compatible WebXR proof. No requirement for human verdict to begin adapter work; physical headset evidence remains explicit. No new account, paid services or public release.
+
+      Holodeck worker/holodeck-t025-c91e4a cf44ae509ebbda655041255382742a1be2cf69ce pins upstream worlds 785b44f and video fork 8b37f0f, documents CC0 spec versus AGPL code, one world authority, private media separation, identity bridge and no unverified headset claims. Adds independently written root TRS conversion and rejection tests; no engine code copied, no runtime activation or full protocol conformance claimed. Remaining handshake, scoped identity, log replay/verification, request translation, asset/license and Quest verification. Return ready after green merge.
     owner: worker
     claimed_by: holodeck-t025-20261215-c91e4a
     claimed_at: '2026-12-15T05:24:47.571Z'
-    updated: '2026-12-15T05:24:47.571Z'
+    updated: '2026-12-15T05:26:24.529Z'
   - id: t-026
     milestone: m7
     title: "Define private media library catalog and authenticated read-only source adapter"
