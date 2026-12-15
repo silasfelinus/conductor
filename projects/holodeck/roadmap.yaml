@@ -204,7 +204,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -238,7 +238,10 @@ tasks:
       Owner explicitly approves Mushroom Throne as first vertical slice. Conductor worker/holodeck-t012-mushroom-3af85b at bdab6cfc922cd0467c8c2fb7ee34768a08aedc75 adds one private Krea2 auto-submit ledger projects/holodeck/art/MUSHROOM-THRONE-PILOT.yaml, seed 93723, priority 20, 1024 square, isolated coherent prop. Mesh pilot stable key holodeck:pilot:mushroom-throne:v1, MV Turbo, seed 93723, target 10000 triangles. After green merge verify actual reference ArtJob and ArtImage receipt; return t-012 ready for real GPU runs. No mesh submission, inference or delivery claimed. t-013 still requires actual relay transport, recovery and completion before mesh admission.
 
       Conductor PR #8915 merged at 08a581745c5ed564c74555f0e3b146b13f753694; all 17 latest-head checks successful. Canonical pilot ledger records Krea2 ArtJob 83859 PENDING and no ArtImage ID. Reference enqueue proven, not mesh inference. Return ready for actual leased benchmark after t-013 supports live dispatch and delivery. No production or GPU completion claimed.
-    updated: '2026-12-15T20:41:40.710Z'
+    updated: '2026-12-15T22:30:44.648Z'
+    owner: worker
+    claimed_by: holodeck-t012-unreal-20261215223044648-eae7b1
+    claimed_at: '2026-12-15T22:30:44.648Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
@@ -555,7 +558,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -575,10 +578,9 @@ tasks:
       Holodeck #33 merged 3fcb1943 after bootstrap-tests, client-build and GitGuardian passed at 491d58c8. Tablet room-object selection delivered; catalog gallery, general tools and physical verification remain.
 
       Owner identifies existing E:/UE/cinemai/Content source project and E:/Fab curated downloads. Prioritize CuteKitten, CuteUnicorn, StylizedCreaturesBundle, FastStylizedProceduralSky2, AdvancedCelShader and candidate PsychedelicSubspace; retain originals, verify per-pack licensing, use existing t-014/t-015/t-016 licensed import path, recreate engine-specific visual behavior rather than copying Unreal code. Holodeck worker/holodeck-t039-look-c7f201 at 89a59153faa6a4becab6c3229980fbaed6bef05a adds local-only Looks tab with Original/Vivid/Cinema/Monochrome color grades and flat equivalent, finite action tests and rendered screenshot assertion. docs/cinemai-favorites.md records source and priority. Not a cel shader or sky port, no assets imported, physical XR verification/deployment pending. Return ready after green merge.
-    updated: '2026-12-15T22:04:46.308Z'
-    owner: worker
-    claimed_by: holodeck-t039-look-20261215220321376-c7f201
-    claimed_at: '2026-12-15T22:03:21.376Z'
+
+      Holodeck PR #36 merged at 2bb897850af75a3cd50341d8dba29e78632cc8d0; all three latest-head checks passed. Local Looks controls and Cinemai favorites on main. Original color grades only, no Unreal shader port, asset import, physical verification or deployment. Remaining toolbar and asset catalog integration.
+    updated: '2026-12-15T22:31:09.485Z'
 
   - id: t-040
     milestone: m7
