@@ -328,8 +328,8 @@ tasks:
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
-  status: ready
-  updated: '2026-12-15T02:14:18.086Z'
+  status: claimed
+  updated: '2026-12-15T02:55:20.664Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -358,6 +358,9 @@ tasks:
     Owner playtest reports browser capture activity without words. Kind Robots PR #7367 at 92198f084c688a3b014136172a9822442a317d1a adds leased default microphone stream, actual local RMS input level/device label, on-device recognition using the same audio track, speech/audio end and no-match events, interim result preservation, and stale-permission cleanup. No raw audio recording, upload or cloud fallback. Both helper blobs compiled under strict TypeScript; 14 synthetic assertions passed. Fixed outdated Kind Radio manual pagination contract assertion exposed by CI. Full application CI and physical microphone recognition remain unverified.
 
     Kind Robots #7367 merged at 628300acad779ee3731ea2168567512fdae3430a, latest head 80282f7cc91feaad6359b27a5708f78089c07024; all applicable checks passed, optional autofix skipped, prune successful. Password-manager opt-in, automatic complete website catalog traversal and microphone input/recognition diagnostics landed. Physical browser recognition, localhost catalog and full cockpit verification remain outstanding; deployment not verified.
+  owner: worker
+  claimed_by: 20261215T025600Z-serendipity-t026-local-catalog-a31f9b
+  claimed_at: '2026-12-15T02:55:20.664Z'
 - id: t-027
   milestone: m10
   title: Benchmark and integrate local ComfyUI speech generation
