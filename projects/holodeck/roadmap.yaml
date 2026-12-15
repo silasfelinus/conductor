@@ -547,7 +547,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -561,7 +561,9 @@ tasks:
       Holodeck worker/holodeck-t039-toolkit-a9cf26 at 63a63fc0708316e4db3abe2f38bd41c6f279c26a adds local typed toolkit state, private controller-grip tablet with readable canvas-texture UI, other-controller trigger cycles 15/30/45 degree snap turn before room placement, desktop hand/angle controls, tracking/disconnect/session cleanup, unit and emulator tests. No resource catalog, audio generation, clipboard, physical tablet verification or deployment yet. Return ready after green merge for remaining toolkit scope.
 
       Holodeck PR #31 merged at 56490552f5af260b70d489cee991e5c46718e0e8; latest head 63a63fc0708316e4db3abe2f38bd41c6f279c26a passed bootstrap-tests, client-build and GitGuardian. Private grip-summoned tablet, handedness, snap turn and lifecycle tests on main. Remaining resource browser, general equip/switch controls and physical readability/alignment. No deployment or physical test claimed.
-    updated: '2026-12-15T20:54:09.369Z'
+
+      Holodeck worker/holodeck-t039-roomtools-d52ef8 at 491d58c852ba28d81f393b974a0100fe9e138e17 adds private tablet Comfort and Room objects tabs with texture-coordinate hit regions, previous/next, select/clear, current authorized snapshot IDs only, same existing server-validated floor placement, and reset on room revision/leave. Flat selector shares selection state. Added pure state/hit-region tests and browser assertions for snapshot replacement/selection cleanup. No new asset catalog, physical XR tablet hit verification, deployment or independent placement authority. Return ready after green merge for remaining toolkit scope.
+    updated: '2026-12-15T20:56:35.487Z'
     owner: worker
     claimed_by: holodeck-t039-roomtools-20261215205409369-d52ef8
     claimed_at: '2026-12-15T20:54:09.369Z'
