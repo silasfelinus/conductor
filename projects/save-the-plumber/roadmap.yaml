@@ -1404,18 +1404,18 @@ tasks:
   - id: t-073
     milestone: m6
     title: "Gen-2 Crystal Underworks: world integration and acceptance"
-    status: claimed
+    status: review
     depends_on: [t-065, t-066, t-067, t-068, t-069, t-070, t-071, t-072, t-021]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Verify every Crystal Underworks course task and the full connected map; finish hub nodes 6-b Prospector's Cabin, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel.
-      Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition.
-      Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
+    note: |-
+      Verify every Crystal Underworks course task and the full connected map; finish hub nodes 6-b Prospector's Cabin, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel. Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition. Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
+
+      KR d4c5d13a moves the Silica Steps and Prospector's Cabin map nodes so the cabin branch no longer intercepts the Glowpipe road, and the incoming sky warp no longer intercepts entry to Silica Steps. Adds directional regression for every open path departing the World 6 map with normal-only and fully unlocked progress. Geometry simulation confirmed all local edges; actual Maker CI pending. Partial integration only: cabin gameplay/reward persistence and host, connected full-world input replay, sky-2 downspout conflict on the sky map, art and device acceptance remain. Return ready after verified merge.
     claimed_by: plumber-world6-integration-20261215-9a7c2f
     claimed_at: '2026-12-15T23:00:39.877Z'
-    updated: '2026-12-15T23:00:39.877Z'
+    updated: '2026-12-15T23:02:22.692Z'
   - id: t-074
     milestone: m6
     title: "Gen-2 7-1: Neon Tiles"

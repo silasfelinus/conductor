@@ -312,8 +312,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: review
-  updated: '2026-12-15T22:06:48.819Z'
+  status: ready
+  updated: '2026-12-15T23:02:31.158Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -360,9 +360,8 @@ tasks:
     2026-12-14 PT (scheduled Conductor reviewer session focused-johnson-uj7aun): kind_robots#7376 (account-gated local chat and Lenny Bruce-inspired preset) was auto-merged at 2026-12-15T03:51:56Z from head bc4599e7. Its non-required Canonical Serendipity route check was red because the Prettier autofix wrapped a line matched by a source regex. kind_robots#7378 merged at 0872eb7c with all 15 checks completed (14 successful, Prettier autofix skipped), including that route check, and repairs the assertion. Per the PR, this is a partial t-025. General relay conversation, native modes, automatic spoken output for the account-bound chat path and model-specific dedicated GPU reservation remain. Back to ready.
 
     Partial private chat speech on kind_robots worker/serendipity-t025-spoken-chat-a59f at dfda453965776dec043c79a337fbd932f8d79e66. Account/browser and narrator-local explicit device output selection, opt-in completed TextJob receipt automatic delivery, manual replay, reuse existing exclusive playback lease and localService check, pause browser listening before playback, generation/account/maturity/visibility guards, no text resubmission or paid fallback. Existing 2000-character limit retained. Source tests and preference helper cases added; CI and installed speech verification pending. Native mode-specific neural delivery and GPU residency remain. Return t-025 to ready after merge.
-  owner: worker
-  claimed_by: serendipity-t025-20261215220514500-a59f
-  claimed_at: '2026-12-15T22:05:14.500Z'
+
+    KR #7427 merged c5f087c55ae037a520fad156138d9913daba3c8c with all latest-head checks green and branch janitor success. Automatic local device speech landed. Opt-in safe rearm, installed playback, neural/native delivery and model-specific GPU reservation remain.
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
@@ -526,7 +525,7 @@ tasks:
 - id: t-031
   milestone: m10
   title: Natural wake-word pauses, microphone selection and command normalization
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -543,7 +542,7 @@ tasks:
     account/browser-scoped preference, missing-device warning, live track label
     and meter. No silent fallback to Stereo Mix. Synthetic segmented-recognition
     and wrong-device tests, physical follow-up via t-030.
-  updated: '2026-12-15T21:36:38.942Z'
+  updated: '2026-12-15T23:02:17.999Z'
   note: |-
     Partial browser wake fix on kind_robots worker/serendipity-t031-wake-c31e at 993bf898265f2411737603a9b614ec53d6314546: seven-second one-shot wake follow-up, visible armed label, confidence rejection and clear on playback, pause, lease loss or account reset. Added segmented recognition, expiration and consumption cases to the existing contract tests. Theme grammar, native listener parity, explicit input device selection and physical verification remain; return to ready after merge.
 
@@ -554,9 +553,8 @@ tasks:
     KR #7391 merged e9ca0714 (squash of head cc54d171) after all exact-head checks passed, by the scheduled Conductor reviewer. Browser microphone selection with an exact device constraint and fail-closed track check has landed. Remaining: theme grammar normalization, native parity and installed physical-device verification (t-030). Partial t-031, back to ready.
 
     Paired partial theme-command fix: serendipity-voice worker/serendipity-t031-theme-b71d at 4c31792b0e793e00da361600c28114365dfce770 anchors explicit theme grammar, consumes grammatical to/as separators, trims terminal speech punctuation and clarifies missing names; Kind Robots worker/serendipity-t031-theme-registry-b71d at 80d184be41e90cb1b793ef7af8c6fa043bf61a9e resolves against registered DaisyUI/shared theme names, preserving exact custom names and recovering legacy prefix errors only when unambiguous. Seventeen extracted pure-function checks passed; full native and application CI and installed verification remain. Return to ready after both merges for remaining native wake parity and physical playtest evidence.
-  owner: worker
-  claimed_by: serendipity-t031-20261215213502306-b71d
-  claimed_at: '2026-12-15T21:35:02.306Z'
+
+    Voice #55 merged 6705f27a (Windows and Linux CI passed), KR #7426 merged 28401613d0538eca1205edb6e6f287b8b2bb3fb8 with exact-head checks green and janitor success. Spoken theme grammar and registered-name resolution landed. Native parity and installed physical-device verification remain.
 - id: t-032
   milestone: m10
   title: Smart local companion portrait refresh and GPU coexistence
