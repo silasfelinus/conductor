@@ -357,7 +357,7 @@ tasks:
   - id: t-026
     milestone: m7
     title: "Define private media library catalog and authenticated read-only source adapter"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-005]
@@ -375,7 +375,10 @@ tasks:
       Holodeck worker/holodeck-t026-7f91ce cafa087d0dff6d47a69cc5f98facb1ff7a1a1047 implements opt-in HTTPS browser playback sessions with scoped HttpOnly Secure SameSite cookies, short expiration, same-actor renew/revoke, file version pinning and per-chunk reauthorization, native full/range GET and HEAD, bounded streaming, client helper, synthetic API and real browser WAV metadata/seek tests. No real files or deployment. Remaining incremental indexing, maturity-aware policy, Admin configuration and host verification; return ready after green merge.
 
       Holodeck PR #20 merged at 8285aff6acc2661ad57a092ce51d7ba4abeaa223; final head cafa087d0dff6d47a69cc5f98facb1ff7a1a1047 passed all three checks including Chromium native WAV metadata/seek. Browser-native scoped playback delivered. Incremental index, maturity-aware configuration and actual host verification remain. No production deployment or actual library scan.
-    updated: '2026-12-15T04:42:32.843Z'
+    updated: '2026-12-15T04:42:58.730Z'
+    owner: worker
+    claimed_by: holodeck-t026-20261215-3a9df2
+    claimed_at: '2026-12-15T04:42:58.730Z'
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
