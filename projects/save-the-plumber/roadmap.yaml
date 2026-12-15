@@ -1520,7 +1520,7 @@ tasks:
   - id: t-074
     milestone: m6
     title: "Gen-2 7-1: Neon Tiles"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1537,8 +1537,10 @@ tasks:
       KR #7388 merged 71232546 and Conductor #8906 merged 1f504627; green checks. Midpoint and attic landed. Remaining Gear high road, Neon Rush, blink Test, connected timing and art/device.
 
       2026-12-15 PT (scheduled Conductor agent session 20261215T0848Z-t074-gear-53xhoa): kind_robots#7400 merged as 933c7766 (squash auto-merge; required checks green, cabinet-viewport re-run after a runner apt 403). It adds the secret Gear. NEON_HIGH_ROAD over the LANTERN module has three brass steps, 3 rows apart, climbing from the glazed roof to a 7-tile brass high road with tokens. The Gear's brass perch sits 9 tiles across the lantern gap, so a walking jump falls short back to the roof and only a full-speed long jump lands it. The single 7-1 Gear moved off the Gen-1 cloud chamber; that chamber, its rope shaft and its tokens are unchanged. Real-input witnesses in verifyCabinetSavePlumberNeonTiles cover the climb, the walking-jump miss and the running-jump take with zero deaths. The Gears plain-move reachability check passes for 7-1, and the late-gear height average holds at 15.4 vs 12.1. The post-merge maker-contract run fails in verifyCabinetSavePlumberGeodeFilter (21 !== 10 at line 179). That failure reproduces on c5ae1560, before this merge, so it is pre-existing and unrelated; open KR #7394 touches Geode Filter. Remaining: Neon Rush, the blink-timed Test, connected timing, and art/device evidence. Partial; back to ready.
-    updated: '2026-12-15T09:25:00Z'
-    owner: null
+    updated: '2026-12-15T10:46:18Z'
+    owner: worker
+    claimed_by: 20261215T1045Z-t074-rush-106fid
+    claimed_at: '2026-12-15T10:46:18Z'
   - id: t-075
     milestone: m6
     title: "Gen-2 7-2: Chimney Lantern Chase"
