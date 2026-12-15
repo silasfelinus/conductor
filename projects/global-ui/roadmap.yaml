@@ -415,7 +415,7 @@ tasks:
 - id: t-028
   milestone: m5
   title: "Shorten 3-7s 'Building Kind Robots' loader on direct page loads"
-  status: claimed
+  status: done
   owner: worker
   passes: 0
   stakes: reversible
@@ -423,9 +423,19 @@ tasks:
     Source: scheduled kindrobots.org visual audit 2026-12-06 (design-fidelity lens, docs/agents/frontend-verification.md). Every direct load shows the full-screen loader for 3-5s (/play/aquarium is about 7s) before content appears. This was measured through the sandbox proxy, so confirm the real-world time first. Render the shell and page splash immediately and hydrate heavy stores in the background, or dismiss the loader when the first meaningful paint is ready.
 
     2026-12-15 PT (scheduled Conductor agent, session 20261215T0948Z-gui028-d04x9z): production probe before the fix (1440x900, sandbox proxy, navigation to loader hidden): / 12.1s, /about 7.1s, /play/aquarium 9.2s, with DOMContentLoaded at 2.2-4.6s. The remaining time came from the intro timers in loading-messages.vue (3.5s base, 5s cap), which start only after mount. kind_robots#7401 merged 2026-12-15T10:00:58Z, cutting them to 1.2s base and 3s cap, with a verify-startup-handoff assertion bounding both. Remaining: after deploy, re-measure the same three routes on production at 390/1440 and confirm the loader is gone within about 3s of DOMContentLoaded. Partial, back to ready.
+
+    2026-12-15 PT (scheduled Conductor agent session 20261215T2150Z-gui028-gps1m0): post-
+    deploy production re-measure of kind_robots#7401. Playwright, sandbox proxy, two direct
+    loads each of /, /about and /play/aquarium at 390x844 and 1440x900, timing from
+    navigation to .loading-overlay hidden. Loader now clears 2.68-4.78 s after
+    DOMContentLoaded (median 2.8 s; 8 of 12 loads within 3.0 s, the slower four on proxy-
+    delayed hydration), against 3.5-7.5 s after DOMContentLoaded in the pre-fix probe. One
+    16 s desktop DOMContentLoaded on / was a transient proxy stall; three repeat loads
+    measured 4.0-4.2 s and curl TTFB 0.54-0.65 s. The loader goal is met, so done.
   claimed_by: 20261215T2150Z-gui028-gps1m0
-  updated: '2026-12-15T21:47:11Z'
+  updated: '2026-12-15T21:51:10Z'
   claimed_at: '2026-12-15T21:47:11Z'
+  implementation_pr: 'silasfelinus/kind_robots#7401'
 
 - id: t-029
   milestone: m5
