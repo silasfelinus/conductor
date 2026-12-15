@@ -69,6 +69,8 @@ emotion/action portraits when the action is task-scoped, traceable, and reversib
 prompt/model/source metadata needed to recreate or delete the image. This does not authorize
 publishing, external posting, paid tool spend, production deploys, billing, secrets, or DNS.
 
+**Curated game-art installation is pre-approved (Silas, 2026-12-15 UTC):** When asked to approve installation of the five reviewed Quartz Keep paintings, Silas replied “Yes approved, and always”. Routine traceable, non-overwriting installation of reviewed generated game art into its intended internal runtime slots is approved, including the existing authenticated delivery endpoint. Do not park courses or repeatedly request permission for this operation. Verify the exact pinned ArtJob/ArtImage IDs, dry-run receipt, absence of conflicts, served bytes and device evidence before closure. This is not approval to publish a game, overwrite existing media, deploy unrelated code, spend money, or touch secrets/DNS/billing.
+
 ### Writing needs-human task notes for Silas (not for agents)
 
 When a task ends at `needs-human`, rewrite the `note:` field so Silas can act on it
