@@ -425,7 +425,7 @@ tasks:
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-008]
@@ -445,10 +445,9 @@ tasks:
       Holodeck PR #34 merged at 3b79468ef8115bdb945f8b92cd59bcab8d3054b1; latest head 2c2425a30b585c87bf95d1bbc5d3065eee921255 passed all three checks. Owner 2026-12-15 PT explicitly adds watching video together to the next shared-world prototype, alongside presence, voice, music and object interaction. Prioritize actual sustained synchronized video evidence and immersive controls in existing t-028, then cinema surfaces in t-029. No new task, deployment or exposure. Remaining sustained playback and immersive controls.
 
       Holodeck worker/holodeck-t028-video-e6b41c at ccfdc41f487129927ba836add1cf5afa324757aa adds media tab with join/leave/play/pause/enable/mute using existing gated DOM handlers and server authority. CI generates a test-only 20-second moving VP8 WebM and exercises two-client actual video frame decoding, sustained time alignment, pause/seek, opt-in and grant revocation. Added hit-region tests. No new media source or production install. CI pending; physical tablet hit/readability and actual headset video remain unverified. t-029 cinema surface remains separate, no premature done.
-    updated: '2026-12-15T21:19:03.021Z'
-    owner: worker
-    claimed_by: holodeck-t028-video-20261215211739674-e6b41c
-    claimed_at: '2026-12-15T21:17:39.674Z'
+
+      Holodeck PR #35 merged at 637dd7e92a8511b64a7ba74a2f05b8bf3b1658f8; latest head d2dac41bb4fd184563364d72abfe9160e05e738a passed all three checks including two-client synthetic moving-video decode/play/pause/seek and revocation. Media tablet controls on main; actual XR targeting, physical playback, in-headset discovery/host/seek and broader integration remain. No deployment or live personal media access.
+    updated: '2026-12-15T22:03:18.466Z'
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
@@ -556,7 +555,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -574,7 +573,10 @@ tasks:
       Holodeck worker/holodeck-t039-roomtools-d52ef8 at 491d58c852ba28d81f393b974a0100fe9e138e17 adds private tablet Comfort and Room objects tabs with texture-coordinate hit regions, previous/next, select/clear, current authorized snapshot IDs only, same existing server-validated floor placement, and reset on room revision/leave. Flat selector shares selection state. Added pure state/hit-region tests and browser assertions for snapshot replacement/selection cleanup. No new asset catalog, physical XR tablet hit verification, deployment or independent placement authority. Return ready after green merge for remaining toolkit scope.
 
       Holodeck #33 merged 3fcb1943 after bootstrap-tests, client-build and GitGuardian passed at 491d58c8. Tablet room-object selection delivered; catalog gallery, general tools and physical verification remain.
-    updated: '2026-12-15T21:09:46.290Z'
+    updated: '2026-12-15T22:03:21.376Z'
+    owner: worker
+    claimed_by: holodeck-t039-look-20261215220321376-c7f201
+    claimed_at: '2026-12-15T22:03:21.376Z'
 
   - id: t-040
     milestone: m7
