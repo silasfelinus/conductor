@@ -1360,7 +1360,7 @@ tasks:
   - id: t-070
     milestone: m6
     title: "Gen-2 6-f: Quartz Keep"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1410,17 +1410,14 @@ tasks:
       and device evidence. Partial, back to ready.
 
       Reviewed all five original Quartz Keep paintings at full size and prepared opt-in wiring and cabinet checks. Two connected clears at 154.13 s, 0 deaths. Browser fixture verified all five at 390, 768 and 1440 px. Pending PR verification, installed art receipts and installed cabinet verification.
-    updated: '2026-12-14T20:56:44Z'
-    owner: worker
-    implementation_pr: 'silasfelinus/kind_robots#7353'
-    claimed_by: 20261214T205308Z-plumber-quartz-f6138
-    claimed_at: '2026-12-14T20:53:03Z'
+
+      #7359 merged ea91952e; 23 latest-head checks successful/skipped. Connected 154.13 s clears and painted fixture pass; remaining installed original asset SHA and installed cabinet verification.
+    updated: '2026-12-14T23:53:03.637Z'
   - id: t-071
     milestone: m6
     title: "Gen-2 6-4: The Long Drop"
     status: review
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
@@ -1445,16 +1442,19 @@ tasks:
       checks remain.
 
       Long Drop raised windward shelf (ordinary route misses the Gear; glider route reaches it), Falling Up sealed ceiling gravity reversal and Pearl, registry and input witnesses at 08dda659. Remaining final mimic Test, connected timing, art/device acceptance. CI pending; partial delivery only.
-    updated: '2026-12-14T22:37:12Z'
-    implementation_pr: 'silasfelinus/kind_robots#7355'
-    claimed_by: 20261214T223352Z-plumber-t071-3eaf62071
-    claimed_at: '2026-12-14T22:33:52Z'
+
+      #7362 merged 0325aff6; 18 latest-head checks successful/skipped. Glider-only Gear and Falling Up witnesses delivered; final mimic Test, connected timing and art/device remain.
+
+      Kind Robots 8183191a adds an 80-column final descent: upper glide deck, lower three-mimic field and shared finish. Extends connected map-input tests to distinguish ordinary drop versus glide and require both to return to the map. Partial pending CI, measured timing acceptance, original art delivery and installed device checks. No local execution claimed.
+    updated: '2026-12-15T00:26:05.558Z'
+    owner: worker
+    claimed_by: 20261215T002437747Z-plumber-t071-b19c
+    claimed_at: '2026-12-15T00:24:37.747Z'
   - id: t-072
     milestone: m6
     title: "Gen-2 6-castle: The Geode Filter"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
@@ -1468,10 +1468,9 @@ tasks:
       Course, boss, Prism Split, replays, installation and device checks remain.
 
       Geode Filter extended castle approach, filter-bed checkpoint, sealed prism alcove and escalating Prism Mole dig/tell cadence plus four final shockwave lanes; layout and real-frame phase witnesses at 084954e6. Remaining Prism Split, connected clear/secret/respawn/timing, art/device acceptance. CI pending; partial delivery only.
-    updated: '2026-12-14T22:37:12Z'
-    claimed_by: 20261214T223352Z-plumber-t072-3eaf62072
-    claimed_at: '2026-12-14T22:33:52Z'
-    implementation_pr: 'silasfelinus/conductor#8882'
+
+      Kind Robots #7363 merged as 0c6294bb, all 19 latest-head checks successful or skipped. Castle approach, prism alcove and escalating Prism Mole shipped. Prism Split, connected clear/secret/respawn/timing and art/device acceptance remain.
+    updated: '2026-12-15T00:24:37.747Z'
   - id: t-073
     milestone: m6
     title: "Gen-2 Crystal Underworks: world integration and acceptance"
@@ -1487,9 +1486,8 @@ tasks:
   - id: t-074
     milestone: m6
     title: "Gen-2 7-1: Neon Tiles"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
@@ -1497,15 +1495,14 @@ tasks:
       HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 
       First Neon Tiles gameplay slice committed at kind_robots 1caa167e on worker/save-the-plumber-t074-neon-8d2e1c6a: retain Gen-1 spine, extend by six 40-column glazed rooftop modules, use shared momentum physics and pulse bridge collision with readable neon letter signs, add input witnesses for lit/dark support, momentum and complete extension. CI pending. Full connected timing, noodle-stand midpoint, attic/alternate Gear route, Neon Rush and authored Test, art installation and device evidence remain. Partial only.
-    updated: '2026-12-14T21:31:30Z'
-    claimed_by: 20261214T212915Z-plumber-t074-8d2e1c6a
-    claimed_at: '2026-12-14T21:29:15Z'
+
+      #7360 merged 685eea1c; 20 latest-head checks successful/skipped. Rooftop momentum and blink platforms delivered; midpoint, attic/Gear, Neon Rush, timing and art/device remain.
+    updated: '2026-12-14T23:53:03.637Z'
   - id: t-075
     milestone: m6
     title: "Gen-2 7-2: Chimney Lantern Chase"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
@@ -1513,29 +1510,25 @@ tasks:
       HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 
       Chimney Lantern Chase gameplay slice d79d0b5c on worker/plumber-t075-chimney-3eaf62: six ascending roofs, rising soot hazard, bell checkpoint with respite, faster final rise, ordinary-input climb and idle-death witnesses. Retains earlier Rose rails. CI pending; connected clear/timing, lantern Wildwater, flue/Gear route, art and device acceptance remain.
-    updated: '2026-12-14T22:38:59Z'
-    claimed_by: 20261214T223352Z-plumber-t075-3eaf62075
-    claimed_at: '2026-12-14T22:33:52Z'
+
+      #7364 merged d6d41fa6; 20 latest-head checks successful/skipped. Rising soot and bell respite delivered; flue/Gear, Lanterns Fly, connected timing and art/device remain.
+    updated: '2026-12-14T23:53:03.637Z'
   - id: t-076
     milestone: m6
     title: "Gen-2 7-3: Midnight Plumbing Bazaar"
-    status: ready
+    status: review
     depends_on: [t-002, t-011, t-020]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 7-3; extend Gen-1 spine 7-3 without confusing it with node ID 7-3.
-      7-3 Midnight Plumbing Bazaar (level, Gen-1 7-3, 5 min). Three-way trade: at the pennant, three vendors each sell a route. The high road costs her current power, the middle road costs Gurgle (he waits at the node), and the low road costs a heart. Secret (⇢ sky-5): refuse all three. A fourth route through the drain grate under the stalls leads to the Bypass Valve on the water tower. Sub: each route is its own room chain. Gear: on the middle route. Wildwater, "Market Folds Up": the stalls fold into one tall tower. Test: whichever route she chose, each ends in its own beat.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 7-3; extend Gen-1 spine 7-3 without confusing it with node ID 7-3. 7-3 Midnight Plumbing Bazaar (level, Gen-1 7-3, 5 min). Three-way trade: at the pennant, three vendors each sell a route. The high road costs her current power, the middle road costs Gurgle (he waits at the node), and the low road costs a heart. Secret (⇢ sky-5): refuse all three. A fourth route through the drain grate under the stalls leads to the Bypass Valve on the water tower. Sub: each route is its own room chain. Gear: on the middle route. Wildwater, "Market Folds Up": the stalls fold into one tall tower. Test: whichever route she chose, each ends in its own beat. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-    updated: '''2026-12-11T12:30:00Z'''
+      Kind Robots 98733f57 adds the separate drain grate and sealed water tower with four ascending decks, relocates the Bypass Valve from the existing Gear room, retains the normal route, and adds two-heroine localized real-input secret witnesses to maker CI. Partial only: vendor choices and costs, middle-route Gear and all room chains, Market Folds Up, connected timing, art and device acceptance remain. No local execution claimed.
+    updated: '2026-12-14T23:55:24.258Z'
+    claimed_by: 20261214T235318651Z-plumber-t076-f9c82b
+    claimed_at: '2026-12-14T23:53:18.651Z'
   - id: t-077
     milestone: m6
     title: "Gen-2 7-h: The Paper Lantern Teahouse"

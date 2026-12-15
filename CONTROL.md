@@ -77,6 +77,7 @@ product-types.yaml (pitch instead); when unsure, do less and escalate to needs-h
 
 **Verified (intent audit, 2026-12-13 PT):** The private `silasfelinus/holodeck` repository exists (created 2026-12-13T04:19Z). Its bootstrap PR #1 and the t-001/t-003/t-012 PRs #2–#7 have merged, so the "not yet verified" condition above is met. This note adds no new scope or authorization.
 
+**Follow-up (Silas, 2026-12-14 PT):** Approves using Eidoverse as the underlying world/physics/networking layer, with Kind Robots/Holodeck owning creative identity, lore, assets, interaction rules, authorization and agent intent. Evaluate a pinned `anima-research/eidoverse-worlds` integration and its `eidoverse-video` dependency behind an adapter; retain the existing Babylon/WebXR client as a known fallback until Quest 2 compatibility and secure identity/room semantics are proven. Review AGPL-3.0 obligations, CC0 protocol and per-asset licenses before incorporating upstream code/assets; no automatic public release or new account. Build unattended repository-to-ArtJob-to-Ferngrotto-to-Alexandria-to-Kind Robots catalog delivery, using existing lease/relay/downloader and headless ComfyUI/Blender. The front-end smoke test and manual GPU benchmark are not prerequisites for engineering the automated path; collect actual benchmark evidence through that path. No manual per-job commands, second queue, secret changes or production deployment implied. See t-025 and t-013.
 
 ### daily-dream-studio  (software)
 

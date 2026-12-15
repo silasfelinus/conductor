@@ -50,19 +50,11 @@ Initial private playtest adds travel between two authorized Dream-backed rooms, 
 ## Exit criteria
 A private, usable playtest candidate: users join the same persistent room from VR and non-VR, see each other, talk to humans and existing AI characters, and return to the same world after reconnect/restart. Admin can edit location-backed rooms and generate/manage reusable 3D assets through ArtJobs. A spoken request can create an attributable Todo and later applied scene update; supported live commands modify the shared scene coherently with rollback and queued new assets. Test isolation, permissions, safe fallbacks, comfort, network failure and GPU coexistence. No arbitrary LLM execution, no destructive mutations outside room scope, no automatic paid fallback.
 
+## Owner-approved Eidoverse boundary and unattended delivery (2026-12-14 PT)
 
-## Headless asset production direction (2026-12-14 PT)
+Use [Eidoverse Worlds](https://github.com/anima-research/eidoverse-worlds) and its [video engine](https://github.com/SkyeShark/eidoverse-video) as candidates for the underlying spatial machinery: deterministic simulation, ordered world changes, live presence and secure transport. Holodeck remains our creative runtime/integration surface; Kind Robots owns canon, resources, user identity, access and interaction policy, and explicit director intent. The upstream engine advertises a hash-chained world log and separate presence plane; portable identity is not yet implemented. Keep one authority per mutation and do not give upstream direct access to Kind Robots credentials or database. Pin revisions, validate replay and permission failures, and retain the existing Babylon/WebXR path until Quest 2 compatibility is measured. Upstream engine code is AGPL-3.0; the protocol spec is CC0. Audit source-disclosure obligations and individual asset rights before incorporation, distribution or deployment; no new public release authorized. See roadmap t-025.
 
-Owner directs automatic end-to-end asset construction without a manual ComfyUI
-frontend test. The native local Hunyuan3D MV Turbo and v2.1 checkpoints and mesh
-nodes are registered on Ferngrotto; Blender portable on E: exports GLB, and the
-Alexandria share passed the interactive atomic storage probe. Implement the
-ArtJob queue and Blender validation paths now, in parallel with actual measured
-benchmarking. Use existing priority/lease/recovery; do not interrupt normal art,
-open a second scheduler, or invoke paid provider nodes. Generate, bake and
-validate on D:, transfer completed files with read-back digest verification to
-private Alexandria storage. Actual benchmark evidence remains required before
-final readiness, not a prerequisite to coding the automation.
+The asset pipeline is independent of the renderer. A data-only, agent-authored repository request should be picked up by the existing authenticated Kind Robots ArtJob submission mechanism, leased by the existing relay, resolved to a validated local ComfyUI graph, executed headlessly on Ferngrotto D:, processed with headless Blender, inspected and hashed before transfer to Alexandria's configured private Kind Robots asset tree. Register versioned metadata and provenance through the existing authorized catalog APIs only after verified readback. Repeated requests, retries and restarts must be idempotent; failed validation leaves no approved catalog record. Keep candidate/approved states distinct. No per-job GUI, manual PowerShell or second GPU scheduler; no arbitrary code in job manifests. Use the same leased path for actual benchmark receipts so the benchmark does not gate construction of its own runner. The physical GPU, service-account storage and live end-to-end receipts remain to be verified; do not infer them from the interactive SMB and Blender smoke checks. See t-012 through t-016.
 
 Initial hub concept: the Nexus Port, a modular interdimensional transit station
 with authorized Dream portals and initially empty character spaces; the Infinite

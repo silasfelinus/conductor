@@ -223,12 +223,18 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: ready
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-001]
-    note: >-
-      New compatible 3D job type, priority/lease/retry/cancel, worker adapter, progress and completion receipts, local downloader and immutable output validation; preserve current image/audio jobs and arbitration. Owner direction 2026-12-14 PT: implement the headless end-to-end queue without waiting for a manual ComfyUI test. Use the verified native local node/checkpoint inventory and provider contract; real benchmark measurements remain t-012, not a coding prerequisite.
+    note: |-
+      New compatible 3D job type, priority/lease/retry/cancel, worker adapter, progress and completion receipts, local downloader and immutable output validation; preserve current image/audio jobs and arbitration. Owner 2026-12-14: build the unattended benchmark-capable path now, using merged Holodeck #16 geometry graph preparation; final benchmark/quality/provider approval in t-012 remains required for production assets, not for implementing the leased runner. Repository manifests are data-only, validated by trusted code; route through existing ArtJob submission, authenticated relay, local staging, digest-verified Alexandria transfer and authorized catalog registration with durable receipts, no manual GUI or per-job shell.
+
+      Partial implementation at Kind Robots worker/holodeck-t013-3d71ac b50bb4e41009349899fa11e5165e59e4e9cd8c7a: reserve versioned mesh-3d request (positive existing ArtImage ID, fixed model profile, seed), fail closed for legacy claimers and image-only enqueue/success completion, tests of payload/capability and legacy media. No production mesh enqueue enabled yet. Remaining dedicated authorized submission, relay and lease wiring, digest-verified transfer and catalog completion. Return ready after green merge.
+    owner: worker
+    claimed_by: holodeck-t013-20261215-3d71ac
+    claimed_at: '2026-12-15T00:10:53Z'
+    updated: '2026-12-15T00:11:34Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
@@ -316,7 +322,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-021, t-016, t-012]
+    depends_on: [t-021, t-016, t-012, t-025]
     note: >-
       Desktop/mobile browser and XR emulator tests, multiplayer soak, Quest 2 frame and memory budgets, mixed LLM/art/3D load and degradation; physical two-headset testing if available, otherwise explicit checklist and evidence gap. Final readiness retains actual t-012 benchmark evidence; do not equate implementation with measured performance.
   - id: t-024
@@ -328,3 +334,12 @@ tasks:
     depends_on: [t-022, t-023]
     note: >-
       Document setup, service startup/recovery, secure LAN access, authorized asset paths, user instructions and two Quest 2 plus desktop scenario with two Dream destinations, save/load/restore, instant sky or moon edit and menu-driven asynchronous asset request; automated end-to-end receipts and known limitations. No publication, live deployment or nonblocking human verdict task.
+  - id: t-025
+    milestone: m1
+    title: "Integrate and validate Eidoverse as a replaceable world runtime"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-005]
+    note: >-
+      Owner-approved 2026-12-14 architecture split: Kind Robots/Holodeck owns Dream canon, interaction policy, permissions and agent commands; Eidoverse supplies deterministic physics, presence, world log and transport where verified. Audit pinned upstream eidoverse-worlds/video, AGPL obligations and individual asset rights; use CC0 protocol or separately hosted integration where appropriate, no copying or deployment before licensing/security checks. Implement narrow adapter with one authoritative mutation path, authenticated scoped KR identity, replay/reconnect and rejection tests; preserve existing Babylon/WebXR path until measured desktop and Quest 2-compatible WebXR proof. No requirement for human verdict to begin adapter work; physical headset evidence remains explicit. No new account, paid services or public release.
