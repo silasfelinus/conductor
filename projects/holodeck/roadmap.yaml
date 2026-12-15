@@ -205,7 +205,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -237,10 +237,9 @@ tasks:
       Holodeck PR #27 merged at bb3457e53538ffeb727075299384854bab97f6bb; after two browser reconnect timeouts on old base, merged current main into branch non-force with three-file benchmark-only diff preserved. Final head 5badee715733405e27f869f5504cb5f6c1df22e6 passed all three checks. Reproducible 18-run benchmark planner on main. Actual leased GPU runs, quality/speed/VRAM comparison and license evidence remain; no inference or deployment.
 
       Owner explicitly approves Mushroom Throne as first vertical slice. Conductor worker/holodeck-t012-mushroom-3af85b at bdab6cfc922cd0467c8c2fb7ee34768a08aedc75 adds one private Krea2 auto-submit ledger projects/holodeck/art/MUSHROOM-THRONE-PILOT.yaml, seed 93723, priority 20, 1024 square, isolated coherent prop. Mesh pilot stable key holodeck:pilot:mushroom-throne:v1, MV Turbo, seed 93723, target 10000 triangles. After green merge verify actual reference ArtJob and ArtImage receipt; return t-012 ready for real GPU runs. No mesh submission, inference or delivery claimed. t-013 still requires actual relay transport, recovery and completion before mesh admission.
-    updated: '2026-12-15T08:15:30.718Z'
-    owner: worker
-    claimed_by: holodeck-t012-20261215T0818Z-mushroom-3af85b
-    claimed_at: '2026-12-15T08:14:41.501Z'
+
+      Conductor PR #8915 merged at 08a581745c5ed564c74555f0e3b146b13f753694; all 17 latest-head checks successful. Canonical pilot ledger records Krea2 ArtJob 83859 PENDING and no ArtImage ID. Reference enqueue proven, not mesh inference. Return ready for actual leased benchmark after t-013 supports live dispatch and delivery. No production or GPU completion claimed.
+    updated: '2026-12-15T20:41:40.710Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
