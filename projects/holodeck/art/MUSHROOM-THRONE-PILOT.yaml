@@ -1,0 +1,41 @@
+# Owner-approved first end-to-end mesh pilot (t-012/t-013).
+# This is the Krea2 source image only. Its DONE ArtImage ID becomes the
+# referenceArtImageId for the separate versioned mesh-3d ArtJob.
+# Mesh profile mv-turbo; seed 93723; stable request key
+# holodeck:pilot:mushroom-throne:v1. Target GLB <= 10000 triangles.
+# Preserve actual ArtJob and ArtImage receipts; never mark a mesh DONE
+# just because its 2D reference is DONE.
+round: holodeck-mushroom-throne-pilot
+project_slug: holodeck
+designer: Holodeck
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 20
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: mushroom-throne-reference
+  lane: krea2
+  entity: illustration
+  title: Holodeck - Mushroom Throne mesh reference
+  size: 1024x1024
+  seed: 93723
+  prompt_prose: >-
+    A single freestanding fantasy mushroom armchair, a sculpted broad purple
+    mushroom cap forming the curved chair back, six rounded turquoise spots
+    on the cap, two thick rounded purple armrests, an oversized deep red
+    velvet seat cushion, and a wide sturdy ivory mushroom stem forming the
+    pedestal base. The full chair is shown centered in three-quarter front
+    view, at a slightly elevated camera angle that clearly reveals the seat,
+    both armrests and pedestal. Smooth solid surfaces, simple continuous
+    geometry, clear silhouette, physically plausible furniture proportions,
+    softly rounded edges, matte fabric and painted wood, evenly lit studio
+    product photography, uniform pale gray background, generous empty margin
+    on every side, soft subtle contact shadow.
+  jobs: {}
+  art: {}
