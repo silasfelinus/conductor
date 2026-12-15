@@ -250,7 +250,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-012, t-013]
+    depends_on: [t-013]
     note: >-
       Headless GLB conversion and inspection, safe imports, units/pivot/UV/materials, texture and geometry budgets, LOD/collision and optional rigging; validate malicious/malformed inputs, store locally.
   - id: t-016
@@ -322,9 +322,9 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-021, t-016, t-025]
+    depends_on: [t-021, t-016, t-012, t-025]
     note: >-
-      Desktop/mobile browser and XR emulator tests, multiplayer soak, Quest 2 frame and memory budgets, mixed LLM/art/3D load and degradation; physical two-headset testing if available, otherwise explicit checklist and evidence gap.
+      Desktop/mobile browser and XR emulator tests, multiplayer soak, Quest 2 frame and memory budgets, mixed LLM/art/3D load and degradation; physical two-headset testing if available, otherwise explicit checklist and evidence gap. Final readiness retains actual t-012 benchmark evidence; do not equate implementation with measured performance.
   - id: t-024
     milestone: m6
     title: "Prepare private Holodeck playtest handoff"
