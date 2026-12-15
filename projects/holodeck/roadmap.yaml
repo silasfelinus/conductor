@@ -549,7 +549,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -559,7 +559,9 @@ tasks:
       Owner confirmed physical Quest immersive VR through trusted HTTPS at holodeck.kindrobots.org; requests visible hands and continued build. Holodeck worker/holodeck-t039-hands-b7e412 at cf74ec63df3bcd848289de45b9f54d7ec2d5c601 adds original low-poly controller-driven local glove meshes, grip pose availability checks, unpickable noncolliding visuals and removal/session cleanup; browser smoke asserts two hands on entry and zero after exit/re-entry. No finger tracking, model import, tablet, production deployment or new physical test claimed. Return ready after green merge for remaining toolkit scope.
 
       Holodeck PR #30 merged at 443a60bbbbd8a57ab09d66ef0e53d7695e368fb9; latest head cf74ec63df3bcd848289de45b9f54d7ec2d5c601 passed client-build, bootstrap-tests and GitGuardian. Original local tracked glove meshes and Quest emulator entry/exit coverage on main. Remaining tablet, tool registry, input/comfort settings, imported rigged hand models and physical alignment. No deployment or physical verification of new hands claimed.
-    updated: '2026-12-15T11:44:21.091Z'
+
+      Holodeck worker/holodeck-t039-toolkit-a9cf26 at 63a63fc0708316e4db3abe2f38bd41c6f279c26a adds local typed toolkit state, private controller-grip tablet with readable canvas-texture UI, other-controller trigger cycles 15/30/45 degree snap turn before room placement, desktop hand/angle controls, tracking/disconnect/session cleanup, unit and emulator tests. No resource catalog, audio generation, clipboard, physical tablet verification or deployment yet. Return ready after green merge for remaining toolkit scope.
+    updated: '2026-12-15T11:45:41.251Z'
     owner: worker
     claimed_by: holodeck-t039-toolkit-20261215114421091-a9cf26
     claimed_at: '2026-12-15T11:44:21.091Z'
