@@ -23,19 +23,19 @@ milestones:
     status: not-started
   - id: m2
     title: "WORLD — persistent shared rooms and presence"
-    weight: 17
+    weight: 15
     status: not-started
   - id: m3
     title: "SOCIAL — avatars, voice and local intelligence"
-    weight: 15
+    weight: 13
     status: not-started
   - id: m4
     title: "ASSETS — reusable local 3D generation"
-    weight: 18
+    weight: 16
     status: not-started
   - id: m5
     title: "DIRECTOR — authored and evolving worlds"
-    weight: 20
+    weight: 17
     status: not-started
   - id: m6
     title: "READINESS — security, comfort and playtest handoff"
@@ -43,6 +43,10 @@ milestones:
     status: not-started
   - id: m7
     title: "MEDIA — private library playback and shared viewings"
+    weight: 9
+    status: not-started
+  - id: m8
+    title: "CUBE WORLD — arcade combat, time trials and rhythm workouts"
     weight: 10
     status: not-started
 tasks:
@@ -337,7 +341,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-021, t-009, t-014, t-031]
+    depends_on: [t-021, t-009, t-014, t-031, t-038]
     note: >-
       Adversarial cross-room access, role loss, prompt injection, malicious asset paths, moderation/mute, microphone consent, reconnect/restart, queue interruption, data-preserving rollback.
   - id: t-023
@@ -346,7 +350,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-021, t-016, t-012, t-025, t-031]
+    depends_on: [t-021, t-016, t-012, t-025, t-031, t-038]
     note: >-
       Desktop/mobile browser and XR emulator tests, multiplayer soak, Quest 2 frame and memory budgets, mixed LLM/art/3D load and degradation; physical two-headset testing if available, otherwise explicit checklist and evidence gap. Final readiness retains actual t-012 benchmark evidence; do not equate implementation with measured performance.
   - id: t-024
@@ -469,3 +473,49 @@ tasks:
     depends_on: [t-005, t-007]
     note: >-
       Add Art Sorter (Butterfly Gallery) to the authorized Holodeck room/destination options. Reuse Kind Robots /butterfly-gallery presentation, artwork, room animation, frame/pile, rating and preset bins, drag/click and shortcut interactions, view settings, filters, batches, collections, folder moves and reversible trash/quarantine/restore. Reuse the canonical Butterfly Gallery components, Pinia stores, feed/action adapters and existing Admin art-archive APIs; no second archive, duplicate curation state or new filesystem access. Prefer the actual existing surface in a private authenticated room panel or equivalent shared component, preserving the flat UI and adapting controls for desktop, touch and XR. Validate actual origin, session and embed policy; never pass credentials through URLs, room state, renderer or messages, weaken framing/auth/CSP globally, or expose private/mature archive art, metadata or actions to non-admins, room guests or shared media. Each action remains authorized by Kind Robots; no automatic/bulk destructive operation or permanent delete. Use fixture-based parity tests, non-admin denial, session revocation and room exit cleanup, touch/controller input and XR emulator evidence; physical Quest 2 verification stays in final playtest. Include in t-031 readiness; no production mutation or deployment.
+
+  - id: t-034
+    milestone: m8
+    title: "Build Cube World arena, game launcher and workout interaction foundation"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005, t-007]
+    note: >-
+      Add Cube World as an authorized destination with a satirical televised cube-carnage arena, announcer/studio overlays and mode selector for blaster, time attack and rhythm. Everything is cubic: procedural original geometry, targets, audience, arena props, drone cameras and neon voxel fragments, with bounded reusable effects and high readability. Reuse existing runtime and identity; portable deterministic game session rules independent of renderer. Desktop mouse/keyboard and touch practice plus Quest controller input, adjustable standing/seated reach and target height, hand dominance, stationary play, optional dodge/squat targets, safe pause/exit and rest prompts, no compulsory physical stepping or artificial locomotion during play. Reduce flash, splatter, particles and intensity on demand; no unverified calorie estimates. Synthetic input tests and frame/resource budgets.
+  - id: t-035
+    milestone: m8
+    title: "Deliver Cube Carnage blaster combat and wave progression"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-034]
+    note: >-
+      Dual fictional energy blasters, flying cube enemies in varied scales and patterns (swarm, zigzag, orbit, armored, splitting, rush and ranged projectile patterns), readable attack telegraphs, waves, combos, accuracy and escalating difficulty, modular giant cube boss and satirical announcer. Seeded spawn schedules and bounded fixed-step simulation, pooling and responsive hits; capped projectile and particle counts. Distinct relaxed/endurance and competitive rulesets, adjustable target reach, seated/standing alternatives, optional dodges, no forced locomotion or extreme reach. Cartoon cubic fragments and adjustable stylized splatter, no realistic gore. Local feedback, pause/resume, restart, score summary and synthetic controller/desktop tests.
+  - id: t-036
+    milestone: m8
+    title: "Implement Splatter Sprint time attack and verified leaderboards"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-034, t-035]
+    note: >-
+      Seeded replayable fixed-duration or course-clear challenges, timer, accuracy, combo and completion scoring, personal bests and ranked leaderboard by challenge seed, duration, ruleset version, difficulty, device/input mode and assists. Server-issued run identity, bounded input/event receipt, authoritative timing and deterministic validation/replay, reject forged, duplicate, impossible or stale submissions, no claim of cheat-proof VR tracking. Use existing Kind Robots authenticated persistence or a reviewed adapter with stable user identity; no second account system, no client-only trusted scores. Practice/modded runs remain unranked, leaderboard opt-in within authorized users, no public data publication. Version rules and test tie-breaking, retries, authorization, score tampering, network loss and replay parity.
+  - id: t-037
+    milestone: m8
+    title: "Deliver Beat Breaker rhythm workouts from authorized local songs"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-034, t-026, t-027]
+    note: >-
+      Original dual-blade directional rhythm cube play inspired by rhythm action games, using authorized local music catalog (including /mnt/user/pc/music) and native private playback. Analyze supported audio locally with bounded CPU/offline work: onset/tempo/beat confidence, sections and rhythmic accents; allow manual tempo/offset correction and chart preview if detection is weak. Deterministically generate and cache versioned safe-reach beatmaps by opaque authorized item/file fingerprint, analyzer version, seed and difficulty; no copyrighted music or derived private metadata in Git or public redistribution, no arbitrary paths or second GPU queue. Multiple difficulties, approachable workout and advanced patterns, optional obstacles/dodges, seated and standing reach limits, left/right handed controls, calibrated audio/visual/controller timing, pause and seek/restart alignment. Audio-clock scheduling, score windows, combo and accuracy, personal bests; shared challenge rankings only where track access, exact chart and rules/input/assist identity match; unsupported audio fails clearly, no automatic upload to external service. Synthetic original audio fixtures, latency/drift and chart playability tests.
+  - id: t-038
+    milestone: m8
+    title: "Verify Cube World workout playtest readiness and performance"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-035, t-036, t-037]
+    note: >-
+      Private playtest candidate with all three modes, timed workout/session summary (duration, hits, accuracy, streaks and optional rest, not medical or calorie claims), adjustable accessibility and effects, fast pause/exit, standing/seated reach calibration and clear-space instructions. Test seeded simulations, hit detection, replay and leaderboard abuse resistance, music authorization/revocation, timing/offset, low-confidence beat detection, desktop/mobile and XR emulator, bounded resource use alongside Holodeck voice and media. Record real Quest 2 controller, comfort, frame-time and host music evidence gaps; no invented physical test, no medical claims or human verdict task, no public deployment.
