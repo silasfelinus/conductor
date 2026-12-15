@@ -122,3 +122,31 @@ Use bounded prefetch and decoded texture budgets, and preserve occupied
 wings in multiuser rooms. Include this room in media readiness and synthetic
 desktop/mobile/XR tests. Actual library and physical headset verification
 remain separate. See t-032.
+
+### Art Sorter / Butterfly Gallery (owner follow-up, 2026-12-14 PT)
+
+Offer an Art Sorter destination that manifests the existing Kind Robots
+`/butterfly-gallery` experience rather than inventing a new game. Preserve
+its warehouse/runway scene, artwork and animations, image pile and display
+frame, preset/rating bins, collections, folder picker, filtering, batch
+controls, view settings, and reversible quarantine/restore. Use the actual
+existing surface or extracted shared components wherever possible; the flat
+experience remains available and touch/XR controllers map to the same
+intent (point, select, drag/drop or click). No duplicated archive, sorting
+rules, preferences or backend. The authoritative data and actions stay in
+Kind Robots: `pages/butterfly-gallery.vue`, `stores/butterflyGalleryStore.ts`,
+`components/art/ButterflyGallery*`, and the existing art-archive feed and
+action adapters, including Admin archive APIs. Preserve current source
+limitations rather than falsely claiming fixture-only actions persist.
+
+The existing page explicitly requires Admin access because the archive
+includes private and mature art. Therefore this room is a private personal
+activity, never a shared slideshow or a grant of access to other room
+occupants. Authorization and each mutation remain on the Kind Robots side;
+never relay tokens or archive contents through the world log, Eidoverse,
+room presence, or shared media. Reuse a trusted authenticated surface with
+verified origin and embedding policy; if that cannot be safely embedded,
+retain the full source surface via a trusted transition while building the
+private XR presentation. No new raw path access or permanent delete.
+Verify parity and denied/revoked access using synthetic fixtures, with no
+live archive changes, and include in t-031 playtest readiness. See t-033.
