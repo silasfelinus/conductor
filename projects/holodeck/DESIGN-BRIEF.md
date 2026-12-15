@@ -60,3 +60,65 @@ Initial hub concept: the Nexus Port, a modular interdimensional transit station
 with authorized Dream portals and initially empty character spaces; the Infinite
 Archive, a multilevel doors-and-stairs destination, can reuse the same travel
 contract. Populate with existing characters as embodied assets become available.
+
+## Owner-requested in-world media (2026-12-14 PT)
+
+Holodeck includes a music player backed by Alexandria's `/mnt/user/pc/music`,
+and private/shared audio, ordinary video, image galleries and 3D/VR video from
+`/mnt/user/pc`, `/mnt/user/personal` and Admin-configured custom directories.
+Use a single media capability independent of world renderer: room cinema
+screens, listening lounges and galleries are presentation surfaces, not new
+media servers. Music can be personal or room ambience, with local volume,
+mute and voice ducking. Users explicitly join a shared viewing; a host
+controls shared play/pause/seek and other authorized controls. Keep independent
+viewing available. Each headset chooses its own gaze for immersive video.
+
+Architecture decision: use server-owned read-only root configuration and opaque
+catalog IDs, never raw paths or arbitrary URLs from clients. The broad personal
+and pc roots are requested defaults, not permission to scan or serve every file.
+Filter supported media, deny hidden/config/secret files, enforce canonical
+containment and reject symlink escapes; overlapping roots must not escalate
+access. Require item-level and recipient authorization, maturity filtering,
+explicit share consent and revocation. A room invitation does not grant any
+filesystem permissions. Private by default; no public distribution or sharing
+without rights. No new services/accounts or changed host mounts implied.
+
+Prefer direct playback with authenticated range requests and client capability
+checks; use optional existing metadata services or bounded local transcoding
+only when required. Avoid unarbitrated GPU transcoding. Share authoritative
+playback state (item, timestamp, offset, revision, controls), not bytes over the
+presence channel. Rejoin with current time, correct drift, handle buffering and
+host transfer, and close access on revocation. Offer conventional flat screens,
+photo galleries, 180/360 mono and stereoscopic VR projection, SBS/top-bottom
+selection and flat fallback. Quest 2 actual codecs, resolution and performance
+remain to be measured. No automatic autoplay, live exposure or deployment.
+
+Roadmap m7/t-026–t-031 runs independently of the 3D-generation chain; t-031
+is required by final security/performance verification. First private playtest
+includes local music, a shared video/gallery and immersive media with synthetic
+fixtures; actual authorized library access and headset compatibility require
+verified host evidence. No media files or metadata from personal directories
+belong in Git.
+
+### Endless Gallery (owner follow-up, 2026-12-14 PT)
+
+A dedicated room type, not merely a slideshow: walk through a pseudo-endless
+series of art-gallery wings filled from selected authorized image foldersets.
+The rooms and arrangements can vary by seed, while a bounded rolling window
+preloads upcoming wings and safely recycles unoccupied old wings. No forced
+teleportation and no unbounded textures or scene geometry.
+
+Offer saved foldersets with one or more folders and optional recursive scope,
+shuffle without repeats until the eligible set is exhausted, and independent
+per-frame image rotation. The host can choose static, fixed interval or
+randomized interval (minimum/maximum, proposed default 30–120 seconds),
+pause, hold an artwork, advance or reshuffle. Preserve image aspect ratio
+by default, use gentle crossfades and optional captions. Shared viewers see
+the same current artworks and deadlines via authoritative room state;
+private sessions can use their own seed. Late join and reconnect recover the
+current state. Always revalidate eligibility, maturity and authorization;
+never display disallowed images as a consequence of random selection.
+Use bounded prefetch and decoded texture budgets, and preserve occupied
+wings in multiuser rooms. Include this room in media readiness and synthetic
+desktop/mobile/XR tests. Actual library and physical headset verification
+remain separate. See t-032.
