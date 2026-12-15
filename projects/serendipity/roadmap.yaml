@@ -361,8 +361,8 @@ tasks:
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
-  status: review
-  updated: '2026-12-15T07:50:40.150Z'
+  status: ready
+  updated: '2026-12-15T21:36:55.801Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -407,9 +407,8 @@ tasks:
     KR #7386 merged 6da5bc3f; green checks. Illustrated companion stage and named-slot private art route landed. Remaining actual delivery, catalog identity, responsive installed verification and localhost cockpit.
 
     Owner-requested automatic local token activation on kind_robots worker/serendipity-t026-auto-connect-a017 at 550af8b31c70814d15d111254f401d4062388883. Explicit account/browser opt-in persists only a boolean; password manager silent mediation at authenticated page entry and account switch; manual required mediation fallback, exact account entry validation, cancellation on disable/account change/disconnect. No raw token storage, automatic microphone or GPU lease. Added storage/account-isolation contracts and updated security documentation. Browser auto sign-in support and installed end-to-end verification remain; return t-026 to ready after merge.
-  owner: worker
-  claimed_by: serendipity-t026-20261215074930114-a017
-  claimed_at: '2026-12-15T07:49:30.114Z'
+
+    KR #7392 merged 02b39c4a after all exact-head checks passed; branch janitor succeeded. Remembered local relay auto-connect landed. Actual installed silent credential retrieval, companion identity and responsive visual acceptance remain.
 - id: t-027
   milestone: m10
   title: Benchmark and integrate local ComfyUI speech generation
@@ -522,7 +521,7 @@ tasks:
 - id: t-031
   milestone: m10
   title: Natural wake-word pauses, microphone selection and command normalization
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   gate_human: false
@@ -539,7 +538,7 @@ tasks:
     account/browser-scoped preference, missing-device warning, live track label
     and meter. No silent fallback to Stereo Mix. Synthetic segmented-recognition
     and wrong-device tests, physical follow-up via t-030.
-  updated: '2026-12-15T21:35:02.306Z'
+  updated: '2026-12-15T21:36:38.942Z'
   note: |-
     Partial browser wake fix on kind_robots worker/serendipity-t031-wake-c31e at 993bf898265f2411737603a9b614ec53d6314546: seven-second one-shot wake follow-up, visible armed label, confidence rejection and clear on playback, pause, lease loss or account reset. Added segmented recognition, expiration and consumption cases to the existing contract tests. Theme grammar, native listener parity, explicit input device selection and physical verification remain; return to ready after merge.
 
@@ -548,13 +547,15 @@ tasks:
     Partial microphone selection on kind_robots worker/serendipity-t031-mic-d62a at ba6ea1f03c2bc607e620a219d93949e0871848c3: account/browser-scoped device ID, device enumeration after permission and on refresh/devicechange, exact getUserMedia constraint and track verification before recognizer, fail closed rather than fallback, current input label retained, mocked wrong-device regression. No extra permission stream. Theme grammar, native parity and installed device verification remain. Return to ready after green merge.
 
     KR #7391 merged e9ca0714 (squash of head cc54d171) after all exact-head checks passed, by the scheduled Conductor reviewer. Browser microphone selection with an exact device constraint and fail-closed track check has landed. Remaining: theme grammar normalization, native parity and installed physical-device verification (t-030). Partial t-031, back to ready.
+
+    Paired partial theme-command fix: serendipity-voice worker/serendipity-t031-theme-b71d at 4c31792b0e793e00da361600c28114365dfce770 anchors explicit theme grammar, consumes grammatical to/as separators, trims terminal speech punctuation and clarifies missing names; Kind Robots worker/serendipity-t031-theme-registry-b71d at 80d184be41e90cb1b793ef7af8c6fa043bf61a9e resolves against registered DaisyUI/shared theme names, preserving exact custom names and recovering legacy prefix errors only when unambiguous. Seventeen extracted pure-function checks passed; full native and application CI and installed verification remain. Return to ready after both merges for remaining native wake parity and physical playtest evidence.
   owner: worker
   claimed_by: serendipity-t031-20261215213502306-b71d
   claimed_at: '2026-12-15T21:35:02.306Z'
 - id: t-032
   milestone: m10
   title: Smart local companion portrait refresh and GPU coexistence
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -573,14 +574,13 @@ tasks:
     backlog missed refreshes. No direct Comfy calls, preemption, paid fallback,
     private transcript leakage into prompts or arbitrary user image URLs.
     Verify exact current character/owner/maturity before display and delivery.
-  owner: worker
-  claimed_by: serendipity-t032-20261215203121830-e20b
-  claimed_at: '2026-12-15T20:31:21.830Z'
-  updated: '2026-12-15T20:41:44.388Z'
+  updated: '2026-12-15T21:36:57.914Z'
   note: |-
     Partial fidelity benchmark: Conductor worker/serendipity-t032-krea-fidelity-e20b at db4f9bc485ba631434f22e06a6f690cf193dad99, four private local Krea2 img2img cells from narrator receipts 83775/290048 and 83774/290047. Controlled pairs at denoise 0.22 and 0.34, same prompt/seed and eight steps per narrator, priority 5, original dimensions and separate maturity ledgers. Existing source-image enqueue path required; no direct Comfy calls, no new runtime generation, no assumed visual verdict. CI, ArtJob receipts, measured processing time, image fidelity and GPU handoff verification remain. Return t-032 to ready after merge.
 
     Second partial implementation on kind_robots worker/serendipity-t032-cached-expressions-e20b at 1d5c1ad37d10af57e697be7c331a7e460deff72d, paired with Conductor #8937. Static/timed/reactive cached expression modes, per-account browser preference, 30/60/120 second choices, two bounded named variants per narrator, private existing art endpoint, exact reviewed receipt allowlist initially empty, decode before display, reduced-motion crossfade, account/narrator boundary remount, cancellation/cleanup and hidden or busy guards. No browser enqueue or GPU work. Source contract cases added. CI, approved variant receipts, live device verification and scheduler-backed on-demand generation remain. Keep t-032 open; reconcile both PRs before next claim.
+
+    Conductor #8937 and KR #7421 both merged with successful latest-head checks; cached playback merged 566d359b and branch janitor succeeded. Pilot ArtJobs 83920–83923 have pending receipts; no reviewed expression images yet. Identity and latency review, scheduler-backed on-demand generation and installed visual verification remain.
 - id: t-033
   milestone: m10
   title: Shared Holodeck media catalog and authorized assistant search
