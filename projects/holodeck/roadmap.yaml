@@ -371,7 +371,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -381,7 +381,9 @@ tasks:
       Holodeck worker/holodeck-t027-a84e2b 7dcbdc3e64cb9c3b363b4e01364336d7688cc92b delivers first desktop/touch personal music panel with authorized library/folder browsing, filename search, paginated tracks, bounded queue, explicit playback, native seek/volume/mute, next/previous/shuffle/repeat, renewable sessions and disconnect cleanup. Added synthetic Chromium panel smoke. Remaining full folder pagination, album/artist tags, persisted per-user playlists/settings, headset controls, codec fallback and optional room ambience/voice ducking. Return ready after green merge. No real library scan or deployment.
 
       Holodeck PR #22 merged at 4770dabab56359874f8e012a0f302031267a6f68; latest head 7dcbdc3e64cb9c3b363b4e01364336d7688cc92b passed all three checks including browser music-panel smoke. Personal player on main. Remaining full folders, album/artist metadata, persistence, headset controls, codec fallback and shared ambience. No production deployment.
-    updated: '2026-12-15T05:06:10.997Z'
+
+      Holodeck worker/holodeck-t027-9d7bc1 50b21b2c53624c5c2f0b0f5855b9cff413926db3 adds parent-scoped paginated folder browsing, account-scoped local volume/mute/shuffle/repeat preferences, continued track paging, queue removal and nonrepeating shuffle cycles. Added catalog and preference tests. Remaining persisted playlists/global settings, metadata tags, in-headset controls, codec fallback and shared ambience; return ready after green merge. No real media or deployment.
+    updated: '2026-12-15T05:07:59.155Z'
     owner: worker
     claimed_by: holodeck-t027-20261215-9d7bc1
     claimed_at: '2026-12-15T05:06:10.997Z'
