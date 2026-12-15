@@ -220,7 +220,7 @@ tasks:
   - id: t-014
     milestone: m2
     title: "Resolve Mad Libs recipe ingredients independently per pitch"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-007]
@@ -228,10 +228,9 @@ tasks:
       Owner playtest feedback 2026-12-14 PT: five Character pitches combining random animal (Facet), literal "vampire hunter", two independently random genre Facets, and fixed anthropomorphic genre Facet. Existing v1 inputs have fixed facetIds and fixed/random catalog references deduplicated by mode/kind/id, and claim freezes one random ID per request slot; this cannot express repeatable random facet slots or per-pitch rolls. Extend the existing versioned request contract with ordered stable ingredient slots: literal bounded phrase, fixed facet/resource, random facet by actual category, random resource by catalog kind (optional existing eligible filters). Allow repeated same-category random slots; support shared and per-output ingredients and preserve old drafts and idempotency. Resolve programmatically under the original owner's ACL, maturity and visibility policy, before either agent or local text generation. Sample independently by output, pitch round, ordinal and slot; avoid duplicate picks within a pitch when the pool allows, report empty pools explicitly, and persist exact IDs/provenance on retry-safe snapshots. Fixed ingredients stay fixed. Keep resolved ingredients on selected pitch through materialization, facet linking and art prompt; direct requests resolve once per output, retry does not reroll, explicit regenerate starts a new round. Revalidate access at every execution stage. Reuse existing TextJob/ArtJob infrastructure, no new queue or external fallback. Test five-pitch example, repeated slots, old inputs, direct mode, stale leases, revoked access, selection and retry/regenerate semantics.
 
       Kind Robots worker/daily-dream-studio-t014-89a4d6c2 at 3695211f01282b720da4e9de5dab619bd69009ce implements strict ordered ingredient slots, independently resolved per-output/round/ordinal selection snapshots, retry revalidation, fixed-ID preservation, resource/Facet owner-scoped catalog resolver, no-duplicate preference and direct-mode ordinal zero. Tests cover five vampire hunter pitches, repeated slots, fixed ingredients, pinned retry, regenerate, selected ordinal, revoked IDs, malformed snapshots and direct requests. Partial t-014: admission, durable request storage/claim CAS, agent/local planner and creation linkage remain; return ready after green merge. No public recipe inputs enabled yet, no production writes or schema changes.
-    owner: worker
-    claimed_by: ddstudio-t014-89a4d6c2
-    claimed_at: '2026-12-15T20:33:10.878Z'
-    updated: '2026-12-15T20:35:23.665Z'
+
+      Kind Robots PR #7420 merged at 61ce562b974b4365e51e7e5ae071956904c6e320; eight latest-head workflows succeeded. Return ready for integration with admission, durable roll storage and provider/creation planning. Kernel tests green; no live recipe inputs enabled yet.
+    updated: '2026-12-15T22:06:33.501Z'
   - id: t-015
     milestone: m3
     title: "Expose phrase and repeatable random ingredients in Studio composer"
