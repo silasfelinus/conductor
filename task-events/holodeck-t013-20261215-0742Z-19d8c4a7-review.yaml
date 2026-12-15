@@ -1,8 +1,0 @@
-version: 1
-project: holodeck
-task: t-013
-operation: review
-session: holodeck-t013-20261215-0742Z-19d8c4a7
-updated: '2026-12-15T07:44:44.288Z'
-note: >-
-  Conductor worker/holodeck-t013-19d8c4a7 at 01d467131b0588128aed70798d20e36fd27081fa extends existing GpuLease with atomic durable mesh reservation, exact same-owner/attempt recovery and fail-closed corrupt guard; ordinary consumers cannot acquire after process death until reconciled. Art-only relay also uses existing GPU lock, and generic failure/shutdown no longer releases mesh identity. Candidate runner renews claim, stages immutable authorized bytes, uses existing Node prompt journal, verifies prompt identity, polls under actual held lease and retains reservation on uncertainty or candidate success pending validated delivery. Tests cover child-process death, contention, corruption, changed reference, lease loss and bounded polling. No mesh capability advertised, no live dispatch or GPU inference; next slice wires authenticated transport, recovery loop and validated terminal delivery. Return ready after green merge. No new service, queue or deployment.
