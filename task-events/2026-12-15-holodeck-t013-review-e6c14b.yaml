@@ -1,8 +1,0 @@
-version: 1
-project: holodeck
-task: t-013
-operation: review
-session: holodeck-t013-20261215-e6c14b
-updated: '2026-12-15T02:19:27.663Z'
-note: >-
-  Conductor worker/holodeck-t013-e6c14b d1a1ba7232cab54728526979165dbc029ae64b27 implements a Python-to-Node mesh execution bridge for existing leased workers, validates claimed requests and stages authorized reference bytes under immutable per-attempt content hashes, sanitizes child environment, requires explicit lease ownership, validates receipts, and fails closed on uncertain execution. Both legacy media dispatch paths reject mesh jobs until the dedicated path is enabled. Adds synthetic tests; no live claim capability or generation enabled. Return ready after green merge for dedicated authenticated source retrieval, claim/lease reconciliation, validation/transfer/catalog completion.
