@@ -282,8 +282,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: ready
-  updated: '2026-12-15T00:26:44.162Z'
+  status: claimed
+  updated: '2026-12-15T02:14:24.009Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -316,11 +316,14 @@ tasks:
     Voice branch worker/serendipity-t025-native-res-7e2c49 at 9d545e7885e4330a89233a465eb577274148f76e adds explicit native Windows dedicated conversation acquire/renew/release controls, expiry fallback on disconnect and close, bounded request timeout and protocol tests. No GPU handoff or physical latency claimed; partial task, CI pending.
 
     Serendipity Voice #52 merged at 8fa500d58cd8bd30323a42859be59bf6e54b29a6 after all four latest-head checks passed (Windows, Ubuntu, desktop and security). Native dedicated reservation controls landed; actual GPU handoff, native queued replies, website dedicated controls and physical latency remain outstanding. Branch still present; connector lacks delete-ref operation. No deployment performed.
+  owner: worker
+  claimed_by: 20261215T021500Z-serendipity-t025-web-res-8c6e1f
+  claimed_at: '2026-12-15T02:14:24.009Z'
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
-  status: review
-  updated: '2026-12-15T00:26:14.107Z'
+  status: ready
+  updated: '2026-12-15T02:14:18.086Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -347,9 +350,8 @@ tasks:
     Owner follow-up: bot picker stopped near R. Kind Robots PR #7367 now includes catalog pagination at 76efc9fbcb9e8c31cdec52324acbd2528a5aa10f: follows every authorized page, deduplicates and sorts companions by type/name, reports incomplete loads with retry, preserves account filters. Exact helper blob compiled with strict TypeScript and passed 10 local assertions, including R/S/Z, cancellation and failed-page recovery. Application CI and live browser verification pending; separate localhost cockpit single-page limit remains.
 
     Owner playtest reports browser capture activity without words. Kind Robots PR #7367 at 92198f084c688a3b014136172a9822442a317d1a adds leased default microphone stream, actual local RMS input level/device label, on-device recognition using the same audio track, speech/audio end and no-match events, interim result preservation, and stale-permission cleanup. No raw audio recording, upload or cloud fallback. Both helper blobs compiled under strict TypeScript; 14 synthetic assertions passed. Fixed outdated Kind Radio manual pagination contract assertion exposed by CI. Full application CI and physical microphone recognition remain unverified.
-  owner: worker
-  claimed_by: 20261214T225012Z-serendipity-t026-vault-8f4c1b
-  claimed_at: '2026-12-14T22:50:12Z'
+
+    Kind Robots #7367 merged at 628300acad779ee3731ea2168567512fdae3430a, latest head 80282f7cc91feaad6359b27a5708f78089c07024; all applicable checks passed, optional autofix skipped, prune successful. Password-manager opt-in, automatic complete website catalog traversal and microphone input/recognition diagnostics landed. Physical browser recognition, localhost catalog and full cockpit verification remain outstanding; deployment not verified.
 - id: t-027
   milestone: m10
   title: Benchmark and integrate local ComfyUI speech generation
