@@ -227,3 +227,11 @@ tasks:
       Full history: projects/hopeful-hues/HISTORY.md#t-014
     updated: '2026-11-23T12:00:07Z'
     implementation_pr: 'silasfelinus/kind_robots#5667'
+  - id: t-015
+    milestone: m2
+    title: "Hopeful Hues title screen: replace emoji menu stand-ins and drop the in-page sub-bar"
+    status: ready
+    passes: 0
+    stakes: reversible
+    note: >-
+      Source: scheduled kindrobots.org visual audit 2026-12-15 (design-fidelity lens, docs/agents/frontend-verification.md). On /play/hopeful-hues at 1440 the title splash has good key art, but (rule 6) Save slots / Scrapbook / Quests / Achievements / Settings / How to play use emoji glyphs (floppy disk, book, rainbow, trophy, gear, question mark) as icons instead of illustrated art, (rule 8) the menu is a stack of small text buttons rather than big illustrated console tiles, (rule 3) 'How to play' and a 'Today's kindness' text block sit on the splash instead of the tutorial sidebar, and (rule 4) a second persistent sub-bar ('Hopeful Hues - Superkate & the Kind Robots' / 'Rainbow match-three') sits under the header. Fix: use generated Superkate-cast illustrations as focusable tiles, route How to play to the shared tutorial sidebar, and remove the sub-bar. Verify at 390/768/1440.

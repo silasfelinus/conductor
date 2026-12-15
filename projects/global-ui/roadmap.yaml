@@ -509,6 +509,15 @@ tasks:
     button fix already verified live, the full task scope is complete. Done.
   implementation_pr: 'silasfelinus/kind_robots#7350'
 
+- id: t-034
+  milestone: m5
+  title: 'Hydration mismatch warning still fires on every kindrobots.org page after t-027 fix'
+  status: ready
+  passes: 0
+  stakes: reversible
+  note: |-
+    Source: scheduled kindrobots.org visual audit 2026-12-15 (design-fidelity lens, docs/agents/frontend-verification.md). Production console still logs 'Hydration completed but contains mismatches.' on all 15 crawled pages (/, /login, /register, /about, /giving, /sanctuary, /cart, /wiki, /privacy, /api-docs, /navigation, /play/arcade, /play/hopeful-hues, /play/bespoke-abode, /play/slime-city) at 390 and 1440 widths, after t-027 (kind_robots#7275) merged. Another server/client divergence remains in the shared shell. Fix: run a MutationObserver or Vue hydration-mismatch dev probe on production build, find the remaining patched node (header avatar/auth state, channel picker, or the help-button dot), gate it behind onMounted/ClientOnly, and confirm a clean console.
+    Same audit, design drift on /play/arcade: card blurbs, 'Riffs on...' captions and small text 'Rate & read reviews' links sit on the main screen (rules 2 and 8); move copy to the tutorial sidebar and make cards large illustrated console tiles.
 milestones:
 - id: m1
   title: Task language + presentation model
