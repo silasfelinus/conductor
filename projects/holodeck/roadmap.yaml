@@ -371,7 +371,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -383,14 +383,13 @@ tasks:
       Holodeck PR #22 merged at 4770dabab56359874f8e012a0f302031267a6f68; latest head 7dcbdc3e64cb9c3b363b4e01364336d7688cc92b passed all three checks including browser music-panel smoke. Personal player on main. Remaining full folders, album/artist metadata, persistence, headset controls, codec fallback and shared ambience. No production deployment.
 
       Holodeck worker/holodeck-t027-9d7bc1 50b21b2c53624c5c2f0b0f5855b9cff413926db3 adds parent-scoped paginated folder browsing, account-scoped local volume/mute/shuffle/repeat preferences, continued track paging, queue removal and nonrepeating shuffle cycles. Added catalog and preference tests. Remaining persisted playlists/global settings, metadata tags, in-headset controls, codec fallback and shared ambience; return ready after green merge. No real media or deployment.
-    updated: '2026-12-15T05:07:59.155Z'
-    owner: worker
-    claimed_by: holodeck-t027-20261215-9d7bc1
-    claimed_at: '2026-12-15T05:06:10.997Z'
+
+      Holodeck PR #24 merged at 66fe0a8496160f8f1688636361a5c2cf94a6072a; final head 50b21b2c53624c5c2f0b0f5855b9cff413926db3 passed all three checks. Folder navigation, queue improvements and account-scoped device preferences on main. Metadata, global playlists/settings, immersive controls, codec fallback and shared ambience remain.
+    updated: '2026-12-15T05:14:12.458Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-008]
@@ -400,7 +399,10 @@ tasks:
       Holodeck worker/holodeck-t028-5e61fa 8fa1570b04eb155708b329bea2317926e4a421f1 adds ephemeral room-scoped server-authoritative media timeline, exact command parsing, explicit authorized invitations and opt-in, revisioned host-only controls and transfer, file version checks, late join, departure and periodic revocation, plus unit and WebSocket integration tests. Remaining browser playback synchronization, clock offset, drift/buffering, visible controls and room-scoped playback lifecycle. Return ready after green merge. No live media or deployment.
 
       Holodeck PR #23 merged at f0a68368499a19d050be395e8bd4c453294437a9; head 8fa1570b04eb155708b329bea2317926e4a421f1 passed all three checks. Server-authoritative shared timeline and consent on main. Remaining browser synchronization, clock/drift/buffering and visible controls. No live media or deployment.
-    updated: '2026-12-15T05:06:32.815Z'
+    updated: '2026-12-15T05:14:14.592Z'
+    owner: worker
+    claimed_by: holodeck-t028-20261215-82e5a1
+    claimed_at: '2026-12-15T05:14:14.592Z'
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
