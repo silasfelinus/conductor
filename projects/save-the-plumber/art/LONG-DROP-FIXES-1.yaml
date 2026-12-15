@@ -1,0 +1,32 @@
+# World 6 The Long Drop (t-071), 2026-12-15 PT: re-render the shaft backdrop.
+# 289877 (LONG-DROP long-drop-shaft) was rejected because it paints three timber ledges into the open central
+# band, and those read as false platforms behind real collision. The other four Long Drop keepers stand.
+# 1 subject x 1 lane = 1 cell. auto_submit: true. Public by owner direction (2026-12-13 PT). Queued is not
+# rendered. Review for an empty central band, then install it with the four keepers.
+round: save-the-plumber-long-drop-fixes-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: long-drop-shaft-c2
+  entity: location
+  title: The Long Drop crystal shaft backdrop (empty centre)
+  size: 1344x768
+  seed: 83923
+  negative: text, letters, numbers, logo, watermark, interface, characters, people, animals, photorealism, fisheye,
+    cropped, letterbox bars, foreground platforms, ledges, shelves, planks, walkways, bridges, steps, scaffold decks
+    in the centre
+  prompt_prose: Original painted storybook side-scrolling platformer background, a deep vertical mine shaft seen
+    straight on. Faint copper pipework, old timber braces and narrow veins of lavender quartz cling only to the far
+    left and right walls, fading downward into deep teal and indigo darkness. The whole central half of the picture
+    is empty open air, soft misty gradient with nothing standing in it. Restrained amber lantern highlights on the
+    walls, navy ink outlines, soft atmospheric depth.
