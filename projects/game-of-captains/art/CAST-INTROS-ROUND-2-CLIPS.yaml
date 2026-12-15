@@ -1,0 +1,193 @@
+# Space Couch cast intros, round 2 clips (task t-058 redo). Each clip starts and ends on the kept close-up
+# still from CAST-INTROS-ROUND-2.yaml (the subject's `keep:` lane), plays the gag in its motion_prose, and lands
+# back on the still so the credit freezes on the close-up. Silas 2026-12-15 PT: close up, with a hook.
+# Next: review (on-model, stays close, gag reads, clean return to the still), mark keep/redo, export keeps with
+# scripts/export_couch_cast_clips.py into a PRIVATE directory, ship under kind_robots
+# public/game-of-captains/clips/intro/ and list the keys in COUCH_CAST_CLIPS.
+# Queued is not rendered; rendered is not reviewed or shipped.
+round: space-couch-cast-intros-2-clips
+project_slug: game-of-captains
+supersedes_round: space-couch-cast-intros-1
+designer: Space Couch opening-credits close-up intro clips (Silas 2026-12-15 PT redo)
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image close-up gag, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: zoom out, wide shot, full body, camera pan, tilt, cut, scene change, morphing, melting, face drift,
+    off-model costume, changing hair, extra limbs, extra fingers, duplicated character, text, letters, watermark,
+    photo, 3d render, blur, flicker
+subjects:
+- key: sc-cast-intro2-clip-captain-fluke
+  entity: cast-intro
+  title: Captain Fluke opening-credits close-up clip
+  asset: game-of-captains/clips/intro/captain-fluke
+  size: 480x704
+  seed: 1063001
+  source_image_id: 290064
+  last_image_id: 290064
+  duration: 3
+  loop: false
+  prompt_prose: Close-up opening-credits gag from a painted comic space sitcom, chest-up on a rumpled middle-aged
+    man with wild grey hair and stubble, a patched teal dress coat with a brass cuff on one wrist, and a brass pocket
+    watch with thirteen hands on a chain. He starts a sentence, the copies of himself pop in one by one over his
+    shoulders, all mouthing along; he sighs, raises the pocket watch and looks straight at the viewer. Ends in the
+    exact pose of the first image. The camera holds still.
+  jobs:
+    wan-clips: 83851
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null
+- key: sc-cast-intro2-clip-captain-solace
+  entity: cast-intro
+  title: Captain Solace opening-credits close-up clip
+  asset: game-of-captains/clips/intro/captain-solace
+  size: 480x704
+  seed: 1063001
+  source_image_id: 290069
+  last_image_id: 290069
+  duration: 3
+  loop: false
+  prompt_prose: Close-up opening-credits gag from a painted comic space sitcom, chest-up on a tired Black adult
+    with close-cropped hair and dark circles under the eyes, grey janitor coveralls with a hand-sewn gold captain
+    patch. An explosion flares orange behind them, debris flies, Solace ducks fully behind the ensign, then slowly
+    peeks back out over his shoulder and locks eyes with the viewer. Ends in the exact pose of the first image.
+    The camera holds still.
+  jobs:
+    wan-clips: 83852
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null
+- key: sc-cast-intro2-clip-captain-rex
+  entity: cast-intro
+  title: Captain Rex opening-credits close-up clip
+  asset: game-of-captains/clips/intro/captain-rex
+  size: 480x704
+  seed: 1063001
+  source_image_id: 290070
+  last_image_id: 290070
+  duration: 3
+  loop: false
+  prompt_prose: Close-up opening-credits gag from a painted comic space sitcom, chest-up on a broad older man with
+    a square jaw and a silver pompadour, a crimson hero uniform with oversized gold medals pinned on the right side,
+    and a long gold cape. He runs hard toward the viewer as laser bolts streak past, glances back in terror, then
+    snaps his face forward into a huge heroic grin for the viewer, cape and medals flapping. Ends in the exact pose
+    of the first image. The camera holds still.
+  jobs:
+    wan-clips: 83853
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null
+- key: sc-cast-intro2-clip-captain-quill
+  entity: cast-intro
+  title: Captain Quill opening-credits close-up clip
+  asset: game-of-captains/clips/intro/captain-quill
+  size: 480x704
+  seed: 1063001
+  source_image_id: 290072
+  last_image_id: 290072
+  duration: 3
+  loop: false
+  prompt_prose: Close-up opening-credits gag from a painted comic space sitcom, chest-up on a tall pale man with
+    slicked black hair in a matte black sealed bodysuit with a clear collar ring. The gelatinous creature slowly
+    gulps further up his arm and wobbles; he does not flinch, glances down, writes one line on the clipboard and
+    lifts his grave eyes to the viewer. Ends in the exact pose of the first image. The camera holds still.
+  jobs:
+    wan-clips: 83854
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null
+- key: sc-cast-intro2-clip-captain-ro
+  entity: cast-intro
+  title: Captain Ro opening-credits close-up clip
+  asset: game-of-captains/clips/intro/captain-ro
+  size: 480x704
+  seed: 1063001
+  source_image_id: 290074
+  last_image_id: 290074
+  duration: 3
+  loop: false
+  prompt_prose: Close-up opening-credits gag from a painted comic space sitcom, chest-up on a slender brown-skinned
+    adult with a tall swept black coiffure, a black velvet suit, antique silver rings and a jet brooch. They bow
+    grandly with the envelope; alien hands lower a jeweled crown onto the coiffure; they freeze, eyes flick up to
+    the crown, then to the viewer with one arched brow. Ends in the exact pose of the first image. The camera holds
+    still.
+  jobs:
+    wan-clips: 83855
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null
+- key: sc-cast-intro2-clip-crew-rue
+  entity: cast-intro
+  title: Rue Aster opening-credits close-up clip
+  asset: game-of-captains/clips/intro/crew-rue
+  size: 480x704
+  seed: 1063001
+  source_image_id: 290082
+  last_image_id: 290082
+  duration: 3
+  loop: false
+  prompt_prose: Close-up opening-credits gag from a painted comic space sitcom, chest-up on a tall dark-brown-skinned
+    adult with long silver braids and thin angular glasses, a tan wrap robe with a lopsided collar sewn with paper
+    slips. Rue brings the gavel down, the little grandmother face on it starts shouting, paper slips burst from
+    the collar, the glasses slip crooked and Rue grimaces apologetically at the viewer. Ends in the exact pose of
+    the first image. The camera holds still.
+  jobs:
+    wan-clips: 83856
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null
+- key: sc-cast-intro2-clip-crew-mox
+  entity: cast-intro
+  title: Mox-9 opening-credits close-up clip
+  asset: game-of-captains/clips/intro/crew-mox
+  size: 480x704
+  seed: 1063001
+  source_image_id: 290084
+  last_image_id: 290084
+  duration: 3
+  loop: false
+  prompt_prose: Close-up opening-credits gag from a painted comic space sitcom, chest-up on a slim silver android
+    with transparent chest plates over blue wiring, one round eye with a blue lid and one with an orange lid, and
+    a white pin badge on the chest. A paper crown drops onto its head, a cake with too many candles is pushed up
+    under its chin, candle flames flicker; the orange eyelid lowers slowly and it stares flatly at the viewer. Ends
+    in the exact pose of the first image. The camera holds still.
+  jobs:
+    wan-clips: 83857
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null
+- key: sc-cast-intro2-clip-crew-sora
+  entity: cast-intro
+  title: Sora Quen opening-credits close-up clip
+  asset: game-of-captains/clips/intro/crew-sora
+  size: 480x704
+  seed: 1063001
+  source_image_id: 290097
+  last_image_id: 290097
+  duration: 3
+  loop: false
+  prompt_prose: Close-up opening-credits gag from a painted comic space sitcom, chest-up on a tall grey-violet alien
+    woman with six jointed arms in three pairs, large dark eyes and a smooth oval head, in charcoal overalls with
+    orange geometric patches. A copper coupling sparks and pops beside her face in a puff of smoke; she blinks;
+    six hands move in a flurry to hold clipboard, mug and wrench and finish in two okay signs at the viewer. Ends
+    in the exact pose of the first image. The camera holds still.
+  jobs:
+    wan-clips: 83858
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null
