@@ -244,7 +244,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -278,7 +278,10 @@ tasks:
       Conductor worker/holodeck-t013-19d8c4a7 at 01d467131b0588128aed70798d20e36fd27081fa extends existing GpuLease with atomic durable mesh reservation, exact same-owner/attempt recovery and fail-closed corrupt guard; ordinary consumers cannot acquire after process death until reconciled. Art-only relay also uses existing GPU lock, and generic failure/shutdown no longer releases mesh identity. Candidate runner renews claim, stages immutable authorized bytes, uses existing Node prompt journal, verifies prompt identity, polls under actual held lease and retains reservation on uncertainty or candidate success pending validated delivery. Tests cover child-process death, contention, corruption, changed reference, lease loss and bounded polling. No mesh capability advertised, no live dispatch or GPU inference; next slice wires authenticated transport, recovery loop and validated terminal delivery. Return ready after green merge. No new service, queue or deployment.
 
       Conductor #8910 merged at a279cc82e9e8b175aa06eb906378dbd238c4f2cc. Final head 01d467131b0588128aed70798d20e36fd27081fa passed all 22 checks, including Python test suite, static checks and CodeQL. Durable GPU reservation and leased candidate orchestration on main. Remaining actual authenticated relay integration, recovery loop, validated delivery and terminal receipts. No live inference or deployment.
-    updated: '2026-12-15T08:02:01.736Z'
+    updated: '2026-12-15T08:17:22.261Z'
+    owner: worker
+    claimed_by: holodeck-t013-20261215T0817Z-meshwire-7c891e
+    claimed_at: '2026-12-15T08:17:22.261Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
