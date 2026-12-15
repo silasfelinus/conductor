@@ -1,0 +1,9 @@
+version: 1
+project: serendipity
+task: t-025
+operation: review
+owner: worker
+session: 20261215T025300Z-serendipity-t025-native-reply-c9a72e
+updated: '2026-12-15T02:54:34.544Z'
+note: >-
+  Serendipity Voice branch worker/serendipity-t025-native-reply-c9a72e at 8aff003868bd01a7411fdc6602375618ecabf7c9 follows the original queued TextJob receipt using bounded authenticated GET polling, cancels stale turns and lease loss, avoids speaking queued or failed acknowledgements, and guards typed spoken replies with an exclusive playback reservation. Added synthetic protocol and speech guard tests; Windows CI pending, local container lacks dotnet. No physical latency or deployment claim.
