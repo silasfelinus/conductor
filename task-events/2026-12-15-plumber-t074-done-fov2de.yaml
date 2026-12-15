@@ -1,0 +1,10 @@
+version: 1
+project: save-the-plumber
+task: t-074
+operation: done
+session: 20261215T2050Z-t074-neondeliver-fov2de
+updated: '2026-12-15T21:30:00Z'
+note: >-
+  KR #7422 merged 6795c70c (squash auto-merge, required checks green; main merged in after #7418 to keep the Long Drop shaft). Adds a neon-tiles batch to the shared pinned-art fetch, delivery receipt and cabinet capture scripts, plus the Neon Tiles workflow. Main run 49650238060 succeeded. It read originals 83865-83869/290115-290119. Dry-run reported would-write, then a non-overwriting curated install under the standing approval reported already-delivered. Exact installed SHA256: rooftops 90a8b1eb64bae3e79f0862d0d27f17d1c40aca82ee45b527926096cb5d45312f, attic 98a4db883b3cda1dd468437bda0164e158d03d8c06f9cd30d94d8e1b74319817, awning 55f17f689ccdbdde23394d63eed3878add645fd02c31e3ec0538db3d3166e75f, tank 5c93034743e78b3fd3420cb5630ff23ac33e3b672fd99ec917db447ad8663579, lanterns 7c05cce5e6804da2aca58ae86fee0aefcd01224ff76aeb18cb72d40384e54870. Original and installed art drew visibly in the 7-1 cabinet at 390x844, 768x1024 and 1440x900 (artifact plumber-neon-tiles-cabinet; installed captures were visually checked). Together with the merged momentum, Mid, Sub, Gear, Neon Rush, Test and connected-timing slices, every original 7-1 requirement is met. Close.
+learning: >-
+  When two courses extend the same shared pinned-art scripts in parallel PRs, expect a list/count conflict. Merge main into the later branch and rerun every batch's synthetic cabinet fixture before relying on auto-merge.
