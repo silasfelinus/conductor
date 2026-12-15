@@ -40,7 +40,7 @@ tasks:
   - id: t-001
     milestone: m1
     title: "Build responsive Admin habitat shell"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
@@ -52,7 +52,10 @@ tasks:
       2026-12-14 PT: kind_robots#7371 merged 2026-12-15T02:17Z at 8488063a (head 28cdc3d9, which includes Silas's title-art wordmark). It ships /admin/command-center: a habitat mosaic with compact/expanded/minimized/hidden states, a focus stage where Back/Escape restores focus, hidden-habitat recovery, reset layout, and a live ArtQueue habitat backed by the admin-only /api/art/queue/command-summary route. The other habitats show Not connected. Verified locally with nuxi dev and Playwright at 390/768/1440 px (no document scroll; focus, hide and reset work). Follow-up kind_robots#7373, open at 40242339, carries the title-truncation fix that missed the merge. Remaining for t-001: merge #7373, persist the layout to the signed-in account, and verify on installed devices. Partial; back to ready.
 
       2026-12-14 PT (scheduled Conductor agent session claude-focused-johnson-7crfae): kind_robots#7373 (title-truncation fix) is merged. kind_robots#7374 merged at dc1444ef (head 85bf21b2; all latest-head checks successful, Prettier autofix skipped) persists the Command Center layout to the signed-in admin account. It is schema-affecting but additive: migration 20261215030000_user_command_center_layout adds a nullable User.commandCenterLayout TEXT column. It adds admin-only GET/PATCH /api/users/me/command-center-layout (own row only; validated by normalizeLayout, size-capped; null resets) and store load-on-start plus an 800 ms debounced save, with the save flushed on unmount. Actor-id guards stop one account's layout leaking into another, and an edit made before the load finishes is not overwritten. A "Layout not synced" badge shows on failure. verifyCommandCenter.test.ts covers the normalizer and the route/store contract. Remaining for t-001: deploy and schema verification of the migration on Alexandria, then checks on installed phone/tablet/desktop. Partial; back to ready.
-    updated: '2026-12-15T03:30:00Z'
+    updated: '2026-12-15T03:35:55.265Z'
+    owner: worker
+    claimed_by: cc-t001-20261215-0335-9a6e71c2
+    claimed_at: '2026-12-15T03:35:55.265Z'
   - id: t-002
     milestone: m1
     title: "Persist account-global dashboard preferences"
