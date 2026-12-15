@@ -454,6 +454,8 @@ def run_comfy_with_recovery(payload):
 
 def process_with_media(job):
     payload = job_payload(job)
+    if str(payload.get("media") or "").strip().lower() == "mesh-3d":
+        raise relay.FinalJobFailure("Mesh jobs require the dedicated delivery path")
     if payload.get("media") == "video-restyle-vace":
         return vace_relay.process(job)
     target = direct_media_target(job)

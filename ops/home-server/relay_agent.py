@@ -1748,6 +1748,8 @@ def process(job):
     if isinstance(payload, str):
         payload = json.loads(payload)
     log(f"job {job_id}: {engine} attempt {job.get('attempts')}")
+    if str(payload.get("media") or "").strip().lower() == "mesh-3d":
+        raise FinalJobFailure("Mesh jobs require the dedicated delivery path")
 
     media = run_comfy(payload)
     provenance = completion_provenance(payload, media)
