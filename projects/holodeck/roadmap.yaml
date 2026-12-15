@@ -405,6 +405,15 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-027, t-028, t-029, t-030]
+    depends_on: [t-027, t-028, t-029, t-030, t-032]
     note: >-
       Synthetic fixture end-to-end tests for role loss, traversal including symlinks, overlapping roots, unknown formats, range limits, sharing consent and unauthorized recipient denial; disconnect/reconnect, drift, concurrent media and voice, mobile/desktop/XR emulator playback and GPU/CPU/network load. Document real private storage/service-account and physical headset evidence gaps, explicit provisioning and private playtest checklist. Do not expose personal media, create a human verdict task or deploy automatically.
+  - id: t-032
+    milestone: m7
+    title: "Build the Endless Gallery randomized walkable art room"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-026, t-028, t-007]
+    note: >-
+      Dedicated walkable gallery room with saved authorized foldersets (one or multiple image folders, optional recursive scope), shuffle-bag image selection without repeats until exhaustion, seeded randomized arrangement and rolling wings that appear ahead and recycle safely behind visitors. Each frame has fixed or independently randomized dwell time between configurable minimum and maximum, default proposed 30–120 seconds, manual hold/pin, pause, next, reshuffle and optional static mode. Support aspect-ratio-aware frames and gentle crossfades without cropping by default, optional captions, per-room shared authoritative image IDs and switch deadlines, late join/reconnect, deterministic seeded tests and private session option. Revalidate permissions on every selection/stream; do not leak paths, hidden files, private/mature images or unauthorized recipients. Limit prefetched textures, decode resolution, active wings and memory; retain occupied wings and avoid forced movement, test desktop/mobile and Quest emulator with synthetic fixtures, empty/small foldersets and revocation. No new media server, live scan or deployment implied.

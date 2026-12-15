@@ -99,3 +99,26 @@ includes local music, a shared video/gallery and immersive media with synthetic
 fixtures; actual authorized library access and headset compatibility require
 verified host evidence. No media files or metadata from personal directories
 belong in Git.
+
+### Endless Gallery (owner follow-up, 2026-12-14 PT)
+
+A dedicated room type, not merely a slideshow: walk through a pseudo-endless
+series of art-gallery wings filled from selected authorized image foldersets.
+The rooms and arrangements can vary by seed, while a bounded rolling window
+preloads upcoming wings and safely recycles unoccupied old wings. No forced
+teleportation and no unbounded textures or scene geometry.
+
+Offer saved foldersets with one or more folders and optional recursive scope,
+shuffle without repeats until the eligible set is exhausted, and independent
+per-frame image rotation. The host can choose static, fixed interval or
+randomized interval (minimum/maximum, proposed default 30–120 seconds),
+pause, hold an artwork, advance or reshuffle. Preserve image aspect ratio
+by default, use gentle crossfades and optional captions. Shared viewers see
+the same current artworks and deadlines via authoritative room state;
+private sessions can use their own seed. Late join and reconnect recover the
+current state. Always revalidate eligibility, maturity and authorization;
+never display disallowed images as a consequence of random selection.
+Use bounded prefetch and decoded texture budgets, and preserve occupied
+wings in multiuser rooms. Include this room in media readiness and synthetic
+desktop/mobile/XR tests. Actual library and physical headset verification
+remain separate. See t-032.
