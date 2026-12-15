@@ -1,5 +1,7 @@
 # Kind Command Center — design brief
 
+**Historical source, 2026-12-14 PT:** absorbed into Serendipity. All capabilities below now belong to the [Serendipity roadmap](../serendipity/roadmap.yaml), with character-first chat as the default and optional Admin-only operations habitats. Preserve this brief and existing implementation. No independent pickup.
+
 Owner-directed 2026-12-14 PT. Master issue: [kind_robots#7370](https://github.com/silasfelinus/kind_robots/issues/7370). Working name/slug, normal priority and proposed route `/admin/command-center` are reversible choices. Kind Robots owns runtime and presentation; Conductor owns task coordination.
 
 ## Experience

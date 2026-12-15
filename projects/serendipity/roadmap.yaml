@@ -1,6 +1,6 @@
 project: serendipity
 kind: software
-goal: Restore Serendipity as a private Windows-first microphone-enabled voice protocol for Kind Robots and Conductor, running on Ferngrotto through the existing PM2 infrastructure, with independent Windows microphone input and optional Echo audio output.
+goal: Restore Serendipity as the private character-first voice and chat assistant for Kind Robots and Conductor, with optional Admin operational habitats, authorized service actions, Windows-first microphone input and optional Echo audio output.
 notes_from_silas: >-
   Owner direction 2026-12-09 PT: restore the Serendipity Conductor project with a new roadmap;
   no Alexa listening or invocation requirement. Follow-up 2026-12-09 PT permits optional Alexa/Echo playback output only; Windows is the listener. Build an installable Windows microphone-enabled app
@@ -20,6 +20,12 @@ notes_from_silas: >-
   Casanova default mature persona, natural wake-word pause and theme normalization,
   smart optional Krea img2img portrait refresh, and shared Holodeck private media
   access for music, images, video, comics and supported files/custom folders.
+  Owner consolidation 2026-12-14 PT: absorb Kind Command Center in full; no independent
+  dashboard project. Preserve shipped ArtQueue and layouts, all service and safety scope,
+  and the original brief at ../kind-command-center/DESIGN-BRIEF.md. Chat stays primary;
+  operations are opt-in Admin-only, with owner-only global or GitHub mutations.
+  Transferred tasks t-035 through t-050 correspond to retired kind-command-center/t-001
+  through t-016; t-051 integrates shared capabilities into conversational routing.
 milestones:
 - id: m6
   title: Windows-first independent voice runtime and protocol
@@ -41,6 +47,26 @@ milestones:
   title: Live conversation responsiveness and shared character voices
   weight: 30
   status: in-progress
+- id: m11
+  title: "FOUNDATION — habitat shell and ArtQueue"
+  weight: 25
+  status: not-started
+- id: m12
+  title: "GITHUB — triage and actions"
+  weight: 25
+  status: not-started
+- id: m13
+  title: "MEDIA AND INFRASTRUCTURE — private service dashboards"
+  weight: 15
+  status: not-started
+- id: m14
+  title: "KIND ROBOTS — notifications and global controls"
+  weight: 25
+  status: not-started
+- id: m15
+  title: "READINESS — resilient private operations"
+  weight: 10
+  status: not-started
 tasks:
 - id: t-013
   milestone: m6
@@ -571,3 +597,228 @@ tasks:
     and phone/tablet/desktop fixture tests, access revocation and account
     change stop playback, safe unsupported-format fallback. No live
     deployment, private file disclosure or redistribution.
+- id: t-035
+  milestone: m11
+  title: "Integrate existing operational habitats into Serendipity"
+  status: ready
+  passes: 0
+  stakes: reversible
+  depends_on: []
+  note: |-
+    Owner consolidation 2026-12-14 PT: move the existing Command Center habitat component into an optional Admin-only Operations view within Serendipity; preserve the character-first chat as default, shared layout storage and APIs, artwork, focus/keyboard behavior, and deep links via a compatible legacy route. Retire independent navigation once replacement is verified. Do not expose any operational endpoints to Family users. Reuse merged implementation; no second dashboard or preference schema.
+
+    Original first implementation: inspect ecosystem map, existing admin layout/navigation, stores and ArtQueue APIs; ship designed /admin/command-center shell with compact/expanded/minimized/hidden modules, keyboard and touch focus/back, reduced motion, bounded internal scrolling and real initial ArtQueue summary. Use existing header and Admin-only route/nav; no fake data.
+
+    2026-12-14 PT: kind_robots#7371 (head 55f7bdfb) opens the /admin/command-center shell: habitat mosaic with compact/expanded/minimized/hidden states, focus stage with Back/Escape focus restoration, hidden recovery and reset layout, and a live ArtQueue habitat backed by the new admin-only /api/art/queue/command-summary route (real counts, active renders with elapsed time, window done/failed by completion time, measured median render/wait). Other habitats show Not connected. Remaining for t-001 after merge: account-persisted layout preferences and installed phone/tablet/desktop verification. Partial; return to ready after merge.
+
+    2026-12-14 PT: kind_robots#7371 merged 2026-12-15T02:17Z at 8488063a (head 28cdc3d9, which includes Silas's title-art wordmark). It ships /admin/command-center: a habitat mosaic with compact/expanded/minimized/hidden states, a focus stage where Back/Escape restores focus, hidden-habitat recovery, reset layout, and a live ArtQueue habitat backed by the admin-only /api/art/queue/command-summary route. The other habitats show Not connected. Verified locally with nuxi dev and Playwright at 390/768/1440 px (no document scroll; focus, hide and reset work). Follow-up kind_robots#7373, open at 40242339, carries the title-truncation fix that missed the merge. Remaining for t-001: merge #7373, persist the layout to the signed-in account, and verify on installed devices. Partial; back to ready.
+
+    2026-12-14 PT (scheduled Conductor agent session claude-focused-johnson-7crfae): kind_robots#7373 (title-truncation fix) is merged. kind_robots#7374 merged at dc1444ef (head 85bf21b2; all latest-head checks successful, Prettier autofix skipped) persists the Command Center layout to the signed-in admin account. It is schema-affecting but additive: migration 20261215030000_user_command_center_layout adds a nullable User.commandCenterLayout TEXT column. It adds admin-only GET/PATCH /api/users/me/command-center-layout (own row only; validated by normalizeLayout, size-capped; null resets) and store load-on-start plus an 800 ms debounced save, with the save flushed on unmount. Actor-id guards stop one account's layout leaking into another, and an edit made before the load finishes is not overwritten. A "Layout not synced" badge shows on failure. verifyCommandCenter.test.ts covers the normalizer and the route/store contract. Remaining for t-001: deploy and schema verification of the migration on Alexandria, then checks on installed phone/tablet/desktop. Partial; back to ready.
+
+    Kind Robots branch worker/kind-command-center-t001-9a6e71c2, head aa072444f0cde78cceb40e52d0e5686e8c2bc047: independent phone/tablet/desktop layouts, compact phone defaults, per-device reorder and reset, preserved minimized state across focus, backward-compatible layout encoding and per-device compare-and-swap persistence. Added contract coverage. No new schema change. Partial; CI and deployed authenticated device verification remain.
+
+    2026-12-14 PT (scheduled Conductor reviewer session focused-johnson-uj7aun): kind_robots#7377 merged at 74c73ac5 from verified head 59d380f6. All latest-head checks were successful, including the required TypeScript, Contract verifiers and verify checks; Prettier autofix was skipped. It adds independent phone/tablet/desktop layouts, compact phone defaults, per-device reorder and reset, and per-device compare-and-swap persistence, with no schema change. Remaining: deploy and schema verification of the earlier migration on Alexandria, then authenticated checks on installed phone/tablet/desktop. Partial, back to ready.
+  updated: '2026-12-15T03:58:00Z'
+- id: t-036
+  milestone: m11
+  title: "Persist account-global dashboard preferences"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-035]
+  note: >-
+    Reuse established account preference and global-save infrastructure; schema-versioned
+    per-device layouts, order, size, visibility, filters and safe nonsecret service configuration;
+    distinguish shared defaults and breakpoint overrides. Test reload, cross-device, logout
+    isolation and concurrent updates.
+- id: t-037
+  milestone: m11
+  title: "Complete ArtQueue operations habitat"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-035]
+  note: >-
+    Reuse existing ArtJob/ArtImage contracts: queued/running/completed/failed, active job
+    identity/progress where supported, timestamps, elapsed processing time, throughput,
+    relay/worker status if available, recent errors and scoped filter/drilldown. Link to full
+    queue; only existing authorized per-job actions. No duplicated queue or invented progress.
+- id: t-038
+  milestone: m12
+  title: "Implement server-side GitHub repository and CI adapter"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-035]
+  note: >-
+    Discover existing GitHub integration, use least-privilege server-held app/token and explicit
+    repository allowlist configurable by owner; paginate PRs/issues, distinguish
+    draft/conflict/pending/failed/ready/unknown with actual latest-head required checks, reviews
+    and protections. Rate-limit, cache and surface freshness; no browser credentials.
+- id: t-039
+  milestone: m12
+  title: "Build GitHub PR habitat and guarded merge submission"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-038]
+  note: >-
+    Across configured repos show PR title, author, age, head SHA, checks, conflict, review and
+    queue state; filter and focus details. Request supported merge/auto-merge only after
+    eligibility revalidation and explicit owner action; expected SHA for immediate merge, honor
+    protection, no bypass, show actual receipts and failures.
+- id: t-040
+  milestone: m12
+  title: "Delegate PR fixes to durable agent Todos"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-038]
+  note: >-
+    Create attributed Todo with repo, PR number/link, head SHA, failing check or conflict, desired
+    outcome and optional owner notes; use existing Todo/Conductor pickup, deduplicate, show task
+    receipt and progress. No direct code changes from the browser.
+- id: t-041
+  milestone: m12
+  title: "Build editable GitHub issues habitat"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-038]
+  note: >-
+    List/filter open issues by repo, assignment and labels; view details; edit title/body/labels,
+    close with reason or reopen individually, confirm closure, preserve comments; protect
+    concurrent edits and surface upstream results. Distinguish master roadmaps from ordinary
+    issues; never silently mark Conductor tasks complete.
+- id: t-042
+  milestone: m13
+  title: "Integrate Plex active playback summary"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-035]
+  note: >-
+    Read-only server adapter for live session count, unique viewers, stream state and optional
+    transcode breakdown; privacy-minimal overview by default, authorized detail,
+    stale/offline/unconfigured states. Prefer existing private network or relay; no public
+    exposure or credential changes.
+- id: t-043
+  milestone: m13
+  title: "Integrate Sonarr and Radarr queues"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-035]
+  note: >-
+    Read-only separate adapters for queue/download items, status, progress, remaining bytes/time
+    where returned, stalled/import errors and counts; paginate, normalize without double counting;
+    no download or deletion mutations. Bounded server calls and isolated failures.
+- id: t-044
+  milestone: m13
+  title: "Integrate Kapowarr queue"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-035]
+  note: >-
+    Inspect actual fork API and map active/pending/completed or failed downloads as supported;
+    reuse private relay pattern and read-only credentials. Distinguish unknown from empty.
+    Aggregate media habitat with per-service drilldown.
+- id: t-045
+  milestone: m14
+  title: "Build personal Kind Robots resolution inbox"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-035]
+  note: >-
+    Find actual notification/issue models; show unresolved owner-scoped items, distinguish read
+    from resolved, expose supported actions and guided helper to diagnose/delegate using existing
+    Todo receipts. No bulk resolution or parallel notification source.
+- id: t-046
+  milestone: m14
+  title: "Implement audited global override and preset contract"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-035]
+  note: >-
+    Design explicit allowlisted typed setting registry and owner-authored presets; separate
+    temporary effective override from personal defaults. Server-side Admin and owner
+    authorization, target active sessions/site-wide semantics, message, preview, duration/expiry,
+    versioned apply/restore, audit and concurrency checks. No arbitrary flags or destructive
+    actions; validate with fixture/sandbox, never activate production override during development.
+- id: t-047
+  milestone: m14
+  title: "Build God Button habitat and connected-client propagation"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-046]
+  note: >-
+    Owner-managed presets, preview diff, audience/message/duration, explicit confirmation,
+    receipt, active override and restore. Deliver authenticated versioned changes to active
+    clients and reconcile on reconnect/refresh; honor expiry, reduced motion/accessibility and
+    preserve personal settings. Distinguish delivery from acknowledgement; test with simulated
+    clients.
+- id: t-048
+  milestone: m15
+  title: "Verify security, failure isolation and operational readiness"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-036, t-037, t-039, t-040, t-041, t-042, t-043, t-044, t-045, t-047, t-049, t-050, t-051]
+  note: >-
+    Verify combined chat and optional Operations surface, old-route compatibility, no duplicate navigation, and Family denial of all operations. Test auth and role loss, CSRF, server credentials and private targets, stale
+    data/timeouts/rate limits, mutation idempotency/races, multi-device preferences, 390/768/1440
+    and XL portrait/landscape, keyboard/reduced motion, actual integration evidence when
+    credentials already configured. Keep unconfigured explicit; document genuine human
+    credential/network gates separately; no real broadcast or production change without explicit
+    approval. Deliver private handoff and reconcile master issue.
+- id: t-049
+  milestone: m13
+  title: "Integrate Alexandria host and container health"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-035]
+  note: >-
+    Audit existing Alexandria/Unraid monitoring, Netdata or equivalent private read-only
+    metrics source and existing Dozzle at logs.acrocatranch.com. Verify installed versions,
+    authorized connectivity and supported endpoints before selecting adapters. Show CPU, RAM,
+    disk/pool capacity, container state and restarts, active health alarms, uptime and data
+    freshness where supported; do not invent unavailable metrics. Keep service failures isolated,
+    link to native tools, avoid new installs, exposure, credential changes or Docker socket
+    access from the application. Use existing private transport or bounded read-only adapter.
+- id: t-050
+  milestone: m13
+  title: "Surface actionable Alexandria errors and agent fix Todos"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-049]
+  note: >-
+    Prefer installed Dozzle read-only alerts/log capability or existing private filtered log
+    source; evaluate documented webhook or read-only MCP tools only when supported and
+    authorized. Group significant errors by service and normalized signature, track first/last
+    seen, counts, severity, active/recovered state, bounded redacted excerpts and mute rules.
+    Include crashes, restart loops, storage and DB failures; configurable severity and noise
+    filters, native log viewer link and owner-triggered deduplicated fix Todo with evidence.
+    Treat logs as untrusted text, redact credentials and personal data before display or
+    delegation, bound retention and payloads, and test with simulated logs. No container
+    execution, restart, delete, automatic remediation or public webhook exposure.
+- id: t-051
+  milestone: m15
+  title: "Expose operational capabilities through authorized Serendipity chat and voice"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-035, t-037, t-039, t-040, t-041, t-042, t-043, t-044, t-045, t-047, t-049, t-050]
+  note: >-
+    Reuse the same server-side capability adapters for typed chat, native/browser voice and optional
+    habitats. Admin-only operational reads, with owner-only privileged actions and explicit
+    target-specific confirmation for mutations; never infer consent from a wake phrase or model
+    output. Return grounded freshness and source receipts, distinguish proposed actions from
+    executed actions, delegate fixes through existing attributed agent Todos. Route untrusted
+    logs and issue text as data; no arbitrary shell, secret disclosure, raw settings or bypass.
+    Verify role loss, replay, ambiguous targets, failure states, and no duplicate GPU work.
