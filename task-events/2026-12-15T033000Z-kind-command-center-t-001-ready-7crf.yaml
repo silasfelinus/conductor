@@ -1,0 +1,7 @@
+version: 1
+project: kind-command-center
+task: t-001
+operation: ready
+updated: '2026-12-15T03:30:00Z'
+note: |-
+  2026-12-14 PT (scheduled Conductor agent session claude-focused-johnson-7crfae): kind_robots#7373 (title-truncation fix) is merged. kind_robots#7374 merged at dc1444ef (head 85bf21b2; all latest-head checks successful, Prettier autofix skipped) persists the Command Center layout to the signed-in admin account. It is schema-affecting but additive: migration 20261215030000_user_command_center_layout adds a nullable User.commandCenterLayout TEXT column. It adds admin-only GET/PATCH /api/users/me/command-center-layout (own row only; validated by normalizeLayout, size-capped; null resets) and store load-on-start plus an 800 ms debounced save, with the save flushed on unmount. Actor-id guards stop one account's layout leaking into another, and an edit made before the load finishes is not overwritten. A "Layout not synced" badge shows on failure. verifyCommandCenter.test.ts covers the normalizer and the route/store contract. Remaining for t-001: deploy and schema verification of the migration on Alexandria, then checks on installed phone/tablet/desktop. Partial; back to ready.
