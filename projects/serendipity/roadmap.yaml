@@ -332,8 +332,8 @@ tasks:
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
-  status: review
-  updated: '2026-12-15T02:58:03.002Z'
+  status: ready
+  updated: '2026-12-15T03:34:39.363Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -364,9 +364,8 @@ tasks:
     Kind Robots #7367 merged at 628300acad779ee3731ea2168567512fdae3430a, latest head 80282f7cc91feaad6359b27a5708f78089c07024; all applicable checks passed, optional autofix skipped, prune successful. Password-manager opt-in, automatic complete website catalog traversal and microphone input/recognition diagnostics landed. Physical browser recognition, localhost catalog and full cockpit verification remain outstanding; deployment not verified.
 
     Serendipity Voice branch worker/serendipity-t026-local-catalog-a31f9b at cb81d9e2006656097d6a0ec4ae31582bdbb007ae traverses anonymous public bot pages, deduplicates, retains filtering, fails visibly on nonadvancing or incomplete pages, preserves selected character on reload. Exact helper blob strict TypeScript compile and synthetic multi-page/privacy/error tests passed. Integrated CI and live catalog verification pending. Offset pagination is not a snapshot when upstream records change.
-  owner: worker
-  claimed_by: 20261215T025600Z-serendipity-t026-local-catalog-a31f9b
-  claimed_at: '2026-12-15T02:55:20.664Z'
+
+    Serendipity Voice #54 merged at 7011308b80f4958bde1a4b17dc88d03ce0f43d6c after all three applicable latest-head checks passed at 2bc62cae98cd2b741edd3264c2ad47a5a3a4e2d4. Catalog now traverses anonymous public pages. Initial CI exposed three unchecked fixture array indexes, fixed before merge. Live catalog and microphone verification remain outstanding; no deployment. Connector lacks branch deletion.
 - id: t-027
   milestone: m10
   title: Benchmark and integrate local ComfyUI speech generation
