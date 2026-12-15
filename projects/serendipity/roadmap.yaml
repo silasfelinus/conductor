@@ -282,8 +282,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: claimed
-  updated: '2026-12-15T00:13:00Z'
+  status: review
+  updated: '2026-12-15T00:15:15Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -312,6 +312,8 @@ tasks:
     Kind Robots worker/serendipity-t025-character-replies-e8b4 at efe46e0463ab06a79be892bb8aff239915c1efae adds explicit saved-bot conversation, original receipt polling, matching bot/job validation, optional saved local voice playback and cancellation. Website typed character conversations only; native microphone, dedicated website mode and physical performance remain outstanding.
 
     Kind Robots #7357 and Serendipity #51 merged with all applicable latest-head checks successful; explicit character routing and website receipt delivery landed. Native microphone, website dedicated control and physical latency remain.
+
+    Voice branch worker/serendipity-t025-native-res-7e2c49 at 9d545e7885e4330a89233a465eb577274148f76e adds explicit native Windows dedicated conversation acquire/renew/release controls, expiry fallback on disconnect and close, bounded request timeout and protocol tests. No GPU handoff or physical latency claimed; partial task, CI pending.
   owner: worker
   claimed_by: 20261215T001300Z-serendipity-t025-native-res-7e2c49
   claimed_at: '2026-12-15T00:13:00Z'
