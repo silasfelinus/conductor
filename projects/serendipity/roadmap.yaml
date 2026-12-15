@@ -282,8 +282,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: claimed
-  updated: '2026-12-15T02:14:24.009Z'
+  status: review
+  updated: '2026-12-15T02:16:59.450Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -316,6 +316,8 @@ tasks:
     Voice branch worker/serendipity-t025-native-res-7e2c49 at 9d545e7885e4330a89233a465eb577274148f76e adds explicit native Windows dedicated conversation acquire/renew/release controls, expiry fallback on disconnect and close, bounded request timeout and protocol tests. No GPU handoff or physical latency claimed; partial task, CI pending.
 
     Serendipity Voice #52 merged at 8fa500d58cd8bd30323a42859be59bf6e54b29a6 after all four latest-head checks passed (Windows, Ubuntu, desktop and security). Native dedicated reservation controls landed; actual GPU handoff, native queued replies, website dedicated controls and physical latency remain outstanding. Branch still present; connector lacks delete-ref operation. No deployment performed.
+
+    Kind Robots branch worker/serendipity-t025-web-res-8c6e1f at df0ceefb73b5e0f5c3a5177174cdd82e4ba100ae adds explicit website dedicated conversation request, renewable expiring window, per-account local preference without automatic activation, release on disconnect/restart/hidden page/logout, stale acquire cleanup and honest scheduler status. Exact helper blob compiled in strict TypeScript with matching transport type and synthetic lifecycle checks passed. Full app CI and physical GPU handoff remain pending; native queued replies still outstanding.
   owner: worker
   claimed_by: 20261215T021500Z-serendipity-t025-web-res-8c6e1f
   claimed_at: '2026-12-15T02:14:24.009Z'

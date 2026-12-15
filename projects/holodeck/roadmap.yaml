@@ -223,7 +223,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -235,10 +235,9 @@ tasks:
       Kind Robots PR #7368 merged at 6fb381fd40cf9977ade8621dfca9981c5ba044ff; latest head b90cad7b9740f94bb253b2dd398877971443f284 passed all executed checks, including TypeScript, formatting and four contract shards. Versioned mesh request and legacy protections delivered. Remaining headless execution, dedicated claim and completion, transfer and registration. No live generation or deployment claimed.
 
       Holodeck worker/holodeck-t013-9f72b1 d5a9a1f202d1a612992ece5bdc64b3f8a5a0bf88 implements loopback ComfyUI headless submit/poll, exclusive durable intent and prompt receipts, safe scoped SaveGLB history extraction and candidate inspection, synthetic tests for successful resume, lost responses, unrelated outputs and remote endpoints. No live submission, relay wiring or catalog promotion yet. Return ready after green merge.
-    updated: '2026-12-15T02:13:48.928Z'
-    owner: worker
-    claimed_by: holodeck-t013-20261215-9f72b1
-    claimed_at: '2026-12-15T02:12:42.074Z'
+
+      Holodeck PR #17 merged at 8ce7330f2153f1deac8d2ac504d0a399720cfe01. Latest head d5a9a1f202d1a612992ece5bdc64b3f8a5a0bf88 passed bootstrap-tests, client-build and GitGuardian. Headless submission and polling adapter delivered. Remaining Python relay invocation and lease reconciliation, source staging, API claim/completion, Blender validation, transfer and catalog registration. No live GPU inference claimed.
+    updated: '2026-12-15T02:17:17.507Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
