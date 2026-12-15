@@ -1360,7 +1360,7 @@ tasks:
   - id: t-070
     milestone: m6
     title: "Gen-2 6-f: Quartz Keep"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1412,7 +1412,9 @@ tasks:
       Reviewed all five original Quartz Keep paintings at full size and prepared opt-in wiring and cabinet checks. Two connected clears at 154.13 s, 0 deaths. Browser fixture verified all five at 390, 768 and 1440 px. Pending PR verification, installed art receipts and installed cabinet verification.
 
       #7359 merged ea91952e; 23 latest-head checks successful/skipped. Connected 154.13 s clears and painted fixture pass; remaining installed original asset SHA and installed cabinet verification.
-    updated: '2026-12-15T04:36:49.749Z'
+
+      Kind Robots 118ea082 adds read-only exact pinned media preflight on main pushes, installed SHA and cabinet verification when all five are installed, and an explicitly approved manual non-overwriting delivery path. Five mocked receipt/approval scenarios added; CI pending. No real production writes or installed acceptance claimed. Existing fixture PR only exercised credential-free images; live receipt steps were skipped. Actual media delivery and installed captures remain required for closure.
+    updated: '2026-12-15T04:38:36.602Z'
     owner: worker
     claimed_by: 20261215T043649749Z-plumber-t070-9fc2
     claimed_at: '2026-12-15T04:36:49.749Z'
