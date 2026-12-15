@@ -600,7 +600,7 @@ tasks:
 - id: t-035
   milestone: m11
   title: "Integrate existing operational habitats into Serendipity"
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   depends_on: []
@@ -618,7 +618,9 @@ tasks:
     Kind Robots branch worker/kind-command-center-t001-9a6e71c2, head aa072444f0cde78cceb40e52d0e5686e8c2bc047: independent phone/tablet/desktop layouts, compact phone defaults, per-device reorder and reset, preserved minimized state across focus, backward-compatible layout encoding and per-device compare-and-swap persistence. Added contract coverage. No new schema change. Partial; CI and deployed authenticated device verification remain.
 
     2026-12-14 PT (scheduled Conductor reviewer session focused-johnson-uj7aun): kind_robots#7377 merged at 74c73ac5 from verified head 59d380f6. All latest-head checks were successful, including the required TypeScript, Contract verifiers and verify checks; Prettier autofix was skipped. It adds independent phone/tablet/desktop layouts, compact phone defaults, per-device reorder and reset, and per-device compare-and-swap persistence, with no schema change. Remaining: deploy and schema verification of the earlier migration on Alexandria, then authenticated checks on installed phone/tablet/desktop. Partial, back to ready.
-  updated: '2026-12-15T04:58:31.358Z'
+
+    Partial implementation on kind_robots worker/serendipity-t035-20261215-e8c4 at c7ead61a05c67f32d781244b63f74eadcfda37c4: share existing habitat component across Serendipity Admin-only Operations panel and legacy Admin route, preserve storage, role loss cleanup and polling lifecycle; source regression assertions. CI and authenticated device verification pending. Keep legacy nav until verification. Return to ready after merge if remaining scope.
+  updated: '2026-12-15T04:59:38.121Z'
   owner: worker
   claimed_by: serendipity-t035-20261215045831358-e8c4
   claimed_at: '2026-12-15T04:58:31.358Z'
