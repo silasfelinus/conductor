@@ -204,7 +204,10 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 2026-12-15T230442Z-holodeck-t012-f6b42c9e
+    claimed_at: '2026-12-15T23:06:01Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -242,7 +245,7 @@ tasks:
       Owner reports CinemAI.uproject UE5.6, installed UE5.7, priority pack counts and requests automated local conversion. Holodeck worker/holodeck-t012-unreal-eae7b1 at e10287ca51044dff9c2beb7e4f288ce6d9add904 adds disjoint package-only staging, unattended UE5.7 disk registry metadata scanner, per-pack types/dependencies, metadata-only candidate manifest with all license gates unreviewed/executable false, Node tests and host runbook. No original project modification, source assets committed, conversion, actual engine execution or license clearance. Return ready after green merge for real host preflight, approved export and benchmarks.
 
       Holodeck #37 merged 3a7b210a after all three latest-head checks passed at e10287ca. Isolated Unreal inventory tooling landed. Host inventory, licensing review, approved export and actual benchmarks remain; no engine execution or deployment claimed.
-    updated: '2026-12-15T23:02:15.108Z'
+    updated: '2026-12-15T23:06:01Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
