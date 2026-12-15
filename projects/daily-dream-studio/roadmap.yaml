@@ -267,7 +267,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-014, t-015, t-017, t-018]
+    depends_on: [t-014, t-015, t-017, t-018, t-019, t-020, t-021, t-022]
     note: >-
       Verify five independent text-only character pitches with fixed vampire hunter phrase,
       fixed anthropomorphic facet, one random animal facet and two random genre facets per
@@ -278,6 +278,8 @@ tasks:
       master issue when complete. Also verify a batch of 5–10 distinct presets in one viewport,
       larger batches through pagination and bounded queue submissions, mixed per-preset pitch counts,
       editing saved presets without mutating submitted requests, and real preset artwork delivery.
+      Also verify per-output checkpoint selection, character-sheet and pitch-to-asset lineage,
+      validated 3D catalog delivery and a genuinely walkable Holodeck location; no duplicate queues.
       No production generation without appropriate authorization.
   - id: t-017
     milestone: m2
@@ -328,3 +330,98 @@ tasks:
       art through canonical ArtJob pipeline where missing; no SVG or generic placeholder
       art as final acceptance. Verify rendered layout at 390/768/1440px and landscape tablet,
       5–10 chosen presets, overflow selection and all navigation/editing controls.
+  - id: t-019
+    milestone: m2
+    title: "Select and freeze compatible checkpoints per recipe and output"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014, t-017]
+    note: >-
+      Owner direction 2026-12-14 PT: choose the desired checkpoint for each piece.
+      Reuse the authorized existing checkpoint catalog and ArtJob engine/workflow
+      compatibility inventory, not a hardcoded list. Art Sets already offers a
+      checkpoint endpoint but currently filters to SDXL-derived and SD1.5 families;
+      extend discovery as actual supported local workflows permit, including Krea 2
+      and other compatible image engines, with separate typed model/profile selection
+      for non-image outputs. Provide preset defaults, request overrides and per-output
+      overrides, optionally per selected pitch/image/variation. Freeze resolved model
+      choice, workflow, seed and authorized parameters in each output/job snapshot;
+      preserve owner ACL and maturity, revalidate availability and reject incompatible
+      or missing models visibly, never silently substitute. Show compact selectors in
+      the recipe editor and per-piece controls in review, with current defaults.
+      Preserve existing Art Sets and older request compatibility; verify mixed
+      checkpoints, retries, delivery metadata and actual model availability.
+  - id: t-020
+    milestone: m2
+    title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014, t-017, t-019]
+    note: >-
+      Owner direction: build for arbitrary future creative recipes, not one-off character
+      generation. Define a versioned declarative recipe registry with typed sources
+      (fixed, random eligible, explicitly selected existing catalog resources, selected
+      or multiple approved pitches, and prior recipe outputs), cardinality/quantity,
+      ordered ingredients, typed generation/transform steps, compatible provider/model
+      and parameters, optional review/selection checkpoints, artifact targets and
+      dependency/provenance receipts. No arbitrary user code or shell execution.
+      Distinguish N source items, pitches per source, number of derivative variants,
+      and output assets. Reuse current request queue and canonical TextJobs/ArtJobs;
+      retry per step without duplicate creation, freeze selected inputs, propagate
+      ACL/maturity and support partial batches. Expose reusable operation descriptors
+      so new output types do not require rebuilding the composer. First derivative
+      preset: make X characters into consistent character sheets (turnaround reference
+      views and optional expressions/poses), using existing authorized character
+      portraits/compact prompts, compatible selected checkpoint and existing
+      image-to-image workflow when supported. Attach actual images to character
+      resources/image sets without replacing primary art; distinguish sheets from
+      mere new pitches. Cover the starter preset library and custom editor in tests.
+  - id: t-021
+    milestone: m2
+    title: "Generate reusable 3D assets from characters, pitches and other resources"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-020]
+    note: >-
+      Owner direction: make X characters or pitches into 3D models; important now
+      while Holodeck infrastructure is being built. Coordinate with holodeck/t-012,
+      t-013 and t-014 for the actual benchmark-approved model/profile, canonical
+      ArtJob admission, one ComfyUI GPU lease, existing relay and download/delivery
+      path, digest-verified GLB registration and authorized reusable 3D asset catalog.
+      Do not create a separate mesh queue, relay, storage authority or GPU scheduler.
+      Accept selected existing characters or selected pitches, generate appropriate
+      full-body/turnaround reference images as a dependency if missing, then invoke
+      the existing typed 3D job with exact authorized input art and model profile.
+      Attach resulting validated assets and thumbnails with source resource/pitch,
+      seed, profile and version provenance; allow reusable object/reward models too
+      through the same typed operation. Distinguish static mesh from rigged/animated
+      avatar; only expose rigging or animation when actual workflow supports it.
+      Show explicit dependency/unavailable status until Holodeck capability is ready.
+      Verify real delivered artifact and authorized preview; no fake mesh receipts.
+  - id: t-022
+    milestone: m2
+    title: "Generate location-derived walkable 3D landscapes for Holodeck"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-020, t-021]
+    note: >-
+      Owner direction: make X locations into 3D modeled VR landscapes. Accept selected
+      locations or approved location pitches; preserve identity, art and textual
+      direction. Compose a typed scene plan with terrain, structures, props, lighting,
+      sky, walkable paths, spawn/teleport points and collision geometry. Prefer
+      authorized existing assets; request missing meshes through the same leased
+      ArtJob/relay/delivery pipeline as holodeck/t-013 and catalog t-014. Reuse
+      Holodeck room/scene persistence, asset resolution and validation contracts;
+      coordinate with its agent rather than implement a parallel scene engine.
+      Save versioned private room/scene variants linked to source location or Dream,
+      with editable source plan, provenance and preview; actual walkable scene
+      requires valid geometry, collision, reachable spawn and browser/XR performance
+      checks. A flat panorama or single mesh is not a completed VR landscape.
+      Provide honest pending/degraded states when scene or asset capabilities are
+      not ready, no live room publication or unapproved release. Verify one
+      representative multi-asset location end to end, then batch multiple locations
+      through the same recipe registry, preserving queue fairness and cancellation.
