@@ -425,7 +425,7 @@ tasks:
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-008]
@@ -439,7 +439,10 @@ tasks:
       Holodeck worker/holodeck-t028-82e5a1 cad7c6b957118c15818510a1a2dc32524cb8156a connects shared media timeline to browser UI, validated media events, explicit invitation acceptance, host controls, individual playback grants, local mute, monotonic clock probes, seek/rate drift correction and cleanup. Adds synthetic two-client Chromium opt-in/seek/end smoke and clock tests. Remaining room-bound grant lifecycle, friendly transfer picker, sustained playback evidence and immersive controls; return ready after green merge. No real media or deployment.
 
       Holodeck PR #25 merged at 6f0cd525aa3ec9a3fec14ea6dbc06be4dbaba044; final head dfed7f579ae7b5334e90f3097fa137ffc5781eab passed all three checks, including two-client Chromium opt-in/seek/end and shared grant membership lifetime tests. Browser shared playback, clock correction, exact live room grant binding and leave/rejoin invalidation on main. Remaining friendly transfer picker, sustained playback evidence and immersive controls; no production deployment or real media access.
-    updated: '2026-12-15T05:24:38.370Z'
+    updated: '2026-12-15T21:09:52.173Z'
+    owner: worker
+    claimed_by: holodeck-t028-hostpicker-20261215210952173-c4a2e9
+    claimed_at: '2026-12-15T21:09:52.173Z'
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
@@ -547,7 +550,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -563,10 +566,9 @@ tasks:
       Holodeck PR #31 merged at 56490552f5af260b70d489cee991e5c46718e0e8; latest head 63a63fc0708316e4db3abe2f38bd41c6f279c26a passed bootstrap-tests, client-build and GitGuardian. Private grip-summoned tablet, handedness, snap turn and lifecycle tests on main. Remaining resource browser, general equip/switch controls and physical readability/alignment. No deployment or physical test claimed.
 
       Holodeck worker/holodeck-t039-roomtools-d52ef8 at 491d58c852ba28d81f393b974a0100fe9e138e17 adds private tablet Comfort and Room objects tabs with texture-coordinate hit regions, previous/next, select/clear, current authorized snapshot IDs only, same existing server-validated floor placement, and reset on room revision/leave. Flat selector shares selection state. Added pure state/hit-region tests and browser assertions for snapshot replacement/selection cleanup. No new asset catalog, physical XR tablet hit verification, deployment or independent placement authority. Return ready after green merge for remaining toolkit scope.
-    updated: '2026-12-15T20:56:35.487Z'
-    owner: worker
-    claimed_by: holodeck-t039-roomtools-20261215205409369-d52ef8
-    claimed_at: '2026-12-15T20:54:09.369Z'
+
+      Holodeck #33 merged 3fcb1943 after bootstrap-tests, client-build and GitGuardian passed at 491d58c8. Tablet room-object selection delivered; catalog gallery, general tools and physical verification remain.
+    updated: '2026-12-15T21:09:46.290Z'
 
   - id: t-040
     milestone: m7
