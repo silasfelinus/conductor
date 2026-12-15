@@ -1477,7 +1477,7 @@ tasks:
   - id: t-074
     milestone: m6
     title: "Gen-2 7-1: Neon Tiles"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1498,8 +1498,10 @@ tasks:
       2026-12-15 PT (scheduled Conductor agent session 20261215T1045Z-t074-rush-106fid): kind_robots#7403 (branch claude/youthful-faraday-106fid, head 2222433b14f0c00c8c2df0788b45cafdf95b4e33, squash auto-merge enrolled) adds the Wildwater "Neon Rush". The tap stands on the NIGHT roof before the first sign and the Pearl on the MOON roof past the last. While it runs, the six letter signs light only under marquee bands sliding east at full sprint pace (4.2 px/tick), one band every two beats of the Wildwater score, 48 px long; collision, sign drawing and the light pass share one clock. Real-input witnesses in verifyCabinetSavePlumberNeonTiles: one sprint from the tap rides a band over all six signs to the Pearl in 804 ticks with zero deaths; resting on the MARKET roof and rejoining a band on the beat also takes the Pearl; a walker falls through a dark sign and the fall ends the rush. Wildwater, MovementReplay, Maker, Art, Glowpipe and Preview verifiers pass locally. Remaining: the blink-timed Test, connected timing, and art/device evidence. Partial; back to ready.
       2026-12-15 PT (scheduled Conductor agent session 20261215T1245Z-t074-test-7fh9v9): kind_robots#7410 (branch claude/youthful-faraday-7fh9v9, head d083e887, squash auto-merge enrolled) adds the blink-timed Test. A 70-column NEON_TEST module follows the MOON roof: a 16-tile glazed run-up, then one 42-letter sign ("NIGHT MARKET * OPEN TILL THE LANTERNS FADE") on the shared crystal-bridge clock (lit 180 of every 270 ticks), with the goal moved to the far roof. A walk takes longer to cross the sign than one lit phase lasts, so only a full sprint set out on the blink crosses. A sprint from the bank works within 0-14 ticks of lighting; a flying start off the run-up has about 26 ticks of slack; no walking jump timing crosses. Neon Rush still covers the six original signs, and its Pearl stays before the goal. Real-input witnesses in verifyCabinetSavePlumberNeonTiles: a walker and a hopping walker fall; a bank sprint on the blink crosses with zero deaths; a sprint 40 ticks late falls; a timed flying start crosses and an early one falls. The rooftop strip now clears through the Test in 37.02 s with zero deaths. 77 of 79 maker-contract scripts passed locally: the Preview test failed only because the yaml package is missing locally, and the long Gears run was still going. Remaining: connected timing and art/device evidence. Partial; back to ready.
       2026-12-15 PT (scheduled Conductor agent session 20261215T1443Z-t074-connected-x39uou): connected timing. reportSavePlumberClearTimes showed the 7-1 pilot could not clear from spawn (20 deaths, 600 s cap, all on the Test sign) because it hopped every crystal bridge like a gap and never sprinted. kind_robots#7413 (branch claude/youthful-faraday-x39uou, head 8738b2af, merged 2026-12-15T15:09:05Z as bad39a45; required checks green) adds pilotLongBridge: for a blinking sign of 24+ tiles outside Neon Rush, the pilot settles 2-4 tiles back on the bank and sprints (right+B) from a fresh lit phase. Measured connected expert-pilot clear from spawn: 79.7 s, 0 deaths (an expert floor that skips the attic, Gear and Wildwater, against the 4-minute human beat-sheet target). The other 31 stages are tick-identical before and after. verifyCabinetSavePlumberNeonTiles adds the connected witness. Remaining: art/device evidence. Partial; back to ready.
-    updated: '2026-12-15T15:30:00Z'
-    owner: null
+    updated: '2026-12-15T15:48:10Z'
+    owner: worker
+    claimed_by: 20261215T1550Z-t074-neonart-31806
+    claimed_at: '2026-12-15T15:48:10Z'
   - id: t-075
     milestone: m6
     title: "Gen-2 7-2: Chimney Lantern Chase"
