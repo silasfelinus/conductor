@@ -312,8 +312,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: ready
-  updated: '2026-12-15T04:15:00Z'
+  status: claimed
+  updated: '2026-12-15T22:05:14.500Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -358,6 +358,9 @@ tasks:
     Kind Robots branch worker/serendipity-t025-chat-preset-4c9e7b at 4ef3b49a67ecc08be38f52fd40a7e8de560da080 implements the owner-requested front-and-center maturity toggle and Lenny Bruce-inspired mature conversational preset. Account-authenticated bounded local TextJobs select verified registry models by maturity and explicit configuration; no arbitrary client model, system prompt or silent cross-tier fallback. Exact helper Git blob cd8faa9d0c617c2b88223e9e63a04614db7180d8 compiled under strict TypeScript; 15 synthetic preset/model assertions passed. Twelve-file scoped diff inspected. Full CI, live registered model availability, automatic speech output and mode-specific dedicated GPU scheduling remain unverified/outstanding. No deployment or model installation performed.
 
     2026-12-14 PT (scheduled Conductor reviewer session focused-johnson-uj7aun): kind_robots#7376 (account-gated local chat and Lenny Bruce-inspired preset) was auto-merged at 2026-12-15T03:51:56Z from head bc4599e7. Its non-required Canonical Serendipity route check was red because the Prettier autofix wrapped a line matched by a source regex. kind_robots#7378 merged at 0872eb7c with all 15 checks completed (14 successful, Prettier autofix skipped), including that route check, and repairs the assertion. Per the PR, this is a partial t-025. General relay conversation, native modes, automatic spoken output for the account-bound chat path and model-specific dedicated GPU reservation remain. Back to ready.
+  owner: worker
+  claimed_by: serendipity-t025-20261215220514500-a59f
+  claimed_at: '2026-12-15T22:05:14.500Z'
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
