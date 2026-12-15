@@ -1421,7 +1421,7 @@ tasks:
   - id: t-071
     milestone: m6
     title: "Gen-2 6-4: The Long Drop"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1453,7 +1453,10 @@ tasks:
       Kind Robots 8183191a adds an 80-column final descent: upper glide deck, lower three-mimic field and shared finish. Extends connected map-input tests to distinguish ordinary drop versus glide and require both to return to the map. Partial pending CI, measured timing acceptance, original art delivery and installed device checks. No local execution claimed.
 
       2026-12-14 PT reconciliation: kind_robots#7369 merged 2026-12-15T02:03Z at 866e9748 (head b3800226; 18 latest-head checks successful, Prettier autofix skipped). It adds the Long Drop final Test, an 80-column descent with an upper one-way glide deck above three puddle mimics and a shared lower goal. The connected map-input regression proves the glide reaches the deck, both routes rejoin the lower finish, the lower route jumps the mimics, and the run returns to the map. Remaining: measured timing acceptance, original art delivery and installed device verification. Partial; back to ready.
-    updated: '2026-12-15T02:29:31+00:00'
+    updated: '2026-12-15T05:53:39Z'
+    owner: worker
+    claimed_by: 20261215T0550Z-t071-art-review-4wdv
+    claimed_at: '2026-12-15T05:53:39Z'
   - id: t-072
     milestone: m6
     title: "Gen-2 6-castle: The Geode Filter"
