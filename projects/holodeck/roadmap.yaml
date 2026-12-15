@@ -425,7 +425,7 @@ tasks:
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-008]
@@ -439,7 +439,9 @@ tasks:
       Holodeck worker/holodeck-t028-82e5a1 cad7c6b957118c15818510a1a2dc32524cb8156a connects shared media timeline to browser UI, validated media events, explicit invitation acceptance, host controls, individual playback grants, local mute, monotonic clock probes, seek/rate drift correction and cleanup. Adds synthetic two-client Chromium opt-in/seek/end smoke and clock tests. Remaining room-bound grant lifecycle, friendly transfer picker, sustained playback evidence and immersive controls; return ready after green merge. No real media or deployment.
 
       Holodeck PR #25 merged at 6f0cd525aa3ec9a3fec14ea6dbc06be4dbaba044; final head dfed7f579ae7b5334e90f3097fa137ffc5781eab passed all three checks, including two-client Chromium opt-in/seek/end and shared grant membership lifetime tests. Browser shared playback, clock correction, exact live room grant binding and leave/rejoin invalidation on main. Remaining friendly transfer picker, sustained playback evidence and immersive controls; no production deployment or real media access.
-    updated: '2026-12-15T21:09:52.173Z'
+
+      Holodeck worker/holodeck-t028-hostpicker-c4a2e9 at 2c2425a30b585c87bf95d1bbc5d3065eee921255 replaces raw peer ID entry with explicit host-only refresh and revision-bound eligible member selection, reusing authorized opted-in editor validation at transfer. Labels use account ID and short connection suffix since identity adapter supplies no names. Added parser, socket transfer and guest isolation tests and browser viewer-exclusion test. Remaining sustained playback and immersive controls. No deployment or physical media access. Return ready after green merge.
+    updated: '2026-12-15T21:11:22.777Z'
     owner: worker
     claimed_by: holodeck-t028-hostpicker-20261215210952173-c4a2e9
     claimed_at: '2026-12-15T21:09:52.173Z'
