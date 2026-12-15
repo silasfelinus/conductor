@@ -2069,3 +2069,44 @@ KR #7388 merged 71232546 and Conductor #8906 merged 1f504627; green checks. Midp
 
 KR #7422 merged 6795c70c (squash auto-merge, required checks green; main merged in after #7418 to keep the Long Drop shaft). Adds a neon-tiles batch to the shared pinned-art fetch, delivery receipt and cabinet capture scripts, plus the Neon Tiles workflow. Main run 49650238060 succeeded. It read originals 83865-83869/290115-290119. Dry-run reported would-write, then a non-overwriting curated install under the standing approval reported already-delivered. Exact installed SHA256: rooftops 90a8b1eb64bae3e79f0862d0d27f17d1c40aca82ee45b527926096cb5d45312f, attic 98a4db883b3cda1dd468437bda0164e158d03d8c06f9cd30d94d8e1b74319817, awning 55f17f689ccdbdde23394d63eed3878add645fd02c31e3ec0538db3d3166e75f, tank 5c93034743e78b3fd3420cb5630ff23ac33e3b672fd99ec917db447ad8663579, lanterns 7c05cce5e6804da2aca58ae86fee0aefcd01224ff76aeb18cb72d40384e54870. Original and installed art drew visibly in the 7-1 cabinet at 390x844, 768x1024 and 1440x900 (artifact plumber-neon-tiles-cabinet; installed captures were visually checked). Together with the merged momentum, Mid, Sub, Gear, Neon Rush, Test and connected-timing slices, every original 7-1 requirement is met. Close.
 <!-- note:end t-074 -->
+
+## t-072 — Gen-2 6-castle: The Geode Filter
+
+<!-- note:begin t-072 -->
+Canonical beat sheet: GEN2-WORLDS.md 6-castle; extend Gen-1 spine 6-4 without confusing it with node ID 6-castle. 6-castle The Geode Filter (castle, Gen-1 6-4, 6 min). Mid: the filter bed. Secret: the Gear is in a prism alcove. Wildwater, "Prism Split": she splits into three coloured copies under one control, each lighting a different bridge. Boss Prism Mole: light bends toward the spot it will burrow up through. It digs faster in each phase, and in the last phase it splits the light four ways. Test: the boss. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
+
+Authored five original Krea 2 castle assets on worker/save-the-plumber-t072-art-d14e81c6, seed block 83901-83905 following the World 6 ledgers: filter-castle backdrop, inspection bed, prism alcove, tintable bridge and burrow marker. Reuse existing Prism Mole base art. Partial art intake only; course, boss, Wildwater, replays and delivery remain.
+
+Verified conductor#8882 merged as d17e36d with all three checks green. The reviewer
+event in #8883 was consumed without returning the task to ready. Castle art ledger only.
+Course, boss, Prism Split, replays, installation and device checks remain.
+
+Geode Filter extended castle approach, filter-bed checkpoint, sealed prism alcove and escalating Prism Mole dig/tell cadence plus four final shockwave lanes; layout and real-frame phase witnesses at 084954e6. Remaining Prism Split, connected clear/secret/respawn/timing, art/device acceptance. CI pending; partial delivery only.
+
+Kind Robots #7363 merged as 0c6294bb, all 19 latest-head checks successful or skipped. Castle approach, prism alcove and escalating Prism Mole shipped. Prism Split, connected clear/secret/respawn/timing and art/device acceptance remain.
+
+Kind Robots 941634bb implements Prism Split: three synchronized colored reflections light ascending bridges at matching plates, require all three before the Pearl, and clear on Wildwater end. Two-heroine localized ordinary-input regression added. Partial pending CI, full connected clear/secret/respawn/timing and original art/device acceptance. No local gameplay execution claimed.
+
+Kind Robots #7379 merged 9262c95e; all 20 latest-head checks successful/skipped after unrelated cabinet rerun. Prism Split ordinary-input regression delivered. Remaining connected map clear, secrets/respawn/timing and art/device acceptance. Partial, back to ready.
+
+Kind Robots accd89de adds map-entry connected input replays for two heroines, optional prism-alcove Gear entry and exit, checkpoint, actual boss clear, normal path without Rose Chapel, timing output and map return. Pending CI; remaining timing acceptance, respawn and art/device evidence. No local execution claimed.
+
+KR #7389 merged 5d291552 after review event 49485858917 succeeded and all applicable head checks passed. Connected castle clear and Gear route tests landed. Remaining timing acceptance, respawn and art/device.
+
+KR c61af622 adds actual-input boss-death/checkpoint recovery and re-clear test, and repairs missing Long Drop and Geode Filter test-only PR triggers for Maker gameplay CI. Previous #7389 merged with applicable checks green but did not trigger Maker gameplay workflow; connected timing remains unmeasured by that workflow. #7385 Maker log 152331845863 verifies Long Drop 193.78/194.18 s, zero deaths. No local execution, no art delivery or timing acceptance claimed.
+
+KR #7394 merged c19bc3b5. Maker run 49500005391 job 152387761195 successful, including boss-death checkpoint respawn and re-clear; connected heroine 0 82.78 s and heroine 3 88.35 s, zero deaths. Castle expert target approximately four minutes; route expansion needed, then original art wiring/install/device verification. No repeat respawn work.
+
+KR 33e8e583 adds paired filtration galleries with alternating inspection obstacles, ledges and token routes, retaining original spine, filter-bed midpoint, prism alcove, Prism Split and boss. Connected two-heroine ordinary-input test now requires 180-300 s zero-death clear and preserves prior respawn/secret/World 7 witnesses. Previous verified clear was 82.78/88.35 s. CI must measure new times; no local execution or art/device acceptance claimed. Remaining artwork review, wiring, installation and device checks.
+
+KR #7405 merged 36276b5f; Maker job 152492043250 measured actual two-heroine connected clears 220.00 and 224.73 seconds, zero deaths, secret and respawn witnesses passed. Pacing accepted. Remaining original art review/wiring/installation and device evidence.
+
+KR e502c967 prepares read-only trusted-main retrieval of five already-rendered original ArtJobs 83768-83772 / ArtImages 290008-290012, lossless review artifact, with job identity and same-origin redirect guards. Sandbox DNS failed and KR_API_TOKEN absent; no direct visual review possible yet. PR checks syntax and existing redirect guards without credentials. After green merge download actual artifact, review, wire and deliver only approved keepers with exact receipts and cabinet checks. No new ArtJobs or gameplay work; castle timing already accepted at 220.00/224.73 s.
+
+KR #7419 merged e67ddafe after all applicable latest-head checks passed at 4552f6f3, including geode-filter. Trusted-main original retrieval landed; inspect resulting artifact and review, wire and install only keepers, verify served hashes and cabinet captures. No repeat timing or new art generation.
+
+KR 0cc5afd8 pins five visually inspected originals from actual downloaded artifact 16928874468 (ArtJobs 83768-83772 / ArtImages 290008-290012). Runtime backdrop and bed crop painted floor lines, alcove crop fits existing walls, bridge sprites only on lit collision, and burrow marker preserves original shockwave tells. Adds pinned receipt tests and five real visible cabinet draws at 390/768/1440; trusted main fetches originals then verifies non-overwriting installed assets. No changes to physics, timing or boss logic. CI pending, actual install not claimed. Long Drop main acceptance failure HTTP 400 at dry-run; existing job rerun requested successfully after container publication, no deployment forced.
+
+KR #7424 merged a3c9a172; all latest-head PR workflows passed. Main Geode Filter run 49665099464 job 152985649948 succeeded: all five reviewed originals ArtJobs 83768-83772 / ArtImages 290008-290012 already delivered, installed hashes verified, real cabinet draws passed at 390x844, 768x1024 and 1440x900. Prior #7405 measured 220.00/224.73s zero deaths, #7394 respawn, #7389 connected map and Gear, #7379 Prism Split. Full course scope verified; release t-073 integration, no new art or pacing work. Container publication succeeded; live app image version not independently verified.
+<!-- note:end t-072 -->
