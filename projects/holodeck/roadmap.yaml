@@ -389,7 +389,7 @@ tasks:
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-008]
@@ -399,7 +399,9 @@ tasks:
       Holodeck worker/holodeck-t028-5e61fa 8fa1570b04eb155708b329bea2317926e4a421f1 adds ephemeral room-scoped server-authoritative media timeline, exact command parsing, explicit authorized invitations and opt-in, revisioned host-only controls and transfer, file version checks, late join, departure and periodic revocation, plus unit and WebSocket integration tests. Remaining browser playback synchronization, clock offset, drift/buffering, visible controls and room-scoped playback lifecycle. Return ready after green merge. No live media or deployment.
 
       Holodeck PR #23 merged at f0a68368499a19d050be395e8bd4c453294437a9; head 8fa1570b04eb155708b329bea2317926e4a421f1 passed all three checks. Server-authoritative shared timeline and consent on main. Remaining browser synchronization, clock/drift/buffering and visible controls. No live media or deployment.
-    updated: '2026-12-15T05:14:14.592Z'
+
+      Holodeck worker/holodeck-t028-82e5a1 cad7c6b957118c15818510a1a2dc32524cb8156a connects shared media timeline to browser UI, validated media events, explicit invitation acceptance, host controls, individual playback grants, local mute, monotonic clock probes, seek/rate drift correction and cleanup. Adds synthetic two-client Chromium opt-in/seek/end smoke and clock tests. Remaining room-bound grant lifecycle, friendly transfer picker, sustained playback evidence and immersive controls; return ready after green merge. No real media or deployment.
+    updated: '2026-12-15T05:16:28.714Z'
     owner: worker
     claimed_by: holodeck-t028-20261215-82e5a1
     claimed_at: '2026-12-15T05:14:14.592Z'
