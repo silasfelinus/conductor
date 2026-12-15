@@ -1,0 +1,47 @@
+# Bounded private source-image fidelity pilot. Identical prompt/seed per pair;
+# compare denoise only. Do not automatically approve the resulting portraits.
+round: serendipity-serendipity-portrait-fidelity-pilot-1
+project_slug: serendipity
+task: t-032
+designer: Serendipity companion expression benchmark
+auto_submit: true
+priority: 5
+is_public: false
+is_mature: false
+cast_loras: false
+lanes:
+- key: krea2-source-edit
+  label: Local Krea 2 Turbo source portrait variation
+  engine: krea2
+  prompt: prose
+  steps: 8
+  cfg: 1
+  sampler: euler
+  scheduler: simple
+subjects:
+- key: serendipity-attentive-low
+  title: serendipity attentive expression low denoise
+  entity: illustration
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  denoise: 0.22
+  seed: 812801
+  asset: serendipity/narrators/serendipity-attentive-low-pilot-1
+  pass: Recognizably the same adult character with a subtle expression change and consistent hair, body, outfit and lighting.
+  fail: Identity drift, reversed hair colors, altered body proportions, distorted facial anatomy or unchanged expression.
+  prompt_prose: >-
+    Serendipity, adult woman storyteller with warm olive skin, violet almond-shaped eyes, arched dark eyebrows, high cheekbones, a softly squared chin and freckles across her nose. Glossy raven-black shoulder-length waves with a broad platinum-white forelock. Naturally curvy substantial adult figure, violet and teal tailored jacket, ivory high collar, gold fastenings, prismatic earrings. Her lips form a gentle closed-mouth smile, her eyes have a warm attentive expression and her head tilts slightly to her right. Upper-thigh portrait, relaxed shoulders, both eyes visible, original clothing and hair shape, indigo Art Deco observatory lounge, lavender highlights, warm amber rim light, hand-painted animated adventure character design with refined linework and painterly shading.
+- key: serendipity-attentive-moderate
+  title: serendipity attentive expression moderate denoise
+  entity: illustration
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  denoise: 0.34
+  seed: 812801
+  asset: serendipity/narrators/serendipity-attentive-moderate-pilot-1
+  pass: Recognizably the same adult character with a subtle expression change and consistent hair, body, outfit and lighting.
+  fail: Identity drift, reversed hair colors, altered body proportions, distorted facial anatomy or unchanged expression.
+  prompt_prose: >-
+    Serendipity, adult woman storyteller with warm olive skin, violet almond-shaped eyes, arched dark eyebrows, high cheekbones, a softly squared chin and freckles across her nose. Glossy raven-black shoulder-length waves with a broad platinum-white forelock. Naturally curvy substantial adult figure, violet and teal tailored jacket, ivory high collar, gold fastenings, prismatic earrings. Her lips form a gentle closed-mouth smile, her eyes have a warm attentive expression and her head tilts slightly to her right. Upper-thigh portrait, relaxed shoulders, both eyes visible, original clothing and hair shape, indigo Art Deco observatory lounge, lavender highlights, warm amber rim light, hand-painted animated adventure character design with refined linework and painterly shading.
