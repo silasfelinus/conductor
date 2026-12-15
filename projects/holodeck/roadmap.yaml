@@ -168,7 +168,7 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Implement human text and spatial voice chat"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -178,7 +178,10 @@ tasks:
       Holodeck worker/holodeck-t009-c4e8a2 at a7ecaaface2951e1ea1861e833036f11b5d4461e adds bounded authenticated live room text, recipient revalidation, rate limit, receipt, literal browser rendering and local mute/unmute. Socket and browser tests extend isolation, revocation, sender spoofing, no history replay and reconnect cleanup. Await CI. Partial t-009: actual private spatial voice, push-to-talk, audio devices, immersive chat and local captions remain.
 
       Holodeck PR #14 merged at e69246a267e990ed6702a2334295c433629285d8; latest head a7ecaaface2951e1ea1861e833036f11b5d4461e passed all three checks in workflow 49397632416. Server tests verified sender identity, recipient revalidation, rate limits, cross-room isolation and no replay. Browser tests verified live private chat, literal rendering, local mute and delivery receipts alongside existing immersive interaction and reconnect scenarios. Partial t-009; voice media, push-to-talk, audio devices, spatial audio, immersive UI and local captions remain. No live deployment or physical hardware claim.
-    updated: '2026-12-14T21:32:12.688Z'
+    updated: '2026-12-15T07:07:40.566Z'
+    owner: worker
+    claimed_by: holodeck-t009-20261215-d82c46
+    claimed_at: '2026-12-15T07:07:40.566Z'
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
