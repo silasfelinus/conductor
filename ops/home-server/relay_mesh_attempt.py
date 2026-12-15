@@ -5,6 +5,7 @@ authenticated API transport and must own the real GpuLease. The candidate is
 not a delivered asset. Keep its durable reservation until validated delivery
 and server completion have both been reconciled.
 """
+import hashlib
 import re
 import time
 from pathlib import Path
@@ -56,7 +57,6 @@ def run_mesh_candidate(job, *, executor, lease, renew, fetch_reference,
             if directory.is_symlink() or directory.resolve() != directory:
                 raise ValueError("Mesh reference directory redirected")
         if folder.exists():
-            import hashlib
             expected = hashlib.sha256(raw).hexdigest()
             existing = [p for p in folder.iterdir()
                         if re.fullmatch(r"reference-[0-9a-f]{64}\.(png|jpg|webp)", p.name)]

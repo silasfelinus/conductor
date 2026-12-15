@@ -1,7 +1,6 @@
 """Host-wide exclusive GPU lease shared by every local GPU consumer (t-017).
 
-One lock file, one owner at a time: the art relay (per art job, only when the
-shared scheduler is enabled), the TextJob scheduler (per bounded text batch),
+One lock file, one owner at a time: the art relay (per art job, including art-only mode), the TextJob scheduler (per bounded text batch),
 the LoRA trainer (per training) and the exclusive benchmark window. The lock is
 an OS byte-range lock (msvcrt on Windows, flock on POSIX), so a crashed holder
 releases it with its process; nobody ever needs to steal a stale lease. A
@@ -19,6 +18,7 @@ from contextlib import contextmanager
 import json
 import os
 import re
+import tempfile
 from pathlib import Path
 import time
 
@@ -117,10 +117,22 @@ class GpuLease:
             if existing != expected:
                 raise RuntimeError("GPU reserved by a different mesh attempt")
             return
-        with self.mesh_reservation_path.open("x", encoding="utf-8") as stream:
-            json.dump(expected, stream)
-            stream.flush()
-            os.fsync(stream.fileno())
+        # Only the OS lease holder can publish. Complete the marker before
+        # replacing its absent destination so a crash before submission does
+        # not leave a partially written reservation.
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                dir=self.path.parent, prefix=".mesh-reservation-", delete=False
+            ) as stream:
+                temporary = Path(stream.name)
+                stream.write(json.dumps(expected).encode("utf-8"))
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temporary, self.mesh_reservation_path)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
 
     def clear_mesh_reservation(self, attempt_id, *, reconciled):
         """Only the recovering owner may clear after verified terminal outcome.
