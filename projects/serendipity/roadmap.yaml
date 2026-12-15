@@ -321,7 +321,7 @@ tasks:
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
   status: review
-  updated: '2026-12-14T22:52:46Z'
+  updated: '2026-12-15T00:18:53Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -344,6 +344,8 @@ tasks:
     Kind Robots #7361 merged; latest-head contract, TypeScript, canonical route and security checks passed, optional autofix skipped. Owner playtest cockpit and local transcript/background policy landed. Physical testing and general assistant spoken replies remain.
 
     Owner playtest follow-up on kind_robots worker/serendipity-t026-vault-8f4c1b at d146e166e3566d6a5682171758fdac1a241623b1 adds explicit secure-context browser password-manager save after authenticated connection and mediated account-matched retrieval, no application secret persistence or microphone auto-start. Added route contract regression checks. CI and physical browser verification pending; no actual credentials accessed.
+
+    Owner follow-up: bot picker stopped near R. Kind Robots PR #7367 now includes catalog pagination at 76efc9fbcb9e8c31cdec52324acbd2528a5aa10f: follows every authorized page, deduplicates and sorts companions by type/name, reports incomplete loads with retry, preserves account filters. Exact helper blob compiled with strict TypeScript and passed 10 local assertions, including R/S/Z, cancellation and failed-page recovery. Application CI and live browser verification pending; separate localhost cockpit single-page limit remains.
   owner: worker
   claimed_by: 20261214T225012Z-serendipity-t026-vault-8f4c1b
   claimed_at: '2026-12-14T22:50:12Z'
