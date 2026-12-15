@@ -371,7 +371,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -379,10 +379,9 @@ tasks:
       Search/browse albums, artists, tracks and folders from /mnt/user/pc/music; queue, play/pause, seek, previous/next, shuffle, repeat, playlists, remembered per-user volume and mute, no unsolicited autoplay. Compact desktop/touch and VR controls, personal listening independent of room playback, optional room ambience and spatial audio, voice/chat ducking and local mute. Authorized byte-range streaming and codec fallback; no media redistribution.
 
       Holodeck worker/holodeck-t027-a84e2b 7dcbdc3e64cb9c3b363b4e01364336d7688cc92b delivers first desktop/touch personal music panel with authorized library/folder browsing, filename search, paginated tracks, bounded queue, explicit playback, native seek/volume/mute, next/previous/shuffle/repeat, renewable sessions and disconnect cleanup. Added synthetic Chromium panel smoke. Remaining full folder pagination, album/artist tags, persisted per-user playlists/settings, headset controls, codec fallback and optional room ambience/voice ducking. Return ready after green merge. No real library scan or deployment.
-    owner: worker
-    claimed_by: holodeck-t027-20261215-a84e2b
-    claimed_at: '2026-12-15T04:55:46.098Z'
-    updated: '2026-12-15T04:57:07.249Z'
+
+      Holodeck PR #22 merged at 4770dabab56359874f8e012a0f302031267a6f68; latest head 7dcbdc3e64cb9c3b363b4e01364336d7688cc92b passed all three checks including browser music-panel smoke. Personal player on main. Remaining full folders, album/artist metadata, persistence, headset controls, codec fallback and shared ambience. No production deployment.
+    updated: '2026-12-15T05:02:03.864Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
