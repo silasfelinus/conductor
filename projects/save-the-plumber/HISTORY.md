@@ -1931,3 +1931,63 @@ were not yet delivered. The dispatched main run 49314575900 passed: originals at
 secret/respawn/return replays; maker-contract 49249664026). Device evidence is headless-
 browser capture only, not physical-device play.
 <!-- note:end t-069 -->
+
+## t-070 — Gen-2 6-f: Quartz Keep
+
+<!-- note:begin t-070 -->
+Canonical beat sheet: GEN2-WORLDS.md 6-f; new authored course, not a reused placeholder. 6-f Quartz Keep (fortress, new, 5 min). Ricochet halls. Mid: the cutting room. Sub: a geode vault. Secret: the Gear is behind a three-bounce ricochet. Wildwater, "Crystal Growth": crystals grow where she lands, leaving ledges for the rest of that section. Mid-boss The Echo Warden: it tilts before ringing and repeats her last three actions back at her as shockwaves. Vary your moves and it hits itself. Test: the echo corridor. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
+2026-12-14 PT slice 1: kind_robots#7335 merged at cc753624 (head b0beafad, 18 checks successful, Prettier autofix skipped) makes node 6-f play Quartz Keep: 14 ricochet halls (one-face, two-face with decoy, back-west layouts; crystal doors opened only by prisms), cutting room mid checkpoint, floor pipe to the sealed geode vault, and the Gear behind a three-bounce ricochet that no jump shot can shortcut. verifyCabinetSavePlumberQuartzKeep.test.ts: connected map clear 86.9 s, 0 deaths, two heroines; vault Gear, respawn and return replays. Remaining: The Echo Warden mid-boss, Crystal Growth Wildwater/Pearl, the echo corridor Test (bringing the clear into the 150-300 s fortress band), original art and device evidence. Partial; stays ready.
+2026-12-14 PT handoff audit (no code since slice 1): mid-boss pattern is a StageDef field (like Gondola Keep's weathercock) with a case 'boss' spawn block, an updateBoss branch (wait/walk/tell/burst/recover/hurt/defeat, playPlumberCue, hitBoss), midArenaEnd and an open...Wall() on defeat, plus a render branch; Echo Warden needs the same plus cues of 0.5 s or less. Ducking already shortens the hitbox, so high shockwaves can be ducked and low ones jumped. Sketch: record her last 3 jump/duck actions in the arena; idle, tilt (tell + cue), ring; if 3+ varied actions since the last ring it backfires for a hit (3 HP), else one shockwave per recorded action. Crystal Growth: model on Dead Calm's {from,to} section rule; a landing plants a 2-wide crystal that grows 2 rows once she leaves it, building ledges to a Pearl out of plain-jump reach, shattering on leaving the section, Pearl or death. Echo corridor Test: fixed-cadence echo bells that tilt before ringing, with a localized witness. Halls take about 5.5 s each; Warden ~30 s plus a 3-part corridor ~40 s puts the clear near 165 s. The existing test pilots the whole clear; pilot only to the arena gate and script the fight, Test and goal walk with ordinary input as Gondola Keep does, and update the slice-1 assertion stage.gate === null. Art seeds reserved 83861-83865 for QUARTZ-KEEP.yaml (keep interior, cutting room or geode vault, Echo Warden bosses/<slug>-idle.webp).
+
+Five original Krea 2 assets authored with reserved seeds 83861-83865 on worker/save-the-plumber-t070-art-91a7f0c2. Partial art preparation only; Echo Warden encounter, Crystal Growth Wildwater, echo corridor Test, art delivery and full timed verification remain.
+
+Conductor PR #8873 merged with all three workflows successful. ArtJobs 83736–83740 recorded DONE in the main ledger. Partial progress only. Implement Echo Warden, Crystal Growth and corridor Test; review/deliver art and verify full timing.
+
+Echo Warden gameplay slice committed at 34b45850 on kind_robots worker/save-the-plumber-t070-warden-b6a1e94f: authored arena, three-action history, readable tilt, repeated-action shockwaves, varied-action backfires, east wall unlock, pilot and regression tests. CI pending; Crystal Growth, corridor Test, timing and art delivery remain.
+
+2026-12-14 PT (scheduled Conductor reviewer session 20261214T1643Z-recon-w6-bmxfww):
+Verified kind_robots#7349 (Echo Warden action-echo encounter) merged 2026-12-14T12:30Z
+at c83c3802. The claim had sat in review with no open PR. Partial delivery; Crystal
+Growth, the corridor Test, measured timing and art delivery remain. Back to ready.
+
+2026-12-14 PT (scheduled Conductor agent session 20261214T1643Z-recon-w6-bmxfww):
+kind_robots#7352 merged at 4beb8102 (head e001dfb8), with required checks green. It adds
+the Crystal Growth Wildwater. The tap is in the cutting room. Each landing there plants
+a 2-wide crystal that grows 2 rows once she is horizontally clear of it, so a straight-
+up hop grows nothing. The crystals shatter on leaving the room, the vault pipe, the
+Pearl or a death. The Pearl (row 11) is out of reach of a plain jump and of one crystal;
+two stacked crystals reach it. The Quartz Keep regression adds an input-replay witness
+(two crystals to the Pearl in 8.2 s; the connected clear is unchanged at 109.17 s).
+Remaining: the echo corridor Test (bringing the clear into the 150-300 s fortress band),
+art delivery and device evidence. Local note: verifySavePlumberLevels '1-3 is cleared by
+the autopilot' fails identically on unmodified main, so it is unrelated to this slice.
+Partial, back to ready.
+2026-12-14 PT (scheduled Conductor agent session 20261214T174300Z-t070-corridor-k7q):
+kind_robots#7353 merged at 2a5a202a (head 7fdacfd7). The required TypeScript, Contract
+verifiers and verify checks passed, along with 17 checks in all. It adds the echo
+corridor Test: StageDef.echoBells are bells on a fixed cadence that tilt for 0.5 s (a
+rocking bell, a lit band at the coming height and a DUCK/JUMP label), then ring a
+shockwave both ways that dies at its chamber walls. There are 13 bell chambers past the
+Warden: 4 low peals (jump), 4 high peals (duck) and 5 changing peals, where each tilt names
+the next height. Two halls moved ahead of the cutting room so it stays mid-course. The
+Quartz Keep regression adds layout checks, localized witnesses (stand, hop or duck for
+each height; changing peals named by their tilt; rings confined to their chamber) and the
+connected clear from the map for two heroines: 154.13 s, inside the 150-300 s fortress
+band, with the cutting room at 47.38 s, 0 bell hits and 0 deaths. All 74 npx tsx steps of
+save-plumber-maker-contract pass locally. Remaining: original art delivery (seeds
+83861-83865, QUARTZ-KEEP.yaml), including painted bells to replace the canvas fallback,
+and device evidence. Partial, back to ready.
+
+Reviewed all five original Quartz Keep paintings at full size and prepared opt-in wiring and cabinet checks. Two connected clears at 154.13 s, 0 deaths. Browser fixture verified all five at 390, 768 and 1440 px. Pending PR verification, installed art receipts and installed cabinet verification.
+
+#7359 merged ea91952e; 23 latest-head checks successful/skipped. Connected 154.13 s clears and painted fixture pass; remaining installed original asset SHA and installed cabinet verification.
+
+Kind Robots 118ea082 adds read-only exact pinned media preflight on main pushes, installed SHA and cabinet verification when all five are installed, and an explicitly approved manual non-overwriting delivery path. Five mocked receipt/approval scenarios added; CI pending. No real production writes or installed acceptance claimed. Existing fixture PR only exercised credential-free images; live receipt steps were skipped. Actual media delivery and installed captures remain required for closure.
+
+Kind Robots #7380 merged 110ab23a, 16 latest-head checks successful/skipped. Receipt guards and fixture verification passed. Main preflight/actual installation and installed capture evidence still required; partial, back to ready.
+
+Owner explicitly approved installation of the five reviewed Quartz Keep originals and standing routine curated installations in current session (2026-12-15 UTC): "Yes approved, and always". No repeated approval for traceable, non-overwriting internal game art; public game release and destructive changes remain separate. KR d2569267 changes existing exact-pinned workflow to deliver on main push after merge, then verify SHA and device captures. Manual audit stays read-only and explicit manual delivery guard remains. Connector has no workflow dispatch action; local KR_API_TOKEN absent, DNS unavailable. No installation or closure claimed until actual receipt and installed capture checks succeed.
+
+KR #7396 merged e49b5a6d; all 14 latest-head checks success/skipped. Main run 49497745976 job 152380038364 verified exact installed SHA256 for all five ArtJobs 83736-83740 / images 289844-289848 and original canvas evidence at 390x844, 768x1024 and 1440x900; both original and installed capture steps succeeded. Earlier #7353 verifies 154.13 s connected clears, no deaths, cutting room checkpoint, vault Gear/respawn/return, Echo Warden, Crystal Growth Pearl and corridor. Original acceptance met; close, no further polishing.
+<!-- note:end t-070 -->
