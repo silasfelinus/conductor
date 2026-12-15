@@ -357,7 +357,7 @@ tasks:
   - id: t-026
     milestone: m7
     title: "Define private media library catalog and authenticated read-only source adapter"
-    status: review
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-005]
@@ -369,10 +369,12 @@ tasks:
       Holodeck PR #18 merged at 7aeb5d2051ba162a27119396bd7da5d92259c081; latest head 141b604a5c8fb290741458a95415a091dfd911e5 passed bootstrap-tests, client-build and GitGuardian. Private metadata catalog foundation on main. Remaining secure streaming, HTTP integration, index, maturity and host evidence. No live scans or deployment.
 
       Holodeck worker/holodeck-t026-0c73fe c018b3fc4167aa6254e2a0cd423619cfbe87cecb delivers opt-in authenticated HTTP library/folder/item browsing and bounded 4 MiB single-range delivery, content signatures, opened-file identity and path checks, pre/post read authorization, four concurrent requests, a 15-second single-root lookup cache, and synthetic tests for ranges, revoked access, invalid signatures and replaced paths. Production startup intentionally does not provision roots. Remaining browser-compatible authorization transport, incremental index, maturity-aware policy, Admin configuration and actual read-only host verification. Return ready after green merge; no live scan or playback claimed.
-    updated: '2026-12-15T04:17:18.126Z'
+
+      Holodeck PR #19 merged at a04a8251647c76720004f1c8fd55a4df2681e915; latest head c018b3fc4167aa6254e2a0cd423619cfbe87cecb passed all three checks. Authenticated range delivery on main. Browser-compatible authorization, incremental indexing, configuration and host verification remain. No production scan or deployment.
+    updated: '2026-12-15T04:36:19.856Z'
     owner: worker
-    claimed_by: holodeck-t026-20261215-0c73fe
-    claimed_at: '2026-12-15T04:15:56.578Z'
+    claimed_by: holodeck-t026-20261215-7f91ce
+    claimed_at: '2026-12-15T04:36:19.856Z'
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"

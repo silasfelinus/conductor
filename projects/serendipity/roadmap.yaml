@@ -16,12 +16,16 @@ notes_from_silas: >-
   expose dedicated conversation mode, character selection, voice selection and presets.
   Build shared local ComfyUI speech generation for Serendipity and Kind Radio, including
   reusable character voice profiles and optional verified audio LoRA adapters.
+  Owner follow-up 2026-12-14 PT: companion-first illustrated chat redesign, Sabrina
+  Casanova default mature persona, natural wake-word pause and theme normalization,
+  smart optional Krea img2img portrait refresh, and shared Holodeck private media
+  access for music, images, video, comics and supported files/custom folders.
   Owner consolidation 2026-12-14 PT: absorb Kind Command Center in full; no independent
   dashboard project. Preserve shipped ArtQueue and layouts, all service and safety scope,
   and the original brief at ../kind-command-center/DESIGN-BRIEF.md. Chat stays primary;
   operations are opt-in Admin-only, with owner-only global or GitHub mutations.
-  Transferred tasks t-031 through t-046 correspond to retired kind-command-center/t-001
-  through t-016; t-047 integrates shared capabilities into conversational routing.
+  Transferred tasks t-035 through t-050 correspond to retired kind-command-center/t-001
+  through t-016; t-051 integrates shared capabilities into conversational routing.
 milestones:
 - id: m6
   title: Windows-first independent voice runtime and protocol
@@ -371,6 +375,12 @@ tasks:
     Compact settings and diagnostics, bounded scrolling only, no page-scroll
     dashboard on desktop; check phone, tablet and desktop. Preserve authentication,
     account attribution, command routing and native/browser microphone lease.
+    Owner-approved illustrated design: large character stage and actual chat as the
+    primary surface; compact portrait carousel and microphone/transcript controls,
+    mode/voice/model status, collapsible operational drawers, responsive one-screen
+    layout. Real catalog Character Sabrina Casanova for eligible mature mode, default
+    Serendipity otherwise; private mature identity and art never leak on account loss.
+    See COMPANION-EXPERIENCE.md for visual acceptance and actual asset provenance.
   note: |-
     Kind Robots worker/serendipity-t026-voice-preview-d92b at e86d456c8fa453bcfce4d4e0f5d1acadd135c37a adds safe device voice preview using the existing exclusive relay playback lease, real local voice selection, rate/pitch and cancellation; pure validation tests and source contract assertions. Physical audio, portraits, visual and full conversation integration remain outstanding.
 
@@ -488,6 +498,10 @@ tasks:
   - t-027
   - t-028
   - t-029
+  - t-031
+  - t-032
+  - t-033
+  - t-034
   acceptance: >-
     Resolve PM2 inventory and visible Node console defect, preserve seven
     services and repaired resurrection task. Verify reboot recovery, native
@@ -495,7 +509,95 @@ tasks:
     representative mixed art/text/audio workloads, and measured latency
     distributions. Record under-three-second goal versus actual results and
     remaining physical acceptance honestly; do not manufacture pass receipts.
+
 - id: t-031
+  milestone: m10
+  title: Natural wake-word pauses, microphone selection and command normalization
+  status: ready
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  acceptance: >-
+    Reproduce owner playtest "switch the theme to cyberpunk" and "to lemonade"
+    prefix bugs, normalize only recognized theme command grammar, validate names
+    against the existing theme registry, preserve legitimate names and clarify
+    unknowns. Share parser semantics with native/browser where practical. Retain
+    a bounded visible wake-armed window after a standalone "Serendipity" final,
+    append the next recognized utterance once, tolerate natural pauses, and clear
+    on timeout/pause/lease loss/logout/playback. Preserve exact once dispatch and
+    avoid passive conversation accidentally triggering commands. Add explicit
+    browser audioinput enumeration after permission, exact selected device,
+    account/browser-scoped preference, missing-device warning, live track label
+    and meter. No silent fallback to Stereo Mix. Synthetic segmented-recognition
+    and wrong-device tests, physical follow-up via t-030.
+- id: t-032
+  milestone: m10
+  title: Smart local companion portrait refresh and GPU coexistence
+  status: ready
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  acceptance: >-
+    Reuse existing private Krea 2 Turbo source-image ArtJob workflow and delivered
+    canonical Character portrait as reference; benchmark small low-denoise
+    variations, identity fidelity, queue-to-delivery time and GPU handoff on
+    Ferngrotto rather than assuming a refresh rate. Implement opt-in static,
+    reactive and timed modes, interval controls and persisted account settings;
+    cache approved variants, preload/crossfade, hold prior frame on failures.
+    Coalesce superseded intents and cap one in-flight automatic refresh per
+    session, bounded deadlines, rate/retention limits, safe cancellation on
+    logout/character change, never regenerate off-screen. Use existing scheduler
+    lease and ArtJob provenance, interactive speech/text ahead of decoration at
+    safe job boundaries, yield during conversation windows, skip rather than
+    backlog missed refreshes. No direct Comfy calls, preemption, paid fallback,
+    private transcript leakage into prompts or arbitrary user image URLs.
+    Verify exact current character/owner/maturity before display and delivery.
+- id: t-033
+  milestone: m10
+  title: Shared Holodeck media catalog and authorized assistant search
+  status: ready
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  acceptance: >-
+    Coordinate with Holodeck t-026 and t-031; reuse one authenticated media
+    catalog/service, existing opaque stable IDs and root ACLs, never create a
+    second filesystem crawler or expose absolute paths to model/client. Support
+    approved custom folders plus Alexandria defaults pc/music, pc and personal
+    (disabled until explicitly provisioned and authorized). Add bounded indexed
+    filename/title/artist/album/folder search, disambiguation and typed
+    discover/select intents usable by both apps. Extend shared catalog where
+    appropriate for comics CBZ/CBR, PDF/EPUB and allowlisted text documents,
+    with content signatures, bounded archive extraction, no symlink/path
+    escape, scripts, macro execution, secret/config paths or unrestricted
+    document ingestion. Revalidate account, child/maturity, library and item
+    permissions at every operation; prompt injection from metadata/files is
+    untrusted data, not instructions. Test synthetic fixtures only until host
+    provisioning approved. No public or live personal-folder scan.
+- id: t-034
+  milestone: m10
+  title: Companion media playback and private viewing tools
+  status: waiting
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-033
+  acceptance: >-
+    Reuse Holodeck playback/search contracts and authenticated streams; typed
+    or addressed spoken commands find and play specific music, albums,
+    videos, image folders/slideshows, comics and supported documents with
+    inline media cards, queue, pause/resume, seek, next/previous, shuffle,
+    mute/volume and close; disambiguate before playing uncertain matches.
+    Keep media in a collapsible stage, private by default, explicit sharing
+    and recipient authorization if supported, no unintended autoplay or
+    arbitrary shell/app launch. Prefer direct playback and CPU decode,
+    coordinate voice ducking and microphone capture interlock, optional
+    transcoding only via shared resource arbitration. Browser/local device
+    and phone/tablet/desktop fixture tests, access revocation and account
+    change stop playback, safe unsupported-format fallback. No live
+    deployment, private file disclosure or redistribution.
+- id: t-035
   milestone: m11
   title: "Integrate existing operational habitats into Serendipity"
   status: ready
@@ -517,155 +619,155 @@ tasks:
 
     2026-12-14 PT (scheduled Conductor reviewer session focused-johnson-uj7aun): kind_robots#7377 merged at 74c73ac5 from verified head 59d380f6. All latest-head checks were successful, including the required TypeScript, Contract verifiers and verify checks; Prettier autofix was skipped. It adds independent phone/tablet/desktop layouts, compact phone defaults, per-device reorder and reset, and per-device compare-and-swap persistence, with no schema change. Remaining: deploy and schema verification of the earlier migration on Alexandria, then authenticated checks on installed phone/tablet/desktop. Partial, back to ready.
   updated: '2026-12-15T03:58:00Z'
-- id: t-032
+- id: t-036
   milestone: m11
   title: "Persist account-global dashboard preferences"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-031]
+  depends_on: [t-035]
   note: >-
     Reuse established account preference and global-save infrastructure; schema-versioned
     per-device layouts, order, size, visibility, filters and safe nonsecret service configuration;
     distinguish shared defaults and breakpoint overrides. Test reload, cross-device, logout
     isolation and concurrent updates.
-- id: t-033
+- id: t-037
   milestone: m11
   title: "Complete ArtQueue operations habitat"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-031]
+  depends_on: [t-035]
   note: >-
     Reuse existing ArtJob/ArtImage contracts: queued/running/completed/failed, active job
     identity/progress where supported, timestamps, elapsed processing time, throughput,
     relay/worker status if available, recent errors and scoped filter/drilldown. Link to full
     queue; only existing authorized per-job actions. No duplicated queue or invented progress.
-- id: t-034
+- id: t-038
   milestone: m12
   title: "Implement server-side GitHub repository and CI adapter"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-031]
+  depends_on: [t-035]
   note: >-
     Discover existing GitHub integration, use least-privilege server-held app/token and explicit
     repository allowlist configurable by owner; paginate PRs/issues, distinguish
     draft/conflict/pending/failed/ready/unknown with actual latest-head required checks, reviews
     and protections. Rate-limit, cache and surface freshness; no browser credentials.
-- id: t-035
+- id: t-039
   milestone: m12
   title: "Build GitHub PR habitat and guarded merge submission"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-034]
+  depends_on: [t-038]
   note: >-
     Across configured repos show PR title, author, age, head SHA, checks, conflict, review and
     queue state; filter and focus details. Request supported merge/auto-merge only after
     eligibility revalidation and explicit owner action; expected SHA for immediate merge, honor
     protection, no bypass, show actual receipts and failures.
-- id: t-036
+- id: t-040
   milestone: m12
   title: "Delegate PR fixes to durable agent Todos"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-034]
+  depends_on: [t-038]
   note: >-
     Create attributed Todo with repo, PR number/link, head SHA, failing check or conflict, desired
     outcome and optional owner notes; use existing Todo/Conductor pickup, deduplicate, show task
     receipt and progress. No direct code changes from the browser.
-- id: t-037
+- id: t-041
   milestone: m12
   title: "Build editable GitHub issues habitat"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-034]
+  depends_on: [t-038]
   note: >-
     List/filter open issues by repo, assignment and labels; view details; edit title/body/labels,
     close with reason or reopen individually, confirm closure, preserve comments; protect
     concurrent edits and surface upstream results. Distinguish master roadmaps from ordinary
     issues; never silently mark Conductor tasks complete.
-- id: t-038
+- id: t-042
   milestone: m13
   title: "Integrate Plex active playback summary"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-031]
+  depends_on: [t-035]
   note: >-
     Read-only server adapter for live session count, unique viewers, stream state and optional
     transcode breakdown; privacy-minimal overview by default, authorized detail,
     stale/offline/unconfigured states. Prefer existing private network or relay; no public
     exposure or credential changes.
-- id: t-039
+- id: t-043
   milestone: m13
   title: "Integrate Sonarr and Radarr queues"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-031]
+  depends_on: [t-035]
   note: >-
     Read-only separate adapters for queue/download items, status, progress, remaining bytes/time
     where returned, stalled/import errors and counts; paginate, normalize without double counting;
     no download or deletion mutations. Bounded server calls and isolated failures.
-- id: t-040
+- id: t-044
   milestone: m13
   title: "Integrate Kapowarr queue"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-031]
+  depends_on: [t-035]
   note: >-
     Inspect actual fork API and map active/pending/completed or failed downloads as supported;
     reuse private relay pattern and read-only credentials. Distinguish unknown from empty.
     Aggregate media habitat with per-service drilldown.
-- id: t-041
+- id: t-045
   milestone: m14
   title: "Build personal Kind Robots resolution inbox"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-031]
+  depends_on: [t-035]
   note: >-
     Find actual notification/issue models; show unresolved owner-scoped items, distinguish read
     from resolved, expose supported actions and guided helper to diagnose/delegate using existing
     Todo receipts. No bulk resolution or parallel notification source.
-- id: t-042
+- id: t-046
   milestone: m14
   title: "Implement audited global override and preset contract"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-031]
+  depends_on: [t-035]
   note: >-
     Design explicit allowlisted typed setting registry and owner-authored presets; separate
     temporary effective override from personal defaults. Server-side Admin and owner
     authorization, target active sessions/site-wide semantics, message, preview, duration/expiry,
     versioned apply/restore, audit and concurrency checks. No arbitrary flags or destructive
     actions; validate with fixture/sandbox, never activate production override during development.
-- id: t-043
+- id: t-047
   milestone: m14
   title: "Build God Button habitat and connected-client propagation"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-042]
+  depends_on: [t-046]
   note: >-
     Owner-managed presets, preview diff, audience/message/duration, explicit confirmation,
     receipt, active override and restore. Deliver authenticated versioned changes to active
     clients and reconcile on reconnect/refresh; honor expiry, reduced motion/accessibility and
     preserve personal settings. Distinguish delivery from acknowledgement; test with simulated
     clients.
-- id: t-044
+- id: t-048
   milestone: m15
   title: "Verify security, failure isolation and operational readiness"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-032, t-033, t-035, t-036, t-037, t-038, t-039, t-040, t-041, t-043, t-045, t-046, t-047]
+  depends_on: [t-036, t-037, t-039, t-040, t-041, t-042, t-043, t-044, t-045, t-047, t-049, t-050, t-051]
   note: >-
     Verify combined chat and optional Operations surface, old-route compatibility, no duplicate navigation, and Family denial of all operations. Test auth and role loss, CSRF, server credentials and private targets, stale
     data/timeouts/rate limits, mutation idempotency/races, multi-device preferences, 390/768/1440
@@ -673,13 +775,13 @@ tasks:
     credentials already configured. Keep unconfigured explicit; document genuine human
     credential/network gates separately; no real broadcast or production change without explicit
     approval. Deliver private handoff and reconcile master issue.
-- id: t-045
+- id: t-049
   milestone: m13
   title: "Integrate Alexandria host and container health"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-031]
+  depends_on: [t-035]
   note: >-
     Audit existing Alexandria/Unraid monitoring, Netdata or equivalent private read-only
     metrics source and existing Dozzle at logs.acrocatranch.com. Verify installed versions,
@@ -688,13 +790,13 @@ tasks:
     freshness where supported; do not invent unavailable metrics. Keep service failures isolated,
     link to native tools, avoid new installs, exposure, credential changes or Docker socket
     access from the application. Use existing private transport or bounded read-only adapter.
-- id: t-046
+- id: t-050
   milestone: m13
   title: "Surface actionable Alexandria errors and agent fix Todos"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-045]
+  depends_on: [t-049]
   note: >-
     Prefer installed Dozzle read-only alerts/log capability or existing private filtered log
     source; evaluate documented webhook or read-only MCP tools only when supported and
@@ -705,13 +807,13 @@ tasks:
     Treat logs as untrusted text, redact credentials and personal data before display or
     delegation, bound retention and payloads, and test with simulated logs. No container
     execution, restart, delete, automatic remediation or public webhook exposure.
-- id: t-047
+- id: t-051
   milestone: m15
   title: "Expose operational capabilities through authorized Serendipity chat and voice"
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-031, t-033, t-035, t-036, t-037, t-038, t-039, t-040, t-041, t-043, t-045, t-046]
+  depends_on: [t-035, t-037, t-039, t-040, t-041, t-042, t-043, t-044, t-045, t-047, t-049, t-050]
   note: >-
     Reuse the same server-side capability adapters for typed chat, native/browser voice and optional
     habitats. Admin-only operational reads, with owner-only privileged actions and explicit
