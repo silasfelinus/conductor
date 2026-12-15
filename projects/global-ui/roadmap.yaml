@@ -415,16 +415,17 @@ tasks:
 - id: t-028
   milestone: m5
   title: "Shorten 3-7s 'Building Kind Robots' loader on direct page loads"
-  status: ready
-  owner: null
+  status: claimed
+  owner: worker
   passes: 0
   stakes: reversible
   note: >-
     Source: scheduled kindrobots.org visual audit 2026-12-06 (design-fidelity lens, docs/agents/frontend-verification.md). Every direct load shows the full-screen loader for 3-5s (/play/aquarium is about 7s) before content appears. This was measured through the sandbox proxy, so confirm the real-world time first. Render the shell and page splash immediately and hydrate heavy stores in the background, or dismiss the loader when the first meaningful paint is ready.
 
     2026-12-15 PT (scheduled Conductor agent, session 20261215T0948Z-gui028-d04x9z): production probe before the fix (1440x900, sandbox proxy, navigation to loader hidden): / 12.1s, /about 7.1s, /play/aquarium 9.2s, with DOMContentLoaded at 2.2-4.6s. The remaining time came from the intro timers in loading-messages.vue (3.5s base, 5s cap), which start only after mount. kind_robots#7401 merged 2026-12-15T10:00:58Z, cutting them to 1.2s base and 3s cap, with a verify-startup-handoff assertion bounding both. Remaining: after deploy, re-measure the same three routes on production at 390/1440 and confirm the loader is gone within about 3s of DOMContentLoaded. Partial, back to ready.
-  claimed_by: null
-  updated: '2026-12-15T10:05:00Z'
+  claimed_by: 20261215T2150Z-gui028-gps1m0
+  updated: '2026-12-15T21:47:11Z'
+  claimed_at: '2026-12-15T21:47:11Z'
 
 - id: t-029
   milestone: m5
