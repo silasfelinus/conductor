@@ -237,7 +237,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -263,7 +263,9 @@ tasks:
       Kind Robots worker/holodeck-t013-4d6ac8f2 at 89f6b2b062d5d571240107db6b7c1748a8f48028 implements dedicated admin-only versioned mesh submission, immutable request-key replay across statuses using indexed fingerprint and transaction lock, private visibility derived from source permissions, strict request contract and pure tests. Legacy image edit/requeue/reenqueue paths reject meshes. Admission defaults disabled until dedicated claim/recovery and relay integration are verified; no environment mutation or live job submitted. Return ready after merge for claim/lease recovery, relay dispatch and validated delivery.
 
       Kind Robots #7383 merged at 65139e6dc78ccef406f3fdaa81ae1d34b85e03ea; final head 89f6b2b062d5d571240107db6b7c1748a8f48028 passed all 19 executed checks. Dedicated idempotent mesh submission and legacy retry isolation on main, admission off by default. Remaining capability-scoped claim, recovery, dispatch and validated delivery. No GPU inference or deployment claimed.
-    updated: '2026-12-15T07:02:25.662Z'
+
+      Kind Robots worker/holodeck-t013-f8c3a6d1 at 424bcf738b358fc4a50f33db75ecb028b55f95fe adds capability-gated mesh claims inside the same ArtQueue priority/affinity selection, profile-aware affinity, same-attempt recovery before further claims and heartbeat CAS. Generic stale reaping, image completion/failure, deletion and running cancellation cannot reset an admitted mesh attempt. Admission remains off by default; recovery remains available after disabling it. Owner clarification recorded in master issue #7258: exactly one ComfyUI execution lane via existing GPU lease, existing Conductor relay/downloader extension for 3D model/asset delivery, actual private Admin 3D Asset Gallery under t-014. No new queue/service or live inference. Return ready after green merge for relay dispatch, persistent prompt recovery, typed delivery and reconciled completion; host lease and mixed workload verification still required.
+    updated: '2026-12-15T07:07:23.586Z'
     owner: worker
     claimed_by: holodeck-t013-20261215-0702Z-f8c3a6d1
     claimed_at: '2026-12-15T07:02:25.662Z'
@@ -480,7 +482,7 @@ tasks:
   - id: t-034
     milestone: m8
     title: "Build Cube World arena, game launcher and workout interaction foundation"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-005, t-007]
@@ -492,10 +494,9 @@ tasks:
       Holodeck PR #28 merged at a3434086919008e160994022ce94600c39ded97f; head e31f3641e34c36557a8120625c8d30bda31affc0 passed all three checks including browser entry, seated practice, pause and exit. Local procedural arena and deterministic practice on main. Remaining native XR controls, authorized destination, calibration and launcher.
 
       Holodeck worker/holodeck-t034-79f8cd 7e77271187cf4f67115482b5f9b7c0ad4b41998d adds independent stationary WebXR practice, native controller trigger rays, grip start/pause, head-relative arena calibration, compact/standard/wide reach and left/right/both controls, in-world scoreboard, visibility/system-exit pause and Quest emulator smoke. Physical comfort, authorized persistent destination and complete mode launcher/effects controls remain. Return ready after green merge. No deployment or live media.
-    updated: '2026-12-15T07:04:01.466Z'
-    owner: worker
-    claimed_by: holodeck-t034-20261215-79f8cd
-    claimed_at: '2026-12-15T07:02:00.327Z'
+
+      Holodeck PR #29 merged at c3d8898e1c4c5e1056ab713e946011a0f28a6c17; final head 7e77271187cf4f67115482b5f9b7c0ad4b41998d passed all three checks including Quest emulator practice. Native stationary XR practice on main. Remaining authenticated destination and launcher/comfort polish, actual headset evidence. No deployment.
+    updated: '2026-12-15T07:10:09.191Z'
   - id: t-035
     milestone: m8
     title: "Deliver Cube Carnage blaster combat and wave progression"

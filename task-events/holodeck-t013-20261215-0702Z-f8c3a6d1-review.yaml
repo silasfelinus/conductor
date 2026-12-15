@@ -1,8 +1,0 @@
-version: 1
-project: holodeck
-task: t-013
-operation: review
-session: holodeck-t013-20261215-0702Z-f8c3a6d1
-updated: '2026-12-15T07:07:23.586Z'
-note: >-
-  Kind Robots worker/holodeck-t013-f8c3a6d1 at 424bcf738b358fc4a50f33db75ecb028b55f95fe adds capability-gated mesh claims inside the same ArtQueue priority/affinity selection, profile-aware affinity, same-attempt recovery before further claims and heartbeat CAS. Generic stale reaping, image completion/failure, deletion and running cancellation cannot reset an admitted mesh attempt. Admission remains off by default; recovery remains available after disabling it. Owner clarification recorded in master issue #7258: exactly one ComfyUI execution lane via existing GPU lease, existing Conductor relay/downloader extension for 3D model/asset delivery, actual private Admin 3D Asset Gallery under t-014. No new queue/service or live inference. Return ready after green merge for relay dispatch, persistent prompt recovery, typed delivery and reconciled completion; host lease and mixed workload verification still required.
