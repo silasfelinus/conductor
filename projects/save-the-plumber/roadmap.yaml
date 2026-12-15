@@ -1464,7 +1464,7 @@ tasks:
   - id: t-072
     milestone: m6
     title: "Gen-2 6-castle: The Geode Filter"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1489,7 +1489,9 @@ tasks:
       Kind Robots accd89de adds map-entry connected input replays for two heroines, optional prism-alcove Gear entry and exit, checkpoint, actual boss clear, normal path without Rose Chapel, timing output and map return. Pending CI; remaining timing acceptance, respawn and art/device evidence. No local execution claimed.
 
       KR #7389 merged 5d291552 after review event 49485858917 succeeded and all applicable head checks passed. Connected castle clear and Gear route tests landed. Remaining timing acceptance, respawn and art/device.
-    updated: '2026-12-15T08:03:40.057Z'
+
+      KR c61af622 adds actual-input boss-death/checkpoint recovery and re-clear test, and repairs missing Long Drop and Geode Filter test-only PR triggers for Maker gameplay CI. Previous #7389 merged with applicable checks green but did not trigger Maker gameplay workflow; connected timing remains unmeasured by that workflow. #7385 Maker log 152331845863 verifies Long Drop 193.78/194.18 s, zero deaths. No local execution, no art delivery or timing acceptance claimed.
+    updated: '2026-12-15T08:04:57.587Z'
     owner: worker
     claimed_by: plumber-t072-respawn-20261215-85a7c19e
     claimed_at: '2026-12-15T08:03:40.057Z'
