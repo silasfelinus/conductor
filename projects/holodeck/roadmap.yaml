@@ -555,7 +555,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -573,7 +573,9 @@ tasks:
       Holodeck worker/holodeck-t039-roomtools-d52ef8 at 491d58c852ba28d81f393b974a0100fe9e138e17 adds private tablet Comfort and Room objects tabs with texture-coordinate hit regions, previous/next, select/clear, current authorized snapshot IDs only, same existing server-validated floor placement, and reset on room revision/leave. Flat selector shares selection state. Added pure state/hit-region tests and browser assertions for snapshot replacement/selection cleanup. No new asset catalog, physical XR tablet hit verification, deployment or independent placement authority. Return ready after green merge for remaining toolkit scope.
 
       Holodeck #33 merged 3fcb1943 after bootstrap-tests, client-build and GitGuardian passed at 491d58c8. Tablet room-object selection delivered; catalog gallery, general tools and physical verification remain.
-    updated: '2026-12-15T22:03:21.376Z'
+
+      Owner identifies existing E:/UE/cinemai/Content source project and E:/Fab curated downloads. Prioritize CuteKitten, CuteUnicorn, StylizedCreaturesBundle, FastStylizedProceduralSky2, AdvancedCelShader and candidate PsychedelicSubspace; retain originals, verify per-pack licensing, use existing t-014/t-015/t-016 licensed import path, recreate engine-specific visual behavior rather than copying Unreal code. Holodeck worker/holodeck-t039-look-c7f201 at 89a59153faa6a4becab6c3229980fbaed6bef05a adds local-only Looks tab with Original/Vivid/Cinema/Monochrome color grades and flat equivalent, finite action tests and rendered screenshot assertion. docs/cinemai-favorites.md records source and priority. Not a cel shader or sky port, no assets imported, physical XR verification/deployment pending. Return ready after green merge.
+    updated: '2026-12-15T22:04:46.308Z'
     owner: worker
     claimed_by: holodeck-t039-look-20261215220321376-c7f201
     claimed_at: '2026-12-15T22:03:21.376Z'
