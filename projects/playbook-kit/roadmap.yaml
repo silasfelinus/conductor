@@ -69,10 +69,16 @@ tasks:
     passes: 0
     stakes: reversible
     note: |-
-      Prom has no settings at all today and 4 title-string endings. Declare a Standard
-      spec (6 students as followers, sidekick/romance bonds as optional romance,
-      heroes-vs-villains allegiance), mount the shell around the stage/console split,
-      and move the Yearbook into the Endings pane. Keep comet-city-academy-slice-v1.
+      Prom of Doom (comet-city-academy) still mounts its own shell; no PlaybookKitSpec exists for it.
+      Current surfaces on kind_robots main (verified 2026-12-15 PT): kind_robots#4663 merged the old
+      Yearbook/Scrapbook landing buttons into one Yearbook entry in
+      components/play/cometAcademy/AcademyOpening.vue (Classmates and Stories & Endings tabs, with
+      AcademyTermArchive.vue for completed terms); the in-game Scrapbook still records discoveries
+      during a term, and AcademyConsoleScreens.vue now has a settings screen (art toggle etc.).
+      Remaining: declare a Standard spec (6 students as followers, sidekick/romance bonds as optional
+      romance, heroes-vs-villains allegiance), mount the kit shell around the stage/console split, move
+      the existing Yearbook endings tab and settings screen into the kit Endings and Settings panes
+      rather than adding new ones. Keep comet-city-academy-slice-v1.
       Owning roadmap: projects/comet-city-academy; master issue kind_robots#4181.
   - id: t-004
     milestone: m2
@@ -82,10 +88,14 @@ tasks:
     passes: 0
     stakes: reversible
     note: |-
-      Shifting Desks has the only standalone endings gallery
-      (shifting-desks-endings-gallery.vue, 11 endings) and a journal. Declare its
-      spec (6 Societies as factions, clue chains as reveals) and move those surfaces
-      into the kit panes. Keep its art-style picker as a game-specific control.
+      Shifting Desks still mounts its own shell; no PlaybookKitSpec exists for it. Current surfaces on
+      kind_robots main (verified 2026-12-15 PT): kind_robots#4663 removed
+      shifting-desks-endings-gallery.vue; endings, milestones, achievements and run records now live in
+      components/shifting-desks/shifting-desks-personnel-archive.vue (front-desk entry in
+      pages/play/shifting-desks.vue), and the run log is the Personnel file dialog wrapping
+      shifting-desks-journal.vue. Remaining: declare its spec (6 Societies as factions, clue chains as
+      reveals), mount the kit shell, and move the Personnel Archive into the Endings pane and the
+      Personnel file into the Journal pane. Keep its art-style picker as a game-specific control.
       Owning roadmap: projects/shifting-desks.
   - id: t-005
     milestone: m2
@@ -126,7 +136,7 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Playbook Studio adapter: kit playbooks appear in the Story Atlas automatically"
-    status: ready
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -134,6 +144,10 @@ tasks:
       Kaizen from t-001. Build utils/playbook/kit.ts that turns a PlaybookKitSpec
       into the Playbook Manager's Playbook (endings, cast, reveals, moments as
       nodes) and register every KIT_PLAYBOOKS entry in PLAYBOOK_GAMES.
+      Closed 2026-12-15 PT by t-030 (session 20261215T0050Z-pk030-kwgedc): verified on kind_robots
+      main, utils/playbook/kit.ts buildKitPlaybook exists and utils/playbook/games.ts registers every
+      KIT_PLAYBOOKS entry in PLAYBOOK_GAMES (kind_robots#4251). Nothing remains.
+    updated: '2026-12-15T00:58:00Z'
   - id: t-009
     milestone: m3
     title: "Render The Lantern Ferry's 21 reference art briefs through ArtJobs and wire the src URLs"
@@ -200,12 +214,15 @@ tasks:
     passes: 0
     stakes: reversible
     note: |-
-      Done in the Forge PR: Playbook Studio shows Analyze in Forge for every game the
-      forge knows, and forge counts read the Studio adapters. 2026-10-26 PT: Studio adapters
-      for This Means Warp and Prom of Doom shipped in kind_robots #4246 (read-only until their
-      engines read the live text overlay). Remaining: kitAdapter so KIT_PLAYBOOKS appear in
-      Studio, and live-overlay support for Warp and Prom.
-
+      Done: Playbook Studio shows Analyze in Forge for every game the forge knows; forge counts read
+      the Studio adapters; Warp and Prom adapters shipped in kind_robots#4246; the kit adapter
+      (utils/playbook/kit.ts buildKitPlaybook, KIT_PLAYBOOKS registered in PLAYBOOK_GAMES under
+      KIT_STUDIO_PREFIX) is on kind_robots main, so t-008 is closed. Narrowed 2026-12-15 PT by t-030.
+      Remaining: live text-overlay support for This Means Warp (game-of-captains, Space Couch) and Prom
+      of Doom (comet-city-academy). Both builders still mark nodes editable: false
+      (utils/playbook/thisMeansWarp.ts, utils/playbook/promOfDoom.ts); each engine must apply
+      utils/playbook/textOverlay.ts inside its own beat lookup, as the other authored games do, before
+      its Studio nodes become editable. Kit playbooks stay read-only in Studio; not part of this task.
   - id: t-014
     milestone: m4
     title: "Analyze and adjust existing playbooks in the Forge: actual counts vs planned floors, remaining gen time"
@@ -452,8 +469,8 @@ tasks:
   - id: t-030
     milestone: m2
     title: "Reconcile stale adoption notes (t-003, t-004) and the shipped Studio kit adapter (t-008, t-013) against kind_robots main"
-    status: claimed
-    owner: worker
+    status: done
+    owner: null
     passes: 0
     stakes: reversible
     note: |-
@@ -466,6 +483,7 @@ tasks:
       kind_robots#4251), which is also t-013's stated remainder apart from live-overlay support.
       Verify, close t-008 if nothing remains, narrow t-013 to what is left, and rewrite the
       t-003/t-004 notes to describe the current surfaces. Notes and statuses only; no game changes.
-    claimed_by: 20261215T0050Z-pk030-kwgedc
-    claimed_at: '2026-12-15T00:48:54Z'
-    updated: '2026-12-15T00:48:54Z'
+      2026-12-15 PT (session 20261215T0050Z-pk030-kwgedc): verified against kind_robots main
+      0c6294bb. Closed t-008 (shipped), narrowed t-013 to Warp/Prom live overlay, rewrote t-003/t-004
+      for the current Yearbook and Personnel Archive surfaces. Notes and statuses only.
+    updated: '2026-12-15T00:58:00Z'
