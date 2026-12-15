@@ -522,7 +522,7 @@ tasks:
 - id: t-031
   milestone: m10
   title: Natural wake-word pauses, microphone selection and command normalization
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -539,16 +539,15 @@ tasks:
     account/browser-scoped preference, missing-device warning, live track label
     and meter. No silent fallback to Stereo Mix. Synthetic segmented-recognition
     and wrong-device tests, physical follow-up via t-030.
-  updated: '2026-12-15T07:42:40.420Z'
+  updated: '2026-12-15T08:20:00Z'
   note: |-
     Partial browser wake fix on kind_robots worker/serendipity-t031-wake-c31e at 993bf898265f2411737603a9b614ec53d6314546: seven-second one-shot wake follow-up, visible armed label, confidence rejection and clear on playback, pause, lease loss or account reset. Added segmented recognition, expiration and consumption cases to the existing contract tests. Theme grammar, native listener parity, explicit input device selection and physical verification remain; return to ready after merge.
 
     KR #7387 merged ff71a824; green checks. Seven-second wake pause landed. Remaining grammar normalization, native parity, explicit device selection and physical verification.
 
     Partial microphone selection on kind_robots worker/serendipity-t031-mic-d62a at ba6ea1f03c2bc607e620a219d93949e0871848c3: account/browser-scoped device ID, device enumeration after permission and on refresh/devicechange, exact getUserMedia constraint and track verification before recognizer, fail closed rather than fallback, current input label retained, mocked wrong-device regression. No extra permission stream. Theme grammar, native parity and installed device verification remain. Return to ready after green merge.
-  owner: worker
-  claimed_by: serendipity-t031-20261215074126901-d62a
-  claimed_at: '2026-12-15T07:41:26.901Z'
+
+    KR #7391 merged e9ca0714 (squash of head cc54d171) after all exact-head checks passed, by the scheduled Conductor reviewer. Browser microphone selection with an exact device constraint and fail-closed track check has landed. Remaining: theme grammar normalization, native parity and installed physical-device verification (t-030). Partial t-031, back to ready.
 - id: t-032
   milestone: m10
   title: Smart local companion portrait refresh and GPU coexistence
