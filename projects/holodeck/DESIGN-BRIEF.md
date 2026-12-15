@@ -150,3 +150,45 @@ retain the full source surface via a trusted transition while building the
 private XR presentation. No new raw path access or permanent delete.
 Verify parity and denied/revoked access using synthetic fixtures, with no
 live archive changes, and include in t-031 playtest readiness. See t-033.
+
+
+## Cube World: the televised workout splatterfest (owner follow-up, 2026-12-14 PT)
+
+A destination in Holodeck, not a separate repo: an all-cube universe has
+turned its fictional combat into absurdly entertaining televised sports.
+Cubic contestants, flying enemies, cameras, props, crowds and bosses; big
+silly scoreboards, announcers and colorful voxel debris. Procedural original
+geometry and materials first, optional existing art pipeline for later
+presentation. No borrowed commercial game assets. Three first-playtest modes:
+
+- **Cube Carnage:** dual energy blasters, flying cube swarms and distinct
+  attack patterns, size classes, shields, splitters and modular bosses.
+  Waves, combos, accuracy and configurable workout intensity.
+- **Splatter Sprint:** seeded fixed-duration or course-clear time attacks,
+  personal bests and private competitive leaderboards. Rank comparable
+  runs only, version rules and difficulty/assists/input categories, use
+  server-issued receipts and authoritative deterministic validation.
+- **Beat Breaker:** original directional cube slicing with dual energy
+  blades, rhythmic obstacles, difficulty and workout choreography
+  generated locally from the existing authorized music collection.
+  Analyze onsets, beat grid/tempo and sections; preview and correct low
+  confidence charts, cache by item fingerprint and analyzer/chart version,
+  sync gameplay to the audio clock and calibrate input/AV latency.
+  No music or private metadata uploads, no redistribution; use original
+  synthetic audio in tests. Ranked comparisons require the same chart,
+  ruleset, input class and authorized track access.
+
+Workout-first comfort: stationary play, calibrated reachable targets,
+standing and seated options, hand dominance, optional ducking or squats,
+progressive difficulty, configurable effects/flash/particles, fast pause
+and exit and rest breaks. No compulsory stepping or extreme reach, no
+medical/calorie estimates. Report time played, hits, accuracy and streaks.
+Desktop/touch practice mode and native Quest 2 controller support;
+emulator tests do not count as physical device evidence. Pool enemies,
+cubes and particles, cap concurrent effects, use deterministic bounded
+simulation with input validation, keep frame budgets and local audio
+analysis from disrupting shared voice/music or the GPU art queue.
+Reuse Kind Robots identity and authorized save/leaderboard integration,
+Holodeck room service and private media adapter. No new identity provider,
+public exposure or production deployment. m8/t-034–t-038 are part of final
+private playtest readiness, not a new project.
