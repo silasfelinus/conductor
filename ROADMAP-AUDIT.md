@@ -1,20 +1,20 @@
 # Roadmap Audit
 
-Generated: `2026-12-14T09:47:21.854272+00:00`
+Generated: `2026-12-15T07:45:50.291198+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
-- **106** roadmaps, **3** active + **24** playtest + **15** continuous projects, **3665** tasks
-- **145 ready**, **113 waiting**, **29 needs-human**, **2 claimed/review**, **3192 done**
-- Findings: **0 errors**, **15 warnings**, **135 informational**
+- **107** roadmaps, **4** active + **23** playtest + **14** continuous projects, **3725** tasks
+- **152 ready**, **157 waiting**, **29 needs-human**, **4 claimed/review**, **3199 done**
+- Findings: **0 errors**, **15 warnings**, **137 informational**
 
 ## Project inventory
 
 | # | Project | State | Kind | Ready | Waiting | Human | In progress | Done / Total |
 |---:|---|---|---|---:|---:|---:|---:|---:|
-| 1 | `save-the-plumber` | active | software | 23 | 10 | 0 | 0 | 75 / 108 |
+| 1 | `save-the-plumber` | active | software | 22 | 10 | 0 | 0 | 76 / 108 |
 | 2 | `kind-pinball` | finished | software | 0 | 0 | 0 | 0 | 35 / 35 |
 | 3 | `zuzu-lair` | paused | software | 1 | 4 | 2 | 0 | 8 / 15 |
 | 4 | `kr-arcade` | playtest | software | 0 | 0 | 0 | 0 | 191 / 192 |
@@ -52,9 +52,9 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 36 | `tzaddik-gallery` | finished | software | 1 | 1 | 1 | 0 | 31 / 34 |
 | 37 | `scene-animator` | finished | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 38 | `text-generation` | finished | software | 0 | 0 | 0 | 0 | 22 / 22 |
-| 39 | `serendipity` | active | software | 4 | 2 | 0 | 1 | 11 / 18 |
-| 40 | `daily-dream-studio` | playtest | software | 0 | 0 | 0 | 0 | 13 / 13 |
-| 41 | `holodeck` | active | software | 2 | 17 | 0 | 1 | 4 / 24 |
+| 39 | `serendipity` | active | software | 7 | 19 | 0 | 2 | 11 / 39 |
+| 40 | `daily-dream-studio` | active | software | 1 | 8 | 0 | 0 | 13 / 22 |
+| 41 | `holodeck` | active | software | 8 | 21 | 0 | 2 | 7 / 38 |
 | 42 | `kindrobots-unraid` | paused | software | 1 | 6 | 2 | 0 | 14 / 23 |
 | 43 | `lora-ingestion` | finished | infrastructure | 1 | 0 | 0 | 0 | 16 / 17 |
 | 44 | `conductor` | finished | software | 1 | 0 | 0 | 0 | 222 / 223 |
@@ -65,29 +65,29 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 49 | `ruler-hooked` | playtest | software | 1 | 0 | 0 | 0 | 77 / 79 |
 | 50 | `brainstorm` | finished | software | 4 | 0 | 1 | 0 | 33 / 38 |
 | 51 | `dead-air` | continuous | software | 5 | 0 | 1 | 0 | 5 / 12 |
-| 52 | `animation-manager` | continuous | software | 2 | 0 | 0 | 0 | 23 / 26 |
-| 53 | `comic-creator` | retired | software | 0 | 0 | 0 | 0 | 11 / 23 |
-| 54 | `kr-adventures` | retired | software | 0 | 0 | 0 | 0 | 3 / 11 |
-| 55 | `evolve-rebel-button` | finished | software | 0 | 0 | 0 | 0 | 3 / 3 |
-| 56 | `robot-mashup-flipbook` | retired | software | 0 | 0 | 0 | 0 | 1 / 5 |
-| 57 | `rebel-button` | finished | software | 0 | 0 | 0 | 0 | 5 / 5 |
-| 58 | `kr-solitaire` | continuous | software | 4 | 2 | 0 | 0 | 5 / 11 |
-| 59 | `kind-oracle` | continuous | software | 2 | 3 | 0 | 0 | 6 / 12 |
-| 60 | `pocket-pet-robot` | continuous | software | 3 | 4 | 0 | 0 | 4 / 11 |
-| 61 | `robot-sound-garden` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
-| 62 | `kind-trivia-trail` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
-| 63 | `kind-lantern-garden` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
-| 64 | `robot-species-sorting-quiz` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
-| 65 | `kind-daily-riddle` | continuous | software | 2 | 1 | 0 | 0 | 2 / 5 |
-| 66 | `kind-nonogram-gallery` | continuous | software | 4 | 1 | 0 | 0 | 1 / 6 |
-| 67 | `robot-paper-boat-regatta` | continuous | software | 2 | 1 | 0 | 0 | 3 / 6 |
-| 68 | `kind-sliding-tile-gallery` | continuous | software | 4 | 0 | 0 | 0 | 1 / 5 |
-| 69 | `deepheart` | playtest | software | 0 | 0 | 0 | 0 | 45 / 49 |
-| 70 | `chessweeper` | playtest | software | 0 | 0 | 0 | 0 | 11 / 11 |
-| 71 | `hopeful-hues` | playtest | software | 0 | 0 | 0 | 0 | 14 / 14 |
-| 72 | `dream-cycle` | continuous | software | 2 | 1 | 0 | 0 | 37 / 45 |
+| 52 | `comic-creator` | retired | software | 0 | 0 | 0 | 0 | 11 / 23 |
+| 53 | `kr-adventures` | retired | software | 0 | 0 | 0 | 0 | 3 / 11 |
+| 54 | `evolve-rebel-button` | finished | software | 0 | 0 | 0 | 0 | 3 / 3 |
+| 55 | `robot-mashup-flipbook` | retired | software | 0 | 0 | 0 | 0 | 1 / 5 |
+| 56 | `rebel-button` | finished | software | 0 | 0 | 0 | 0 | 5 / 5 |
+| 57 | `kr-solitaire` | continuous | software | 4 | 2 | 0 | 0 | 5 / 11 |
+| 58 | `kind-oracle` | continuous | software | 2 | 3 | 0 | 0 | 6 / 12 |
+| 59 | `pocket-pet-robot` | continuous | software | 3 | 4 | 0 | 0 | 4 / 11 |
+| 60 | `robot-sound-garden` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
+| 61 | `kind-trivia-trail` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
+| 62 | `kind-lantern-garden` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
+| 63 | `robot-species-sorting-quiz` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
+| 64 | `kind-daily-riddle` | continuous | software | 2 | 1 | 0 | 0 | 2 / 5 |
+| 65 | `kind-nonogram-gallery` | continuous | software | 4 | 1 | 0 | 0 | 1 / 6 |
+| 66 | `robot-paper-boat-regatta` | continuous | software | 2 | 1 | 0 | 0 | 3 / 6 |
+| 67 | `kind-sliding-tile-gallery` | continuous | software | 4 | 0 | 0 | 0 | 1 / 5 |
+| 68 | `deepheart` | playtest | software | 0 | 0 | 0 | 0 | 45 / 49 |
+| 69 | `chessweeper` | playtest | software | 0 | 0 | 0 | 0 | 11 / 11 |
+| 70 | `hopeful-hues` | playtest | software | 0 | 0 | 0 | 0 | 14 / 14 |
+| 71 | `dream-cycle` | continuous | software | 2 | 1 | 0 | 0 | 37 / 45 |
 | — | `ai-art-academy` | finished | software | 0 | 0 | 0 | 0 | 79 / 79 |
 | — | `alexa-integration` | paused | software | 0 | 0 | 1 | 0 | 21 / 22 |
+| — | `animation-manager` | retired | software | 2 | 0 | 0 | 0 | 23 / 26 |
 | — | `animation-studio` | retired | software | 0 | 0 | 0 | 0 | 4 / 8 |
 | — | `appmaker` | paused | software | 0 | 0 | 1 | 0 | 15 / 16 |
 | — | `approval-portal` | retired | software | 0 | 0 | 0 | 0 | 3 / 5 |
@@ -100,10 +100,11 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | — | `ecosystem-map` | finished | software | 0 | 0 | 0 | 0 | 8 / 8 |
 | — | `engagement` | finished | software | 0 | 0 | 0 | 0 | 3 / 3 |
 | — | `every-villain-tactics` | retired | software | 0 | 0 | 0 | 0 | 34 / 67 |
-| — | `global-ui` | finished | software | 5 | 0 | 0 | 0 | 28 / 33 |
+| — | `global-ui` | finished | software | 4 | 0 | 0 | 0 | 29 / 33 |
 | — | `humboldt-impropriety-calendar` | retired | brainstorm | 0 | 0 | 0 | 0 | 0 / 6 |
 | — | `humboldt-scoop` | finished | software | 0 | 0 | 0 | 0 | 8 / 8 |
 | — | `kapowarr` | finished | software | 0 | 0 | 0 | 0 | 71 / 71 |
+| — | `kind-command-center` | retired | software | 1 | 15 | 0 | 0 | 0 / 16 |
 | — | `mermaids-of-venice` | paused | content | 1 | 0 | 3 | 0 | 9 / 13 |
 | — | `model-builder` | finished | software | 0 | 0 | 0 | 0 | 45 / 45 |
 | — | `mona-salai` | paused | software | 0 | 10 | 0 | 0 | 1 / 13 |
@@ -112,7 +113,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | — | `newsfeed` | finished | software | 0 | 0 | 0 | 0 | 22 / 22 |
 | — | `packmaker` | finished | software | 0 | 0 | 0 | 0 | 10 / 10 |
 | — | `pinball-hero` | retired | content | 0 | 0 | 0 | 0 | 2 / 6 |
-| — | `playbook-kit` | finished | software | 11 | 0 | 0 | 0 | 19 / 30 |
+| — | `playbook-kit` | finished | software | 9 | 0 | 0 | 0 | 21 / 30 |
 | — | `recipe-box` | retired | software | 0 | 0 | 0 | 0 | 0 / 3 |
 | — | `sketchy` | finished | software | 0 | 0 | 0 | 0 | 8 / 8 |
 | — | `superkate-hairstyle-ai` | paused | software | 0 | 0 | 1 | 0 | 19 / 21 |
@@ -145,10 +146,11 @@ _None._
 - **POSSIBLY_UNNECESSARY_GATE** — `zuzu-lair` / `t-010`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
 - **POSSIBLY_UNNECESSARY_GATE** — `zuzu-showdown` / `t-025`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
 
-### Info (135)
+### Info (137)
 
 - **APPROVAL_WITHOUT_GATE** — `ai-art-academy` / `t-064`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `ai-art-academy` / `t-079`: approved_by_human is set on a task that is not human-gated.
+- **INACTIVE_PROJECT_HAS_READY_TASKS** — `animation-manager`: Inactive project retains 2 ready task(s); harmless but misleading in generated status.
 - **APPROVAL_WITHOUT_GATE** — `appmaker` / `t-014`: approved_by_human is set on a task that is not human-gated.
 - **INACTIVE_PROJECT_HAS_READY_TASKS** — `art-archive`: Inactive project retains 2 ready task(s); harmless but misleading in generated status.
 - **APPROVAL_WITHOUT_GATE** — `bespoke-abode` / `t-002`: approved_by_human is set on a task that is not human-gated.
@@ -181,7 +183,7 @@ _None._
 - **APPROVAL_WITHOUT_GATE** — `game-of-captains` / `t-016`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `game-of-captains` / `t-018`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `game-of-captains` / `t-019`: approved_by_human is set on a task that is not human-gated.
-- **INACTIVE_PROJECT_HAS_READY_TASKS** — `global-ui`: Inactive project retains 5 ready task(s); harmless but misleading in generated status.
+- **INACTIVE_PROJECT_HAS_READY_TASKS** — `global-ui`: Inactive project retains 4 ready task(s); harmless but misleading in generated status.
 - **INACTIVE_PROJECT_HAS_READY_TASKS** — `humboldt-scoop-cms`: Inactive project retains 1 ready task(s); harmless but misleading in generated status.
 - **NEEDS_HUMAN_NOTE_FORMAT** — `humboldt-scoop-cms` / `t-042`: needs-human note does not use the AGENTS.md FOR SILAS action format.
 - **APPROVAL_WITHOUT_GATE** — `humboldt-scoop-cms` / `t-045`: approved_by_human is set on a task that is not human-gated.
@@ -191,6 +193,7 @@ _None._
 - **APPROVAL_WITHOUT_GATE** — `interface-vision` / `t-153`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `kapowarr` / `t-024`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `kapowarr` / `t-058`: approved_by_human is set on a task that is not human-gated.
+- **INACTIVE_PROJECT_HAS_READY_TASKS** — `kind-command-center`: Inactive project retains 1 ready task(s); harmless but misleading in generated status.
 - **APPROVAL_WITHOUT_GATE** — `kind-daily-riddle` / `t-002`: approved_by_human is set on a task that is not human-gated.
 - **INACTIVE_PROJECT_HAS_READY_TASKS** — `kind-economy`: Inactive project retains 1 ready task(s); harmless but misleading in generated status.
 - **APPROVAL_WITHOUT_GATE** — `kind-economy` / `t-011`: approved_by_human is set on a task that is not human-gated.
@@ -223,7 +226,7 @@ _None._
 - **APPROVAL_WITHOUT_GATE** — `mural-design` / `t-002`: approved_by_human is set on a task that is not human-gated.
 - **INACTIVE_PROJECT_HAS_READY_TASKS** — `music-video`: Inactive project retains 6 ready task(s); harmless but misleading in generated status.
 - **APPROVAL_WITHOUT_GATE** — `music-video` / `t-012`: approved_by_human is set on a task that is not human-gated.
-- **INACTIVE_PROJECT_HAS_READY_TASKS** — `playbook-kit`: Inactive project retains 11 ready task(s); harmless but misleading in generated status.
+- **INACTIVE_PROJECT_HAS_READY_TASKS** — `playbook-kit`: Inactive project retains 9 ready task(s); harmless but misleading in generated status.
 - **APPROVAL_WITHOUT_GATE** — `playbook-kit` / `t-018`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `playbook-kit` / `t-019`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `playbook-kit` / `t-020`: approved_by_human is set on a task that is not human-gated.
