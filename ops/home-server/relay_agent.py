@@ -1155,6 +1155,7 @@ def unresolved_asset_error(unresolved):
 # The job this process claimed and has not finished. Read by the shutdown
 # handler so a restart hands the job back instead of abandoning it.
 _in_flight_job_id = None
+_in_flight_mesh = False
 
 
 def release_in_flight_claim(reason):
@@ -1176,6 +1177,9 @@ def release_in_flight_claim(reason):
     """
     job_id = _in_flight_job_id
     if not job_id:
+        return
+    if _in_flight_mesh:
+        log(f"{reason}: preserving mesh attempt {job_id} for reconciliation")
         return
     log(f"{reason}: releasing claim on job {job_id}")
     try:
@@ -1807,7 +1811,20 @@ def build_text_scheduler():
     return scheduler
 
 
+def is_mesh_job(job):
+    """Recognize mesh jobs before choosing generic image outcome handling."""
+    payload = job.get("payload") or {}
+    if isinstance(payload, str):
+        try:
+            payload = json.loads(payload)
+        except ValueError:
+            return False
+    return (isinstance(payload, dict) and
+            str(payload.get("media") or "").strip().lower() == "mesh-3d")
+
+
 def main():
+    global _in_flight_job_id, _in_flight_mesh
     if not KR_RELAY_TOKEN or not KR_RELAY_USER_ID:
         log("KR_RELAY_TOKEN and KR_RELAY_USER_ID are required - exiting")
         sys.exit(1)
@@ -1845,6 +1862,11 @@ def main():
     # KR_TEXT_JOBS_ENABLED=1; with None every line below behaves exactly as
     # the art-only relay did. Unsetting the flag and restarting is the rollback.
     scheduler = build_text_scheduler()
+    # Art-only is a scheduling policy, not permission to bypass the shared
+    # physical GPU lock. In particular, a restarted relay with text disabled
+    # must still respect a durable mesh reservation left by its predecessor.
+    from gpu_lease import GpuLease
+    art_only_lease = GpuLease(f"{AGENT_ID} relay") if scheduler is None else None
     art_idle = False
     while True:
         job = None
@@ -1871,19 +1893,20 @@ def main():
                     time.sleep(POLL_SECONDS)
                     continue
             with (scheduler.art_lease() if scheduler is not None
-                  else contextlib.nullcontext(True)) as gpu_held:
+                  else art_only_lease.hold("art job")) as gpu_held:
                 if not gpu_held:
                     time.sleep(POLL_SECONDS)
                     continue
                 job = claim_job()
                 art_idle = job is None
                 if job:
-                    global _in_flight_job_id
                     _in_flight_job_id = job["id"]
+                    _in_flight_mesh = is_mesh_job(job)
                     try:
                         process(job)
                     finally:
                         _in_flight_job_id = None
+                        _in_flight_mesh = False
                         if scheduler is not None:
                             scheduler.note_art_job()
                     continue
@@ -1897,7 +1920,9 @@ def main():
         except Exception as error:  # noqa: BLE001 - relay must survive failures
             log(f"error: {error}")
             _in_flight_job_id = None
-            if job:
+            if job and is_mesh_job(job):
+                log(f"mesh job {job['id']}: preserving attempt for reconciliation")
+            elif job:
                 try:
                     complete_job(
                         job["id"],

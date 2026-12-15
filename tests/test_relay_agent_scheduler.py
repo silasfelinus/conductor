@@ -15,7 +15,8 @@ class Stop(Exception):
 
 
 @pytest.fixture
-def relay(monkeypatch):
+def relay(monkeypatch, tmp_path):
+    monkeypatch.setenv("KR_GPU_LEASE_FILE", str(tmp_path / "gpu.lease"))
     spec = importlib.util.spec_from_file_location("relay_agent_sched_test", RELAY_PATH)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -121,3 +122,13 @@ def test_art_only_idle_keeps_configured_interval(relay, monkeypatch):
     monkeypatch.setattr(relay, "build_text_scheduler", lambda: None)
     drive(relay, monkeypatch, [None], ticks=1)
     assert relay.sleep_durations[0] == 2
+
+def test_art_only_respects_existing_mesh_reservation(relay, monkeypatch):
+    from gpu_lease import GpuLease
+    monkeypatch.setattr(relay, "build_text_scheduler", lambda: None)
+    lease = GpuLease(f"{relay.AGENT_ID} relay")
+    with lease.hold("mesh") as held:
+        assert held
+        lease.reserve_mesh("artjob-12-attempt-2")
+    events = drive(relay, monkeypatch, [{"id": 7}], ticks=1)
+    assert not any(event[0] in ("claim", "process") for event in events)

@@ -92,3 +92,69 @@ def test_lease_path_env_and_owner_validation(tmp_path, monkeypatch):
     assert default_lease_path().name == "gpu.lease"
     with pytest.raises(ValueError):
         GpuLease("  ")
+
+def test_mesh_reservation_survives_process_death(tmp_path):
+    path = tmp_path / "gpu.lease"
+    code = textwrap.dedent(f"""
+        import sys
+        sys.path.insert(0, {str(HOME_SERVER)!r})
+        from gpu_lease import GpuLease
+        lease = GpuLease("relay", {str(path)!r})
+        assert lease.try_acquire("mesh")
+        lease.reserve_mesh("artjob-4-attempt-1")
+        print("held", flush=True)
+        import time
+        time.sleep(120)
+    """)
+    proc = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE,
+                            text=True)
+    try:
+        assert proc.stdout.readline().strip() == "held"
+    finally:
+        proc.kill()
+        proc.wait(timeout=10)
+    trainer = GpuLease("trainer", path)
+    relay = GpuLease("relay", path)
+    assert not trainer.try_acquire("training")
+    assert not trainer.try_acquire("recovery", mesh_recovery="artjob-4-attempt-1")
+    assert not relay.try_acquire("ordinary art")
+    assert not relay.try_acquire("recovery", mesh_recovery="artjob-4-attempt-2")
+    with relay.hold("recovery", mesh_recovery="artjob-4-attempt-1") as held:
+        assert held
+        relay.reserve_mesh("artjob-4-attempt-1")
+        with pytest.raises(RuntimeError):
+            relay.clear_mesh_reservation("artjob-4-attempt-1", reconciled=False)
+        with pytest.raises(RuntimeError):
+            relay.reserve_mesh("artjob-5-attempt-1")
+        relay.clear_mesh_reservation("artjob-4-attempt-1", reconciled=True)
+    with trainer.hold("training") as held:
+        assert held
+
+
+def test_mesh_reservation_requires_actual_lease_and_exact_identity(tmp_path):
+    lease = GpuLease("relay", tmp_path / "gpu.lease")
+    with pytest.raises(RuntimeError):
+        lease.reserve_mesh("artjob-1-attempt-1")
+    assert not lease.try_acquire("recovery", mesh_recovery="artjob-1-attempt-1")
+    with lease.hold("art") as held:
+        assert held
+        with pytest.raises(ValueError):
+            lease.reserve_mesh("../unsafe")
+        lease.reserve_mesh("artjob-1-attempt-1")
+        with pytest.raises(RuntimeError):
+            lease.clear_mesh_reservation("artjob-1-attempt-2", reconciled=True)
+    assert lease.mesh_reservation()["attemptId"] == "artjob-1-attempt-1"
+    assert not lease.held
+
+
+def test_corrupt_mesh_reservation_fails_closed_without_leaking_os_lock(tmp_path):
+    lease = GpuLease("relay", tmp_path / "gpu.lease")
+    lease.mesh_reservation_path.write_text("{", encoding="utf-8")
+    assert not lease.try_acquire("art")
+    assert not lease.try_acquire("recovery", mesh_recovery="artjob-1-attempt-1")
+    with pytest.raises(ValueError):
+        lease.mesh_reservation()
+    # Fixture cleanup only; production never automatically removes a corrupt guard.
+    lease.mesh_reservation_path.unlink()
+    with lease.hold("art") as held:
+        assert held
