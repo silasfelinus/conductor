@@ -1360,7 +1360,7 @@ tasks:
   - id: t-070
     milestone: m6
     title: "Gen-2 6-f: Quartz Keep"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1416,7 +1416,10 @@ tasks:
       Kind Robots 118ea082 adds read-only exact pinned media preflight on main pushes, installed SHA and cabinet verification when all five are installed, and an explicitly approved manual non-overwriting delivery path. Five mocked receipt/approval scenarios added; CI pending. No real production writes or installed acceptance claimed. Existing fixture PR only exercised credential-free images; live receipt steps were skipped. Actual media delivery and installed captures remain required for closure.
 
       Kind Robots #7380 merged 110ab23a, 16 latest-head checks successful/skipped. Receipt guards and fixture verification passed. Main preflight/actual installation and installed capture evidence still required; partial, back to ready.
-    updated: '2026-12-15T06:48:21.401Z'
+    updated: '2026-12-15T08:15:44.880Z'
+    owner: worker
+    claimed_by: plumber-t070-install-20261215-94ea2b7f
+    claimed_at: '2026-12-15T08:15:44.880Z'
   - id: t-071
     milestone: m6
     title: "Gen-2 6-4: The Long Drop"
