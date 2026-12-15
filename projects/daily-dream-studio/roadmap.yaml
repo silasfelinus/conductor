@@ -220,7 +220,7 @@ tasks:
   - id: t-014
     milestone: m2
     title: "Resolve Mad Libs recipe ingredients independently per pitch"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-006, t-007]
@@ -230,7 +230,10 @@ tasks:
       Kind Robots worker/daily-dream-studio-t014-89a4d6c2 at 3695211f01282b720da4e9de5dab619bd69009ce implements strict ordered ingredient slots, independently resolved per-output/round/ordinal selection snapshots, retry revalidation, fixed-ID preservation, resource/Facet owner-scoped catalog resolver, no-duplicate preference and direct-mode ordinal zero. Tests cover five vampire hunter pitches, repeated slots, fixed ingredients, pinned retry, regenerate, selected ordinal, revoked IDs, malformed snapshots and direct requests. Partial t-014: admission, durable request storage/claim CAS, agent/local planner and creation linkage remain; return ready after green merge. No public recipe inputs enabled yet, no production writes or schema changes.
 
       Kind Robots PR #7420 merged at 61ce562b974b4365e51e7e5ae071956904c6e320; eight latest-head workflows succeeded. Return ready for integration with admission, durable roll storage and provider/creation planning. Kernel tests green; no live recipe inputs enabled yet.
-    updated: '2026-12-15T22:06:33.501Z'
+    updated: '2026-12-15T22:07:24.132Z'
+    owner: worker
+    claimed_by: ddstudio-t014-6c4e90bf
+    claimed_at: '2026-12-15T22:07:24.132Z'
   - id: t-015
     milestone: m3
     title: "Expose phrase and repeatable random ingredients in Studio composer"
