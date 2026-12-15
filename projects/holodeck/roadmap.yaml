@@ -23,7 +23,7 @@ milestones:
     status: not-started
   - id: m2
     title: "WORLD — persistent shared rooms and presence"
-    weight: 20
+    weight: 17
     status: not-started
   - id: m3
     title: "SOCIAL — avatars, voice and local intelligence"
@@ -31,14 +31,18 @@ milestones:
     status: not-started
   - id: m4
     title: "ASSETS — reusable local 3D generation"
-    weight: 20
+    weight: 18
     status: not-started
   - id: m5
     title: "DIRECTOR — authored and evolving worlds"
-    weight: 25
+    weight: 20
     status: not-started
   - id: m6
     title: "READINESS — security, comfort and playtest handoff"
+    weight: 10
+    status: not-started
+  - id: m7
+    title: "MEDIA — private library playback and shared viewings"
     weight: 10
     status: not-started
 tasks:
@@ -320,7 +324,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-021, t-009, t-014]
+    depends_on: [t-021, t-009, t-014, t-031]
     note: >-
       Adversarial cross-room access, role loss, prompt injection, malicious asset paths, moderation/mute, microphone consent, reconnect/restart, queue interruption, data-preserving rollback.
   - id: t-023
@@ -329,7 +333,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-021, t-016, t-012, t-025]
+    depends_on: [t-021, t-016, t-012, t-025, t-031]
     note: >-
       Desktop/mobile browser and XR emulator tests, multiplayer soak, Quest 2 frame and memory budgets, mixed LLM/art/3D load and degradation; physical two-headset testing if available, otherwise explicit checklist and evidence gap. Final readiness retains actual t-012 benchmark evidence; do not equate implementation with measured performance.
   - id: t-024
@@ -350,3 +354,57 @@ tasks:
     depends_on: [t-003, t-005]
     note: >-
       Owner-approved 2026-12-14 architecture split: Kind Robots/Holodeck owns Dream canon, interaction policy, permissions and agent commands; Eidoverse supplies deterministic physics, presence, world log and transport where verified. Audit pinned upstream eidoverse-worlds/video, AGPL obligations and individual asset rights; use CC0 protocol or separately hosted integration where appropriate, no copying or deployment before licensing/security checks. Implement narrow adapter with one authoritative mutation path, authenticated scoped KR identity, replay/reconnect and rejection tests; preserve existing Babylon/WebXR path until measured desktop and Quest 2-compatible WebXR proof. No requirement for human verdict to begin adapter work; physical headset evidence remains explicit. No new account, paid services or public release.
+  - id: t-026
+    milestone: m7
+    title: "Define private media library catalog and authenticated read-only source adapter"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001, t-005]
+    note: >-
+      Default Alexandria roots /mnt/user/pc/music, /mnt/user/pc and /mnt/user/personal plus Admin-configured custom roots; map to explicitly provisioned read-only service access, never expose raw paths to clients. Stable opaque library/item IDs, scoped role and maturity checks, paginated metadata and bounded indexing, overlapping-root dedupe, format/size limits, no symlink escape, path traversal, hidden/config/secret file indexing, arbitrary URLs or public mount. Personal and broad roots disabled for nonauthorized users by default; no live scan or deployment before provisioning approval. Evaluate existing Plex/library metadata only as an optional read-only adapter, not a dependency.
+  - id: t-027
+    milestone: m7
+    title: "Build in-game music player with private and room playback"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-026, t-007]
+    note: >-
+      Search/browse albums, artists, tracks and folders from /mnt/user/pc/music; queue, play/pause, seek, previous/next, shuffle, repeat, playlists, remembered per-user volume and mute, no unsolicited autoplay. Compact desktop/touch and VR controls, personal listening independent of room playback, optional room ambience and spatial audio, voice/chat ducking and local mute. Authorized byte-range streaming and codec fallback; no media redistribution.
+  - id: t-028
+    milestone: m7
+    title: "Implement synchronized shared media room sessions"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-026, t-008]
+    note: >-
+      One server-authoritative room-scoped playback state (item ID, play/pause, media time, server timestamp, revision, host/control policy), authenticated recipient checks at every browse/stream/share operation, explicit invitation/opt-in, late join, drift correction, buffering, host transfer and disconnect/revocation handling. Share a specific authorized item or album, never grant a whole parent directory or bypass recipient rights. Private personal sessions by default; no media bytes in world log or over presence messages.
+  - id: t-029
+    milestone: m7
+    title: "Deliver flat cinema screens and image-gallery viewings"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-027, t-028]
+    note: >-
+      Authorized audio/video/photo library browser and room media surfaces; cinema screen, image slideshow/gallery with next/previous, fit/zoom and interval; shared and independent viewing, subtitles when available, responsive full-screen and VR-readable controls. Use HTTP range or bounded local compatible streaming, no raw path or arbitrary URL, no active HTML/SVG execution. Probe formats and prioritize direct play, with opt-in local transcoding fallback respecting CPU/GPU coexistence.
+  - id: t-030
+    milestone: m7
+    title: "Implement immersive 180/360 and stereoscopic VR video playback"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-028, t-029]
+    note: >-
+      Support explicit mono/stereo 180/360 projection and SBS/top-bottom layout selection, metadata detection with manual override, headset-local head tracking, correct per-eye projection and shared time state rather than shared gaze. Flat browser fallback with look-around; no automatic projection from filename alone. Test Quest 2-compatible codecs, resolution/frame budgets, comfort, controls and fallback; do not claim physical hardware validation from emulator results.
+  - id: t-031
+    milestone: m7
+    title: "Verify media privacy, synchronization and mixed workload readiness"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-027, t-028, t-029, t-030]
+    note: >-
+      Synthetic fixture end-to-end tests for role loss, traversal including symlinks, overlapping roots, unknown formats, range limits, sharing consent and unauthorized recipient denial; disconnect/reconnect, drift, concurrent media and voice, mobile/desktop/XR emulator playback and GPU/CPU/network load. Document real private storage/service-account and physical headset evidence gaps, explicit provisioning and private playtest checklist. Do not expose personal media, create a human verdict task or deploy automatically.
