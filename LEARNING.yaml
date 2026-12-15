@@ -20780,3 +20780,14 @@ records:
   lesson: Pinned art registration on main may precede self-hosted API rollout. If dry-run reports HTTP
     400 after a newly registered keeper, verify deployment and retry the failed main acceptance job rather
     than opening a no-op PR or leaving review parked. Closure requires installed SHA and cabinet witnesses.
+- date: '2026-12-15'
+  project: save-the-plumber
+  task: t-074
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: When two courses extend the same shared pinned-art scripts in parallel PRs, expect a list/count
+    conflict. Merge main into the later branch and rerun every batch's synthetic cabinet fixture before
+    relying on auto-merge.
