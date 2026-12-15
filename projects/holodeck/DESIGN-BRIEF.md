@@ -192,3 +192,34 @@ Reuse Kind Robots identity and authorized save/leaderboard integration,
 Holodeck room service and private media adapter. No new identity provider,
 public exposure or production deployment. m8/t-034–t-038 are part of final
 private playtest readiness, not a new project.
+
+## In-world handheld toolkit (owner follow-up, 2026-12-15 PT)
+
+The VR player should create and control the world without removing the headset.
+Use a common equipable-tool registry with Quest 2 controller ray, trigger,
+grip, summon/stow and hand switching, and equivalent flat/touch input.
+A readable held creator tablet provides settings, authorized art/resource
+browsing and audio generation. A separate structured commands clipboard
+supports authorized copy/preview/place/apply/history and supported undo.
+A teleporter selects allowed named Dream rooms and safe spawn points.
+
+Audio creation reuses existing authorized music, ambience, SFX and
+speech capabilities where actually supported. Provide prompt/voice entry,
+model settings, real job state and receipt, private audition and explicit
+save/reuse or authorized room playback. All ComfyUI audio jobs share the
+existing ArtQueue, KR Relay and exclusive GPU lease with images, video
+and meshes; use existing text/voice paths for non-Comfy work. No new
+queue or engine connection from the headset.
+
+Equip Cube World blasters and rhythm blades through the same toolkit.
+Add two playful unranked sandbox toys: a rapid-fire colorful bouncing
+superball launcher and glowing fireball hands with targets. Use original
+procedural models, bounded projectiles, collision and effects, resettable
+targets, stationary seated/standing safe reach, optional haptics and
+reduced flashing. No persistent damage, involuntary player targeting or
+forced movement. Separate creative-tool actions from toy simulation;
+preserve existing room authorization and private panel isolation.
+
+Roadmap t-039–t-042 are mandatory for final security/performance readiness.
+Emulator evidence and physical Quest 2 testing remain distinct. No new
+hardware, paid service, public deployment or credentials.

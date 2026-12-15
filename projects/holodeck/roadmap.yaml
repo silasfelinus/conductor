@@ -352,7 +352,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-021, t-009, t-014, t-031, t-038]
+    depends_on: [t-021, t-009, t-014, t-031, t-038, t-040, t-041, t-042]
     note: >-
       Adversarial cross-room access, role loss, prompt injection, malicious asset paths, moderation/mute, microphone consent, reconnect/restart, queue interruption, data-preserving rollback.
   - id: t-023
@@ -361,7 +361,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-021, t-016, t-012, t-025, t-031, t-038]
+    depends_on: [t-021, t-016, t-012, t-025, t-031, t-038, t-039, t-040, t-041, t-042]
     note: >-
       Desktop/mobile browser and XR emulator tests, multiplayer soak, Quest 2 frame and memory budgets, mixed LLM/art/3D load and degradation; physical two-headset testing if available, otherwise explicit checklist and evidence gap. Final readiness retains actual t-012 benchmark evidence; do not equate implementation with measured performance.
   - id: t-024
@@ -538,3 +538,43 @@ tasks:
     depends_on: [t-035, t-036, t-037]
     note: >-
       Private playtest candidate with all three modes, timed workout/session summary (duration, hits, accuracy, streaks and optional rest, not medical or calorie claims), adjustable accessibility and effects, fast pause/exit, standing/seated reach calibration and clear-space instructions. Test seeded simulations, hit detection, replay and leaderboard abuse resistance, music authorization/revocation, timing/offset, low-confidence beat detection, desktop/mobile and XR emulator, bounded resource use alongside Holodeck voice and media. Record real Quest 2 controller, comfort, frame-time and host music evidence gaps; no invented physical test, no medical claims or human verdict task, no public deployment.
+
+  - id: t-039
+    milestone: m5
+    title: "Build shared XR handheld toolkit and creator tablet"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007]
+    note: >-
+      Summon, equip, switch and stow a virtual tool belt with Quest 2 controller ray/trigger/grip, readable held tablet and clipboard, settings and authorized art/resource browser, and desktop/touch equivalents. Shared typed equipable-tool registry and input routing; handedness, grip offsets, reachable menus, haptics toggle and comfortable seated/standing defaults. Private panel content is never broadcast; only authorized equipped-model/avatar state is shared. Reserve extension points for audio creation, scene commands, teleport, blaster and rhythm; no duplicate catalog, arbitrary executable actions or new service. Verify controller emulator, focus/selection, switching, disconnect cleanup, flat accessibility and privacy; distinguish physical headset evidence.
+
+  - id: t-040
+    milestone: m7
+    title: "Generate and audition audio directly from the VR tablet"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-039, t-027]
+    note: >-
+      In-world audio creation panel for supported music, ambience, sound effects and voice/speech capabilities; prompt entry and dictation where existing speech input is available, model/voice/settings selection, authorized resource references, explicit submission and real queued/running/delivery receipts, cancellation and supported retry. Reuse Kind Robots ArtJob audio routes, Conductor KR Relay and existing exclusive ComfyUI GPU lease; use existing text/voice routes where appropriate, no second queue, service or direct browser-to-engine calls. Private audition with local controls, save/reuse and explicit authorized room placement or playback via existing media adapter, not automatic room broadcasts. Verify capability inventory instead of pretending every audio model is installed; test unauthorized access, failure/reconnect, real receipt identity and audio latency. Actual inference evidence required for supported production workflows; no deployment, spending or unapproved installs.
+
+  - id: t-041
+    milestone: m5
+    title: "Deliver handheld creative clipboard and authorized teleportation"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-039, t-017, t-020]
+    note: >-
+      Tablet art/resource selection, structured commands clipboard and history; copy authorized stable resource IDs or validated scene intents, preview/paste/place/apply and undo where supported through existing room revision/command protocol. Teleporter selects authorized named rooms, Dream destinations and safe spawn points via existing travel contract, with comfort fade and no forced movement. Keep private settings and command history private; revalidate permissions and revisions at action time, never execute clipboard text as code or expose raw filesystem paths. Verify Quest controller selection, denied/stale commands, room access, safe travel, reconnect and desktop/touch fallback.
+
+  - id: t-042
+    milestone: m8
+    title: "Add handheld arcade tools, superball launcher and fireball hands"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-039, t-034, t-035, t-037]
+    note: >-
+      Equip existing Cube World energy blaster and rhythm tools through the common handheld registry. Add an unranked playful rapid-fire toy launcher firing colorful bouncing superballs, plus a separate mode where glowing avatar hands launch stylized magic fireballs at resettable targets using Quest 2 controller gestures/buttons. Original procedural assets and target practice, optional scores, bounded projectile count, lifetime, bounce count, collision workload and particle pooling. No realistic weapon simulation, persistent-room destruction, nonconsensual player targeting or forced locomotion; safe seated/standing reach, configurable haptics and reduced effects, clear pause and exit. Test controller mapping, item switching, target reset, physics bounds, cleanup on room exit/reconnect and desktop practice; preserve separate competitive rulesets and existing ArtQueue capacity. Physical headset evidence tracked in final readiness.
