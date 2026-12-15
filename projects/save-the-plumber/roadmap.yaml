@@ -1477,7 +1477,7 @@ tasks:
   - id: t-074
     milestone: m6
     title: "Gen-2 7-1: Neon Tiles"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1496,10 +1496,9 @@ tasks:
       2026-12-15 PT (scheduled Conductor agent session 20261215T0848Z-t074-gear-53xhoa): kind_robots#7400 merged as 933c7766 (squash auto-merge; required checks green, cabinet-viewport re-run after a runner apt 403). It adds the secret Gear. NEON_HIGH_ROAD over the LANTERN module has three brass steps, 3 rows apart, climbing from the glazed roof to a 7-tile brass high road with tokens. The Gear's brass perch sits 9 tiles across the lantern gap, so a walking jump falls short back to the roof and only a full-speed long jump lands it. The single 7-1 Gear moved off the Gen-1 cloud chamber; that chamber, its rope shaft and its tokens are unchanged. Real-input witnesses in verifyCabinetSavePlumberNeonTiles cover the climb, the walking-jump miss and the running-jump take with zero deaths. The Gears plain-move reachability check passes for 7-1, and the late-gear height average holds at 15.4 vs 12.1. The post-merge maker-contract run fails in verifyCabinetSavePlumberGeodeFilter (21 !== 10 at line 179). That failure reproduces on c5ae1560, before this merge, so it is pre-existing and unrelated; open KR #7394 touches Geode Filter. Remaining: Neon Rush, the blink-timed Test, connected timing, and art/device evidence. Partial; back to ready.
 
       2026-12-15 PT (scheduled Conductor agent session 20261215T1045Z-t074-rush-106fid): kind_robots#7403 (branch claude/youthful-faraday-106fid, head 2222433b14f0c00c8c2df0788b45cafdf95b4e33, squash auto-merge enrolled) adds the Wildwater "Neon Rush". The tap stands on the NIGHT roof before the first sign and the Pearl on the MOON roof past the last. While it runs, the six letter signs light only under marquee bands sliding east at full sprint pace (4.2 px/tick), one band every two beats of the Wildwater score, 48 px long; collision, sign drawing and the light pass share one clock. Real-input witnesses in verifyCabinetSavePlumberNeonTiles: one sprint from the tap rides a band over all six signs to the Pearl in 804 ticks with zero deaths; resting on the MARKET roof and rejoining a band on the beat also takes the Pearl; a walker falls through a dark sign and the fall ends the rush. Wildwater, MovementReplay, Maker, Art, Glowpipe and Preview verifiers pass locally. Remaining: the blink-timed Test, connected timing, and art/device evidence. Partial; back to ready.
-    updated: '2026-12-15T12:46:51Z'
-    owner: worker
-    claimed_by: 20261215T1245Z-t074-test-7fh9v9
-    claimed_at: '2026-12-15T12:46:51Z'
+      2026-12-15 PT (scheduled Conductor agent session 20261215T1245Z-t074-test-7fh9v9): kind_robots#7410 (branch claude/youthful-faraday-7fh9v9, head d083e887, squash auto-merge enrolled) adds the blink-timed Test. A 70-column NEON_TEST module follows the MOON roof: a 16-tile glazed run-up, then one 42-letter sign ("NIGHT MARKET * OPEN TILL THE LANTERNS FADE") on the shared crystal-bridge clock (lit 180 of every 270 ticks), with the goal moved to the far roof. A walk takes longer to cross the sign than one lit phase lasts, so only a full sprint set out on the blink crosses. A sprint from the bank works within 0-14 ticks of lighting; a flying start off the run-up has about 26 ticks of slack; no walking jump timing crosses. Neon Rush still covers the six original signs, and its Pearl stays before the goal. Real-input witnesses in verifyCabinetSavePlumberNeonTiles: a walker and a hopping walker fall; a bank sprint on the blink crosses with zero deaths; a sprint 40 ticks late falls; a timed flying start crosses and an early one falls. The rooftop strip now clears through the Test in 37.02 s with zero deaths. 77 of 79 maker-contract scripts passed locally: the Preview test failed only because the yaml package is missing locally, and the long Gears run was still going. Remaining: connected timing and art/device evidence. Partial; back to ready.
+    updated: '2026-12-15T13:10:00Z'
+    owner: null
   - id: t-075
     milestone: m6
     title: "Gen-2 7-2: Chimney Lantern Chase"
