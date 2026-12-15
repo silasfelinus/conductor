@@ -235,7 +235,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -261,7 +261,10 @@ tasks:
       Kind Robots worker/holodeck-t013-4d6ac8f2 at 89f6b2b062d5d571240107db6b7c1748a8f48028 implements dedicated admin-only versioned mesh submission, immutable request-key replay across statuses using indexed fingerprint and transaction lock, private visibility derived from source permissions, strict request contract and pure tests. Legacy image edit/requeue/reenqueue paths reject meshes. Admission defaults disabled until dedicated claim/recovery and relay integration are verified; no environment mutation or live job submitted. Return ready after merge for claim/lease recovery, relay dispatch and validated delivery.
 
       Kind Robots #7383 merged at 65139e6dc78ccef406f3fdaa81ae1d34b85e03ea; final head 89f6b2b062d5d571240107db6b7c1748a8f48028 passed all 19 executed checks. Dedicated idempotent mesh submission and legacy retry isolation on main, admission off by default. Remaining capability-scoped claim, recovery, dispatch and validated delivery. No GPU inference or deployment claimed.
-    updated: '2026-12-15T07:01:39.853Z'
+    updated: '2026-12-15T07:02:25.662Z'
+    owner: worker
+    claimed_by: holodeck-t013-20261215-0702Z-f8c3a6d1
+    claimed_at: '2026-12-15T07:02:25.662Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
@@ -475,7 +478,7 @@ tasks:
   - id: t-034
     milestone: m8
     title: "Build Cube World arena, game launcher and workout interaction foundation"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-005, t-007]
@@ -485,7 +488,10 @@ tasks:
       Holodeck worker/holodeck-t034-b6d4a9 e31f3641e34c36557a8120625c8d30bda31affc0 delivers a separate procedural local Cube World studio arena, deterministic bounded unranked target practice, 60-second timer, hits/accuracy, seated/standing fixed camera, announcer, start/pause/exit, pause on hidden/blur and local scene restoration. Added unit and browser entry/pause/exit tests. No generated assets, production access or deployment. Remaining authenticated room destination, immersive controller integration, calibrated reach and complete launcher/comfort controls. Return ready after green merge.
 
       Holodeck PR #28 merged at a3434086919008e160994022ce94600c39ded97f; head e31f3641e34c36557a8120625c8d30bda31affc0 passed all three checks including browser entry, seated practice, pause and exit. Local procedural arena and deterministic practice on main. Remaining native XR controls, authorized destination, calibration and launcher.
-    updated: '2026-12-15T07:01:08.521Z'
+    updated: '2026-12-15T07:02:00.327Z'
+    owner: worker
+    claimed_by: holodeck-t034-20261215-79f8cd
+    claimed_at: '2026-12-15T07:02:00.327Z'
   - id: t-035
     milestone: m8
     title: "Deliver Cube Carnage blaster combat and wave progression"
