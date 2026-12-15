@@ -40,7 +40,7 @@ tasks:
   - id: t-001
     milestone: m1
     title: "Build responsive Admin habitat shell"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -54,10 +54,9 @@ tasks:
       2026-12-14 PT (scheduled Conductor agent session claude-focused-johnson-7crfae): kind_robots#7373 (title-truncation fix) is merged. kind_robots#7374 merged at dc1444ef (head 85bf21b2; all latest-head checks successful, Prettier autofix skipped) persists the Command Center layout to the signed-in admin account. It is schema-affecting but additive: migration 20261215030000_user_command_center_layout adds a nullable User.commandCenterLayout TEXT column. It adds admin-only GET/PATCH /api/users/me/command-center-layout (own row only; validated by normalizeLayout, size-capped; null resets) and store load-on-start plus an 800 ms debounced save, with the save flushed on unmount. Actor-id guards stop one account's layout leaking into another, and an edit made before the load finishes is not overwritten. A "Layout not synced" badge shows on failure. verifyCommandCenter.test.ts covers the normalizer and the route/store contract. Remaining for t-001: deploy and schema verification of the migration on Alexandria, then checks on installed phone/tablet/desktop. Partial; back to ready.
 
       Kind Robots branch worker/kind-command-center-t001-9a6e71c2, head aa072444f0cde78cceb40e52d0e5686e8c2bc047: independent phone/tablet/desktop layouts, compact phone defaults, per-device reorder and reset, preserved minimized state across focus, backward-compatible layout encoding and per-device compare-and-swap persistence. Added contract coverage. No new schema change. Partial; CI and deployed authenticated device verification remain.
-    updated: '2026-12-15T03:38:06.504Z'
-    owner: worker
-    claimed_by: cc-t001-20261215-0335-9a6e71c2
-    claimed_at: '2026-12-15T03:35:55.265Z'
+
+      2026-12-14 PT (scheduled Conductor reviewer session focused-johnson-uj7aun): kind_robots#7377 merged at 74c73ac5 from verified head 59d380f6. All latest-head checks were successful, including the required TypeScript, Contract verifiers and verify checks; Prettier autofix was skipped. It adds independent phone/tablet/desktop layouts, compact phone defaults, per-device reorder and reset, and per-device compare-and-swap persistence, with no schema change. Remaining: deploy and schema verification of the earlier migration on Alexandria, then authenticated checks on installed phone/tablet/desktop. Partial, back to ready.
+    updated: '2026-12-15T03:58:00Z'
   - id: t-002
     milestone: m1
     title: "Persist account-global dashboard preferences"
