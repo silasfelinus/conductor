@@ -1,0 +1,240 @@
+# Owner-directed new software project, 2026-12-14 PT; kind_robots#7370.
+project: kind-command-center
+kind: software
+goal: >-
+  A private single-screen operational cockpit in Kind Robots Admin with saved telescoping
+  habitats for ArtQueue, GitHub, Plex, media download queues, personal notifications and
+  safe global setting overrides.
+notes_from_silas: >-
+  New dashboard starts with ArtQueue essentials, shows GitHub PRs and issues with merge,
+  fix Todos and issue edit/close; Plex current viewers; Sonarr, Radarr and Kapowarr queues;
+  unresolved personal Kind Robots notification issues and a helper; a God Button to change
+  global settings for current users with messages and owner-defined presets. All modules
+  toggle closed/minimized/show/hide, with global saved settings and independent mobile,
+  tablet and desktop layouts. Single-screen telescoping focus, especially on phones.
+  Follow-up: Alexandria host/container health and significant log errors via existing Dozzle
+  (logs.acrocatranch.com), Netdata or equivalent private source; actionable filtered incidents.
+  Working name and normal priority are reversible assumptions. See DESIGN-BRIEF.md.
+milestones:
+  - id: m1
+    title: "FOUNDATION — habitat shell and ArtQueue"
+    weight: 25
+    status: not-started
+  - id: m2
+    title: "GITHUB — triage and actions"
+    weight: 25
+    status: not-started
+  - id: m3
+    title: "MEDIA AND INFRASTRUCTURE — private service dashboards"
+    weight: 15
+    status: not-started
+  - id: m4
+    title: "KIND ROBOTS — notifications and global controls"
+    weight: 25
+    status: not-started
+  - id: m5
+    title: "READINESS — resilient private operations"
+    weight: 10
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Build responsive Admin habitat shell"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    note: >-
+      First implementation: inspect ecosystem map, existing admin layout/navigation, stores and
+      ArtQueue APIs; ship designed /admin/command-center shell with
+      compact/expanded/minimized/hidden modules, keyboard and touch focus/back, reduced motion,
+      bounded internal scrolling and real initial ArtQueue summary. Use existing header and
+      Admin-only route/nav; no fake data.
+  - id: t-002
+    milestone: m1
+    title: "Persist account-global dashboard preferences"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Reuse established account preference and global-save infrastructure; schema-versioned
+      per-device layouts, order, size, visibility, filters and safe nonsecret service configuration;
+      distinguish shared defaults and breakpoint overrides. Test reload, cross-device, logout
+      isolation and concurrent updates.
+  - id: t-003
+    milestone: m1
+    title: "Complete ArtQueue operations habitat"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Reuse existing ArtJob/ArtImage contracts: queued/running/completed/failed, active job
+      identity/progress where supported, timestamps, elapsed processing time, throughput,
+      relay/worker status if available, recent errors and scoped filter/drilldown. Link to full
+      queue; only existing authorized per-job actions. No duplicated queue or invented progress.
+  - id: t-004
+    milestone: m2
+    title: "Implement server-side GitHub repository and CI adapter"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Discover existing GitHub integration, use least-privilege server-held app/token and explicit
+      repository allowlist configurable by owner; paginate PRs/issues, distinguish
+      draft/conflict/pending/failed/ready/unknown with actual latest-head required checks, reviews
+      and protections. Rate-limit, cache and surface freshness; no browser credentials.
+  - id: t-005
+    milestone: m2
+    title: "Build GitHub PR habitat and guarded merge submission"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    note: >-
+      Across configured repos show PR title, author, age, head SHA, checks, conflict, review and
+      queue state; filter and focus details. Request supported merge/auto-merge only after
+      eligibility revalidation and explicit owner action; expected SHA for immediate merge, honor
+      protection, no bypass, show actual receipts and failures.
+  - id: t-006
+    milestone: m2
+    title: "Delegate PR fixes to durable agent Todos"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    note: >-
+      Create attributed Todo with repo, PR number/link, head SHA, failing check or conflict, desired
+      outcome and optional owner notes; use existing Todo/Conductor pickup, deduplicate, show task
+      receipt and progress. No direct code changes from the browser.
+  - id: t-007
+    milestone: m2
+    title: "Build editable GitHub issues habitat"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    note: >-
+      List/filter open issues by repo, assignment and labels; view details; edit title/body/labels,
+      close with reason or reopen individually, confirm closure, preserve comments; protect
+      concurrent edits and surface upstream results. Distinguish master roadmaps from ordinary
+      issues; never silently mark Conductor tasks complete.
+  - id: t-008
+    milestone: m3
+    title: "Integrate Plex active playback summary"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Read-only server adapter for live session count, unique viewers, stream state and optional
+      transcode breakdown; privacy-minimal overview by default, authorized detail,
+      stale/offline/unconfigured states. Prefer existing private network or relay; no public
+      exposure or credential changes.
+  - id: t-009
+    milestone: m3
+    title: "Integrate Sonarr and Radarr queues"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Read-only separate adapters for queue/download items, status, progress, remaining bytes/time
+      where returned, stalled/import errors and counts; paginate, normalize without double counting;
+      no download or deletion mutations. Bounded server calls and isolated failures.
+  - id: t-010
+    milestone: m3
+    title: "Integrate Kapowarr queue"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Inspect actual fork API and map active/pending/completed or failed downloads as supported;
+      reuse private relay pattern and read-only credentials. Distinguish unknown from empty.
+      Aggregate media habitat with per-service drilldown.
+  - id: t-011
+    milestone: m4
+    title: "Build personal Kind Robots resolution inbox"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Find actual notification/issue models; show unresolved owner-scoped items, distinguish read
+      from resolved, expose supported actions and guided helper to diagnose/delegate using existing
+      Todo receipts. No bulk resolution or parallel notification source.
+  - id: t-012
+    milestone: m4
+    title: "Implement audited global override and preset contract"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Design explicit allowlisted typed setting registry and owner-authored presets; separate
+      temporary effective override from personal defaults. Server-side Admin and owner
+      authorization, target active sessions/site-wide semantics, message, preview, duration/expiry,
+      versioned apply/restore, audit and concurrency checks. No arbitrary flags or destructive
+      actions; validate with fixture/sandbox, never activate production override during development.
+  - id: t-013
+    milestone: m4
+    title: "Build God Button habitat and connected-client propagation"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-012]
+    note: >-
+      Owner-managed presets, preview diff, audience/message/duration, explicit confirmation,
+      receipt, active override and restore. Deliver authenticated versioned changes to active
+      clients and reconcile on reconnect/refresh; honor expiry, reduced motion/accessibility and
+      preserve personal settings. Distinguish delivery from acknowledgement; test with simulated
+      clients.
+  - id: t-014
+    milestone: m5
+    title: "Verify security, failure isolation and operational readiness"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-003, t-005, t-006, t-007, t-008, t-009, t-010, t-011, t-013, t-015, t-016]
+    note: >-
+      Test auth and role loss, CSRF, server credentials and private targets, stale
+      data/timeouts/rate limits, mutation idempotency/races, multi-device preferences, 390/768/1440
+      and XL portrait/landscape, keyboard/reduced motion, actual integration evidence when
+      credentials already configured. Keep unconfigured explicit; document genuine human
+      credential/network gates separately; no real broadcast or production change without explicit
+      approval. Deliver private handoff and reconcile master issue.
+  - id: t-015
+    milestone: m3
+    title: "Integrate Alexandria host and container health"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Audit existing Alexandria/Unraid monitoring, Netdata or equivalent private read-only
+      metrics source and existing Dozzle at logs.acrocatranch.com. Verify installed versions,
+      authorized connectivity and supported endpoints before selecting adapters. Show CPU, RAM,
+      disk/pool capacity, container state and restarts, active health alarms, uptime and data
+      freshness where supported; do not invent unavailable metrics. Keep service failures isolated,
+      link to native tools, avoid new installs, exposure, credential changes or Docker socket
+      access from the application. Use existing private transport or bounded read-only adapter.
+  - id: t-016
+    milestone: m3
+    title: "Surface actionable Alexandria errors and agent fix Todos"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-015]
+    note: >-
+      Prefer installed Dozzle read-only alerts/log capability or existing private filtered log
+      source; evaluate documented webhook or read-only MCP tools only when supported and
+      authorized. Group significant errors by service and normalized signature, track first/last
+      seen, counts, severity, active/recovered state, bounded redacted excerpts and mute rules.
+      Include crashes, restart loops, storage and DB failures; configurable severity and noise
+      filters, native log viewer link and owner-triggered deduplicated fix Todo with evidence.
+      Treat logs as untrusted text, redact credentials and personal data before display or
+      delegation, bound retention and payloads, and test with simulated logs. No container
+      execution, restart, delete, automatic remediation or public webhook exposure.
