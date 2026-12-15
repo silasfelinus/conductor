@@ -227,7 +227,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -249,7 +249,10 @@ tasks:
       Kind Robots worker/holodeck-t013-7e4b19cf at 33a078f9b7b837e185bf29c1315755a9f95aff53 adds dedicated authenticated mesh-reference retrieval bound to a live Holodeck ArtJob relay attempt, checks the active admin requester and public-or-owned active source with maturity consent before and after reading, rejects unsupported image signatures and oversized responses, and adds pure contract tests. Legacy enqueue and claim remain disabled for mesh jobs; no actual GPU inference or production writes. Return ready after green merge for dedicated enqueue, lease reconciliation, relay dispatch and validated asset delivery.
 
       Kind Robots #7382 merged at e9c48d6db51f81c78873fc44629c3358275fabd1; final head 787bc3c37631c882e42cfd6879e2dfc7825ccc2a passed all 19 executed checks. Authenticated bounded reference retrieval is on main. Remaining dedicated enqueue, lease reconciliation, relay dispatch, validation and delivery. No production GPU inference or deployment claimed.
-    updated: '2026-12-15T05:45:08.782Z'
+    updated: '2026-12-15T05:45:44.230Z'
+    owner: worker
+    claimed_by: holodeck-t013-20261215-0546Z-4d6ac8f2
+    claimed_at: '2026-12-15T05:45:44.230Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
