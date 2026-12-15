@@ -1360,7 +1360,7 @@ tasks:
   - id: t-070
     milestone: m6
     title: "Gen-2 6-f: Quartz Keep"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1416,7 +1416,9 @@ tasks:
       Kind Robots 118ea082 adds read-only exact pinned media preflight on main pushes, installed SHA and cabinet verification when all five are installed, and an explicitly approved manual non-overwriting delivery path. Five mocked receipt/approval scenarios added; CI pending. No real production writes or installed acceptance claimed. Existing fixture PR only exercised credential-free images; live receipt steps were skipped. Actual media delivery and installed captures remain required for closure.
 
       Kind Robots #7380 merged 110ab23a, 16 latest-head checks successful/skipped. Receipt guards and fixture verification passed. Main preflight/actual installation and installed capture evidence still required; partial, back to ready.
-    updated: '2026-12-15T08:15:44.880Z'
+
+      Owner explicitly approved installation of the five reviewed Quartz Keep originals and standing routine curated installations in current session (2026-12-15 UTC): "Yes approved, and always". No repeated approval for traceable, non-overwriting internal game art; public game release and destructive changes remain separate. KR d2569267 changes existing exact-pinned workflow to deliver on main push after merge, then verify SHA and device captures. Manual audit stays read-only and explicit manual delivery guard remains. Connector has no workflow dispatch action; local KR_API_TOKEN absent, DNS unavailable. No installation or closure claimed until actual receipt and installed capture checks succeed.
+    updated: '2026-12-15T08:16:06.576Z'
     owner: worker
     claimed_by: plumber-t070-install-20261215-94ea2b7f
     claimed_at: '2026-12-15T08:15:44.880Z'
