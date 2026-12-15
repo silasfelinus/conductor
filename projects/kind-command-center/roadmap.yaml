@@ -12,6 +12,8 @@ notes_from_silas: >-
   global settings for current users with messages and owner-defined presets. All modules
   toggle closed/minimized/show/hide, with global saved settings and independent mobile,
   tablet and desktop layouts. Single-screen telescoping focus, especially on phones.
+  Follow-up: Alexandria host/container health and significant log errors via existing Dozzle
+  (logs.acrocatranch.com), Netdata or equivalent private source; actionable filtered incidents.
   Working name and normal priority are reversible assumptions. See DESIGN-BRIEF.md.
 milestones:
   - id: m1
@@ -23,7 +25,7 @@ milestones:
     weight: 25
     status: not-started
   - id: m3
-    title: "MEDIA — private service dashboards"
+    title: "MEDIA AND INFRASTRUCTURE — private service dashboards"
     weight: 15
     status: not-started
   - id: m4
@@ -196,7 +198,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-002, t-003, t-005, t-006, t-007, t-008, t-009, t-010, t-011, t-013]
+    depends_on: [t-002, t-003, t-005, t-006, t-007, t-008, t-009, t-010, t-011, t-013, t-015, t-016]
     note: >-
       Test auth and role loss, CSRF, server credentials and private targets, stale
       data/timeouts/rate limits, mutation idempotency/races, multi-device preferences, 390/768/1440
@@ -204,3 +206,35 @@ tasks:
       credentials already configured. Keep unconfigured explicit; document genuine human
       credential/network gates separately; no real broadcast or production change without explicit
       approval. Deliver private handoff and reconcile master issue.
+  - id: t-015
+    milestone: m3
+    title: "Integrate Alexandria host and container health"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      Audit existing Alexandria/Unraid monitoring, Netdata or equivalent private read-only
+      metrics source and existing Dozzle at logs.acrocatranch.com. Verify installed versions,
+      authorized connectivity and supported endpoints before selecting adapters. Show CPU, RAM,
+      disk/pool capacity, container state and restarts, active health alarms, uptime and data
+      freshness where supported; do not invent unavailable metrics. Keep service failures isolated,
+      link to native tools, avoid new installs, exposure, credential changes or Docker socket
+      access from the application. Use existing private transport or bounded read-only adapter.
+  - id: t-016
+    milestone: m3
+    title: "Surface actionable Alexandria errors and agent fix Todos"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-015]
+    note: >-
+      Prefer installed Dozzle read-only alerts/log capability or existing private filtered log
+      source; evaluate documented webhook or read-only MCP tools only when supported and
+      authorized. Group significant errors by service and normalized signature, track first/last
+      seen, counts, severity, active/recovered state, bounded redacted excerpts and mute rules.
+      Include crashes, restart loops, storage and DB failures; configurable severity and noise
+      filters, native log viewer link and owner-triggered deduplicated fix Todo with evidence.
+      Treat logs as untrusted text, redact credentials and personal data before display or
+      delegation, bound retention and payloads, and test with simulated logs. No container
+      execution, restart, delete, automatic remediation or public webhook exposure.
