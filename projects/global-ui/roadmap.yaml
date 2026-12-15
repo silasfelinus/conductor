@@ -415,14 +415,15 @@ tasks:
 - id: t-028
   milestone: m5
   title: "Shorten 3-7s 'Building Kind Robots' loader on direct page loads"
-  status: ready
-  owner: null
+  status: claimed
+  owner: worker
   passes: 0
   stakes: reversible
   note: >-
     Source: scheduled kindrobots.org visual audit 2026-12-06 (design-fidelity lens, docs/agents/frontend-verification.md). Every direct load shows the full-screen loader for 3-5s (/play/aquarium is about 7s) before content appears. This was measured through the sandbox proxy, so confirm the real-world time first. Render the shell and page splash immediately and hydrate heavy stores in the background, or dismiss the loader when the first meaningful paint is ready.
-  claimed_by: null
-  updated: '2026-12-06T00:00:00Z'
+  claimed_by: 20261215T0948Z-gui028-d04x9z
+  updated: '2026-12-15T09:48:01Z'
+  claimed_at: '2026-12-15T09:48:01Z'
 - id: t-029
   milestone: m5
   title: 'Design-fidelity pass: replace generic line icons with illustrated art on Giving, Cart and Navigation'
