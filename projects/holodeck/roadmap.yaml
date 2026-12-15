@@ -223,7 +223,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -233,7 +233,9 @@ tasks:
       Partial implementation at Kind Robots worker/holodeck-t013-3d71ac b50bb4e41009349899fa11e5165e59e4e9cd8c7a: reserve versioned mesh-3d request (positive existing ArtImage ID, fixed model profile, seed), fail closed for legacy claimers and image-only enqueue/success completion, tests of payload/capability and legacy media. No production mesh enqueue enabled yet. Remaining dedicated authorized submission, relay and lease wiring, digest-verified transfer and catalog completion. Return ready after green merge.
 
       Kind Robots PR #7368 merged at 6fb381fd40cf9977ade8621dfca9981c5ba044ff; latest head b90cad7b9740f94bb253b2dd398877971443f284 passed all executed checks, including TypeScript, formatting and four contract shards. Versioned mesh request and legacy protections delivered. Remaining headless execution, dedicated claim and completion, transfer and registration. No live generation or deployment claimed.
-    updated: '2026-12-15T02:12:42.074Z'
+
+      Holodeck worker/holodeck-t013-9f72b1 d5a9a1f202d1a612992ece5bdc64b3f8a5a0bf88 implements loopback ComfyUI headless submit/poll, exclusive durable intent and prompt receipts, safe scoped SaveGLB history extraction and candidate inspection, synthetic tests for successful resume, lost responses, unrelated outputs and remote endpoints. No live submission, relay wiring or catalog promotion yet. Return ready after green merge.
+    updated: '2026-12-15T02:13:48.928Z'
     owner: worker
     claimed_by: holodeck-t013-20261215-9f72b1
     claimed_at: '2026-12-15T02:12:42.074Z'
