@@ -425,7 +425,7 @@ tasks:
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-008]
@@ -443,7 +443,10 @@ tasks:
       Holodeck worker/holodeck-t028-hostpicker-c4a2e9 at 2c2425a30b585c87bf95d1bbc5d3065eee921255 replaces raw peer ID entry with explicit host-only refresh and revision-bound eligible member selection, reusing authorized opted-in editor validation at transfer. Labels use account ID and short connection suffix since identity adapter supplies no names. Added parser, socket transfer and guest isolation tests and browser viewer-exclusion test. Remaining sustained playback and immersive controls. No deployment or physical media access. Return ready after green merge.
 
       Holodeck PR #34 merged at 3b79468ef8115bdb945f8b92cd59bcab8d3054b1; latest head 2c2425a30b585c87bf95d1bbc5d3065eee921255 passed all three checks. Owner 2026-12-15 PT explicitly adds watching video together to the next shared-world prototype, alongside presence, voice, music and object interaction. Prioritize actual sustained synchronized video evidence and immersive controls in existing t-028, then cinema surfaces in t-029. No new task, deployment or exposure. Remaining sustained playback and immersive controls.
-    updated: '2026-12-15T21:17:01.921Z'
+    updated: '2026-12-15T21:17:39.674Z'
+    owner: worker
+    claimed_by: holodeck-t028-video-20261215211739674-e6b41c
+    claimed_at: '2026-12-15T21:17:39.674Z'
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
