@@ -267,7 +267,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-014, t-015]
+    depends_on: [t-014, t-015, t-017, t-018]
     note: >-
       Verify five independent text-only character pitches with fixed vampire hunter phrase,
       fixed anthropomorphic facet, one random animal facet and two random genre facets per
@@ -275,4 +275,56 @@ tasks:
       in created resource and ArtJob, no art during pitch stage, both provider paths and
       retry/regenerate semantics. Verify responsive composer at phone/tablet/desktop,
       current deployed image and authorized delivery; update playtest handoff and close
-      master issue when complete. No production generation without appropriate authorization.
+      master issue when complete. Also verify a batch of 5–10 distinct presets in one viewport,
+      larger batches through pagination and bounded queue submissions, mixed per-preset pitch counts,
+      editing saved presets without mutating submitted requests, and real preset artwork delivery.
+      No production generation without appropriate authorization.
+  - id: t-017
+    milestone: m2
+    title: "Persist programmable recipe presets and multi-preset batch requests"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014]
+    note: >-
+      Owner clarification 2026-12-14 PT: the animal vampire hunter is one preset, not a
+      special case; provide a menu of programmable reusable presets and allow any number
+      of different preset requests, with typical daily use of 5–10 different presets.
+      Persist named, editable, duplicable, removable recipes with output type/bundle,
+      ordered fixed/random facet/resource slots and literal phrases, default pitch count,
+      optional existing provider/visibility/maturity settings and authorized cover-art
+      references. Seed a useful diverse starter library including the exact anthropomorphic
+      vampire hunter recipe (default five pitches); resolve real facet category/ID
+      references, do not fabricate catalog values. User can author presets using the same
+      general recipe editor; snapshot preset revision and recipe on submission so editing
+      it cannot change queued work. Select many presets and set per-preset number of
+      requests/pitches, with independent rolls and safe direct generation where requested.
+      Reuse existing request queue and idempotency keys; batch orchestration must allow
+      large selections through bounded chunks rather than imposing a user-facing daily
+      selection cap. Existing per-request pitch/output limits and execution capacity are
+      processing constraints, not submission quotas; show fair scheduling and ETA, never
+      silently drop work. Validate preset owner/access, maturity and visibility, duplicate
+      or retry submission, mixed counts, queue ordering and old drafts.
+  - id: t-018
+    milestone: m3
+    title: "Build art-first preset menu and single-screen daily batch console"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-015, t-017]
+    note: >-
+      Owner direction: pleasing art-first, attractive single-page layout without ugly
+      scrolling, designed for selecting 5–10 different presets daily but no posted or
+      enforced daily request limit. Use existing Studio viewport shell and shared header;
+      make the preset gallery primary, with beautiful illustrated cards, compact names,
+      ingredient summary, selection state, and quick per-preset count controls. Submit the
+      selection from a persistent compact tray showing total requests and pitches, estimated
+      queue timing and one clear submit action. Keep editor in a focused pane/modal with
+      create/save as preset/edit/duplicate; provide a custom recipe entry. Use adaptive
+      paged grid or horizontal gallery with all items reachable, compact collapsible
+      selection tray on phones and no page-level scrolling; no giant text forms or
+      nested scrolling maze. Treat 5–10 as a layout target, not a limit. Preserve archive,
+      queue, review and art sets through existing tabs. Commission original recipe cover
+      art through canonical ArtJob pipeline where missing; no SVG or generic placeholder
+      art as final acceptance. Verify rendered layout at 390/768/1440px and landscape tablet,
+      5–10 chosen presets, overflow selection and all navigation/editing controls.
