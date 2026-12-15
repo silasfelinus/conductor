@@ -168,7 +168,7 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Implement human text and spatial voice chat"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -180,10 +180,9 @@ tasks:
       Holodeck PR #14 merged at e69246a267e990ed6702a2334295c433629285d8; latest head a7ecaaface2951e1ea1861e833036f11b5d4461e passed all three checks in workflow 49397632416. Server tests verified sender identity, recipient revalidation, rate limits, cross-room isolation and no replay. Browser tests verified live private chat, literal rendering, local mute and delivery receipts alongside existing immersive interaction and reconnect scenarios. Partial t-009; voice media, push-to-talk, audio devices, spatial audio, immersive UI and local captions remain. No live deployment or physical hardware claim.
 
       Holodeck worker/holodeck-t009-d82c46 34d1a6185f6138f65f03786f58481c323f5b8868 adds consent-gated audio-only LAN WebRTC signaling, independently authorized same-room recipients, six-peer bound, rate limits, no external ICE or recording, browser microphone opt-in and disabled-by-default push-to-talk, local mute and disconnect/visibility cleanup. Unit, WebSocket and two-browser fake microphone connection/hold/release/leave tests added. Remaining spatial audio, device selection, per-peer mute, captions, immersive controls and physical headset evidence. Direct peer media teardown is cooperative; strict adversarial revocation needs controlled relay. Return ready after green merge. No deployment or live audio accessed.
-    updated: '2026-12-15T07:11:46.052Z'
-    owner: worker
-    claimed_by: holodeck-t009-20261215-d82c46
-    claimed_at: '2026-12-15T07:07:40.566Z'
+
+      Recovered original reviewed branch, merged current main non-force, opened Holodeck PR #32 and merged at 48b6aaa2d1df627e7daec2461e007850dea7d2f1. Latest head b744255da3cad0d80560f2fccb5bb8cfb4573b10 passed all three checks including browser and room service tests. Opt-in LAN voice and push-to-talk on main; remaining spatial mixing, devices, per-peer mute, captions, immersive controls and physical test. Cooperative WebRTC teardown, private trusted rooms only; no deployment.
+    updated: '2026-12-15T20:53:56.873Z'
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
@@ -548,7 +547,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -562,7 +561,10 @@ tasks:
       Holodeck worker/holodeck-t039-toolkit-a9cf26 at 63a63fc0708316e4db3abe2f38bd41c6f279c26a adds local typed toolkit state, private controller-grip tablet with readable canvas-texture UI, other-controller trigger cycles 15/30/45 degree snap turn before room placement, desktop hand/angle controls, tracking/disconnect/session cleanup, unit and emulator tests. No resource catalog, audio generation, clipboard, physical tablet verification or deployment yet. Return ready after green merge for remaining toolkit scope.
 
       Holodeck PR #31 merged at 56490552f5af260b70d489cee991e5c46718e0e8; latest head 63a63fc0708316e4db3abe2f38bd41c6f279c26a passed bootstrap-tests, client-build and GitGuardian. Private grip-summoned tablet, handedness, snap turn and lifecycle tests on main. Remaining resource browser, general equip/switch controls and physical readability/alignment. No deployment or physical test claimed.
-    updated: '2026-12-15T20:39:12.323Z'
+    updated: '2026-12-15T20:54:09.369Z'
+    owner: worker
+    claimed_by: holodeck-t039-roomtools-20261215205409369-d52ef8
+    claimed_at: '2026-12-15T20:54:09.369Z'
 
   - id: t-040
     milestone: m7
