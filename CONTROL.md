@@ -57,8 +57,9 @@ penalties. Project cast bibles decide individuals.
 
 **Daily Slime City creative lane (2026-12-01 PT, owner-directed):** Separate from the read-only morning journal, create one private Slime City inspiration batch per Pacific day: one location, two distinct characters, one item, and a radio-scene prompt featuring one or both new characters plus a new-song option. Persist actual Kind Robots catalog resources and original art via the existing resource/ArtJob pipeline, attributed to slime-city; no automatic card additions, redesigns, game changes, radio rendering or publication. Private review offers independently actionable Approve radio bit / Approve new song controls, each with optional comments, creating only the approved radio entry/work. Reuse the existing radio studio and owner-authenticated approval pattern. See [Slime City daily contract](projects/dream-cycle/SLIME-CITY-DAILY.md), dream-cycle/t-042–t-044. The earlier Zuzu/random Dream, Dead Air and five-upgrade routines stay dormant.
 
-**Ordering:** Finite `active` work outranks `continuous` programs (animation-manager, then
-dream-cycle last), apart from the t-007 daily attempt. With no finite ready work, follow the
+**Animation Manager retirement (2026-12-14 PT, owner-directed):** Silas: "it's time to retire them. Any currently in process can be built, today, but we are otherwise done." Stop new screensaver pitches, daily builds, backlog pickup and polish. Today's Meerkat Mob Sunrise already merged (kind_robots#7346); existing in-flight builds may finish today only, with no new claims. Preserve all shipped effects, preferences, gallery and historical pitches. Do not restart without explicit owner direction. This supersedes the former t-006/t-007 cadence.
+
+**Ordering:** Finite `active` work outranks `continuous` programs (dream-cycle last). With no finite ready work, follow the
 fallback ladder in [role assignment](docs/agents/role-assignment.md) and ship one unit; never
 manufacture roadmap tasks.
 
