@@ -543,8 +543,8 @@ tasks:
   - id: t-025
     milestone: m6
     title: "Gen-2 animation: pose-to-pose WAN sprite clips, atlases and animated cinematics"
-    status: claimed
-    updated: '2026-12-15T17:46:24Z'
+    status: ready
+    updated: '2026-12-15T18:05:00Z'
     passes: 0
     stakes: reversible
     note: |-
@@ -668,9 +668,8 @@ tasks:
 
       2026-12-15 PT reconciliation (scheduled Conductor agent session 20261215T0550Z-t071-art-review-4wdv): conductor#8887 (GEN2-HEROINE-POSES-2 review) merged 2026-12-14T21:32Z but the task stayed in review under an expired claim. Partial per that note; back to ready, claim cleared.
       2026-12-15 PT (scheduled Conductor agent session 20261215T0750Z-t025-jw-od-motion-): Queued the first WAN motion rounds for Ji-woo and Odette from the GEN2-HEROINE-POSES-2 keepers. art/GEN2-JIWOO-MOTION-1.yaml (5 cells): idle 289981 loop, jump 289984->289985, landing 289985->289981, skid 289982->289986, hurt 289981->289987. art/GEN2-ODETTE-MOTION-1.yaml (6 cells): idle 289992 loop, jump 289995->289996, landing 289996->289992, skid 289993->289997 and climb halves 289999<->290002. Same timing, negative and prompt structure as the Marisol/Tala MOTION-1 rounds; private auto_submit. Ledger authoring checks pass and the live changed-art preflight accepted 11/11. No ArtJob IDs or renders claimed. Remaining: frame review of both rounds, then per-clip trims and jiwoo/odette pins in scripts/export_plumber_pip_atlas.py, atlases and the runtime allowlist; gathered run-passing poses for Ji-woo and Odette, a Ji-woo far-arm climb partner for 289988 and an Odette dazed hurt pose; a Tala far-arm climb partner by a non-Kontext method; single-stride run sources for Marisol and Tala; Hodan, Priya and Nova; enemy families; device check in play. Partial t-025, back to ready.
-    owner: worker
-    claimed_by: 20261215T1745Z-t025-poses3-e26ae1
-    claimed_at: '2026-12-15T17:46:24Z'
+      2026-12-15 PT (scheduled Conductor agent session 20261215T1745Z-t025-poses3-e26ae1): The JIWOO/ODETTE-MOTION-1 renders are still pending (2 of 11 DONE), so no review was possible. Queued the last three heroines' key poses instead: art/GEN2-HODAN-POSES-1.yaml, art/GEN2-PRIYA-POSES-1.yaml and art/GEN2-NOVA-POSES-1.yaml, 13 private auto_submit Krea 2 cells each (idle, run-contact, two run-passing variants, jump-rise, jump-fall, skid, hurt, two near-arm climb seeds and three far-arm climb cells). They build in the POSES-2 review lessons: the Tala fix 1b run-passing wording plus a stricter ankles-together variant, a far-arm variant in which the raised arm comes from behind the head (modelled on Odette keeper 290002), and grin/cheer negatives for hurt. Nova's running blade is named on her near right leg. Also queued art/GEN2-HEROINE-POSES-FIXES-5.yaml (9 cells): gathered run-passing for Ji-woo and Odette, a far-arm climb partner for Ji-woo keeper 289988, and a dazed Odette hurt without the grin. Ledger authoring checks pass (0 problems in each) and the live changed-art preflight accepted 48/48. No ArtJob IDs or renders claimed. Remaining: frame review of JIWOO/ODETTE-MOTION-1, POSES-FIXES-5 and the three new pose ledgers, then motion rounds, trims/pins in scripts/export_plumber_pip_atlas.py, atlases and the runtime allowlist per heroine; a Tala far-arm climb partner by a non-Kontext method; single-stride run sources for Marisol and Tala; enemy families; device check in play. Partial t-025, back to ready.
+    owner: null
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
     status: done

@@ -1,0 +1,271 @@
+# Save the Plumber, t-025 (2026-12-15 PT): Gen-2 key poses for Nova, one of the last three roster heroines
+# (Hodan, Priya and Nova each get their own GEN2-<HEROINE>-POSES-1 ledger, matching the per-heroine MOTION ledgers).
+# Same nine-pose set as GEN2-HEROINE-POSES-2 (Ji-woo, Odette), with what that review learned built in:
+# - run-passing failed in both POSES-2 cells (the boots stayed a stride apart), so each heroine gets the Tala fix 1b
+#   wording (keeper 288829) plus a second, more explicit "ankles nearly touching" variant;
+# - the far-arm-high climb half kept only 1 of 4 (Odette 290002), so each heroine gets the two original seeds plus a
+#   "far arm rises from behind the head" variant (c) modelled on the 290002 review, with raised-sleeve-over-head negatives;
+# - the hurt prompt adds grin/cheering negatives (Odette 289998 read as a cheer).
+# Descriptions come from the roster portraits in projects/art-prompts.yaml (cast/heroine-<key>). Nova's running blade is
+# her right leg, the near side in right-facing poses (ART-PLAN.md), so her prompts name the blade and the negatives
+# exclude two matching boots.
+# 13 cells x 1 lane (39 across the three ledgers). auto_submit: true. No ArtJob IDs or renders claimed at queue time.
+round: save-the-plumber-gen2-nova-poses-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2
+  label: Krea 2 (won the Pip, Marisol, Tala, Ji-woo and Odette pose sets)
+  engine: krea2
+  prompt: prose
+subjects:
+- key: gen2-nova-pose-idle
+  entity: heroine-pose
+  title: 'Nova key pose: idle'
+  size: 1024x1024
+  seed: 84227
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, two matching boots, two human feet, missing prosthetic, blade on
+    the left leg
+  prompt_prose: Full body side view facing right, standing relaxed, weight on one leg, breathing calmly, arms loose at her
+    sides, one hand resting on her hip and an easy, ready grin. The character is Nova, a lean, wiry Indigenous North American
+    woman in her late twenties with copper-brown skin and long straight black hair in two braids, brass goggles on her forehead,
+    a black carbon-fibre running blade prosthetic as her right lower leg, a faded denim jacket over a forest green shirt and
+    khaki work trousers, a red scarf, a brown boot on her left foot and a small wrench on her belt. The black running blade
+    is on her near right leg and shows clearly in side view. Single character centred on a flat pure white background with
+    generous margin, original storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly
+    highlights, warm saturated colours, consistent proportions
+- key: gen2-nova-pose-run-contact
+  entity: heroine-pose
+  title: 'Nova key pose: run-contact'
+  size: 1024x1024
+  seed: 84228
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, two matching boots, two human feet, missing prosthetic, blade on
+    the left leg
+  prompt_prose: Full body side view facing right, mid-run, the front foot striking the ground ahead of her body, the back
+    leg pushing off, arms pumping, scarf trailing behind. The character is Nova, a lean, wiry Indigenous North American woman
+    in her late twenties with copper-brown skin and long straight black hair in two braids, brass goggles on her forehead,
+    a black carbon-fibre running blade prosthetic as her right lower leg, a faded denim jacket over a forest green shirt and
+    khaki work trousers, a red scarf, a brown boot on her left foot and a small wrench on her belt. The black running blade
+    is on her near right leg and shows clearly in side view. Single character centred on a flat pure white background with
+    generous margin, original storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly
+    highlights, warm saturated colours, consistent proportions
+- key: gen2-nova-pose-run-passing-a
+  entity: heroine-pose
+  title: 'Nova key pose: run-passing (a)'
+  size: 1024x1024
+  seed: 84229
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, wide stride, lunge, both feet apart, front foot ahead of the body,
+    rear foot behind the body, legs spread, two matching boots, two human feet, missing prosthetic, blade on the left leg
+  prompt_prose: Full body side view facing right, caught at the middle of a running step. One foot is flat on the ground directly
+    beneath her hips with that leg straight; the other foot is lifted just off the ground and tucked beside the standing ankle
+    with the knee bent, so her two legs overlap into one narrow column. Her arms are close to her sides mid-swing and she
+    leans slightly forward, scarf trailing. The character is Nova, a lean, wiry Indigenous North American woman in her late
+    twenties with copper-brown skin and long straight black hair in two braids, brass goggles on her forehead, a black carbon-fibre
+    running blade prosthetic as her right lower leg, a faded denim jacket over a forest green shirt and khaki work trousers,
+    a red scarf, a brown boot on her left foot and a small wrench on her belt. The black running blade is on her near right
+    leg and shows clearly in side view. Single character centred on a flat pure white background with generous margin, original
+    storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated
+    colours, consistent proportions
+- key: gen2-nova-pose-run-passing-b
+  entity: heroine-pose
+  title: 'Nova key pose: run-passing (b)'
+  size: 1024x1024
+  seed: 84230
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, wide stride, lunge, both feet apart, front foot ahead of the body,
+    rear foot behind the body, legs spread, two matching boots, two human feet, missing prosthetic, blade on the left leg
+  prompt_prose: 'Full body side view facing right, at the passing moment of a run, not a stride: the standing foot is flat
+    on the ground directly beneath her hips with that leg straight, and the other foot is lifted beside the standing ankle
+    with its knee bent forward, the two ankles nearly touching so both legs gather into one narrow column under her hips.
+    Arms bent close to the body, one fist forward at the chest and the other back at the hip, leaning slightly forward, scarf
+    trailing. The character is Nova, a lean, wiry Indigenous North American woman in her late twenties with copper-brown skin
+    and long straight black hair in two braids, brass goggles on her forehead, a black carbon-fibre running blade prosthetic
+    as her right lower leg, a faded denim jacket over a forest green shirt and khaki work trousers, a red scarf, a brown boot
+    on her left foot and a small wrench on her belt. The black running blade is on her near right leg and shows clearly in
+    side view. Single character centred on a flat pure white background with generous margin, original storybook platformer
+    game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent
+    proportions'
+- key: gen2-nova-pose-jump-rise
+  entity: heroine-pose
+  title: 'Nova key pose: jump-rise'
+  size: 1024x1024
+  seed: 84231
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, two matching boots, two human feet, missing prosthetic, blade on
+    the left leg
+  prompt_prose: Full body side view facing right, leaping upward, knees tucked, one fist raised overhead, scarf streaming
+    down, the soles of her feet showing as her heels kick up behind her. The character is Nova, a lean, wiry Indigenous North
+    American woman in her late twenties with copper-brown skin and long straight black hair in two braids, brass goggles on
+    her forehead, a black carbon-fibre running blade prosthetic as her right lower leg, a faded denim jacket over a forest
+    green shirt and khaki work trousers, a red scarf, a brown boot on her left foot and a small wrench on her belt. The black
+    running blade is on her near right leg and shows clearly in side view. Single character centred on a flat pure white background
+    with generous margin, original storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly
+    highlights, warm saturated colours, consistent proportions
+- key: gen2-nova-pose-jump-fall
+  entity: heroine-pose
+  title: 'Nova key pose: jump-fall'
+  size: 1024x1024
+  seed: 84232
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, two matching boots, two human feet, missing prosthetic, blade on
+    the left leg
+  prompt_prose: Full body side view facing right, falling after the top of a jump, legs straightening and reaching down toward
+    the ground for a landing, the feet pointed down, arms spread out wide for balance, eyes looking down at the landing spot
+    and the scarf trailing up above her shoulders. The character is Nova, a lean, wiry Indigenous North American woman in
+    her late twenties with copper-brown skin and long straight black hair in two braids, brass goggles on her forehead, a
+    black carbon-fibre running blade prosthetic as her right lower leg, a faded denim jacket over a forest green shirt and
+    khaki work trousers, a red scarf, a brown boot on her left foot and a small wrench on her belt. The black running blade
+    is on her near right leg and shows clearly in side view. Single character centred on a flat pure white background with
+    generous margin, original storybook platformer game character, bold clean dark outline, cel-shaded with soft painterly
+    highlights, warm saturated colours, consistent proportions
+- key: gen2-nova-pose-skid
+  entity: heroine-pose
+  title: 'Nova key pose: skid'
+  size: 1024x1024
+  seed: 84233
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, walking, stepping, mid-stride, one foot raised, knee lifted, running,
+    upright torso, leaning forward, smiling, calm expression, rope, tow rope, handle, two matching boots, two human feet,
+    missing prosthetic, blade on the left leg
+  prompt_prose: 'Cartoon game character sprite of a hard skid to a stop, like a water-skier leaning back: a startled wide-eyed
+    face with gritted teeth, the torso tilted back about forty-five degrees, both knees bent low, both feet flat on the ground
+    and pushed forward together, the heels digging in, arms flung up and backwards for balance. Full body side view facing
+    right. The character is Nova, a lean, wiry Indigenous North American woman in her late twenties with copper-brown skin
+    and long straight black hair in two braids, brass goggles on her forehead, a black carbon-fibre running blade prosthetic
+    as her right lower leg, a faded denim jacket over a forest green shirt and khaki work trousers, a red scarf, a brown boot
+    on her left foot and a small wrench on her belt. The black running blade is on her near right leg and shows clearly in
+    side view. Single character centred on a flat pure white background with generous margin, original storybook platformer
+    game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent
+    proportions'
+- key: gen2-nova-pose-hurt
+  entity: heroine-pose
+  title: 'Nova key pose: hurt'
+  size: 1024x1024
+  seed: 84234
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, upright, kneeling, smiling, grin, cheering, celebrating, arms raised
+    in triumph, calm expression, palm pushing forward, arm reaching forward, walking, standing, two matching boots, two human
+    feet, missing prosthetic, blade on the left leg
+  prompt_prose: 'Cartoon game character sprite of a classic platformer hurt pose, a dizzy tumble backwards after a bonk: dazed
+    face, mouth open in an "ow" yelp, a little sweat drop flying off. The body is tilted far back and off balance, tipping
+    over to the left, feet kicked up and off the ground in front, arms flailing loosely up above the head. Full body side
+    view facing right. The character is Nova, a lean, wiry Indigenous North American woman in her late twenties with copper-brown
+    skin and long straight black hair in two braids, brass goggles on her forehead, a black carbon-fibre running blade prosthetic
+    as her right lower leg, a faded denim jacket over a forest green shirt and khaki work trousers, a red scarf, a brown boot
+    on her left foot and a small wrench on her belt. The black running blade is on her near right leg and shows clearly in
+    side view. Single character centred on a flat pure white background with generous margin, original storybook platformer
+    game character, bold clean dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent
+    proportions'
+- key: gen2-nova-pose-climb-reach-right-a
+  entity: heroine-pose
+  title: 'Nova key pose: climb near-arm-high half (a)'
+  size: 1024x1024
+  seed: 84235
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object,
+    front view, three-quarter view, facing the viewer, both feet on the ground, two matching boots, two human feet, missing
+    prosthetic, blade on the left leg
+  prompt_prose: Cartoon game character sprite mid-climb, drawn in strict side profile facing right like a paper cut-out, like
+    a mime pulling herself up an imaginary ladder. Her right arm is stretched high overhead with the fist closed at the top,
+    her left fist is tucked at chest height, her left knee is lifted high toward her chest and her right leg's black running
+    blade hangs straight beneath, its tip pointed down, so only one foot is low. Her eyes look straight up and her chest and
+    hips point to the right, the same way as her raised knee. The character is Nova, a lean, wiry Indigenous North American
+    woman in her late twenties with copper-brown skin and long straight black hair in two braids, brass goggles on her forehead,
+    a black carbon-fibre running blade prosthetic as her right lower leg, a faded denim jacket over a forest green shirt and
+    khaki work trousers, a red scarf, a brown boot on her left foot and a small wrench on her belt. The black running blade
+    is on her near right leg and shows clearly in side view. Her lean wiry build is light and quick, the red scarf tail swings
+    below her elbow and the black running blade of her right leg stays clearly visible. Single small character centred on
+    a flat pure white background with generous margin on every side, original storybook platformer game character, bold clean
+    dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent proportions
+- key: gen2-nova-pose-climb-reach-right-b
+  entity: heroine-pose
+  title: 'Nova key pose: climb near-arm-high half (b)'
+  size: 1024x1024
+  seed: 84236
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object,
+    front view, three-quarter view, facing the viewer, both feet on the ground, two matching boots, two human feet, missing
+    prosthetic, blade on the left leg
+  prompt_prose: Cartoon game character sprite mid-climb, drawn in strict side profile facing right like a paper cut-out, like
+    a mime pulling herself up an imaginary ladder. Her right arm is stretched high overhead with the fist closed at the top,
+    her left fist is tucked at chest height, her left knee is lifted high toward her chest and her right leg's black running
+    blade hangs straight beneath, its tip pointed down, so only one foot is low. Her eyes look straight up and her chest and
+    hips point to the right, the same way as her raised knee. The character is Nova, a lean, wiry Indigenous North American
+    woman in her late twenties with copper-brown skin and long straight black hair in two braids, brass goggles on her forehead,
+    a black carbon-fibre running blade prosthetic as her right lower leg, a faded denim jacket over a forest green shirt and
+    khaki work trousers, a red scarf, a brown boot on her left foot and a small wrench on her belt. The black running blade
+    is on her near right leg and shows clearly in side view. Her lean wiry build is light and quick, the red scarf tail swings
+    below her elbow and the black running blade of her right leg stays clearly visible. Single small character centred on
+    a flat pure white background with generous margin on every side, original storybook platformer game character, bold clean
+    dark outline, cel-shaded with soft painterly highlights, warm saturated colours, consistent proportions
+- key: gen2-nova-pose-climb-reach-left-a
+  entity: heroine-pose
+  title: 'Nova key pose: climb far-arm-high half (a)'
+  size: 1024x1024
+  seed: 84237
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object,
+    front view, three-quarter view, facing the viewer, both feet on the ground, raised arm in front of the face, raised sleeve
+    covering the head, near arm raised, two matching boots, two human feet, missing prosthetic, blade on the left leg
+  prompt_prose: 'Cartoon game character sprite mid-climb, drawn in strict side profile facing right like a paper cut-out,
+    like a mime hauling herself up an imaginary ladder: a determined face with eyes looking straight up, the left arm stretched
+    high overhead with the fist closed at the top, the right fist pulled down to the shoulder, the right knee lifted high
+    toward the chest and the left leg hanging straight beneath with the boot toe pointed down. Body upright and slightly pressed
+    forward, holding nothing. The character is Nova, a lean, wiry Indigenous North American woman in her late twenties with
+    copper-brown skin and long straight black hair in two braids, brass goggles on her forehead, a black carbon-fibre running
+    blade prosthetic as her right lower leg, a faded denim jacket over a forest green shirt and khaki work trousers, a red
+    scarf, a brown boot on her left foot and a small wrench on her belt. The black running blade is on her near right leg
+    and shows clearly in side view. Her lean wiry build is light and quick, the red scarf tail swings below her elbow and
+    the black running blade of her right leg stays clearly visible. Single small character centred on a flat pure white background
+    with generous margin on every side, original storybook platformer game character, bold clean dark outline, cel-shaded
+    with soft painterly highlights, warm saturated colours, consistent proportions'
+- key: gen2-nova-pose-climb-reach-left-b
+  entity: heroine-pose
+  title: 'Nova key pose: climb far-arm-high half (b)'
+  size: 1024x1024
+  seed: 84238
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object,
+    front view, three-quarter view, facing the viewer, both feet on the ground, raised arm in front of the face, raised sleeve
+    covering the head, near arm raised, two matching boots, two human feet, missing prosthetic, blade on the left leg
+  prompt_prose: 'Cartoon game character sprite mid-climb, drawn in strict side profile facing right like a paper cut-out,
+    like a mime hauling herself up an imaginary ladder: a determined face with eyes looking straight up, the left arm stretched
+    high overhead with the fist closed at the top, the right fist pulled down to the shoulder, the right knee lifted high
+    toward the chest and the left leg hanging straight beneath with the boot toe pointed down. Body upright and slightly pressed
+    forward, holding nothing. The character is Nova, a lean, wiry Indigenous North American woman in her late twenties with
+    copper-brown skin and long straight black hair in two braids, brass goggles on her forehead, a black carbon-fibre running
+    blade prosthetic as her right lower leg, a faded denim jacket over a forest green shirt and khaki work trousers, a red
+    scarf, a brown boot on her left foot and a small wrench on her belt. The black running blade is on her near right leg
+    and shows clearly in side view. Her lean wiry build is light and quick, the red scarf tail swings below her elbow and
+    the black running blade of her right leg stays clearly visible. Single small character centred on a flat pure white background
+    with generous margin on every side, original storybook platformer game character, bold clean dark outline, cel-shaded
+    with soft painterly highlights, warm saturated colours, consistent proportions'
+- key: gen2-nova-pose-climb-reach-left-c
+  entity: heroine-pose
+  title: 'Nova key pose: climb far-arm-high half (c)'
+  size: 1024x1024
+  seed: 84239
+  negative: text, letters, logo, watermark, multiple characters, duplicate, sprite sheet, grid, cropped, background scenery,
+    shadow, photorealistic, 3d render, blurry, deformed, ladder, rope, rail, pole, bar, vine, wall, rung, handle, held object,
+    front view, three-quarter view, facing the viewer, both feet on the ground, raised arm in front of the face, raised sleeve
+    covering the head, near arm raised, two matching boots, two human feet, missing prosthetic, blade on the left leg
+  prompt_prose: 'Cartoon game character sprite mid-climb, drawn in strict side profile facing right like a paper cut-out,
+    like a mime hauling herself up an imaginary ladder. The far arm, her left, reaches high overhead from behind her head:
+    it rises on the far side of the body, partly hidden behind her head and two black braids, with only the closed fist and
+    forearm showing above. Her near arm, the right, is bent with its fist pulled forward to the chest. The near right knee
+    is lifted high toward the chest and the left leg hanging straight beneath with the boot toe pointed down. Eyes look straight
+    up, body upright, holding nothing. The character is Nova, a lean, wiry Indigenous North American woman in her late twenties
+    with copper-brown skin and long straight black hair in two braids, brass goggles on her forehead, a black carbon-fibre
+    running blade prosthetic as her right lower leg, a faded denim jacket over a forest green shirt and khaki work trousers,
+    a red scarf, a brown boot on her left foot and a small wrench on her belt. The black running blade is on her near right
+    leg and shows clearly in side view. Her lean wiry build is light and quick, the red scarf tail swings below her elbow
+    and the black running blade of her right leg stays clearly visible. Single small character centred on a flat pure white
+    background with generous margin on every side, original storybook platformer game character, bold clean dark outline,
+    cel-shaded with soft painterly highlights, warm saturated colours, consistent proportions'
