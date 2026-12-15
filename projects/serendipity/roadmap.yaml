@@ -361,8 +361,8 @@ tasks:
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
-  status: review
-  updated: '2026-12-15T06:58:03.950Z'
+  status: ready
+  updated: '2026-12-15T07:33:08.976Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -403,9 +403,8 @@ tasks:
     Serendipity Voice #54 merged at 7011308b80f4958bde1a4b17dc88d03ce0f43d6c after all three applicable latest-head checks passed at 2bc62cae98cd2b741edd3264c2ad47a5a3a4e2d4. Catalog now traverses anonymous public pages. Initial CI exposed three unchecked fixture array indexes, fixed before merge. Live catalog and microphone verification remain outstanding; no deployment. Connector lacks branch deletion.
 
     Partial illustrated companion stage on kind_robots worker/serendipity-t026-illustrated-stage-a6f3 at fb59e28396af2e0fbe4600b2788672bd1984abde: default chat split stage, real narrator ArtJobs 83775/83774, private named-slot art route using exact commissioned keys and owner anchor, all eight layout assets from merged Conductor #8904, bearer-bound client loading and cleanup, ornament/inlay/edging and mic treatment. Existing controls remain in bounded settings pane; existing Operations retained. CI, actual delivery, catalog Character identity, installed responsive verification and localhost cockpit remain. Do not close t-026 after partial merge.
-  owner: worker
-  claimed_by: serendipity-t026-20261215065058169-a6f3
-  claimed_at: '2026-12-15T06:50:58.169Z'
+
+    KR #7386 merged 6da5bc3f; green checks. Illustrated companion stage and named-slot private art route landed. Remaining actual delivery, catalog identity, responsive installed verification and localhost cockpit.
 - id: t-027
   milestone: m10
   title: Benchmark and integrate local ComfyUI speech generation
@@ -518,7 +517,7 @@ tasks:
 - id: t-031
   milestone: m10
   title: Natural wake-word pauses, microphone selection and command normalization
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -535,11 +534,11 @@ tasks:
     account/browser-scoped preference, missing-device warning, live track label
     and meter. No silent fallback to Stereo Mix. Synthetic segmented-recognition
     and wrong-device tests, physical follow-up via t-030.
-  owner: worker
-  claimed_by: serendipity-t031-20261215070126241-c31e
-  claimed_at: '2026-12-15T07:01:26.241Z'
-  updated: '2026-12-15T07:02:54.291Z'
-  note: 'Partial browser wake fix on kind_robots worker/serendipity-t031-wake-c31e at 993bf898265f2411737603a9b614ec53d6314546: seven-second one-shot wake follow-up, visible armed label, confidence rejection and clear on playback, pause, lease loss or account reset. Added segmented recognition, expiration and consumption cases to the existing contract tests. Theme grammar, native listener parity, explicit input device selection and physical verification remain; return to ready after merge.'
+  updated: '2026-12-15T07:33:11.016Z'
+  note: |-
+    Partial browser wake fix on kind_robots worker/serendipity-t031-wake-c31e at 993bf898265f2411737603a9b614ec53d6314546: seven-second one-shot wake follow-up, visible armed label, confidence rejection and clear on playback, pause, lease loss or account reset. Added segmented recognition, expiration and consumption cases to the existing contract tests. Theme grammar, native listener parity, explicit input device selection and physical verification remain; return to ready after merge.
+
+    KR #7387 merged ff71a824; green checks. Seven-second wake pause landed. Remaining grammar normalization, native parity, explicit device selection and physical verification.
 - id: t-032
   milestone: m10
   title: Smart local companion portrait refresh and GPU coexistence
