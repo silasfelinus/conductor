@@ -593,7 +593,7 @@ tasks:
 - id: t-033
   milestone: m10
   title: Shared Holodeck media catalog and authorized assistant search
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   gate_human: false
@@ -615,7 +615,8 @@ tasks:
   owner: worker
   claimed_by: serendipity-t033-20261215232503570-c97e
   claimed_at: '2026-12-15T23:25:03.570Z'
-  updated: '2026-12-15T23:25:03.570Z'
+  updated: '2026-12-15T23:26:57.484Z'
+  note: 'Partial shared media discovery on kind_robots worker/serendipity-t033-shared-media-c97e at 31ebbc45728f5f507398c63bf04ac7f331cf7504. Explicit typed find media/music/video/images commands and bounded Media panel consume existing Holodeck /media/libraries and /items contract using human JWT to operator-configured HTTPS origin (default disabled). Validate actor/library/kind/revision/opaque IDs, clear stale private results on scope change, no second crawler, raw paths, playback or actual live scan. Added synthetic receipt and intent regression assertions. CI, actual private host provisioning, folder/metadata search, native/leased voice intent, additional formats and playback remain. Return to ready after green merge.'
 - id: t-034
   milestone: m10
   title: Companion media playback and private viewing tools
