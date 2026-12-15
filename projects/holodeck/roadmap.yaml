@@ -227,7 +227,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -245,7 +245,9 @@ tasks:
       Conductor worker/holodeck-t013-e6c14b d1a1ba7232cab54728526979165dbc029ae64b27 implements a Python-to-Node mesh execution bridge for existing leased workers, validates claimed requests and stages authorized reference bytes under immutable per-attempt content hashes, sanitizes child environment, requires explicit lease ownership, validates receipts, and fails closed on uncertain execution. Both legacy media dispatch paths reject mesh jobs until the dedicated path is enabled. Adds synthetic tests; no live claim capability or generation enabled. Return ready after green merge for dedicated authenticated source retrieval, claim/lease reconciliation, validation/transfer/catalog completion.
 
       Conductor PR #8895 merged at 9205bc28c296c6fc28afe536dc452f001273b5b0; final head d1a1ba7232cab54728526979165dbc029ae64b27 passed all 22 checks including Python suite and CodeQL. Python bridge and immutable reference staging delivered. Live dispatch, authorization, lease recovery and asset delivery remain. No actual GPU inference claimed.
-    updated: '2026-12-15T05:21:27Z'
+
+      Kind Robots worker/holodeck-t013-7e4b19cf at 33a078f9b7b837e185bf29c1315755a9f95aff53 adds dedicated authenticated mesh-reference retrieval bound to a live Holodeck ArtJob relay attempt, checks the active admin requester and public-or-owned active source with maturity consent before and after reading, rejects unsupported image signatures and oversized responses, and adds pure contract tests. Legacy enqueue and claim remain disabled for mesh jobs; no actual GPU inference or production writes. Return ready after green merge for dedicated enqueue, lease reconciliation, relay dispatch and validated asset delivery.
+    updated: '2026-12-15T05:22:59Z'
     owner: worker
     claimed_by: holodeck-t013-20261215T052127Z-7e4b19cf
     claimed_at: '2026-12-15T05:21:27Z'
