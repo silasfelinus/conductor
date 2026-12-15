@@ -1,0 +1,105 @@
+# Save the Plumber, t-025 (2026-12-15 PT): first Odette sprite-motion source round.
+# Endpoints are the KEEP poses from the 2026-12-14 GEN2-HEROINE-POSES-2 review: idle 289992, run-contact 289993,
+# jump-rise 289995, jump-fall 289996, skid 289997 and the matched climb pair 289999 (near arm high) and 290002
+# (far arm high, a genuine arm swap). The two climb halves play back to back as one loop, like Marisol's
+# GEN2-MARISOL-MOTION-2. Run waits for a gathered run-passing pose (289994 rejected) and hurt waits for a
+# dazed recoil pose (289998 read as a cheer). Same timing, negative and prompt structure as GEN2-MARISOL-MOTION-1.
+# Private motion sources only; not an atlas or delivered animation. 6 cells. auto_submit: true.
+# Next: frame review (confirm the raised arm swaps and the cardigan sleeves stay continuous), per-clip trims and
+# pins in scripts/export_plumber_pip_atlas.py (--heroine odette), runtime allowlist.
+round: save-the-plumber-gen2-odette-motion-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, morphing, face drift, off-model hair, outfit change,
+    missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo, 3d render, blur, background
+    scenery, heavy shadow, cropping
+subjects:
+- key: gen2-odette-motion-idle
+  entity: heroine-animation
+  title: Odette idle breathing, seamless loop
+  size: 640x640
+  seed: 84106
+  source_image_id: 289992
+  last_image_id: 289992
+  duration: 2
+  loop: true
+  prompt_prose: Odette, a spry grandmother with silver-grey locs in a bun, round gold-rimmed glasses, brass goggles on her
+    locs, a plum knitted cardigan over denim overalls, a mustard scarf and green sneakers, stands facing right in profile
+    with one hand on her hip on a plain white background. Her rounded shoulders rise and fall gently as she breathes, the
+    mustard scarf tail sways and her warm grin stays steady. Her sneakers stay planted in the same spot. Complete body stays
+    visible, camera and white background do not move.
+- key: gen2-odette-motion-jump
+  entity: heroine-animation
+  title: Odette airborne rise to descending pose
+  size: 640x640
+  seed: 84107
+  source_image_id: 289995
+  last_image_id: 289996
+  duration: 1
+  loop: false
+  prompt_prose: Odette in exact right-facing side view rises from a heel-tucked hop with one fist raised and her eyes looking
+    up, then stretches her legs down with one green sneaker toe pointing at the ground while her plum cardigan flares and
+    one hand steadies her round glasses. Her silver bun, goggles and mustard scarf stay exactly the same. Her whole body
+    is visible against a fixed pure white background.
+- key: gen2-odette-motion-landing
+  entity: heroine-animation
+  title: Odette landing recovery to idle
+  size: 640x640
+  seed: 84108
+  source_image_id: 289996
+  last_image_id: 289992
+  duration: 1
+  loop: false
+  prompt_prose: Odette comes down in side profile facing right, both green sneakers meet one flat ground line and her knees
+    bend softly to absorb the landing before she stands tall and rests one hand on her hip. Her plum cardigan and mustard
+    scarf settle and her round glasses and brass goggles stay in place. Body proportions and outfit stay constant. Plain
+    white background, full character in view, stationary camera.
+- key: gen2-odette-motion-skid
+  entity: heroine-animation
+  title: Odette skid, run-contact into a hard stop
+  size: 640x640
+  seed: 84109
+  source_image_id: 289993
+  last_image_id: 289997
+  duration: 1
+  loop: false
+  prompt_prose: Odette runs toward the right in side view on a flat white background, then brakes hard. Her torso tips back,
+    both knees bend, both green sneaker soles plant flat ahead of her, her arms spread wide for balance, her mustard scarf
+    sweeps forward and a trail of tan dust kicks up at her feet. The body stays centred and the ground contact stays at
+    one height. Camera and white background do not move.
+- key: gen2-odette-motion-climb-a
+  entity: heroine-animation
+  title: Odette prop-free climb half-cycle, near arm high to far arm high
+  size: 640x640
+  seed: 84110
+  source_image_id: 289999
+  last_image_id: 290002
+  duration: 1
+  loop: false
+  prompt_prose: Odette climbs an invisible ladder in exact right-facing side view on a plain white background, holding nothing.
+    Her near arm, raised across her bun, pulls down to her chest while her far arm reaches up behind her head to the top,
+    and her lifted near knee drops as her far knee rises. Her body rises slightly and stays centred. Her plum cardigan sleeves,
+    mustard scarf, glasses and goggles stay consistent. Camera and white background do not move.
+- key: gen2-odette-motion-climb-b
+  entity: heroine-animation
+  title: Odette prop-free climb half-cycle, far arm high to near arm high
+  size: 640x640
+  seed: 84111
+  source_image_id: 290002
+  last_image_id: 289999
+  duration: 1
+  loop: false
+  prompt_prose: Odette climbs an invisible ladder in exact right-facing side view on a plain white background, holding nothing.
+    Her far arm, raised behind her head, pulls down to her shoulder while her near arm reaches up across her bun to the
+    top, and her lifted far knee drops as her near knee rises. Her body rises slightly and stays centred. Her plum cardigan
+    sleeves, mustard scarf, glasses and goggles stay consistent. Camera and white background do not move.
