@@ -1,0 +1,15 @@
+version: 1
+project: kind-command-center
+task: t-001
+operation: ready
+note: >-
+  2026-12-14 PT: kind_robots#7371 merged 2026-12-15T02:17Z at 8488063a (head 28cdc3d9, which
+  includes Silas's title-art wordmark). It ships /admin/command-center: a habitat mosaic with
+  compact/expanded/minimized/hidden states, a focus stage where Back/Escape restores focus,
+  hidden-habitat recovery, reset layout, and a live ArtQueue habitat backed by the admin-only
+  /api/art/queue/command-summary route. The other habitats show Not connected. Verified locally
+  with nuxi dev and Playwright at 390/768/1440 px (no document scroll; focus, hide and reset
+  work). Follow-up kind_robots#7373, open at 40242339, carries the title-truncation fix that
+  missed the merge. Remaining for t-001: merge #7373, persist the layout to the signed-in
+  account, and verify on installed devices. Partial; back to ready.
+verify_pr: silasfelinus/kind_robots#7371
