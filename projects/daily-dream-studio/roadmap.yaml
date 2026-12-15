@@ -21,11 +21,11 @@ milestones:
   - id: m2
     title: "BUILD — safe catalog and generation pipeline"
     weight: 40
-    status: done
+    status: in-progress
   - id: m3
     title: "WORKSHOP — member-facing request and review console"
     weight: 20
-    status: done
+    status: in-progress
   - id: m4
     title: "ART SETS — compact references and batch production"
     weight: 20
@@ -33,7 +33,7 @@ milestones:
   - id: m5
     title: "DELIVERY — digest, security and end-to-end QA"
     weight: 10
-    status: done
+    status: in-progress
 tasks:
   - id: t-001
     milestone: m1
@@ -217,3 +217,62 @@ tasks:
       Full history: projects/daily-dream-studio/HISTORY.md#t-013
     updated: '2026-12-14T00:11:46Z'
     implementation_pr: 'silasfelinus/kind_robots#7305'
+  - id: t-014
+    milestone: m2
+    title: "Resolve Mad Libs recipe ingredients independently per pitch"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-006, t-007]
+    note: >-
+      Owner playtest feedback 2026-12-14 PT: five Character pitches combining random animal
+      (Facet), literal "vampire hunter", two independently random genre Facets, and fixed
+      anthropomorphic genre Facet. Existing v1 inputs have fixed facetIds and fixed/random
+      catalog references deduplicated by mode/kind/id, and claim freezes one random ID per
+      request slot; this cannot express repeatable random facet slots or per-pitch rolls.
+      Extend the existing versioned request contract with ordered stable ingredient slots:
+      literal bounded phrase, fixed facet/resource, random facet by actual category, random
+      resource by catalog kind (optional existing eligible filters). Allow repeated same-category
+      random slots; support shared and per-output ingredients and preserve old drafts and
+      idempotency. Resolve programmatically under the original owner's ACL, maturity and
+      visibility policy, before either agent or local text generation. Sample independently by
+      output, pitch round, ordinal and slot; avoid duplicate picks within a pitch when the pool
+      allows, report empty pools explicitly, and persist exact IDs/provenance on retry-safe
+      snapshots. Fixed ingredients stay fixed. Keep resolved ingredients on selected pitch
+      through materialization, facet linking and art prompt; direct requests resolve once per
+      output, retry does not reroll, explicit regenerate starts a new round. Revalidate access at
+      every execution stage. Reuse existing TextJob/ArtJob infrastructure, no new queue or
+      external fallback. Test five-pitch example, repeated slots, old inputs, direct mode,
+      stale leases, revoked access, selection and retry/regenerate semantics.
+  - id: t-015
+    milestone: m3
+    title: "Expose phrase and repeatable random ingredients in Studio composer"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014]
+    note: >-
+      Add compact Add Phrase, Add Random Facet (actual category picker, including animal and
+      genre), Add Random Resource (catalog kind), fixed facet and fixed resource controls
+      in the current shared/per-output ingredient composer. Each random slot is independently
+      editable/removable and remains visibly random until execution. Permit multiple random
+      genre slots without deduplicating them. Keep art-forward fixed resource picker, single
+      screen layout and existing draft reopen/submit workflow. Show resolved ingredients on
+      each pitch card and preserve selection/comment behavior; show clear empty-pool/invalid
+      recipe errors. Test the exact five-character example through save, reopen and pitch
+      review. Do not hardcode animal/genre values or invent new catalog categories.
+  - id: t-016
+    milestone: m5
+    title: "Verify Mad Libs recipe end-to-end and return Studio to playtest"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014, t-015]
+    note: >-
+      Verify five independent text-only character pitches with fixed vampire hunter phrase,
+      fixed anthropomorphic facet, one random animal facet and two random genre facets per
+      pitch, with eligible live catalog categories; check selected ingredient provenance
+      in created resource and ArtJob, no art during pitch stage, both provider paths and
+      retry/regenerate semantics. Verify responsive composer at phone/tablet/desktop,
+      current deployed image and authorized delivery; update playtest handoff and close
+      master issue when complete. No production generation without appropriate authorization.
