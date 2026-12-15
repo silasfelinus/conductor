@@ -357,12 +357,16 @@ tasks:
   - id: t-026
     milestone: m7
     title: "Define private media library catalog and authenticated read-only source adapter"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-005]
     note: >-
       Default Alexandria roots /mnt/user/pc/music, /mnt/user/pc and /mnt/user/personal plus Admin-configured custom roots; map to explicitly provisioned read-only service access, never expose raw paths to clients. Stable opaque library/item IDs, scoped role and maturity checks, paginated metadata and bounded indexing, overlapping-root dedupe, format/size limits, no symlink escape, path traversal, hidden/config/secret file indexing, arbitrary URLs or public mount. Personal and broad roots disabled for nonauthorized users by default; no live scan or deployment before provisioning approval. Evaluate existing Plex/library metadata only as an optional read-only adapter, not a dependency.
+    owner: worker
+    claimed_by: holodeck-t026-20261215-52bd8e
+    claimed_at: '2026-12-15T03:53:13.388Z'
+    updated: '2026-12-15T03:53:13.388Z'
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
