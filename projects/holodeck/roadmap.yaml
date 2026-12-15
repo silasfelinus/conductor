@@ -244,7 +244,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -278,10 +278,7 @@ tasks:
       Conductor worker/holodeck-t013-19d8c4a7 at 01d467131b0588128aed70798d20e36fd27081fa extends existing GpuLease with atomic durable mesh reservation, exact same-owner/attempt recovery and fail-closed corrupt guard; ordinary consumers cannot acquire after process death until reconciled. Art-only relay also uses existing GPU lock, and generic failure/shutdown no longer releases mesh identity. Candidate runner renews claim, stages immutable authorized bytes, uses existing Node prompt journal, verifies prompt identity, polls under actual held lease and retains reservation on uncertainty or candidate success pending validated delivery. Tests cover child-process death, contention, corruption, changed reference, lease loss and bounded polling. No mesh capability advertised, no live dispatch or GPU inference; next slice wires authenticated transport, recovery loop and validated terminal delivery. Return ready after green merge. No new service, queue or deployment.
 
       Conductor #8910 merged at a279cc82e9e8b175aa06eb906378dbd238c4f2cc. Final head 01d467131b0588128aed70798d20e36fd27081fa passed all 22 checks, including Python test suite, static checks and CodeQL. Durable GPU reservation and leased candidate orchestration on main. Remaining actual authenticated relay integration, recovery loop, validated delivery and terminal receipts. No live inference or deployment.
-    updated: '2026-12-15T08:17:22.261Z'
-    owner: worker
-    claimed_by: holodeck-t013-20261215T0817Z-meshwire-7c891e
-    claimed_at: '2026-12-15T08:17:22.261Z'
+    updated: '2026-12-15T10:59:39Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
@@ -552,12 +549,16 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-007]
     note: >-
       Summon, equip, switch and stow a virtual tool belt with Quest 2 controller ray/trigger/grip, readable held tablet and clipboard, settings and authorized art/resource browser, and desktop/touch equivalents. Shared typed equipable-tool registry and input routing; handedness, grip offsets, reachable menus, haptics toggle and comfortable seated/standing defaults. Private panel content is never broadcast; only authorized equipped-model/avatar state is shared. Reserve extension points for audio creation, scene commands, teleport, blaster and rhythm; no duplicate catalog, arbitrary executable actions or new service. Verify controller emulator, focus/selection, switching, disconnect cleanup, flat accessibility and privacy; distinguish physical headset evidence.
+    owner: worker
+    claimed_by: holodeck-t039-hands-20261215105929627-b7e412
+    claimed_at: '2026-12-15T10:59:29.627Z'
+    updated: '2026-12-15T10:59:29.627Z'
 
   - id: t-040
     milestone: m7
