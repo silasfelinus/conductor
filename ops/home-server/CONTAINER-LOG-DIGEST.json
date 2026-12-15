@@ -1,209 +1,236 @@
 {
-  "generated_at": "2026-12-14T15:00:01.659046+00:00",
+  "generated_at": "2026-12-15T15:00:01.573712+00:00",
   "host": "alexandria",
   "new": [
     {
       "baseline": null,
+      "container": "proxysql",
+      "count": 11,
+      "fingerprint": "a85bcfb6a2ce",
+      "sample": "2026-12-14 07:39:02 mysql_connection.cpp:1524:handler(): [ERROR] Failed to mysql_real_connect() on 10:mariadb-kindrobots2:3306 , FD (Conn:0 , MyDS:0) , 2005: Unknown server host 'mariadb-kindrobots2' ",
+      "severity": "error",
+      "skeleton": "<ts> mysql_connection.cpp<ip>handler(): [error] failed to mysql_real_connect() on <num>:mariadb-kindrobots2:<num> , fd (conn:<num> , myds:<num>) , <num>: unknown server host <str> (-<num>)."
+    },
+    {
+      "baseline": null,
+      "container": "traefik",
+      "count": 2,
+      "fingerprint": "175ea87dc790",
+      "sample": "2026-12-15T02:48:39-08:00 ERR error=\"building router handler: building TLS config: invalid CipherSuite: TLS_\" entryPointName=https routerName=holodeck@file",
+      "severity": "error",
+      "skeleton": "<ts> err error=<str> entrypointname=https routername=holodeck@file"
+    },
+    {
+      "baseline": null,
+      "container": "traefik",
+      "count": 2,
+      "fingerprint": "ddfc167d8fbe",
+      "sample": "2026-12-15T02:48:39-08:00 ERR error=\"building router handler: building TLS config: invalid CipherSuite: TLS_\" entryPointName=https routerName=critical-mass@docker",
+      "severity": "fatal",
+      "skeleton": "<ts> err error=<str> entrypointname=https routername=critical-mass@docker"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "a825b4dacbbd",
+      "sample": "[2026-12-14 08:28:52.155] INFO: [SocketAuthority] Socket 9-xpaguCq4R2LV_YAAAD disconnected from client \"superkate\" after 120618ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket <num>-xpagucq4r2lv_yaaad disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "562cf5d57e34",
+      "sample": "[2026-12-14 08:32:48.637] INFO: [SocketAuthority] Socket Qaswj_15Lc-QYgTrAAAH disconnected from client \"superkate\" after 70020ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket qaswj_15lc-qygtraaah disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "e4a88d379ce9",
+      "sample": "[2026-12-14 13:38:01.585] INFO: [SocketAuthority] Socket lYk6wNYxJo9ZNc-iAAAJ disconnected from client \"superkate\" after 120496ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket lyk6wnyxjo9znc-iaaaj disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "85825d92dd81",
+      "sample": "[2026-12-14 13:49:23.445] INFO: [SocketAuthority] Socket Uvv_K06NnN6Ecu6bAAAL disconnected from client \"superkate\" after 95113ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket uvv_k06nnn6ecu6baaal disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "a2f3861c19bb",
+      "sample": "[2026-12-14 13:56:11.708] INFO: [SocketAuthority] Socket yiUCUEjDwMz2uzKlAAAN disconnected from client \"superkate\" after 183566ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket yiucuejdwmz2uzklaaan disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "1cbc22d939c2",
+      "sample": "[2026-12-14 15:05:37.601] INFO: [SocketAuthority] Socket 5DHcIn8CuB5mRxrKAAAP disconnected from client \"poopyloopy\" after 145662ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket 5dhcin8cub5mrxrkaaap disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "c6c6b05ffe58",
+      "sample": "[2026-12-14 16:45:35.036] INFO: [SocketAuthority] Socket MQfMyXt1FS24CXmzAAAT disconnected from client \"superkate\" after 120670ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket mqfmyxt1fs24cxmzaaat disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "f112627da5ec",
+      "sample": "[2026-12-14 17:38:22.338] INFO: [SocketAuthority] Socket eq8eW0Y9wkimRo30AAAV disconnected from client \"superkate\" after 95673ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket eq8ew0y9wkimro30aaav disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "9786c5a726e1",
+      "sample": "[2026-12-14 17:39:09.563] INFO: [SocketAuthority] Socket wB58S_XZtUAQ_vJiAAAX disconnected from client \"superkate\" after 70085ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket wb58s_xztuaq_vjiaaax disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "831e496d6a22",
+      "sample": "[2026-12-14 17:46:15.818] INFO: [SocketAuthority] Socket DY90ayn-44EHpUejAAAZ disconnected from client \"superkate\" after 95216ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket dy90ayn-44ehpuejaaaz disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "8e6e0d25695d",
+      "sample": "[2026-12-14 17:49:05.757] INFO: [SocketAuthority] Socket DrkB4H6gWzAjmBu-AAAb disconnected from client \"superkate\" after 95249ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket drkb4h6gwzajmbu-aaab disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "9a442342101d",
+      "sample": "[2026-12-14 21:20:02.343] INFO: [SocketAuthority] Socket e2q3JDPPLR3kVM--AAAf disconnected from client \"poopyloopy\" after 121064ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket e2q3jdpplr3kvm--aaaf disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "86a1870c72c8",
+      "sample": "[2026-12-14 21:41:04.524] INFO: [SocketAuthority] Socket GHB0P8dqqydlzXWKAAAh disconnected from client \"edanahurley\" after 120244ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket ghb0p8dqqydlzxwkaaah disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "sonarr",
+      "count": 1,
+      "fingerprint": "867269b733b0",
+      "sample": "[Warn] RefreshEpisodeService: Show 263380 (RuPaul's Drag Race All Stars) had 1 old episodes appear, please check monitored status.",
+      "severity": "warn",
+      "skeleton": "[warn] refreshepisodeservice: show <num> (rupaul's drag race all stars) had <num> old episodes appear, please check monitored status."
+    },
+    {
+      "baseline": null,
+      "container": "prowlarr",
+      "count": 1,
+      "fingerprint": "330ee858d7db",
+      "sample": "[Warn] Cardigann: Request for BlueRoms failed with status 522. Retrying in 1.934252s.",
+      "severity": "warn",
+      "skeleton": "[warn] cardigann: request for blueroms failed with status <num>. retrying in <num>."
+    },
+    {
+      "baseline": null,
       "container": "critical-mass",
-      "count": 8,
-      "fingerprint": "996b42305b8e",
-      "sample": "2026-12-14 05:25:15: \u274c \ud83d\udcca Scorecard journal write failed type=outcome err=Scorecard lock wait for /app/data/updown/scorecard/.maintenance-lock cancelled: writer stopped {\"module\":\"updown-scorecard\",\"ac",
+      "count": 1,
+      "fingerprint": "d5cd80540390",
+      "sample": "2026-12-14 16:23:37: \ud83d\udd11 [coinbase] API key denied \u2014 entering AUTH_DENIED (halting new orders): Coinbase API 403: [service auth] invalid token, reason: unexpected error: rpc error: code = DeadlineExceed",
       "severity": "error",
-      "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=outcome err=scorecard lock wait for <path>"
+      "skeleton": "<ts>: \ud83d\udd11 [coinbase] api key denied \u2014 entering auth_denied (halting new orders): coinbase api <num>: [service auth] invalid token, reason: unexpected error: rpc error: code = deadlineexceeded desc = context deadline exceeded (permission_denied) {<str>:<str>,<str>:<str>,<str>:<str>}"
     },
     {
       "baseline": null,
-      "container": "subtitles",
-      "count": 3,
-      "fingerprint": "a900821889a0",
-      "sample": "/usr/lib/python3.12/contextlib.py:144: SAWarning: WARNING: SQL-parsed foreign key constraint '('sonarrSeriesId', 'table_shows', 'sonarrSeriesId')' could not be located in PRAGMA foreign_keys for table",
-      "severity": "warn",
-      "skeleton": "<path>"
-    },
-    {
-      "baseline": null,
-      "container": "netdata",
+      "container": "critical-mass",
       "count": 1,
-      "fingerprint": "93fbc9dfc5ce",
-      "sample": "time=2026-12-14T02:12:54.060-08:00 comm=netdata source=daemon level=error errno=\"2, No such file or directory\" tid=3972269 thread=ACLK_MAIN msg=\"ACLK: Cloud returned EC=\\\"G3dHoAkrEk-5649913\\\", Msg-Key",
+      "fingerprint": "f482dd82e293",
+      "sample": "2026-12-14 16:23:37: \ud83d\udd11 [coinbase] API key denied (check IP allowlist) \u2014 trading paused until access restored: Coinbase API 403: [service auth] invalid token, reason: unexpected error: rpc error: code ",
       "severity": "error",
-      "skeleton": "time=<ts> comm=netdata source=daemon level=error errno=<str> tid=<num> thread=aclk_main msg=<str>g3dhoakrek-<num>\\<str>erragentalreadyconnected\\<str>delay retry <num>: agent already connected\\<str>"
+      "skeleton": "<ts>: \ud83d\udd11 [coinbase] api key denied (check ip allowlist) \u2014 trading paused until access restored: coinbase api <num>: [service auth] invalid token, reason: unexpected error: rpc error: code = deadlineexceeded desc = context deadline exceeded (permission_denied) {<str>:<str>,<str>:<str>,<str>:<str>}"
     },
     {
       "baseline": null,
-      "container": "subtitles",
+      "container": "critical-mass",
       "count": 1,
-      "fingerprint": "3824485674a8",
-      "sample": "2026-12-13 10:11:19,890 - app.app                          (14e971a99b28) :  WARNING (app:82) - general.trusted_proxy is empty, so X-Forwarded-Proto is accepted from any client. Add the IP address or ",
-      "severity": "warn",
-      "skeleton": "<ts> - app.app (<hex>) : warning (app:<num>) - general.trusted_proxy is empty, so x-forwarded-proto is accepted from any client. add the ip address or cidr network of your reverse proxy under settings > general > security > trusted networks to also trust x-forwarded-for."
-    },
-    {
-      "baseline": null,
-      "container": "subtitles",
-      "count": 1,
-      "fingerprint": "a1a99ff43377",
-      "sample": "2026-12-13 10:11:19,890 - app.app                          (14e971a99b28) :  WARNING (app:86) - Host name checking is disabled (general.allowed_hosts is empty or contains \"*\"), so Bazarr answers reque",
-      "severity": "warn",
-      "skeleton": "<ts> - app.app (<hex>) : warning (app:<num>) - host name checking is disabled (general.allowed_hosts is empty or contains <str>), so bazarr answers requests for any host name"
-    },
-    {
-      "baseline": null,
-      "container": "subtitles",
-      "count": 1,
-      "fingerprint": "723d33faae41",
-      "sample": "raise ProviderError(f'{os.path.basename(args[0])} failed with exit status {process.returncode}: {message}')",
+      "fingerprint": "1da324ed37be",
+      "sample": "2026-12-14 16:23:37: \u26a0\ufe0f [coinbase] Failed to fetch ATH data: Coinbase API 403: [service auth] invalid token, reason: unexpected error: rpc error: code = DeadlineExceeded desc = context deadline exceed",
       "severity": "error",
-      "skeleton": "raise providererror(f'{os.path.basename(args[<num>])} failed with exit status {process.returncode}: {message}')"
+      "skeleton": "<ts>: \u26a0\ufe0f [coinbase] failed to fetch ath data: coinbase api <num>: [service auth] invalid token, reason: unexpected error: rpc error: code = deadlineexceeded desc = context deadline exceeded (permission_denied) {<str>:<str>,<str>:<str>,<str>:<str>}"
     },
     {
       "baseline": null,
-      "container": "subtitles",
+      "container": "critical-mass",
       "count": 1,
-      "fingerprint": "6a66265f7fba",
-      "sample": "knowit.provider.ProviderError: ffprobe failed with exit status 1: [mov,mp4,m4a,3gp,3g2,mj2 @ 0x15274fb1a500] moov atom not found",
-      "severity": "error",
-      "skeleton": "knowit.provider.providererror: ffprobe failed with exit status <num>: [mov,mp4,m4a,3gp,3g2,mj2 @ <hex>] moov atom not found"
+      "fingerprint": "9ef21dacfed1",
+      "sample": "2026-12-15 01:10:39: \u2139\ufe0f \ud83d\udccb Log stream started for critical-mass-coinbase (500 lines) \u2192 Lc2bxM529_zapaHx",
+      "severity": "fatal",
+      "skeleton": "<ts>: \u2139\ufe0f \ud83d\udccb log stream started for critical-mass-coinbase (<num> lines) \u2192 lc2bxm529_zapahx"
     },
     {
       "baseline": null,
-      "container": "audiobookshelf",
+      "container": "critical-mass",
       "count": 1,
-      "fingerprint": "f61ee8cc868b",
-      "sample": "[2026-12-13 13:27:21.303] INFO: [SocketAuthority] Socket wdthsB0DfK9Aq5EUAAAV disconnected from client \"superkate\" after 145489ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket wdthsb0dfk9aq5euaaav disconnected from client <str> after <num> (reason: ping timeout)"
+      "fingerprint": "f36c182adbd3",
+      "sample": "2026-12-15 01:10:43: \u2139\ufe0f \ud83d\udccb Log stream stopped for critical-mass-coinbase \u2192 Lc2bxM529_zapaHx",
+      "severity": "fatal",
+      "skeleton": "<ts>: \u2139\ufe0f \ud83d\udccb log stream stopped for critical-mass-coinbase \u2192 lc2bxm529_zapahx"
     },
     {
       "baseline": null,
-      "container": "audiobookshelf",
+      "container": "critical-mass",
       "count": 1,
-      "fingerprint": "b5476585a33b",
-      "sample": "[2026-12-13 13:37:56.455] INFO: [SocketAuthority] Socket li2Lfeh9eM3TQzkEAAAX disconnected from client \"superkate\" after 95024ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket li2lfeh9em3tqzkeaaax disconnected from client <str> after <num> (reason: ping timeout)"
+      "fingerprint": "b9c80a711d61",
+      "sample": "2026-12-15 03:47:24: \u2139\ufe0f \ud83d\udccb Log stream started for critical-mass-coinbase (500 lines) \u2192 FKW4IcJqKWncfHC6",
+      "severity": "fatal",
+      "skeleton": "<ts>: \u2139\ufe0f \ud83d\udccb log stream started for critical-mass-coinbase (<num> lines) \u2192 fkw4icjqkwncfhc6"
     },
     {
       "baseline": null,
-      "container": "audiobookshelf",
+      "container": "critical-mass",
       "count": 1,
-      "fingerprint": "8557fdca2bd1",
-      "sample": "[2026-12-13 15:13:57.821] INFO: [SocketAuthority] Socket UfiKLmjeDkL6O5B5AAAb disconnected from client \"superkate\" after 145148ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket ufiklmjedkl6o5b5aaab disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "0d6d815012c9",
-      "sample": "[2026-12-13 15:14:37.169] INFO: [SocketAuthority] Socket 498cpS5NWsAf6AILAAAd disconnected from client \"superkate\" after 70285ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket 498cps5nwsaf6ailaaad disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "4b13ce5f0951",
-      "sample": "[2026-12-13 15:23:26.670] INFO: [SocketAuthority] Socket va57vjGjxPVqiX8AAAAf disconnected from client \"superkate\" after 96250ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket va57vjgjxpvqix8aaaaf disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "c14d6d956af5",
-      "sample": "[2026-12-13 19:45:32.203] INFO: [SocketAuthority] Socket vTdKoFWhG2wFn6spAAAh disconnected from client \"superkate\" after 220540ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket vtdkofwhg2wfn6spaaah disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "c85742fe3f13",
-      "sample": "[2026-12-13 20:58:47.065] INFO: [SocketAuthority] Socket MIpn_WGwaz3XMv3PAAAj disconnected from client \"superkate\" after 170613ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket mipn_wgwaz3xmv3paaaj disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "de3222be14ae",
-      "sample": "[2026-12-13 21:40:43.871] INFO: [SocketAuthority] Socket YxgQsPKVl5ITZt55AAAl disconnected from client \"poopyloopy\" after 121445ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket yxgqspkvl5itzt55aaal disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "sonarr",
-      "count": 1,
-      "fingerprint": "1de183f10895",
-      "sample": "[Warn] RefreshEpisodeService: Show 421737 (MASHLE: MAGIC AND MUSCLES) had 1 old episodes appear, please check monitored status.",
-      "severity": "warn",
-      "skeleton": "[warn] refreshepisodeservice: show <num> (mashle: magic and muscles) had <num> old episodes appear, please check monitored status."
-    },
-    {
-      "baseline": null,
-      "container": "sonarr",
-      "count": 1,
-      "fingerprint": "f8bbfc2dd0cb",
-      "sample": "[Warn] DownloadMonitoringService: Unable to retrieve queue and history items from Sabnzbd",
-      "severity": "warn",
-      "skeleton": "[warn] downloadmonitoringservice: unable to retrieve queue and history items from sabnzbd"
-    },
-    {
-      "baseline": null,
-      "container": "sonarr",
-      "count": 1,
-      "fingerprint": "39c970e5cf13",
-      "sample": "[v4.0.20.3014] NzbDrone.Core.Download.Clients.DownloadClientUnavailableException: Unable to connect to SABnzbd, An error occurred while sending the request.",
-      "severity": "error",
-      "skeleton": "[v4.<num>.<num>] nzbdrone.core.download.clients.downloadclientunavailableexception: unable to connect to sabnzbd, an error occurred while sending the request."
-    },
-    {
-      "baseline": null,
-      "container": "sonarr",
-      "count": 1,
-      "fingerprint": "b2e97221ada8",
-      "sample": "---> System.Net.Http.HttpRequestException: An error occurred while sending the request.",
-      "severity": "error",
-      "skeleton": "---> system.net.http.httprequestexception: an error occurred while sending the request."
-    },
-    {
-      "baseline": null,
-      "container": "sonarr",
-      "count": 1,
-      "fingerprint": "14c03d040b51",
-      "sample": "---> System.IO.IOException: Unable to read data from the transport connection: Connection reset by peer.",
-      "severity": "other",
-      "skeleton": "---> system.io.ioexception: unable to read data from the transport connection: connection reset by peer."
+      "fingerprint": "efd66a939671",
+      "sample": "2026-12-15 03:47:25: \u2139\ufe0f \ud83d\udccb Log stream stopped for critical-mass-coinbase \u2192 FKW4IcJqKWncfHC6",
+      "severity": "fatal",
+      "skeleton": "<ts>: \u2139\ufe0f \ud83d\udccb log stream stopped for critical-mass-coinbase \u2192 fkw4icjqkwncfhc6"
     }
   ],
   "quiet": [
     {
-      "baseline": 1273.0,
-      "container": "kapowarr",
-      "count": 0,
-      "fingerprint": "512bc9539252",
-      "sample": "\u001b[1;31:40m[07:42:28][WARNING] GET request failed for url https://comicvine.gamespot.<REDACTED-BLOB>.jpg (ConnectionTimeoutError: Connection timeout to host https://comicvine.gamespot.<REDACTED-BLOB>.j",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request failed for url <url> (connectiontimeouterror: connection timeout to host <url> retrying for round <num>..."
-    },
-    {
-      "baseline": 435.0,
-      "container": "qbit",
-      "count": 0,
-      "fingerprint": "33efb81c8953",
-      "sample": "2026-12-13 10:41:43 AEAD Decrypt error: bad packet ID (may be a replay): [ #2044308 ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings",
-      "severity": "error",
-      "skeleton": "<ts> aead decrypt error: bad packet id (may be a replay): [ #<num> ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings"
-    },
-    {
-      "baseline": 94.0,
+      "baseline": 47.0,
       "container": "qbit",
       "count": 0,
       "fingerprint": "781a7cbe7f66",
@@ -249,15 +276,6 @@
     },
     {
       "baseline": 12.0,
-      "container": "kapowarr",
-      "count": 0,
-      "fingerprint": "aa4df17ab706",
-      "sample": "\u001b[1;31:40m[07:46:10][WARNING] Orphaned downloads:     e.g. /app/temp_downloads/Ultimate.Spider-Man.004._Shan-Empire_.cbz-xpost.30/Ultimate.Spider-Man.004.(Shan-Empire).cbz",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: e.g. <path>"
-    },
-    {
-      "baseline": 12.0,
       "container": "requests",
       "count": 0,
       "fingerprint": "add56e5cdd71",
@@ -271,34 +289,16 @@
     "containers_scanned": 45,
     "containers_total": 45,
     "high_cardinality": [],
-    "lines_matched": 12755,
-    "lines_read": 143581,
-    "signatures_total": 141,
+    "lines_matched": 12146,
+    "lines_read": 174672,
+    "signatures_total": 296,
     "truncated": []
   },
   "spiking": [
     {
-      "baseline": 142.5,
-      "container": "critical-mass",
-      "count": 1474,
-      "fingerprint": "66e5e147a739",
-      "sample": "2026-12-13 10:29:01: \u274c \ud83d\udcca Scorecard journal write failed type=outcome err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); if ",
-      "severity": "error",
-      "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=outcome err=scorecard maintenance lock <path>"
-    },
-    {
-      "baseline": 0.0,
-      "container": "proxysql",
-      "count": 59,
-      "fingerprint": "9119c28722e8",
-      "sample": "2026-12-13 13:40:08 MySQL_Variables.cpp:415:validate_charset(): [WARNING] Server doesn't support collation (255) utf8mb4_0900_ai_ci. Replacing it with the configured default (33) utf8_general_ci. Clie",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_variables.cpp<ip>validate_charset(): [warning] server doesn't support collation (<num>) utf8mb4_0900_ai_ci. replacing it with the configured default (<num>) utf8_general_ci. client <ip>"
-    },
-    {
       "baseline": 0.0,
       "container": "sonarr",
-      "count": 48,
+      "count": 111,
       "fingerprint": "39069f455224",
       "sample": "[Warn] HttpClient: HTTP Error - Res: HTTP/2.0 [GET] https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>: 510.NotExtended (1983 bytes)",
       "severity": "warn",
@@ -307,128 +307,200 @@
     {
       "baseline": 0.0,
       "container": "sonarr",
-      "count": 48,
+      "count": 111,
       "fingerprint": "55b528497e1f",
       "sample": "[v4.0.20.3014] NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
       "severity": "error",
       "skeleton": "[v4.<num>.<num>] nzbdrone.common.http.httpexception: http request failed: [<num>:notextended] [get] at [<url>"
+    },
+    {
+      "baseline": 0.0,
+      "container": "sonarr",
+      "count": 37,
+      "fingerprint": "95a902660124",
+      "sample": "[Error] Sabnzbd: Downloading nzb for episode 'Zero no Tsukaima F - S01E01 (BD Remux 1080p AVC FLAC) [SKRA]' failed (https://prowlarr.acrocatranch.com/27/download?apikey=<REDACTED>",
+      "severity": "error",
+      "skeleton": "[error] sabnzbd: downloading nzb for episode <str> failed (<url>"
+    },
+    {
+      "baseline": 0.0,
+      "container": "sonarr",
+      "count": 37,
+      "fingerprint": "c52d93b2c84c",
+      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release 'Zero no Tsukaima F - S01E01 (BD Remux 1080p AVC FLAC) [SKRA]' from Indexer NzbPlanet (Prowlarr) to download queue.",
+      "severity": "warn",
+      "skeleton": "[warn] processdownloaddecisions: couldn't add release <str> from indexer nzbplanet (prowlarr) to download queue."
+    },
+    {
+      "baseline": 0.0,
+      "container": "sonarr",
+      "count": 37,
+      "fingerprint": "d746d3ecb830",
+      "sample": "[v4.0.20.3014] NzbDrone.Core.Exceptions.ReleaseDownloadException: Downloading nzb failed",
+      "severity": "error",
+      "skeleton": "[v4.<num>.<num>] nzbdrone.core.exceptions.releasedownloadexception: downloading nzb failed"
+    },
+    {
+      "baseline": 0.0,
+      "container": "sonarr",
+      "count": 37,
+      "fingerprint": "67cb04f05066",
+      "sample": "---> NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
+      "severity": "error",
+      "skeleton": "---> nzbdrone.common.http.httpexception: http request failed: [<num>:notextended] [get] at [<url>"
+    },
+    {
+      "baseline": 5.0,
+      "container": "sonarr",
+      "count": 37,
+      "fingerprint": "e75ce1720010",
+      "sample": "--- End of inner exception stack trace ---",
+      "severity": "error",
+      "skeleton": "--- end of inner exception stack trace ---"
+    },
+    {
+      "baseline": 0.0,
+      "container": "explore",
+      "count": 28,
+      "fingerprint": "37efdbf11d8a",
+      "sample": "error 3: BadWindow (invalid Window parameter) request 20 minor 0 serial 418",
+      "severity": "error",
+      "skeleton": "error <num>: badwindow (invalid window parameter) request <num> minor <num> serial <num>"
+    },
+    {
+      "baseline": 5.0,
+      "container": "scoopspress",
+      "count": 26,
+      "fingerprint": "4798ff1f70e0",
+      "sample": "[Mon Dec 14 10:21:41.385826 2026] [php:warn] [pid 24:tid 24] [client 34.138.153.31:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90, referer",
+      "severity": "warn",
+      "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>, referer: <url>"
+    },
+    {
+      "baseline": 0.0,
+      "container": "proxysql",
+      "count": 26,
+      "fingerprint": "9119c28722e8",
+      "sample": "2026-12-14 19:43:08 MySQL_Variables.cpp:415:validate_charset(): [WARNING] Server doesn't support collation (255) utf8mb4_0900_ai_ci. Replacing it with the configured default (33) utf8_general_ci. Clie",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_variables.cpp<ip>validate_charset(): [warning] server doesn't support collation (<num>) utf8mb4_0900_ai_ci. replacing it with the configured default (<num>) utf8_general_ci. client <ip>"
     }
   ],
   "top": [
     {
       "baseline": null,
       "container": "jellyfin",
-      "count": 3849,
+      "count": 3851,
       "fingerprint": "0adacf397c67",
-      "sample": "[h264 @ 0x149b238cf500] Error splitting the input into NAL units.",
+      "sample": "[h264 @ 0x147f852cf500] Error splitting the input into NAL units.",
       "severity": "error",
       "skeleton": "[h264 @ <hex>] error splitting the input into nal units."
     },
     {
       "baseline": null,
       "container": "jellyfin",
-      "count": 3849,
+      "count": 3851,
       "fingerprint": "7f642122dd3d",
-      "sample": "[vist#0:0/h264 @ 0x149b238b9480] [dec:h264 @ 0x149b2389d640] Error submitting packet to decoder: Invalid data found when processing input",
+      "sample": "[vist#0:0/h264 @ 0x147f852b9480] [dec:h264 @ 0x147f8529d640] Error submitting packet to decoder: Invalid data found when processing input",
       "severity": "error",
       "skeleton": "[vist#<num>:<num>/h264 @ <hex>] [dec:h264 @ <hex>] error submitting packet to decoder: invalid data found when processing input"
     },
     {
       "baseline": null,
-      "container": "critical-mass",
-      "count": 1474,
-      "fingerprint": "66e5e147a739",
-      "sample": "2026-12-13 10:29:01: \u274c \ud83d\udcca Scorecard journal write failed type=outcome err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); if ",
-      "severity": "error",
-      "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=outcome err=scorecard maintenance lock <path>"
+      "container": "scoopspress",
+      "count": 1102,
+      "fingerprint": "6497ddc377f6",
+      "sample": "[Mon Dec 14 08:48:02.550089 2026] [php:warn] [pid 22:tid 22] [client 172.68.192.241:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90",
+      "severity": "warn",
+      "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>"
     },
     {
       "baseline": null,
       "container": "critical-mass",
-      "count": 1435,
+      "count": 905,
       "fingerprint": "82f1df2d2f65",
-      "sample": "2026-12-13 07:00:15: \u274c \ud83d\udcca Scorecard journal write failed type=prediction err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); ",
+      "sample": "2026-12-14 07:00:24: \u274c \ud83d\udcca Scorecard journal write failed type=prediction err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); ",
       "severity": "error",
       "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=prediction err=scorecard maintenance lock <path>"
     },
     {
       "baseline": null,
       "container": "proxysql",
-      "count": 606,
+      "count": 502,
       "fingerprint": "a9cfc33818b3",
-      "sample": "2026-12-13 11:25:49 MySQL_Thread.cpp:5190:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:48830 , user 'kindrobot_migrate' , hostgroup 30 , connection 223937",
+      "sample": "2026-12-14 07:30:57 MySQL_Thread.cpp:5190:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:33138 , user 'kindrobot' , hostgroup 10 , connection 0",
       "severity": "warn",
       "skeleton": "<ts> mysql_thread.cpp<ip>processallsessions_healthy0(): [warning] closing unhealthy client connection <ip> , user <str> , hostgroup <num> , connection <num>"
     },
     {
       "baseline": null,
       "container": "netdata",
-      "count": 148,
+      "count": 149,
       "fingerprint": "2107195e439a",
-      "sample": "2026-12-14T01:41:25.857908Z  WARN ThreadId(09) journal_registry::registry::monitor: 23: Failed to send file system event: receiver dropped (channel closed)",
+      "sample": "2026-12-15T07:02:09.107176Z  WARN ThreadId(09) journal_registry::registry::monitor: 23: Failed to send file system event: receiver dropped (channel closed)",
       "severity": "error",
       "skeleton": "<ts> warn threadid(<num>) journal_registry<ip>registry<ip>monitor: <num>: failed to send file system event: receiver dropped (channel closed)"
     },
     {
       "baseline": null,
-      "container": "scoopspress",
-      "count": 132,
-      "fingerprint": "6497ddc377f6",
-      "sample": "[Sun Dec 13 08:30:38.147599 2026] [php:warn] [pid 3082:tid 3082] [client 129.221.226.110:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90",
+      "container": "critical-mass",
+      "count": 136,
+      "fingerprint": "66e5e147a739",
+      "sample": "2026-12-14 07:00:23: \u274c \ud83d\udcca Scorecard journal write failed type=outcome err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); if ",
+      "severity": "error",
+      "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=outcome err=scorecard maintenance lock <path>"
+    },
+    {
+      "baseline": null,
+      "container": "sonarr",
+      "count": 111,
+      "fingerprint": "39069f455224",
+      "sample": "[Warn] HttpClient: HTTP Error - Res: HTTP/2.0 [GET] https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>: 510.NotExtended (1983 bytes)",
       "severity": "warn",
-      "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>"
+      "skeleton": "[warn] httpclient: http error - res: http/<num> [get] <url> <num>.notextended (<num> bytes)"
+    },
+    {
+      "baseline": null,
+      "container": "sonarr",
+      "count": 111,
+      "fingerprint": "55b528497e1f",
+      "sample": "[v4.0.20.3014] NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
+      "severity": "error",
+      "skeleton": "[v4.<num>.<num>] nzbdrone.common.http.httpexception: http request failed: [<num>:notextended] [get] at [<url>"
     },
     {
       "baseline": null,
       "container": "requests",
-      "count": 97,
+      "count": 94,
       "fingerprint": "b0b22d3dd961",
-      "sample": "2026-12-14T12:34:49.367Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to get TV show using the external TVDB ID: No show returned from API for ID 259962\",\"title\"",
+      "sample": "2026-12-15T12:34:51.301Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to get TV show using the external TVDB ID: No show returned from API for ID 359130\",\"title\"",
       "severity": "error",
       "skeleton": "<ts> [error][sonarr scan]: failed to process sonarr media {<str>:<str>,<str>:<str>}"
     },
     {
       "baseline": null,
       "container": "netdata",
-      "count": 95,
+      "count": 71,
       "fingerprint": "24756dae8afd",
-      "sample": "time=2026-12-13T17:41:34.289-08:00 comm=spawn-unnamed source=collector level=warning tid=3975033  msg=\"SPAWN SERVER: child with pid 3975034 (request 1) exited with exit code 1: /usr/libexec/netdata/pl",
+      "sample": "time=2026-12-14T23:02:17.767-08:00 comm=spawn-unnamed source=collector level=warning tid=535956  msg=\"SPAWN SERVER: child with pid 535957 (request 1) exited with exit code 1: /usr/libexec/netdata/plug",
       "severity": "warn",
       "skeleton": "time=<ts> comm=spawn-unnamed source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
     },
     {
       "baseline": null,
-      "container": "critical-mass",
-      "count": 95,
-      "fingerprint": "fdc467da6935",
-      "sample": "2026-12-13 10:29:01: \u274c \ud83d\udcca Scorecard journal write failed type=weights err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); if ",
-      "severity": "error",
-      "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=weights err=scorecard maintenance lock <path>"
-    },
-    {
-      "baseline": null,
       "container": "netdata",
-      "count": 61,
+      "count": 56,
       "fingerprint": "8ef3774a1987",
-      "sample": "time=2026-12-13T17:45:35.379-08:00 comm=apps.plugin source=collector level=error errno=\"3, No such process\" tid=3972321  msg=\"Cannot process /host/proc/4029477/limits (command 'mariadbd-safe')\"",
+      "sample": "time=2026-12-14T23:08:45.340-08:00 comm=apps.plugin source=collector level=error errno=\"3, No such process\" tid=533153  msg=\"Cannot process /host/proc/620008/limits (command 'mariadbd-safe')\"",
       "severity": "error",
       "skeleton": "time=<ts> comm=apps.plugin source=collector level=error errno=<str> tid=<num> msg=\"cannot process <path>"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 59,
-      "fingerprint": "9119c28722e8",
-      "sample": "2026-12-13 13:40:08 MySQL_Variables.cpp:415:validate_charset(): [WARNING] Server doesn't support collation (255) utf8mb4_0900_ai_ci. Replacing it with the configured default (33) utf8_general_ci. Clie",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_variables.cpp<ip>validate_charset(): [warning] server doesn't support collation (<num>) utf8mb4_0900_ai_ci. replacing it with the configured default (<num>) utf8_general_ci. client <ip>"
     },
     {
       "baseline": null,
       "container": "jellyfin",
       "count": 55,
       "fingerprint": "88ae24b890c7",
-      "sample": "[03:02:36] [ERR] [160] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
+      "sample": "[03:02:23] [ERR] [18] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
       "severity": "error",
       "skeleton": "[<ts>] [err] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: error creating trickplay images."
     },
@@ -446,7 +518,7 @@
       "container": "jellyfin",
       "count": 55,
       "fingerprint": "1216e7532b7e",
-      "sample": "[03:02:36] [WRN] [160] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Pruning trickplay files for /personal/silas/video/vids/badfamilypov.25.06.28.the.best.stepdaughters.have.an.oral.fixa",
+      "sample": "[03:02:23] [WRN] [18] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Pruning trickplay files for /personal/silas/video/vids/badfamilypov.25.06.28.the.best.stepdaughters.have.an.oral.fixat",
       "severity": "warn",
       "skeleton": "[<ts>] [wrn] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: pruning trickplay files for <path>"
     },
@@ -455,7 +527,7 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "aa2b230dac1a",
-      "sample": "[vost#0:0/mjpeg @ 0x14f4d7eb8100] [enc:mjpeg @ 0x14f4d7e09480] Error submitting video frame to the encoder",
+      "sample": "[vost#0:0/mjpeg @ 0x154be1eb8100] [enc:mjpeg @ 0x154be1e09480] Error submitting video frame to the encoder",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error submitting video frame to the encoder"
     },
@@ -464,7 +536,7 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "62765883ae17",
-      "sample": "[vost#0:0/mjpeg @ 0x14f4d7eb8100] [enc:mjpeg @ 0x14f4d7e09480] Error encoding a frame: Invalid argument",
+      "sample": "[vost#0:0/mjpeg @ 0x154be1eb8100] [enc:mjpeg @ 0x154be1e09480] Error encoding a frame: Invalid argument",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error encoding a frame: invalid argument"
     },
@@ -473,59 +545,50 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "baa3f4eb44ca",
-      "sample": "[vost#0:0/mjpeg @ 0x14f4d7eb8100] Task finished with error code: -22 (Invalid argument)",
+      "sample": "[vost#0:0/mjpeg @ 0x154be1eb8100] Task finished with error code: -22 (Invalid argument)",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] task finished with error code: -<num> (invalid argument)"
     },
     {
       "baseline": null,
       "container": "sonarr",
-      "count": 48,
-      "fingerprint": "39069f455224",
-      "sample": "[Warn] HttpClient: HTTP Error - Res: HTTP/2.0 [GET] https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>: 510.NotExtended (1983 bytes)",
-      "severity": "warn",
-      "skeleton": "[warn] httpclient: http error - res: http/<num> [get] <url> <num>.notextended (<num> bytes)"
-    },
-    {
-      "baseline": null,
-      "container": "sonarr",
-      "count": 48,
-      "fingerprint": "55b528497e1f",
-      "sample": "[v4.0.20.3014] NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
+      "count": 37,
+      "fingerprint": "95a902660124",
+      "sample": "[Error] Sabnzbd: Downloading nzb for episode 'Zero no Tsukaima F - S01E01 (BD Remux 1080p AVC FLAC) [SKRA]' failed (https://prowlarr.acrocatranch.com/27/download?apikey=<REDACTED>",
       "severity": "error",
-      "skeleton": "[v4.<num>.<num>] nzbdrone.common.http.httpexception: http request failed: [<num>:notextended] [get] at [<url>"
-    },
-    {
-      "baseline": null,
-      "container": "netdata",
-      "count": 42,
-      "fingerprint": "29a758d0ae5d",
-      "sample": "time=2026-12-13T17:41:22.938-08:00 comm=tc-qos-helper.sh source=collector level=warning tid=3972362 thread=tc-qos-helper request=\"'/usr/libexec/netdata/plugins.d/tc-qos-helper.sh' '1' \" msg=\"FireQOS i",
-      "severity": "warn",
-      "skeleton": "time=<ts> comm=tc-qos-helper.sh source=collector level=warning tid=<num> thread=tc-qos-helper request=\"'<path>"
-    },
-    {
-      "baseline": null,
-      "container": "netdata",
-      "count": 40,
-      "fingerprint": "b4a4f3c0319b",
-      "sample": "time=2026-12-13T17:41:22.896-08:00 comm=spawn-plugins source=collector level=warning tid=3971001  msg=\"SPAWN SERVER: child with pid 3972320 (request 11) exited with exit code 1: /bin/sh -c \\\"exec /usr",
-      "severity": "warn",
-      "skeleton": "time=<ts> comm=spawn-plugins source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
-    },
-    {
-      "baseline": null,
-      "container": "jellyfin",
-      "count": 26,
-      "fingerprint": "bfb1668042a1",
-      "sample": "[03:02:58] [WRN] [117] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Video width 240 is smaller than trickplay setting 320, using video width for thumbnails",
-      "severity": "warn",
-      "skeleton": "[<ts>] [wrn] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: video width <num> is smaller than trickplay setting <num>, using video width for thumbnails"
+      "skeleton": "[error] sabnzbd: downloading nzb for episode <str> failed (<url>"
     },
     {
       "baseline": null,
       "container": "sonarr",
-      "count": 19,
+      "count": 37,
+      "fingerprint": "c52d93b2c84c",
+      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release 'Zero no Tsukaima F - S01E01 (BD Remux 1080p AVC FLAC) [SKRA]' from Indexer NzbPlanet (Prowlarr) to download queue.",
+      "severity": "warn",
+      "skeleton": "[warn] processdownloaddecisions: couldn't add release <str> from indexer nzbplanet (prowlarr) to download queue."
+    },
+    {
+      "baseline": null,
+      "container": "sonarr",
+      "count": 37,
+      "fingerprint": "d746d3ecb830",
+      "sample": "[v4.0.20.3014] NzbDrone.Core.Exceptions.ReleaseDownloadException: Downloading nzb failed",
+      "severity": "error",
+      "skeleton": "[v4.<num>.<num>] nzbdrone.core.exceptions.releasedownloadexception: downloading nzb failed"
+    },
+    {
+      "baseline": null,
+      "container": "sonarr",
+      "count": 37,
+      "fingerprint": "67cb04f05066",
+      "sample": "---> NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
+      "severity": "error",
+      "skeleton": "---> nzbdrone.common.http.httpexception: http request failed: [<num>:notextended] [get] at [<url>"
+    },
+    {
+      "baseline": null,
+      "container": "sonarr",
+      "count": 37,
       "fingerprint": "e75ce1720010",
       "sample": "--- End of inner exception stack trace ---",
       "severity": "error",
@@ -533,12 +596,21 @@
     },
     {
       "baseline": null,
-      "container": "sonarr",
-      "count": 16,
-      "fingerprint": "95a902660124",
-      "sample": "[Error] Sabnzbd: Downloading nzb for episode 'Lost.2004.S06E03.1080p.NF.WEB-DL.DDP5.1.AV1-Vialle' failed (https://prowlarr.acrocatranch.com/27/download?apikey=<REDACTED>",
+      "container": "explore",
+      "count": 28,
+      "fingerprint": "37efdbf11d8a",
+      "sample": "error 3: BadWindow (invalid Window parameter) request 20 minor 0 serial 418",
       "severity": "error",
-      "skeleton": "[error] sabnzbd: downloading nzb for episode <str> failed (<url>"
+      "skeleton": "error <num>: badwindow (invalid window parameter) request <num> minor <num> serial <num>"
+    },
+    {
+      "baseline": null,
+      "container": "scoopspress",
+      "count": 26,
+      "fingerprint": "4798ff1f70e0",
+      "sample": "[Mon Dec 14 10:21:41.385826 2026] [php:warn] [pid 24:tid 24] [client 34.138.153.31:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90, referer",
+      "severity": "warn",
+      "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>, referer: <url>"
     }
   ],
   "version": 1,
