@@ -282,8 +282,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: claimed
-  updated: '2026-12-15T03:26:46.072Z'
+  status: review
+  updated: '2026-12-15T03:34:13.729Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -324,6 +324,8 @@ tasks:
     Serendipity Voice branch worker/serendipity-t025-native-reply-c9a72e at 8aff003868bd01a7411fdc6602375618ecabf7c9 follows the original queued TextJob receipt using bounded authenticated GET polling, cancels stale turns and lease loss, avoids speaking queued or failed acknowledgements, and guards typed spoken replies with an exclusive playback reservation. Added synthetic protocol and speech guard tests; Windows CI pending, local container lacks dotnet. No physical latency or deployment claim.
 
     Serendipity Voice #53 merged at 0a705d504b468a94d36393b4440bc1bd12f1540d after all four latest-head checks passed (Windows, Ubuntu, desktop, security). Native queued reply following and playback reservation landed; general website speech reply following and actual physical latency remain. Branch still present; connector lacks delete-ref operation. Deployment not performed.
+
+    Kind Robots branch worker/serendipity-t025-chat-preset-4c9e7b at 4ef3b49a67ecc08be38f52fd40a7e8de560da080 implements the owner-requested front-and-center maturity toggle and Lenny Bruce-inspired mature conversational preset. Account-authenticated bounded local TextJobs select verified registry models by maturity and explicit configuration; no arbitrary client model, system prompt or silent cross-tier fallback. Exact helper Git blob cd8faa9d0c617c2b88223e9e63a04614db7180d8 compiled under strict TypeScript; 15 synthetic preset/model assertions passed. Twelve-file scoped diff inspected. Full CI, live registered model availability, automatic speech output and mode-specific dedicated GPU scheduling remain unverified/outstanding. No deployment or model installation performed.
   owner: worker
   claimed_by: 20261215T032800Z-serendipity-t025-chat-preset-4c9e7b
   claimed_at: '2026-12-15T03:26:46.072Z'
