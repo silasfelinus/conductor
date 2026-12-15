@@ -353,12 +353,16 @@ tasks:
   - id: t-025
     milestone: m1
     title: "Integrate and validate Eidoverse as a replaceable world runtime"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
     note: >-
       Owner-approved 2026-12-14 architecture split: Kind Robots/Holodeck owns Dream canon, interaction policy, permissions and agent commands; Eidoverse supplies deterministic physics, presence, world log and transport where verified. Audit pinned upstream eidoverse-worlds/video, AGPL obligations and individual asset rights; use CC0 protocol or separately hosted integration where appropriate, no copying or deployment before licensing/security checks. Implement narrow adapter with one authoritative mutation path, authenticated scoped KR identity, replay/reconnect and rejection tests; preserve existing Babylon/WebXR path until measured desktop and Quest 2-compatible WebXR proof. No requirement for human verdict to begin adapter work; physical headset evidence remains explicit. No new account, paid services or public release.
+    owner: worker
+    claimed_by: holodeck-t025-20261215-c91e4a
+    claimed_at: '2026-12-15T05:24:47.571Z'
+    updated: '2026-12-15T05:24:47.571Z'
   - id: t-026
     milestone: m7
     title: "Define private media library catalog and authenticated read-only source adapter"
@@ -394,7 +398,7 @@ tasks:
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-008]
@@ -406,10 +410,9 @@ tasks:
       Holodeck PR #23 merged at f0a68368499a19d050be395e8bd4c453294437a9; head 8fa1570b04eb155708b329bea2317926e4a421f1 passed all three checks. Server-authoritative shared timeline and consent on main. Remaining browser synchronization, clock/drift/buffering and visible controls. No live media or deployment.
 
       Holodeck worker/holodeck-t028-82e5a1 cad7c6b957118c15818510a1a2dc32524cb8156a connects shared media timeline to browser UI, validated media events, explicit invitation acceptance, host controls, individual playback grants, local mute, monotonic clock probes, seek/rate drift correction and cleanup. Adds synthetic two-client Chromium opt-in/seek/end smoke and clock tests. Remaining room-bound grant lifecycle, friendly transfer picker, sustained playback evidence and immersive controls; return ready after green merge. No real media or deployment.
-    updated: '2026-12-15T05:16:28.714Z'
-    owner: worker
-    claimed_by: holodeck-t028-20261215-82e5a1
-    claimed_at: '2026-12-15T05:14:14.592Z'
+
+      Holodeck PR #25 merged at 6f0cd525aa3ec9a3fec14ea6dbc06be4dbaba044; final head dfed7f579ae7b5334e90f3097fa137ffc5781eab passed all three checks, including two-client Chromium opt-in/seek/end and shared grant membership lifetime tests. Browser shared playback, clock correction, exact live room grant binding and leave/rejoin invalidation on main. Remaining friendly transfer picker, sustained playback evidence and immersive controls; no production deployment or real media access.
+    updated: '2026-12-15T05:24:38.370Z'
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
