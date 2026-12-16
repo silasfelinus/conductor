@@ -198,11 +198,11 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261216T112900Z-holodeck-t010-8cf42e
     claimed_at: '2026-12-16T11:29:00Z'
-    updated: '2026-12-16T11:29:00Z'
+    updated: '2026-12-16T11:33:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -213,6 +213,8 @@ tasks:
       Holodeck branch worker/holodeck-t010-character-d72ca4 at 38d54168 adds shared versioned character/asset rig binding, bounded semantic animation and audio-clock viseme sampling with interruption and stale packet rejection. Three Node 22 strip-types tests passed locally and exact committed source/test blobs match. No real named IDs, rigged meshes, renderer integration, server turn-taking, LLM/speech or deployment claimed. Return ready after green merge for actual asset and runtime integration. Serendipity and Sabrina remain first required characters.
 
       Holodeck PR #45 merged 68fecde4de8aa1900ad1db93c634fce62e2455f9, head 38d54168dbce31002a1ecf95c90710eccc288104, Holodeck CI workflow completed successfully. Initial versioned character rig and audio-clock viseme protocol on main. Actual rig assets, authorized identities, renderer, authoritative turn-taking and speech integration remain; no deployment or live XR evidence.
+
+      Holodeck worker/holodeck-t010-life-turns-8cf42e at 70cb75e4e4faa7984432428b594b8d67bfd79c46 adds server-side explicit addressed turn admission, bounded four-response dual NPC exchange, cancellation, expiry, revision and disconnect handling. Five isolated Node 22 tests using exact roomRole excerpt passed; both committed blobs match tested local files. Not connected to sockets or inference; live authorization, actual rigs and dispatch remain. Partial t-010; return ready after green merge.
 
   - id: t-011
     milestone: m3
@@ -520,7 +522,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261216T113100Z-holodeck-media-9fe21b
     claimed_at: '2026-12-16T11:31:00Z'
@@ -537,7 +539,9 @@ tasks:
       Holodeck worker/holodeck-t027-9d7bc1 50b21b2c53624c5c2f0b0f5855b9cff413926db3 adds parent-scoped paginated folder browsing, account-scoped local volume/mute/shuffle/repeat preferences, continued track paging, queue removal and nonrepeating shuffle cycles. Added catalog and preference tests. Remaining persisted playlists/global settings, metadata tags, in-headset controls, codec fallback and shared ambience; return ready after green merge. No real media or deployment.
 
       Holodeck PR #24 merged at 66fe0a8496160f8f1688636361a5c2cf94a6072a; final head 50b21b2c53624c5c2f0b0f5855b9cff413926db3 passed all three checks. Folder navigation, queue improvements and account-scoped device preferences on main. Metadata, global playlists/settings, immersive controls, codec fallback and shared ambience remain.
-    updated: '2026-12-16T11:31:00Z'
+
+      Holodeck worker/holodeck-t027-music-xr-9fe21b at 32d15259e21d76eb4d52ecb60225ba93155e39f4 adds private music tablet page with existing authorized personal-player play/pause, previous/next, mute, bounded seek and disabled unavailable actions; separate shared media controls and hit-region tests. CI and physical headset evidence pending. Remaining in-headset discovery/queue editing, metadata, global playlist/settings, codec fallback and optional shared ambience; return ready after green merge. No live media, new queue or deployment.
+    updated: '2026-12-16T11:34:00Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
@@ -614,7 +618,7 @@ tasks:
   - id: t-034
     milestone: m8
     title: "Build Cube World arena, game launcher and workout interaction foundation"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261216T113000Z-holodeck-t034-f6c92d
     claimed_at: '2026-12-16T11:30:00Z'
@@ -633,7 +637,9 @@ tasks:
       Holodeck PR #29 merged at c3d8898e1c4c5e1056ab713e946011a0f28a6c17; final head 7e77271187cf4f67115482b5f9b7c0ad4b41998d passed all three checks including Quest emulator practice. Native stationary XR practice on main. Remaining authenticated destination and launcher/comfort polish, actual headset evidence. No deployment.
 
       Owner will physically test the current client when at Ferngrotto; explicit new direction prioritizes Mushroom Throne end-to-end generation. No implementation branch or device test for this claim. Existing native XR practice remains on main.
-    updated: '2026-12-16T11:30:00Z'
+
+      Holodeck worker/holodeck-t034-launcher-f6c92d at 4fe39aefceb1981f12db89b6e146a57fc83b06d8 adds a truthful mode launcher, bounded target-height and reach placement, reduced glow, keyboard aiming and shooting, pause/reset, deterministic comfort tests and browser smoke assertions. Existing stationary Quest trigger/grip remains. Remaining authorized destination binding and physical evidence; other modes stay dependency-gated. CI not yet run; return ready after green merge. No deployment or production writes.
+    updated: '2026-12-16T11:31:00Z'
   - id: t-035
     milestone: m8
     title: "Deliver Cube Carnage blaster combat and wave progression"
@@ -754,7 +760,7 @@ tasks:
   - id: t-044
     milestone: m9
     title: "Audit active Kind Robots surfaces and map spatial destinations"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261216T112945Z-holodeck-universe-t044-7e2a6c91
     claimed_at: '2026-12-16T11:29:45Z'
@@ -767,7 +773,9 @@ tasks:
       Kind Robots branch worker/holodeck-t044-spatial-inventory-f9b7d2 at 55877725df71d07d8d18ca06977e5b7e9dbb28b0 implements source-owned commit-stamped inventory compiler and private admin capture from existing resolved navigation, project pagination, content paths, router records and redirect rules, with source-tab and role/maturity/retirement/drift fixtures integrated into the existing navigation contract. Verified five-file scoped diff and Project schema, and source routes /play/aquarium and /play/memory. CI and actual capture/classification remain; do not close full t-044 on this partial slice. No production data accessed, changed or deployed.
 
       Kind Robots PR #7477 merged at 63e0a57e365113b8f39d7c714518289d71bc6e17; latest head 45088d7b9267920282eb08e45156fd432d47853e has seven completed successful workflows including contract, type, architecture, formatting, layout, schema parity and branch janitor. Source-owned inventory compiler and private capture landed; actual commit-stamped capture and route classification remain. Return ready rather than close. No production data or deployment verified.
-    updated: '2026-12-16T11:29:45Z'
+
+      Kind Robots worker/holodeck-t044-universe-7e2a6c91 at 1dd19c114ac9584bbbe778b256e209d95e9c3d12 adds a private read-only inventory view, identity-change invalidation, source-specific game station grouping, and access fixtures. Six-file scoped diff inspected; CI and real authenticated capture not yet run. After green merge return ready for remaining coverage classification and actual capture. No production mutations.
+    updated: '2026-12-16T11:32:10Z'
 
   - id: t-045
     milestone: m9
