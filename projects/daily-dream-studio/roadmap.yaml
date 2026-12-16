@@ -269,33 +269,18 @@ tasks:
   - id: t-017
     milestone: m2
     title: "Persist programmable recipe presets and multi-preset batch requests"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-014]
-    note: >-
-      Owner clarification 2026-12-14 PT: the animal vampire hunter is one preset, not a
-      special case; provide a menu of programmable reusable presets and allow any number
-      of different preset requests, with typical daily use of 5–10 different presets.
-      Persist named, editable, duplicable, removable recipes with output type/bundle,
-      ordered fixed/random facet/resource slots and literal phrases, default pitch count,
-      optional existing provider/visibility/maturity settings and authorized cover-art
-      references. Seed a useful diverse starter library including the exact anthropomorphic
-      vampire hunter recipe (default five pitches); resolve real facet category/ID
-      references, do not fabricate catalog values. User can author presets using the same
-      general recipe editor; snapshot preset revision and recipe on submission so editing
-      it cannot change queued work. Select many presets and set per-preset number of
-      requests/pitches, with independent rolls and safe direct generation where requested.
-      Reuse existing request queue and idempotency keys; batch orchestration must allow
-      large selections through bounded chunks rather than imposing a user-facing daily
-      selection cap. Existing per-request pitch/output limits and execution capacity are
-      processing constraints, not submission quotas; show fair scheduling and ETA, never
-      silently drop work. Validate preset owner/access, maturity and visibility, duplicate
-      or retry submission, mixed counts, queue ordering and old drafts.
+    note: |-
+      Owner clarification 2026-12-14 PT: the animal vampire hunter is one preset, not a special case; provide a menu of programmable reusable presets and allow any number of different preset requests, with typical daily use of 5–10 different presets. Persist named, editable, duplicable, removable recipes with output type/bundle, ordered fixed/random facet/resource slots and literal phrases, default pitch count, optional existing provider/visibility/maturity settings and authorized cover-art references. Seed a useful diverse starter library including the exact anthropomorphic vampire hunter recipe (default five pitches); resolve real facet category/ID references, do not fabricate catalog values. User can author presets using the same general recipe editor; snapshot preset revision and recipe on submission so editing it cannot change queued work. Select many presets and set per-preset number of requests/pitches, with independent rolls and safe direct generation where requested. Reuse existing request queue and idempotency keys; batch orchestration must allow large selections through bounded chunks rather than imposing a user-facing daily selection cap. Existing per-request pitch/output limits and execution capacity are processing constraints, not submission quotas; show fair scheduling and ETA, never silently drop work. Validate preset owner/access, maturity and visibility, duplicate or retry submission, mixed counts, queue ordering and old drafts.
+
+      Kind Robots worker/daily-dream-studio-t017-6af41cde at 70a558ab79f63c61c4de59e70e5dd05f6cbbab36 implements owner-scoped named revisioned presets, soft archive/duplicate via create, six starter recipes (Fang & Fur resolves real eligible anthropomorphic genre), exact nine rendered cover receipts through existing authorized artwork route, immutable per-preset batch-line snapshots and stable request receipts, ten-request resumable chunks without daily quota, existing queue ETA and Pinia client methods. Additive schema/migration and registered contract test. CI and live DB/API verification pending. Preset gallery/editor wiring t-018; custom arbitrary cover image selection and derivative operations not exposed yet.
     owner: worker
     claimed_by: ddstudio-t017-6af41cde
     claimed_at: '2026-12-16T00:16:32.481Z'
-    updated: '2026-12-16T00:16:32.481Z'
+    updated: '2026-12-16T00:22:14.201Z'
   - id: t-018
     milestone: m3
     title: "Build art-first preset menu and single-screen daily batch console"

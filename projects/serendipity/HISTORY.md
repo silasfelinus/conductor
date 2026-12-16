@@ -194,3 +194,23 @@ Owner direction 2026-12-12 PT: close the development roadmap as ready for human 
 
 2026-12-12 PT: final event was held because active projects must have open tasks. Reconciled lifecycle and task atomically in a PR. Physical criteria are preserved in the checklist and original roadmap history; no actual physical result inferred.
 <!-- note:end t-022 -->
+
+## t-031 — Natural wake-word pauses, microphone selection and command normalization
+
+<!-- note:begin t-031 -->
+Partial browser wake fix on kind_robots worker/serendipity-t031-wake-c31e at 993bf898265f2411737603a9b614ec53d6314546: seven-second one-shot wake follow-up, visible armed label, confidence rejection and clear on playback, pause, lease loss or account reset. Added segmented recognition, expiration and consumption cases to the existing contract tests. Theme grammar, native listener parity, explicit input device selection and physical verification remain; return to ready after merge.
+
+KR #7387 merged ff71a824; green checks. Seven-second wake pause landed. Remaining grammar normalization, native parity, explicit device selection and physical verification.
+
+Partial microphone selection on kind_robots worker/serendipity-t031-mic-d62a at ba6ea1f03c2bc607e620a219d93949e0871848c3: account/browser-scoped device ID, device enumeration after permission and on refresh/devicechange, exact getUserMedia constraint and track verification before recognizer, fail closed rather than fallback, current input label retained, mocked wrong-device regression. No extra permission stream. Theme grammar, native parity and installed device verification remain. Return to ready after green merge.
+
+KR #7391 merged e9ca0714 (squash of head cc54d171) after all exact-head checks passed, by the scheduled Conductor reviewer. Browser microphone selection with an exact device constraint and fail-closed track check has landed. Remaining: theme grammar normalization, native parity and installed physical-device verification (t-030). Partial t-031, back to ready.
+
+Paired partial theme-command fix: serendipity-voice worker/serendipity-t031-theme-b71d at 4c31792b0e793e00da361600c28114365dfce770 anchors explicit theme grammar, consumes grammatical to/as separators, trims terminal speech punctuation and clarifies missing names; Kind Robots worker/serendipity-t031-theme-registry-b71d at 80d184be41e90cb1b793ef7af8c6fa043bf61a9e resolves against registered DaisyUI/shared theme names, preserving exact custom names and recovering legacy prefix errors only when unambiguous. Seventeen extracted pure-function checks passed; full native and application CI and installed verification remain. Return to ready after both merges for remaining native wake parity and physical playtest evidence.
+
+Voice #55 merged 6705f27a (Windows and Linux CI passed), KR #7426 merged 28401613d0538eca1205edb6e6f287b8b2bb3fb8 with exact-head checks green and janitor success. Spoken theme grammar and registered-name resolution landed. Native parity and installed physical-device verification remain.
+
+Native wake parity on serendipity-voice worker/serendipity-t031-native-wake-ac72 at 4c4fa652626a5498d0601ef0abf49bf13ebbe7a1. Existing six-second Windows window aligned to seven-second browser behavior, exact capture-start boundary, unclear/empty finalized utterance consumes old window rather than permitting a later passive command. Existing WinForms status timer now uses typed capture deadline, not receipt time, and rejects stale lease notices. Twelve native synthetic cases added. Full Windows CI and physical commissioning remain. No deployment. Reconcile to done for implemented t-031 scope after green review, with physical verification in t-030.
+
+Voice #56 merged 91de248b1e3185e4cfd4ea35892b72c90bef0afc after exact-head Voice runtime CI (Windows and Ubuntu) and Windows desktop CI all succeeded. Earlier #7387/#7391/#7426 and Voice #55 completed browser segmented wake, explicit microphone selection and theme normalization. Native follow-up timing and one-shot consumption now aligned. Implementation complete; physical-device commissioning remains in t-030.
+<!-- note:end t-031 -->
