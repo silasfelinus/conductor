@@ -19,6 +19,7 @@ notes_from_silas: >-
   Owner follow-up 2026-12-15 PT: deliver Serendipity and Sabrina Casanova as fully rigged,
   animated interactive 3D avatars with real-time speech, lip sync, physical presence and shared
   character/voice identity; integrate the Serendipity video companion work without a second assistant.
+  Owner follow-up 2026-12-15 PT: curate free/acquired packs by sample quality, style fit, reuse, performance and cost; respect licenses independently. Grow an original colorful, accessible, expressive bio-technological Kind Robots asset library. Follow HOUSE-STYLE.md; original procedural starter kit t-043 feeds the representative scene task.
 milestones:
   - id: m1
     title: "FOUNDATION — private shell and engine proof"
@@ -232,10 +233,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: review
-    owner: worker
-    claimed_by: 2026-12-16T014200Z-holodeck-t012-94c18e2b
-    claimed_at: '2026-12-16T01:42:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -283,7 +281,9 @@ tasks:
       Holodeck #39 merged 9a1a4e7e after all three latest-head checks passed at 8e7d130e. Confirmed main contains --source-bundle. Owner's previous invocation ran before merge on 00aef4fd and was rejected by old CLI; rerun after fast-forward. Source inspection only; actual wall bundle metrics, acquired rights, export, validation and GPU benchmarks remain. No deployment or production changes.
 
       Owner's real --source-bundle inspection at main 9a1a4e7e succeeded: medieval wall kit 118730812 bytes, 48 mesh definitions, 20769 definition triangles, three embedded images, one material, no skins or animations. Holodeck worker/holodeck-t012-static-export-94c18e2b at bff0260a adds a single-object, explicit locally reviewed rights/dependency-gated static mesh GLB exporter, fresh isolated registry digest check before asset loading, Unreal 5.7 API integration, bounded post-export metrics and synthetic gate tests. No live engine export, license approval, GPU lease, asset registration or deployment; actual host pilot and validation remain. Return ready after green merge.
-    updated: '2026-12-16T01:44:00Z'
+
+      Holodeck #40 merged 37bc0360 at reviewed head bff0260a after client reconnect browser test timeout rerun passed, bootstrap tests and GitGuardian green. Local isolated one-object static exporter is on main, with explicit pack rights and object dependency audit gates. No real export, rights approval, host validation, GPU scheduling or catalog delivery. Owner requires sample-first curation and strict licensing; original house-style starter kit tracked independently in t-043. Remaining t-012 benchmark/host pilot evidence open.
+    updated: '2026-12-16T02:22:00Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
@@ -346,7 +346,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-014, t-015, t-010]
+    depends_on: [t-014, t-015, t-010, t-043]
     note: >-
       Generate/reuse approved assets for two representative Dream locations, props and character avatars; bake static lighting and collision while preserving editable layers, evaluate humanoid and nonhumanoid rigs, optimize for Quest 2 budgets, animate and verify in both clients; record actual ArtJob receipts and manifests. Catalog-wide batches follow after playtest.
 
@@ -688,3 +688,19 @@ tasks:
     depends_on: [t-039, t-034, t-035, t-037]
     note: >-
       Equip existing Cube World energy blaster and rhythm tools through the common handheld registry. Add an unranked playful rapid-fire toy launcher firing colorful bouncing superballs, plus a separate mode where glowing avatar hands launch stylized magic fireballs at resettable targets using Quest 2 controller gestures/buttons. Original procedural assets and target practice, optional scores, bounded projectile count, lifetime, bounce count, collision workload and particle pooling. No realistic weapon simulation, persistent-room destruction, nonconsensual player targeting or forced locomotion; safe seated/standing reach, configurable haptics and reduced effects, clear pause and exit. Test controller mapping, item switching, target reset, physics bounds, cleanup on room exit/reconnect and desktop practice; preserve separate competitive rulesets and existing ArtQueue capacity. Physical headset evidence tracked in final readiness.
+
+  - id: t-043
+    milestone: m4
+    title: "Build original Kind Robots house-style modular starter kit"
+    status: review
+    owner: worker
+    claimed_by: 2026-12-16T021900Z-holodeck-t043-7af21c
+    claimed_at: '2026-12-16T02:19:00Z'
+    updated: '2026-12-16T02:20:06Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: |-
+      Apply HOUSE-STYLE.md to an independent original procedural wall, portal and terminal family for Nexus Port/Infinite Archive. Deliver reproducible local geometry generation, common dimensions/materials/pivots, explicit provenance and inspection receipts, no third-party inputs. Verify actual geometry metrics and assemble a representative scene; report any absent visual/Quest evidence. Keep files off Git, reuse existing validation and catalog/delivery tasks, and do not authorize external conversion or deployment. Expand remaining families in t-016 as scene needs warrant.
+
+      Conductor #8944 merged 11550dce (18 checks green), house-style guide and starter-kit dependency canonical. Holodeck branch worker/holodeck-t043-house-kit-7af21c at b4daa6a1 generates original CPU-only wall, portal, terminal and instanced assembly GLBs with candidate-only hashes, common style/materials and 3 m pitch. Exact source/test blobs matched local tests (two unittest cases passed); independent trimesh loaded all four with finite nondegenerate faces and matching triangle counts 480/576/672/2208. CI adds Python fixture test. No external assets, no actual Ferngrotto generation, visual/headset review, catalog writes or deployment. Return ready after green merge for host inspection and style review.
