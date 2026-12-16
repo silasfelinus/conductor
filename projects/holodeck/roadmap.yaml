@@ -325,7 +325,10 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261216T235400Z-holodeck-t013-terminal-5c2e9a
+    claimed_at: '2026-12-16T23:54:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -379,7 +382,7 @@ tasks:
       Conductor worker/holodeck-t013-foundry-c8f4b2 at 36c5caed4b23d3f5b5a52fadb02b44df3c935a17 adds opt-in headless Blender static geometry validation, self-contained GLB preflight, immutable source-bound receipts and leased recovery integration, with three synthetic tests. No local Blender/GPU, NAS, token or actual pilot receipt; no production enablement. CI pending. Return ready after green merge for terminal completion and fresh admission.
 
       Conductor PR #8968 merged at 000b3fbc49ad7555aee9f46e014da73cc433faff; head 851faeed00daa394e87fdbfebb3570628476b7ec passed all 21 checks including Python suite and CodeQL. Opt-in trusted Blender static GLB validation (bounded preflight, factory-startup/autoexec-disabled subprocess, source-bound receipt) is on main inside the reserved recovery path. Remaining live Blender and Ferngrotto proof, fuller validation for extended/animated/skinned GLBs, transfer and catalog registration. No live Blender, GPU, NAS or production job claimed.
-    updated: '2026-12-16T11:55:00Z'
+    updated: '2026-12-16T23:54:00Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
