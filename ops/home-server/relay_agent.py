@@ -40,6 +40,8 @@ except ImportError:  # loaded by file path (tests, ad-hoc runs) without this fol
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import relay_fingerprint
 
+from relay_checkpoint_inventory import checkpoint_inventory
+
 KR_BASE_URL = os.environ.get(
     "KR_BASE_URL", "https://kindrobots.org"
 ).rstrip("/")
@@ -500,6 +502,7 @@ def claim_job():
             "agentId": AGENT_ID,
             "agentVersion": RELAY_VERSION,
             "supportsInputImages": True,
+            "checkpointInventory": checkpoint_inventory_for_claim(),
             # kind_robots holds payload.media == "audio" jobs back from any
             # relay that does not say this (music-video/t-020 claim gate).
             "supportsAudio": True,
@@ -754,6 +757,7 @@ _object_info_cache = {"at": 0.0, "data": None}
 # pull a multi-MB response from a ComfyUI that is already the bottleneck; the
 # waiter re-checks the cache after acquiring and usually returns immediately.
 _object_info_lock = threading.Lock()
+_checkpoint_inventory_refresh = {"thread": None, "requested_at": 0.0}
 
 
 def _normalize_asset_name(value):
@@ -825,6 +829,42 @@ def _combo_candidates(definition):
     if opts.get("multiselect") or opts.get("multi_select"):
         return None
     return choices
+
+
+def checkpoint_inventory_for_claim():
+    """Advertise cached filename evidence without blocking the claim loop.
+
+    Do not refresh a stale snapshot's timestamp just because a poll succeeded.
+    Reuse the existing object_info fetch and allow only one async refresh.
+    """
+    if not _object_info_lock.acquire(blocking=False):
+        return None
+    try:
+        sampled_at = _object_info_cache["at"]
+        info = _object_info_cache["data"]
+    finally:
+        _object_info_lock.release()
+
+    now = time.time()
+    if isinstance(info, dict) and 0 <= now - sampled_at <= 900:
+        loader = info.get("CheckpointLoaderSimple")
+        if isinstance(loader, dict):
+            inputs = loader.get("input")
+            if isinstance(inputs, dict):
+                required = inputs.get("required")
+                if isinstance(required, dict):
+                    names = _combo_candidates(required.get("ckpt_name"))
+                    return checkpoint_inventory(names, sampled_at, now)
+        return None
+
+    thread = _checkpoint_inventory_refresh["thread"]
+    if (
+        (thread is None or not thread.is_alive())
+        and now - _checkpoint_inventory_refresh["requested_at"] >= 60
+    ):
+        _checkpoint_inventory_refresh["requested_at"] = now
+        _checkpoint_inventory_refresh["thread"] = warm_object_info_async()
+    return None
 
 
 def _resolve_against_candidates(value, candidates):
@@ -1831,7 +1871,8 @@ def main():
 
     log_build_identity()
     install_shutdown_handler()
-    warm_object_info_async()
+    _checkpoint_inventory_refresh["requested_at"] = time.time()
+    _checkpoint_inventory_refresh["thread"] = warm_object_info_async()
     start_heartbeat_thread()
     log(
         f"agent {AGENT_ID} ({RELAY_VERSION}) polling {KR_BASE_URL} "
