@@ -330,11 +330,11 @@ tasks:
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: ddstudio-t020-run-ledger-20261216-08e91b3c
     claimed_at: '2026-12-16T22:55:00Z'
-    updated: '2026-12-16T22:55:00Z'
+    updated: '2026-12-16T22:58:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -344,6 +344,8 @@ tasks:
       Kind Robots commit 0856d464e06560c90f090e2ecaf84c43a2811b71 adds independent owner-scoped catalog/approved-pitch source resolution, bounded distinct random selections, frozen ordered source IDs and source-content/scope digests, no re-roll on replay, current selection/round and original owner checks, and regression coverage. This is only the source/lineage slice; no new queue, production generation or completed asset claim. Return ready after green merge for execution, persistence, delivery and UI integration.
 
       Kind Robots PR #7498 merged c7c558ed4431e9e4cce06a5763b61114dd455492; all 13 latest-head checks completed green or skipped. Authorized recipe source resolution and lineage landed; persisted execution, generation, gallery delivery and real artifact verification remain. Partial, return ready.
+
+      Kind Robots commit ff67f5a740915ef25983abdd0b0f6ac504acd573 adds additive immutable preparation ledger with owner-keyed idempotency, frozen normalized plan, ordered source receipts and exact profile digests, snapshot integrity check, Family-only prepare/read/cancel, revision CAS and race-safe replay. No dispatch or second worker queue. Contract tests included; actual ingredient roll freezing, source portrait admission and orchestration/real output delivery remain. Schema-affecting additive migration; CI pending.
   - id: t-021
     milestone: m2
     title: "Generate reusable 3D assets from characters, pitches and other resources"
