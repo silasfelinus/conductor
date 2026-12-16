@@ -1433,7 +1433,7 @@ tasks:
   - id: t-075
     milestone: m6
     title: "Gen-2 7-2: Chimney Lantern Chase"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1450,14 +1450,14 @@ tasks:
       2026-12-15 PT (scheduled Conductor agent session 20261215T2250Z-t075-lanterns-v8qmhm): kind_robots#7433 (branch claude/youthful-faraday-v8qmhm, head 2b32eda1, squash auto-merge, merged 2026-12-15T23:12:50Z as c950e7ac) adds the Lanterns Fly Wildwater and Pearl. A Wild Tap on the first chase roof (col 446) sends the roof lanterns up in two rising swarms (new WildwaterDef.lanternsFly; they lift her like spillway sheets and draw as rising paper lanterns). The first swarm carries her to a Wildwater-only perch at row 8. The second carries her to a perch at row 3, level with the flue's capped crown, where the Pearl waits. Real-input witnesses for heroines 0 and 3 in verifyCabinetSavePlumberChimneyChase: the column is plain air before the tap, then tap, both swarm crests, Pearl (5.87 s from the tap), perches retract, and the bell reached ahead of the soot with 0 deaths. The ordinary pilot clear is unchanged (13.37 s, Gear skipped), and the flue Gear slack witnesses are unchanged. Locally 77 of 79 maker-contract scripts passed: Preview needs the missing yaml package, and the long Gears run hit the 20-minute local timeout. Remaining: the connected full-course clear and timing, original flue/soot/lantern art, and device acceptance. Partial; back to ready.
 
       KR 1fc0da7c adds connected map-to-map ordinary-input timing and bell split for two heroines and fixes the missing Maker path trigger for Chimney/Neon tests. Conductor d95dd262 stages five original Krea 2 prompts, reusing shared World 7 art. Partial only: actual CI timing determines pacing correction; art jobs/render review/installation and device acceptance remain. Both PRs must pass applicable checks before merge. Return ready after partial delivery.
-    updated: '2026-12-16T06:44:29.721Z'
-    owner: worker
-    claimed_by: plumber-t075-replay-20261216-9e3ba7
-    claimed_at: '2026-12-16T06:43:03.077Z'
+
+      KR #7456 merged 87d88a0312f32748959f4759810f608b78795a3d; exact head c8d57e71 all 13 checks success or skipped. Connected ordinary-input route clears in 58.75 s for heroines 0 and 3 with no deaths, tide starts at 45.28 s and bell at 53.17 s. Normal exit, next node and persistence verified. Pacing falls materially short of the intended course profile; meaningful route expansion and original art/device acceptance remain. Partial, not done.
+    updated: '2026-12-16T07:11:00Z'
   - id: t-076
     milestone: m6
     title: "Gen-2 7-3: Midnight Plumbing Bazaar"
-    status: ready
+    status: review
+    owner: worker
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1474,11 +1474,15 @@ tasks:
       KR #7448 head 5fcaa2bd adds the three pennant vendors with distinct initial sealed route rooms, power/Gurgle/heart costs, re-entry without double charge, companion waiting, middle-road Gear, and actual controller-input witnesses. Existing drain and ordinary spine retained. Scoped partial only: full room chains, refusal exit routing, Market Folds Up, timing, art/device acceptance remain. Maker and TypeScript CI must pass before merge; return ready afterward.
 
       KR #7448 merged 971f891e; exact head 9edbd7df all 17 checks success or skipped including Maker, TypeScript and Chromium. Vendor costs, initial sealed rooms, middle Gear and companion waiting delivered. Remaining full room chains, refusal/drain integration, Market Folds Up, timing and art/device. Return ready; partial only.
-    updated: '2026-12-16T06:45:39.311Z'
+
+      KR 208e7436 adds a second sealed chamber to each paid road, with roof climb, stair hops and stall hurdles, reversible room portals and distinct exit heights. Extends the real-input vendor witness through all three chains and backtracking without a second charge. Partial: refusal route integration, Market Folds Up/Pearl, connected pacing and art/device evidence remain. Maker CI required; return ready after merge.
+    updated: '2026-12-16T07:34:00Z'
+    claimed_by: 20261216T073100Z-plumber-t076-41be8c
+    claimed_at: '2026-12-16T07:31:00Z'
   - id: t-077
     milestone: m6
     title: "Gen-2 7-h: The Paper Lantern Teahouse"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1493,10 +1497,9 @@ tasks:
       KR #7449 merged 93eb4b3b; exact head 35957b59 all 17 checks success or skipped including Maker, TypeScript and Chromium. Shadow-screen room foundation, checkpoint, garden, Gear and timed final exit delivered. Remaining tea-kettle knights, Shadow Play/Pearl, full pacing and art/device. Return ready; partial only.
 
       KR 013dd2b8 adds two reachable patrol balconies with existing tea-kettle knights, optional token ledges and real-input patrol witnesses alongside the existing connected screen replay. Partial scope only; Shadow Play/Pearl, pacing, art and device acceptance remain. No local execution; Maker CI required.
-    updated: '2026-12-16T06:56:00Z'
-    owner: worker
-    claimed_by: 20261216T065500Z-plumber-t077-c4e9b2
-    claimed_at: '2026-12-16T06:55:00Z'
+
+      Kind Robots #7459 merged fb858b26 after all 15 latest-head checks completed green or skipped. Patrol balconies and actual-input tests landed. Shadow Play/Pearl, pacing, art and device acceptance remain.
+    updated: '2026-12-16T07:28:47.364Z'
   - id: t-078
     milestone: m6
     title: "Gen-2 7-f: Pagoda Keep"
@@ -1540,23 +1543,19 @@ tasks:
   - id: t-080
     milestone: m6
     title: "Gen-2 7-castle: Market Clock Spire"
-    status: ready
+    status: review
     depends_on: [t-002, t-011, t-020]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 7-castle; extend Gen-1 spine 7-4 without confusing it with node ID 7-castle.
-      7-castle Market Clock Spire (castle, Gen-1 7-4, 6 min). Mid: the clock face. Secret: the Gear is on a pendulum. Wildwater, "Hands Move": the clock hands become platforms that turn in real time. Boss The Umbrella Dragon: it snaps its canopy shut right before it dives. In phase two it rains from above. In phase three it fights in the bell cage. Test: the boss.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 7-castle; extend Gen-1 spine 7-4 without confusing it with node ID 7-castle. 7-castle Market Clock Spire (castle, Gen-1 7-4, 6 min). Mid: the clock face. Secret: the Gear is on a pendulum. Wildwater, "Hands Move": the clock hands become platforms that turn in real time. Boss The Umbrella Dragon: it snaps its canopy shut right before it dives. In phase two it rains from above. In phase three it fights in the bell cage. Test: the boss. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-    updated: '''2026-12-11T12:30:00Z'''
+      KR bf0ad3f2 adds the moving pendulum Gear within the existing clock chamber, an additional midcourse checkpoint, and localized controller-input regression in Maker CI. Inherited normal route and boss retained. Partial only: Hands Move/Pearl, Umbrella Dragon phase and finale upgrades, full connected timing, art and devices remain. No local execution claimed; return ready after green merge.
+    updated: '2026-12-16T07:15:00Z'
+    claimed_by: 20261216T071200Z-plumber-t080-9c41ad
+    claimed_at: '2026-12-16T07:12:00Z'
   - id: t-081
     milestone: m6
     title: "Gen-2 Night Market Rooftops: world integration and acceptance"

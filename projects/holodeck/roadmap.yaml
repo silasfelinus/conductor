@@ -291,10 +291,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: review
-    owner: worker
-    claimed_by: 20261216T045519Z-holodeck-t013-51ea90
-    claimed_at: '2026-12-16T04:55:19Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -338,7 +335,9 @@ tasks:
       Conductor #8951 merged 95de3691; all 21 checks passed including full Python suite. Candidate staging integrated with leased runner. Remaining live relay dispatch/recovery, full validation, network delivery and terminal API. No live pilot receipt.
 
       Conductor #8951 merged 95de3691, staging now on main. Branch worker/holodeck-t013-relay-integration-51ea90 at 437bf302 wires opt-in reserved-attempt recovery into main relay scheduling before text or art claims, using exact read-only ArtJob GET, existing OS lease, authenticated reference/renew and staged candidate runner. Three local pytest recovery tests passed with reconstructed GPU lease and mocked runner/transport; new source and test match Git blobs. Transport and main loop regressions added for full CI. No new mesh admission, no terminal completion or reservation release; local candidate remains pending validated delivery. No live API token, inference, NAS or deployment. Return ready after green merge. Original Mushroom Throne 290125 remains pilot.
-    updated: '2026-12-16T04:57:47Z'
+
+      Conductor #8953 merged 38a189da with 22 completed successful checks. Reserved attempt recovery now wired to existing relay loop. Fresh admission, validation, network transfer and terminal completion remain. No actual Mushroom Throne mesh receipt.
+    updated: '2026-12-16T07:11:19Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
@@ -709,8 +708,11 @@ tasks:
   - id: t-043
     milestone: m4
     title: "Build original Kind Robots house-style modular starter kit"
-    status: ready
-    updated: '2026-12-16T04:10:56Z'
+    status: review
+    owner: worker
+    claimed_by: 20261216T071222Z-holodeck-t043-51b7e9
+    claimed_at: '2026-12-16T07:12:22Z'
+    updated: '2026-12-16T07:15:28Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -724,3 +726,5 @@ tasks:
       Holodeck branch worker/holodeck-t043-nexus-kit-c89d71 at f68adaf2 expands original CPU-only kit with floor, junction, window and light modules plus 23-node open-front Nexus Port assembly. All three Python tests passed, exact committed blobs verified; independent trimesh loaded nine GLBs with finite bounds/nondegenerate faces and matching triangle counts. Nexus Port 7680 instance triangles, 241196 bytes. Original asset/assembly digests unchanged. No third-party input or catalog approval; visual/host/physical XR and full production validation remain. Return ready after green merge.
 
       Holodeck #43 merged bcc16cba, all three checks green at 37475de0. Original Nexus Port kit expanded and frame joint depth artifacts corrected after local software preview. Four Python tests pass; 7680 instance triangles, 241192 bytes. Production renderer, host and catalog handoff remain. No actual delivery or deployment.
+
+      Holodeck branch worker/holodeck-t043-organic-51b7e9 at c9a223e2 adds original organic pod-seat and seed-planter modules and separate furnished Nexus Lounge, preserving all nine previous GLB hashes. Five local unittest cases passed; exact committed source/test hashes verified. Independent trimesh loading verified new assets, finite vertices, positive face areas and 13504 instanced triangles in 27-node lounge (459292 bytes). No third-party inputs, actual host execution, production-renderer or headset test, catalog or delivery. Return ready after green merge for production handoff. t-013 merged recovery reconciliation was queued when independent task claimed.
