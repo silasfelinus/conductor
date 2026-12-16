@@ -695,11 +695,8 @@ tasks:
   - id: t-043
     milestone: m4
     title: "Build original Kind Robots house-style modular starter kit"
-    status: review
-    owner: worker
-    claimed_by: 2026-12-16T021900Z-holodeck-t043-7af21c
-    claimed_at: '2026-12-16T02:19:00Z'
-    updated: '2026-12-16T02:20:06Z'
+    status: ready
+    updated: '2026-12-16T03:36:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -707,3 +704,5 @@ tasks:
       Apply HOUSE-STYLE.md to an independent original procedural wall, portal and terminal family for Nexus Port/Infinite Archive. Deliver reproducible local geometry generation, common dimensions/materials/pivots, explicit provenance and inspection receipts, no third-party inputs. Verify actual geometry metrics and assemble a representative scene; report any absent visual/Quest evidence. Keep files off Git, reuse existing validation and catalog/delivery tasks, and do not authorize external conversion or deployment. Expand remaining families in t-016 as scene needs warrant.
 
       Conductor #8944 merged 11550dce (18 checks green), house-style guide and starter-kit dependency canonical. Holodeck branch worker/holodeck-t043-house-kit-7af21c at b4daa6a1 generates original CPU-only wall, portal, terminal and instanced assembly GLBs with candidate-only hashes, common style/materials and 3 m pitch. Exact source/test blobs matched local tests (two unittest cases passed); independent trimesh loaded all four with finite nondegenerate faces and matching triangle counts 480/576/672/2208. CI adds Python fixture test. No external assets, no actual Ferngrotto generation, visual/headset review, catalog writes or deployment. Return ready after green merge for host inspection and style review.
+
+      Holodeck #41 merged 5794bae5 after all three checks at b4daa6a1 passed. Verified original generator blob on main. Concurrent main change #40 had no overlapping files. Remaining visual and host inspection plus representative style refinement; no assets registered or deployed. Return ready for continued original starter-kit verification.
