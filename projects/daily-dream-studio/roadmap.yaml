@@ -300,7 +300,10 @@ tasks:
   - id: t-019
     milestone: m2
     title: "Select and freeze compatible checkpoints per recipe and output"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: ddstudio-t019-review-model-20261216-f3a92de1
+    claimed_at: '2026-12-16T09:00:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017]
@@ -314,7 +317,7 @@ tasks:
       Kind Robots commit 3bf51c988c25021993eb4c70bf5ec885414b60f8 connects explicit recipe default and per-output checkpoint choices to the existing draft/preset/queue paths, immutable batch line model fingerprints, submit-time and queued-edit snapshots, worker revalidation, creation-plan identity and actual named ArtJob graph/provenance. Legacy implicit Krea remains unchanged. Adds scoped paginated composer selectors and contracts for input validation, stored fingerprints, no fallback, and exact graph identity. CI and authenticated live rendering pending. Review-stage per-piece adjustment, non-image profile selection and actual worker availability verification remain; do not close entire task on this slice alone.
 
       PR kind_robots#7463 merged at f67d2d209e577b4f91db79a47de21df898a40c9c. Latest head 66887f605dcfda4e0a21ac30ddf296d51f03786e all eleven premerge workflows green and branch janitor succeeded. Recipe and output checkpoints persist through dispatch; generic queue edit/requeue forbidden for Studio-owned creation jobs; explicit graph fingerprint checked through claim, retry and delivery. Remaining: review-stage per-piece override, typed non-image profiles integrated with recipe chain and actual model availability verification. Return ready; do not close prematurely.
-    updated: '2026-12-16T08:58:36Z'
+    updated: '2026-12-16T09:00:00Z'
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
