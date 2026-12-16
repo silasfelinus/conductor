@@ -535,10 +535,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: review
-    owner: worker
-    claimed_by: 20261216T215400Z-holodeck-media-b9e42f71
-    claimed_at: '2026-12-16T21:54:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -558,7 +555,9 @@ tasks:
       Holodeck PR #49 merged at 28400d692652a7ec2c2abdd1e33c77b7e69132a3; final head 32d15259e21d76eb4d52ecb60225ba93155e39f4 passed bootstrap-tests, client-build (typecheck, build and browser smoke with test-only XR emulator), and GitGuardian. Private tablet music playback controls on main. Remaining discovery/queue editing in XR, metadata, global playlists/settings, codec fallback and optional shared ambience. No live library or physical headset tested or deployment performed.
 
       Holodeck worker/holodeck-t027-xr-discovery-b9e42f71 at 230ded6977a67c5438f247e8867eb21320047a08 adds private headset music library and folder traversal, pagination, track selection, queue and explicit play through the existing authorized personal player, plus stale result invalidation and tablet hit-region tests. CI pending; text search, global named playlists/settings, metadata, codec fallback and room ambience remain. Return ready after merge. No deployment or live library access.
-    updated: '2026-12-16T21:56:00Z'
+
+      Holodeck PR #59 merged ee5690d19e89842d6e4f198ae754cafbde70f3a2; final head 230ded6977a67c5438f247e8867eb21320047a08 passed bootstrap-tests, client-build and GitGuardian. Private XR library/folder browsing, track pagination, explicit play and queueing on main. Remaining text search, named playlists/global settings, metadata, codec fallback and shared ambience. No physical headset, live library or deployment.
+    updated: '2026-12-16T22:19:30Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
@@ -1075,16 +1074,18 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261216T220700Z-holodeck-t069-avatar-b2c91f
     claimed_at: '2026-12-16T22:07:00Z'
-    updated: '2026-12-16T22:07:00Z'
+    updated: '2026-12-16T22:12:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
-    note: >-
+    note: |-
       Audit existing Kind Robots User/profile/avatar/settings fields and authorized APIs first; reuse suitable authority or additive data-preserving schema only as needed. Store one versioned player-owned avatar configuration (approved body/rig, face/hair/skin and proportions as supported, clothing, hands/gloves, equipment and optional per-style outfit preferences), separate from NPC Characters and room state. Stable user identity, ownership, maturity and catalog authorization, revisioned updates, explicit save/reset, cross-device reload and conflict handling; never expose private profile fields through room presence. No forced restyle of body, arbitrary asset paths, real-world biometric inference, new account or production writes. Test two users, stale updates, revoked assets, guests, sign-out and reconnect; provide safe default. Existing source authority remains Kind Robots.
+
+      Kind Robots draft PR #7504 at a5e01fe30861804709787bdff64b7747973a96bf adds separate private user avatar table with additive migration, direct authenticated GET/PUT, safe procedural appearance, revision CAS, reset and guest/credential restrictions. Four isolated tests passed, exact source/test blobs match; existing contract CI includes suite. Partial t-069: actual authorized assets, style outfits, client sync/presence and live integration remain. Promote draft after review is verified; return ready after green merge. No production migration or deployment initiated.
 
   - id: t-070
     milestone: m3
