@@ -1,7 +1,8 @@
 # Kind Robots 3D house style v1
 
 Owner direction, 2026-12-15 PT. Applies to Holodeck's original assets and
-style evaluation; distinct Dream genres remain possible. This is a working
+style evaluation; this is the default friendly biotech manifestation, not a
+constraint on other genres. See [HUB-MANIFESTATIONS.md](HUB-MANIFESTATIONS.md). This is a working
 design guide, not a license grant or approval to publish.
 
 ## North star: friendly biotech futurism
@@ -59,7 +60,7 @@ dimension 0–2, unknown stays unknown:
 | Dimension | 0 | 1 | 2 |
 | --- | --- | --- | --- |
 | Visual quality | broken/generic | usable | distinctive and polished |
-| House fit | clashes | adaptable if allowed | coherent |
+| Intended style fit | clashes with target manifestation | adaptable if allowed | coherent with target manifestation |
 | Reuse | one-off | several scenes | modular family |
 | Technical efficiency | expensive/broken | needs work | fits measured budget |
 | Production cost | disproportionate | manageable | inexpensive |
@@ -115,3 +116,18 @@ subjective review optional unless it gates a concrete authorized next step;
 do not claim visual or headset testing without evidence. See roadmap
 t-012 (benchmark), t-014 (catalog), t-015 (optimization), t-016 (representative
 rooms/characters), t-043 (first original kit).
+
+## Multiple style families (owner follow-up, 2026-12-16 PT)
+
+Evaluate a pack against the intended genre, not only the house default. Tag
+style, mood, suitable room functions, scale, collision/LOD, visual quality,
+modularity, technical cost, independent license-operation evidence and
+provenance. A high-quality cyberpunk or fantasy pack need not resemble the
+biotech house kit to be useful. Keep acquired packs separate from original
+KR outputs and honor all source restrictions. New original model families
+should normally support two or three genuinely different style-specific
+geometries, not just materials, when the use case warrants; do not require
+identical footprints or pivots across unrelated layout manifestations.
+The first hub must prove three independently arranged environments with six
+original generated model pieces each, eighteen distinct delivered outputs.
+See HUB-MANIFESTATIONS.md and roadmap t-064–t-067.
