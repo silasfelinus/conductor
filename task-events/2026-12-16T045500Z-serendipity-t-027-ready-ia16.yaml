@@ -1,0 +1,14 @@
+version: 1
+project: serendipity
+task: t-027
+operation: ready
+updated: '2026-12-16T04:55:00Z'
+note: >-
+  Intent audit 2026-12-16 PT requeue. t-027 has been in review since 2026-12-14T22:36Z
+  with no open PR. Its last recorded slice, branch
+  worker/serendipity-t027-reuse-speech-inventory-b4d2, merged as Conductor #8889 on
+  2026-12-14T23:36:56Z (read-only known-root TTS inventory and duplicate-download refusal).
+  Earlier slices #8870, #8888 and Kind Robots #7358 also merged. Partial only. Still to do,
+  per the note: real host staging and dependency lock, GPU trials with measured cold/warm
+  first audio and full render, relay execution, and durable audio delivery through the
+  ArtJob/media pipeline. Reconcile with t-056's shared voice-stack boundaries (#8950).
