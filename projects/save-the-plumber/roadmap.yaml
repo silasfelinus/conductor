@@ -1535,7 +1535,7 @@ tasks:
   - id: t-077
     milestone: m6
     title: "Gen-2 7-h: The Paper Lantern Teahouse"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1556,10 +1556,10 @@ tasks:
       KR 4dd89780 adds Shadow Play Wildwater in the Moonlit Veranda: three temporary shadow ledges, silhouette rendering with high-contrast fallback, Pearl registration and connected ordinary-input two-heroine replay through the reward and normal exit. Partial: pacing and original art/device evidence remain. No local execution claimed; Maker CI required.
 
       KR #7470 merged bd8a5285a7a2ebbb7f2c67ef3bb607984cef617c; exact head c7b3f2487cdbb384bfb02e94bbed1455b2a7b499 all 16 checks completed success/skipped/neutral. Shadow Play and Pearl connected replay landed. Pacing and art/device acceptance remain; partial only.
-    updated: '2026-12-16T20:45:38Z'
-    owner: worker
-    claimed_by: 20261216T2045Z-t077-pacing-k3q9
-    claimed_at: '2026-12-16T20:45:38Z'
+
+      2026-12-16 PT (scheduled Conductor agent session 20261216T2045Z-t077-pacing-k3q9): Pacing. kind_robots#7493 squash-merged via auto-merge as 0eafbec9b386e9c22e260cd5e105ac1d56f17249 from exact head b0a732e3; 15 checks succeeded (TypeScript, maker-contract incl. Gears, contract shards 1-4, Chromium cabinet, layout/viewport, Prettier) and one skipped. 7-h grows from eight 128-column rooms to twelve 256-column rooms with the sliding screen centred (TEAHOUSE_SCREEN_OFFSET 128), adding Parasol Cloakroom, Ink Brush Study, Lacquer Stair Hall and Incense Loft; the Tea Room checkpoint moves to room 5 of 12. Every room has 6-8 one-tile folding screens across both halves (MazeRoom.hops), each with an optional lacquer token shelf. Patrols, garden, Shadow Cabinet Gear and Shadow Play/Pearl keep their screen-relative layout, now looked up by room name. The kettle whistle scales 540 -> 900 ticks (measured expert crossing 713 ticks, about 3 s slack as before). Real-input connected replay for heroines 0 and 3: 229.8 s (was 101 s), 0 deaths, 52 screen hops, asserting 210-300 s and a tight whistle crossing. Measured first-clear time is that expert replay; the 270 s profile allows slower first clears. Remaining: original Teahouse art and phone/tablet/desktop device acceptance. Partial t-077, back to ready.
+    updated: '2026-12-16T21:20:00Z'
+    owner: null
   - id: t-078
     milestone: m6
     title: "Gen-2 7-f: Pagoda Keep"
