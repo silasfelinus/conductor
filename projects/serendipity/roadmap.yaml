@@ -312,6 +312,11 @@ tasks:
     generated/spoken words, record cold/warm queue, handoff, first-token and speech
     timing. Goal under three seconds to first spoken answer, not a claim of
     measured attainment. Preserve durable jobs and shared GPU safety.
+    Roadmap audit (2026-12-15 PT): Commissioning measure: one trace ID per turn,
+    timestamps for capture end, queue receipt, inference start/first token and first
+    audible sample. Use 20 warm and 5 cold synthetic turns per available route; report
+    median/p95, failures and contention separately. Inspect Chat Friend call receipts
+    alongside Serendipity; do not count a queue acknowledgement as speech.
   note: |-
     Partial implementation: Kind Robots worker/serendipity-t024-telemetry-2af9 at d83f4966c742c20f4cd938481b9847ba12e70a3f adds an authenticated telemetry-only worker operation without releasing live inference leases. Relay heartbeat sender, host diagnostic and latency evidence remain outstanding.
 
@@ -333,6 +338,13 @@ tasks:
     initial HTTP wait; prevent stale speech, duplicate jobs, and microphone
     feedback. Distinguish waiting for GPU, warming, generating and speaking.
     Test cancellation, disconnect, reboot, expiry, backlog and fair recovery.
+    Roadmap audit (2026-12-15 PT): Reuse Chat Friend call lifecycle and turn
+    deduplication in chatFriendCallStore and server/utils/chatFriendCallService.ts, and
+    the existing Serendipity scheduler reservation and reply delivery. Reconcile the
+    call art-hold with the same GPU arbiter; no second pause flag or bypass. Acceptance
+    evidence: one reply per turn, no duplicate mic capture, no new art claim during a
+    reserved call, running art finishes safely, expiry/cancel/disconnect releases and
+    queued art resumes. Verify with automated race tests and a host receipt.
   note: |-
     Partial implementation: voice branch worker/serendipity-t025-reply-receipt-6f3d at 2ef4e06d7fc47b15abcfb4cb80ecd507d2fbca71 adds authenticated origin-scoped reply retrieval, coalesced reads, browser session following and HTTP tests. Dedicated GPU reservation and automatic speech remain outstanding.
 
@@ -401,6 +413,13 @@ tasks:
     layout. Real catalog Character Sabrina Casanova for eligible mature mode, default
     Serendipity otherwise; private mature identity and art never leak on account loss.
     See COMPANION-EXPERIENCE.md for visual acceptance and actual asset provenance.
+    Roadmap audit (2026-12-15 PT): Keep the illustrated Serendipity stage and the Chat
+    Friend dock as presentation surfaces over shared conversation services. Use existing
+    chatFriendCallStore phases and serendipityListenerStore microphone selection;
+    converge chatFriendWakeStore and call capture on the same exclusive lease, including
+    wake-to-call handoff. Verify delivered art URLs and both identities, full catalog,
+    saved voice and token reconnect, and no page overflow at 390/768/1440. Do not build
+    a third chat or wake implementation.
   note: |-
     Kind Robots worker/serendipity-t026-voice-preview-d92b at e86d456c8fa453bcfce4d4e0f5d1acadd135c37a adds safe device voice preview using the existing exclusive relay playback lease, real local voice selection, rate/pitch and cancellation; pure validation tests and source contract assertions. Physical audio, portraits, visual and full conversation integration remain outstanding.
 
@@ -480,6 +499,13 @@ tasks:
     migrations. Support preview, versioning, fallback, rights and private scope.
     Benchmark actual supported audio LoRA training/loading before labeling it
     LoRA; a reference embedding is not a trained adapter.
+    Roadmap audit (2026-12-15 PT): The main branch already has
+    serendipityVoiceProfileStore and /api/serendipity/voice-profiles storage routes;
+    audit those before adding schema. Map Chat Friend Kokoro voice IDs and device
+    fallback into the existing character profile resolver. Verify both sisters retain
+    distinct stable IDs and selected voice across reload and both surfaces. Preserve
+    optional genuine trained adapter work, but never make an unverified LoRA a
+    requirement for basic speech.
   note: |-
     Partial implementation in kind_robots branch worker/serendipity-t028-voice-profile-5a83 at a84242b6ab150d688ac3116993b4bad9807c3db5. Versioned shared voice identity contract, existing radio card adapter, explicit engine and rights validation, refusal of unavailable references and unverified audio adapters, no implicit paid fallback in the new resolver. Storage/API, UI, model verification and actual adapter training remain outstanding.
 
@@ -523,13 +549,8 @@ tasks:
   - t-024
   - t-025
   - t-026
-  - t-027
   - t-028
-  - t-029
   - t-031
-  - t-032
-  - t-033
-  - t-034
   acceptance: >-
     Resolve PM2 inventory and visible Node console defect, preserve seven
     services and repaired resurrection task. Verify reboot recovery, native
@@ -537,6 +558,14 @@ tasks:
     representative mixed art/text/audio workloads, and measured latency
     distributions. Record under-three-second goal versus actual results and
     remaining physical acceptance honestly; do not manufacture pass receipts.
+    Roadmap audit (2026-12-15 PT): Core commissioning is independent of bulk podcast
+    rendering, decorative portrait refresh, media search/playback and experimental Qwen
+    speech. Use the supported local voice and record those separate task outcomes
+    separately. Require 20 warm and 5 cold turns, both identities, native/browser
+    handoff, one deliberate disconnect/reconnect, one safe restart and one mixed
+    workload; publish p50/p95 time to first audible speech, errors, duplicate replies
+    and GPU release. Under 3 seconds is a target, not grounds to fabricate a pass.
+    Record host evidence or explicit unavailable capability.
 
 - id: t-031
   milestone: m10
@@ -587,6 +616,12 @@ tasks:
     backlog missed refreshes. No direct Comfy calls, preemption, paid fallback,
     private transcript leakage into prompts or arbitrary user image URLs.
     Verify exact current character/owner/maturity before display and delivery.
+    Roadmap audit (2026-12-15 PT): Use existing serendipityPortraitPlaybackStore and
+    companion-art endpoint for cached timed/reactive portraits first; use Chat Friend
+    call phase/expression as a shared trigger, not another timer or renderer. Verify one
+    in-flight job maximum, zero automatic jobs while off-screen or call-reserved, stable
+    identity and fallback on failure. Measure actual queue-to-delivery latency on the
+    host before offering automatic generation intervals.
   updated: '2026-12-15T21:36:57.914Z'
   note: |-
     Partial fidelity benchmark: Conductor worker/serendipity-t032-krea-fidelity-e20b at db4f9bc485ba631434f22e06a6f690cf193dad99, four private local Krea2 img2img cells from narrator receipts 83775/290048 and 83774/290047. Controlled pairs at denoise 0.22 and 0.34, same prompt/seed and eight steps per narrator, priority 5, original dimensions and separate maturity ledgers. Existing source-image enqueue path required; no direct Comfy calls, no new runtime generation, no assumed visual verdict. CI, ArtJob receipts, measured processing time, image fidelity and GPU handoff verification remain. Return t-032 to ready after merge.
@@ -616,6 +651,10 @@ tasks:
     permissions at every operation; prompt injection from metadata/files is
     untrusted data, not instructions. Test synthetic fixtures only until host
     provisioning approved. No public or live personal-folder scan.
+    Roadmap audit (2026-12-15 PT): The shared Holodeck media contract is the authority;
+    audit the merged catalog connection before writing any new index. Close on read-only
+    fixture-backed search for allowed roots and at least one denied root/item per
+    supported route; no real personal-folder scan implied.
   updated: '2026-12-16T02:01:51.953Z'
   note: |-
     Partial shared media discovery on kind_robots worker/serendipity-t033-shared-media-c97e at 31ebbc45728f5f507398c63bf04ac7f331cf7504. Explicit typed find media/music/video/images commands and bounded Media panel consume existing Holodeck /media/libraries and /items contract using human JWT to operator-configured HTTPS origin (default disabled). Validate actor/library/kind/revision/opaque IDs, clear stale private results on scope change, no second crawler, raw paths, playback or actual live scan. Added synthetic receipt and intent regression assertions. CI, actual private host provisioning, folder/metadata search, native/leased voice intent, additional formats and playback remain. Return to ready after green merge.
@@ -644,6 +683,11 @@ tasks:
     and phone/tablet/desktop fixture tests, access revocation and account
     change stop playback, safe unsupported-format fallback. No live
     deployment, private file disclosure or redistribution.
+    Roadmap audit (2026-12-15 PT): Deliver a supported media slice incrementally:
+    music/images/video using shared streams first, then comics/documents with
+    format-specific fixture tests. Each supported type must pass play/open, pause/close,
+    account-loss cancellation and denied access. Do not block core conversation
+    commissioning on this optional stage.
 - id: t-035
   milestone: m11
   title: "Integrate existing operational habitats into Serendipity"
@@ -670,42 +714,62 @@ tasks:
 
     Kind Robots #7381 merged at verified green latest head b3519e00; shared Admin Operations habitat panel and compatible legacy route landed. Branch janitor succeeded. Partial: authenticated installed device verification and standalone navigation retirement remain; earlier layout migration deployment not verified.
   updated: '2026-12-15T06:58:51.447Z'
+  acceptance: >-
+    Roadmap audit (2026-12-15 PT): Merged foundation is #7381; installed device/schema
+    verification and legacy navigation retirement remain. Adapter construction may
+    proceed against the merged shared shell now; retain deployment verification here and
+    final m15 integration. Verify authenticated Admin-only access and Family denial,
+    390/768/1440 and installed device evidence before claiming full completion.
 - id: t-036
   milestone: m11
   title: "Persist account-global dashboard preferences"
-  status: waiting
+  status: ready
   passes: 0
   stakes: reversible
-  depends_on: [t-035]
+  depends_on: []
   note: >-
     Reuse established account preference and global-save infrastructure; schema-versioned
     per-device layouts, order, size, visibility, filters and safe nonsecret service configuration;
     distinguish shared defaults and breakpoint overrides. Test reload, cross-device, logout
     isolation and concurrent updates.
+  acceptance: >-
+    Roadmap audit (2026-12-15 PT): Reuse the already merged account layout route/store
+    and per-device compare-and-swap persistence; no second schema. Validate remaining
+    filters/defaults and cross-device/logout behavior against fixtures without requiring
+    a live deployment.
 - id: t-037
   milestone: m11
   title: "Complete ArtQueue operations habitat"
-  status: waiting
+  status: ready
   passes: 0
   stakes: reversible
-  depends_on: [t-035]
+  depends_on: []
   note: >-
     Reuse existing ArtJob/ArtImage contracts: queued/running/completed/failed, active job
     identity/progress where supported, timestamps, elapsed processing time, throughput,
     relay/worker status if available, recent errors and scoped filter/drilldown. Link to full
     queue; only existing authorized per-job actions. No duplicated queue or invented progress.
+  acceptance: >-
+    Roadmap audit (2026-12-15 PT): Against existing shared habitat, verify elapsed
+    processing time is computed from actual start/end, not queue wait; use fixture rows
+    for each state, including absent timestamps. No new ArtQueue.
 - id: t-038
   milestone: m12
   title: "Implement server-side GitHub repository and CI adapter"
-  status: waiting
+  status: ready
   passes: 0
   stakes: reversible
-  depends_on: [t-035]
+  depends_on: []
   note: >-
     Discover existing GitHub integration, use least-privilege server-held app/token and explicit
     repository allowlist configurable by owner; paginate PRs/issues, distinguish
     draft/conflict/pending/failed/ready/unknown with actual latest-head required checks, reviews
     and protections. Rate-limit, cache and surface freshness; no browser credentials.
+  acceptance: >-
+    Roadmap audit (2026-12-15 PT): Start with a read-only adapter contract and
+    fixture-backed current-head status mapping (pending, failed, success, conflict,
+    unknown). Only enable real upstream calls for already-configured allowlisted
+    credentials; do not block fixture work on live credentials.
 - id: t-039
   milestone: m12
   title: "Build GitHub PR habitat and guarded merge submission"
@@ -744,61 +808,81 @@ tasks:
 - id: t-042
   milestone: m13
   title: "Integrate Plex active playback summary"
-  status: waiting
+  status: ready
   passes: 0
   stakes: reversible
-  depends_on: [t-035]
+  depends_on: []
   note: >-
     Read-only server adapter for live session count, unique viewers, stream state and optional
     transcode breakdown; privacy-minimal overview by default, authorized detail,
     stale/offline/unconfigured states. Prefer existing private network or relay; no public
     exposure or credential changes.
+  acceptance: >-
+    Roadmap audit (2026-12-15 PT): Read-only fixture contract: active, idle, stale,
+    unavailable and unauthorized sessions. Actual private host evidence is a separate
+    commissioning receipt; do not infer zero viewers when disconnected.
 - id: t-043
   milestone: m13
   title: "Integrate Sonarr and Radarr queues"
-  status: waiting
+  status: ready
   passes: 0
   stakes: reversible
-  depends_on: [t-035]
+  depends_on: []
   note: >-
     Read-only separate adapters for queue/download items, status, progress, remaining bytes/time
     where returned, stalled/import errors and counts; paginate, normalize without double counting;
     no download or deletion mutations. Bounded server calls and isolated failures.
+  acceptance: >-
+    Roadmap audit (2026-12-15 PT): Independent read-only fixture adapters, at least one
+    queue/error/timeout case per service, with explicit unknown status; no live
+    credentials required to implement.
 - id: t-044
   milestone: m13
   title: "Integrate Kapowarr queue"
-  status: waiting
+  status: ready
   passes: 0
   stakes: reversible
-  depends_on: [t-035]
+  depends_on: []
   note: >-
     Inspect actual fork API and map active/pending/completed or failed downloads as supported;
     reuse private relay pattern and read-only credentials. Distinguish unknown from empty.
     Aggregate media habitat with per-service drilldown.
+  acceptance: >-
+    Roadmap audit (2026-12-15 PT): Use fork API fixtures to validate pagination, counts
+    and unknown/error states. Existing shared habitat is sufficient for implementation;
+    no host provisioning implied.
 - id: t-045
   milestone: m14
   title: "Build personal Kind Robots resolution inbox"
-  status: waiting
+  status: ready
   passes: 0
   stakes: reversible
-  depends_on: [t-035]
+  depends_on: []
   note: >-
     Find actual notification/issue models; show unresolved owner-scoped items, distinguish read
     from resolved, expose supported actions and guided helper to diagnose/delegate using existing
     Todo receipts. No bulk resolution or parallel notification source.
+  acceptance: >-
+    Roadmap audit (2026-12-15 PT): Use the existing notification model and durable Todo
+    route. Demonstrate one authorized resolution/delegation fixture and one denied
+    cross-account request before claiming code complete.
 - id: t-046
   milestone: m14
   title: "Implement audited global override and preset contract"
-  status: waiting
+  status: ready
   passes: 0
   stakes: reversible
-  depends_on: [t-035]
+  depends_on: []
   note: >-
     Design explicit allowlisted typed setting registry and owner-authored presets; separate
     temporary effective override from personal defaults. Server-side Admin and owner
     authorization, target active sessions/site-wide semantics, message, preview, duration/expiry,
     versioned apply/restore, audit and concurrency checks. No arbitrary flags or destructive
     actions; validate with fixture/sandbox, never activate production override during development.
+  acceptance: >-
+    Roadmap audit (2026-12-15 PT): Registry and preview/expiry/restoration tests are
+    independent of installed device commissioning. Keep all broadcast and mutation
+    trials simulated; live activation remains gated.
 - id: t-047
   milestone: m14
   title: "Build God Button habitat and connected-client propagation"
@@ -829,10 +913,10 @@ tasks:
 - id: t-049
   milestone: m13
   title: "Integrate Alexandria host and container health"
-  status: waiting
+  status: ready
   passes: 0
   stakes: reversible
-  depends_on: [t-035]
+  depends_on: []
   note: >-
     Audit existing Alexandria/Unraid monitoring, Netdata or equivalent private read-only
     metrics source and existing Dozzle at logs.acrocatranch.com. Verify installed versions,
@@ -841,6 +925,11 @@ tasks:
     freshness where supported; do not invent unavailable metrics. Keep service failures isolated,
     link to native tools, avoid new installs, exposure, credential changes or Docker socket
     access from the application. Use existing private transport or bounded read-only adapter.
+  acceptance: >-
+    Roadmap audit (2026-12-15 PT): Implement bounded read-only adapter contracts with
+    fixture CPU, memory, disk, container and outage cases. Report unavailable fields
+    rather than filling zeros; installed host and credentials remain distinct from
+    implementation.
 - id: t-050
   milestone: m13
   title: "Surface actionable Alexandria errors and agent fix Todos"
@@ -894,6 +983,13 @@ tasks:
     not claims. Choose measured quality tiers; document inability to coexist
     rather than promise real-time diffusion. No downloads/installations,
     live service changes or paid fallback implied.
+    Roadmap audit (2026-12-15 PT): Benchmark a deterministic cached-frame/viseme
+    baseline first on already available assets. Reuse Chat Friend Kokoro/device speech
+    and the existing Serendipity audio timing route; only compare installed licensed
+    motion engines if available. Record 20 warm and 5 cold turns, p50/p95 first audible
+    speech and frame, sustained fps, audio skew and peak VRAM. Proposed baseline target:
+    24 fps, median absolute skew at most 100 ms and p95 at most 200 ms; document misses
+    and a lower supported tier instead of inventing real-time diffusion.
 - id: t-053
   milestone: m16
   title: Build reusable animated character motion and viseme packs
@@ -923,7 +1019,7 @@ tasks:
   passes: 0
   stakes: reversible
   gate_human: false
-  depends_on: [t-052, t-053]
+  depends_on: [t-025, t-028, t-052, t-053]
   acceptance: >-
     Integrate a private opt-in Video Chat mode in the existing browser/native
     companion stage. Reuse t-025 reservation and t-027/t-028 local speech and
@@ -943,6 +1039,13 @@ tasks:
     versioned audio/viseme timing keyed to actual character and turn identity.
     The 3D client renders locally, sharing the same private speech and character
     contracts rather than requiring a generated video stream for every headset.
+    Roadmap audit (2026-12-15 PT): Use chatFriendCallStore for shared turn/phase
+    lifecycle, chatCallSpeaker for local audio chunks, serendipityReplySpeechStore for
+    relay delivery, and existing character profiles. Extend the same audio timeline with
+    turn-keyed visemes for the illustrated stage and Holodeck, no extra wake listener,
+    speech queue or art-hold. Start with one cached motion loop and actual aligned mouth
+    timing per sister; add other motion states against the same contract. Test
+    interruption, stale turn and maturity/account change.
 - id: t-055
   milestone: m16
   title: Verify dedicated video-chat performance and recovery on Ferngrotto
@@ -961,6 +1064,11 @@ tasks:
     playback and account/maturity isolation. Record measured targets versus
     misses and supported quality tiers, not a hypothetical realtime claim.
     No live deployment or physical-access action without authorization.
+    Roadmap audit (2026-12-15 PT): Verify the baseline tier and every enabled higher
+    tier separately; report both sisters, 20 warm and 5 cold turns, p50/p95 first
+    audible speech, sustained fps, median/p95 audio skew, peak VRAM and release time.
+    Record exact asset/engine revisions and unsupported tiers. Do not treat a fixture,
+    queued animation or rendered clip as real-time performance.
 - id: t-056
   milestone: m10
   title: Reconcile Serendipity voice tasks with the shipped Chat Friend voice stack
