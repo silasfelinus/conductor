@@ -196,11 +196,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: review
-    owner: worker
-    claimed_by: 20261216T082101Z-holodeck-t010-d72ca4
-    claimed_at: '2026-12-16T08:21:01Z'
-    updated: '2026-12-16T08:23:08Z'
+    status: ready
+    updated: '2026-12-16T08:55:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -209,6 +206,8 @@ tasks:
       First named playable NPCs are Serendipity and Sabrina Casanova, resolved to real authorized Kind Robots Character identities and versioned rig manifests, not invented IDs. Implement room-authoritative location, collision-aware walking/turning and navigation, gaze toward addressed speakers, idle/listen/think/speak/gesture states, safe object and room interaction, follow/stop and interruption through validated actions. Replicate bounded semantic animation state and audio-clock timing to XR and flat clients; keep local skeletal rendering independent of GPU inference. Both sisters can interact with people and each other in explicit bounded turn-taking; prevent recursive conversations and accidental ambient commands. No unrestricted LLM control of physics.
 
       Holodeck branch worker/holodeck-t010-character-d72ca4 at 38d54168 adds shared versioned character/asset rig binding, bounded semantic animation and audio-clock viseme sampling with interruption and stale packet rejection. Three Node 22 strip-types tests passed locally and exact committed source/test blobs match. No real named IDs, rigged meshes, renderer integration, server turn-taking, LLM/speech or deployment claimed. Return ready after green merge for actual asset and runtime integration. Serendipity and Sabrina remain first required characters.
+
+      Holodeck PR #45 merged 68fecde4de8aa1900ad1db93c634fce62e2455f9, head 38d54168dbce31002a1ecf95c90710eccc288104, Holodeck CI workflow completed successfully. Initial versioned character rig and audio-clock viseme protocol on main. Actual rig assets, authorized identities, renderer, authoritative turn-taking and speech integration remain; no deployment or live XR evidence.
 
   - id: t-011
     milestone: m3
@@ -736,12 +735,16 @@ tasks:
   - id: t-044
     milestone: m9
     title: "Audit active Kind Robots surfaces and map spatial destinations"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
     note: >-
       Produce commit-stamped inventory from current resolved navigation/active projects/routes and access rules (including aliases/dynamic pages). Map every active user-facing page to room/station/private utility or reasoned exclusion; trace coverage by role, no retired app resurrection. Verify source routes, grouping, missing/added route drift and access/maturity cases with fixtures. Keep actual registry in owning runtime, not a duplicate Conductor sitemap. See SPATIAL-ECOSYSTEM.md.
+    owner: worker
+    claimed_by: 20261216T085501Z-holodeck-t044-f9b7d2
+    claimed_at: '2026-12-16T08:55:01Z'
+    updated: '2026-12-16T08:55:01Z'
 
   - id: t-045
     milestone: m9

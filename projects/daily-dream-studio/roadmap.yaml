@@ -300,10 +300,7 @@ tasks:
   - id: t-019
     milestone: m2
     title: "Select and freeze compatible checkpoints per recipe and output"
-    status: review
-    owner: worker
-    claimed_by: ddstudio-t019-dispatch-20261216-a438d9e1
-    claimed_at: '2026-12-16T06:47:08Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017]
@@ -315,7 +312,9 @@ tasks:
       PR #7455 merged at 0b9dca4e; latest head 7145c755 all nine premerge workflows green and branch janitor passed. Continue request/preset model persistence, frozen server resolution, actual dispatch and selector UI.
 
       Kind Robots commit 3bf51c988c25021993eb4c70bf5ec885414b60f8 connects explicit recipe default and per-output checkpoint choices to the existing draft/preset/queue paths, immutable batch line model fingerprints, submit-time and queued-edit snapshots, worker revalidation, creation-plan identity and actual named ArtJob graph/provenance. Legacy implicit Krea remains unchanged. Adds scoped paginated composer selectors and contracts for input validation, stored fingerprints, no fallback, and exact graph identity. CI and authenticated live rendering pending. Review-stage per-piece adjustment, non-image profile selection and actual worker availability verification remain; do not close entire task on this slice alone.
-    updated: '2026-12-16T06:51:00Z'
+
+      PR kind_robots#7463 merged at f67d2d209e577b4f91db79a47de21df898a40c9c. Latest head 66887f605dcfda4e0a21ac30ddf296d51f03786e all eleven premerge workflows green and branch janitor succeeded. Recipe and output checkpoints persist through dispatch; generic queue edit/requeue forbidden for Studio-owned creation jobs; explicit graph fingerprint checked through claim, retry and delivery. Remaining: review-stage per-piece override, typed non-image profiles integrated with recipe chain and actual model availability verification. Return ready; do not close prematurely.
+    updated: '2026-12-16T08:58:36Z'
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
@@ -412,15 +411,14 @@ tasks:
   - id: t-024
     milestone: m2
     title: "Define typed reusable recipe source, operation and dependency contracts"
-    status: review
-    owner: worker
+    status: done
     claimed_by: ddstudio-t024-typed-contract-20261216-4b93e172
     claimed_at: '2026-12-16T08:18:25Z'
-    updated: '2026-12-16T08:19:00Z'
+    updated: '2026-12-16T08:58:36Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017]
-    note: |-
-      Existing t-020 scope split for parallel implementation, owner direction 2026-12-15 PT: start PRs for independent non-blocked work. Define a versioned declarative typed recipe registry and strict validation for fixed/random/selected catalog sources, selected or multiple approved pitches and prior outputs; ordered ingredients, source count, pitches per source, variants, artifacts, typed generation and transform operations, compatible provider/profile references, optional review checkpoints and dependency/provenance descriptors. Reject cycles, forward or incompatible references, unknown operations, arbitrary code, invalid counts and malformed inputs. Test deterministic validation, dependency ordering and representative character-sheet, 3D and walkable-world plans. Contract only: no new runtime queue, model implementation, production work or claims of rendered artifacts. The existing t-020 retains actual execution, retry/idempotency, ACL/maturity and character-sheet delivery; t-019 remains a prerequisite for those.
+    note: >-
+      Existing t-020 scope split for parallel implementation, owner direction 2026-12-15 PT: start PRs for independent non-blocked work.
 
-      Kind Robots commit cc014aa663634b8939c68d4b7cb6d6c49efcfb72 adds strict versioned recipe-chain source and operation contracts, ordered ingredients, provider/profile references, explicit review selection bounds, typed prior-step dependencies, source lineage and bounded maximum artifact counts. Character sheet, pitch-to-mesh and scene-plan plus mesh examples and rejection cases are registered in existing contract CI. No runtime execution or availability assertion, no new queue or schema. Full tests pending; t-020 remains execution and delivery.
+      Full history: projects/daily-dream-studio/HISTORY.md#t-024

@@ -289,3 +289,13 @@ Kind Robots worker/daily-dream-studio-t017-6af41cde at 70a558ab79f63c61c4de59e70
 
 Kind Robots #7442 merged at f41d32f9; all 14 latest-head premerge workflows and branch janitor passed at 9c61f3d0. Owner-scoped preset persistence, six starter recipes, nine cover receipts, and bounded resumable batch admission are on main. Additive schema; live migration, mixed batch and actual artwork verification remain t-016; gallery and editor wiring t-018.
 <!-- note:end t-017 -->
+
+## t-024 — Define typed reusable recipe source, operation and dependency contracts
+
+<!-- note:begin t-024 -->
+Existing t-020 scope split for parallel implementation, owner direction 2026-12-15 PT: start PRs for independent non-blocked work. Define a versioned declarative typed recipe registry and strict validation for fixed/random/selected catalog sources, selected or multiple approved pitches and prior outputs; ordered ingredients, source count, pitches per source, variants, artifacts, typed generation and transform operations, compatible provider/profile references, optional review checkpoints and dependency/provenance descriptors. Reject cycles, forward or incompatible references, unknown operations, arbitrary code, invalid counts and malformed inputs. Test deterministic validation, dependency ordering and representative character-sheet, 3D and walkable-world plans. Contract only: no new runtime queue, model implementation, production work or claims of rendered artifacts. The existing t-020 retains actual execution, retry/idempotency, ACL/maturity and character-sheet delivery; t-019 remains a prerequisite for those.
+
+Kind Robots commit cc014aa663634b8939c68d4b7cb6d6c49efcfb72 adds strict versioned recipe-chain source and operation contracts, ordered ingredients, provider/profile references, explicit review selection bounds, typed prior-step dependencies, source lineage and bounded maximum artifact counts. Character sheet, pitch-to-mesh and scene-plan plus mesh examples and rejection cases are registered in existing contract CI. No runtime execution or availability assertion, no new queue or schema. Full tests pending; t-020 remains execution and delivery.
+
+PR kind_robots#7474 merged at 52da8927a6f771e89906333bc4743a9d725a3c04. Head c8896c54493d96a2f17f0980f5c889a7c898938d: six premerge workflows completed successfully, including the registered recipe chain contract (49753286658), TypeScript (49753286477), and formatting; Branch janitor 49758213480 succeeded. All structural contract acceptance delivered; runtime execution and live rendering remain t-020/t-021/t-022.
+<!-- note:end t-024 -->
