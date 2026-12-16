@@ -331,11 +331,8 @@ tasks:
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
-    status: review
-    owner: worker
-    claimed_by: ddstudio-t020-sources-20261216-c72f4e9a
-    claimed_at: '2026-12-16T21:34:00Z'
-    updated: '2026-12-16T21:36:00Z'
+    status: ready
+    updated: '2026-12-16T22:32:48.570Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -343,6 +340,8 @@ tasks:
       Checkpoint implementation prerequisite fulfilled by kind_robots #7455, #7463, #7476 and #7481 (all merged with green checks). Owner requests parallel progress. The remaining t-019 live model availability and actual delivery verification stays open and remains required by final t-016; do not bypass runtime capability, ACL, frozen profile or source validation, or admit jobs for unverified capabilities. Implement and integrate the typed recipe registry defined by t-024; preserve the original owner direction: build for arbitrary future creative recipes, not one-off character generation. Define a versioned declarative recipe registry with typed sources (fixed, random eligible, explicitly selected existing catalog resources, selected or multiple approved pitches, and prior recipe outputs), cardinality/quantity, ordered ingredients, typed generation/transform steps, compatible provider/model and parameters, optional review/selection checkpoints, artifact targets and dependency/provenance receipts. No arbitrary user code or shell execution. Distinguish N source items, pitches per source, number of derivative variants, and output assets. Reuse current request queue and canonical TextJobs/ArtJobs; retry per step without duplicate creation, freeze selected inputs, propagate ACL/maturity and support partial batches. Expose reusable operation descriptors so new output types do not require rebuilding the composer. First derivative preset: make X characters into consistent character sheets (turnaround reference views and optional expressions/poses), using existing authorized character portraits/compact prompts, compatible selected checkpoint and existing image-to-image workflow when supported. Attach actual images to character resources/image sets without replacing primary art; distinguish sheets from mere new pitches. Cover the starter preset library and custom editor in tests.
 
       Kind Robots commit 0856d464e06560c90f090e2ecaf84c43a2811b71 adds independent owner-scoped catalog/approved-pitch source resolution, bounded distinct random selections, frozen ordered source IDs and source-content/scope digests, no re-roll on replay, current selection/round and original owner checks, and regression coverage. This is only the source/lineage slice; no new queue, production generation or completed asset claim. Return ready after green merge for execution, persistence, delivery and UI integration.
+
+      Kind Robots PR #7498 merged c7c558ed4431e9e4cce06a5763b61114dd455492; all 13 latest-head checks completed green or skipped. Authorized recipe source resolution and lineage landed; persisted execution, generation, gallery delivery and real artifact verification remain. Partial, return ready.
   - id: t-021
     milestone: m2
     title: "Generate reusable 3D assets from characters, pitches and other resources"
