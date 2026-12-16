@@ -238,3 +238,13 @@ Owner clarification 2026-12-16 PT: an eleven-year-old is a comprehension benchma
 
 Kind Robots #7464 merged as fb9dd45bb41bd9734a81f55ef75cf24041f71d70. All 780 passages and 390 questions received second editorial drafts. Full corpus checked for unique passages, coverage, vocabulary and word budgets; estimated grade 6.2 (not a comprehension test). All 13 non-skipped latest-head CI checks passed. Repeated imagery remains a complete-reading review consideration under t-030, not a new task.
 <!-- note:end t-031 -->
+
+## t-030 — Edit multi-card readings and audit complete readings for voice and specificity
+
+<!-- note:begin t-030 -->
+Edit all eight non-daily position contexts, three/five-card openings and closings, special pairs and energy-pair transitions for every reader. Preserve actual orientation and positional meaning; avoid treating the same stock advice as a past, obstacle and next step. Review a stratified sample of complete one-, three-, and five-card readings for each reader, including upright/reversed/mixed spreads, all suits and major arcana. Test coverage, distinct interpretations, stable draws when switching voices, length, repeated stock clauses, and no predictive medical/legal/financial claims. Keep authored text static. User has requested simplified welcome, retirement of Circle and Journal, direct deck selection, unified Observatory and one reading entrance; retain those changes in device QA.
+
+Kind Robots #7479 merged framing and pair text; #7482 completes eight positional contexts with 468 card/orientation-specific lens phrases, 40 frames, and 6240 distinct composed passages, plus 30 actual-card transition frames. Read 15 complete reconstructed spreads across all five voices and revised daily framing, ambiguous prompts, stiff wording, and generic transitions; see docs/tarot-editorial-review.md. Connector preflight verified the full positional corpus and every ordered pair of distinct cards, both orientations, all six edges and all readers. Latest CI and merge still required before closure. Live device QA remains t-028.
+
+Kind Robots #7482 merged at 5ac2bb0d6db401134118158d249965bb82ead5e3. Latest head ebcecff5 passed all four contract shards, aggregate Contract verifiers, TypeScript, formatting, layout, architecture, schema and security checks; branch janitor passed. The documented 15-reading editorial review and exhaustive static composition coverage complete t-030. Live visual audit remains separate and failed on guest image and navigation checks; no visual completion inferred.
+<!-- note:end t-030 -->
