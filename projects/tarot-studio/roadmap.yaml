@@ -490,11 +490,43 @@ tasks:
 
       Kind Robots PR #7464 now contains all 78 cards across all five readers: 780 upright/reversed interpretations, 390 questions, 30 daily framing passages. Completed the remaining ten Breezes and thirteen Cogs in this session (230 passages, 115 questions). New passages passed word-count, vocabulary, question punctuation and within-batch uniqueness checks. Merged current main into the branch, preserving the existing shared regression verifier and adding only the editorial test import. Latest-head full CI still required; keep t-030 waiting until the full-deck pass merges.
 
+  - id: t-031
+    milestone: m3
+    title: 'Second literary pass: accessible language, wit and depth for all ages'
+    status: waiting
+    depends_on: t-029
+    passes: 0
+    stakes: reversible
+    playtest_iteration: true
+    note: >-
+      Owner clarification 2026-12-16 PT: an eleven-year-old is a comprehension
+      benchmark, not the target market. Write for a broad audience, including
+      adults, without a separate childish voice or artificial school references.
+      Aim for surprising insight and imaginative invitations, playful tenderness
+      and absurdity, dry intellectual wit and rhythmic accessible language.
+      Preserve original oracle identities and avoid imitation of named authors.
+      Audit all 780 interpretations and 390 questions, editing where needed:
+      replace unnecessary managerial, clinical and abstract vocabulary, vary
+      sentence rhythm and structure, preserve card-specific meaning and actual
+      reversal, and favor memorable images over repeated commands. Not every
+      reading needs a task; reflection, permission, humor and delight count.
+      Use the card artwork or symbolism as a source of imagery where useful.
+      Accessibility is not a rigid grade-level score; read aloud, explain the
+      meaning in plain language, and ask whether adults still find layers of
+      insight. Keep mature themes understandable without making predictions,
+      prescribing major life decisions, or shaming readers. Ensure sensitive
+      advice respects reader agency and offers trusted support where relevant.
+      Use stratified human-style editorial review of every oracle, suit and
+      orientation plus corpus checks for repeated phrases, readability and
+      exact coverage. Record examples and limits of automated checks. Preserve
+      deterministic draws and existing decks, and do not mark literary quality
+      complete solely because structural tests pass.
+
   - id: t-030
     milestone: m3
     title: 'Edit multi-card readings and audit complete readings for voice and specificity'
     status: waiting
-    depends_on: t-029
+    depends_on: t-031
     passes: 0
     stakes: reversible
     playtest_iteration: true
