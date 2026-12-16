@@ -23,6 +23,7 @@ notes_from_silas: >-
   Owner follow-up 2026-12-16 PT: manifest every active Kind Robots front-end page as an authorized room or sensible grouped station; create Kind Arcade, Kind Tarot and custom game rooms, initially functional screen/table play, then native VR cards/boards and embodied source-authoritative gameplay beats. Prioritize Space Couch. See SPATIAL-ECOSYSTEM.md and m9/t-044–t-057.
   Owner follow-up 2026-12-16 PT: also include distinct Art Studio, Hybridizer, Cthulhuquarium, The Ruler Is Hooked, Crystal Street and Memory Dungeon rooms. See t-058–t-063; each must have functional authorized source interaction and meaningful native spatial adaptation.
   Owner follow-up 2026-12-16 PT: selectable full spatial manifestations, independent layouts and architecture, not recolors. Three first-hub interpretations with six genuinely distinct original KR 3D generated pieces each (18 total minimum), reusable semantic capabilities, safe switching, and two or three style variants for new original model families where appropriate. See HUB-MANIFESTATIONS.md and t-064–t-067.
+  Owner follow-up 2026-12-16 PT: modular functional implements across style kits; mandatory large viewing/game/navigation screen and mirror/avatar station in every hub; style-specific tablet, suit and hands/gloves; globally user-linked avatar configuration editable via website or VR, preserved across styles. See t-068–t-070 and HUB-MANIFESTATIONS.md.
 milestones:
   - id: m1
     title: "FOUNDATION — private shell and engine proof"
@@ -949,6 +950,8 @@ tasks:
     note: >-
       Implement versioned room manifestation IDs/revisions, independent layout, architecture, approved asset refs, transforms, lights/ambient audio, collision/nav geometry and semantic capability anchors, including safe spawn/fallback and private preference versus shared instance authority. Preserve logical room/destination identity, source rules/saves and permission checks; no cross-manifestation coordinate assumptions or personal collision divergence inside one shared instance. Validate fixtures with dissimilar floor plans, missing/duplicate anchors, unsafe spawn, invalid assets, version conflicts and migration/reconnect. No new authority.
 
+      Owner follow-up: typed reusable capability modules, instance-specific bindings and declared style-kit slots; every hub requires a large screen, avatar mirror/editor access, travel, workstation and tablet. Keep screen/media/session semantics and equipment input contracts independent of style geometry. Coordinate t-068–t-070 without duplicating authority.
+
   - id: t-065
     milestone: m4
     title: "Generate eighteen original style-specific Nexus Port model pieces"
@@ -958,6 +961,8 @@ tasks:
     depends_on: [t-013, t-014, t-015]
     note: >-
       Use existing KR ArtJob/ComfyUI/Blender/catalog delivery path to generate six distinct original models for each of three first-hub manifestations (18 minimum); choose independently shaped genre-specific equivalents for arrival/gateway, workstation, seating, architecture, focal object and exhibition/display. Original geometry/reference provenance, separate validated asset IDs/revisions, actual ArtJob receipts and delivered catalog bytes, measured budgets, visual review evidence. Recolors, repeated geometry, procedural placeholders and licensed-pack substitutes do not count toward the eighteen; use procedural or rights-cleared pack assets as supplemental dressing. Support two or three distinct style variants for new original asset families where appropriate; retain single-style exception with documented reason. No duplicate queue or unlicensed AI references.
+
+      Owner follow-up: retain six distinct original generated pieces per style minimum; include a large-screen functional model in each kit, which may fulfill exhibition/display. Tablet, suit and hand/glove meshes are additional required style-kit deliverables in t-068; avoid double-counting the eighteen.
 
   - id: t-066
     milestone: m5
@@ -969,12 +974,46 @@ tasks:
     note: >-
       Design and author three distinct Nexus Port layouts using semantic capability anchors: Storybook Cottage (woodland cartoon hut, winding rooms, fireplace/worktable), Kind Robots Nexus (open friendly biotech transit rotunda, organic pods) and Cyberpunk Operations (rainy high-rise with wraparound monitor desk and split-level lounge). Layouts may differ in footprint, room count, verticality, furniture placement and interactions, with accessible equivalents for every required capability. Build separate reproducible scene/layout definitions using placeholder asset slots only until t-065 delivery, collision/nav and safe spawn plans, light/ambient profiles and desktop/XR affordances. Use original house style as one option, not universal constraint. Verify distinct arrangements and full anchor coverage in fixtures; no claim of generated assets or completed runtime.
 
+      Owner follow-up: every layout must provide a comfortably reachable large viewing/game/navigation screen with a seating area and avatar mirror/editor station, plus accessible tablet and equipment affordances. Different placements, geometry and viewing distances per layout; no forced shared viewing.
+
   - id: t-067
     milestone: m5
     title: "Integrate easy manifestation switching and prove the complete three-hub demo"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-064, t-065, t-066, t-007]
+    depends_on: [t-064, t-065, t-066, t-007, t-068, t-069, t-070, t-029, t-045, t-039]
     note: >-
       Wire real delivered assets and independently authored layouts into the existing room runtime; provide simple in-world and flat style selection, remembered preference and preview, safe transition/rollback, authorization and shared participant coordination. Private variant selection enters an appropriately isolated instance when layouts differ; shared style changes require room authority and coordinated safe anchor remapping, never render conflicting collisions in one shared instance. Preserve identity, destinations, source game state, progress and authorized interactions. Verify all 18 distinct generated outputs loaded across three materially different layouts; test each common capability, switch A/B/C/back, stale revision, denied asset, failed load, reconnect, multiuser, reach, collisions, performance and simulated Quest 2/desktop; label actual headset evidence separately. Include demo in representative t-023 readiness, no deployment.
+
+      Owner follow-up: demonstrate all required modules in all three styles, including screen video/random artwork/navigation/actual supported gameplay, tablet, themed outfit/gloves and mirror/avatar editor. Switch without losing account avatar, user preferences, media consent, source state or accessibility. Validate a fourth synthetic style kit via data registration rather than a new engine.
+
+  - id: t-068
+    milestone: m4
+    title: "Build reusable style-kit equipment and functional asset bindings"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-007]
+    note: >-
+      Define versioned data-only style-kit manifest for materials, architectural families, functional implements, large screen mount and aspect/interaction surface, tablet shell, outfit/suit and left/right hand/glove visuals, mirror and safe fallback. Reuse toolkit and pose interfaces, not a separate input stack. Begin with original lightweight fixtures; deliver three coherent style equipment sets with approved real assets, fit/rig/handedness/grip alignment, readability and performance evidence before closure. Reuse t-065 generation and existing catalog/validation pipeline; do not count equipment fixtures as generated hub pieces. Prove registration of another style without new media or avatar code. No arbitrary code/assets or permissions in manifest.
+
+  - id: t-069
+    milestone: m3
+    title: "Implement globally user-linked player avatar and wardrobe persistence"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001, t-008]
+    note: >-
+      Audit existing Kind Robots User/profile/avatar/settings fields and authorized APIs first; reuse suitable authority or additive data-preserving schema only as needed. Store one versioned player-owned avatar configuration (approved body/rig, face/hair/skin and proportions as supported, clothing, hands/gloves, equipment and optional per-style outfit preferences), separate from NPC Characters and room state. Stable user identity, ownership, maturity and catalog authorization, revisioned updates, explicit save/reset, cross-device reload and conflict handling; never expose private profile fields through room presence. No forced restyle of body, arbitrary asset paths, real-world biometric inference, new account or production writes. Test two users, stale updates, revoked assets, guests, sign-out and reconnect; provide safe default. Existing source authority remains Kind Robots.
+
+  - id: t-070
+    milestone: m3
+    title: "Deliver website and immersive avatar maker with live mirror"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-069, t-068, t-007, t-039]
+    note: >-
+      Create discoverable account-linked website avatar editor and in-world mirror/dressing station in each hub; shared profile API, preview body/head/hands and clothing, inspect rotation/full-body view, customize supported appearance, equipment and style outfit, save/cancel/reset and reload across clients. Mirror uses local rendered avatar and tracked head/hand pose with bounded render budget and no camera/video capture; desktop preview equivalent, touch/controller accessibility, seated/standing calibration and private customization. Apply authorized sanitized appearance to other players and keep identity stable across styles. Verify website-to-VR and VR-to-website save/reload, style switching, outfit fit, missing/revoked assets, guest isolation, two-user presence and Quest emulator performance. Physical evidence distinct. No deployment.
