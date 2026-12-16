@@ -260,3 +260,7 @@ Verify both Quest 2 and flat targets, measured comfort/frame and memory
 budgets, speech latency/skew, GPU release and mixed workload recovery. A
 static 3D mesh or talking portrait alone cannot satisfy the rigged avatar
 requirement. No live deployment or personal data disclosure implied.
+
+## Owner expansion (2026-12-16 PT): Kind Robots as a spatial world
+
+Every active front-end experience gets an authorized room or grouped station, including Kind Arcade, Kind Tarot and distinct board/card-game rooms. Start with actual interactive screen/table sessions, then native VR input and embodied source-authoritative gameplay. Space Couch is the priority pilot; preserve all existing game identities, state, privacy and rules. See [SPATIAL-ECOSYSTEM.md](SPATIAL-ECOSYSTEM.md) for route coverage, first-wave designs, adapter boundaries and acceptance; m9/t-044–t-057 track implementation. The original representative playtest remains a useful earlier slice, not expanded-project completion.
