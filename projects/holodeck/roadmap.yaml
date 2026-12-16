@@ -16,6 +16,9 @@ notes_from_silas: >-
   Kind Robots retains Admin and integration APIs. Existing Unreal assets available. Add general 3D asset
   generation, Admin management and existing ArtJob queue integration; assets offline in Kind Robots
   folder. 2026-12-14 expansion: shared Dream universe, authorized Dream-to-Dream travel, persistent named room variants, immediate voice/typed procedural edits, and visual asset resolution menu (approved catalog, license-cleared free import, local generation). Reuse Serendipity, Dream Studio, existing voice and job infrastructure; representative rooms and avatars first, catalog-wide batching later. No priority elevation requested. See DESIGN-BRIEF.md.
+  Owner follow-up 2026-12-15 PT: deliver Serendipity and Sabrina Casanova as fully rigged,
+  animated interactive 3D avatars with real-time speech, lip sync, physical presence and shared
+  character/voice identity; integrate the Serendipity video companion work without a second assistant.
 milestones:
   - id: m1
     title: "FOUNDATION — private shell and engine proof"
@@ -192,6 +195,19 @@ tasks:
     depends_on: [t-008, t-001]
     note: >-
       Bind existing character identities, lore and authorized assets to embodied NPCs; animate idle/talk, gaze and reusable rig/viseme paths, avoid invented canon; support text interaction and multiple clients.
+
+      First named playable NPCs are Serendipity and Sabrina Casanova, resolved
+      to real authorized Kind Robots Character identities and versioned rig
+      manifests, not invented IDs. Implement room-authoritative location,
+      collision-aware walking/turning and navigation, gaze toward addressed
+      speakers, idle/listen/think/speak/gesture states, safe object and room
+      interaction, follow/stop and interruption through validated actions.
+      Replicate bounded semantic animation state and audio-clock timing to
+      XR and flat clients; keep local skeletal rendering independent of GPU
+      inference. Both sisters can interact with people and each other in
+      explicit bounded turn-taking; prevent recursive conversations and
+      accidental ambient commands. No unrestricted LLM control of physics.
+
   - id: t-011
     milestone: m3
     title: "Integrate local LLM and speech pipeline"
@@ -201,6 +217,18 @@ tasks:
     depends_on: [t-009, t-010]
     note: >-
       Reuse existing Serendipity addressed speech, local text/chat and STT/TTS/character voice presets where feasible; scoped context and speaker identity, explicit addressing, stream replies, subtitles and synchronized audio/visemes, cancellation and GPU scheduling; no paid or implicit cloud fallback.
+
+      For both sisters, share Serendipity t-025/t-027/t-028 and m16
+      t-052–t-055 speech/timing contracts, character voice and persona rather
+      than duplicate bots or queues. Stream private spatial speech and timed
+      viseme/gesture cues against a common turn/audio clock, with captions,
+      interruption, cancellation, recipient authorization and reconnect.
+      Support direct typed/voice conversation with either sister, optional
+      bounded sister-to-sister exchanges, and explicitly addressed room
+      actions. Preserve mic ownership and shared GPU arbitration. Deny
+      unauthorized mature participants at room/asset/audio boundaries; no
+      raw conversation retention, disclosure, or autonomous loops.
+
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
@@ -317,6 +345,21 @@ tasks:
     depends_on: [t-014, t-015, t-010]
     note: >-
       Generate/reuse approved assets for two representative Dream locations, props and character avatars; bake static lighting and collision while preserving editable layers, evaluate humanoid and nonhumanoid rigs, optimize for Quest 2 budgets, animate and verify in both clients; record actual ArtJob receipts and manifests. Catalog-wide batches follow after playtest.
+
+      Required representative humanoids are the actual Serendipity and
+      Sabrina Casanova, each with reviewed canonical full-body/multiview
+      references, skinned humanoid skeleton, face/jaw/eye and viseme morphs,
+      expressive gestures, idle, walk/turn, listen, think and talk animations,
+      retargetable clips, collision/nav representation and Quest 2 LODs.
+      Preserve distinctive hairstyles, body shapes, outfits and character
+      provenance. Use the existing ComfyUI/ArtJob-to-Blender pipeline and
+      validated portable GLB, stored in the authorized Alexandria asset
+      catalog, not Git. Verify rig deformation, animation transitions,
+      mouth mapping, scale, materials, delivery and authorized runtime
+      loading. A generated static mesh alone is not acceptance. Reuse the
+      portable motion and timing assets with Serendipity t-053/t-054; keep
+      existing representative scene/prop and nonhumanoid scope.
+
   - id: t-017
     milestone: m5
     title: "Create authored world scenes and tableau editor"
@@ -380,6 +423,17 @@ tasks:
     depends_on: [t-021, t-016, t-012, t-025, t-031, t-038, t-039, t-040, t-041, t-042]
     note: >-
       Desktop/mobile browser and XR emulator tests, multiplayer soak, Quest 2 frame and memory budgets, mixed LLM/art/3D load and degradation; physical two-headset testing if available, otherwise explicit checklist and evidence gap. Final readiness retains actual t-012 benchmark evidence; do not equate implementation with measured performance.
+
+      Verify actual two-sister embodiment: simultaneous authorized
+      participants on desktop and XR, movement, gaze, gestures, lip sync
+      against actual spatial audio, two-way and bounded NPC-to-NPC turns,
+      interruptions, reconnect and no mature data leakage. Measure
+      client frame time, audio skew, first speech latency and host GPU
+      handback alongside existing ComfyUI jobs; target headset-native
+      refresh at a verified comfort tier, not a universal FPS claim.
+      Coordinate evidence with Serendipity t-055; distinguish synthetic
+      XR tests from real Quest 2 observations.
+
   - id: t-024
     milestone: m6
     title: "Prepare private Holodeck playtest handoff"
@@ -389,6 +443,15 @@ tasks:
     depends_on: [t-022, t-023]
     note: >-
       Document setup, service startup/recovery, secure LAN access, authorized asset paths, user instructions and two Quest 2 plus desktop scenario with two Dream destinations, save/load/restore, instant sky or moon edit and menu-driven asynchronous asset request; automated end-to-end receipts and known limitations. No publication, live deployment or nonblocking human verdict task.
+
+      Include a private scenario meeting and speaking with both fully
+      rigged sisters, walking with a companion, requesting a validated
+      room interaction, seeing synchronized expressions and lip movement
+      on multiple clients, switching speakers and stopping/rejoining.
+      Sabrina's scenario requires an authorized mature room and participants.
+      Report actual asset/voice/turn receipts and physical evidence gaps,
+      not a placeholder character or silent model as completion.
+
   - id: t-025
     milestone: m1
     title: "Integrate and validate Eidoverse as a replaceable world runtime"
