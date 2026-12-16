@@ -207,7 +207,10 @@ def test_jiwoo_pins_reviewed_idle_and_trimmed_jump(tmp_path):
     write_heroine_sources(tmp_path, "jiwoo")
     manifest = exporter.export(tmp_path, tmp_path / "out", heroine="jiwoo")
     assert manifest["asset"] == "jiwoo-motion.webp"
-    assert list(manifest["clips"]) == ["idle", "jump"]
+    assert list(manifest["clips"]) == ["idle", "jump", "landing"]
+    # Landing 290249 is kept whole; rejected skid 290250 and hurt 290251 are absent.
+    assert manifest["clips"]["landing"]["sourceImageIds"] == [290249]
+    assert "sourceFrames" not in manifest["clips"]["landing"]
     assert manifest["clips"]["idle"]["sourceImageIds"] == [290098]
     jump = manifest["clips"]["jump"]
     # 290099 (MOTION-1) was rejected; the MOTION-2 seed 290183 is trimmed.
@@ -215,3 +218,12 @@ def test_jiwoo_pins_reviewed_idle_and_trimmed_jump(tmp_path):
     assert jump["sourceFrames"] == {"290183": [[0, 1], [6, 16]]}
     assert jump["count"] == round(13 * 63 * 16 / 1000)
     assert jump["loop"] is False
+
+
+def test_odette_pins_only_reviewed_idle(tmp_path):
+    write_heroine_sources(tmp_path, "odette")
+    manifest = exporter.export(tmp_path, tmp_path / "out", heroine="odette")
+    assert manifest["asset"] == "odette-motion.webp"
+    assert list(manifest["clips"]) == ["idle"]
+    assert manifest["clips"]["idle"]["sourceImageIds"] == [290252]
+    assert manifest["clips"]["idle"]["loop"] is True

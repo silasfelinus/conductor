@@ -1,0 +1,173 @@
+# Save the Plumber, t-025 (2026-12-16 PT): Odette motion retries.
+# The 2026-12-16 21:50Z frame review kept only idle 290252 from GEN2-ODETTE-MOTION-1/-2. Rejected: jump 290253
+# (ghosted, ends in a walk), landing 290254 (ghosted, wrench turns white), skid 290255 (turns front-on into a cheer),
+# hurt 290248 (ghosted), climb-b 290257 (ghosted); climb-a 290256 turns toward the viewer at the end. Same keepers;
+# prompts lock the profile, name the steel-grey wrench and keep the outfit opaque, and the lane negative adds
+# ghosting/double-exposure/turn terms. Runs are not retried here (see the review notes on 290243/290244/290246).
+# Private motion sources only; not an atlas or delivered animation. 10 cells. auto_submit: true.
+# Next: frame review, trims and pins in scripts/export_plumber_pip_atlas.py (--heroine odette).
+round: save-the-plumber-gen2-odette-motion-3
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, turning toward the viewer, facing the camera, front
+    view, morphing, ghosting, double exposure, transparent body, faded limbs, motion blur, face drift, off-model hair,
+    outfit change, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo, 3d render,
+    blur, background scenery, heavy shadow, cropping
+subjects:
+- key: gen2-odette-motion-jump-2a
+  entity: heroine-animation
+  title: Odette airborne rise to fall (seed a)
+  size: 640x640
+  seed: 84324
+  source_image_id: 289995
+  last_image_id: 289996
+  duration: 1
+  loop: false
+  prompt_prose: Odette in exact right-facing side view rises from a heel-tucked hop with one fist raised, then stretches
+    both legs down with one green sneaker toe pointing at the ground while her cardigan flares and one hand steadies her
+    round glasses. She stays in the air the whole time and does not walk or step. Her silver-grey locs bun, round gold-rimmed
+    glasses, brass goggles, plum knitted cardigan, denim overalls with a steel-grey wrench on the bib, mustard scarf and
+    green sneakers stay exactly the same and fully opaque. Her whole body is visible against a fixed pure white background.
+- key: gen2-odette-motion-jump-2b
+  entity: heroine-animation
+  title: Odette airborne rise to fall (seed b)
+  size: 640x640
+  seed: 84325
+  source_image_id: 289995
+  last_image_id: 289996
+  duration: 1
+  loop: false
+  prompt_prose: Odette in exact right-facing side view rises from a heel-tucked hop with one fist raised, then stretches
+    both legs down with one green sneaker toe pointing at the ground while her cardigan flares and one hand steadies her
+    round glasses. She stays in the air the whole time and does not walk or step. Her silver-grey locs bun, round gold-rimmed
+    glasses, brass goggles, plum knitted cardigan, denim overalls with a steel-grey wrench on the bib, mustard scarf and
+    green sneakers stay exactly the same and fully opaque. Her whole body is visible against a fixed pure white background.
+- key: gen2-odette-motion-landing-2
+  entity: heroine-animation
+  title: Odette landing recovery to idle
+  size: 640x640
+  seed: 84326
+  source_image_id: 289996
+  last_image_id: 289992
+  duration: 1
+  loop: false
+  prompt_prose: Odette comes down in exact side profile facing right; both green sneakers meet one flat ground line and
+    her knees bend softly before she stands tall and rests one hand on her hip. Her silver-grey locs bun, round gold-rimmed
+    glasses, brass goggles, plum knitted cardigan, denim overalls with a steel-grey wrench on the bib, mustard scarf and
+    green sneakers stay exactly the same and fully opaque. Plain white background, full character in view, stationary
+    camera.
+- key: gen2-odette-motion-skid-2a
+  entity: heroine-animation
+  title: Odette skid, profile-locked (seed a)
+  size: 640x640
+  seed: 84327
+  source_image_id: 289993
+  last_image_id: 289997
+  duration: 1
+  loop: false
+  prompt_prose: Odette runs toward the right in exact side profile on a flat white background and brakes hard. She stays
+    in profile facing right the whole time and never turns toward the viewer or raises her arms overhead. Her torso tips
+    back, both knees bend, both green sneaker soles plant flat ahead of her, her arms spread low for balance and a trail
+    of tan dust kicks up at her feet. Her silver-grey locs bun, round gold-rimmed glasses, brass goggles, plum knitted
+    cardigan, denim overalls with a steel-grey wrench on the bib, mustard scarf and green sneakers stay exactly the same
+    and fully opaque. Camera and white background do not move.
+- key: gen2-odette-motion-skid-2b
+  entity: heroine-animation
+  title: Odette skid, profile-locked (seed b)
+  size: 640x640
+  seed: 84328
+  source_image_id: 289993
+  last_image_id: 289997
+  duration: 1
+  loop: false
+  prompt_prose: Odette runs toward the right in exact side profile on a flat white background and brakes hard. She stays
+    in profile facing right the whole time and never turns toward the viewer or raises her arms overhead. Her torso tips
+    back, both knees bend, both green sneaker soles plant flat ahead of her, her arms spread low for balance and a trail
+    of tan dust kicks up at her feet. Her silver-grey locs bun, round gold-rimmed glasses, brass goggles, plum knitted
+    cardigan, denim overalls with a steel-grey wrench on the bib, mustard scarf and green sneakers stay exactly the same
+    and fully opaque. Camera and white background do not move.
+- key: gen2-odette-motion-hurt-2a
+  entity: heroine-animation
+  title: Odette hurt, immediate flinch (seed a)
+  size: 640x640
+  seed: 84329
+  source_image_id: 289992
+  last_image_id: 290228
+  duration: 1
+  loop: false
+  prompt_prose: Odette stands facing right in exact side profile on a flat white background and is bumped hard from the
+    front. Straight away she flinches backward, both arms fly up, her sneakers lift off the ground and she tips into a
+    dazed backward tumble with her mouth open, while a ring of tiny yellow cartoon stars appears around her head. Her
+    silver-grey locs bun, round gold-rimmed glasses, brass goggles, plum knitted cardigan, denim overalls with a steel-grey
+    wrench on the bib, mustard scarf and green sneakers stay exactly the same and fully opaque. Complete body stays visible,
+    camera and white background do not move.
+- key: gen2-odette-motion-hurt-2b
+  entity: heroine-animation
+  title: Odette hurt, immediate flinch (seed b)
+  size: 640x640
+  seed: 84330
+  source_image_id: 289992
+  last_image_id: 290228
+  duration: 1
+  loop: false
+  prompt_prose: Odette stands facing right in exact side profile on a flat white background and is bumped hard from the
+    front. Straight away she flinches backward, both arms fly up, her sneakers lift off the ground and she tips into a
+    dazed backward tumble with her mouth open, while a ring of tiny yellow cartoon stars appears around her head. Her
+    silver-grey locs bun, round gold-rimmed glasses, brass goggles, plum knitted cardigan, denim overalls with a steel-grey
+    wrench on the bib, mustard scarf and green sneakers stay exactly the same and fully opaque. Complete body stays visible,
+    camera and white background do not move.
+- key: gen2-odette-motion-climb-2a
+  entity: heroine-animation
+  title: Odette climb half, near arm high to far arm high
+  size: 640x640
+  seed: 84331
+  source_image_id: 289999
+  last_image_id: 290002
+  duration: 1
+  loop: false
+  prompt_prose: Odette climbs an invisible ladder in exact right-facing side view on a plain white background, holding
+    nothing, and stays in profile the whole time. Her near arm, raised across her bun, pulls down to her chest while her
+    far arm reaches up behind her head to the top, and her lifted near knee drops as her far knee rises. Her silver-grey
+    locs bun, round gold-rimmed glasses, brass goggles, plum knitted cardigan, denim overalls with a steel-grey wrench
+    on the bib, mustard scarf and green sneakers stay exactly the same and fully opaque. Camera and white background do
+    not move.
+- key: gen2-odette-motion-climb-2b
+  entity: heroine-animation
+  title: Odette climb half, far arm high to near arm high (seed a)
+  size: 640x640
+  seed: 84332
+  source_image_id: 290002
+  last_image_id: 289999
+  duration: 1
+  loop: false
+  prompt_prose: Odette climbs an invisible ladder in exact right-facing side view on a plain white background, holding
+    nothing, and stays in profile the whole time. Her far arm, raised behind her head, pulls down to her shoulder while
+    her near arm reaches up across her bun to the top, and her lifted far knee drops as her near knee rises. Her silver-grey
+    locs bun, round gold-rimmed glasses, brass goggles, plum knitted cardigan, denim overalls with a steel-grey wrench
+    on the bib, mustard scarf and green sneakers stay exactly the same and fully opaque. Camera and white background do
+    not move.
+- key: gen2-odette-motion-climb-2c
+  entity: heroine-animation
+  title: Odette climb half, far arm high to near arm high (seed b)
+  size: 640x640
+  seed: 84333
+  source_image_id: 290002
+  last_image_id: 289999
+  duration: 1
+  loop: false
+  prompt_prose: Odette climbs an invisible ladder in exact right-facing side view on a plain white background, holding
+    nothing, and stays in profile the whole time. Her far arm, raised behind her head, pulls down to her shoulder while
+    her near arm reaches up across her bun to the top, and her lifted far knee drops as her near knee rises. Her silver-grey
+    locs bun, round gold-rimmed glasses, brass goggles, plum knitted cardigan, denim overalls with a steel-grey wrench
+    on the bib, mustard scarf and green sneakers stay exactly the same and fully opaque. Camera and white background do
+    not move.

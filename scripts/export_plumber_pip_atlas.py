@@ -36,7 +36,13 @@ jump 290183 keeps rise frames 0-1 and fall frames 6-16. Frame 2 lifts the fist t
 4 px from the top edge (it would set a smaller common scale), frame 3 flat-cuts
 the boots on the bottom edge and 4-5 are a legs-straight standing transition, so
 the clip snaps from the rise pose to the fall pose at the apex, as the runtime
-maps jump progress to vertical velocity. Landing, skid and hurt are still rendering.
+maps jump progress to vertical velocity.
+
+2026-12-16 21:50Z PT-session review: Ji-woo landing 290249 KEEP whole (a clean
+snap from the fall keeper to idle); skid 290250 and hurt 290251 REJECT
+(requeued as GEN2-JIWOO-MOTION-4); run halves 290243/290244 stay unpinned (two
+strides per half). Odette idle 290252 KEEP whole; her other MOTION-1/-2 clips
+are rejected or partial and requeued as GEN2-ODETTE-MOTION-3.
 """
 
 from __future__ import annotations
@@ -95,8 +101,15 @@ HEROINES = {
         "clips": {
             "idle": (290098,),
             "jump": (290183,),
+            "landing": (290249,),
         },
         "source_frames": {290183: ((0, 1), (6, 16))},
+    },
+    "odette": {
+        "clips": {
+            "idle": (290252,),
+        },
+        "source_frames": {},
     },
 }
 # Pip aliases kept for existing callers and tests.
