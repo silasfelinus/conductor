@@ -429,43 +429,33 @@ tasks:
   - id: t-025
     milestone: m2
     title: "Build reference-conditioned character sheet ArtJob payload adapter"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: ddstudio-sheet-payload-20261216-9a4f23c1
     claimed_at: '2026-12-16T22:43:00Z'
-    updated: '2026-12-16T22:43:00Z'
+    updated: '2026-12-16T22:46:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
-    note: >-
-      Independent implementation slice of t-020, explicitly requested parallel PRs on
-      2026-12-16 PT. Given a server-resolved character portrait, compact visual prompt,
-      exact checkpoint/profile and frozen variant identity, construct reference-conditioned
-      ArtJob payloads for turnaround views and optional poses/expressions. Reuse existing
-      graph builders, image bytes and ArtJob media contract; bind source image digest,
-      seed, graph and idempotency key. Bound image size and validate image bytes. Reject
-      unverified model or reference capabilities at eventual admission; this slice
-      constructs and tests payloads only, not a second queue or live dispatch. t-020
-      retains orchestration, persistent execution and actual rendering acceptance.
+    note: |-
+      Independent implementation slice of t-020, explicitly requested parallel PRs on 2026-12-16 PT. Given a server-resolved character portrait, compact visual prompt, exact checkpoint/profile and frozen variant identity, construct reference-conditioned ArtJob payloads for turnaround views and optional poses/expressions. Reuse existing graph builders, image bytes and ArtJob media contract; bind source image digest, seed, graph and idempotency key. Bound image size and validate image bytes. Reject unverified model or reference capabilities at eventual admission; this slice constructs and tests payloads only, not a second queue or live dispatch. t-020 retains orchestration, persistent execution and actual rendering acceptance.
+
+      Kind Robots commit b9fa52e5302c95c06dddd044a727941522a2f737. Reference-conditioned sheet payload adapter: bounded decoded and digest-checked source image bytes, deterministic view prompts, seed, exact checkpoint graph, run/step/ordinal identity, source and profile fingerprint, strict completion proof. Uses existing ArtJob payload contract; no queue or production calls. Regression cases added to queue contract. Actual source authorization, durable execution/admission and rendering remain t-020. CI pending.
   - id: t-026
     milestone: m2
     title: "Build idempotent derivative-art gallery delivery adapter"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: ddstudio-derivative-delivery-20261216-9a4f23c1
     claimed_at: '2026-12-16T22:43:00Z'
-    updated: '2026-12-16T22:43:00Z'
+    updated: '2026-12-16T22:46:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
-    note: >-
-      Independent implementation slice of t-020. Define and validate completed derivative
-      ArtJob receipts, scope and source/target lineage. Reuse EntityArtImage and existing
-      authorized gallery attachment, with transaction and idempotent links; do not overwrite
-      primary character art, widen visibility or attach across owners. Accept only
-      digest-bound, genuinely completed image outputs. Test receipt mismatch, revoked
-      access, maturity, retry and duplicate attachment. Integrate through t-020's existing
-      queue lifecycle when adapters merge; actual rendered delivery remains t-020.
+    note: |-
+      Independent implementation slice of t-020. Define and validate completed derivative ArtJob receipts, scope and source/target lineage. Reuse EntityArtImage and existing authorized gallery attachment, with transaction and idempotent links; do not overwrite primary character art, widen visibility or attach across owners. Accept only digest-bound, genuinely completed image outputs. Test receipt mismatch, revoked access, maturity, retry and duplicate attachment. Integrate through t-020's existing queue lifecycle when adapters merge; actual rendered delivery remains t-020.
+
+      Kind Robots commit c20ea906057ca51810750769b847e166994379b7. Derivative delivery adapter: strict immutable receipt, DONE job and verified output proof, owner/scope/current source portrait/bytes validation, transaction recheck and idempotent EntityArtImage append. Does not replace primary image or mutate unrelated collections. Regression cases added to Art Set contract. Actual integrated execution and live delivery remain t-020. CI pending.
   - id: t-027
     milestone: m2
     title: "Build typed recipe chain composer and derivative preset controls"
