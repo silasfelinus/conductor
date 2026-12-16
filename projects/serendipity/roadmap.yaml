@@ -961,3 +961,25 @@ tasks:
     playback and account/maturity isolation. Record measured targets versus
     misses and supported quality tiers, not a hypothetical realtime claim.
     No live deployment or physical-access action without authorization.
+- id: t-056
+  milestone: m10
+  title: Reconcile Serendipity voice tasks with the shipped Chat Friend voice stack
+  status: ready
+  owner: null
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: []
+  acceptance: >-
+    Site audit 2026-12-16 found that Kind Robots shipped Chat Friend outside any
+    roadmap task: texting with Characters (#7425), per-partner away lines and
+    talk-aloud presets (#7429), partner memory (#7437), browser voice calls with
+    on-device recognition, Kokoro worker voices and art-claim holding (#7441) and
+    a "hey Serendipity" wake word (#7446) (stores/chatFriend*Store.ts,
+    stores/helpers/chatCall*.ts, chatWakeEars.ts, server/api/chat-threads|chat-calls|partner-memories,
+    pages/admin/chat-friend.vue). It overlaps open Serendipity t-025/t-026/t-028/t-032
+    and the m16 video-chat chain (serendipityListenerStore, serendipityReplySpeechStore,
+    serendipityVoiceProfileStore). Read both code paths and update the open task
+    notes to say which surface each task builds on or replaces, so no worker builds a
+    second wake word, speech queue or GPU pause path. Notes and statuses only; no
+    runtime changes, no task retirement without Silas direction.
