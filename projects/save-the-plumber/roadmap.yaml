@@ -1529,27 +1529,19 @@ tasks:
   - id: t-079
     milestone: m6
     title: "Gen-2 7-4: Laundry Line Leap"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 7-4; new authored course, not a reused placeholder.
-      7-4 Laundry Line Leap (level, new, chase plus auto-scroll, 4.5 min). Combine: the Umbrella Dragon's shadow chases her across laundry lines, and it snaps its canopy shut before each dive. Mid: a water-tower roof. Sub: a drying loft. Secret: the Gear hangs from a dive-cut line. Wildwater, "Washday Wind": the laundry inflates into floating sails. Test: three dive dodges on a single line.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
-
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 7-4; new authored course, not a reused placeholder. 7-4 Laundry Line Leap (level, new, chase plus auto-scroll, 4.5 min). Combine: the Umbrella Dragon's shadow chases her across laundry lines, and it snaps its canopy shut before each dive. Mid: a water-tower roof. Sub: a drying loft. Secret: the Gear hangs from a dive-cut line. Wildwater, "Washday Wind": the laundry inflates into floating sails. Test: three dive dodges on a single line. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
       Rose Chapel obligation (recorded 2026-12-14 PT when t-067 closed, kind_robots#7337): 7-4 Laundry Line Leap must add switchBlocks: roseRails(...) spanning its chase gaps at the walking surface, gated by roseRailsPowered (ROSE_CHAPEL_CODE / ROSE_RAIL_NODES in savePlumberLevels.ts), with an ordinary-input witness that the rail carries her only after 6-c is cleared; verifyCabinetSavePlumberRoseChapel fails until this course is wired.
-
       2026-12-16 PT (scheduled Conductor agent session 20261216T0655Z-t079-laundry-2z7d1t): first authored slice. kind_robots#7466 merged as 282e1f16 (squash auto-merge, head 2d150127, every latest-head check green including maker-contract). Map node 7-4 now plays a new node course LAUNDRY_LINE_LEAP (code 7-laundry); Gen-1 7-4 Market Clock Spire stays at 7-castle. Eleven tenement roofs on one walking row, a one-way laundry line three rows up over every gap (4-5 tile hops and 9-10 tile line-only gaps), Mid water-tower roof with checkpoint on the deck, Sub drying loft (sealed room above the roofs via a head-height chimney-ledge pipe, washing-line ledges, tokens, return pipe) and Rose rails across every gap at the walking surface gated by roseRailsPowered, which satisfies the Rose Chapel obligation; verifyCabinetSavePlumberRoseChapel now lists 7-4 as built. New verifyCabinetSavePlumberLaundryLine.test.ts: real-input map replays clear on the lines (heroine 3) and on powered rails (heroine 0), 41.53 s, 0 deaths, map return opens 7-castle; the widest gap carries her only with the 6-c clear; loft pipe round trip. Remaining: the Umbrella Dragon shadow chase with canopy-snap dive tell, forced scroll, Gear on a dive-cut line, Washday Wind sails and Pearl, the three-dives-on-one-line Test, connected 4.5 min timing, original art and device evidence. Partial t-079, back to ready.
-    updated: '2026-12-16T09:35:00Z'
+
+      KR 12a05f07 adds late-course forced scrolling, a closing-canopy telegraph, fixed dive target, timed impact and dodge, plus connected and isolated real-input witnesses. Original roof, Rose rails, checkpoint and drying loft retained. Remaining dive-cut Gear, Washday Wind/Pearl, three-dive Test on a single line, pacing and art/device acceptance. Maker CI required; partial only.
+    updated: '2026-12-16T09:39:00Z'
     claimed_by: 20261216T093500Z-plumber-t079-dragon-83cf19
     claimed_at: '2026-12-16T09:35:00Z'
   - id: t-080
