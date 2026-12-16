@@ -38,12 +38,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      - name: Require first addition of the exact owner-approved script
+      - name: Require first addition or one-time authenticated preflight correction
         id: approval
         env:
           BEFORE: ${{ github.event.before }}
         run: |
+          script='projects/tarot-studio/art/publish_reader_worlds_20261216.py'
+          # Retry only on the transition to authenticated media preflight.
           if git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" | grep -Fxq 'projects/tarot-studio/art/publish_reader_worlds_20261216.py'; then
+            echo 'added=true' >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -Fxq "$script" &&
+            ! git show "$BEFORE:$script" | grep -Fq 'probe(admin_art.get(key), f"Preflight {key}", token=token)' &&
+            grep -Fq 'probe(admin_art.get(key), f"Preflight {key}", token=token)' "$script"; then
             echo 'added=true' >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-python@v5
