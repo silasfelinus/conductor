@@ -514,7 +514,7 @@ tasks:
   - id: t-025
     milestone: m1
     title: "Integrate and validate Eidoverse as a replaceable world runtime"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
@@ -524,7 +524,10 @@ tasks:
       Holodeck worker/holodeck-t025-c91e4a cf44ae509ebbda655041255382742a1be2cf69ce pins upstream worlds 785b44f and video fork 8b37f0f, documents CC0 spec versus AGPL code, one world authority, private media separation, identity bridge and no unverified headset claims. Adds independently written root TRS conversion and rejection tests; no engine code copied, no runtime activation or full protocol conformance claimed. Remaining handshake, scoped identity, log replay/verification, request translation, asset/license and Quest verification. Return ready after green merge.
 
       Holodeck PR #26 merged at 972d130878d6ea9cd0e1b0051f96d5e9da9d69c9; head cf44ae509ebbda655041255382742a1be2cf69ce passed all three checks. Pinned Eidoverse boundary and TRS adapter on main. Remaining secure handshake, replay and runtime/Quest validation.
-    updated: '2026-12-15T07:01:11.052Z'
+    owner: worker
+    claimed_by: 20261216T232253Z-holodeck-t025-1b8e3c7a
+    claimed_at: '2026-12-16T23:22:53Z'
+    updated: '2026-12-16T23:22:53Z'
   - id: t-026
     milestone: m7
     title: "Define private media library catalog and authenticated read-only source adapter"
