@@ -300,7 +300,7 @@ tasks:
   - id: t-019
     milestone: m2
     title: "Select and freeze compatible checkpoints per recipe and output"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: ddstudio-t019-review-model-20261216-f3a92de1
     claimed_at: '2026-12-16T09:00:00Z'
@@ -317,7 +317,9 @@ tasks:
       Kind Robots commit 3bf51c988c25021993eb4c70bf5ec885414b60f8 connects explicit recipe default and per-output checkpoint choices to the existing draft/preset/queue paths, immutable batch line model fingerprints, submit-time and queued-edit snapshots, worker revalidation, creation-plan identity and actual named ArtJob graph/provenance. Legacy implicit Krea remains unchanged. Adds scoped paginated composer selectors and contracts for input validation, stored fingerprints, no fallback, and exact graph identity. CI and authenticated live rendering pending. Review-stage per-piece adjustment, non-image profile selection and actual worker availability verification remain; do not close entire task on this slice alone.
 
       PR kind_robots#7463 merged at f67d2d209e577b4f91db79a47de21df898a40c9c. Latest head 66887f605dcfda4e0a21ac30ddf296d51f03786e all eleven premerge workflows green and branch janitor succeeded. Recipe and output checkpoints persist through dispatch; generic queue edit/requeue forbidden for Studio-owned creation jobs; explicit graph fingerprint checked through claim, retry and delivery. Remaining: review-stage per-piece override, typed non-image profiles integrated with recipe chain and actual model availability verification. Return ready; do not close prematurely.
-    updated: '2026-12-16T09:00:00Z'
+
+      Kind Robots commit bcca2359d612caf9fccaac4efa1eea41f8b75463 adds per-output checkpoint selection during owner pitch review, explicit inherit/reset, atomic revision-guarded selection plus input fingerprint update, current owner model resolution, preservation of sibling fingerprints and pinned random/recipe rolls, rejection of changed same-model fingerprint, and account-scoped staged controls. Regression cases cover strict payload, sibling isolation, reset to explicit shared/implicit defaults and pinned recipe preservation. CI pending. Non-image model/profile capability integration and actual worker availability verification remain; do not close full t-019 prematurely.
+    updated: '2026-12-16T09:01:28Z'
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
