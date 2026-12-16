@@ -739,15 +739,14 @@ tasks:
 - id: t-037
   milestone: m11
   title: "Complete ArtQueue operations habitat"
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   depends_on: []
-  note: >-
-    Reuse existing ArtJob/ArtImage contracts: queued/running/completed/failed, active job
-    identity/progress where supported, timestamps, elapsed processing time, throughput,
-    relay/worker status if available, recent errors and scoped filter/drilldown. Link to full
-    queue; only existing authorized per-job actions. No duplicated queue or invented progress.
+  note: |-
+    Reuse existing ArtJob/ArtImage contracts: queued/running/completed/failed, active job identity/progress where supported, timestamps, elapsed processing time, throughput, relay/worker status if available, recent errors and scoped filter/drilldown. Link to full queue; only existing authorized per-job actions. No duplicated queue or invented progress.
+
+    Scoped ArtQueue timing extraction and fixture tests on Kind Robots worker/serendipity-t037-artqueue-timing-73af9c42 at d17b2f4be27f4945eed7896a1dbf9addd16dbddc. Distinguishes queue wait and claim-to-completion duration, handles missing and invalid timestamps, uses createdAt ordering for oldest pending. No live queue mutations. CI pending; partial scope, return to ready after merge if remaining habitat requirements are not verified.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Against existing shared habitat, verify elapsed
     processing time is computed from actual start/end, not queue wait; use fixture rows
@@ -755,7 +754,7 @@ tasks:
   owner: worker
   claimed_by: 20261216T1108Z-serendipity-t037-73af9c42
   claimed_at: '2026-12-16T11:08:00Z'
-  updated: '2026-12-16T11:08:00Z'
+  updated: '2026-12-16T11:10:00Z'
 - id: t-038
   milestone: m12
   title: "Implement server-side GitHub repository and CI adapter"

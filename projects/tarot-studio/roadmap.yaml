@@ -506,25 +506,16 @@ tasks:
   - id: t-030
     milestone: m3
     title: 'Edit multi-card readings and audit complete readings for voice and specificity'
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261216T1106Z-tarot-studio-t-030-7c2b
     claimed_at: '2026-12-16T11:06:00Z'
-    updated: '2026-12-16T11:06:00Z'
+    updated: '2026-12-16T11:08:00Z'
     depends_on: t-031
     passes: 0
     stakes: reversible
     playtest_iteration: true
-    note: >-
-      Edit all eight non-daily position contexts, three/five-card openings
-      and closings, special pairs and energy-pair transitions for every
-      reader. Preserve actual orientation and positional meaning; avoid
-      treating the same stock advice as a past, obstacle and next step.
-      Review a stratified sample of complete one-, three-, and five-card
-      readings for each reader, including upright/reversed/mixed spreads,
-      all suits and major arcana. Test coverage, distinct interpretations,
-      stable draws when switching voices, length, repeated stock clauses,
-      and no predictive medical/legal/financial claims. Keep authored
-      text static. User has requested simplified welcome, retirement of
-      Circle and Journal, direct deck selection, unified Observatory and
-      one reading entrance; retain those changes in device QA.
+    note: |-
+      Edit all eight non-daily position contexts, three/five-card openings and closings, special pairs and energy-pair transitions for every reader. Preserve actual orientation and positional meaning; avoid treating the same stock advice as a past, obstacle and next step. Review a stratified sample of complete one-, three-, and five-card readings for each reader, including upright/reversed/mixed spreads, all suits and major arcana. Test coverage, distinct interpretations, stable draws when switching voices, length, repeated stock clauses, and no predictive medical/legal/financial claims. Keep authored text static. User has requested simplified welcome, retirement of Circle and Journal, direct deck selection, unified Observatory and one reading entrance; retain those changes in device QA.
+
+      Kind Robots #7479 merged framing and pair text; #7482 completes eight positional contexts with 468 card/orientation-specific lens phrases, 40 frames, and 6240 distinct composed passages, plus 30 actual-card transition frames. Read 15 complete reconstructed spreads across all five voices and revised daily framing, ambiguous prompts, stiff wording, and generic transitions; see docs/tarot-editorial-review.md. Connector preflight verified the full positional corpus and every ordered pair of distinct cards, both orientations, all six edges and all readers. Latest CI and merge still required before closure. Live device QA remains t-028.
