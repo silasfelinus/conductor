@@ -300,7 +300,10 @@ tasks:
   - id: t-019
     milestone: m2
     title: "Select and freeze compatible checkpoints per recipe and output"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: ddstudio-t019-capability-20261216-52ae8c91
+    claimed_at: '2026-12-16T10:54:50Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017]
@@ -318,7 +321,7 @@ tasks:
       Kind Robots commit bcca2359d612caf9fccaac4efa1eea41f8b75463 adds per-output checkpoint selection during owner pitch review, explicit inherit/reset, atomic revision-guarded selection plus input fingerprint update, current owner model resolution, preservation of sibling fingerprints and pinned random/recipe rolls, rejection of changed same-model fingerprint, and account-scoped staged controls. Regression cases cover strict payload, sibling isolation, reset to explicit shared/implicit defaults and pinned recipe preservation. CI pending. Non-image model/profile capability integration and actual worker availability verification remain; do not close full t-019 prematurely.
 
       Kind Robots #7476 merged at 5be84312f153ae7b260217d75a97514f8354541e; head 3584cc33bf9e25c7bb098e2b6253b0174fc4819b all seven premerge checks and branch janitor passed. Review-stage per-piece image checkpoint changes now atomically persist frozen fingerprints while preserving sibling outputs and pinned ingredients. Remaining actual worker capability and non-image profile integration; do not close before acceptance.
-    updated: '2026-12-16T10:54:00Z'
+    updated: '2026-12-16T10:54:50Z'
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
