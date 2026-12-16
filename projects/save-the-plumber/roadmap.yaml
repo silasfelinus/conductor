@@ -1510,8 +1510,7 @@ tasks:
   - id: t-078
     milestone: m6
     title: "Gen-2 7-f: Pagoda Keep"
-    status: review
-    owner: worker
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1524,15 +1523,15 @@ tasks:
       KR #7460 merged 6de3987c75527df6b5925887aa714270c1354e46; latest head 41201865a223d06d63450d63ddec86e8fb7c250e all 16 checks completed green or skipped. Approach tiers and eaves Gear delivered. Sir Steepwell, bell loft, Steeping/Pearl, final Test, connected pacing, art and device remain. Partial only.
 
       KR f2f656bb extends the tested Pagoda approach with a separate Sir Steepwell encounter fixture, named taunts, audible whistle before lunge, phase-two boiling vents, clear strike window and localized input regression. Uses existing dive/recovery/stomp boss machinery; no map registration yet because bell loft, Steeping, post-boss Test, connected victory/timing and original art/device acceptance remain. Maker CI required; partial only.
-    updated: '2026-12-16T08:52:00Z'
-    claimed_by: 20261216T084700Z-plumber-t078-steepwell-c84a21
-    claimed_at: '2026-12-16T08:47:00Z'
+
+      KR #7475 merged 296f3421; latest head da81cd43 all 18 checks completed green or skipped. Sir Steepwell arena, whistle lunge, boiling floor and phase tests delivered. Remaining bell loft, Steeping/Pearl, post-boss Test, campaign registration, connected victory/timing and art/device acceptance. Partial only.
+    updated: '2026-12-16T09:35:00Z'
   - id: t-079
     milestone: m6
     title: "Gen-2 7-4: Laundry Line Leap"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -1550,7 +1549,9 @@ tasks:
       Rose Chapel obligation (recorded 2026-12-14 PT when t-067 closed, kind_robots#7337): 7-4 Laundry Line Leap must add switchBlocks: roseRails(...) spanning its chase gaps at the walking surface, gated by roseRailsPowered (ROSE_CHAPEL_CODE / ROSE_RAIL_NODES in savePlumberLevels.ts), with an ordinary-input witness that the rail carries her only after 6-c is cleared; verifyCabinetSavePlumberRoseChapel fails until this course is wired.
 
       2026-12-16 PT (scheduled Conductor agent session 20261216T0655Z-t079-laundry-2z7d1t): first authored slice. kind_robots#7466 merged as 282e1f16 (squash auto-merge, head 2d150127, every latest-head check green including maker-contract). Map node 7-4 now plays a new node course LAUNDRY_LINE_LEAP (code 7-laundry); Gen-1 7-4 Market Clock Spire stays at 7-castle. Eleven tenement roofs on one walking row, a one-way laundry line three rows up over every gap (4-5 tile hops and 9-10 tile line-only gaps), Mid water-tower roof with checkpoint on the deck, Sub drying loft (sealed room above the roofs via a head-height chimney-ledge pipe, washing-line ledges, tokens, return pipe) and Rose rails across every gap at the walking surface gated by roseRailsPowered, which satisfies the Rose Chapel obligation; verifyCabinetSavePlumberRoseChapel now lists 7-4 as built. New verifyCabinetSavePlumberLaundryLine.test.ts: real-input map replays clear on the lines (heroine 3) and on powered rails (heroine 0), 41.53 s, 0 deaths, map return opens 7-castle; the widest gap carries her only with the 6-c clear; loft pipe round trip. Remaining: the Umbrella Dragon shadow chase with canopy-snap dive tell, forced scroll, Gear on a dive-cut line, Washday Wind sails and Pearl, the three-dives-on-one-line Test, connected 4.5 min timing, original art and device evidence. Partial t-079, back to ready.
-    updated: '2026-12-16T07:50:00Z'
+    updated: '2026-12-16T09:35:00Z'
+    claimed_by: 20261216T093500Z-plumber-t079-dragon-83cf19
+    claimed_at: '2026-12-16T09:35:00Z'
   - id: t-080
     milestone: m6
     title: "Gen-2 7-castle: Market Clock Spire"
