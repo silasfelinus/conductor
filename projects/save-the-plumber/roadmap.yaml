@@ -1548,9 +1548,8 @@ tasks:
   - id: t-080
     milestone: m6
     title: "Gen-2 7-castle: Market Clock Spire"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
@@ -1558,9 +1557,9 @@ tasks:
       HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 
       KR bf0ad3f2 adds the moving pendulum Gear within the existing clock chamber, an additional midcourse checkpoint, and localized controller-input regression in Maker CI. Inherited normal route and boss retained. Partial only: Hands Move/Pearl, Umbrella Dragon phase and finale upgrades, full connected timing, art and devices remain. No local execution claimed; return ready after green merge.
-    updated: '2026-12-16T07:15:00Z'
-    claimed_by: 20261216T071200Z-plumber-t080-9c41ad
-    claimed_at: '2026-12-16T07:12:00Z'
+
+      Kind Robots #7465 merged 58ede28c after all 16 latest-head checks completed success or skipped. Pendulum Gear and mid-course checkpoint landed with ordinary-input regression. Hands Move/Pearl, boss phases, full pacing, art and device acceptance remain.
+    updated: '2026-12-16T07:47:51.232Z'
   - id: t-081
     milestone: m6
     title: "Gen-2 Night Market Rooftops: world integration and acceptance"
