@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-16T02:51:09.017239+00:00",
+  "generated_at": "2026-12-16T04:47:17.617638+00:00",
   "summary": {
     "roadmaps": 107,
     "active_projects": 4,
     "continuous_projects": 14,
     "playtest_projects": 23,
     "tasks": 3739,
-    "ready": 150,
-    "waiting": 161,
+    "ready": 156,
+    "waiting": 150,
     "needs_human": 29,
-    "in_progress": 9,
-    "done": 3206,
+    "in_progress": 11,
+    "done": 3209,
     "errors": 0,
-    "warnings": 16,
+    "warnings": 15,
     "info": 137
   },
   "projects": [
@@ -24,18 +24,18 @@
       "autonomous": true,
       "task_count": 108,
       "counts": {
-        "done": 80,
-        "ready": 18,
-        "review": 1,
+        "done": 81,
+        "ready": 16,
+        "review": 2,
         "waiting": 9
       },
-      "open_count": 28,
+      "open_count": 27,
       "human_attention": 0,
-      "ready": 18,
+      "ready": 16,
       "waiting": 9,
       "claimed": 0,
-      "review": 1,
-      "done": 80
+      "review": 2,
+      "done": 81
     },
     {
       "slug": "kind-pinball",
@@ -453,15 +453,15 @@
       "counts": {
         "cancelled": 4,
         "done": 21,
-        "ready": 1,
+        "review": 1,
         "waiting": 2
       },
       "open_count": 3,
       "human_attention": 0,
-      "ready": 1,
+      "ready": 0,
       "waiting": 2,
       "claimed": 0,
-      "review": 0,
+      "review": 1,
       "done": 21
     },
     {
@@ -768,14 +768,14 @@
       "task_count": 44,
       "counts": {
         "done": 12,
-        "ready": 8,
+        "ready": 17,
         "review": 3,
-        "waiting": 21
+        "waiting": 12
       },
       "open_count": 32,
       "human_attention": 0,
-      "ready": 8,
-      "waiting": 21,
+      "ready": 17,
+      "waiting": 12,
       "claimed": 0,
       "review": 3,
       "done": 12
@@ -788,17 +788,17 @@
       "autonomous": false,
       "task_count": 23,
       "counts": {
-        "done": 14,
+        "done": 16,
         "review": 3,
-        "waiting": 6
+        "waiting": 4
       },
-      "open_count": 9,
+      "open_count": 7,
       "human_attention": 0,
       "ready": 0,
-      "waiting": 6,
+      "waiting": 4,
       "claimed": 0,
       "review": 3,
-      "done": 14
+      "done": 16
     },
     {
       "slug": "holodeck",
@@ -2132,13 +2132,6 @@
       "project": "kindrobots-unraid",
       "task": "t-018",
       "message": "Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect."
-    },
-    {
-      "severity": "warning",
-      "code": "STALE_CLAIM_FIELDS",
-      "project": "save-the-plumber",
-      "task": "t-075",
-      "message": "status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed."
     },
     {
       "severity": "warning",
