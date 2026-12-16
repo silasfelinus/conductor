@@ -1404,7 +1404,7 @@ tasks:
   - id: t-073
     milestone: m6
     title: "Gen-2 Crystal Underworks: world integration and acceptance"
-    status: claimed
+    status: review
     depends_on: [t-065, t-066, t-067, t-068, t-069, t-070, t-071, t-072, t-021]
     passes: 0
     stakes: reversible
@@ -1418,7 +1418,9 @@ tasks:
       Two independent PR slices ready from the same claim: b41ea255 fixes overlapping sky-2/sky-4 exit headings and World 8 trailhead arrival; b11f8703 implements Prospector's Cabin with seeded three-round echo gameplay, accessible pitch and visual cues, persistent rewards, stock restock, post-castle Prism Mole host, and ordinary-input save/reward tests. Both must pass CI and merge before returning the umbrella ready. Remaining full connected World 6 replay and art/device acceptance. No new course tasks or human gate.
 
       #7439 merged bf8842f0 and #7440 merged 84bcbd95. Verified exact latest heads b41ea255 and 6fa1e0e8: all check runs completed success or skipped (20 and 17 respectively), including Maker, Chromium and TypeScript. Main cabin merge container publication run 49694428332 succeeded. Both navigation and cabin slices delivered. Remaining only (1) full connected normal and alternate World 6 saved-adventure replay including timing, collectibles, persistence and World 7 warp, (2) consolidated read-only art receipts and map/cabin device acceptance. No new features, no course reopening. Return ready immediately for these final two slices; no human gate.
-    updated: '2026-12-16T02:15:54.282Z'
+
+      KR fc91cabb adds connected ordinary-input World 6 normal/alternate saved-adventure acceptance, deterministic normal route replay, measured course/total timing logs, earned secret exits and Rose Chapel, cabin stock/reward revisit before and after Prism Mole, castle Gear and World 7 transition. Uses existing accepted per-course input drivers; no fixture clears after initial previous-world save. Maker CI must actually run the new replay; results not yet claimed. Remaining consolidated art/device acceptance, and any genuine replay failures. Return ready after green merge.
+    updated: '2026-12-16T02:17:49.265Z'
     owner: worker
     claimed_by: plumber-t073-connected-20261216-d8317c
     claimed_at: '2026-12-16T02:15:54.282Z'
