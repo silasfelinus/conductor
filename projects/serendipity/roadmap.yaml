@@ -312,8 +312,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: review
-  updated: '2026-12-15T23:05:34.254Z'
+  status: ready
+  updated: '2026-12-16T00:12:49.291Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -364,9 +364,8 @@ tasks:
     KR #7427 merged c5f087c55ae037a520fad156138d9913daba3c8c with all latest-head checks green and branch janitor success. Automatic local device speech landed. Opt-in safe rearm, installed playback, neural/native delivery and model-specific GPU reservation remain.
 
     Partial safe continuous conversation on kind_robots worker/serendipity-t025-rearm-f5a2 at 5ce0aec745f552ca8f1f38ed63dfbe02469f233b: default-off per-account/companion microphone resume opt-in; only previously listening browser capture can resume after successful utterance completion, affirmative relay playback-release receipt, 500ms quiet interval and current account/device/boot/generation checks. One-shot resume reacquires the existing exclusive microphone lease; stop, new turn, visibility, account/maturity change and failure suppress rearm. Native/neural and live hardware checks remain. Updated contract assertions and docs; CI pending. Return to ready after green merge.
-  owner: worker
-  claimed_by: serendipity-t025-20261215230349033-f5a2
-  claimed_at: '2026-12-15T23:03:49.033Z'
+
+    KR #7435 merged cec2be90 with all seven exact-head CI workflows successful and branch janitor success. Opt-in browser microphone resume after successful speech and confirmed playback release landed. Fifteen extracted behavior checks passed. Physical playback, native/neural output and model-specific shared GPU reservation remain.
 
 - id: t-026
   milestone: m10
