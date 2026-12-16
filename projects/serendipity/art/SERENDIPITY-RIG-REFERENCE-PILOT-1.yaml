@@ -1,0 +1,62 @@
+# Rig reference concept candidates for Serendipity t-053 and Holodeck t-016.
+# Original portrait is the identity anchor; trousers and boots are proposed design extensions.
+# Do not treat generated sheets as geometry or verified multiview consistency.
+round: serendipity-serendipity-rig-reference-pilot-1
+project_slug: serendipity
+task: t-053
+designer: Kind Robots companion rig reference art
+is_public: false
+is_mature: false
+auto_submit: true
+priority: 5
+cast_loras: false
+lanes:
+- key: krea2-source-edit
+  label: Local Krea 2 Turbo full-body reference expansion
+  engine: krea2
+  prompt: prose
+  steps: 8
+  cfg: 1
+  sampler: euler
+  scheduler: simple
+subjects:
+- key: serendipity-rig-front-pilot-1
+  lane: krea2-source-edit
+  entity: illustration
+  title: Serendipity full-body front A-pose rig reference
+  asset: serendipity/narrators/serendipity-rig-front-pilot-1
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 812851
+  denoise: 0.65
+  prompt_prose: >-
+    Adult woman, warm olive skin, violet almond eyes, freckles, softly squared chin, shoulder-length raven-black waves with one broad platinum-white forelock. Naturally substantial curvy adult body, softly rounded arms, full bust, gently defined waist, broad hips and realistic adult proportions. Violet and teal tailored retro-futurist jacket, ivory high collar, gold fastenings and small prismatic earrings. Matching high-waisted dark teal trousers, rounded ivory and teal ankle boots, subtle gold seams.
+    One full-body front view, symmetrical relaxed A-pose, arms angled outward about 35 degrees with hands clearly separated from hips, fingers relaxed and separated, palms facing forward, legs slightly apart, both feet flat, head level, eyes forward, neutral closed mouth. Entire head, hair, hands and boots visible, generous plain background margin.
+    Stylized animated adventure character design, bold readable silhouette, soft rounded shape language, refined
+    painted shading, distinct character identity, matte satin fabric, broad even studio lighting, plain warm gray
+    background. Empty hands, close-fitting garments that keep every limb readable, clean unmarked image, complete uncropped figure, flat orthographic camera.
+  pass: Recognizable face and hair stripe, consistent curvy body and outfit, complete hands and feet, neutral pose,
+    clear body contours and aligned view proportions. Suitable for artist-reviewed mesh and rig preparation.
+  fail: Identity drift, wrong hair stripe, thin body substitution, inconsistent view proportions, missing limbs,
+    obscured joints, asymmetric pose, perspective distortion, cropped hands or feet.
+- key: serendipity-rig-turnaround-pilot-1
+  lane: krea2-source-edit
+  entity: illustration
+  title: Serendipity full-body front side back turnaround
+  asset: serendipity/narrators/serendipity-rig-turnaround-pilot-1
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 1280x832
+  seed: 812852
+  denoise: 0.7
+  prompt_prose: >-
+    Adult woman, warm olive skin, violet almond eyes, freckles, softly squared chin, shoulder-length raven-black waves with one broad platinum-white forelock. Naturally substantial curvy adult body, softly rounded arms, full bust, gently defined waist, broad hips and realistic adult proportions. Violet and teal tailored retro-futurist jacket, ivory high collar, gold fastenings and small prismatic earrings. Matching high-waisted dark teal trousers, rounded ivory and teal ankle boots, subtle gold seams.
+    Three aligned full-body orthographic views of exactly the same character, left front view, center right-facing side profile, right back view. Identical height and body proportions, same outfit seams, hair lengths and colors, matching relaxed A-pose, feet on one shared baseline, neutral mouth. Clear open space between three separate silhouettes, exactly three views, clean unmarked image. All hair, fingers and boots visible.
+    Stylized animated adventure character design, bold readable silhouette, soft rounded shape language, refined
+    painted shading, distinct character identity, matte satin fabric, broad even studio lighting, plain warm gray
+    background. Empty hands, close-fitting garments that keep every limb readable, clean unmarked image, complete uncropped figure, flat orthographic camera.
+  pass: Recognizable face and hair stripe, consistent curvy body and outfit, complete hands and feet, neutral pose,
+    clear body contours and aligned view proportions. Suitable for artist-reviewed mesh and rig preparation.
+  fail: Identity drift, wrong hair stripe, thin body substitution, inconsistent view proportions, missing limbs,
+    obscured joints, asymmetric pose, perspective distortion, cropped hands or feet.
