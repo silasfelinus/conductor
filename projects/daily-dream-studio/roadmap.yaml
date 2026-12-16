@@ -393,7 +393,10 @@ tasks:
   - id: t-023
     milestone: m3
     title: "Fix Studio gallery inspection, complete Facet browsing and endless pagination"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: ddstudio-t023-paging-20261216-b8c347ef
+    claimed_at: '2026-12-16T07:29:30Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008]
@@ -403,4 +406,4 @@ tasks:
       Kind Robots worker/daily-dream-studio-t023-f91c27a8 at 475b537ce3f1863839705819cc97837568d76bc9 implements resource inspection with authorized descriptions/Facet tags, presentation labels, cursor-safe automatic gallery paging, and complete progressively rendered Facet categories. Source contracts extended; CI and rendered device verification remain pending. No database change or deployment.
 
       Intent audit 2026-12-16 PT requeue. t-023 has been in review since 2026-12-15T11:47Z with no open PR. Its branch worker/daily-dream-studio-t023-f91c27a8 merged as Kind Robots #7407 on 2026-12-15T12:37:33Z (resource inspection, Facet tags and labels, cursor-safe automatic paging, uncapped progressive Facet categories). The handoff says rendered device verification was still pending, so this is partial, not done. Still to do: rendered phone/tablet/desktop verification at one viewport with no page-level scroll, and the acceptance cases (>14 taxonomies, >24 matches, later pages, rapid scroll/search, retry, revoked access, keyboard navigation, selection restoration) confirmed against the live build.
-    updated: '2026-12-16T04:55:00Z'
+    updated: '2026-12-16T07:29:30Z'
