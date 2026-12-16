@@ -1,8 +1,0 @@
-version: 1
-project: serendipity
-task: t-042
-operation: review
-session: 20261216T2255Z-serendipity-t042-f17c9b34
-updated: '2026-12-16T23:23:21Z'
-note: >-
-  Kind Robots worker/serendipity-t042-plex-f17c9b34 at fa4740f6761bde7ebf7af92b87c80c81acc00c2e adds Admin-only GET /api/serendipity/plex, server-owned URL/token, bounded read-only Plex session request, aggregate-only normalization, 30-second cache and bounded stale snapshots. Fixture tests distinguish idle, active, stale, unavailable, unauthorized and malformed responses; no raw identities, titles, playback histories or secrets returned. No production configuration changed. Partial: shared habitat UI and real private host commissioning remain. Return to ready after green merge.

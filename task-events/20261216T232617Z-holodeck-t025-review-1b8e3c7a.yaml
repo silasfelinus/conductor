@@ -1,8 +1,0 @@
-version: 1
-project: holodeck
-task: t-025
-operation: review
-session: 20261216T232253Z-holodeck-t025-1b8e3c7a
-updated: '2026-12-16T23:26:17Z'
-note: >-
-  Holodeck worker/holodeck-t025-session-boundary-1b8e3c7a at a9499a6019e677010ebe2c52bcc4354463422ada implements pinned section 12 signed-head message verification with trusted Ed25519 key and a private server-side session boundary checking immutable room/world binding, native authority isolation, fresh KR role, separately authenticated opaque participant, verified checkpoint, version/features, rollback/fork and concurrent admission. Six synthetic tests include signature tampering, cross-world and revoked access. Exact three-file diff verified; CI pending. Upstream current wire omits signed head; full strict chain verifier, durable checkpoint, federation, transport, request translation and Quest validation remain. No activation, credential forwarding or production changes. Return ready after green merge.

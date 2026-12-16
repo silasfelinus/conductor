@@ -299,3 +299,13 @@ Kind Robots commit cc014aa663634b8939c68d4b7cb6d6c49efcfb72 adds strict versione
 
 PR kind_robots#7474 merged at 52da8927a6f771e89906333bc4743a9d725a3c04. Head c8896c54493d96a2f17f0980f5c889a7c898938d: six premerge workflows completed successfully, including the registered recipe chain contract (49753286658), TypeScript (49753286477), and formatting; Branch janitor 49758213480 succeeded. All structural contract acceptance delivered; runtime execution and live rendering remain t-020/t-021/t-022.
 <!-- note:end t-024 -->
+
+## t-026 — Build idempotent derivative-art gallery delivery adapter
+
+<!-- note:begin t-026 -->
+Independent implementation slice of t-020. Define and validate completed derivative ArtJob receipts, scope and source/target lineage. Reuse EntityArtImage and existing authorized gallery attachment, with transaction and idempotent links; do not overwrite primary character art, widen visibility or attach across owners. Accept only digest-bound, genuinely completed image outputs. Test receipt mismatch, revoked access, maturity, retry and duplicate attachment. Integrate through t-020's existing queue lifecycle when adapters merge; actual rendered delivery remains t-020.
+
+Kind Robots commit c20ea906057ca51810750769b847e166994379b7. Derivative delivery adapter: strict immutable receipt, DONE job and verified output proof, owner/scope/current source portrait/bytes validation, transaction recheck and idempotent EntityArtImage append. Does not replace primary image or mutate unrelated collections. Regression cases added to Art Set contract. Actual integrated execution and live delivery remain t-020. CI pending.
+
+KR #7507 merged f523839b889190136b4dab5dd9973a44a991899f; head 1035b726744d07e7b8609cc3d0850fd776886478 passed all seven premerge checks including Art Set regression contract. Internal receipt and idempotent gallery attachment adapter complete as scoped; real integrated rendering/delivery remains t-020. Branch janitor queued.
+<!-- note:end t-026 -->
