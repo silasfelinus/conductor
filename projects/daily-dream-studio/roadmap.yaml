@@ -385,7 +385,7 @@ tasks:
   - id: t-023
     milestone: m3
     title: "Fix Studio gallery inspection, complete Facet browsing and endless pagination"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-008]
@@ -393,7 +393,6 @@ tasks:
       Owner playtest feedback 2026-12-15 PT: clicking any Dream, location or other resource gallery card should show information about the item; display Dream Vibe as Dream and Dream Location as Location without changing persisted types or worker contracts. Screenshot showed the resource gallery with large image cards and a bounded scroll region. Root causes verified in Kind Robots: daily-dream-reference-picker.vue handles kr-gallery @open with pick(), which immediately toggles the reference; it exposes a manual More button for 24-row cursor pages. art-facet-selector.vue groupedResults caps browsing at 6 items per taxonomy, search at 24, and slices the category list to 14; valid catalog items and categories therefore disappear from browsing/search. Independent of recipe-engine tasks, repair these existing surfaces first. Open a bounded art-first detail view on card click (title, full meaningful authorized description, facets/tags where present, art, explicit Add/Remove and Back controls); preserve scroll position, selected state and multi-select. Use existing authorized detail components or owner-scoped reference endpoint; do not expose raw private prompts or elevated records. Keep Dream and Location distinct by PITCH/LOCATION types; if an all-Dreams option remains label it clearly to avoid duplicate Dream tabs. Centralize display labels, preserve legacy input and references. Expose all eligible canonical Facet taxonomies and entries via searchable category browsing with bounded progressive rendering, no hidden per-group/category caps; retain existing public/private and maturity rules. Prefer existing facet gallery/detail patterns rather than duplicate catalog storage. Add guarded automatic next-page fetch on the actual gallery scroll owner as the user nears bottom, with visible loading and retry/manual fallback, request/epoch and cursor deduplication, stop at end, no extra requests on search/type/access changes, no duplicate entries or artwork fetch churn; apply to Studio resource and Facet galleries and shared components where appropriate without changing unrelated pickers' selection behavior. Test >14 taxonomies, >24 matches in one taxonomy, later resource pages, rapid scroll/search, failure retry, revoked access, keyboard navigation and selection restoration; rendered phone/tablet/desktop verification required. Preserve one viewport and avoid page-level scrolling.
 
       Kind Robots worker/daily-dream-studio-t023-f91c27a8 at 475b537ce3f1863839705819cc97837568d76bc9 implements resource inspection with authorized descriptions/Facet tags, presentation labels, cursor-safe automatic gallery paging, and complete progressively rendered Facet categories. Source contracts extended; CI and rendered device verification remain pending. No database change or deployment.
-    owner: worker
-    claimed_by: ddstudio-t023-gallery-f91c27a8
-    claimed_at: '2026-12-15T11:47:14.395Z'
-    updated: '2026-12-15T11:50:31.567Z'
+
+      Intent audit 2026-12-16 PT requeue. t-023 has been in review since 2026-12-15T11:47Z with no open PR. Its branch worker/daily-dream-studio-t023-f91c27a8 merged as Kind Robots #7407 on 2026-12-15T12:37:33Z (resource inspection, Facet tags and labels, cursor-safe automatic paging, uncapped progressive Facet categories). The handoff says rendered device verification was still pending, so this is partial, not done. Still to do: rendered phone/tablet/desktop verification at one viewport with no page-level scroll, and the acceptance cases (>14 taxonomies, >24 matches, later pages, rapid scroll/search, retry, revoked access, keyboard navigation, selection restoration) confirmed against the live build.
+    updated: '2026-12-16T04:55:00Z'
