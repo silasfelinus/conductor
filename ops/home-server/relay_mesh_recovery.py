@@ -3,15 +3,18 @@ import os
 import re
 
 from relay_mesh_attempt import run_mesh_candidate
+from relay_mesh_delivery import deliver_validated_mesh
 from relay_mesh_executor import MeshExecutor, MeshReconciliationRequired, mesh_payload
 from relay_mesh_transport import MeshTransport
 
 
 class MeshRecovery:
-    def __init__(self, executor, transport, staging_root):
+    def __init__(self, executor, transport, staging_root, delivery_root=None):
         self.executor = executor
         self.transport = transport
         self.staging_root = staging_root
+        self.delivery_root = delivery_root
+        self.delivered = None
         self.staged = None
 
     def recover(self, lease):
@@ -24,9 +27,10 @@ class MeshRecovery:
         reservation = lease.mesh_reservation()
         if reservation is None:
             self.staged = None
+            self.delivered = None
             return False
         attempt = reservation["attemptId"]
-        if reservation["owner"] != lease.owner or self.staged == attempt:
+        if reservation["owner"] != lease.owner or (self.staged == attempt and self.delivery_root is None):
             return True
         match = re.fullmatch(r"artjob-([1-9][0-9]*)-attempt-([1-9][0-9]*)", attempt)
         if not match:
@@ -40,14 +44,23 @@ class MeshRecovery:
             if (job["id"] != job_id or job["attempts"] != number
                     or job.get("claimedBy") != self.transport.agent_id):
                 raise MeshReconciliationRequired("Reserved mesh does not match server attempt")
-            result = run_mesh_candidate(
-                job, executor=self.executor, lease=lease,
-                renew=self.transport.renew, fetch_reference=self.transport.fetch_reference,
-                staging_root=self.staging_root,
-            )
-            if result.get("status") != "staged-candidate":
-                raise MeshReconciliationRequired("Mesh staging outcome not confirmed")
-            self.staged = attempt
+            if self.staged != attempt:
+                result = run_mesh_candidate(
+                    job, executor=self.executor, lease=lease,
+                    renew=self.transport.renew, fetch_reference=self.transport.fetch_reference,
+                    staging_root=self.staging_root,
+                )
+                if result.get("status") != "staged-candidate":
+                    raise MeshReconciliationRequired("Mesh staging outcome not confirmed")
+                self.staged = attempt
+            if self.delivery_root is not None:
+                if self.transport.renew(job) is not True:
+                    raise MeshReconciliationRequired("Mesh lease lost before delivery")
+                self.delivered = deliver_validated_mesh(
+                    job, staging_root=self.staging_root, delivery_root=self.delivery_root,
+                )
+                if self.transport.renew(job) is not True:
+                    raise MeshReconciliationRequired("Mesh lease lost after delivery")
         return True
 
 
@@ -68,4 +81,18 @@ def build_mesh_recovery(*, base_url, token, agent_id, comfy_url, env=None):
     for root in (executor.input_root, _local_directory(executor.config["outputRoot"])):
         if staging == root or staging in root.parents or root in staging.parents:
             raise ValueError("Mesh staging root must be disjoint from Comfy roots")
-    return MeshRecovery(executor, MeshTransport(base_url, token, agent_id), staging)
+    delivery = env.get("KR_MESH_PRIVATE_DELIVERY_ROOT", "").strip() or None
+    # Explicit private root only; operators must preflight the storage and ACL.
+    if delivery is not None:
+        from pathlib import Path
+        configured = Path(delivery)
+        if not configured.is_absolute():
+            raise ValueError("Expected absolute private delivery root")
+        delivery = configured.resolve(strict=True)
+        for root in (staging, executor.input_root, _local_directory(executor.config["outputRoot"]),
+                     _local_directory(env["KR_MESH_JOURNAL_ROOT"])):
+            if delivery == root or delivery in root.parents or root in delivery.parents:
+                raise ValueError("Private delivery root must be disjoint from mesh working roots")
+        if not delivery.is_dir():
+            raise ValueError("Private delivery root must exist")
+    return MeshRecovery(executor, MeshTransport(base_url, token, agent_id), staging, delivery)
