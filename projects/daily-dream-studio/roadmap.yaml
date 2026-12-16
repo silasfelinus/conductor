@@ -300,7 +300,10 @@ tasks:
   - id: t-019
     milestone: m2
     title: "Select and freeze compatible checkpoints per recipe and output"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: ddstudio-t019-derivative-claim-20261216-2e8c60a9
+    claimed_at: '2026-12-16T23:12:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017]
@@ -326,7 +329,7 @@ tasks:
       Independent cross-repo verification slice: Kind Robots commit a91368b3b5effb0d4d5e6b1384e629859874409d consumes bounded fresh exact-filename inventory digests in existing relay registry and recipe preflight, distinguishing advertised, not listed, unknown and no compatible input-image relay. Conductor commit 229c3f6fd5a056b5ebc7f895e91fe4e13d65d732 derives evidence from existing Comfy object_info cache with original sample timestamp and nonblocking refresh, never sends raw model names. Contract and pytest regressions included. No production jobs, admission changes or physical weight/render verification claims. Both PRs and live acceptance remain required.
 
       KR #7500 merged 9da987c6f43ad5613ec041ec8df6c50dfc0e4bb3 (13 successful workflows); Conductor #8985 merged 5244c0c47f84036e6077ad253f36bba1e101efbf (5 successful workflows). Actual full-name checkpoint inventory telemetry producer and consumer shipped, with legacy claim compatibility. Remaining deployed relay inventory observation and authenticated mixed-model generation/retry/delivery acceptance; return ready.
-    updated: '2026-12-16T22:41:00Z'
+    updated: '2026-12-16T23:12:00Z'
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
