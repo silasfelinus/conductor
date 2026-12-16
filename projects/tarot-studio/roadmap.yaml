@@ -477,31 +477,18 @@ tasks:
   - id: t-029
     milestone: m3
     title: 'Complete the editorial rewrite of all five oracle voices'
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261216T0812Z-tarot-studio-t-029-b7f34c
     claimed_at: '2026-12-16T08:13:22.182Z'
-    updated: '2026-12-16T08:13:22.182Z'
+    updated: '2026-12-16T08:19:45.682Z'
     passes: 0
     stakes: reversible
     playtest_iteration: true
-    note: >-
-      Silas, 2026-12-15 PT: the readings need a writing pass, voices are
-      unclear, aim for literary invention and specificity comparable to
-      Rob Brezsny; the humor reader should combine playful rhythmic
-      wordplay with macabre comedy, the cynic should be sharp, and no
-      reader should be nebulous or vague. Kind Robots PR #7464 begins
-      the pass with 10 of 78 cards per reader (100 original upright/
-      reversed passages, 50 questions and daily framing). Finish the
-      other 68 cards per reader (680 passages and 340 questions), preserving
-      distinct card meanings and reversals. Split review by suit/major
-      arcana and reader as needed. Original voice directions: Kind practical
-      warmth, Celestine inventive grounded optimism, Sprocket absurdist
-      macabre wit, Nocturne psychologically precise Gothic introspection,
-      Rebel incisive skeptical irreverence. Each passage must offer a
-      specific observation, experiment, decision or concrete action;
-      no generic interchangeable sentence tails, certainty or supernatural
-      claims. Maintain validator budgets and deterministic card draws.
+    note: |-
+      Silas, 2026-12-15 PT: the readings need a writing pass, voices are unclear, aim for literary invention and specificity comparable to Rob Brezsny; the humor reader should combine playful rhythmic wordplay with macabre comedy, the cynic should be sharp, and no reader should be nebulous or vague. Kind Robots PR #7464 begins the pass with 10 of 78 cards per reader (100 original upright/ reversed passages, 50 questions and daily framing). Finish the other 68 cards per reader (680 passages and 340 questions), preserving distinct card meanings and reversals. Split review by suit/major arcana and reader as needed. Original voice directions: Kind practical warmth, Celestine inventive grounded optimism, Sprocket absurdist macabre wit, Nocturne psychologically precise Gothic introspection, Rebel incisive skeptical irreverence. Each passage must offer a specific observation, experiment, decision or concrete action; no generic interchangeable sentence tails, certainty or supernatural claims. Maintain validator budgets and deterministic card draws.
+
+      Kind Robots PR #7464 now contains all 78 cards across all five readers: 780 upright/reversed interpretations, 390 questions, 30 daily framing passages. Completed the remaining ten Breezes and thirteen Cogs in this session (230 passages, 115 questions). New passages passed word-count, vocabulary, question punctuation and within-batch uniqueness checks. Merged current main into the branch, preserving the existing shared regression verifier and adding only the editorial test import. Latest-head full CI still required; keep t-030 waiting until the full-deck pass merges.
 
   - id: t-030
     milestone: m3

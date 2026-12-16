@@ -1485,8 +1485,7 @@ tasks:
   - id: t-077
     milestone: m6
     title: "Gen-2 7-h: The Paper Lantern Teahouse"
-    status: review
-    owner: worker
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1505,15 +1504,14 @@ tasks:
       Kind Robots #7459 merged fb858b26 after all 15 latest-head checks completed green or skipped. Patrol balconies and actual-input tests landed. Shadow Play/Pearl, pacing, art and device acceptance remain.
 
       KR 4dd89780 adds Shadow Play Wildwater in the Moonlit Veranda: three temporary shadow ledges, silhouette rendering with high-contrast fallback, Pearl registration and connected ordinary-input two-heroine replay through the reward and normal exit. Partial: pacing and original art/device evidence remain. No local execution claimed; Maker CI required.
-    updated: '2026-12-16T07:47:00Z'
-    claimed_by: 20261216T074500Z-plumber-t077-shadow-6f4c21
-    claimed_at: '2026-12-16T07:45:00Z'
+
+      KR #7470 merged bd8a5285a7a2ebbb7f2c67ef3bb607984cef617c; exact head c7b3f2487cdbb384bfb02e94bbed1455b2a7b499 all 16 checks completed success/skipped/neutral. Shadow Play and Pearl connected replay landed. Pacing and art/device acceptance remain; partial only.
+    updated: '2026-12-16T08:19:00Z'
   - id: t-078
     milestone: m6
     title: "Gen-2 7-f: Pagoda Keep"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
@@ -1521,9 +1519,9 @@ tasks:
       HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 
       KR df464895 authors a standalone five-tier Pagoda Keep approach with staggered steam vents, third-tier checkpoint, eaves Gear and a real-input route test registered in Maker CI. Temporary custom fixture finish intentionally not wired into campaign; Sir Steepwell, bell loft, Steeping/Pearl, final Test, full pacing, art and devices remain. Partial only, return ready after green merge.
-    updated: '2026-12-16T07:00:00Z'
-    claimed_by: 20261216T065800Z-plumber-t078-b7f2d1
-    claimed_at: '2026-12-16T06:58:00Z'
+
+      KR #7460 merged 6de3987c75527df6b5925887aa714270c1354e46; latest head 41201865a223d06d63450d63ddec86e8fb7c250e all 16 checks completed green or skipped. Approach tiers and eaves Gear delivered. Sir Steepwell, bell loft, Steeping/Pearl, final Test, connected pacing, art and device remain. Partial only.
+    updated: '2026-12-16T08:19:00Z'
   - id: t-079
     milestone: m6
     title: "Gen-2 7-4: Laundry Line Leap"
