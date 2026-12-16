@@ -495,6 +495,7 @@ def start_heartbeat_thread():
 
 
 def claim_job():
+    inventory = checkpoint_inventory_for_claim()
     status, response = http_json(
         "POST",
         f"{KR_BASE_URL}/api/art/queue/claim",
@@ -502,7 +503,7 @@ def claim_job():
             "agentId": AGENT_ID,
             "agentVersion": RELAY_VERSION,
             "supportsInputImages": True,
-            "checkpointInventory": checkpoint_inventory_for_claim(),
+            **({"checkpointInventory": inventory} if inventory is not None else {}),
             # kind_robots holds payload.media == "audio" jobs back from any
             # relay that does not say this (music-video/t-020 claim gate).
             "supportsAudio": True,
