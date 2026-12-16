@@ -1546,7 +1546,7 @@ tasks:
   - id: t-078
     milestone: m6
     title: "Gen-2 7-f: Pagoda Keep"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1561,10 +1561,17 @@ tasks:
       KR f2f656bb extends the tested Pagoda approach with a separate Sir Steepwell encounter fixture, named taunts, audible whistle before lunge, phase-two boiling vents, clear strike window and localized input regression. Uses existing dive/recovery/stomp boss machinery; no map registration yet because bell loft, Steeping, post-boss Test, connected victory/timing and original art/device acceptance remain. Maker CI required; partial only.
 
       KR #7475 merged 296f3421; latest head da81cd43 all 18 checks completed green or skipped. Sir Steepwell arena, whistle lunge, boiling floor and phase tests delivered. Remaining bell loft, Steeping/Pearl, post-boss Test, campaign registration, connected victory/timing and art/device acceptance. Partial only.
-    updated: '2026-12-16T15:46:43Z'
+
+      KR #7489 merged 2af65940 (head 0f848387; all 16 latest-head checks success/skipped incl.
+      maker-contract). Adds the bell loft Sub: rope ladder (col 181) from the fifth tier into
+      a roofed loft (row 7, cols 179-188) holding a heart before Sir Steepwell and three
+      tokens; its open right end drops back onto the tier. Real-input witness grabs the rope,
+      climbs, takes heart and tokens and drops back with 0 deaths; approach clear 29.2 s.
+      Remaining: Steeping Wildwater/Pearl, post-boss steam Test, campaign registration,
+      connected victory/timing, art/device acceptance. Partial; back to ready.
+    updated: '2026-12-16T16:09:16Z'
     owner: worker
-    claimed_by: 20261216T1550Z-t078-bellloft-vxgv
-    claimed_at: '2026-12-16T15:46:43Z'
+    implementation_pr: 'silasfelinus/kind_robots#7489'
   - id: t-079
     milestone: m6
     title: "Gen-2 7-4: Laundry Line Leap"
