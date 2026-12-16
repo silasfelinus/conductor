@@ -737,7 +737,7 @@ tasks:
   - id: t-044
     milestone: m9
     title: "Audit active Kind Robots surfaces and map spatial destinations"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -745,10 +745,9 @@ tasks:
       Produce commit-stamped inventory from current resolved navigation/active projects/routes and access rules (including aliases/dynamic pages). Map every active user-facing page to room/station/private utility or reasoned exclusion; trace coverage by role, no retired app resurrection. Verify source routes, grouping, missing/added route drift and access/maturity cases with fixtures. Keep actual registry in owning runtime, not a duplicate Conductor sitemap. See SPATIAL-ECOSYSTEM.md.
 
       Kind Robots branch worker/holodeck-t044-spatial-inventory-f9b7d2 at 55877725df71d07d8d18ca06977e5b7e9dbb28b0 implements source-owned commit-stamped inventory compiler and private admin capture from existing resolved navigation, project pagination, content paths, router records and redirect rules, with source-tab and role/maturity/retirement/drift fixtures integrated into the existing navigation contract. Verified five-file scoped diff and Project schema, and source routes /play/aquarium and /play/memory. CI and actual capture/classification remain; do not close full t-044 on this partial slice. No production data accessed, changed or deployed.
-    owner: worker
-    claimed_by: 20261216T085501Z-holodeck-t044-f9b7d2
-    claimed_at: '2026-12-16T08:55:01Z'
-    updated: '2026-12-16T08:58:00Z'
+
+      Kind Robots PR #7477 merged at 63e0a57e365113b8f39d7c714518289d71bc6e17; latest head 45088d7b9267920282eb08e45156fd432d47853e has seven completed successful workflows including contract, type, architecture, formatting, layout, schema parity and branch janitor. Source-owned inventory compiler and private capture landed; actual commit-stamped capture and route classification remain. Return ready rather than close. No production data or deployment verified.
+    updated: '2026-12-16T11:06:08Z'
 
   - id: t-045
     milestone: m9
