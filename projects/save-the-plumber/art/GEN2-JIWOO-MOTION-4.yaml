@@ -1,0 +1,84 @@
+# Save the Plumber, t-025 (2026-12-16 PT): Ji-woo skid and hurt retries.
+# The 2026-12-16 21:50Z frame review rejected GEN2-JIWOO-MOTION-1 skid 290250 (ghosted, turned front-on) and hurt
+# 290251 (a punch, then ghosted fragments). Same keepers; prompts lock the profile, keep the outfit opaque and make
+# the hurt flinch immediate. The lane negative adds ghosting/double-exposure/turn terms. Two seeds each.
+# Private motion sources only; not an atlas or delivered animation. 4 cells. auto_submit: true.
+# Next: frame review, trims and pins in scripts/export_plumber_pip_atlas.py (--heroine jiwoo).
+round: save-the-plumber-gen2-jiwoo-motion-4
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, turning toward the viewer, facing the camera, front
+    view, morphing, ghosting, double exposure, transparent body, faded limbs, motion blur, face drift, off-model hair,
+    outfit change, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo, 3d render,
+    blur, background scenery, heavy shadow, cropping
+subjects:
+- key: gen2-jiwoo-motion-skid-2a
+  entity: heroine-animation
+  title: Ji-woo skid, profile-locked (seed a)
+  size: 640x640
+  seed: 84320
+  source_image_id: 289982
+  last_image_id: 289986
+  duration: 1
+  loop: false
+  prompt_prose: Ji-woo runs toward the right in exact side profile on a flat white background and digs in to stop. She
+    stays in profile facing right the whole time and never turns toward the viewer. Her torso tips back, both knees bend
+    low, both black boots plant ahead of her with the heels scraping, her arms swing back for balance and a small puff
+    of tan dust kicks up in front of her toes. Her black undercut with its teal-dyed top, brass goggles, safety-orange
+    jumpsuit, charcoal scarf and black steel-toe boots stay exactly the same and fully opaque. Camera and white background
+    do not move.
+- key: gen2-jiwoo-motion-skid-2b
+  entity: heroine-animation
+  title: Ji-woo skid, profile-locked (seed b)
+  size: 640x640
+  seed: 84321
+  source_image_id: 289982
+  last_image_id: 289986
+  duration: 1
+  loop: false
+  prompt_prose: Ji-woo runs toward the right in exact side profile on a flat white background and digs in to stop. She
+    stays in profile facing right the whole time and never turns toward the viewer. Her torso tips back, both knees bend
+    low, both black boots plant ahead of her with the heels scraping, her arms swing back for balance and a small puff
+    of tan dust kicks up in front of her toes. Her black undercut with its teal-dyed top, brass goggles, safety-orange
+    jumpsuit, charcoal scarf and black steel-toe boots stay exactly the same and fully opaque. Camera and white background
+    do not move.
+- key: gen2-jiwoo-motion-hurt-2a
+  entity: heroine-animation
+  title: Ji-woo hurt, immediate flinch (seed a)
+  size: 640x640
+  seed: 84322
+  source_image_id: 289981
+  last_image_id: 289987
+  duration: 1
+  loop: false
+  prompt_prose: Ji-woo stands facing right in exact side profile on a flat white background and is bumped hard from the
+    front. Straight away she flinches backward, her arms fly up, her boots lift off the ground and she tips into a backward
+    tumble with her mouth open in a yelp, while a ring of tiny yellow cartoon stars appears around her head. She does
+    not punch or step forward. Her black undercut with its teal-dyed top, brass goggles, safety-orange jumpsuit, charcoal
+    scarf and black steel-toe boots stay exactly the same and fully opaque. Complete body stays visible, camera and white
+    background do not move.
+- key: gen2-jiwoo-motion-hurt-2b
+  entity: heroine-animation
+  title: Ji-woo hurt, immediate flinch (seed b)
+  size: 640x640
+  seed: 84323
+  source_image_id: 289981
+  last_image_id: 289987
+  duration: 1
+  loop: false
+  prompt_prose: Ji-woo stands facing right in exact side profile on a flat white background and is bumped hard from the
+    front. Straight away she flinches backward, her arms fly up, her boots lift off the ground and she tips into a backward
+    tumble with her mouth open in a yelp, while a ring of tiny yellow cartoon stars appears around her head. She does
+    not punch or step forward. Her black undercut with its teal-dyed top, brass goggles, safety-orange jumpsuit, charcoal
+    scarf and black steel-toe boots stay exactly the same and fully opaque. Complete body stays visible, camera and white
+    background do not move.
