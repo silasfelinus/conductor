@@ -1014,7 +1014,7 @@ with persistent aquariums, a collectible monster-fish bestiary, and browsable pu
 
 ### tarot-studio  (software)
 **Direction:** Build an admin-only, persistent multi-deck Tarot Studio around the recovered
-Kind Oracle art/reading work. Three starting decks: bespoke SuperKate Tarot (private),
+Kind Oracle art/reading work. Three starting decks: bespoke SuperKate Tarot,
 Kind Robots Tarot (reuse the October 2026 78-card oracle canon), and Zuzu Tarot.
 A 78-card editable art bible per deck includes prompt, checkpoint, LoRAs, status,
 art job provenance and print review. Filters by deck, arcana, suit, rank, checkpoint
@@ -1023,6 +1023,11 @@ before delivery. Later, printer-neutral exports, proofing and a fully accessible
 gift shop product on Kind Robots with admin order emails, followed by optional
 vendor API order fulfillment.
 **Notes:**
+- Silas, 2026-12-15 PT: explicitly authorizes all three built-in decks (SuperKate,
+  Kind Robots, Zuzu) for every visitor; SuperKate is the default unless a visitor
+  saved another choice. Only selected approved faces and chosen backs are public;
+  studio recipes, unapproved variants and unrelated private decks stay private.
+  This supersedes the earlier SuperKate-private direction for the reader.
 - Silas requested this on 2026-11-20 PT. The original kind-oracle project is
   preserved as a Daily Dream Workshop member; do not delete its engine/spec.
 - All artwork and editable recipes are private until accepted. SuperKate's deck
@@ -1035,7 +1040,7 @@ vendor API order fulfillment.
   link to the studio. Studio flow: render front/back samples per design
   (majors and minors), approve a design, then generate the full set with
   per-card prompt edits, revisions and default-art switching. The reader shows
-  only approved art from decks marked public; SuperKate stays private.
+  only approved art from decks marked public.
 - Silas, 2026-11-27 PT (later): the reader gets the large-project set: settings,
   sound, music, 12 achievements, plus the test case for a coming all-project goal:
   a front-end group chat for people and an earn-only gacha layer (daily rewards,
