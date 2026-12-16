@@ -323,9 +323,10 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-014, t-017, t-019]
+    depends_on: [t-014, t-017, t-019, t-024]
     note: >-
-      Owner direction: build for arbitrary future creative recipes, not one-off character
+      Implement and integrate the typed recipe registry defined by t-024; preserve the original
+      owner direction: build for arbitrary future creative recipes, not one-off character
       generation. Define a versioned declarative recipe registry with typed sources
       (fixed, random eligible, explicitly selected existing catalog resources, selected
       or multiple approved pitches, and prior recipe outputs), cardinality/quantity,
@@ -409,3 +410,24 @@ tasks:
 
       Kind Robots commit 17a2f40342e4ba4923eb791865ca8425997f3ed5 adds cursor-safe duplicate elimination, first-page underfill automatic pagination, stale-search paging guards and explicit search submission during requests, keyboard focus restoration and detail view navigation, Facet category search recovery, visible retry on catalog load failure and inspect/remove without losing gallery position. Four-file source contract tests cover cursor stalls, duplicate pages, viewport underfill and category mismatch. CI and authenticated rendered acceptance still required; live host DNS resolution failed and KR_API_TOKEN is absent in this session. No production mutations. Return ready after green merge if rendered acceptance remains outstanding.
     updated: '2026-12-16T07:30:48Z'
+
+  - id: t-024
+    milestone: m2
+    title: "Define typed reusable recipe source, operation and dependency contracts"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014, t-017]
+    note: >-
+      Existing t-020 scope split for parallel implementation, owner direction 2026-12-15 PT:
+      start PRs for independent non-blocked work. Define a versioned declarative typed recipe
+      registry and strict validation for fixed/random/selected catalog sources, selected or
+      multiple approved pitches and prior outputs; ordered ingredients, source count, pitches
+      per source, variants, artifacts, typed generation and transform operations, compatible
+      provider/profile references, optional review checkpoints and dependency/provenance
+      descriptors. Reject cycles, forward or incompatible references, unknown operations,
+      arbitrary code, invalid counts and malformed inputs. Test deterministic validation,
+      dependency ordering and representative character-sheet, 3D and walkable-world plans.
+      Contract only: no new runtime queue, model implementation, production work or claims
+      of rendered artifacts. The existing t-020 retains actual execution, retry/idempotency,
+      ACL/maturity and character-sheet delivery; t-019 remains a prerequisite for those.
