@@ -1,0 +1,56 @@
+# Save the Plumber, t-025 (2026-12-16 PT): Ji-woo jump re-render.
+# The 2026-12-16 frame review rejected GEN2-JIWOO-MOTION-1 jump 290099: "rises" made WAN move the whole figure up,
+# and the punched fist (already near the top of rise keeper 289984) left the frame in frames 3-8. The runtime moves
+# the sprite with physics, so the clip only needs the in-air pose change. Same endpoints 289984 -> 289985; the prompt
+# holds her at one height and keeps the fist inside the frame. Two seeds.
+# Private motion sources only; not an atlas or delivered animation. 2 cells. auto_submit: true.
+# Next: frame review (top-edge rows clear in every frame, no arm smear), then the jiwoo pins in
+# scripts/export_plumber_pip_atlas.py together with the rest of GEN2-JIWOO-MOTION-1.
+round: save-the-plumber-gen2-jiwoo-motion-2
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, morphing, face drift, off-model hair, outfit
+    change, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo, 3d render,
+    blur, background scenery, heavy shadow, cropping, hand cut off by the frame edge, body moving upward, motion
+    smear
+subjects:
+- key: gen2-jiwoo-motion-jump-a
+  entity: heroine-animation
+  title: Ji-woo in-air pose change, fist overhead to descending, fixed height
+  size: 640x640
+  seed: 84121
+  source_image_id: 289984
+  last_image_id: 289985
+  duration: 1
+  loop: false
+  prompt_prose: Ji-woo in exact right-facing side view hangs at the top of her leap, staying at the same height in
+    the middle of the frame the whole time. Her overhead fist lowers forward into an open hand while her other arm
+    sweeps back, and her tucked knees straighten as her black boots swing forward and down toward the landing. Her
+    charcoal scarf lifts to float above her shoulders. Her raised fist always stays inside the frame with white space
+    above it. Her teal-topped undercut, goggles and orange jumpsuit stay exactly the same. Her whole body is visible
+    against a fixed pure white background, and the camera does not move.
+- key: gen2-jiwoo-motion-jump-b
+  entity: heroine-animation
+  title: Ji-woo in-air pose change, fist overhead to descending, fixed height (second seed)
+  size: 640x640
+  seed: 84122
+  source_image_id: 289984
+  last_image_id: 289985
+  duration: 1
+  loop: false
+  prompt_prose: Ji-woo in exact right-facing side view hangs at the top of her leap, staying at the same height in
+    the middle of the frame the whole time. Her overhead fist lowers forward into an open hand while her other arm
+    sweeps back, and her tucked knees straighten as her black boots swing forward and down toward the landing. Her
+    charcoal scarf lifts to float above her shoulders. Her raised fist always stays inside the frame with white space
+    above it. Her teal-topped undercut, goggles and orange jumpsuit stay exactly the same. Her whole body is visible
+    against a fixed pure white background, and the camera does not move.
