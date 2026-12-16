@@ -6,14 +6,16 @@ from relay_mesh_attempt import run_mesh_candidate
 from relay_mesh_delivery import deliver_validated_mesh
 from relay_mesh_executor import MeshExecutor, MeshReconciliationRequired, mesh_payload
 from relay_mesh_transport import MeshTransport
+from relay_mesh_validation import BlenderMeshValidator
 
 
 class MeshRecovery:
-    def __init__(self, executor, transport, staging_root, delivery_root=None):
+    def __init__(self, executor, transport, staging_root, delivery_root=None, validator=None):
         self.executor = executor
         self.transport = transport
         self.staging_root = staging_root
         self.delivery_root = delivery_root
+        self.validator = validator
         self.delivered = None
         self.staged = None
 
@@ -56,6 +58,10 @@ class MeshRecovery:
             if self.delivery_root is not None:
                 if self.transport.renew(job) is not True:
                     raise MeshReconciliationRequired("Mesh lease lost before delivery")
+                if self.validator is not None:
+                    self.validator.validate(job, staging_root=self.staging_root)
+                    if self.transport.renew(job) is not True:
+                        raise MeshReconciliationRequired("Mesh lease lost after validation")
                 self.delivered = deliver_validated_mesh(
                     job, staging_root=self.staging_root, delivery_root=self.delivery_root,
                 )
@@ -95,4 +101,8 @@ def build_mesh_recovery(*, base_url, token, agent_id, comfy_url, env=None):
                 raise ValueError("Private delivery root must be disjoint from mesh working roots")
         if not delivery.is_dir():
             raise ValueError("Private delivery root must exist")
-    return MeshRecovery(executor, MeshTransport(base_url, token, agent_id), staging, delivery)
+    blender = env.get("KR_MESH_BLENDER_EXECUTABLE", "").strip()
+    if blender and delivery is None:
+        raise ValueError("Blender validation requires private delivery configuration")
+    validator = BlenderMeshValidator(blender) if blender else None
+    return MeshRecovery(executor, MeshTransport(base_url, token, agent_id), staging, delivery, validator)
