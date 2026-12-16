@@ -1,8 +1,0 @@
-version: 1
-project: serendipity
-task: t-025
-operation: review
-session: serendipity-t025-20261216002321583-4f7d
-updated: '2026-12-16T00:24:55.534Z'
-note: >-
-  Accepted chat receipt recovery on kind_robots worker/serendipity-t025-receipt-resume-4f7d at 9b595d9fa3765d3b2755c617edb95b4568f7c57f. Preserve confirmed job ID, account, mode and model in the current private session after timeout, network interruption or explicit stop-following; Resume reply uses the existing GET receipt, never another enqueue. Lock new turn and mode switching until terminal outcome; no transcript persisted or historical automatic replay. Ten extracted helper checks passed and route assertions added. Full CI and physical commissioning pending; dedicated GPU residency and neural delivery remain. Return t-025 to ready after merge.
