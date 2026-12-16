@@ -418,3 +418,54 @@ tasks:
       Existing t-020 scope split for parallel implementation, owner direction 2026-12-15 PT: start PRs for independent non-blocked work.
 
       Full history: projects/daily-dream-studio/HISTORY.md#t-024
+
+  - id: t-025
+    milestone: m2
+    title: "Build reference-conditioned character sheet ArtJob payload adapter"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014, t-017, t-024]
+    note: >-
+      Independent implementation slice of t-020, explicitly requested parallel PRs on
+      2026-12-16 PT. Given a server-resolved character portrait, compact visual prompt,
+      exact checkpoint/profile and frozen variant identity, construct reference-conditioned
+      ArtJob payloads for turnaround views and optional poses/expressions. Reuse existing
+      graph builders, image bytes and ArtJob media contract; bind source image digest,
+      seed, graph and idempotency key. Bound image size and validate image bytes. Reject
+      unverified model or reference capabilities at eventual admission; this slice
+      constructs and tests payloads only, not a second queue or live dispatch. t-020
+      retains orchestration, persistent execution and actual rendering acceptance.
+  - id: t-026
+    milestone: m2
+    title: "Build idempotent derivative-art gallery delivery adapter"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014, t-017, t-024]
+    note: >-
+      Independent implementation slice of t-020. Define and validate completed derivative
+      ArtJob receipts, scope and source/target lineage. Reuse EntityArtImage and existing
+      authorized gallery attachment, with transaction and idempotent links; do not overwrite
+      primary character art, widen visibility or attach across owners. Accept only
+      digest-bound, genuinely completed image outputs. Test receipt mismatch, revoked
+      access, maturity, retry and duplicate attachment. Integrate through t-020's existing
+      queue lifecycle when adapters merge; actual rendered delivery remains t-020.
+  - id: t-027
+    milestone: m2
+    title: "Build typed recipe chain composer and derivative preset controls"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014, t-017, t-024]
+    note: >-
+      Independent front-end slice of t-020. Reuse existing art-first preset console,
+      source gallery and typed recipe registry. Let Family users configure selected
+      or random characters, explicit counts and variants, reference-compatible
+      checkpoint, operation sequence and dependent output types. Use existing
+      recipe profile preflight, display unavailable dependencies honestly and
+      never represent a plan as a submitted run. Include character sheets, 3D
+      models and walkable-world recipes as editable plans, not fake live assets.
+      Preserve current batch composer and one-screen layout; no new queues,
+      unsupported generation buttons or production calls. t-020 retains
+      persistence, dispatch and end-to-end acceptance.
