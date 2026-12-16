@@ -1433,7 +1433,8 @@ tasks:
   - id: t-075
     milestone: m6
     title: "Gen-2 7-2: Chimney Lantern Chase"
-    status: ready
+    status: claimed
+    owner: worker
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1452,7 +1453,9 @@ tasks:
       KR 1fc0da7c adds connected map-to-map ordinary-input timing and bell split for two heroines and fixes the missing Maker path trigger for Chimney/Neon tests. Conductor d95dd262 stages five original Krea 2 prompts, reusing shared World 7 art. Partial only: actual CI timing determines pacing correction; art jobs/render review/installation and device acceptance remain. Both PRs must pass applicable checks before merge. Return ready after partial delivery.
 
       KR #7456 merged 87d88a0312f32748959f4759810f608b78795a3d; exact head c8d57e71 all 13 checks success or skipped. Connected ordinary-input route clears in 58.75 s for heroines 0 and 3 with no deaths, tide starts at 45.28 s and bell at 53.17 s. Normal exit, next node and persistence verified. Pacing falls materially short of the intended course profile; meaningful route expansion and original art/device acceptance remain. Partial, not done.
-    updated: '2026-12-16T07:11:00Z'
+    updated: '2026-12-16T08:19:00Z'
+    claimed_by: 20261216T081900Z-plumber-t075-pacing-a7c62f
+    claimed_at: '2026-12-16T08:19:00Z'
   - id: t-076
     milestone: m6
     title: "Gen-2 7-3: Midnight Plumbing Bazaar"
