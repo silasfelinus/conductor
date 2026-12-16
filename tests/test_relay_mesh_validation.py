@@ -1,0 +1,83 @@
+"""Synthetic trusted subprocess and GLB preflight tests; no live Blender/GPU."""
+import hashlib
+import json
+import struct
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ops/home-server"))
+from relay_mesh_validation import BlenderMeshValidator, preflight_glb
+
+JOB = {"id": 12, "attempts": 2, "engine": "COMFY", "status": "RUNNING",
+       "payload": {"media": "mesh-3d", "mesh3d": {"schemaVersion": 1,
+                   "profile": "mv-turbo", "referenceArtImageId": 5, "seed": 42}}}
+
+
+def glb(extra=None):
+    doc = {"asset": {"version": "2.0"}, "meshes": [{}], "buffers": [{"byteLength": 4}]}
+    doc.update(extra or {})
+    raw = json.dumps(doc).encode()
+    raw += b" " * (-len(raw) % 4)
+    return (struct.pack("<4sIIII", b"glTF", 2, 32 + len(raw), len(raw), 0x4E4F534A)
+            + raw + struct.pack("<II", 4, 0x004E4942) + b"1234")
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+@pytest.fixture
+def staged(tmp_path):
+    folder = tmp_path / "artjob-12-attempt-2"
+    folder.mkdir()
+    data = glb()
+    (folder / "model.glb").write_bytes(data)
+    receipt = {"schemaVersion": 1, "status": "staged-candidate", "approval": "not-reviewed",
+               "geometryOnly": True, "jobId": 12, "attempt": 2, "referenceArtImageId": 5,
+               "profile": "mv-turbo", "seed": 42, "promptId": "prompt-1",
+               "artifact": {"filename": "model.glb", "bytes": len(data), "sha256": sha(data)}}
+    (folder / "receipt.json").write_text(json.dumps(receipt))
+    return folder, data
+
+
+def test_reject_external_and_truncated_glb():
+    preflight_glb(glb())
+    for data in (glb({"images": [{"uri": "file:///private.png"}]}),
+                 glb({"extensionsRequired": ["UNKNOWN"]}), glb()[:-1]):
+        with pytest.raises(ValueError):
+            preflight_glb(data)
+
+
+def test_validate_resume_and_delivery(staged, tmp_path, monkeypatch):
+    folder, data = staged
+    calls = []
+    monkeypatch.setenv("KR_API_TOKEN", "fixture-only")
+    def run(args, **kwargs):
+        calls.append(args)
+        assert "--disable-autoexec" in args and kwargs["shell"] is False
+        assert "KR_API_TOKEN" not in kwargs["env"]
+        assert Path(args[-2]).read_bytes() == data
+        Path(args[-1]).write_text(json.dumps({"schemaVersion": 1, "blenderVersion": "5.2.5",
+                                             "meshObjects": 1, "triangles": 12}))
+        return SimpleNamespace(returncode=0)
+    validator = BlenderMeshValidator(sys.executable, run=run)
+    receipt = validator.validate(JOB, staging_root=tmp_path)
+    assert receipt == validator.validate(JOB, staging_root=tmp_path)
+    assert len(calls) == 1
+    assert receipt["sourceReceiptSha256"] == sha((folder / "receipt.json").read_bytes())
+    assert (folder / "validated.glb").read_bytes() == data
+    (folder / "validated.glb").write_bytes(b"corrupt")
+    with pytest.raises(ValueError):
+        validator.validate(JOB, staging_root=tmp_path)
+
+
+def test_rejected_import_does_not_publish(staged, tmp_path):
+    folder, _ = staged
+    validator = BlenderMeshValidator(sys.executable, run=lambda *a, **k: SimpleNamespace(returncode=1))
+    with pytest.raises(ValueError, match="Blender rejected"):
+        validator.validate(JOB, staging_root=tmp_path)
+    assert not (folder / "validation.json").exists()
+    assert not (folder / "validated.glb").exists()
