@@ -291,10 +291,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: review
-    owner: worker
-    claimed_by: 20261216T081714Z-holodeck-t013-39c7b1
-    claimed_at: '2026-12-16T08:17:14Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -342,7 +339,9 @@ tasks:
       Conductor #8953 merged 38a189da with 22 completed successful checks. Reserved attempt recovery now wired to existing relay loop. Fresh admission, validation, network transfer and terminal completion remain. No actual Mushroom Throne mesh receipt.
 
       Conductor worker/holodeck-t013-delivery-39c7b1 at b99f0c74 integrates optional private storage transfer into reserved mesh recovery, waiting for separately trusted Blender validation receipt, binding staged and validated bytes, exclusive destination publishing/readback and resume, retaining GPU reservation and renewing same job. Four local pytest synthetic transfer tests passed using reconstructed dependency subsets; exact new source/test blob hashes verified. Recovery integration regression added for CI. No live inference, Blender run, NAS access or catalog/terminal success, admission unchanged. Return ready after green merge for actual validator, terminal API and fresh admission.
-    updated: '2026-12-16T08:19:37Z'
+
+      Conductor PR #8961 merged febf30a4da45e5aae5e6492d39629e0c68041cf8 at latest head b99f0c7453308b7ad2eb5f0b00137ef1a2e127f9; verified Worker PR CI, handoff, CodeQL and Security Audit workflows completed successfully. Reserved mesh delivery now waits for trusted validation, checks bytes and supports exclusive storage transfer/readback and resume. Remaining actual validator, terminal API, fresh admission and real Mushroom Throne delivery; no host inference or production success claimed.
+    updated: '2026-12-16T08:53:06Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
