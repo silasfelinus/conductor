@@ -90,13 +90,13 @@ def api(path, *, token=None, body=None, label):
     return result["data"]
 
 
-def media_size(path, label):
+def media_size(path, label, *, token=None):
     require(
         isinstance(path, str)
         and path.startswith(("/images/", "/api/art/image/archive/")),
         f"{label}: missing or invalid image path",
     )
-    mime, raw = request(path, label=label)
+    mime, raw = request(path, token=token, label=label)
     require(mime.startswith("image/") and len(raw) > 1000, f"{label}: invalid media")
     return len(raw)
 
@@ -123,7 +123,7 @@ def publish(call=api, probe=media_size, *, token):
             f"ArtImage {image_id}: unexpected metadata",
         )
         # The interface endpoint selects only active, non-mature delivered images.
-        probe(admin_art.get(key), f"Preflight {key}")
+        probe(admin_art.get(key), f"Preflight {key}", token=token)
         before.append((key, image_id, image["isPublic"]))
     require(len(before) == 40, "Preflight did not cover exactly 40 images")
     print("Preflight passed: all 40 pinned images, jobs and delivered media", flush=True)
@@ -179,8 +179,14 @@ def self_test():
         return {"id": identifier, "isPublic": state[identifier],
                 "isMature": False, "isActive": True}
 
-    def fake_probe(path, label):
+    def fake_probe(path, label, *, token=None):
         require(isinstance(path, str) and path.startswith("/images/"), label)
+        identifier = int(path.rsplit("/", 1)[-1].split(".")[0])
+        if label.startswith("Preflight "):
+            require(token == "test-only", "Private preflight requires auth")
+        else:
+            require(token is None, "Guest verification must be anonymous")
+            require(state[identifier], "Private image not readable as guest")
         return 2048
 
     bad_job[0] = 83964
