@@ -1500,23 +1500,17 @@ tasks:
   - id: t-078
     milestone: m6
     title: "Gen-2 7-f: Pagoda Keep"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 7-f; new authored course, not a reused placeholder.
-      7-f Pagoda Keep (fortress, new, 5 min). Tiered floors with kettle steam vents. Mid: the third tier. Sub: a bell loft. Secret: the Gear is on the eaves outside. Wildwater, "Steeping": the keep fills with rising tea and floating cups become boats. Mid-boss Sir Steepwell: he whistles before he lunges, and she strikes when the steam stops. In phase two he boils over the floor. Test: steam-timed tiers.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 7-f; new authored course, not a reused placeholder. 7-f Pagoda Keep (fortress, new, 5 min). Tiered floors with kettle steam vents. Mid: the third tier. Sub: a bell loft. Secret: the Gear is on the eaves outside. Wildwater, "Steeping": the keep fills with rising tea and floating cups become boats. Mid-boss Sir Steepwell: he whistles before he lunges, and she strikes when the steam stops. In phase two he boils over the floor. Test: steam-timed tiers. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-    updated: '2026-12-16T06:58:00Z'
+      KR df464895 authors a standalone five-tier Pagoda Keep approach with staggered steam vents, third-tier checkpoint, eaves Gear and a real-input route test registered in Maker CI. Temporary custom fixture finish intentionally not wired into campaign; Sir Steepwell, bell loft, Steeping/Pearl, final Test, full pacing, art and devices remain. Partial only, return ready after green merge.
+    updated: '2026-12-16T07:00:00Z'
     claimed_by: 20261216T065800Z-plumber-t078-b7f2d1
     claimed_at: '2026-12-16T06:58:00Z'
   - id: t-079
