@@ -473,3 +473,50 @@ tasks:
       contrast, keyboard focus, no clipped controls or page overflow.
       Verify deck selection and deterministic draws do not change on theme
       switch; record screenshots and checks. Leave project in playtest.
+
+  - id: t-029
+    milestone: m3
+    title: 'Complete the editorial rewrite of all five oracle voices'
+    status: ready
+    passes: 0
+    stakes: reversible
+    playtest_iteration: true
+    note: >-
+      Silas, 2026-12-15 PT: the readings need a writing pass, voices are
+      unclear, aim for literary invention and specificity comparable to
+      Rob Brezsny; the humor reader should combine playful rhythmic
+      wordplay with macabre comedy, the cynic should be sharp, and no
+      reader should be nebulous or vague. Kind Robots PR #7464 begins
+      the pass with 10 of 78 cards per reader (100 original upright/
+      reversed passages, 50 questions and daily framing). Finish the
+      other 68 cards per reader (680 passages and 340 questions), preserving
+      distinct card meanings and reversals. Split review by suit/major
+      arcana and reader as needed. Original voice directions: Kind practical
+      warmth, Celestine inventive grounded optimism, Sprocket absurdist
+      macabre wit, Nocturne psychologically precise Gothic introspection,
+      Rebel incisive skeptical irreverence. Each passage must offer a
+      specific observation, experiment, decision or concrete action;
+      no generic interchangeable sentence tails, certainty or supernatural
+      claims. Maintain validator budgets and deterministic card draws.
+
+  - id: t-030
+    milestone: m3
+    title: 'Edit multi-card readings and audit complete readings for voice and specificity'
+    status: waiting
+    depends_on: t-029
+    passes: 0
+    stakes: reversible
+    playtest_iteration: true
+    note: >-
+      Edit all eight non-daily position contexts, three/five-card openings
+      and closings, special pairs and energy-pair transitions for every
+      reader. Preserve actual orientation and positional meaning; avoid
+      treating the same stock advice as a past, obstacle and next step.
+      Review a stratified sample of complete one-, three-, and five-card
+      readings for each reader, including upright/reversed/mixed spreads,
+      all suits and major arcana. Test coverage, distinct interpretations,
+      stable draws when switching voices, length, repeated stock clauses,
+      and no predictive medical/legal/financial claims. Keep authored
+      text static. User has requested simplified welcome, retirement of
+      Circle and Journal, direct deck selection, unified Observatory and
+      one reading entrance; retain those changes in device QA.
