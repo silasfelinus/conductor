@@ -1547,7 +1547,7 @@ tasks:
   - id: t-078
     milestone: m6
     title: "Gen-2 7-f: Pagoda Keep"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1570,11 +1570,22 @@ tasks:
       climbs, takes heart and tokens and drops back with 0 deaths; approach clear 29.2 s.
       Remaining: Steeping Wildwater/Pearl, post-boss steam Test, campaign registration,
       connected victory/timing, art/device acceptance. Partial; back to ready.
-    updated: '2026-12-16T17:45:29Z'
+
+      2026-12-16 PT (scheduled Conductor agent session 20261216T1745Z-t078-steeping-int3ju):
+      kind_robots#7490 (branch claude/youthful-faraday-int3ju, head 5f244877, squash auto-merge)
+      merged 2026-12-16T18:02:15Z as 673efd4d. All latest-head checks completed success or
+      skipped, including maker-contract, TypeScript and contract shards 1-4. It adds the Steeping
+      Wildwater and Pearl: a Wild Tap on the third tier past its kettle (102,17) fills the bay at
+      cols 104-118 with rising tea (new WildwaterDef.steeping, 240 ticks, tier floor to row 5).
+      Two floating cups (platform kind 'cup', cols 105/112) ride the surface as boats, and the
+      Pearl sits over the far cup at (113,4). The tea drains on the Pearl or a death.
+      Real-input witnesses for heroines 0 and 3: tap, board, ride twelve rows, hop cups, Pearl in
+      5.82 s, drop back to the tier, 0 deaths. Approach clear is unchanged at 29.2 s. Remaining:
+      post-boss steam Test, campaign registration, connected victory/timing, original art and
+      device acceptance. Partial; back to ready.
+    updated: '2026-12-16T18:25:00Z'
     owner: worker
-    implementation_pr: 'silasfelinus/kind_robots#7489'
-    claimed_by: 20261216T1745Z-t078-steeping-int3ju
-    claimed_at: '2026-12-16T17:45:29Z'
+    implementation_pr: 'silasfelinus/kind_robots#7490'
   - id: t-079
     milestone: m6
     title: "Gen-2 7-4: Laundry Line Leap"
