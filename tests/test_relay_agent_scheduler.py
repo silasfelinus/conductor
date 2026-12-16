@@ -132,3 +132,21 @@ def test_art_only_respects_existing_mesh_reservation(relay, monkeypatch):
         lease.reserve_mesh("artjob-12-attempt-2")
     events = drive(relay, monkeypatch, [{"id": 7}], ticks=1)
     assert not any(event[0] in ("claim", "process") for event in events)
+
+
+
+def test_mesh_recovery_turn_precedes_claim(relay, monkeypatch):
+    import relay_mesh_recovery
+    monkeypatch.setenv("KR_MESH_RECOVERY_ENABLED", "1")
+    monkeypatch.setattr(relay, "build_text_scheduler", lambda: None)
+    calls = []
+
+    def recover(lease):
+        calls.append(lease.owner)
+        return True
+
+    monkeypatch.setattr(relay_mesh_recovery, "build_mesh_recovery",
+                        lambda **kwargs: SimpleNamespace(recover=recover))
+    events = drive(relay, monkeypatch, [{"id": 7}], ticks=1)
+    assert calls
+    assert not any(event[0] in ("claim", "process") for event in events)
