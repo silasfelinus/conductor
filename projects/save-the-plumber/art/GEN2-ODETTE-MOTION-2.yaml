@@ -1,0 +1,78 @@
+# Save the Plumber, t-025 (2026-12-16 PT): Odette run cycle and hurt sources.
+# The 2026-12-16 frame review of GEN2-HEROINE-POSES-FIXES-5 kept 290226 as Odette's passing pose (pairs with
+# run-contact 289993) and 290228 as her dazed hurt tumble (replaces 289998, which read as a cheer). Run halves follow
+# the Pip/Marisol/Tala pairs, with two seeds for the forward half because two earlier forward clips doubled their
+# stride. Hurt matches the Ji-woo MOTION-1 hurt cell. Private motion sources only. 4 cells. auto_submit: true.
+# Next: frame review (cadence, scarf side, glasses, star matte), trims and pins in scripts/export_plumber_pip_atlas.py.
+round: save-the-plumber-gen2-odette-motion-2
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, morphing, face drift, off-model hair, outfit
+    change, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo, 3d render,
+    blur, background scenery, heavy shadow, cropping
+subjects:
+- key: gen2-odette-motion-run-forward
+  entity: heroine-animation
+  title: Odette run cycle, foot contact to passing
+  size: 640x640
+  seed: 84314
+  source_image_id: 289993
+  last_image_id: 290226
+  duration: 1
+  loop: false
+  prompt_prose: Odette runs toward the right in exact side profile on a flat white background. She takes one single
+    stride, slowly and evenly, from a forward sneaker strike to the moment her legs pass under her hips, and stops
+    there. Her fists swing in opposition close to her body, she leans slightly forward and her mustard scarf trails
+    behind her. The body stays centred and the ground contact stays at a consistent height. Her silver locs bun,
+    round glasses, plum cardigan, denim overalls and green sneakers keep their exact appearance. The camera stays still.
+- key: gen2-odette-motion-run-forward-b
+  entity: heroine-animation
+  title: Odette run cycle, foot contact to passing (second seed)
+  size: 640x640
+  seed: 84315
+  source_image_id: 289993
+  last_image_id: 290226
+  duration: 1
+  loop: false
+  prompt_prose: Odette runs toward the right in exact side profile on a flat white background. She takes one single
+    stride, slowly and evenly, from a forward sneaker strike to the moment her legs pass under her hips, and stops
+    there. Her fists swing in opposition close to her body, she leans slightly forward and her mustard scarf trails
+    behind her. The body stays centred and the ground contact stays at a consistent height. Her silver locs bun,
+    round glasses, plum cardigan, denim overalls and green sneakers keep their exact appearance. The camera stays still.
+- key: gen2-odette-motion-run-return
+  entity: heroine-animation
+  title: Odette run cycle, passing to foot contact
+  size: 640x640
+  seed: 84316
+  source_image_id: 290226
+  last_image_id: 289993
+  duration: 1
+  loop: false
+  prompt_prose: Odette runs toward the right in exact side profile on a plain white background. She takes one single
+    stride, slowly and evenly, from the passing position, with her legs under her hips, into the next forward sneaker
+    strike. Arms and legs move in a coordinated alternating run. Her mustard scarf follows her motion while the torso
+    and hip anchor stay level. Her cardigan, overalls and green sneakers remain unchanged. The camera stays still.
+- key: gen2-odette-motion-hurt
+  entity: heroine-animation
+  title: Odette hurt, knocked back into a tumble
+  size: 640x640
+  seed: 84317
+  source_image_id: 289992
+  last_image_id: 290228
+  duration: 1
+  loop: false
+  prompt_prose: Odette stands facing right in side view on a flat white background, then takes a hard bump from
+    the front. She flinches, a small white flash pops at her chest, she reels backward with both sneakers lifting
+    off the ground and her mouth opens in a dazed yelp while a ring of tiny yellow cartoon stars appears around her
+    head. Her round glasses, plum cardigan, denim overalls and mustard scarf keep their exact appearance. Complete
+    body stays visible, camera and white background do not move.
