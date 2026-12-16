@@ -547,7 +547,7 @@ tasks:
     updated: '2026-12-16T22:20:00Z'
     passes: 0
     stakes: reversible
-    note: |-
+    note: >-
       GEN2-STANDARD.md sections 5-6. art/GEN2-CLIPS-1.yaml already animates the four cutscene stills as WAN first/last-frame loops (submitted 2026-10-22). Next: from the reviewed Pip key poses in GEN2-ROUND-1, queue WAN first/last clips between pose pairs (idle loop, run cycle, jump, skid, climb, hurt), matte the white, normalize pivots and pack an atlas (the zuzu-pinball T019 croc tool is the template), then wire the atlas into the engine with the code-drawn heroine as the fallback. Then the other seven roster heroines and the enemy families. Target 12 fps or better.
 
       2026-11-23 PT: Staged six WAN A14B first/last-image Pip animation source requests from reviewed Krea 2 ArtImages (idle, forward/reverse run, rise/fall, landing, climb) in art/GEN2-PIP-MOTION-1.yaml. Auto-submit is requested, but no new ArtJob IDs or delivered assets claimed. Pending render/curation, matte, pivot/atlas, runtime wiring and seven other heroines; keep t-025 in progress after the PR.
@@ -562,109 +562,7 @@ tasks:
 
       KR #6440 merged with 19 successful exact-head checks. Runtime support shipped; source curation, atlas delivery and other heroine/enemy animation remain. Head ecd1a7c9167e5ce4bee97f9401c08c35252b8926, merge 25ae8dca523b0ff1aa3e8e0928b218bd19d26532. Partial scope; production unverified.
 
-      2026-12-04 PT roadmap/art sync: GEN2-CLIPS-1 cutscene loops 251358-251361 are DONE but
-      no .webm was ever delivered. Only the maps call loopingVideo.
-
-      2026-12-06 PT: Reviewed all six Pip WAN clips 279510-279515 frame by frame. Accepted idle, run (279511+279512), jump and landing. Rejected climb 279515: a rope prop is baked into the frames and white gaps between body and rope can't be matted.
-      KR #6736 merged d473c94ad5d2960a4d2036e920192f3f2fc64250 (head 5b9ead6d, checks green, auto-merge). It delivers public/save-the-plumber/pip-motion.{json,webp}: a reviewed 1920x1440 atlas, 96 frames at 16 fps. The runtime now accepts a reviewed atlas that omits non-idle clips, and an omitted climb falls back to the painted art.
-      Conductor #8513 merged ff0deb25 (all checks green). The exporter gains --omit and --reviewed.
-      Deploy was pending at close (404 shortly after the merge), so production and phone/tablet/desktop are unverified.
-      Remaining: a climb source without the rope (new Krea climb pose with no prop, then WAN), skid/hurt, a production check of the atlas in play, then the other seven heroines, the enemy families and delivery of the GEN2-CLIPS-1 cutscene .webm files. Partial t-025.
-
-      2026-12-07 PT: Production check: kindrobots.org/save-the-plumber/pip-motion.json and
-      pip-motion.webp both return 200, and the live manifest is the reviewed atlas
-      (idle/run/jump/landing at 16 fps, climb omitted). Queued GEN2-ROUND-1-FIXES-4 (prop-free
-      Pip climb key poses, right and left hand high, Krea 2 + Z-Image) and GEN2-PIP-MOTION-2
-      (WAN skid 251352->286759 and hurt 251351->286760 from the 2026-12-06 keepers). Both are
-      auto_submit, and the live art preflight passed 6/6. No ArtJob IDs or renders claimed.
-      Remaining: review the renders, WAN climb from the fix-4 keepers, re-export the atlas,
-      runtime skid/hurt wiring, phone/tablet/desktop check in play, the other seven heroines,
-      the enemy families and the GEN2-CLIPS-1 .webm delivery. Partial t-025.
-
-      2026-12-07 PT: Frame review of the fix-4 and motion-2 renders. Climb poses: kept Krea 2
-      287679 (right hand high) and 287807 (left hand high), both prop-free, facing right and
-      matched in scale; Z-Image 287810/287811 drift in face, scarf and head angle. Queued
-      GEN2-PIP-MOTION-3 (WAN climb half-cycles 287679->287807 and 287807->287679, auto_submit,
-      live preflight 2/2). Skid 287808 is usable only as frames 5-16 (frames 2-4 read as a jump
-      with a scale jump and blurred boots); hurt 287809 only as frames 8-16 (0-7 are unchanged
-      idle). Both need an exporter frame trim plus runtime skid/hurt wiring before they ship.
-      No ArtJob IDs claimed for motion-3. Remaining: review the motion-3 climb renders, exporter
-      trims and re-export, runtime skid/hurt wiring, device check in play, the other seven
-      heroines, the enemy families and the GEN2-CLIPS-1 .webm delivery. Partial t-025.
-
-      2026-12-08 PT: Independent re-review of 279510-279514 reproduced the shipped atlas byte-
-      for-byte (sha256 958f3f2b). Reviewed GEN2-PIP-MOTION-3 climb halves 287957+287958: prop-
-      free hand-over-hand, on-model, clean dark-composite matte. Exporter and runtime pin
-      climb to 287957,287958 (279515 retired); re-exported reviewed atlas 1920x1920, 135
-      frames at 16 fps, other clips byte-identical. kind_robots#6883 (auto-merge enrolled)
-      ships it with a regression asserting the retired source is rejected and the shipped
-      manifest animates climb; verifySavePlumberAnimations passes locally. Remaining:
-      skid/hurt trimmed ranges (GEN2-PIP-MOTION-2), production check, other seven heroines,
-      enemy families, GEN2-CLIPS-1 cutscene .webm delivery. Partial t-025.
-
-      kind_robots#6883 squash-merged via auto-merge as
-      19200f1205ca3426a29aa8b857c4c1f20bba27a2 from exact head 836122f7; 14 checks succeeded
-      incl. required TypeScript, Changed-file Prettier, contract shards 1-4, layout/cabinet-
-      viewport and verify (Prettier autofix skipped; non-required Chromium Seats/menus job
-      still running at merge). Pip's atlas now animates climb from prop-free 287957+287958.
-      Partial scope, back to ready. Remaining: skid/hurt trimmed ranges (GEN2-PIP-MOTION-2),
-      production check of the new atlas, other seven heroines, enemy families, GEN2-CLIPS-1
-      cutscene .webm delivery.
-
-      2026-12-09 PT: Production check: kindrobots.org/save-the-plumber/pip-motion.json serves
-      the reviewed 12x12 atlas with idle/run/jump/landing/climb, and pip-motion.webp returns 200.
-      Exporter now pins skid 287808 (source frames 5-16) and hurt 287809 (frames 8-16) as
-      non-looping clips via SOURCE_FRAMES; the manifest records sourceFrames. The ArtImage
-      files are private (403 without credentials), so no new atlas was exported here.
-      Remaining: re-export with skid/hurt from the private sources and frame-review, runtime
-      skid/hurt wiring in kind_robots, device check, other seven heroines, enemy families,
-      GEN2-CLIPS-1 cutscene .webm delivery. Partial t-025.
-
-      2026-12-10 PT: Fetched all nine Pip sources with the API token (authenticated imagePath),
-      re-exported and frame-reviewed. Skid trimmed to 287808 frames 6-16 (frame 5 is an upright
-      pose that pops 20 px against the lean); hurt stays 8-16 (8-15 falls under the 500 ms
-      floor). Reviewed atlas 1920x2080, 155 frames; cells 0-134 pixel-identical to the shipped
-      atlas. kind_robots#7028 (auto-merge enrolled) ships it plus runtime skid (grounded
-      reversal, faces momentum) and hurt (post-hit, faces attacker) with regressions; Conductor
-      exporter trim in the companion PR. Remaining: merge/deploy check, device check in play,
-      other seven heroines, enemy families, GEN2-CLIPS-1 cutscene .webm delivery. Partial t-025.
-
-      2026-12-10 PT (session 2026-12-10T13:30:00Z-t025-a7c3): kind_robots#7028 squash-merged as
-      7f8eb3d2 from head e427668e. Production check: kindrobots.org/save-the-plumber/pip-motion.json
-      serves the reviewed 12x13 atlas with idle/run/jump/landing/climb plus skid (11 frames) and hurt
-      (9 frames), and pip-motion.webp returns 200. The GEN2-CLIPS-1 cutscene loops were delivered
-      under t-026 (kind_robots#7073: cinematics.json plus mp4/webm/webp for all four, live 200), so
-      that item leaves t-025. Queued art/GEN2-HEROINE-POSES-1.yaml: nine Krea 2 white-ground key
-      poses each for Marisol and Tala (idle, run contact/passing, jump rise/fall, skid, hurt, two
-      prop-free climb halves), reusing Pip's fix-3/fix-4 prompts; auto_submit, live art preflight
-      18/18. No ArtJob IDs or renders claimed. Remaining: review those poses, WAN motion and atlas
-      per heroine, runtime per-heroine atlases, the other five heroines, enemy families, device
-      check in play. Partial t-025.
-
-      2026-12-11 PT (session 2026-12-11T10:52:00Z-t025-poses-buki37): Frame-reviewed all 18
-      GEN2-HEROINE-POSES-1 renders (ArtImages 288444-288461) with the authenticated file route; verdicts are
-      recorded per cell in the ledger. Kept 16. Rejected Marisol climb right-hand-high 288451 (three-quarter
-      toward the viewer, both boots planted, larger than partner 288452) and Tala run-passing 288455 (repeats
-      the contact stride). Queued GEN2-HEROINE-POSES-FIXES-1 (two Krea 2 seeds per reject, 4 cells) and the first
-      WAN motion rounds between keepers: GEN2-MARISOL-MOTION-1 (idle, run forward/return, jump, landing, skid, hurt)
-      and GEN2-TALA-MOTION-1 (idle, jump, landing, skid, hurt, prop-free climb halves 288460/288461). All
-      auto_submit and private. No ArtJob IDs or renders claimed. Remaining: review the fix poses and the
-      motion renders, Marisol climb and Tala run clips from the fix keepers, per-heroine atlas export
-      (generalise export_plumber_pip_atlas.py), runtime per-heroine atlases, the other five heroines, enemy
-      families, device check in play. Partial t-025.
-
-      Reconciled 2026-12-12 by scheduled Conductor agent: the partial pose-review and motion-queue delivery merged as silasfelinus/conductor#8691 and the earlier runtime PR kind_robots#7028 merged 2026-12-10; no open PR remains for this claim and it sat in review for 36 hours. Partial t-025, return to ready. Remaining scope is unchanged from the preceding paragraph.
-      2026-12-13 PT (scheduled Conductor agent session 2026-12-13T08:43Z-t025-review): Frame-reviewed the four GEN2-HEROINE-POSES-FIXES-1 renders and all 14 GEN2-MARISOL-MOTION-1 / GEN2-TALA-MOTION-1 WAN clips via the authenticated file route; verdicts are recorded per cell in the ledgers. Poses: KEEP Marisol climb right-hand-high 288826 (pairs with 288452, 95% scale) and Tala run-passing 288829; REJECT 288827 (arm depth) and 288828 (kick-up, not passing). Clips: KEEP Marisol idle 288830, jump 289085, landing 289086, skid 289087, hurt 289088 (frames 3-16) and Tala idle 289089, jump 289090, landing 289091, hurt 289095 (frames 3-16). PARTIAL: Marisol run-forward 288831 and run-return 288832 overshoot one stride (cadence about double), so use a single stride range only; Tala skid 289094 is usable only as frames 2-12 (frame 0 off-style, 13-16 ghosting); Tala climb 289096/289097 alternate the legs but never swap the raised arm because keepers 288460 and 288461 share the same arm, so the clips read one-armed. Queued private auto_submit rounds GEN2-HEROINE-POSES-FIXES-2 (two Krea 2 seeds for a Tala far-arm-high climb partner to replace 288461), GEN2-MARISOL-MOTION-2 (climb halves 288452<->288826) and GEN2-TALA-MOTION-2 (run halves 288454<->288829, prompts constrained to a single stride). No ArtJob IDs or renders are claimed for these. Remaining: review those four clips and the two fix poses, then re-run the Tala climb clips from the keeper; per-clip frame trims in a generalised per-heroine atlas exporter; per-heroine runtime atlases; the other five heroines; enemy families; device check in play. Partial t-025, stays ready.
-      2026-12-13 PT (scheduled Conductor agent session 20261213T125500Z-t025-heroine-atlas-q8): Generalised scripts/export_plumber_pip_atlas.py into a per-heroine exporter (--heroine pip|marisol|tala, default pip, output <heroine>-motion.{webp,json}, manifest records heroine; Pip pins and output unchanged). Pinned only the KEEP clips from the 08:43Z review: Marisol idle 288830, jump 289085, landing 289086, skid 289087, hurt 289088 (frames 3-16); Tala idle 289089, jump 289090, landing 289091, skid 289094 (frames 2-12), hurt 289095 (frames 3-16). Run and climb stay absent (painted fallback) until the MOTION-2 renders pass review. Fetched all ten private sources with the authenticated file route and exported candidate atlases offline (Marisol 1920x1440, 98 frames; Tala 1920x1280, 92 frames); composited on green, the matte is clean on every cell, including Tala skid despite its 219 corner minimum. Candidates are unreviewed scratch output, not shipped. Tests: 10 exporter tests pass. Remaining: review MOTION-2 clips and FIXES-2 poses, add run/climb pins, mark and ship reviewed Marisol/Tala atlases, runtime per-heroine atlas loading in kind_robots, the other five heroines, enemy families, device check in play. Partial t-025, back to ready.
-      2026-12-13 PT (scheduled Conductor agent session 20261213T1550Z-t025-motion2-review-k7): Frame-reviewed all six MOTION-2/FIXES-2 renders via the authenticated file route; verdicts recorded per cell in the ledgers. Marisol climb 289313/289314 KEEP whole: the raised arm genuinely swaps and the whole-clip seams are clean (3.8/5.0; trimming the one-frame frame-15 boot smear would pop at 13.7/18.1). Pinned as Marisol climb in scripts/export_plumber_pip_atlas.py, with an updated exporter test (10 pass). The offline candidate Marisol atlas is now 1920x1760, 132 frames; climb is 34 frames looping at 16 fps, and the matte is clean on green. It is unreviewed scratch output, not shipped. Tala run-forward 289315 REJECT: it still doubles its stride (contact, passing, a full extended stride, passing), the scarf flips across the chest, and the true half-stride (frames 0-6, 434 ms) is under the 500 ms floor. Tala run-return 289316 KEEP but is unpinned without a forward half. Tala climb fix poses 289317/289318 REJECT: the raised arm is still the near arm, over the braid with its sleeve over the strap, the same depth as keeper 288460. Far-arm prompt wording has now failed in two rounds, so no same-prompt requeue was made. Remaining: a different method for Tala's climb partner (e.g. an edit/inpaint of 288460 or a mirrored-arm render) and a Tala run-forward source that holds one stride; mark and ship the reviewed Marisol/Tala atlases; runtime per-heroine atlas loading in kind_robots; the other five heroines; enemy families; device check in play. Partial t-025, back to ready.
-      2026-12-13 PT (scheduled Conductor agent session 20261213T1743Z-t025-kontext-climb-r3): Took the different method the 15:50Z review called for. Queued art/GEN2-HEROINE-POSES-FIXES-3.yaml, four private auto_submit Flux Kontext cells for Tala's far-arm-high climb partner: (a) two masked edits of 288461 (legs, facing and scale already right; only the upper-body box [0.2,0,0.85,0.6] may change, moving the raised arm behind the head and the near fist to the chest) and (b) two reference-stitched edits re-posing keeper 288460 to Marisol's working far-arm-high keeper 288452. Dry run composes all four; changed-art contract and ledger authoring checks pass. No ArtJob IDs or renders claimed. The private ArtImage file route was not available to this session, so no frame review or atlas ship was attempted. Remaining: review the four Kontext renders against 288460 and re-run the Tala climb clips from the keeper; a Tala run-forward source that holds one stride; mark and ship the reviewed Marisol/Tala atlases; runtime per-heroine atlas loading in kind_robots; the other five heroines; enemy families; device check in play. Partial t-025, back to ready.
-      2026-12-13 PT (scheduled Conductor agent session 20261213T1943Z-t025-heroine-runtime-c4): kind_robots#7284 (branch worker/save-the-plumber-t025-heroine-atlas-runtime-c41e9a, head f8d0c2b726a228b45f048b9b34e852f68cd2294c) generalises the Pip atlas runtime to per-heroine manifests: parseHeroineMotionManifest/drawHeroineMotion pinned to the exporter HEROINES sources for Pip, Marisol and Tala, exporter packing order accepted, roster manifests must name their heroine, and the DELIVERED_MOTION_HEROINES allowlist (currently pip only) gates requests so undelivered atlases cost no 404 and keep the painted fallback. The preview draw path uses isMotionHeroine(member.key). verifySavePlumberAnimations passes locally with new Marisol/Tala assertions. CI is pending, and auto-merge enrollment was not permitted in this session, so the PR awaits normal review/merge. Shipping a reviewed Marisol/Tala atlas now means committing <heroine>-motion.{json,webp} and adding the heroine to the allowlist. Remaining: merge #7284; review the four Kontext Tala climb renders; a Tala run-forward source that holds one stride; mark and ship the reviewed Marisol/Tala atlases; the other five heroines; enemy families; device check in play. Partial t-025, back to ready.
-      2026-12-13 PT (scheduled Conductor agent session 20261213T2250Z-t025-kontext-review-fj): Frame-reviewed all four GEN2-HEROINE-POSES-FIXES-3 Flux Kontext renders against keeper 288460, fetching them with the authenticated file route; verdicts are recorded per cell in the ledger. All four are REJECT. Masked edit 289468 raises both arms, crossed overhead, and 289469 is unchanged from its source 288461. The reference stitches swap the arm correctly but bleed Marisol's look into Tala: 289415 gets her gloves, wrist cuff and headband and turns its torso toward the viewer, and 289416 gets her curls and bandana. Kontext keeps a pose well and changes one badly, so the edit is inverted: queued art/GEN2-HEROINE-POSES-FIXES-4.yaml, two private auto_submit Kontext identity edits of Marisol's far-arm-high keeper 288452 into Tala (pose kept, identity and outfit changed). Ledger authoring checks pass. No ArtJob IDs or renders claimed. Remaining: review FIXES-4 for Tala's identity, full figure and scale against 288460, then re-run the Tala climb clips from the keeper; a Tala run-forward source that holds one stride; mark and ship the reviewed Marisol/Tala atlases; the other five heroines; enemy families; device check in play. Partial t-025, back to ready.
-      2026-12-14 PT (scheduled Conductor agent session 20261214T0450Z-t025-fixes4-review-q3): Frame-reviewed both GEN2-HEROINE-POSES-FIXES-4 Kontext identity edits of Marisol keeper 288452 via the authenticated file route; verdicts recorded per cell. Both REJECT: 289532 and 289538 keep Tala's identity but drop the climb pose entirely (front-on standing, feet planted; hand on hip / both hands behind head). Kontext has now failed Tala's far-arm climb partner in four method variants, so no requeue was made. Exported, frame-reviewed on green and marked reviewed the Marisol atlas (1920x1760, 132 frames: idle, jump, landing, skid, hurt 3-16, climb 289313+289314) and the Tala atlas (1920x1280, 92 frames: idle, jump, landing, skid 2-12, hurt 3-16); reviewed exports are pixel-identical to the inspected candidates. kind_robots#7331 ships both atlases and adds marisol/tala to DELIVERED_MOTION_HEROINES; run (both) and climb (Tala) keep the painted fallback, with regressions. Remaining: merge/deploy check of #7331; a Tala far-arm climb partner by a non-Kontext method (e.g. a fresh Krea 2 pose from a far-arm-high reference sketch) and single-stride run sources for Marisol and Tala; the other five heroines; enemy families; device check in play. Partial t-025, back to ready.
-
-      2026-12-14 PT (scheduled Conductor agent session 20261214T1600Z-t025-poses2-mz): Verified kind_robots#7331 (Marisol/Tala atlases) merged 2026-12-14T05:08Z. Queued art/GEN2-HEROINE-POSES-2.yaml: Krea 2 key poses for the next two roster heroines, Ji-woo and Odette (descriptions from cast/heroine-jiwoo and cast/heroine-odette), 22 private auto_submit cells: idle, run-contact, run-passing, jump-rise, jump-fall, skid, hurt, and two seeds for each climb half. Prompts reuse the wording that produced keepers (run-passing from Tala fix 1b 288829, near-arm climb from Marisol fix 1a 288826, far-arm climb from Marisol 288452, skid/hurt analogy prompts). Ledger authoring checks pass. No ArtJob IDs or renders claimed. Remaining: frame review of POSES-2, then GEN2-JIWOO/ODETTE-MOTION-1 WAN ledgers, atlases and runtime wiring; a Tala far-arm climb partner by a non-Kontext method; single-stride run sources for Marisol and Tala; Hodan, Priya and Nova; enemy families; device check in play. Partial t-025, back to ready.
-
-      2026-12-14 PT. Reviewed all 22 private GEN2-HEROINE-POSES-2 ArtImages 289981–290002 on worker/save-the-plumber-t025-poses2-80be1. Fourteen source stills kept, eight rejected. Odette 289999 and 290002 swap the raised arm. Check the sleeves when reviewing both directions. Missing poses are both run-passing frames, Ji-woo's far-arm climb partner for 289988 and Odette's hurt reaction. No new jobs, clips, exports or delivery. Partial t-025, return to ready after merge.
+      [Earlier history (18,772 chars) archived verbatim to projects/save-the-plumber/T025-HISTORY.md -- read it there only when you need a specific past cycle. Append new cycles below, one short paragraph each.]
 
       2026-12-15 PT reconciliation (scheduled Conductor agent session 20261215T0550Z-t071-art-review-4wdv): conductor#8887 (GEN2-HEROINE-POSES-2 review) merged 2026-12-14T21:32Z but the task stayed in review under an expired claim. Partial per that note; back to ready, claim cleared.
       2026-12-15 PT (scheduled Conductor agent session 20261215T0750Z-t025-jw-od-motion-): Queued the first WAN motion rounds for Ji-woo and Odette from the GEN2-HEROINE-POSES-2 keepers. art/GEN2-JIWOO-MOTION-1.yaml (5 cells): idle 289981 loop, jump 289984->289985, landing 289985->289981, skid 289982->289986, hurt 289981->289987. art/GEN2-ODETTE-MOTION-1.yaml (6 cells): idle 289992 loop, jump 289995->289996, landing 289996->289992, skid 289993->289997 and climb halves 289999<->290002. Same timing, negative and prompt structure as the Marisol/Tala MOTION-1 rounds; private auto_submit. Ledger authoring checks pass and the live changed-art preflight accepted 11/11. No ArtJob IDs or renders claimed. Remaining: frame review of both rounds, then per-clip trims and jiwoo/odette pins in scripts/export_plumber_pip_atlas.py, atlases and the runtime allowlist; gathered run-passing poses for Ji-woo and Odette, a Ji-woo far-arm climb partner for 289988 and an Odette dazed hurt pose; a Tala far-arm climb partner by a non-Kontext method; single-stride run sources for Marisol and Tala; Hodan, Priya and Nova; enemy families; device check in play. Partial t-025, back to ready.
