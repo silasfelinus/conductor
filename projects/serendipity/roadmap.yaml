@@ -634,7 +634,7 @@ tasks:
 - id: t-033
   milestone: m10
   title: Shared Holodeck media catalog and authorized assistant search
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261216T233800Z-media-bridge-7f81d2c4
   claimed_at: '2026-12-16T23:38:00Z'
@@ -660,11 +660,13 @@ tasks:
     audit the merged catalog connection before writing any new index. Close on read-only
     fixture-backed search for allowed roots and at least one denied root/item per
     supported route; no real personal-folder scan implied.
-  updated: '2026-12-16T23:38:00Z'
+  updated: '2026-12-16T23:40:20Z'
   note: |-
     Partial shared media discovery on kind_robots worker/serendipity-t033-shared-media-c97e at 31ebbc45728f5f507398c63bf04ac7f331cf7504. Explicit typed find media/music/video/images commands and bounded Media panel consume existing Holodeck /media/libraries and /items contract using human JWT to operator-configured HTTPS origin (default disabled). Validate actor/library/kind/revision/opaque IDs, clear stale private results on scope change, no second crawler, raw paths, playback or actual live scan. Added synthetic receipt and intent regression assertions. CI, actual private host provisioning, folder/metadata search, native/leased voice intent, additional formats and playback remain. Return to ready after green merge.
 
     KR #7436 merged f711380c0c14b2f45421446aedd90357c4125d85 after eight exact-head CI workflows passed and branch janitor succeeded. Private Holodeck catalog search and selection landed; typed commands, current actor and grants, bounded revisioned results. Actual host configuration, leased speech intents, metadata/folder search and extended document formats remain; playback is t-034.
+
+    Owner direction 2026-12-16 PT: Holodeck Entertainment & Media owns the shared Serendipity Media-tab connection. Alexandria /mnt/user/pc/music is music; proposed selective general roots under /mnt/user/pc include movies, tv, musicvideos, pictures, audiobooks and podcasts, rather than broad pc/personal access. /mnt/user/pc/kindrobots/images and animate are KR media; future 3D asset subfolders belong to the asset catalog, not the entertainment crawler. Ferngrotto E:/Fab is the asset foundry inventory. Sabrina's separately authorized private collections are graphic archive and graphic novels (images), video (video), and /mnt/user/pc/kindrobots/private; the first three's parent is not supplied. Do not index other Sabrina folders, activate restricted sources, assume mature authorization, share private media or expose operator paths in clients. All root mapping is advisory pending explicit provisioned read-only access and verified account/maturity enforcement. KR worker/serendipity-t033-media-tags-7f81d2c4 at 1b9f172f2eee94c3563280b1f5634e585b6edddc consumes Holodeck PR #70 optional title/artist/album metadata in existing Media tab and parser with bounded strict fields and filename fallback, plus route contract assertions. No second index, no live media or deployment. CI pending; return ready after green merge. Folder navigation, leased voice intent, approved roots, maturity and further formats remain; playback t-034.
 - id: t-034
   milestone: m10
   title: Companion media playback and private viewing tools

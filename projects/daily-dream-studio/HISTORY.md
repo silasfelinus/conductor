@@ -309,3 +309,13 @@ Kind Robots commit c20ea906057ca51810750769b847e166994379b7. Derivative delivery
 
 KR #7507 merged f523839b889190136b4dab5dd9973a44a991899f; head 1035b726744d07e7b8609cc3d0850fd776886478 passed all seven premerge checks including Art Set regression contract. Internal receipt and idempotent gallery attachment adapter complete as scoped; real integrated rendering/delivery remains t-020. Branch janitor queued.
 <!-- note:end t-026 -->
+
+## t-025 — Build reference-conditioned character sheet ArtJob payload adapter
+
+<!-- note:begin t-025 -->
+Independent implementation slice of t-020, explicitly requested parallel PRs on 2026-12-16 PT. Given a server-resolved character portrait, compact visual prompt, exact checkpoint/profile and frozen variant identity, construct reference-conditioned ArtJob payloads for turnaround views and optional poses/expressions. Reuse existing graph builders, image bytes and ArtJob media contract; bind source image digest, seed, graph and idempotency key. Bound image size and validate image bytes. Reject unverified model or reference capabilities at eventual admission; this slice constructs and tests payloads only, not a second queue or live dispatch. t-020 retains orchestration, persistent execution and actual rendering acceptance.
+
+Kind Robots commit b9fa52e5302c95c06dddd044a727941522a2f737. Reference-conditioned sheet payload adapter: bounded decoded and digest-checked source image bytes, deterministic view prompts, seed, exact checkpoint graph, run/step/ordinal identity, source and profile fingerprint, strict completion proof. Uses existing ArtJob payload contract; no queue or production calls. Regression cases added to queue contract. Actual source authorization, durable execution/admission and rendering remain t-020. CI pending.
+
+KR #7506 merged 6194d9a443f49deeedfc8fa902bd9ce134c53023 at head 22448ffe255486a852e69c471697005802626fb2; all seven premerge workflows passed. Bounded reference-image decoding, deterministic view/seed/graph, exact checkpoint and source digest, and strict completion proof payload complete as scoped. Actual run admission, rendering and delivery remain t-020. Branch janitor queued.
+<!-- note:end t-025 -->
