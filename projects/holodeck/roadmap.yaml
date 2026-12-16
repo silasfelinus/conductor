@@ -190,28 +190,19 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261216T082101Z-holodeck-t010-d72ca4
     claimed_at: '2026-12-16T08:21:01Z'
-    updated: '2026-12-16T08:21:01Z'
+    updated: '2026-12-16T08:23:08Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
-    note: >-
+    note: |-
       Bind existing character identities, lore and authorized assets to embodied NPCs; animate idle/talk, gaze and reusable rig/viseme paths, avoid invented canon; support text interaction and multiple clients.
+      First named playable NPCs are Serendipity and Sabrina Casanova, resolved to real authorized Kind Robots Character identities and versioned rig manifests, not invented IDs. Implement room-authoritative location, collision-aware walking/turning and navigation, gaze toward addressed speakers, idle/listen/think/speak/gesture states, safe object and room interaction, follow/stop and interruption through validated actions. Replicate bounded semantic animation state and audio-clock timing to XR and flat clients; keep local skeletal rendering independent of GPU inference. Both sisters can interact with people and each other in explicit bounded turn-taking; prevent recursive conversations and accidental ambient commands. No unrestricted LLM control of physics.
 
-      First named playable NPCs are Serendipity and Sabrina Casanova, resolved
-      to real authorized Kind Robots Character identities and versioned rig
-      manifests, not invented IDs. Implement room-authoritative location,
-      collision-aware walking/turning and navigation, gaze toward addressed
-      speakers, idle/listen/think/speak/gesture states, safe object and room
-      interaction, follow/stop and interruption through validated actions.
-      Replicate bounded semantic animation state and audio-clock timing to
-      XR and flat clients; keep local skeletal rendering independent of GPU
-      inference. Both sisters can interact with people and each other in
-      explicit bounded turn-taking; prevent recursive conversations and
-      accidental ambient commands. No unrestricted LLM control of physics.
+      Holodeck branch worker/holodeck-t010-character-d72ca4 at 38d54168 adds shared versioned character/asset rig binding, bounded semantic animation and audio-clock viseme sampling with interruption and stale packet rejection. Three Node 22 strip-types tests passed locally and exact committed source/test blobs match. No real named IDs, rigged meshes, renderer integration, server turn-taking, LLM/speech or deployment claimed. Return ready after green merge for actual asset and runtime integration. Serendipity and Sabrina remain first required characters.
 
   - id: t-011
     milestone: m3
@@ -717,11 +708,8 @@ tasks:
   - id: t-043
     milestone: m4
     title: "Build original Kind Robots house-style modular starter kit"
-    status: review
-    owner: worker
-    claimed_by: 20261216T071222Z-holodeck-t043-51b7e9
-    claimed_at: '2026-12-16T07:12:22Z'
-    updated: '2026-12-16T07:15:28Z'
+    status: ready
+    updated: '2026-12-16T08:23:47Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -737,3 +725,5 @@ tasks:
       Holodeck #43 merged bcc16cba, all three checks green at 37475de0. Original Nexus Port kit expanded and frame joint depth artifacts corrected after local software preview. Four Python tests pass; 7680 instance triangles, 241192 bytes. Production renderer, host and catalog handoff remain. No actual delivery or deployment.
 
       Holodeck branch worker/holodeck-t043-organic-51b7e9 at c9a223e2 adds original organic pod-seat and seed-planter modules and separate furnished Nexus Lounge, preserving all nine previous GLB hashes. Five local unittest cases passed; exact committed source/test hashes verified. Independent trimesh loading verified new assets, finite vertices, positive face areas and 13504 instanced triangles in 27-node lounge (459292 bytes). No third-party inputs, actual host execution, production-renderer or headset test, catalog or delivery. Return ready after green merge for production handoff. t-013 merged recovery reconciliation was queued when independent task claimed.
+
+      Holodeck #44 merged fd952e31 after all three checks passed at c9a223e2; initial client reconnect timeout rerun succeeded. Original pod seats and seed planters in Nexus Lounge now on main. Production validation, host and catalog handoff remain; no actual delivery or deployment.
