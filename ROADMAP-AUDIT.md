@@ -1,20 +1,20 @@
 # Roadmap Audit
 
-Generated: `2026-12-15T07:45:50.291198+00:00`
+Generated: `2026-12-16T02:51:09.017239+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
-- **107** roadmaps, **4** active + **23** playtest + **14** continuous projects, **3725** tasks
-- **152 ready**, **157 waiting**, **29 needs-human**, **4 claimed/review**, **3199 done**
-- Findings: **0 errors**, **15 warnings**, **137 informational**
+- **107** roadmaps, **4** active + **23** playtest + **14** continuous projects, **3739** tasks
+- **150 ready**, **161 waiting**, **29 needs-human**, **9 claimed/review**, **3206 done**
+- Findings: **0 errors**, **16 warnings**, **137 informational**
 
 ## Project inventory
 
 | # | Project | State | Kind | Ready | Waiting | Human | In progress | Done / Total |
 |---:|---|---|---|---:|---:|---:|---:|---:|
-| 1 | `save-the-plumber` | active | software | 22 | 10 | 0 | 0 | 76 / 108 |
+| 1 | `save-the-plumber` | active | software | 18 | 9 | 0 | 1 | 80 / 108 |
 | 2 | `kind-pinball` | finished | software | 0 | 0 | 0 | 0 | 35 / 35 |
 | 3 | `zuzu-lair` | paused | software | 1 | 4 | 2 | 0 | 8 / 15 |
 | 4 | `kr-arcade` | playtest | software | 0 | 0 | 0 | 0 | 191 / 192 |
@@ -30,13 +30,13 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 14 | `monstress-convention` | playtest | software | 1 | 0 | 0 | 0 | 29 / 30 |
 | 15 | `mandarin-tutor` | paused | software | 1 | 0 | 0 | 0 | 31 / 32 |
 | 16 | `bespoke-abode` | playtest | software | 0 | 0 | 0 | 0 | 18 / 18 |
-| 17 | `interface-vision` | continuous | software | 11 | 2 | 0 | 0 | 144 / 157 |
+| 17 | `interface-vision` | continuous | software | 10 | 2 | 0 | 1 | 144 / 157 |
 | 18 | `checkmate-chaos` | playtest | software | 0 | 0 | 0 | 0 | 27 / 27 |
 | 19 | `kind-radio` | playtest | software | 0 | 0 | 0 | 0 | 25 / 28 |
 | 20 | `humboldt-scoop-cms` | paused | software | 1 | 1 | 4 | 0 | 40 / 46 |
 | 21 | `digital-storefront` | paused | software | 1 | 2 | 1 | 0 | 40 / 44 |
 | 22 | `kind-robots` | retired | software | 0 | 0 | 0 | 0 | 143 / 149 |
-| 23 | `tarot-studio` | playtest | software | 0 | 0 | 0 | 0 | 21 / 25 |
+| 23 | `tarot-studio` | playtest | software | 1 | 2 | 0 | 0 | 21 / 28 |
 | 24 | `rainbow-butterflies` | paused | software | 0 | 1 | 2 | 0 | 56 / 59 |
 | 25 | `music-video` | finished | software | 6 | 3 | 0 | 0 | 26 / 35 |
 | 26 | `comic-film` | paused | software | 3 | 6 | 0 | 0 | 2 / 11 |
@@ -52,9 +52,9 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 36 | `tzaddik-gallery` | finished | software | 1 | 1 | 1 | 0 | 31 / 34 |
 | 37 | `scene-animator` | finished | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 38 | `text-generation` | finished | software | 0 | 0 | 0 | 0 | 22 / 22 |
-| 39 | `serendipity` | active | software | 7 | 19 | 0 | 2 | 11 / 39 |
-| 40 | `daily-dream-studio` | active | software | 1 | 8 | 0 | 0 | 13 / 22 |
-| 41 | `holodeck` | active | software | 8 | 21 | 0 | 2 | 7 / 38 |
+| 39 | `serendipity` | active | software | 8 | 21 | 0 | 3 | 12 / 44 |
+| 40 | `daily-dream-studio` | active | software | 0 | 6 | 0 | 3 | 14 / 23 |
+| 41 | `holodeck` | active | software | 11 | 24 | 0 | 1 | 7 / 43 |
 | 42 | `kindrobots-unraid` | paused | software | 1 | 6 | 2 | 0 | 14 / 23 |
 | 43 | `lora-ingestion` | finished | infrastructure | 1 | 0 | 0 | 0 | 16 / 17 |
 | 44 | `conductor` | finished | software | 1 | 0 | 0 | 0 | 222 / 223 |
@@ -100,7 +100,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | — | `ecosystem-map` | finished | software | 0 | 0 | 0 | 0 | 8 / 8 |
 | — | `engagement` | finished | software | 0 | 0 | 0 | 0 | 3 / 3 |
 | — | `every-villain-tactics` | retired | software | 0 | 0 | 0 | 0 | 34 / 67 |
-| — | `global-ui` | finished | software | 4 | 0 | 0 | 0 | 29 / 33 |
+| — | `global-ui` | finished | software | 3 | 0 | 0 | 0 | 30 / 33 |
 | — | `humboldt-impropriety-calendar` | retired | brainstorm | 0 | 0 | 0 | 0 | 0 / 6 |
 | — | `humboldt-scoop` | finished | software | 0 | 0 | 0 | 0 | 8 / 8 |
 | — | `kapowarr` | finished | software | 0 | 0 | 0 | 0 | 71 / 71 |
@@ -128,7 +128,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 
 _None._
 
-### Warning (15)
+### Warning (16)
 
 - **POSSIBLY_UNNECESSARY_GATE** — `comic-film` / `t-009`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kind-economy` / `t-017`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
@@ -137,6 +137,7 @@ _None._
 - **GATED_DONE_WITHOUT_APPROVAL** — `kindrobots-unraid` / `t-015`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kindrobots-unraid` / `t-017`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kindrobots-unraid` / `t-018`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
+- **STALE_CLAIM_FIELDS** — `save-the-plumber` / `t-075`: status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed.
 - **GATED_DONE_WITHOUT_APPROVAL** — `slime-city` / `t-014`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `slime-city` / `t-015`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `text-generation` / `t-021`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
@@ -183,7 +184,7 @@ _None._
 - **APPROVAL_WITHOUT_GATE** — `game-of-captains` / `t-016`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `game-of-captains` / `t-018`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `game-of-captains` / `t-019`: approved_by_human is set on a task that is not human-gated.
-- **INACTIVE_PROJECT_HAS_READY_TASKS** — `global-ui`: Inactive project retains 4 ready task(s); harmless but misleading in generated status.
+- **INACTIVE_PROJECT_HAS_READY_TASKS** — `global-ui`: Inactive project retains 3 ready task(s); harmless but misleading in generated status.
 - **INACTIVE_PROJECT_HAS_READY_TASKS** — `humboldt-scoop-cms`: Inactive project retains 1 ready task(s); harmless but misleading in generated status.
 - **NEEDS_HUMAN_NOTE_FORMAT** — `humboldt-scoop-cms` / `t-042`: needs-human note does not use the AGENTS.md FOR SILAS action format.
 - **APPROVAL_WITHOUT_GATE** — `humboldt-scoop-cms` / `t-045`: approved_by_human is set on a task that is not human-gated.

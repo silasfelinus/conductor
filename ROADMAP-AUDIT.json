@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-15T07:45:50.291198+00:00",
+  "generated_at": "2026-12-16T02:51:09.017239+00:00",
   "summary": {
     "roadmaps": 107,
     "active_projects": 4,
     "continuous_projects": 14,
     "playtest_projects": 23,
-    "tasks": 3725,
-    "ready": 152,
-    "waiting": 157,
+    "tasks": 3739,
+    "ready": 150,
+    "waiting": 161,
     "needs_human": 29,
-    "in_progress": 4,
-    "done": 3199,
+    "in_progress": 9,
+    "done": 3206,
     "errors": 0,
-    "warnings": 15,
+    "warnings": 16,
     "info": 137
   },
   "projects": [
@@ -24,17 +24,18 @@
       "autonomous": true,
       "task_count": 108,
       "counts": {
-        "done": 76,
-        "ready": 22,
-        "waiting": 10
+        "done": 80,
+        "ready": 18,
+        "review": 1,
+        "waiting": 9
       },
-      "open_count": 32,
+      "open_count": 28,
       "human_attention": 0,
-      "ready": 22,
-      "waiting": 10,
+      "ready": 18,
+      "waiting": 9,
       "claimed": 0,
-      "review": 0,
-      "done": 76
+      "review": 1,
+      "done": 80
     },
     {
       "slug": "kind-pinball",
@@ -332,15 +333,16 @@
       "task_count": 157,
       "counts": {
         "done": 144,
-        "ready": 11,
+        "ready": 10,
+        "review": 1,
         "waiting": 2
       },
       "open_count": 13,
       "human_attention": 0,
-      "ready": 11,
+      "ready": 10,
       "waiting": 2,
       "claimed": 0,
-      "review": 0,
+      "review": 1,
       "done": 144
     },
     {
@@ -447,15 +449,17 @@
       "override_status": "playtest",
       "priority_index": 23,
       "autonomous": false,
-      "task_count": 25,
+      "task_count": 28,
       "counts": {
         "cancelled": 4,
-        "done": 21
+        "done": 21,
+        "ready": 1,
+        "waiting": 2
       },
-      "open_count": 0,
+      "open_count": 3,
       "human_attention": 0,
-      "ready": 0,
-      "waiting": 0,
+      "ready": 1,
+      "waiting": 2,
       "claimed": 0,
       "review": 0,
       "done": 21
@@ -761,20 +765,20 @@
       "override_status": "active",
       "priority_index": 39,
       "autonomous": false,
-      "task_count": 39,
+      "task_count": 44,
       "counts": {
-        "done": 11,
-        "ready": 7,
-        "review": 2,
-        "waiting": 19
+        "done": 12,
+        "ready": 8,
+        "review": 3,
+        "waiting": 21
       },
-      "open_count": 28,
+      "open_count": 32,
       "human_attention": 0,
-      "ready": 7,
-      "waiting": 19,
+      "ready": 8,
+      "waiting": 21,
       "claimed": 0,
-      "review": 2,
-      "done": 11
+      "review": 3,
+      "done": 12
     },
     {
       "slug": "daily-dream-studio",
@@ -782,19 +786,19 @@
       "override_status": "active",
       "priority_index": 40,
       "autonomous": false,
-      "task_count": 22,
+      "task_count": 23,
       "counts": {
-        "done": 13,
-        "ready": 1,
-        "waiting": 8
+        "done": 14,
+        "review": 3,
+        "waiting": 6
       },
       "open_count": 9,
       "human_attention": 0,
-      "ready": 1,
-      "waiting": 8,
+      "ready": 0,
+      "waiting": 6,
       "claimed": 0,
-      "review": 0,
-      "done": 13
+      "review": 3,
+      "done": 14
     },
     {
       "slug": "holodeck",
@@ -802,19 +806,18 @@
       "override_status": "active",
       "priority_index": 41,
       "autonomous": false,
-      "task_count": 38,
+      "task_count": 43,
       "counts": {
-        "claimed": 1,
         "done": 7,
-        "ready": 8,
+        "ready": 11,
         "review": 1,
-        "waiting": 21
+        "waiting": 24
       },
-      "open_count": 31,
+      "open_count": 36,
       "human_attention": 0,
-      "ready": 8,
-      "waiting": 21,
-      "claimed": 1,
+      "ready": 11,
+      "waiting": 24,
+      "claimed": 0,
       "review": 1,
       "done": 7
     },
@@ -1695,16 +1698,16 @@
       "autonomous": false,
       "task_count": 33,
       "counts": {
-        "done": 29,
-        "ready": 4
+        "done": 30,
+        "ready": 3
       },
-      "open_count": 4,
+      "open_count": 3,
       "human_attention": 0,
-      "ready": 4,
+      "ready": 3,
       "waiting": 0,
       "claimed": 0,
       "review": 0,
-      "done": 29
+      "done": 30
     },
     {
       "slug": "humboldt-impropriety-calendar",
@@ -2132,6 +2135,13 @@
     },
     {
       "severity": "warning",
+      "code": "STALE_CLAIM_FIELDS",
+      "project": "save-the-plumber",
+      "task": "t-075",
+      "message": "status is 'ready' but claimed_by/claimed_at are still set. Unset them (a `ready` event does this) so the task does not look claimed."
+    },
+    {
+      "severity": "warning",
       "code": "GATED_DONE_WITHOUT_APPROVAL",
       "project": "slime-city",
       "task": "t-014",
@@ -2436,7 +2446,7 @@
       "code": "INACTIVE_PROJECT_HAS_READY_TASKS",
       "project": "global-ui",
       "task": null,
-      "message": "Inactive project retains 4 ready task(s); harmless but misleading in generated status."
+      "message": "Inactive project retains 3 ready task(s); harmless but misleading in generated status."
     },
     {
       "severity": "info",
