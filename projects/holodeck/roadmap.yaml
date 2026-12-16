@@ -180,7 +180,10 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Implement human text and spatial voice chat"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261216T113400Z-holodeck-t009-9be317
+    claimed_at: '2026-12-16T11:34:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -194,7 +197,7 @@ tasks:
       Holodeck worker/holodeck-t009-d82c46 34d1a6185f6138f65f03786f58481c323f5b8868 adds consent-gated audio-only LAN WebRTC signaling, independently authorized same-room recipients, six-peer bound, rate limits, no external ICE or recording, browser microphone opt-in and disabled-by-default push-to-talk, local mute and disconnect/visibility cleanup. Unit, WebSocket and two-browser fake microphone connection/hold/release/leave tests added. Remaining spatial audio, device selection, per-peer mute, captions, immersive controls and physical headset evidence. Direct peer media teardown is cooperative; strict adversarial revocation needs controlled relay. Return ready after green merge. No deployment or live audio accessed.
 
       Recovered original reviewed branch, merged current main non-force, opened Holodeck PR #32 and merged at 48b6aaa2d1df627e7daec2461e007850dea7d2f1. Latest head b744255da3cad0d80560f2fccb5bb8cfb4573b10 passed all three checks including browser and room service tests. Opt-in LAN voice and push-to-talk on main; remaining spatial mixing, devices, per-peer mute, captions, immersive controls and physical test. Cooperative WebRTC teardown, private trusted rooms only; no deployment.
-    updated: '2026-12-15T20:53:56.873Z'
+    updated: '2026-12-16T11:34:00Z'
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
