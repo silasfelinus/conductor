@@ -326,11 +326,16 @@ tasks:
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
-    depends_on: [t-014, t-017, t-019, t-024]
+    depends_on: [t-014, t-017, t-024]
     note: >-
+      Checkpoint implementation prerequisite fulfilled by kind_robots #7455, #7463,
+      #7476 and #7481 (all merged with green checks). Owner requests parallel progress.
+      The remaining t-019 live model availability and actual delivery verification stays
+      open and remains required by final t-016; do not bypass runtime capability, ACL,
+      frozen profile or source validation, or admit jobs for unverified capabilities.
       Implement and integrate the typed recipe registry defined by t-024; preserve the original
       owner direction: build for arbitrary future creative recipes, not one-off character
       generation. Define a versioned declarative recipe registry with typed sources

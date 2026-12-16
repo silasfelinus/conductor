@@ -739,7 +739,7 @@ tasks:
 - id: t-037
   milestone: m11
   title: "Complete ArtQueue operations habitat"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   depends_on: []
@@ -747,14 +747,13 @@ tasks:
     Reuse existing ArtJob/ArtImage contracts: queued/running/completed/failed, active job identity/progress where supported, timestamps, elapsed processing time, throughput, relay/worker status if available, recent errors and scoped filter/drilldown. Link to full queue; only existing authorized per-job actions. No duplicated queue or invented progress.
 
     Scoped ArtQueue timing extraction and fixture tests on Kind Robots worker/serendipity-t037-artqueue-timing-73af9c42 at d17b2f4be27f4945eed7896a1dbf9addd16dbddc. Distinguishes queue wait and claim-to-completion duration, handles missing and invalid timestamps, uses createdAt ordering for oldest pending. No live queue mutations. CI pending; partial scope, return to ready after merge if remaining habitat requirements are not verified.
+
+    Kind Robots #7483 merged at ee306eae43280ef14d329965ea1fe14d05f46b1b; all latest-head checks completed successfully, optional autofix skipped and prune passed. Timing fixtures landed. Worker status, filtering and drilldown remain to be verified; partial task returns to ready.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Against existing shared habitat, verify elapsed
     processing time is computed from actual start/end, not queue wait; use fixture rows
     for each state, including absent timestamps. No new ArtQueue.
-  owner: worker
-  claimed_by: 20261216T1108Z-serendipity-t037-73af9c42
-  claimed_at: '2026-12-16T11:08:00Z'
-  updated: '2026-12-16T11:10:00Z'
+  updated: '2026-12-16T11:17:00Z'
 - id: t-038
   milestone: m12
   title: "Implement server-side GitHub repository and CI adapter"
@@ -995,7 +994,7 @@ tasks:
 - id: t-053
   milestone: m16
   title: Build reusable animated character motion and viseme packs
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1009,11 +1008,11 @@ tasks:
     maturity/access gates. Prefer short seamless cached loops over runtime
     whole-body diffusion. Keep storage and preloading bounded; do not send
     private conversation text into art prompts. No unreviewed identity drift.
-  owner: worker
-  claimed_by: serendipity-t053-20261216020154941-a18e
-  claimed_at: '2026-12-16T02:01:54.941Z'
-  updated: '2026-12-16T02:02:48.551Z'
-  note: 'Initial motion-source pilot on worker/serendipity-t053-motion-a18e at e7fe2689706b09015587262d2f8f80da69ced9f6. Four private WAN clips, two per sister (breathing/blink and listening nod), anchored to delivered original portraits ArtImages 290048 and 290047, 512x768, 16fps, two seconds, same first/last frame, priority 5. Separate mature ledger, no conversation text, neutral mouth for later live sync. Exact ArtJob receipts, frame/loop identity review, cache delivery, further motion/viseme packs and 3D rigs remain. Return to ready after green merge.'
+  updated: '2026-12-16T11:28:00Z'
+  note: |-
+    Initial motion-source pilot on worker/serendipity-t053-motion-a18e at e7fe2689706b09015587262d2f8f80da69ced9f6. Four private WAN clips, two per sister (breathing/blink and listening nod), anchored to delivered original portraits ArtImages 290048 and 290047, 512x768, 16fps, two seconds, same first/last frame, priority 5. Separate mature ledger, no conversation text, neutral mouth for later live sync. Exact ArtJob receipts, frame/loop identity review, cache delivery, further motion/viseme packs and 3D rigs remain. Return to ready after green merge.
+
+    Conductor #8946 merged at b35451d525dd62a1a0bcfb1a85c72c3c240849cc; all latest-head checks completed green. Partial motion and rig-reference request ledgers landed; delivered frames, receipts, caches and viseme packs remain.
 - id: t-054
   milestone: m16
   title: Implement synchronized interactive avatar video chat
@@ -1074,8 +1073,7 @@ tasks:
 - id: t-056
   milestone: m10
   title: Reconcile Serendipity voice tasks with the shipped Chat Friend voice stack
-  status: review
-  owner: worker
+  status: done
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1095,5 +1093,8 @@ tasks:
     runtime changes, no task retirement without Silas direction.
   claimed_by: 2026-12-16T042500Z-serendipity-t056-bf3a92c8
   claimed_at: '2026-12-16T04:25:00Z'
-  updated: '2026-12-16T04:27:00Z'
-  note: 'Roadmap-only branch worker/serendipity-t056-roadmap-audit-bf3a92c8 at d4e90b99a747dce4df567044f445a38e91496f12 audits both merged voice stacks, establishes shared lifecycle/lease/audio boundaries and measurable acceptance, and removes installed-shell bottleneck for independent fixture-backed adapters. No runtime, task retirement or host claims. Close t-056 after green merge and verify projection.'
+  updated: '2026-12-16T11:28:00Z'
+  note: >-
+    Roadmap-only branch worker/serendipity-t056-roadmap-audit-bf3a92c8 at d4e90b99a747dce4df567044f445a38e91496f12 audits both merged voice stacks, establishes shared lifecycle/lease/audio boundaries and measurable acceptance, and removes installed-shell bottleneck for independent fi
+
+    Full history: projects/serendipity/HISTORY.md#t-056
