@@ -1,0 +1,8 @@
+version: 1
+project: holodeck
+task: t-013
+operation: review
+session: 20261216T045519Z-holodeck-t013-51ea90
+updated: '2026-12-16T04:57:47Z'
+note: >-
+  Conductor #8951 merged 95de3691, staging now on main. Branch worker/holodeck-t013-relay-integration-51ea90 at 437bf302 wires opt-in reserved-attempt recovery into main relay scheduling before text or art claims, using exact read-only ArtJob GET, existing OS lease, authenticated reference/renew and staged candidate runner. Three local pytest recovery tests passed with reconstructed GPU lease and mocked runner/transport; new source and test match Git blobs. Transport and main loop regressions added for full CI. No new mesh admission, no terminal completion or reservation release; local candidate remains pending validated delivery. No live API token, inference, NAS or deployment. Return ready after green merge. Original Mushroom Throne 290125 remains pilot.
