@@ -1,0 +1,65 @@
+# Save the Plumber, t-025 (2026-12-16 PT): fix Ji-woo's far-arm climb partner by editing, not re-prompting.
+# The 2026-12-16 review of GEN2-HEROINE-POSES-FIXES-5 found 290223 is the first Ji-woo render with the far arm raised
+# behind her head (the pose keeper 289988 needs as a climb partner, matched in scale), but its undercut is gone and
+# the far fist is painted dark brown. Kontext keeps a pose well and has made small local edits; the Tala identity
+# swaps failed because they asked for a whole new person. So this is a masked head-and-fist edit only: the mask box
+# covers her head and the raised fist, never the arms, legs or torso. 2 seeds x 1 lane. auto_submit: true. Private.
+# Queued is not rendered. Review against 289988 for undercut, fist tone, far-arm depth and scale; the keeper feeds
+# the Ji-woo climb halves 289988 <-> keeper.
+round: save-the-plumber-gen2-heroine-poses-fixes-6
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext-climb
+  label: Flux Kontext dev, Ji-woo climb partner head edit of 290223
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: gen2-jiwoo-pose-climb-far-arm-edit-1
+  lane: kontext-climb
+  entity: heroine-pose
+  title: 'Ji-woo key pose: climb, far hand high (Kontext masked head edit of 290223, seed 1)'
+  size: 1024x1024
+  seed: 84318
+  source_image_id: 290223
+  source_margin: 0.04
+  mask_box:
+  - 0.28
+  - 0.05
+  - 0.6
+  - 0.4
+  prompt_prose: 'Change only her hair and the raised fist. Restore her real hairstyle, a black undercut with the sides
+    of her head shaved short to grey stubble above the ear and a longer teal-dyed top swept forward, with the brass goggles
+    on her forehead and the small silver earring showing. Remove the full black hair mass that hangs down behind her
+    head. Paint the raised fist above her head in the same light skin tone as her near fist, slightly shaded because
+    it is the far arm. Keep everything else exactly the same: Ji-woo in strict side profile facing right looking up,
+    the far arm rising from behind her head with only the fist showing above it, the near fist at the chest, the lifted
+    near knee and hanging far leg, the charcoal scarf, orange jumpsuit, belt wrench, black boots, the same scale, the
+    same bold dark outline and cel shading, and the same flat pure white background.'
+- key: gen2-jiwoo-pose-climb-far-arm-edit-2
+  lane: kontext-climb
+  entity: heroine-pose
+  title: 'Ji-woo key pose: climb, far hand high (Kontext masked head edit of 290223, seed 2)'
+  size: 1024x1024
+  seed: 84319
+  source_image_id: 290223
+  source_margin: 0.04
+  mask_box:
+  - 0.28
+  - 0.05
+  - 0.6
+  - 0.4
+  prompt_prose: 'Change only her hair and the raised fist. Restore her real hairstyle, a black undercut with the sides
+    of her head shaved short to grey stubble above the ear and a longer teal-dyed top swept forward, with the brass goggles
+    on her forehead and the small silver earring showing. Remove the full black hair mass that hangs down behind her
+    head. Paint the raised fist above her head in the same light skin tone as her near fist, slightly shaded because
+    it is the far arm. Keep everything else exactly the same: Ji-woo in strict side profile facing right looking up,
+    the far arm rising from behind her head with only the fist showing above it, the near fist at the chest, the lifted
+    near knee and hanging far leg, the charcoal scarf, orange jumpsuit, belt wrench, black boots, the same scale, the
+    same bold dark outline and cel shading, and the same flat pure white background.'

@@ -1,0 +1,65 @@
+# Save the Plumber, t-025 (2026-12-16 PT): Ji-woo run cycle sources.
+# The 2026-12-16 frame review of GEN2-HEROINE-POSES-FIXES-5 kept 290221 as Ji-woo's passing pose, compact with the
+# standing boot under her hips, distinct from run-contact 289982. Two half-cycles, contact->passing then
+# passing->contact, form the run loop, matching Pip's, Marisol's and Tala's run pairs. Marisol MOTION-1 and Tala
+# MOTION-2 run-forward clips both doubled their stride, so the forward half gets two seeds and both prompts stress
+# a single stride. Private motion sources only; not an atlas or delivered animation. 3 cells. auto_submit: true.
+# Next: frame review (cadence, scarf side, ground height), trims and pins in scripts/export_plumber_pip_atlas.py.
+round: save-the-plumber-gen2-jiwoo-motion-3
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, morphing, face drift, off-model hair, outfit
+    change, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo, 3d render,
+    blur, background scenery, heavy shadow, cropping
+subjects:
+- key: gen2-jiwoo-motion-run-forward
+  entity: heroine-animation
+  title: Ji-woo run cycle, foot contact to passing
+  size: 640x640
+  seed: 84311
+  source_image_id: 289982
+  last_image_id: 290221
+  duration: 1
+  loop: false
+  prompt_prose: Ji-woo runs toward the right in exact side profile on a flat white background. She takes one single
+    stride, slowly and evenly, from a forward boot strike to the moment her legs pass under her hips, and stops
+    there. Her fists swing in opposition close to her body, her stocky torso leans slightly forward and her charcoal
+    scarf trails behind her. The body stays centred and the ground contact stays at a consistent height. Her orange
+    jumpsuit, goggles and black boots keep their exact appearance. The camera stays still.
+- key: gen2-jiwoo-motion-run-forward-b
+  entity: heroine-animation
+  title: Ji-woo run cycle, foot contact to passing (second seed)
+  size: 640x640
+  seed: 84312
+  source_image_id: 289982
+  last_image_id: 290221
+  duration: 1
+  loop: false
+  prompt_prose: Ji-woo runs toward the right in exact side profile on a flat white background. She takes one single
+    stride, slowly and evenly, from a forward boot strike to the moment her legs pass under her hips, and stops
+    there. Her fists swing in opposition close to her body, her stocky torso leans slightly forward and her charcoal
+    scarf trails behind her. The body stays centred and the ground contact stays at a consistent height. Her orange
+    jumpsuit, goggles and black boots keep their exact appearance. The camera stays still.
+- key: gen2-jiwoo-motion-run-return
+  entity: heroine-animation
+  title: Ji-woo run cycle, passing to foot contact
+  size: 640x640
+  seed: 84313
+  source_image_id: 290221
+  last_image_id: 289982
+  duration: 1
+  loop: false
+  prompt_prose: Ji-woo runs toward the right in exact side profile on a plain white background. She takes one single
+    stride, slowly and evenly, from the passing position, with her legs under her hips, into the next forward boot
+    strike. Arms and legs move in a coordinated alternating run. Her charcoal scarf follows her motion while the
+    torso and hip anchor stay level. Her orange jumpsuit and black boots remain unchanged. The camera stays still.
