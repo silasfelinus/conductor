@@ -297,29 +297,18 @@ tasks:
   - id: t-019
     milestone: m2
     title: "Select and freeze compatible checkpoints per recipe and output"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017]
-    note: >-
-      Owner direction 2026-12-14 PT: choose the desired checkpoint for each piece.
-      Reuse the authorized existing checkpoint catalog and ArtJob engine/workflow
-      compatibility inventory, not a hardcoded list. Art Sets already offers a
-      checkpoint endpoint but currently filters to SDXL-derived and SD1.5 families;
-      extend discovery as actual supported local workflows permit, including Krea 2
-      and other compatible image engines, with separate typed model/profile selection
-      for non-image outputs. Provide preset defaults, request overrides and per-output
-      overrides, optionally per selected pitch/image/variation. Freeze resolved model
-      choice, workflow, seed and authorized parameters in each output/job snapshot;
-      preserve owner ACL and maturity, revalidate availability and reject incompatible
-      or missing models visibly, never silently substitute. Show compact selectors in
-      the recipe editor and per-piece controls in review, with current defaults.
-      Preserve existing Art Sets and older request compatibility; verify mixed
-      checkpoints, retries, delivery metadata and actual model availability.
+    note: |-
+      Owner direction 2026-12-14 PT: choose the desired checkpoint for each piece. Reuse the authorized existing checkpoint catalog and ArtJob engine/workflow compatibility inventory, not a hardcoded list. Art Sets already offers a checkpoint endpoint but currently filters to SDXL-derived and SD1.5 families; extend discovery as actual supported local workflows permit, including Krea 2 and other compatible image engines, with separate typed model/profile selection for non-image outputs. Provide preset defaults, request overrides and per-output overrides, optionally per selected pitch/image/variation. Freeze resolved model choice, workflow, seed and authorized parameters in each output/job snapshot; preserve owner ACL and maturity, revalidate availability and reject incompatible or missing models visibly, never silently substitute. Show compact selectors in the recipe editor and per-piece controls in review, with current defaults. Preserve existing Art Sets and older request compatibility; verify mixed checkpoints, retries, delivery metadata and actual model availability.
+
+      Kind Robots commit df08bb68ff351e4b2a50469e132df3aa1cfe323c adds Family-authorized paginated image-model discovery, strict engine/catalog ID choices and server-owned checkpoint/profile resolution, named SD workflow builder with family-appropriate dimensions and seed, and reuses the existing Krea workflow in legacy creation. Contract cases added for compatible choices, traversal/unsupported models, exact named model and seed, profile parameters and SD15 size. Partial t-019: no member selection admitted yet; request/preset persistence, pinned snapshot revalidation, dispatch/provenance and UI remain. Return ready after green merge. No schema or production changes.
     owner: worker
     claimed_by: ddstudio-t019-20261216-7f84c1a9
     claimed_at: '2026-12-16T04:38:00Z'
-    updated: '2026-12-16T04:38:00Z'
+    updated: '2026-12-16T04:43:00Z'
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
