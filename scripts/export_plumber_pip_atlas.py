@@ -29,6 +29,14 @@ falls back to painted art for those states.
 GEN2-*-MOTION-2 review, 2026-12-13 PT: Marisol climb 289313/289314 KEEP whole
 (the raised arm swaps; whole-clip seams 3.8/5.0) and is pinned. Tala run-forward
 289315 still doubles its stride (REJECT), so Tala run and climb stay absent.
+
+A trim may also be several ascending, non-overlapping ranges, joined in order.
+Ji-woo (2026-12-16 PT review of GEN2-JIWOO-MOTION-1/-2): idle 290098 KEEP whole;
+jump 290183 keeps rise frames 0-1 and fall frames 6-16. Frame 2 lifts the fist to
+4 px from the top edge (it would set a smaller common scale), frame 3 flat-cuts
+the boots on the bottom edge and 4-5 are a legs-straight standing transition, so
+the clip snaps from the rise pose to the fall pose at the apex, as the runtime
+maps jump progress to vertical velocity. Landing, skid and hurt are still rendering.
 """
 
 from __future__ import annotations
@@ -83,6 +91,13 @@ HEROINES = {
         },
         "source_frames": {289094: (2, 12), 289095: (3, 16)},
     },
+    "jiwoo": {
+        "clips": {
+            "idle": (290098,),
+            "jump": (290183,),
+        },
+        "source_frames": {290183: ((0, 1), (6, 16))},
+    },
 }
 # Pip aliases kept for existing callers and tests.
 CLIPS = PIP_CLIPS
@@ -118,12 +133,18 @@ def matte(frame: Image.Image) -> Image.Image:
     return image
 
 
-def sample_clip(
-    path: Path, frame_range: tuple[int, int] | None = None
-) -> list[Image.Image]:
+def frame_spans(frame_range) -> list[tuple[int, int]]:
+    """Normalise one (start, end) span or a sequence of spans."""
+    if frame_range and isinstance(frame_range[0], int):
+        return [tuple(frame_range)]
+    return [tuple(span) for span in frame_range]
+
+
+def sample_clip(path: Path, frame_range=None) -> list[Image.Image]:
     """Sample the source timing at 16 fps; reject still or mistimed sources.
 
-    frame_range keeps only that inclusive, zero-based span of source frames.
+    frame_range keeps only that inclusive, zero-based span of source frames,
+    or several ascending, non-overlapping spans joined in order.
     """
     with Image.open(path) as source:
         frames = []
@@ -137,12 +158,17 @@ def sample_clip(
                 raise ValueError(f"{path.name}: missing frame timing")
             frames.append((duration, frame.convert("RGBA")))
     if frame_range is not None:
-        start, end = frame_range
-        if not 0 <= start <= end < len(frames):
-            raise ValueError(
-                f"{path.name}: frame range {start}-{end} outside 0-{len(frames) - 1}"
-            )
-        frames = frames[start : end + 1]
+        kept = []
+        previous = -1
+        for start, end in frame_spans(frame_range):
+            if not previous < start <= end < len(frames):
+                raise ValueError(
+                    f"{path.name}: frame range {start}-{end} outside "
+                    f"{previous + 1}-{len(frames) - 1}"
+                )
+            kept.extend(frames[start : end + 1])
+            previous = end
+        frames = kept
     for duration, _ in frames:
         total += duration
         ends.append(total)
@@ -182,6 +208,12 @@ def pack_frames(frames: list[Image.Image]) -> Image.Image:
     return atlas
 
 
+def trim_record(frame_range) -> list:
+    """Manifest form: [start, end] for one span, [[start, end], ...] for several."""
+    spans = frame_spans(frame_range)
+    return list(spans[0]) if len(spans) == 1 else [list(span) for span in spans]
+
+
 def export(
     input_dir: Path,
     output_dir: Path,
@@ -216,7 +248,7 @@ def export(
             "sourceImageIds": list(ids),
         }
         trims = {
-            str(image_id): list(source_frames[image_id])
+            str(image_id): trim_record(source_frames[image_id])
             for image_id in ids
             if image_id in source_frames
         }

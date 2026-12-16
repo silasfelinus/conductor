@@ -180,3 +180,38 @@ def test_pip_default_unchanged(tmp_path):
     assert manifest["heroine"] == "pip"
     assert manifest["asset"] == "pip-motion.webp"
     assert exporter.HEROINES["pip"]["clips"] is exporter.CLIPS
+
+
+def test_multi_span_trim_joins_ranges_in_order(tmp_path):
+    path = tmp_path / "clip.webp"
+    frames = [frame(i % 2) for i in range(2)]
+    frames += [frame(5 + i % 2) for i in range(4)]  # rejected transition frames
+    frames += [frame(3 + i % 2) for i in range(11)]
+    frames[0].save(
+        path, save_all=True, append_images=frames[1:], duration=63, lossless=True
+    )
+    kept = exporter.sample_clip(path, ((0, 1), (6, 16)))
+    assert len(kept) == round(13 * 63 * 16 / 1000)
+    boxes = {f.getchannel("A").getbbox() for f in kept}
+    # The rejected transition frames are never sampled.
+    assert boxes.isdisjoint({(13, 5, 29, 28), (14, 5, 30, 28)})
+    assert (8, 5, 24, 28) in boxes and (12, 5, 28, 28) in boxes
+    for bad in (((6, 16), (0, 1)), ((0, 6), (6, 16)), ((0, 1), (6, 17))):
+        with pytest.raises(ValueError):
+            exporter.sample_clip(path, bad)
+    assert exporter.trim_record((3, 16)) == [3, 16]
+    assert exporter.trim_record(((0, 1), (6, 16))) == [[0, 1], [6, 16]]
+
+
+def test_jiwoo_pins_reviewed_idle_and_trimmed_jump(tmp_path):
+    write_heroine_sources(tmp_path, "jiwoo")
+    manifest = exporter.export(tmp_path, tmp_path / "out", heroine="jiwoo")
+    assert manifest["asset"] == "jiwoo-motion.webp"
+    assert list(manifest["clips"]) == ["idle", "jump"]
+    assert manifest["clips"]["idle"]["sourceImageIds"] == [290098]
+    jump = manifest["clips"]["jump"]
+    # 290099 (MOTION-1) was rejected; the MOTION-2 seed 290183 is trimmed.
+    assert jump["sourceImageIds"] == [290183]
+    assert jump["sourceFrames"] == {"290183": [[0, 1], [6, 16]]}
+    assert jump["count"] == round(13 * 63 * 16 / 1000)
+    assert jump["loop"] is False
