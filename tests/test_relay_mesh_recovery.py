@@ -57,3 +57,33 @@ def test_wrong_owner_or_attempt_never_invokes_runner(tmp_path, monkeypatch):
 
 def test_default_disabled():
     assert recovery.build_mesh_recovery(base_url="", token="", agent_id="", comfy_url="", env={}) is None
+
+
+def test_deliver_after_validation_without_regeneration(tmp_path, monkeypatch):
+    lease = GpuLease("relay-a relay", tmp_path / "gpu.lease")
+    calls = []
+    transport = SimpleNamespace(agent_id="relay-a", load_job=lambda _: JOB,
+                                renew=lambda job: calls.append("renew") or True,
+                                fetch_reference=lambda job: b"fixture")
+    runner = recovery.MeshRecovery(object(), transport, tmp_path, tmp_path / "private")
+    with lease.hold("art") as held:
+        assert held
+        lease.reserve_mesh(ATTEMPT)
+
+    def run(job, **kwargs):
+        calls.append("generate")
+        return {"status": "staged-candidate"}
+
+    def deliver(job, **kwargs):
+        assert lease.held
+        calls.append("deliver")
+        return None if calls.count("deliver") == 1 else {"status": "private-delivery"}
+
+    monkeypatch.setattr(recovery, "run_mesh_candidate", run)
+    monkeypatch.setattr(recovery, "deliver_validated_mesh", deliver)
+    assert runner.recover(lease) is True and runner.delivered is None
+    assert runner.recover(lease) is True
+    assert runner.delivered == {"status": "private-delivery"}
+    assert calls.count("generate") == 1
+    assert calls.count("renew") == 4
+    assert lease.mesh_reservation()["attemptId"] == ATTEMPT
