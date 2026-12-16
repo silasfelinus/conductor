@@ -60,6 +60,7 @@ def test_claim_advertises_strict_completion_proof(monkeypatch):
     monkeypatch.setattr(relay, "AGENT_ID", "relay:Silas-PC")
     monkeypatch.setattr(relay, "RELAY_VERSION", "relay-test-v1")
 
+    monkeypatch.setattr(relay, "checkpoint_inventory_for_claim", lambda: None)
     assert relay.claim_job() == {"id": 42}
     assert captured["body"] == {
         "agentId": "relay:Silas-PC",
@@ -73,6 +74,10 @@ def test_claim_advertises_strict_completion_proof(monkeypatch):
         "supportsCompletionProof": True,
         "smartQueue": True,
     }
+    sample = {"sampledAtMs": 1000000, "digests": ["a" * 64]}
+    monkeypatch.setattr(relay, "checkpoint_inventory_for_claim", lambda: sample)
+    assert relay.claim_job() == {"id": 42}
+    assert captured["body"]["checkpointInventory"] == sample
 
 
 def test_extract_comfy_output_preserves_tuple_prompt_id_and_byte_hash(monkeypatch):
