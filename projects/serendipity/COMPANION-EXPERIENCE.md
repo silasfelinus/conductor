@@ -63,6 +63,36 @@ generation per active session; merge newer intent, never accumulate timer
 jobs. Existing ArtJob/relay/scheduler lease only. Speech latency wins.
 Do not send raw conversation or intimate/private details to image prompts.
 
+## Animated video companions (m16)
+
+The final goal is an opt-in video call with the selected character, not just
+a slideshow of expressions. The character visibly listens, thinks, blinks,
+breathes, reacts and speaks with mouth motion synchronized to the actual
+generated speech. Maintain separate canonical character motion and voice
+assets for Serendipity and Sabrina; respect private maturity gating.
+
+Use ComfyUI and the existing ArtJob pipeline for reusable idle, gesture,
+expression and transition animations. Prepare cached motion templates,
+face regions/latents or rigged mouth shapes; only the mouth and necessary
+facial motion should require continuous inference. Benchmark audio-driven
+MuseTalk-class lip sync, LivePortrait-class motion retargeting and a
+lightweight viseme fallback before choosing an engine. Text becomes audio
+via the existing speech contract; actual audio or aligned phoneme timing
+drives the mouth. Stream bounded chunks against one audio clock; do not
+wait for a full video clip before starting if streaming is supported.
+
+Dedicated Video Chat is a renewable request through the existing shared GPU
+scheduler. Keep text and speech responsive, defer decorative art at safe
+job boundaries, benchmark residency and safe switching, and return GPU
+capacity on stop/disconnect/expiry. Never introduce an independent Comfy
+queue or bypass the shared lease. RTX 3060 12GB is the test target, not
+proof of simultaneous model residency. Aim for 24–30 fps and the existing
+under-three-second first spoken response target; measure audio/video skew,
+frame drops, cold/warm behavior and recovery. When necessary degrade to
+cached mouth poses or voice-only, never silently regenerate every frame.
+Static and timed/reactive portraits remain selectable. Share portable
+motion/viseme timing and assets with future Holodeck character avatars.
+
 ## Shared media tools
 
 Holodeck already has PrivateMediaCatalog (packages/media-catalog) and a
