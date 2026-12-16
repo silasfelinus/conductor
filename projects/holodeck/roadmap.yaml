@@ -563,7 +563,10 @@ tasks:
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261216T221610Z-holodeck-media-c8a5d173
+    claimed_at: '2026-12-16T22:16:10Z'
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-008]
@@ -589,7 +592,7 @@ tasks:
       Holodeck worker/holodeck-t028-host-xr-d47be2 at 0f425894f0e0119e60a5c94c479c9aceb7e013eb adds a private XR Browse / host page for authorized library/type/item cycling, result paging, explicit paused host creation, and bounded revisioned host seek using existing shared media authority and monotonic clock. Hit-region tests and documentation added; CI pending. In-headset text search/host transfer and physical playback remain unverified, no new service or live media. Return ready after green merge.
 
       Holodeck PR #51 merged a419fef14b1a1c516daedd05b6628f665da4ef99; all three latest-head checks completed green. Partial implementation; remaining acceptance in the roadmap and PR remains open. No deployment or physical headset evidence claimed.
-    updated: '2026-12-16T11:54:08.362Z'
+    updated: '2026-12-16T22:16:10Z'
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
