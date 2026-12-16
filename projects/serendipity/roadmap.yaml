@@ -530,7 +530,7 @@ tasks:
 - id: t-031
   milestone: m10
   title: Natural wake-word pauses, microphone selection and command normalization
-  status: ready
+  status: claimed
   passes: 0
   stakes: reversible
   gate_human: false
@@ -547,7 +547,7 @@ tasks:
     account/browser-scoped preference, missing-device warning, live track label
     and meter. No silent fallback to Stereo Mix. Synthetic segmented-recognition
     and wrong-device tests, physical follow-up via t-030.
-  updated: '2026-12-15T23:02:17.999Z'
+  updated: '2026-12-16T00:13:58.113Z'
   note: |-
     Partial browser wake fix on kind_robots worker/serendipity-t031-wake-c31e at 993bf898265f2411737603a9b614ec53d6314546: seven-second one-shot wake follow-up, visible armed label, confidence rejection and clear on playback, pause, lease loss or account reset. Added segmented recognition, expiration and consumption cases to the existing contract tests. Theme grammar, native listener parity, explicit input device selection and physical verification remain; return to ready after merge.
 
@@ -560,6 +560,9 @@ tasks:
     Paired partial theme-command fix: serendipity-voice worker/serendipity-t031-theme-b71d at 4c31792b0e793e00da361600c28114365dfce770 anchors explicit theme grammar, consumes grammatical to/as separators, trims terminal speech punctuation and clarifies missing names; Kind Robots worker/serendipity-t031-theme-registry-b71d at 80d184be41e90cb1b793ef7af8c6fa043bf61a9e resolves against registered DaisyUI/shared theme names, preserving exact custom names and recovering legacy prefix errors only when unambiguous. Seventeen extracted pure-function checks passed; full native and application CI and installed verification remain. Return to ready after both merges for remaining native wake parity and physical playtest evidence.
 
     Voice #55 merged 6705f27a (Windows and Linux CI passed), KR #7426 merged 28401613d0538eca1205edb6e6f287b8b2bb3fb8 with exact-head checks green and janitor success. Spoken theme grammar and registered-name resolution landed. Native parity and installed physical-device verification remain.
+  owner: worker
+  claimed_by: serendipity-t031-20261216001358113-ac72
+  claimed_at: '2026-12-16T00:13:58.113Z'
 - id: t-032
   milestone: m10
   title: Smart local companion portrait refresh and GPU coexistence
