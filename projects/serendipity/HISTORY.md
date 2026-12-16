@@ -214,3 +214,11 @@ Native wake parity on serendipity-voice worker/serendipity-t031-native-wake-ac72
 
 Voice #56 merged 91de248b1e3185e4cfd4ea35892b72c90bef0afc after exact-head Voice runtime CI (Windows and Ubuntu) and Windows desktop CI all succeeded. Earlier #7387/#7391/#7426 and Voice #55 completed browser segmented wake, explicit microphone selection and theme normalization. Native follow-up timing and one-shot consumption now aligned. Implementation complete; physical-device commissioning remains in t-030.
 <!-- note:end t-031 -->
+
+## t-056 — Reconcile Serendipity voice tasks with the shipped Chat Friend voice stack
+
+<!-- note:begin t-056 -->
+Roadmap-only branch worker/serendipity-t056-roadmap-audit-bf3a92c8 at d4e90b99a747dce4df567044f445a38e91496f12 audits both merged voice stacks, establishes shared lifecycle/lease/audio boundaries and measurable acceptance, and removes installed-shell bottleneck for independent fixture-backed adapters. No runtime, task retirement or host claims. Close t-056 after green merge and verify projection.
+
+Conductor #8950 merged at 3baba47172ebec708cf222142cf71d88ff64ed96; all latest-head checks completed green. Verified scoped roadmap acceptance and dependency updates for shared Chat Friend/Serendipity stack. Audit complete; runtime tasks remain independent.
+<!-- note:end t-056 -->

@@ -296,7 +296,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261216T112700Z-holodeck-t013-foundry-c8f4b2
     claimed_at: '2026-12-16T11:27:00Z'
@@ -349,7 +349,9 @@ tasks:
       Conductor worker/holodeck-t013-delivery-39c7b1 at b99f0c74 integrates optional private storage transfer into reserved mesh recovery, waiting for separately trusted Blender validation receipt, binding staged and validated bytes, exclusive destination publishing/readback and resume, retaining GPU reservation and renewing same job. Four local pytest synthetic transfer tests passed using reconstructed dependency subsets; exact new source/test blob hashes verified. Recovery integration regression added for CI. No live inference, Blender run, NAS access or catalog/terminal success, admission unchanged. Return ready after green merge for actual validator, terminal API and fresh admission.
 
       Conductor PR #8961 merged febf30a4da45e5aae5e6492d39629e0c68041cf8 at latest head b99f0c7453308b7ad2eb5f0b00137ef1a2e127f9; verified Worker PR CI, handoff, CodeQL and Security Audit workflows completed successfully. Reserved mesh delivery now waits for trusted validation, checks bytes and supports exclusive storage transfer/readback and resume. Remaining actual validator, terminal API, fresh admission and real Mushroom Throne delivery; no host inference or production success claimed.
-    updated: '2026-12-16T11:27:00Z'
+
+      Conductor worker/holodeck-t013-foundry-c8f4b2 at 36c5caed4b23d3f5b5a52fadb02b44df3c935a17 adds opt-in headless Blender static geometry validation, self-contained GLB preflight, immutable source-bound receipts and leased recovery integration, with three synthetic tests. No local Blender/GPU, NAS, token or actual pilot receipt; no production enablement. CI pending. Return ready after green merge for terminal completion and fresh admission.
+    updated: '2026-12-16T11:29:00Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
@@ -951,18 +953,19 @@ tasks:
   - id: t-064
     milestone: m5
     title: "Define versioned spatial manifestation and semantic anchor contract"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
-    note: >-
+    note: |-
       Implement versioned room manifestation IDs/revisions, independent layout, architecture, approved asset refs, transforms, lights/ambient audio, collision/nav geometry and semantic capability anchors, including safe spawn/fallback and private preference versus shared instance authority. Preserve logical room/destination identity, source rules/saves and permission checks; no cross-manifestation coordinate assumptions or personal collision divergence inside one shared instance. Validate fixtures with dissimilar floor plans, missing/duplicate anchors, unsafe spawn, invalid assets, version conflicts and migration/reconnect. No new authority.
-
       Owner follow-up: typed reusable capability modules, instance-specific bindings and declared style-kit slots; every hub requires a large screen, avatar mirror/editor access, travel, workstation and tablet. Keep screen/media/session semantics and equipment input contracts independent of style geometry. Coordinate t-068–t-070 without duplicating authority.
+
+      Holodeck worker/holodeck-t064-manifestation-6d83af at ab8d16ad3d9f6147e735d27b9cf60b4f58f74499 adds additive versioned manifestation parsing, bounded navigation/obstacles and approach clearance, eight primary semantic capabilities, asset authorization callback and strict instance/revision matching. Five synthetic regression tests added; CI pending, no local test execution claimed. Runtime storage, transitions, ambient media, actual mesh collision/connectivity and authored layouts remain. Return ready after green merge; no deployment or production writes.
     owner: worker
     claimed_by: 20261216T111200Z-holodeck-t064-6d83af
     claimed_at: '2026-12-16T11:12:00Z'
-    updated: '2026-12-16T11:12:00Z'
+    updated: '2026-12-16T11:15:00Z'
 
   - id: t-065
     milestone: m4
