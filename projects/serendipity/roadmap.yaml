@@ -757,7 +757,7 @@ tasks:
 - id: t-038
   milestone: m12
   title: "Implement server-side GitHub repository and CI adapter"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   depends_on: []
@@ -765,15 +765,14 @@ tasks:
     Discover existing GitHub integration, use least-privilege server-held app/token and explicit repository allowlist configurable by owner; paginate PRs/issues, distinguish draft/conflict/pending/failed/ready/unknown with actual latest-head required checks, reviews and protections. Rate-limit, cache and surface freshness; no browser credentials.
 
     Initial read-only GitHub adapter on Kind Robots worker/serendipity-t038-github-read-c9b4f612 at defb38afc822ec20edd462bd0ddcdc9dbd360573. Admin-only server endpoint, explicit environment allowlist, existing server credential, bounded list and current-head check reads with cache and rate-limit cooldown, conservative fixture-backed readiness. Live protection and review evidence deliberately unknown; no merge actions or credential changes. Partial scope; return to ready after merge.
+
+    Kind Robots #7496 merged at 82d669de982a9aa0550e8cbb59aa25cfd56a885c; verified latest head 0615b72205d3474c174c2baf427fedc8aaa1613c all required checks green and prune successful. Initial read-only adapter landed; authoritative protection and review evidence remain. Return to ready.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Start with a read-only adapter contract and
     fixture-backed current-head status mapping (pending, failed, success, conflict,
     unknown). Only enable real upstream calls for already-configured allowlisted
     credentials; do not block fixture work on live credentials.
-  owner: worker
-  claimed_by: 20261216T2134Z-serendipity-t038-c9b4f612
-  claimed_at: '2026-12-16T21:34:00Z'
-  updated: '2026-12-16T21:39:00Z'
+  updated: '2026-12-16T22:55:00Z'
 - id: t-039
   milestone: m12
   title: "Build GitHub PR habitat and guarded merge submission"
@@ -812,7 +811,7 @@ tasks:
 - id: t-042
   milestone: m13
   title: "Integrate Plex active playback summary"
-  status: ready
+  status: claimed
   passes: 0
   stakes: reversible
   depends_on: []
@@ -825,6 +824,10 @@ tasks:
     Roadmap audit (2026-12-15 PT): Read-only fixture contract: active, idle, stale,
     unavailable and unauthorized sessions. Actual private host evidence is a separate
     commissioning receipt; do not infer zero viewers when disconnected.
+  owner: worker
+  claimed_by: 20261216T2255Z-serendipity-t042-f17c9b34
+  claimed_at: '2026-12-16T22:55:00Z'
+  updated: '2026-12-16T22:55:00Z'
 - id: t-043
   milestone: m13
   title: "Integrate Sonarr and Radarr queues"
