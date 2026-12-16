@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 
 from gpu_lease import GpuLease
+from relay_mesh_staging import stage_mesh_candidate
 from relay_mesh_executor import (
     MAX_REFERENCE_BYTES,
     MeshReconciliationRequired,
@@ -21,7 +22,8 @@ from relay_mesh_executor import (
 
 
 def run_mesh_candidate(job, *, executor, lease, renew, fetch_reference,
-                       poll_seconds=5.0, poll_limit=720, sleep=time.sleep):
+                       poll_seconds=5.0, poll_limit=720, sleep=time.sleep,
+                       staging_root=None):
     """Generate/resume one claimed attempt; return an inspected candidate only.
 
     renew(job) must confirm the same server claim, or raise. fetch_reference
@@ -79,6 +81,12 @@ def run_mesh_candidate(job, *, executor, lease, renew, fetch_reference,
                 raise MeshReconciliationRequired("Mesh prompt identity changed")
             if result.get("status") == "candidate":
                 confirm()
+                if staging_root is not None:
+                    result = stage_mesh_candidate(
+                        job, result, input_root=executor.input_root,
+                        output_root=executor.config["outputRoot"], staging_root=staging_root,
+                    )
+                    confirm()
                 return result
             if result.get("status") != "pending":
                 raise MeshReconciliationRequired("Unexpected mesh poll status")

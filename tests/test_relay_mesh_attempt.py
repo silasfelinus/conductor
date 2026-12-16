@@ -114,3 +114,26 @@ def test_pending_window_never_releases_or_requeues(tmp_path):
     with lease.hold("mesh recovery", mesh_recovery=ATTEMPT) as held:
         assert held
         assert run(executor, lease)["status"] == "candidate"
+
+
+def test_staging_runs_under_lease_and_does_not_clear_reservation(tmp_path, monkeypatch):
+    import relay_mesh_attempt
+    lease = GpuLease("relay", tmp_path / "gpu.lease")
+    executor = Executor(tmp_path)
+    executor.config = {"outputRoot": str(tmp_path / "comfy-output")}
+    stages = []
+
+    def stage(job, candidate, **roots):
+        assert lease.held
+        assert lease.mesh_reservation()["attemptId"] == ATTEMPT
+        assert job == JOB and candidate["status"] == "candidate"
+        assert roots["staging_root"] == tmp_path / "stage"
+        stages.append(roots)
+        return {"status": "staged-candidate"}
+
+    monkeypatch.setattr(relay_mesh_attempt, "stage_mesh_candidate", stage)
+    with lease.hold("art") as held:
+        assert held
+        assert run(executor, lease, staging_root=tmp_path / "stage") == {"status": "staged-candidate"}
+        assert len(stages) == 1
+        assert lease.mesh_reservation()["attemptId"] == ATTEMPT
