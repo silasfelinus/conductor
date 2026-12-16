@@ -300,10 +300,7 @@ tasks:
   - id: t-019
     milestone: m2
     title: "Select and freeze compatible checkpoints per recipe and output"
-    status: review
-    owner: worker
-    claimed_by: ddstudio-t019-relay-evidence-20261216-73a5f1b2
-    claimed_at: '2026-12-16T21:50:41Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017]
@@ -327,7 +324,9 @@ tasks:
       Kind Robots #7481 merged e76b94242cc80646bb570cdca7ea342f4e45a270 at reviewed head 34cabd4ce6a936ded274c91357aa3ebb585b995d. All nine premerge workflows and branch janitor 49784811815 succeeded. Model/profile resolution and reference-conditioned workflow implemented; physical renderer inventory and authenticated live mixed-checkpoint generation/retry/delivery are not verified. Remaining t-019 is acceptance, not a prerequisite for implementing downstream private execution; do not mark done until verified.
 
       Independent cross-repo verification slice: Kind Robots commit a91368b3b5effb0d4d5e6b1384e629859874409d consumes bounded fresh exact-filename inventory digests in existing relay registry and recipe preflight, distinguishing advertised, not listed, unknown and no compatible input-image relay. Conductor commit 229c3f6fd5a056b5ebc7f895e91fe4e13d65d732 derives evidence from existing Comfy object_info cache with original sample timestamp and nonblocking refresh, never sends raw model names. Contract and pytest regressions included. No production jobs, admission changes or physical weight/render verification claims. Both PRs and live acceptance remain required.
-    updated: '2026-12-16T21:56:00Z'
+
+      KR #7500 merged 9da987c6f43ad5613ec041ec8df6c50dfc0e4bb3 (13 successful workflows); Conductor #8985 merged 5244c0c47f84036e6077ad253f36bba1e101efbf (5 successful workflows). Actual full-name checkpoint inventory telemetry producer and consumer shipped, with legacy claim compatibility. Remaining deployed relay inventory observation and authenticated mixed-model generation/retry/delivery acceptance; return ready.
+    updated: '2026-12-16T22:41:00Z'
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
@@ -392,10 +391,7 @@ tasks:
   - id: t-023
     milestone: m3
     title: "Fix Studio gallery inspection, complete Facet browsing and endless pagination"
-    status: review
-    owner: worker
-    claimed_by: ddstudio-t023-capacity-inspect-20261216-b6c947e2
-    claimed_at: '2026-12-16T22:02:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-008]
@@ -411,7 +407,9 @@ tasks:
       Kind Robots #7469, merge c9c5e1e906c870b270a28a50f27c7a8e67937245. Cursor-safe gallery pagination, search race guards, first-page underfill auto-fill and focus/scroll restoration merged. All six premerge workflows passed on head 5501938. Fourteen local pure assertions previously passed. Remaining scope: authenticated rendered device, large catalogs, revocation and interaction verification. Do not mark done before acceptance.
 
       Kind Robots commit 7108ddaefa8a77f23d1e0b4279d6c684334d4838 fixes concrete inspection-at-capacity defects: resource gallery remains browseable and removable when selection is full; disabled add states are explicit; missing focus targets fall back to search; Facet categories recover from catalog changes and revoked detail, progressive underfill checks, and explicit 50-selection guard. Contract regressions added. Live rendered acceptance still required; do not close on code alone.
-    updated: '2026-12-16T22:04:00Z'
+
+      KR #7501 merged 84a4259f1b18798a060c65219fc0dbaeb8a7c646; latest head 477ee65e six premerge checks successful, janitor in progress. Gallery browsing/removal at capacity and revoked detail/focus recovery shipped. Remaining authenticated live device acceptance; return ready.
+    updated: '2026-12-16T22:41:00Z'
 
   - id: t-024
     milestone: m2
