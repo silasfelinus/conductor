@@ -1433,7 +1433,7 @@ tasks:
   - id: t-075
     milestone: m6
     title: "Gen-2 7-2: Chimney Lantern Chase"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1448,7 +1448,9 @@ tasks:
       2026-12-15 PT (scheduled Conductor agent session 20261215T1150Z-t075-flue-3zsw): kind_robots#7409 merged as 1944c6d4 (head dde36c1d; all 15 latest-head checks successful, Prettier autofix skipped). It adds the flue (Sub) and the Gear detour (Secret). CHIMNEY_FLUE is a capped brick stack on the second chase roof (cols 482-487) with four zigzag one-way soot ledges (rows 16/13/10/7) and the only 7-2 Gear at (486,6). Its open hearth keeps the ordinary run unchanged, and the inherited Gen-1 Gear at (227,5) was removed. Real-input witnesses for heroines 0 and 3: climb the ledges, take the Gear, drop back and reach the bell with 0 deaths after a 1 s dawdle. A 2 s dawdle is caught by the tide; the measured slack edge is 1.5-1.75 s. The ordinary pilot clear is unchanged at 13.37 s and skips the Gear. Remaining: the Lanterns Fly Wildwater/Pearl, the connected full-course clear and timing, original flue/soot art, and device acceptance. Partial; back to ready.
 
       2026-12-15 PT (scheduled Conductor agent session 20261215T2250Z-t075-lanterns-v8qmhm): kind_robots#7433 (branch claude/youthful-faraday-v8qmhm, head 2b32eda1, squash auto-merge, merged 2026-12-15T23:12:50Z as c950e7ac) adds the Lanterns Fly Wildwater and Pearl. A Wild Tap on the first chase roof (col 446) sends the roof lanterns up in two rising swarms (new WildwaterDef.lanternsFly; they lift her like spillway sheets and draw as rising paper lanterns). The first swarm carries her to a Wildwater-only perch at row 8. The second carries her to a perch at row 3, level with the flue's capped crown, where the Pearl waits. Real-input witnesses for heroines 0 and 3 in verifyCabinetSavePlumberChimneyChase: the column is plain air before the tap, then tap, both swarm crests, Pearl (5.87 s from the tap), perches retract, and the bell reached ahead of the soot with 0 deaths. The ordinary pilot clear is unchanged (13.37 s, Gear skipped), and the flue Gear slack witnesses are unchanged. Locally 77 of 79 maker-contract scripts passed: Preview needs the missing yaml package, and the long Gears run hit the 20-minute local timeout. Remaining: the connected full-course clear and timing, original flue/soot/lantern art, and device acceptance. Partial; back to ready.
-    updated: '2026-12-16T06:43:03.077Z'
+
+      KR 1fc0da7c adds connected map-to-map ordinary-input timing and bell split for two heroines and fixes the missing Maker path trigger for Chimney/Neon tests. Conductor d95dd262 stages five original Krea 2 prompts, reusing shared World 7 art. Partial only: actual CI timing determines pacing correction; art jobs/render review/installation and device acceptance remain. Both PRs must pass applicable checks before merge. Return ready after partial delivery.
+    updated: '2026-12-16T06:44:29.721Z'
     owner: worker
     claimed_by: plumber-t075-replay-20261216-9e3ba7
     claimed_at: '2026-12-16T06:43:03.077Z'
