@@ -291,10 +291,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: review
-    owner: worker
-    claimed_by: 20261216T045519Z-holodeck-t013-51ea90
-    claimed_at: '2026-12-16T04:55:19Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -338,7 +335,9 @@ tasks:
       Conductor #8951 merged 95de3691; all 21 checks passed including full Python suite. Candidate staging integrated with leased runner. Remaining live relay dispatch/recovery, full validation, network delivery and terminal API. No live pilot receipt.
 
       Conductor #8951 merged 95de3691, staging now on main. Branch worker/holodeck-t013-relay-integration-51ea90 at 437bf302 wires opt-in reserved-attempt recovery into main relay scheduling before text or art claims, using exact read-only ArtJob GET, existing OS lease, authenticated reference/renew and staged candidate runner. Three local pytest recovery tests passed with reconstructed GPU lease and mocked runner/transport; new source and test match Git blobs. Transport and main loop regressions added for full CI. No new mesh admission, no terminal completion or reservation release; local candidate remains pending validated delivery. No live API token, inference, NAS or deployment. Return ready after green merge. Original Mushroom Throne 290125 remains pilot.
-    updated: '2026-12-16T04:57:47Z'
+
+      Conductor #8953 merged 38a189da with 22 completed successful checks. Reserved attempt recovery now wired to existing relay loop. Fresh admission, validation, network transfer and terminal completion remain. No actual Mushroom Throne mesh receipt.
+    updated: '2026-12-16T07:11:19Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
