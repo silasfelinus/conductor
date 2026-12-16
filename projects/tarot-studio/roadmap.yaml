@@ -414,8 +414,8 @@ tasks:
   - id: t-026
     milestone: m3
     title: 'Produce four distinct reader worlds with original room and reading art'
-    status: claimed
-    updated: '2026-12-16T21:36:00Z'
+    status: review
+    updated: '2026-12-16T21:40:00Z'
     passes: 0
     stakes: reversible
     playtest_iteration: true
@@ -431,6 +431,8 @@ tasks:
       Rechecked all forty DONE art receipts and corresponding unique runtime asset mappings. Owner previously confirmed the artwork renders and praised the five distinct styles. Guest-accessible image delivery and cross-device layout remain unverified: the current sandbox cannot resolve kindrobots.org. Kind Robots #7484 adds a read-only targeted live guest audit for all 40 assets, three public decks, five reader worlds at four widths, navigation, persistence, and fallback, with real screenshots. Audit run 49785733309 is in progress; inspect findings before closing t-026/t-027/t-028. No public-art mutation or unrelated recurring browser tests were added.
 
       Audit PR #7484 merged and branch janitor passed; live audit run 49790595631 failed. All 40 world keys and the original Kind hero were absent from the guest art response, and the ultrawide navigation selector sought role button instead of tab. Return partial scope to ready for audit repair and access diagnosis; preserve guest visibility filters, do not resubmit or publish art.
+
+      Silas explicitly approved public visibility for the forty new reader-world illustrations in the current conversation. Exact scope is ArtJobs 83925–83964 and ArtImages 290132–290171; no other images or private deck content are authorized. A main-only, one-shot API workflow preflights every pinned job and delivered image before writing only isPublic=true, skips already-public rows, and verifies all forty guest image bytes. Production token is unavailable locally; no visibility changes are claimed until the workflow succeeds. The original Kind hero and navigation audit remain separate verification items.
     owner: worker
     claimed_by: 20261216T2136Z-tarot-studio-t-026-56e9d3
     claimed_at: '2026-12-16T21:36:00Z'
