@@ -1515,9 +1515,9 @@ tasks:
   - id: t-079
     milestone: m6
     title: "Gen-2 7-4: Laundry Line Leap"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -1533,7 +1533,9 @@ tasks:
       remove t-025 from depends_on and set status ready.
 
       Rose Chapel obligation (recorded 2026-12-14 PT when t-067 closed, kind_robots#7337): 7-4 Laundry Line Leap must add switchBlocks: roseRails(...) spanning its chase gaps at the walking surface, gated by roseRailsPowered (ROSE_CHAPEL_CODE / ROSE_RAIL_NODES in savePlumberLevels.ts), with an ordinary-input witness that the rail carries her only after 6-c is cleared; verifyCabinetSavePlumberRoseChapel fails until this course is wired.
-    updated: '''2026-12-11T12:30:00Z'''
+    updated: '2026-12-16T06:47:11Z'
+    claimed_by: 20261216T0655Z-t079-laundry-2z7d1t
+    claimed_at: '2026-12-16T06:47:11Z'
   - id: t-080
     milestone: m6
     title: "Gen-2 7-castle: Market Clock Spire"
