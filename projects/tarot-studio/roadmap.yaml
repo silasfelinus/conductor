@@ -414,11 +414,8 @@ tasks:
   - id: t-026
     milestone: m3
     title: 'Produce four distinct reader worlds with original room and reading art'
-    status: review
-    owner: worker
-    claimed_by: 20261216T0335Z-tarot-studio-t-026-9c72d4
-    claimed_at: '2026-12-16T03:46:46.973Z'
-    updated: '2026-12-16T03:48:36.735Z'
+    status: ready
+    updated: '2026-12-16T04:11:09.642Z'
     passes: 0
     stakes: reversible
     playtest_iteration: true
@@ -426,6 +423,8 @@ tasks:
       Silas, 2026-12-15 PT: each tarot reader needs a different theme, art, layout and vibe. Keep the existing Kind Oracle cosmic sanctuary. Render and curate art/READER-WORLDS-1.yaml (four independent Krea2 art directions, 40 assets). Verify actual ArtJob completion, delivery and appropriate access; record IDs and inspect each set. Do not mark queued art done. Preserve existing deck and portrait canon.
 
       Kind Robots reader-world branch maps all 40 existing ArtJob receipts, exposes them in the existing access-filtered review gallery, and implements distinct reader themes and welcome/reading layouts in anticipation of t-027. Art delivery and visual acceptance remain unverified; do not close t-026 or t-027 on code merge alone.
+
+      Kind Robots PR #7450 merged at 61e933dbd225b05c755288058d0d6b6b54cfd683; all 12 non-skipped latest-head checks passed, including TypeScript, layout, contract verifiers and production image build. All 40 ArtJobs 83925–83964 now report DONE in READER-WORLDS-1.yaml with ArtImages 290132–290171. Main resolves the art and five themes; actual live image access and visual inspection remain open. Production build on merged SHA is running; direct HTTPS verification failed DNS in this sandbox. Return partial task to ready without a duplicate art submission. Do not close t-027/t-028 until their acceptance criteria are met.
 
   - id: t-027
     milestone: m3
