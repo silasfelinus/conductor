@@ -234,24 +234,18 @@ tasks:
   - id: t-015
     milestone: m3
     title: "Expose phrase and repeatable random ingredients in Studio composer"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-014]
-    note: >-
-      Add compact Add Phrase, Add Random Facet (actual category picker, including animal and
-      genre), Add Random Resource (catalog kind), fixed facet and fixed resource controls
-      in the current shared/per-output ingredient composer. Each random slot is independently
-      editable/removable and remains visibly random until execution. Permit multiple random
-      genre slots without deduplicating them. Keep art-forward fixed resource picker, single
-      screen layout and existing draft reopen/submit workflow. Show resolved ingredients on
-      each pitch card and preserve selection/comment behavior; show clear empty-pool/invalid
-      recipe errors. Test the exact five-character example through save, reopen and pitch
-      review. Do not hardcode animal/genre values or invent new catalog categories.
+    note: |-
+      Add compact Add Phrase, Add Random Facet (actual category picker, including animal and genre), Add Random Resource (catalog kind), fixed facet and fixed resource controls in the current shared/per-output ingredient composer. Each random slot is independently editable/removable and remains visibly random until execution. Permit multiple random genre slots without deduplicating them. Keep art-forward fixed resource picker, single screen layout and existing draft reopen/submit workflow. Show resolved ingredients on each pitch card and preserve selection/comment behavior; show clear empty-pool/invalid recipe errors. Test the exact five-character example through save, reopen and pitch review. Do not hardcode animal/genre values or invent new catalog categories.
+
+      Kind Robots worker/daily-dream-studio-t015-b85f7a21 at 24c7963ac33c50af7d7e6052238bff1b2ac6b67a implements shared/per-output focused recipe editor with repeatable random category/resource slots, literal phrases, fixed Facets/resources via existing pickers, independent slot keys/reorder/remove, v1-compatible draft reopen and v2 serialization, and owner-only current-round pitch ingredient labels revalidated against access policy. Contract cases added. CI, live rendered verification and end-to-end provider/art flow pending; no schema or production writes.
     owner: worker
     claimed_by: ddstudio-t015-b85f7a21
     claimed_at: '2026-12-16T00:12:46.893Z'
-    updated: '2026-12-16T00:12:46.893Z'
+    updated: '2026-12-16T00:15:26.055Z'
   - id: t-016
     milestone: m5
     title: "Verify Mad Libs recipe end-to-end and return Studio to playtest"

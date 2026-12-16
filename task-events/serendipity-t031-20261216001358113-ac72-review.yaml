@@ -1,8 +1,0 @@
-version: 1
-project: serendipity
-task: t-031
-operation: review
-session: serendipity-t031-20261216001358113-ac72
-updated: '2026-12-16T00:15:25.043Z'
-note: >-
-  Native wake parity on serendipity-voice worker/serendipity-t031-native-wake-ac72 at 4c4fa652626a5498d0601ef0abf49bf13ebbe7a1. Existing six-second Windows window aligned to seven-second browser behavior, exact capture-start boundary, unclear/empty finalized utterance consumes old window rather than permitting a later passive command. Existing WinForms status timer now uses typed capture deadline, not receipt time, and rejects stale lease notices. Twelve native synthetic cases added. Full Windows CI and physical commissioning remain. No deployment. Reconcile to done for implemented t-031 scope after green review, with physical verification in t-030.
