@@ -533,10 +533,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: review
-    owner: worker
-    claimed_by: 20261216T113100Z-holodeck-media-9fe21b
-    claimed_at: '2026-12-16T11:31:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -552,7 +549,9 @@ tasks:
       Holodeck PR #24 merged at 66fe0a8496160f8f1688636361a5c2cf94a6072a; final head 50b21b2c53624c5c2f0b0f5855b9cff413926db3 passed all three checks. Folder navigation, queue improvements and account-scoped device preferences on main. Metadata, global playlists/settings, immersive controls, codec fallback and shared ambience remain.
 
       Holodeck worker/holodeck-t027-music-xr-9fe21b at 32d15259e21d76eb4d52ecb60225ba93155e39f4 adds private music tablet page with existing authorized personal-player play/pause, previous/next, mute, bounded seek and disabled unavailable actions; separate shared media controls and hit-region tests. CI and physical headset evidence pending. Remaining in-headset discovery/queue editing, metadata, global playlist/settings, codec fallback and optional shared ambience; return ready after green merge. No live media, new queue or deployment.
-    updated: '2026-12-16T11:34:00Z'
+
+      Holodeck PR #49 merged at 28400d692652a7ec2c2abdd1e33c77b7e69132a3; final head 32d15259e21d76eb4d52ecb60225ba93155e39f4 passed bootstrap-tests, client-build (typecheck, build and browser smoke with test-only XR emulator), and GitGuardian. Private tablet music playback controls on main. Remaining discovery/queue editing in XR, metadata, global playlists/settings, codec fallback and optional shared ambience. No live library or physical headset tested or deployment performed.
+    updated: '2026-12-16T11:41:00Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
