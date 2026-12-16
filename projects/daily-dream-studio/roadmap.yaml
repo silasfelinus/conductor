@@ -296,7 +296,7 @@ tasks:
   - id: t-019
     milestone: m2
     title: "Select and freeze compatible checkpoints per recipe and output"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: ddstudio-t019-dispatch-20261216-a438d9e1
     claimed_at: '2026-12-16T06:47:08Z'
@@ -309,7 +309,9 @@ tasks:
       Kind Robots commit df08bb68ff351e4b2a50469e132df3aa1cfe323c adds Family-authorized paginated image-model discovery, strict engine/catalog ID choices and server-owned checkpoint/profile resolution, named SD workflow builder with family-appropriate dimensions and seed, and reuses the existing Krea workflow in legacy creation. Contract cases added for compatible choices, traversal/unsupported models, exact named model and seed, profile parameters and SD15 size. Partial t-019: no member selection admitted yet; request/preset persistence, pinned snapshot revalidation, dispatch/provenance and UI remain. Return ready after green merge. No schema or production changes.
 
       PR #7455 merged at 0b9dca4e; latest head 7145c755 all nine premerge workflows green and branch janitor passed. Continue request/preset model persistence, frozen server resolution, actual dispatch and selector UI.
-    updated: '2026-12-16T06:47:08Z'
+
+      Kind Robots commit 3bf51c988c25021993eb4c70bf5ec885414b60f8 connects explicit recipe default and per-output checkpoint choices to the existing draft/preset/queue paths, immutable batch line model fingerprints, submit-time and queued-edit snapshots, worker revalidation, creation-plan identity and actual named ArtJob graph/provenance. Legacy implicit Krea remains unchanged. Adds scoped paginated composer selectors and contracts for input validation, stored fingerprints, no fallback, and exact graph identity. CI and authenticated live rendering pending. Review-stage per-piece adjustment, non-image profile selection and actual worker availability verification remain; do not close entire task on this slice alone.
+    updated: '2026-12-16T06:51:00Z'
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
