@@ -614,12 +614,16 @@ tasks:
   - id: t-033
     milestone: m7
     title: "Manifest the existing Butterfly Gallery as a private Art Sorter room"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261216T113700Z-holodeck-media-7bc83e
+    claimed_at: '2026-12-16T11:37:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005, t-007]
     note: >-
       Add Art Sorter (Butterfly Gallery) to the authorized Holodeck room/destination options. Reuse Kind Robots /butterfly-gallery presentation, artwork, room animation, frame/pile, rating and preset bins, drag/click and shortcut interactions, view settings, filters, batches, collections, folder moves and reversible trash/quarantine/restore. Reuse the canonical Butterfly Gallery components, Pinia stores, feed/action adapters and existing Admin art-archive APIs; no second archive, duplicate curation state or new filesystem access. Prefer the actual existing surface in a private authenticated room panel or equivalent shared component, preserving the flat UI and adapting controls for desktop, touch and XR. Validate actual origin, session and embed policy; never pass credentials through URLs, room state, renderer or messages, weaken framing/auth/CSP globally, or expose private/mature archive art, metadata or actions to non-admins, room guests or shared media. Each action remains authorized by Kind Robots; no automatic/bulk destructive operation or permanent delete. Use fixture-based parity tests, non-admin denial, session revocation and room exit cleanup, touch/controller input and XR emulator evidence; physical Quest 2 verification stays in final playtest. Include in t-031 readiness; no production mutation or deployment.
+    updated: '2026-12-16T11:37:00Z'
 
   - id: t-034
     milestone: m8
