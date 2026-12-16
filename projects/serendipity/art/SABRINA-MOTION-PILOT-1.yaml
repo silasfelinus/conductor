@@ -1,0 +1,59 @@
+# Initial private motion-source pilot, not a rig or a lip-sync deliverable.
+# Inspect actual frames, loop seam and identity before cache promotion.
+round: serendipity-sabrina-motion-pilot-1
+project_slug: serendipity
+task: t-053
+designer: Serendipity companion animation pilot
+auto_submit: true
+priority: 5
+is_public: false
+is_mature: true
+cast_loras: false
+lanes:
+- key: wan-clips
+  label: Local WAN source-frame companion animation
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera motion, zoom, pan, cut, face morphing, mouth opening, talking, altered hair colors, changed outfit,
+    changing body proportions, extra limbs, flicker, warped eyes, duplicated face, text, watermark, background movement
+subjects:
+- key: sabrina-idle-pilot-1
+  lane: wan-clips
+  entity: cinematic
+  title: Sabrina Casanova breathing and blink loop
+  asset: serendipity/narrators/sabrina-motion-idle-pilot-1
+  source_image_id: 290047
+  source_art_job_id: 83774
+  last_image_id: 290047
+  size: 512x768
+  seed: 812841
+  duration: 2
+  loop: true
+  prompt_prose: >-
+    Platinum-white shoulder-length waves with one broad raven-black forelock, warm olive skin, violet eyes, mature smile lines, full-figured adult silhouette, burgundy velvet jacket with black satin lapels, gold fastenings, Art Deco cabaret lounge. One gentle natural breath, a single relaxed blink, a subtle shoulder rise and fall, and return to exactly the initial expression and posture. Lips remain together and relaxed. Hair moves only minimally.
+    Fixed portrait framing and camera, unchanged hairstyle, face, figure, outfit and background. Refined painted
+    animation, stable linework and shading. Smooth motion with a seamless return to the source frame.
+  pass: Clear subtle motion, stable facial identity and hair stripe, neutral closed mouth, stable costume and background,
+    no obvious seam at loop boundary, suitable as a prepared motion source for later mouth animation.
+  fail: Static frames, identity drift, mouth movement, unstable anatomy, flicker, camera motion, conspicuous loop seam.
+- key: sabrina-listen-pilot-1
+  lane: wan-clips
+  entity: cinematic
+  title: Sabrina Casanova attentive listening nod loop
+  asset: serendipity/narrators/sabrina-motion-listen-pilot-1
+  source_image_id: 290047
+  source_art_job_id: 83774
+  last_image_id: 290047
+  size: 512x768
+  seed: 812842
+  duration: 2
+  loop: true
+  prompt_prose: >-
+    Platinum-white shoulder-length waves with one broad raven-black forelock, warm olive skin, violet eyes, mature smile lines, full-figured adult silhouette, burgundy velvet jacket with black satin lapels, gold fastenings, Art Deco cabaret lounge. A small deliberate listening nod, with the eyes staying directed toward the viewer, a slight eyebrow lift, and a relaxed return to the original head position and expression. Lips remain together; no speaking or broad grin.
+    Fixed portrait framing and camera, unchanged hairstyle, face, figure, outfit and background. Refined painted
+    animation, stable linework and shading. Smooth motion with a seamless return to the source frame.
+  pass: Clear subtle motion, stable facial identity and hair stripe, neutral closed mouth, stable costume and background,
+    no obvious seam at loop boundary, suitable as a prepared motion source for later mouth animation.
+  fail: Static frames, identity drift, mouth movement, unstable anatomy, flicker, camera motion, conspicuous loop seam.

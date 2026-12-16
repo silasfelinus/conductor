@@ -1,0 +1,59 @@
+# Initial private motion-source pilot, not a rig or a lip-sync deliverable.
+# Inspect actual frames, loop seam and identity before cache promotion.
+round: serendipity-serendipity-motion-pilot-1
+project_slug: serendipity
+task: t-053
+designer: Serendipity companion animation pilot
+auto_submit: true
+priority: 5
+is_public: false
+is_mature: false
+cast_loras: false
+lanes:
+- key: wan-clips
+  label: Local WAN source-frame companion animation
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera motion, zoom, pan, cut, face morphing, mouth opening, talking, altered hair colors, changed outfit,
+    changing body proportions, extra limbs, flicker, warped eyes, duplicated face, text, watermark, background movement
+subjects:
+- key: serendipity-idle-pilot-1
+  lane: wan-clips
+  entity: cinematic
+  title: Serendipity breathing and blink loop
+  asset: serendipity/narrators/serendipity-motion-idle-pilot-1
+  source_image_id: 290048
+  source_art_job_id: 83775
+  last_image_id: 290048
+  size: 512x768
+  seed: 812831
+  duration: 2
+  loop: true
+  prompt_prose: >-
+    Raven-black shoulder-length waves with one broad platinum-white forelock, warm olive skin, violet eyes, freckles, full-figured adult silhouette, violet and teal tailored jacket with ivory collar and gold fastenings, indigo Art Deco observatory lounge. One gentle natural breath, a single relaxed blink, a subtle shoulder rise and fall, and return to exactly the initial expression and posture. Lips remain together and relaxed. Hair moves only minimally.
+    Fixed portrait framing and camera, unchanged hairstyle, face, figure, outfit and background. Refined painted
+    animation, stable linework and shading. Smooth motion with a seamless return to the source frame.
+  pass: Clear subtle motion, stable facial identity and hair stripe, neutral closed mouth, stable costume and background,
+    no obvious seam at loop boundary, suitable as a prepared motion source for later mouth animation.
+  fail: Static frames, identity drift, mouth movement, unstable anatomy, flicker, camera motion, conspicuous loop seam.
+- key: serendipity-listen-pilot-1
+  lane: wan-clips
+  entity: cinematic
+  title: Serendipity attentive listening nod loop
+  asset: serendipity/narrators/serendipity-motion-listen-pilot-1
+  source_image_id: 290048
+  source_art_job_id: 83775
+  last_image_id: 290048
+  size: 512x768
+  seed: 812832
+  duration: 2
+  loop: true
+  prompt_prose: >-
+    Raven-black shoulder-length waves with one broad platinum-white forelock, warm olive skin, violet eyes, freckles, full-figured adult silhouette, violet and teal tailored jacket with ivory collar and gold fastenings, indigo Art Deco observatory lounge. A small deliberate listening nod, with the eyes staying directed toward the viewer, a slight eyebrow lift, and a relaxed return to the original head position and expression. Lips remain together; no speaking or broad grin.
+    Fixed portrait framing and camera, unchanged hairstyle, face, figure, outfit and background. Refined painted
+    animation, stable linework and shading. Smooth motion with a seamless return to the source frame.
+  pass: Clear subtle motion, stable facial identity and hair stripe, neutral closed mouth, stable costume and background,
+    no obvious seam at loop boundary, suitable as a prepared motion source for later mouth animation.
+  fail: Static frames, identity drift, mouth movement, unstable anatomy, flicker, camera motion, conspicuous loop seam.
