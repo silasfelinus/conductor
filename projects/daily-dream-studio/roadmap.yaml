@@ -269,7 +269,7 @@ tasks:
   - id: t-017
     milestone: m2
     title: "Persist programmable recipe presets and multi-preset batch requests"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-014]
@@ -292,6 +292,10 @@ tasks:
       processing constraints, not submission quotas; show fair scheduling and ETA, never
       silently drop work. Validate preset owner/access, maturity and visibility, duplicate
       or retry submission, mixed counts, queue ordering and old drafts.
+    owner: worker
+    claimed_by: ddstudio-t017-6af41cde
+    claimed_at: '2026-12-16T00:16:32.481Z'
+    updated: '2026-12-16T00:16:32.481Z'
   - id: t-018
     milestone: m3
     title: "Build art-first preset menu and single-screen daily batch console"
