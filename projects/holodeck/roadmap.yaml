@@ -184,10 +184,7 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Implement human text and spatial voice chat"
-    status: review
-    owner: worker
-    claimed_by: 20261216T232200Z-holodeck-t009-devices-3df75b
-    claimed_at: '2026-12-16T23:22:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -207,7 +204,9 @@ tasks:
       Holodeck PR #55 merged a8f08af546252b9bdaf135ba7497926489ee3410; latest head 2cee80443cf20150375278df80047b8b65066ab3 passed both jobs in workflow 49914490693, including browser peer/global mute composition and teardown. Partial t-009; device selection, spatial mixing, captions, immersive controls and physical verification remain. No deployment.
 
       Holodeck draft PR #68 at 8e395c5e63c67349708d9eeccbb7560180a2f59c adds explicit local microphone listing, exact selected-device capture, input loss teardown and session-only device metadata. Four-file scope verified; two-client fake-device browser smoke extends exact selection, refresh without capture and input loss. Browser/typecheck CI pending. Partial t-009: output selection, spatial mixing, captions, immersive controls and physical verification remain. Promote after review verified and return ready after green merge. No deployment.
-    updated: '2026-12-16T23:25:00Z'
+
+      Holodeck PR #68 merged 78fc536c3f77f75fda25e2459b7979327eb5a5b0 at exact head 8e395c5e63c67349708d9eeccbb7560180a2f59c after all three checks passed. Explicit microphone selection, exact constraints and input-loss cleanup; output, spatial audio, immersive controls and physical tests remain. No deployment. Return ready for remaining acceptance.
+    updated: '2026-12-16T23:43:02Z'
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
@@ -515,7 +514,7 @@ tasks:
   - id: t-025
     milestone: m1
     title: "Integrate and validate Eidoverse as a replaceable world runtime"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
@@ -527,10 +526,9 @@ tasks:
       Holodeck PR #26 merged at 972d130878d6ea9cd0e1b0051f96d5e9da9d69c9; head cf44ae509ebbda655041255382742a1be2cf69ce passed all three checks. Pinned Eidoverse boundary and TRS adapter on main. Remaining secure handshake, replay and runtime/Quest validation.
 
       Holodeck worker/holodeck-t025-session-boundary-1b8e3c7a at a9499a6019e677010ebe2c52bcc4354463422ada implements pinned section 12 signed-head message verification with trusted Ed25519 key and a private server-side session boundary checking immutable room/world binding, native authority isolation, fresh KR role, separately authenticated opaque participant, verified checkpoint, version/features, rollback/fork and concurrent admission. Six synthetic tests include signature tampering, cross-world and revoked access. Exact three-file diff verified; CI pending. Upstream current wire omits signed head; full strict chain verifier, durable checkpoint, federation, transport, request translation and Quest validation remain. No activation, credential forwarding or production changes. Return ready after green merge.
-    owner: worker
-    claimed_by: 20261216T232253Z-holodeck-t025-1b8e3c7a
-    claimed_at: '2026-12-16T23:22:53Z'
-    updated: '2026-12-16T23:26:17Z'
+
+      Holodeck PR #74 merged 23e61639e8da959eefa55971ae8668c1ca3d979f at exact head a9499a6019e677010ebe2c52bcc4354463422ada after all three checks passed (CI 49931557566). Signed-head message verification and private scoped admission landed; full chain reader, federation, durable checkpoints, translation and runtime/Quest proof remain. No activation or deployment.
+    updated: '2026-12-16T23:41:59Z'
   - id: t-026
     milestone: m7
     title: "Define private media library catalog and authenticated read-only source adapter"
@@ -682,11 +680,8 @@ tasks:
   - id: t-035
     milestone: m8
     title: "Deliver Cube Carnage blaster combat and wave progression"
-    status: review
-    owner: worker
-    claimed_by: 20261216T232300Z-holodeck-t035-7b13fa91
-    claimed_at: '2026-12-16T23:23:00Z'
-    updated: '2026-12-16T23:25:00Z'
+    status: ready
+    updated: '2026-12-16T23:43:12Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034]
@@ -700,6 +695,8 @@ tasks:
       Holodeck PR #58 merged cc06b79f50750e80831232b2e918faebd9ef4621; all three latest-head checks passed. Partial implementation; remaining integration and acceptance remain open. No deployment or physical headset evidence claimed.
 
       Existing draft Holodeck #63 updated to 23216cfed79e3c2399b7beb3c1f871df19222a8c by merging current main and integrating the fixed 64-mesh cosmetic particle pool, seeded kill bursts, bounded expiry, reduced effects, pause/reset/exit cleanup and actual enemy XR target telemetry. Scoped five-file diff inspected. Earlier pure effects checks green; integrated head CI pending. Return ready after merge for projectile attacks, dodge options, handheld blaster visuals and remaining acceptance; no deployment or physical headset evidence.
+
+      Holodeck PR #63 merged 662ec90e54b69d5d09810da3c5bba922a2dbc838 at exact head 23216cfed79e3c2399b7beb3c1f871df19222a8c after all three checks passed. Bounded cosmetic voxel splatter and target telemetry; projectile integration and physical tests remain. No deployment. Return ready for remaining acceptance.
   - id: t-036
     milestone: m8
     title: "Implement Splatter Sprint time attack and verified leaderboards"
