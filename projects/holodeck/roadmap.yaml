@@ -556,7 +556,10 @@ tasks:
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261216T114200Z-holodeck-media-d47be2
+    claimed_at: '2026-12-16T11:42:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-008]
@@ -578,7 +581,7 @@ tasks:
       Holodeck worker/holodeck-t028-video-e6b41c at ccfdc41f487129927ba836add1cf5afa324757aa adds media tab with join/leave/play/pause/enable/mute using existing gated DOM handlers and server authority. CI generates a test-only 20-second moving VP8 WebM and exercises two-client actual video frame decoding, sustained time alignment, pause/seek, opt-in and grant revocation. Added hit-region tests. No new media source or production install. CI pending; physical tablet hit/readability and actual headset video remain unverified. t-029 cinema surface remains separate, no premature done.
 
       Holodeck PR #35 merged at 637dd7e92a8511b64a7ba74a2f05b8bf3b1658f8; latest head d2dac41bb4fd184563364d72abfe9160e05e738a passed all three checks including two-client synthetic moving-video decode/play/pause/seek and revocation. Media tablet controls on main; actual XR targeting, physical playback, in-headset discovery/host/seek and broader integration remain. No deployment or live personal media access.
-    updated: '2026-12-15T22:03:18.466Z'
+    updated: '2026-12-16T11:42:00Z'
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
