@@ -111,6 +111,32 @@ spatial adaptations where appropriate. Split per-game work from the shared
 adapter, so separate PRs can advance concurrently. Use existing game
 art/rules and tests; no standalone reimplementations.
 
+## Six additional named destinations (owner follow-up, 2026-12-16 PT)
+
+These are explicit m9 deliverables, not optional examples or additional
+standalone games. Creative rooms may share the workshop wing but each has a
+distinct named destination and usable workflow. Space Couch retains priority.
+
+| Destination | Functional first slice and native spatial adaptation |
+| --- | --- |
+| Art Studio | /art (content/art.md): real browsing, collections and authorized creation/remix; easels, light table, gallery walls and private creator tablet with actual job receipts. |
+| Hybridizer | /play/hybridizer: two specimen chambers, real fusion/discovery, inspect and recursively combine existing hybrids; display pending art honestly. |
+| Cthulhuquarium | Source tank experience, then an uncanny aquarium shop with creature inspection, feeding, cleaning and summoning driven by existing confirmed actions. |
+| The Ruler Is Hooked | /play/ruler-hooked: royal fishing pier, accessible controller casting, Fishopedia, advisor decisions and kingdom table; source catches and endings remain authoritative. |
+| Crystal Street | /play/crystal-street: 1986 Halloween neighborhood, day destinations and night card table, staged nightmare outcomes; retain source week and WIP boundaries. |
+| Memory Dungeon | Connected themed dungeon/stage and sea destinations, legal exploration, encounter outcomes and chronicle; preserve private progress and source routes. |
+
+Route references for Art Studio, Hybridizer, Ruler and Crystal Street were
+checked against Kind Robots content at discovery; t-044 must resolve current
+routes, roles and modes for all six, including Cthulhuquarium and Memory
+Dungeon. Existing creative permissions, maturity filtering, ArtJobs, game
+rules, RNG, saves, economies and awards remain authoritative. No private
+art or account data in shared room state; no duplicate queue, automatic
+paid inference, new engine or unsupported multiplayer. Each room has a
+bounded independent task (t-058–t-063), with functional source interaction,
+native controls, fixture evidence and reconnect/authorization tests.
+t-057 depends on all six. Original representative playtest is unchanged.
+
 ## Acceptance and rollout
 
 First parallel wave: route coverage inventory, safe surface adapter, shared
