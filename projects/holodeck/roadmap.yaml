@@ -208,8 +208,11 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: ready
-    updated: '2026-12-16T11:41:00Z'
+    status: claimed
+    owner: worker
+    claimed_by: 20261216T215400Z-holodeck-t010-render-71ca8f
+    claimed_at: '2026-12-16T21:54:00Z'
+    updated: '2026-12-16T21:54:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -532,7 +535,10 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261216T215400Z-holodeck-media-b9e42f71
+    claimed_at: '2026-12-16T21:54:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -550,7 +556,7 @@ tasks:
       Holodeck worker/holodeck-t027-music-xr-9fe21b at 32d15259e21d76eb4d52ecb60225ba93155e39f4 adds private music tablet page with existing authorized personal-player play/pause, previous/next, mute, bounded seek and disabled unavailable actions; separate shared media controls and hit-region tests. CI and physical headset evidence pending. Remaining in-headset discovery/queue editing, metadata, global playlist/settings, codec fallback and optional shared ambience; return ready after green merge. No live media, new queue or deployment.
 
       Holodeck PR #49 merged at 28400d692652a7ec2c2abdd1e33c77b7e69132a3; final head 32d15259e21d76eb4d52ecb60225ba93155e39f4 passed bootstrap-tests, client-build (typecheck, build and browser smoke with test-only XR emulator), and GitGuardian. Private tablet music playback controls on main. Remaining discovery/queue editing in XR, metadata, global playlists/settings, codec fallback and optional shared ambience. No live library or physical headset tested or deployment performed.
-    updated: '2026-12-16T11:41:00Z'
+    updated: '2026-12-16T21:54:00Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
@@ -636,36 +642,25 @@ tasks:
   - id: t-034
     milestone: m8
     title: "Build Cube World arena, game launcher and workout interaction foundation"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261216T213800Z-holodeck-t034-a7c1e9b4
     claimed_at: '2026-12-16T21:38:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005, t-007]
-    note: |-
-      Add Cube World as an authorized destination with a satirical televised cube-carnage arena, announcer/studio overlays and mode selector for blaster, time attack and rhythm. Everything is cubic: procedural original geometry, targets, audience, arena props, drone cameras and neon voxel fragments, with bounded reusable effects and high readability. Reuse existing runtime and identity; portable deterministic game session rules independent of renderer. Desktop mouse/keyboard and touch practice plus Quest controller input, adjustable standing/seated reach and target height, hand dominance, stationary play, optional dodge/squat targets, safe pause/exit and rest prompts, no compulsory physical stepping or artificial locomotion during play. Reduce flash, splatter, particles and intensity on demand; no unverified calorie estimates. Synthetic input tests and frame/resource budgets.
+    note: >-
+      Add Cube World as an authorized destination with a satirical televised cube-carnage arena, announcer/studio overlays and mode selector for blaster, time attack and rhythm.
 
-      Holodeck worker/holodeck-t034-b6d4a9 e31f3641e34c36557a8120625c8d30bda31affc0 delivers a separate procedural local Cube World studio arena, deterministic bounded unranked target practice, 60-second timer, hits/accuracy, seated/standing fixed camera, announcer, start/pause/exit, pause on hidden/blur and local scene restoration. Added unit and browser entry/pause/exit tests. No generated assets, production access or deployment. Remaining authenticated room destination, immersive controller integration, calibrated reach and complete launcher/comfort controls. Return ready after green merge.
-
-      Holodeck PR #28 merged at a3434086919008e160994022ce94600c39ded97f; head e31f3641e34c36557a8120625c8d30bda31affc0 passed all three checks including browser entry, seated practice, pause and exit. Local procedural arena and deterministic practice on main. Remaining native XR controls, authorized destination, calibration and launcher.
-
-      Holodeck worker/holodeck-t034-79f8cd 7e77271187cf4f67115482b5f9b7c0ad4b41998d adds independent stationary WebXR practice, native controller trigger rays, grip start/pause, head-relative arena calibration, compact/standard/wide reach and left/right/both controls, in-world scoreboard, visibility/system-exit pause and Quest emulator smoke. Physical comfort, authorized persistent destination and complete mode launcher/effects controls remain. Return ready after green merge. No deployment or live media.
-
-      Holodeck PR #29 merged at c3d8898e1c4c5e1056ab713e946011a0f28a6c17; final head 7e77271187cf4f67115482b5f9b7c0ad4b41998d passed all three checks including Quest emulator practice. Native stationary XR practice on main. Remaining authenticated destination and launcher/comfort polish, actual headset evidence. No deployment.
-
-      Owner will physically test the current client when at Ferngrotto; explicit new direction prioritizes Mushroom Throne end-to-end generation. No implementation branch or device test for this claim. Existing native XR practice remains on main.
-
-      Holodeck worker/holodeck-t034-launcher-f6c92d at 4fe39aefceb1981f12db89b6e146a57fc83b06d8 adds a truthful mode launcher, bounded target-height and reach placement, reduced glow, keyboard aiming and shooting, pause/reset, deterministic comfort tests and browser smoke assertions. Existing stationary Quest trigger/grip remains. Remaining authorized destination binding and physical evidence; other modes stay dependency-gated. CI not yet run; return ready after green merge. No deployment or production writes.
-
-      Holodeck PR #47 merged cc358f8eb518df3c3a5668c46f539c539a76b72d; all three latest-head checks completed green. Partial implementation; remaining acceptance in the roadmap and PR remains open. No deployment or physical headset evidence claimed.
-
-      Holodeck worker/holodeck-t034-destination-a7c1e9b4 at d2ade07f7cb71fa014cd606d2e0dc972375543d5 binds the private practice launcher to explicitly configured room UUIDs, existing human identity/ACL/catalog checks and current room revision. Active arena pauses/exits on authorization loss; original guest practice and persistent room state remain separate. Added HTTP authorization and browser entry/return/disconnect assertions. CI pending; no configured live room, deployment or physical Quest test claimed. Review full t-034 acceptance after merge; no dependent task claimed.
-    updated: '2026-12-16T21:40:00Z'
+      Full history: projects/holodeck/HISTORY.md#t-034
+    updated: '2026-12-16T21:44:00Z'
   - id: t-035
     milestone: m8
     title: "Deliver Cube Carnage blaster combat and wave progression"
-    status: waiting
+    status: claimed
+    owner: worker
+    claimed_by: 20261216T215700Z-holodeck-t035-4f8a2cd1
+    claimed_at: '2026-12-16T21:57:00Z'
+    updated: '2026-12-16T21:57:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034]
@@ -782,10 +777,10 @@ tasks:
   - id: t-044
     milestone: m9
     title: "Audit active Kind Robots surfaces and map spatial destinations"
-    status: review
+    status: claimed
     owner: worker
-    claimed_by: 20261216T112945Z-holodeck-universe-t044-7e2a6c91
-    claimed_at: '2026-12-16T11:29:45Z'
+    claimed_by: 20261216T215640Z-holodeck-universe-t044-b8c52a19
+    claimed_at: '2026-12-16T21:56:55Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -797,7 +792,9 @@ tasks:
       Kind Robots PR #7477 merged at 63e0a57e365113b8f39d7c714518289d71bc6e17; latest head 45088d7b9267920282eb08e45156fd432d47853e has seven completed successful workflows including contract, type, architecture, formatting, layout, schema parity and branch janitor. Source-owned inventory compiler and private capture landed; actual commit-stamped capture and route classification remain. Return ready rather than close. No production data or deployment verified.
 
       Kind Robots worker/holodeck-t044-universe-7e2a6c91 at 1dd19c114ac9584bbbe778b256e209d95e9c3d12 adds a private read-only inventory view, identity-change invalidation, source-specific game station grouping, and access fixtures. Six-file scoped diff inspected; CI and real authenticated capture not yet run. After green merge return ready for remaining coverage classification and actual capture. No production mutations.
-    updated: '2026-12-16T11:32:10Z'
+
+      Kind Robots PR #7485 merged at ec22995f04fac904441037f40d13601c23fafa92. Latest head 3d3ebb9158ae9cc2ca6ddd92986e7b67bcd8a01c passed all six implementation workflows plus branch janitor. Private inventory UI and game substations landed; full current route classification and authenticated capture remain. No production deployment or capture verified.
+    updated: '2026-12-16T21:56:55Z'
 
   - id: t-045
     milestone: m9
@@ -1020,18 +1017,19 @@ tasks:
   - id: t-066
     milestone: m5
     title: "Author three independently arranged first-hub manifestations"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-004]
-    note: >-
+    note: |-
       Design and author three distinct Nexus Port layouts using semantic capability anchors: Storybook Cottage (woodland cartoon hut, winding rooms, fireplace/worktable), Kind Robots Nexus (open friendly biotech transit rotunda, organic pods) and Cyberpunk Operations (rainy high-rise with wraparound monitor desk and split-level lounge). Layouts may differ in footprint, room count, verticality, furniture placement and interactions, with accessible equivalents for every required capability. Build separate reproducible scene/layout definitions using placeholder asset slots only until t-065 delivery, collision/nav and safe spawn plans, light/ambient profiles and desktop/XR affordances. Use original house style as one option, not universal constraint. Verify distinct arrangements and full anchor coverage in fixtures; no claim of generated assets or completed runtime.
-
       Owner follow-up: every layout must provide a comfortably reachable large viewing/game/navigation screen with a seating area and avatar mirror/editor station, plus accessible tablet and equipment affordances. Different placements, geometry and viewing distances per layout; no forced shared viewing.
+
+      Holodeck worker/holodeck-t066-hub-layouts-9c2d7b81 at a2c39bbe3128529997a7b6033ce73c1554db85f1 adds three distinct private authoring plans using existing manifestation parser, eight semantic stations each, seven named model slots per style (six generation families plus mirror), authored navigation/obstacle volumes, safe spawn/fallback, lighting, screen and seat geometry. Three synthetic regression tests cover distinct arrangements, floor-grid connectivity and screen fit; exact three-file diff verified, CI pending, no local test execution claimed. No invented catalog IDs, generated assets, actual mesh collision, runtime switching or deployment. Operations upper bay is decorative, all required functions on accessible floor. Return ready if further authoring acceptance remains; integration and delivery separate.
     owner: worker
     claimed_by: 20261216T214600Z-holodeck-t066-9c2d7b81
     claimed_at: '2026-12-16T21:46:00Z'
-    updated: '2026-12-16T21:46:00Z'
+    updated: '2026-12-16T21:52:00Z'
 
   - id: t-067
     milestone: m5
