@@ -546,7 +546,10 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261216T234500Z-holodeck-media-d6e19b4c
+    claimed_at: '2026-12-16T23:45:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -572,7 +575,7 @@ tasks:
       Holodeck worker/holodeck-t027-mp3-metadata-2e7a4c91 at 3cbe189421adfe5d916a97e2b4f08001f7bf5ca1 indexes bounded MP3 ID3v1/v2.3/v2.4 textual title/artist/album fields through the existing authorized catalog, with stable IDs, revalidated file descriptors and independent per-refresh I/O limits. Music search and track display consume actual tags; filename fallback, malformed and unauthorized cases covered by synthetic tests. CI pending. FLAC/Vorbis/M4A tags, grouped browse, global playlists/settings, headset text input, codec fallback and shared ambience remain. No live library or deployment; return ready after green merge.
 
       Holodeck PR #70 merged at fad649d188ad05380c2d33bc409469a2ea313123; latest head 3cbe189421adfe5d916a97e2b4f08001f7bf5ca1 passed all three checks. Bounded actual MP3 metadata and searchable tags on main. Remaining formats, grouped browse, persistent playlists, headset text entry and ambient/spatial audio. Serendipity Media-tab metadata companion PR kind_robots#7517 opened. No live media scan or deployment.
-    updated: '2026-12-16T23:41:20Z'
+    updated: '2026-12-16T23:45:00Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
