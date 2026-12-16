@@ -80,3 +80,53 @@ multiuser presence and collision are coherent, and performance/reach are tested
 on desktop and Quest 2 emulator with real headset evidence distinguished.
 t-023 includes the finished demonstration. No public deployment or subjective
 human verdict gate implied.
+
+## Modular implements, personal identity and large-screen standard (owner follow-up)
+
+A style kit is a versioned catalog of base materials, architecture and functional
+asset families, independently arranged by each manifestation. Capabilities are
+shared typed modules; style data binds approved visual models, surface geometry,
+semantic input anchors, safe transforms and optional presentation defaults.
+Do not fork the media player, navigation, games, tablet or avatar system for a
+new look. A new kit plus an authored arrangement is sufficient; test a fourth
+synthetic kit without engine changes. Every hub requires:
+
+| Functional module | Storybook Cottage | Kind Robots Nexus | Cyberpunk Operations |
+| --- | --- | --- | --- |
+| Large screen | Enchanted viewing window | Organic display membrane | Wall-sized monitor |
+| Personal tablet | Illustrated magical grimoire | Living touchscreen | Futuristic datapad |
+| Hands/gloves | Adventurer gloves | Biomechanical gauntlets | Illuminated tech gloves |
+| Suit/clothing | Adventure outfit | Biotech exploration suit | Futuristic streetwear |
+| Mirror/avatar station | Standing ornate mirror | Reflective pod | Digital dressing station |
+
+The large screen is an actual comfortable viewing and interaction station,
+not merely a decorative monitor. Support existing authorized video, randomized
+image galleries, navigation and supported source gameplay through the same
+media/page/game adapters. Provide seated and standing access, readable scale,
+fit/zoom, control focus, audio volume/mute, private viewing and explicit shared
+consent. Preserve playback and game state where source capabilities support it;
+never bypass frame policy, media access, maturity or hidden game information.
+Use the screen as the exhibition/display family for the eighteen-model target
+where appropriate. Tablet, outfit and gloves are required additional kit pieces.
+
+Player avatars are not NPC character records or room-local preferences. Use the
+existing Kind Robots user as canonical owner; audit existing profile/settings
+storage and extend only if necessary. A versioned profile stores authorized
+appearance/rig parameters, wardrobe, equipment and optional per-style outfit
+preferences. Preserve the person's chosen identity, proportions and appearance
+across rooms and devices. Offer optional coordinated themed wardrobe changes,
+not automatic replacement of the person's avatar. Preview in a website editor
+and a VR mirror/dressing station with live pose, full-body inspection and
+save/cancel/reset. A mirror is a bounded local avatar render, not camera capture.
+Provide safe defaults on asset loss, validate ownership, maturity and asset
+revisions server-side, and sync only sanitized appearance in shared presence.
+No private profile data in world logs or unauthenticated access. Tests cover
+both edit directions, reload/reconnect, stale revisions, two-user isolation,
+style switching and Quest 2 emulator versus actual device evidence.
+
+Tasks t-068 (style equipment), t-069 (account-linked avatar persistence) and
+t-070 (shared website/VR avatar maker) extend the prior four tasks; t-068 and
+t-069 can start independently. Existing t-029, t-039 and t-045 remain the
+media, toolkit and source bridge owners. t-067 requires all these capabilities
+before the first hub demo can close. No duplicate catalog, queue, identity,
+media player or gameplay authority; no production changes or deployment.
