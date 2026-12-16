@@ -554,10 +554,7 @@ tasks:
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
-    status: review
-    owner: worker
-    claimed_by: 20261216T114200Z-holodeck-media-d47be2
-    claimed_at: '2026-12-16T11:42:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-008]
@@ -581,7 +578,9 @@ tasks:
       Holodeck PR #35 merged at 637dd7e92a8511b64a7ba74a2f05b8bf3b1658f8; latest head d2dac41bb4fd184563364d72abfe9160e05e738a passed all three checks including two-client synthetic moving-video decode/play/pause/seek and revocation. Media tablet controls on main; actual XR targeting, physical playback, in-headset discovery/host/seek and broader integration remain. No deployment or live personal media access.
 
       Holodeck worker/holodeck-t028-host-xr-d47be2 at 0f425894f0e0119e60a5c94c479c9aceb7e013eb adds a private XR Browse / host page for authorized library/type/item cycling, result paging, explicit paused host creation, and bounded revisioned host seek using existing shared media authority and monotonic clock. Hit-region tests and documentation added; CI pending. In-headset text search/host transfer and physical playback remain unverified, no new service or live media. Return ready after green merge.
-    updated: '2026-12-16T11:45:00Z'
+
+      Holodeck PR #51 merged a419fef14b1a1c516daedd05b6628f665da4ef99; all three latest-head checks completed green. Partial implementation; remaining acceptance in the roadmap and PR remains open. No deployment or physical headset evidence claimed.
+    updated: '2026-12-16T11:54:08.362Z'
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
@@ -637,10 +636,7 @@ tasks:
   - id: t-034
     milestone: m8
     title: "Build Cube World arena, game launcher and workout interaction foundation"
-    status: review
-    owner: worker
-    claimed_by: 20261216T113000Z-holodeck-t034-f6c92d
-    claimed_at: '2026-12-16T11:30:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-005, t-007]
@@ -658,7 +654,9 @@ tasks:
       Owner will physically test the current client when at Ferngrotto; explicit new direction prioritizes Mushroom Throne end-to-end generation. No implementation branch or device test for this claim. Existing native XR practice remains on main.
 
       Holodeck worker/holodeck-t034-launcher-f6c92d at 4fe39aefceb1981f12db89b6e146a57fc83b06d8 adds a truthful mode launcher, bounded target-height and reach placement, reduced glow, keyboard aiming and shooting, pause/reset, deterministic comfort tests and browser smoke assertions. Existing stationary Quest trigger/grip remains. Remaining authorized destination binding and physical evidence; other modes stay dependency-gated. CI not yet run; return ready after green merge. No deployment or production writes.
-    updated: '2026-12-16T11:31:00Z'
+
+      Holodeck PR #47 merged cc358f8eb518df3c3a5668c46f539c539a76b72d; all three latest-head checks completed green. Partial implementation; remaining acceptance in the roadmap and PR remains open. No deployment or physical headset evidence claimed.
+    updated: '2026-12-16T11:54:10.642Z'
   - id: t-035
     milestone: m8
     title: "Deliver Cube Carnage blaster combat and wave progression"
@@ -989,7 +987,7 @@ tasks:
   - id: t-064
     milestone: m5
     title: "Define versioned spatial manifestation and semantic anchor contract"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -998,10 +996,9 @@ tasks:
       Owner follow-up: typed reusable capability modules, instance-specific bindings and declared style-kit slots; every hub requires a large screen, avatar mirror/editor access, travel, workstation and tablet. Keep screen/media/session semantics and equipment input contracts independent of style geometry. Coordinate t-068–t-070 without duplicating authority.
 
       Holodeck worker/holodeck-t064-manifestation-6d83af at ab8d16ad3d9f6147e735d27b9cf60b4f58f74499 adds additive versioned manifestation parsing, bounded navigation/obstacles and approach clearance, eight primary semantic capabilities, asset authorization callback and strict instance/revision matching. Five synthetic regression tests added; CI pending, no local test execution claimed. Runtime storage, transitions, ambient media, actual mesh collision/connectivity and authored layouts remain. Return ready after green merge; no deployment or production writes.
-    owner: worker
-    claimed_by: 20261216T111200Z-holodeck-t064-6d83af
-    claimed_at: '2026-12-16T11:12:00Z'
-    updated: '2026-12-16T11:15:00Z'
+
+      Holodeck PR #46 merged 4118116bc193dba536c3f9b86cdf6309cdded02d; all three latest-head checks completed green. Partial implementation; remaining acceptance in the roadmap and PR remains open. No deployment or physical headset evidence claimed.
+    updated: '2026-12-16T11:54:12.837Z'
 
   - id: t-065
     milestone: m4
