@@ -79,7 +79,7 @@ tasks:
   - id: t-002
     milestone: m1
     title: "Build designed private Holodeck Admin landing and room console"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261216T113420Z-holodeck-universe-t002-359b8e42
     claimed_at: '2026-12-16T11:34:20Z'
@@ -100,7 +100,9 @@ tasks:
       Admin illustration ledger now DONE for ArtJobs 83645/83646, ArtImages 289466/289467. Kind Robots worker/holodeck-t002-62af31 at 395d894dcb49ccaa45bfcfa2bdf22638a3569340 wires both into the ADMIN console through existing authorized art metadata and file APIs, retaining a local fallback and clearing stale private art on identity change. No live asset delivery or rendered QA claimed; verify CI and return ready for actual delivery, project presentation and rendered QA.
 
       Kind Robots PR #7294 merged at e6a096b0fac48ffa88ab61f3ea45dfbe05a4a2ab. Latest head 5036befc579af25495aca44128f5fa294587fe6a passed TypeScript, Prettier, all four contract shards, layout/navigation/security and remaining checks. ArtJobs 83645/83646 done; private ArtImages 289466/289467 wired. Remaining actual authorized delivery and rendered QA plus project presentation. No deployment or visual acceptance claimed.
-    updated: '2026-12-16T11:34:20Z'
+
+      Kind Robots worker/holodeck-t002-universe-359b8e42 at 690456e2088a80d9cbec4d3422c9003041d8f5d4 restores the documented Threshold return without discarding a draft, adds browser image-load receipts for both original Admin illustrations, and verifies the source project placement and title-art file via contract assertions. Four-file scoped diff; CI not yet completed. Actual authenticated art delivery, project database presentation and rendered QA remain unverified; return ready after green merge. No production data or deployment changes.
+    updated: '2026-12-16T11:35:20Z'
   - id: t-003
     milestone: m1
     title: "Prototype XR and flat client; settle engine and transport"
@@ -183,7 +185,7 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Implement human text and spatial voice chat"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261216T113400Z-holodeck-t009-9be317
     claimed_at: '2026-12-16T11:34:00Z'
@@ -200,15 +202,14 @@ tasks:
       Holodeck worker/holodeck-t009-d82c46 34d1a6185f6138f65f03786f58481c323f5b8868 adds consent-gated audio-only LAN WebRTC signaling, independently authorized same-room recipients, six-peer bound, rate limits, no external ICE or recording, browser microphone opt-in and disabled-by-default push-to-talk, local mute and disconnect/visibility cleanup. Unit, WebSocket and two-browser fake microphone connection/hold/release/leave tests added. Remaining spatial audio, device selection, per-peer mute, captions, immersive controls and physical headset evidence. Direct peer media teardown is cooperative; strict adversarial revocation needs controlled relay. Return ready after green merge. No deployment or live audio accessed.
 
       Recovered original reviewed branch, merged current main non-force, opened Holodeck PR #32 and merged at 48b6aaa2d1df627e7daec2461e007850dea7d2f1. Latest head b744255da3cad0d80560f2fccb5bb8cfb4573b10 passed all three checks including browser and room service tests. Opt-in LAN voice and push-to-talk on main; remaining spatial mixing, devices, per-peer mute, captions, immersive controls and physical test. Cooperative WebRTC teardown, private trusted rooms only; no deployment.
-    updated: '2026-12-16T11:34:00Z'
+
+      Holodeck worker/holodeck-t009-peer-mute-9be317 at f160fa62db51692fb91b42a64692b8af7e97d258 adds session-local per-peer audio mute, preserves global mute precedence and cleans controls on peer departure. Two-client browser smoke asserts individual/global mute composition and teardown. Scoped compare verified; full browser/typecheck CI pending, no physical headset evidence. Partial t-009; return ready after green merge.
+    updated: '2026-12-16T11:36:00Z'
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: review
-    owner: worker
-    claimed_by: 20261216T112900Z-holodeck-t010-8cf42e
-    claimed_at: '2026-12-16T11:29:00Z'
-    updated: '2026-12-16T11:33:00Z'
+    status: ready
+    updated: '2026-12-16T11:41:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -221,6 +222,8 @@ tasks:
       Holodeck PR #45 merged 68fecde4de8aa1900ad1db93c634fce62e2455f9, head 38d54168dbce31002a1ecf95c90710eccc288104, Holodeck CI workflow completed successfully. Initial versioned character rig and audio-clock viseme protocol on main. Actual rig assets, authorized identities, renderer, authoritative turn-taking and speech integration remain; no deployment or live XR evidence.
 
       Holodeck worker/holodeck-t010-life-turns-8cf42e at 70cb75e4e4faa7984432428b594b8d67bfd79c46 adds server-side explicit addressed turn admission, bounded four-response dual NPC exchange, cancellation, expiry, revision and disconnect handling. Five isolated Node 22 tests using exact roomRole excerpt passed; both committed blobs match tested local files. Not connected to sockets or inference; live authorization, actual rigs and dispatch remain. Partial t-010; return ready after green merge.
+
+      Holodeck PR #48 merged at 38d4c59d156b9adc977f64a3fa0ac10827b6eb35; latest head 70cb75e4e4faa7984432428b594b8d67bfd79c46 passed Holodeck CI workflow 49786968842 with both jobs completed successfully. Bounded character turn controller and tests on main. Partial t-010; live character authorization/rigs, renderer, speech dispatcher and physical XR remain. No deployment.
 
   - id: t-011
     milestone: m3
@@ -246,7 +249,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261216T113300Z-holodeck-t012-license-7d5ac1
     claimed_at: '2026-12-16T11:33:00Z'
@@ -303,7 +306,9 @@ tasks:
       Holodeck branch worker/holodeck-t012-pack-triage-5d92a7 at 725075ed implements metadata-only bounded five-candidate sampling, evidence-backed house-style scoring, independent license-operation decisions, exact inventory/sample binding and non-executable recommendations. All three local Node tests passed and committed blob hashes match tested sources. No actual pack scored, previewed, converted or cleared. Return ready after green merge for real host measurements and licensed sample review.
 
       Holodeck #42 merged e133242b; all three latest-head checks passed. Metadata-only sample curation delivered. Actual rights review, visual sample evidence, GPU benchmark and licensed export remain. No assets converted or deployed.
-    updated: '2026-12-16T11:33:00Z'
+
+      Holodeck worker/holodeck-t012-license-7d5ac1 at 5b71e05c3b8c2cdf0e75ef4228c4ca59aa7b0970 documents pinned upstream weight license evidence for both installed Hunyuan profiles and TripoSR comparison; explicit output territory and AI training restrictions, provenance and private-candidate-only catalog boundary. Documentation only; no local checkpoint hash, legal clearance, new install, benchmark or distribution. Return ready after green merge for real host evidence.
+    updated: '2026-12-16T11:34:00Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
@@ -614,16 +619,18 @@ tasks:
   - id: t-033
     milestone: m7
     title: "Manifest the existing Butterfly Gallery as a private Art Sorter room"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261216T113700Z-holodeck-media-7bc83e
     claimed_at: '2026-12-16T11:37:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005, t-007]
-    note: >-
+    note: |-
       Add Art Sorter (Butterfly Gallery) to the authorized Holodeck room/destination options. Reuse Kind Robots /butterfly-gallery presentation, artwork, room animation, frame/pile, rating and preset bins, drag/click and shortcut interactions, view settings, filters, batches, collections, folder moves and reversible trash/quarantine/restore. Reuse the canonical Butterfly Gallery components, Pinia stores, feed/action adapters and existing Admin art-archive APIs; no second archive, duplicate curation state or new filesystem access. Prefer the actual existing surface in a private authenticated room panel or equivalent shared component, preserving the flat UI and adapting controls for desktop, touch and XR. Validate actual origin, session and embed policy; never pass credentials through URLs, room state, renderer or messages, weaken framing/auth/CSP globally, or expose private/mature archive art, metadata or actions to non-admins, room guests or shared media. Each action remains authorized by Kind Robots; no automatic/bulk destructive operation or permanent delete. Use fixture-based parity tests, non-admin denial, session revocation and room exit cleanup, touch/controller input and XR emulator evidence; physical Quest 2 verification stays in final playtest. Include in t-031 readiness; no production mutation or deployment.
-    updated: '2026-12-16T11:37:00Z'
+
+      Holodeck worker/holodeck-t033-art-sorter-7bc83e at ea3ba77e29568f419bd4b665d7739c4f48ac89f7 provides the private flat/touch Art Sorter launch to the existing canonical Butterfly Gallery with fresh current-room human Admin checks before discovery and launch, separate source authentication, room disconnect before navigation and no credential, archive data, arbitrary URL or framing changes. Synthetic HTTP authorization and browser visibility tests added; CI pending. This is the flat fallback only; in-world room, source-session embed boundary, controller input and complete fixture parity remain. Return ready after green merge. No live archive access or deployment.
+    updated: '2026-12-16T11:40:00Z'
 
   - id: t-034
     milestone: m8
