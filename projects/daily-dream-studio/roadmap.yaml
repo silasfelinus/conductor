@@ -300,7 +300,7 @@ tasks:
   - id: t-019
     milestone: m2
     title: "Select and freeze compatible checkpoints per recipe and output"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: ddstudio-t019-relay-evidence-20261216-73a5f1b2
     claimed_at: '2026-12-16T21:50:41Z'
@@ -325,7 +325,9 @@ tasks:
       Kind Robots commit 8991a0a12254e9395c6518ec225b463c6889bbfb integrates typed chain profile resolution with existing owner-scoped checkpoint catalog, shared SD image-to-image graph builder with exact seed and family clip skip, local TextJob defaults and canonical Holodeck mesh profiles. Read-only Family preflight returns identity digests and explicitly unverified or dependency-pending states; no new queue, external fallback or fake availability. Added deterministic graph and digest/revalidation tests. Actual character sheet execution/attachment and Holodeck delivery remain downstream; deployed worker availability remains final acceptance. Full CI pending.
 
       Kind Robots #7481 merged e76b94242cc80646bb570cdca7ea342f4e45a270 at reviewed head 34cabd4ce6a936ded274c91357aa3ebb585b995d. All nine premerge workflows and branch janitor 49784811815 succeeded. Model/profile resolution and reference-conditioned workflow implemented; physical renderer inventory and authenticated live mixed-checkpoint generation/retry/delivery are not verified. Remaining t-019 is acceptance, not a prerequisite for implementing downstream private execution; do not mark done until verified.
-    updated: '2026-12-16T21:50:41Z'
+
+      Independent cross-repo verification slice: Kind Robots commit a91368b3b5effb0d4d5e6b1384e629859874409d consumes bounded fresh exact-filename inventory digests in existing relay registry and recipe preflight, distinguishing advertised, not listed, unknown and no compatible input-image relay. Conductor commit 229c3f6fd5a056b5ebc7f895e91fe4e13d65d732 derives evidence from existing Comfy object_info cache with original sample timestamp and nonblocking refresh, never sends raw model names. Contract and pytest regressions included. No production jobs, admission changes or physical weight/render verification claims. Both PRs and live acceptance remain required.
+    updated: '2026-12-16T21:56:00Z'
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
