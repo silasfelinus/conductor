@@ -393,7 +393,10 @@ tasks:
   - id: t-023
     milestone: m3
     title: "Fix Studio gallery inspection, complete Facet browsing and endless pagination"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: ddstudio-t023-capacity-inspect-20261216-b6c947e2
+    claimed_at: '2026-12-16T22:02:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008]
@@ -407,7 +410,7 @@ tasks:
       Kind Robots commit 17a2f40342e4ba4923eb791865ca8425997f3ed5 adds cursor-safe duplicate elimination, first-page underfill automatic pagination, stale-search paging guards and explicit search submission during requests, keyboard focus restoration and detail view navigation, Facet category search recovery, visible retry on catalog load failure and inspect/remove without losing gallery position. Four-file source contract tests cover cursor stalls, duplicate pages, viewport underfill and category mismatch. CI and authenticated rendered acceptance still required; live host DNS resolution failed and KR_API_TOKEN is absent in this session. No production mutations. Return ready after green merge if rendered acceptance remains outstanding.
 
       Kind Robots #7469, merge c9c5e1e906c870b270a28a50f27c7a8e67937245. Cursor-safe gallery pagination, search race guards, first-page underfill auto-fill and focus/scroll restoration merged. All six premerge workflows passed on head 5501938. Fourteen local pure assertions previously passed. Remaining scope: authenticated rendered device, large catalogs, revocation and interaction verification. Do not mark done before acceptance.
-    updated: '2026-12-16T08:20:00Z'
+    updated: '2026-12-16T22:02:00Z'
 
   - id: t-024
     milestone: m2
