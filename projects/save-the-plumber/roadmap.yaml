@@ -1476,7 +1476,7 @@ tasks:
   - id: t-077
     milestone: m6
     title: "Gen-2 7-h: The Paper Lantern Teahouse"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
@@ -1486,7 +1486,9 @@ tasks:
       HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 
       Build a scoped shadow-screen room and garden foundation with ordinary-input witnesses; inspect existing implementation first. Parallel with Bazaar review, no overlapping task claims.
-    updated: '2026-12-16T03:45:52.426Z'
+
+      KR #7449 head 1f6c1345 adds a separate 7-h course with eight shadow-screen rooms, tea checkpoint, garden, shadow Gear, X sliding and timed final exit. Ordinary input connected route witnesses for two heroines, including timer expiry and retry, registered in Maker CI. Partial only: knights, Shadow Play Wildwater/Pearl, full-length timing, art/device acceptance remain. Do not close until all authored beats verified; return ready after green merge.
+    updated: '2026-12-16T03:48:58.150Z'
     claimed_by: plumber-t077-teahouse-20261216-e31c79
     claimed_at: '2026-12-16T03:45:52.426Z'
   - id: t-078
