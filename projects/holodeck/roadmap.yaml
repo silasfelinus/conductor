@@ -232,7 +232,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 2026-12-16T014200Z-holodeck-t012-94c18e2b
     claimed_at: '2026-12-16T01:42:00Z'
@@ -281,7 +281,9 @@ tasks:
       Holodeck worker/holodeck-t012-source-glb-7e31c8d4 at 8e7d130e adds opt-in 512 MiB read-only source bundle inspection, 1 MiB streaming SHA-256, unchanged default 64 MiB and JSON 4 MiB limits, fixture covering bounds, truncation and independent digest. Owner inspected portable files: 113.23 MiB wall pack rejected by original cap; 0.48 MiB mercenary has 15476 definition triangles and zero skins/animations; Underworld asset kit 107 meshes and 79493 definition triangles; scene 92 meshes and 74137 definition triangles. No licensed import, runtime budget change or asset conversion. Return ready after green merge.
 
       Holodeck #39 merged 9a1a4e7e after all three latest-head checks passed at 8e7d130e. Confirmed main contains --source-bundle. Owner's previous invocation ran before merge on 00aef4fd and was rejected by old CLI; rerun after fast-forward. Source inspection only; actual wall bundle metrics, acquired rights, export, validation and GPU benchmarks remain. No deployment or production changes.
-    updated: '2026-12-16T01:42:00Z'
+
+      Owner's real --source-bundle inspection at main 9a1a4e7e succeeded: medieval wall kit 118730812 bytes, 48 mesh definitions, 20769 definition triangles, three embedded images, one material, no skins or animations. Holodeck worker/holodeck-t012-static-export-94c18e2b at bff0260a adds a single-object, explicit locally reviewed rights/dependency-gated static mesh GLB exporter, fresh isolated registry digest check before asset loading, Unreal 5.7 API integration, bounded post-export metrics and synthetic gate tests. No live engine export, license approval, GPU lease, asset registration or deployment; actual host pilot and validation remain. Return ready after green merge.
+    updated: '2026-12-16T01:44:00Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
