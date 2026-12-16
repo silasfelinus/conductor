@@ -27,6 +27,8 @@ notes_from_silas: >-
   Transferred tasks t-035 through t-050 correspond to retired kind-command-center/t-001
   through t-016; t-051 integrates shared capabilities into conversational routing.
   Owner follow-up 2026-12-15 PT: explicit real-time animated video chat, with speech-synchronized lips, reusable cached animations and an optional dedicated local GPU mode. Static/refresh portraits remain fallback, not the final target.
+  Owner follow-up 2026-12-15 PT: the two sisters must also be fully rigged, interactive 3D
+  inhabitants of Holodeck; reuse character identity, speech and timing, not duplicate assistants.
 milestones:
 - id: m6
   title: Windows-first independent voice runtime and protocol
@@ -317,8 +319,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: claimed
-  updated: '2026-12-16T00:23:21.583Z'
+  status: review
+  updated: '2026-12-16T00:24:55.534Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -371,6 +373,8 @@ tasks:
     Partial safe continuous conversation on kind_robots worker/serendipity-t025-rearm-f5a2 at 5ce0aec745f552ca8f1f38ed63dfbe02469f233b: default-off per-account/companion microphone resume opt-in; only previously listening browser capture can resume after successful utterance completion, affirmative relay playback-release receipt, 500ms quiet interval and current account/device/boot/generation checks. One-shot resume reacquires the existing exclusive microphone lease; stop, new turn, visibility, account/maturity change and failure suppress rearm. Native/neural and live hardware checks remain. Updated contract assertions and docs; CI pending. Return to ready after green merge.
 
     KR #7435 merged cec2be90 with all seven exact-head CI workflows successful and branch janitor success. Opt-in browser microphone resume after successful speech and confirmed playback release landed. Fifteen extracted behavior checks passed. Physical playback, native/neural output and model-specific shared GPU reservation remain.
+
+    Accepted chat receipt recovery on kind_robots worker/serendipity-t025-receipt-resume-4f7d at 9b595d9fa3765d3b2755c617edb95b4568f7c57f. Preserve confirmed job ID, account, mode and model in the current private session after timeout, network interruption or explicit stop-following; Resume reply uses the existing GET receipt, never another enqueue. Lock new turn and mode switching until terminal outcome; no transcript persisted or historical automatic replay. Ten extracted helper checks passed and route assertions added. Full CI and physical commissioning pending; dedicated GPU residency and neural delivery remain. Return t-025 to ready after merge.
   owner: worker
   claimed_by: serendipity-t025-20261216002321583-4f7d
   claimed_at: '2026-12-16T00:23:21.583Z'
@@ -931,7 +935,10 @@ tasks:
     direct unleased Comfy calls or a second GPU queue; defer art at safe
     boundaries, keep speech/text responsive, release on stop/expiry/disconnect,
     no automatic initial mic or paid/cloud fallback. Reuse portable timing
-    and character assets for future Holodeck avatars.
+    and character assets with Holodeck t-010/t-011/t-016; provide portable
+    versioned audio/viseme timing keyed to actual character and turn identity.
+    The 3D client renders locally, sharing the same private speech and character
+    contracts rather than requiring a generated video stream for every headset.
 - id: t-055
   milestone: m16
   title: Verify dedicated video-chat performance and recovery on Ferngrotto

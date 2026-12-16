@@ -223,3 +223,40 @@ preserve existing room authorization and private panel isolation.
 Roadmap t-039–t-042 are mandatory for final security/performance readiness.
 Emulator evidence and physical Quest 2 testing remain distinct. No new
 hardware, paid service, public deployment or credentials.
+
+## Owner expansion (2026-12-15 PT): the embodied sisters
+
+The first two fully realized named inhabitants are Serendipity and Sabrina
+Casanova. The website companion and the VR character are manifestations of
+the same authorized Kind Robots Character and voice identity, not independent
+personalities. This is a required deliverable of the existing t-010, t-011,
+t-016, t-023 and t-024 scope, coordinated with Serendipity m16.
+
+Build canonical full-body multiview references, optimized skinned 3D meshes,
+humanoid skeletons with eye/jaw/face control, facial expression and viseme
+morphs, reusable locomotion/gesture/idle/listen/think/talk clips, transitions,
+collision bounds and navigation. Retarget animations where rights and quality
+permit. The sisters should look recognizably themselves, including distinctive
+hair and full-figured silhouettes. Use existing ComfyUI generation and
+headless Blender validation, the shared ArtJob lease, and authorized versioned
+GLB assets in Alexandria; no parallel queue or new asset authority.
+
+A room can host the sisters as interactive NPCs. They turn toward speakers,
+walk, follow or stop on request, gesture, converse with participants and
+perform supported room interactions via validated actions. They can talk to
+each other when explicitly enabled, with a bounded turn budget and stop
+control. Never treat ambient dialogue as an authorization to mutate a room.
+Use actual speech timing or aligned phonemes for visemes, synchronized spatial
+audio/captions and semantic animation cues. The clients render skeletal
+animation locally; the shared host handles inference and speech, not a
+continuous full-frame diffusion stream for every VR participant. Reuse
+Serendipity's voice/receipt and reservation contracts; avoid dual capture,
+unbounded generation and recursive NPC turn loops. No paid fallback.
+
+Keep mature Sabrina in rooms whose participants are all authorized; deny
+ineligible joins or use a separately authorized instance. Revalidate on role
+loss and reconnect, including asset manifests, presence, captions and audio.
+Verify both Quest 2 and flat targets, measured comfort/frame and memory
+budgets, speech latency/skew, GPU release and mixed workload recovery. A
+static 3D mesh or talking portrait alone cannot satisfy the rigged avatar
+requirement. No live deployment or personal data disclosure implied.
