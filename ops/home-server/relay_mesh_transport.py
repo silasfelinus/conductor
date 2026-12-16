@@ -52,6 +52,33 @@ class MeshTransport:
             # Don't echo server bodies, URLs, tokens or private reference data.
             raise ValueError("Mesh API request failed") from error
 
+    def load_job(self, job_id):
+        """Read one reserved job; never call the queue claim endpoint."""
+        if type(job_id) is not int or not 0 < job_id <= 2**53 - 1:
+            raise ValueError("Invalid mesh job ID")
+        req = urllib.request.Request(
+            f"{self.base_url}/api/art/queue/{job_id}", method="GET",
+            headers={"Authorization": f"Bearer {self.token}"},
+        )
+        try:
+            with self.opener.open(req, timeout=60) as response:
+                if response.status != 200 or response.headers.get_content_type() != "application/json":
+                    raise ValueError("Mesh job read rejected")
+                raw = response.read(64 * 1024 + 1)
+                if not 0 < len(raw) <= 64 * 1024:
+                    raise ValueError("Mesh job read outside bounds")
+        except (OSError, urllib.error.URLError) as error:
+            raise ValueError("Mesh job read failed") from error
+        result = json.loads(raw)
+        data = result.get("data") if isinstance(result, dict) else None
+        job = data.get("job") if isinstance(data, dict) else None
+        if (not isinstance(job, dict) or result.get("success") is not True
+                or type(job.get("id")) is not int or job["id"] != job_id
+                or job.get("claimedBy") != self.agent_id):
+            raise ValueError("Mesh job read does not match reservation")
+        mesh_payload(job)
+        return job
+
     def renew(self, job):
         raw, mime = self._post(job, "mesh-lease", 64 * 1024)
         if mime != "application/json":

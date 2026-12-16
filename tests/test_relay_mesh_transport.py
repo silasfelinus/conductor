@@ -97,3 +97,16 @@ def test_origin_and_redirect_guards():
         with pytest.raises(ValueError, match="HTTPS API origin"):
             MeshTransport(origin, "fixture-only", "relay-a")
     assert NoRedirect().redirect_request(None, None, 302, "", {}, "https://other.test") is None
+
+
+
+def test_load_exact_reserved_job_without_claim():
+    response = Response(json.dumps({"success": True, "data": {"job": JOB}}).encode(),
+                        "application/json")
+    transport, opener = client(response)
+    assert transport.load_job(12) == JOB
+    req, _ = opener.calls[0]
+    assert req.method == "GET" and req.full_url.endswith("/api/art/queue/12")
+    assert req.data is None
+    with pytest.raises(ValueError, match="does not match"):
+        transport.load_job(13)

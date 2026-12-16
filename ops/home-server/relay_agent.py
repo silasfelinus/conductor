@@ -1867,6 +1867,17 @@ def main():
     # must still respect a durable mesh reservation left by its predecessor.
     from gpu_lease import GpuLease
     art_only_lease = GpuLease(f"{AGENT_ID} relay") if scheduler is None else None
+    mesh_recovery = None
+    if os.environ.get("KR_MESH_RECOVERY_ENABLED", "").strip() == "1":
+        try:
+            from relay_mesh_recovery import build_mesh_recovery
+            mesh_recovery = build_mesh_recovery(
+                base_url=KR_BASE_URL, token=KR_RELAY_TOKEN,
+                agent_id=AGENT_ID, comfy_url=COMFY_URL,
+            )
+            log("mesh recovery enabled; new mesh admission remains disabled")
+        except Exception as error:  # noqa: BLE001 - ordinary art remains available
+            log(f"mesh recovery unavailable ({type(error).__name__})")
     art_idle = False
     while True:
         job = None
@@ -1884,6 +1895,14 @@ def main():
             if not engine_available():
                 time.sleep(POLL_SECONDS)
                 continue
+
+            # An unresolved mesh may survive relay death. Recover that exact
+            # attempt before text scheduler startup/unload or a new art claim.
+            if mesh_recovery is not None:
+                lease = scheduler.lease if scheduler is not None else art_only_lease
+                if mesh_recovery.recover(lease):
+                    time.sleep(POLL_SECONDS)
+                    continue
 
             if scheduler is not None:
                 turn = scheduler.turn(art_idle)
