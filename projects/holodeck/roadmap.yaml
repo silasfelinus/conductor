@@ -232,10 +232,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: review
-    owner: worker
-    claimed_by: 2026-12-16T004950Z-holodeck-t012-7e31c8d4
-    claimed_at: '2026-12-16T00:50:05Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -279,7 +276,9 @@ tasks:
       Holodeck #38 merged 00aef4fd after bootstrap-tests, client-build and GitGuardian completed successfully at 1bab728d. Static export planner delivered. Owner terminal evidence: installed E:/Games/UE_5.7 UE 5.7.4, isolated package copy 4292 files and 3762448412 bytes, commandlet success with zero errors or warnings; inventory and candidate manifest written locally. AlchemistsHouse contains 167 static meshes; Alchemist_table is a candidate with a direct material dependency. E:/Fab recursive portable-file inventory reports four GLBs and no FBX/GLTF/BLEND. Rights review, transitive material dependency evidence, actual export, Blender validation and GPU benchmark remain; no assets converted or production deployment.
 
       Holodeck worker/holodeck-t012-source-glb-7e31c8d4 at 8e7d130e adds opt-in 512 MiB read-only source bundle inspection, 1 MiB streaming SHA-256, unchanged default 64 MiB and JSON 4 MiB limits, fixture covering bounds, truncation and independent digest. Owner inspected portable files: 113.23 MiB wall pack rejected by original cap; 0.48 MiB mercenary has 15476 definition triangles and zero skins/animations; Underworld asset kit 107 meshes and 79493 definition triangles; scene 92 meshes and 74137 definition triangles. No licensed import, runtime budget change or asset conversion. Return ready after green merge.
-    updated: '2026-12-16T00:52:00Z'
+
+      Holodeck #39 merged 9a1a4e7e after all three latest-head checks passed at 8e7d130e. Confirmed main contains --source-bundle. Owner's previous invocation ran before merge on 00aef4fd and was rejected by old CLI; rerun after fast-forward. Source inspection only; actual wall bundle metrics, acquired rights, export, validation and GPU benchmarks remain. No deployment or production changes.
+    updated: '2026-12-16T01:40:20Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
