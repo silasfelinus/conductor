@@ -778,7 +778,7 @@ tasks:
 - id: t-038
   milestone: m12
   title: "Implement server-side GitHub repository and CI adapter"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   depends_on: []
@@ -790,15 +790,14 @@ tasks:
     Kind Robots #7496 merged at 82d669de982a9aa0550e8cbb59aa25cfd56a885c; verified latest head 0615b72205d3474c174c2baf427fedc8aaa1613c all required checks green and prune successful. Initial read-only adapter landed; authoritative protection and review evidence remain. Return to ready.
 
     Kind Robots worker/serendipity-t038-check-evidence-d378a1 at 3b4cc954e571491bad77f2052606ffd31eb762e9 adds individual commit-status contexts, exact-head check normalization, completeness checks against counts and pagination, rejects duplicate status contexts and foreign heads, adds PR author/created/base and observed mergeability metadata. Protection and review remain explicitly unverified; no merge action enabled. Three-file scoped diff and regression assertions added; CI pending. Return ready after merge.
+
+    Kind Robots #7593 merged at c1b3178498a5b276374158bc0a44f53e7df2e4d6 after reviewer verification of latest head 477c38367bad1dca36a403b93ae61d4d0e2a4a4a (TypeScript, Contract verifiers, verify and all other checks green). Exact-head check/status normalization and completeness evidence landed. Authoritative branch-protection and review evidence remain unverified; partial scope, return to ready.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Start with a read-only adapter contract and
     fixture-backed current-head status mapping (pending, failed, success, conflict,
     unknown). Only enable real upstream calls for already-configured allowlisted
     credentials; do not block fixture work on live credentials.
-  owner: worker
-  claimed_by: 20261217T2001Z-serendipity-t038-check-evidence-d378a1
-  claimed_at: '2026-12-17T20:01:01.160Z'
-  updated: '2026-12-17T20:02:15.011Z'
+  updated: '2026-12-17 21:20:00+00:00'
 - id: t-039
   milestone: m12
   title: "Build GitHub PR habitat and guarded merge submission"
