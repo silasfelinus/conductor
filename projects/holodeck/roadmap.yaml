@@ -417,10 +417,10 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: review
+    status: claimed
     owner: worker
-    claimed_by: 20261217T193600Z-holodeck-t013-mesh-card-8ac7f3
-    claimed_at: '2026-12-17T19:36:00Z'
+    claimed_by: 20261217T202600Z-holodeck-t013-incident-9d7f2b
+    claimed_at: '2026-12-17T20:29:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -504,7 +504,7 @@ tasks:
       Conductor #9024 merged caed50db83489794d2d8cf63c09269310145c12b from exact head 2340e3ce1bd172e1ebdf643007adeeb1cb79e6d2; all 21 latest-head checks completed successfully. Operator verified actual Nexus Lounge SHA-256 readback as container node user, matching 8d8680a68b654808e97759888aecac23e6d58f8340de1f70303735c29efec14d. Desktop LAN and Z drive work; SSH session discrepancy isolated; desktop authenticated Tailscale SMB and passed all storage checks. Host preflight true (Blender 5.2.5, mv-turbo 11 nodes, no reservation). Existing kr-relay restarted and reported mesh recovery enabled; fresh admission enabled at 11:26:25 PST, shared GPU scheduler active; PM2 save succeeded. Server flags both true. Operator submitted stable pilot request holodeck:pilot:mushroom-throne:v1; ArtJob 84083 PENDING, deduplicated false. Actual claim, prompt, validation and DONE receipt not yet observed. Inspect exact pilot status, do not duplicate or clear reservation; historical system_stats timeouts and intermittent HTTP 502 remain possible blockers. Return ready for live outcome reconciliation.
 
       Owner screenshot confirms ArtJob 84083 RUNNING attempt 1. Kind Robots branch worker/holodeck-t013-mesh-card-8ac7f3 at 7291e827 adds typed mesh request details, claim versus verified receipt state, reference ID, Hunyuan profile, seed, GLB size/hash after matching DONE receipt, and removes inappropriate text prompt and image output/editor affordances for mesh jobs. No new route or database mutation; no invented per-stage progress. Regression assertions cover running, verified delivery, wrong attempt, non-DONE and ordinary image. CI and visual verification pending. Return ready after merge for live pilot and more granular stage reporting.
-    updated: '2026-12-17T19:39:00Z'
+    updated: '2026-12-17T20:29:00Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
