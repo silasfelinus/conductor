@@ -546,7 +546,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-014, t-015, t-010, t-043]
+    depends_on: [t-014, t-015, t-010, t-043, t-082]
     note: >-
       Generate/reuse approved assets for two representative Dream locations, props and character avatars; bake static lighting and collision while preserving editable layers, evaluate humanoid and nonhumanoid rigs, optimize for Quest 2 budgets, animate and verify in both clients; record actual ArtJob receipts and manifests. Catalog-wide batches follow after playtest.
 
@@ -1402,7 +1402,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-069, t-068, t-007, t-039]
+    depends_on: [t-069, t-068, t-007, t-039, t-081]
     note: >-
       Create discoverable account-linked website avatar editor and in-world mirror/dressing station in each hub; shared profile API, preview body/head/hands and clothing, inspect rotation/full-body view, customize supported appearance, equipment and style outfit, save/cancel/reset and reload across clients. Mirror uses local rendered avatar and tracked head/hand pose with bounded render budget and no camera/video capture; desktop preview equivalent, touch/controller accessibility, seated/standing calibration and private customization. Apply authorized sanitized appearance to other players and keep identity stable across styles. Verify website-to-VR and VR-to-website save/reload, style switching, outfit fit, missing/revoked assets, guest isolation, two-user presence and Quest emulator performance. Physical evidence distinct. No deployment.
 
@@ -1564,3 +1564,46 @@ tasks:
       shared private projection. Test reach, focus, card orientation and
       concealed-state reset. t-048 retains actual authorized decks, daily
       draw, reversal, source readings and live acceptance.
+
+  - id: t-081
+    milestone: m3
+    title: "Build independent flat procedural avatar editor and preview"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001, t-008]
+    note: >-
+      Independent presentation slice of t-070 using merged Holodeck #139
+      and #151 private account transport and draft state. Build discoverable
+      flat in-room editing of supported v1 colors with a private local
+      head/body/hand preview, explicit save, reset confirmation, cancel,
+      reload-required conflict recovery and account/disconnect clearing.
+      Accessible keyboard/touch layout and synthetic two-session tests;
+      no new persistent fields, catalog assets, camera capture, physical
+      body inference, production writes or second authority. t-069 retains
+      real approved wardrobe and body assets and cross-style preferences;
+      t-070 retains native immersive mirror, website parity, asset fit,
+      cross-device live evidence and full original acceptance.
+
+  - id: t-082
+    milestone: m4
+    title: "Produce approved character rig assets independently of runtime acceptance"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014, t-015]
+    note: >-
+      Asset Foundry production slice of t-016: original reviewed canonical
+      full-body/multiview references for the actual Serendipity and Sabrina
+      Character identities, skinned humanoid skeleton, face/jaw/eyes,
+      required viseme morphs and named idle/listen/think/speak/walk/gesture
+      clips, compatible retargetable turns, Quest 2 LODs and collision/nav
+      representation. Use existing approved local pipeline, preserve
+      provenance and maturity, validate deformation and channels and record
+      real ArtJob and catalog receipts with authorized portable GLB off Git.
+      No invented identities, unreviewed reference, new queue, production
+      activation or static-mesh-as-rig claim. Do not require t-010 runtime
+      completion to produce these assets; t-010 retains actual authorized
+      runtime loading and interactions as its acceptance, and t-016 retains
+      its complete original scene, prop, nonhumanoid and integrated rig
+      acceptance plus this prerequisite.
