@@ -1147,7 +1147,7 @@ tasks:
 - id: t-057
   milestone: m16
   title: "Expose shared local video generation through Serendipity"
-  status: ready
+  status: claimed
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1183,4 +1183,7 @@ tasks:
     Kind Robots worker/serendipity-t057-reference-0e8b3a at d4cb0ff3a5f4a077c56ae9b397704a6bb3115e16 adds the existing own-art still picker to the private workbench, reuses authorized frame loader, locks mature selection to mature output, invalidates references on account/preference change, and shares a bounded data URL validator with the server. Three-file scoped diff, regression assertions added; CI pending. This is a client-selected authorized image converted to upload bytes, not a server-side source provenance contract. Native voice, cancellation/retry and actual local render/Holodeck verification remain. Return ready after merge.
 
     Kind Robots #7577 merged 2405b1ef0fdaa86d3744dc4e50a71c84a7142b39 at 1dd481b822cee99c91e0db24c0bca3d38137d0cc; all applicable latest-head checks passed. Recent authorized artwork selection on main; server-side provenance, native commands, cancel/retry and live render remain. Return ready.
-  updated: '2026-12-17T18:13:53.136Z'
+  owner: worker
+  claimed_by: 20261217T1847Z-serendipity-t057-cancel-84fc20
+  claimed_at: '2026-12-17T18:47:08.193Z'
+  updated: '2026-12-17T18:47:08.193Z'
