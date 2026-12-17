@@ -338,8 +338,8 @@ tasks:
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
-    status: ready
-    updated: '2026-12-17T09:39:00Z'
+    status: claimed
+    updated: '2026-12-17T09:41:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -365,6 +365,9 @@ tasks:
       KR 2984ba87ebbdf4dd30cd343f89b46b47f2a3d66f adds frozen derivative completion CAS on status, attempts, claimant, timestamp and payload, rolling back image attachment on stale claim; validates provided attempt numbers. Conductor 21a64b6ca52366dd62a7d250f5bcdb259151c6e1 echoes derivative claim attempts on success and failure without changing legacy reports. Both are rollout-compatible foundations; omission is temporarily tolerated by server, so capability-gated mandatory receipt and actual retry remain outstanding. No production mutations or deployment. CI pending; return ready after both merge.
 
       KR #7555 merged 271689114f0c1f1996d05b50d59560b0cd11fa8b at head 48211798ebbc8d7199a951396acd6ce7c6c7932e after all eleven workflows and actual checks passed. Conductor #9007 merged d1d035ef802b762dd5baf4a2748b7c5b00dfe2dd after five latest workflows passed. Backward-compatible renderer completion attempt echo and transactional CAS landed. Mandatory receipt capability, explicit retry admission, UI and live delivery remain. Return ready, not done.
+    owner: worker
+    claimed_by: ddstudio-t020-required-attempt-20261217-7ec39f2a
+    claimed_at: '2026-12-17T09:41:00Z'
   - id: t-021
     milestone: m2
     title: "Generate reusable 3D assets from characters, pitches and other resources"
