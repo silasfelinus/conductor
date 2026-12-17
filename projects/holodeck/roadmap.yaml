@@ -769,7 +769,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -795,10 +795,12 @@ tasks:
       Holodeck worker/holodeck-t039-toolkit-comfort-b59e12fa at d48f6f12f431194d6e20500695872a59696b4fd0 adds shared local tablet size, headset hand switching, and opt-in bounded controller haptic feedback, using existing tablet input state and hit routing. Existing private media and art sorter hit regions preserved. Two unit tests and flat browser assertions authored; exact six-file scope verified, CI pending. No actual Quest haptic or fit evidence, no production changes. Return ready after green merge for remaining toolkit scope.
 
       Holodeck PR #75 merged 007199c32da1cf99a20b46311e077a4805337009 at exact head d48f6f12f431194d6e20500695872a59696b4fd0 after all three checks passed. Tablet size, handedness and opt-in haptics landed; physical fit and other tools remain. No deployment. Return ready for remaining acceptance.
+
+      Holodeck worker/holodeck-t039-clipboard-4b7f9a2c at e5308005cd8ef15344a8daa2fd55583c4efc5e73 expands the existing typed toolkit registry to tablet and private clipboard with flat selection and notes editing, XR header switch and grip recall, bounded local pagination and shared hit routing, clear-on-disconnect and no transmission/persistence. Two new unit tests and browser/emulator assertions authored; exact eight-file diff inspected, CI pending. No t-041 command/teleport execution, headset text entry, real physical fit or deployment. Return ready after green merge.
     owner: worker
     claimed_by: 20261217T045730Z-holodeck-t039-clipboard-4b7f9a2c
     claimed_at: '2026-12-17T04:57:30Z'
-    updated: '2026-12-17T04:57:30Z'
+    updated: '2026-12-17T04:59:26Z'
 
   - id: t-040
     milestone: m7
