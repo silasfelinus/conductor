@@ -904,7 +904,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-034, t-026, t-027]
+    depends_on: [t-034, t-026, t-027, t-074, t-075]
     note: >-
       Original dual-blade directional rhythm cube play inspired by rhythm action games, using authorized local music catalog (including /mnt/user/pc/music) and native private playback. Analyze supported audio locally with bounded CPU/offline work: onset/tempo/beat confidence, sections and rhythmic accents; allow manual tempo/offset correction and chart preview if detection is weak. Deterministically generate and cache versioned safe-reach beatmaps by opaque authorized item/file fingerprint, analyzer version, seed and difficulty; no copyrighted music or derived private metadata in Git or public redistribution, no arbitrary paths or second GPU queue. Multiple difficulties, approachable workout and advanced patterns, optional obstacles/dodges, seated and standing reach limits, left/right handed controls, calibrated audio/visual/controller timing, pause and seek/restart alignment. Audio-clock scheduling, score windows, combo and accuracy, personal bests; shared challenge rankings only where track access, exact chart and rules/input/assist identity match; unsupported audio fails clearly, no automatic upload to external service. Synthetic original audio fixtures, latency/drift and chart playability tests.
   - id: t-038
@@ -985,7 +985,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-039, t-034, t-035, t-037]
+    depends_on: [t-039, t-034, t-035, t-037, t-076, t-077]
     note: >-
       Equip existing Cube World energy blaster and rhythm tools through the common handheld registry. Add an unranked playful rapid-fire toy launcher firing colorful bouncing superballs, plus a separate mode where glowing avatar hands launch stylized magic fireballs at resettable targets using Quest 2 controller gestures/buttons. Original procedural assets and target practice, optional scores, bounded projectile count, lifetime, bounce count, collision workload and particle pooling. No realistic weapon simulation, persistent-room destruction, nonconsensual player targeting or forced locomotion; safe seated/standing reach, configurable haptics and reduced effects, clear pause and exit. Test controller mapping, item switching, target reset, physics bounds, cleanup on room exit/reconnect and desktop practice; preserve separate competitive rulesets and existing ArtQueue capacity. Physical headset evidence tracked in final readiness.
 
@@ -1479,3 +1479,65 @@ tasks:
       copying or route activation. t-006 retains original t-002 dependency and
       actual authorized location-backed CRUD, persistence, variants, role
       verification and launch acceptance; integrate this core there.
+
+  - id: t-074
+    milestone: m8
+    title: "Build isolated Beat Breaker audio analysis and chart foundation"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-034, t-026]
+    note: >-
+      Owner-approved parallel engineering slice of t-037. Implement bounded
+      local PCM onset/tempo/beat confidence, manual tempo/offset correction,
+      deterministic versioned safe-reach charts keyed by synthetic fingerprint,
+      seed and difficulty, and original synthetic audio fixtures. No live
+      media reads, persistent private metadata, new queue or player integration.
+      t-037 retains authorized playback, caching and complete acceptance.
+
+  - id: t-075
+    milestone: m8
+    title: "Build isolated Beat Breaker rhythm scoring and gameplay"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-034]
+    note: >-
+      Owner-approved parallel engineering slice of t-037. Build deterministic
+      dual-blade directional hit rules, audio-clock timeline, calibrated
+      offsets, pause/restart, difficulty and reach limits, score/accuracy/combo
+      and synthetic chart fixtures. Exercise isolated practice without live
+      song access or competitive publication. Coordinate chart shape with
+      t-074; do not create a second analyzer or player. t-037 retains runtime
+      integration, authorized challenges, personal bests and end-to-end tests.
+
+  - id: t-076
+    milestone: m8
+    title: "Build isolated superball launcher physics and target practice"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-034, t-035]
+    note: >-
+      Owner-approved parallel engineering slice of t-042. Build deterministic
+      bounded colorful bouncing projectiles, resettable local targets,
+      lifetime and bounce limits, collision caps and synthetic tests.
+      No persistent destruction, player targeting, realistic weapon simulation
+      or shared registry edits. t-042 retains equipped input, visual pools,
+      haptics, room cleanup and integrated acceptance.
+
+  - id: t-077
+    milestone: m8
+    title: "Build isolated fireball gesture and magic target practice foundation"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-034, t-035]
+    note: >-
+      Owner-approved parallel engineering slice of t-042. Build bounded
+      gesture/button recognition, stylized magic projectile rules, resettable
+      targets, cooldowns, reduced-effects contract and deterministic synthetic
+      tests. Coordinate shared projectile primitives with t-076 without
+      duplicating infrastructure. No player targets, persistent room changes
+      or live activation. t-042 retains shared equipment, XR effects and
+      integrated acceptance.
