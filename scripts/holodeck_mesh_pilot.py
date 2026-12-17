@@ -97,10 +97,14 @@ def status(job_id, token, *, opener=None):
     report = {"jobId": job_id, "status": job["status"], "attempt": job["attempts"],
               "deliveryConfirmed": False, "catalogApproved": False}
     if job["status"] == "DONE":
+        # Kind Robots mesh-complete stores {receipt, deliveryReceiptSha256,
+        # catalogApproved}; the attempt identity lives in the nested receipt.
         delivery = payload.get("meshDelivery")
-        if (not isinstance(delivery, dict) or delivery.get("jobId") != job_id
-                or delivery.get("attempt") != job["attempts"]
-                or delivery.get("referenceArtImageId") != SPEC["referenceArtImageId"]
+        receipt = delivery.get("receipt") if isinstance(delivery, dict) else None
+        if (not isinstance(receipt, dict) or receipt.get("jobId") != job_id
+                or receipt.get("attempt") != job["attempts"]
+                or receipt.get("referenceArtImageId") != SPEC["referenceArtImageId"]
+                or receipt.get("status") != "private-delivery"
                 or delivery.get("catalogApproved") is not False
                 or not isinstance(delivery.get("deliveryReceiptSha256"), str)
                 or not re.fullmatch(r"[a-f0-9]{64}", delivery["deliveryReceiptSha256"])):

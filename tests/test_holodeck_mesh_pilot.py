@@ -55,9 +55,21 @@ def test_exact_pilot_done_receipt_required():
     opener = Opener({"job": job})
     with pytest.raises(ValueError, match="DONE without"):
         pilot.status(42, "fixture-token", opener=opener)
+    # Flat identity (not the server's stored shape) must not confirm delivery.
     job["payload"]["meshDelivery"] = {"jobId": 42, "attempt": 1, "referenceArtImageId": 290125,
                                       "catalogApproved": False, "deliveryReceiptSha256": "a" * 64}
+    with pytest.raises(ValueError, match="DONE without"):
+        pilot.status(42, "fixture-token", opener=opener)
+    # Shape stored by Kind Robots server/api/art/queue/[id]/mesh-complete.post.ts.
+    job["payload"]["meshDelivery"] = {
+        "receipt": {"schemaVersion": 1, "status": "private-delivery", "approval": "not-catalogued",
+                    "jobId": 42, "attempt": 1, "referenceArtImageId": 290125},
+        "deliveryReceiptSha256": "a" * 64, "catalogApproved": False}
     assert pilot.status(42, "fixture-token", opener=opener)["deliveryConfirmed"]
+    job["payload"]["meshDelivery"]["receipt"]["attempt"] = 2
+    with pytest.raises(ValueError, match="DONE without"):
+        pilot.status(42, "fixture-token", opener=opener)
+    job["payload"]["meshDelivery"]["receipt"]["attempt"] = 1
     assert opener.requests[-1].get_method() == "GET"
     job["payload"]["mesh3d"]["seed"] = 1
     with pytest.raises(ValueError, match="not the Mushroom"):
