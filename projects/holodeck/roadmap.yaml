@@ -740,7 +740,10 @@ tasks:
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: holodeck-t028-spatial-36ac7f19
+    claimed_at: '2026-12-17T19:00:13.130Z'
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-008]
@@ -774,7 +777,7 @@ tasks:
       Holodeck worker/holodeck-t028-search-8c73d119 at 2b3be4571ce67365f6050ae074660f8006db0d38 adds a bounded private on-tablet media search keyboard with explicit submit, authorized existing catalog search and disabled active-session search, retaining host seek and transfer. Hit region and editor tests added; five-file scope verified, CI pending. Return ready after green merge for remaining physical playback/controller verification and broader readiness; no deployment or live media access.
 
       Holodeck PR #107 merged 37b58ef3be52aa5dee67c20f0fa28dd1c5343933 at exact head 2b3be4571ce67365f6050ae074660f8006db0d38 after all three checks passed. Native private catalog search on main; remaining physical controller/playback verification and broader readiness. No deployment or live media access.
-    updated: '2026-12-17T10:08:00Z'
+    updated: '2026-12-17T19:00:13.130Z'
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
