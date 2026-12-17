@@ -240,6 +240,35 @@ def test_odette_pins_reviewed_idle_jump_and_trimmed_hurt(tmp_path):
         assert absent not in manifest["clips"]
 
 
+def test_hodan_pins_reviewed_idle_jump_and_landing(tmp_path):
+    write_heroine_sources(tmp_path, "hodan")
+    manifest = exporter.export(tmp_path, tmp_path / "out", heroine="hodan")
+    assert manifest["asset"] == "hodan-motion.webp"
+    assert list(manifest["clips"]) == ["idle", "jump", "landing"]
+    # Seed-b clips are kept whole; ghosted seed-a twins 290339/290341 are absent.
+    assert manifest["clips"]["jump"]["sourceImageIds"] == [290340]
+    assert manifest["clips"]["landing"]["sourceImageIds"] == [290342]
+    for clip in manifest["clips"].values():
+        assert "sourceFrames" not in clip
+    for absent in ("run", "climb", "skid", "hurt"):
+        assert absent not in manifest["clips"]
+
+
+def test_priya_pins_reviewed_idle_landing_and_trimmed_jump(tmp_path):
+    write_heroine_sources(tmp_path, "priya")
+    manifest = exporter.export(tmp_path, tmp_path / "out", heroine="priya")
+    assert manifest["asset"] == "priya-motion.webp"
+    assert list(manifest["clips"]) == ["idle", "jump", "landing"]
+    assert manifest["clips"]["idle"]["sourceImageIds"] == [290347]
+    assert manifest["clips"]["landing"]["sourceImageIds"] == [290375]
+    jump = manifest["clips"]["jump"]
+    assert jump["sourceImageIds"] == [290373]
+    assert jump["sourceFrames"] == {"290373": [[0, 1], [8, 16]]}
+    assert jump["count"] == round(11 * 63 * 16 / 1000)
+    for absent in ("run", "climb", "skid", "hurt"):
+        assert absent not in manifest["clips"]
+
+
 def test_matte_clears_isolated_border_speck():
     image = frame()
     image.putpixel((31, 0), (222, 220, 218))
