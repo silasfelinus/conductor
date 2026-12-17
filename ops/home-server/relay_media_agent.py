@@ -483,6 +483,7 @@ def process_with_media(job):
         True,
         art_image_id=staged_art_image_id,
         provenance=provenance,
+        **relay.completion_attempt_fields(job),
     )
     final_art_image_id = completed_job.get("artImageId") or staged_art_image_id
 
