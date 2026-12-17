@@ -239,8 +239,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: ready
-    updated: '2026-12-17T10:50:00Z'
+    status: claimed
+    updated: '2026-12-17T10:52:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -267,6 +267,9 @@ tasks:
       Holodeck draft PR #103 at 09f2b07917aee8885e91c48afdce5712a10dd961 adds explicit character-step room command with fresh authorized editor snapshot and existing object lease, one-metre horizontal bound, swept proxy collision, atomic facing and position revision. Five-file scope verified; unit and HTTP/WS synthetic integration tests added, CI pending. Partial t-010: no autonomous walking, follow UI, terrain/navmesh, real rig or speech. Promote after canonical review; return ready after green merge. No deployment.
 
       Holodeck PR #103 merged dda00f2e4fee5366ab430db8e31914219a29bdfb; workflow 50026390364 completed successfully, both client-build and bootstrap-tests passed. Partial scope. Actual character rig, walking/follow interaction and speech remain. No deployment.
+    owner: worker
+    claimed_by: 20261217T105200Z-holodeck-t010-walk-controls-f2b81d7c
+    claimed_at: '2026-12-17T10:52:00Z'
 
   - id: t-011
     milestone: m3
