@@ -72,7 +72,15 @@ def test_refuses_public_output_and_wrong_size(tmp_path):
 def test_round_ledger_names_every_cast_clip():
     data = yaml.safe_load(exporter.LEDGER.read_text(encoding="utf-8"))
     keys = {subject["asset"] for subject in data["subjects"]}
-    assert len(keys) == len(data["subjects"]) == 78
+    assert len(keys) == 78
+    assert len({subject["key"] for subject in data["subjects"]}) == len(data["subjects"])
+    # A reroll reuses its clip's asset; every earlier attempt must be a redo, so a clip never ships twice.
+    by_asset = {}
+    for subject in data["subjects"]:
+        by_asset.setdefault(subject["asset"], []).append(str(subject.get("verdict") or ""))
+    for verdicts in by_asset.values():
+        assert all(verdict.startswith("redo") for verdict in verdicts[:-1])
+        assert sum(verdict.startswith("keep") for verdict in verdicts) <= 1
     assert all(key.startswith(exporter.ASSET_PREFIX) for key in keys)
     for subject in data["subjects"]:
         if subject["entity"] == "cast-glance":

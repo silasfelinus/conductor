@@ -570,10 +570,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: review
-    owner: worker
-    claimed_by: 20261217T044110Z-holodeck-media-f19a8b62
-    claimed_at: '2026-12-17T04:41:10Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -609,7 +606,9 @@ tasks:
       Holodeck PR #84 merged 822ff264073f5ea8ec5e81ffa9330bb872115438 at exact head 3161669c9b4ed0b954addf037fd3a115893cf93f after all three checks passed. Authorized album and artist grouping landed; headset browse and remaining media acceptance open. No deployment. Return ready for remaining acceptance.
 
       Holodeck worker/holodeck-t027-xr-grouping-f19a8b62 at da5239960f3505944e4fdcdecbad8f1f09ef80e2 exposes native headset folder/artist/album mode switching through existing private player, with group labels, disabled folder-only actions in group modes, loading guards and stale revision refresh. Hit-region and browser smoke regression coverage; exact six-file scope inspected, CI pending. Named playlists, native text entry, Serendipity group browsing, further formats and shared ambient/spatial audio remain. Return ready after green merge. No live media, physical headset or deployment.
-    updated: '2026-12-17T04:43:10Z'
+
+      Holodeck PR #86 merged 83a808aeb24530e1f6584e4705d47b0888cf22fa at exact head da5239960f3505944e4fdcdecbad8f1f09ef80e2 after all three checks passed. Native tablet folder/artist/album browsing landed; playlists and remaining formats/physical verification remain. No deployment. Return ready for remaining acceptance.
+    updated: '2026-12-17T04:57:30Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
@@ -770,7 +769,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: ready
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -796,7 +795,12 @@ tasks:
       Holodeck worker/holodeck-t039-toolkit-comfort-b59e12fa at d48f6f12f431194d6e20500695872a59696b4fd0 adds shared local tablet size, headset hand switching, and opt-in bounded controller haptic feedback, using existing tablet input state and hit routing. Existing private media and art sorter hit regions preserved. Two unit tests and flat browser assertions authored; exact six-file scope verified, CI pending. No actual Quest haptic or fit evidence, no production changes. Return ready after green merge for remaining toolkit scope.
 
       Holodeck PR #75 merged 007199c32da1cf99a20b46311e077a4805337009 at exact head d48f6f12f431194d6e20500695872a59696b4fd0 after all three checks passed. Tablet size, handedness and opt-in haptics landed; physical fit and other tools remain. No deployment. Return ready for remaining acceptance.
-    updated: '2026-12-17T00:03:37Z'
+
+      Holodeck worker/holodeck-t039-clipboard-4b7f9a2c at e5308005cd8ef15344a8daa2fd55583c4efc5e73 expands the existing typed toolkit registry to tablet and private clipboard with flat selection and notes editing, XR header switch and grip recall, bounded local pagination and shared hit routing, clear-on-disconnect and no transmission/persistence. Two new unit tests and browser/emulator assertions authored; exact eight-file diff inspected, CI pending. No t-041 command/teleport execution, headset text entry, real physical fit or deployment. Return ready after green merge.
+    owner: worker
+    claimed_by: 20261217T045730Z-holodeck-t039-clipboard-4b7f9a2c
+    claimed_at: '2026-12-17T04:57:30Z'
+    updated: '2026-12-17T04:59:26Z'
 
   - id: t-040
     milestone: m7
@@ -1171,11 +1175,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: review
-    owner: worker
-    claimed_by: 20261217T044100Z-holodeck-t069-presence-6ab91c
-    claimed_at: '2026-12-17T04:41:00Z'
-    updated: '2026-12-17T04:46:00Z'
+    status: ready
+    updated: '2026-12-17T04:57:20Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1187,6 +1188,8 @@ tasks:
       Kind Robots PR #7504 merged 26dc55a7939c1ea30419ea101881d4062e85f937; latest head 199b509ea6291b8764055da4d32e32d1b92457b6 passed all fourteen implementation workflows including Contract Tests, TypeScript, schema parity and formatting. Private account avatar persistence and revision CAS are on main. Partial t-069: authorized catalog wardrobe/rig, style outfits and client integration remain. No production migration or deployment initiated by this worker.
 
       Holodeck draft PR #87 at 9b0e4555b8dc6dd4508ef968a484e527205d6c02 reads the existing authenticated Kind Robots player-avatar endpoint after room access, publishes only validated v1 procedural appearance beside opaque peer poses, renders skin/hair/outfit/glove colors and disposes owned materials. Nine-file scope inspected. Unit, room-service and browser tests added including rejoin, malformed-profile fallback, spoof rejection and isolation; full CI pending. Partial t-069: real authorized wardrobe/rig, live refresh and editor integration remain. Promote after canonical review; return ready after green merge. No production changes.
+
+      Holodeck PR #87 merged 507b1688a1c2af2fe3ad87f5a97f2482be0055eb at exact head 9b0e4555b8dc6dd4508ef968a484e527205d6c02 after all three checks passed. Account-linked sanitized appearance in presence landed; wardrobe/rig and editor integration remain. No deployment. Return ready for remaining acceptance.
 
   - id: t-070
     milestone: m3

@@ -282,8 +282,8 @@ tasks:
   - id: t-018
     milestone: m3
     title: "Build art-first preset menu and single-screen daily batch console"
-    status: ready
-    updated: '2026-12-16T08:20:00Z'
+    status: review
+    updated: '2026-12-17T05:10:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-017]
@@ -297,6 +297,11 @@ tasks:
       Kind Robots commit 073378748d318dd4a2b1d1039a51ab9cecbce5ac adds Family-authorized read-only queue capacity overview, mixed direct/pitch batch start estimates computed without expanding quantities, explicit unavailable provider and GPU/worker state, refresh and paged preset cover selection using the existing commissioned allowlist. Regression cases cover capacity boundaries, unavailable provider and huge batch arithmetic. Estimates are based on current backlog, not guaranteed delivery. CI, live authenticated art and rendered phone/tablet/desktop verification still pending; return ready after green merge if rendered acceptance remains outstanding.
 
       Kind Robots #7467, merge 2d2820f4960be613dd3b10404080f6bba5be5aa8. Queue start estimates and illustrated custom preset cover picker are merged. All nine premerge workflows passed on head 983042e. Remaining scope: authenticated rendered 390/768/1440px and landscape tablet, actual cover delivery and selection tray verification. Do not mark done before acceptance.
+
+      KR commit 4de9e05d07074ead1e0557e9c94c442b900db28a adds authenticated read-only Playwright preset-console audit across phone, tablet, landscape tablet and desktop; selects six starter recipes, adjusts quantity, checks expanded/collapsed tray and viewport geometry, decodes nine commissioned covers and exercises paginated cover picker without saving. Blocks Studio write requests. Integrates existing manual responsive audit and restricts authenticated CI to canonical host. No live acceptance claim: sandbox DNS failed for kindrobots.org and audit credentials absent. CI pending; return ready after merge until real browser evidence exists.
+    owner: worker
+    claimed_by: ddstudio-t018-browser-20261217-83fd20c6
+    claimed_at: '2026-12-17T05:02:00Z'
   - id: t-019
     milestone: m2
     title: "Select and freeze compatible checkpoints per recipe and output"
