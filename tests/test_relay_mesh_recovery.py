@@ -149,3 +149,38 @@ def test_fresh_admission_requires_complete_pipeline_and_held_lease(tmp_path):
         runner.reserve_claim(job, lease)
         assert lease.mesh_reservation()["attemptId"] == ATTEMPT
     assert not GpuLease("other", lease.path).try_acquire("art")
+
+
+def test_failed_recovery_backs_off_without_clearing_reservation(tmp_path, monkeypatch):
+    lease = GpuLease("relay-a relay", tmp_path / "gpu.lease")
+    with lease.hold("art") as held:
+        assert held
+        lease.reserve_mesh(ATTEMPT)
+    now = [100.0]
+    runs = []
+    transport = SimpleNamespace(agent_id="relay-a", load_job=lambda _: JOB,
+                                renew=lambda _: True, fetch_reference=lambda _: b"fixture")
+    runner = recovery.MeshRecovery(object(), transport, tmp_path, clock=lambda: now[0])
+
+    def fail(*_args, **_kwargs):
+        runs.append(now[0])
+        raise recovery.MeshReconciliationRequired("node failed")
+
+    monkeypatch.setattr(recovery, "run_mesh_candidate", fail)
+    with pytest.raises(recovery.MeshReconciliationRequired):
+        runner.recover(lease)
+    now[0] = 103
+    assert runner.recover(lease) is True
+    now[0] = 105
+    with pytest.raises(recovery.MeshReconciliationRequired):
+        runner.recover(lease)
+    now[0] = 114
+    assert runner.recover(lease) is True
+    assert runs == [100, 105]
+    assert lease.mesh_reservation()["attemptId"] == ATTEMPT
+    assert not GpuLease("other", lease.path).try_acquire("art")
+    now[0] = 115
+    monkeypatch.setattr(recovery, "run_mesh_candidate",
+                        lambda *_a, **_k: {"status": "staged-candidate"})
+    assert runner.recover(lease) is True
+    assert runner._failure_count == 0

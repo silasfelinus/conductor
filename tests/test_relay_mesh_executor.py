@@ -91,6 +91,17 @@ class MeshBridgeTests(unittest.TestCase):
             self.assertEqual(json.loads(kwargs["input"])["request"]["jobId"],
                              "artjob-77-attempt-2")
 
+    def test_native_exit_is_logged_without_raw_stderr(self):
+        run = mock.Mock(return_value=subprocess.CompletedProcess(
+            [], 3221226505, "", "private path or token\nMESH_ERROR:reference-not-listed\n"
+        ))
+        with self.assertRaises(mesh.MeshReconciliationRequired) as caught:
+            self.bridge(run).invoke("submit", JOB, self.reference, lease_held=True)
+        message = str(caught.exception)
+        self.assertIn("0xc0000409", message)
+        self.assertIn("reference-not-listed", message)
+        self.assertNotIn("private path", message)
+
     def test_untrusted_job_paths_and_ambiguous_execution_fail_closed(self):
         bridge = self.bridge(self.fake_run)
         with self.assertRaises(ValueError):

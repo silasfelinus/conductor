@@ -19,10 +19,23 @@ PROFILES = {"mv-turbo", "v2.1"}
 NODE_DRIVER = """
 import { readFileSync } from 'node:fs'
 import { submitMeshCandidate, pollMeshCandidate } from './tools/mesh-executor.mjs'
-const { operation, request, config } = JSON.parse(readFileSync(0, 'utf8'))
-if (!['submit', 'poll'].includes(operation)) throw Error('Invalid operation')
-const fn = operation === 'submit' ? submitMeshCandidate : pollMeshCandidate
-process.stdout.write(JSON.stringify(await fn(request, config)))
+try {
+  const { operation, request, config } = JSON.parse(readFileSync(0, 'utf8'))
+  if (!['submit', 'poll'].includes(operation)) throw Error('Invalid operation')
+  const fn = operation === 'submit' ? submitMeshCandidate : pollMeshCandidate
+  process.stdout.write(JSON.stringify(await fn(request, config)))
+} catch (error) {
+  // Only fixed categories, never raw messages, paths, or credentials.
+  const message = error instanceof Error ? error.message : ''
+  const category = message === 'Unregistered option: LoadImage.image' ? 'reference-not-listed'
+    : message === 'Staged reference unavailable in ComfyUI' ? 'reference-unavailable'
+    : message === 'Staged reference integrity mismatch' ? 'reference-integrity'
+    : message.startsWith('Comfy schema request failed') ? 'schema-request'
+    : message.startsWith('Mesh submission uncertain') ? 'submission-uncertain'
+    : 'executor-error'
+  process.stderr.write('MESH_ERROR:' + category + '\\n')
+  process.exitCode = 1
+}
 """
 # Never forward KR bearer tokens or NODE_OPTIONS to the child.
 CHILD_ENV = {
@@ -212,7 +225,17 @@ class MeshExecutor:
                 env=env, timeout=90, check=False, shell=False,
             )
             if completed.returncode != 0:
-                raise ValueError("Executor returned nonzero status")
+                codes = {"reference-not-listed", "reference-unavailable",
+                         "reference-integrity", "schema-request",
+                         "submission-uncertain", "executor-error"}
+                category = next((line[11:] for line in completed.stderr.splitlines()
+                                 if line.startswith("MESH_ERROR:") and line[11:] in codes),
+                                "native-or-unclassified")
+                raise MeshReconciliationRequired(
+                    f"Mesh {operation} outcome uncertain; reconcile {_attempt_id(job)}; "
+                    f"node exit={completed.returncode} "
+                    f"(0x{completed.returncode & 0xffffffff:08x}) category={category}"
+                )
             result = json.loads(completed.stdout)
             self._validate_result(operation, request, result)
             return result
