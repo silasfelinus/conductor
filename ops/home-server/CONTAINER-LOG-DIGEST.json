@@ -1,290 +1,110 @@
 {
-  "generated_at": "2026-12-16T15:00:01.723483+00:00",
+  "generated_at": "2026-12-17T15:00:01.875847+00:00",
   "host": "alexandria",
   "new": [
     {
       "baseline": null,
-      "container": "critical-mass",
-      "count": 8,
-      "fingerprint": "94b690a7ddf8",
-      "sample": "2026-12-16 00:24:58: \u274c [coinbase] Market data service error: WebSocket connection to wss://advanced-trade-ws.coinbase.com failed {\"exchange\":\"coinbase\",\"pair\":\"BTC-USDC\",\"error\":\"WebSocket connection ",
+      "container": "radarr",
+      "count": 2,
+      "fingerprint": "e4e88981877b",
+      "sample": "[Error] Newznab: An error occurred while processing indexer feed. https://prowlarr.acrocatranch.com/9/api?t=movie&cat=2000,8000,2010,2020,2030,2040,2050&extended=1&apikey=<REDACTED>&offset=0&limit=100",
       "severity": "error",
-      "skeleton": "<ts>: \u274c [coinbase] market data service error: websocket connection to <url> failed {<str>:<str>,<str>:<str>,<str>:<str>}"
+      "skeleton": "[error] newznab: an error occurred while processing indexer feed. <url>"
     },
     {
       "baseline": null,
-      "container": "qbit",
-      "count": 5,
-      "fingerprint": "7e83c96cf2aa",
-      "sample": "2026-12-15 17:50:05 TLS Error: TLS key negotiation failed to occur within 60 seconds (check your network connectivity)",
-      "severity": "error",
-      "skeleton": "<ts> tls error: tls key negotiation failed to occur within <num> seconds (check your network connectivity)"
-    },
-    {
-      "baseline": null,
-      "container": "qbit",
-      "count": 5,
-      "fingerprint": "b710ae37b4d6",
-      "sample": "2026-12-15 17:50:05 TLS Error: TLS handshake failed",
-      "severity": "error",
-      "skeleton": "<ts> tls error: tls handshake failed"
-    },
-    {
-      "baseline": null,
-      "container": "qbit",
-      "count": 5,
-      "fingerprint": "865517400d6b",
-      "sample": "2026-12-15 17:50:05 SIGUSR1[soft,tls-error] received, process restarting",
-      "severity": "error",
-      "skeleton": "<ts> sigusr1[soft,tls-error] received, process restarting"
-    },
-    {
-      "baseline": null,
-      "container": "critical-mass",
-      "count": 3,
-      "fingerprint": "612302a795f8",
-      "sample": "2026-12-15 22:25:51: \u2139\ufe0f \ud83d\udccb Log stream started for critical-mass-coinbase (500 lines) \u2192 ysz0AHwdkJIc5nlh",
-      "severity": "fatal",
-      "skeleton": "<ts>: \u2139\ufe0f \ud83d\udccb log stream started for critical-mass-coinbase (<num> lines) \u2192 ysz0ahwdkjic5nlh"
-    },
-    {
-      "baseline": null,
-      "container": "critical-mass",
-      "count": 3,
-      "fingerprint": "fc43cbf7ecac",
-      "sample": "2026-12-15 22:26:55: \u2139\ufe0f \ud83d\udccb Log stream stopped for critical-mass-coinbase \u2192 ysz0AHwdkJIc5nlh",
-      "severity": "fatal",
-      "skeleton": "<ts>: \u2139\ufe0f \ud83d\udccb log stream stopped for critical-mass-coinbase \u2192 ysz0ahwdkjic5nlh"
-    },
-    {
-      "baseline": null,
-      "container": "qbit",
-      "count": 3,
-      "fingerprint": "d55426c511f8",
-      "sample": "2026-12-15 17:53:13 read UDPv4 [ECONNREFUSED]: Connection refused (fd=4,code=111)",
-      "severity": "other",
-      "skeleton": "<ts> read udpv4 [econnrefused]: connection refused (fd=<num>,code=<num>)"
-    },
-    {
-      "baseline": null,
-      "container": "critical-mass",
+      "container": "netdata",
       "count": 1,
-      "fingerprint": "7720adeefbb9",
-      "sample": "2026-12-15 22:08:48: \u269b  Critical Mass v2.29.2-fork.3",
-      "severity": "fatal",
-      "skeleton": "<ts>: \u269b critical mass v2.<num>-fork.<num>"
-    },
-    {
-      "baseline": null,
-      "container": "logs",
-      "count": 1,
-      "fingerprint": "fb624b7502bd",
-      "sample": "{\"level\":\"error\",\"version\":\"v11.6.3\",\"error\":\"write tcp 172.21.0.21:8080->172.21.0.43:46780: write: broken pipe\",\"time\":\"2026-12-15T08:51:45-08:00\",\"message\":\"failed to encode JSON response\"}",
+      "fingerprint": "d477c3c03086",
+      "sample": "time=2026-12-17T00:22:04.061-08:00 comm=netdata source=daemon level=error errno=\"2, No such file or directory\" tid=1476445 thread=ACLK_MAIN msg=\"ACLK: Cloud returned EC=\\\"EZs9My32gX-9319747\\\", Msg-Key",
       "severity": "error",
-      "skeleton": "{<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>}"
-    },
-    {
-      "baseline": null,
-      "container": "qbit",
-      "count": 1,
-      "fingerprint": "5a27305dd918",
-      "sample": "2026-12-15 09:54:11 [error] vpn: down for 300 s, past VPN_RECOVERY_TIMEOUT=300; stopping so the restart policy starts afresh",
-      "severity": "error",
-      "skeleton": "<ts> [error] vpn: down for <num> s, past vpn_recovery_timeout=<num>; stopping so the restart policy starts afresh"
-    },
-    {
-      "baseline": null,
-      "container": "rainbowbutterflies",
-      "count": 1,
-      "fingerprint": "ab657f657021",
-      "sample": "[request error] [unhandled] [POST] https://rainbowbutterflies.org/api/mission/event",
-      "severity": "error",
-      "skeleton": "[request error] [unhandled] [post] <url>"
+      "skeleton": "time=<ts> comm=netdata source=daemon level=error errno=<str> tid=<num> thread=aclk_main msg=<str>ezs9my32gx-<num>\\<str>erragentalreadyconnected\\<str>delay retry <num>: agent already connected\\<str>"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "a0553585e554",
-      "sample": "[2026-12-15 07:22:50.591] INFO: [SocketAuthority] Socket CylS2oJCszr0L_T_AAAl disconnected from client \"superkate\" after 145368ms (Reason: ping timeout)",
+      "fingerprint": "f72e2e6ad5d2",
+      "sample": "[2026-12-16 08:00:19.835] INFO: [SocketAuthority] Socket rqmeX75ETh4JHVftAAA_ disconnected from client \"superkate\" after 44984ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket cyls2ojcszr0l_t_aaal disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket rqmex75eth4jhvftaaa_ disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "2c8e823bf58c",
-      "sample": "[2026-12-15 09:42:55.577] INFO: [SocketAuthority] Socket RiJUYHPX0iUZynFOAAAp disconnected from client \"poopyloopy\" after 145508ms (Reason: ping timeout)",
+      "fingerprint": "46b2b35b6f92",
+      "sample": "[2026-12-16 08:02:27.756] INFO: [SocketAuthority] Socket HBYYoXCrGKexMaLFAABB disconnected from client \"superkate\" after 121857ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket rijuyhpx0iuzynfoaaap disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket hbyyoxcrgkexmalfaabb disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "e8cf1ddcfe6a",
-      "sample": "[2026-12-15 15:52:23.060] INFO: [SocketAuthority] Socket mE-nnE3Q1Sgl-8W5AAAx disconnected from client \"poopyloopy\" after 145910ms (Reason: ping timeout)",
+      "fingerprint": "f4426ceb8eb2",
+      "sample": "[2026-12-16 08:23:03.999] INFO: [SocketAuthority] Socket GjttgijJKwozOEobAABD disconnected from client \"superkate\" after 120633ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket me-nne3q1sgl-8w5aaax disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket gjttgijjkwozoeobaabd disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "84c6da35f6d3",
-      "sample": "[2026-12-15 16:44:50.578] INFO: [SocketAuthority] Socket pivkSz4EgWpSpUgSAAAz disconnected from client \"poopyloopy\" after 95335ms (Reason: ping timeout)",
+      "fingerprint": "c118412c984c",
+      "sample": "[2026-12-16 08:30:26.978] INFO: [SocketAuthority] Socket mFErdq9BfmaWGiY-AABF disconnected from client \"superkate\" after 95079ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket pivksz4egwpspugsaaaz disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket mferdq9bfmawgiy-aabf disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "147269013234",
-      "sample": "[2026-12-15 18:40:53.402] INFO: [SocketAuthority] Socket b1z88kEE_mkAiylwAAA3 disconnected from client \"superkate\" after 323102ms (Reason: ping timeout)",
+      "fingerprint": "d27aff6737b7",
+      "sample": "[2026-12-16 18:02:12.215] INFO: [SocketAuthority] Socket mrVDl9v-hcUCYF6RAABH disconnected from client \"superkate\" after 146126ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket b1z88kee_mkaiylwaaa3 disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket mrvdl9v-hcucyf6raabh disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "8cbc3958da26",
-      "sample": "[2026-12-15 18:44:40.770] INFO: [SocketAuthority] Socket 2mlr4pcLpA5QfOCrAAA5 disconnected from client \"superkate\" after 95164ms (Reason: ping timeout)",
+      "fingerprint": "87b17143ad63",
+      "sample": "[2026-12-16 18:08:29.988] INFO: [SocketAuthority] Socket BFCwE8EZZs3JaZ9_AABJ disconnected from client \"superkate\" after 95123ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket 2mlr4pclpa5qfocraaa5 disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket bfcwe8ezzs3jaz9_aabj disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "a963c89564c6",
-      "sample": "[2026-12-15 21:21:28.361] INFO: [SocketAuthority] Socket uUb_-d7nUZzGJC1ZAAA7 disconnected from client \"poopyloopy\" after 121586ms (Reason: ping timeout)",
+      "fingerprint": "dcfb830a1042",
+      "sample": "[2026-12-16 22:48:54.129] INFO: [SocketAuthority] Socket bba8jAosa8P-m5n-AABL disconnected from client \"poopyloopy\" after 172296ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket uub_-d7nuzzgjc1zaaa7 disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket bba8jaosa8p-m5n-aabl disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
-      "container": "kapowarr",
+      "container": "radarr",
       "count": 1,
-      "fingerprint": "da64b8bdf029",
-      "sample": "\u001b[1;31:40m[05:06:34][WARNING] Metadata provider metron unavailable while resolving Heavy Metal Extreme Futurism Special: Unable to read Metron metadata",
+      "fingerprint": "44b724734c12",
+      "sample": "[Warn] AcceptableSizeSpecification: [Fear Cabin: The Last Weekend of Summer (2024)][tt24132234, 1363224] has no runtime information using median movie runtime of 110 minutes.",
       "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] metadata provider metron unavailable while resolving heavy metal extreme futurism special: unable to read metron metadata"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "152418d0e48b",
-      "sample": "\u001b[1;31:40m[05:06:45][WARNING] Metadata provider metron unavailable while resolving Stephanya: Florida's Finest: Unable to read Metron metadata",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] metadata provider metron unavailable while resolving stephanya: florida's finest: unable to read metron metadata"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "7fea128d9421",
-      "sample": "\u001b[1;31:40m[05:17:41][ERROR] Publisher automation failed for invader comics|a field guide to legendary creatures|1|2026-12-09",
-      "severity": "error",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][error] publisher automation failed for invader comics|a field guide to legendary creatures|<num>|<date>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "fe9e69153979",
-      "sample": "\u001b[1;31:40m[05:17:47][ERROR] Publisher automation failed for tidalwave productions|tribute: charles m schulz|1|2026-12-09",
-      "severity": "error",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][error] publisher automation failed for tidalwave productions|tribute: charles m schulz|<num>|<date>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "14baa25022cc",
-      "sample": "\u001b[1;31:40m[05:17:51][ERROR] Publisher automation failed for other|bounty light|5|2026-12-08",
-      "severity": "error",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][error] publisher automation failed for other|bounty light|<num>|<date>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "e9470a754eee",
-      "sample": "\u001b[1;31:40m[05:17:54][ERROR] Publisher automation failed for dc comics|finding my gcpd dad a girlfriend|1|2026-12-08",
-      "severity": "error",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][error] publisher automation failed for dc comics|finding my gcpd dad a girlfriend|<num>|<date>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "f50a69802bfd",
-      "sample": "\u001b[1;31:40m[05:18:08][ERROR] Publisher automation failed for other|i spent a night with a russian prostitute to find out if i was into girls|1|2026-12-09",
-      "severity": "error",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][error] publisher automation failed for other|i spent a night with a russian prostitute to find out if i was into girls|<num>|<date>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "efaccbc55267",
-      "sample": "\u001b[1;31:40m[05:19:29][ERROR] Publisher automation failed for tidalwave productions|the odyssey: the new dawn|8|2026-12-09",
-      "severity": "error",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][error] publisher automation failed for tidalwave productions|the odyssey: the new dawn|<num>|<date>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "ecc8049171e6",
-      "sample": "\u001b[1;31:40m[05:20:21][ERROR] Publisher automation failed for dc comics|warriors and a 'tween wonder|1|2026-12-09",
-      "severity": "error",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][error] publisher automation failed for dc comics|warriors and a 'tween wonder|<num>|<date>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "829a47d10978",
-      "sample": "\u001b[1;31:40m[05:20:58][ERROR] Publisher automation failed for antarctic press|critter high tide special|1|2026-12-16",
-      "severity": "error",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][error] publisher automation failed for antarctic press|critter high tide special|<num>|<date>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "a5197d85603e",
-      "sample": "\u001b[1;31:40m[05:21:38][ERROR] Publisher automation failed for midnight factory|prophets of doom|2|2026-12-16",
-      "severity": "error",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][error] publisher automation failed for midnight factory|prophets of doom|<num>|<date>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "8cd5a688be40",
-      "sample": "\u001b[1;31:40m[05:38:40][WARNING] Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError(\"HTTPSConnection(host='fs3.comicfiles.ru', p",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] retrying (retry(total=<num>, connect=none, read=none, redirect=none, status=none)) after connection broken by <str>: <path>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "61c3971af575",
-      "sample": "\u001b[1;31:40m[06:06:25][WARNING] Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError(\"HTTPSConnectionPool(host='archive.org', port=",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] retrying (retry(total=<num>, connect=none, read=none, redirect=none, status=none)) after connection broken by <str>: <redacted-blob>.pdf"
+      "skeleton": "[warn] acceptablesizespecification: [fear cabin: the last weekend of summer (<num>)][tt24132234, <num>] has no runtime information using median movie runtime of <num> minutes."
     }
   ],
   "quiet": [
     {
-      "baseline": 142.5,
+      "baseline": 1440.0,
+      "container": "critical-mass",
+      "count": 0,
+      "fingerprint": "82f1df2d2f65",
+      "sample": "2026-12-15 22:13:54: \u274c \ud83d\udcca Scorecard journal write failed type=prediction err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); ",
+      "severity": "error",
+      "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=prediction err=scorecard maintenance lock <path>"
+    },
+    {
+      "baseline": 137.0,
       "container": "critical-mass",
       "count": 0,
       "fingerprint": "66e5e147a739",
@@ -293,7 +113,43 @@
       "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=outcome err=scorecard maintenance lock <path>"
     },
     {
-      "baseline": 19.5,
+      "baseline": 19.0,
+      "container": "radarr",
+      "count": 0,
+      "fingerprint": "58e854eb0a46",
+      "sample": "---> System.Net.Sockets.SocketException (111): Connection refused",
+      "severity": "other",
+      "skeleton": "---> system.net.sockets.socketexception (<num>): connection refused"
+    },
+    {
+      "baseline": 19.0,
+      "container": "radarr",
+      "count": 0,
+      "fingerprint": "7cd62f8babce",
+      "sample": "[v7.0.3.10918] System.Net.Http.HttpRequestException: One or more errors occurred. (Connection refused) (192.168.7.172:8080)",
+      "severity": "error",
+      "skeleton": "[v7.<num>.<num>] system.net.http.httprequestexception: one or more errors occurred. (connection refused) (<ip>)"
+    },
+    {
+      "baseline": 19.0,
+      "container": "radarr",
+      "count": 0,
+      "fingerprint": "ad9cdf990298",
+      "sample": "---> System.AggregateException: One or more errors occurred. (Connection refused)",
+      "severity": "error",
+      "skeleton": "---> system.aggregateexception: one or more errors occurred. (connection refused)"
+    },
+    {
+      "baseline": 18.0,
+      "container": "radarr",
+      "count": 0,
+      "fingerprint": "4d229acc8094",
+      "sample": "[Warn] DownloadMonitoringService: Unable to retrieve queue and history items from QBtorrent",
+      "severity": "warn",
+      "skeleton": "[warn] downloadmonitoringservice: unable to retrieve queue and history items from qbtorrent"
+    },
+    {
+      "baseline": 18.0,
       "container": "critical-mass",
       "count": 0,
       "fingerprint": "fdc467da6935",
@@ -302,16 +158,7 @@
       "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=weights err=scorecard maintenance lock <path>"
     },
     {
-      "baseline": 19.0,
-      "container": "qbit",
-      "count": 0,
-      "fingerprint": "33efb81c8953",
-      "sample": "2026-12-15 14:13:36 AEAD Decrypt error: bad packet ID (may be a replay): [ #244113 ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings",
-      "severity": "error",
-      "skeleton": "<ts> aead decrypt error: bad packet id (may be a replay): [ #<num> ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings"
-    },
-    {
-      "baseline": 11.5,
+      "baseline": 11.0,
       "container": "requests",
       "count": 0,
       "fingerprint": "add56e5cdd71",
@@ -325,61 +172,34 @@
     "containers_scanned": 45,
     "containers_total": 45,
     "high_cardinality": [],
-    "lines_matched": 12092,
-    "lines_read": 190856,
-    "signatures_total": 267,
+    "lines_matched": 12100,
+    "lines_read": 189215,
+    "signatures_total": 159,
     "truncated": []
   },
   "spiking": [
     {
       "baseline": 0.0,
       "container": "kapowarr",
-      "count": 301,
+      "count": 173,
       "fingerprint": "5f87adda8786",
-      "sample": "\u001b[1;31:40m[05:22:27][WARNING] Unable to add indexer download; fail_reason=\"This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.\"",
+      "sample": "\u001b[1;31:40m[06:14:56][WARNING] Unable to add indexer download; fail_reason=\"This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.\"",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] unable to add indexer download; fail_reason=<str>"
     },
     {
       "baseline": 0.0,
       "container": "kapowarr",
-      "count": 286,
+      "count": 153,
       "fingerprint": "16185a7aa503",
-      "sample": "\u001b[1;31:40m[05:22:27][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
+      "sample": "\u001b[1;31:40m[06:14:56][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] failed to enqueue download: this release does not match the issue you asked for. use download anyway (next to download) to add it regardless."
     },
     {
       "baseline": 0.0,
-      "container": "kapowarr",
-      "count": 242,
-      "fingerprint": "9dfcdf588b86",
-      "sample": "Traceback (most recent call last):",
-      "severity": "error",
-      "skeleton": "traceback (most recent call last):"
-    },
-    {
-      "baseline": 0.0,
-      "container": "kapowarr",
-      "count": 168,
-      "fingerprint": "be33d366519a",
-      "sample": "--- Logging error ---",
-      "severity": "error",
-      "skeleton": "--- logging error ---"
-    },
-    {
-      "baseline": 0.0,
-      "container": "kapowarr",
-      "count": 129,
-      "fingerprint": "9c5d6305b2fd",
-      "sample": "\u001b[1;31:40m[05:06:11][WARNING] Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'RemoteDisconnected('Remote end closed connection without respon",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] retrying (retry(total=<num>, connect=none, read=none, redirect=none, status=none)) after connection broken by <str>remote end closed connection without response')': /api?mode=queue&output=json&apikey=<redacted>"
-    },
-    {
-      "baseline": 0.0,
       "container": "sonarr",
-      "count": 108,
+      "count": 114,
       "fingerprint": "39069f455224",
       "sample": "[Warn] HttpClient: HTTP Error - Res: HTTP/2.0 [GET] https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>: 510.NotExtended (1983 bytes)",
       "severity": "warn",
@@ -388,7 +208,7 @@
     {
       "baseline": 0.0,
       "container": "sonarr",
-      "count": 108,
+      "count": 114,
       "fingerprint": "55b528497e1f",
       "sample": "[v4.0.20.3014] NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
       "severity": "error",
@@ -396,26 +216,35 @@
     },
     {
       "baseline": 0.0,
+      "container": "komga",
+      "count": 66,
+      "fingerprint": "c4a56760173f",
+      "sample": "2026-12-16T07:42:47.902-08:00  WARN 1 --- [taskProcessor-3] org.apache.pdfbox.pdfparser.COSParser    : found wrong object number. expected [2] found [1]",
+      "severity": "warn",
+      "skeleton": "<ts> warn <num> --- [taskprocessor-<num>] org.apache.pdfbox.pdfparser.cosparser : found wrong object number. expected [<num>] found [<num>]"
+    },
+    {
+      "baseline": 0.0,
       "container": "sonarr",
-      "count": 36,
+      "count": 38,
       "fingerprint": "95a902660124",
-      "sample": "[Error] Sabnzbd: Downloading nzb for episode 'The.Fall.and.Rise.of.Reggie.Dinkins.S02E06.1080p.10bit.WEBRip.6CH.x265.HEVC-PSA' failed (https://prowlarr.acrocatranch.com/27/download?apikey=<REDACTED>",
+      "sample": "[Error] Sabnzbd: Downloading nzb for episode 'Attack.on.Titan.S02E01.Beast.Titan.1080p.BluRay.AV1.Dual-Audio.Opus.2.0-Cryon' failed (https://prowlarr.acrocatranch.com/27/download?apikey=<REDACTED>",
       "severity": "error",
       "skeleton": "[error] sabnzbd: downloading nzb for episode <str> failed (<url>"
     },
     {
       "baseline": 0.0,
       "container": "sonarr",
-      "count": 36,
+      "count": 38,
       "fingerprint": "c52d93b2c84c",
-      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release 'The.Fall.and.Rise.of.Reggie.Dinkins.S02E06.1080p.10bit.WEBRip.6CH.x265.HEVC-PSA' from Indexer NzbPlanet (Prowlarr) to download queue.",
+      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release 'Attack.on.Titan.S02E01.Beast.Titan.1080p.BluRay.AV1.Dual-Audio.Opus.2.0-Cryon' from Indexer NzbPlanet (Prowlarr) to download queue.",
       "severity": "warn",
       "skeleton": "[warn] processdownloaddecisions: couldn't add release <str> from indexer nzbplanet (prowlarr) to download queue."
     },
     {
       "baseline": 0.0,
       "container": "sonarr",
-      "count": 36,
+      "count": 38,
       "fingerprint": "d746d3ecb830",
       "sample": "[v4.0.20.3014] NzbDrone.Core.Exceptions.ReleaseDownloadException: Downloading nzb failed",
       "severity": "error",
@@ -424,7 +253,7 @@
     {
       "baseline": 0.0,
       "container": "sonarr",
-      "count": 36,
+      "count": 38,
       "fingerprint": "67cb04f05066",
       "sample": "---> NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
       "severity": "error",
@@ -433,153 +262,126 @@
     {
       "baseline": 6.0,
       "container": "sonarr",
-      "count": 36,
+      "count": 38,
       "fingerprint": "e75ce1720010",
       "sample": "--- End of inner exception stack trace ---",
       "severity": "error",
       "skeleton": "--- end of inner exception stack trace ---"
     },
     {
-      "baseline": 4.0,
-      "container": "critical-mass",
-      "count": 26,
-      "fingerprint": "90aa332b8fd7",
-      "sample": "2026-12-15 23:03:30: \u274c [coinbase] WebSocket error: WebSocket connection to wss://advanced-trade-ws.coinbase.com failed {\"exchange\":\"coinbase\",\"pair\":\"DOGE-USD\",\"error\":\"WebSocket connection to wss://a",
-      "severity": "error",
-      "skeleton": "<ts>: \u274c [coinbase] websocket error: websocket connection to <url> failed {<str>:<str>,<str>:<str>,<str>:<str>}"
-    },
-    {
       "baseline": 0.0,
       "container": "proxysql",
-      "count": 25,
+      "count": 37,
       "fingerprint": "9119c28722e8",
-      "sample": "2026-12-15 15:18:34 MySQL_Variables.cpp:415:validate_charset(): [WARNING] Server doesn't support collation (255) utf8mb4_0900_ai_ci. Replacing it with the configured default (33) utf8_general_ci. Clie",
+      "sample": "2026-12-16 11:47:59 MySQL_Variables.cpp:415:validate_charset(): [WARNING] Server doesn't support collation (255) utf8mb4_0900_ai_ci. Replacing it with the configured default (33) utf8_general_ci. Clie",
       "severity": "warn",
       "skeleton": "<ts> mysql_variables.cpp<ip>validate_charset(): [warning] server doesn't support collation (<num>) utf8mb4_0900_ai_ci. replacing it with the configured default (<num>) utf8_general_ci. client <ip>"
     },
     {
       "baseline": 4.0,
       "container": "subtitles",
-      "count": 24,
+      "count": 28,
       "fingerprint": "581e297308ed",
-      "sample": "2026-12-15 07:35:33,957 - root                             (1527d8b71b30) :  ERROR (utils:63) - BAZARR Error ('.bin' is not a valid video extension) trying to get video information for this file: /pc/",
+      "sample": "2026-12-16 07:35:26,567 - root                             (1527c3dfeb30) :  ERROR (utils:63) - BAZARR Error ('.bin' is not a valid video extension) trying to get video information for this file: /pc/",
       "severity": "error",
       "skeleton": "<ts> - root (<hex>) : error (utils:<num>) - bazarr error (<str> is not a valid video extension) trying to get video information for this file: <path>"
     },
     {
       "baseline": 0.0,
       "container": "kapowarr",
-      "count": 24,
-      "fingerprint": "aa4df17ab706",
-      "sample": "\u001b[1;31:40m[05:28:49][WARNING] Orphaned downloads:     e.g. /app/temp_downloads/Ultimate.Spider-Man.004._Shan-Empire_.cbz-xpost.10/Ultimate.Spider-Man.004.(Shan-Empire).cbz",
+      "count": 20,
+      "fingerprint": "02ab3be4d9ce",
+      "sample": "\u001b[1;31:40m[06:19:48][WARNING] Indexer answered HTTP 510 for a release of NZB Planet",
       "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: e.g. <path>"
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] indexer answered http <num> for a release of nzb planet"
     },
     {
       "baseline": 0.0,
       "container": "kapowarr",
       "count": 20,
-      "fingerprint": "221b19a69687",
-      "sample": "\u001b[1;31:40m[05:22:26][WARNING] Unable to extract download links from source; fail_reason=\"Webpage unavailable\"",
+      "fingerprint": "46bdf8af1a85",
+      "sample": "\u001b[1;31:40m[06:19:48][WARNING] NZB Planet is not serving downloads; not asking it for another 900s rather than once per release",
       "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] unable to extract download links from source; fail_reason=<str>"
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] nzb planet is not serving downloads; not asking it for another <num> rather than once per release"
+    },
+    {
+      "baseline": 0.0,
+      "container": "kapowarr",
+      "count": 20,
+      "fingerprint": "26fe33a01262",
+      "sample": "\u001b[1;31:40m[06:19:48][WARNING] Failed to enqueue download: The indexer could not be reached just now",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] failed to enqueue download: the indexer could not be reached just now"
     }
   ],
   "top": [
     {
       "baseline": null,
       "container": "jellyfin",
-      "count": 3852,
+      "count": 3851,
       "fingerprint": "0adacf397c67",
-      "sample": "[h264 @ 0x14b1586cf500] Error splitting the input into NAL units.",
+      "sample": "[h264 @ 0x14ad9facf500] Error splitting the input into NAL units.",
       "severity": "error",
       "skeleton": "[h264 @ <hex>] error splitting the input into nal units."
     },
     {
       "baseline": null,
       "container": "jellyfin",
-      "count": 3852,
+      "count": 3851,
       "fingerprint": "7f642122dd3d",
-      "sample": "[vist#0:0/h264 @ 0x14b1586b9480] [dec:h264 @ 0x14b15869d640] Error submitting packet to decoder: Invalid data found when processing input",
+      "sample": "[vist#0:0/h264 @ 0x14ad9fab9480] [dec:h264 @ 0x14ad9fa9d640] Error submitting packet to decoder: Invalid data found when processing input",
       "severity": "error",
       "skeleton": "[vist#<num>:<num>/h264 @ <hex>] [dec:h264 @ <hex>] error submitting packet to decoder: invalid data found when processing input"
     },
     {
       "baseline": null,
       "container": "scoopspress",
-      "count": 693,
+      "count": 1703,
       "fingerprint": "6497ddc377f6",
-      "sample": "[Tue Dec 15 07:43:37.886670 2026] [php:warn] [pid 778:tid 778] [client 34.238.112.232:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90",
+      "sample": "[Wed Dec 16 07:08:27.830057 2026] [php:warn] [pid 1514:tid 1514] [client 51.81.111.116:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90",
       "severity": "warn",
       "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>"
     },
     {
       "baseline": null,
       "container": "proxysql",
-      "count": 573,
+      "count": 583,
       "fingerprint": "a9cfc33818b3",
-      "sample": "2026-12-15 07:20:54 MySQL_Thread.cpp:5190:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:42962 , user 'kindrobot_migrate' , hostgroup 30 , connection 46046",
+      "sample": "2026-12-16 07:20:47 MySQL_Thread.cpp:5190:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:39754 , user 'kindrobot_migrate' , hostgroup 30 , connection 22105",
       "severity": "warn",
       "skeleton": "<ts> mysql_thread.cpp<ip>processallsessions_healthy0(): [warning] closing unhealthy client connection <ip> , user <str> , hostgroup <num> , connection <num>"
     },
     {
       "baseline": null,
       "container": "kapowarr",
-      "count": 301,
+      "count": 173,
       "fingerprint": "5f87adda8786",
-      "sample": "\u001b[1;31:40m[05:22:27][WARNING] Unable to add indexer download; fail_reason=\"This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.\"",
+      "sample": "\u001b[1;31:40m[06:14:56][WARNING] Unable to add indexer download; fail_reason=\"This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.\"",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] unable to add indexer download; fail_reason=<str>"
     },
     {
       "baseline": null,
       "container": "kapowarr",
-      "count": 286,
+      "count": 153,
       "fingerprint": "16185a7aa503",
-      "sample": "\u001b[1;31:40m[05:22:27][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
+      "sample": "\u001b[1;31:40m[06:14:56][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] failed to enqueue download: this release does not match the issue you asked for. use download anyway (next to download) to add it regardless."
     },
     {
       "baseline": null,
-      "container": "kapowarr",
-      "count": 242,
-      "fingerprint": "9dfcdf588b86",
-      "sample": "Traceback (most recent call last):",
-      "severity": "error",
-      "skeleton": "traceback (most recent call last):"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 168,
-      "fingerprint": "be33d366519a",
-      "sample": "--- Logging error ---",
-      "severity": "error",
-      "skeleton": "--- logging error ---"
-    },
-    {
-      "baseline": null,
       "container": "netdata",
-      "count": 145,
+      "count": 151,
       "fingerprint": "2107195e439a",
-      "sample": "2026-12-16T01:45:21.054921Z  WARN ThreadId(09) journal_registry::registry::monitor: 23: Failed to send file system event: receiver dropped (channel closed)",
+      "sample": "2026-12-17T01:41:09.761985Z  WARN ThreadId(09) journal_registry::registry::monitor: 23: Failed to send file system event: receiver dropped (channel closed)",
       "severity": "error",
       "skeleton": "<ts> warn threadid(<num>) journal_registry<ip>registry<ip>monitor: <num>: failed to send file system event: receiver dropped (channel closed)"
     },
     {
       "baseline": null,
-      "container": "kapowarr",
-      "count": 129,
-      "fingerprint": "9c5d6305b2fd",
-      "sample": "\u001b[1;31:40m[05:06:11][WARNING] Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'RemoteDisconnected('Remote end closed connection without respon",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] retrying (retry(total=<num>, connect=none, read=none, redirect=none, status=none)) after connection broken by <str>remote end closed connection without response')': /api?mode=queue&output=json&apikey=<redacted>"
-    },
-    {
-      "baseline": null,
       "container": "sonarr",
-      "count": 108,
+      "count": 114,
       "fingerprint": "39069f455224",
       "sample": "[Warn] HttpClient: HTTP Error - Res: HTTP/2.0 [GET] https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>: 510.NotExtended (1983 bytes)",
       "severity": "warn",
@@ -588,7 +390,7 @@
     {
       "baseline": null,
       "container": "sonarr",
-      "count": 108,
+      "count": 114,
       "fingerprint": "55b528497e1f",
       "sample": "[v4.0.20.3014] NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
       "severity": "error",
@@ -596,37 +398,46 @@
     },
     {
       "baseline": null,
+      "container": "requests",
+      "count": 95,
+      "fingerprint": "b0b22d3dd961",
+      "sample": "2026-12-17T12:34:19.669Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to fetch TV show details: Request failed with status code 404\",\"title\":\"Eddsworld\"}",
+      "severity": "error",
+      "skeleton": "<ts> [error][sonarr scan]: failed to process sonarr media {<str>:<str>,<str>:<str>}"
+    },
+    {
+      "baseline": null,
       "container": "netdata",
-      "count": 106,
+      "count": 94,
       "fingerprint": "24756dae8afd",
-      "sample": "time=2026-12-15T17:45:28.977-08:00 comm=spawn-unnamed source=collector level=warning tid=2649105  msg=\"SPAWN SERVER: child with pid 2649106 (request 1) exited with exit code 1: /usr/libexec/netdata/pl",
+      "sample": "time=2026-12-16T17:41:18.604-08:00 comm=spawn-unnamed source=collector level=warning tid=1479116  msg=\"SPAWN SERVER: child with pid 1479117 (request 1) exited with exit code 1: /usr/libexec/netdata/pl",
       "severity": "warn",
       "skeleton": "time=<ts> comm=spawn-unnamed source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
     },
     {
       "baseline": null,
-      "container": "netdata",
-      "count": 101,
-      "fingerprint": "8ef3774a1987",
-      "sample": "time=2026-12-15T17:46:03.329-08:00 comm=apps.plugin source=collector level=error errno=\"3, No such process\" tid=2646608  msg=\"Cannot process /host/proc/2657684/limits (command 'mariadbd-safe')\"",
-      "severity": "error",
-      "skeleton": "time=<ts> comm=apps.plugin source=collector level=error errno=<str> tid=<num> msg=\"cannot process <path>"
+      "container": "komga",
+      "count": 66,
+      "fingerprint": "c4a56760173f",
+      "sample": "2026-12-16T07:42:47.902-08:00  WARN 1 --- [taskProcessor-3] org.apache.pdfbox.pdfparser.COSParser    : found wrong object number. expected [2] found [1]",
+      "severity": "warn",
+      "skeleton": "<ts> warn <num> --- [taskprocessor-<num>] org.apache.pdfbox.pdfparser.cosparser : found wrong object number. expected [<num>] found [<num>]"
     },
     {
       "baseline": null,
-      "container": "requests",
-      "count": 97,
-      "fingerprint": "b0b22d3dd961",
-      "sample": "2026-12-16T12:34:50.190Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to get TV show using the external TVDB ID: No show returned from API for ID 332217\",\"title\"",
+      "container": "netdata",
+      "count": 63,
+      "fingerprint": "8ef3774a1987",
+      "sample": "time=2026-12-16T17:46:07.351-08:00 comm=apps.plugin source=collector level=error errno=\"3, No such process\" tid=1476450  msg=\"Cannot process /host/proc/1546827/io (command 'sed')\"",
       "severity": "error",
-      "skeleton": "<ts> [error][sonarr scan]: failed to process sonarr media {<str>:<str>,<str>:<str>}"
+      "skeleton": "time=<ts> comm=apps.plugin source=collector level=error errno=<str> tid=<num> msg=\"cannot process <path>"
     },
     {
       "baseline": null,
       "container": "jellyfin",
       "count": 55,
       "fingerprint": "88ae24b890c7",
-      "sample": "[03:03:37] [ERR] [134] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
+      "sample": "[03:02:08] [ERR] [77] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
       "severity": "error",
       "skeleton": "[<ts>] [err] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: error creating trickplay images."
     },
@@ -644,7 +455,7 @@
       "container": "jellyfin",
       "count": 55,
       "fingerprint": "1216e7532b7e",
-      "sample": "[03:03:37] [WRN] [134] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Pruning trickplay files for /personal/silas/video/vids/badfamilypov.25.06.28.the.best.stepdaughters.have.an.oral.fixa",
+      "sample": "[03:02:08] [WRN] [77] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Pruning trickplay files for /personal/silas/video/vids/badfamilypov.25.06.28.the.best.stepdaughters.have.an.oral.fixat",
       "severity": "warn",
       "skeleton": "[<ts>] [wrn] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: pruning trickplay files for <path>"
     },
@@ -653,7 +464,7 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "aa2b230dac1a",
-      "sample": "[vost#0:0/mjpeg @ 0x14f511eb8100] [enc:mjpeg @ 0x14f511e09480] Error submitting video frame to the encoder",
+      "sample": "[vost#0:0/mjpeg @ 0x1550142b8100] [enc:mjpeg @ 0x155014209480] Error submitting video frame to the encoder",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error submitting video frame to the encoder"
     },
@@ -662,7 +473,7 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "62765883ae17",
-      "sample": "[vost#0:0/mjpeg @ 0x14f511eb8100] [enc:mjpeg @ 0x14f511e09480] Error encoding a frame: Invalid argument",
+      "sample": "[vost#0:0/mjpeg @ 0x1550142b8100] [enc:mjpeg @ 0x155014209480] Error encoding a frame: Invalid argument",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error encoding a frame: invalid argument"
     },
@@ -671,7 +482,7 @@
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "baa3f4eb44ca",
-      "sample": "[vost#0:0/mjpeg @ 0x14f511eb8100] Task finished with error code: -22 (Invalid argument)",
+      "sample": "[vost#0:0/mjpeg @ 0x1550142b8100] Task finished with error code: -22 (Invalid argument)",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] task finished with error code: -<num> (invalid argument)"
     },
@@ -680,36 +491,54 @@
       "container": "netdata",
       "count": 42,
       "fingerprint": "29a758d0ae5d",
-      "sample": "time=2026-12-15T17:45:17.569-08:00 comm=tc-qos-helper.sh source=collector level=warning tid=2646741 thread=tc-qos-helper request=\"'/usr/libexec/netdata/plugins.d/tc-qos-helper.sh' '1' \" msg=\"FireQOS i",
+      "sample": "time=2026-12-16T17:41:07.083-08:00 comm=tc-qos-helper.sh source=collector level=warning tid=1476537 thread=tc-qos-helper request=\"'/usr/libexec/netdata/plugins.d/tc-qos-helper.sh' '1' \" msg=\"FireQOS i",
       "severity": "warn",
       "skeleton": "time=<ts> comm=tc-qos-helper.sh source=collector level=warning tid=<num> thread=tc-qos-helper request=\"'<path>"
     },
     {
       "baseline": null,
       "container": "sonarr",
-      "count": 36,
+      "count": 38,
       "fingerprint": "95a902660124",
-      "sample": "[Error] Sabnzbd: Downloading nzb for episode 'The.Fall.and.Rise.of.Reggie.Dinkins.S02E06.1080p.10bit.WEBRip.6CH.x265.HEVC-PSA' failed (https://prowlarr.acrocatranch.com/27/download?apikey=<REDACTED>",
+      "sample": "[Error] Sabnzbd: Downloading nzb for episode 'Attack.on.Titan.S02E01.Beast.Titan.1080p.BluRay.AV1.Dual-Audio.Opus.2.0-Cryon' failed (https://prowlarr.acrocatranch.com/27/download?apikey=<REDACTED>",
       "severity": "error",
       "skeleton": "[error] sabnzbd: downloading nzb for episode <str> failed (<url>"
     },
     {
       "baseline": null,
       "container": "sonarr",
-      "count": 36,
+      "count": 38,
       "fingerprint": "c52d93b2c84c",
-      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release 'The.Fall.and.Rise.of.Reggie.Dinkins.S02E06.1080p.10bit.WEBRip.6CH.x265.HEVC-PSA' from Indexer NzbPlanet (Prowlarr) to download queue.",
+      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release 'Attack.on.Titan.S02E01.Beast.Titan.1080p.BluRay.AV1.Dual-Audio.Opus.2.0-Cryon' from Indexer NzbPlanet (Prowlarr) to download queue.",
       "severity": "warn",
       "skeleton": "[warn] processdownloaddecisions: couldn't add release <str> from indexer nzbplanet (prowlarr) to download queue."
     },
     {
       "baseline": null,
       "container": "sonarr",
-      "count": 36,
+      "count": 38,
       "fingerprint": "d746d3ecb830",
       "sample": "[v4.0.20.3014] NzbDrone.Core.Exceptions.ReleaseDownloadException: Downloading nzb failed",
       "severity": "error",
       "skeleton": "[v4.<num>.<num>] nzbdrone.core.exceptions.releasedownloadexception: downloading nzb failed"
+    },
+    {
+      "baseline": null,
+      "container": "sonarr",
+      "count": 38,
+      "fingerprint": "67cb04f05066",
+      "sample": "---> NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
+      "severity": "error",
+      "skeleton": "---> nzbdrone.common.http.httpexception: http request failed: [<num>:notextended] [get] at [<url>"
+    },
+    {
+      "baseline": null,
+      "container": "sonarr",
+      "count": 38,
+      "fingerprint": "e75ce1720010",
+      "sample": "--- End of inner exception stack trace ---",
+      "severity": "error",
+      "skeleton": "--- end of inner exception stack trace ---"
     }
   ],
   "version": 1,
