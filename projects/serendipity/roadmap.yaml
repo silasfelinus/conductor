@@ -300,11 +300,11 @@ tasks:
 - id: t-024
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261217T1053Z-serendipity-t024-latency-6f39a1
   claimed_at: '2026-12-17T10:54:23.196Z'
-  updated: '2026-12-17T10:54:23.196Z'
+  updated: '2026-12-17T10:55:35.361Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -325,6 +325,8 @@ tasks:
     Partial implementation: Kind Robots worker/serendipity-t024-telemetry-2af9 at d83f4966c742c20f4cd938481b9847ba12e70a3f adds an authenticated telemetry-only worker operation without releasing live inference leases. Relay heartbeat sender, host diagnostic and latency evidence remain outstanding.
 
     Merged the telemetry-only endpoint (kind_robots#7322) and the separate worker heartbeat (conductor#8838) after CI passed. Live worker visibility and latency measurements on Ferngrotto remain to be verified.
+
+    Kind Robots worker/serendipity-t024-latency-6f39a1 at 35904d7eca10dfcb3d536323c5dcf571f51128f9 adds per-turn in-memory timing from submit through observed receipt, first observed claimed worker, completed text and guarded browser speech synthesis onstart. One trace ID across receipt recovery, no prompts or audio in telemetry, account/mode reset, admin-only timing display. Scoped six-file diff and regression wiring assertions authored; executable CI pending. These are browser observations, not first-token, capture-end or measured audible hardware timestamps. Host commissioning, worker error audit and cold/warm measurement remain; return ready after merge.
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery

@@ -420,7 +420,7 @@ tasks:
   - id: t-023
     milestone: m3
     title: "Fix Studio gallery inspection, complete Facet browsing and endless pagination"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-008]
@@ -438,7 +438,9 @@ tasks:
       Kind Robots commit 7108ddaefa8a77f23d1e0b4279d6c684334d4838 fixes concrete inspection-at-capacity defects: resource gallery remains browseable and removable when selection is full; disabled add states are explicit; missing focus targets fall back to search; Facet categories recover from catalog changes and revoked detail, progressive underfill checks, and explicit 50-selection guard. Contract regressions added. Live rendered acceptance still required; do not close on code alone.
 
       KR #7501 merged 84a4259f1b18798a060c65219fc0dbaeb8a7c646; latest head 477ee65e six premerge checks successful, janitor in progress. Gallery browsing/removal at capacity and revoked detail/focus recovery shipped. Remaining authenticated live device acceptance; return ready.
-    updated: '2026-12-17T10:54:00Z'
+
+      KR 7571 head 83287aef4fc3f9b27bd76f90c21e9ab31587b85c adds read-only authenticated gallery audit across four viewports, actual cursor paging, large Facet catalog browsing, keyboard inspection and selection restoration. CI and live execution pending. No production generation. Return ready until real acceptance, rapid search, retry and revocation verified.
+    updated: '2026-12-17T11:01:00Z'
     owner: worker
     claimed_by: ddstudio-t023-gallery-audit-20261217-d8a61fce
     claimed_at: '2026-12-17T10:54:00Z'
