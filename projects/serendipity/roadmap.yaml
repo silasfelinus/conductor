@@ -1146,7 +1146,7 @@ tasks:
 - id: t-057
   milestone: m16
   title: "Expose shared local video generation through Serendipity"
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1182,7 +1182,9 @@ tasks:
     Kind Robots worker/serendipity-t057-reference-0e8b3a at d4cb0ff3a5f4a077c56ae9b397704a6bb3115e16 adds the existing own-art still picker to the private workbench, reuses authorized frame loader, locks mature selection to mature output, invalidates references on account/preference change, and shares a bounded data URL validator with the server. Three-file scoped diff, regression assertions added; CI pending. This is a client-selected authorized image converted to upload bytes, not a server-side source provenance contract. Native voice, cancellation/retry and actual local render/Holodeck verification remain. Return ready after merge.
 
     Kind Robots #7577 merged 2405b1ef0fdaa86d3744dc4e50a71c84a7142b39 at 1dd481b822cee99c91e0db24c0bca3d38137d0cc; all applicable latest-head checks passed. Recent authorized artwork selection on main; server-side provenance, native commands, cancel/retry and live render remain. Return ready.
+
+    Kind Robots worker/serendipity-t057-cancel-84fc20 at 2e48f67ef8cad248db55b57917f984122500a002 adds Family/Admin JWT owner-scoped pending video cancellation with mature gate and atomic status, lease markers, attempt and payload compare-and-swap. Idempotent terminal receipt, single transport attempt, history refresh and explicit pending-only control. No running cancellation or lease release, no real jobs cancelled. Four-file diff inspected and contract assertions added; CI pending. Running worker acknowledgement, retry, server-side source provenance and live Holodeck verification remain. Return ready after merge.
   owner: worker
   claimed_by: 20261217T1847Z-serendipity-t057-cancel-84fc20
   claimed_at: '2026-12-17T18:47:08.193Z'
-  updated: '2026-12-17T18:47:08.193Z'
+  updated: '2026-12-17T18:48:16.327Z'

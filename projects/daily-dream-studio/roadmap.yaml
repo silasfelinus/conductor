@@ -493,8 +493,8 @@ tasks:
   - id: t-027
     milestone: m2
     title: "Build typed recipe chain composer and derivative preset controls"
-    status: claimed
-    updated: '2026-12-17T18:16:00Z'
+    status: review
+    updated: '2026-12-17T18:19:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -512,6 +512,8 @@ tasks:
       KR a7676a050ca6948b07907aa5fbe198e9e8ff5616 exposes explicit owner-authorized single-view advance and remaining-view cancellation using existing ledger endpoints and Pinia state. Bounded display receipt shows attached views and last observed status, no dispatch on refresh, no unsupported mesh/scene execution. Added account-switch/duplicate-click and eligibility regression cases. CI and actual rendered acceptance pending. Return ready unless live acceptance achieved.
 
       KR #7566 merged c4a9399af5dcad46205b9b7e0d7e446795bd3f12 after all six workflows passed. Explicit single-view execution and progress landed; actual rendered acceptance and full recovery integration remain.
+
+      KR #7584 head 72a32c1b55a27c4146a92b642d97460d6c589933 projects current owner-scoped view status without generation, exposes retry count and eligible recovery after refresh, distinguishes awaiting delivery, and adds regressions. CI and authenticated rendered acceptance pending. Return ready after merge.
     owner: worker
     claimed_by: ddstudio-t027-status-20261217-53b2c9d1
     claimed_at: '2026-12-17T18:16:00Z'
