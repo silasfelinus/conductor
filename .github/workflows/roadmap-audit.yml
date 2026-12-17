@@ -1,25 +1,6 @@
 name: Roadmap Audit
 
 on:
-  pull_request:
-    paths:
-      - 'CONTROL.md'
-      - 'AGENTS.md'
-      - 'project-overrides.yaml'
-      - 'projects/priority.yaml'
-      - 'projects/*/roadmap.yaml'
-      - 'projects/*/TALKBACK.md'
-      - 'scripts/audit_roadmaps.py'
-      - 'scripts/build_status.py'
-      - 'tests/test_build_status.py'
-      - 'scripts/build_agent_context.py'
-      - 'tests/test_build_agent_context.py'
-      - 'scripts/check_talkback_kaizen.py'
-      - 'scripts/check_roadmap_task_id_reuse.py'
-      - 'tests/test_check_roadmap_task_id_reuse.py'
-      - 'docs/AUDITOR-DUTIES.md'
-      - 'docs/SELF-IMPROVING-STUDIO.md'
-      - '.github/workflows/roadmap-audit.yml'
   workflow_dispatch:
   schedule:
     - cron: '23 10 * * *'

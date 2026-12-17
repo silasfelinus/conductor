@@ -2,13 +2,6 @@ name: Approved Lantern Orchard installation
 
 # Exact dated owner approval only; no credentials on pull requests.
 on:
-  pull_request:
-    paths:
-      - "projects/save-the-plumber/art/approvals/2026-12-08-lantern-orchard.json"
-      - "projects/save-the-plumber/art/LANTERN-ORCHARD-ROUND-1.yaml"
-      - "scripts/install_approved_plumber_lantern.py"
-      - "tests/test_install_approved_plumber_lantern.py"
-      - ".github/workflows/install-approved-lantern.yml"
   push:
     branches: [main]
     paths:

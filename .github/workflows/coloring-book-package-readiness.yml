@@ -1,17 +1,6 @@
 name: Coloring Book Package Readiness
 
 on:
-  pull_request:
-    paths:
-      - "projects/coloring-book/print-package.yaml"
-      - "projects/coloring-book/cover-art-jobs.yaml"
-      - "projects/coloring-book/sets/*/proposals.yaml"
-      - "projects/coloring-book/sets/*/approved/**"
-      - "projects/coloring-book/sets/*/generated/**"
-      - "scripts/coloring_book_package_status.py"
-      - "tests/test_coloring_book_package_status.py"
-      - ".gitignore"
-      - ".github/workflows/coloring-book-package-readiness.yml"
   push:
     branches: [main]
     paths:

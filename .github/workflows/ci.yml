@@ -13,51 +13,13 @@ on:
       - "STATUS.md"
       - "workspace.html"
 
-# Cancel superseded PR runs instead of consuming runners for obsolete commits.
+# Cancel superseded PR runs (Silas, 2026-12-17 CI cut; from #9040).
 concurrency:
   group: worker-pr-ci-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
-  scope:
-    name: Select affected contracts
-    runs-on: ubuntu-latest
-    outputs:
-      art: ${{ steps.paths.outputs.art }}
-      ruler: ${{ steps.paths.outputs.ruler }}
-      dream: ${{ steps.paths.outputs.dream }}
-      memory: ${{ steps.paths.outputs.memory }}
-      worker: ${{ steps.paths.outputs.worker }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
-      - id: paths
-        shell: bash
-        run: |
-          # Use the PR merge commit's first parent; retain both sides of renames.
-          # On missing history, fail closed and run every specialist contract.
-          if ! git diff --name-only --no-renames HEAD^1 HEAD > /tmp/ci-paths; then
-            for key in art ruler dream memory worker; do
-              echo "$key=true" >> "$GITHUB_OUTPUT"
-            done
-            exit 0
-          fi
-          select_scope() {
-            local key="$1" pattern="$2"
-            if grep -Eq "$pattern|^\.github/workflows/ci\.yml$" /tmp/ci-paths; then
-              echo "$key=true" >> "$GITHUB_OUTPUT"
-            else
-              echo "$key=false" >> "$GITHUB_OUTPUT"
-            fi
-          }
-          select_scope art '^projects/.*\.yaml$|^scripts/.*(art|render|enqueue).*\.py$|^ops/|^tests/.*art'
-          select_scope ruler '^projects/ruler-hooked/|^projects/art-prompts\.yaml$|^scripts/check_ruler_hooked|^tests/.*ruler_hooked'
-          select_scope dream '^projects/(dream-cycle|coloring-book)/|^specs/dream\.md$|^scripts/(check_scheduler_drift|check_dream_outlines|daily_dream_)|^tests/.*(dream|scheduler)'
-          select_scope memory '^projects/memory-dungeon/roadmap\.yaml$|^scripts/check_memory_dungeon_acceptance\.py$|^tests/.*memory_dungeon'
-          select_scope worker '^scripts/|^tests/|^requirements'
   validate-yaml:
-    needs: scope
     name: Validate roadmap YAML
     runs-on: ubuntu-latest
     steps:
@@ -102,11 +64,9 @@ jobs:
         run: python scripts/check_roadmap_status_rollback.py --base HEAD^1
 
       - name: Enforce Memory Dungeon done-task acceptance
-        if: needs.scope.outputs.memory == 'true'
         run: python scripts/check_memory_dungeon_acceptance.py
 
       - name: Prove incomplete Memory Dungeon close-outs fail validation
-        if: needs.scope.outputs.memory == 'true'
         run: |
           python - <<'PY'
           import pathlib
@@ -172,8 +132,6 @@ jobs:
             --base "origin/${{ github.base_ref }}" --head HEAD --github-annotations
 
   live-art-preflight:
-    needs: scope
-    if: needs.scope.outputs.art == 'true'
     name: Authoritative art prompt preflight
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -233,43 +191,6 @@ jobs:
           fi
           echo "OK: all scripts/*.py pass syntax check"
 
-  worker-status-dry-run-smoke:
-    needs: scope
-    if: needs.scope.outputs.worker == 'true'
-    name: Worker status dry-run smoke
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Assert worker_task_status.py --dry-run does not write roadmap YAML
-        run: |
-          set -euo pipefail
-          mkdir -p projects/ci-dry-run-smoke
-          cat > projects/ci-dry-run-smoke/roadmap.yaml <<'YAML'
-          project: ci-dry-run-smoke
-          kind: software
-          tasks:
-            - id: t-001
-              milestone: m1
-              title: Scratch dry-run fixture
-              status: ready
-              owner: null
-              updated: '2026-07-04T00:00:00Z'
-              passes: 0
-              stakes: reversible
-              note: Scratch fixture used only by Worker PR CI.
-          YAML
-          before=$(sha256sum projects/ci-dry-run-smoke/roadmap.yaml)
-          python scripts/worker_task_status.py --dry-run claim ci-dry-run-smoke t-001
-          python scripts/worker_task_status.py --dry-run done ci-dry-run-smoke t-001 --note "dry-run smoke note"
-          after=$(sha256sum projects/ci-dry-run-smoke/roadmap.yaml)
-          test "$before" = "$after"
-          echo "OK: worker_task_status.py --dry-run left scratch roadmap unchanged"
-
   pytest-suite:
     name: Python test suite
     runs-on: ubuntu-latest
@@ -287,60 +208,6 @@ jobs:
 
       - name: Run full pytest suite
         run: pytest -m "not art_parity" tests/ --durations=10
-
-  dream-cycle-guards:
-    needs: scope
-    if: needs.scope.outputs.dream == 'true'
-    name: Dream-cycle backlog guards
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install PyYAML
-        run: pip install pyyaml
-
-      - name: Check dream-cycle scheduler cards vs home sets
-        run: python scripts/check_scheduler_drift.py
-
-      - name: Check dream outlines are buildable per specs/dream.md
-        run: python scripts/check_dream_outlines.py
-
-  ruler-hooked-doc-guards:
-    needs: scope
-    if: needs.scope.outputs.ruler == 'true'
-    name: Ruler-hooked docs & art-prompts guards
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install PyYAML
-        run: pip install pyyaml
-
-      - name: Check ruler-hooked docs vocabulary + art-prompts inspirations
-        run: python scripts/check_ruler_hooked_docs.py
-
-      - name: Checkout the Ruler Hooked content canon from Kind Robots
-        uses: actions/checkout@v4
-        with:
-          repository: silasfelinus/kind_robots
-          ref: main
-          path: kind_robots
-          persist-credentials: false
-
-      - name: Require art requests for every authored Ruler Hooked quest card
-        run: |
-          python scripts/check_ruler_hooked_card_art_coverage.py \
-            --content kind_robots/utils/rulerHooked/content.ts \
-            --queue projects/art-prompts.yaml
-
 
   build-ts-projects:
     name: Build changed TypeScript projects

@@ -8,7 +8,12 @@ name: CI failure dispatch
 
 on:
   workflow_run:
-    workflows: ['**']
+    # Only the PR gate and security checks summon the fixer (Silas, 2026-12-17 CI cut).
+    workflows:
+      - 'Worker PR CI'
+      - 'Worker PR handoff template'
+      - 'Security Audit'
+      - 'CodeQL'
     types: [completed]
 
 permissions:
