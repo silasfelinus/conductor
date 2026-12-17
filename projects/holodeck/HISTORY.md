@@ -130,3 +130,27 @@ Holodeck worker/holodeck-t034-destination-a7c1e9b4 at d2ade07f7cb71fa014cd606d2e
 
 Holodeck PRs #28, #29, #47 and #53 deliver the original procedural studio, bounded deterministic practice, flat/keyboard/touch and native Quest-emulated controller input, calibrated comfort, honest mode launcher, reduced glow, pause/rest/reset/exit, and server-authorized configured destination with fail-closed teardown. #53 merged 33fbf2915a6bf19cdf975a61bf241045d574a26f; head d2ade07f7cb71fa014cd606d2e0dc972375543d5 completed bootstrap-tests, client-build/browser and GitGuardian successfully. Engineering foundation complete; actual configured host room, physical Quest comfort/frame-time and all mode/effects acceptance remain explicit integration/playtest evidence under t-035 through t-038 and t-042, not claimed here. No deployment or production configuration changed.
 <!-- note:end t-034 -->
+
+## t-035 — Deliver Cube Carnage blaster combat and wave progression
+
+<!-- note:begin t-035 -->
+Dual fictional energy blasters, flying cube enemies in varied scales and patterns (swarm, zigzag, orbit, armored, splitting, rush and ranged projectile patterns), readable attack telegraphs, waves, combos, accuracy and escalating difficulty, modular giant cube boss and satirical announcer. Seeded spawn schedules and bounded fixed-step simulation, pooling and responsive hits; capped projectile and particle counts. Distinct relaxed/endurance and competitive rulesets, adjustable target reach, seated/standing alternatives, optional dodges, no forced locomotion or extreme reach. Cartoon cubic fragments and adjustable stylized splatter, no realistic gore. Local feedback, pause/resume, restart, score summary and synthetic controller/desktop tests.
+
+Holodeck worker/holodeck-t035-waves-4f8a2cd1 at 3fad081fe385392285701488003e8ec835be6aef adds pure versioned fixed-tick seeded five-wave simulation, eight enemy patterns, armor, splitting, boss, bounded enemy positions/count/session, hit cooldown, combos, score and escape accounting. Unit tests cover repeatable runs, bounds, pause, invalid hits and expiry. No playable combat client, ranged projectile attacks or verified ranks yet. Return ready after green merge for pooled mesh/controller integration and effects. CI pending; no deployment.
+
+Owner requests early draft PRs and independent work during CI. PR holodeck#58 extended at f0507ad2fd0734abde88c6260dedb16b28b27735 with playable unranked mode, bounded pooled meshes, shared input rays, difficulty, score/wave/streak and safe pause/reset, browser assertions. Draft converted ready after scoped diff inspection. Latest-head CI pending. Remaining projectile attacks, optional dodge targets, effects, handheld visuals and physical evidence; return ready after green merge. No deployment.
+
+Holodeck PR #58 merged cc06b79f50750e80831232b2e918faebd9ef4621; all three latest-head checks passed. Partial implementation; remaining integration and acceptance remain open. No deployment or physical headset evidence claimed.
+
+Existing draft Holodeck #63 updated to 23216cfed79e3c2399b7beb3c1f871df19222a8c by merging current main and integrating the fixed 64-mesh cosmetic particle pool, seeded kill bursts, bounded expiry, reduced effects, pause/reset/exit cleanup and actual enemy XR target telemetry. Scoped five-file diff inspected. Earlier pure effects checks green; integrated head CI pending. Return ready after merge for projectile attacks, dodge options, handheld blaster visuals and remaining acceptance; no deployment or physical headset evidence.
+
+Holodeck PR #63 merged 662ec90e54b69d5d09810da3c5bba922a2dbc838 at exact head 23216cfed79e3c2399b7beb3c1f871df19222a8c after all three checks passed. Bounded cosmetic voxel splatter and target telemetry; projectile integration and physical tests remain. No deployment. Return ready for remaining acceptance.
+
+Holodeck #69 at f5e05c31b49df4d076952700ebaf77a49344711b merges current main and delivers playable deterministic ranged projectiles, bounded 12-mesh pool, shared input ray intercepts and cooldown/score, stationary expiration, summaries, pause/reset/exit and tests. Pure initial head green; integrated head CI pending. Return ready after green merge for visible blasters, optional movement targets, modular boss and remaining acceptance. No deployment or physical headset evidence.
+
+Holodeck PR #69 merged e227951b32b4dd8bb01a3f1b95b25f591bd509fc at exact head f5e05c31b49df4d076952700ebaf77a49344711b after all three checks passed. Playable deterministic ranged intercepts landed; remaining boss, blaster and playtest scope stays open. No deployment. Return ready for remaining acceptance.
+
+Holodeck #78 exact head 47dec95859b454dc5737718f0ceb8eb3be8b77ea passed all three checks and scoped diff inspection; boss armor, dual energy emitters, optional small standing movement with stationary alternative, and competitive practice ruleset complete remaining engineering slice. Promote after verified review. Full physical headset/performance evidence remains t-038; ranked authority t-036. No deployment.
+
+Holodeck #78 merged 4dd1af4c5e52dc0e726da9267ff2fbca572a970f at exact head 47dec95859b454dc5737718f0ceb8eb3be8b77ea, all three checks passed and canonical review confirms remaining engineering acceptance. Boss armor, dual emitters, optional movement, stationary alternatives and competitive practice landed; physical comfort/performance tracked in t-038 and ranked authority t-036. No deployment.
+<!-- note:end t-035 -->
