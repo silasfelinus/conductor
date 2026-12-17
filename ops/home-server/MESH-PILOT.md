@@ -30,3 +30,17 @@ media mesh-3d, schemaVersion 1, profile mv-turbo, referenceArtImageId 290125,
 seed 93723. Do not enqueue during preflight. Verify actual attempt, prompt,
 staging, Blender, private delivery and server DONE receipts; catalog and room
 placement are separate acceptance. No geometry or credentials in Git.
+
+
+## Bounded pilot CLI
+
+From Conductor, `python scripts/holodeck_mesh_pilot.py` prints the exact
+request without networking or credentials. Once the local and server readiness
+gates above pass, `python scripts/holodeck_mesh_pilot.py --submit` submits just
+this one request via the existing API using the already configured KR_API_TOKEN.
+A lost response is reconciled by rerunning the same command (same request key),
+not inventing a new key or claim. `--status JOB_ID` inspects only this exact
+pilot and checks for the expected server delivery receipt on DONE. No token,
+raw server body or private path is printed. This does not enable flags, restart
+services, approve the catalog or prove a physical playtest. The CLI uses the
+current Kind Robots HTTPS origin; no redirect forwarding.
