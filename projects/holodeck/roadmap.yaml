@@ -1330,8 +1330,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: ready
-    updated: '2026-12-17T20:21:41Z'
+    status: claimed
+    updated: '2026-12-17T20:36:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1357,6 +1357,9 @@ tasks:
       Holodeck worker/holodeck-t069-avatar-transport-f5d8291c at 1c56cbaf3ec806b4aa1a4df056723a161d8f5902 adds session-bound private avatar client transport to RoomConnection with CAS load/save/reset, single in-flight operation, explicit conflict and unknown-write outcomes, disconnect/reconnect invalidation and no automatic retry. Four-file scoped compare verified; added deterministic tests for stale and malformed writes and late cross-session responses; CI pending. Partial t-069: real wardrobe, rig, style preferences and editor remain. No production mutation or deployment.
 
       PR #139 merged fc28309dd5876b6af0c79120bf18c1c69fbbce94 at 1c56cbaf3ec806b4aa1a4df056723a161d8f5902. All three checks passed, workflow 50141263623. Private avatar client transport landed. Partial t-069: approved mesh wardrobe, body rigs, style preferences and editor remain. No production writes or deployment.
+    owner: worker
+    claimed_by: 20261217T203600Z-holodeck-t069-avatar-draft-c8a70b3e
+    claimed_at: '2026-12-17T20:36:00Z'
 
   - id: t-070
     milestone: m3
