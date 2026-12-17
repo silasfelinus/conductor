@@ -150,3 +150,41 @@ def test_mesh_recovery_turn_precedes_claim(relay, monkeypatch):
     events = drive(relay, monkeypatch, [{"id": 7}], ticks=1)
     assert calls
     assert not any(event[0] in ("claim", "process") for event in events)
+
+
+def test_fresh_mesh_claim_routes_only_to_durable_reservation(relay, monkeypatch):
+    import relay_mesh_recovery
+    from gpu_lease import GpuLease
+
+    monkeypatch.setenv("KR_MESH_RECOVERY_ENABLED", "1")
+    monkeypatch.setattr(relay, "build_text_scheduler", lambda: None)
+    observed = []
+    job = {"id": 12, "attempts": 2, "payload": {"media": "mesh-3d"}}
+
+    def reserve(claim, lease):
+        assert lease.held and claim == job
+        lease.reserve_mesh("artjob-12-attempt-2")
+        observed.append("reserved")
+
+    def recover(lease):
+        if lease.mesh_reservation() is not None:
+            observed.append("recovery")
+            raise KeyboardInterrupt()
+        return False
+
+    monkeypatch.setattr(relay_mesh_recovery, "build_mesh_recovery",
+                        lambda **kw: SimpleNamespace(admission_enabled=True,
+                                                     reserve_claim=reserve, recover=recover))
+
+    def claim_job(*, mesh_capable=False):
+        assert mesh_capable is True
+        observed.append("claim")
+        return job
+
+    monkeypatch.setattr(relay, "claim_job", claim_job)
+    monkeypatch.setattr(relay, "process", lambda _: pytest.fail("generic image dispatch"))
+    monkeypatch.setattr(relay, "complete_job", lambda *a, **kw: pytest.fail("generic completion"))
+    with pytest.raises(KeyboardInterrupt):
+        relay.main()
+    assert observed == ["claim", "reserved", "recovery"]
+    assert GpuLease(f"{relay.AGENT_ID} relay").mesh_reservation()["attemptId"] == "artjob-12-attempt-2"
