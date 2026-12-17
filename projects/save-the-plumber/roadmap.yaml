@@ -1600,7 +1600,7 @@ tasks:
   - id: t-080
     milestone: m6
     title: "Gen-2 7-castle: Market Clock Spire"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1615,7 +1615,9 @@ tasks:
       KR 07458caa adds Hands Move at the existing 7-4 clock face: two differently paced rotating hand-tip decks, an ordinary-input tap and boarding route to a high Pearl, and platform removal on Pearl or death. Preserve existing pendulum Gear, normal route and boss. Localized real-input regression covers activation, riding, height and Pearl, plus no-hand and death cleanup witnesses. Scoped three-file diff; connector-only, no local execution. Maker and TypeScript CI pending. Partial: phase-three boss, connected pacing and art/device acceptance remain; return ready after green merge.
 
       KR #7553 merged 10e3a6519d3aa3d18eecc87c314f15dc2c2dc961 from exact head 37b0fe8da852eb2e19538cff1aed7cc48a3f6b45; all 16 checks completed success or skipped. Maker log confirms Hands Move minute hand to Pearl in 3.28s without deaths; ordinary-jump and death cleanup witnesses pass. Partial: three-phase boss, connected pacing, art and device acceptance remain. Return ready.
-    updated: '2026-12-17T08:58:53.257Z'
+
+      KR b87a2f51 preserves first canopy dive, adds overhead telegraphed rain volleys with recover window in phase two and faster bounded bell cage dives in phase three. Phase-specific HUD cues and pilot response; isolated real-input arena witness enters through gate, defeats all three phases and clears with no deaths. Scoped two-file diff; CI pending, no local execution. Partial: full connected timing, reviewed original art delivery and device acceptance remain. Return ready after green merge.
+    updated: '2026-12-17T09:01:08.711Z'
     owner: worker
     claimed_by: 20261217-plumber-t080-dragon-8bc17f
     claimed_at: '2026-12-17T08:58:53.257Z'

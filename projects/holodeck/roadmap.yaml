@@ -361,7 +361,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T085900Z-holodeck-t013-admission-4cb8e1
     claimed_at: '2026-12-17T08:59:00Z'
@@ -426,7 +426,9 @@ tasks:
       Conductor worker/holodeck-t013-relay-ack-9f3a21 at cfa15380 adds opt-in exact mesh completion digest transport, same-attempt terminal receipt replay after lost response, verified local delivery readback and GPU reservation release only after acknowledged DONE. Two synthetic regression tests including real local GPU lease marker. No fresh admission, deployment, production enablement or real host/API execution; CI pending. Return ready after green merge for bounded fresh admission and Mushroom Throne pilot.
 
       Conductor #9005 merged 0ae44f52 at cfa15380; all 21 check runs completed successfully including Python, CodeQL and handoff. Reviewer reported 374 focused tests passing. Opt-in terminal acknowledgement and crash-safe GPU reservation release are on main. Remaining bounded fresh admission and live Mushroom Throne pilot, no real GPU/API or production enablement verified.
-    updated: '2026-12-17T08:59:00Z'
+
+      Conductor worker/holodeck-t013-admission-4cb8e1 at fcd42bf9 adds explicit KR_MESH_ADMISSION_ENABLED opt-in requiring configured Blender validator, private delivery, completion and recovery; existing claim API advertises mesh v1 only then, persists exact claimed attempt under the ordinary GPU lease, routes subsequent turn through existing recovery rather than image dispatch. Lost claim response before reservation cannot start a prompt; existing server held-mesh recovery returns same claim on next capable poll. Three regression tests; CI pending, no host/API, production enablement or actual generation. Return ready after green merge for host preflight and live Mushroom Throne proof.
+    updated: '2026-12-17T09:03:00Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
@@ -600,10 +602,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: review
-    owner: worker
-    claimed_by: 20261217T083820Z-holodeck-media-5c7b92e1
-    claimed_at: '2026-12-17T08:38:20Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -643,7 +642,9 @@ tasks:
       Holodeck PR #86 merged 83a808aeb24530e1f6584e4705d47b0888cf22fa at exact head da5239960f3505944e4fdcdecbad8f1f09ef80e2 after all three checks passed. Native tablet folder/artist/album browsing landed; playlists and remaining formats/physical verification remain. No deployment. Return ready for remaining acceptance.
 
       Holodeck worker/holodeck-t027-playlist-store-5c7b92e1 at 0b6156e1a01b1d52abe002d1eeb58652d44995a4 adds account-scoped revisioned named playlist GET/POST on the existing HTTPS private media service, atomic persisted snapshots under the existing trusted room root (single owning process), bounded opaque audio references and catalog authorization at every read/write. Synthetic account isolation, restart, CAS, malformed input and revoked-reference tests. Scoped five-file diff inspected; CI pending. No DB migration, second catalog, actual media scan or deployment. UI save/load, authorized track-label resolution, HTTPS end-to-end tests, other formats, headset text entry and shared spatial audio remain. Return ready after green merge.
-    updated: '2026-12-17T08:41:00Z'
+
+      Holodeck PR #98 merged 218d09d630488120b7682e87aeec865503caae12; exact head 0b6156e1a01b1d52abe002d1eeb58652d44995a4 passed all three checks and scoped five-file review. Account-scoped private playlist persistence and authorization landed. UI save/load, authorized label resolution, HTTPS integration tests, spatial audio and remaining acceptance stay open. No deployment or live media access.
+    updated: '2026-12-17T08:45:00Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
@@ -765,11 +766,11 @@ tasks:
   - id: t-036
     milestone: m8
     title: "Implement Splatter Sprint time attack and verified leaderboards"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T084300Z-holodeck-t036-9ad7c214
     claimed_at: '2026-12-17T08:43:00Z'
-    updated: '2026-12-17T08:43:00Z'
+    updated: '2026-12-17T08:45:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034, t-035]
@@ -789,6 +790,8 @@ tasks:
       Holodeck #92 head d225c92f4f189dd388da1d2fd5ad35c2b955014c implements opt-in private server issuance, scoped room transport, arena-local keyboard/pointer/XR ray capture and shared deterministic hit geometry, bounded receipt parsing, server replay comparison, interruption downgrade and offline practice; unit and browser tests. Scoped eight-file diff inspected; fresh CI pending. Return ready for durable personal bests, authorized opt-in leaderboard and remaining acceptance. No ranked persistence, deployment or physical evidence.
 
       Holodeck PR #92 merged 5fd730b417b152306537c30c2f185dee09693159; final head a11976199854906dbd003243704dd314b2d322a7 passed all three checks and scoped eight-file review. Native private Sprint client replay receipts landed. Durable personal bests, opt-in leaderboard and remaining acceptance stay open. No deployment or physical evidence.
+
+      Holodeck #96 exact head 8ebbb346739e1f2ea0fe97aef169c7c3c9ac7882 merges current main and integrates durable private personal bests into authenticated replay submission and account-scoped read route, with client best display and restart/concurrency/corruption/HTTP tests. Initial adapter green; scoped integrated eight-file diff inspected, fresh CI pending. Return ready for explicit opt-in private leaderboard and remaining ranked/session lifecycle acceptance. No live data, deployment or physical evidence.
   - id: t-037
     milestone: m8
     title: "Deliver Beat Breaker rhythm workouts from authorized local songs"
@@ -899,10 +902,7 @@ tasks:
   - id: t-044
     milestone: m9
     title: "Audit active Kind Robots surfaces and map spatial destinations"
-    status: review
-    owner: worker
-    claimed_by: 20261217-holodeck-universe-t044-b714dc32
-    claimed_at: '2026-12-17T07:12:20.551Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -934,7 +934,9 @@ tasks:
       Kind Robots PR #7546 merged at 720a8bf2ec2eaa1ed7ec3385f2075ed66ebaea5e; final head 6f6e916ab11e4756e1df7247e0cfe9c7f3900fb7 passed seven workflows including all contract shards and branch janitor. All 50 previously reported static review keys classified; actual authenticated capture and Project reconciliation still required. No live acceptance claimed.
 
       Kind Robots worker/holodeck-t044-universe-b714dc32 at dfbd98a9a356da27014e83c24f8fe5a0b91ea1ba requires authenticated administrator JWT receipts for every Project inventory page, rejects anonymous fallback and inconsistent/malformed page data, uses stable ID ordering and private no-store requests, and avoids shared-store side effects. Source fixtures cover missing/wrong receipts, maturity denial, duplicate rows and pagination boundaries. Five-file scoped diff inspected; CI pending. Static source coverage already verified 175 paths, 10 dynamic patterns, zero review rows in #7546. Actual authenticated capture remains unavailable; return ready after merge.
-    updated: '2026-12-17T07:13:22.910Z'
+
+      Kind Robots PR #7554 merged at c8acc147afb7f561c24d4ec6abc2caf41b95fedd; latest head 89c6d8b08d5ea5457a4fff9853a864bcbc61d1f6 passed nine implementation workflows including all contract tests, TypeScript and visibility. Branch janitor 50015370000 queued at inspection. Strict signed-in administrator Project receipts landed. Source coverage remains 175 paths, 10 patterns, zero static review rows at #7546. Live authenticated capture and actual Project placement reconciliation remain unverified; no deployment claimed.
+    updated: '2026-12-17T09:00:24.349Z'
 
   - id: t-045
     milestone: m9
@@ -1129,7 +1131,7 @@ tasks:
   - id: t-064
     milestone: m5
     title: "Define versioned spatial manifestation and semantic anchor contract"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -1156,10 +1158,9 @@ tasks:
       Holodeck PR #88 merged d4f86017ef3f13c89d03c1ceced0ef4136c39168 at exact head adc0200d39538843b33205bee4e864ad44055249 after all three checks passed. Saved layout discovery and schematic preview landed including reviewer layout fix and merge with current main. Live switching remains. No deployment. Return ready for remaining acceptance.
 
       Holodeck worker/holodeck-t064-instance-c31f7b2e at 298e2d8e426f62900376c81a8791482066a8262b adds server-internal in-memory atomic layout binding and arrival roster replacement using existing transition preparation, full target permission checks, readiness and generation CAS. Private moves isolate one actor, shared moves commit all members, concurrent membership/transition races fail closed. Four synthetic regression tests; three-file scope verified, CI pending. Not wired to live sockets or durable instance storage; room serializer, instance-scoped routing, geometry reservation, duplicate socket policy and physical verification remain. No deployment. Return ready after green merge.
-    owner: worker
-    claimed_by: 20261217T083700Z-holodeck-t064-instance-c31f7b2e
-    claimed_at: '2026-12-17T08:37:00Z'
-    updated: '2026-12-17T08:40:17Z'
+
+      Holodeck PR #97 merged 86b63a6bedb8101c20290880b3e95db4ce592ef4 at exact head 298e2d8e426f62900376c81a8791482066a8262b after all three checks passed. Atomic instance roster helper landed; routing, durable bindings, mesh reservation and physical acceptance remain. No deployment.
+    updated: '2026-12-17T08:59:35Z'
 
   - id: t-065
     milestone: m4
