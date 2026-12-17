@@ -1,0 +1,32 @@
+# Mesh pilot: host readiness, not activation
+
+Run relay_mesh_preflight.py from the existing relay service environment on
+Ferngrotto before enabling mesh admission. It uses the configured roots and
+actual local Blender/Comfy installation, but constructs proposed opt-in
+configuration in memory only. No real token needed or printed; no claim,
+prompt, API mutation, PM2 restart, GPU lease acquisition or file creation.
+
+Required existing configuration: KR_HOLODECK_CHECKOUT, KR_MESH_INPUT_ROOT,
+KR_MESH_OUTPUT_ROOT, KR_MESH_JOURNAL_ROOT, KR_MESH_STAGING_ROOT,
+KR_MESH_PRIVATE_DELIVERY_ROOT, KR_MESH_BLENDER_EXECUTABLE, COMFY_URL and
+KR_GPU_LEASE_FILE (same as existing relay when customized).
+A successful host report checks graph schema and registered mv-turbo
+checkpoint using a synthetic reference name, Blender version, configured
+roots and absence of a durable reservation. It does not establish available
+VRAM, actual generation, private storage write/readback, ACLs, API credentials,
+server deployment or server-side mount equivalence. Check those separately.
+
+The server needs the same logical private delivery root mounted at its own
+absolute path; not the Windows path. Verify exclusive write/link/readback and
+actual service identity permissions before enabling. Keep server
+KR_MESH3D_QUEUE_ENABLED and KR_MESH3D_COMPLETION_ENABLED disabled until
+deployment and configuration are explicitly authorized. Relay flags are
+KR_MESH_RECOVERY_ENABLED=1, KR_MESH_COMPLETION_ENABLED=1 and
+KR_MESH_ADMISSION_ENABLED=1; leave them off during this probe.
+
+Pilot request after the actual gates pass: use existing authenticated
+mesh-enqueue endpoint with stable requestKey holodeck:pilot:mushroom-throne:v1,
+media mesh-3d, schemaVersion 1, profile mv-turbo, referenceArtImageId 290125,
+seed 93723. Do not enqueue during preflight. Verify actual attempt, prompt,
+staging, Blender, private delivery and server DONE receipts; catalog and room
+placement are separate acceptance. No geometry or credentials in Git.
