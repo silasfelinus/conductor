@@ -102,6 +102,15 @@ class MeshBridgeTests(unittest.TestCase):
         self.assertIn("reference-not-listed", message)
         self.assertNotIn("private path", message)
 
+    def test_reference_timeout_category_preserved(self):
+        run = mock.Mock(return_value=subprocess.CompletedProcess(
+            [], 1, "", "private detail\nMESH_ERROR:reference-timeout\n"
+        ))
+        with self.assertRaises(mesh.MeshReconciliationRequired) as caught:
+            self.bridge(run).invoke("submit", JOB, self.reference, lease_held=True)
+        self.assertIn("category=reference-timeout", str(caught.exception))
+        self.assertNotIn("private detail", str(caught.exception))
+
     def test_untrusted_job_paths_and_ambiguous_execution_fail_closed(self):
         bridge = self.bridge(self.fake_run)
         with self.assertRaises(ValueError):
