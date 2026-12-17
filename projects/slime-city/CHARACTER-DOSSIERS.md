@@ -29,6 +29,16 @@ replace. Silas chose to repaint all 201 on 2026-12-12, so it is queued
 with `auto_submit: true`. Keepers still need wiring into kind_robots
 `utils/slimeCity/artManifest.ts`.
 
+## Round 2: the 32 redo cells
+
+Silas, 2026-12-17 PT: "Re-render the 32". Round 1 review judged 32 repaints
+redo (childlike faces, lettered props, or the wrong concept). Their dossier
+looks and scenes in kind_robots were rewritten so faces read adult and props
+carry no lettering, and `art/CHARACTER-DOSSIERS-ROUND-2.yaml` re-renders those
+32 cells with new seeds. The review sheets read both ledgers and skip renders
+by asset and ArtImage id, so the round 2 images show up even though round 1
+already judged the same slots.
+
 ## For the World explorer backfill
 
 These dossiers are the write-ups to use when Slime City characters become Kind
