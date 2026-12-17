@@ -300,11 +300,8 @@ tasks:
 - id: t-024
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
-  status: review
-  owner: worker
-  claimed_by: 20261217T1053Z-serendipity-t024-latency-6f39a1
-  claimed_at: '2026-12-17T10:54:23.196Z'
-  updated: '2026-12-17T10:55:35.361Z'
+  status: ready
+  updated: '2026-12-17T11:45:54.313Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -327,6 +324,8 @@ tasks:
     Merged the telemetry-only endpoint (kind_robots#7322) and the separate worker heartbeat (conductor#8838) after CI passed. Live worker visibility and latency measurements on Ferngrotto remain to be verified.
 
     Kind Robots worker/serendipity-t024-latency-6f39a1 at 35904d7eca10dfcb3d536323c5dcf571f51128f9 adds per-turn in-memory timing from submit through observed receipt, first observed claimed worker, completed text and guarded browser speech synthesis onstart. One trace ID across receipt recovery, no prompts or audio in telemetry, account/mode reset, admin-only timing display. Scoped six-file diff and regression wiring assertions authored; executable CI pending. These are browser observations, not first-token, capture-end or measured audible hardware timestamps. Host commissioning, worker error audit and cold/warm measurement remain; return ready after merge.
+
+    Kind Robots #7569 merged 3962c7e03ed113b2e78ecfb6851efb40ee09fe94 at a40cae6ec85e9c59d004ba8dcc5be70ed739b34d; all 12 applicable checks passed, formatting autofix skipped. Browser latency instrumentation on main. Host error audit, first token, actual audible sample and cold/warm measurements remain. Return ready.
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
@@ -1146,7 +1145,7 @@ tasks:
 - id: t-057
   milestone: m16
   title: "Expose shared local video generation through Serendipity"
-  status: ready
+  status: review
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1178,4 +1177,9 @@ tasks:
     Kind Robots worker/serendipity-t057-reload-4e839c at f3e02ba92eea45994e2ef6b1cb06675b677d59e8 persists only account-keyed opaque pending render receipts in tab sessionStorage before submitting either generator. Restore on reload and account switch, exact-key cleanup, no private prompts or source bytes stored, fail closed if storage unavailable, no extra enqueue or new authority. Three-file scoped diff, regression assertions added; full executable CI pending. Tab-close/cross-device and atomic concurrent-server deduplication are not guaranteed. Live generation, native voice and Holodeck integration remain; return ready after merge.
 
     Kind Robots #7568 merged 839be0e414e10885b6a5cb425fd1a80428be4569 at 0550a787c45dfb4f66710ed9a512d8dbd404731c; all applicable checks passed. Tab reload receipt recovery on main; native voice, additional controls and live generation/Holodeck verification remain. Return ready.
-  updated: '2026-12-17T11:09:00.233Z'
+
+    Kind Robots worker/serendipity-t057-reference-0e8b3a at d4cb0ff3a5f4a077c56ae9b397704a6bb3115e16 adds the existing own-art still picker to the private workbench, reuses authorized frame loader, locks mature selection to mature output, invalidates references on account/preference change, and shares a bounded data URL validator with the server. Three-file scoped diff, regression assertions added; CI pending. This is a client-selected authorized image converted to upload bytes, not a server-side source provenance contract. Native voice, cancellation/retry and actual local render/Holodeck verification remain. Return ready after merge.
+  updated: '2026-12-17T11:48:23.406Z'
+  owner: worker
+  claimed_by: 20261217T1146Z-serendipity-t057-reference-0e8b3a
+  claimed_at: '2026-12-17T11:46:53.328Z'

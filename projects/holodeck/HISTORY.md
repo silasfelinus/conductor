@@ -154,3 +154,35 @@ Holodeck #78 exact head 47dec95859b454dc5737718f0ceb8eb3be8b77ea passed all thre
 
 Holodeck #78 merged 4dd1af4c5e52dc0e726da9267ff2fbca572a970f at exact head 47dec95859b454dc5737718f0ceb8eb3be8b77ea, all three checks passed and canonical review confirms remaining engineering acceptance. Boss armor, dual emitters, optional movement, stationary alternatives and competitive practice landed; physical comfort/performance tracked in t-038 and ranked authority t-036. No deployment.
 <!-- note:end t-035 -->
+
+## t-036 — Implement Splatter Sprint time attack and verified leaderboards
+
+<!-- note:begin t-036 -->
+Seeded replayable fixed-duration or course-clear challenges, timer, accuracy, combo and completion scoring, personal bests and ranked leaderboard by challenge seed, duration, ruleset version, difficulty, device/input mode and assists. Server-issued run identity, bounded input/event receipt, authoritative timing and deterministic validation/replay, reject forged, duplicate, impossible or stale submissions, no claim of cheat-proof VR tracking. Use existing Kind Robots authenticated persistence or a reviewed adapter with stable user identity; no second account system, no client-only trusted scores. Practice/modded runs remain unranked, leaderboard opt-in within authorized users, no public data publication. Version rules and test tie-breaking, retries, authorization, score tampering, network loss and replay parity.
+
+Holodeck #85 head a2710bb32e96214e3e4811530f2a424e2a69f825 implements playable unranked deterministic 30/60/90-second Sprint, three difficulties, fixed ticks, cooldown, combo/accuracy/score, desktop and native XR shared input, pause/reset, unit and browser input tests. Scoped six-file diff inspected; CI pending. Return ready after green merge for server-issued runs, ray receipt replay, authenticated leaderboard and personal bests. No deployment or physical evidence.
+
+Holodeck PR #85 merged 1d347c373c793722fff8c147dffdefb06e08ee98 at exact head a2710bb32e96214e3e4811530f2a424e2a69f825 after all three checks passed. Playable unranked timed Sprint landed; authoritative replay and leaderboard remain. No deployment. Return ready for remaining acceptance.
+
+Holodeck #89 head 69be6dd64ebbae0051e75064728d8f5255d63cab implements bounded ephemeral server-issued runs, current human identity and authorized room revision, monotonic timing/expiry, idempotent identical submissions, shared deterministic geometry and score replay, unit and HTTP authorization tests. Scoped six-file diff inspected; CI pending. Return ready after green merge for native/desktop receipt capture, durable personal bests and authorized opt-in rankings. Explicitly unranked; scripted rays possible, no deployment or physical evidence.
+
+PR #89 bootstrap-tests initially failed on Node 24 strip-only TypeScript parameter property in SprintRuns. Replaced with explicit readonly clock field and constructor assignment at 344c48f5310f6a79dc4a1194b48d5bcb4cb85369. Fresh checks required; no green claim for this head. Return ready after merge for client receipts and persistence.
+
+Holodeck #89 squash merged 6220909b1b08d38c86fc4be900d4eb8b4cf32eb4 from exact head 344c48f5310f6a79dc4a1194b48d5bcb4cb85369 after all three latest-head checks passed. Private authenticated ephemeral Sprint issuance and replay foundation delivered, explicitly unranked. Native client receipts, durable personal bests, opt-in leaderboard and physical device evidence remain. Partial, return ready.
+
+Holodeck #92 head d225c92f4f189dd388da1d2fd5ad35c2b955014c implements opt-in private server issuance, scoped room transport, arena-local keyboard/pointer/XR ray capture and shared deterministic hit geometry, bounded receipt parsing, server replay comparison, interruption downgrade and offline practice; unit and browser tests. Scoped eight-file diff inspected; fresh CI pending. Return ready for durable personal bests, authorized opt-in leaderboard and remaining acceptance. No ranked persistence, deployment or physical evidence.
+
+Holodeck PR #92 merged 5fd730b417b152306537c30c2f185dee09693159; final head a11976199854906dbd003243704dd314b2d322a7 passed all three checks and scoped eight-file review. Native private Sprint client replay receipts landed. Durable personal bests, opt-in leaderboard and remaining acceptance stay open. No deployment or physical evidence.
+
+Holodeck #96 exact head 8ebbb346739e1f2ea0fe97aef169c7c3c9ac7882 merges current main and integrates durable private personal bests into authenticated replay submission and account-scoped read route, with client best display and restart/concurrency/corruption/HTTP tests. Initial adapter green; scoped integrated eight-file diff inspected, fresh CI pending. Return ready for explicit opt-in private leaderboard and remaining ranked/session lifecycle acceptance. No live data, deployment or physical evidence.
+
+Holodeck #96 merged 937ee73bd377a401a99f361ff9657a459a1955ce from exact head 8ebbb346739e1f2ea0fe97aef169c7c3c9ac7882 after all three checks passed. Authenticated durable personal bests and private read/display landed. Return ready for opt-in private leaderboards and lifecycle acceptance. No deployment or physical evidence.
+
+Holodeck #102 head 45bdfaaa2d84e293888845c46460ca21484c364f integrates authenticated private room ranking, explicit run-bound consent, durable per-challenge withdrawal epoch, anonymous rows and deterministic ties, unfinished run cancellation and client controls. Initial storage draft all checks passed; integrated eleven-file scope inspected; fresh CI pending. No deployment, public sharing, physical or live data evidence. Return ready for final lifecycle and client acceptance after green merge.
+
+Holodeck #102 squash merged f303821643a24adbf14176abd8f05ec119876544 from exact head a545dd088f316011b0d8ae3d3639f39eed3e69b0 after bootstrap-tests, client-build and GitGuardian all completed successfully. Private opt-in standings, withdrawal and cancellation landed. Return ready for completed client receipt acceptance and timing/retry audit. No physical or deployment evidence.
+
+Holodeck #119 draft head 64b58e541ef7767d6dd6fd96095a425ee8a160f9 adds completed 30-second ranked Sprint through synthetic HTTPS browser fixture, checks replay, personal best, standings and withdrawal. Corrected paused-run reset before issuance. CI pending. No physical or production evidence.
+
+Holodeck #119 squash merged 7031cb2e81c1b2087d8675f71706c37d52a29b86 from exact head 64b58e541ef7767d6dd6fd96095a425ee8a160f9 after all three checks passed; client-build log confirms browser smoke execution. Completed synthetic HTTPS ranked challenge, replay, private best, standings and withdrawal acceptance. Prior unit/HTTP tests cover tampering, expiry, retry and authorization. Physical headset and performance evidence remain t-038; no cheat-proof tracking claim or deployment.
+<!-- note:end t-036 -->
