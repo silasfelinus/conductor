@@ -429,32 +429,19 @@ tasks:
   - id: t-027
     milestone: m3
     title: 'Make the selected oracle drive the entire Kind Tarot visual experience'
-    status: claimed
+    status: review
     depends_on: t-026
     passes: 0
     stakes: reversible
     playtest_iteration: true
-    note: >-
-      Implement a typed reader-world registry keyed by existing reader ID.
-      Kind Oracle retains cosmic sanctuary; Celestine is a luminous Art Nouveau
-      dawn observatory with a wide panorama and radial-inspired room grouping;
-      Sprocket is a retro cabaret with stage-first comic-panel layout;
-      Nocturne is a Gothic moonlit archive with a narrow portrait and
-      vertically organized library; Cosmic Rebel is an asymmetric psychedelic
-      pirate-signal collage with bold bento tiles. Use genuinely different
-      grid arrangements, typography, borders, palettes and room/reading art
-      throughout welcome, readings, horoscope, chart, deck, journal,
-      collection and circle. Wire actual ArtJob receipts through the
-      existing access-filtered interface-art route; never expose private art
-      or show another oracle as the selected host. Use reader portrait and
-      appropriate neutral fallback until art arrives. Keep the same saved
-      reader, card identities, chosen deck, draws, journal and navigation.
-      No new routes or database changes. Maintain the single console header,
-      high contrast, reduced motion, keyboard access and responsive layouts.
+    note: |-
+      Implement a typed reader-world registry keyed by existing reader ID. Kind Oracle retains cosmic sanctuary; Celestine is a luminous Art Nouveau dawn observatory with a wide panorama and radial-inspired room grouping; Sprocket is a retro cabaret with stage-first comic-panel layout; Nocturne is a Gothic moonlit archive with a narrow portrait and vertically organized library; Cosmic Rebel is an asymmetric psychedelic pirate-signal collage with bold bento tiles. Use genuinely different grid arrangements, typography, borders, palettes and room/reading art throughout welcome, readings, horoscope, chart, deck, journal, collection and circle. Wire actual ArtJob receipts through the existing access-filtered interface-art route; never expose private art or show another oracle as the selected host. Use reader portrait and appropriate neutral fallback until art arrives. Keep the same saved reader, card identities, chosen deck, draws, journal and navigation. No new routes or database changes. Maintain the single console header, high contrast, reduced motion, keyboard access and responsive layouts.
+
+      Silas supplied a comparison between old live Tarot quests and the illustrated Slime City bounty board. Earlier Kind Robots #7511 merged green but the screenshot still shows pre-redesign markup; do not confuse main with deployed production. Follow-up uses individual illustrated objective cards, compact fixed cadence controls, prominent claim rewards, and the sanctuary return. Reuses existing approved oracle-specific scene art by quest metric (six activity mappings), preserves shared quest engine and other game presentation, no additional publication or art generation. All five oracle themes and the previous browser audit passed before this latest change. Await actual latest-head CI and production visual acceptance; do not close on merge alone.
     owner: worker
     claimed_by: 20261216T2356Z-tarot-studio-t-027-b8e4
     claimed_at: '2026-12-16T23:56:00Z'
-    updated: '2026-12-16T23:56:00Z'
+    updated: '2026-12-17T00:16:00Z'
 
   - id: t-028
     milestone: m3
