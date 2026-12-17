@@ -87,3 +87,44 @@ def test_deliver_after_validation_without_regeneration(tmp_path, monkeypatch):
     assert calls.count("generate") == 1
     assert calls.count("renew") == 4
     assert lease.mesh_reservation()["attemptId"] == ATTEMPT
+
+
+def test_completion_retry_after_lost_response_never_regenerates(tmp_path, monkeypatch):
+    import json
+    lease = GpuLease("relay-a relay", tmp_path / "gpu.lease")
+    with lease.hold("art") as held:
+        assert held
+        lease.reserve_mesh(ATTEMPT)
+    root = tmp_path / "private"
+    folder = root / ATTEMPT
+    folder.mkdir(parents=True)
+    receipt = {"schemaVersion": 1, "status": "private-delivery"}
+    (folder / "delivery.json").write_text(json.dumps(receipt), encoding="utf-8")
+    server = {"job": JOB}
+    calls = []
+
+    def complete(job, digest):
+        assert lease.held and len(digest) == 64
+        calls.append("complete")
+        if len(calls) == 1:
+            server["job"] = {**JOB, "status": "DONE"}
+            raise ValueError("lost response")
+        assert job["status"] == "DONE"
+        return True
+
+    transport = SimpleNamespace(agent_id="relay-a",
+                                load_job=lambda _, allow_done=False: server["job"],
+                                renew=lambda _: True, fetch_reference=lambda _: b"fixture",
+                                complete=complete)
+    runs = []
+    monkeypatch.setattr(recovery, "run_mesh_candidate",
+                        lambda *_a, **_k: runs.append(1) or {"status": "staged-candidate"})
+    monkeypatch.setattr(recovery, "deliver_validated_mesh", lambda *_a, **_k: receipt)
+    runner = recovery.MeshRecovery(object(), transport, tmp_path, root, complete_enabled=True)
+    with pytest.raises(ValueError, match="lost response"):
+        runner.recover(lease)
+    assert lease.mesh_reservation()["attemptId"] == ATTEMPT
+    restarted = recovery.MeshRecovery(object(), transport, tmp_path, root, complete_enabled=True)
+    assert restarted.recover(lease) is True
+    assert len(runs) == 1 and calls == ["complete", "complete"]
+    assert lease.mesh_reservation() is None

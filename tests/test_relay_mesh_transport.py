@@ -110,3 +110,19 @@ def test_load_exact_reserved_job_without_claim():
     assert req.data is None
     with pytest.raises(ValueError, match="does not match"):
         transport.load_job(13)
+
+
+def test_completion_exact_receipt_and_done_replay():
+    digest = "a" * 64
+    data = {"jobId": 12, "attempt": 2, "status": "DONE",
+            "deliveryReceiptSha256": digest, "catalogApproved": False}
+    transport, opener = client(Response(json.dumps({"success": True, "data": data}).encode(),
+                                        "application/json"))
+    assert transport.complete(JOB, digest) is True
+    assert json.loads(opener.calls[-1][0].data) == {
+        "agentId": "relay-a", "attempt": 2, "deliveryReceiptSha256": digest}
+    assert transport.complete({**JOB, "status": "DONE"}, digest) is True
+    opener.response = Response(json.dumps({"success": True, "data": {**data, "attempt": 3}}).encode(),
+                               "application/json")
+    with pytest.raises(ValueError, match="does not match"):
+        transport.complete(JOB, digest)

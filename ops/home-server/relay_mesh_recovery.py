@@ -3,19 +3,24 @@ import os
 import re
 
 from relay_mesh_attempt import run_mesh_candidate
-from relay_mesh_delivery import deliver_validated_mesh
+from relay_mesh_delivery import deliver_validated_mesh, _json, _folder
+from pathlib import Path
 from relay_mesh_executor import MeshExecutor, MeshReconciliationRequired, mesh_payload
 from relay_mesh_transport import MeshTransport
 from relay_mesh_validation import BlenderMeshValidator
 
 
 class MeshRecovery:
-    def __init__(self, executor, transport, staging_root, delivery_root=None, validator=None):
+    def __init__(self, executor, transport, staging_root, delivery_root=None, validator=None,
+                 complete_enabled=False):
         self.executor = executor
         self.transport = transport
         self.staging_root = staging_root
         self.delivery_root = delivery_root
         self.validator = validator
+        self.complete_enabled = complete_enabled
+        if complete_enabled and delivery_root is None:
+            raise ValueError("Mesh completion requires private delivery root")
         self.delivered = None
         self.staged = None
 
@@ -41,11 +46,23 @@ class MeshRecovery:
         with lease.hold("mesh recovery", mesh_recovery=attempt) as held:
             if not held:
                 return True
-            job = self.transport.load_job(job_id)
-            mesh_payload(job)
+            job = (self.transport.load_job(job_id, allow_done=True) if self.complete_enabled
+                   else self.transport.load_job(job_id))
+            done = self.complete_enabled and job.get("status") == "DONE"
+            running = {**job, "status": "RUNNING"} if done else job
+            mesh_payload(running)
             if (job["id"] != job_id or job["attempts"] != number
                     or job.get("claimedBy") != self.transport.agent_id):
                 raise MeshReconciliationRequired("Reserved mesh does not match server attempt")
+            if done:
+                # A lost completion response or crash must never resubmit a
+                # terminal prompt. Re-read the original validated delivery,
+                # then ask the server to verify the identical receipt again.
+                self.delivered = deliver_validated_mesh(
+                    running, staging_root=self.staging_root, delivery_root=self.delivery_root,
+                )
+                self._complete(job, lease, attempt)
+                return True
             if self.staged != attempt:
                 result = run_mesh_candidate(
                     job, executor=self.executor, lease=lease,
@@ -67,7 +84,22 @@ class MeshRecovery:
                 )
                 if self.transport.renew(job) is not True:
                     raise MeshReconciliationRequired("Mesh lease lost after delivery")
+                if self.complete_enabled and self.delivered is not None:
+                    self._complete(job, lease, attempt)
         return True
+
+    def _complete(self, job, lease, attempt):
+        if self.delivered is None:
+            raise MeshReconciliationRequired("Terminal mesh lacks validated delivery")
+        folder = _folder(Path(self.delivery_root).resolve(strict=True) / attempt)
+        receipt, digest = _json(folder / "delivery.json")
+        if receipt != self.delivered:
+            raise MeshReconciliationRequired("Mesh delivery changed before completion")
+        if self.transport.complete(job, digest) is not True:
+            raise MeshReconciliationRequired("Mesh completion not confirmed")
+        lease.clear_mesh_reservation(attempt, reconciled=True)
+        self.staged = None
+        self.delivered = None
 
 
 def build_mesh_recovery(*, base_url, token, agent_id, comfy_url, env=None):
@@ -105,4 +137,6 @@ def build_mesh_recovery(*, base_url, token, agent_id, comfy_url, env=None):
     if blender and delivery is None:
         raise ValueError("Blender validation requires private delivery configuration")
     validator = BlenderMeshValidator(blender) if blender else None
-    return MeshRecovery(executor, MeshTransport(base_url, token, agent_id), staging, delivery, validator)
+    complete = env.get("KR_MESH_COMPLETION_ENABLED", "").strip() == "1"
+    return MeshRecovery(executor, MeshTransport(base_url, token, agent_id), staging,
+                        delivery, validator, complete_enabled=complete)

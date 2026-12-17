@@ -1,5 +1,6 @@
 """Authenticated transport for the existing leased mesh candidate runner."""
 import json
+import re
 import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
@@ -30,11 +31,19 @@ class MeshTransport:
         self.agent_id = agent_id
         self.opener = opener if opener is not None else urllib.request.build_opener(NoRedirect())
 
-    def _post(self, job, operation, limit):
-        mesh_payload(job)
+    def _post(self, job, operation, limit, *, delivery_digest=None):
+        if delivery_digest is not None and operation == "mesh-complete":
+            mesh_payload({**job, "status": "RUNNING"})
+            if job.get("status") not in {"RUNNING", "DONE"}:
+                raise ValueError("Expected running or completed mesh attempt")
+        else:
+            mesh_payload(job)
         if job.get("claimedBy") != self.agent_id:
             raise ValueError("Mesh claim belongs to another relay")
-        body = json.dumps({"agentId": self.agent_id, "attempt": job["attempts"]}).encode()
+        packet = {"agentId": self.agent_id, "attempt": job["attempts"]}
+        if delivery_digest is not None:
+            packet["deliveryReceiptSha256"] = delivery_digest
+        body = json.dumps(packet).encode()
         req = urllib.request.Request(
             f"{self.base_url}/api/art/queue/{job['id']}/{operation}",
             data=body, method="POST", headers={"Content-Type": "application/json",
@@ -52,7 +61,7 @@ class MeshTransport:
             # Don't echo server bodies, URLs, tokens or private reference data.
             raise ValueError("Mesh API request failed") from error
 
-    def load_job(self, job_id):
+    def load_job(self, job_id, *, allow_done=False):
         """Read one reserved job; never call the queue claim endpoint."""
         if type(job_id) is not int or not 0 < job_id <= 2**53 - 1:
             raise ValueError("Invalid mesh job ID")
@@ -76,7 +85,10 @@ class MeshTransport:
                 or type(job.get("id")) is not int or job["id"] != job_id
                 or job.get("claimedBy") != self.agent_id):
             raise ValueError("Mesh job read does not match reservation")
-        mesh_payload(job)
+        if allow_done and job.get("status") == "DONE":
+            mesh_payload({**job, "status": "RUNNING"})
+        else:
+            mesh_payload(job)
         return job
 
     def renew(self, job):
@@ -97,3 +109,24 @@ class MeshTransport:
         if mime not in {"image/png", "image/jpeg", "image/webp"}:
             raise ValueError("Unexpected mesh reference type")
         return raw
+
+
+    def complete(self, job, delivery_digest):
+        """Only an exact terminal server receipt permits local release."""
+        if not isinstance(delivery_digest, str) or not re.fullmatch(
+                r"[0-9a-f]{64}", delivery_digest):
+            raise ValueError("Invalid mesh delivery digest")
+        raw, mime = self._post(job, "mesh-complete", 64 * 1024,
+                               delivery_digest=delivery_digest)
+        if mime != "application/json":
+            raise ValueError("Invalid mesh completion response type")
+        result = json.loads(raw)
+        data = result.get("data") if isinstance(result, dict) else None
+        if (not isinstance(data, dict) or result.get("success") is not True
+                or type(data.get("jobId")) is not int or data["jobId"] != job["id"]
+                or type(data.get("attempt")) is not int or data["attempt"] != job["attempts"]
+                or data.get("status") != "DONE"
+                or data.get("deliveryReceiptSha256") != delivery_digest
+                or data.get("catalogApproved") is not False):
+            raise ValueError("Mesh completion receipt does not match attempt")
+        return True
