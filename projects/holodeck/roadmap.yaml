@@ -1137,7 +1137,10 @@ tasks:
   - id: t-064
     milestone: m5
     title: "Define versioned spatial manifestation and semantic anchor contract"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261217T094408Z-holodeck-t064-durable-4e1b9c
+    claimed_at: '2026-12-17T09:44:08Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -1166,7 +1169,7 @@ tasks:
       Holodeck worker/holodeck-t064-instance-c31f7b2e at 298e2d8e426f62900376c81a8791482066a8262b adds server-internal in-memory atomic layout binding and arrival roster replacement using existing transition preparation, full target permission checks, readiness and generation CAS. Private moves isolate one actor, shared moves commit all members, concurrent membership/transition races fail closed. Four synthetic regression tests; three-file scope verified, CI pending. Not wired to live sockets or durable instance storage; room serializer, instance-scoped routing, geometry reservation, duplicate socket policy and physical verification remain. No deployment. Return ready after green merge.
 
       Holodeck PR #97 merged 86b63a6bedb8101c20290880b3e95db4ce592ef4 at exact head 298e2d8e426f62900376c81a8791482066a8262b after all three checks passed. Atomic instance roster helper landed; routing, durable bindings, mesh reservation and physical acceptance remain. No deployment.
-    updated: '2026-12-17T08:59:35Z'
+    updated: '2026-12-17T09:44:08Z'
 
   - id: t-065
     milestone: m4
