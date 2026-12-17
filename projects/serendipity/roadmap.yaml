@@ -631,10 +631,7 @@ tasks:
 - id: t-033
   milestone: m10
   title: Shared Holodeck media catalog and authorized assistant search
-  status: review
-  owner: worker
-  claimed_by: 20261216T233800Z-media-bridge-7f81d2c4
-  claimed_at: '2026-12-16T23:38:00Z'
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -657,13 +654,15 @@ tasks:
     audit the merged catalog connection before writing any new index. Close on read-only
     fixture-backed search for allowed roots and at least one denied root/item per
     supported route; no real personal-folder scan implied.
-  updated: '2026-12-16T23:40:20Z'
+  updated: '2026-12-17T01:39:40Z'
   note: |-
     Partial shared media discovery on kind_robots worker/serendipity-t033-shared-media-c97e at 31ebbc45728f5f507398c63bf04ac7f331cf7504. Explicit typed find media/music/video/images commands and bounded Media panel consume existing Holodeck /media/libraries and /items contract using human JWT to operator-configured HTTPS origin (default disabled). Validate actor/library/kind/revision/opaque IDs, clear stale private results on scope change, no second crawler, raw paths, playback or actual live scan. Added synthetic receipt and intent regression assertions. CI, actual private host provisioning, folder/metadata search, native/leased voice intent, additional formats and playback remain. Return to ready after green merge.
 
     KR #7436 merged f711380c0c14b2f45421446aedd90357c4125d85 after eight exact-head CI workflows passed and branch janitor succeeded. Private Holodeck catalog search and selection landed; typed commands, current actor and grants, bounded revisioned results. Actual host configuration, leased speech intents, metadata/folder search and extended document formats remain; playback is t-034.
 
     Owner direction 2026-12-16 PT: Holodeck Entertainment & Media owns the shared Serendipity Media-tab connection. Alexandria /mnt/user/pc/music is music; proposed selective general roots under /mnt/user/pc include movies, tv, musicvideos, pictures, audiobooks and podcasts, rather than broad pc/personal access. /mnt/user/pc/kindrobots/images and animate are KR media; future 3D asset subfolders belong to the asset catalog, not the entertainment crawler. Ferngrotto E:/Fab is the asset foundry inventory. Sabrina's separately authorized private collections are graphic archive and graphic novels (images), video (video), and /mnt/user/pc/kindrobots/private; the first three's parent is not supplied. Do not index other Sabrina folders, activate restricted sources, assume mature authorization, share private media or expose operator paths in clients. All root mapping is advisory pending explicit provisioned read-only access and verified account/maturity enforcement. KR worker/serendipity-t033-media-tags-7f81d2c4 at 1b9f172f2eee94c3563280b1f5634e585b6edddc consumes Holodeck PR #70 optional title/artist/album metadata in existing Media tab and parser with bounded strict fields and filename fallback, plus route contract assertions. No second index, no live media or deployment. CI pending; return ready after green merge. Folder navigation, leased voice intent, approved roots, maturity and further formats remain; playback t-034.
+
+    Kind Robots PR #7517 merged ee222df5a23819cd62f0426035bae7af190eb7d0; final head d066fcf323399dd2cb16c5773d2940c7f45af0d9 passed Contract verifiers, all four shards, TypeScript, changed-file Prettier, canonical route, layout and other verify/security checks; autofix skipped on formatted head and branch prune passed. Shared optional title/artist/album display on main, with filename fallback and strict receipt validation. Folder navigation, leased voice intent, authorized provisioning, additional formats and maturity enforcement remain; playback t-034. No live media access or deployment verified.
 - id: t-034
   milestone: m10
   title: Companion media playback and private viewing tools
@@ -816,7 +815,7 @@ tasks:
 - id: t-042
   milestone: m13
   title: "Integrate Plex active playback summary"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   depends_on: []
@@ -824,18 +823,17 @@ tasks:
     Read-only server adapter for live session count, unique viewers, stream state and optional transcode breakdown; privacy-minimal overview by default, authorized detail, stale/offline/unconfigured states. Prefer existing private network or relay; no public exposure or credential changes.
 
     Kind Robots worker/serendipity-t042-plex-f17c9b34 at fa4740f6761bde7ebf7af92b87c80c81acc00c2e adds Admin-only GET /api/serendipity/plex, server-owned URL/token, bounded read-only Plex session request, aggregate-only normalization, 30-second cache and bounded stale snapshots. Fixture tests distinguish idle, active, stale, unavailable, unauthorized and malformed responses; no raw identities, titles, playback histories or secrets returned. No production configuration changed. Partial: shared habitat UI and real private host commissioning remain. Return to ready after green merge.
+
+    Kind Robots #7519 merged 9bc1ec3e4a4229b13e2c4a87a2a53a4b1a0df261. All latest-head required checks passed at 7e90c98532c4871c6d8a121cfe7badc30a4d0ca8; no failed or pending checks. Read-only backend landed. Shared Operations UI and live private host commissioning remain; return ready.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Read-only fixture contract: active, idle, stale,
     unavailable and unauthorized sessions. Actual private host evidence is a separate
     commissioning receipt; do not infer zero viewers when disconnected.
-  owner: worker
-  claimed_by: 20261216T2255Z-serendipity-t042-f17c9b34
-  claimed_at: '2026-12-16T22:55:00Z'
-  updated: '2026-12-16T23:23:21Z'
+  updated: '2026-12-17T01:37:00Z'
 - id: t-043
   milestone: m13
   title: "Integrate Sonarr and Radarr queues"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   depends_on: []
@@ -843,25 +841,24 @@ tasks:
     Read-only separate adapters for queue/download items, status, progress, remaining bytes/time where returned, stalled/import errors and counts; paginate, normalize without double counting; no download or deletion mutations. Bounded server calls and isolated failures.
 
     Kind Robots worker/serendipity-t043-arr-queues-81d6b3a9 at de53132b8d96bea19ea94f81ed9c4fdfb42203d1 adds separate bounded server-side Sonarr and Radarr v3 queue reads, Admin-only combined endpoint, no client-controlled credentials or URLs, pagination with duplicate and changing-count detection, per-item progress and explicit partial/error/unavailable/unauthorized states. Added independent synthetic queue, timeout and authorization fixture tests to contract CI. No host configuration, writes or deployment. Partial: shared UI and live commissioning remain; return to ready after green merge.
+
+    Kind Robots #7529 merged 972c264ed97e5c07053db7ed79157a615af7688c. All latest-head required checks passed at e5bda4d7963f70ef9bed6df953e6c5b92dad54d4; no failed or pending checks. Read-only backend landed. Shared Operations UI and live private host commissioning remain; return ready.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Independent read-only fixture adapters, at least one
     queue/error/timeout case per service, with explicit unknown status; no live
     credentials required to implement.
-  owner: worker
-  claimed_by: 20261216T2342Z-serendipity-t043-81d6b3a9
-  claimed_at: '2026-12-16T23:42:00Z'
-  updated: '2026-12-16T23:46:02Z'
+  updated: '2026-12-17T01:37:00Z'
 - id: t-044
   milestone: m13
   title: "Integrate Kapowarr queue"
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   depends_on: []
-  note: >-
-    Inspect actual fork API and map active/pending/completed or failed downloads as supported;
-    reuse private relay pattern and read-only credentials. Distinguish unknown from empty.
-    Aggregate media habitat with per-service drilldown.
+  note: |-
+    Inspect actual fork API and map active/pending/completed or failed downloads as supported; reuse private relay pattern and read-only credentials. Distinguish unknown from empty. Aggregate media habitat with per-service drilldown.
+
+    Kind Robots worker/serendipity-t044-kapowarr-3b9d1c72 at ffa81ef1c7d504db33e7fab532e420cf5941cf0d implements admin-only read-only Kapowarr queue summary against actual fork adb0b820; bounded full snapshot, local pagination, precise unknown-size bytes versus known-size percent semantics, explicit unknown/error/auth states, no source URLs or file paths returned. Fork requires a server-only query API key; no redirect or upstream error logs. Independent synthetic fixtures registered in CI. No host access or configuration change. Partial: shared UI and actual private host commissioning remain; return ready after green merge.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Use fork API fixtures to validate pagination, counts
     and unknown/error states. Existing shared habitat is sufficient for implementation;
@@ -869,7 +866,7 @@ tasks:
   owner: worker
   claimed_by: 20261217T0030Z-serendipity-t044-3b9d1c72
   claimed_at: '2026-12-17T00:30:00Z'
-  updated: '2026-12-17T00:30:00Z'
+  updated: '2026-12-17T01:40:55Z'
 - id: t-045
   milestone: m14
   title: "Build personal Kind Robots resolution inbox"

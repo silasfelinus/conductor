@@ -267,10 +267,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: review
-    owner: worker
-    claimed_by: 20261217T000400Z-holodeck-t012-pot-3b17ea
-    claimed_at: '2026-12-17T00:04:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -334,7 +331,9 @@ tasks:
       Holodeck #67 merged c7636eba at b15e8d92 after all three checks passed. Ferngrotto owner ran isolated direct Fab scan in UE 5.7.4 with zero errors and warnings: 248 package files, 356404153 bytes, 255 registry entries, 42 static meshes, 115 textures, 68 materials, two worlds. Owner provided direct mesh dependencies: all simple props include /Script/NavigationSystem. Need narrow audited engine-module handling and complete transitive dependency review; no export or catalog admission. Owner confirmed E: source vault, bounded D: scratch (100+ GB free), Alexandria output. Bulk conversion must avoid permanent duplicate staging, reclaim only owned workspaces after verified delivery, and enforce scratch/free-space limits.
 
       Holodeck worker/holodeck-t012-pot-3b17ea at e1b6d4cb accepts and records exactly the six stock UE 5.7 references from owner-provided pot dependency chain; unknown external and missing game paths still block. Adds configured 10 GiB cumulative staging and 30 GiB free-space preflight, not runtime quotas or automatic deletion. Two regression tests, CI pending, no acquired license review or real export. Return ready after green merge for host pilot, owned-workspace reclamation and batch conversion.
-    updated: '2026-12-17T00:06:00Z'
+
+      Holodeck #81 merged 50303ef4f476e712c2500eb4c7b47b0a44fdaad7 at exact head e1b6d4cb2ca3b40d34d520235d18b8ad5d6aff9a after all three checks passed and scoped five-file review. Audited stock dependencies and scratch budget guards on main. Return ready for real host pilot and remaining asset acceptance; no live export, license clearance or deployment.
+    updated: '2026-12-17T01:43:00Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
@@ -708,11 +707,11 @@ tasks:
   - id: t-035
     milestone: m8
     title: "Deliver Cube Carnage blaster combat and wave progression"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T014000Z-holodeck-t035-cc82a1f9
     claimed_at: '2026-12-17T01:40:00Z'
-    updated: '2026-12-17T01:40:00Z'
+    updated: '2026-12-17T01:41:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034]
@@ -732,6 +731,8 @@ tasks:
       Holodeck #69 at f5e05c31b49df4d076952700ebaf77a49344711b merges current main and delivers playable deterministic ranged projectiles, bounded 12-mesh pool, shared input ray intercepts and cooldown/score, stationary expiration, summaries, pause/reset/exit and tests. Pure initial head green; integrated head CI pending. Return ready after green merge for visible blasters, optional movement targets, modular boss and remaining acceptance. No deployment or physical headset evidence.
 
       Holodeck PR #69 merged e227951b32b4dd8bb01a3f1b95b25f591bd509fc at exact head f5e05c31b49df4d076952700ebaf77a49344711b after all three checks passed. Playable deterministic ranged intercepts landed; remaining boss, blaster and playtest scope stays open. No deployment. Return ready for remaining acceptance.
+
+      Holodeck #78 exact head 47dec95859b454dc5737718f0ceb8eb3be8b77ea passed all three checks and scoped diff inspection; boss armor, dual energy emitters, optional small standing movement with stationary alternative, and competitive practice ruleset complete remaining engineering slice. Promote after verified review. Full physical headset/performance evidence remains t-038; ranked authority t-036. No deployment.
   - id: t-036
     milestone: m8
     title: "Implement Splatter Sprint time attack and verified leaderboards"
@@ -847,10 +848,7 @@ tasks:
   - id: t-044
     milestone: m9
     title: "Audit active Kind Robots surfaces and map spatial destinations"
-    status: review
-    owner: worker
-    claimed_by: 20261216-holodeck-universe-t044-4af13e72
-    claimed_at: '2026-12-16T23:49:46.919Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -870,7 +868,9 @@ tasks:
       Kind Robots PR #7503 merged at ed0dc2f18fbcb7b0097a2d8a76d6191509cd995c. Latest head 980df59baca743cf85a47aca24302dfb4e14c5b5 has successful TypeScript, all contract shards, layout, formatting, schema parity, branch janitor and architecture verify (run 49920909262). Duplicate architecture run 49920836917 reported failure with zero jobs; actual verify check succeeded. Private callbacks, utilities and Art Sorter classification landed. Remaining source route coverage and live authenticated capture; no deployment or full acceptance claimed.
 
       Kind Robots worker/holodeck-t044-universe-4af13e72 at 52bd61aba6342c12f38c29fdb56a3e8cfeb7e9a0 adds actual checkout tree route coverage fixtures, family/member/child visibility cases, callback disposition precedence and independent page review when a Project is excluded. Three scoped files; CI pending. Static tree is not the deployed resolved inventory; actual authenticated capture and classification remain. Return ready after green merge.
-    updated: '2026-12-16T23:51:39.679Z'
+
+      Kind Robots PR #7524 merged at 5a1d771ab96ef20b88b495807374a8c45d22ce59; latest head 262ea309b29367a37410fe925dfaacdf8793360c passed all seven workflows including four contract shards and branch janitor. Static full-tree coverage and permission fixtures now on main. Actual authenticated inventory capture and explicit review-row disposition remain; no live verification claimed.
+    updated: '2026-12-17T01:40:14.134Z'
 
   - id: t-045
     milestone: m9
