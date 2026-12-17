@@ -28,9 +28,20 @@ try {
   // Only fixed categories, never raw messages, paths, or credentials.
   const message = error instanceof Error ? error.message : ''
   const category = message === 'Unregistered option: LoadImage.image' ? 'reference-not-listed'
+    : message === 'Staged reference request failed' && error.cause?.name === 'TimeoutError' ? 'reference-timeout'
+    : message === 'Staged reference request failed' ? 'reference-transport'
     : message === 'Staged reference unavailable in ComfyUI' ? 'reference-unavailable'
     : message === 'Staged reference integrity mismatch' ? 'reference-integrity'
     : message.startsWith('Comfy schema request failed') ? 'schema-request'
+    : message.startsWith('Comfy schema deadline') ? 'schema-deadline'
+    : message.startsWith('ComfyUI HTTP ') ? 'comfy-http'
+    : message.startsWith('Unregistered option: ') ? 'graph-option'
+    : message === 'Mesh attempt output already exists' ? 'output-exists'
+    : message === 'Existing local directory required' ? 'local-directory'
+    : error?.name === 'TimeoutError' ? 'comfy-timeout'
+    : error?.code === 'ENOENT' ? 'local-file-missing'
+    : error?.code === 'EACCES' || error?.code === 'EPERM' ? 'local-access'
+    : error?.code === 'ENOSPC' ? 'local-space'
     : message.startsWith('Mesh submission uncertain') ? 'submission-uncertain'
     : 'executor-error'
   process.stderr.write('MESH_ERROR:' + category + '\\n')
@@ -230,7 +241,10 @@ class MeshExecutor:
             )
             if completed.returncode != 0:
                 codes = {"reference-not-listed", "reference-unavailable",
-                         "reference-integrity", "schema-request",
+                         "reference-integrity", "reference-timeout", "reference-transport",
+                         "schema-request", "schema-deadline", "comfy-http", "graph-option",
+                         "output-exists", "local-directory", "comfy-timeout",
+                         "local-file-missing", "local-access", "local-space",
                          "submission-uncertain", "executor-error"}
                 category = next((line[11:] for line in completed.stderr.splitlines()
                                  if line.startswith("MESH_ERROR:") and line[11:] in codes),
@@ -249,8 +263,11 @@ class MeshExecutor:
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             # A timeout or lost response might leave Comfy running. No automatic
             # retry, image fallback, or successful completion here.
+            category = ("child-timeout" if isinstance(exc, subprocess.TimeoutExpired)
+                        else "child-launch" if isinstance(exc, OSError)
+                        else "invalid-child-receipt")
             raise MeshReconciliationRequired(
-                f"Mesh {operation} outcome uncertain; reconcile {_attempt_id(job)}"
+                f"Mesh {operation} outcome uncertain; reconcile {_attempt_id(job)}; category={category}"
             ) from exc
 
     @staticmethod

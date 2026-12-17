@@ -32,6 +32,7 @@ class MeshRecovery:
         self._failure_count = 0
         self._retry_at = 0.0
         self._native_circuit_open = False
+        self._retry_budget_exhausted = False
 
     def reserve_claim(self, job, lease):
         """Persist the exact claim while holding the ordinary art GPU lease.
@@ -62,8 +63,10 @@ class MeshRecovery:
             self._failure_count = 0
             self._retry_at = 0.0
             self._native_circuit_open = False
+            self._retry_budget_exhausted = False
         if reservation and reservation["owner"] == lease.owner:
-            if self._native_circuit_open or self._clock() < self._retry_at:
+            if (self._native_circuit_open or self._retry_budget_exhausted
+                    or self._clock() < self._retry_at):
                 return True  # reserved GPU remains unavailable to other work
         try:
             result = self._recover(lease, reservation)
@@ -75,10 +78,16 @@ class MeshRecovery:
             raise MeshReconciliationRequired(
                 f"{error}; native circuit open until relay restart"
             ) from error
-        except Exception:
+        except Exception as error:
             if reservation and reservation["owner"] == lease.owner:
-                self._failure_count = min(self._failure_count + 1, 5)
-                self._retry_at = self._clock() + min(60, 5 * 2 ** (self._failure_count - 1))
+                self._failure_count += 1
+                if self._failure_count >= 3:
+                    self._retry_budget_exhausted = True
+                    detail = str(error) if isinstance(error, MeshReconciliationRequired) else type(error).__name__
+                    raise MeshReconciliationRequired(
+                        f"{detail}; recovery retry budget exhausted; circuit open until relay restart"
+                    ) from error
+                self._retry_at = self._clock() + 5 * 2 ** (self._failure_count - 1)
             raise
         self._failure_count = 0
         self._retry_at = 0.0

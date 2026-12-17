@@ -215,3 +215,33 @@ def test_native_exit_opens_circuit_until_relay_restart(tmp_path, monkeypatch):
                         lambda *_a, **_k: {"status": "staged-candidate"})
     assert restarted.recover(lease) is True
     assert lease.mesh_reservation()["attemptId"] == ATTEMPT
+
+
+def test_ordinary_failures_exhaust_retry_budget_without_releasing_gpu(tmp_path, monkeypatch):
+    lease = GpuLease("relay-a relay", tmp_path / "gpu.lease")
+    with lease.hold("art") as held:
+        assert held
+        lease.reserve_mesh(ATTEMPT)
+    now = [100.0]
+    runs = []
+    transport = SimpleNamespace(agent_id="relay-a", load_job=lambda _: JOB,
+                                renew=lambda _: True, fetch_reference=lambda _: b"fixture")
+    runner = recovery.MeshRecovery(object(), transport, tmp_path, clock=lambda: now[0])
+
+    def fail(*_args, **_kwargs):
+        runs.append(now[0])
+        raise recovery.MeshReconciliationRequired("category=reference-timeout")
+
+    monkeypatch.setattr(recovery, "run_mesh_candidate", fail)
+    for instant in (100, 105):
+        now[0] = instant
+        with pytest.raises(recovery.MeshReconciliationRequired, match="reference-timeout"):
+            runner.recover(lease)
+    now[0] = 115
+    with pytest.raises(recovery.MeshReconciliationRequired, match="retry budget exhausted"):
+        runner.recover(lease)
+    now[0] = 10000
+    assert runner.recover(lease) is True
+    assert runs == [100, 105, 115]
+    assert lease.mesh_reservation()["attemptId"] == ATTEMPT
+    assert not GpuLease("other", lease.path).try_acquire("art")
