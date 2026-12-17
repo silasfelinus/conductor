@@ -950,11 +950,8 @@ tasks:
   - id: t-043
     milestone: m4
     title: "Build original Kind Robots house-style modular starter kit"
-    status: review
-    owner: worker
-    claimed_by: 20261217T105700Z-holodeck-t043-handoff-6b2c91
-    claimed_at: '2026-12-17T10:57:00Z'
-    updated: '2026-12-17T10:59:00Z'
+    status: ready
+    updated: '2026-12-17T11:30:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -974,6 +971,8 @@ tasks:
       Holodeck #44 merged fd952e31 after all three checks passed at c9a223e2; initial client reconnect timeout rerun succeeded. Original pod seats and seed planters in Nexus Lounge now on main. Production validation, host and catalog handoff remain; no actual delivery or deployment.
 
       Holodeck worker/holodeck-t043-handoff-6b2c91 at 8e94cad3 invokes the fixed original CPU generator with isolated Python, verifies its receipt and all twelve GLB hashes and definition counts, then reuses the existing content-addressed private intake with generator provenance. Real generator integration test added, CI pending. No actual Ferngrotto/Alexandria execution, runtime, Blender approval, catalog or deployment. Return ready after green merge for physical handoff and runtime review.
+
+      Holodeck #120 merged 8463d93389f86ab3626f3617d7a52a62a961ce2a at reviewed head 8e94cad3; bootstrap-tests, client-build and GitGuardian all completed successfully. Original generator private intake handoff on main, integration test passed. Actual host transfer, Blender, catalog and runtime evidence remain.
 
   - id: t-044
     milestone: m9
