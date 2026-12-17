@@ -1311,8 +1311,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: review
-    updated: '2026-12-17T19:41:55Z'
+    status: ready
+    updated: '2026-12-17T20:21:41Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1336,9 +1336,8 @@ tasks:
       PR #131 merged 87f7061096076364198037fe133e31acb0831e3f at repaired head a512114cc5d1f1c4fc2d0a6ba4eea9a43f8570d3. All three checks passed, workflow 50132489995. Private load/save/reset bridge landed. Partial t-069: approved mesh wardrobe, body rigs, style preferences and editor remain. No production writes or deployment.
 
       Holodeck worker/holodeck-t069-avatar-transport-f5d8291c at 1c56cbaf3ec806b4aa1a4df056723a161d8f5902 adds session-bound private avatar client transport to RoomConnection with CAS load/save/reset, single in-flight operation, explicit conflict and unknown-write outcomes, disconnect/reconnect invalidation and no automatic retry. Four-file scoped compare verified; added deterministic tests for stale and malformed writes and late cross-session responses; CI pending. Partial t-069: real wardrobe, rig, style preferences and editor remain. No production mutation or deployment.
-    owner: worker
-    claimed_by: 20261217T194100Z-holodeck-t069-avatar-transport-f5d8291c
-    claimed_at: '2026-12-17T19:41:00Z'
+
+      PR #139 merged fc28309dd5876b6af0c79120bf18c1c69fbbce94 at 1c56cbaf3ec806b4aa1a4df056723a161d8f5902. All three checks passed, workflow 50141263623. Private avatar client transport landed. Partial t-069: approved mesh wardrobe, body rigs, style preferences and editor remain. No production writes or deployment.
 
   - id: t-070
     milestone: m3
@@ -1389,15 +1388,14 @@ tasks:
   - id: t-073
     milestone: m2
     title: "Implement isolated room editor core and revision fixtures"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261217T200100Z-holodeck-t073-3f7b8c2e
     claimed_at: '2026-12-17T20:01:00Z'
-    updated: '2026-12-17T20:05:00Z'
+    updated: '2026-12-17T20:21:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
-    note: |-
-      Engineering slice of t-006, separated so private Admin acceptance does not block fixture-tested editor work. Reuse existing scene schema, room-service contracts and authorized command validation. Build local draft/selection, object/character placement commands, scoped undo, validation and conflict handling with deterministic synthetic rooms and in-memory fixtures. No new authoritative store, live writes, credential copying or route activation. t-006 retains original t-002 dependency and actual authorized location-backed CRUD, persistence, variants, role verification and launch acceptance; integrate this core there.
+    note: >-
+      Engineering slice of t-006, separated so private Admin acceptance does not block fixture-tested editor work.
 
-      Holodeck worker/holodeck-t073-editor-core-3f7b8c2e at b6a3ab8a7a8a53322d056037dc0b3d4ae1fb9c14 implements private local room editor, existing scene validation and placement, catalog authorization, owner-only ACL changes, bounded undo/redo, revision receipts and explicit conflict reload, with six fixture tests. No live persistence or routes; CI pending.
+      Full history: projects/holodeck/HISTORY.md#t-073
