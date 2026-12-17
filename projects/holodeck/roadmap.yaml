@@ -239,8 +239,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: claimed
-    updated: '2026-12-17T11:11:00Z'
+    status: review
+    updated: '2026-12-17T11:16:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -271,6 +271,8 @@ tasks:
       Holodeck worker/holodeck-t010-walk-controls-f2b81d7c at 0c654510aece044ec40bcd7dab9d7de8d8c86e37 adds explicit opt-in NPC walk mode using existing lease-backed character-step commands from arrows and shared floor picks, bounded horizontal target, reset on revision and preserved normal placement. Three isolated Node 22 tests passed; exact source/test blobs match; seven-file scope verified. Browser smoke extends viewer denial, owner facing and replicated revision; full CI pending. Partial t-010: real rigs, continuous walking/following, addressed interactions and speech remain. No deployment.
 
       Holodeck PR #118 merged 766e35e75feb00857ca4e4cf13b97a5235961b8c at head af2c524e27863daa69b86437dec0cf335212326c after all three checks passed, workflow 50037087913. Explicit collision-checked character step controls landed, including pointer input. Partial t-010: real rigs, continuous locomotion, follow/stop, addressed interactions and speech remain. No deployment.
+
+      Holodeck worker/holodeck-t010-walk-sequence-c84ea71b at dc6397eb1430841693f9873f5ff0d4bfd633e19c adds explicit destination walking, maximum eight paced lease-backed steps, cancellation on stop, revision conflict, disconnect, hidden page and XR exit. Existing arrows retain single-step mode. Added route planner unit fixture and emulated Quest two-step destination regression; seven-file scoped compare verified, tests pending CI. Partial t-010: follow, detours, actual character rigs, addressed interactions and speech remain. No deployment.
     owner: worker
     claimed_by: 20261217T111100Z-holodeck-t010-walk-sequence-c84ea71b
     claimed_at: '2026-12-17T11:11:00Z'
