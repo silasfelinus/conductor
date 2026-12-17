@@ -838,14 +838,14 @@ tasks:
 - id: t-043
   milestone: m13
   title: "Integrate Sonarr and Radarr queues"
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   depends_on: []
-  note: >-
-    Read-only separate adapters for queue/download items, status, progress, remaining bytes/time
-    where returned, stalled/import errors and counts; paginate, normalize without double counting;
-    no download or deletion mutations. Bounded server calls and isolated failures.
+  note: |-
+    Read-only separate adapters for queue/download items, status, progress, remaining bytes/time where returned, stalled/import errors and counts; paginate, normalize without double counting; no download or deletion mutations. Bounded server calls and isolated failures.
+
+    Kind Robots worker/serendipity-t043-arr-queues-81d6b3a9 at de53132b8d96bea19ea94f81ed9c4fdfb42203d1 adds separate bounded server-side Sonarr and Radarr v3 queue reads, Admin-only combined endpoint, no client-controlled credentials or URLs, pagination with duplicate and changing-count detection, per-item progress and explicit partial/error/unavailable/unauthorized states. Added independent synthetic queue, timeout and authorization fixture tests to contract CI. No host configuration, writes or deployment. Partial: shared UI and live commissioning remain; return to ready after green merge.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Independent read-only fixture adapters, at least one
     queue/error/timeout case per service, with explicit unknown status; no live
@@ -853,7 +853,7 @@ tasks:
   owner: worker
   claimed_by: 20261216T2342Z-serendipity-t043-81d6b3a9
   claimed_at: '2026-12-16T23:42:00Z'
-  updated: '2026-12-16T23:42:00Z'
+  updated: '2026-12-16T23:46:02Z'
 - id: t-044
   milestone: m13
   title: "Integrate Kapowarr queue"

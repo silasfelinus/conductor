@@ -467,11 +467,11 @@ tasks:
   - id: t-027
     milestone: m2
     title: "Build typed recipe chain composer and derivative preset controls"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: ddstudio-t027-run-controls-20261216-5f8b21ac
     claimed_at: '2026-12-16T23:46:00Z'
-    updated: '2026-12-16T23:46:00Z'
+    updated: '2026-12-16T23:50:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -481,3 +481,5 @@ tasks:
       Kind Robots commit 8c9b3b71818b6c329c55710bd61e6edcc7ea27ca adds the separate illustrated derivative recipe composer for character sheets, characters in 3D and walkable worlds. Reuses fixed/random source selection, explicit counts and variants, model/profile controls, typed chain planner and read-only profile preflight with stale account/plan response guards. No job submission, persistence or fabricated assets. Contract tests cover counts, dependencies and invalid selections. CI and rendered verification pending; t-020 retains actual execution and delivery.
 
       KR #7508 merged c662005c850c3605eb8c595ae1acc1b706311efa; latest head aa09aa5ed21a5606f2db11e7019b55c991f1433e all six premerge checks passed, janitor pending. Illustrated plan composer and profile preflight implemented; authenticated rendered layout verification remains before closure. No job submission yet; t-020 owns real execution.
+
+      KR commit dbd0918923a801f7c9379d9608d79fe16907ad53 adds saved run list and preparation/cancellation controls, owner/maturity scoped keyset pagination, minimal validated summary receipts, same-key retry and account epoch guards. Stacked on #7516 reviewed ledger head ea035510; draft until ledger independently merges, reconcile current main preserving only five new files, verify CI before ready. No actual generation, production mutations or live layout evidence. t-020 still owns dispatch and recovery.
