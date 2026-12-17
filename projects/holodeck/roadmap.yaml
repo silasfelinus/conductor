@@ -571,10 +571,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: review
-    owner: worker
-    claimed_by: 20261217T021900Z-holodeck-media-a8f2d713
-    claimed_at: '2026-12-17T02:19:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -606,7 +603,9 @@ tasks:
       Holodeck PR #76 merged 3850dfe15de27b4a2095b1e69a5f2ffa9d872a9a at exact head 6831a71315e1ff35bc71d5d9a1670407f76cad71 after all three checks passed. Bounded FLAC metadata landed; other formats and remaining media acceptance open. No deployment. Return ready for remaining acceptance.
 
       Holodeck worker/holodeck-t027-group-browse-a8f2d713 at 3161669c9b4ed0b954addf037fd3a115893cf93f adds revisioned authorized album/artist grouping endpoint, opaque group IDs, exact track filtering, same-name album separation, counts and paginated flat music-panel mode selection. Untagged tracks remain accessible by folder/search. Synthetic authorization, count, pagination and stale snapshot tests. CI pending; native headset mode switch, Serendipity group UI, playlists, other formats and spatial audio remain. Return ready after green merge. No live media or deployment.
-    updated: '2026-12-17T02:21:30Z'
+
+      Holodeck PR #84 merged 822ff264073f5ea8ec5e81ffa9330bb872115438 at exact head 3161669c9b4ed0b954addf037fd3a115893cf93f after all three checks passed. Authorized album and artist grouping landed; headset browse and remaining media acceptance open. No deployment. Return ready for remaining acceptance.
+    updated: '2026-12-17T04:38:58Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
@@ -1068,7 +1067,7 @@ tasks:
   - id: t-064
     milestone: m5
     title: "Define versioned spatial manifestation and semantic anchor contract"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -1087,10 +1086,9 @@ tasks:
       Holodeck #79 merged 1cfef8f06f62f88c3f74809993b0f73b20c4b5b9 from exact head 40e230411d5d866e2a87d08c2e68ea471c9a0913 with client-build, bootstrap-tests and GitGuardian all successful. Partial semantic transition preparation; actual atomic runtime commit, reservation, mesh collision, persistence, consent integration and physical testing remain. Return ready.
 
       Holodeck worker/holodeck-t064-storage-d72c8e5a at 1b43d3b4bf84ad201c4679c989b5cb4148f7d719 extends existing SceneStore exclusive publication with immutable per-room manifestation revisions and authenticated read/publish routes using existing room serialization, current ACL and catalog reference validation including characters. Three regression/integration tests cover restart, revision races, revocation and unchanged active scene. Exact five-file scope inspected, CI pending. Authoring only; no runtime activation, cross-process ACL transaction, production writes or deployment. Return ready after green merge for actual instance binding/transition integration.
-    owner: worker
-    claimed_by: 20261217T021801Z-holodeck-t064-storage-d72c8e5a
-    claimed_at: '2026-12-17T02:18:01Z'
-    updated: '2026-12-17T02:19:56Z'
+
+      Holodeck PR #83 merged 9578f76bf29e946b9cbb45bc3e64eb047d141c05 at exact head 1b43d3b4bf84ad201c4679c989b5cb4148f7d719 after all three checks passed. Immutable authenticated manifestation authoring revisions landed; active instance migration remains. No deployment. Return ready for remaining acceptance.
+    updated: '2026-12-17T04:38:47Z'
 
   - id: t-065
     milestone: m4
