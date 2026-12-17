@@ -632,10 +632,7 @@ tasks:
 - id: t-033
   milestone: m10
   title: Shared Holodeck media catalog and authorized assistant search
-  status: review
-  owner: worker
-  claimed_by: 20261217T071010Z-media-bridge-4d9e71b2
-  claimed_at: '2026-12-17T07:10:10Z'
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -658,7 +655,7 @@ tasks:
     audit the merged catalog connection before writing any new index. Close on read-only
     fixture-backed search for allowed roots and at least one denied root/item per
     supported route; no real personal-folder scan implied.
-  updated: '2026-12-17T07:13:10Z'
+  updated: '2026-12-17T08:36:40Z'
   note: |-
     Partial shared media discovery on kind_robots worker/serendipity-t033-shared-media-c97e at 31ebbc45728f5f507398c63bf04ac7f331cf7504. Explicit typed find media/music/video/images commands and bounded Media panel consume existing Holodeck /media/libraries and /items contract using human JWT to operator-configured HTTPS origin (default disabled). Validate actor/library/kind/revision/opaque IDs, clear stale private results on scope change, no second crawler, raw paths, playback or actual live scan. Added synthetic receipt and intent regression assertions. CI, actual private host provisioning, folder/metadata search, native/leased voice intent, additional formats and playback remain. Return to ready after green merge.
 
@@ -669,6 +666,8 @@ tasks:
     Kind Robots PR #7517 merged ee222df5a23819cd62f0426035bae7af190eb7d0; final head d066fcf323399dd2cb16c5773d2940c7f45af0d9 passed Contract verifiers, all four shards, TypeScript, changed-file Prettier, canonical route, layout and other verify/security checks; autofix skipped on formatted head and branch prune passed. Shared optional title/artist/album display on main, with filename fallback and strict receipt validation. Folder navigation, leased voice intent, authorized provisioning, additional formats and maturity enforcement remain; playback t-034. No live media access or deployment verified.
 
     Kind Robots worker/serendipity-t033-group-browse-4d9e71b2 at 6eea7da57f2c24ef254dc2714d7bf58cbd2e5939 adds Media tab artist/album group navigation using Holodeck's existing authorized groups and exact revision-bound item endpoints, group counts, pagination and scope/account invalidation. Strict receipt parsing and contract regression assertions for malformed, duplicate and stale groups. Scoped five-file diff inspected, CI pending. Folder traversal, leased voice intent, further formats, maturity and real host provisioning remain; actual playback t-034. Return ready after green merge; no live library access or deployment.
+
+    Kind Robots PR #7552 merged 471ffbe2d8d1816167e452ea79bff0f0e41db152 at final head b8094910e9a10883111551facc32b279467cf7c7; all contract shards, aggregate contracts, TypeScript, canonical route, formatting, layout, verify and security checks passed (autofix skipped on formatted head). Shared authorized album/artist navigation on main. Folder traversal, leased voice intent, maturity, further formats and real provisioning remain; playback t-034. No live media or deployment verified.
 - id: t-034
   milestone: m10
   title: Companion media playback and private viewing tools
