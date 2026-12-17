@@ -1014,7 +1014,7 @@ tasks:
 - id: t-053
   milestone: m16
   title: Build reusable animated character motion and viseme packs
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1028,16 +1028,15 @@ tasks:
     maturity/access gates. Prefer short seamless cached loops over runtime
     whole-body diffusion. Keep storage and preloading bounded; do not send
     private conversation text into art prompts. No unreviewed identity drift.
-  updated: '2026-12-17T02:12:38.322Z'
+  updated: '2026-12-17T08:57:30Z'
   note: |-
     Initial motion-source pilot on worker/serendipity-t053-motion-a18e at e7fe2689706b09015587262d2f8f80da69ced9f6. Four private WAN clips, two per sister (breathing/blink and listening nod), anchored to delivered original portraits ArtImages 290048 and 290047, 512x768, 16fps, two seconds, same first/last frame, priority 5. Separate mature ledger, no conversation text, neutral mouth for later live sync. Exact ArtJob receipts, frame/loop identity review, cache delivery, further motion/viseme packs and 3D rigs remain. Return to ready after green merge.
 
     Conductor #8946 merged at b35451d525dd62a1a0bcfb1a85c72c3c240849cc; all latest-head checks completed green. Partial motion and rig-reference request ledgers landed; delivered frames, receipts, caches and viseme packs remain.
 
     Conductor branch worker/serendipity-t053-motion-inspection-7ae6c19d at f301ac3b7501b5bf8d184e890ad99b264662eb94 adds bounded offline animated WebP inspection with exact pilot ledger job/image IDs, privacy separation, SHA256, decoded frame/timing checks, adjacent motion and seam metrics, and explicit non-approval. Three local pytest tests pass; source and test blob SHAs match the tested files. Ledger receipts confirm four WAN clips (83966/83967/83970/83971, ArtImages 290191–290194) and four full-body/turnaround references (290187–290190) DONE. Actual candidate bytes, visual identity review, cache integration and remaining motion/viseme/rig work unverified; no token in local session, no host/API mutation. Partial scope; return ready after merge.
-  owner: worker
-  claimed_by: 20261217T0210Z-serendipity-t053-7ae6c19d
-  claimed_at: '2026-12-17T02:10:00Z'
+
+    Conductor #8998 merged 119f81d6e483c6e3f9d7464a72195fce9979a788; all four exact-head workflows passed. Candidate inspection landed, actual private files and motion cache integration remain. Return ready for remaining scope.
 - id: t-054
   milestone: m16
   title: Implement synchronized interactive avatar video chat
@@ -1127,7 +1126,7 @@ tasks:
 - id: t-057
   milestone: m16
   title: "Expose shared local video generation through Serendipity"
-  status: ready
+  status: claimed
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1150,3 +1149,7 @@ tasks:
     General creative video is an explicit additional capability, not a
     requirement for real-time companion lip sync. Holodeck consumes the same
     source authority; coordinate the cross-project acceptance.
+  owner: worker
+  claimed_by: 20261217T0857Z-serendipity-t057-b91a7d42
+  claimed_at: '2026-12-17T08:57:31Z'
+  updated: '2026-12-17T08:57:31Z'
