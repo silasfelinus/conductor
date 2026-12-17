@@ -833,7 +833,7 @@ tasks:
 - id: t-042
   milestone: m13
   title: "Integrate Plex active playback summary"
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   depends_on: []
@@ -843,6 +843,8 @@ tasks:
     Kind Robots worker/serendipity-t042-plex-f17c9b34 at fa4740f6761bde7ebf7af92b87c80c81acc00c2e adds Admin-only GET /api/serendipity/plex, server-owned URL/token, bounded read-only Plex session request, aggregate-only normalization, 30-second cache and bounded stale snapshots. Fixture tests distinguish idle, active, stale, unavailable, unauthorized and malformed responses; no raw identities, titles, playback histories or secrets returned. No production configuration changed. Partial: shared habitat UI and real private host commissioning remain. Return to ready after green merge.
 
     Kind Robots #7519 merged 9bc1ec3e4a4229b13e2c4a87a2a53a4b1a0df261. All latest-head required checks passed at 7e90c98532c4871c6d8a121cfe7badc30a4d0ca8; no failed or pending checks. Read-only backend landed. Shared Operations UI and live private host commissioning remain; return ready.
+
+    Kind Robots worker/serendipity-t042-plex-7a9e31 at ce5f3e6f21f41be85a2c71140ab7dcfa14ce2ad8 connects the existing admin-only Plex aggregate API to the shared Operations habitat, compact and focused views, 30-second polling and manual refresh, account/role guarded request lifetime and explicit unavailable/unknown/stale states. Five-file scoped diff and fixture/route assertions added; CI pending. Actual host configuration, private live session evidence and visual verification remain. Return ready after merge.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Read-only fixture contract: active, idle, stale,
     unavailable and unauthorized sessions. Actual private host evidence is a separate
@@ -850,7 +852,7 @@ tasks:
   owner: worker
   claimed_by: 20261217T1935Z-serendipity-t042-plex-7a9e31
   claimed_at: '2026-12-17T19:34:53.721Z'
-  updated: '2026-12-17T19:34:53.721Z'
+  updated: '2026-12-17T19:36:04.887Z'
 - id: t-043
   milestone: m13
   title: "Integrate Sonarr and Radarr queues"
