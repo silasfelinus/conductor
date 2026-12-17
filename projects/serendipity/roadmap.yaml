@@ -919,16 +919,14 @@ tasks:
 - id: t-046
   milestone: m14
   title: "Implement audited global override and preset contract"
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   depends_on: []
-  note: >-
-    Design explicit allowlisted typed setting registry and owner-authored presets; separate
-    temporary effective override from personal defaults. Server-side Admin and owner
-    authorization, target active sessions/site-wide semantics, message, preview, duration/expiry,
-    versioned apply/restore, audit and concurrency checks. No arbitrary flags or destructive
-    actions; validate with fixture/sandbox, never activate production override during development.
+  note: |-
+    Design explicit allowlisted typed setting registry and owner-authored presets; separate temporary effective override from personal defaults. Server-side Admin and owner authorization, target active sessions/site-wide semantics, message, preview, duration/expiry, versioned apply/restore, audit and concurrency checks. No arbitrary flags or destructive actions; validate with fixture/sandbox, never activate production override during development.
+
+    Kind Robots worker/serendipity-t046-override-4b21f9 at 3684ee1e9d35d856a7057595cabe8df3e4ecd28d implements a simulation-only typed global override contract: owner-admin check, bounded explicit audience and message, 1–60 minute expiry, reduce-only audio/motion settings, explicit confirmation and revision comparison, simulated audit receipt, restoration preserving personal preferences. Regression assertions wired into Command Center contract. No live endpoint, broadcast or persistence; CI pending. Real server authorization, persistence, preset editor and client propagation remain. Return ready after merge.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Registry and preview/expiry/restoration tests are
     independent of installed device commissioning. Keep all broadcast and mutation
@@ -936,7 +934,7 @@ tasks:
   owner: worker
   claimed_by: 20261217T2036Z-serendipity-t046-override-4b21f9
   claimed_at: '2026-12-17T20:36:36.815Z'
-  updated: '2026-12-17T20:36:36.815Z'
+  updated: '2026-12-17T20:38:11.722Z'
 
 - id: t-047
   milestone: m14

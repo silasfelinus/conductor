@@ -309,7 +309,7 @@ tasks:
   - id: t-019
     milestone: m2
     title: "Select and freeze compatible checkpoints per recipe and output"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017]
@@ -339,7 +339,10 @@ tasks:
       KR commit c33db495db52f27b29e3e2f53f75e8ecabb75f3c adds exact claiming-relay inventory/input-image/completion-proof predicate, frozen derivative graph/input bytes/seed/request-key verifier, owner/scope/primary-portrait resolver and reserved derivative request namespace protections across generic enqueue/edit/retry routes. Fixes generic bulk retry bypass for existing frozen Studio creation jobs. Generic claim deliberately skips derivative jobs until t-020 binds the persisted authorized run and revalidates source/profile at claim; no new admission or production generation. Regression cases in relay registry contract; actual worker/render verification remains t-019. CI pending.
 
       KR #7518 merged 838c56cc214933859bd9429567ba6bab81e4cfde at head 0cb08d21434bce993fe72519ae9d271986dbf771; all fourteen observed workflows passed including janitor. Strict source and relay identity contract and generic queue protections shipped. Remaining actual deployed model inventory, mixed-checkpoint render/retry and artifact delivery verification; t-020 integrates authorized persisted-run dispatch. Return ready, not done.
-    updated: '2026-12-17T01:40:00Z'
+    updated: '2026-12-17T20:35:00Z'
+    owner: worker
+    claimed_by: ddstudio-t019-checkpoint-audit-20261217-7916cae2
+    claimed_at: '2026-12-17T20:35:00Z'
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
