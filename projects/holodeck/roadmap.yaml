@@ -239,8 +239,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: review
-    updated: '2026-12-17T11:16:00Z'
+    status: ready
+    updated: '2026-12-17T11:46:15Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -273,9 +273,8 @@ tasks:
       Holodeck PR #118 merged 766e35e75feb00857ca4e4cf13b97a5235961b8c at head af2c524e27863daa69b86437dec0cf335212326c after all three checks passed, workflow 50037087913. Explicit collision-checked character step controls landed, including pointer input. Partial t-010: real rigs, continuous locomotion, follow/stop, addressed interactions and speech remain. No deployment.
 
       Holodeck worker/holodeck-t010-walk-sequence-c84ea71b at dc6397eb1430841693f9873f5ff0d4bfd633e19c adds explicit destination walking, maximum eight paced lease-backed steps, cancellation on stop, revision conflict, disconnect, hidden page and XR exit. Existing arrows retain single-step mode. Added route planner unit fixture and emulated Quest two-step destination regression; seven-file scoped compare verified, tests pending CI. Partial t-010: follow, detours, actual character rigs, addressed interactions and speech remain. No deployment.
-    owner: worker
-    claimed_by: 20261217T111100Z-holodeck-t010-walk-sequence-c84ea71b
-    claimed_at: '2026-12-17T11:11:00Z'
+
+      Holodeck PR #123 merged 972378d89d973d644a46cf499cec0ddef1b45bc8 at head dc6397eb1430841693f9873f5ff0d4bfd633e19c after workflow 50039834220 and all three checks passed. Bounded walk routes and stop controls landed. Partial t-010; follow, real rigs, addressed interactions and speech remain. No deployment.
 
   - id: t-011
     milestone: m3
