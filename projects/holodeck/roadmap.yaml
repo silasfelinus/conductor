@@ -244,8 +244,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: ready
-    updated: '2026-12-17T18:46:44Z'
+    status: claimed
+    updated: '2026-12-17T18:59:49Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -288,6 +288,9 @@ tasks:
       Holodeck worker/holodeck-t010-tablet-6b7a4e21 at 143e25e45bf8ed6f81ee99984ea003944cc7b358 adds native Objects-page Walk, Follow and Stop, shared flat action callbacks, live availability and cancellation across revision and object selection. Five-file scoped compare verified; added hit-boundary and enabled/disabled tests; CI pending. Partial t-010: actual rigs, animation, addressed interactions and speech remain. No physical controller evidence or deployment.
 
       Holodeck PR #129 merged 4d82b22522d49023ce3bdfa54951f6caec6d3c4f at head 143e25e45bf8ed6f81ee99984ea003944cc7b358 after all three checks passed, workflow 50124412719. Native tablet Walk, Follow and Stop landed. Partial t-010; actual rigs, animation and addressed interactions remain. No physical headset evidence or deployment.
+    owner: worker
+    claimed_by: 20261217T185949Z-holodeck-t010-motion-preview-aad712c9
+    claimed_at: '2026-12-17T18:59:49Z'
 
   - id: t-011
     milestone: m3
@@ -407,7 +410,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T190600Z-holodeck-t013-preflight-align-f83c21
     claimed_at: '2026-12-17T19:06:00Z'
@@ -488,7 +491,9 @@ tasks:
       Ferngrotto operator ran preflight: configuration, Blender 5.2.5, no durable reservation passed; full /object_info timed out at 15 seconds. Targeted live node probes for all eleven mv-turbo nodes validated exact registered checkpoint and graph. Holodeck branch worker/holodeck-t013-targeted-schema-c7a29d at b47a4b3e changes actual submission to targeted profile schema GETs, bounded 55-second total schema deadline, existing 30-second prompt timeout and 90-second child deadline, explicit missing-node failures before durable submission. Regression tests updated and new profile coverage. CI pending. No actual inference, ACL/server proof or admission change. Return ready after merge to align Conductor preflight and pilot execution.
 
       Holodeck #130 squash-merged 0aeece734bc74a98636b9014941dde7fb3b1eb3a from exact head b47a4b3e6006c174d76d992ba3a595ed6467d8b8; all three latest-head check runs completed successfully (client-build, bootstrap-tests, GitGuardian). Partial; matching Conductor preflight, actual inference, server mount and service permissions remain unverified.
-    updated: '2026-12-17T19:06:00Z'
+
+      Conductor branch worker/holodeck-t013-preflight-align-f83c21 at 2340e3ce uses Holodeck #130 targeted bounded schema loader in preflight, raises child timeout to 65s, extends regression assertions and records actual storage evidence. Operator confirmed Alexandria read-only /app/3d-assets mount and delivery root env; twelve procedural candidates visible as node user. t-043 evidence recorded separately. No live pilot admission, relay restart or inference. CI pending; return ready after merge for service identity, server readback and actual pilot.
+    updated: '2026-12-17T19:08:00Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
@@ -666,10 +671,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: review
-    owner: worker
-    claimed_by: holodeck-t027-room-mix-4c89ef21
-    claimed_at: '2026-12-17T18:47:56.924Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -739,11 +741,13 @@ tasks:
       Holodeck #128 merged 25f42e9863d2429ab35958d281a8d79acc86265b from exact head b02b9f98fd07774b29989346c1e2e11bed5519d4 after all three checks passed. Explicit bounded compatible audio fallback on main, disabled until operator configuration. Remaining spatial ambience and ducking; physical Quest and actual FFmpeg unverified. No deployment.
 
       Holodeck worker/holodeck-t027-room-mix-4c89ef21 at 8964d4145668b08cd6e1f9de93ede0f3e335b14a adds independent room gain/mute, desktop and headset controls, voice ducking via local push-to-talk and recent audible remote RTP activity with bounded hold, safe mute reset on new sessions and no changes to private music or authoritative room state. Synthetic mixer, tablet and two-client browser regression coverage added; CI pending. Return ready after green merge for spatial speaker placement and physical/mixed-workload verification. No live media access or deployment.
-    updated: '2026-12-17T18:49:54.270Z'
+
+      Holodeck #132 verified merged b7bc8c2a84261b252f292d6403c3294912f6e039 from exact head 8964d4145668b08cd6e1f9de93ede0f3e335b14a; bootstrap-tests, client-build and GitGuardian all completed successfully. Independent local room gain/mute, native mix controls and bounded voice ducking landed. Return ready for spatial speaker placement and physical/mixed-workload evidence. No live media or deployment verified.
+    updated: '2026-12-17T18:59:50Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: holodeck-t028-spatial-36ac7f19
     claimed_at: '2026-12-17T19:00:13.130Z'
@@ -780,7 +784,9 @@ tasks:
       Holodeck worker/holodeck-t028-search-8c73d119 at 2b3be4571ce67365f6050ae074660f8006db0d38 adds a bounded private on-tablet media search keyboard with explicit submit, authorized existing catalog search and disabled active-session search, retaining host seek and transfer. Hit region and editor tests added; five-file scope verified, CI pending. Return ready after green merge for remaining physical playback/controller verification and broader readiness; no deployment or live media access.
 
       Holodeck PR #107 merged 37b58ef3be52aa5dee67c20f0fa28dd1c5343933 at exact head 2b3be4571ce67365f6050ae074660f8006db0d38 after all three checks passed. Native private catalog search on main; remaining physical controller/playback verification and broader readiness. No deployment or live media access.
-    updated: '2026-12-17T19:00:13.130Z'
+
+      Holodeck worker/holodeck-t028-spatial-36ac7f19 at 66a5b3ca9ef1e10bae526eaf3d071beee9fc8c55 implements optional fixed room-relative spatial speaker, distance attenuation and directional stereo from existing listener pose, single user-activated Web Audio graph and independent room mix/mute/ducking. Native tablet and desktop controls, synthetic math and two-client browser opt-in/isolation tests added. CI pending. Return ready for physical playback/controller verification; inform t-027 of spatial progress after merge. No live media access or deployment.
+    updated: '2026-12-17T19:02:13.395Z'
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
@@ -1231,7 +1237,7 @@ tasks:
   - id: t-064
     milestone: m5
     title: "Define versioned spatial manifestation and semantic anchor contract"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -1276,7 +1282,9 @@ tasks:
       Holodeck draft PR #122 at 4b8bdf6bfcb9974debefae186e38458fbb6698e2 adds private walking preview with conservative swept authored-volume navigation, bounded keyboard and accessible discrete movement controls, station reset and orbit return. Seven-file scope verified, unit and browser assertions added, CI pending. No shared pose, imported mesh collision, XR locomotion, production writes or deployment. Return ready after green merge.
 
       Holodeck PR #122 merged a28a9424a9f6528a1ac97b2488b130f93ab9f97c at exact head 393356055041a354afe67afb7b1cb360d0bd244c after client-build, bootstrap-tests and GitGuardian passed. Fixed preview movement selector collision. Private authored-volume walking preview landed; actual mesh collision, shared migration and XR remain. No deployment.
-    updated: '2026-12-17T18:59:00Z'
+
+      Holodeck worker/holodeck-t064-migration-7f0da82b at e014fcf81d0cfc6ea5fe2704ef8b8823e7ba9090 requires explicit fresh per-actor shared consent for exact binding and arrival plan immediately before synchronous roster publication, rejects missing or revoked consent, protects plan from callback mutations, rechecks generation and leaves private transitions independent. Three-file scope checked, two new tests, CI pending. Trusted consent authority, persistent consent, shared socket migration and physical XR remain. Return ready after green merge. No deployment.
+    updated: '2026-12-17T19:02:00Z'
     owner: worker
     claimed_by: 20261217T185900Z-holodeck-t064-migration-7f0da82b
     claimed_at: '2026-12-17T18:59:00Z'

@@ -993,11 +993,11 @@ tasks:
 - id: t-052
   milestone: m16
   title: Benchmark local real-time lip sync and avatar animation
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261217T1900Z-serendipity-t052-benchmark-9ac310
   claimed_at: '2026-12-17T18:59:36.632Z'
-  updated: '2026-12-17T18:59:36.632Z'
+  updated: '2026-12-17T19:00:38.544Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1030,6 +1030,8 @@ tasks:
     Kind Robots worker/serendipity-t052-viseme-51d8a0 at eb9518c5483c5201dce602dff3ad796f4b71467d adds deterministic eight-pose ARPAbet viseme mapping, bounded ordered timing cues, neutral gaps/unknowns, adjacent pose coalescing and audio-clock lookup with immediate neutral on interruption. Sixteen isolated assertions passed using Node 22 on exact committed source blob b7fe476468af0d1e7a9c6280f691b421f9d384dc; same assertions integrated into route contract. No phoneme timing provider, character mouth artwork or live playback claimed. Actual engine inventory and benchmark remain. Partial; return ready after green merge.
 
     Kind Robots #7583 merged ffff4902ea4c9895bc1b9e01a1c474919c4043a5 at eb9518c5483c5201dce602dff3ad796f4b71467d; all applicable checks passed. Deterministic viseme mapping and audio clock lookup on main. Actual phoneme provider, reviewed assets and host measurements remain. Return ready.
+
+    Conductor worker/serendipity-t052-benchmark-9ac310 at 2e51d3095c9cc9bf687143df2d2109fc7c58ce4b closes short-burst and hidden-stall false positives in offline timing analysis. Every turn needs at least 1000 ms sustained capture and no inter-frame gap above 100 ms; reports worst gap and per-turn p95 gap. Two regression cases added and six-test suite connected to standard tests discovery. Scoped four-file diff checked; executable CI pending. Thresholds are baseline safeguards, not measured host performance. Host measurement, engine inventory and actual playback remain. Return ready after merge.
 - id: t-053
   milestone: m16
   title: Build reusable animated character motion and viseme packs

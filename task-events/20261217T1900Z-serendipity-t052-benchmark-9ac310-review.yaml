@@ -1,9 +1,0 @@
-version: 1
-project: serendipity
-task: t-052
-operation: review
-owner: worker
-session: 20261217T1900Z-serendipity-t052-benchmark-9ac310
-updated: '2026-12-17T19:00:38.544Z'
-note: >-
-  Conductor worker/serendipity-t052-benchmark-9ac310 at 2e51d3095c9cc9bf687143df2d2109fc7c58ce4b closes short-burst and hidden-stall false positives in offline timing analysis. Every turn needs at least 1000 ms sustained capture and no inter-frame gap above 100 ms; reports worst gap and per-turn p95 gap. Two regression cases added and six-test suite connected to standard tests discovery. Scoped four-file diff checked; executable CI pending. Thresholds are baseline safeguards, not measured host performance. Host measurement, engine inventory and actual playback remain. Return ready after merge.
