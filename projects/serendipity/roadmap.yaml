@@ -489,11 +489,11 @@ tasks:
 - id: t-028
   milestone: m10
   title: Shared character voice resources and optional audio LoRA
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261217T1908Z-serendipity-t028-device-41c829
   claimed_at: '2026-12-17T19:07:20.949Z'
-  updated: '2026-12-17T19:07:20.949Z'
+  updated: '2026-12-17T19:08:31.007Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -525,6 +525,8 @@ tasks:
     Partial voice editor on kind_robots worker/serendipity-t028-voice-editor-4c91: private searchable catalog, account-bound receipts, revision-aware saves, local-device and pinned Qwen stock selection, rate/pitch presets and acting direction. Existing Serendipity panel, no audio invocation. CI and visual checks pending; shared defaults, verified Resources and runtime playback remain outstanding.
 
     Kind Robots #7354 merged. Latest-head TypeScript, canonical Serendipity route, contract, format and security checks successful; post-merge prune running. Private voice editor landed. Playback, shared defaults, verified audio Resources and actual neural rendering remain outstanding.
+
+    Kind Robots worker/serendipity-t028-device-41c829 at 620680334ca6de3502aa9c533b14c6245d8a05a6 connects the saved standard Serendipity assistant device voice profile to spoken reply playback via explicit apply action. Validates owner receipt, exact subject, available local device voice and bounded rate/pitch; keeps automatic speech opt-in and separate per-mode preferences, no implicit paid or neural fallback. Five-file scoped diff and regression assertions added; CI pending. Sabrina profile identity/access mapping, cross-surface Kokoro and neural rendering remain. Return ready after merge.
 - id: t-029
   milestone: m10
   title: Reuse character voice profiles for Kind Radio podcasts and dialogue
