@@ -14,27 +14,6 @@ on:
   workflow_run:
     workflows: ["Auto Art Generate"]
     types: [completed]
-  pull_request:
-    paths:
-      - ".github/workflows/shifting-desks-art-visual-review.yml"
-      - "projects/shifting-desks/art/build_review_sheets.py"
-      - "projects/shifting-desks/art/build_recovery_sheets.py"
-      - "tests/test_shifting_desks_private_pilot_capture.py"
-      - "tests/test_shifting_desks_targeted_mask_diagnostics.py"
-      - "projects/shifting-desks/art/ROUND-18.yaml"
-      - "projects/shifting-desks/art/ROUND-19.yaml"
-      - "projects/shifting-desks/art/ROUND-20.yaml"
-      - "projects/shifting-desks/art/MANUAL-CLASSIC-2026-11-17.json"
-      - "scripts/verify_shifting_desks_manual_intake.py"
-      - "tests/test_shifting_desks_manual_intake.py"
-      - "projects/shifting-desks/art/SUBJECT-FIDELITY-PILOT-V2.yaml"
-      - "projects/shifting-desks/art/SDXL-IMG2IMG-CORRECTION-PILOT-1.yaml"
-      - "projects/shifting-desks/art/KREA-IMG2IMG-CORRECTION-PILOT-1.yaml"
-      - "projects/shifting-desks/art/KONTEXT-MASKED-CORRECTION-PILOT-1.yaml"
-      - "projects/shifting-desks/art/SDXL-TARGETED-CORRECTION-PILOT-1.yaml"
-      - "projects/shifting-desks/art/SDXL-MASKED-VAE-CORRECTION-PILOT-2.yaml"
-      - "projects/shifting-desks/art/check_request_queue.py"
-      - "projects/shifting-desks/art/audit_live_artjobs.py"
   workflow_dispatch:
 
 permissions:

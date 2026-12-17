@@ -9,12 +9,6 @@ on:
   workflow_run:
     workflows: ['Auto Art Generate']
     types: [completed]
-  pull_request:
-    paths:
-      - '.github/workflows/slime-city-dossier-art-review.yml'
-      - 'projects/slime-city/art/build_dossier_review_sheets.py'
-      - 'projects/slime-city/art/DOSSIER-ART-CURATION.json'
-      - 'tests/test_slime_city_dossier_review_sheets.py'
 
 # contents: write only so the sheets can be force-pushed to the review branch
 # below (artifact downloads are not reachable from the agent sandbox).
