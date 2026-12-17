@@ -308,7 +308,7 @@ tasks:
   - id: t-019
     milestone: m2
     title: "Select and freeze compatible checkpoints per recipe and output"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017]
@@ -338,15 +338,12 @@ tasks:
       KR commit c33db495db52f27b29e3e2f53f75e8ecabb75f3c adds exact claiming-relay inventory/input-image/completion-proof predicate, frozen derivative graph/input bytes/seed/request-key verifier, owner/scope/primary-portrait resolver and reserved derivative request namespace protections across generic enqueue/edit/retry routes. Fixes generic bulk retry bypass for existing frozen Studio creation jobs. Generic claim deliberately skips derivative jobs until t-020 binds the persisted authorized run and revalidates source/profile at claim; no new admission or production generation. Regression cases in relay registry contract; actual worker/render verification remains t-019. CI pending.
 
       KR #7518 merged 838c56cc214933859bd9429567ba6bab81e4cfde at head 0cb08d21434bce993fe72519ae9d271986dbf771; all fourteen observed workflows passed including janitor. Strict source and relay identity contract and generic queue protections shipped. Remaining actual deployed model inventory, mixed-checkpoint render/retry and artifact delivery verification; t-020 integrates authorized persisted-run dispatch. Return ready, not done.
-    updated: '2026-12-17T20:35:00Z'
-    owner: worker
-    claimed_by: ddstudio-t019-checkpoint-audit-20261217-7916cae2
-    claimed_at: '2026-12-17T20:35:00Z'
+    updated: '2026-12-17T22:32:39Z'
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
-    status: review
-    updated: '2026-12-17T18:45:00Z'
+    status: ready
+    updated: '2026-12-17T21:55:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -382,9 +379,8 @@ tasks:
       KR #7576 merged 7d048a950fd6ca87e7a560dd618e1aa571bc8154 after all nine latest workflows and actual check runs passed on 0dc041896accb4105e1435cc4986932b0f1c41c7. Explicit failed-view recovery and UI landed; generalized ingredients and approved-pitch chaining plus actual renderer delivery remain. Return ready.
 
       KR #7590 head b72906347859cc5e6064a869233f814cfd6a2251 freezes direct sheet ordered ingredient rolls, reuses owner-scoped Facet/resource resolver, revalidates frozen content at admission, claim, retry and delivery, and includes clauses in exact workflow digest. Regression tests authored. CI and live delivery pending. Return ready after merge for broader approved-pitch/typed chain integration.
-    owner: worker
-    claimed_by: ddstudio-t020-ingredients-20261217-a7c91e54
-    claimed_at: '2026-12-17T18:38:00Z'
+
+      KR #7590 merged b6983bfc532d415e57dd90128570aacf1d244d63 at 25b8576ee29c551a5fa4c6eca9f22a490f873afa after seven successful latest-head workflows and actual checks. Ordered frozen ingredient execution landed. Broader approved-pitch chaining and actual character-sheet delivery remain; return ready.
   - id: t-021
     milestone: m2
     title: "Generate reusable 3D assets from characters, pitches and other resources"
