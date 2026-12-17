@@ -199,7 +199,7 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Implement human text and spatial voice chat"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -241,7 +241,10 @@ tasks:
       Holodeck worker/holodeck-t009-directional-7bd8c91e at 8c3711e93956c5faf747bd657422765dcd686454 adds opt-in head-relative stereo panning via a local Web Audio graph routed solely through the existing sink-selected and mute-controlled peer audio element, with distance-only fallback, teardown and quaternion tests. Five-file scope verified; CI pending. Partial t-009: captions and physical headset validation remain. Return ready after green merge. No deployment.
 
       Holodeck PR #113 merged 486474275e04b63056a3e502f7bc7df55e866d5d; workflow 50033838349 completed successfully, both client-build and bootstrap-tests passed. Partial scope. Private local captions and physical headset acceptance remain. No deployment.
-    updated: '2026-12-17T10:50:00Z'
+    updated: '2026-12-17T21:54:00Z'
+    owner: worker
+    claimed_by: 20261217T215400Z-holodeck-t009-local-captions-e2d87a61
+    claimed_at: '2026-12-17T21:54:00Z'
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
