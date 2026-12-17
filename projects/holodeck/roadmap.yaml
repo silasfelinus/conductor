@@ -416,11 +416,8 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: review
-    owner: worker
-    claimed_by: 20261217T213900Z-holodeck-t013-decimate-6f92a1
-    claimed_at: '2026-12-17T21:39:00Z'
-    updated: '2026-12-17T21:40:28+00:00'
+    status: ready
+    updated: '2026-12-17T21:45:21+00:00'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -514,6 +511,8 @@ tasks:
       Verified Holodeck #153 merged d55fbcdb (3/3 latest-head checks), Conductor #9032 merged 1f54977a (21/21 latest-head checks). Both fixes present on main. Finite retry budget and reference transport timeout diagnostics implemented; Windows update and live attempt 84083 recovery/delivery acceptance remain. No live state changed.
 
       Live attempt 84083 generated GLB in 99.63s; operator confirmed Blender imports successfully but rejects pilot geometry budget. Branch worker/holodeck-t013-decimate-6f92a1 at 0a53876e preserves original immutable GLB, uses bounded Blender collapse decimation targeting 90k triangles only when over 100k, exports and reimports derived geometry before acceptance, binds source/output hashes, and tests receipt resume and over-budget rejection. CI and real Blender pilot recovery remain outstanding. No production writes or regeneration performed.
+
+      Conductor #9033 merged at 7f2a4d4e after all 21 checks succeeded. Original geometry preserved, budgeted derivative reimported and validated. Live Blender optimization and delivery remain unverified. Owner requests headless Windows subprocess follow-up.
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
