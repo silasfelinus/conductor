@@ -1357,8 +1357,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: ready
-    updated: '2026-12-17T21:52:55Z'
+    status: claimed
+    updated: '2026-12-17T22:04:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1388,6 +1388,9 @@ tasks:
       Holodeck worker/holodeck-t069-avatar-draft-c8a70b3e at 4ad4ad14870c6f930511599725ca2baaa5caae4d adds session-bound private avatar editor model with detached local edits, explicit save/reset, local cancel, reload-required after conflict or uncertain write, disconnect clearing and late result guards. Four-file scoped compare verified; four synthetic regression tests added, CI pending. Partial t-069; real wardrobe, rigs, style preferences and editor UI remain. No production writes or deployment.
 
       PR #151 merged 2d1a28c2b8485fe3d9cd2a4e0b77766a8b66cc49 at 4ad4ad14870c6f930511599725ca2baaa5caae4d. All three checks passed, workflow 50152128622. Private avatar draft and conflict recovery landed. Partial t-069: approved wardrobe meshes, body rigs, style preferences and editor presentation remain. No production writes or deployment.
+    owner: worker
+    claimed_by: 20261217T220400Z-holodeck-t069-body-preview-3bc81f72
+    claimed_at: '2026-12-17T22:04:00Z'
 
   - id: t-070
     milestone: m3
