@@ -189,10 +189,7 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Implement human text and spatial voice chat"
-    status: review
-    owner: worker
-    claimed_by: 20261217T013800Z-holodeck-t009-proximity-b8c4fa
-    claimed_at: '2026-12-17T01:38:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -220,7 +217,9 @@ tasks:
       Holodeck PR #77 merged 3410bdcb2fdeb2d583492f3b16480c260186d5ca at exact head c84d03371105e45b6b620635505b6134545530ce after all three checks passed. Explicit private voice output selection landed; spatial mixing, captions and physical checks remain. No deployment. Return ready for remaining acceptance.
 
       Holodeck draft PR #82 at 4e9a183f2787035a568c89de5a617ca605039258 adds optional local distance attenuation using validated room pose identities, 2–12 metre fade, stale/absent pose silence, browser volume capability detection and existing output/mute behavior. Seven-file scope verified. Two unit tests and synthetic remote-pose browser smoke added, full CI pending. Partial t-009: directional stereo, captions, immersive controls and physical testing remain. Promote after canonical review and return ready after green merge. No deployment.
-    updated: '2026-12-17T01:43:00Z'
+
+      Holodeck PR #82 merged 9a26439818f09fbe6262fecb6aca1031f3f3cf90 at exact head 4e9a183f2787035a568c89de5a617ca605039258 after all three checks passed. Optional proximity voice attenuation landed; directional mixing, immersive controls and physical verification remain. No deployment. Return ready for remaining acceptance.
+    updated: '2026-12-17T04:39:21Z'
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
@@ -727,11 +726,8 @@ tasks:
   - id: t-036
     milestone: m8
     title: "Implement Splatter Sprint time attack and verified leaderboards"
-    status: review
-    owner: worker
-    claimed_by: 20261217T022000Z-holodeck-t036-8ca9f13e
-    claimed_at: '2026-12-17T02:20:00Z'
-    updated: '2026-12-17T02:23:00Z'
+    status: ready
+    updated: '2026-12-17T04:39:31Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034, t-035]
@@ -739,6 +735,8 @@ tasks:
       Seeded replayable fixed-duration or course-clear challenges, timer, accuracy, combo and completion scoring, personal bests and ranked leaderboard by challenge seed, duration, ruleset version, difficulty, device/input mode and assists. Server-issued run identity, bounded input/event receipt, authoritative timing and deterministic validation/replay, reject forged, duplicate, impossible or stale submissions, no claim of cheat-proof VR tracking. Use existing Kind Robots authenticated persistence or a reviewed adapter with stable user identity; no second account system, no client-only trusted scores. Practice/modded runs remain unranked, leaderboard opt-in within authorized users, no public data publication. Version rules and test tie-breaking, retries, authorization, score tampering, network loss and replay parity.
 
       Holodeck #85 head a2710bb32e96214e3e4811530f2a424e2a69f825 implements playable unranked deterministic 30/60/90-second Sprint, three difficulties, fixed ticks, cooldown, combo/accuracy/score, desktop and native XR shared input, pause/reset, unit and browser input tests. Scoped six-file diff inspected; CI pending. Return ready after green merge for server-issued runs, ray receipt replay, authenticated leaderboard and personal bests. No deployment or physical evidence.
+
+      Holodeck PR #85 merged 1d347c373c793722fff8c147dffdefb06e08ee98 at exact head a2710bb32e96214e3e4811530f2a424e2a69f825 after all three checks passed. Playable unranked timed Sprint landed; authoritative replay and leaderboard remain. No deployment. Return ready for remaining acceptance.
   - id: t-037
     milestone: m8
     title: "Deliver Beat Breaker rhythm workouts from authorized local songs"
