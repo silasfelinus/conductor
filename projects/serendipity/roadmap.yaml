@@ -1174,7 +1174,7 @@ tasks:
 - id: t-057
   milestone: m16
   title: "Expose shared local video generation through Serendipity"
-  status: ready
+  status: claimed
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1214,4 +1214,7 @@ tasks:
     Kind Robots worker/serendipity-t057-cancel-84fc20 at 2e48f67ef8cad248db55b57917f984122500a002 adds Family/Admin JWT owner-scoped pending video cancellation with mature gate and atomic status, lease markers, attempt and payload compare-and-swap. Idempotent terminal receipt, single transport attempt, history refresh and explicit pending-only control. No running cancellation or lease release, no real jobs cancelled. Four-file diff inspected and contract assertions added; CI pending. Running worker acknowledgement, retry, server-side source provenance and live Holodeck verification remain. Return ready after merge.
 
     Kind Robots #7586 merged ca9f27c4e40be50c2c6fe53ed3aea405139feb9a at 4160a50064b6d2d6b0f650663b38b96c2d4a9e94; all applicable latest-head checks passed. Pending cancellation on main; running worker acknowledgement, retry and live delivery remain. Return ready.
-  updated: '2026-12-17T19:34:14.856Z'
+  owner: worker
+  claimed_by: 20261217T2205Z-serendipity-t057-retry-draft-62f1c8
+  claimed_at: '2026-12-17T22:05:12.371Z'
+  updated: '2026-12-17T22:05:12.371Z'
