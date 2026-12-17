@@ -1209,7 +1209,7 @@ tasks:
   - id: t-068
     milestone: m4
     title: "Build reusable style-kit equipment and functional asset bindings"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-007]
@@ -1223,20 +1223,22 @@ tasks:
       Holodeck worker/holodeck-t068-fit-43e7d2a1 at 4092bf7036ac9a016caf32aa91f8b6dca1e5f391 adds trusted digest/kit/slot/asset-revision-bound fit receipt validation for display/tablet surfaces, local mounts, glove handedness, mirror envelope and suit rig evidence, using existing optional visual entitlement/fallback policy. Four synthetic unit tests and documented v1 engineering budgets, exact three-file scope verified; CI pending. Actual asset pipeline measurements, imported meshes, UV/rig quality, renderer, wardrobe and physical acceptance remain. No activation or deployment. Return ready after green merge.
 
       Holodeck PR #93 merged b721a5d224f0afd232061b616502329251a3d8ae at exact head 4092bf7036ac9a016caf32aa91f8b6dca1e5f391 after all three checks passed. Trusted equipment fit validation; actual measurements and renderer remain. No deployment. Return ready for remaining acceptance.
+
+      Holodeck worker/holodeck-t068-preview-62e4f1 at 927b69bd5ba9e7013061dd10bea4b3146686448c wires validated local kit palettes to existing tablet, clipboard and controller glove materials, selectable in flat settings and XR Looks tab. Fourth synthetic kit registration, unit and emulator assertions for applied materials and client isolation. Nine-file scope inspected; CI pending. Material-only preview, no manifestation switch, model fit, catalog load, wardrobe or deployment. Return ready after green merge.
     owner: worker
     claimed_by: 20261217T085935Z-holodeck-t068-preview-62e4f1
     claimed_at: '2026-12-17T08:59:35Z'
-    updated: '2026-12-17T08:59:35Z'
+    updated: '2026-12-17T09:03:17Z'
 
 
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T090000Z-holodeck-t069-live-52dc8a
     claimed_at: '2026-12-17T09:00:00Z'
-    updated: '2026-12-17T09:00:00Z'
+    updated: '2026-12-17T09:05:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1250,6 +1252,8 @@ tasks:
       Holodeck draft PR #87 at 9b0e4555b8dc6dd4508ef968a484e527205d6c02 reads the existing authenticated Kind Robots player-avatar endpoint after room access, publishes only validated v1 procedural appearance beside opaque peer poses, renders skin/hair/outfit/glove colors and disposes owned materials. Nine-file scope inspected. Unit, room-service and browser tests added including rejoin, malformed-profile fallback, spoof rejection and isolation; full CI pending. Partial t-069: real authorized wardrobe/rig, live refresh and editor integration remain. Promote after canonical review; return ready after green merge. No production changes.
 
       Holodeck PR #87 merged 507b1688a1c2af2fe3ad87f5a97f2482be0055eb at exact head 9b0e4555b8dc6dd4508ef968a484e527205d6c02 after all three checks passed. Account-linked sanitized appearance in presence landed; wardrobe/rig and editor integration remain. No deployment. Return ready for remaining acceptance.
+
+      Holodeck draft PR #100 at f886ffc7e47fa272bdd6029d45ea8dc397bdf564 refreshes account appearance after authorized heartbeat at a 30-second cadence, max four concurrent refreshes, ignores stale closed-session results and retains peer pose/identity. In-place visual styling and generic fallback, resource disposal, server and browser synthetic tests. Five-file scope verified; CI pending. Partial t-069; authorized wardrobe rigs and editor remain. Promote after canonical review, return ready after green merge. No deployment.
 
   - id: t-070
     milestone: m3

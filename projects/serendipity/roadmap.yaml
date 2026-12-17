@@ -632,7 +632,7 @@ tasks:
 - id: t-033
   milestone: m10
   title: Shared Holodeck media catalog and authorized assistant search
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261217T090010Z-media-bridge-38c5e2b1
   claimed_at: '2026-12-17T09:00:10Z'
@@ -658,7 +658,7 @@ tasks:
     audit the merged catalog connection before writing any new index. Close on read-only
     fixture-backed search for allowed roots and at least one denied root/item per
     supported route; no real personal-folder scan implied.
-  updated: '2026-12-17T09:00:10Z'
+  updated: '2026-12-17T09:03:10Z'
   note: |-
     Partial shared media discovery on kind_robots worker/serendipity-t033-shared-media-c97e at 31ebbc45728f5f507398c63bf04ac7f331cf7504. Explicit typed find media/music/video/images commands and bounded Media panel consume existing Holodeck /media/libraries and /items contract using human JWT to operator-configured HTTPS origin (default disabled). Validate actor/library/kind/revision/opaque IDs, clear stale private results on scope change, no second crawler, raw paths, playback or actual live scan. Added synthetic receipt and intent regression assertions. CI, actual private host provisioning, folder/metadata search, native/leased voice intent, additional formats and playback remain. Return to ready after green merge.
 
@@ -671,6 +671,8 @@ tasks:
     Kind Robots worker/serendipity-t033-group-browse-4d9e71b2 at 6eea7da57f2c24ef254dc2714d7bf58cbd2e5939 adds Media tab artist/album group navigation using Holodeck's existing authorized groups and exact revision-bound item endpoints, group counts, pagination and scope/account invalidation. Strict receipt parsing and contract regression assertions for malformed, duplicate and stale groups. Scoped five-file diff inspected, CI pending. Folder traversal, leased voice intent, further formats, maturity and real host provisioning remain; actual playback t-034. Return ready after green merge; no live library access or deployment.
 
     Kind Robots PR #7552 merged 471ffbe2d8d1816167e452ea79bff0f0e41db152 at final head b8094910e9a10883111551facc32b279467cf7c7; all contract shards, aggregate contracts, TypeScript, canonical route, formatting, layout, verify and security checks passed (autofix skipped on formatted head). Shared authorized album/artist navigation on main. Folder traversal, leased voice intent, maturity, further formats and real provisioning remain; playback t-034. No live media or deployment verified.
+
+    Kind Robots worker/serendipity-t033-folders-38c5e2b1 at 7b26bf9015a3b68ae30532d48902ced0d7fb54dd adds private Media-tab folder descent/up, root and child pages, direct file listing and scoped search via existing Holodeck catalog with pinned revision, strict parent and continuation validation. Scoped five-file diff inspected, synthetic parser assertions authored; CI pending. Leased voice intent, maturity, provisioning and further formats remain; playback t-034. Return ready after green merge. No live media access or deployment.
 - id: t-034
   milestone: m10
   title: Companion media playback and private viewing tools
@@ -1129,7 +1131,7 @@ tasks:
 - id: t-057
   milestone: m16
   title: "Expose shared local video generation through Serendipity"
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1147,12 +1149,11 @@ tasks:
     receipt and failure/recovery evidence. Distinguish video synthesis from
     t-052 through t-055 live avatar conversation and t-034 existing-media
     playback. No new queue, model install, paid fallback or publication.
-  note: >-
-    Owner clarification in kind_robots#7029 and #7258 on 2026-12-16 PT.
-    General creative video is an explicit additional capability, not a
-    requirement for real-time companion lip sync. Holodeck consumes the same
-    source authority; coordinate the cross-project acceptance.
+  note: |-
+    Owner clarification in kind_robots#7029 and #7258 on 2026-12-16 PT. General creative video is an explicit additional capability, not a requirement for real-time companion lip sync. Holodeck consumes the same source authority; coordinate the cross-project acceptance.
+
+    Kind Robots branch worker/serendipity-t057-video-receipts-b91a7d42 at a1d711fe7d2a861d0f258c6cb0aff70d420a59d0 fixes a prerequisite to sharing the video generator: stable account-scoped request key, single enqueue transport attempt, explicit read-only original receipt recovery, duplicate submission guard, stale account response invalidation, and a recovery UI in My clips. Existing ArtJob authority reused. Regression contract assertions added; full CI pending; no local executable tests or live render claimed. Pending keys are in-memory only and explicit dismissal after missing receipt may still leave a delayed job. Partial scope: private assistant entry, full form privacy and cross-surface live rendering remain; return ready after merge.
   owner: worker
   claimed_by: 20261217T0857Z-serendipity-t057-b91a7d42
   claimed_at: '2026-12-17T08:57:31Z'
-  updated: '2026-12-17T08:57:31Z'
+  updated: '2026-12-17T09:02:41.099Z'

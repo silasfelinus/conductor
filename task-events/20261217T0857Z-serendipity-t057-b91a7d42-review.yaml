@@ -1,9 +1,0 @@
-version: 1
-project: serendipity
-task: t-057
-operation: review
-owner: worker
-session: 20261217T0857Z-serendipity-t057-b91a7d42
-updated: '2026-12-17T09:02:41.099Z'
-note: >-
-  Kind Robots branch worker/serendipity-t057-video-receipts-b91a7d42 at a1d711fe7d2a861d0f258c6cb0aff70d420a59d0 fixes a prerequisite to sharing the video generator: stable account-scoped request key, single enqueue transport attempt, explicit read-only original receipt recovery, duplicate submission guard, stale account response invalidation, and a recovery UI in My clips. Existing ArtJob authority reused. Regression contract assertions added; full CI pending; no local executable tests or live render claimed. Pending keys are in-memory only and explicit dismissal after missing receipt may still leave a delayed job. Partial scope: private assistant entry, full form privacy and cross-surface live rendering remain; return ready after merge.
