@@ -1485,7 +1485,7 @@ tasks:
   - id: t-077
     milestone: m6
     title: "Gen-2 7-h: The Paper Lantern Teahouse"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1508,8 +1508,10 @@ tasks:
       KR #7470 merged bd8a5285a7a2ebbb7f2c67ef3bb607984cef617c; exact head c7b3f2487cdbb384bfb02e94bbed1455b2a7b499 all 16 checks completed success/skipped/neutral. Shadow Play and Pearl connected replay landed. Pacing and art/device acceptance remain; partial only.
 
       2026-12-16 PT (scheduled Conductor agent session 20261216T2045Z-t077-pacing-k3q9): Pacing. kind_robots#7493 squash-merged via auto-merge as 0eafbec9b386e9c22e260cd5e105ac1d56f17249 from exact head b0a732e3; 15 checks succeeded (TypeScript, maker-contract incl. Gears, contract shards 1-4, Chromium cabinet, layout/viewport, Prettier) and one skipped. 7-h grows from eight 128-column rooms to twelve 256-column rooms with the sliding screen centred (TEAHOUSE_SCREEN_OFFSET 128), adding Parasol Cloakroom, Ink Brush Study, Lacquer Stair Hall and Incense Loft; the Tea Room checkpoint moves to room 5 of 12. Every room has 6-8 one-tile folding screens across both halves (MazeRoom.hops), each with an optional lacquer token shelf. Patrols, garden, Shadow Cabinet Gear and Shadow Play/Pearl keep their screen-relative layout, now looked up by room name. The kettle whistle scales 540 -> 900 ticks (measured expert crossing 713 ticks, about 3 s slack as before). Real-input connected replay for heroines 0 and 3: 229.8 s (was 101 s), 0 deaths, 52 screen hops, asserting 210-300 s and a tight whistle crossing. Measured first-clear time is that expert replay; the 270 s profile allows slower first clears. Remaining: original Teahouse art and phone/tablet/desktop device acceptance. Partial t-077, back to ready.
-    updated: '2026-12-16T21:20:00Z'
-    owner: null
+    updated: '2026-12-17T16:50:17Z'
+    owner: worker
+    claimed_by: 20261217T1705Z-t077-art-xwf5j8
+    claimed_at: '2026-12-17T16:50:17Z'
   - id: t-078
     milestone: m6
     title: "Gen-2 7-f: Pagoda Keep"
