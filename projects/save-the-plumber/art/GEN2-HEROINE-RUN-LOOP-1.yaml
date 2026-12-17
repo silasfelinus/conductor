@@ -1,0 +1,98 @@
+# Save the Plumber, t-025 (2026-12-17 PT): whole-loop run test for Hodan and Priya.
+# Run-passing poses have failed first-try for five heroines (Hodan 290231/290232 and Priya 290273/290274 among them),
+# and the Ji-woo review found two-stride halves 290243 + 290244 form an even four-stride loop. So this round skips the
+# passing pose: one 2 s WAN clip per seed from the KEEP run-contact pose back to itself (Hodan 290230, Priya 290272),
+# prompted for exactly two strides so the legs return to the start. Lane negative carries the profile-lock,
+# opaque-outfit and anti-ghosting wording from GEN2-HODAN/PRIYA-MOTION-1. Private motion sources only. 4 cells.
+# auto_submit: true. Review: stride count (must be even), seam back to frame 0, ghosting, scale vs idle; if a loop
+# holds, pin it as a multi-span run in scripts/export_plumber_pip_atlas.py and try the same for Ji-woo and Odette.
+round: save-the-plumber-gen2-heroine-run-loop-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, turning toward the viewer, facing the camera,
+    front view, morphing, ghosting, double exposure, transparent body, faded limbs, motion blur, face drift, off-model
+    hair, outfit change, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo,
+    3d render, blur, background scenery, heavy shadow, cropping, walking, standing still, sliding feet
+subjects:
+- key: gen2-hodan-motion-run-loop-a
+  entity: heroine-animation
+  title: Hodan run cycle, whole loop from contact back to contact (seed a)
+  size: 640x640
+  seed: 84370
+  source_image_id: 290230
+  last_image_id: 290230
+  duration: 2
+  loop: true
+  prompt_prose: Hodan, a very tall, lanky Somali woman with dark brown skin, runs on the spot toward the right in
+    exact side profile on a plain white background, like a treadmill run. She takes exactly two full running strides
+    at an even pace, left then right, and ends on the same forward foot strike she started on. Arms pump in opposition
+    close to her body, the torso leans slightly forward and the scarf trails behind. Her body stays centred and
+    the ground contact stays at one height. Her sporty fitted teal hijab, brass goggles over the hijab, long-sleeved
+    coral tunic, loose olive cargo trousers, cream scarf, white high-top sneakers and the small wrench on her belt
+    stay exactly the same and fully opaque. Complete body stays visible, camera and white background do not move.
+  jobs:
+    wan-clips: 84094
+- key: gen2-hodan-motion-run-loop-b
+  entity: heroine-animation
+  title: Hodan run cycle, whole loop from contact back to contact (seed b)
+  size: 640x640
+  seed: 84371
+  source_image_id: 290230
+  last_image_id: 290230
+  duration: 2
+  loop: true
+  prompt_prose: Hodan, a very tall, lanky Somali woman with dark brown skin, runs on the spot toward the right in
+    exact side profile on a plain white background, like a treadmill run. She takes exactly two full running strides
+    at an even pace, left then right, and ends on the same forward foot strike she started on. Arms pump in opposition
+    close to her body, the torso leans slightly forward and the scarf trails behind. Her body stays centred and
+    the ground contact stays at one height. Her sporty fitted teal hijab, brass goggles over the hijab, long-sleeved
+    coral tunic, loose olive cargo trousers, cream scarf, white high-top sneakers and the small wrench on her belt
+    stay exactly the same and fully opaque. Complete body stays visible, camera and white background do not move.
+  jobs:
+    wan-clips: 84095
+- key: gen2-priya-motion-run-loop-a
+  entity: heroine-animation
+  title: Priya run cycle, whole loop from contact back to contact (seed a)
+  size: 640x640
+  seed: 84372
+  source_image_id: 290272
+  last_image_id: 290272
+  duration: 2
+  loop: true
+  prompt_prose: Priya, a short, curvy Indian woman with medium brown skin, runs on the spot toward the right in
+    exact side profile on a plain white background, like a treadmill run. She takes exactly two full running strides
+    at an even pace, left then right, and ends on the same forward foot strike she started on. Arms pump in opposition
+    close to her body, the torso leans slightly forward and the scarf trails behind. Her body stays centred and
+    the ground contact stays at one height. Her long black braid, gold nose stud, brass goggles, burgundy overalls,
+    saffron shirt, pink scarf, tan boots and the small wrench on her belt stay exactly the same and fully opaque.
+    Complete body stays visible, camera and white background do not move.
+  jobs:
+    wan-clips: 84096
+- key: gen2-priya-motion-run-loop-b
+  entity: heroine-animation
+  title: Priya run cycle, whole loop from contact back to contact (seed b)
+  size: 640x640
+  seed: 84373
+  source_image_id: 290272
+  last_image_id: 290272
+  duration: 2
+  loop: true
+  prompt_prose: Priya, a short, curvy Indian woman with medium brown skin, runs on the spot toward the right in
+    exact side profile on a plain white background, like a treadmill run. She takes exactly two full running strides
+    at an even pace, left then right, and ends on the same forward foot strike she started on. Arms pump in opposition
+    close to her body, the torso leans slightly forward and the scarf trails behind. Her body stays centred and
+    the ground contact stays at one height. Her long black braid, gold nose stud, brass goggles, burgundy overalls,
+    saffron shirt, pink scarf, tan boots and the small wrench on her belt stay exactly the same and fully opaque.
+    Complete body stays visible, camera and white background do not move.
+  jobs:
+    wan-clips: 84097

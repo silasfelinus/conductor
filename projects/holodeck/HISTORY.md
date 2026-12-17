@@ -300,3 +300,13 @@ Holodeck worker/holodeck-t028-spatial-36ac7f19 at 66a5b3ca9ef1e10bae526eaf3d071b
 
 Software scope complete. #134 merged f8c614cb26370699fd2b9959e7029f47d29ef85f from corrected head 3b27ea5bc1d4c8944c58a6c5375ea6a00bd09008, three checks successful; previous native TypeScript strip failure fixed. Spatial room-relative stereo and attenuation, explicit opt-in, mute isolation and XR controls verified synthetically. Earlier #23/#107 and related PRs implement authorized timeline, host transfer, consent, clock correction and two-client browser moving-video playback/seek/revocation. Physical headset/controller and mixed workload verification explicitly tracked in t-031. No deployment or live media access. Unlock t-029 and t-032.
 <!-- note:end t-028 -->
+
+## t-072 — Implement isolated source-session bridge core and fixtures
+
+<!-- note:begin t-072 -->
+Engineering slice of t-045, separated to enable the first parallel wave specified in SPATIAL-ECOSYSTEM.md while authenticated inventory acceptance remains pending. Build the transport-independent allowlist/descriptor validation, focus ownership and release, session/revision/idempotency contract, failure/reconnect state machine and synthetic source adapter tests in Holodeck. Reuse existing room authorization and client abstractions; synthetic test IDs only until t-044 resolves real inventory. No production registry, source-session launch, credential forwarding, source API write, shared private projection or live activation. Test denial, expired/revoked access, stale/repeated action, focus loss and reconnect with deterministic fixtures. t-045 retains original live inventory dependency, actual source integration and end-to-end acceptance; do not treat this engineering slice as a playable room.
+
+Holodeck worker/holodeck-t072-bridge-core-8b5f19de at 3a5107c1e45722c86b02a07d399a889aa78b66fa implements isolated private source-session controller, fixed descriptor validation, room/source authorization, focus ownership and invalidation, revision/operation checks, ambiguous response recovery and synthetic tests. No live routes, source writes or registry. CI pending; verify full task scope before completion.
+
+Holodeck #140 merged 22360ccd1cbbbeb9014a0e599332e6380b235885; head 3a5107c1e45722c86b02a07d399a889aa78b66fa passed Holodeck CI 50141289769 (both jobs successful). Isolated fixture-only bridge scope complete. Actual source authorization integration, live inventory, supported game actions, desktop/XR launch and physical acceptance remain t-045. No deployment.
+<!-- note:end t-072 -->
