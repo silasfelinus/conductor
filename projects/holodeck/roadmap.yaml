@@ -163,9 +163,11 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-002, t-004, t-005]
+    depends_on: [t-002, t-004, t-005, t-073]
     note: >-
       Create/edit rooms based on actual existing locations, place objects and characters, configure access/spawn/environment, version preview/restore and validation; real CRUD, named variants, save/load and role tests and scoped undo; authorized launch without manual credential copying.
+      Integrate the fixture-tested editor core from t-073; retain live Admin acceptance and actual authorized CRUD/launch verification here.
+
   - id: t-007
     milestone: m2
     title: "Implement shared VR and non-VR room client"
@@ -1058,9 +1060,10 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-044, t-007]
+    depends_on: [t-044, t-007, t-072]
     note: >-
       Implement shared allowlisted source surface/session adapter, interactive screen/table input and private flat fallback, authenticated scoped state/actions, route changes, focus, reconnect, privacy and failure behavior. Respect CSP/framing and source authorization, do not proxy credentials or bypass security. Verify real test surface interactions and desktop/XR parity; no second save or game engine.
+      Integrate the fixture-tested bridge core from t-072 against the verified source inventory and actual supported source capabilities; no live source activation or complete bridge claim before t-044 closes.
 
   - id: t-046
     milestone: m9
@@ -1430,3 +1433,43 @@ tasks:
       with Serendipity, verify both flat and XR controls and playback, failure
       recovery and GPU contention. No new install, paid fallback, deployment
       or public release. Owner clarification in kind_robots#7029 and #7258.
+
+  - id: t-072
+    milestone: m9
+    title: "Implement isolated source-session bridge core and fixtures"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007]
+    note: >-
+      Engineering slice of t-045, separated to enable the first parallel wave
+      specified in SPATIAL-ECOSYSTEM.md while authenticated inventory acceptance
+      remains pending. Build the transport-independent allowlist/descriptor
+      validation, focus ownership and release, session/revision/idempotency
+      contract, failure/reconnect state machine and synthetic source adapter
+      tests in Holodeck. Reuse existing room authorization and client
+      abstractions; synthetic test IDs only until t-044 resolves real inventory.
+      No production registry, source-session launch, credential forwarding,
+      source API write, shared private projection or live activation. Test
+      denial, expired/revoked access, stale/repeated action, focus loss and
+      reconnect with deterministic fixtures. t-045 retains original live
+      inventory dependency, actual source integration and end-to-end acceptance;
+      do not treat this engineering slice as a playable room.
+
+  - id: t-073
+    milestone: m2
+    title: "Implement isolated room editor core and revision fixtures"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-005]
+    note: >-
+      Engineering slice of t-006, separated so private Admin acceptance does
+      not block fixture-tested editor work. Reuse existing scene schema,
+      room-service contracts and authorized command validation. Build local
+      draft/selection, object/character placement commands, scoped undo,
+      validation and conflict handling with deterministic synthetic rooms and
+      in-memory fixtures. No new authoritative store, live writes, credential
+      copying or route activation. t-006 retains original t-002 dependency and
+      actual authorized location-backed CRUD, persistence, variants, role
+      verification and launch acceptance; integrate this core there.
