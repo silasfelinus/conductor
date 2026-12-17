@@ -630,7 +630,10 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: holodeck-t027-m4a-6b80c4e2
+    claimed_at: '2026-12-17T11:09:45.475Z'
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -684,7 +687,7 @@ tasks:
       Holodeck worker/holodeck-t027-ogg-tags-9c4bfa72 at 4e59395f9c2dd9052aa5b1e151104cf4e5b4bef9 adds bounded Ogg Vorbis and Opus comment metadata under the existing private catalog, aggregate budget and file revalidation. Synthetic packet continuation, malformed headers, budget, no-audio-read and catalog authorization/search tests added. Five-file scope inspected; CI pending. Return ready after green merge for M4A, global settings, codec fallback, spatial ambience and physical verification. No deployment or live library access.
 
       Holodeck PR #115 merged b831134e38ed1bd367bf31ae190de49fdbfdca05 at exact head 4e59395f9c2dd9052aa5b1e151104cf4e5b4bef9 after all three checks passed. Ogg and Opus catalog text metadata and synthetic authorization/budget tests on main. M4A, global preferences, codec fallback, spatial ambience and physical verification remain. No live media access or deployment.
-    updated: '2026-12-17T11:08:40Z'
+    updated: '2026-12-17T11:09:45.475Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
