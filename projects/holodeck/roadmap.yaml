@@ -408,7 +408,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T182500Z-holodeck-t013-targeted-schema-c7a29d
     claimed_at: '2026-12-17T18:25:00Z'
@@ -485,7 +485,9 @@ tasks:
       Conductor worker/holodeck-t013-pilot-cli-5f2c8a at 1d0fb7fd adds fixed stable-key Mushroom Throne plan (no network by default), explicit authenticated submission and exact job status/terminal receipt verification, no redirects or raw response output, two regression tests and runbook. No KR_API_TOKEN or actual Ferngrotto checkout in current sandbox; no host/API calls, deployment or flag changes. CI pending. Return ready after merge for real host preflight, service permissions and pilot proof.
 
       Conductor #9016 merged 738baeff (stranded worker/holodeck-t013-pilot-cli-5f2c8a 1d0fb7fd picked up by reviewer, plus fix d6601d05). All 20 executed checks passed. Reviewer fix: pilot --status now reads identity from the nested meshDelivery.receipt stored by Kind Robots mesh-complete (the original flat check would have rejected every real DONE pilot); tests use the server shape. Bounded plan/submit/status CLI and runbook on main. Remaining real Ferngrotto host preflight, service permissions and live Mushroom Throne pilot proof. No token, API call, flag change or GPU inference.
-    updated: '2026-12-17T18:25:00Z'
+
+      Ferngrotto operator ran preflight: configuration, Blender 5.2.5, no durable reservation passed; full /object_info timed out at 15 seconds. Targeted live node probes for all eleven mv-turbo nodes validated exact registered checkpoint and graph. Holodeck branch worker/holodeck-t013-targeted-schema-c7a29d at b47a4b3e changes actual submission to targeted profile schema GETs, bounded 55-second total schema deadline, existing 30-second prompt timeout and 90-second child deadline, explicit missing-node failures before durable submission. Regression tests updated and new profile coverage. CI pending. No actual inference, ACL/server proof or admission change. Return ready after merge to align Conductor preflight and pilot execution.
+    updated: '2026-12-17T18:28:00Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
