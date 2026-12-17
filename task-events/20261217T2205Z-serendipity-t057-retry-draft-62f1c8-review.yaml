@@ -1,0 +1,9 @@
+version: 1
+project: serendipity
+task: t-057
+operation: review
+owner: worker
+session: 20261217T2205Z-serendipity-t057-retry-draft-62f1c8
+updated: '2026-12-17T22:06:45.950Z'
+note: >-
+  Kind Robots worker/serendipity-t057-retry-draft-62f1c8 at 9a5fd795d53ce4085dc1478b111033dc548ccb65 adds read-only recovery of failed/cancelled private WAN render drafts. Owner-scoped JWT route validates saved request identity, private visibility, maturity and matching supported preset; returns full prompt and reference-required flag, never stored source bytes or a new job. Explicit submit continues existing receipt protection. Six-file diff inspected; regression assertions added, CI pending. Exact source/seed replay, source provenance and running cancellation remain. Return ready after merge.
