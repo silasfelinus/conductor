@@ -72,6 +72,7 @@ def test_claim_advertises_strict_completion_proof(monkeypatch):
         "supportsVideoRestyleFast": False,
         "supportsVideoRestyleStrength": False,
         "supportsCompletionProof": True,
+        "supportsDerivativeAttemptReceipt": True,
         "smartQueue": True,
     }
     sample = {"sampledAtMs": 1000000, "digests": ["a" * 64]}

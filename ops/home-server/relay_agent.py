@@ -531,6 +531,7 @@ def claim_job(*, mesh_capable=False):
                 and supports_video_restyle_fast()
             ),
             "supportsCompletionProof": True,
+            "supportsDerivativeAttemptReceipt": True,
             # claim.post.ts defaults this on (only an explicit false means FIFO);
             # sent anyway so model-affinity scheduling never depends on that default.
             "smartQueue": True,
