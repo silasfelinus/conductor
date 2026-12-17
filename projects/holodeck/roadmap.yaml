@@ -80,10 +80,7 @@ tasks:
   - id: t-002
     milestone: m1
     title: "Build designed private Holodeck Admin landing and room console"
-    status: review
-    owner: worker
-    claimed_by: 20261217-holodeck-universe-t002-dc49a601
-    claimed_at: '2026-12-17T00:13:29.302Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -107,7 +104,9 @@ tasks:
       Kind Robots PR #7499 merged at 29cb9f314e94bf5160ed49e36da31725153f0692. Latest head d3ccc18c78128627e1a95b7e6d3dfa536b71ad8a passed eight workflows including all implementation checks and branch janitor. Threshold return and browser art load receipts landed; actual authenticated delivery, project database presentation and rendered QA remain. No live deployment or acceptance claimed.
 
       Kind Robots worker/holodeck-t002-universe-dc49a601 at b4f91e90e75b63c578d52901c2193b45c4a92f19 adds current Project presentation verification using the existing read-only API, preserves same-identity room drafts across authorized catalog refresh, guards stale image errors, and updates tutorial and contract assertions. Four-file scope inspected; CI pending. Actual authenticated delivery and rendered acceptance remain. Return ready after green merge; no production mutation or deployment.
-    updated: '2026-12-17T00:15:10.183Z'
+
+      Kind Robots PR #7536 merged at f6b5186d04947d614e52dc9cddcadb755eaaff15; latest head e35088cdbea7e8985e010b5f7e00aa721bfb4915 passed eight workflows including navigation, all contract checks and branch janitor. Project placement receipt, draft retention and stale image error fixes landed. Authenticated art, Project and rendered acceptance remain unverified; no deployment claimed.
+    updated: '2026-12-17T02:19:24.257Z'
   - id: t-003
     milestone: m1
     title: "Prototype XR and flat client; settle engine and transport"
@@ -1061,7 +1060,7 @@ tasks:
   - id: t-064
     milestone: m5
     title: "Define versioned spatial manifestation and semantic anchor contract"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -1078,10 +1077,12 @@ tasks:
       Holodeck PR #79 merged 1cfef8f06f62f88c3f74809993b0f73b20c4b5b9 at exact head 40e230411d5d866e2a87d08c2e68ea471c9a0913 after all three checks passed. Semantic transition preparation on main. Atomic runtime commit, destination reservations, persistence and real mesh/headset acceptance remain. No deployment. Return ready for remaining scope.
 
       Holodeck #79 merged 1cfef8f06f62f88c3f74809993b0f73b20c4b5b9 from exact head 40e230411d5d866e2a87d08c2e68ea471c9a0913 with client-build, bootstrap-tests and GitGuardian all successful. Partial semantic transition preparation; actual atomic runtime commit, reservation, mesh collision, persistence, consent integration and physical testing remain. Return ready.
+
+      Holodeck worker/holodeck-t064-storage-d72c8e5a at 1b43d3b4bf84ad201c4679c989b5cb4148f7d719 extends existing SceneStore exclusive publication with immutable per-room manifestation revisions and authenticated read/publish routes using existing room serialization, current ACL and catalog reference validation including characters. Three regression/integration tests cover restart, revision races, revocation and unchanged active scene. Exact five-file scope inspected, CI pending. Authoring only; no runtime activation, cross-process ACL transaction, production writes or deployment. Return ready after green merge for actual instance binding/transition integration.
     owner: worker
     claimed_by: 20261217T021801Z-holodeck-t064-storage-d72c8e5a
     claimed_at: '2026-12-17T02:18:01Z'
-    updated: '2026-12-17T02:18:01Z'
+    updated: '2026-12-17T02:19:56Z'
 
   - id: t-065
     milestone: m4
