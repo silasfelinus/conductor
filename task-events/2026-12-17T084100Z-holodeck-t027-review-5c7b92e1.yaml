@@ -1,0 +1,8 @@
+version: 1
+project: holodeck
+task: t-027
+operation: review
+session: 20261217T083820Z-holodeck-media-5c7b92e1
+updated: '2026-12-17T08:41:00Z'
+note: >-
+  Holodeck worker/holodeck-t027-playlist-store-5c7b92e1 at 0b6156e1a01b1d52abe002d1eeb58652d44995a4 adds account-scoped revisioned named playlist GET/POST on the existing HTTPS private media service, atomic persisted snapshots under the existing trusted room root (single owning process), bounded opaque audio references and catalog authorization at every read/write. Synthetic account isolation, restart, CAS, malformed input and revoked-reference tests. Scoped five-file diff inspected; CI pending. No DB migration, second catalog, actual media scan or deployment. UI save/load, authorized track-label resolution, HTTPS end-to-end tests, other formats, headset text entry and shared spatial audio remain. Return ready after green merge.
