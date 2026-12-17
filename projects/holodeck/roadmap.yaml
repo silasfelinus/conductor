@@ -411,10 +411,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: review
-    owner: worker
-    claimed_by: 20261217T190600Z-holodeck-t013-preflight-align-f83c21
-    claimed_at: '2026-12-17T19:06:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -494,7 +491,9 @@ tasks:
       Holodeck #130 squash-merged 0aeece734bc74a98636b9014941dde7fb3b1eb3a from exact head b47a4b3e6006c174d76d992ba3a595ed6467d8b8; all three latest-head check runs completed successfully (client-build, bootstrap-tests, GitGuardian). Partial; matching Conductor preflight, actual inference, server mount and service permissions remain unverified.
 
       Conductor branch worker/holodeck-t013-preflight-align-f83c21 at 2340e3ce uses Holodeck #130 targeted bounded schema loader in preflight, raises child timeout to 65s, extends regression assertions and records actual storage evidence. Operator confirmed Alexandria read-only /app/3d-assets mount and delivery root env; twelve procedural candidates visible as node user. t-043 evidence recorded separately. No live pilot admission, relay restart or inference. CI pending; return ready after merge for service identity, server readback and actual pilot.
-    updated: '2026-12-17T19:08:00Z'
+
+      Conductor #9024 merged caed50db83489794d2d8cf63c09269310145c12b from exact head 2340e3ce1bd172e1ebdf643007adeeb1cb79e6d2; all 21 latest-head checks completed successfully. Operator verified actual Nexus Lounge SHA-256 readback as container node user, matching 8d8680a68b654808e97759888aecac23e6d58f8340de1f70303735c29efec14d. Desktop LAN and Z drive work; SSH session discrepancy isolated; desktop authenticated Tailscale SMB and passed all storage checks. Host preflight true (Blender 5.2.5, mv-turbo 11 nodes, no reservation). Existing kr-relay restarted and reported mesh recovery enabled; fresh admission enabled at 11:26:25 PST, shared GPU scheduler active; PM2 save succeeded. Server flags both true. Operator submitted stable pilot request holodeck:pilot:mushroom-throne:v1; ArtJob 84083 PENDING, deduplicated false. Actual claim, prompt, validation and DONE receipt not yet observed. Inspect exact pilot status, do not duplicate or clear reservation; historical system_stats timeouts and intermittent HTTP 502 remain possible blockers. Return ready for live outcome reconciliation.
+    updated: '2026-12-17T19:28:00Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
