@@ -1001,11 +1001,8 @@ tasks:
 - id: t-052
   milestone: m16
   title: Benchmark local real-time lip sync and avatar animation
-  status: review
-  owner: worker
-  claimed_by: 20261217T1900Z-serendipity-t052-benchmark-9ac310
-  claimed_at: '2026-12-17T18:59:36.632Z'
-  updated: '2026-12-17T19:00:38.544Z'
+  status: ready
+  updated: '2026-12-17T19:33:56.358Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1040,6 +1037,8 @@ tasks:
     Kind Robots #7583 merged ffff4902ea4c9895bc1b9e01a1c474919c4043a5 at eb9518c5483c5201dce602dff3ad796f4b71467d; all applicable checks passed. Deterministic viseme mapping and audio clock lookup on main. Actual phoneme provider, reviewed assets and host measurements remain. Return ready.
 
     Conductor worker/serendipity-t052-benchmark-9ac310 at 2e51d3095c9cc9bf687143df2d2109fc7c58ce4b closes short-burst and hidden-stall false positives in offline timing analysis. Every turn needs at least 1000 ms sustained capture and no inter-frame gap above 100 ms; reports worst gap and per-turn p95 gap. Two regression cases added and six-test suite connected to standard tests discovery. Scoped four-file diff checked; executable CI pending. Thresholds are baseline safeguards, not measured host performance. Host measurement, engine inventory and actual playback remain. Return ready after merge.
+
+    silasfelinus/conductor #9022 merged 30fffa77e058d6723b5912c10a4523f767174b9f at 2e51d3095c9cc9bf687143df2d2109fc7c58ce4b; all applicable latest-head checks passed. Sustained frame timing safeguards on main; actual host measurements remain. Return ready.
 - id: t-053
   milestone: m16
   title: Build reusable animated character motion and viseme packs
@@ -1159,7 +1158,7 @@ tasks:
 - id: t-057
   milestone: m16
   title: "Expose shared local video generation through Serendipity"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1197,7 +1196,6 @@ tasks:
     Kind Robots #7577 merged 2405b1ef0fdaa86d3744dc4e50a71c84a7142b39 at 1dd481b822cee99c91e0db24c0bca3d38137d0cc; all applicable latest-head checks passed. Recent authorized artwork selection on main; server-side provenance, native commands, cancel/retry and live render remain. Return ready.
 
     Kind Robots worker/serendipity-t057-cancel-84fc20 at 2e48f67ef8cad248db55b57917f984122500a002 adds Family/Admin JWT owner-scoped pending video cancellation with mature gate and atomic status, lease markers, attempt and payload compare-and-swap. Idempotent terminal receipt, single transport attempt, history refresh and explicit pending-only control. No running cancellation or lease release, no real jobs cancelled. Four-file diff inspected and contract assertions added; CI pending. Running worker acknowledgement, retry, server-side source provenance and live Holodeck verification remain. Return ready after merge.
-  owner: worker
-  claimed_by: 20261217T1847Z-serendipity-t057-cancel-84fc20
-  claimed_at: '2026-12-17T18:47:08.193Z'
-  updated: '2026-12-17T18:48:16.327Z'
+
+    Kind Robots #7586 merged ca9f27c4e40be50c2c6fe53ed3aea405139feb9a at 4160a50064b6d2d6b0f650663b38b96c2d4a9e94; all applicable latest-head checks passed. Pending cancellation on main; running worker acknowledgement, retry and live delivery remain. Return ready.
+  updated: '2026-12-17T19:34:14.856Z'
