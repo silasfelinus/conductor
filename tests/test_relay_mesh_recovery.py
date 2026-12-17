@@ -276,7 +276,7 @@ def test_restart_uses_durable_staging_receipt_before_comfy(tmp_path, monkeypatch
                         lambda *_a, **_k: pytest.fail("Comfy must not be called"))
     monkeypatch.setattr(recovery, "deliver_validated_mesh",
                         lambda *_a, **_k: calls.append("deliver"))
-    assert runner.recover(lease) is True
+    assert runner.recover(lease, staged_only=True) is True
     assert calls == ["validate", "deliver"]
     assert lease.mesh_reservation()["attemptId"] == ATTEMPT
 
@@ -295,4 +295,18 @@ def test_invalid_staging_receipt_never_falls_back_to_comfy(tmp_path, monkeypatch
                         lambda *_a, **_k: pytest.fail("Invalid receipt is not a new render"))
     with pytest.raises(ValueError):
         runner.recover(lease)
+    assert lease.mesh_reservation()["attemptId"] == ATTEMPT
+
+
+def test_pre_gate_recovery_does_not_generate_without_commit_marker(tmp_path, monkeypatch):
+    lease = GpuLease("relay-a relay", tmp_path / "gpu.lease")
+    with lease.hold("art") as held:
+        assert held
+        lease.reserve_mesh(ATTEMPT)
+    transport = SimpleNamespace(agent_id="relay-a",
+                                load_job=lambda _: pytest.fail("no committed staging"))
+    runner = recovery.MeshRecovery(object(), transport, tmp_path)
+    monkeypatch.setattr(recovery, "run_mesh_candidate",
+                        lambda *_a, **_k: pytest.fail("pre-gate generation"))
+    assert runner.recover(lease, staged_only=True) is False
     assert lease.mesh_reservation()["attemptId"] == ATTEMPT
