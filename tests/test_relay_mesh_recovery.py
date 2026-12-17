@@ -245,3 +245,68 @@ def test_ordinary_failures_exhaust_retry_budget_without_releasing_gpu(tmp_path, 
     assert runs == [100, 105, 115]
     assert lease.mesh_reservation()["attemptId"] == ATTEMPT
     assert not GpuLease("other", lease.path).try_acquire("art")
+
+
+def test_restart_uses_durable_staging_receipt_before_comfy(tmp_path, monkeypatch):
+    import hashlib
+    import json
+    import struct
+    lease = GpuLease("relay-a relay", tmp_path / "gpu.lease")
+    with lease.hold("art") as held:
+        assert held
+        lease.reserve_mesh(ATTEMPT)
+    folder = tmp_path / ATTEMPT
+    folder.mkdir()
+    data = struct.pack("<4sIIII", b"glTF", 2, 24, 4, 0x4E4F534A) + b"{}  "
+    (folder / "model.glb").write_bytes(data)
+    receipt = {"schemaVersion": 1, "status": "staged-candidate",
+               "approval": "not-reviewed", "jobId": 12, "attempt": 2,
+               "referenceArtImageId": 5, "referenceSha256": "a" * 64,
+               "profile": "mv-turbo", "seed": 42, "promptId": "prompt-1",
+               "geometryOnly": True, "artifact": {"filename": "model.glb",
+                   "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}}
+    (folder / "receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
+    calls = []
+    transport = SimpleNamespace(agent_id="relay-a", load_job=lambda _: JOB,
+                                renew=lambda _: True)
+    validator = SimpleNamespace(validate=lambda job, **kw: calls.append("validate"))
+    runner = recovery.MeshRecovery(object(), transport, tmp_path, tmp_path / "delivery",
+                                  validator=validator)
+    monkeypatch.setattr(recovery, "run_mesh_candidate",
+                        lambda *_a, **_k: pytest.fail("Comfy must not be called"))
+    monkeypatch.setattr(recovery, "deliver_validated_mesh",
+                        lambda *_a, **_k: calls.append("deliver"))
+    assert runner.recover(lease, staged_only=True) is True
+    assert calls == ["validate", "deliver"]
+    assert lease.mesh_reservation()["attemptId"] == ATTEMPT
+
+
+def test_invalid_staging_receipt_never_falls_back_to_comfy(tmp_path, monkeypatch):
+    lease = GpuLease("relay-a relay", tmp_path / "gpu.lease")
+    with lease.hold("art") as held:
+        assert held
+        lease.reserve_mesh(ATTEMPT)
+    folder = tmp_path / ATTEMPT
+    folder.mkdir()
+    (folder / "receipt.json").write_text("{}", encoding="utf-8")
+    transport = SimpleNamespace(agent_id="relay-a", load_job=lambda _: JOB)
+    runner = recovery.MeshRecovery(object(), transport, tmp_path)
+    monkeypatch.setattr(recovery, "run_mesh_candidate",
+                        lambda *_a, **_k: pytest.fail("Invalid receipt is not a new render"))
+    with pytest.raises(ValueError):
+        runner.recover(lease)
+    assert lease.mesh_reservation()["attemptId"] == ATTEMPT
+
+
+def test_pre_gate_recovery_does_not_generate_without_commit_marker(tmp_path, monkeypatch):
+    lease = GpuLease("relay-a relay", tmp_path / "gpu.lease")
+    with lease.hold("art") as held:
+        assert held
+        lease.reserve_mesh(ATTEMPT)
+    transport = SimpleNamespace(agent_id="relay-a",
+                                load_job=lambda _: pytest.fail("no committed staging"))
+    runner = recovery.MeshRecovery(object(), transport, tmp_path)
+    monkeypatch.setattr(recovery, "run_mesh_candidate",
+                        lambda *_a, **_k: pytest.fail("pre-gate generation"))
+    assert runner.recover(lease, staged_only=True) is False
+    assert lease.mesh_reservation()["attemptId"] == ATTEMPT

@@ -141,7 +141,9 @@ def test_mesh_recovery_turn_precedes_claim(relay, monkeypatch):
     monkeypatch.setattr(relay, "build_text_scheduler", lambda: None)
     calls = []
 
-    def recover(lease):
+    def recover(lease, *, staged_only=False):
+        if staged_only:
+            return False
         calls.append(lease.owner)
         return True
 
@@ -166,7 +168,9 @@ def test_fresh_mesh_claim_routes_only_to_durable_reservation(relay, monkeypatch)
         lease.reserve_mesh("artjob-12-attempt-2")
         observed.append("reserved")
 
-    def recover(lease):
+    def recover(lease, *, staged_only=False):
+        if staged_only:
+            return False
         if lease.mesh_reservation() is not None:
             observed.append("recovery")
             raise KeyboardInterrupt()
@@ -188,3 +192,23 @@ def test_fresh_mesh_claim_routes_only_to_durable_reservation(relay, monkeypatch)
         relay.main()
     assert observed == ["claim", "reserved", "recovery"]
     assert GpuLease(f"{relay.AGENT_ID} relay").mesh_reservation()["attemptId"] == "artjob-12-attempt-2"
+
+
+def test_committed_mesh_recovery_precedes_unavailable_engine_and_share(relay, monkeypatch):
+    import relay_mesh_recovery
+    monkeypatch.setenv("KR_MESH_RECOVERY_ENABLED", "1")
+    monkeypatch.setattr(relay, "build_text_scheduler", lambda: None)
+    monkeypatch.setattr(relay, "share_available", lambda: pytest.fail("share gate"))
+    monkeypatch.setattr(relay, "engine_available", lambda: pytest.fail("engine gate"))
+    calls = []
+
+    def recover(lease, *, staged_only=False):
+        assert staged_only
+        calls.append(lease.owner)
+        return True
+
+    monkeypatch.setattr(relay_mesh_recovery, "build_mesh_recovery",
+                        lambda **kwargs: SimpleNamespace(recover=recover))
+    events = drive(relay, monkeypatch, [{"id": 7}], ticks=1)
+    assert calls
+    assert not any(event[0] in ("claim", "process") for event in events)

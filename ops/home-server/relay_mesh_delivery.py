@@ -104,3 +104,38 @@ def deliver_validated_mesh(job, *, staging_root, delivery_root):
     _publish(target / "model.glb", data)
     _publish(marker, encoded)
     return receipt
+
+
+def read_staged_candidate(job, *, staging_root):
+    """Read an exact committed candidate without requiring Comfy history.
+
+    An absent receipt is not committed. An invalid receipt is a reconciliation
+    failure, not permission to generate again.
+    """
+    spec = mesh_payload(job)
+    folder = _local_directory(staging_root) / _attempt_id(job)
+    if folder.is_symlink() or folder.resolve() != folder:
+        raise ValueError("Mesh staging directory redirected")
+    if not folder.exists():
+        return None
+    _folder(folder)
+    marker = folder / "receipt.json"
+    if not marker.exists() and not marker.is_symlink():
+        return None
+    staged, _ = _json(marker)
+    if (staged.get("status") != "staged-candidate"
+            or staged.get("approval") != "not-reviewed"
+            or staged.get("geometryOnly") is not True
+            or type(staged.get("jobId")) is not int or staged["jobId"] != job["id"]
+            or type(staged.get("attempt")) is not int or staged["attempt"] != job["attempts"]
+            or type(staged.get("referenceArtImageId")) is not int
+            or staged["referenceArtImageId"] != spec["referenceArtImageId"]
+            or staged.get("profile") != spec["profile"]
+            or type(staged.get("seed")) is not int or staged["seed"] != spec["seed"]
+            or not isinstance(staged.get("referenceSha256"), str)
+            or not re.fullmatch(r"[0-9a-f]{64}", staged["referenceSha256"])
+            or not isinstance(staged.get("promptId"), str)
+            or not re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", staged["promptId"])):
+        raise ValueError("Staged receipt does not match reserved attempt")
+    _artifact(folder, staged.get("artifact"), "model.glb")
+    return staged
