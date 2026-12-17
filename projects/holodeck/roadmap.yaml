@@ -194,7 +194,10 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Implement human text and spatial voice chat"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261217T095855Z-holodeck-t009-mic-hud-f7d2bc
+    claimed_at: '2026-12-17T09:58:55Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -228,7 +231,7 @@ tasks:
       Holodeck draft PR #91 at 35808c4e5a2f6029893f66f2fe7f10830b2c53c6 adds Quest Touch B hold-to-talk after explicit voice consent, neutral-before-press gate and release on XR exit, controller loss, visibility/focus changes and room disconnect. Six-file scope inspected; pure gate tests and Quest emulator smoke added, full CI pending. Partial t-009: directional stereo, captions and physical verification remain. Promote after canonical review and return ready after green merge. No deployment.
 
       Holodeck PR #91 merged 199cd9768e6e86fe1d77aa59e75e25cab497e065 after both latest-head CI jobs completed successfully in workflow 50011812217 at 3ae27d573fa5d5647970059a815b239dc467d759. Quest Touch B hold-to-talk landed; directional stereo, captions and physical verification remain. No deployment. Return ready for remaining acceptance.
-    updated: '2026-12-17T08:42:00Z'
+    updated: '2026-12-17T09:58:55Z'
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
