@@ -660,7 +660,10 @@ tasks:
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: holodeck-t028-search-8c73d119
+    claimed_at: '2026-12-17T09:57:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-008]
@@ -690,7 +693,7 @@ tasks:
       Holodeck worker/holodeck-t028-xr-transfer-c8a5d173 at 5352cc373c310aafcd3f2fcb7fe8f77b1fe30a73 adds active-host tablet controls to refresh eligible members, cycle targets, and explicitly transfer authority using existing revisioned server commands. Targets clear on request/revision changes; hit routing follows the drawn mode and actions recheck current authority. Added regression tests; CI pending. Headset text search and physical controller/playback verification remain. Return ready after green merge. No production changes.
 
       Holodeck PR #62 merged at 9b7cdd532da4a56fceba0135057f8a697bb58290; conflict-resolved final head 528a919b394ce85d264e25737f0f002feb4d08d2 passed client-build, bootstrap-tests and GitGuardian. Headset host handoff and current eligible-target controls on main. Native text search and physical playback/controller verification remain. No deployment or live media accessed.
-    updated: '2026-12-16T22:55:00Z'
+    updated: '2026-12-17T09:57:00Z'
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
