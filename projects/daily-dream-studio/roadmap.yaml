@@ -338,8 +338,8 @@ tasks:
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
-    status: claimed
-    updated: '2026-12-17T08:39:00Z'
+    status: review
+    updated: '2026-12-17T08:44:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -361,6 +361,8 @@ tasks:
       Kind Robots commit 3069cc4801b035ffa392b93c762490f4c9a27814 adds owner-authorized active character-sheet cancellation using the existing run route. Atomic run revision and exact unclaimed pending/failed/cancelled ArtJob CAS; preserves already attached views, refuses rendering or undelivered DONE jobs, and validates the outstanding frozen receipt. Contract regressions cover status/claim/artifact guards. No live mutation or new queue. CI pending. Partial scope: retry (completion attempt fencing), member execution controls, generalized ingredients and actual delivery remain; return ready after green merge.
 
       KR #7548 merged f48b1d10f81c654f5ab8f372e1533e044b6a9fa9 at exact head 2bb1f656a94cf9e0eb1633a6f9326dfbfd884e15 after nine successful workflows and all actual checks passed (formatter autofix skipped). Active owner cancellation of unclaimed undelivered sheet jobs landed. Remaining attempt-fenced retry, UI execution/progress, generalized ingredients and real artifact delivery. Return ready; no deployed acceptance claimed.
+
+      KR 2984ba87ebbdf4dd30cd343f89b46b47f2a3d66f adds frozen derivative completion CAS on status, attempts, claimant, timestamp and payload, rolling back image attachment on stale claim; validates provided attempt numbers. Conductor 21a64b6ca52366dd62a7d250f5bcdb259151c6e1 echoes derivative claim attempts on success and failure without changing legacy reports. Both are rollout-compatible foundations; omission is temporarily tolerated by server, so capability-gated mandatory receipt and actual retry remain outstanding. No production mutations or deployment. CI pending; return ready after both merge.
     owner: worker
     claimed_by: ddstudio-t020-retry-20261217-bfd174a2
     claimed_at: '2026-12-17T08:39:00Z'

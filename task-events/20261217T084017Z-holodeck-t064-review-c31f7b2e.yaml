@@ -1,8 +1,0 @@
-version: 1
-project: holodeck
-task: t-064
-operation: review
-session: 20261217T083700Z-holodeck-t064-instance-c31f7b2e
-updated: '2026-12-17T08:40:17Z'
-note: >-
-  Holodeck worker/holodeck-t064-instance-c31f7b2e at 298e2d8e426f62900376c81a8791482066a8262b adds server-internal in-memory atomic layout binding and arrival roster replacement using existing transition preparation, full target permission checks, readiness and generation CAS. Private moves isolate one actor, shared moves commit all members, concurrent membership/transition races fail closed. Four synthetic regression tests; three-file scope verified, CI pending. Not wired to live sockets or durable instance storage; room serializer, instance-scoped routing, geometry reservation, duplicate socket policy and physical verification remain. No deployment. Return ready after green merge.
