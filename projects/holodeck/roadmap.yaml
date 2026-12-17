@@ -245,8 +245,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: claimed
-    updated: '2026-12-17T20:23:00Z'
+    status: review
+    updated: '2026-12-17T20:23:47Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -293,6 +293,8 @@ tasks:
       Holodeck worker/holodeck-t010-motion-preview-aad712c9 at 422c9b01709feca14c5f5509036a822f4b9c465e separates authoritative pick/collision capsule from local visual children and eases eligible consecutive small revision movement over 220ms, snaps on discontinuity, replacement or excessive lag; no prediction or network changes. Four-file scoped compare verified. Added deterministic eligibility, interruption and timing tests; CI pending. Partial t-010: actual rigs, skeletal animation and addressed conversation remain. No physical device evidence or deployment.
 
       PR #137 merged 5bc0f224308fdc467908d393031094f347d3ca14 at 422c9b01709feca14c5f5509036a822f4b9c465e. All three checks passed, workflow 50134568744. Bounded visual movement presentation landed. Partial t-010: actual rigs, skeletal motion and addressed interaction remain. No physical device evidence or deployment.
+
+      Holodeck worker/holodeck-t010-character-labels-f8c63a92 at b63b25435d019bcc1e17fd2ceaf5c9e9f2fbc2f4 resolves selected NPC name through authorized Kind Robots by-ID API using current room-derived character identity and revision; active/general only, no biography or voice data, late replies discarded on selection/revision/session change. Six-file scoped compare verified, added synthetic HTTP authorization/revocation tests; CI pending. Partial t-010. Actual rigs, asset catalog and addressed conversation remain; no production mutation or deployment.
     owner: worker
     claimed_by: 20261217T202300Z-holodeck-t010-character-labels-f8c63a92
     claimed_at: '2026-12-17T20:23:00Z'
@@ -713,10 +715,7 @@ tasks:
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
-    status: review
-    owner: worker
-    claimed_by: holodeck-t029-cinema-b54a63de
-    claimed_at: '2026-12-17T20:00:00.205Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-027, t-028]
@@ -724,7 +723,9 @@ tasks:
       Authorized audio/video/photo library browser and room media surfaces; cinema screen, image slideshow/gallery with next/previous, fit/zoom and interval; shared and independent viewing, subtitles when available, responsive full-screen and VR-readable controls. Use HTTP range or bounded local compatible streaming, no raw path or arbitrary URL, no active HTML/SVG execution. Probe formats and prioritize direct play, with opt-in local transcoding fallback respecting CPU/GPU coexistence.
 
       worker/holodeck-t029-cinema-b54a63de at e005fba154aa0dc81dea3cc531baf689012132af adds opt-in authorized in-room screen using the existing media element, bounded 1024x576 texture at 24 fps, room-relative placement, contain/cover, zoom, fullscreen and headset controls, texture clear on leave, synthetic layout and browser tests. CI pending. Return ready after merge for independent viewing, slideshow and captions, video fallback. No production changes or personal media access.
-    updated: '2026-12-17T20:02:54.538Z'
+
+      #143 merged eb676118c7c834e54f01de686754d321277da9c3 from corrected d34492abbb7586c99ab86ffc5ff8f4f68e3a3cb8, all three checks completed success. Authorized in-room cinema and local fit/zoom/fullscreen/tablet controls on main. Remaining independent viewing, photo sequencing, subtitles and video fallback. No live media or deployment.
+    updated: '2026-12-17T20:25:51.568Z'
   - id: t-030
     milestone: m7
     title: "Implement immersive 180/360 and stereoscopic VR video playback"
@@ -746,15 +747,18 @@ tasks:
   - id: t-032
     milestone: m7
     title: "Build the Endless Gallery randomized walkable art room"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: holodeck-t032-gallery-3d5e9c7a
     claimed_at: '2026-12-17T20:22:18.718Z'
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-028, t-007]
-    note: >-
+    note: |-
       Dedicated walkable gallery room with saved authorized foldersets (one or multiple image folders, optional recursive scope), shuffle-bag image selection without repeats until exhaustion, seeded randomized arrangement and rolling wings that appear ahead and recycle safely behind visitors. Each frame has fixed or independently randomized dwell time between configurable minimum and maximum, default proposed 30–120 seconds, manual hold/pin, pause, next, reshuffle and optional static mode. Support aspect-ratio-aware frames and gentle crossfades without cropping by default, optional captions, per-room shared authoritative image IDs and switch deadlines, late join/reconnect, deterministic seeded tests and private session option. Revalidate permissions on every selection/stream; do not leak paths, hidden files, private/mature images or unauthorized recipients. Limit prefetched textures, decode resolution, active wings and memory; retain occupied wings and avoid forced movement, test desktop/mobile and Quest emulator with synthetic fixtures, empty/small foldersets and revocation. No new media server, live scan or deployment implied.
+
+      worker/holodeck-t032-gallery-3d5e9c7a at 90ef4aac1f8049a7fa19b7cc22e4f163a0d4e744 adds deterministic bounded gallery shuffle bag, independent deadlines, pin/pause/manual next/reshuffle/static mode, revocation refresh, and authorized recursive folderset catalog adapter with page/image caps and revision pinning. Four-file scoped diff and synthetic tests. CI pending; return ready after merge for persistence, authoritative room protocol, rolling wing rendering, playback grant lifecycle and VR controls. No live media or deployment.
+    updated: '2026-12-17T20:24:00.124Z'
 
   - id: t-033
     milestone: m7
@@ -1294,7 +1298,7 @@ tasks:
   - id: t-068
     milestone: m4
     title: "Build reusable style-kit equipment and functional asset bindings"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-007]
@@ -1312,7 +1316,9 @@ tasks:
       Holodeck worker/holodeck-t068-preview-62e4f1 at 927b69bd5ba9e7013061dd10bea4b3146686448c wires validated local kit palettes to existing tablet, clipboard and controller glove materials, selectable in flat settings and XR Looks tab. Fourth synthetic kit registration, unit and emulator assertions for applied materials and client isolation. Nine-file scope inspected; CI pending. Material-only preview, no manifestation switch, model fit, catalog load, wardrobe or deployment. Return ready after green merge.
 
       PR #101 merged dbfd88059f007a8a0b25e08f78b04fc5dae87361 at exact head 927b69bd5ba9e7013061dd10bea4b3146686448c; all three checks passed. Local procedural palette selection on tablet, clipboard and gloves landed; real mesh fit, catalog and physical headset evidence remain. No deployment.
-    updated: '2026-12-17T20:12:00Z'
+
+      Holodeck worker/holodeck-t068-fit-3e9f16ad at c4614206c7afb2e4a05687cbc0d460452c7a054a rejects impossible planar surfaces using maximum projected area in addition to diagonal, and rechecks entitlement after measured fit lookup. Three-file diff inspected; two regression tests added, CI pending. Actual model delivery, containment and physical XR remain. No deployment. Return ready after green merge.
+    updated: '2026-12-17T20:16:00Z'
     owner: worker
     claimed_by: 20261217T201200Z-holodeck-t068-fit-3e9f16ad
     claimed_at: '2026-12-17T20:12:00Z'

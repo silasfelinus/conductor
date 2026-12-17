@@ -282,8 +282,8 @@ tasks:
   - id: t-018
     milestone: m3
     title: "Build art-first preset menu and single-screen daily batch console"
-    status: claimed
-    updated: '2026-12-17T20:22:25Z'
+    status: review
+    updated: '2026-12-17T20:25:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-017]
@@ -301,6 +301,8 @@ tasks:
       KR commit 4de9e05d07074ead1e0557e9c94c442b900db28a adds authenticated read-only Playwright preset-console audit across phone, tablet, landscape tablet and desktop; selects six starter recipes, adjusts quantity, checks expanded/collapsed tray and viewport geometry, decodes nine commissioned covers and exercises paginated cover picker without saving. Blocks Studio write requests. Integrates existing manual responsive audit and restricts authenticated CI to canonical host. No live acceptance claim: sandbox DNS failed for kindrobots.org and audit credentials absent. CI pending; return ready after merge until real browser evidence exists.
 
       KR #7551 merged 80e29d87cdbb62ba1c31c04deb25f4b67824039f at exact head 6694d6c5db63cdf81fda79718920bc683f9c1f3e after all six workflows and actual checks passed (formatter autofix skipped). Read-only preset audit harness integrated; live Family account and real rendered evidence still needed. Return ready, not done.
+
+      KR #7594 head 828ce8d766cbda262566ecdeadbaebaee2f7a2f6 adds targeted main-only real Family preset/gallery audit with health gate, missing credentials failure, sanitized viewport-only public logs and no private artifacts. Local canonical DNS and audit credentials unavailable; connector cannot dispatch workflows. No live pass or task completion claimed. CI pending; return ready until actual acceptance.
     owner: worker
     claimed_by: ddstudio-t018-live-audit-20261217-6d8fe2a3
     claimed_at: '2026-12-17T20:22:25Z'
