@@ -1163,7 +1163,10 @@ tasks:
   - id: t-064
     milestone: m5
     title: "Define versioned spatial manifestation and semantic anchor contract"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261217T101900Z-holodeck-t064-isolation-31de9c
+    claimed_at: '2026-12-17T10:19:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -1196,7 +1199,7 @@ tasks:
       Holodeck draft PR #104 at 35923ee8c82232b34403982267b88aa8afe0a0fe extends existing SceneStore exclusive publication for shared binding recovery metadata, owner-only generation CAS, exact saved layout and current ACL/catalog verification. No session/pose/credentials persisted. Two synthetic tests cover restart, racing writes, stale ACL, corrupt history and denied character. Three-file scope verified; CI pending. No live activation, production writes or deployment. Return ready after green merge; live routing, consent and geometry reservation, actual mesh and headset proof remain.
 
       Holodeck PR #104 merged af5b35579a17a2c0e73ea29ba80bd865a55267eb at exact head 35923ee8c82232b34403982267b88aa8afe0a0fe after all three checks passed. Durable shared layout recovery receipts landed. Live routing, atomic runtime publication, consent and geometry verification remain. No deployment.
-    updated: '2026-12-17T09:58:56Z'
+    updated: '2026-12-17T10:19:00Z'
 
   - id: t-065
     milestone: m4
