@@ -33,6 +33,18 @@ class MeshRecovery:
         self._retry_at = 0.0
         self._native_circuit_open = False
         self._retry_budget_exhausted = False
+        self._progress_job = None
+
+    def _report(self, stage):
+        job = self._progress_job
+        if job is None or job.get("status") != "RUNNING":
+            return
+        try:
+            self.transport.report_stage(job, stage)
+        except Exception:
+            # Progress is advisory: never replace the original error or change
+            # the authoritative recovery/terminal receipt rules.
+            pass
 
     def reserve_claim(self, job, lease):
         """Persist the exact claim while holding the ordinary art GPU lease.
@@ -68,6 +80,7 @@ class MeshRecovery:
             if (self._native_circuit_open or self._retry_budget_exhausted
                     or self._clock() < self._retry_at):
                 return True  # reserved GPU remains unavailable to other work
+        self._progress_job = None
         try:
             result = self._recover(lease, reservation)
         except MeshNativeExit as error:
@@ -75,6 +88,7 @@ class MeshRecovery:
             # crash-dialog storm. A restart may retry the *same* reservation.
             if reservation and reservation["owner"] == lease.owner:
                 self._native_circuit_open = True
+                self._report("blocked")
             raise MeshReconciliationRequired(
                 f"{error}; native circuit open until relay restart"
             ) from error
@@ -83,11 +97,13 @@ class MeshRecovery:
                 self._failure_count += 1
                 if self._failure_count >= 3:
                     self._retry_budget_exhausted = True
+                    self._report("blocked")
                     detail = str(error) if isinstance(error, MeshReconciliationRequired) else type(error).__name__
                     raise MeshReconciliationRequired(
                         f"{detail}; recovery retry budget exhausted; circuit open until relay restart"
                     ) from error
                 self._retry_at = self._clock() + 5 * 2 ** (self._failure_count - 1)
+                self._report("retrying")
             raise
         self._failure_count = 0
         self._retry_at = 0.0
@@ -116,6 +132,7 @@ class MeshRecovery:
             if (job["id"] != job_id or job["attempts"] != number
                     or job.get("claimedBy") != self.transport.agent_id):
                 raise MeshReconciliationRequired("Reserved mesh does not match server attempt")
+            self._progress_job = job
             if done:
                 # A lost completion response or crash must never resubmit a
                 # terminal prompt. Re-read the original validated delivery,
@@ -129,7 +146,7 @@ class MeshRecovery:
                 result = run_mesh_candidate(
                     job, executor=self.executor, lease=lease,
                     renew=self.transport.renew, fetch_reference=self.transport.fetch_reference,
-                    staging_root=self.staging_root,
+                    staging_root=self.staging_root, report_stage=self._report,
                 )
                 if result.get("status") != "staged-candidate":
                     raise MeshReconciliationRequired("Mesh staging outcome not confirmed")
@@ -138,9 +155,11 @@ class MeshRecovery:
                 if self.transport.renew(job) is not True:
                     raise MeshReconciliationRequired("Mesh lease lost before delivery")
                 if self.validator is not None:
+                    self._report("validating")
                     self.validator.validate(job, staging_root=self.staging_root)
                     if self.transport.renew(job) is not True:
                         raise MeshReconciliationRequired("Mesh lease lost after validation")
+                self._report("delivering")
                 self.delivered = deliver_validated_mesh(
                     job, staging_root=self.staging_root, delivery_root=self.delivery_root,
                 )
@@ -157,6 +176,7 @@ class MeshRecovery:
         receipt, digest = _json(folder / "delivery.json")
         if receipt != self.delivered:
             raise MeshReconciliationRequired("Mesh delivery changed before completion")
+        self._report("acknowledging")
         if self.transport.complete(job, digest) is not True:
             raise MeshReconciliationRequired("Mesh completion not confirmed")
         lease.clear_mesh_reservation(attempt, reconciled=True)
