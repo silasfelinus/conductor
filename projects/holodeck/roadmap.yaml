@@ -245,8 +245,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: ready
-    updated: '2026-12-17T19:40:11Z'
+    status: claimed
+    updated: '2026-12-17T20:23:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -293,6 +293,9 @@ tasks:
       Holodeck worker/holodeck-t010-motion-preview-aad712c9 at 422c9b01709feca14c5f5509036a822f4b9c465e separates authoritative pick/collision capsule from local visual children and eases eligible consecutive small revision movement over 220ms, snaps on discontinuity, replacement or excessive lag; no prediction or network changes. Four-file scoped compare verified. Added deterministic eligibility, interruption and timing tests; CI pending. Partial t-010: actual rigs, skeletal animation and addressed conversation remain. No physical device evidence or deployment.
 
       PR #137 merged 5bc0f224308fdc467908d393031094f347d3ca14 at 422c9b01709feca14c5f5509036a822f4b9c465e. All three checks passed, workflow 50134568744. Bounded visual movement presentation landed. Partial t-010: actual rigs, skeletal motion and addressed interaction remain. No physical device evidence or deployment.
+    owner: worker
+    claimed_by: 20261217T202300Z-holodeck-t010-character-labels-f8c63a92
+    claimed_at: '2026-12-17T20:23:00Z'
 
   - id: t-011
     milestone: m3
@@ -821,8 +824,8 @@ tasks:
   - id: t-037
     milestone: m8
     title: "Deliver Beat Breaker rhythm workouts from authorized local songs"
-    status: claimed
-    updated: '2026-12-17T20:06:00Z'
+    status: review
+    updated: '2026-12-17T20:09:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034, t-026, t-027]
@@ -832,6 +835,8 @@ tasks:
       Holodeck worker/holodeck-t037-beat-analysis-4db8c2 at 0757042b46cac826abede0215306ead67891b855 implements bounded mono PCM onset/tempo/confidence, manual tempo/offset, deterministic safe-reach versioned charts and synthetic regression fixtures. Three-file scope; CI pending. Partial t-037, return ready after merge for authorized decode/cache, richer analyzer, scoring and playback integration. No live media, production writes or deployment.
 
       Holodeck PR #141 merged 59772f86dd4c089bcd2c658b9106c6df4e4ecafa at exact head 0757042b46cac826abede0215306ead67891b855 after client-build, bootstrap-tests and GitGuardian passed. Bounded PCM beat analysis, manual correction and deterministic charts landed. Authorized decode/cache, richer analysis, scoring and playback remain. No deployment or physical test.
+
+      Holodeck worker/holodeck-t037-wav-a8f91d6c at 2286dcf9cb610e61fe126197144f25a93d8a47d4 adds bounded PCM16 RIFF/WAVE decoding for already-authorized bytes and reuses existing analyzer; mono/stereo, malformed headers, duration and synthetic pulse fixtures. No live access, compressed decode, revision cache, playback or physical verification. Partial t-037, return ready after green merge.
     owner: worker
     claimed_by: 20261217T2006Z-holodeck-t037-a8f91d6c
     claimed_at: '2026-12-17T20:06:00Z'
@@ -848,7 +853,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -884,10 +889,9 @@ tasks:
       Holodeck PR #108 merged c3bb13bf7b97af0d6189fc2a4fe6fd367db23f58 at exact head b29cd608b87563c070d5eaab5434cfb820164e1a; all three checks passed. Grip placement controls and regression tests landed. Physical headset comfort and resource browser remain. No deployment.
 
       Holodeck worker/holodeck-t039-resource-picker-bd81a6c2 at 8848a5c1491c563071b3e1014f2ca223415e4163 adds bounded metadata-only public safe active art collection discovery through existing KR authority, scoped authenticated room endpoint with revision/ACL recheck, unit and HTTP integration tests. Six-file scope inspected; CI pending. No bytes, private or mature records, mesh catalog grant, placement, flat/XR picker or deployment. Return ready after green merge.
-    updated: '2026-12-17T19:45:00Z'
-    owner: worker
-    claimed_by: 20261217T190900Z-holodeck-t039-resource-picker-bd81a6c2
-    claimed_at: '2026-12-17T19:09:00Z'
+
+      Holodeck PR #142 merged a9787090f88a2f299af8085248a6b68c77d31b1e at exact head 8848a5c1491c563071b3e1014f2ca223415e4163 after all three checks passed. Authorized bounded artwork collection metadata discovery landed. Flat/XR picker and actual image/mesh delivery remain. No deployment.
+    updated: '2026-12-17T20:11:00Z'
 
   - id: t-040
     milestone: m7
@@ -1290,7 +1294,7 @@ tasks:
   - id: t-068
     milestone: m4
     title: "Build reusable style-kit equipment and functional asset bindings"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-007]
@@ -1308,7 +1312,10 @@ tasks:
       Holodeck worker/holodeck-t068-preview-62e4f1 at 927b69bd5ba9e7013061dd10bea4b3146686448c wires validated local kit palettes to existing tablet, clipboard and controller glove materials, selectable in flat settings and XR Looks tab. Fourth synthetic kit registration, unit and emulator assertions for applied materials and client isolation. Nine-file scope inspected; CI pending. Material-only preview, no manifestation switch, model fit, catalog load, wardrobe or deployment. Return ready after green merge.
 
       PR #101 merged dbfd88059f007a8a0b25e08f78b04fc5dae87361 at exact head 927b69bd5ba9e7013061dd10bea4b3146686448c; all three checks passed. Local procedural palette selection on tablet, clipboard and gloves landed; real mesh fit, catalog and physical headset evidence remain. No deployment.
-    updated: '2026-12-17T09:45:09Z'
+    updated: '2026-12-17T20:12:00Z'
+    owner: worker
+    claimed_by: 20261217T201200Z-holodeck-t068-fit-3e9f16ad
+    claimed_at: '2026-12-17T20:12:00Z'
 
 
   - id: t-069
