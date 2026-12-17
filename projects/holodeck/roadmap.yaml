@@ -627,7 +627,10 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: holodeck-t027-ogg-tags-9c4bfa72
+    claimed_at: '2026-12-17T10:53:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -677,7 +680,7 @@ tasks:
       Holodeck worker/holodeck-t027-xr-playlists-6e2b89f1 at e9ccbe11638f87af9e125fdf13dd575482e07bc7 reuses the private tablet keyboard for music search and playlist naming, adds explicit refresh/cycle/load/replace/save, and retains existing authorization, CAS, no-autoplay and disconnect cleanup. Five-file scope and hit-region/keyboard bounds tests inspected; CI pending. Return ready after merge for additional formats, global preferences, codec fallback, spatial ambience and physical verification. No deployment or live media access.
 
       Holodeck PR #112 merged fd8746d93735303f4275bcffdaef650c671c47fe at exact head e9ccbe11638f87af9e125fdf13dd575482e07bc7 after all three checks passed. Private XR playlist and search controls on main; additional formats, global preferences, codec fallback, spatial ambience and physical verification remain. No deployment or live media access.
-    updated: '2026-12-17T10:52:00Z'
+    updated: '2026-12-17T10:53:00Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
