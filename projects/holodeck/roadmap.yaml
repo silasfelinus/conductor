@@ -1065,7 +1065,7 @@ tasks:
   - id: t-064
     milestone: m5
     title: "Define versioned spatial manifestation and semantic anchor contract"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -1086,7 +1086,10 @@ tasks:
       Holodeck worker/holodeck-t064-storage-d72c8e5a at 1b43d3b4bf84ad201c4679c989b5cb4148f7d719 extends existing SceneStore exclusive publication with immutable per-room manifestation revisions and authenticated read/publish routes using existing room serialization, current ACL and catalog reference validation including characters. Three regression/integration tests cover restart, revision races, revocation and unchanged active scene. Exact five-file scope inspected, CI pending. Authoring only; no runtime activation, cross-process ACL transaction, production writes or deployment. Return ready after green merge for actual instance binding/transition integration.
 
       Holodeck PR #83 merged 9578f76bf29e946b9cbb45bc3e64eb047d141c05 at exact head 1b43d3b4bf84ad201c4679c989b5cb4148f7d719 after all three checks passed. Immutable authenticated manifestation authoring revisions landed; active instance migration remains. No deployment. Return ready for remaining acceptance.
-    updated: '2026-12-17T04:38:47Z'
+    owner: worker
+    claimed_by: 20261217T043931Z-holodeck-t064-plan-5e4b8c2a
+    claimed_at: '2026-12-17T04:39:31Z'
+    updated: '2026-12-17T04:39:31Z'
 
   - id: t-065
     milestone: m4
