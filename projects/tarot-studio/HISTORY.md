@@ -278,3 +278,11 @@ Silas supplied a comparison between old live Tarot quests and the illustrated Sl
 
 Kind Robots #7525 (illustrated quest cards) merged 352759416a45f54bfaeb4224f7aa48f929bdf415 and #7538 (extended acceptance) merged 534b5eaa3828c648e8d52707807ec56011b8dcb7; all applicable checks and both branch janitors succeeded. Live anonymous browser run 49960841280 job 153995428681 reported failures=[] and 121 measured views against kindrobots.org, including all 60 quest category views, decoded oracle-specific media, claim/reload, keyboard sanctuary return and comfort settings. Downloaded artifact 17072594683 and inspected representative desktop/tablet/mobile screenshots, confirming deployed illustrated cards and distinct themes. Original Kind uses its established public fallback, with no further visibility mutation. Remaining final device review is t-028; optional dedicated quest icon art is not required for this playtest.
 <!-- note:end t-027 -->
+
+## t-028 — Verify all five reader worlds across desktop, tablet and mobile
+
+<!-- note:begin t-028 -->
+Verify 390px, 768px, 1440px and ultrawide: each reader switch changes actual art, palette and composition, not just a portrait. Inspect welcome and reading chamber for each, verify all room navigation, reload persistence, no art leakage, failed-image fallback, contrast, keyboard focus, no clipped controls or page overflow. Verify deck selection and deterministic draws do not change on theme switch; record screenshots and checks. Leave project in playtest.
+
+Silas explicitly approved closing the final task in the current conversation. Live production audit 49960841280 job 153995428681 passed with zero failures across 121 measured views; screenshot artifact 17072594683 reviewed. Final narrow-phone caption correction Kind Robots #7545 merged bcb2554ba5540007c36a37b82807e0c7d0751a51, all applicable CI and branch janitor passed; production container build 49981077988 succeeded. Post-fix live screenshot recheck was not performed and is waived for closure by the owner's explicit approval, not represented as passed. All writing, four new oracle artwork sets, illustrated quests and visual integration are complete. Leave project in playtest; no additional features or art are required for this cycle.
+<!-- note:end t-028 -->

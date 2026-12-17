@@ -339,8 +339,8 @@ tasks:
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
-    status: review
-    updated: '2026-12-17T04:57:00Z'
+    status: ready
+    updated: '2026-12-17T07:13:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -360,9 +360,8 @@ tasks:
       KR #7541 merged at 6d232ea1e8c096f6e28c4a05ab232353f9dd13f2 after reviewed head c641f1332b0021b050e1810420399e7c3224cd54 passed all twelve observed premerge workflows and all required observed check runs (formatter autofix skipped as expected). Direct owned-source character-sheet advance, exact compatible relay claim and idempotent gallery delivery code landed. Partial scope: active cancellation, failed-unit retry, UI advance, generalized ingredients/approved pitch chaining and actual live rendered delivery remain. No production calls or deployment performed; return ready, not done.
 
       Kind Robots commit 3069cc4801b035ffa392b93c762490f4c9a27814 adds owner-authorized active character-sheet cancellation using the existing run route. Atomic run revision and exact unclaimed pending/failed/cancelled ArtJob CAS; preserves already attached views, refuses rendering or undelivered DONE jobs, and validates the outstanding frozen receipt. Contract regressions cover status/claim/artifact guards. No live mutation or new queue. CI pending. Partial scope: retry (completion attempt fencing), member execution controls, generalized ingredients and actual delivery remain; return ready after green merge.
-    owner: worker
-    claimed_by: ddstudio-t020-recovery-20261217-4d29be81
-    claimed_at: '2026-12-17T04:51:00Z'
+
+      KR #7548 merged f48b1d10f81c654f5ab8f372e1533e044b6a9fa9 at exact head 2bb1f656a94cf9e0eb1633a6f9326dfbfd884e15 after nine successful workflows and all actual checks passed (formatter autofix skipped). Active owner cancellation of unclaimed undelivered sheet jobs landed. Remaining attempt-fenced retry, UI execution/progress, generalized ingredients and real artifact delivery. Return ready; no deployed acceptance claimed.
   - id: t-021
     milestone: m2
     title: "Generate reusable 3D assets from characters, pitches and other resources"

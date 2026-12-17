@@ -1570,7 +1570,7 @@ tasks:
   - id: t-079
     milestone: m6
     title: "Gen-2 7-4: Laundry Line Leap"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1589,14 +1589,13 @@ tasks:
       2026-12-16 PT (scheduled Conductor agent session 20261217T0350Z-t079-washday-k3): Wildwater "Washday Wind" and its Pearl. kind_robots#7544 merged as 3075de3d (squash auto-merge, head 3ebc017f; every latest-head check completed success or skipped, including maker-contract, TypeScript, contract shards 1-4 and verify). WildwaterDef.washdayWind adds bobbing, bouncy sail springs that fold on the Pearl or a death. LAUNDRY.washday puts the Wild Tap on roof 1 (col 63) and nine sails every 9 columns at row 16, from the first wide gap (col 76) to the third (col 148). The Pearl is at col 151, row 8, higher than any roof jump. The sails are code-drawn for now. verifyCabinetSavePlumberLaundryLine adds real-input witnesses: tap, a run-up jump, all 9 sails bounced, Pearl collected with 0 deaths, a roof jump peaks below the Pearl, and a death folds the sails. The connected clears are unchanged at 41.68 s. Remaining: the three-dives-on-one-line Test, connected 4.5 min pacing, original art (including the sails) and device evidence. Partial t-079, back to ready.
 
       KR 67651d9a adds a final 24-tile raised laundry line beyond the forced-scroll escape, requires three consecutive on-line canopy dive dodges before the exit, resets incomplete progress on a hit or leaving the line, and shows a progress cue. Connected powered and unpowered replays now play the Test; negative witness checks that standing at the goal cannot bypass it and stepping off resets progress. Three-file scoped diff. Connector-only, local tests not run; Maker and TypeScript CI required. Partial: connected pacing, original art and device acceptance remain; return ready after green merge.
-    updated: '2026-12-17T04:47:04.757Z'
-    owner: worker
-    claimed_by: 20261217-plumber-t079-three-dives-6f21b8d0
-    claimed_at: '2026-12-17T04:43:58.222Z'
+
+      KR #7547 merged 4d1ad6690f8966a1145c2a5db5422186774d65a4 from exact head 719fa661c24fe4655b1cc60a3e4416f6389955ae; all 17 checks completed success or skipped, including Maker. Three-dive final Test delivered. Partial; remaining connected pacing, original art and device acceptance. Return ready.
+    updated: '2026-12-17T07:12:07.182Z'
   - id: t-080
     milestone: m6
     title: "Gen-2 7-castle: Market Clock Spire"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1607,7 +1606,9 @@ tasks:
       KR bf0ad3f2 adds the moving pendulum Gear within the existing clock chamber, an additional midcourse checkpoint, and localized controller-input regression in Maker CI. Inherited normal route and boss retained. Partial only: Hands Move/Pearl, Umbrella Dragon phase and finale upgrades, full connected timing, art and devices remain. No local execution claimed; return ready after green merge.
 
       Kind Robots #7465 merged 58ede28c after all 16 latest-head checks completed success or skipped. Pendulum Gear and mid-course checkpoint landed with ordinary-input regression. Hands Move/Pearl, boss phases, full pacing, art and device acceptance remain.
-    updated: '2026-12-17T07:12:07.182Z'
+
+      KR 07458caa adds Hands Move at the existing 7-4 clock face: two differently paced rotating hand-tip decks, an ordinary-input tap and boarding route to a high Pearl, and platform removal on Pearl or death. Preserve existing pendulum Gear, normal route and boss. Localized real-input regression covers activation, riding, height and Pearl, plus no-hand and death cleanup witnesses. Scoped three-file diff; connector-only, no local execution. Maker and TypeScript CI pending. Partial: phase-three boss, connected pacing and art/device acceptance remain; return ready after green merge.
+    updated: '2026-12-17T07:15:36.387Z'
     owner: worker
     claimed_by: 20261217-plumber-t080-clockhands-9d831bce
     claimed_at: '2026-12-17T07:12:07.182Z'
