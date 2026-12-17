@@ -570,7 +570,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T044110Z-holodeck-media-f19a8b62
     claimed_at: '2026-12-17T04:41:10Z'
@@ -607,7 +607,9 @@ tasks:
       Holodeck worker/holodeck-t027-group-browse-a8f2d713 at 3161669c9b4ed0b954addf037fd3a115893cf93f adds revisioned authorized album/artist grouping endpoint, opaque group IDs, exact track filtering, same-name album separation, counts and paginated flat music-panel mode selection. Untagged tracks remain accessible by folder/search. Synthetic authorization, count, pagination and stale snapshot tests. CI pending; native headset mode switch, Serendipity group UI, playlists, other formats and spatial audio remain. Return ready after green merge. No live media or deployment.
 
       Holodeck PR #84 merged 822ff264073f5ea8ec5e81ffa9330bb872115438 at exact head 3161669c9b4ed0b954addf037fd3a115893cf93f after all three checks passed. Authorized album and artist grouping landed; headset browse and remaining media acceptance open. No deployment. Return ready for remaining acceptance.
-    updated: '2026-12-17T04:41:10Z'
+
+      Holodeck worker/holodeck-t027-xr-grouping-f19a8b62 at da5239960f3505944e4fdcdecbad8f1f09ef80e2 exposes native headset folder/artist/album mode switching through existing private player, with group labels, disabled folder-only actions in group modes, loading guards and stale revision refresh. Hit-region and browser smoke regression coverage; exact six-file scope inspected, CI pending. Named playlists, native text entry, Serendipity group browsing, further formats and shared ambient/spatial audio remain. Return ready after green merge. No live media, physical headset or deployment.
+    updated: '2026-12-17T04:43:10Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
@@ -729,11 +731,11 @@ tasks:
   - id: t-036
     milestone: m8
     title: "Implement Splatter Sprint time attack and verified leaderboards"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T044200Z-holodeck-t036-77a21b9d
     claimed_at: '2026-12-17T04:42:00Z'
-    updated: '2026-12-17T04:42:00Z'
+    updated: '2026-12-17T04:45:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034, t-035]
@@ -743,6 +745,8 @@ tasks:
       Holodeck #85 head a2710bb32e96214e3e4811530f2a424e2a69f825 implements playable unranked deterministic 30/60/90-second Sprint, three difficulties, fixed ticks, cooldown, combo/accuracy/score, desktop and native XR shared input, pause/reset, unit and browser input tests. Scoped six-file diff inspected; CI pending. Return ready after green merge for server-issued runs, ray receipt replay, authenticated leaderboard and personal bests. No deployment or physical evidence.
 
       Holodeck PR #85 merged 1d347c373c793722fff8c147dffdefb06e08ee98 at exact head a2710bb32e96214e3e4811530f2a424e2a69f825 after all three checks passed. Playable unranked timed Sprint landed; authoritative replay and leaderboard remain. No deployment. Return ready for remaining acceptance.
+
+      Holodeck #89 head 69be6dd64ebbae0051e75064728d8f5255d63cab implements bounded ephemeral server-issued runs, current human identity and authorized room revision, monotonic timing/expiry, idempotent identical submissions, shared deterministic geometry and score replay, unit and HTTP authorization tests. Scoped six-file diff inspected; CI pending. Return ready after green merge for native/desktop receipt capture, durable personal bests and authorized opt-in rankings. Explicitly unranked; scripted rays possible, no deployment or physical evidence.
   - id: t-037
     milestone: m8
     title: "Deliver Beat Breaker rhythm workouts from authorized local songs"
@@ -1073,7 +1077,7 @@ tasks:
   - id: t-064
     milestone: m5
     title: "Define versioned spatial manifestation and semantic anchor contract"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -1094,10 +1098,12 @@ tasks:
       Holodeck worker/holodeck-t064-storage-d72c8e5a at 1b43d3b4bf84ad201c4679c989b5cb4148f7d719 extends existing SceneStore exclusive publication with immutable per-room manifestation revisions and authenticated read/publish routes using existing room serialization, current ACL and catalog reference validation including characters. Three regression/integration tests cover restart, revision races, revocation and unchanged active scene. Exact five-file scope inspected, CI pending. Authoring only; no runtime activation, cross-process ACL transaction, production writes or deployment. Return ready after green merge for actual instance binding/transition integration.
 
       Holodeck PR #83 merged 9578f76bf29e946b9cbb45bc3e64eb047d141c05 at exact head 1b43d3b4bf84ad201c4679c989b5cb4148f7d719 after all three checks passed. Immutable authenticated manifestation authoring revisions landed; active instance migration remains. No deployment. Return ready for remaining acceptance.
+
+      Holodeck worker/holodeck-t064-plan-5e4b8c2a at e57ac986824892a9a0d5e6411f4479ce6079fa03 adds authorized latest manifestation discovery and exact-revision private preview routes using current ACL, room serialization and existing catalog checks. Connected flat UI shows authored navigation/obstacle bounds and semantic arrival schematic; no native room changes or arbitrary teleport. Stale response/room revision/disconnect/close invalidation. Integration and browser tests cover denied catalog entries, revoked membership, revision mismatch and unchanged active room. Scoped nine-file diff verified; CI pending. Actual instance binding, atomic live migration, real mesh collision and physical XR acceptance remain. No deployment. Return ready after green merge.
     owner: worker
     claimed_by: 20261217T043931Z-holodeck-t064-plan-5e4b8c2a
     claimed_at: '2026-12-17T04:39:31Z'
-    updated: '2026-12-17T04:39:31Z'
+    updated: '2026-12-17T04:43:33Z'
 
   - id: t-065
     milestone: m4
@@ -1162,11 +1168,11 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T044100Z-holodeck-t069-presence-6ab91c
     claimed_at: '2026-12-17T04:41:00Z'
-    updated: '2026-12-17T04:41:00Z'
+    updated: '2026-12-17T04:46:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1176,6 +1182,8 @@ tasks:
       Kind Robots draft PR #7504 at a5e01fe30861804709787bdff64b7747973a96bf adds separate private user avatar table with additive migration, direct authenticated GET/PUT, safe procedural appearance, revision CAS, reset and guest/credential restrictions. Four isolated tests passed, exact source/test blobs match; existing contract CI includes suite. Partial t-069: actual authorized assets, style outfits, client sync/presence and live integration remain. Promote draft after review is verified; return ready after green merge. No production migration or deployment initiated.
 
       Kind Robots PR #7504 merged 26dc55a7939c1ea30419ea101881d4062e85f937; latest head 199b509ea6291b8764055da4d32e32d1b92457b6 passed all fourteen implementation workflows including Contract Tests, TypeScript, schema parity and formatting. Private account avatar persistence and revision CAS are on main. Partial t-069: authorized catalog wardrobe/rig, style outfits and client integration remain. No production migration or deployment initiated by this worker.
+
+      Holodeck draft PR #87 at 9b0e4555b8dc6dd4508ef968a484e527205d6c02 reads the existing authenticated Kind Robots player-avatar endpoint after room access, publishes only validated v1 procedural appearance beside opaque peer poses, renders skin/hair/outfit/glove colors and disposes owned materials. Nine-file scope inspected. Unit, room-service and browser tests added including rejoin, malformed-profile fallback, spoof rejection and isolation; full CI pending. Partial t-069: real authorized wardrobe/rig, live refresh and editor integration remain. Promote after canonical review; return ready after green merge. No production changes.
 
   - id: t-070
     milestone: m3
