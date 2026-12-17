@@ -4,7 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ops/home-server"))
-from relay_mesh_preflight import preflight
+from relay_mesh_preflight import NODE_PROBE, preflight
 from gpu_lease import GpuLease
 
 
@@ -31,6 +31,8 @@ def test_preflight_redacts_credentials_and_never_enables_live_flags(tmp_path):
     assert report["hostReady"] and not report["serverVerified"] and not report["storageAclVerified"]
     assert not report["admissionChanged"] and original["KR_MESH_ADMISSION_ENABLED"] == "0"
     assert len(calls) == 2
+    assert "loadHunyuanSchema('mv-turbo'" in NODE_PROBE
+    assert "origin.origin + '/object_info'" not in NODE_PROBE
     assert not (tmp_path / "lease").exists()
 
     lease = GpuLease("relay", path=tmp_path / "lease")

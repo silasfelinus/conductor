@@ -19,14 +19,16 @@ from relay_mesh_recovery import build_mesh_recovery
 # a real image or disclose registered filenames. The actual image list is not
 # a readiness prerequisite.
 NODE_PROBE = """
-import { buildHunyuanPrompt } from './tools/hunyuan-workflow.mjs'
+import { buildHunyuanPrompt, loadHunyuanSchema } from './tools/hunyuan-workflow.mjs'
 const origin = new URL(process.argv[1])
 if (origin.protocol !== 'http:' || !['127.0.0.1','[::1]','localhost'].includes(origin.hostname) ||
     origin.username || origin.password || origin.pathname !== '/' || origin.search || origin.hash)
   throw Error('Invalid Comfy origin')
-const r = await fetch(origin.origin + '/object_info', {redirect:'error', signal:AbortSignal.timeout(15000)})
-if (!r.ok) throw Error('Comfy schema unavailable')
-const info = await r.json()
+const info = await loadHunyuanSchema('mv-turbo', async (path, body, timeout) => {
+  const r = await fetch(origin.origin + path, {redirect:'error', signal:AbortSignal.timeout(timeout)})
+  if (!r.ok) throw Error('Comfy schema unavailable')
+  return r.json()
+})
 const spec = info.LoadImage?.input?.required?.image
 if (!Array.isArray(spec)) throw Error('Missing image schema')
 const image = 'holodeck-preflight.png'
@@ -73,7 +75,7 @@ def preflight(env=None, *, run=subprocess.run, build=build_mesh_recovery):
     try:
         result = run([recovery.executor.node, "--input-type=module", "-e", NODE_PROBE,
                       recovery.executor.config["comfyUrl"]],
-                     cwd=recovery.executor.checkout, env=child_env, timeout=30, check=False,
+                     cwd=recovery.executor.checkout, env=child_env, timeout=65, check=False,
                      shell=False, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if result.returncode != 0:
             raise ValueError("Comfy schema check failed")
