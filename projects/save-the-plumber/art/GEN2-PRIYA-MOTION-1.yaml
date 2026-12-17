@@ -1,0 +1,189 @@
+# Save the Plumber, t-025 (2026-12-17 PT): first Priya sprite-motion source round.
+# Endpoints are the KEEP poses from the 2026-12-17 01:50Z GEN2-PRIYA-POSES-1 review: idle 290271, jump-rise 290275
+# (both fists raised), jump-fall 290276, hurt 290278 and the climb pair 290280 (near arm high) and 290281 (far arm
+# high behind the head; 290282 is the alternate). Run and skid wait for retried end poses (290273/290274 and 290277
+# rejected). Idle renders 950 px against 780-880 px for the other keepers, so review must check the common atlas
+# scale before pinning idle or landing. Prompts and the lane negative follow the GEN2-ODETTE-MOTION-3 lessons;
+# every non-loop cell gets two seeds. Private motion sources only; not an atlas or delivered animation. 11 cells.
+# auto_submit: true. Next: frame review, trims and pins in scripts/export_plumber_pip_atlas.py (new priya entry).
+round: save-the-plumber-gen2-priya-motion-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: false
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, turning toward the viewer, facing the camera, front
+    view, morphing, ghosting, double exposure, transparent body, faded limbs, motion blur, face drift, off-model hair,
+    outfit change, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo, 3d render,
+    blur, background scenery, heavy shadow, cropping
+subjects:
+- key: gen2-priya-motion-idle
+  entity: heroine-animation
+  title: Priya idle breathing, seamless loop
+  size: 640x640
+  seed: 84343
+  source_image_id: 290271
+  last_image_id: 290271
+  duration: 2
+  loop: true
+  prompt_prose: Priya, a short, curvy Indian woman with medium brown skin, stands facing right in exact side profile
+    with one hand on her hip on a plain white background. Her shoulders rise and fall gently as she breathes, the pink
+    scarf tail sways and her easy grin stays steady. Her tan boots stay planted in the same spot. Her long black braid,
+    small gold nose stud, brass goggles on her forehead, burgundy overalls over a saffron shirt, pink scarf, tan boots
+    and the small wrench on her belt stay exactly the same and fully opaque. Complete body stays visible, camera and
+    white background do not move.
+- key: gen2-priya-motion-jump-a
+  entity: heroine-animation
+  title: Priya airborne rise to fall (seed a)
+  size: 640x640
+  seed: 84344
+  source_image_id: 290275
+  last_image_id: 290276
+  duration: 1
+  loop: false
+  prompt_prose: Priya in exact right-facing side view rises from a knees-tucked leap with both fists raised overhead,
+    then straightens both legs down toward the ground with the boot toes pointing down and spreads her arms wide for
+    balance, eyes on the landing spot. She stays in the air the whole time and does not walk or step. Her long black
+    braid, small gold nose stud, brass goggles on her forehead, burgundy overalls over a saffron shirt, pink scarf, tan
+    boots and the small wrench on her belt stay exactly the same and fully opaque. Her whole body is visible against
+    a fixed pure white background.
+- key: gen2-priya-motion-jump-b
+  entity: heroine-animation
+  title: Priya airborne rise to fall (seed b)
+  size: 640x640
+  seed: 84345
+  source_image_id: 290275
+  last_image_id: 290276
+  duration: 1
+  loop: false
+  prompt_prose: Priya in exact right-facing side view rises from a knees-tucked leap with both fists raised overhead,
+    then straightens both legs down toward the ground with the boot toes pointing down and spreads her arms wide for
+    balance, eyes on the landing spot. She stays in the air the whole time and does not walk or step. Her long black
+    braid, small gold nose stud, brass goggles on her forehead, burgundy overalls over a saffron shirt, pink scarf, tan
+    boots and the small wrench on her belt stay exactly the same and fully opaque. Her whole body is visible against
+    a fixed pure white background.
+- key: gen2-priya-motion-landing-a
+  entity: heroine-animation
+  title: Priya landing recovery to idle (seed a)
+  size: 640x640
+  seed: 84346
+  source_image_id: 290276
+  last_image_id: 290271
+  duration: 1
+  loop: false
+  prompt_prose: Priya comes down in exact side profile facing right; both tan boots meet one flat ground line and her
+    knees bend softly once before she stands tall and rests one hand on her hip. She stays in profile and stays sharp
+    and solid the whole time. Her long black braid, small gold nose stud, brass goggles on her forehead, burgundy overalls
+    over a saffron shirt, pink scarf, tan boots and the small wrench on her belt stay exactly the same and fully opaque.
+    Plain white background, full character in view, stationary camera.
+- key: gen2-priya-motion-landing-b
+  entity: heroine-animation
+  title: Priya landing recovery to idle (seed b)
+  size: 640x640
+  seed: 84347
+  source_image_id: 290276
+  last_image_id: 290271
+  duration: 1
+  loop: false
+  prompt_prose: Priya comes down in exact side profile facing right; both tan boots meet one flat ground line and her
+    knees bend softly once before she stands tall and rests one hand on her hip. She stays in profile and stays sharp
+    and solid the whole time. Her long black braid, small gold nose stud, brass goggles on her forehead, burgundy overalls
+    over a saffron shirt, pink scarf, tan boots and the small wrench on her belt stay exactly the same and fully opaque.
+    Plain white background, full character in view, stationary camera.
+- key: gen2-priya-motion-hurt-a
+  entity: heroine-animation
+  title: Priya hurt, immediate flinch (seed a)
+  size: 640x640
+  seed: 84348
+  source_image_id: 290271
+  last_image_id: 290278
+  duration: 1
+  loop: false
+  prompt_prose: Priya stands facing right in exact side profile on a flat white background and is bumped hard from the
+    front. Straight away she flinches backward, both arms fly up above her head, her tan boots lift off the ground and
+    she tips into a dazed backward tumble with her mouth open in a yelp. Her long black braid, small gold nose stud,
+    brass goggles on her forehead, burgundy overalls over a saffron shirt, pink scarf, tan boots and the small wrench
+    on her belt stay exactly the same and fully opaque. Complete body stays visible, camera and white background do not
+    move.
+- key: gen2-priya-motion-hurt-b
+  entity: heroine-animation
+  title: Priya hurt, immediate flinch (seed b)
+  size: 640x640
+  seed: 84349
+  source_image_id: 290271
+  last_image_id: 290278
+  duration: 1
+  loop: false
+  prompt_prose: Priya stands facing right in exact side profile on a flat white background and is bumped hard from the
+    front. Straight away she flinches backward, both arms fly up above her head, her tan boots lift off the ground and
+    she tips into a dazed backward tumble with her mouth open in a yelp. Her long black braid, small gold nose stud,
+    brass goggles on her forehead, burgundy overalls over a saffron shirt, pink scarf, tan boots and the small wrench
+    on her belt stay exactly the same and fully opaque. Complete body stays visible, camera and white background do not
+    move.
+- key: gen2-priya-motion-climb-a-a
+  entity: heroine-animation
+  title: Priya climb half, near arm high to far arm high (seed a)
+  size: 640x640
+  seed: 84350
+  source_image_id: 290280
+  last_image_id: 290281
+  duration: 1
+  loop: false
+  prompt_prose: Priya climbs an invisible ladder in exact right-facing side view on a plain white background, holding
+    nothing, and stays in profile the whole time. Her near arm, raised in front of her long black braid, pulls down to
+    her chest while her far arm reaches up behind her head to the top, and her lifted near knee drops as her far knee
+    rises. Her long black braid, small gold nose stud, brass goggles on her forehead, burgundy overalls over a saffron
+    shirt, pink scarf, tan boots and the small wrench on her belt stay exactly the same and fully opaque. Camera and
+    white background do not move.
+- key: gen2-priya-motion-climb-a-b
+  entity: heroine-animation
+  title: Priya climb half, near arm high to far arm high (seed b)
+  size: 640x640
+  seed: 84351
+  source_image_id: 290280
+  last_image_id: 290281
+  duration: 1
+  loop: false
+  prompt_prose: Priya climbs an invisible ladder in exact right-facing side view on a plain white background, holding
+    nothing, and stays in profile the whole time. Her near arm, raised in front of her long black braid, pulls down to
+    her chest while her far arm reaches up behind her head to the top, and her lifted near knee drops as her far knee
+    rises. Her long black braid, small gold nose stud, brass goggles on her forehead, burgundy overalls over a saffron
+    shirt, pink scarf, tan boots and the small wrench on her belt stay exactly the same and fully opaque. Camera and
+    white background do not move.
+- key: gen2-priya-motion-climb-b-a
+  entity: heroine-animation
+  title: Priya climb half, far arm high to near arm high (seed a)
+  size: 640x640
+  seed: 84352
+  source_image_id: 290281
+  last_image_id: 290280
+  duration: 1
+  loop: false
+  prompt_prose: Priya climbs an invisible ladder in exact right-facing side view on a plain white background, holding
+    nothing, and stays in profile the whole time. Her far arm, raised behind her head, pulls down to her chest while
+    her near arm reaches up in front of her long black braid to the top, and her lifted far knee drops as her near knee
+    rises. Her long black braid, small gold nose stud, brass goggles on her forehead, burgundy overalls over a saffron
+    shirt, pink scarf, tan boots and the small wrench on her belt stay exactly the same and fully opaque. Camera and
+    white background do not move.
+- key: gen2-priya-motion-climb-b-b
+  entity: heroine-animation
+  title: Priya climb half, far arm high to near arm high (seed b)
+  size: 640x640
+  seed: 84353
+  source_image_id: 290281
+  last_image_id: 290280
+  duration: 1
+  loop: false
+  prompt_prose: Priya climbs an invisible ladder in exact right-facing side view on a plain white background, holding
+    nothing, and stays in profile the whole time. Her far arm, raised behind her head, pulls down to her chest while
+    her near arm reaches up in front of her long black braid to the top, and her lifted far knee drops as her near knee
+    rises. Her long black braid, small gold nose stud, brass goggles on her forehead, burgundy overalls over a saffron
+    shirt, pink scarf, tan boots and the small wrench on her belt stay exactly the same and fully opaque. Camera and
+    white background do not move.
