@@ -1029,7 +1029,7 @@ tasks:
 - id: t-053
   milestone: m16
   title: Build reusable animated character motion and viseme packs
-  status: ready
+  status: claimed
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1043,7 +1043,7 @@ tasks:
     maturity/access gates. Prefer short seamless cached loops over runtime
     whole-body diffusion. Keep storage and preloading bounded; do not send
     private conversation text into art prompts. No unreviewed identity drift.
-  updated: '2026-12-17T08:57:30Z'
+  updated: '2026-12-17T11:09:07.980Z'
   note: |-
     Initial motion-source pilot on worker/serendipity-t053-motion-a18e at e7fe2689706b09015587262d2f8f80da69ced9f6. Four private WAN clips, two per sister (breathing/blink and listening nod), anchored to delivered original portraits ArtImages 290048 and 290047, 512x768, 16fps, two seconds, same first/last frame, priority 5. Separate mature ledger, no conversation text, neutral mouth for later live sync. Exact ArtJob receipts, frame/loop identity review, cache delivery, further motion/viseme packs and 3D rigs remain. Return to ready after green merge.
 
@@ -1052,6 +1052,9 @@ tasks:
     Conductor branch worker/serendipity-t053-motion-inspection-7ae6c19d at f301ac3b7501b5bf8d184e890ad99b264662eb94 adds bounded offline animated WebP inspection with exact pilot ledger job/image IDs, privacy separation, SHA256, decoded frame/timing checks, adjacent motion and seam metrics, and explicit non-approval. Three local pytest tests pass; source and test blob SHAs match the tested files. Ledger receipts confirm four WAN clips (83966/83967/83970/83971, ArtImages 290191–290194) and four full-body/turnaround references (290187–290190) DONE. Actual candidate bytes, visual identity review, cache integration and remaining motion/viseme/rig work unverified; no token in local session, no host/API mutation. Partial scope; return ready after merge.
 
     Conductor #8998 merged 119f81d6e483c6e3f9d7464a72195fce9979a788; all four exact-head workflows passed. Candidate inspection landed, actual private files and motion cache integration remain. Return ready for remaining scope.
+  owner: worker
+  claimed_by: 20261217T1109Z-serendipity-t053-motion-1bd90a
+  claimed_at: '2026-12-17T11:09:07.980Z'
 - id: t-054
   milestone: m16
   title: Implement synchronized interactive avatar video chat
@@ -1141,7 +1144,7 @@ tasks:
 - id: t-057
   milestone: m16
   title: "Expose shared local video generation through Serendipity"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1171,7 +1174,6 @@ tasks:
     Kind Robots #7563 merged fabdfd521f26e2ca6f495ffa7beef3f847f00305 at head 10125dac365c9e3cd1f2cb4e83c27907e80f15a2; all 15 applicable checks passed, formatting autofix skipped. Private video workbench and shared receipt controls on main. Live generation, native voice, durable reload recovery, advanced settings and Holodeck consumption remain; return ready.
 
     Kind Robots worker/serendipity-t057-reload-4e839c at f3e02ba92eea45994e2ef6b1cb06675b677d59e8 persists only account-keyed opaque pending render receipts in tab sessionStorage before submitting either generator. Restore on reload and account switch, exact-key cleanup, no private prompts or source bytes stored, fail closed if storage unavailable, no extra enqueue or new authority. Three-file scoped diff, regression assertions added; full executable CI pending. Tab-close/cross-device and atomic concurrent-server deduplication are not guaranteed. Live generation, native voice and Holodeck integration remain; return ready after merge.
-  owner: worker
-  claimed_by: 20261217T1038Z-serendipity-t057-reload-4e839c
-  claimed_at: '2026-12-17T10:39:28.328Z'
-  updated: '2026-12-17T10:40:34.490Z'
+
+    Kind Robots #7568 merged 839be0e414e10885b6a5cb425fd1a80428be4569 at 0550a787c45dfb4f66710ed9a512d8dbd404731c; all applicable checks passed. Tab reload receipt recovery on main; native voice, additional controls and live generation/Holodeck verification remain. Return ready.
+  updated: '2026-12-17T11:09:00.233Z'
