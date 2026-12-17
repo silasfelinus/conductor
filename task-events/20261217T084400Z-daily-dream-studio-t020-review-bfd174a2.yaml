@@ -1,0 +1,8 @@
+version: 1
+project: daily-dream-studio
+task: t-020
+operation: review
+session: ddstudio-t020-retry-20261217-bfd174a2
+updated: '2026-12-17T08:44:00Z'
+note: >-
+  KR 2984ba87ebbdf4dd30cd343f89b46b47f2a3d66f adds frozen derivative completion CAS on status, attempts, claimant, timestamp and payload, rolling back image attachment on stale claim; validates provided attempt numbers. Conductor 21a64b6ca52366dd62a7d250f5bcdb259151c6e1 echoes derivative claim attempts on success and failure without changing legacy reports. Both are rollout-compatible foundations; omission is temporarily tolerated by server, so capability-gated mandatory receipt and actual retry remain outstanding. No production mutations or deployment. CI pending; return ready after both merge.
