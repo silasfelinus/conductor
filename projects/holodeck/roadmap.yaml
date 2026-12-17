@@ -239,8 +239,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: claimed
-    updated: '2026-12-17T11:48:00Z'
+    status: review
+    updated: '2026-12-17T11:53:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -275,6 +275,8 @@ tasks:
       Holodeck worker/holodeck-t010-walk-sequence-c84ea71b at dc6397eb1430841693f9873f5ff0d4bfd633e19c adds explicit destination walking, maximum eight paced lease-backed steps, cancellation on stop, revision conflict, disconnect, hidden page and XR exit. Existing arrows retain single-step mode. Added route planner unit fixture and emulated Quest two-step destination regression; seven-file scoped compare verified, tests pending CI. Partial t-010: follow, detours, actual character rigs, addressed interactions and speech remain. No deployment.
 
       Holodeck PR #123 merged 972378d89d973d644a46cf499cec0ddef1b45bc8 at head dc6397eb1430841693f9873f5ff0d4bfd633e19c after workflow 50039834220 and all three checks passed. Bounded walk routes and stop controls landed. Partial t-010; follow, real rigs, addressed interactions and speech remain. No deployment.
+
+      Holodeck worker/holodeck-t010-follow-87a4c3e9 at ca8539bd79c7161ef2e46b8fde7a1692b1d9591a adds explicit Follow me, resampling only local player position after authorized steps with minimum two-metre personal space, scale-aware proxy separation and eight-step cap. Existing stop, cancellation and authorization path reused. Added deterministic moving-target/separation tests and browser viewer-denial coverage. Seven-file scope verified; CI pending. Partial t-010: real rigs, skeletal animation, native toolkit follow, addressed interactions and speech remain. No deployment.
     owner: worker
     claimed_by: 20261217T114800Z-holodeck-t010-follow-87a4c3e9
     claimed_at: '2026-12-17T11:48:00Z'
@@ -610,7 +612,7 @@ tasks:
   - id: t-025
     milestone: m1
     title: "Integrate and validate Eidoverse as a replaceable world runtime"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
@@ -628,7 +630,9 @@ tasks:
       Holodeck worker/holodeck-t025-journal-39a7b5c1 at 25ac21588bd62f7fe3ae1080279f1b34d8d3090a makes explicit checkpoint storage mandatory for the inactive Eidoverse session boundary. Local append-only room/world/key-bound journal with exclusive publication rejects stale concurrent updates, forks, rollback, corrupt history and changed binding across process recreation; no credentials stored. Three additional tests and existing boundary tests adapted; scoped four-file diff verified, CI pending. Full chain provider, federation, transport, power-loss durability, safe compaction and physical validation remain. No activation or deployment. Return ready after green merge.
 
       Holodeck PR #80 merged 26b7e180e05fcb95961c3e1a120948d54f7bb413 at exact head 25ac21588bd62f7fe3ae1080279f1b34d8d3090a after all three checks passed. Durable local checkpoint journal landed. Full chain verification, federation, safe compaction, external rollback protection and runtime acceptance remain. No activation or deployment.
-    updated: '2026-12-17T11:45:00Z'
+
+      Holodeck worker/holodeck-t025-strict-json-8d29fa7c at 15bbe65180a6eb74c80f9023ccc8eb02b03f74e1 implements bounded strict raw UTF-8 log line parser from pinned CC0 section 1, rejecting duplicates, invalid Unicode, negative zero, lossy integer lexemes, excess bytes/depth and prototype hazards. Three regression tests authored; exact three-file diff inspected. No chain verification, transport or runtime activation; return ready after green merge. No deployment.
+    updated: '2026-12-17T11:54:00Z'
     owner: worker
     claimed_by: 20261217T114500Z-holodeck-t025-strict-json-8d29fa7c
     claimed_at: '2026-12-17T11:45:00Z'
@@ -967,7 +971,7 @@ tasks:
   - id: t-044
     milestone: m9
     title: "Audit active Kind Robots surfaces and map spatial destinations"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T110900Z-holodeck-t044-ae48b721
     claimed_at: '2026-12-17T11:09:00Z'
@@ -1004,7 +1008,9 @@ tasks:
       Kind Robots worker/holodeck-t044-universe-b714dc32 at dfbd98a9a356da27014e83c24f8fe5a0b91ea1ba requires authenticated administrator JWT receipts for every Project inventory page, rejects anonymous fallback and inconsistent/malformed page data, uses stable ID ordering and private no-store requests, and avoids shared-store side effects. Source fixtures cover missing/wrong receipts, maturity denial, duplicate rows and pagination boundaries. Five-file scoped diff inspected; CI pending. Static source coverage already verified 175 paths, 10 dynamic patterns, zero review rows in #7546. Actual authenticated capture remains unavailable; return ready after merge.
 
       Kind Robots PR #7554 merged at c8acc147afb7f561c24d4ec6abc2caf41b95fedd; latest head 89c6d8b08d5ea5457a4fff9853a864bcbc61d1f6 passed nine implementation workflows including all contract tests, TypeScript and visibility. Branch janitor 50015370000 queued at inspection. Strict signed-in administrator Project receipts landed. Source coverage remains 175 paths, 10 patterns, zero static review rows at #7546. Live authenticated capture and actual Project placement reconciliation remain unverified; no deployment claimed.
-    updated: '2026-12-17T11:09:00Z'
+
+      Kind Robots worker/holodeck-t044-audit-snapshot-ae48b721 at f2754b8d314bad8e678b5620d9eff7ae241235c9 uses a bounded single-query admin-only Project placement snapshot, validates receipt and row shape, preserves ordinary list and adds synthetic regressions. CI and live authenticated capture remain pending. Return ready after green merge, no deployment or production changes.
+    updated: '2026-12-17T11:12:00Z'
 
   - id: t-045
     milestone: m9
