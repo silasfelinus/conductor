@@ -10,6 +10,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ops/home-server"))
 from relay_mesh_validation import BlenderMeshValidator, preflight_glb
+from relay_subprocess import background_creation_flags
 
 JOB = {"id": 12, "attempts": 2, "engine": "COMFY", "status": "RUNNING",
        "payload": {"media": "mesh-3d", "mesh3d": {"schemaVersion": 1,
@@ -58,6 +59,7 @@ def test_validate_resume_and_delivery(staged, tmp_path, monkeypatch):
     def run(args, **kwargs):
         calls.append(args)
         assert "--disable-autoexec" in args and kwargs["shell"] is False
+        assert kwargs["creationflags"] == background_creation_flags()
         assert "KR_API_TOKEN" not in kwargs["env"]
         assert Path(args[-3]).read_bytes() == data
         Path(args[-2]).write_text(json.dumps({"schemaVersion": 1, "blenderVersion": "5.2.5",

@@ -13,6 +13,8 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from relay_subprocess import background_creation_flags
+
 MAX_REFERENCE_BYTES = 32 * 1024 * 1024
 MAX_SAFE_INTEGER = 2**53 - 1
 PROFILES = {"mv-turbo", "v2.1"}
@@ -238,6 +240,7 @@ class MeshExecutor:
                 input=json.dumps(packet), text=True, encoding="utf-8",
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=self.checkout,
                 env=env, timeout=90, check=False, shell=False,
+                creationflags=background_creation_flags(),
             )
             if completed.returncode != 0:
                 codes = {"reference-not-listed", "reference-unavailable",

@@ -41,6 +41,7 @@ except ImportError:  # loaded by file path (tests, ad-hoc runs) without this fol
     import relay_fingerprint
 
 from relay_checkpoint_inventory import checkpoint_inventory
+from relay_subprocess import background_creation_flags
 
 KR_BASE_URL = os.environ.get(
     "KR_BASE_URL", "https://kindrobots.org"
@@ -179,6 +180,7 @@ def detect_relay_build():
             text=True,
             timeout=5,
             check=True,
+            creationflags=background_creation_flags(),
         ).stdout.strip()
 
     try:

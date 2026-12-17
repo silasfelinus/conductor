@@ -12,6 +12,7 @@ from pathlib import Path
 
 from gpu_lease import GpuLease
 from relay_mesh_executor import CHILD_ENV
+from relay_subprocess import background_creation_flags
 from relay_mesh_recovery import build_mesh_recovery
 
 # The same graph builder as actual submission, queried using loopback GET only.
@@ -65,7 +66,8 @@ def preflight(env=None, *, run=subprocess.run, build=build_mesh_recovery):
     try:
         result = run([str(recovery.validator.executable), "--version"],
                      cwd=recovery.executor.checkout, env=child_env, timeout=20, check=False,
-                     shell=False, capture_output=True, text=True, encoding="utf-8", errors="replace")
+                     shell=False, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                     creationflags=background_creation_flags())
         match = re.search(r"(?m)^Blender ([0-9.]+)\b", result.stdout)
         if result.returncode != 0 or not match:
             raise ValueError("Blender version unavailable")
@@ -76,7 +78,8 @@ def preflight(env=None, *, run=subprocess.run, build=build_mesh_recovery):
         result = run([recovery.executor.node, "--input-type=module", "-e", NODE_PROBE,
                       recovery.executor.config["comfyUrl"]],
                      cwd=recovery.executor.checkout, env=child_env, timeout=65, check=False,
-                     shell=False, capture_output=True, text=True, encoding="utf-8", errors="replace")
+                     shell=False, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                     creationflags=background_creation_flags())
         if result.returncode != 0:
             raise ValueError("Comfy schema check failed")
         report = json.loads(result.stdout)
