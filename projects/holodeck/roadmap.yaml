@@ -416,11 +416,11 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T214600Z-holodeck-t013-headless-60b8f2
     claimed_at: '2026-12-17T21:46:00Z'
-    updated: '2026-12-17T21:46:00Z'
+    updated: '2026-12-17T21:46:56+00:00'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -516,6 +516,8 @@ tasks:
       Live attempt 84083 generated GLB in 99.63s; operator confirmed Blender imports successfully but rejects pilot geometry budget. Branch worker/holodeck-t013-decimate-6f92a1 at 0a53876e preserves original immutable GLB, uses bounded Blender collapse decimation targeting 90k triangles only when over 100k, exports and reimports derived geometry before acceptance, binds source/output hashes, and tests receipt resume and over-budget rejection. CI and real Blender pilot recovery remain outstanding. No production writes or regeneration performed.
 
       Conductor #9033 merged at 7f2a4d4e after all 21 checks succeeded. Original geometry preserved, budgeted derivative reimported and validated. Live Blender optimization and delivery remain unverified. Owner requests headless Windows subprocess follow-up.
+
+      User reports lingering node.exe console window. Branch worker/holodeck-t013-headless-60b8f2 at 0b9662e4 applies Windows CREATE_NO_WINDOW to mesh Node submit/poll, both preflight subprocesses, Blender validation and relay git build probes, preserving pipe ownership, timeout and exit semantics; POSIX flags zero. Existing LoRA trainer already hides Windows children. Portable regression covers Windows flag and subprocess pipe wiring. CI and physical desktop verification outstanding; no process killed or host changed.
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
