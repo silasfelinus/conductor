@@ -59,8 +59,8 @@ def test_validate_resume_and_delivery(staged, tmp_path, monkeypatch):
         calls.append(args)
         assert "--disable-autoexec" in args and kwargs["shell"] is False
         assert "KR_API_TOKEN" not in kwargs["env"]
-        assert Path(args[-2]).read_bytes() == data
-        Path(args[-1]).write_text(json.dumps({"schemaVersion": 1, "blenderVersion": "5.2.5",
+        assert Path(args[-3]).read_bytes() == data
+        Path(args[-2]).write_text(json.dumps({"schemaVersion": 1, "blenderVersion": "5.2.5",
                                              "meshObjects": 1, "triangles": 12}))
         return SimpleNamespace(returncode=0)
     validator = BlenderMeshValidator(sys.executable, run=run)
@@ -79,5 +79,50 @@ def test_rejected_import_does_not_publish(staged, tmp_path):
     validator = BlenderMeshValidator(sys.executable, run=lambda *a, **k: SimpleNamespace(returncode=1))
     with pytest.raises(ValueError, match="Blender rejected"):
         validator.validate(JOB, staging_root=tmp_path)
+    assert not (folder / "validation.json").exists()
+    assert not (folder / "validated.glb").exists()
+
+
+def test_oversize_geometry_derivative_is_bound_and_resumable(staged, tmp_path):
+    folder, data = staged
+    derivative = glb({"extras": {"fixture": "optimized"}})
+    calls = []
+
+    def run(args, **kwargs):
+        calls.append(args)
+        assert Path(args[-3]).read_bytes() == data
+        Path(args[-1]).write_bytes(derivative)
+        Path(args[-2]).write_text(json.dumps({
+            "schemaVersion": 1, "blenderVersion": "5.2.5", "meshObjects": 1,
+            "sourceTriangles": 240_000, "triangles": 90_000,
+            "optimization": "blender-decimate-collapse",
+        }))
+        return SimpleNamespace(returncode=0)
+
+    validator = BlenderMeshValidator(sys.executable, run=run)
+    receipt = validator.validate(JOB, staging_root=tmp_path)
+    assert receipt == validator.validate(JOB, staging_root=tmp_path)
+    assert len(calls) == 1
+    assert (folder / "model.glb").read_bytes() == data
+    assert (folder / "validated.glb").read_bytes() == derivative
+    assert receipt["sourceArtifactSha256"] == sha(data)
+    assert receipt["artifact"]["sha256"] == sha(derivative)
+    assert receipt["metrics"]["triangles"] == 90_000
+
+
+def test_oversize_derivative_requires_valid_metrics_and_bytes(staged, tmp_path):
+    folder, _ = staged
+
+    def run(args, **kwargs):
+        Path(args[-1]).write_bytes(glb({"extras": {"fixture": "optimized"}}))
+        Path(args[-2]).write_text(json.dumps({
+            "schemaVersion": 1, "blenderVersion": "5.2.5", "meshObjects": 1,
+            "sourceTriangles": 240_000, "triangles": 100_001,
+            "optimization": "blender-decimate-collapse",
+        }))
+        return SimpleNamespace(returncode=0)
+
+    with pytest.raises(ValueError, match="Invalid Blender geometry metrics"):
+        BlenderMeshValidator(sys.executable, run=run).validate(JOB, staging_root=tmp_path)
     assert not (folder / "validation.json").exists()
     assert not (folder / "validated.glb").exists()
