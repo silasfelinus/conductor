@@ -335,10 +335,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: review
-    owner: worker
-    claimed_by: 20261216T235400Z-holodeck-t013-terminal-5c2e9a
-    claimed_at: '2026-12-16T23:54:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -394,7 +391,9 @@ tasks:
       Conductor PR #8968 merged at 000b3fbc49ad7555aee9f46e014da73cc433faff; head 851faeed00daa394e87fdbfebb3570628476b7ec passed all 21 checks including Python suite and CodeQL. Opt-in trusted Blender static GLB validation (bounded preflight, factory-startup/autoexec-disabled subprocess, source-bound receipt) is on main inside the reserved recovery path. Remaining live Blender and Ferngrotto proof, fuller validation for extended/animated/skinned GLBs, transfer and catalog registration. No live Blender, GPU, NAS or production job claimed.
 
       Kind Robots worker/holodeck-t013-terminal-5c2e9a at 3da99217 adds disabled-by-default dedicated mesh completion route, server-side bounded private mount readback, exact attempt/reference and artifact digest binding, compare-and-swap terminal DONE receipt, same-owner idempotent replay, and existing audio/media contract test extension. No schema change, no ArtImage or catalog admission, no enablement, no actual host/DB call. CI pending. Return ready after merge for relay completion transport and safe release, fresh admission and live Mushroom Throne proof.
-    updated: '2026-12-16T23:56:00Z'
+
+      Kind Robots #7523 merged fc49930b at e1497d35; verified all 16 successful checks and one intentionally skipped autofix job. Dedicated opt-in private-mesh completion endpoint now on main; no schema change, deployment or production enablement verified. Remaining relay acknowledgement transport and crash-safe lease release, fresh admission, host pilot and catalog. Original Mushroom Throne ArtImage 290125 remains the pilot.
+    updated: '2026-12-17T01:38:30Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
