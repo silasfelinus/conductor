@@ -1,0 +1,8 @@
+version: 1
+project: holodeck
+task: t-013
+operation: review
+session: 20261217T085900Z-holodeck-t013-admission-4cb8e1
+updated: '2026-12-17T09:03:00Z'
+note: >-
+  Conductor worker/holodeck-t013-admission-4cb8e1 at fcd42bf9 adds explicit KR_MESH_ADMISSION_ENABLED opt-in requiring configured Blender validator, private delivery, completion and recovery; existing claim API advertises mesh v1 only then, persists exact claimed attempt under the ordinary GPU lease, routes subsequent turn through existing recovery rather than image dispatch. Lost claim response before reservation cannot start a prompt; existing server held-mesh recovery returns same claim on next capable poll. Three regression tests; CI pending, no host/API, production enablement or actual generation. Return ready after green merge for host preflight and live Mushroom Throne proof.
