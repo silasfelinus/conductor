@@ -853,7 +853,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-035, t-036, t-037]
+    depends_on: [t-035, t-036, t-037, t-075]
     note: >-
       Private playtest candidate with all three modes, timed workout/session summary (duration, hits, accuracy, streaks and optional rest, not medical or calorie claims), adjustable accessibility and effects, fast pause/exit, standing/seated reach calibration and clear-space instructions. Test seeded simulations, hit detection, replay and leaderboard abuse resistance, music authorization/revocation, timing/offset, low-confidence beat detection, desktop/mobile and XR emulator, bounded resource use alongside Holodeck voice and media. Record real Quest 2 controller, comfort, frame-time and host music evidence gaps; no invented physical test, no medical claims or human verdict task, no public deployment.
 
@@ -929,7 +929,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-039, t-034, t-035, t-037]
+    depends_on: [t-039, t-034, t-035, t-037, t-076, t-077]
     note: >-
       Equip existing Cube World energy blaster and rhythm tools through the common handheld registry. Add an unranked playful rapid-fire toy launcher firing colorful bouncing superballs, plus a separate mode where glowing avatar hands launch stylized magic fireballs at resettable targets using Quest 2 controller gestures/buttons. Original procedural assets and target practice, optional scores, bounded projectile count, lifetime, bounce count, collision workload and particle pooling. No realistic weapon simulation, persistent-room destruction, nonconsensual player targeting or forced locomotion; safe seated/standing reach, configurable haptics and reduced effects, clear pause and exit. Test controller mapping, item switching, target reset, physics bounds, cleanup on room exit/reconnect and desktop practice; preserve separate competitive rulesets and existing ArtQueue capacity. Physical headset evidence tracked in final readiness.
 
@@ -1431,3 +1431,50 @@ tasks:
       Engineering slice of t-006, separated so private Admin acceptance does not block fixture-tested editor work.
 
       Full history: projects/holodeck/HISTORY.md#t-073
+
+  - id: t-075
+    milestone: m8
+    title: "Build isolated Beat Breaker rhythm scoring and gameplay"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-034]
+    note: >-
+      Owner-approved parallel engineering slice of t-037. Build deterministic
+      dual-blade directional hit rules, audio-clock timeline, calibrated
+      offsets, pause/restart, difficulty and reach limits, score/accuracy/combo
+      and synthetic chart fixtures. Exercise isolated practice without live
+      song access or competitive publication. Coordinate chart shape with
+      t-037; do not create a second analyzer or player. t-037 retains runtime
+      integration, authorized challenges, personal bests and end-to-end tests.
+
+  - id: t-076
+    milestone: m8
+    title: "Build isolated superball launcher physics and target practice"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-034, t-035]
+    note: >-
+      Owner-approved parallel engineering slice of t-042. Build deterministic
+      bounded colorful bouncing projectiles, resettable local targets,
+      lifetime and bounce limits, collision caps and synthetic tests.
+      No persistent destruction, player targeting, realistic weapon simulation
+      or shared registry edits. t-042 retains equipped input, visual pools,
+      haptics, room cleanup and integrated acceptance.
+
+  - id: t-077
+    milestone: m8
+    title: "Build isolated fireball gesture and magic target practice foundation"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-034, t-035]
+    note: >-
+      Owner-approved parallel engineering slice of t-042. Build bounded
+      gesture/button recognition, stylized magic projectile rules, resettable
+      targets, cooldowns, reduced-effects contract and deterministic synthetic
+      tests. Coordinate shared projectile primitives with t-076 without
+      duplicating infrastructure. No player targets, persistent room changes
+      or live activation. t-042 retains shared equipment, XR effects and
+      integrated acceptance.
