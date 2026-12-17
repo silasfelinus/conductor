@@ -710,15 +710,18 @@ tasks:
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: holodeck-t029-cinema-b54a63de
     claimed_at: '2026-12-17T20:00:00.205Z'
     passes: 0
     stakes: reversible
     depends_on: [t-027, t-028]
-    note: >-
+    note: |-
       Authorized audio/video/photo library browser and room media surfaces; cinema screen, image slideshow/gallery with next/previous, fit/zoom and interval; shared and independent viewing, subtitles when available, responsive full-screen and VR-readable controls. Use HTTP range or bounded local compatible streaming, no raw path or arbitrary URL, no active HTML/SVG execution. Probe formats and prioritize direct play, with opt-in local transcoding fallback respecting CPU/GPU coexistence.
+
+      worker/holodeck-t029-cinema-b54a63de at e005fba154aa0dc81dea3cc531baf689012132af adds opt-in authorized in-room screen using the existing media element, bounded 1024x576 texture at 24 fps, room-relative placement, contain/cover, zoom, fullscreen and headset controls, texture clear on leave, synthetic layout and browser tests. CI pending. Return ready after merge for independent viewing, slideshow and captions, video fallback. No production changes or personal media access.
+    updated: '2026-12-17T20:02:54.538Z'
   - id: t-030
     milestone: m7
     title: "Implement immersive 180/360 and stereoscopic VR video playback"
@@ -815,11 +818,8 @@ tasks:
   - id: t-037
     milestone: m8
     title: "Deliver Beat Breaker rhythm workouts from authorized local songs"
-    status: review
-    owner: worker
-    claimed_by: 20261217T193900Z-holodeck-t037-beat-analysis-4db8c2
-    claimed_at: '2026-12-17T19:39:00Z'
-    updated: '2026-12-17T19:41:00Z'
+    status: ready
+    updated: '2026-12-17T20:03:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034, t-026, t-027]
@@ -827,6 +827,8 @@ tasks:
       Original dual-blade directional rhythm cube play inspired by rhythm action games, using authorized local music catalog (including /mnt/user/pc/music) and native private playback. Analyze supported audio locally with bounded CPU/offline work: onset/tempo/beat confidence, sections and rhythmic accents; allow manual tempo/offset correction and chart preview if detection is weak. Deterministically generate and cache versioned safe-reach beatmaps by opaque authorized item/file fingerprint, analyzer version, seed and difficulty; no copyrighted music or derived private metadata in Git or public redistribution, no arbitrary paths or second GPU queue. Multiple difficulties, approachable workout and advanced patterns, optional obstacles/dodges, seated and standing reach limits, left/right handed controls, calibrated audio/visual/controller timing, pause and seek/restart alignment. Audio-clock scheduling, score windows, combo and accuracy, personal bests; shared challenge rankings only where track access, exact chart and rules/input/assist identity match; unsupported audio fails clearly, no automatic upload to external service. Synthetic original audio fixtures, latency/drift and chart playability tests.
 
       Holodeck worker/holodeck-t037-beat-analysis-4db8c2 at 0757042b46cac826abede0215306ead67891b855 implements bounded mono PCM onset/tempo/confidence, manual tempo/offset, deterministic safe-reach versioned charts and synthetic regression fixtures. Three-file scope; CI pending. Partial t-037, return ready after merge for authorized decode/cache, richer analyzer, scoring and playback integration. No live media, production writes or deployment.
+
+      Holodeck PR #141 merged 59772f86dd4c089bcd2c658b9106c6df4e4ecafa at exact head 0757042b46cac826abede0215306ead67891b855 after client-build, bootstrap-tests and GitGuardian passed. Bounded PCM beat analysis, manual correction and deterministic charts landed. Authorized decode/cache, richer analysis, scoring and playback remain. No deployment or physical test.
   - id: t-038
     milestone: m8
     title: "Verify Cube World workout playtest readiness and performance"
@@ -1384,21 +1386,15 @@ tasks:
   - id: t-073
     milestone: m2
     title: "Implement isolated room editor core and revision fixtures"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T200100Z-holodeck-t073-3f7b8c2e
     claimed_at: '2026-12-17T20:01:00Z'
-    updated: '2026-12-17T20:01:00Z'
+    updated: '2026-12-17T20:05:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
-    note: >-
-      Engineering slice of t-006, separated so private Admin acceptance does
-      not block fixture-tested editor work. Reuse existing scene schema,
-      room-service contracts and authorized command validation. Build local
-      draft/selection, object/character placement commands, scoped undo,
-      validation and conflict handling with deterministic synthetic rooms and
-      in-memory fixtures. No new authoritative store, live writes, credential
-      copying or route activation. t-006 retains original t-002 dependency and
-      actual authorized location-backed CRUD, persistence, variants, role
-      verification and launch acceptance; integrate this core there.
+    note: |-
+      Engineering slice of t-006, separated so private Admin acceptance does not block fixture-tested editor work. Reuse existing scene schema, room-service contracts and authorized command validation. Build local draft/selection, object/character placement commands, scoped undo, validation and conflict handling with deterministic synthetic rooms and in-memory fixtures. No new authoritative store, live writes, credential copying or route activation. t-006 retains original t-002 dependency and actual authorized location-backed CRUD, persistence, variants, role verification and launch acceptance; integrate this core there.
+
+      Holodeck worker/holodeck-t073-editor-core-3f7b8c2e at b6a3ab8a7a8a53322d056037dc0b3d4ae1fb9c14 implements private local room editor, existing scene validation and placement, catalog authorization, owner-only ACL changes, bounded undo/redo, revision receipts and explicit conflict reload, with six fixture tests. No live persistence or routes; CI pending.
