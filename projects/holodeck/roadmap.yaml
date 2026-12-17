@@ -24,6 +24,7 @@ notes_from_silas: >-
   Owner follow-up 2026-12-16 PT: also include distinct Art Studio, Hybridizer, Cthulhuquarium, The Ruler Is Hooked, Crystal Street and Memory Dungeon rooms. See t-058–t-063; each must have functional authorized source interaction and meaningful native spatial adaptation.
   Owner follow-up 2026-12-16 PT: selectable full spatial manifestations, independent layouts and architecture, not recolors. Three first-hub interpretations with six genuinely distinct original KR 3D generated pieces each (18 total minimum), reusable semantic capabilities, safe switching, and two or three style variants for new original model families where appropriate. See HUB-MANIFESTATIONS.md and t-064–t-067.
   Owner follow-up 2026-12-16 PT: modular functional implements across style kits; mandatory large viewing/game/navigation screen and mirror/avatar station in every hub; style-specific tablet, suit and hands/gloves; globally user-linked avatar configuration editable via website or VR, preserved across styles. See t-068–t-070 and HUB-MANIFESTATIONS.md.
+  Owner clarification 2026-12-16 PT: general-purpose local video generation is required in the all-tools spatial ecosystem, distinct from avatar animation or media playback; reuse the existing Kind Robots generator and Serendipity t-057.
 milestones:
   - id: m1
     title: "FOUNDATION — private shell and engine proof"
@@ -1168,3 +1169,24 @@ tasks:
     depends_on: [t-069, t-068, t-007, t-039]
     note: >-
       Create discoverable account-linked website avatar editor and in-world mirror/dressing station in each hub; shared profile API, preview body/head/hands and clothing, inspect rotation/full-body view, customize supported appearance, equipment and style outfit, save/cancel/reset and reload across clients. Mirror uses local rendered avatar and tracked head/hand pose with bounded render budget and no camera/video capture; desktop preview equivalent, touch/controller accessibility, seated/standing calibration and private customization. Apply authorized sanitized appearance to other players and keep identity stable across styles. Verify website-to-VR and VR-to-website save/reload, style switching, outfit fit, missing/revoked assets, guest isolation, two-user presence and Quest emulator performance. Physical evidence distinct. No deployment.
+
+  - id: t-071
+    milestone: m9
+    title: "Expose shared video generation in the creative workbench and tablet"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-039, t-045, t-058]
+    note: >-
+      Manifest the existing Kind Robots Video Generator as a functional
+      authorized creative station and tablet entry point; share source
+      contracts with Serendipity t-057, not a new video renderer or queue.
+      Text/image-to-video using supported installed workflows, bounded
+      prompt/reference/settings controls, durable job receipt and progress,
+      cancel/retry, private result preview on the large screen and explicit
+      authorized room placement/playback. Preserve requester, source/maturity
+      and output permissions, no credentials forwarded to XR or automatic room
+      sharing. Coordinate actual end-to-end local video render and delivery
+      with Serendipity, verify both flat and XR controls and playback, failure
+      recovery and GPU contention. No new install, paid fallback, deployment
+      or public release. Owner clarification in kind_robots#7029 and #7258.

@@ -29,6 +29,7 @@ notes_from_silas: >-
   Owner follow-up 2026-12-15 PT: explicit real-time animated video chat, with speech-synchronized lips, reusable cached animations and an optional dedicated local GPU mode. Static/refresh portraits remain fallback, not the final target.
   Owner follow-up 2026-12-15 PT: the two sisters must also be fully rigged, interactive 3D
   inhabitants of Holodeck; reuse character identity, speech and timing, not duplicate assistants.
+  Owner clarification 2026-12-16 PT: expose general-purpose local video generation in the assistant, distinct from video conversation; share the existing Video Generator with Holodeck.
 milestones:
 - id: m6
   title: Windows-first independent voice runtime and protocol
@@ -1113,3 +1114,30 @@ tasks:
     Roadmap-only branch worker/serendipity-t056-roadmap-audit-bf3a92c8 at d4e90b99a747dce4df567044f445a38e91496f12 audits both merged voice stacks, establishes shared lifecycle/lease/audio boundaries and measurable acceptance, and removes installed-shell bottleneck for independent fi
 
     Full history: projects/serendipity/HISTORY.md#t-056
+
+- id: t-057
+  milestone: m16
+  title: "Expose shared local video generation through Serendipity"
+  status: ready
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  acceptance: >-
+    Reuse the existing Kind Robots Video Generator (/play/video-generator,
+    /api/video/generate, /api/video/jobs, /api/video/presets and videoStore);
+    audit actual installed text-to-video and image-to-video workflow support.
+    Provide authorized prompt/reference/model and supported settings, explicit
+    submission and durable receipt, status/progress, cancellation and retry
+    through the existing ArtJob queue and shared GPU lease. Enforce requester,
+    source, maturity and private output permissions; prevent duplicate enqueue
+    and private prompt leakage. Preview completed video and expose reusable
+    authorized result references to Holodeck t-071. Verify one actual unattended
+    local render, private delivery and playback on both surfaces, with exact
+    receipt and failure/recovery evidence. Distinguish video synthesis from
+    t-052 through t-055 live avatar conversation and t-034 existing-media
+    playback. No new queue, model install, paid fallback or publication.
+  note: >-
+    Owner clarification in kind_robots#7029 and #7258 on 2026-12-16 PT.
+    General creative video is an explicit additional capability, not a
+    requirement for real-time companion lip sync. Holodeck consumes the same
+    source authority; coordinate the cross-project acceptance.
