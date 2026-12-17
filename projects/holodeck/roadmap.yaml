@@ -778,7 +778,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -806,10 +806,9 @@ tasks:
       Holodeck PR #75 merged 007199c32da1cf99a20b46311e077a4805337009 at exact head d48f6f12f431194d6e20500695872a59696b4fd0 after all three checks passed. Tablet size, handedness and opt-in haptics landed; physical fit and other tools remain. No deployment. Return ready for remaining acceptance.
 
       Holodeck worker/holodeck-t039-clipboard-4b7f9a2c at e5308005cd8ef15344a8daa2fd55583c4efc5e73 expands the existing typed toolkit registry to tablet and private clipboard with flat selection and notes editing, XR header switch and grip recall, bounded local pagination and shared hit routing, clear-on-disconnect and no transmission/persistence. Two new unit tests and browser/emulator assertions authored; exact eight-file diff inspected, CI pending. No t-041 command/teleport execution, headset text entry, real physical fit or deployment. Return ready after green merge.
-    owner: worker
-    claimed_by: 20261217T045730Z-holodeck-t039-clipboard-4b7f9a2c
-    claimed_at: '2026-12-17T04:57:30Z'
-    updated: '2026-12-17T04:59:26Z'
+
+      Holodeck PR #90 merged da6033a46579c12a3d9df43cefc244c17c34d8ed at exact head e5308005cd8ef15344a8daa2fd55583c4efc5e73 after all three checks passed. Local clipboard and switchable toolkit landed. Catalog asset browser, grip offsets and physical headset proof remain. No deployment.
+    updated: '2026-12-17T07:10:49Z'
 
   - id: t-040
     milestone: m7
@@ -867,10 +866,7 @@ tasks:
   - id: t-044
     milestone: m9
     title: "Audit active Kind Robots surfaces and map spatial destinations"
-    status: review
-    owner: worker
-    claimed_by: 20261217-holodeck-universe-t044-f8c27d91
-    claimed_at: '2026-12-17T04:44:09.936Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -898,7 +894,9 @@ tasks:
       Kind Robots PR #7540 merged at c05457bacb27606f7f7736c7ada6f135fd36e047; final head 52cafbc72432f5d6632ec444fba68cfc5786aa52 passed seven workflows including contract tests and branch janitor. Source disposition diagnostics and verified redirect/retirement rules landed. Remaining explicit review rows and authorized live capture; no deployment or final acceptance claimed.
 
       Kind Robots worker/holodeck-t044-universe-f8c27d91 at 9b92eb3ec3ab934a128f696aa88c098c3faa772e addresses all 50 review keys reported by merged PR #7540 contract run 49966483659 (175 paths, 10 patterns). Source pages and channel definitions inspected; exact hidden tab fallbacks, private account/authoring utilities, source redirects and legacy stubs classified with regression assertions. No public promotion, retired resurrection or live data capture. Three-file scoped diff verified; CI pending. Return ready after merge unless full authenticated acceptance can be demonstrated.
-    updated: '2026-12-17T04:46:10.035Z'
+
+      Kind Robots PR #7546 merged at 720a8bf2ec2eaa1ed7ec3385f2075ed66ebaea5e; final head 6f6e916ab11e4756e1df7247e0cfe9c7f3900fb7 passed seven workflows including all contract shards and branch janitor. All 50 previously reported static review keys classified; actual authenticated capture and Project reconciliation still required. No live acceptance claimed.
+    updated: '2026-12-17T07:11:19.958Z'
 
   - id: t-045
     milestone: m9
