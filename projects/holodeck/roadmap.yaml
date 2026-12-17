@@ -407,7 +407,10 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261217T190600Z-holodeck-t013-preflight-align-f83c21
+    claimed_at: '2026-12-17T19:06:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -485,7 +488,7 @@ tasks:
       Ferngrotto operator ran preflight: configuration, Blender 5.2.5, no durable reservation passed; full /object_info timed out at 15 seconds. Targeted live node probes for all eleven mv-turbo nodes validated exact registered checkpoint and graph. Holodeck branch worker/holodeck-t013-targeted-schema-c7a29d at b47a4b3e changes actual submission to targeted profile schema GETs, bounded 55-second total schema deadline, existing 30-second prompt timeout and 90-second child deadline, explicit missing-node failures before durable submission. Regression tests updated and new profile coverage. CI pending. No actual inference, ACL/server proof or admission change. Return ready after merge to align Conductor preflight and pilot execution.
 
       Holodeck #130 squash-merged 0aeece734bc74a98636b9014941dde7fb3b1eb3a from exact head b47a4b3e6006c174d76d992ba3a595ed6467d8b8; all three latest-head check runs completed successfully (client-build, bootstrap-tests, GitGuardian). Partial; matching Conductor preflight, actual inference, server mount and service permissions remain unverified.
-    updated: '2026-12-17T18:51:50Z'
+    updated: '2026-12-17T19:06:00Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
@@ -991,6 +994,7 @@ tasks:
 
       Holodeck #120 merged 8463d93389f86ab3626f3617d7a52a62a961ce2a at reviewed head 8e94cad3; bootstrap-tests, client-build and GitGuardian all completed successfully. Original generator private intake handoff on main, integration test passed. Actual host transfer, Blender, catalog and runtime evidence remain.
 
+      Operator evidence 2026-12-17: real original generator ran on Ferngrotto, delivering all twelve GLBs to Alexandria kindrobots/3d-assets/portable-candidates via authenticated SMB/Tailscale. Generator digest 4e11a8590d25e0a20ed786cbcc0f8158122401de25a022552dcaf11045e41fad; receipt digest 777e852d0e2ff8872ded46a135d40682e8d9cbcbcb9e703ec3eb29001bd0ef0f. Nexus Lounge 459292 bytes, 13504 instance triangles, 27 instances. Operator verified all twelve model paths visible from KindRobots container as node user on dedicated read-only /app/3d-assets mount. Candidate-only: visual/runtime review, Blender approval and catalog admission remain. No AI generation claimed.
   - id: t-044
     milestone: m9
     title: "Audit active Kind Robots surfaces and map spatial destinations"
