@@ -991,7 +991,11 @@ tasks:
 - id: t-052
   milestone: m16
   title: Benchmark local real-time lip sync and avatar animation
-  status: ready
+  status: review
+  owner: worker
+  claimed_by: 20261217T0957Z-serendipity-t052-f6152a9c
+  claimed_at: '2026-12-17T09:58:16.179Z'
+  updated: '2026-12-17T09:59:59.864Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1016,6 +1020,7 @@ tasks:
     speech and frame, sustained fps, audio skew and peak VRAM. Proposed baseline target:
     24 fps, median absolute skew at most 100 ms and p95 at most 200 ms; document misses
     and a lower supported tier instead of inventing real-time diffusion.
+  note: 'Conductor worker/serendipity-t052-timing-f6152a9c at eb713be421c781f208ecf200caa5dbe310dac724 adds offline cold/warm avatar timing receipt analysis with minimum 5 cold/20 warm turns, first audible/frame p50/p95, worst per-turn sustained fps, pooled absolute A/V skew and peak VRAM. Four local unittest cases passed; exact committed source/test blob hashes match tested files. Synthetic data never counts as host timing evidence, and no receipt can mark commissioning verified. Host label provenance, actual timing collection, frame jitter, GPU release, installed engine inventory, identity and quality verification remain. Partial scope; return ready after merge.'
 - id: t-053
   milestone: m16
   title: Build reusable animated character motion and viseme packs
@@ -1131,7 +1136,7 @@ tasks:
 - id: t-057
   milestone: m16
   title: "Expose shared local video generation through Serendipity"
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1155,7 +1160,9 @@ tasks:
     Kind Robots branch worker/serendipity-t057-video-receipts-b91a7d42 at a1d711fe7d2a861d0f258c6cb0aff70d420a59d0 fixes a prerequisite to sharing the video generator: stable account-scoped request key, single enqueue transport attempt, explicit read-only original receipt recovery, duplicate submission guard, stale account response invalidation, and a recovery UI in My clips. Existing ArtJob authority reused. Regression contract assertions added; full CI pending; no local executable tests or live render claimed. Pending keys are in-memory only and explicit dismissal after missing receipt may still leave a delayed job. Partial scope: private assistant entry, full form privacy and cross-surface live rendering remain; return ready after merge.
 
     Kind Robots #7561 merged 551d42decb02261d299fa649807f7e4bfc2e0849 at exact head a72f4d3b9773c66f15b5ecadb8ec9f2ad399af85; six workflows and all eleven applicable check runs passed, formatting autofix skipped. Shared receipt guard on main; private assistant entry and actual render/delivery remain. Return ready.
+
+    Kind Robots worker/serendipity-t057-private-video-8e13d4af at 68e5f7bb8bd9e7d8c97c40db04b8f814f16abc5b adds private Create video pane, explicit typed video draft intents, optional bounded local still, conservative WAN TI2V WebM/WebP presets, shared videoStore receipts/history/preview and Family/Admin JWT server adapter forcing private output and gating mature content. Six-file scope, regression contract assertions added. No enqueue from chat alone, no new queue, no draft storage. CI and host validation pending. Full advanced models/settings, cancellation/retry, durable reload recovery, native speech routing and verified local render/Holodeck delivery remain. Return ready after green merge.
   owner: worker
   claimed_by: 20261217T0940Z-serendipity-t057-8e13d4af
   claimed_at: '2026-12-17T09:41:08.535Z'
-  updated: '2026-12-17T09:41:08.535Z'
+  updated: '2026-12-17T09:43:49.668Z'

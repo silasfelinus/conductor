@@ -494,7 +494,7 @@ def start_heartbeat_thread():
     return thread
 
 
-def claim_job():
+def claim_job(*, mesh_capable=False):
     inventory = checkpoint_inventory_for_claim()
     status, response = http_json(
         "POST",
@@ -503,6 +503,7 @@ def claim_job():
             "agentId": AGENT_ID,
             "agentVersion": RELAY_VERSION,
             "supportsInputImages": True,
+            **({"mesh3dRevision": 1, "singleSlot": True} if mesh_capable is True else {}),
             **({"checkpointInventory": inventory} if inventory is not None else {}),
             # kind_robots holds payload.media == "audio" jobs back from any
             # relay that does not say this (music-video/t-020 claim gate).
@@ -1940,8 +1941,10 @@ def main():
                 base_url=KR_BASE_URL, token=KR_RELAY_TOKEN,
                 agent_id=AGENT_ID, comfy_url=COMFY_URL,
             )
-            log("mesh recovery enabled; new mesh admission remains disabled")
+            log("mesh recovery enabled; fresh admission " +
+                ("enabled" if getattr(mesh_recovery, "admission_enabled", False) else "disabled"))
         except Exception as error:  # noqa: BLE001 - ordinary art remains available
+            mesh_recovery = None
             log(f"mesh recovery unavailable ({type(error).__name__})")
     art_idle = False
     while True:
@@ -1981,13 +1984,21 @@ def main():
                 if not gpu_held:
                     time.sleep(POLL_SECONDS)
                     continue
-                job = claim_job()
+                mesh_capable = getattr(mesh_recovery, "admission_enabled", False) is True
+                job = claim_job(mesh_capable=True) if mesh_capable else claim_job()
                 art_idle = job is None
                 if job:
                     _in_flight_job_id = job["id"]
                     _in_flight_mesh = is_mesh_job(job)
                     try:
-                        process(job)
+                        if _in_flight_mesh:
+                            if not mesh_capable:
+                                raise RuntimeError("Unexpected mesh claim; preserve server attempt")
+                            lease = scheduler.lease if scheduler is not None else art_only_lease
+                            mesh_recovery.reserve_claim(job, lease)
+                            log(f"mesh job {job['id']}: reserved for dedicated recovery")
+                        else:
+                            process(job)
                     finally:
                         _in_flight_job_id = None
                         _in_flight_mesh = False
