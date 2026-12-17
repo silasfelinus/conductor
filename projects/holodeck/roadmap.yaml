@@ -80,7 +80,10 @@ tasks:
   - id: t-002
     milestone: m1
     title: "Build designed private Holodeck Admin landing and room console"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261217T181400Z-holodeck-t002-63c8f21a
+    claimed_at: '2026-12-17T18:14:00Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -110,7 +113,7 @@ tasks:
       Kind Robots worker/holodeck-t002-universe-c1e6a93b at 7cd59f1c204ba93c9392d9a2dfde4be058142e58 adds a strict admin-JWT-only location catalog mode to the existing Dream list, restricted to active non-mature LOCATION records. No anonymous fallback, caller-controlled widening, or stale actor receipt; validate count and unique IDs before retaining drafts. Ordinary Dream browsing is unchanged. Five-file scoped diff and regression cases inspected; CI pending. Actual authenticated and rendered acceptance remain unverified; return ready after green merge.
 
       Kind Robots PR #7558 merged at 2be6703132b7045f7e9b81589062fb94a3564eab; final head 88083264331d002b9a465442ea35e0ce1955caf1 passed eleven implementation workflows and branch janitor (50020130267). Strict authenticated location catalog delivered. Actual authorized art delivery, Project presentation and rendered QA remain; no live deployment or acceptance claimed.
-    updated: '2026-12-17T09:58:00Z'
+    updated: '2026-12-17T18:14:00Z'
   - id: t-003
     milestone: m1
     title: "Prototype XR and flat client; settle engine and transport"
