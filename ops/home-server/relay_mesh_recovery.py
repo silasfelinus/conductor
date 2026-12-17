@@ -4,7 +4,7 @@ import re
 import time
 
 from relay_mesh_attempt import run_mesh_candidate
-from relay_mesh_delivery import deliver_validated_mesh, _json, _folder
+from relay_mesh_delivery import deliver_validated_mesh, read_staged_candidate, _json, _folder
 from pathlib import Path
 from relay_mesh_executor import MeshExecutor, MeshNativeExit, MeshReconciliationRequired, mesh_payload
 from relay_mesh_transport import MeshTransport
@@ -125,6 +125,11 @@ class MeshRecovery:
                 )
                 self._complete(job, lease, attempt)
                 return True
+            if self.staged != attempt:
+                # Reconcile committed staging before touching the engine.
+                staged = read_staged_candidate(job, staging_root=self.staging_root)
+                if staged is not None:
+                    self.staged = attempt
             if self.staged != attempt:
                 result = run_mesh_candidate(
                     job, executor=self.executor, lease=lease,
