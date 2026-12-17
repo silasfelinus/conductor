@@ -1,0 +1,41 @@
+# Renders Kind Robots finished for this project that nothing in Conductor or kind_robots recorded:
+# no ledger cell, request or manifest names their ArtJob or ArtImage id. Written by
+# scripts/reconcile_unrecorded_art.py (Silas, 2026-11-11 PT: "art that was requested and made but
+# not linked"). Not auto_submit: nothing here is ever re-rendered.
+#
+# art-medic triage (docs/agents/roles/art-medic.md "Unrecorded art"): give every subject a
+# `triage:` of linked (wired into the game/site; say where in `linked_to:`), adopted (moved into
+# the ledger cell it belongs to), duplicate (`duplicate_of:` the kept job), or rejected (off-brief;
+# adult renders are marked mature, never deleted).
+round: emperor-of-dust-recovered-2026-12-17
+project_slug: emperor-of-dust
+designer: Recovered unrecorded renders
+auto_submit: false
+lanes:
+- key: recovered
+  label: Rendered by Kind Robots but recorded nowhere; adopted by reconcile_unrecorded_art.py
+  engine: recovered
+  prompt: prose
+subjects:
+- key: recovered-84002
+  lane: recovered
+  title: unrecorded render
+  prompt_prose: 'A towering fortress built from salvage rises out of an ash-grey dusty wasteland at golden hour:
+    a tall crooked tower of riveted brass plates, old ship hulls, kiln-fired brick and salvaged cedar beams, crimson
+    cloth awnings snapping in the wind, smoke curling from forge chimneys, lit windows stacked up its sides. A long
+    caravan of anthropomorphic animal folk in patched frontier and Edo-style clothes winds up the switchback ramp
+    toward its great gate, carrying crates, petitions and salvage on their backs and on dusty pack beasts. In the
+    foreground on a high stone balcony, a lanky young Komodo dragon in a patched brass-buttoned coat holds a thick
+    ledger under one arm and points out toward the caravan with a friendly, clever look, and at the right edge of
+    the scene a single leather-gloved hand and forearm reaches in from outside the frame to rest on the brass balcony
+    rail, its owner entirely out of frame, only the glove and sleeve cuff visible. Every figure is an anthropomorphic
+    animal with animal heads, scales, fur and tails. Toon western comics style, weathered, dramatic lighting, painterly,
+    kiln ochre, deep crimson and tarnished brass palette, ash-grey sky, oxidized green accents, every surface bare
+    and unmarked'
+  jobs:
+    recovered: 84002
+  art:
+    recovered:
+      status: DONE
+      art_image_id: 290300
+  created_at: '2026-12-16T21:38:03.196Z'

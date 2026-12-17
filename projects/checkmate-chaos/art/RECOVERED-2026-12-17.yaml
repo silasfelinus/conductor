@@ -1,0 +1,40 @@
+# Renders Kind Robots finished for this project that nothing in Conductor or kind_robots recorded:
+# no ledger cell, request or manifest names their ArtJob or ArtImage id. Written by
+# scripts/reconcile_unrecorded_art.py (Silas, 2026-11-11 PT: "art that was requested and made but
+# not linked"). Not auto_submit: nothing here is ever re-rendered.
+#
+# art-medic triage (docs/agents/roles/art-medic.md "Unrecorded art"): give every subject a
+# `triage:` of linked (wired into the game/site; say where in `linked_to:`), adopted (moved into
+# the ledger cell it belongs to), duplicate (`duplicate_of:` the kept job), or rejected (off-brief;
+# adult renders are marked mature, never deleted).
+round: checkmate-chaos-recovered-2026-12-17
+project_slug: checkmate-chaos
+designer: Recovered unrecorded renders
+auto_submit: false
+lanes:
+- key: recovered
+  label: Rendered by Kind Robots but recorded nowhere; adopted by reconcile_unrecorded_art.py
+  engine: recovered
+  prompt: prose
+subjects:
+- key: recovered-84001
+  lane: recovered
+  title: unrecorded render
+  prompt_prose: 'A giant lacquered chessboard bursts apart mid-game and spirals up into the sky, its squares breaking
+    loose as floating tiles. A delighted horse-headed knight piece in polished ebony and gold leaps across the gap
+    in the center, a crowned golden queen piece swings a glowing scepter beside him, and a walking rook tower stomps
+    forward on stone legs. Around them a whirl of oversized illustrated cards fans through the air like a hand being
+    dealt, each card face bare and unmarked except for one glowing jewel-coloured sigil. The spiral board opens
+    onto three worlds at once: on the left a pink and mint candy palace with sugar-glass spires, in the middle a
+    ruined ember cathedral with burning rose windows, on the right a neon violet city of glowing towers at night,
+    lit only by abstract light strips, glowing rings and blank glowing panels, every facade bare and unmarked. Turquoise
+    portals crackle where the worlds meet. Playful, chaotic, joyful energy, dynamic diagonal composition with the
+    knight at the center of the frame, original painted dimensional fantasy, tactile lacquered chess pieces, rich
+    jewel tones of ruby, sapphire, emerald and gold, confident brushwork, warm rim light, unlettered surfaces'
+  jobs:
+    recovered: 84001
+  art:
+    recovered:
+      status: DONE
+      art_image_id: 290299
+  created_at: '2026-12-16T21:38:02.051Z'
