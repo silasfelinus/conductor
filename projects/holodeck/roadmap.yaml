@@ -600,7 +600,10 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: holodeck-t027-playlist-ui-4d8b71e3
+    claimed_at: '2026-12-17T09:42:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -642,7 +645,7 @@ tasks:
       Holodeck worker/holodeck-t027-playlist-store-5c7b92e1 at 0b6156e1a01b1d52abe002d1eeb58652d44995a4 adds account-scoped revisioned named playlist GET/POST on the existing HTTPS private media service, atomic persisted snapshots under the existing trusted room root (single owning process), bounded opaque audio references and catalog authorization at every read/write. Synthetic account isolation, restart, CAS, malformed input and revoked-reference tests. Scoped five-file diff inspected; CI pending. No DB migration, second catalog, actual media scan or deployment. UI save/load, authorized track-label resolution, HTTPS end-to-end tests, other formats, headset text entry and shared spatial audio remain. Return ready after green merge.
 
       Holodeck PR #98 merged 218d09d630488120b7682e87aeec865503caae12; exact head 0b6156e1a01b1d52abe002d1eeb58652d44995a4 passed all three checks and scoped five-file review. Account-scoped private playlist persistence and authorization landed. UI save/load, authorized label resolution, HTTPS integration tests, spatial audio and remaining acceptance stay open. No deployment or live media access.
-    updated: '2026-12-17T08:45:00Z'
+    updated: '2026-12-17T09:42:00Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
