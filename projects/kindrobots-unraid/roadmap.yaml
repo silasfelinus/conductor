@@ -430,8 +430,7 @@ tasks:
 - id: t-023
   milestone: m3
   title: 'Production image build runs out of JavaScript heap intermittently on main and PRs'
-  status: ready
-  owner: null
+  status: done
   passes: 0
   stakes: reversible
   gate_human: false
@@ -446,12 +445,10 @@ tasks:
     authorized). Show at least five consecutive green image builds on the fix branch or
     main. Do not skip, disable or mark the check optional, and do not change deployment
     or publishing behavior.
-  note: >-
-    Demonstrated defect 2026-12-11 UTC. Heap out-of-memory failures on main runs
-    48782510396 and 48777433677, and on PR builds for kind_robots#7158 (failed attempt 2,
-    passed attempt 3) and #7168 (failed attempts 3 and 4, passed attempt 5). The same
-    commits pass on re-run, so the build sits at the edge of the heap limit; every PR
-    currently risks a false red check.
-  updated: '2026-12-11T20:49:16Z'
+  note: |-
+    Demonstrated defect 2026-12-11 UTC. Heap out-of-memory failures on main runs 48782510396 and 48777433677, and on PR builds for kind_robots#7158 (failed attempt 2, passed attempt 3) and #7168 (failed attempts 3 and 4, passed attempt 5). The same commits pass on re-run, so the build sits at the edge of the heap limit; every PR currently risks a false red check.
+
+    Reconciled as already fixed. Kind Robots #7172 (3439996e, merged 2026-12-11T21:17Z) added runner swap for the image build and raised the Dockerfile build heap from 12288 to 16384 MB. The last heap out-of-memory (exit 134) was run 48876420627, started before that merge. Since then publish-container.yml has had about 430 successful runs on main and PRs, with no heap failure. The three later failures were not heap failures. 49037338257 (2026-12-12) was a Vue syntax error in pages/admin/worlds/zuzu.vue. 49752403056 and 49905580252 (2026-12-16) failed in the metadata and Buildx setup steps. That far exceeds the five-consecutive-green acceptance. No check was skipped and deploy behavior is unchanged.
+  updated: '2026-12-17T23:55:00Z'
 goal: Run Kind Robots reliably on the Unraid/home infrastructure, with deployment, storage, networking, GPU services,
   and recovery procedures kept reproducible.
