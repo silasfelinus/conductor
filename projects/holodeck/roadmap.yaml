@@ -1293,8 +1293,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: ready
-    updated: '2026-12-17T19:06:40Z'
+    status: claimed
+    updated: '2026-12-17T19:41:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1316,6 +1316,9 @@ tasks:
       Holodeck worker/holodeck-t069-avatar-client-95b4f612 at 089ef82b58b2d930d149fe0dfd13aaeed2a6aea3 adds private authenticated account load/save/reset bridge to existing Kind Robots avatar GET/PUT and revision CAS, strict response/update validation, bounded requests, no peer revision leakage or alternate user selectors. Six-file scoped compare verified. Added adapter and synthetic HTTP integration tests for stale writes, account isolation, reset, origin, guest and malformed input; CI pending. Partial t-069: approved asset wardrobe, body rig, style-specific preferences and editor remain. No production mutation or deployment.
 
       PR #131 merged 87f7061096076364198037fe133e31acb0831e3f at repaired head a512114cc5d1f1c4fc2d0a6ba4eea9a43f8570d3. All three checks passed, workflow 50132489995. Private load/save/reset bridge landed. Partial t-069: approved mesh wardrobe, body rigs, style preferences and editor remain. No production writes or deployment.
+    owner: worker
+    claimed_by: 20261217T194100Z-holodeck-t069-avatar-transport-f5d8291c
+    claimed_at: '2026-12-17T19:41:00Z'
 
   - id: t-070
     milestone: m3
