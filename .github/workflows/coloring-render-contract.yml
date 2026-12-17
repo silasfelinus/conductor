@@ -1,31 +1,19 @@
 name: Coloring Render Gate Contract
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/consume_coloring_book_color_art.py"
-      - "scripts/render_retry.py"
-      - "scripts/art_quality.py"
-      - "ops/home-server/relay_agent.py"
-      - "ops/home-server/relay_media_agent.py"
-      - "tests/test_coloring_book_render_gate.py"
-      - "tests/test_relay_completion_provenance.py"
-      - "tests/test_art_quality.py"
-      - ".github/workflows/coloring-render-contract.yml"
   pull_request:
     branches: [main]
     paths:
       - "scripts/consume_coloring_book_color_art.py"
-      - "scripts/render_retry.py"
-      - "scripts/art_quality.py"
-      - "ops/home-server/relay_agent.py"
-      - "ops/home-server/relay_media_agent.py"
       - "tests/test_coloring_book_render_gate.py"
-      - "tests/test_relay_completion_provenance.py"
-      - "tests/test_art_quality.py"
       - ".github/workflows/coloring-render-contract.yml"
   workflow_dispatch:
+
+# Shared relay and art-quality regressions already run in Worker PR CI's full pytest suite.
+# Keep this specialist acceptance lane for direct coloring changes or an explicit run.
+concurrency:
+  group: coloring-render-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   verify:
