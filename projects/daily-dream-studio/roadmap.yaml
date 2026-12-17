@@ -338,8 +338,8 @@ tasks:
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
-    status: review
-    updated: '2026-12-17T09:46:00Z'
+    status: ready
+    updated: '2026-12-17T11:10:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -367,9 +367,8 @@ tasks:
       KR #7555 merged 271689114f0c1f1996d05b50d59560b0cd11fa8b at head 48211798ebbc8d7199a951396acd6ce7c6c7932e after all eleven workflows and actual checks passed. Conductor #9007 merged d1d035ef802b762dd5baf4a2748b7c5b00dfe2dd after five latest workflows passed. Backward-compatible renderer completion attempt echo and transactional CAS landed. Mandatory receipt capability, explicit retry admission, UI and live delivery remain. Return ready, not done.
 
       KR 18564151bd80eb755500b5527b699b095e9920c2 requires poll-time derivative attempt receipt capability at admission and claim, stamps durable requirement into claimed payload, rejects omitted attempt numbers except unmarked first legacy claims, and keeps nonderivative routing unchanged. Conductor a996874536e064a71150026d8532c2e9b5f40653 advertises the capability backed by previously landed relay echo support. Tests added. Return ready after both merge for explicit retry, execution UI and real asset evidence. No deployed verification.
-    owner: worker
-    claimed_by: ddstudio-t020-required-attempt-20261217-7ec39f2a
-    claimed_at: '2026-12-17T09:41:00Z'
+
+      KR #7564 merged 009910f3fb4b8971ed743af37cf2c58ac6b7df4f after 12 green workflows; Conductor #9010 merged cc9c7d5272aa3440185c72caa972f1344ebbbc9d after five green workflows. Mandatory receipt capability and claim fencing landed. Retry admission, generalized chaining and actual delivery remain.
   - id: t-021
     milestone: m2
     title: "Generate reusable 3D assets from characters, pitches and other resources"
@@ -491,8 +490,8 @@ tasks:
   - id: t-027
     milestone: m2
     title: "Build typed recipe chain composer and derivative preset controls"
-    status: review
-    updated: '2026-12-17T10:43:00Z'
+    status: ready
+    updated: '2026-12-17T11:10:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -508,6 +507,5 @@ tasks:
       KR #7535 merged 0533db6358b64f9f8021a0a8db933c778e31b58a at exact head 4198c815374cfd756da4970f05cfae2bec32cc13 after all nine workflows and actual checks passed. Owner-scoped saved-run list, preparation/cancellation controls, Pinia request lifecycle and behavioral account isolation/idempotency tests landed. Remaining member execution integration and rendered acceptance; return ready, not done.
 
       KR a7676a050ca6948b07907aa5fbe198e9e8ff5616 exposes explicit owner-authorized single-view advance and remaining-view cancellation using existing ledger endpoints and Pinia state. Bounded display receipt shows attached views and last observed status, no dispatch on refresh, no unsupported mesh/scene execution. Added account-switch/duplicate-click and eligibility regression cases. CI and actual rendered acceptance pending. Return ready unless live acceptance achieved.
-    owner: worker
-    claimed_by: ddstudio-t027-execution-20261217-ef4519bc
-    claimed_at: '2026-12-17T10:38:00Z'
+
+      KR #7566 merged c4a9399af5dcad46205b9b7e0d7e446795bd3f12 after all six workflows passed. Explicit single-view execution and progress landed; actual rendered acceptance and full recovery integration remain.
