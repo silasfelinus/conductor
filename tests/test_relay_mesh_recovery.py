@@ -184,3 +184,34 @@ def test_failed_recovery_backs_off_without_clearing_reservation(tmp_path, monkey
                         lambda *_a, **_k: {"status": "staged-candidate"})
     assert runner.recover(lease) is True
     assert runner._failure_count == 0
+
+
+def test_native_exit_opens_circuit_until_relay_restart(tmp_path, monkeypatch):
+    lease = GpuLease("relay-a relay", tmp_path / "gpu.lease")
+    with lease.hold("art") as held:
+        assert held
+        lease.reserve_mesh(ATTEMPT)
+    now = [100.0]
+    runs = []
+    transport = SimpleNamespace(agent_id="relay-a", load_job=lambda _: JOB,
+                                renew=lambda _: True, fetch_reference=lambda _: b"fixture")
+    runner = recovery.MeshRecovery(object(), transport, tmp_path, clock=lambda: now[0])
+
+    def fail(*_args, **_kwargs):
+        runs.append(now[0])
+        raise recovery.MeshNativeExit("node exit=3221226505 (0xc0000409)")
+
+    monkeypatch.setattr(recovery, "run_mesh_candidate", fail)
+    with pytest.raises(recovery.MeshReconciliationRequired, match="native circuit open"):
+        runner.recover(lease)
+    now[0] = 10000
+    assert runner.recover(lease) is True
+    assert runs == [100]
+    assert lease.mesh_reservation()["attemptId"] == ATTEMPT
+    assert not GpuLease("other", lease.path).try_acquire("art")
+    # Only an explicit new process/recovery instance can try this reservation.
+    restarted = recovery.MeshRecovery(object(), transport, tmp_path, clock=lambda: now[0])
+    monkeypatch.setattr(recovery, "run_mesh_candidate",
+                        lambda *_a, **_k: {"status": "staged-candidate"})
+    assert restarted.recover(lease) is True
+    assert lease.mesh_reservation()["attemptId"] == ATTEMPT

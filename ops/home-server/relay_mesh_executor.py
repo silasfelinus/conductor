@@ -49,6 +49,10 @@ class MeshReconciliationRequired(RuntimeError):
     """Do not release an owned prompt or submit a fresh attempt on this error."""
 
 
+class MeshNativeExit(MeshReconciliationRequired):
+    """Native termination needs an operator restart, not automatic child retries."""
+
+
 def _integer(value, minimum):
     return type(value) is int and minimum <= value <= MAX_SAFE_INTEGER
 
@@ -231,7 +235,10 @@ class MeshExecutor:
                 category = next((line[11:] for line in completed.stderr.splitlines()
                                  if line.startswith("MESH_ERROR:") and line[11:] in codes),
                                 "native-or-unclassified")
-                raise MeshReconciliationRequired(
+                status = completed.returncode & 0xffffffff
+                error_type = (MeshNativeExit if completed.returncode < 0 or status >= 0xc0000000
+                              else MeshReconciliationRequired)
+                raise error_type(
                     f"Mesh {operation} outcome uncertain; reconcile {_attempt_id(job)}; "
                     f"node exit={completed.returncode} "
                     f"(0x{completed.returncode & 0xffffffff:08x}) category={category}"

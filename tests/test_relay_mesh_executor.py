@@ -95,7 +95,7 @@ class MeshBridgeTests(unittest.TestCase):
         run = mock.Mock(return_value=subprocess.CompletedProcess(
             [], 3221226505, "", "private path or token\nMESH_ERROR:reference-not-listed\n"
         ))
-        with self.assertRaises(mesh.MeshReconciliationRequired) as caught:
+        with self.assertRaises(mesh.MeshNativeExit) as caught:
             self.bridge(run).invoke("submit", JOB, self.reference, lease_held=True)
         message = str(caught.exception)
         self.assertIn("0xc0000409", message)
