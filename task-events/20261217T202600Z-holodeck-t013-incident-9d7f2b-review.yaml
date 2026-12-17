@@ -1,0 +1,9 @@
+version: 1
+project: holodeck
+task: t-013
+operation: review
+owner: worker
+session: 20261217T202600Z-holodeck-t013-incident-9d7f2b
+updated: '2026-12-17T20:34:00Z'
+note: >-
+  Owner-authorized incident takeover. Holodeck worker/holodeck-t013-nested-reference-9d7f2b at 98c54765 checks exact attempt-scoped content-addressed nested image through ComfyUI before bypassing only the LoadImage dropdown, with regression for mismatched bytes and at-most-once replay. Conductor worker/holodeck-t013-relay-backoff-9d7f2b at d29bf3fd catches Node errors, reports allowlisted categories and native exit status, and backs off failed same-attempt recovery without clearing its reservation. CI pending. No host restart, production writes or live generation; return ready after both merges for actual pilot confirmation.
