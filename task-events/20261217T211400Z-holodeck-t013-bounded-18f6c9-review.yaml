@@ -1,0 +1,7 @@
+version: 1
+project: holodeck
+task: t-013
+operation: review
+session: 20261217T211400Z-holodeck-t013-bounded-18f6c9
+note: >-
+  Follow-up after Windows native crash fix: handled executor errors persist. Holodeck branch worker/holodeck-t013-reference-timeout-18f6c9 at 9adae4e8 raises reference read deadline to 25s while sharing the 57s pre-POST budget, categorizes read failures, and tests pre-intent behavior. Conductor branch worker/holodeck-t013-retry-budget-18f6c9 at c8440c24 caps consecutive recovery failures at three and exposes safe timeout and transport categories without releasing GPU reservation. CI and live pilot still outstanding. No host or job state changed.
