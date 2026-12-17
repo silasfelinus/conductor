@@ -1,0 +1,7 @@
+version: 1
+project: holodeck
+task: t-013
+operation: review
+session: 20261217T214600Z-holodeck-t013-headless-60b8f2
+note: >-
+  User reports lingering node.exe console window. Branch worker/holodeck-t013-headless-60b8f2 at 0b9662e4 applies Windows CREATE_NO_WINDOW to mesh Node submit/poll, both preflight subprocesses, Blender validation and relay git build probes, preserving pipe ownership, timeout and exit semantics; POSIX flags zero. Existing LoRA trainer already hides Windows children. Portable regression covers Windows flag and subprocess pipe wiring. CI and physical desktop verification outstanding; no process killed or host changed.
