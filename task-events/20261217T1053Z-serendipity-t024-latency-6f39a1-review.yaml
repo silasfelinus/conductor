@@ -1,0 +1,9 @@
+version: 1
+project: serendipity
+task: t-024
+operation: review
+owner: worker
+session: 20261217T1053Z-serendipity-t024-latency-6f39a1
+updated: '2026-12-17T10:55:35.361Z'
+note: >-
+  Kind Robots worker/serendipity-t024-latency-6f39a1 at 35904d7eca10dfcb3d536323c5dcf571f51128f9 adds per-turn in-memory timing from submit through observed receipt, first observed claimed worker, completed text and guarded browser speech synthesis onstart. One trace ID across receipt recovery, no prompts or audio in telemetry, account/mode reset, admin-only timing display. Scoped six-file diff and regression wiring assertions authored; executable CI pending. These are browser observations, not first-token, capture-end or measured audible hardware timestamps. Host commissioning, worker error audit and cold/warm measurement remain; return ready after merge.
