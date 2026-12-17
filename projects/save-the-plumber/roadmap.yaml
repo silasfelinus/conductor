@@ -1662,7 +1662,7 @@ tasks:
   - id: t-082
     milestone: m6
     title: "Gen-2 8-1: Reservoir Assault"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1677,7 +1677,9 @@ tasks:
       KR 33b3bab2 reuses the existing Wildwater drain for Reservoir Empties: Tidecoat-gated tap, two dry ledges, Pearl on the basin bed, refill on Pearl or death. Localized controller-input activation and dry-bed walking witnesses for two heroines. CI pending; no local execution. Partial: Gurgle, pump gallery, turbine Gear, full connected Test/pacing and art/device evidence remain.
 
       KR #7572 squash-merged as 56792de1829af3f53a4bd3a7ab95da24573f6681 from exact head 33b3bab25cb59d3b7e1cb53281e6305621b36173. All 15 check runs completed success or skipped including TypeScript, Maker and Chromium. Reservoir Empties delivered; individual Tidecoat test output not located in Maker log, so confirm dedicated test registration/execution. Gurgle, pump gallery, turbine Gear, connected pacing and art/device evidence remain. Partial; return ready.
-    updated: '2026-12-17T18:11:00Z'
+
+      KR 6245f943 registers the existing Tidecoat test in the Maker workflow paths and execution steps. Prior Maker green did not execute the dedicated Reservoir drain/current witness. Partial scope only: require actual CI result before claiming verification; pump gallery, Gurgle, turbine Gear, connected Test/pacing, art and devices remain.
+    updated: '2026-12-17T18:47:00Z'
     owner: worker
     claimed_by: 20261217T181100Z-plumber-t082-74f9c2a6
     claimed_at: '2026-12-17T18:11:00Z'

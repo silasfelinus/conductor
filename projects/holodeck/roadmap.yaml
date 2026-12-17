@@ -244,8 +244,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: review
-    updated: '2026-12-17T18:24:00Z'
+    status: ready
+    updated: '2026-12-17T18:46:44Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -286,9 +286,8 @@ tasks:
       Holodeck PR #126 merged 45183cad6cbfd3ae8102a340e2a8ba7f4e1d1f2e at head ca8539bd79c7161ef2e46b8fde7a1692b1d9591a after all three checks passed, workflow 50046152892. Explicit bounded local player follow landed. Partial t-010; native immersive activation, actual rigs, animation and addressed interaction remain. No deployment.
 
       Holodeck worker/holodeck-t010-tablet-6b7a4e21 at 143e25e45bf8ed6f81ee99984ea003944cc7b358 adds native Objects-page Walk, Follow and Stop, shared flat action callbacks, live availability and cancellation across revision and object selection. Five-file scoped compare verified; added hit-boundary and enabled/disabled tests; CI pending. Partial t-010: actual rigs, animation, addressed interactions and speech remain. No physical controller evidence or deployment.
-    owner: worker
-    claimed_by: 20261217T181900Z-holodeck-t010-tablet-6b7a4e21
-    claimed_at: '2026-12-17T18:19:00Z'
+
+      Holodeck PR #129 merged 4d82b22522d49023ce3bdfa54951f6caec6d3c4f at head 143e25e45bf8ed6f81ee99984ea003944cc7b358 after all three checks passed, workflow 50124412719. Native tablet Walk, Follow and Stop landed. Partial t-010; actual rigs, animation and addressed interactions remain. No physical headset evidence or deployment.
 
   - id: t-011
     milestone: m3
@@ -625,7 +624,7 @@ tasks:
   - id: t-025
     milestone: m1
     title: "Integrate and validate Eidoverse as a replaceable world runtime"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
@@ -645,10 +644,9 @@ tasks:
       Holodeck PR #80 merged 26b7e180e05fcb95961c3e1a120948d54f7bb413 at exact head 25ac21588bd62f7fe3ae1080279f1b34d8d3090a after all three checks passed. Durable local checkpoint journal landed. Full chain verification, federation, safe compaction, external rollback protection and runtime acceptance remain. No activation or deployment.
 
       Holodeck worker/holodeck-t025-strict-json-8d29fa7c at 15bbe65180a6eb74c80f9023ccc8eb02b03f74e1 implements bounded strict raw UTF-8 log line parser from pinned CC0 section 1, rejecting duplicates, invalid Unicode, negative zero, lossy integer lexemes, excess bytes/depth and prototype hazards. Three regression tests authored; exact three-file diff inspected. No chain verification, transport or runtime activation; return ready after green merge. No deployment.
-    updated: '2026-12-17T11:54:00Z'
-    owner: worker
-    claimed_by: 20261217T114500Z-holodeck-t025-strict-json-8d29fa7c
-    claimed_at: '2026-12-17T11:45:00Z'
+
+      Holodeck PR #127 merged 0bb1c40e04efc45cc8d4fe26e2580194bc575b99 at exact head 15bbe65180a6eb74c80f9023ccc8eb02b03f74e1 after all three checks passed. Strict log JSON parsing landed. Envelope, JCS chain, strict signatures and runtime integration remain. No deployment.
+    updated: '2026-12-17T18:20:00Z'
   - id: t-026
     milestone: m7
     title: "Define private media library catalog and authenticated read-only source adapter"
@@ -666,10 +664,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: review
-    owner: worker
-    claimed_by: holodeck-t027-codecs-2df79c41
-    claimed_at: '2026-12-17T18:13:36.452Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -733,7 +728,11 @@ tasks:
       Holodeck #125 squash merged 129fd8ee763352a3493329b82ddef14f53ee039f from exact head d630af80184ac7a9249c013768c0e202cad3fa5e after all three checks passed. Account preferences, native tablet settings and synthetic HTTPS browser round-trip landed. Return ready for codec fallback, room ambience and ducking. Physical verification remains outstanding; no deployment.
 
       Holodeck worker/holodeck-t027-codecs-2df79c41 at b02b9f98fd07774b29989346c1e2e11bed5519d4 adds explicit private codec fallback via operator-configured existing FFmpeg, fixed MP3 output, bounded source/output, deadline and concurrency, no network or paths, original authorization and revision checks on grant use. Desktop/XR explicit retry controls and synthetic grant/range/revocation/capacity tests added. CI pending; real FFmpeg, live library, Quest and deployment unverified. Return ready after green merge for spatial ambience/ducking and physical verification.
-    updated: '2026-12-17T18:16:18.520Z'
+
+      Holodeck #128 squash merged 25f42e9863d2429ab35958d281a8d79acc86265b at exact head b02b9f98fd07774b29989346c1e2e11bed5519d4 after all three checks completed successfully. Explicit private compatible-audio fallback and bounded local conversion grants landed, with synthetic authorization, range and capacity tests. Return ready for spatial ambience and ducking. Operator-configured FFmpeg, real codecs, hardware and deployment unverified.
+
+      Holodeck #128 merged 25f42e9863d2429ab35958d281a8d79acc86265b from exact head b02b9f98fd07774b29989346c1e2e11bed5519d4 after all three checks passed. Explicit bounded compatible audio fallback on main, disabled until operator configuration. Remaining spatial ambience and ducking; physical Quest and actual FFmpeg unverified. No deployment.
+    updated: '2026-12-17T18:46:49.674Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
@@ -1346,8 +1345,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: ready
-    updated: '2026-12-17T09:48:31Z'
+    status: claimed
+    updated: '2026-12-17T18:48:44Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1365,6 +1364,9 @@ tasks:
       Holodeck draft PR #100 at f886ffc7e47fa272bdd6029d45ea8dc397bdf564 refreshes account appearance after authorized heartbeat at a 30-second cadence, max four concurrent refreshes, ignores stale closed-session results and retains peer pose/identity. In-place visual styling and generic fallback, resource disposal, server and browser synthetic tests. Five-file scope verified; CI pending. Partial t-069; authorized wardrobe rigs and editor remain. Promote after canonical review, return ready after green merge. No deployment.
 
       PR #100 merged dd2da25e22ab8a42faa4c9018efca05893c14663 at exact head 44841ea577802d6085445fd18e3c0a893cbff751; all three checks passed. Live authorized procedural avatar refresh and generic fallback landed; real rig, wardrobe and editor remain. No deployment.
+    owner: worker
+    claimed_by: 20261217T184844Z-holodeck-t069-avatar-client-95b4f612
+    claimed_at: '2026-12-17T18:48:44Z'
 
   - id: t-070
     milestone: m3
