@@ -865,7 +865,7 @@ tasks:
 - id: t-044
   milestone: m13
   title: "Integrate Kapowarr queue"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   depends_on: []
@@ -873,14 +873,13 @@ tasks:
     Inspect actual fork API and map active/pending/completed or failed downloads as supported; reuse private relay pattern and read-only credentials. Distinguish unknown from empty. Aggregate media habitat with per-service drilldown.
 
     Kind Robots worker/serendipity-t044-kapowarr-3b9d1c72 at ffa81ef1c7d504db33e7fab532e420cf5941cf0d implements admin-only read-only Kapowarr queue summary against actual fork adb0b820; bounded full snapshot, local pagination, precise unknown-size bytes versus known-size percent semantics, explicit unknown/error/auth states, no source URLs or file paths returned. Fork requires a server-only query API key; no redirect or upstream error logs. Independent synthetic fixtures registered in CI. No host access or configuration change. Partial: shared UI and actual private host commissioning remain; return ready after green merge.
+
+    Kind Robots #7579 auto-merged at b8070c7d (stranded worker/serendipity-t044-kapowarr-3b9d1c72 ffa81ef1 picked up by reviewer; final head fdb7e323 after Prettier autofix). All latest-attempt checks passed including Changed-file Prettier, TypeScript and four contract shards; local verifyKapowarrQueue contract ok. Reviewer cross-checked against Kapowarr fork adb0b820 (/activity/queue envelope, api_key auth, todict fields, DownloadState). Admin-only read-only queue adapter on main, inert until server env configured. Remaining shared habitat UI and private host commissioning. No host access or configuration change.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Use fork API fixtures to validate pagination, counts
     and unknown/error states. Existing shared habitat is sufficient for implementation;
     no host provisioning implied.
-  owner: worker
-  claimed_by: 20261217T0030Z-serendipity-t044-3b9d1c72
-  claimed_at: '2026-12-17T00:30:00Z'
-  updated: '2026-12-17T01:40:55Z'
+  updated: '2026-12-17T14:25:00Z'
 - id: t-045
   milestone: m14
   title: "Build personal Kind Robots resolution inbox"

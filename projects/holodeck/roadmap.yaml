@@ -399,10 +399,7 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: review
-    owner: worker
-    claimed_by: 20261217T114300Z-holodeck-t013-pilot-cli-5f2c8a
-    claimed_at: '2026-12-17T11:43:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -474,7 +471,9 @@ tasks:
       Conductor #9013 merged 518b95f1 at exact reviewed head 58fe1975 after all latest check runs passed; initial handoff formatting failure fixed. Read-only readiness probe now on main. Actual Ferngrotto run, private storage ACL and server deployment/mount equivalence remain unverified, no admission enablement or real generation.
 
       Conductor worker/holodeck-t013-pilot-cli-5f2c8a at 1d0fb7fd adds fixed stable-key Mushroom Throne plan (no network by default), explicit authenticated submission and exact job status/terminal receipt verification, no redirects or raw response output, two regression tests and runbook. No KR_API_TOKEN or actual Ferngrotto checkout in current sandbox; no host/API calls, deployment or flag changes. CI pending. Return ready after merge for real host preflight, service permissions and pilot proof.
-    updated: '2026-12-17T11:46:00Z'
+
+      Conductor #9016 merged 738baeff (stranded worker/holodeck-t013-pilot-cli-5f2c8a 1d0fb7fd picked up by reviewer, plus fix d6601d05). All 20 executed checks passed. Reviewer fix: pilot --status now reads identity from the nested meshDelivery.receipt stored by Kind Robots mesh-complete (the original flat check would have rejected every real DONE pilot); tests use the server shape. Bounded plan/submit/status CLI and runbook on main. Remaining real Ferngrotto host preflight, service permissions and live Mushroom Throne pilot proof. No token, API call, flag change or GPU inference.
+    updated: '2026-12-17T14:05:00Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
