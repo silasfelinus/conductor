@@ -12,17 +12,35 @@ from relay_mesh_validation import BlenderMeshValidator
 
 class MeshRecovery:
     def __init__(self, executor, transport, staging_root, delivery_root=None, validator=None,
-                 complete_enabled=False):
+                 complete_enabled=False, admission_enabled=False):
         self.executor = executor
         self.transport = transport
         self.staging_root = staging_root
         self.delivery_root = delivery_root
         self.validator = validator
         self.complete_enabled = complete_enabled
+        self.admission_enabled = admission_enabled
+        if admission_enabled and (not complete_enabled or validator is None or delivery_root is None):
+            raise ValueError("Mesh admission requires validation, private delivery and completion")
         if complete_enabled and delivery_root is None:
             raise ValueError("Mesh completion requires private delivery root")
         self.delivered = None
         self.staged = None
+
+    def reserve_claim(self, job, lease):
+        """Persist the exact claim while holding the ordinary art GPU lease.
+
+        Do not invoke Comfy here. The next scheduler turn goes through the
+        existing recovery path, including its immutable prompt journal.
+        """
+        if not self.admission_enabled or not lease.held:
+            raise MeshReconciliationRequired("Mesh admission not enabled or GPU lease absent")
+        mesh_payload(job)
+        if (job.get("claimedBy") != self.transport.agent_id
+                or job.get("projectSlug") != "holodeck"
+                or not str(job.get("attemptFingerprint") or "").startswith("mesh3d:")):
+            raise MeshReconciliationRequired("Claimed mesh identity not confirmed")
+        lease.reserve_mesh(f"artjob-{job['id']}-attempt-{job['attempts']}")
 
     def recover(self, lease):
         """True means an existing reservation owns the scheduling turn.
@@ -103,7 +121,7 @@ class MeshRecovery:
 
 
 def build_mesh_recovery(*, base_url, token, agent_id, comfy_url, env=None):
-    """Opt-in recovery only; do not advertise mesh admission capability."""
+    """Opt-in recovery; fresh admission requires the complete configured path."""
     env = os.environ if env is None else env
     if env.get("KR_MESH_RECOVERY_ENABLED", "").strip() != "1":
         return None
@@ -138,5 +156,6 @@ def build_mesh_recovery(*, base_url, token, agent_id, comfy_url, env=None):
         raise ValueError("Blender validation requires private delivery configuration")
     validator = BlenderMeshValidator(blender) if blender else None
     complete = env.get("KR_MESH_COMPLETION_ENABLED", "").strip() == "1"
+    admission = env.get("KR_MESH_ADMISSION_ENABLED", "").strip() == "1"
     return MeshRecovery(executor, MeshTransport(base_url, token, agent_id), staging,
-                        delivery, validator, complete_enabled=complete)
+                        delivery, validator, complete_enabled=complete, admission_enabled=admission)

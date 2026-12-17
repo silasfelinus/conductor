@@ -144,3 +144,19 @@ def test_claim_job_declares_input_image_support(monkeypatch):
     assert captured["url"].endswith("/api/art/queue/claim")
     # The capability handshake keeps stale agents from claiming image jobs.
     assert captured["body"]["supportsInputImages"] is True
+
+
+def test_mesh_claim_capability_is_explicit(monkeypatch):
+    packets = []
+
+    def fake_http_json(method, url, body=None, **kwargs):
+        packets.append(body)
+        return 200, {"success": True, "data": {"job": None}}
+
+    monkeypatch.setattr(relay, "http_json", fake_http_json)
+    monkeypatch.setattr(relay, "checkpoint_inventory_for_claim", lambda: None)
+    assert relay.claim_job() is None
+    assert relay.claim_job(mesh_capable=True) is None
+    assert "mesh3dRevision" not in packets[0]
+    assert packets[1]["mesh3dRevision"] == 1
+    assert packets[1]["singleSlot"] is True

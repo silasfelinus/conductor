@@ -128,3 +128,24 @@ def test_completion_retry_after_lost_response_never_regenerates(tmp_path, monkey
     assert restarted.recover(lease) is True
     assert len(runs) == 1 and calls == ["complete", "complete"]
     assert lease.mesh_reservation() is None
+
+
+def test_fresh_admission_requires_complete_pipeline_and_held_lease(tmp_path):
+    lease = GpuLease("relay-a relay", tmp_path / "gpu.lease")
+    transport = SimpleNamespace(agent_id="relay-a")
+    with pytest.raises(ValueError, match="admission requires"):
+        recovery.MeshRecovery(object(), transport, tmp_path, tmp_path / "private",
+                              admission_enabled=True)
+    runner = recovery.MeshRecovery(object(), transport, tmp_path, tmp_path / "private",
+                                   validator=object(), complete_enabled=True, admission_enabled=True)
+    job = {**JOB, "projectSlug": "holodeck", "attemptFingerprint": "mesh3d:fixture"}
+    with pytest.raises(recovery.MeshReconciliationRequired, match="GPU lease absent"):
+        runner.reserve_claim(job, lease)
+    with lease.hold("art") as held:
+        assert held
+        with pytest.raises(recovery.MeshReconciliationRequired, match="identity"):
+            runner.reserve_claim({**job, "claimedBy": "other"}, lease)
+        assert lease.mesh_reservation() is None
+        runner.reserve_claim(job, lease)
+        assert lease.mesh_reservation()["attemptId"] == ATTEMPT
+    assert not GpuLease("other", lease.path).try_acquire("art")
