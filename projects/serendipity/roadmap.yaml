@@ -778,7 +778,7 @@ tasks:
 - id: t-038
   milestone: m12
   title: "Implement server-side GitHub repository and CI adapter"
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   depends_on: []
@@ -788,6 +788,8 @@ tasks:
     Initial read-only GitHub adapter on Kind Robots worker/serendipity-t038-github-read-c9b4f612 at defb38afc822ec20edd462bd0ddcdc9dbd360573. Admin-only server endpoint, explicit environment allowlist, existing server credential, bounded list and current-head check reads with cache and rate-limit cooldown, conservative fixture-backed readiness. Live protection and review evidence deliberately unknown; no merge actions or credential changes. Partial scope; return to ready after merge.
 
     Kind Robots #7496 merged at 82d669de982a9aa0550e8cbb59aa25cfd56a885c; verified latest head 0615b72205d3474c174c2baf427fedc8aaa1613c all required checks green and prune successful. Initial read-only adapter landed; authoritative protection and review evidence remain. Return to ready.
+
+    Kind Robots worker/serendipity-t038-check-evidence-d378a1 at 3b4cc954e571491bad77f2052606ffd31eb762e9 adds individual commit-status contexts, exact-head check normalization, completeness checks against counts and pagination, rejects duplicate status contexts and foreign heads, adds PR author/created/base and observed mergeability metadata. Protection and review remain explicitly unverified; no merge action enabled. Three-file scoped diff and regression assertions added; CI pending. Return ready after merge.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Start with a read-only adapter contract and
     fixture-backed current-head status mapping (pending, failed, success, conflict,
@@ -796,7 +798,7 @@ tasks:
   owner: worker
   claimed_by: 20261217T2001Z-serendipity-t038-check-evidence-d378a1
   claimed_at: '2026-12-17T20:01:01.160Z'
-  updated: '2026-12-17T20:01:01.160Z'
+  updated: '2026-12-17T20:02:15.011Z'
 - id: t-039
   milestone: m12
   title: "Build GitHub PR habitat and guarded merge submission"
@@ -835,7 +837,7 @@ tasks:
 - id: t-042
   milestone: m13
   title: "Integrate Plex active playback summary"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   depends_on: []
@@ -847,14 +849,13 @@ tasks:
     Kind Robots #7519 merged 9bc1ec3e4a4229b13e2c4a87a2a53a4b1a0df261. All latest-head required checks passed at 7e90c98532c4871c6d8a121cfe7badc30a4d0ca8; no failed or pending checks. Read-only backend landed. Shared Operations UI and live private host commissioning remain; return ready.
 
     Kind Robots worker/serendipity-t042-plex-7a9e31 at ce5f3e6f21f41be85a2c71140ab7dcfa14ce2ad8 connects the existing admin-only Plex aggregate API to the shared Operations habitat, compact and focused views, 30-second polling and manual refresh, account/role guarded request lifetime and explicit unavailable/unknown/stale states. Five-file scoped diff and fixture/route assertions added; CI pending. Actual host configuration, private live session evidence and visual verification remain. Return ready after merge.
+
+    Kind Robots #7591 merged 3227735681e3d613b9c267c2a7c419fc9c02288e at 1f94ec0ada553fbc95c7576c98fe7847234c6188; all 12 applicable checks passed, formatting autofix skipped. Shared Plex habitat landed; live host commissioning and visual acceptance remain. Return ready.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Read-only fixture contract: active, idle, stale,
     unavailable and unauthorized sessions. Actual private host evidence is a separate
     commissioning receipt; do not infer zero viewers when disconnected.
-  owner: worker
-  claimed_by: 20261217T1935Z-serendipity-t042-plex-7a9e31
-  claimed_at: '2026-12-17T19:34:53.721Z'
-  updated: '2026-12-17T19:36:04.887Z'
+  updated: '2026-12-17T19:59:47.393Z'
 - id: t-043
   milestone: m13
   title: "Integrate Sonarr and Radarr queues"

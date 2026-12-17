@@ -637,7 +637,7 @@ tasks:
   - id: t-025
     milestone: m1
     title: "Integrate and validate Eidoverse as a replaceable world runtime"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
@@ -659,7 +659,9 @@ tasks:
       Holodeck worker/holodeck-t025-strict-json-8d29fa7c at 15bbe65180a6eb74c80f9023ccc8eb02b03f74e1 implements bounded strict raw UTF-8 log line parser from pinned CC0 section 1, rejecting duplicates, invalid Unicode, negative zero, lossy integer lexemes, excess bytes/depth and prototype hazards. Three regression tests authored; exact three-file diff inspected. No chain verification, transport or runtime activation; return ready after green merge. No deployment.
 
       Holodeck PR #127 merged 0bb1c40e04efc45cc8d4fe26e2580194bc575b99 at exact head 15bbe65180a6eb74c80f9023ccc8eb02b03f74e1 after all three checks passed. Strict log JSON parsing landed. Envelope, JCS chain, strict signatures and runtime integration remain. No deployment.
-    updated: '2026-12-17T20:00:00Z'
+
+      Holodeck worker/holodeck-t025-jcs-6a2bd17e at 0f6672d61eed2bca355bdbe627b589a4e3204c49 independently implements canonical strict JSON, salted set/batch and body commitments, exact redacted stubs and candidate SHA-256 chain links from pinned CC0 spec. Unknown kinds, reserved governance and ambiguous unsalted bodies fail closed. Four regression tests, three-file scope inspected, CI pending. Envelope, genesis, signatures, redaction authority, fold and transport remain. No activation or deployment. Return ready after green merge.
+    updated: '2026-12-17T20:04:00Z'
     owner: worker
     claimed_by: 20261217T200000Z-holodeck-t025-jcs-6a2bd17e
     claimed_at: '2026-12-17T20:00:00Z'
@@ -748,10 +750,7 @@ tasks:
   - id: t-033
     milestone: m7
     title: "Manifest the existing Butterfly Gallery as a private Art Sorter room"
-    status: review
-    owner: worker
-    claimed_by: holodeck-t033-launch-17bd43c9
-    claimed_at: '2026-12-17T19:38:17.172Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-005, t-007]
@@ -767,7 +766,9 @@ tasks:
       Holodeck PR #64 merged at 4743b3e9b7fa2aebb32b945228270c132a3e5a8b; final head 5803b09095a66b6792bdb53f4c46d4a572725256 passed bootstrap-tests, client-build and GitGuardian. Private controller handoff to the canonical Butterfly Gallery on main; native in-room sorting and full source-session parity remain. No live archive or physical headset tested, no deployment.
 
       Holodeck worker/holodeck-t033-launch-17bd43c9 at 559e7616302a4315b577265b810e67fc2d41c9ac extracts canonical private launch gate, rechecks availability after each async boundary including competing mode activation, and adds regression tests for denial, failed XR exit, stale state and disconnect-before-navigation. Three-file scope inspected, CI pending. Native in-room source session still depends on t-045; return ready after merge. No deployment, live archive access or auth policy change.
-    updated: '2026-12-17T19:39:07.007Z'
+
+      #138 merged b24748ba3a1718106eb018a26edb61679f2cdf94 from 559e7616302a4315b577265b810e67fc2d41c9ac after all three checks passed. Canonical private gallery launch lifecycle verified. Native in-room source session depends on t-045, now dependent on t-072 fixture bridge. No live archive or deployment.
+    updated: '2026-12-17T20:00:00.205Z'
 
   - id: t-034
     milestone: m8
@@ -1368,18 +1369,17 @@ tasks:
   - id: t-072
     milestone: m9
     title: "Implement isolated source-session bridge core and fixtures"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261217T193900Z-holodeck-t072-8b5f19de
     claimed_at: '2026-12-17T19:39:00Z'
-    updated: '2026-12-17T19:44:00Z'
+    updated: '2026-12-17T20:00:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-007]
-    note: |-
-      Engineering slice of t-045, separated to enable the first parallel wave specified in SPATIAL-ECOSYSTEM.md while authenticated inventory acceptance remains pending. Build the transport-independent allowlist/descriptor validation, focus ownership and release, session/revision/idempotency contract, failure/reconnect state machine and synthetic source adapter tests in Holodeck. Reuse existing room authorization and client abstractions; synthetic test IDs only until t-044 resolves real inventory. No production registry, source-session launch, credential forwarding, source API write, shared private projection or live activation. Test denial, expired/revoked access, stale/repeated action, focus loss and reconnect with deterministic fixtures. t-045 retains original live inventory dependency, actual source integration and end-to-end acceptance; do not treat this engineering slice as a playable room.
+    note: >-
+      Engineering slice of t-045, separated to enable the first parallel wave specified in SPATIAL-ECOSYSTEM.md while authenticated inventory acceptance remains pending.
 
-      Holodeck worker/holodeck-t072-bridge-core-8b5f19de at 3a5107c1e45722c86b02a07d399a889aa78b66fa implements isolated private source-session controller, fixed descriptor validation, room/source authorization, focus ownership and invalidation, revision/operation checks, ambiguous response recovery and synthetic tests. No live routes, source writes or registry. CI pending; verify full task scope before completion.
+      Full history: projects/holodeck/HISTORY.md#t-072
 
   - id: t-073
     milestone: m2
