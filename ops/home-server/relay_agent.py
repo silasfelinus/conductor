@@ -1950,6 +1950,14 @@ def main():
     while True:
         job = None
         try:
+            # A committed mesh can be validated/delivered without the model
+            # share or ComfyUI. Fresh generation still passes both gates.
+            if mesh_recovery is not None:
+                lease = scheduler.lease if scheduler is not None else art_only_lease
+                if mesh_recovery.recover(lease, staged_only=True):
+                    time.sleep(POLL_SECONDS)
+                    continue
+
             # Do not claim what this box cannot render. A dead model
             # mount fails every job at the first model load, and the queue
             # counts that as an attempt -- see share_available().

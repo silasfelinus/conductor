@@ -1624,7 +1624,7 @@ tasks:
   - id: t-082
     milestone: m6
     title: "Gen-2 8-1: Reservoir Assault"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1641,14 +1641,13 @@ tasks:
       KR #7572 squash-merged as 56792de1829af3f53a4bd3a7ab95da24573f6681 from exact head 33b3bab25cb59d3b7e1cb53281e6305621b36173. All 15 check runs completed success or skipped including TypeScript, Maker and Chromium. Reservoir Empties delivered; individual Tidecoat test output not located in Maker log, so confirm dedicated test registration/execution. Gurgle, pump gallery, turbine Gear, connected pacing and art/device evidence remain. Partial; return ready.
 
       KR 6245f943 registers the existing Tidecoat test in the Maker workflow paths and execution steps. Prior Maker green did not execute the dedicated Reservoir drain/current witness. Partial scope only: require actual CI result before claiming verification; pump gallery, Gurgle, turbine Gear, connected Test/pacing, art and devices remain.
-    updated: '2026-12-17T18:47:00Z'
-    owner: worker
-    claimed_by: 20261217T181100Z-plumber-t082-74f9c2a6
-    claimed_at: '2026-12-17T18:11:00Z'
+
+      KR #7585 merged 5d3ed0afe83a35db50abf669d1e8a0777b81ab58 from exact head 6245f9431f4d5d41fc8df2950c745ee12c0a42eb; all 14 latest-head check runs completed success or skipped. The maker-contract log now runs verifyCabinetSavePlumberTidecoat.test.ts and prints "Tidecoat: eight heroines and both pilots passed" and "Reservoir Empties: drain, Pearl and refill", so the dedicated Tidecoat witness is registered and executing. Partial: pump gallery, Gurgle, turbine Gear, connected Test/pacing, art and device evidence remain. Reconciled by scheduled reviewer session 20261217T2143Z-conductor-reviewer-6x25n4 (claim expired). Return ready.
+    updated: '2026-12-17 21:55:00+00:00'
   - id: t-083
     milestone: m6
     title: "Gen-2 8-2: The Pump Archives"
-    status: ready
+    status: review
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1663,7 +1662,12 @@ tasks:
       KR 71c17095 stocks seven on-route power stations across 8-2 with visible cabinet cues and actual walking pickup/reserve sequence coverage in existing Wildwater verifier. Partial: per-power obstacles, six-booth broken-station Test, exhibits, Thermos Gear, connected pacing and art/device evidence remain. Connector-only; CI pending.
 
       Kind Robots #7575 squash-merged b2c1d8d4398b8ec119a14522eed07fdddc290aae from exact head 0707c517ead15560d3e8cdbb214b6466a47942ec after all 16 checks completed success or skipped. Maker job 154287876018 explicitly logged seven power booths OK. Partial: per-power obstacles, broken sixth booth, exhibits, reading room, Thermos Gear, connected pacing, original art and device acceptance remain.
-    updated: '2026-12-17T18:14:00Z'
+
+      KR 94cded4a adds a furnished procedural reading alcove and midpoint recovery flag at col 250, row 16 above the existing dry floor, before the exhibit entrance. Existing map geometry, powers and Wildwater unchanged. Real-input walk and death/recovery regression added to existing Archives verifier. Partial; CI pending, per-power obstacles, broken booth Test, exhibits, Thermos Gear, connected pacing and art/device acceptance remain.
+    updated: '2026-12-17T22:10:00Z'
+    owner: worker
+    claimed_by: 20261217T220800Z-plumber-t083-94c7af
+    claimed_at: '2026-12-17T22:08:00Z'
   - id: t-084
     milestone: m6
     title: "Gen-2 8-h: The Curator's Gallery"
@@ -1700,9 +1704,8 @@ tasks:
   - id: t-086
     milestone: m6
     title: "Gen-2 8-3: The Sky Siphon"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: worker
     passes: 0
     stakes: reversible
     note: |-
@@ -1710,9 +1713,9 @@ tasks:
       HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 
       KR 76395b80 adds a halfway recovery flag at the summit of the existing Sky Siphon tower, with a localized three-jump ordinary-input climb and checkpoint respawn witness in the Rose Chapel verifier. Existing rails, geometry, gear and stage routes preserved. Partial; CI pending, window Gear, side chambers, piston and updraft progression, Siphon Stalls, connected pacing, original art and devices remain.
-    updated: '2026-12-17T18:54:00Z'
-    claimed_by: 20261217T185000Z-plumber-t086-f5d28ba1
-    claimed_at: '2026-12-17T18:50:00Z'
+
+      KR #7587 squash merged 1d82e1ddd9a83b034068a1d0c037fd2c4b1d8d49 after all 15 exact-head checks completed successfully or skipped. Midpoint tower and ordinary input recovery witness landed. Partial: remaining Sky Siphon progression, art and devices.
+    updated: '2026-12-17T22:06:00Z'
   - id: t-087
     milestone: m6
     title: "Gen-2 8-castle: Valveheart"

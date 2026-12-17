@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Contact sheets of finished CHARACTER-DOSSIERS-ROUND-1 repaints, for keep/redo review.
+"""Contact sheets of finished CHARACTER-DOSSIERS repaints (rounds 1 and 2), for keep/redo review.
 
 Silas chose "Repaint all 201" (2026-12-13). A DONE receipt is not a visual
 approval, so every repaint is looked at before kind_robots wires it into
@@ -7,8 +7,10 @@ utils/slimeCity/artManifest.ts. This script only downloads finished renders
 and lays them out with their subject key and ArtImage id; it approves nothing
 and writes nothing to either repo.
 
-Subjects already listed in DOSSIER-ART-CURATION.json (keep or redo) are
-skipped, so each sweep's sheets show only renders nobody has judged yet.
+Renders already listed in DOSSIER-ART-CURATION.json (keep or redo) are
+skipped by asset and ArtImage id, so each sweep's sheets show only renders
+nobody has judged yet. Round 2 re-renders assets that round 1 judged redo,
+so a new image for the same asset still shows up.
 
 Usage:
     KR_API_TOKEN=... python projects/slime-city/art/build_dossier_review_sheets.py --out /tmp/dossier-review
@@ -26,18 +28,30 @@ import yaml
 
 ART = Path(__file__).resolve().parent
 ROOT = ART.parents[2]
-LEDGER = ART / "CHARACTER-DOSSIERS-ROUND-1.yaml"
+LEDGERS = (
+    ART / "CHARACTER-DOSSIERS-ROUND-1.yaml",
+    ART / "CHARACTER-DOSSIERS-ROUND-2.yaml",
+)
 CURATION = ART / "DOSSIER-ART-CURATION.json"
 COLS, ROWS = 5, 3
 THUMB = (288, 421)  # 832x1216 portrait, scaled
 LABEL = 34
 
 
-def finished_cells(ledger: Path = LEDGER) -> list[dict]:
+def _subjects(ledgers):
+    if isinstance(ledgers, Path):
+        ledgers = [ledgers]
+    for ledger in ledgers:
+        if not ledger.is_file():
+            continue
+        data = yaml.safe_load(ledger.read_text(encoding="utf-8")) or {}
+        yield from data.get("subjects") or []
+
+
+def finished_cells(ledgers=LEDGERS) -> list[dict]:
     """One row per subject whose own lane is DONE with an ArtImage id."""
-    data = yaml.safe_load(ledger.read_text(encoding="utf-8")) or {}
     rows = []
-    for subject in data.get("subjects") or []:
+    for subject in _subjects(ledgers):
         if not isinstance(subject, dict):
             continue
         art = (subject.get("art") or {}).get(subject.get("lane")) or {}
@@ -55,16 +69,20 @@ def finished_cells(ledger: Path = LEDGER) -> list[dict]:
     return rows
 
 
-def reviewed(curation: Path = CURATION) -> set[str]:
+def reviewed(curation: Path = CURATION) -> set[tuple[str, int]]:
     if not curation.is_file():
         return set()
     data = json.loads(curation.read_text(encoding="utf-8"))
-    return {entry["asset"] for entry in data.get("entries") or []}
+    return {(entry["asset"], entry["imageId"]) for entry in data.get("entries") or []}
 
 
-def pending_review(ledger: Path = LEDGER, curation: Path = CURATION) -> list[dict]:
+def pending_review(ledgers=LEDGERS, curation: Path = CURATION) -> list[dict]:
     done = reviewed(curation)
-    return [row for row in finished_cells(ledger) if row["asset"] not in done]
+    return [
+        row
+        for row in finished_cells(ledgers)
+        if (row["asset"], row["image_id"]) not in done
+    ]
 
 
 def load(image_id: int):
@@ -111,7 +129,7 @@ def build_sheets(rows: list[dict], out: Path) -> list[Path]:
         sheet.save(path, quality=82)
         sheets.append(path)
     (out / "dossier-review-manifest.json").write_text(
-        json.dumps({"ledger": LEDGER.name, "renders": rows}, indent=2) + "\n",
+        json.dumps({"ledgers": [ledger.name for ledger in LEDGERS], "renders": rows}, indent=2) + "\n",
         encoding="utf-8",
     )
     return sheets
@@ -131,7 +149,7 @@ def main(argv=None) -> int:
     if not rows:
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / "dossier-review-manifest.json").write_text(
-            json.dumps({"ledger": LEDGER.name, "renders": []}) + "\n"
+            json.dumps({"ledgers": [ledger.name for ledger in LEDGERS], "renders": []}) + "\n"
         )
         return 0
     sheets = build_sheets(rows, args.out)

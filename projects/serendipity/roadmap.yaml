@@ -300,8 +300,11 @@ tasks:
 - id: t-024
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
-  status: ready
-  updated: '2026-12-17T11:45:54.313Z'
+  status: review
+  owner: worker
+  claimed_by: 20261217T2215Z-serendipity-t024-timing-93a0bf
+  claimed_at: '2026-12-17T22:15:09.205Z'
+  updated: '2026-12-17T22:16:35.818Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -326,6 +329,8 @@ tasks:
     Kind Robots worker/serendipity-t024-latency-6f39a1 at 35904d7eca10dfcb3d536323c5dcf571f51128f9 adds per-turn in-memory timing from submit through observed receipt, first observed claimed worker, completed text and guarded browser speech synthesis onstart. One trace ID across receipt recovery, no prompts or audio in telemetry, account/mode reset, admin-only timing display. Scoped six-file diff and regression wiring assertions authored; executable CI pending. These are browser observations, not first-token, capture-end or measured audible hardware timestamps. Host commissioning, worker error audit and cold/warm measurement remain; return ready after merge.
 
     Kind Robots #7569 merged 3962c7e03ed113b2e78ecfb6851efb40ee09fe94 at a40cae6ec85e9c59d004ba8dcc5be70ed739b34d; all 12 applicable checks passed, formatting autofix skipped. Browser latency instrumentation on main. Host error audit, first token, actual audible sample and cold/warm measurements remain. Return ready.
+
+    Kind Robots worker/serendipity-t024-timing-93a0bf at 40cbe7077453239e9ce0a29073d0bbf8786c0ba8 separates automatic speech-start observations from manual replay, marks resumed/stopped traces interrupted without losing original receipt identity, clears scoped chat state on account/access change, and labels browser observations accurately. Five-file scoped diff inspected; regression assertions added, CI pending. Physical audio, first-token and cold/warm host measurements remain. Return ready after merge.
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
@@ -1174,7 +1179,7 @@ tasks:
 - id: t-057
   milestone: m16
   title: "Expose shared local video generation through Serendipity"
-  status: ready
+  status: review
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1214,4 +1219,9 @@ tasks:
     Kind Robots worker/serendipity-t057-cancel-84fc20 at 2e48f67ef8cad248db55b57917f984122500a002 adds Family/Admin JWT owner-scoped pending video cancellation with mature gate and atomic status, lease markers, attempt and payload compare-and-swap. Idempotent terminal receipt, single transport attempt, history refresh and explicit pending-only control. No running cancellation or lease release, no real jobs cancelled. Four-file diff inspected and contract assertions added; CI pending. Running worker acknowledgement, retry, server-side source provenance and live Holodeck verification remain. Return ready after merge.
 
     Kind Robots #7586 merged ca9f27c4e40be50c2c6fe53ed3aea405139feb9a at 4160a50064b6d2d6b0f650663b38b96c2d4a9e94; all applicable latest-head checks passed. Pending cancellation on main; running worker acknowledgement, retry and live delivery remain. Return ready.
-  updated: '2026-12-17T19:34:14.856Z'
+
+    Kind Robots worker/serendipity-t057-retry-draft-62f1c8 at 9a5fd795d53ce4085dc1478b111033dc548ccb65 adds read-only recovery of failed/cancelled private WAN render drafts. Owner-scoped JWT route validates saved request identity, private visibility, maturity and matching supported preset; returns full prompt and reference-required flag, never stored source bytes or a new job. Explicit submit continues existing receipt protection. Six-file diff inspected; regression assertions added, CI pending. Exact source/seed replay, source provenance and running cancellation remain. Return ready after merge.
+  owner: worker
+  claimed_by: 20261217T2205Z-serendipity-t057-retry-draft-62f1c8
+  claimed_at: '2026-12-17T22:05:12.371Z'
+  updated: '2026-12-17T22:06:45.950Z'

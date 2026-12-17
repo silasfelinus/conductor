@@ -4,7 +4,7 @@ import re
 import time
 
 from relay_mesh_attempt import run_mesh_candidate
-from relay_mesh_delivery import deliver_validated_mesh, _json, _folder
+from relay_mesh_delivery import deliver_validated_mesh, read_staged_candidate, _json, _folder
 from pathlib import Path
 from relay_mesh_executor import MeshExecutor, MeshNativeExit, MeshReconciliationRequired, mesh_payload
 from relay_mesh_transport import MeshTransport
@@ -61,7 +61,7 @@ class MeshRecovery:
             raise MeshReconciliationRequired("Claimed mesh identity not confirmed")
         lease.reserve_mesh(f"artjob-{job['id']}-attempt-{job['attempts']}")
 
-    def recover(self, lease):
+    def recover(self, lease, *, staged_only=False):
         """True means an existing reservation owns the scheduling turn.
 
         A staged candidate is not a terminal outcome. Retain the guard until
@@ -70,6 +70,15 @@ class MeshRecovery:
         """
         reservation = lease.mesh_reservation()
         attempt = reservation["attemptId"] if reservation else None
+        if staged_only:
+            # Only an existing local commit marker qualifies for the pre-gate
+            # path. Full identity and byte verification still happens below.
+            if (not reservation or reservation["owner"] != lease.owner
+                    or not re.fullmatch(r"artjob-[1-9][0-9]*-attempt-[1-9][0-9]*", attempt)):
+                return False
+            marker = Path(self.staging_root) / attempt / "receipt.json"
+            if not marker.exists() and not marker.is_symlink():
+                return False
         if attempt != self._retry_attempt:
             self._retry_attempt = attempt
             self._failure_count = 0
@@ -82,7 +91,7 @@ class MeshRecovery:
                 return True  # reserved GPU remains unavailable to other work
         self._progress_job = None
         try:
-            result = self._recover(lease, reservation)
+            result = self._recover(lease, reservation, staged_only=staged_only)
         except MeshNativeExit as error:
             # A native process failure must never become an endless Windows
             # crash-dialog storm. A restart may retry the *same* reservation.
@@ -109,7 +118,7 @@ class MeshRecovery:
         self._retry_at = 0.0
         return result
 
-    def _recover(self, lease, reservation):
+    def _recover(self, lease, reservation, *, staged_only=False):
         if reservation is None:
             self.staged = None
             self.delivered = None
@@ -143,6 +152,13 @@ class MeshRecovery:
                 self._complete(job, lease, attempt)
                 return True
             if self.staged != attempt:
+                # Reconcile committed staging before touching the engine.
+                staged = read_staged_candidate(job, staging_root=self.staging_root)
+                if staged is not None:
+                    self.staged = attempt
+            if self.staged != attempt:
+                if staged_only:
+                    return True  # a vanished marker cannot authorize generation
                 result = run_mesh_candidate(
                     job, executor=self.executor, lease=lease,
                     renew=self.transport.renew, fetch_reference=self.transport.fetch_reference,

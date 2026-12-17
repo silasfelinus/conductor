@@ -9,6 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ops/home-server"))
 from relay_mesh_staging import stage_mesh_candidate
+from relay_mesh_delivery import read_staged_candidate
 
 JOB = {"id": 12, "attempts": 2, "engine": "COMFY", "status": "RUNNING",
        "payload": {"media": "mesh-3d", "mesh3d": {"schemaVersion": 1,
@@ -88,3 +89,25 @@ def test_receipt_conflict_does_not_replace(fixture):
     with pytest.raises(ValueError):
         stage_mesh_candidate(JOB, {**candidate, "promptId": "different"}, **roots)
     assert receipt.read_bytes() == old
+
+
+def test_resume_committed_candidate_without_comfy(fixture):
+    roots, candidate, data = fixture
+    assert read_staged_candidate(JOB, staging_root=roots["staging_root"]) is None
+    receipt = stage_mesh_candidate(JOB, candidate, **roots)
+    (roots["output_root"] / candidate["output"]).unlink()
+    (roots["input_root"] / candidate["reference"]).unlink()
+    assert read_staged_candidate(JOB, staging_root=roots["staging_root"]) == receipt
+    folder = roots["staging_root"] / ATTEMPT
+    (folder / "model.glb").write_bytes(data[:-1] + b"x")
+    with pytest.raises(ValueError, match="digest"):
+        read_staged_candidate(JOB, staging_root=roots["staging_root"])
+
+
+def test_staged_receipt_wrong_identity_refuses_resume(fixture):
+    roots, candidate, _ = fixture
+    stage_mesh_candidate(JOB, candidate, **roots)
+    wrong = {**JOB, "payload": {"media": "mesh-3d", "mesh3d": {
+        **JOB["payload"]["mesh3d"], "seed": 43}}}
+    with pytest.raises(ValueError, match="does not match"):
+        read_staged_candidate(wrong, staging_root=roots["staging_root"])
