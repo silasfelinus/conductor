@@ -282,8 +282,8 @@ tasks:
   - id: t-018
     milestone: m3
     title: "Build art-first preset menu and single-screen daily batch console"
-    status: review
-    updated: '2026-12-17T05:10:00Z'
+    status: ready
+    updated: '2026-12-17T08:39:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-017]
@@ -299,9 +299,8 @@ tasks:
       Kind Robots #7467, merge 2d2820f4960be613dd3b10404080f6bba5be5aa8. Queue start estimates and illustrated custom preset cover picker are merged. All nine premerge workflows passed on head 983042e. Remaining scope: authenticated rendered 390/768/1440px and landscape tablet, actual cover delivery and selection tray verification. Do not mark done before acceptance.
 
       KR commit 4de9e05d07074ead1e0557e9c94c442b900db28a adds authenticated read-only Playwright preset-console audit across phone, tablet, landscape tablet and desktop; selects six starter recipes, adjusts quantity, checks expanded/collapsed tray and viewport geometry, decodes nine commissioned covers and exercises paginated cover picker without saving. Blocks Studio write requests. Integrates existing manual responsive audit and restricts authenticated CI to canonical host. No live acceptance claim: sandbox DNS failed for kindrobots.org and audit credentials absent. CI pending; return ready after merge until real browser evidence exists.
-    owner: worker
-    claimed_by: ddstudio-t018-browser-20261217-83fd20c6
-    claimed_at: '2026-12-17T05:02:00Z'
+
+      KR #7551 merged 80e29d87cdbb62ba1c31c04deb25f4b67824039f at exact head 6694d6c5db63cdf81fda79718920bc683f9c1f3e after all six workflows and actual checks passed (formatter autofix skipped). Read-only preset audit harness integrated; live Family account and real rendered evidence still needed. Return ready, not done.
   - id: t-019
     milestone: m2
     title: "Select and freeze compatible checkpoints per recipe and output"
@@ -339,8 +338,8 @@ tasks:
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
-    status: ready
-    updated: '2026-12-17T07:13:00Z'
+    status: claimed
+    updated: '2026-12-17T08:39:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -362,6 +361,9 @@ tasks:
       Kind Robots commit 3069cc4801b035ffa392b93c762490f4c9a27814 adds owner-authorized active character-sheet cancellation using the existing run route. Atomic run revision and exact unclaimed pending/failed/cancelled ArtJob CAS; preserves already attached views, refuses rendering or undelivered DONE jobs, and validates the outstanding frozen receipt. Contract regressions cover status/claim/artifact guards. No live mutation or new queue. CI pending. Partial scope: retry (completion attempt fencing), member execution controls, generalized ingredients and actual delivery remain; return ready after green merge.
 
       KR #7548 merged f48b1d10f81c654f5ab8f372e1533e044b6a9fa9 at exact head 2bb1f656a94cf9e0eb1633a6f9326dfbfd884e15 after nine successful workflows and all actual checks passed (formatter autofix skipped). Active owner cancellation of unclaimed undelivered sheet jobs landed. Remaining attempt-fenced retry, UI execution/progress, generalized ingredients and real artifact delivery. Return ready; no deployed acceptance claimed.
+    owner: worker
+    claimed_by: ddstudio-t020-retry-20261217-bfd174a2
+    claimed_at: '2026-12-17T08:39:00Z'
   - id: t-021
     milestone: m2
     title: "Generate reusable 3D assets from characters, pitches and other resources"

@@ -80,7 +80,7 @@ tasks:
   - id: t-002
     milestone: m1
     title: "Build designed private Holodeck Admin landing and room console"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217-holodeck-universe-t002-c1e6a93b
     claimed_at: '2026-12-17T08:37:15.253Z'
@@ -109,7 +109,9 @@ tasks:
       Kind Robots worker/holodeck-t002-universe-dc49a601 at b4f91e90e75b63c578d52901c2193b45c4a92f19 adds current Project presentation verification using the existing read-only API, preserves same-identity room drafts across authorized catalog refresh, guards stale image errors, and updates tutorial and contract assertions. Four-file scope inspected; CI pending. Actual authenticated delivery and rendered acceptance remain. Return ready after green merge; no production mutation or deployment.
 
       Kind Robots PR #7536 merged at f6b5186d04947d614e52dc9cddcadb755eaaff15; latest head e35088cdbea7e8985e010b5f7e00aa721bfb4915 passed eight workflows including navigation, all contract checks and branch janitor. Project placement receipt, draft retention and stale image error fixes landed. Authenticated art, Project and rendered acceptance remain unverified; no deployment claimed.
-    updated: '2026-12-17T08:37:15.253Z'
+
+      Kind Robots worker/holodeck-t002-universe-c1e6a93b at 7cd59f1c204ba93c9392d9a2dfde4be058142e58 adds a strict admin-JWT-only location catalog mode to the existing Dream list, restricted to active non-mature LOCATION records. No anonymous fallback, caller-controlled widening, or stale actor receipt; validate count and unique IDs before retaining drafts. Ordinary Dream browsing is unchanged. Five-file scoped diff and regression cases inspected; CI pending. Actual authenticated and rendered acceptance remain unverified; return ready after green merge.
+    updated: '2026-12-17T08:38:20.899Z'
   - id: t-003
     milestone: m1
     title: "Prototype XR and flat client; settle engine and transport"
@@ -231,11 +233,11 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T083500Z-holodeck-t010-gaze-8af1c3
     claimed_at: '2026-12-17T08:35:00Z'
-    updated: '2026-12-17T08:35:00Z'
+    updated: '2026-12-17T08:40:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -254,6 +256,8 @@ tasks:
       Holodeck worker/holodeck-t010-render-71ca8f at 67835d8c8e765c3d61d4884ac35605a00bebc527 adds model-local clip and morph binding, transition-only playback, exclusive audio-clock mouth weights, interruption and teardown with three fixture tests and import contract docs. Scope compare verified; CI pending. No asset delivery, live renderer attachment, crossfade, speech or real XR claim. Partial t-010; return ready after green merge.
 
       Holodeck PR #56 merged b41b9599999de3903ea087570b671befa29ab904; all three latest-head checks passed. Partial implementation; remaining integration and acceptance remain open. No deployment or physical headset evidence claimed.
+
+      Holodeck draft PR #95 at 27d04c256124bbd16c7feafee2845f7877fb12e5 renders local head/eye proxies on authorized character objects with bounded nearby-viewer gaze and neutral return, nonpickable geometry and revision cleanup. Five-file scope verified; pure gaze tests and browser lifecycle assertions added, CI pending. Cosmetic only; no real rig, authoritative speaker targeting, locomotion or dispatch. Partial t-010; promote after canonical review, return ready after green merge. No deployment.
 
   - id: t-011
     milestone: m3
@@ -279,7 +283,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T083700Z-holodeck-t012-batch-1e6f83
     claimed_at: '2026-12-17T08:37:00Z'
@@ -352,7 +356,9 @@ tasks:
       Owner host proved first Unreal GLB export UE 5.7.4 at D:/holodeck-work/unreal-inventory-85Ydmo/4e7a02ccdc8ec4ff2596239853656acc.glb: 6228284 bytes SHA256 98e2cf7bdd7977d186582ee707b9cb1327ba9dfcae963bd93bc4be65af755b6c, 3520 triangles, one material, two embedded images, no errors; engine log reports Subsurface to Default Lit fallback despite empty receipt warning array. Local candidate only, no visual validation, catalog, transfer or acquired entitlement verified (owner entered y in manual evidence prompt). Owner explicitly requests automatic licensing rather than per-mesh prompts. Holodeck worker/holodeck-t012-license-auto-a61e90 at 353e7481 adds reusable local entitlement ledger classifier and opt-in pack-level registry-only candidate pilot, fail-closed unknown/UE-only/mixed mounts and no AI permission, two synthetic regression tests. Actual acquisition metadata discovery adapter, batches, storage cleanup and visual validation remain. CI pending. Return ready after green merge.
 
       Holodeck #94 merged 40dcf807 at exact head 353e7481 after bootstrap-tests, client-build and GitGuardian all passed. Noninteractive pack-level policy now on main. Actual acquisition metadata discovery, batch conversion, owned scratch reclamation, visual validation and verified private delivery remain; no new host execution or entitlement proof.
-    updated: '2026-12-17T08:37:00Z'
+
+      Holodeck worker/holodeck-t012-batch-1e6f83 at 41eb9365 adds one-copy one-engine-session deterministic static mesh windows of up to 25 using the reusable pack ledger and fresh exact registry. Shared single-pilot export helper, per-object receipts, held dependency rows, inspection and interrupted-run accounting. Two Node regression tests; CI pending, no actual batch, rights discovery, verified delivery, deduplication or cleanup. Return ready after green merge for acquisition metadata discovery and durable batch delivery/resume. First live pot proof recorded previously.
+    updated: '2026-12-17T08:40:00Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
