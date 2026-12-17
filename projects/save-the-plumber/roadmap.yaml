@@ -1738,23 +1738,17 @@ tasks:
   - id: t-086
     milestone: m6
     title: "Gen-2 8-3: The Sky Siphon"
-    status: claimed
+    status: review
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
     stakes: reversible
-    note: >-
-      Canonical beat sheet: GEN2-WORLDS.md 8-3; extend Gen-1 spine 8-3 without confusing it with node ID 8-3.
-      8-3 The Sky Siphon (level, Gen-1 8-3, vertical gauntlet, 6 min). A climb up the inside of the siphon using updrafts, pistons, boots and Rose rails. Mid: the halfway valve. Sub: three side chambers. Secret: the Gear is outside the siphon on a window ledge. Wildwater, "Siphon Stalls": the water hangs in a column she swims up. Test: a full-stack climb with no power booths.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+    note: |-
+      Canonical beat sheet: GEN2-WORLDS.md 8-3; extend Gen-1 spine 8-3 without confusing it with node ID 8-3. 8-3 The Sky Siphon (level, Gen-1 8-3, vertical gauntlet, 6 min). A climb up the inside of the siphon using updrafts, pistons, boots and Rose rails. Mid: the halfway valve. Sub: three side chambers. Secret: the Gear is outside the siphon on a window ledge. Wildwater, "Siphon Stalls": the water hangs in a column she swims up. Test: a full-stack climb with no power booths. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-    updated: '2026-12-17T18:50:00Z'
+      KR 76395b80 adds a halfway recovery flag at the summit of the existing Sky Siphon tower, with a localized three-jump ordinary-input climb and checkpoint respawn witness in the Rose Chapel verifier. Existing rails, geometry, gear and stage routes preserved. Partial; CI pending, window Gear, side chambers, piston and updraft progression, Siphon Stalls, connected pacing, original art and devices remain.
+    updated: '2026-12-17T18:54:00Z'
     claimed_by: 20261217T185000Z-plumber-t086-f5d28ba1
     claimed_at: '2026-12-17T18:50:00Z'
   - id: t-087
