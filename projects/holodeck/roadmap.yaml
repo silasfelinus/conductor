@@ -1021,9 +1021,10 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-045]
+    depends_on: [t-045, t-079]
     note: >-
       Deliver walkable themed hall, cabinet attract art, actual existing playable arcade sessions with keyboard/touch/controller input, focus handling, pause/exit and existing score rules. Reuse /play/arcade and original cabinet registry; no duplicate leaderboard or static-only screens. Verify multiple actual cabinets with source score contracts and fallback.
+      Integrate the authored Arcade hall and cabinet presentation from t-079; actual game launch, input and score parity remain required.
 
   - id: t-048
     milestone: m9
@@ -1031,9 +1032,10 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-045]
+    depends_on: [t-045, t-080]
     note: >-
       Use /play/tarot and actual deck/spread state, daily draw, reshuffle, reversal settings, card art/meanings and native table pickup/inspect/place. Support private chart/horoscope surfaces without moving browser-local birth details into shared room state. Optional explicit share of selected reading only; preserve source behavior and test daily draw/reversal/privacy parity.
+      Integrate the authored private reading room and table presentation from t-080; real source deck and reading interactions remain required.
 
   - id: t-049
     milestone: m9
@@ -1051,9 +1053,10 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-045]
+    depends_on: [t-045, t-078]
     note: >-
       Priority first game room, /play/game-of-captains (stable game-of-captains). Red couch spacecraft, force bubble, crew seats, captain console, starfield and actual Classic/Expedition screen/table sessions. Demonstrate selecting/resuming voyage, crew/destination encounter and outfit action using real source rules and saves. Preserve private clues and local-vs-network mode limits. No forced motion or real-world wagering.
+      Integrate the authored Space Couch scene and fixture presentation from t-078; actual source-controlled voyage remains required.
 
   - id: t-051
     milestone: m9
@@ -1409,3 +1412,56 @@ tasks:
       Engineering slice of t-006, separated so private Admin acceptance does not block fixture-tested editor work.
 
       Full history: projects/holodeck/HISTORY.md#t-073
+
+  - id: t-078
+    milestone: m9
+    title: "Author Space Couch room and private voyage presentation fixtures"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-007, t-072]
+    note: >-
+      Priority independent engineering slice of t-050. Implement a distinct
+      authored red couch spacecraft scene with fixed seated camera, force
+      bubble, starfield, crew seats, captain console and encounter/upgrade
+      display stations using existing scene/manifestation contracts and
+      procedural placeholders pending authorized asset resolution. Test
+      spatial reach, collision, reduced-motion presentation and deterministic
+      display of synthetic confirmed public receipts, without game rules,
+      invented source contracts, secret clues, save handling or live launch.
+      Keep Classic and Expedition presentation distinct. t-050 retains
+      actual source sessions, saved modes, legal actions and playtest acceptance.
+
+  - id: t-079
+    milestone: m9
+    title: "Author Kind Arcade cabinet hall and presentation fixtures"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-007, t-072]
+    note: >-
+      Independent presentation slice of t-047. Author a walkable retro hall
+      with bounded reusable cabinet stations, readable signs, seated/standing
+      access, focus and selection fixtures, clear inactive/unsupported state
+      and comfortable navigation. Use synthetic cabinet descriptors only,
+      no production route registry, launch or scores. Test collision and
+      reach, keyboard/controller selection and source-unavailable presentation.
+      t-047 retains actual current authorized games, source input, save and
+      leaderboard parity and live acceptance.
+
+  - id: t-080
+    milestone: m9
+    title: "Author private Kind Tarot room and reading table fixtures"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-007, t-072]
+    note: >-
+      Independent presentation slice of t-048. Author a quiet private
+      reading room with seated accessible card table, inspection positions,
+      orientation and spread display, privacy-aware concealment and
+      reduced-motion interaction fixtures. Synthetic card descriptors only;
+      no real draw, RNG, astrology, user birth data, reading generation or
+      shared private projection. Test reach, focus, card orientation and
+      concealed-state reset. t-048 retains actual authorized decks, daily
+      draw, reversal, source readings and live acceptance.
