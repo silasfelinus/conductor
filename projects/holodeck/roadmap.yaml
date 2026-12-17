@@ -735,7 +735,7 @@ tasks:
     owner: worker
     claimed_by: 20261217T044200Z-holodeck-t036-77a21b9d
     claimed_at: '2026-12-17T04:42:00Z'
-    updated: '2026-12-17T04:45:00Z'
+    updated: '2026-12-17T04:46:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034, t-035]
@@ -747,6 +747,8 @@ tasks:
       Holodeck PR #85 merged 1d347c373c793722fff8c147dffdefb06e08ee98 at exact head a2710bb32e96214e3e4811530f2a424e2a69f825 after all three checks passed. Playable unranked timed Sprint landed; authoritative replay and leaderboard remain. No deployment. Return ready for remaining acceptance.
 
       Holodeck #89 head 69be6dd64ebbae0051e75064728d8f5255d63cab implements bounded ephemeral server-issued runs, current human identity and authorized room revision, monotonic timing/expiry, idempotent identical submissions, shared deterministic geometry and score replay, unit and HTTP authorization tests. Scoped six-file diff inspected; CI pending. Return ready after green merge for native/desktop receipt capture, durable personal bests and authorized opt-in rankings. Explicitly unranked; scripted rays possible, no deployment or physical evidence.
+
+      PR #89 bootstrap-tests initially failed on Node 24 strip-only TypeScript parameter property in SprintRuns. Replaced with explicit readonly clock field and constructor assignment at 344c48f5310f6a79dc4a1194b48d5bcb4cb85369. Fresh checks required; no green claim for this head. Return ready after merge for client receipts and persistence.
   - id: t-037
     milestone: m8
     title: "Deliver Beat Breaker rhythm workouts from authorized local songs"
@@ -853,7 +855,7 @@ tasks:
   - id: t-044
     milestone: m9
     title: "Audit active Kind Robots surfaces and map spatial destinations"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217-holodeck-universe-t044-f8c27d91
     claimed_at: '2026-12-17T04:44:09.936Z'
@@ -882,7 +884,9 @@ tasks:
       Kind Robots worker/holodeck-t044-universe-a83e02bc at 60d3bc2c9c19f9f798448c8be98fff9e0120f901 classifies eight inspected redirect-only Vue pages, exact retired child routes, removed wiki and hidden legacy surfaces, and private Deepheart authoring routes. Source tests verify target implementations and fail-closed changed parents; print remaining static review keys without live private data. Three-file diff inspected; CI pending. Actual authenticated inventory capture remains; return ready after merge.
 
       Kind Robots PR #7540 merged at c05457bacb27606f7f7736c7ada6f135fd36e047; final head 52cafbc72432f5d6632ec444fba68cfc5786aa52 passed seven workflows including contract tests and branch janitor. Source disposition diagnostics and verified redirect/retirement rules landed. Remaining explicit review rows and authorized live capture; no deployment or final acceptance claimed.
-    updated: '2026-12-17T04:44:09.936Z'
+
+      Kind Robots worker/holodeck-t044-universe-f8c27d91 at 9b92eb3ec3ab934a128f696aa88c098c3faa772e addresses all 50 review keys reported by merged PR #7540 contract run 49966483659 (175 paths, 10 patterns). Source pages and channel definitions inspected; exact hidden tab fallbacks, private account/authoring utilities, source redirects and legacy stubs classified with regression assertions. No public promotion, retired resurrection or live data capture. Three-file scoped diff verified; CI pending. Return ready after merge unless full authenticated acceptance can be demonstrated.
+    updated: '2026-12-17T04:46:10.035Z'
 
   - id: t-045
     milestone: m9
