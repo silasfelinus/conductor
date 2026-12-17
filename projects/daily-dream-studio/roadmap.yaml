@@ -334,11 +334,11 @@ tasks:
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: ddstudio-t020-sheet-dispatch-20261217-b7d31f9c
     claimed_at: '2026-12-17T02:03:00Z'
-    updated: '2026-12-17T02:03:00Z'
+    updated: '2026-12-17T02:25:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -352,6 +352,8 @@ tasks:
       Kind Robots commit ff67f5a740915ef25983abdd0b0f6ac504acd573 adds additive immutable preparation ledger with owner-keyed idempotency, frozen normalized plan, ordered source receipts and exact profile digests, snapshot integrity check, Family-only prepare/read/cancel, revision CAS and race-safe replay. No dispatch or second worker queue. Contract tests included; actual ingredient roll freezing, source portrait admission and orchestration/real output delivery remain. Schema-affecting additive migration; CI pending.
 
       KR #7516 merged 057e4ed50cdde7a9b1403473f863c27c32849347, clean head 121b28e5cf6fa5482a83186d83fb834889b55aed passed all fourteen workflows including four Contract Tests shards, schema parity and container build. Temporary regeneration workflow removed; generated Prisma client retained. Durable preparation ledger complete as scoped; actual frozen ingredients, authorized dispatch and delivery remain. No live deployment or schema execution verified. Return ready.
+
+      KR commit a947fe088372d41663189c3e3a660f66711eabe6 wires the first actual direct-source character-sheet execution path: owner-only advance endpoint, bounded five characters/twenty views, pin primary portrait bytes and prompt at first advance, revalidate prepared sources and profile, exact fresh compatible relay capability, atomically append a single ArtJob and immutable unit receipt with revision fence, dedicated frozen-graph claim validation, and reconcile verified completion into galleries via existing idempotent adapter. No second queue or schema migration. Unsupported ingredients/review/chained outputs fail closed; active cancellation, explicit failed-unit retry, UI advance controls and live real-render verification remain. Regression coverage added; CI pending. No production generation or mutation by this session.
   - id: t-021
     milestone: m2
     title: "Generate reusable 3D assets from characters, pitches and other resources"
