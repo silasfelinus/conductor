@@ -80,7 +80,7 @@ tasks:
   - id: t-002
     milestone: m1
     title: "Build designed private Holodeck Admin landing and room console"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T181400Z-holodeck-t002-63c8f21a
     claimed_at: '2026-12-17T18:14:00Z'
@@ -113,7 +113,9 @@ tasks:
       Kind Robots worker/holodeck-t002-universe-c1e6a93b at 7cd59f1c204ba93c9392d9a2dfde4be058142e58 adds a strict admin-JWT-only location catalog mode to the existing Dream list, restricted to active non-mature LOCATION records. No anonymous fallback, caller-controlled widening, or stale actor receipt; validate count and unique IDs before retaining drafts. Ordinary Dream browsing is unchanged. Five-file scoped diff and regression cases inspected; CI pending. Actual authenticated and rendered acceptance remain unverified; return ready after green merge.
 
       Kind Robots PR #7558 merged at 2be6703132b7045f7e9b81589062fb94a3564eab; final head 88083264331d002b9a465442ea35e0ce1955caf1 passed eleven implementation workflows and branch janitor (50020130267). Strict authenticated location catalog delivered. Actual authorized art delivery, Project presentation and rendered QA remain; no live deployment or acceptance claimed.
-    updated: '2026-12-17T18:14:00Z'
+
+      Kind Robots worker/holodeck-t002-browser-63c8f21a at 10aef1cd5b9d97d93eefd644d14793dbfdbab7ea adds a read-only authenticated Playwright acceptance script for three viewport sizes, art and Project receipts, unsaved draft retention, disabled writes, and inventory capture. No live authenticated execution yet. Return ready after green merge.
+    updated: '2026-12-17T18:17:00Z'
   - id: t-003
     milestone: m1
     title: "Prototype XR and flat client; settle engine and transport"
@@ -242,8 +244,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: claimed
-    updated: '2026-12-17T18:19:00Z'
+    status: review
+    updated: '2026-12-17T18:24:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -282,6 +284,8 @@ tasks:
       Holodeck worker/holodeck-t010-follow-87a4c3e9 at ca8539bd79c7161ef2e46b8fde7a1692b1d9591a adds explicit Follow me, resampling only local player position after authorized steps with minimum two-metre personal space, scale-aware proxy separation and eight-step cap. Existing stop, cancellation and authorization path reused. Added deterministic moving-target/separation tests and browser viewer-denial coverage. Seven-file scope verified; CI pending. Partial t-010: real rigs, skeletal animation, native toolkit follow, addressed interactions and speech remain. No deployment.
 
       Holodeck PR #126 merged 45183cad6cbfd3ae8102a340e2a8ba7f4e1d1f2e at head ca8539bd79c7161ef2e46b8fde7a1692b1d9591a after all three checks passed, workflow 50046152892. Explicit bounded local player follow landed. Partial t-010; native immersive activation, actual rigs, animation and addressed interaction remain. No deployment.
+
+      Holodeck worker/holodeck-t010-tablet-6b7a4e21 at 143e25e45bf8ed6f81ee99984ea003944cc7b358 adds native Objects-page Walk, Follow and Stop, shared flat action callbacks, live availability and cancellation across revision and object selection. Five-file scoped compare verified; added hit-boundary and enabled/disabled tests; CI pending. Partial t-010: actual rigs, animation, addressed interactions and speech remain. No physical controller evidence or deployment.
     owner: worker
     claimed_by: 20261217T181900Z-holodeck-t010-tablet-6b7a4e21
     claimed_at: '2026-12-17T18:19:00Z'
@@ -657,7 +661,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: holodeck-t027-codecs-2df79c41
     claimed_at: '2026-12-17T18:13:36.452Z'
@@ -722,7 +726,9 @@ tasks:
       Holodeck worker/holodeck-t027-preferences-b384c912 at 02b71e346523ea9e627bcaeb19ce5252b3a9f5f1 adds authenticated private account volume/mute/shuffle/repeat settings with CAS, automatic read on connect, explicit save/load, local fallback, stale response and disconnect guards. Six-file scope and synthetic store isolation/validation tests inspected, CI pending. Return ready after merge for native headset settings actions, codec fallback, spatial ambience and physical verification. No live data or deployment.
 
       Holodeck #125 squash merged 129fd8ee763352a3493329b82ddef14f53ee039f from exact head d630af80184ac7a9249c013768c0e202cad3fa5e after all three checks passed. Account preferences, native tablet settings and synthetic HTTPS browser round-trip landed. Return ready for codec fallback, room ambience and ducking. Physical verification remains outstanding; no deployment.
-    updated: '2026-12-17T18:13:36.452Z'
+
+      Holodeck worker/holodeck-t027-codecs-2df79c41 at b02b9f98fd07774b29989346c1e2e11bed5519d4 adds explicit private codec fallback via operator-configured existing FFmpeg, fixed MP3 output, bounded source/output, deadline and concurrency, no network or paths, original authorization and revision checks on grant use. Desktop/XR explicit retry controls and synthetic grant/range/revocation/capacity tests added. CI pending; real FFmpeg, live library, Quest and deployment unverified. Return ready after green merge for spatial ambience/ducking and physical verification.
+    updated: '2026-12-17T18:16:18.520Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"

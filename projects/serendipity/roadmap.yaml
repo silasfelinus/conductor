@@ -636,10 +636,7 @@ tasks:
 - id: t-033
   milestone: m10
   title: Shared Holodeck media catalog and authorized assistant search
-  status: review
-  owner: worker
-  claimed_by: 20261217T090010Z-media-bridge-38c5e2b1
-  claimed_at: '2026-12-17T09:00:10Z'
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -662,7 +659,7 @@ tasks:
     audit the merged catalog connection before writing any new index. Close on read-only
     fixture-backed search for allowed roots and at least one denied root/item per
     supported route; no real personal-folder scan implied.
-  updated: '2026-12-17T09:03:10Z'
+  updated: '2026-12-17T18:16:00Z'
   note: |-
     Partial shared media discovery on kind_robots worker/serendipity-t033-shared-media-c97e at 31ebbc45728f5f507398c63bf04ac7f331cf7504. Explicit typed find media/music/video/images commands and bounded Media panel consume existing Holodeck /media/libraries and /items contract using human JWT to operator-configured HTTPS origin (default disabled). Validate actor/library/kind/revision/opaque IDs, clear stale private results on scope change, no second crawler, raw paths, playback or actual live scan. Added synthetic receipt and intent regression assertions. CI, actual private host provisioning, folder/metadata search, native/leased voice intent, additional formats and playback remain. Return to ready after green merge.
 
@@ -677,6 +674,8 @@ tasks:
     Kind Robots PR #7552 merged 471ffbe2d8d1816167e452ea79bff0f0e41db152 at final head b8094910e9a10883111551facc32b279467cf7c7; all contract shards, aggregate contracts, TypeScript, canonical route, formatting, layout, verify and security checks passed (autofix skipped on formatted head). Shared authorized album/artist navigation on main. Folder traversal, leased voice intent, maturity, further formats and real provisioning remain; playback t-034. No live media or deployment verified.
 
     Kind Robots worker/serendipity-t033-folders-38c5e2b1 at 7b26bf9015a3b68ae30532d48902ced0d7fb54dd adds private Media-tab folder descent/up, root and child pages, direct file listing and scoped search via existing Holodeck catalog with pinned revision, strict parent and continuation validation. Scoped five-file diff inspected, synthetic parser assertions authored; CI pending. Leased voice intent, maturity, provisioning and further formats remain; playback t-034. Return ready after green merge. No live media access or deployment.
+
+    kind_robots #7560 squash merged 74f14c22effa9a175028bf012161f6f7cbf1b48d at exact head b7200fc4fb8ac96493aeb202a2dabf055566dae6; all substantive latest checks completed successfully and autofix was skipped. Reviewed five-file scoped folder navigation, direct files, revision-pinned opaque receipts and parser contract tests. Return ready for remaining discovery scope. No visual acceptance, live library scan or deployment verified.
 - id: t-034
   milestone: m10
   title: Companion media playback and private viewing tools
@@ -994,11 +993,11 @@ tasks:
 - id: t-052
   milestone: m16
   title: Benchmark local real-time lip sync and avatar animation
-  status: claimed
+  status: review
   owner: worker
   claimed_by: 20261217T1815Z-serendipity-t052-viseme-51d8a0
   claimed_at: '2026-12-17T18:14:56.442Z'
-  updated: '2026-12-17T18:14:56.442Z'
+  updated: '2026-12-17T18:16:27.387Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1027,6 +1026,8 @@ tasks:
     Conductor worker/serendipity-t052-timing-f6152a9c at eb713be421c781f208ecf200caa5dbe310dac724 adds offline cold/warm avatar timing receipt analysis with minimum 5 cold/20 warm turns, first audible/frame p50/p95, worst per-turn sustained fps, pooled absolute A/V skew and peak VRAM. Four local unittest cases passed; exact committed source/test blob hashes match tested files. Synthetic data never counts as host timing evidence, and no receipt can mark commissioning verified. Host label provenance, actual timing collection, frame jitter, GPU release, installed engine inventory, identity and quality verification remain. Partial scope; return ready after merge.
 
     Conductor #9011 merged 99028e5b4aad755182c2aff71537ea3b8791c8ef at head eb713be421c781f208ecf200caa5dbe310dac724; all four workflows and 21 checks passed. Offline timing analyzer is on main. Real host capture, installed engine inventory, quality and GPU lease verification remain. Return ready.
+
+    Kind Robots worker/serendipity-t052-viseme-51d8a0 at eb9518c5483c5201dce602dff3ad796f4b71467d adds deterministic eight-pose ARPAbet viseme mapping, bounded ordered timing cues, neutral gaps/unknowns, adjacent pose coalescing and audio-clock lookup with immediate neutral on interruption. Sixteen isolated assertions passed using Node 22 on exact committed source blob b7fe476468af0d1e7a9c6280f691b421f9d384dc; same assertions integrated into route contract. No phoneme timing provider, character mouth artwork or live playback claimed. Actual engine inventory and benchmark remain. Partial; return ready after green merge.
 - id: t-053
   milestone: m16
   title: Build reusable animated character motion and viseme packs
