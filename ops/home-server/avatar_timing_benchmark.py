@@ -5,6 +5,9 @@ import math
 import statistics
 from pathlib import Path
 
+MIN_CAPTURE_MS = 1000
+MAX_FRAME_GAP_MS = 100
+
 
 def number(value, label):
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -51,8 +54,10 @@ def summarize(receipt):
             skew.append(abs(position - target))
         if times[0] < audio:
             raise ValueError("first synchronized frame precedes audible audio")
-        fps = (len(times) - 1) * 1000 / (times[-1] - times[0])
-        groups[mode].append((audio, times[0], fps, skew, number(turn.get("peakVramMiB"), "peakVramMiB")))
+        duration = times[-1] - times[0]
+        gaps = [right - left for left, right in zip(times, times[1:])]
+        fps = (len(times) - 1) * 1000 / duration
+        groups[mode].append((audio, times[0], fps, skew, number(turn.get("peakVramMiB"), "peakVramMiB"), duration, max(gaps), percentile(gaps, .95)))
     metrics = {}
     for mode, rows in groups.items():
         if not rows:
@@ -68,12 +73,17 @@ def summarize(receipt):
             "absoluteSkewP50Ms": statistics.median(all_skew),
             "absoluteSkewP95Ms": percentile(all_skew, .95),
             "peakVramMiB": max(row[4] for row in rows),
+            "minimumCaptureMs": min(row[5] for row in rows),
+            "maximumFrameGapMs": max(row[6] for row in rows),
+            "worstTurnFrameGapP95Ms": max(row[7] for row in rows),
         }
     complete = len(groups["cold"]) >= 5 and len(groups["warm"]) >= 20
     timing_targets_met = complete and all(
         row["firstAudioP95Ms"] < 3000
         and row["firstFrameP95Ms"] < 3000
         and row["minimumFps"] >= 24
+        and row["minimumCaptureMs"] >= MIN_CAPTURE_MS
+        and row["maximumFrameGapMs"] <= MAX_FRAME_GAP_MS
         and row["absoluteSkewP50Ms"] <= 100
         and row["absoluteSkewP95Ms"] <= 200
         for row in metrics.values()

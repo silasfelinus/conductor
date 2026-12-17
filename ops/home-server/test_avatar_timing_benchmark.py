@@ -45,6 +45,26 @@ class TimingTests(unittest.TestCase):
                 frame["mouthPositionMs"] += 300
         self.assertFalse(summarize(value)["timingTargetsMet"])
 
+    def test_short_burst_cannot_pass(self):
+        value = fixture()
+        value["turns"][0]["frames"] = value["turns"][0]["frames"][:2]
+        result = summarize(value)
+        self.assertEqual(result["metrics"]["cold"]["minimumFps"], 25)
+        self.assertEqual(result["metrics"]["cold"]["minimumCaptureMs"], 40)
+        self.assertFalse(result["timingTargetsMet"])
+
+    def test_stall_cannot_hide_in_high_average_fps(self):
+        value = fixture()
+        frames = value["turns"][0]["frames"]
+        for i, frame in enumerate(frames):
+            shown = 1000 + i * 32 + (200 if i >= 13 else 0)
+            frame.update(shownMs=shown, audioPositionMs=shown - 900,
+                         mouthPositionMs=shown - 890)
+        result = summarize(value)
+        self.assertEqual(result["metrics"]["cold"]["minimumFps"], 25)
+        self.assertEqual(result["metrics"]["cold"]["maximumFrameGapMs"], 232)
+        self.assertFalse(result["timingTargetsMet"])
+
     def test_bad_receipts(self):
         value = fixture()
         for key, replacement in [("firstAudioMs", float("nan")), ("peakVramMiB", True), ("id", "1")]:
