@@ -532,7 +532,7 @@ tasks:
   - id: t-025
     milestone: m1
     title: "Integrate and validate Eidoverse as a replaceable world runtime"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
@@ -548,10 +548,9 @@ tasks:
       Holodeck PR #74 merged 23e61639e8da959eefa55971ae8668c1ca3d979f at exact head a9499a6019e677010ebe2c52bcc4354463422ada after all three checks passed (CI 49931557566). Signed-head message verification and private scoped admission landed; full chain reader, federation, durable checkpoints, translation and runtime/Quest proof remain. No activation or deployment.
 
       Holodeck worker/holodeck-t025-journal-39a7b5c1 at 25ac21588bd62f7fe3ae1080279f1b34d8d3090a makes explicit checkpoint storage mandatory for the inactive Eidoverse session boundary. Local append-only room/world/key-bound journal with exclusive publication rejects stale concurrent updates, forks, rollback, corrupt history and changed binding across process recreation; no credentials stored. Three additional tests and existing boundary tests adapted; scoped four-file diff verified, CI pending. Full chain provider, federation, transport, power-loss durability, safe compaction and physical validation remain. No activation or deployment. Return ready after green merge.
-    owner: worker
-    claimed_by: 20261217T002843Z-holodeck-t025-journal-39a7b5c1
-    claimed_at: '2026-12-17T00:28:43Z'
-    updated: '2026-12-17T00:32:44Z'
+
+      Holodeck PR #80 merged 26b7e180e05fcb95961c3e1a120948d54f7bb413 at exact head 25ac21588bd62f7fe3ae1080279f1b34d8d3090a after all three checks passed. Durable local checkpoint journal landed. Full chain verification, federation, safe compaction, external rollback protection and runtime acceptance remain. No activation or deployment.
+    updated: '2026-12-17T01:37:42Z'
   - id: t-026
     milestone: m7
     title: "Define private media library catalog and authenticated read-only source adapter"
