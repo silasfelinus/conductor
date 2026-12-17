@@ -13,8 +13,51 @@ on:
       - "STATUS.md"
       - "workspace.html"
 
+# Cancel superseded PR runs instead of consuming runners for obsolete commits.
+concurrency:
+  group: worker-pr-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
+  scope:
+    name: Select affected contracts
+    runs-on: ubuntu-latest
+    outputs:
+      art: ${{ steps.paths.outputs.art }}
+      ruler: ${{ steps.paths.outputs.ruler }}
+      dream: ${{ steps.paths.outputs.dream }}
+      memory: ${{ steps.paths.outputs.memory }}
+      worker: ${{ steps.paths.outputs.worker }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: paths
+        shell: bash
+        run: |
+          # Use the PR merge commit's first parent; retain both sides of renames.
+          # On missing history, fail closed and run every specialist contract.
+          if ! git diff --name-only --no-renames HEAD^1 HEAD > /tmp/ci-paths; then
+            for key in art ruler dream memory worker; do
+              echo "$key=true" >> "$GITHUB_OUTPUT"
+            done
+            exit 0
+          fi
+          select_scope() {
+            local key="$1" pattern="$2"
+            if grep -Eq "$pattern|^\.github/workflows/ci\.yml$" /tmp/ci-paths; then
+              echo "$key=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "$key=false" >> "$GITHUB_OUTPUT"
+            fi
+          }
+          select_scope art '^projects/.*\.yaml$|^scripts/.*(art|render|enqueue).*\.py$|^ops/|^tests/.*art'
+          select_scope ruler '^projects/ruler-hooked/|^projects/art-prompts\.yaml$|^scripts/check_ruler_hooked|^tests/.*ruler_hooked'
+          select_scope dream '^projects/(dream-cycle|coloring-book)/|^specs/dream\.md$|^scripts/(check_scheduler_drift|check_dream_outlines|daily_dream_)|^tests/.*(dream|scheduler)'
+          select_scope memory '^projects/memory-dungeon/roadmap\.yaml$|^scripts/check_memory_dungeon_acceptance\.py$|^tests/.*memory_dungeon'
+          select_scope worker '^scripts/|^tests/|^requirements'
   validate-yaml:
+    needs: scope
     name: Validate roadmap YAML
     runs-on: ubuntu-latest
     steps:
@@ -59,9 +102,11 @@ jobs:
         run: python scripts/check_roadmap_status_rollback.py --base HEAD^1
 
       - name: Enforce Memory Dungeon done-task acceptance
+        if: needs.scope.outputs.memory == 'true'
         run: python scripts/check_memory_dungeon_acceptance.py
 
       - name: Prove incomplete Memory Dungeon close-outs fail validation
+        if: needs.scope.outputs.memory == 'true'
         run: |
           python - <<'PY'
           import pathlib
@@ -127,6 +172,8 @@ jobs:
             --base "origin/${{ github.base_ref }}" --head HEAD --github-annotations
 
   live-art-preflight:
+    needs: scope
+    if: needs.scope.outputs.art == 'true'
     name: Authoritative art prompt preflight
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -187,6 +234,8 @@ jobs:
           echo "OK: all scripts/*.py pass syntax check"
 
   worker-status-dry-run-smoke:
+    needs: scope
+    if: needs.scope.outputs.worker == 'true'
     name: Worker status dry-run smoke
     runs-on: ubuntu-latest
     steps:
@@ -240,6 +289,8 @@ jobs:
         run: pytest -m "not art_parity" tests/ --durations=10
 
   dream-cycle-guards:
+    needs: scope
+    if: needs.scope.outputs.dream == 'true'
     name: Dream-cycle backlog guards
     runs-on: ubuntu-latest
     steps:
@@ -259,6 +310,8 @@ jobs:
         run: python scripts/check_dream_outlines.py
 
   ruler-hooked-doc-guards:
+    needs: scope
+    if: needs.scope.outputs.ruler == 'true'
     name: Ruler-hooked docs & art-prompts guards
     runs-on: ubuntu-latest
     steps:
