@@ -627,7 +627,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: holodeck-t027-xr-playlists-6e2b89f1
     claimed_at: '2026-12-17T10:08:00Z'
@@ -676,7 +676,9 @@ tasks:
       Holodeck worker/holodeck-t027-playlist-ui-4d8b71e3 at 7acb22fc8b642691f692402b5ff99257e3039600 connects private named playlists to the flat/touch player, with authorized labels, explicit save/replace/load, revision conflicts, disconnect cleanup and no autoplay; blocks writes when hidden references would be lost. Synthetic HTTPS browser smoke expanded; CI pending. Return ready after green merge. XR playlist controls, other formats, native search, shared ambience and physical verification remain. No live media access or deployment.
 
       Holodeck PR #105 merged 19e68373e42d764dca0bad3d620a3daf7f5181c3 at exact head 73573113cf40844c0f57f8a6f98ff09b93e1100a after all three checks passed, including synthetic HTTPS playlist save/load and playback. Flat/touch private playlist controls on main. XR controls, native search, remaining formats, ambient audio and physical verification remain. No deployment or live library access.
-    updated: '2026-12-17T10:08:00Z'
+
+      Holodeck worker/holodeck-t027-xr-playlists-6e2b89f1 at e9ccbe11638f87af9e125fdf13dd575482e07bc7 reuses the private tablet keyboard for music search and playlist naming, adds explicit refresh/cycle/load/replace/save, and retains existing authorization, CAS, no-autoplay and disconnect cleanup. Five-file scope and hit-region/keyboard bounds tests inspected; CI pending. Return ready after merge for additional formats, global preferences, codec fallback, spatial ambience and physical verification. No deployment or live media access.
+    updated: '2026-12-17T10:10:00Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
