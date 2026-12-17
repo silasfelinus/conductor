@@ -44,3 +44,16 @@ pilot and checks for the expected server delivery receipt on DONE. No token,
 raw server body or private path is printed. This does not enable flags, restart
 services, approve the catalog or prove a physical playtest. The CLI uses the
 current Kind Robots HTTPS origin; no redirect forwarding.
+
+## Real host evidence (2026-12-17)
+
+Ferngrotto validated all eleven mv-turbo node schemas individually after the
+full registry timed out. Update Holodeck to include #130 before running this
+preflight; it shares the executor's bounded targeted schema loader. The
+interactive Windows session passed exclusive write, hard-link publication,
+readback and cleanup twice at Alexandria's Tailscale SMB share. Canonical
+storage is kindrobots/3d-assets, distinct from the mature-content directory.
+The operator added a read-only /app/3d-assets bind to KindRobots and confirmed
+the delivery-root variable and all twelve original kit model paths as the
+container node user. This is real candidate delivery, not inference or catalog
+approval. Relay service identity, actual byte readback and live pilot remain.
