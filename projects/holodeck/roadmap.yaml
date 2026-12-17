@@ -245,8 +245,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: claimed
-    updated: '2026-12-17T20:23:00Z'
+    status: ready
+    updated: '2026-12-17T20:35:46Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -293,9 +293,10 @@ tasks:
       Holodeck worker/holodeck-t010-motion-preview-aad712c9 at 422c9b01709feca14c5f5509036a822f4b9c465e separates authoritative pick/collision capsule from local visual children and eases eligible consecutive small revision movement over 220ms, snaps on discontinuity, replacement or excessive lag; no prediction or network changes. Four-file scoped compare verified. Added deterministic eligibility, interruption and timing tests; CI pending. Partial t-010: actual rigs, skeletal animation and addressed conversation remain. No physical device evidence or deployment.
 
       PR #137 merged 5bc0f224308fdc467908d393031094f347d3ca14 at 422c9b01709feca14c5f5509036a822f4b9c465e. All three checks passed, workflow 50134568744. Bounded visual movement presentation landed. Partial t-010: actual rigs, skeletal motion and addressed interaction remain. No physical device evidence or deployment.
-    owner: worker
-    claimed_by: 20261217T202300Z-holodeck-t010-character-labels-f8c63a92
-    claimed_at: '2026-12-17T20:23:00Z'
+
+      Holodeck worker/holodeck-t010-character-labels-f8c63a92 at b63b25435d019bcc1e17fd2ceaf5c9e9f2fbc2f4 resolves selected NPC name through authorized Kind Robots by-ID API using current room-derived character identity and revision; active/general only, no biography or voice data, late replies discarded on selection/revision/session change. Six-file scoped compare verified, added synthetic HTTP authorization/revocation tests; CI pending. Partial t-010. Actual rigs, asset catalog and addressed conversation remain; no production mutation or deployment.
+
+      PR #148 merged ead30c0f9247f3cbb09c9473369527e043b372d3 at 46b5ba2bf8618016a25c72f0061de2b2ca6f38ff. All three checks passed, workflow 50150060523. Authorized character labels on desktop and native tablet landed. Partial t-010: actual rigs, asset delivery and addressed conversation remain. No production mutation or deployment.
 
   - id: t-011
     milestone: m3
@@ -417,8 +418,8 @@ tasks:
     title: "Extend existing ArtJob queue and relay for 3D output"
     status: review
     owner: worker
-    claimed_by: 20261217T193600Z-holodeck-t013-mesh-card-8ac7f3
-    claimed_at: '2026-12-17T19:36:00Z'
+    claimed_by: 20261217T202600Z-holodeck-t013-incident-9d7f2b
+    claimed_at: '2026-12-17T20:29:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -502,7 +503,9 @@ tasks:
       Conductor #9024 merged caed50db83489794d2d8cf63c09269310145c12b from exact head 2340e3ce1bd172e1ebdf643007adeeb1cb79e6d2; all 21 latest-head checks completed successfully. Operator verified actual Nexus Lounge SHA-256 readback as container node user, matching 8d8680a68b654808e97759888aecac23e6d58f8340de1f70303735c29efec14d. Desktop LAN and Z drive work; SSH session discrepancy isolated; desktop authenticated Tailscale SMB and passed all storage checks. Host preflight true (Blender 5.2.5, mv-turbo 11 nodes, no reservation). Existing kr-relay restarted and reported mesh recovery enabled; fresh admission enabled at 11:26:25 PST, shared GPU scheduler active; PM2 save succeeded. Server flags both true. Operator submitted stable pilot request holodeck:pilot:mushroom-throne:v1; ArtJob 84083 PENDING, deduplicated false. Actual claim, prompt, validation and DONE receipt not yet observed. Inspect exact pilot status, do not duplicate or clear reservation; historical system_stats timeouts and intermittent HTTP 502 remain possible blockers. Return ready for live outcome reconciliation.
 
       Owner screenshot confirms ArtJob 84083 RUNNING attempt 1. Kind Robots branch worker/holodeck-t013-mesh-card-8ac7f3 at 7291e827 adds typed mesh request details, claim versus verified receipt state, reference ID, Hunyuan profile, seed, GLB size/hash after matching DONE receipt, and removes inappropriate text prompt and image output/editor affordances for mesh jobs. No new route or database mutation; no invented per-stage progress. Regression assertions cover running, verified delivery, wrong attempt, non-DONE and ordinary image. CI and visual verification pending. Return ready after merge for live pilot and more granular stage reporting.
-    updated: '2026-12-17T19:39:00Z'
+
+      Owner-authorized incident takeover. Holodeck worker/holodeck-t013-nested-reference-9d7f2b at 98c54765 checks exact attempt-scoped content-addressed nested image through ComfyUI before bypassing only the LoadImage dropdown, with regression for mismatched bytes and at-most-once replay. Conductor worker/holodeck-t013-relay-backoff-9d7f2b at d29bf3fd catches Node errors, reports allowlisted categories and native exit status, and backs off failed same-attempt recovery without clearing its reservation. CI pending. No host restart, production writes or live generation; return ready after both merges for actual pilot confirmation.
+    updated: '2026-12-17T20:34:00Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
@@ -640,7 +643,7 @@ tasks:
   - id: t-025
     milestone: m1
     title: "Integrate and validate Eidoverse as a replaceable world runtime"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
@@ -664,10 +667,9 @@ tasks:
       Holodeck PR #127 merged 0bb1c40e04efc45cc8d4fe26e2580194bc575b99 at exact head 15bbe65180a6eb74c80f9023ccc8eb02b03f74e1 after all three checks passed. Strict log JSON parsing landed. Envelope, JCS chain, strict signatures and runtime integration remain. No deployment.
 
       Holodeck worker/holodeck-t025-jcs-6a2bd17e at 0f6672d61eed2bca355bdbe627b589a4e3204c49 independently implements canonical strict JSON, salted set/batch and body commitments, exact redacted stubs and candidate SHA-256 chain links from pinned CC0 spec. Unknown kinds, reserved governance and ambiguous unsalted bodies fail closed. Four regression tests, three-file scope inspected, CI pending. Envelope, genesis, signatures, redaction authority, fold and transport remain. No activation or deployment. Return ready after green merge.
-    updated: '2026-12-17T20:04:00Z'
-    owner: worker
-    claimed_by: 20261217T200000Z-holodeck-t025-jcs-6a2bd17e
-    claimed_at: '2026-12-17T20:00:00Z'
+
+      Holodeck PR #145 merged af7b1c8415fc1800f32556257b4a6b460f5ef1b1 at exact head 0f6672d61eed2bca355bdbe627b589a4e3204c49 after all three checks passed. Canonical commitment and candidate chain hash primitives landed. Full envelope, genesis, strict signature, redaction authority and transport remain. No deployment.
+    updated: '2026-12-17T20:21:00Z'
   - id: t-026
     milestone: m7
     title: "Define private media library catalog and authenticated read-only source adapter"
@@ -715,8 +717,8 @@ tasks:
     title: "Deliver flat cinema screens and image-gallery viewings"
     status: review
     owner: worker
-    claimed_by: holodeck-t029-cinema-b54a63de
-    claimed_at: '2026-12-17T20:00:00.205Z'
+    claimed_by: holodeck-t029-private-a61ce832
+    claimed_at: '2026-12-17T20:35:50.566Z'
     passes: 0
     stakes: reversible
     depends_on: [t-027, t-028]
@@ -724,7 +726,11 @@ tasks:
       Authorized audio/video/photo library browser and room media surfaces; cinema screen, image slideshow/gallery with next/previous, fit/zoom and interval; shared and independent viewing, subtitles when available, responsive full-screen and VR-readable controls. Use HTTP range or bounded local compatible streaming, no raw path or arbitrary URL, no active HTML/SVG execution. Probe formats and prioritize direct play, with opt-in local transcoding fallback respecting CPU/GPU coexistence.
 
       worker/holodeck-t029-cinema-b54a63de at e005fba154aa0dc81dea3cc531baf689012132af adds opt-in authorized in-room screen using the existing media element, bounded 1024x576 texture at 24 fps, room-relative placement, contain/cover, zoom, fullscreen and headset controls, texture clear on leave, synthetic layout and browser tests. CI pending. Return ready after merge for independent viewing, slideshow and captions, video fallback. No production changes or personal media access.
-    updated: '2026-12-17T20:02:54.538Z'
+
+      #143 merged eb676118c7c834e54f01de686754d321277da9c3 from corrected d34492abbb7586c99ab86ffc5ff8f4f68e3a3cb8, all three checks completed success. Authorized in-room cinema and local fit/zoom/fullscreen/tablet controls on main. Remaining independent viewing, photo sequencing, subtitles and video fallback. No live media or deployment.
+
+      worker/holodeck-t029-private-a61ce832 at 7d34328134ff8ad45a8b65c15025f195b15fde24 adds independent photo/video browsing and explicit private playback grants for connected authorized users including non-hosts, local play/pause/seek and cinema, no room media commands or autoplay, mutual exclusion with shared sessions, stale-grant cleanup and existing renew/revoke. Desktop/XR controls and two-client isolation regression added. CI pending; return ready after merge for photo slideshow, captions and video fallback. No live media access or deployment.
+    updated: '2026-12-17T20:38:57.898Z'
   - id: t-030
     milestone: m7
     title: "Implement immersive 180/360 and stereoscopic VR video playback"
@@ -746,15 +752,17 @@ tasks:
   - id: t-032
     milestone: m7
     title: "Build the Endless Gallery randomized walkable art room"
-    status: claimed
-    owner: worker
-    claimed_by: holodeck-t032-gallery-3d5e9c7a
-    claimed_at: '2026-12-17T20:22:18.718Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-028, t-007]
-    note: >-
+    note: |-
       Dedicated walkable gallery room with saved authorized foldersets (one or multiple image folders, optional recursive scope), shuffle-bag image selection without repeats until exhaustion, seeded randomized arrangement and rolling wings that appear ahead and recycle safely behind visitors. Each frame has fixed or independently randomized dwell time between configurable minimum and maximum, default proposed 30–120 seconds, manual hold/pin, pause, next, reshuffle and optional static mode. Support aspect-ratio-aware frames and gentle crossfades without cropping by default, optional captions, per-room shared authoritative image IDs and switch deadlines, late join/reconnect, deterministic seeded tests and private session option. Revalidate permissions on every selection/stream; do not leak paths, hidden files, private/mature images or unauthorized recipients. Limit prefetched textures, decode resolution, active wings and memory; retain occupied wings and avoid forced movement, test desktop/mobile and Quest emulator with synthetic fixtures, empty/small foldersets and revocation. No new media server, live scan or deployment implied.
+
+      worker/holodeck-t032-gallery-3d5e9c7a at 90ef4aac1f8049a7fa19b7cc22e4f163a0d4e744 adds deterministic bounded gallery shuffle bag, independent deadlines, pin/pause/manual next/reshuffle/static mode, revocation refresh, and authorized recursive folderset catalog adapter with page/image caps and revision pinning. Four-file scoped diff and synthetic tests. CI pending; return ready after merge for persistence, authoritative room protocol, rolling wing rendering, playback grant lifecycle and VR controls. No live media or deployment.
+
+      #147 merged b7f3c5bd72d92abc9c9f4227172a3d961825d6df from 90ef4aac1f8049a7fa19b7cc22e4f163a0d4e744 after all three checks completed success. Gallery timeline and authorized selection core on main. Remaining persistence, room protocol, rendering and controls. No live media or deployment.
+    updated: '2026-12-17T20:35:50.566Z'
 
   - id: t-033
     milestone: m7
@@ -824,8 +832,8 @@ tasks:
   - id: t-037
     milestone: m8
     title: "Deliver Beat Breaker rhythm workouts from authorized local songs"
-    status: review
-    updated: '2026-12-17T20:09:00Z'
+    status: ready
+    updated: '2026-12-17T20:30:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034, t-026, t-027]
@@ -837,23 +845,22 @@ tasks:
       Holodeck PR #141 merged 59772f86dd4c089bcd2c658b9106c6df4e4ecafa at exact head 0757042b46cac826abede0215306ead67891b855 after client-build, bootstrap-tests and GitGuardian passed. Bounded PCM beat analysis, manual correction and deterministic charts landed. Authorized decode/cache, richer analysis, scoring and playback remain. No deployment or physical test.
 
       Holodeck worker/holodeck-t037-wav-a8f91d6c at 2286dcf9cb610e61fe126197144f25a93d8a47d4 adds bounded PCM16 RIFF/WAVE decoding for already-authorized bytes and reuses existing analyzer; mono/stereo, malformed headers, duration and synthetic pulse fixtures. No live access, compressed decode, revision cache, playback or physical verification. Partial t-037, return ready after green merge.
-    owner: worker
-    claimed_by: 20261217T2006Z-holodeck-t037-a8f91d6c
-    claimed_at: '2026-12-17T20:06:00Z'
+
+      Holodeck PR #146 merged ed27cb3ae8548f21025b67ac8d72b89394ec34d4 at exact head 2286dcf9cb610e61fe126197144f25a93d8a47d4 after bootstrap-tests, client-build and GitGuardian all passed. Bounded PCM WAV decode and synthetic tests landed. Authorized fetch/cache, compressed decode and gameplay integration remain; no deployment or physical test.
   - id: t-038
     milestone: m8
     title: "Verify Cube World workout playtest readiness and performance"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-035, t-036, t-037]
+    depends_on: [t-035, t-036, t-037, t-075]
     note: >-
       Private playtest candidate with all three modes, timed workout/session summary (duration, hits, accuracy, streaks and optional rest, not medical or calorie claims), adjustable accessibility and effects, fast pause/exit, standing/seated reach calibration and clear-space instructions. Test seeded simulations, hit detection, replay and leaderboard abuse resistance, music authorization/revocation, timing/offset, low-confidence beat detection, desktop/mobile and XR emulator, bounded resource use alongside Holodeck voice and media. Record real Quest 2 controller, comfort, frame-time and host music evidence gaps; no invented physical test, no medical claims or human verdict task, no public deployment.
 
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -891,7 +898,10 @@ tasks:
       Holodeck worker/holodeck-t039-resource-picker-bd81a6c2 at 8848a5c1491c563071b3e1014f2ca223415e4163 adds bounded metadata-only public safe active art collection discovery through existing KR authority, scoped authenticated room endpoint with revision/ACL recheck, unit and HTTP integration tests. Six-file scope inspected; CI pending. No bytes, private or mature records, mesh catalog grant, placement, flat/XR picker or deployment. Return ready after green merge.
 
       Holodeck PR #142 merged a9787090f88a2f299af8085248a6b68c77d31b1e at exact head 8848a5c1491c563071b3e1014f2ca223415e4163 after all three checks passed. Authorized bounded artwork collection metadata discovery landed. Flat/XR picker and actual image/mesh delivery remain. No deployment.
-    updated: '2026-12-17T20:11:00Z'
+    updated: '2026-12-17T20:22:00Z'
+    owner: worker
+    claimed_by: 20261217T202200Z-holodeck-t039-flat-picker-98e74d2c
+    claimed_at: '2026-12-17T20:22:00Z'
 
   - id: t-040
     milestone: m7
@@ -919,7 +929,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-039, t-034, t-035, t-037]
+    depends_on: [t-039, t-034, t-035, t-037, t-076, t-077]
     note: >-
       Equip existing Cube World energy blaster and rhythm tools through the common handheld registry. Add an unranked playful rapid-fire toy launcher firing colorful bouncing superballs, plus a separate mode where glowing avatar hands launch stylized magic fireballs at resettable targets using Quest 2 controller gestures/buttons. Original procedural assets and target practice, optional scores, bounded projectile count, lifetime, bounce count, collision workload and particle pooling. No realistic weapon simulation, persistent-room destruction, nonconsensual player targeting or forced locomotion; safe seated/standing reach, configurable haptics and reduced effects, clear pause and exit. Test controller mapping, item switching, target reset, physics bounds, cleanup on room exit/reconnect and desktop practice; preserve separate competitive rulesets and existing ArtQueue capacity. Physical headset evidence tracked in final readiness.
 
@@ -954,7 +964,10 @@ tasks:
   - id: t-044
     milestone: m9
     title: "Audit active Kind Robots surfaces and map spatial destinations"
-    status: ready
+    status: review
+    owner: worker
+    claimed_by: 20261217T202900Z-holodeck-t044-channel-acl-9c6b2a
+    claimed_at: '2026-12-17T20:29:00Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -992,7 +1005,9 @@ tasks:
       Kind Robots worker/holodeck-t044-audit-snapshot-ae48b721 at f2754b8d314bad8e678b5620d9eff7ae241235c9 uses a bounded single-query admin-only Project placement snapshot, validates receipt and row shape, preserves ordinary list and adds synthetic regressions. CI and live authenticated capture remain pending. Return ready after green merge, no deployment or production changes.
 
       Kind Robots PR #7578 merged at 893362042c057ed08696b6c56e98f7d957f8a0e5. Final head c24fdd2489c13aae69102aa7378777c1352f6ab8 passed all nine implementation workflows including contract tests and TypeScript. Single-query bounded authenticated Project snapshot landed. Live authenticated capture and placement reconciliation remain unverified; no deployment or production access claimed.
-    updated: '2026-12-17T18:13:00Z'
+
+      Kind Robots branch worker/holodeck-t044-channel-acl-9c6b2a at 333a2d4838de6f665cef829a586a82f335458d1d fixes channel-level access inheritance in spatial inventory classification and adds role/permission and Project mapping regression fixtures. CI pending; return ready after green merge. Live authenticated inventory remains unverified.
+    updated: '2026-12-17T20:31:00Z'
 
   - id: t-045
     milestone: m9
@@ -1297,7 +1312,7 @@ tasks:
   - id: t-068
     milestone: m4
     title: "Build reusable style-kit equipment and functional asset bindings"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-007]
@@ -1315,7 +1330,9 @@ tasks:
       Holodeck worker/holodeck-t068-preview-62e4f1 at 927b69bd5ba9e7013061dd10bea4b3146686448c wires validated local kit palettes to existing tablet, clipboard and controller glove materials, selectable in flat settings and XR Looks tab. Fourth synthetic kit registration, unit and emulator assertions for applied materials and client isolation. Nine-file scope inspected; CI pending. Material-only preview, no manifestation switch, model fit, catalog load, wardrobe or deployment. Return ready after green merge.
 
       PR #101 merged dbfd88059f007a8a0b25e08f78b04fc5dae87361 at exact head 927b69bd5ba9e7013061dd10bea4b3146686448c; all three checks passed. Local procedural palette selection on tablet, clipboard and gloves landed; real mesh fit, catalog and physical headset evidence remain. No deployment.
-    updated: '2026-12-17T20:12:00Z'
+
+      Holodeck worker/holodeck-t068-fit-3e9f16ad at c4614206c7afb2e4a05687cbc0d460452c7a054a rejects impossible planar surfaces using maximum projected area in addition to diagonal, and rechecks entitlement after measured fit lookup. Three-file diff inspected; two regression tests added, CI pending. Actual model delivery, containment and physical XR remain. No deployment. Return ready after green merge.
+    updated: '2026-12-17T20:16:00Z'
     owner: worker
     claimed_by: 20261217T201200Z-holodeck-t068-fit-3e9f16ad
     claimed_at: '2026-12-17T20:12:00Z'
@@ -1324,8 +1341,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: ready
-    updated: '2026-12-17T20:21:41Z'
+    status: review
+    updated: '2026-12-17T20:37:05Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1351,6 +1368,11 @@ tasks:
       Holodeck worker/holodeck-t069-avatar-transport-f5d8291c at 1c56cbaf3ec806b4aa1a4df056723a161d8f5902 adds session-bound private avatar client transport to RoomConnection with CAS load/save/reset, single in-flight operation, explicit conflict and unknown-write outcomes, disconnect/reconnect invalidation and no automatic retry. Four-file scoped compare verified; added deterministic tests for stale and malformed writes and late cross-session responses; CI pending. Partial t-069: real wardrobe, rig, style preferences and editor remain. No production mutation or deployment.
 
       PR #139 merged fc28309dd5876b6af0c79120bf18c1c69fbbce94 at 1c56cbaf3ec806b4aa1a4df056723a161d8f5902. All three checks passed, workflow 50141263623. Private avatar client transport landed. Partial t-069: approved mesh wardrobe, body rigs, style preferences and editor remain. No production writes or deployment.
+
+      Holodeck worker/holodeck-t069-avatar-draft-c8a70b3e at 4ad4ad14870c6f930511599725ca2baaa5caae4d adds session-bound private avatar editor model with detached local edits, explicit save/reset, local cancel, reload-required after conflict or uncertain write, disconnect clearing and late result guards. Four-file scoped compare verified; four synthetic regression tests added, CI pending. Partial t-069; real wardrobe, rigs, style preferences and editor UI remain. No production writes or deployment.
+    owner: worker
+    claimed_by: 20261217T203600Z-holodeck-t069-avatar-draft-c8a70b3e
+    claimed_at: '2026-12-17T20:36:00Z'
 
   - id: t-070
     milestone: m3
@@ -1412,6 +1434,53 @@ tasks:
       Engineering slice of t-006, separated so private Admin acceptance does not block fixture-tested editor work.
 
       Full history: projects/holodeck/HISTORY.md#t-073
+
+  - id: t-075
+    milestone: m8
+    title: "Build isolated Beat Breaker rhythm scoring and gameplay"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-034]
+    note: >-
+      Owner-approved parallel engineering slice of t-037. Build deterministic
+      dual-blade directional hit rules, audio-clock timeline, calibrated
+      offsets, pause/restart, difficulty and reach limits, score/accuracy/combo
+      and synthetic chart fixtures. Exercise isolated practice without live
+      song access or competitive publication. Coordinate chart shape with
+      t-037; do not create a second analyzer or player. t-037 retains runtime
+      integration, authorized challenges, personal bests and end-to-end tests.
+
+  - id: t-076
+    milestone: m8
+    title: "Build isolated superball launcher physics and target practice"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-034, t-035]
+    note: >-
+      Owner-approved parallel engineering slice of t-042. Build deterministic
+      bounded colorful bouncing projectiles, resettable local targets,
+      lifetime and bounce limits, collision caps and synthetic tests.
+      No persistent destruction, player targeting, realistic weapon simulation
+      or shared registry edits. t-042 retains equipped input, visual pools,
+      haptics, room cleanup and integrated acceptance.
+
+  - id: t-077
+    milestone: m8
+    title: "Build isolated fireball gesture and magic target practice foundation"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-034, t-035]
+    note: >-
+      Owner-approved parallel engineering slice of t-042. Build bounded
+      gesture/button recognition, stylized magic projectile rules, resettable
+      targets, cooldowns, reduced-effects contract and deterministic synthetic
+      tests. Coordinate shared projectile primitives with t-076 without
+      duplicating infrastructure. No player targets, persistent room changes
+      or live activation. t-042 retains shared equipment, XR effects and
+      integrated acceptance.
 
   - id: t-078
     milestone: m9
