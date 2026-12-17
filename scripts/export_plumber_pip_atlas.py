@@ -52,6 +52,15 @@ frames 4-16 (0-3 are a slow idle lead-in). Odette climb-return 290327 is a KEEP
 half but stays unpinned until a forward half passes. WAN leaves a lone
 near-white corner pixel in some frames (290316 frames 5-13 at (639, 0)); matte()
 now clears isolated border pixels so one speck cannot widen the crop box.
+
+2026-12-17 18:45Z PT-session review of GEN2-HODAN-MOTION-1 and GEN2-PRIYA-MOTION-1:
+Hodan idle 290338, jump 290340 and landing 290342 KEEP whole (their seed-a
+twins ghost). Priya idle 290347 and landing 290375 KEEP whole; jump 290373
+keeps rise frames 0-1 and fall frames 8-16 (2-7 smear the arms and braid).
+Both heroines' climb halves stay unpinned: the sharp pairs (Hodan 290344/290346,
+Priya 290378/290381) seam at 13-17 mean masked difference against 4-6 for kept
+loops, and Hodan's dip through a front guard and a planted stride. Priya hurt
+290376/290377 REJECT (smear, turn toward the viewer).
 """
 
 from __future__ import annotations
@@ -122,6 +131,22 @@ HEROINES = {
             "hurt": (290324,),
         },
         "source_frames": {290324: (4, 16)},
+    },
+    "hodan": {
+        "clips": {
+            "idle": (290338,),
+            "jump": (290340,),
+            "landing": (290342,),
+        },
+        "source_frames": {},
+    },
+    "priya": {
+        "clips": {
+            "idle": (290347,),
+            "jump": (290373,),
+            "landing": (290375,),
+        },
+        "source_frames": {290373: ((0, 1), (8, 16))},
     },
 }
 # Pip aliases kept for existing callers and tests.
