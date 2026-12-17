@@ -731,11 +731,8 @@ tasks:
   - id: t-036
     milestone: m8
     title: "Implement Splatter Sprint time attack and verified leaderboards"
-    status: review
-    owner: worker
-    claimed_by: 20261217T044200Z-holodeck-t036-77a21b9d
-    claimed_at: '2026-12-17T04:42:00Z'
-    updated: '2026-12-17T04:46:00Z'
+    status: ready
+    updated: '2026-12-17T04:49:48.258Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034, t-035]
@@ -749,6 +746,8 @@ tasks:
       Holodeck #89 head 69be6dd64ebbae0051e75064728d8f5255d63cab implements bounded ephemeral server-issued runs, current human identity and authorized room revision, monotonic timing/expiry, idempotent identical submissions, shared deterministic geometry and score replay, unit and HTTP authorization tests. Scoped six-file diff inspected; CI pending. Return ready after green merge for native/desktop receipt capture, durable personal bests and authorized opt-in rankings. Explicitly unranked; scripted rays possible, no deployment or physical evidence.
 
       PR #89 bootstrap-tests initially failed on Node 24 strip-only TypeScript parameter property in SprintRuns. Replaced with explicit readonly clock field and constructor assignment at 344c48f5310f6a79dc4a1194b48d5bcb4cb85369. Fresh checks required; no green claim for this head. Return ready after merge for client receipts and persistence.
+
+      Holodeck #89 squash merged 6220909b1b08d38c86fc4be900d4eb8b4cf32eb4 from exact head 344c48f5310f6a79dc4a1194b48d5bcb4cb85369 after all three latest-head checks passed. Private authenticated ephemeral Sprint issuance and replay foundation delivered, explicitly unranked. Native client receipts, durable personal bests, opt-in leaderboard and physical device evidence remain. Partial, return ready.
   - id: t-037
     milestone: m8
     title: "Deliver Beat Breaker rhythm workouts from authorized local songs"
