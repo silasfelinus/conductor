@@ -338,8 +338,8 @@ tasks:
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
-    status: ready
-    updated: '2026-12-17T11:10:00Z'
+    status: claimed
+    updated: '2026-12-17T11:21:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -369,6 +369,9 @@ tasks:
       KR 18564151bd80eb755500b5527b699b095e9920c2 requires poll-time derivative attempt receipt capability at admission and claim, stamps durable requirement into claimed payload, rejects omitted attempt numbers except unmarked first legacy claims, and keeps nonderivative routing unchanged. Conductor a996874536e064a71150026d8532c2e9b5f40653 advertises the capability backed by previously landed relay echo support. Tests added. Return ready after both merge for explicit retry, execution UI and real asset evidence. No deployed verification.
 
       KR #7564 merged 009910f3fb4b8971ed743af37cf2c58ac6b7df4f after 12 green workflows; Conductor #9010 merged cc9c7d5272aa3440185c72caa972f1344ebbbc9d after five green workflows. Mandatory receipt capability and claim fencing landed. Retry admission, generalized chaining and actual delivery remain.
+    owner: worker
+    claimed_by: ddstudio-t020-explicit-retry-20261217-9c17eb6d
+    claimed_at: '2026-12-17T11:21:00Z'
   - id: t-021
     milestone: m2
     title: "Generate reusable 3D assets from characters, pitches and other resources"
@@ -419,7 +422,7 @@ tasks:
   - id: t-023
     milestone: m3
     title: "Fix Studio gallery inspection, complete Facet browsing and endless pagination"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-008]
@@ -439,10 +442,9 @@ tasks:
       KR #7501 merged 84a4259f1b18798a060c65219fc0dbaeb8a7c646; latest head 477ee65e six premerge checks successful, janitor in progress. Gallery browsing/removal at capacity and revoked detail/focus recovery shipped. Remaining authenticated live device acceptance; return ready.
 
       KR 7571 head 83287aef4fc3f9b27bd76f90c21e9ab31587b85c adds read-only authenticated gallery audit across four viewports, actual cursor paging, large Facet catalog browsing, keyboard inspection and selection restoration. CI and live execution pending. No production generation. Return ready until real acceptance, rapid search, retry and revocation verified.
-    updated: '2026-12-17T11:01:00Z'
-    owner: worker
-    claimed_by: ddstudio-t023-gallery-audit-20261217-d8a61fce
-    claimed_at: '2026-12-17T10:54:00Z'
+
+      KR #7571 merged 547a98f1f6a5a75467ed4dfea482ab512c7f4892 at a16c3aeaf0a773c78ba5caacf70db60170635e0f after all five workflows and actual checks passed. Read-only live-catalog browser harness on main. Actual authenticated execution, rapid search, retry and revocation acceptance remain; return ready.
+    updated: '2026-12-17T11:21:00Z'
 
   - id: t-024
     milestone: m2

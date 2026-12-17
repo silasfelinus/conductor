@@ -301,10 +301,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: review
-    owner: worker
-    claimed_by: 20261217T111100Z-holodeck-t012-archive-reuse-c43a89
-    claimed_at: '2026-12-17T11:11:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -392,11 +389,13 @@ tasks:
       Holodeck #116 merged 35f18bb2 at reviewed head d44426f2 after bootstrap-tests, client-build and GitGuardian passed. Verified batch archive and explicit optional scratch reclamation now on main. No live removal, transfer or deployment. Remaining archived conversion reuse, acquisition discovery, live asset benchmarks and partial-batch resume.
 
       Holodeck worker/holodeck-t012-archive-reuse-c43a89 at 2a7317db adds archive-first batch wrapper revalidating exact current entitlement-bound plan, source/tool fingerprint, content-addressed archive, engine receipts and every private model/provenance hash after scratch removal. Existing exporter fingerprint inputs unchanged. Integration regression checks scratch reclamation, archive hit and changed stored bytes rejection. CI pending; no real UE execution, Alexandria transfer, deletion or deployment. Remaining automatic acquisition discovery, partial windows, live benchmarks and host orchestration. Return ready after green merge.
-    updated: '2026-12-17T11:14:00Z'
+
+      Holodeck #124 merged de3a766a at reviewed head 2a7317db after all three checks completed successfully. Verified archive-first conversion reuse on main, including integration regression after scratch reclamation. Remaining acquisition metadata discovery, partial-item resume, real benchmark and unattended orchestration. No host execution or live deletion.
+    updated: '2026-12-17T11:47:00Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T114300Z-holodeck-t013-pilot-cli-5f2c8a
     claimed_at: '2026-12-17T11:43:00Z'
@@ -469,7 +468,9 @@ tasks:
       Conductor worker/holodeck-t013-preflight-7f6d92 at 58fe1975 adds read-only host readiness probe using proposed configuration in memory, actual Blender version and loopback Comfy graph schema with synthetic input, durable reservation check, redacted report and two regression tests. No credentials, claims, prompt, configuration write, API mutation or host execution. Server deployment, mount equivalence, service ACL and VRAM remain explicit unverified gates. CI pending. Return ready after merge for actual Ferngrotto preflight and Mushroom Throne proof.
 
       Conductor #9013 merged 518b95f1 at exact reviewed head 58fe1975 after all latest check runs passed; initial handoff formatting failure fixed. Read-only readiness probe now on main. Actual Ferngrotto run, private storage ACL and server deployment/mount equivalence remain unverified, no admission enablement or real generation.
-    updated: '2026-12-17T11:43:00Z'
+
+      Conductor worker/holodeck-t013-pilot-cli-5f2c8a at 1d0fb7fd adds fixed stable-key Mushroom Throne plan (no network by default), explicit authenticated submission and exact job status/terminal receipt verification, no redirects or raw response output, two regression tests and runbook. No KR_API_TOKEN or actual Ferngrotto checkout in current sandbox; no host/API calls, deployment or flag changes. CI pending. Return ready after merge for real host preflight, service permissions and pilot proof.
+    updated: '2026-12-17T11:46:00Z'
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
@@ -607,7 +608,7 @@ tasks:
   - id: t-025
     milestone: m1
     title: "Integrate and validate Eidoverse as a replaceable world runtime"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
@@ -625,7 +626,10 @@ tasks:
       Holodeck worker/holodeck-t025-journal-39a7b5c1 at 25ac21588bd62f7fe3ae1080279f1b34d8d3090a makes explicit checkpoint storage mandatory for the inactive Eidoverse session boundary. Local append-only room/world/key-bound journal with exclusive publication rejects stale concurrent updates, forks, rollback, corrupt history and changed binding across process recreation; no credentials stored. Three additional tests and existing boundary tests adapted; scoped four-file diff verified, CI pending. Full chain provider, federation, transport, power-loss durability, safe compaction and physical validation remain. No activation or deployment. Return ready after green merge.
 
       Holodeck PR #80 merged 26b7e180e05fcb95961c3e1a120948d54f7bb413 at exact head 25ac21588bd62f7fe3ae1080279f1b34d8d3090a after all three checks passed. Durable local checkpoint journal landed. Full chain verification, federation, safe compaction, external rollback protection and runtime acceptance remain. No activation or deployment.
-    updated: '2026-12-17T01:37:42Z'
+    updated: '2026-12-17T11:45:00Z'
+    owner: worker
+    claimed_by: 20261217T114500Z-holodeck-t025-strict-json-8d29fa7c
+    claimed_at: '2026-12-17T11:45:00Z'
   - id: t-026
     milestone: m7
     title: "Define private media library catalog and authenticated read-only source adapter"
@@ -643,10 +647,7 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: review
-    owner: worker
-    claimed_by: holodeck-t027-m4a-6b80c4e2
-    claimed_at: '2026-12-17T11:09:45.475Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -702,7 +703,9 @@ tasks:
       Holodeck PR #115 merged b831134e38ed1bd367bf31ae190de49fdbfdca05 at exact head 4e59395f9c2dd9052aa5b1e151104cf4e5b4bef9 after all three checks passed. Ogg and Opus catalog text metadata and synthetic authorization/budget tests on main. M4A, global preferences, codec fallback, spatial ambience and physical verification remain. No live media access or deployment.
 
       Holodeck worker/holodeck-t027-m4a-6b80c4e2 at 85554574a2d713d2cffa57793b35d200aa03b747 adds bounded M4A iTunes title/artist/album tags, validated nested box bounds, budget and filename fallback; skips media and cover payloads. Synthetic reader and authorized catalog tests added, five-file scope inspected. CI pending. Return ready after merge for global settings, codec fallback, spatial ambience and physical verification. No deployment or live media access.
-    updated: '2026-12-17T11:11:00Z'
+
+      Holodeck #121 squash merged 05bdc5dff074952de00486974d413320b7d7a38f from exact head 85554574a2d713d2cffa57793b35d200aa03b747 after all three checks passed. Bounded M4A metadata reader and authorized catalog search tests landed. Return ready for remaining preferences, codec fallback, ambience and physical acceptance. No live media or deployment evidence.
+    updated: '2026-12-17T11:46:00Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
