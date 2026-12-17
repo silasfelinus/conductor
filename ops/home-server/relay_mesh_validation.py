@@ -10,6 +10,7 @@ from pathlib import Path
 from relay_mesh_delivery import _artifact, _folder, _json, _sha
 from relay_mesh_executor import CHILD_ENV, _attempt_id, _local_directory, mesh_payload
 from relay_mesh_staging import MAX_MESH_BYTES, _publish, _read
+from relay_subprocess import background_creation_flags
 
 MAX_JSON_BYTES = 4 * 1024 * 1024
 MAX_TRIANGLES = 100_000
@@ -121,6 +122,7 @@ class BlenderMeshValidator:
                  str(model), str(report), str(optimized_path)],
                 cwd=work, env=env, timeout=90, check=False, shell=False,
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                creationflags=background_creation_flags(),
             )
             if result.returncode != 0:
                 raise ValueError(f"Blender rejected staged mesh (exit={result.returncode})")

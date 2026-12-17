@@ -11,6 +11,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ops" / "home-server"))
 import relay_mesh_executor as mesh  # noqa: E402
+from relay_subprocess import background_creation_flags
 
 IMAGE = b"\x89PNG\r\n\x1a\nfixture"
 JOB = {
@@ -86,10 +87,20 @@ class MeshBridgeTests(unittest.TestCase):
         for argv, kwargs in self.calls:
             self.assertEqual(argv[:3], ["node", "--input-type=module", "-e"])
             self.assertFalse(kwargs["shell"])
+            self.assertEqual(kwargs["creationflags"], background_creation_flags())
             self.assertNotIn("KR_RELAY_TOKEN", kwargs["env"])
             self.assertNotIn("NODE_OPTIONS", kwargs["env"])
             self.assertEqual(json.loads(kwargs["input"])["request"]["jobId"],
                              "artjob-77-attempt-2")
+
+    def test_windows_bridge_uses_no_console_flag(self):
+        self.assertEqual(background_creation_flags("nt"), 0x08000000)
+        self.assertEqual(background_creation_flags("posix"), 0)
+        with mock.patch.object(mesh, "background_creation_flags", return_value=0x08000000):
+            self.bridge(self.fake_run).invoke("submit", JOB, self.reference, lease_held=True)
+        self.assertEqual(self.calls[0][1]["creationflags"], 0x08000000)
+        self.assertEqual(self.calls[0][1]["stdout"], subprocess.PIPE)
+        self.assertEqual(self.calls[0][1]["stderr"], subprocess.PIPE)
 
     def test_native_exit_is_logged_without_raw_stderr(self):
         run = mock.Mock(return_value=subprocess.CompletedProcess(

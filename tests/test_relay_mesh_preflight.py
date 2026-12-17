@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ops/home-server"))
 from relay_mesh_preflight import NODE_PROBE, preflight
+from relay_subprocess import background_creation_flags
 from gpu_lease import GpuLease
 
 
@@ -24,6 +25,7 @@ def test_preflight_redacts_credentials_and_never_enables_live_flags(tmp_path):
         calls.append(args)
         assert "KR_RELAY_TOKEN" not in kwargs["env"]
         assert kwargs["shell"] is False
+        assert kwargs["creationflags"] == background_creation_flags()
         return SimpleNamespace(returncode=0, stdout="Blender 5.2.5" if args[0] == "blender" else
                                '{"profile":"mv-turbo","nodes":11}')
 
