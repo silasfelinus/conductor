@@ -338,8 +338,8 @@ tasks:
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
-    status: claimed
-    updated: '2026-12-17T11:21:00Z'
+    status: review
+    updated: '2026-12-17T11:25:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -369,6 +369,8 @@ tasks:
       KR 18564151bd80eb755500b5527b699b095e9920c2 requires poll-time derivative attempt receipt capability at admission and claim, stamps durable requirement into claimed payload, rejects omitted attempt numbers except unmarked first legacy claims, and keeps nonderivative routing unchanged. Conductor a996874536e064a71150026d8532c2e9b5f40653 advertises the capability backed by previously landed relay echo support. Tests added. Return ready after both merge for explicit retry, execution UI and real asset evidence. No deployed verification.
 
       KR #7564 merged 009910f3fb4b8971ed743af37cf2c58ac6b7df4f after 12 green workflows; Conductor #9010 merged cc9c7d5272aa3440185c72caa972f1344ebbbc9d after five green workflows. Mandatory receipt capability and claim fencing landed. Retry admission, generalized chaining and actual delivery remain.
+
+      KR #7576 head a8a08fc83ea862184a3a95c6207cfa4b059a1550 implements explicit revision-fenced retry with fresh ArtJob ID, preserved failed history and frozen receipt, current source/model/renderer checks, bounded three manual retries, and member UI. Contract tests added; CI and live delivery pending. Return ready after merge; broader chaining remains.
     owner: worker
     claimed_by: ddstudio-t020-explicit-retry-20261217-9c17eb6d
     claimed_at: '2026-12-17T11:21:00Z'
