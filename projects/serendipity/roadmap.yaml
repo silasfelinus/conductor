@@ -991,11 +991,8 @@ tasks:
 - id: t-052
   milestone: m16
   title: Benchmark local real-time lip sync and avatar animation
-  status: review
-  owner: worker
-  claimed_by: 20261217T0957Z-serendipity-t052-f6152a9c
-  claimed_at: '2026-12-17T09:58:16.179Z'
-  updated: '2026-12-17T09:59:59.864Z'
+  status: ready
+  updated: '2026-12-17T10:52:54.272Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1020,7 +1017,10 @@ tasks:
     speech and frame, sustained fps, audio skew and peak VRAM. Proposed baseline target:
     24 fps, median absolute skew at most 100 ms and p95 at most 200 ms; document misses
     and a lower supported tier instead of inventing real-time diffusion.
-  note: 'Conductor worker/serendipity-t052-timing-f6152a9c at eb713be421c781f208ecf200caa5dbe310dac724 adds offline cold/warm avatar timing receipt analysis with minimum 5 cold/20 warm turns, first audible/frame p50/p95, worst per-turn sustained fps, pooled absolute A/V skew and peak VRAM. Four local unittest cases passed; exact committed source/test blob hashes match tested files. Synthetic data never counts as host timing evidence, and no receipt can mark commissioning verified. Host label provenance, actual timing collection, frame jitter, GPU release, installed engine inventory, identity and quality verification remain. Partial scope; return ready after merge.'
+  note: |-
+    Conductor worker/serendipity-t052-timing-f6152a9c at eb713be421c781f208ecf200caa5dbe310dac724 adds offline cold/warm avatar timing receipt analysis with minimum 5 cold/20 warm turns, first audible/frame p50/p95, worst per-turn sustained fps, pooled absolute A/V skew and peak VRAM. Four local unittest cases passed; exact committed source/test blob hashes match tested files. Synthetic data never counts as host timing evidence, and no receipt can mark commissioning verified. Host label provenance, actual timing collection, frame jitter, GPU release, installed engine inventory, identity and quality verification remain. Partial scope; return ready after merge.
+
+    Conductor #9011 merged 99028e5b4aad755182c2aff71537ea3b8791c8ef at head eb713be421c781f208ecf200caa5dbe310dac724; all four workflows and 21 checks passed. Offline timing analyzer is on main. Real host capture, installed engine inventory, quality and GPU lease verification remain. Return ready.
 - id: t-053
   milestone: m16
   title: Build reusable animated character motion and viseme packs
