@@ -652,7 +652,10 @@ tasks:
   - id: t-027
     milestone: m7
     title: "Build in-game music player with private and room playback"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: holodeck-t027-codecs-2df79c41
+    claimed_at: '2026-12-17T18:13:36.452Z'
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-007]
@@ -714,7 +717,7 @@ tasks:
       Holodeck worker/holodeck-t027-preferences-b384c912 at 02b71e346523ea9e627bcaeb19ce5252b3a9f5f1 adds authenticated private account volume/mute/shuffle/repeat settings with CAS, automatic read on connect, explicit save/load, local fallback, stale response and disconnect guards. Six-file scope and synthetic store isolation/validation tests inspected, CI pending. Return ready after merge for native headset settings actions, codec fallback, spatial ambience and physical verification. No live data or deployment.
 
       Holodeck #125 squash merged 129fd8ee763352a3493329b82ddef14f53ee039f from exact head d630af80184ac7a9249c013768c0e202cad3fa5e after all three checks passed. Account preferences, native tablet settings and synthetic HTTPS browser round-trip landed. Return ready for codec fallback, room ambience and ducking. Physical verification remains outstanding; no deployment.
-    updated: '2026-12-17T18:10:00Z'
+    updated: '2026-12-17T18:13:36.452Z'
   - id: t-028
     milestone: m7
     title: "Implement synchronized shared media room sessions"
