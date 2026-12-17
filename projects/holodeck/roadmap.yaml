@@ -731,7 +731,7 @@ tasks:
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: holodeck-t029-slideshow-71cb8a32
     claimed_at: '2026-12-17T22:04:21.857Z'
@@ -748,7 +748,11 @@ tasks:
       worker/holodeck-t029-private-a61ce832 at 7d34328134ff8ad45a8b65c15025f195b15fde24 adds independent photo/video browsing and explicit private playback grants for connected authorized users including non-hosts, local play/pause/seek and cinema, no room media commands or autoplay, mutual exclusion with shared sessions, stale-grant cleanup and existing renew/revoke. Desktop/XR controls and two-client isolation regression added. CI pending; return ready after merge for photo slideshow, captions and video fallback. No live media access or deployment.
 
       #152 merged 12e708020d04a2037d9f190a31632cfeb03d0b77 from 7d34328134ff8ad45a8b65c15025f195b15fde24 after all three checks passed. Private photo/video viewing and browser isolation on main. Remaining slideshows, captions and fallback; no live media or deployment.
-    updated: '2026-12-17T21:52:51.811Z'
+
+      worker/holodeck-t029-slideshow-71cb8a32 at 55670784b377f420d4fce8d95b6eddecf6a54295 adds private loaded-result photo slideshow, manual previous/next, explicit 5/10/20/30/60s rotation and pause, fresh authorized grant per photo with prior revocation, local fit/zoom continuity, native desktop/tablet controls and synthetic two-client browser tests. CI pending; return ready after merge for shared slideshows, subtitles and video fallback. No live media or deployment.
+
+      Independent t-029 slice under the same existing claim: worker/holodeck-t029-video-fallback-56df81c2 at bde73f6ae67aebd52a8622fe48accba150808069 adds bounded local short-video H.264/AAC converter and actual synthetic FFmpeg CI tests without touching slideshow PR #160. No second claim, no enabled playback route, no deployment. Review and merge both scoped PRs before returning t-029 ready for remaining authorized integration, captions and shared slideshows.
+    updated: '2026-12-17T22:19:22.919Z'
   - id: t-030
     milestone: m7
     title: "Implement immersive 180/360 and stereoscopic VR video playback"
@@ -882,7 +886,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -920,7 +924,9 @@ tasks:
       Holodeck worker/holodeck-t039-resource-picker-bd81a6c2 at 8848a5c1491c563071b3e1014f2ca223415e4163 adds bounded metadata-only public safe active art collection discovery through existing KR authority, scoped authenticated room endpoint with revision/ACL recheck, unit and HTTP integration tests. Six-file scope inspected; CI pending. No bytes, private or mature records, mesh catalog grant, placement, flat/XR picker or deployment. Return ready after green merge.
 
       Holodeck PR #142 merged a9787090f88a2f299af8085248a6b68c77d31b1e at exact head 8848a5c1491c563071b3e1014f2ca223415e4163 after all three checks passed. Authorized bounded artwork collection metadata discovery landed. Flat/XR picker and actual image/mesh delivery remain. No deployment.
-    updated: '2026-12-17T22:04:00Z'
+
+      Recovered original flat picker and extended same active task with private XR artwork collection browsing. Branch worker/holodeck-t039-flat-picker-98e74d2c at 92d8f2650af689660c18cd2d1f5b89fc546b1174, thirteen-file scoped diff inspected against main. Explicit refresh, browse, select and clear, revision-scoped cancellation and private metadata only; disjoint controller hit regions, stale response and lifecycle tests, flat browser smoke coverage. CI pending. No individual image bytes, asset placement, physical headset verification or deployment. Return ready after green merge.
+    updated: '2026-12-17T22:17:00Z'
     owner: worker
     claimed_by: 20261217T220400Z-holodeck-t039-recover-ef9a51c7
     claimed_at: '2026-12-17T22:04:00Z'
@@ -1361,8 +1367,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: claimed
-    updated: '2026-12-17T22:04:00Z'
+    status: review
+    updated: '2026-12-17T22:05:06Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1392,6 +1398,8 @@ tasks:
       Holodeck worker/holodeck-t069-avatar-draft-c8a70b3e at 4ad4ad14870c6f930511599725ca2baaa5caae4d adds session-bound private avatar editor model with detached local edits, explicit save/reset, local cancel, reload-required after conflict or uncertain write, disconnect clearing and late result guards. Four-file scoped compare verified; four synthetic regression tests added, CI pending. Partial t-069; real wardrobe, rigs, style preferences and editor UI remain. No production writes or deployment.
 
       PR #151 merged 2d1a28c2b8485fe3d9cd2a4e0b77766a8b66cc49 at 4ad4ad14870c6f930511599725ca2baaa5caae4d. All three checks passed, workflow 50152128622. Private avatar draft and conflict recovery landed. Partial t-069: approved wardrobe meshes, body rigs, style preferences and editor presentation remain. No production writes or deployment.
+
+      Holodeck worker/holodeck-t069-body-preview-3bc81f72 at 1d51d0787a6e4523e4c1d4b36be374e92b154a89 adds low-complexity non-colliding remote torso from interpolated head pose, upright yaw with vertical-look guard, shared sanitized outfit color and teardown. Four-file scoped compare verified; three pure regression tests added, CI pending. Partial t-069: real approved wardrobe/body rigs, style preferences and editor presentation remain. No production mutation or deployment.
     owner: worker
     claimed_by: 20261217T220400Z-holodeck-t069-body-preview-3bc81f72
     claimed_at: '2026-12-17T22:04:00Z'
@@ -1475,21 +1483,18 @@ tasks:
   - id: t-076
     milestone: m8
     title: "Build isolated superball launcher physics and target practice"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T2158Z-holodeck-t076-6b7c4e91
     claimed_at: '2026-12-17T21:58:00Z'
-    updated: '2026-12-17T21:58:00Z'
+    updated: '2026-12-17T22:02:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034, t-035]
-    note: >-
-      Owner-approved parallel engineering slice of t-042. Build deterministic
-      bounded colorful bouncing projectiles, resettable local targets,
-      lifetime and bounce limits, collision caps and synthetic tests.
-      No persistent destruction, player targeting, realistic weapon simulation
-      or shared registry edits. t-042 retains equipped input, visual pools,
-      haptics, room cleanup and integrated acceptance.
+    note: |-
+      Owner-approved parallel engineering slice of t-042. Build deterministic bounded colorful bouncing projectiles, resettable local targets, lifetime and bounce limits, collision caps and synthetic tests. No persistent destruction, player targeting, realistic weapon simulation or shared registry edits. t-042 retains equipped input, visual pools, haptics, room cleanup and integrated acceptance.
+
+      Holodeck worker/holodeck-t076-superballs-6b7c4e91 at 6ab7244f0973b954aaa8f84e24fdbd6704ff49e1 implements isolated deterministic colorful superballs, seeded resettable targets, swept collision helper shared with t-077, fixed ticks, bounded bounces, lifetime and collision budget, synthetic fixtures, editable FIFO cap (8/16/24/32/48) and same-tick ricochet scoring. No live activation, registry changes, players, persistent room mutation or deployment. CI pending; close t-076 after verified green merge.
 
   - id: t-077
     milestone: m8
@@ -1525,42 +1530,30 @@ tasks:
   - id: t-079
     milestone: m9
     title: "Author Kind Arcade cabinet hall and presentation fixtures"
-    status: review
-    owner: worker
-    claimed_by: 20261217T220630Z-holodeck-t079-6ce8b2f4
-    claimed_at: '2026-12-17T22:06:30Z'
-    updated: '2026-12-17T22:10:00Z'
+    status: ready
+    updated: '2026-12-17T22:12:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-007, t-072]
-    note: >-
-      Independent presentation slice of t-047. Author a walkable retro hall
-      with bounded reusable cabinet stations, readable signs, seated/standing
-      access, focus and selection fixtures, clear inactive/unsupported state
-      and comfortable navigation. Use synthetic cabinet descriptors only,
-      no production route registry, launch or scores. Test collision and
-      reach, keyboard/controller selection and source-unavailable presentation.
-      t-047 retains actual current authorized games, source input, save and
-      leaderboard parity and live acceptance.
-      Holodeck #161 at 331fac6b73ec2d4052b86e9fa898cd938613fb64: authored cabinet hall and private fixture interaction; both CI jobs passed 50169082033. Partial scope; preview locomotion and visual verification remain.
+    note: |-
+      Independent presentation slice of t-047. Author a walkable retro hall with bounded reusable cabinet stations, readable signs, seated/standing access, focus and selection fixtures, clear inactive/unsupported state and comfortable navigation. Use synthetic cabinet descriptors only, no production route registry, launch or scores. Test collision and reach, keyboard/controller selection and source-unavailable presentation. t-047 retains actual current authorized games, source input, save and leaderboard parity and live acceptance. Holodeck #161 at 331fac6b73ec2d4052b86e9fa898cd938613fb64: authored cabinet hall and private fixture interaction; both CI jobs passed 50169082033. Partial scope; preview locomotion and visual verification remain.
+
+      Holodeck worker/holodeck-t079-arcade-6ce8b2f4 at 331fac6b73ec2d4052b86e9fa898cd938613fb64 authors four synthetic retro cabinet stations, clearance and reach fixtures, bounded navigation core, fixed seated/standing views, keyboard/touch/gamepad selection, focus release and unsupported/source-unavailable presentation. Two fixture tests added; CI and rendered verification pending. No game launch or scores. Return ready if preview locomotion or visual checks remain.
+
+      Holodeck #161 merged 2241db4d2d8500634171c2c4cadda317e6af2a6c; CI 50169082033 both jobs passed. Arcade authored hall and selection fixtures landed. Return ready for free walking preview and rendered acceptance; no real source games or deployment.
 
   - id: t-080
     milestone: m9
     title: "Author private Kind Tarot room and reading table fixtures"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T221230Z-holodeck-t080-b7a29f1c
     claimed_at: '2026-12-17T22:12:30Z'
-    updated: '2026-12-17T22:12:30Z'
+    updated: '2026-12-17T22:16:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-007, t-072]
-    note: >-
-      Independent presentation slice of t-048. Author a quiet private
-      reading room with seated accessible card table, inspection positions,
-      orientation and spread display, privacy-aware concealment and
-      reduced-motion interaction fixtures. Synthetic card descriptors only;
-      no real draw, RNG, astrology, user birth data, reading generation or
-      shared private projection. Test reach, focus, card orientation and
-      concealed-state reset. t-048 retains actual authorized decks, daily
-      draw, reversal, source readings and live acceptance.
+    note: |-
+      Independent presentation slice of t-048. Author a quiet private reading room with seated accessible card table, inspection positions, orientation and spread display, privacy-aware concealment and reduced-motion interaction fixtures. Synthetic card descriptors only; no real draw, RNG, astrology, user birth data, reading generation or shared private projection. Test reach, focus, card orientation and concealed-state reset. t-048 retains actual authorized decks, daily draw, reversal, source readings and live acceptance.
+
+      Holodeck worker/holodeck-t080-tarot-b7a29f1c at 56c4adc20fe866c927aedfa66c1a539a2dc451d2 authors procedural private Tarot room, seated card table, synthetic face/orientation/spread fixtures, explicit inspection, keyboard/touch/gamepad selection and concealment on release or source loss. Three fixture tests added; CI and rendered verification pending. No real draw, astrology, reading data or source launch.
