@@ -310,3 +310,13 @@ Holodeck worker/holodeck-t072-bridge-core-8b5f19de at 3a5107c1e45722c86b02a07d39
 
 Holodeck #140 merged 22360ccd1cbbbeb9014a0e599332e6380b235885; head 3a5107c1e45722c86b02a07d399a889aa78b66fa passed Holodeck CI 50141289769 (both jobs successful). Isolated fixture-only bridge scope complete. Actual source authorization integration, live inventory, supported game actions, desktop/XR launch and physical acceptance remain t-045. No deployment.
 <!-- note:end t-072 -->
+
+## t-073 — Implement isolated room editor core and revision fixtures
+
+<!-- note:begin t-073 -->
+Engineering slice of t-006, separated so private Admin acceptance does not block fixture-tested editor work. Reuse existing scene schema, room-service contracts and authorized command validation. Build local draft/selection, object/character placement commands, scoped undo, validation and conflict handling with deterministic synthetic rooms and in-memory fixtures. No new authoritative store, live writes, credential copying or route activation. t-006 retains original t-002 dependency and actual authorized location-backed CRUD, persistence, variants, role verification and launch acceptance; integrate this core there.
+
+Holodeck worker/holodeck-t073-editor-core-3f7b8c2e at b6a3ab8a7a8a53322d056037dc0b3d4ae1fb9c14 implements private local room editor, existing scene validation and placement, catalog authorization, owner-only ACL changes, bounded undo/redo, revision receipts and explicit conflict reload, with six fixture tests. No live persistence or routes; CI pending.
+
+Holodeck #144 merged 0910d99a1f7ce7bb377dbaf3aab900a4f6a0fb5b; head b6a3ab8a7a8a53322d056037dc0b3d4ae1fb9c14 passed CI 50145498201, both jobs successful. Isolated room editor scope complete; actual UI, authorized location-backed persistence, variants and launch remain t-006. No deployment.
+<!-- note:end t-073 -->

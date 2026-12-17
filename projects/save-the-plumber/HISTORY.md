@@ -2130,3 +2130,74 @@ Second final acceptance PR at KR 92be9477: consolidate read-only World 6 course-
 
 Final acceptance complete: KR #7444 merged 7b98c691 (head 8477ad04, 14 latest-head checks success/skipped), #7445 merged 4f1e241e (head 5cd6cf02, 15 latest-head checks success/skipped). Maker job 153096787015 ran two identical real-input normal roads, 1204.8167 seconds (20m 4.82s), zero deaths, no secret dependencies, W7 arrival; alternate road earned both exits, 8/8 stages, cabin rewards before/after boss, persistent stock and W7 arrival, zero deaths. Trusted-main acceptance run 49706352100 job 153115833321 completed success: all 37 pinned originals installed and served, Rose Chapel 79710/283049, served map WEBP/WEBM/MP4 and Prism Mole, nine actual cabinet captures at 390x844, 768x1024, 1440x900; artifact 16957237963. All five integration PRs merged (#7434 #7439 #7440 #7444 #7445); no remaining World 6 acceptance. Production container run for 4f1e241e superseded/cancelled, not a live deployment claim. Close t-073.
 <!-- note:end t-073 -->
+
+## t-075 — Gen-2 7-2: Chimney Lantern Chase
+
+<!-- note:begin t-075 -->
+Canonical beat sheet: GEN2-WORLDS.md 7-2; extend Gen-1 spine 7-2 without confusing it with node ID 7-2. 7-2 Chimney Lantern Chase (level, Gen-1 7-2, chase, 4.5 min). Introduce the pursuer: a soot tide rises from the chimneys while chimney spirits arc soot across the climb. Mid: the bell roof, where the tide pauses. Sub: a flue climb. Secret: the Gear is a short detour that costs exactly the slack the tide allows. Wildwater, "Lanterns Fly": every paper lantern lifts off, and she rides the swarm upward ahead of the soot. Test: the last climb, where the tide speeds up. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
+
+Chimney Lantern Chase gameplay slice d79d0b5c on worker/plumber-t075-chimney-3eaf62: six ascending roofs, rising soot hazard, bell checkpoint with respite, faster final rise, ordinary-input climb and idle-death witnesses. Retains earlier Rose rails. CI pending; connected clear/timing, lantern Wildwater, flue/Gear route, art and device acceptance remain.
+
+#7364 merged d6d41fa6; 20 latest-head checks successful/skipped. Rising soot and bell respite delivered; flue/Gear, Lanterns Fly, connected timing and art/device remain.
+
+2026-12-15 PT (scheduled Conductor agent session 20261215T1150Z-t075-flue-3zsw): kind_robots#7409 merged as 1944c6d4 (head dde36c1d; all 15 latest-head checks successful, Prettier autofix skipped). It adds the flue (Sub) and the Gear detour (Secret). CHIMNEY_FLUE is a capped brick stack on the second chase roof (cols 482-487) with four zigzag one-way soot ledges (rows 16/13/10/7) and the only 7-2 Gear at (486,6). Its open hearth keeps the ordinary run unchanged, and the inherited Gen-1 Gear at (227,5) was removed. Real-input witnesses for heroines 0 and 3: climb the ledges, take the Gear, drop back and reach the bell with 0 deaths after a 1 s dawdle. A 2 s dawdle is caught by the tide; the measured slack edge is 1.5-1.75 s. The ordinary pilot clear is unchanged at 13.37 s and skips the Gear. Remaining: the Lanterns Fly Wildwater/Pearl, the connected full-course clear and timing, original flue/soot art, and device acceptance. Partial; back to ready.
+
+2026-12-15 PT (scheduled Conductor agent session 20261215T2250Z-t075-lanterns-v8qmhm): kind_robots#7433 (branch claude/youthful-faraday-v8qmhm, head 2b32eda1, squash auto-merge, merged 2026-12-15T23:12:50Z as c950e7ac) adds the Lanterns Fly Wildwater and Pearl. A Wild Tap on the first chase roof (col 446) sends the roof lanterns up in two rising swarms (new WildwaterDef.lanternsFly; they lift her like spillway sheets and draw as rising paper lanterns). The first swarm carries her to a Wildwater-only perch at row 8. The second carries her to a perch at row 3, level with the flue's capped crown, where the Pearl waits. Real-input witnesses for heroines 0 and 3 in verifyCabinetSavePlumberChimneyChase: the column is plain air before the tap, then tap, both swarm crests, Pearl (5.87 s from the tap), perches retract, and the bell reached ahead of the soot with 0 deaths. The ordinary pilot clear is unchanged (13.37 s, Gear skipped), and the flue Gear slack witnesses are unchanged. Locally 77 of 79 maker-contract scripts passed: Preview needs the missing yaml package, and the long Gears run hit the 20-minute local timeout. Remaining: the connected full-course clear and timing, original flue/soot/lantern art, and device acceptance. Partial; back to ready.
+
+KR 1fc0da7c adds connected map-to-map ordinary-input timing and bell split for two heroines and fixes the missing Maker path trigger for Chimney/Neon tests. Conductor d95dd262 stages five original Krea 2 prompts, reusing shared World 7 art. Partial only: actual CI timing determines pacing correction; art jobs/render review/installation and device acceptance remain. Both PRs must pass applicable checks before merge. Return ready after partial delivery.
+
+KR #7456 merged 87d88a0312f32748959f4759810f608b78795a3d; exact head c8d57e71 all 13 checks success or skipped. Connected ordinary-input route clears in 58.75 s for heroines 0 and 3 with no deaths, tide starts at 45.28 s and bell at 53.17 s. Normal exit, next node and persistence verified. Pacing falls materially short of the intended course profile; meaningful route expansion and original art/device acceptance remain. Partial, not done.
+
+KR 769ad820 adds twelve 96-column varied rooftop approaches (1152 columns), mandatory elevation jumps, token balconies, elevated chimney spirits and two recovery flags before the original timed tide section. Inherited spine/Rose coordinates and relative flue, lantern and bell timing preserved. Connected replay asserts 140–300 seconds and pre-chase traversal, gear reachability seed budget adjusted. No measured new clear time until Maker CI. Partial: verify target pacing, art/device acceptance and remaining authored beats.
+
+KR #7473 merged db9be8b3d978a07b4da08b157d4afa9fd6f5cda2; latest head e8e36a9db6cd2f3e07d60278dfbac375966789fd all 15 checks green or skipped. Twelve rooftop approaches and connected pacing regression delivered. Original art/device acceptance and any outstanding beat acceptance remain. Partial only.
+
+2026-12-16 PT (scheduled Conductor agent session 20261216T1400Z-t075-backdrop-x4k2): Live ArtJob status for the CHIMNEY-LANTERN-CHASE ledger: only the rooftop skyline 83976 is DONE (ArtImage 290185); flue facade 83977, bell roof 83978, soot crest 83979 and rising lantern 83980 are still PENDING. Frame-reviewed 290185 via the authenticated file route: KEEP (no text, people or creatures; near roofs fill the lower half), verdict recorded in the ledger. kind_robots#7487 (branch claude/youthful-faraday-22tz36, head fac0333c) pins it as the opt-in CHIMNEY_CHASE_DELIVERY_CANDIDATES.chimneyChaseRooftopBackdrop and fades it in at alpha 0.8 over the 7-2 chimney district and chase only (chimneyRooftopsFade). verifyCabinetSavePlumberChimneyChase passes locally with the new art assertions (connected replay 169.33 s, 0 deaths, heroines 0 and 3). Auto-merge enrollment was not permitted in this session, so the PR awaits normal review/merge; the keeper is not yet delivered to the image share (art-deliver after merge). Remaining: merge #7487 and deliver the keeper, review and wire the four pending props, device acceptance. Partial; back to ready.
+
+2026-12-16 PT (scheduled Conductor agent session 20261216T1550Z-t078-bellloft-vxgv,
+reconciliation only): kind_robots#7487 merged 2026-12-16T14:36:44Z as 9c57ec8d (head
+175249b8), so the reviewed rooftop skyline 290185 is wired in code. Live ArtJob check at
+15:50 UTC: flue facade 83977, bell roof 83978, soot crest 83979 and rising lantern 83980
+are still PENDING (queue depth 68). Media-share delivery of 290185 needs an
+APPROVED_CURATED_ART_DELIVERY receipt from Silas for that exact image; none inferred, no
+production write. Remaining: approved delivery of 290185, review and wire the four props
+once rendered, device acceptance.
+
+2026-12-16 PT (scheduled Conductor agent session 20261216T2250Z-t075-props-): ArtJobs
+83977-83980 DONE. Frame review: KEEP bell roof 290285, soot crest 290286 and rising lantern
+290287; REJECT flue facade 290284 (upper centre is a solid wall, not an open flue), requeued
+as chimney-chase-flue-facade-r2 in the CHIMNEY-LANTERN-CHASE ledger. kind_robots#7510
+(branch claude/youthful-faraday-ebhili, head dfe76c4f, squash auto-merge enrolled) adds the
+three keepers as opt-in delivery candidates and wires the belfry behind the bell flag, the
+soot crest on the code-owned tide line (code wave fallback, high contrast unchanged) and
+the painted lantern over the Lanterns Fly swarms; collision and timing unchanged.
+verifyCabinetSavePlumberChimneyChase passes locally (connected 169.33 s, 0 deaths,
+heroines 0 and 3). Remaining: merge #7510, review and wire the flue retry, approved media
+delivery of the keepers, device acceptance. Partial; back to ready.
+
+kind_robots#7510 squash-merged 2026-12-16T23:33:45Z as 480afac9 from head dfe76c4f; all
+latest-head checks completed success or skipped, including maker-contract, TypeScript,
+contract shards 1-4 and Contract verifiers. Bell roof, soot crest and rising lantern wired.
+Remaining: flue retry review and wiring, approved media delivery, device acceptance.
+
+2026-12-17 PT (scheduled Conductor agent session 20261217T0050Z-t075-flue-r2-lf5a): flue
+retry 84022 DONE as ArtImage 290311. Frame review KEEP (open green centre between straight
+brick columns under a bronze cap), recorded in the CHIMNEY-LANTERN-CHASE ledger.
+kind_robots#7532 (branch claude/youthful-faraday-lf5add, head a5b3f503) adds it as opt-in
+candidate chimneyChaseFlueFacade and draws it keyed over the flue walls and cap after the
+tiles. Collision and timing are unchanged. verifyCabinetSavePlumberChimneyChase passes
+locally (connected 169.33 s, 0 deaths, heroines 0 and 3). Auto-merge enrollment was blocked
+in this session, so the PR awaits normal review/merge. Remaining: merge #7532, approved media
+delivery of the 7-2 keepers, device acceptance. Partial; back to ready.
+
+2026-12-17 PT (scheduled Conductor agent session 20261217T0850Z-pivctp, reconciliation
+only): kind_robots#7532 squash-merged 2026-12-17T01:36:49Z as d169cdff from head a5b3f503;
+latest-head checks 19 success, 1 skipped. Flue facade 290311 is wired. Remaining: approved
+media delivery of the 7-2 keepers (needs an explicit APPROVED_CURATED_ART_DELIVERY receipt),
+device acceptance after deploy. Stays ready.
+
+KR 664b2e1f extends existing exact-pinned delivery guard, original fetcher and real cabinet visual witness with all five agent-reviewed 7-2 keepers (83976/290185, 83978/290285, 83979/290286, 83980/290287, 84022/290311). New workflow follows completed Neon Tiles pattern: synthetic PR checks, trusted main original captures, non-overwriting approved install, installed-byte receipts and three-device captures. Owner standing approval recorded 2026-12-13 and current explicit request to do art. No production receipt yet; only close after actual green merge and trusted main installed captures.
+
+KR #7589 squash-merged dd112f9c6989058924f68a2f09fced9228d5d082 from head f9403588 after all 15 checks succeeded/skipped. Trusted main workflow 50144955522 job 154626980863 succeeded: all five pinned originals fetched, non-overwriting install performed and all five live SHA-256 receipts matched; actual original and installed cabinet captures at 390x844, 768x1024, 1440x900 all drew five assets. Artifact 17158088967. Prior two-heroine connected replay 169.33 s, zero deaths. All t-075 scope verified, no public release.
+<!-- note:end t-075 -->
