@@ -350,3 +350,33 @@ def test_run_comfy_with_recovery_raises_with_execution_error_detail(monkeypatch)
 
     with pytest.raises(RuntimeError, match=r"node 3 \(VAEDecode\): tensor size mismatch"):
         media_relay.run_comfy_with_recovery(payload)
+
+
+def test_derivative_completion_echoes_claimed_attempt(monkeypatch):
+    captured = []
+
+    def fake_http(method, url, body=None, bearer=None, timeout=60):
+        captured.append(body)
+        return 200, {"success": True, "data": {"job": {"id": 42}}}
+
+    monkeypatch.setattr(relay, "http_json", fake_http)
+    job = {
+        "id": 42,
+        "attempts": 2,
+        "payload": {"requestKey": "ddsheet:frozen"},
+    }
+    fields = relay.completion_attempt_fields(job)
+    assert fields == {"attempt": 2}
+    relay.complete_job(42, True, art_image_id=123, **fields)
+    relay.complete_job(42, False, error="render failed", **fields)
+    assert captured == [
+        {"success": True, "artImageId": 123, "attempt": 2},
+        {"success": False, "error": "render failed", "attempt": 2},
+    ]
+    assert relay.completion_attempt_fields({"payload": {}, "attempts": 1}) == {}
+    for bad in (None, 0, "2", True):
+        with pytest.raises(RuntimeError, match="valid attempt"):
+            relay.completion_attempt_fields({**job, "attempts": bad})
+    assert relay.completion_attempt_fields(
+        {"payload": '{"dreamStudioDerivative": {}}', "attempts": 3}
+    ) == {"attempt": 3}

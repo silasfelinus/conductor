@@ -1737,10 +1737,30 @@ def write_local_copy(job, art_image_id, media):
         log(f"local copy failed (job still DONE): {error}")
 
 
+def completion_attempt_fields(job):
+    """Echo the claimed attempt for frozen Dream Studio derivatives only."""
+    payload = job.get("payload") or {}
+    if isinstance(payload, str):
+        payload = json.loads(payload)
+    key = payload.get("requestKey")
+    derivative = payload.get("dreamStudioDerivative") is not None or (
+        isinstance(key, str) and key.strip().lower().startswith("ddsheet:")
+    )
+    if not derivative:
+        return {}
+    attempt = job.get("attempts")
+    if type(attempt) is not int or attempt < 1:
+        raise RuntimeError("Dream Studio derivative claim lacks a valid attempt")
+    return {"attempt": attempt}
+
+
 def complete_job(
-    job_id, success, art_image_id=None, error=None, provenance=None, final=False
+    job_id, success, art_image_id=None, error=None, provenance=None, final=False,
+    attempt=None,
 ):
     body = {"success": success}
+    if attempt is not None:
+        body["attempt"] = attempt
     if final:
         body["final"] = True
     if art_image_id:
@@ -1796,6 +1816,7 @@ def process(job):
     if str(payload.get("media") or "").strip().lower() == "mesh-3d":
         raise FinalJobFailure("Mesh jobs require the dedicated delivery path")
 
+    attempt_fields = completion_attempt_fields(job)
     media = run_comfy(payload)
     provenance = completion_provenance(payload, media)
 
@@ -1808,6 +1829,7 @@ def process(job):
         True,
         art_image_id=staged_art_image_id,
         provenance=provenance,
+        **attempt_fields,
     )
     final_art_image_id = completed_job.get("artImageId") or staged_art_image_id
 
@@ -1990,6 +2012,7 @@ def main():
                         False,
                         error=error,
                         final=isinstance(error, FinalJobFailure),
+                        **completion_attempt_fields(job),
                     )
                 except Exception as report_error:  # noqa: BLE001
                     log(f"could not report failure: {report_error}")
