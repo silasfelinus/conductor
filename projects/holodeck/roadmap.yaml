@@ -260,7 +260,10 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261217T000400Z-holodeck-t012-pot-3b17ea
+    claimed_at: '2026-12-17T00:04:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -322,7 +325,7 @@ tasks:
       Holodeck worker/holodeck-t012-fab-ec8b31 at b15e8d9272623184094370da5272a9ce0d948a09 accepts standalone Fab Content pack directories for isolated registry inventory and existing reviewed static pilot, preserves original mounts including hyphens, expands non-executable candidate discovery beyond priority packs, and adds two regression tests. Actual owner-verified layout informed changes; CI pending, no live UE export or rights clearance. Return ready after green merge for host proof and batch exporter.
 
       Holodeck #67 merged c7636eba at b15e8d92 after all three checks passed. Ferngrotto owner ran isolated direct Fab scan in UE 5.7.4 with zero errors and warnings: 248 package files, 356404153 bytes, 255 registry entries, 42 static meshes, 115 textures, 68 materials, two worlds. Owner provided direct mesh dependencies: all simple props include /Script/NavigationSystem. Need narrow audited engine-module handling and complete transitive dependency review; no export or catalog admission. Owner confirmed E: source vault, bounded D: scratch (100+ GB free), Alexandria output. Bulk conversion must avoid permanent duplicate staging, reclaim only owned workspaces after verified delivery, and enforce scratch/free-space limits.
-    updated: '2026-12-16T23:51:00Z'
+    updated: '2026-12-17T00:04:00Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
