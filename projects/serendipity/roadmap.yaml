@@ -1131,7 +1131,7 @@ tasks:
 - id: t-057
   milestone: m16
   title: "Expose shared local video generation through Serendipity"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1153,7 +1153,6 @@ tasks:
     Owner clarification in kind_robots#7029 and #7258 on 2026-12-16 PT. General creative video is an explicit additional capability, not a requirement for real-time companion lip sync. Holodeck consumes the same source authority; coordinate the cross-project acceptance.
 
     Kind Robots branch worker/serendipity-t057-video-receipts-b91a7d42 at a1d711fe7d2a861d0f258c6cb0aff70d420a59d0 fixes a prerequisite to sharing the video generator: stable account-scoped request key, single enqueue transport attempt, explicit read-only original receipt recovery, duplicate submission guard, stale account response invalidation, and a recovery UI in My clips. Existing ArtJob authority reused. Regression contract assertions added; full CI pending; no local executable tests or live render claimed. Pending keys are in-memory only and explicit dismissal after missing receipt may still leave a delayed job. Partial scope: private assistant entry, full form privacy and cross-surface live rendering remain; return ready after merge.
-  owner: worker
-  claimed_by: 20261217T0857Z-serendipity-t057-b91a7d42
-  claimed_at: '2026-12-17T08:57:31Z'
-  updated: '2026-12-17T09:02:41.099Z'
+
+    Kind Robots #7561 merged 551d42decb02261d299fa649807f7e4bfc2e0849 at exact head a72f4d3b9773c66f15b5ecadb8ec9f2ad399af85; six workflows and all eleven applicable check runs passed, formatting autofix skipped. Shared receipt guard on main; private assistant entry and actual render/delivery remain. Return ready.
+  updated: '2026-12-17T09:39:22.481Z'
