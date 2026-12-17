@@ -486,8 +486,8 @@ tasks:
   - id: t-027
     milestone: m2
     title: "Build typed recipe chain composer and derivative preset controls"
-    status: ready
-    updated: '2026-12-17T08:59:00Z'
+    status: claimed
+    updated: '2026-12-17T10:38:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -501,3 +501,6 @@ tasks:
       KR commit dbd0918923a801f7c9379d9608d79fe16907ad53 adds saved run list and preparation/cancellation controls, owner/maturity scoped keyset pagination, minimal validated summary receipts, same-key retry and account epoch guards. Stacked on #7516 reviewed ledger head ea035510; draft until ledger independently merges, reconcile current main preserving only five new files, verify CI before ready. No actual generation, production mutations or live layout evidence. t-020 still owns dispatch and recovery.
 
       KR #7535 merged 0533db6358b64f9f8021a0a8db933c778e31b58a at exact head 4198c815374cfd756da4970f05cfae2bec32cc13 after all nine workflows and actual checks passed. Owner-scoped saved-run list, preparation/cancellation controls, Pinia request lifecycle and behavioral account isolation/idempotency tests landed. Remaining member execution integration and rendered acceptance; return ready, not done.
+    owner: worker
+    claimed_by: ddstudio-t027-execution-20261217-ef4519bc
+    claimed_at: '2026-12-17T10:38:00Z'
