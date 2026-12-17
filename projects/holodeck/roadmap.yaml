@@ -242,8 +242,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: review
-    updated: '2026-12-17T11:53:00Z'
+    status: ready
+    updated: '2026-12-17T18:14:17Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -280,9 +280,8 @@ tasks:
       Holodeck PR #123 merged 972378d89d973d644a46cf499cec0ddef1b45bc8 at head dc6397eb1430841693f9873f5ff0d4bfd633e19c after workflow 50039834220 and all three checks passed. Bounded walk routes and stop controls landed. Partial t-010; follow, real rigs, addressed interactions and speech remain. No deployment.
 
       Holodeck worker/holodeck-t010-follow-87a4c3e9 at ca8539bd79c7161ef2e46b8fde7a1692b1d9591a adds explicit Follow me, resampling only local player position after authorized steps with minimum two-metre personal space, scale-aware proxy separation and eight-step cap. Existing stop, cancellation and authorization path reused. Added deterministic moving-target/separation tests and browser viewer-denial coverage. Seven-file scope verified; CI pending. Partial t-010: real rigs, skeletal animation, native toolkit follow, addressed interactions and speech remain. No deployment.
-    owner: worker
-    claimed_by: 20261217T114800Z-holodeck-t010-follow-87a4c3e9
-    claimed_at: '2026-12-17T11:48:00Z'
+
+      Holodeck PR #126 merged 45183cad6cbfd3ae8102a340e2a8ba7f4e1d1f2e at head ca8539bd79c7161ef2e46b8fde7a1692b1d9591a after all three checks passed, workflow 50046152892. Explicit bounded local player follow landed. Partial t-010; native immersive activation, actual rigs, animation and addressed interaction remain. No deployment.
 
   - id: t-011
     milestone: m3
@@ -975,10 +974,7 @@ tasks:
   - id: t-044
     milestone: m9
     title: "Audit active Kind Robots surfaces and map spatial destinations"
-    status: review
-    owner: worker
-    claimed_by: 20261217T110900Z-holodeck-t044-ae48b721
-    claimed_at: '2026-12-17T11:09:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1014,7 +1010,9 @@ tasks:
       Kind Robots PR #7554 merged at c8acc147afb7f561c24d4ec6abc2caf41b95fedd; latest head 89c6d8b08d5ea5457a4fff9853a864bcbc61d1f6 passed nine implementation workflows including all contract tests, TypeScript and visibility. Branch janitor 50015370000 queued at inspection. Strict signed-in administrator Project receipts landed. Source coverage remains 175 paths, 10 patterns, zero static review rows at #7546. Live authenticated capture and actual Project placement reconciliation remain unverified; no deployment claimed.
 
       Kind Robots worker/holodeck-t044-audit-snapshot-ae48b721 at f2754b8d314bad8e678b5620d9eff7ae241235c9 uses a bounded single-query admin-only Project placement snapshot, validates receipt and row shape, preserves ordinary list and adds synthetic regressions. CI and live authenticated capture remain pending. Return ready after green merge, no deployment or production changes.
-    updated: '2026-12-17T11:12:00Z'
+
+      Kind Robots PR #7578 merged at 893362042c057ed08696b6c56e98f7d957f8a0e5. Final head c24fdd2489c13aae69102aa7378777c1352f6ab8 passed all nine implementation workflows including contract tests and TypeScript. Single-query bounded authenticated Project snapshot landed. Live authenticated capture and placement reconciliation remain unverified; no deployment or production access claimed.
+    updated: '2026-12-17T18:13:00Z'
 
   - id: t-045
     milestone: m9
@@ -1271,7 +1269,7 @@ tasks:
   - id: t-066
     milestone: m5
     title: "Author three independently arranged first-hub manifestations"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-004]
@@ -1290,7 +1288,10 @@ tasks:
       Holodeck draft PR #117 at e17a7bf799b75fb66a9ba4e05d08d348bfec2d79 adds explicit lazy private Babylon 3D inspection of actual authorized saved layout metadata, lights, navigation floor overlays, obstacle envelopes, object placeholders and semantic station focus. Engine/scene disposal on preview loss, close or revision change; schematic fallback. Five-file scope verified; browser assertions added, CI pending. No real model fit, imported collision, ambient audio, locomotion, physical XR or deployment. Return ready after green merge.
 
       Holodeck PR #117 merged 35801c88146fd6ff9187aa68210d6aa26490c673 at exact head e17a7bf799b75fb66a9ba4e05d08d348bfec2d79 after all three checks passed. Authorized private saved-layout 3D metadata inspection landed. Real generated models, actual collision, ambient audio and physical XR remain. No deployment.
-    updated: '2026-12-17T11:11:02Z'
+    updated: '2026-12-17T18:15:00Z'
+    owner: worker
+    claimed_by: 20261217T181500Z-holodeck-t066-arrival-91cf3b8d
+    claimed_at: '2026-12-17T18:15:00Z'
 
   - id: t-067
     milestone: m5

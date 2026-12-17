@@ -1660,7 +1660,7 @@ tasks:
   - id: t-082
     milestone: m6
     title: "Gen-2 8-1: Reservoir Assault"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1675,11 +1675,14 @@ tasks:
       KR 33b3bab2 reuses the existing Wildwater drain for Reservoir Empties: Tidecoat-gated tap, two dry ledges, Pearl on the basin bed, refill on Pearl or death. Localized controller-input activation and dry-bed walking witnesses for two heroines. CI pending; no local execution. Partial: Gurgle, pump gallery, turbine Gear, full connected Test/pacing and art/device evidence remain.
 
       KR #7572 squash-merged as 56792de1829af3f53a4bd3a7ab95da24573f6681 from exact head 33b3bab25cb59d3b7e1cb53281e6305621b36173. All 15 check runs completed success or skipped including TypeScript, Maker and Chromium. Reservoir Empties delivered; individual Tidecoat test output not located in Maker log, so confirm dedicated test registration/execution. Gurgle, pump gallery, turbine Gear, connected pacing and art/device evidence remain. Partial; return ready.
-    updated: '2026-12-17T11:45:30Z'
+    updated: '2026-12-17T18:11:00Z'
+    owner: worker
+    claimed_by: 20261217T181100Z-plumber-t082-74f9c2a6
+    claimed_at: '2026-12-17T18:11:00Z'
   - id: t-083
     milestone: m6
     title: "Gen-2 8-2: The Pump Archives"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1692,10 +1695,9 @@ tasks:
       KR #7567 merged 1ab8f468a6a0e6a05521ceeb7a9b9cdf233f90cd from exact head 362b110fc3cde033d42adde51cc88b703f7b9a1f. All 17 check runs now completed success or skipped, including Maker drawer staircase, TypeScript and Chromium. Partial; remaining booths, exhibits, reading room, Thermos Gear, broken booth Test, connected pacing and art/device evidence. Return ready.
 
       KR 71c17095 stocks seven on-route power stations across 8-2 with visible cabinet cues and actual walking pickup/reserve sequence coverage in existing Wildwater verifier. Partial: per-power obstacles, six-booth broken-station Test, exhibits, Thermos Gear, connected pacing and art/device evidence remain. Connector-only; CI pending.
-    updated: '2026-12-17T11:47:32Z'
-    owner: worker
-    claimed_by: 20261217T114427Z-plumber-t083-8bc2f1
-    claimed_at: '2026-12-17T11:44:27Z'
+
+      Kind Robots #7575 squash-merged b2c1d8d4398b8ec119a14522eed07fdddc290aae from exact head 0707c517ead15560d3e8cdbb214b6466a47942ec after all 16 checks completed success or skipped. Maker job 154287876018 explicitly logged seven power booths OK. Partial: per-power obstacles, broken sixth booth, exhibits, reading room, Thermos Gear, connected pacing, original art and device acceptance remain.
+    updated: '2026-12-17T18:14:00Z'
   - id: t-084
     milestone: m6
     title: "Gen-2 8-h: The Curator's Gallery"

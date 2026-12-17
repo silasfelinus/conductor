@@ -1030,7 +1030,7 @@ tasks:
 - id: t-053
   milestone: m16
   title: Build reusable animated character motion and viseme packs
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1044,7 +1044,7 @@ tasks:
     maturity/access gates. Prefer short seamless cached loops over runtime
     whole-body diffusion. Keep storage and preloading bounded; do not send
     private conversation text into art prompts. No unreviewed identity drift.
-  updated: '2026-12-17T11:11:34.505Z'
+  updated: '2026-12-17T18:13:40.591Z'
   note: |-
     Initial motion-source pilot on worker/serendipity-t053-motion-a18e at e7fe2689706b09015587262d2f8f80da69ced9f6. Four private WAN clips, two per sister (breathing/blink and listening nod), anchored to delivered original portraits ArtImages 290048 and 290047, 512x768, 16fps, two seconds, same first/last frame, priority 5. Separate mature ledger, no conversation text, neutral mouth for later live sync. Exact ArtJob receipts, frame/loop identity review, cache delivery, further motion/viseme packs and 3D rigs remain. Return to ready after green merge.
 
@@ -1055,9 +1055,8 @@ tasks:
     Conductor #8998 merged 119f81d6e483c6e3f9d7464a72195fce9979a788; all four exact-head workflows passed. Candidate inspection landed, actual private files and motion cache integration remain. Return ready for remaining scope.
 
     Kind Robots worker/serendipity-t053-motion-1bd90a at 269b6960205150e380c0899234f2356f9988b944 adds admin-only original animated WebP candidate preview for four exact delivered pilot jobs, owner anchored and maturity gated, bounded private byte loading and metadata validation, one explicit preview at a time with abort and URL cleanup. Separate from approved portrait playback; no automatic promotion or generation. Six-file scoped diff and regression assertions added; CI pending. Actual private animation bytes, identity and loop review, cache promotion and viseme integration remain; return ready after merge.
-  owner: worker
-  claimed_by: 20261217T1109Z-serendipity-t053-motion-1bd90a
-  claimed_at: '2026-12-17T11:09:07.980Z'
+
+    Kind Robots #7573 merged 2d40eaa3f34bdcbaaa744f6ff499ff1c8e3442e8 at daba617bdd16f2b92620219b9ea778cfd8dea301; all applicable latest-head checks passed. Original motion candidate preview on main; actual private frame/identity verification and automatic cache promotion remain. Return ready.
 - id: t-054
   milestone: m16
   title: Implement synchronized interactive avatar video chat
@@ -1147,7 +1146,7 @@ tasks:
 - id: t-057
   milestone: m16
   title: "Expose shared local video generation through Serendipity"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1181,7 +1180,6 @@ tasks:
     Kind Robots #7568 merged 839be0e414e10885b6a5cb425fd1a80428be4569 at 0550a787c45dfb4f66710ed9a512d8dbd404731c; all applicable checks passed. Tab reload receipt recovery on main; native voice, additional controls and live generation/Holodeck verification remain. Return ready.
 
     Kind Robots worker/serendipity-t057-reference-0e8b3a at d4cb0ff3a5f4a077c56ae9b397704a6bb3115e16 adds the existing own-art still picker to the private workbench, reuses authorized frame loader, locks mature selection to mature output, invalidates references on account/preference change, and shares a bounded data URL validator with the server. Three-file scoped diff, regression assertions added; CI pending. This is a client-selected authorized image converted to upload bytes, not a server-side source provenance contract. Native voice, cancellation/retry and actual local render/Holodeck verification remain. Return ready after merge.
-  updated: '2026-12-17T11:48:23.406Z'
-  owner: worker
-  claimed_by: 20261217T1146Z-serendipity-t057-reference-0e8b3a
-  claimed_at: '2026-12-17T11:46:53.328Z'
+
+    Kind Robots #7577 merged 2405b1ef0fdaa86d3744dc4e50a71c84a7142b39 at 1dd481b822cee99c91e0db24c0bca3d38137d0cc; all applicable latest-head checks passed. Recent authorized artwork selection on main; server-side provenance, native commands, cancel/retry and live render remain. Return ready.
+  updated: '2026-12-17T18:13:53.136Z'

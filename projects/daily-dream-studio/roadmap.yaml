@@ -338,8 +338,8 @@ tasks:
   - id: t-020
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
-    status: review
-    updated: '2026-12-17T11:25:00Z'
+    status: ready
+    updated: '2026-12-17T18:13:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -371,9 +371,8 @@ tasks:
       KR #7564 merged 009910f3fb4b8971ed743af37cf2c58ac6b7df4f after 12 green workflows; Conductor #9010 merged cc9c7d5272aa3440185c72caa972f1344ebbbc9d after five green workflows. Mandatory receipt capability and claim fencing landed. Retry admission, generalized chaining and actual delivery remain.
 
       KR #7576 head a8a08fc83ea862184a3a95c6207cfa4b059a1550 implements explicit revision-fenced retry with fresh ArtJob ID, preserved failed history and frozen receipt, current source/model/renderer checks, bounded three manual retries, and member UI. Contract tests added; CI and live delivery pending. Return ready after merge; broader chaining remains.
-    owner: worker
-    claimed_by: ddstudio-t020-explicit-retry-20261217-9c17eb6d
-    claimed_at: '2026-12-17T11:21:00Z'
+
+      KR #7576 merged 7d048a950fd6ca87e7a560dd618e1aa571bc8154 after all nine latest workflows and actual check runs passed on 0dc041896accb4105e1435cc4986932b0f1c41c7. Explicit failed-view recovery and UI landed; generalized ingredients and approved-pitch chaining plus actual renderer delivery remain. Return ready.
   - id: t-021
     milestone: m2
     title: "Generate reusable 3D assets from characters, pitches and other resources"
@@ -494,8 +493,8 @@ tasks:
   - id: t-027
     milestone: m2
     title: "Build typed recipe chain composer and derivative preset controls"
-    status: ready
-    updated: '2026-12-17T11:10:00Z'
+    status: claimed
+    updated: '2026-12-17T18:16:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -513,3 +512,6 @@ tasks:
       KR a7676a050ca6948b07907aa5fbe198e9e8ff5616 exposes explicit owner-authorized single-view advance and remaining-view cancellation using existing ledger endpoints and Pinia state. Bounded display receipt shows attached views and last observed status, no dispatch on refresh, no unsupported mesh/scene execution. Added account-switch/duplicate-click and eligibility regression cases. CI and actual rendered acceptance pending. Return ready unless live acceptance achieved.
 
       KR #7566 merged c4a9399af5dcad46205b9b7e0d7e446795bd3f12 after all six workflows passed. Explicit single-view execution and progress landed; actual rendered acceptance and full recovery integration remain.
+    owner: worker
+    claimed_by: ddstudio-t027-status-20261217-53b2c9d1
+    claimed_at: '2026-12-17T18:16:00Z'
