@@ -1,0 +1,8 @@
+version: 1
+project: holodeck
+task: t-025
+operation: review
+session: 20261217T002843Z-holodeck-t025-journal-39a7b5c1
+updated: '2026-12-17T00:32:44Z'
+note: >-
+  Holodeck worker/holodeck-t025-journal-39a7b5c1 at 25ac21588bd62f7fe3ae1080279f1b34d8d3090a makes explicit checkpoint storage mandatory for the inactive Eidoverse session boundary. Local append-only room/world/key-bound journal with exclusive publication rejects stale concurrent updates, forks, rollback, corrupt history and changed binding across process recreation; no credentials stored. Three additional tests and existing boundary tests adapted; scoped four-file diff verified, CI pending. Full chain provider, federation, transport, power-loss durability, safe compaction and physical validation remain. No activation or deployment. Return ready after green merge.
