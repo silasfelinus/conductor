@@ -320,3 +320,13 @@ Holodeck worker/holodeck-t073-editor-core-3f7b8c2e at b6a3ab8a7a8a53322d056037dc
 
 Holodeck #144 merged 0910d99a1f7ce7bb377dbaf3aab900a4f6a0fb5b; head b6a3ab8a7a8a53322d056037dc0b3d4ae1fb9c14 passed CI 50145498201, both jobs successful. Isolated room editor scope complete; actual UI, authorized location-backed persistence, variants and launch remain t-006. No deployment.
 <!-- note:end t-073 -->
+
+## t-075 — Build isolated Beat Breaker rhythm scoring and gameplay
+
+<!-- note:begin t-075 -->
+Owner-approved parallel engineering slice of t-037. Build deterministic dual-blade directional hit rules, audio-clock timeline, calibrated offsets, pause/restart, difficulty and reach limits, score/accuracy/combo and synthetic chart fixtures. Exercise isolated practice without live song access or competitive publication. Coordinate chart shape with t-037; do not create a second analyzer or player. t-037 retains runtime integration, authorized challenges, personal bests and end-to-end tests.
+
+Holodeck worker/holodeck-t075-scoring-ef46b920 at 4ecd359f334736b60483ffe608ca460bed85657e implements isolated existing-chart scoring, absolute audio position, calibration, difficulty and compact reach, direction/hand/position, combos and accuracy, pause/restart/finish and synthetic practice tests. No live media, controller adapter, rank publication or deployment. CI pending; close t-075 only after verified green merge.
+
+Holodeck PR #157 merged 4e472e8e14e245c3f889c4336347fe7e00894f5a at exact head 4ecd359f334736b60483ffe608ca460bed85657e after bootstrap-tests, client-build and GitGuardian passed. Isolated directional scoring, calibration, reach, audio-clock practice and synthetic fixtures delivered. t-037 retains runtime integration and real music acceptance. Learning: share chart and calibrated placement between rendering and scoring; do not create another clock. No deployment or physical test.
+<!-- note:end t-075 -->
