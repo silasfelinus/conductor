@@ -9,10 +9,26 @@ from pathlib import Path
 
 from relay_mesh_delivery import _artifact, _folder, _json, _sha
 from relay_mesh_executor import CHILD_ENV, _attempt_id, _local_directory, mesh_payload
-from relay_mesh_staging import _publish, _read
+from relay_mesh_staging import MAX_MESH_BYTES, _publish, _read
 
 MAX_JSON_BYTES = 4 * 1024 * 1024
 MAX_TRIANGLES = 100_000
+MAX_SOURCE_TRIANGLES = 2_000_000
+
+
+def _check_metrics(metrics, *, optimized):
+    version = metrics.get("blenderVersion")
+    triangles = metrics.get("triangles")
+    source = metrics.get("sourceTriangles", triangles)
+    method = metrics.get("optimization", "none")
+    if (not isinstance(version, str) or not re.fullmatch(r"[0-9.]{1,30}", version)
+            or type(triangles) is not int or not 0 < triangles <= MAX_TRIANGLES
+            or type(source) is not int or not triangles <= source <= MAX_SOURCE_TRIANGLES
+            or type(metrics.get("meshObjects")) is not int or not 0 < metrics["meshObjects"] <= 128
+            or (optimized and (method != "blender-decimate-collapse" or source <= MAX_TRIANGLES))
+            or (not optimized and (method != "none" or source != triangles))):
+        raise ValueError("Invalid Blender geometry metrics")
+    return version
 
 
 def preflight_glb(data):
@@ -53,7 +69,7 @@ def preflight_glb(data):
 
 
 class BlenderMeshValidator:
-    """Pilot acceptance, not mesh optimization, visual approval or catalog admission."""
+    """Validate geometry and derive a budgeted runtime copy when necessary."""
 
     def __init__(self, executable, *, run=subprocess.run):
         path = Path(executable)
@@ -80,39 +96,49 @@ class BlenderMeshValidator:
         if marker.exists() or marker.is_symlink():
             receipt, _ = _json(marker)
             if (receipt.get("status") != "validated" or receipt.get("validator") != "blender"
-                    or receipt.get("sourceReceiptSha256") != source_digest
-                    or _artifact(folder, receipt.get("artifact"), "validated.glb") != data):
+                    or receipt.get("sourceReceiptSha256") != source_digest):
                 raise ValueError("Conflicting validation receipt")
+            validated = _artifact(folder, receipt.get("artifact"), "validated.glb")
+            optimized = validated != data
+            metrics = receipt.get("metrics")
+            if not isinstance(metrics, dict):
+                raise ValueError("Missing validation metrics")
+            _check_metrics(metrics, optimized=optimized)
+            if optimized and receipt.get("sourceArtifactSha256") != _sha(data):
+                raise ValueError("Optimized receipt does not bind original bytes")
+            preflight_glb(validated)
             return receipt
         # A private snapshot prevents Blender reading a changing staged file.
         with tempfile.TemporaryDirectory(dir=folder, prefix=".blender-") as work:
             work = Path(work)
             model, report = work / "candidate.glb", work / "report.json"
+            optimized_path = work / "optimized.glb"
             model.write_bytes(data)
             env = {k: v for k, v in os.environ.items() if k.upper() in CHILD_ENV}
             result = self.run(
                 [str(self.executable), "--background", "--factory-startup", "--disable-autoexec",
                  "--python-exit-code", "1", "--python", str(self.script), "--",
-                 str(model), str(report)],
+                 str(model), str(report), str(optimized_path)],
                 cwd=work, env=env, timeout=90, check=False, shell=False,
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
             if result.returncode != 0:
-                raise ValueError("Blender rejected staged mesh")
+                raise ValueError(f"Blender rejected staged mesh (exit={result.returncode})")
             metrics, _ = _json(report)
-        version = metrics.get("blenderVersion")
-        if (not isinstance(version, str) or not re.fullmatch(r"[0-9.]{1,30}", version)
-                or type(metrics.get("triangles")) is not int
-                or not 0 < metrics["triangles"] <= MAX_TRIANGLES
-                or type(metrics.get("meshObjects")) is not int or not 0 < metrics["meshObjects"] <= 128):
-            raise ValueError("Invalid Blender geometry metrics")
-        # Bind the actual validated bytes, not a separately supplied output file.
+            optimized = optimized_path.exists() or optimized_path.is_symlink()
+            version = _check_metrics(metrics, optimized=optimized)
+            validated = _read(optimized_path, MAX_MESH_BYTES) if optimized else data
+            preflight_glb(validated)
+            if optimized and validated == data:
+                raise ValueError("Optimization did not produce a derivative")
+        # Bind both immutable source bytes and the actual validated output.
         if _artifact(folder, source.get("artifact"), "model.glb") != data or _json(folder / "receipt.json")[1] != source_digest:
             raise ValueError("Staged candidate changed during validation")
         receipt = {"schemaVersion": 1, "status": "validated", "validator": "blender",
                    "validatorVersion": version, "sourceReceiptSha256": source_digest,
+                   "sourceArtifactSha256": _sha(data),
                    "metrics": metrics, "artifact": {"filename": "validated.glb",
-                   "bytes": len(data), "sha256": _sha(data)}}
-        _publish(folder / "validated.glb", data)
+                   "bytes": len(validated), "sha256": _sha(validated)}}
+        _publish(folder / "validated.glb", validated)
         _publish(marker, (json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\n").encode())
         return receipt
