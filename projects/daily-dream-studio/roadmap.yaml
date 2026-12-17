@@ -282,8 +282,8 @@ tasks:
   - id: t-018
     milestone: m3
     title: "Build art-first preset menu and single-screen daily batch console"
-    status: review
-    updated: '2026-12-17T20:25:00Z'
+    status: ready
+    updated: '2026-12-17T21:52:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-015, t-017]
@@ -303,9 +303,8 @@ tasks:
       KR #7551 merged 80e29d87cdbb62ba1c31c04deb25f4b67824039f at exact head 6694d6c5db63cdf81fda79718920bc683f9c1f3e after all six workflows and actual checks passed (formatter autofix skipped). Read-only preset audit harness integrated; live Family account and real rendered evidence still needed. Return ready, not done.
 
       KR #7594 head 828ce8d766cbda262566ecdeadbaebaee2f7a2f6 adds targeted main-only real Family preset/gallery audit with health gate, missing credentials failure, sanitized viewport-only public logs and no private artifacts. Local canonical DNS and audit credentials unavailable; connector cannot dispatch workflows. No live pass or task completion claimed. CI pending; return ready until actual acceptance.
-    owner: worker
-    claimed_by: ddstudio-t018-live-audit-20261217-6d8fe2a3
-    claimed_at: '2026-12-17T20:22:25Z'
+
+      KR #7594 merged 3e4b05e7469fb820b60ca44c3a5f159c59bc49ca at c6bcab1f777bcaf650eaafa0b93868bc71a85acb after six successful workflows and actual checks. Main-only sanitized real Family preset/gallery acceptance workflow landed. Actual live results still needed; return ready.
   - id: t-019
     milestone: m2
     title: "Select and freeze compatible checkpoints per recipe and output"

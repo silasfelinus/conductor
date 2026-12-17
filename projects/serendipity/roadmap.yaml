@@ -918,7 +918,7 @@ tasks:
 - id: t-046
   milestone: m14
   title: "Implement audited global override and preset contract"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   depends_on: []
@@ -926,14 +926,13 @@ tasks:
     Design explicit allowlisted typed setting registry and owner-authored presets; separate temporary effective override from personal defaults. Server-side Admin and owner authorization, target active sessions/site-wide semantics, message, preview, duration/expiry, versioned apply/restore, audit and concurrency checks. No arbitrary flags or destructive actions; validate with fixture/sandbox, never activate production override during development.
 
     Kind Robots worker/serendipity-t046-override-4b21f9 at 3684ee1e9d35d856a7057595cabe8df3e4ecd28d implements a simulation-only typed global override contract: owner-admin check, bounded explicit audience and message, 1–60 minute expiry, reduce-only audio/motion settings, explicit confirmation and revision comparison, simulated audit receipt, restoration preserving personal preferences. Regression assertions wired into Command Center contract. No live endpoint, broadcast or persistence; CI pending. Real server authorization, persistence, preset editor and client propagation remain. Return ready after merge.
+
+    Kind Robots #7597 merged 031fa4463fd9c30f5396e25ca0027c07d2bc605b at 8a92ab18cb62e2d04b81818d97514e3582831f48; all 10 applicable checks passed, autofix skipped. Simulation contract landed; real server authorization, persistence and client propagation remain. Return ready.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Registry and preview/expiry/restoration tests are
     independent of installed device commissioning. Keep all broadcast and mutation
     trials simulated; live activation remains gated.
-  owner: worker
-  claimed_by: 20261217T2036Z-serendipity-t046-override-4b21f9
-  claimed_at: '2026-12-17T20:36:36.815Z'
-  updated: '2026-12-17T20:38:11.722Z'
+  updated: '2026-12-17T21:52:37.734Z'
 
 - id: t-047
   milestone: m14
@@ -965,18 +964,14 @@ tasks:
 - id: t-049
   milestone: m13
   title: "Integrate Alexandria host and container health"
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   depends_on: []
-  note: >-
-    Audit existing Alexandria/Unraid monitoring, Netdata or equivalent private read-only
-    metrics source and existing Dozzle at logs.acrocatranch.com. Verify installed versions,
-    authorized connectivity and supported endpoints before selecting adapters. Show CPU, RAM,
-    disk/pool capacity, container state and restarts, active health alarms, uptime and data
-    freshness where supported; do not invent unavailable metrics. Keep service failures isolated,
-    link to native tools, avoid new installs, exposure, credential changes or Docker socket
-    access from the application. Use existing private transport or bounded read-only adapter.
+  note: |-
+    Audit existing Alexandria/Unraid monitoring, Netdata or equivalent private read-only metrics source and existing Dozzle at logs.acrocatranch.com. Verify installed versions, authorized connectivity and supported endpoints before selecting adapters. Show CPU, RAM, disk/pool capacity, container state and restarts, active health alarms, uptime and data freshness where supported; do not invent unavailable metrics. Keep service failures isolated, link to native tools, avoid new installs, exposure, credential changes or Docker socket access from the application. Use existing private transport or bounded read-only adapter.
+
+    Kind Robots worker/serendipity-t049-health-8b321c at a8980bd440b3325926d3a0eafd02dd3d1366d80d adds a transport-independent bounded Alexandria metrics snapshot normalizer covering CPU, memory, storage pools, container state/restarts/health, uptime and alarms, with explicit unknown, partial, stale and unavailable states. Drops unrecognized fields, rejects invalid timestamps, duplicate names and oversized collections. Fixture assertions wired into Command Center contract. CI pending; installed monitoring source and authorized private transport, server route and UI remain. No live host calls. Return ready after merge.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Implement bounded read-only adapter contracts with
     fixture CPU, memory, disk, container and outage cases. Report unavailable fields
@@ -985,7 +980,7 @@ tasks:
   owner: worker
   claimed_by: 20261217T2154Z-serendipity-t049-health-8b321c
   claimed_at: '2026-12-17T21:53:41.676Z'
-  updated: '2026-12-17T21:53:41.676Z'
+  updated: '2026-12-17T21:54:42.465Z'
 
 - id: t-050
   milestone: m13
