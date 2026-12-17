@@ -962,7 +962,10 @@ tasks:
   - id: t-044
     milestone: m9
     title: "Audit active Kind Robots surfaces and map spatial destinations"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261217T110900Z-holodeck-t044-ae48b721
+    claimed_at: '2026-12-17T11:09:00Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -996,7 +999,7 @@ tasks:
       Kind Robots worker/holodeck-t044-universe-b714dc32 at dfbd98a9a356da27014e83c24f8fe5a0b91ea1ba requires authenticated administrator JWT receipts for every Project inventory page, rejects anonymous fallback and inconsistent/malformed page data, uses stable ID ordering and private no-store requests, and avoids shared-store side effects. Source fixtures cover missing/wrong receipts, maturity denial, duplicate rows and pagination boundaries. Five-file scoped diff inspected; CI pending. Static source coverage already verified 175 paths, 10 dynamic patterns, zero review rows in #7546. Actual authenticated capture remains unavailable; return ready after merge.
 
       Kind Robots PR #7554 merged at c8acc147afb7f561c24d4ec6abc2caf41b95fedd; latest head 89c6d8b08d5ea5457a4fff9853a864bcbc61d1f6 passed nine implementation workflows including all contract tests, TypeScript and visibility. Branch janitor 50015370000 queued at inspection. Strict signed-in administrator Project receipts landed. Source coverage remains 175 paths, 10 patterns, zero static review rows at #7546. Live authenticated capture and actual Project placement reconciliation remain unverified; no deployment claimed.
-    updated: '2026-12-17T09:00:24.349Z'
+    updated: '2026-12-17T11:09:00Z'
 
   - id: t-045
     milestone: m9
