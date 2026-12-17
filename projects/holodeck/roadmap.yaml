@@ -728,16 +728,18 @@ tasks:
   - id: t-036
     milestone: m8
     title: "Implement Splatter Sprint time attack and verified leaderboards"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217T022000Z-holodeck-t036-8ca9f13e
     claimed_at: '2026-12-17T02:20:00Z'
-    updated: '2026-12-17T02:20:00Z'
+    updated: '2026-12-17T02:23:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034, t-035]
-    note: >-
+    note: |-
       Seeded replayable fixed-duration or course-clear challenges, timer, accuracy, combo and completion scoring, personal bests and ranked leaderboard by challenge seed, duration, ruleset version, difficulty, device/input mode and assists. Server-issued run identity, bounded input/event receipt, authoritative timing and deterministic validation/replay, reject forged, duplicate, impossible or stale submissions, no claim of cheat-proof VR tracking. Use existing Kind Robots authenticated persistence or a reviewed adapter with stable user identity; no second account system, no client-only trusted scores. Practice/modded runs remain unranked, leaderboard opt-in within authorized users, no public data publication. Version rules and test tie-breaking, retries, authorization, score tampering, network loss and replay parity.
+
+      Holodeck #85 head a2710bb32e96214e3e4811530f2a424e2a69f825 implements playable unranked deterministic 30/60/90-second Sprint, three difficulties, fixed ticks, cooldown, combo/accuracy/score, desktop and native XR shared input, pause/reset, unit and browser input tests. Scoped six-file diff inspected; CI pending. Return ready after green merge for server-issued runs, ray receipt replay, authenticated leaderboard and personal bests. No deployment or physical evidence.
   - id: t-037
     milestone: m8
     title: "Deliver Beat Breaker rhythm workouts from authorized local songs"
@@ -844,7 +846,7 @@ tasks:
   - id: t-044
     milestone: m9
     title: "Audit active Kind Robots surfaces and map spatial destinations"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261217-holodeck-universe-t044-a83e02bc
     claimed_at: '2026-12-17T02:19:36.684Z'
@@ -869,7 +871,9 @@ tasks:
       Kind Robots worker/holodeck-t044-universe-4af13e72 at 52bd61aba6342c12f38c29fdb56a3e8cfeb7e9a0 adds actual checkout tree route coverage fixtures, family/member/child visibility cases, callback disposition precedence and independent page review when a Project is excluded. Three scoped files; CI pending. Static tree is not the deployed resolved inventory; actual authenticated capture and classification remain. Return ready after green merge.
 
       Kind Robots PR #7524 merged at 5a1d771ab96ef20b88b495807374a8c45d22ce59; latest head 262ea309b29367a37410fe925dfaacdf8793360c passed all seven workflows including four contract shards and branch janitor. Static full-tree coverage and permission fixtures now on main. Actual authenticated inventory capture and explicit review-row disposition remain; no live verification claimed.
-    updated: '2026-12-17T02:19:36.684Z'
+
+      Kind Robots worker/holodeck-t044-universe-a83e02bc at 60d3bc2c9c19f9f798448c8be98fff9e0120f901 classifies eight inspected redirect-only Vue pages, exact retired child routes, removed wiki and hidden legacy surfaces, and private Deepheart authoring routes. Source tests verify target implementations and fail-closed changed parents; print remaining static review keys without live private data. Three-file diff inspected; CI pending. Actual authenticated inventory capture remains; return ready after merge.
+    updated: '2026-12-17T02:22:22.513Z'
 
   - id: t-045
     milestone: m9
