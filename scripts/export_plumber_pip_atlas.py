@@ -43,6 +43,15 @@ snap from the fall keeper to idle); skid 290250 and hurt 290251 REJECT
 (requeued as GEN2-JIWOO-MOTION-4); run halves 290243/290244 stay unpinned (two
 strides per half). Odette idle 290252 KEEP whole; her other MOTION-1/-2 clips
 are rejected or partial and requeued as GEN2-ODETTE-MOTION-3.
+
+2026-12-17 05:45Z PT-session review of GEN2-JIWOO-MOTION-4 and GEN2-ODETTE-MOTION-3:
+Ji-woo hurt 290316 keeps frames 8-16 (0-7 smear the sleeves and head); her
+skid retries stay unpinned (290308 shrinks to the smaller 289986 end-pose
+scale, 290312 ghosts). Odette jump 290318 KEEP whole and hurt 290324 keeps
+frames 4-16 (0-3 are a slow idle lead-in). Odette climb-return 290327 is a KEEP
+half but stays unpinned until a forward half passes. WAN leaves a lone
+near-white corner pixel in some frames (290316 frames 5-13 at (639, 0)); matte()
+now clears isolated border pixels so one speck cannot widen the crop box.
 """
 
 from __future__ import annotations
@@ -102,14 +111,17 @@ HEROINES = {
             "idle": (290098,),
             "jump": (290183,),
             "landing": (290249,),
+            "hurt": (290316,),
         },
-        "source_frames": {290183: ((0, 1), (6, 16))},
+        "source_frames": {290183: ((0, 1), (6, 16)), 290316: (8, 16)},
     },
     "odette": {
         "clips": {
             "idle": (290252,),
+            "jump": (290318,),
+            "hurt": (290324,),
         },
-        "source_frames": {},
+        "source_frames": {290324: (4, 16)},
     },
 }
 # Pip aliases kept for existing callers and tests.
@@ -141,6 +153,19 @@ def matte(frame: Image.Image) -> Image.Image:
         for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
             if 0 <= nx < width and 0 <= ny < height:
                 pending.append((nx, ny))
+    # A lone border pixel just under the white threshold is render noise, not art.
+    border = {(x, 0) for x in range(width)} | {(x, height - 1) for x in range(width)}
+    border |= {(0, y) for y in range(height)} | {(width - 1, y) for y in range(height)}
+    for x, y in border:
+        if not pixels[x, y][3]:
+            continue
+        neighbours = [
+            (nx, ny)
+            for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))
+            if 0 <= nx < width and 0 <= ny < height
+        ]
+        if all(not pixels[nx, ny][3] for nx, ny in neighbours):
+            pixels[x, y] = (0, 0, 0, 0)
     if image.getchannel("A").getbbox() is None:
         raise ValueError("Frame has no remaining silhouette")
     return image
