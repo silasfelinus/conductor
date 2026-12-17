@@ -416,11 +416,8 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: review
-    owner: worker
-    claimed_by: 20261217T211400Z-holodeck-t013-bounded-18f6c9
-    claimed_at: '2026-12-17T21:14:00Z'
-    updated: '2026-12-17T21:16:11+00:00'
+    status: ready
+    updated: '2026-12-17T21:33:30+00:00'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -510,6 +507,8 @@ tasks:
       Owner-authorized incident fixes merged: Holodeck #149 at e6da5191 (3 completed successful checks) and Conductor #9030 at bd9f28f6 (21 completed successful checks). Exact nested staged input SHA verified through ComfyUI before dropdown exception; native exit circuit breaker and classified diagnostics, bounded ordinary retry cooldown. Original live attempt 84083 reservation preserved. Remaining Windows pull/restart and actual generation/delivery verification, representative preflight and any live issues; no host deployment or job reset performed.
 
       Follow-up after Windows native crash fix: handled executor errors persist. Holodeck branch worker/holodeck-t013-reference-timeout-18f6c9 at 9adae4e8 raises reference read deadline to 25s while sharing the 57s pre-POST budget, categorizes read failures, and tests pre-intent behavior. Conductor branch worker/holodeck-t013-retry-budget-18f6c9 at c8440c24 caps consecutive recovery failures at three and exposes safe timeout and transport categories without releasing GPU reservation. CI and live pilot still outstanding. No host or job state changed.
+
+      Verified Holodeck #153 merged d55fbcdb (3/3 latest-head checks), Conductor #9032 merged 1f54977a (21/21 latest-head checks). Both fixes present on main. Finite retry budget and reference transport timeout diagnostics implemented; Windows update and live attempt 84083 recovery/delivery acceptance remain. No live state changed.
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
