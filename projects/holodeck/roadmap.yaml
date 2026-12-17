@@ -1250,11 +1250,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: review
-    owner: worker
-    claimed_by: 20261217T090000Z-holodeck-t069-live-52dc8a
-    claimed_at: '2026-12-17T09:00:00Z'
-    updated: '2026-12-17T09:05:00Z'
+    status: ready
+    updated: '2026-12-17T09:48:31Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1270,6 +1267,8 @@ tasks:
       Holodeck PR #87 merged 507b1688a1c2af2fe3ad87f5a97f2482be0055eb at exact head 9b0e4555b8dc6dd4508ef968a484e527205d6c02 after all three checks passed. Account-linked sanitized appearance in presence landed; wardrobe/rig and editor integration remain. No deployment. Return ready for remaining acceptance.
 
       Holodeck draft PR #100 at f886ffc7e47fa272bdd6029d45ea8dc397bdf564 refreshes account appearance after authorized heartbeat at a 30-second cadence, max four concurrent refreshes, ignores stale closed-session results and retains peer pose/identity. In-place visual styling and generic fallback, resource disposal, server and browser synthetic tests. Five-file scope verified; CI pending. Partial t-069; authorized wardrobe rigs and editor remain. Promote after canonical review, return ready after green merge. No deployment.
+
+      PR #100 merged dd2da25e22ab8a42faa4c9018efca05893c14663 at exact head 44841ea577802d6085445fd18e3c0a893cbff751; all three checks passed. Live authorized procedural avatar refresh and generic fallback landed; real rig, wardrobe and editor remain. No deployment.
 
   - id: t-070
     milestone: m3
