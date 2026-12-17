@@ -1,18 +1,19 @@
 """Recover a reserved mesh through the existing relay, without claiming new jobs."""
 import os
 import re
+import time
 
 from relay_mesh_attempt import run_mesh_candidate
 from relay_mesh_delivery import deliver_validated_mesh, _json, _folder
 from pathlib import Path
-from relay_mesh_executor import MeshExecutor, MeshReconciliationRequired, mesh_payload
+from relay_mesh_executor import MeshExecutor, MeshNativeExit, MeshReconciliationRequired, mesh_payload
 from relay_mesh_transport import MeshTransport
 from relay_mesh_validation import BlenderMeshValidator
 
 
 class MeshRecovery:
     def __init__(self, executor, transport, staging_root, delivery_root=None, validator=None,
-                 complete_enabled=False, admission_enabled=False):
+                 complete_enabled=False, admission_enabled=False, clock=time.monotonic):
         self.executor = executor
         self.transport = transport
         self.staging_root = staging_root
@@ -26,6 +27,11 @@ class MeshRecovery:
             raise ValueError("Mesh completion requires private delivery root")
         self.delivered = None
         self.staged = None
+        self._clock = clock
+        self._retry_attempt = None
+        self._failure_count = 0
+        self._retry_at = 0.0
+        self._native_circuit_open = False
 
     def reserve_claim(self, job, lease):
         """Persist the exact claim while holding the ordinary art GPU lease.
@@ -50,6 +56,35 @@ class MeshRecovery:
         Never claim new work or clear an uncertain reservation here.
         """
         reservation = lease.mesh_reservation()
+        attempt = reservation["attemptId"] if reservation else None
+        if attempt != self._retry_attempt:
+            self._retry_attempt = attempt
+            self._failure_count = 0
+            self._retry_at = 0.0
+            self._native_circuit_open = False
+        if reservation and reservation["owner"] == lease.owner:
+            if self._native_circuit_open or self._clock() < self._retry_at:
+                return True  # reserved GPU remains unavailable to other work
+        try:
+            result = self._recover(lease, reservation)
+        except MeshNativeExit as error:
+            # A native process failure must never become an endless Windows
+            # crash-dialog storm. A restart may retry the *same* reservation.
+            if reservation and reservation["owner"] == lease.owner:
+                self._native_circuit_open = True
+            raise MeshReconciliationRequired(
+                f"{error}; native circuit open until relay restart"
+            ) from error
+        except Exception:
+            if reservation and reservation["owner"] == lease.owner:
+                self._failure_count = min(self._failure_count + 1, 5)
+                self._retry_at = self._clock() + min(60, 5 * 2 ** (self._failure_count - 1))
+            raise
+        self._failure_count = 0
+        self._retry_at = 0.0
+        return result
+
+    def _recover(self, lease, reservation):
         if reservation is None:
             self.staged = None
             self.delivered = None
