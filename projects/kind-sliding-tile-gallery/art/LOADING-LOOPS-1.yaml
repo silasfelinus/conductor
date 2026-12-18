@@ -1,0 +1,92 @@
+# Sliding Tile Gallery loading loops, round 1 (2026-12-18 PT, kind_robots#7642 work package 04).
+# Three looping loading scenes; each is two WAN 2.2 A14B first/last-frame clips (A->B, B->A) pinned to the
+# same two stills, so the pair loops with no jump. Round 1 renders frame A only. Frame B is a Flux Kontext
+# edit of the picked A (planned_frame_b_kontext), then clips use planned_clip_* (640x640, 16 fps, 2 s).
+# Silas asked for every Play game to get these and said to queue them, 2026-12-18 PT. auto_submit. Private, adults only.
+# This game has no art ledger yet. The look is drawn from its link preview (kind_robots
+# public/sliding-tile-gallery/link-preview.webp: peach, coral, rose, mint, sky blue and sage panes on deep indigo), its
+# one authored postcard (The Little Robot Who Gathered Starlight, pages/play/sliding-tile-gallery.vue) and the pitch's
+# wooden tile tray (pitches/2026-10-11-kind-sliding-tile-gallery.md).
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, people, hands, face distortion, extra limbs, tiles overlapping, flicker, text, letters, numbers, watermark, logo, blurry, photorealistic, 3d render
+round: kind-sliding-tile-gallery-loading-loops-1
+project_slug: kind-sliding-tile-gallery
+designer: Sliding Tile Gallery loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Sliding Tile Gallery: warm hand-painted gouache postcard illustration, soft rounded shapes, gentle grain, palette
+    of peach, coral, rose, mint, sky blue and sage green against deep indigo and violet, glowing amber highlights, square
+    framing with one continuous full-bleed scene, eye-level camera held still. Surfaces, postcards and tiles carry plain
+    unlettered faces.'
+subjects:
+- key: kind-sliding-tile-gallery-loading-starlight-robot-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The robot who gathered starlight'
+  size: 1024x1024
+  seed: 96511
+  prompt_prose: A tiny round copper robot with a dome head, two lamp-like eyes and short antennae stands on a grassy hilltop
+    at night under a deep indigo sky, holding up a glass jar in both little hands, and inside the jar eight small glowing
+    sparks of color bob about, peach, coral, rose, amber, mint, sage, sky blue and violet. Scattered stars glimmer overhead,
+    a few sleeping houses with warm windows sit far below in the valley, and the robot stands in the middle of the hill
+    with wide sky all around it.
+  planned_frame_b_kontext: The glass jar is now open and empty in the robot's raised hands, and the eight sparks of color
+    have flown up and spread into a huge glowing rainbow arching across the whole night sky above the hill in bands of
+    peach, coral, rose, amber, mint, sage, sky blue and violet, its light washing the grass and the robot's copper dome
+    in soft color, the robot's lamp eyes shining bright. Keep the same robot, the same hill, valley and houses, the same
+    camera, framing and composition, and the same warm hand-painted gouache postcard style.
+  planned_clip_a_to_b: The little copper robot lifts the glass jar high, the lid pops, and the eight glowing sparks of
+    color stream up out of it into the night sky and stretch into a huge rainbow that arches over the hill, color washing
+    across the grass. Stars twinkle. The camera does not move. Hand-painted postcard animation.
+  planned_clip_b_to_a: The huge rainbow over the hill gathers itself back into eight glowing sparks of color that swoop
+    down into the little robot's glass jar, the lid closes and the sparks bob about inside under the dark indigo sky again.
+    Stars twinkle. The camera does not move. Hand-painted postcard animation.
+- key: kind-sliding-tile-gallery-loading-keepsake-wall-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The keepsake wall'
+  size: 1024x1024
+  seed: 96512
+  prompt_prose: A cozy wall of pale cork board above a little wooden writing desk at dusk, seen straight on, the cork mostly
+    bare with rows of empty brass pushpins waiting in a neat grid and just three small painted postcards pinned near the
+    middle, a lighthouse at sunset, a bowl of oranges and a sleepy cat, a desk lamp glowing amber, a mug of pencils and a
+    window of deep indigo evening sky to one side.
+  planned_frame_b_kontext: The cork board is now completely covered in a neat grid of small painted postcards, each pinned
+    under its own brass pushpin, meadows, seaside towns, mountains, moons, gardens, little robots and starry skies in peach,
+    coral, rose, mint, sky blue and sage, the three original postcards still in the middle, a soft warm glow over them all.
+    Keep the same cork wall, desk, lamp, mug of pencils and window, the same camera, framing and lighting, and the same
+    warm hand-painted gouache postcard style.
+  planned_clip_a_to_b: Painted postcards come fluttering in one after another like birds and land on the cork board, each
+    pinning itself under a brass pushpin, filling the grid row by row around the first three until the whole wall is covered.
+    The desk lamp glows. The camera does not move. Hand-painted postcard animation.
+  planned_clip_b_to_a: The painted postcards lift off the cork board one after another and flutter away like birds, row
+    by row, until only the first three remain in the middle among rows of empty brass pushpins. The desk lamp glows. The
+    camera does not move. Hand-painted postcard animation.
+- key: kind-sliding-tile-gallery-loading-tile-tray-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The tile tray'
+  size: 1024x1024
+  seed: 96513
+  prompt_prose: 'A square wooden sliding tile tray lies on a deep indigo velvet tablecloth, seen from slightly above: a
+    three by three grid of eight smooth square wooden panes and one empty square in the bottom right corner, the panes painted
+    with pieces of one picture all jumbled out of order, bits of a coral sun, a rose and peach sky, rolling sage hills and
+    a mint river showing in the wrong places. A brass desk lamp lights it warmly, the tray in the middle of the cloth with
+    space all around it.'
+  planned_frame_b_kontext: The eight wooden panes are now in their right places, together forming one complete painted
+    picture of a coral sun setting over rolling sage hills with a mint river winding toward it under a rose and peach sky,
+    the empty square in the bottom right corner now holding the last piece of the river, and a soft amber glow shining along
+    the seams. Keep the same wooden tray, the same velvet tablecloth and desk lamp, the same camera, framing and lighting,
+    and the same warm hand-painted gouache postcard style.
+  planned_clip_a_to_b: The jumbled wooden panes slide smoothly one after another along the grid into their right places,
+    the painted pieces lining up into a sunset over sage hills and a mint river, the last piece clicks into the corner and
+    a soft amber glow runs along the seams. The camera does not move. Hand-painted postcard animation.
+  planned_clip_b_to_a: The amber glow fades, the corner piece slides out and the wooden panes slide smoothly one after
+    another around the grid, jumbling the sunset, hills and river back out of order until one empty square sits in the bottom
+    right corner. The camera does not move. Hand-painted postcard animation.

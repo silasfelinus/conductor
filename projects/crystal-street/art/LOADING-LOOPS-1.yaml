@@ -1,0 +1,90 @@
+# Terrors on Crystal Street loading loops, round 1 (2026-12-18 PT, kind_robots#7642 work package 04).
+# Three looping loading scenes; each is two WAN 2.2 A14B first/last-frame clips (A->B, B->A) pinned to the
+# same two stills, so the pair loops with no jump. Round 1 renders frame A only. Frame B is a Flux Kontext
+# edit of the picked A (planned_frame_b_kontext), then clips use planned_clip_* (640x640, 16 fps, 2 s).
+# Silas asked for every Play game to get these and said to queue them, 2026-12-18 PT. auto_submit. Private, adults only.
+# Look: the airbrushed 1986 horror-comedy gouache house medium (ROUND-2-SCENES.yaml lane, the VHS box-art lanes in
+# KEY-ART-2.yaml and STOPS-1.yaml). Canon: the Hungry House at 13 Crystal Street, Oddment and Daughters, and the
+# Mallrat Mothman in Moonbeam Court (kind_robots utils/crystalStreet). Unpeopled, spooky-fun, never gory.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, gore, blood, wounds, people,
+# children, face distortion, extra eyes, extra wings, flicker, text, letters, numbers, watermark, logo, blurry,
+# photorealistic, 3d render
+round: crystal-street-loading-loops-1
+project_slug: crystal-street
+designer: Terrors on Crystal Street loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+subjects:
+- key: crystal-street-loading-hungry-house-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The Hungry House wakes'
+  size: 1024x1024
+  seed: 96441
+  prompt_prose: A perfect white clapboard model home on an idyllic 1980s suburban cul-de-sac in golden autumn afternoon
+    sun, seen straight on from across its lawn. Black shutters, a red front door, two upstairs windows with neat curtains,
+    a manicured green lawn with a white picket fence, carved jack-o-lanterns on the porch steps, orange maple leaves drifting
+    down and blue sky behind. Airbrushed gouache painting in a 1986 horror-comedy VHS box art style, warm and crisp.
+  planned_frame_b_kontext: Change the scene to midnight under a huge full moon. The house is awake and grinning, its two
+    upstairs windows glowing hot magenta like big round eyes with the curtains as eyelids, its front door widened into
+    a grinning mouth spilling warm pink light down the porch steps, the jack-o-lanterns lit and the maple leaves swirling
+    in a cyan glow. Keep the same house, lawn, picket fence and porch, the same camera, framing and composition, and
+    the same airbrushed 1986 horror-comedy gouache style.
+  planned_clip_a_to_b: The golden afternoon sinks into midnight in a rush of violet as a full moon rises; the house's
+    upstairs curtains flick open into glowing magenta eyes, the front door stretches into a wide grin spilling pink light
+    and the jack-o-lanterns flare. Leaves swirl across the lawn. The camera does not move. Airbrushed 1986 horror-comedy
+    animation.
+  planned_clip_b_to_a: The house's grin shrinks back into a neat red front door, its glowing magenta eyes close into
+    curtained windows and the moon sinks as golden afternoon sun washes back over the tidy lawn. Leaves drift down. The
+    camera does not move. Airbrushed 1986 horror-comedy animation.
+- key: crystal-street-loading-oddment-and-daughters-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Oddment and Daughters opens'
+  size: 1024x1024
+  seed: 96442
+  prompt_prose: A boxy two-tone 1950s travel trailer painted mint green and cream sits parked alone in an empty gravel
+    lot at dusk, seen side-on in the middle of the view with room all around it. Its windows are shuttered, its wide
+    side panels are latched shut, a small brass bell hangs beside its little door and a string of unlit bulbs droops
+    along its roof, with a chain-link fence and a violet sky behind. Airbrushed gouache painting in a 1986 horror-comedy
+    VHS box art style, hot magenta and cyan rim light, deep midnight purple shadows.
+  planned_frame_b_kontext: The trailer's wide side panels have swung up into striped awnings and folded down into a counter,
+    opening it into a glowing little pawnshop crammed with curios on shelves, a crystal ball, a lava lamp, stacks of
+    cassette tapes, a mounted jackalope head, a brass birdcage and dusty jars, the string of bulbs lit warm gold and
+    the brass bell swinging. Keep the same trailer, gravel lot, fence and sky, the same camera, framing and lighting,
+    and the same airbrushed 1986 horror-comedy gouache style.
+  planned_clip_a_to_b: The little brass bell rings by itself, the string of bulbs flickers on, and the trailer's side
+    panels swing up into awnings and fold down into a counter, revealing glowing shelves of odd curios as the lava lamp
+    begins to bubble. The camera does not move. Airbrushed 1986 horror-comedy animation.
+  planned_clip_b_to_a: The lava lamp stills, the trailer's counter folds up and the awnings swing down to latch the glowing
+    shelves away, the bulbs flicker out and the brass bell gives one last swing. The camera does not move. Airbrushed
+    1986 horror-comedy animation.
+- key: crystal-street-loading-mallrat-mothman-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The Mallrat Mothman lands'
+  size: 1024x1024
+  seed: 96443
+  prompt_prose: The boarded-up wing of a 1970s shopping mall at night, seen straight on toward a drained round wishing
+    fountain in the middle of the court, its dry basin glinting with old quarters. Dead neon tubes curl along the walls
+    in dark loops and swooshes, plywood covers the shop fronts, a moonlit skylight hangs overhead and dust motes float
+    in the pale beam falling on the empty fountain rim. Airbrushed gouache painting in a 1986 horror-comedy VHS box art
+    style, cold moonlight, deep midnight purple shadows.
+  planned_frame_b_kontext: A huge moth creature as tall as a door now perches on the fountain rim with its wings spread
+    wide, dusty pale-green wings veined with glowing magenta and cyan neon, two big eyespots on its wings like round clock
+    faces with blank dials, a soft fuzzy body, feathery antennae and glowing red eyes, and the dead neon tubes along the
+    walls flicker back to life around it. Keep the same mall court, fountain, quarters, plywood and skylight, the same
+    camera, framing and composition, and the same airbrushed 1986 horror-comedy gouache style.
+  planned_clip_a_to_b: A huge pale-green moth drifts down through the moonlit skylight in a swirl of dust and lands on
+    the drained fountain's rim, spreading its wings wide as its red eyes glow and the dead neon along its wing veins
+    and the walls flickers on. The camera does not move. Airbrushed 1986 horror-comedy animation.
+  planned_clip_b_to_a: The huge moth folds and beats its neon-veined wings, lifts off the fountain rim in a swirl of dust
+    and flutters up out through the moonlit skylight as the neon along the walls flickers dark. The camera does not move.
+    Airbrushed 1986 horror-comedy animation.

@@ -1,0 +1,88 @@
+# Zuzu: The Last Bell pinball loading loops, round 1 (2026-12-18 PT, kind_robots#7642 work package 04).
+# Three looping loading scenes; each is two WAN 2.2 A14B first/last-frame clips (A->B, B->A) pinned to the
+# same two stills, so the pair loops with no jump. Round 1 renders frame A only. Frame B is a Flux Kontext
+# edit of the picked A (planned_frame_b_kontext), then clips use planned_clip_* (640x640, 16 fps, 2 s).
+# Silas asked for every Play game to get these and said to queue them, 2026-12-18 PT. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, extra jaws, extra limbs, second bell, extra balls, flicker, text, letters, numbers, score display, watermark, logo, blurry, photorealistic, 3d render, plastic toy, blood, gore
+round: zuzu-pinball-loading-loops-1
+project_slug: zuzu-pinball
+designer: 'Zuzu: The Last Bell loading loops'
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Zuzu: The Last Bell: a hand-painted weird-west adventure illustration with solid gouache shading, clean dark
+    ink contours, weathered wood, copper and brass surfaces, deep navy shadows with amber lantern and turquoise water glows,
+    a close view across the glass-covered oxblood and dark-green playfield of one original pinball table, square composition
+    with one continuous full-bleed scene, camera held still. Surfaces, inserts and props carry plain unlettered faces.'
+subjects:
+- key: zuzu-pinball-loading-abbey-bell-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The Abbey bell'
+  size: 1024x1024
+  seed: 96341
+  prompt_prose: A raised wooden deck at the far end of the pinball playfield, seen from just above the glass. On it a large
+    tarnished bronze abbey bell hangs perfectly still from a dark timber crossbeam on two carved posts, its frayed bell
+    rope hanging slack and untouched. Two small white upper flippers sit at the front edge of the deck, copper
+    wire rails curve away on both sides, and a row of round amber lamp inserts glows softly around the bell. One silver
+    steel ball rests against the left upper flipper.
+  planned_frame_b_kontext: The bronze bell has swung far out to the right on its crossbeam, its mouth tipped up and its
+    clapper visible, glowing hot amber and red, and every lamp insert around it now blazes bright red and amber, with a
+    shimmer of sound rings in the air around the bell. The frayed rope still hangs slack. Keep the same raised deck, posts,
+    crossbeam, upper flippers, copper rails and steel ball, the same camera, framing and lighting, and the same hand-painted
+    gouache weird-west illustration style.
+  planned_clip_a_to_b: The still bronze bell begins to sway by itself beside its slack rope, swinging wider until
+    it tips far out to the right and tolls, flaring red and amber, as the lamp inserts around it blaze one after another.
+    The steel ball trembles against the flipper. The camera does not move. Hand-painted gouache animation.
+  planned_clip_b_to_a: The tolling bell swings back down from the right, its red glow fading, and settles to hang perfectly
+    still as the lamp inserts dim back to a soft amber. The steel ball trembles against the flipper. The camera does not
+    move. Hand-painted gouache animation.
+- key: zuzu-pinball-loading-river-croc-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The River Croc toy'
+  size: 1024x1024
+  seed: 96342
+  prompt_prose: The left bank of the pinball playfield, seen from just above the glass, where a channel of turquoise-painted
+    water runs between sculpted mud banks and reeds. Only the top of a huge sculpted crocodile shows above the painted
+    water, a long ridge of scarred dark olive-green scales, two glowing amber eyes and the broken shaft of an old harpoon
+    with frayed rope stuck in his back. A teal waterline lamp insert lies dark at the water's edge, a copper wire ramp crosses
+    high behind him and a silver steel ball rests in the lane in front.
+  planned_frame_b_kontext: The giant scarred olive-green crocodile has risen up out of the turquoise channel, head and
+    front claws above the water, jaws gaping wide open toward the camera to show jagged yellowed teeth, a pink mouth and
+    a round dark throat sized for a pinball, water spraying off his scales, the harpoon stub still in his back. The teal
+    waterline insert at the water's edge now glows bright turquoise. Keep the same channel, banks, reeds, copper ramp and
+    steel ball, the same camera, framing and lighting, and the same hand-painted gouache weird-west illustration style.
+  planned_clip_a_to_b: The amber eyes above the turquoise channel flare, the sculpted crocodile surges up out of the painted
+    water with spray flying off his scarred scales and swings his jaws wide open toward the steel ball, and the teal waterline
+    insert lights up. Ripples run along the channel. The camera does not move. Hand-painted gouache animation.
+  planned_clip_b_to_a: The sculpted crocodile snaps his jaws shut and sinks slowly back into the turquoise channel until
+    only his scarred ridge, harpoon stub and amber eyes show, and the teal waterline insert goes dark. Ripples run along
+    the channel. The camera does not move. Hand-painted gouache animation.
+- key: zuzu-pinball-loading-crypt-trapdoor-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The crypt trapdoor'
+  size: 1024x1024
+  seed: 96343
+  prompt_prose: The centre of the pinball playfield seen from just above the glass, where a square iron trapdoor with heavy
+    riveted hinges and a ring pull sits flush in the oxblood printed playfield, surrounded by a circle of dark violet round
+    lamp inserts. Carved stone grave markers with blank faces stand at its corners, ivy decals curl across the playfield
+    around it, and a silver steel ball rests just in front of the trapdoor, reflecting the warm amber glow of nearby lantern-shaped
+    lamps.
+  planned_frame_b_kontext: The iron trapdoor now stands hinged wide open, and through it a narrow stone stair spirals down
+    into a tiny candlelit crypt glowing deep violet, with violet light pouring up out of the opening. The ring of violet
+    lamp inserts around it now blazes bright. Keep the same playfield, grave markers, ivy, lantern lamps and steel ball
+    in the same place, the same camera and framing, and the same hand-painted gouache weird-west illustration style.
+  planned_clip_a_to_b: The violet lamp inserts around the iron trapdoor light up one by one in a circle, the trapdoor shudders
+    and swings open on its riveted hinges, and violet light floods up from a spiral stone stair leading down into a tiny
+    crypt. The steel ball glints in the violet glow. The camera does not move. Hand-painted gouache animation.
+  planned_clip_b_to_a: The iron trapdoor swings slowly shut over the spiral stair, the violet light pinches out, and the
+    lamp inserts around it dim one by one until the playfield is lit only by amber lantern glow. The steel ball glints.
+    The camera does not move. Hand-painted gouache animation.

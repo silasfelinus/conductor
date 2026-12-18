@@ -1,0 +1,82 @@
+# Deepheart loading loops, round 1 (2026-12-18 PT, kind_robots#7642 work package 04).
+# Three looping loading scenes; each is two WAN 2.2 A14B first/last-frame clips (A->B, B->A) pinned to the
+# same two stills, so the pair loops with no jump. Round 1 renders frame A only. Frame B is a Flux Kontext
+# edit of the picked A (planned_frame_b_kontext), then clips use planned_clip_* (640x640, 16 fps, 2 s).
+# Silas asked for every Play game to get these and said to queue them, 2026-12-18 PT. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, face distortion, extra limbs, flicker, text, letters, watermark, logo, blurry, human hands, gore, photorealistic, 3d render
+round: deepheart-loading-loops-1
+project_slug: deepheart
+designer: Deepheart loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Deepheart: modern hand-inked Western fantasy animation, saturated colors, cel-painted shadows, textured stone and
+    cloth, warm torch amber, slate blue and deep crimson, square framing with one continuous full-bleed scene, eye-level camera
+    held still. Every surface bare and unmarked.'
+subjects:
+- key: deepheart-loading-mimic-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The mimic wakes'
+  size: 1024x1024
+  seed: 96391
+  prompt_prose: A sturdy iron-banded wooden treasure chest sits shut on cracked grey flagstones in a crypt of the Ossuary
+    Gate, a few gold coins scattered on the floor in front of it. Behind it, rows of burial niches hold neatly stacked bones
+    and stubby lit candles, and an iron lantern on the floor casts warm amber light across the chest's lid and rusty lock.
+    The chest sits in the middle of the floor with plenty of stone around it.
+  planned_frame_b_kontext: The chest's lid now gapes open as a wide mouth lined with rows of jagged wooden teeth, a long purple
+    tongue lolls out over the scattered gold coins, and two small round yellow eyes peer out from under the rim of the lid.
+    Keep the same iron-banded chest, the same crypt, niches, candles and lantern, the same camera, framing and lighting, and
+    the same hand-inked Western fantasy animation style.
+  planned_clip_a_to_b: The shut treasure chest twitches, its lock rattles, then the lid yawns open into a jagged-toothed mouth,
+    a long purple tongue unrolls over the gold coins and two little yellow eyes blink open under the lid. Candle flames flicker
+    in the niches. The camera does not move. Hand-inked fantasy animation.
+  planned_clip_b_to_a: The mimic's yellow eyes squint shut, its purple tongue rolls back inside, the toothy lid clamps down
+    and the chest settles still on the flagstones, an ordinary chest once more. Candle flames flicker in the niches. The camera
+    does not move. Hand-inked fantasy animation.
+- key: deepheart-loading-drowned-tide-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The Drowned Halls fill'
+  size: 1024x1024
+  seed: 96392
+  prompt_prose: 'A sunken marble palace hall of the Drowned Halls, seen straight on from the far end: tall columns crusted
+    with barnacles and green weed, a wet marble floor glistening, and an empty marble throne on a low dais at the centre with
+    a crown of pearls and green bronze resting on its seat. A few guttering candles stand on the floor and a lantern glow
+    lights the hall in amber and slate blue.'
+  planned_frame_b_kontext: Still, dark sea-green water now fills the hall up past the throne's seat, the crown of pearls and
+    green bronze glimmering up through the water on the submerged seat, the columns mirrored on the surface, and small floating
+    candles drift on the water with soft gold reflections. Keep the same marble hall, columns, throne and crown, the same
+    camera, framing and lighting, and the same hand-inked Western fantasy animation style.
+  planned_clip_a_to_b: Water wells up between the marble floor stones, spreads into a sheet and rises steadily up the columns
+    and the throne's dais until it covers the seat, the crown glimmering beneath, as the floor candles lift and float on the
+    surface. The camera does not move. Hand-inked fantasy animation.
+  planned_clip_b_to_a: The sea-green water drains down and away between the floor stones, the floating candles settle back
+    onto the wet marble, and the throne's seat and the pearl crown rise dripping into the air again. The camera does not move.
+    Hand-inked fantasy animation.
+- key: deepheart-loading-living-heart-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The living heart beats'
+  size: 1024x1024
+  seed: 96393
+  prompt_prose: Deep in the Ember Deep, a huge heart-shaped red crystal is set into a wall of black basalt above a slow river
+    of orange magma, seen from a rock ledge level with it. The crystal is dim, a dark ember red with a cooling grey crust
+    across its facets, and the cavern around it lies in deep crimson shadow, lit only by the magma glow below. The crystal
+    is in the centre with dark rock all around it.
+  planned_frame_b_kontext: The heart-shaped crystal now blazes bright crimson and gold from within, its grey crust cracked
+    away, and glowing veins of red-gold light run out from it through the black basalt walls in every direction while sparks
+    rise from the magma river. Keep the same crystal, the same basalt wall, ledge and magma river, the same camera, framing
+    and lighting, and the same hand-inked Western fantasy animation style.
+  planned_clip_a_to_b: 'The dim crystal gives one great slow beat: its grey crust cracks away, light swells up inside it to
+    blazing crimson and gold, and glowing veins race outward through the basalt walls as sparks lift off the magma. The camera
+    does not move. Hand-inked fantasy animation.'
+  planned_clip_b_to_a: The blazing crystal's light ebbs, the glowing veins in the basalt fade back toward it, a grey crust
+    creeps across its facets and it settles back to a dim ember red, waiting for its next beat. The camera does not move.
+    Hand-inked fantasy animation.

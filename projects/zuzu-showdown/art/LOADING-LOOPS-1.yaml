@@ -1,0 +1,88 @@
+# Zuzu Showdown loading loops, round 1 (2026-12-18 PT, kind_robots#7642 work package 04).
+# Three looping loading scenes; each is two WAN 2.2 A14B first/last-frame clips (A->B, B->A) pinned to the
+# same two stills, so the pair loops with no jump. Round 1 renders frame A only. Frame B is a Flux Kontext
+# edit of the picked A (planned_frame_b_kontext), then clips use planned_clip_* (640x640, 16 fps, 2 s).
+# Silas asked for every Play game to get these and said to queue them, 2026-12-18 PT. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, face distortion, extra limbs, second koala, second sword, flicker, text, letters, watermark, logo, blurry, smooth gradients, photorealistic, 3d render, blood, gore
+round: zuzu-showdown-loading-loops-1
+project_slug: zuzu-showdown
+designer: Zuzu Showdown loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Zuzu Showdown: chunky hand-pixelled 16-bit arcade fighting-game stage art of a weird-west wasteland, dusty
+    ochre, rust and bone palette with moon-blue shadows, crisp hard pixel edges and limited indexed colours, square composition
+    with one continuous full-bleed scene, side-on eye-level camera held still. Surfaces, signs and props carry plain unlettered
+    faces.'
+subjects:
+- key: zuzu-showdown-loading-heat-shimmer-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Out of the heat shimmer'
+  size: 1024x1024
+  seed: 96301
+  prompt_prose: The dusty main street of a burned-out frontier town at noon, seen straight down its length. Weathered wooden
+    storefronts with broken shutters line both sides, a tall wooden bell tower stands at the far end with a dark bronze
+    bell hanging still, and a torn faded banner hangs from a rope across the street. Wavy heat shimmer rises off the empty
+    packed-dirt street in the middle, thin smoke drifts from a chimney and a lone tumbleweed rests against a hitching
+    post.
+  planned_frame_b_kontext: In the middle of the street, where the heat shimmer was, now stands a short, stocky adult koala
+    ronin facing the camera, standing upright on short legs, with grey fur, a big round head and a small round beer belly,
+    wearing a rust-brown poncho with orange zigzag trim, a dark tunic, an orange sash, dark brown cloth trousers and a wide
+    conical woven straw kasa shading his eyes, a sheathed katana strapped diagonally across his back with the hilt over
+    his right shoulder, his expression serious and still. Keep the same street, storefronts, bell tower, banner and tumbleweed,
+    the same camera, framing and noon lighting, and the same chunky pixel-art fighting-game style.
+  planned_clip_a_to_b: The heat shimmer in the middle of the empty street thickens and ripples, and a short stocky koala
+    ronin in a rust poncho and wide straw kasa steps forward out of it and stops, standing still with the katana hilt over
+    his right shoulder. The torn banner flutters and dust drifts across the street. The camera does not move. Pixel-art
+    fighting-game animation.
+  planned_clip_b_to_a: The stocky koala ronin in the rust poncho and wide straw kasa steps back into a rising wave of heat
+    shimmer and dissolves into it, leaving the dusty street empty and wavering in the noon heat. The torn banner flutters
+    and dust drifts across the street. The camera does not move. Pixel-art fighting-game animation.
+- key: zuzu-showdown-loading-dune-slump-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The dune wakes'
+  size: 1024x1024
+  seed: 96302
+  prompt_prose: A great rounded sand dune fills the middle of the scene under a long low golden sun, its crest smooth and
+    rippled by the wind, a fine plume of sand blowing off the top. In the foreground a weathered wooden stagecoach lies
+    half buried on its side in the sand, one spoked wheel sticking up, and a few bleached driftwood posts lean nearby.
+    Pale blue sky, long purple shadows and heat haze along the ground.
+  planned_frame_b_kontext: 'The dune crest has slumped and an ancient, enormous komodo dragon has reared up out of it: a
+    giant monitor lizard, a scaled reptile with grey-brown hide like cracked desert stone, a heavy dewlap, cloudy old eyes,
+    a long forked tongue flicking out and sand pouring off his head and shoulders, looking down sleepily at the half-buried
+    stagecoach. Keep the same stagecoach, posts, sky and golden sun, the same camera, framing and lighting, and the same
+    chunky pixel-art fighting-game style.'
+  planned_clip_a_to_b: The crest of the dune trembles and slides, sand pours down its face, and the huge head and shoulders
+    of an ancient komodo dragon rise up out of it with sand streaming off his stony scales; he opens his cloudy eyes and
+    flicks his forked tongue. The sand plume blows in the wind. The camera does not move. Pixel-art fighting-game animation.
+  planned_clip_b_to_a: The ancient komodo dragon closes his cloudy eyes and sinks slowly back down into the dune, sand flowing
+    in over his head and shoulders until the crest is smooth and rippled again. The sand plume blows in the wind. The camera
+    does not move. Pixel-art fighting-game animation.
+- key: zuzu-showdown-loading-canyon-lightning-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Storm Canyon flash'
+  size: 1024x1024
+  seed: 96303
+  prompt_prose: A deep red-rock canyon at night in a heavy storm, seen across its floor. Tall jagged crags rise on both
+    sides, sheets of slanting rain fall through the dark, black thunderclouds roll low over the rim and a small flock of
+    crows wheels high between the cliffs. The wet canyon floor of flat stones and puddles reflects a faint moon-blue glow,
+    with a dead twisted tree standing on a ledge to one side.
+  planned_frame_b_kontext: A huge forked lightning bolt now splits the sky above the canyon and lights the whole scene a
+    hard white-blue, so the crags, the dead tree and the wheeling crows stand out as sharp dark silhouettes and every puddle
+    on the canyon floor flashes bright. Keep the same canyon, crags, rain, tree and crows in the same places, the same camera
+    and framing, and the same chunky pixel-art fighting-game style.
+  planned_clip_a_to_b: The dark storm clouds over the canyon flicker, then a forked lightning bolt cracks down from the
+    sky and floods the canyon with white-blue light, turning the crags, the dead tree and the wheeling crows into black
+    silhouettes. Rain keeps falling in sheets. The camera does not move. Pixel-art fighting-game animation.
+  planned_clip_b_to_a: The lightning bolt fades and the white-blue glare drains out of the canyon, the silhouettes sink
+    back into the dark red rock and moon-blue shadow, and the crows keep wheeling under the clouds. Rain keeps falling in
+    sheets. The camera does not move. Pixel-art fighting-game animation.

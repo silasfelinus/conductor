@@ -1,0 +1,80 @@
+# Ecotone loading loops, round 1 (2026-12-18 PT, kind_robots#7642 work package 04).
+# Three looping loading scenes; each is two WAN 2.2 A14B first/last-frame clips (A->B, B->A) pinned to the
+# same two stills, so the pair loops with no jump. Round 1 renders frame A only. Frame B is a Flux Kontext
+# edit of the picked A (planned_frame_b_kontext), then clips use planned_clip_* (640x640, 16 fps, 2 s).
+# Silas asked for every Play game to get these and said to queue them, 2026-12-18 PT. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, face distortion, extra limbs, flicker, text, letters, watermark, logo, blurry, anthro, photorealistic, 3d render, gore
+round: weird-humboldt-loading-loops-1
+project_slug: weird-humboldt
+designer: Ecotone loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Ecotone: painterly illustration of Humboldt County on California''s north coast, coastal fog, redwood greens, teal
+    and amber light, magical realism, uncanny but welcoming, square framing with one continuous full-bleed scene, eye-level
+    camera held still. Every surface plain and unlettered.'
+subjects:
+- key: weird-humboldt-loading-marsh-futures-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The marsh slips'
+  size: 1024x1024
+  seed: 96401
+  prompt_prose: A weathered wooden boardwalk path runs straight out across Arcata Marsh at dawn, between still grey-green
+    ponds and tall stands of tule reeds and cattails. A great blue heron stands in shallow water beside the boardwalk, low
+    fog lies over the water and a soft line of dark trees sits along the far shore under a pale pearl sky.
+  planned_frame_b_kontext: 'Change the marsh to a strange hopeful future: the ponds glow teal from within, the fog is lit
+    warm amber, small round floating lights like glowing dandelion seeds drift above the water, the tips of the reeds carry
+    tiny glowing seed-heads and two pale moons hang faint in the fog. Keep the same boardwalk, the same heron, ponds and reeds,
+    the same camera, framing and dawn light, and the same painterly coastal fog illustration style.'
+  planned_clip_a_to_b: A ripple of teal light spreads out across the marsh ponds, the fog warms to amber, glowing seed lights
+    lift off the reed tips and drift over the water, and two pale moons fade into view in the fog while the heron stays perfectly
+    still. The camera does not move. Painterly animation.
+  planned_clip_b_to_a: The glowing seed lights settle back onto the reed tips and go out, the teal glow drains from the ponds,
+    the two moons fade away and the fog cools back to pearl grey while the heron stays perfectly still. The camera does not
+    move. Painterly animation.
+- key: weird-humboldt-loading-moss-sleeper-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The moss sleeper'
+  size: 1024x1024
+  seed: 96402
+  prompt_prose: In a grove of enormous redwood trunks, a long fallen log thickly covered in bright green moss, ferns and redwood
+    sorrel lies across the forest floor in morning fog. Shafts of soft gold sunlight slant down between the trunks onto the
+    moss and the forest floor of needles. The mossy log lies in the middle of the grove with tall trunks on either side.
+  planned_frame_b_kontext: 'The mossy log is now a huge adult sasquatch sitting up on the forest floor where the log lay:
+    tall and broad, shaggy brown fur thickly grown with green moss and fern sprigs, a calm weathered face, yawning wide with
+    one long arm stretched up toward the light. Keep the same redwood grove, fog and sunbeams, the same camera, framing and
+    lighting, and the same painterly coastal fog illustration style.'
+  planned_clip_a_to_b: The mossy log stirs, ferns tremble, and it heaves up and unfolds into a huge shaggy adult sasquatch
+    who sits up, shakes loose a few moss crumbs and gives a long yawn with one arm stretched toward the sunbeams. The camera
+    does not move. Painterly animation.
+  planned_clip_b_to_a: The mossy sasquatch finishes its yawn, lowers its arm, lies back down and curls up along the forest
+    floor until its shaggy moss-grown back settles into the shape of a long fallen log again. The camera does not move. Painterly
+    animation.
+- key: weird-humboldt-loading-fickle-hill-signal-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Signal on Fickle Hill'
+  size: 1024x1024
+  seed: 96403
+  prompt_prose: An old weathered pickup truck with faded paint is parked in a gravel pull-out at the top of a foggy ridge
+    road at night, a tall whip radio antenna rising from its bed. Below the ridge a sea of fog fills the valley and the dark
+    points of redwoods poke up through it under a starry sky. The cab is dark and the truck sits in the middle of the scene
+    with open sky above.
+  planned_frame_b_kontext: The antenna now glows bright green along its whole length and a ribbon of green light runs off
+    its tip, curling down over the ridge and weaving between the redwood tops like a radio signal, the fog around them lit
+    green and the truck's dashboard glowing amber through the cab window. Keep the same pickup truck, antenna, ridge, fog
+    and redwoods, the same camera, framing and night light, and the same painterly coastal fog illustration style.
+  planned_clip_a_to_b: The truck's dashboard flickers on amber, the antenna lights up green from base to tip, and a ribbon
+    of green light unspools from it, curling down over the ridge and weaving through the redwood tops in the fog. The camera
+    does not move. Painterly animation.
+  planned_clip_b_to_a: The ribbon of green light winds back up out of the redwoods and into the antenna tip, the antenna's
+    glow drains down to its base, the dashboard light clicks off and the ridge goes dark and foggy again. The camera does
+    not move. Painterly animation.

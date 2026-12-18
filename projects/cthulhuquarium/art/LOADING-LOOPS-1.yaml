@@ -1,0 +1,89 @@
+# Cthulhuquarium loading loops, round 1 (2026-12-18 PT, kind_robots#7642 work package 04).
+# Three looping loading scenes; each is two WAN 2.2 A14B first/last-frame clips (A->B, B->A) pinned to the
+# same two stills, so the pair loops with no jump. Round 1 renders frame A only. Frame B is a Flux Kontext
+# edit of the picked A (planned_frame_b_kontext), then clips use planned_clip_* (640x640, 16 fps, 2 s).
+# Silas asked for every Play game to get these and said to queue them, 2026-12-18 PT. auto_submit. Private, adults only.
+# Medium matches the shop's scene plates (art/FORGE-WRITTEN-BACKLOG-2026-11-02.yaml: hand-tinted albumen photograph,
+# sepia, painted green on the water). Outside is never shown; the shop door stays out of view.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, window, street, outdoors, people, face distortion, extra eyes on the crab, flicker, text, letters, watermark, logo, blurry, 3d render, gore, blood
+round: cthulhuquarium-loading-loops-1
+project_slug: cthulhuquarium
+designer: Cthulhuquarium loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+subjects:
+- key: cthulhuquarium-loading-covered-tank-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The covered tank'
+  size: 1024x1024
+  seed: 96471
+  prompt_prose: 'A small glass specimen tank stands alone on a polished mahogany shop counter, seen straight on at eye
+    level: it is completely covered by a draped black silk cloth that pools on the wood, a faint emerald glow leaking out
+    from under its hem, a brass gas lamp turned low at one side, and behind it in soft darkness shelves of murky green aquariums
+    glowing faintly. The tank sits in the middle of the counter with plenty of dark wood around it. Hand-tinted Victorian
+    albumen photograph, warm sepia and deep blacks, painted emerald tint on the glow.'
+  planned_frame_b_kontext: The black silk cloth now lies crumpled on the counter beside the tank, and the uncovered tank
+    glows bright emerald, holding one small bright orange fish with a long trailing veil fin and a neat row of three round
+    black eyes along its head, nosing the glass toward the viewer among a few strands of weed and pale gravel. Keep the
+    same counter, the same tank, the same gas lamp and shelves of aquariums behind, the same camera, framing and lighting,
+    and the same hand-tinted Victorian albumen photograph style.
+  planned_clip_a_to_b: The black silk cloth slides slowly off the little tank by itself and slumps onto the counter, emerald
+    light blooming out across the wood, and inside a small orange fish with three round eyes swims up and presses its nose
+    to the glass, its veil fin drifting. The gas lamp flickers. The camera does not move. Hand-tinted Victorian photograph
+    animation.
+  planned_clip_b_to_a: The three-eyed orange fish backs away into the weed as the black silk cloth lifts from the counter
+    by itself and drapes slowly back over the little tank, the emerald light narrowing to a faint glow under its hem. The
+    gas lamp flickers. The camera does not move. Hand-tinted Victorian photograph animation.
+- key: cthulhuquarium-loading-aisle-wakes-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The aisle wakes'
+  size: 1024x1024
+  seed: 96472
+  prompt_prose: 'A long narrow aisle inside a cramped Victorian aquarium curiosity shop seen straight down its length:
+    tall shelves on both sides stacked with old glass aquarium tanks of murky green water, brass gas lamps on the shelf
+    ends burning warm and bright, worn floorboards running away into the distance, stuffed fish in glass cases high on
+    the walls, dark silhouettes of fish drifting lazily in the tanks. Hand-tinted Victorian albumen photograph, warm sepia
+    and deep blacks, painted emerald tint on the water.'
+  planned_frame_b_kontext: The gas lamps along the aisle have turned down to small blue flames, the shop is dim, and every
+    aquarium on both sides now glows bright bioluminescent green, and in each tank pairs of large pale round eyes have opened
+    and pressed close to the glass, all of them turned toward the viewer, patient and curious. Keep the same aisle, the
+    same shelves, tanks, floorboards and stuffed fish, the same camera, framing and composition, and the same hand-tinted
+    Victorian albumen photograph style.
+  planned_clip_a_to_b: The gas lamps along the aisle dim one after another down to small blue flames, and as each goes
+    low the tanks beside it brighten to a soft green glow and pairs of pale round eyes open in the murk and drift up close
+    to the glass, all turning toward the viewer. The camera does not move. Hand-tinted Victorian photograph animation.
+  planned_clip_b_to_a: The pale round eyes in the tanks blink slowly and sink back into the murk, the green glow fades,
+    and the gas lamps along the aisle brighten one after another back to warm flames, lazy fish silhouettes drifting in
+    the water again. The camera does not move. Hand-tinted Victorian photograph animation.
+- key: cthulhuquarium-loading-collector-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The Collector'
+  size: 1024x1024
+  seed: 96473
+  prompt_prose: The pale gravel floor of an old Victorian parlour aquarium seen through its front glass, deep green water
+    with soft shafts of light from above, and in the middle a small clockwork brass crab automaton sits still with its
+    riveted claws folded, two glass lens eyes on short stalks, a round brass coin drum on its back with its lid shut and
+    a little winding key at its side, a few tarnished coins half buried in the gravel around it, tarnished brass pipes trailing
+    bubbles at the edges. Hand-tinted Victorian albumen photograph, warm sepia and deep blacks, painted emerald tint on
+    the water.
+  planned_frame_b_kontext: The clockwork brass crab now rears up on its legs with both riveted claws raised high, its lens
+    eyes lifted on their stalks, the winding key turned, and the lid of the coin drum on its back has sprung open with a
+    bright spray of tarnished coins fountaining up into the water above it. Keep the same aquarium floor, the same gravel,
+    pipes and light shafts, the same crab design, the same camera, framing and lighting, and the same hand-tinted Victorian
+    albumen photograph style.
+  planned_clip_a_to_b: The winding key on the brass crab's side turns, its lens eyes rise on their stalks, it rears up
+    and lifts both claws, and the lid of its coin drum springs open as a spray of tarnished coins fountains up into the
+    green water, bubbles rising. The camera does not move. Hand-tinted Victorian photograph animation.
+  planned_clip_b_to_a: The spray of tarnished coins tumbles back down into the brass crab's coin drum, the lid clicks shut,
+    the crab lowers its claws and settles onto the gravel as its lens eyes sink back on their stalks and the key winds down.
+    Bubbles rise. The camera does not move. Hand-tinted Victorian photograph animation.
