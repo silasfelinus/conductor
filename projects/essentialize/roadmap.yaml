@@ -210,22 +210,9 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      DONE 2026-12-18 (Kind Robots PRs #7635 and #7636): server/utils/comfyClient.ts is the one direct
-      ComfyUI client (server check, base URL, proxy headers, POST /prompt, /history poll, /view, upload)
-      for seven relay routes and the smoke client, and ltx/text2Video + ltx/image2Video share one handler
-      (ltx/utils/textToVideoRoute.ts). Net 2,277 lines eliminated; server/api/comfy exact clones 47 -> 24
-      before the LTX merge. Proven by an old-vs-new scripted-fetch harness (8/8 identical requests,
-      results and errors) and a line diff of the LTX handler against both originals; no live ComfyUI
-      render was possible from the cloud session. LEFT ALONE on purpose: sdxl/generate keeps its own
-      prompt/history/view functions (they throw plain Error and always send the token header);
-      kontext/generate and kontext/utils/workflow.ts build different graphs under the same function
-      name; comfy/utils/resolveComfyUrl.ts has its own URL cleanup. The remaining clones are workflow
-      graph literals that differ by model.
-      Original scope: second-largest exact-clone hotspot at baseline: 6,207 duplicated lines across server/api/comfy/**
-      (ltx/text2Video, ltx/image2Video, kontext/kombine, kontext/generate, characterSheet, sdxl, flux,
-      hunyuan3d) plus helpers re-implemented inline instead of server/utils. Move the shared request
-      validation, workflow submission and ArtJob bookkeeping into server/utils; routes keep their own
-      workflow graphs. ArtJob route contracts and receipts must stay the same.
+      DONE 2026-12-18 (Kind Robots PRs #7635 and #7636): server/utils/comfyClient.ts is the one direct ComfyUI client (server check, base URL, proxy headers, POST /prompt, /history poll, /view, upload) for seven relay routes and the smoke client, and ltx/text2Video + ltx/image2Video sh
+
+      Full history: projects/essentialize/HISTORY.md#t-010
   - id: t-011
     milestone: m6
     title: "Remove finished one-off scripts, duplicated tests and dead helpers"
