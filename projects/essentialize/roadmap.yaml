@@ -222,7 +222,16 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      Includes the one-off facet curation and merge scripts in utils/scripts (2,695 duplicated lines at
+      PROGRESS 2026-12-18 (Kind Robots PR #7637): removed the eight finished Cypress auth-migration
+      codemods, net 1,387 lines. REMAINING in this task: 45 more utils/scripts files (about 8,900 lines)
+      are referenced nowhere in either repo, but most are playtest, balance-report, export or backfill
+      tools that may still be run by hand - confirm each is finished before removing (likely first
+      candidates: fixComponentNamesAndHeaders, the comment/nexus publish and backfill batches, the
+      facet content export/publish pair); the facet curation and merge script family (about 13,500 lines,
+      partly wired into npm facet:catalog scripts and the facet-catalog-maintenance workflow) needs a
+      check of which passes are still part of the idempotent seed; verify scripts that assert source
+      text; checks for finished one-time deliveries; helpers with no importers; duplicated tests.
+      Original scope: includes the one-off facet curation and merge scripts in utils/scripts (2,695 duplicated lines at
       baseline), verify scripts that assert source text instead of behaviour (contrary to the 2026-12-17
       lean-CI rule), checks for finished one-time deliveries, and helpers with no remaining importers.
       For each removal, grep the filename across the repo including workflow paths: blocks. Never delete
