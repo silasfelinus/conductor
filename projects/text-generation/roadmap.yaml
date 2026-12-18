@@ -483,3 +483,49 @@ tasks:
   claimed_by: session_01L5NKxb5dU3BVFDdJ86bj64
   claimed_at: '2026-12-12T21:08:31Z'
   updated: '2026-12-12T22:17:34.000Z'
+- id: t-023
+  milestone: m6
+  title: Make downloaded GGUF language models runnable
+  status: ready
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on:
+  - t-013
+  - t-022
+  acceptance: A completed GGUF LANGUAGE_MODEL download from Resources becomes a served
+    model in the Text Manager without hand work. The host imports the verified local
+    D-drive GGUF bytes into the loopback Ollama (Modelfile FROM the digest path, the family's
+    chat template and thinking-off parameters recorded in the receipt), and the
+    Resource reports the Ollama name it serves under. Picks from the Resources
+    Recommended shelf (Qwen3 4B/8B/14B, Mistral Nemo 12B, Dolphin 3 8B, Qwen3 14B
+    abliterated) each answer one short prompt and one JSON-schema prompt in an
+    owner-authorized window; failures keep the Resource unserved with a safe reason.
+  note: >-
+    Silas, 2026-12-18 PT: "My text model downloaded still needs refinements. Where
+    are the mature ggufs? Where is inkling? There should be more hand holding and
+    direct downloads to a reasonable array of models." The Recommended shelf and
+    mature/Inkling picks shipped in kind_robots (branch claude/awesome-turing-w0dirf);
+    textJobConsole still lists every GGUF as served false, which is this task.
+  updated: '2026-12-18T00:00:00.000Z'
+- id: t-024
+  milestone: m6
+  title: Upgrade Ferngrotto text engines for Inkling 2 (inkling2_loop)
+  status: ready
+  passes: 0
+  stakes: reversible
+  gate_human: true
+  depends_on:
+  - t-023
+  acceptance: Ferngrotto's kr-ollama and the isolated llama.cpp backend load the
+    Recommended Inkling 2 Mini picks (unsloth UD-Q3_K_XL and AtomicChat AD-IQ3_S,
+    about 12.5 GiB, split across the 12 GiB GPU and host RAM). Pin versions and
+    hashes, keep the old binaries for rollback, re-run the t-015 benchmark subset
+    for Qwen3 8B to show no regression, and record Inkling tokens/s and peak RAM.
+    Art queue resumes with a completion observed.
+  note: >-
+    Pinned today: Ollama 0.24.0 and llama.cpp b9957, which predate the inkling2_loop
+    architecture. Public guides report llama.cpp support from about b12611 and Ollama
+    PC support in recent releases; verify against the official release notes
+    before pinning. Host service change needs an owner-authorized window.
+  updated: '2026-12-18T00:00:00.000Z'
