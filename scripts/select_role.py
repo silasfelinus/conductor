@@ -205,6 +205,12 @@ GITHUB_API = 'https://api.github.com'
 _unreachable_urls: list[str] = []
 
 
+# Per-run GET cache, active only inside select_role(): the same open-PR list is
+# otherwise fetched up to four times per repo (pending reviews, red PRs,
+# reviewable PRs, stranded branches), and an unreachable URL is retried.
+_request_cache: dict[str, object | None] | None = None
+
+
 def _reset_github_reachability_tracking() -> None:
     _unreachable_urls.clear()
 
@@ -301,6 +307,15 @@ DEFAULT_AUDIT_STALE_DAYS = 7.0
 
 
 def _gh_request(url: str, token: str) -> object | None:
+    if _request_cache is not None and url in _request_cache:
+        return _request_cache[url]
+    data = _gh_request_uncached(url, token)
+    if _request_cache is not None:
+        _request_cache[url] = data
+    return data
+
+
+def _gh_request_uncached(url: str, token: str) -> object | None:
     headers = {
         'Accept': 'application/vnd.github+json',
         'User-Agent': 'conductor-select-role/1.0',
@@ -1129,7 +1144,17 @@ def semantic_intent_review_status() -> dict[str, object]:
     return intent_review_status()
 
 
-def select_role(
+def select_role(**kwargs) -> dict[str, object]:
+    """Pick this session's role; see _select_role_uncached for the signals."""
+    global _request_cache
+    _request_cache = {}
+    try:
+        return _select_role_uncached(**kwargs)
+    finally:
+        _request_cache = None
+
+
+def _select_role_uncached(
     *,
     repos: list[str] | None = None,
     github_token: str = '',

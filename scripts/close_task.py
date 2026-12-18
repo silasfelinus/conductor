@@ -67,6 +67,15 @@ SLUG_RE = re.compile(r"[^A-Za-z0-9_.-]+")
 IMPLEMENTATION_PR_RE = re.compile(r"^[\w.-]+/[\w.-]+#\d+$")
 
 
+# libyaml's CSafeLoader returns the same objects as SafeLoader for Conductor's
+# roadmaps/ledgers about 10x faster; fall back when PyYAML lacks libyaml.
+_SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def _safe_load(stream):
+    return yaml.load(stream, Loader=_SAFE_LOADER)
+
+
 class CloseError(Exception):
     def __init__(self, message: str, *, code: int = 1):
         super().__init__(message)
@@ -94,7 +103,7 @@ def load_task_at_ref(ref: str, project: str, task_id: str) -> tuple[str, dict]:
     text = read_file_at_ref(ROOT, ref, path)
     if text is None:
         raise CloseError(f"ERROR: {path} not found on {ref}")
-    doc = yaml.safe_load(text) or {}
+    doc = _safe_load(text) or {}
     task = find_task(doc, task_id)
     if task is None:
         raise CloseError(f"ERROR: {project}/{task_id}: task not found in {ref} roadmap")
@@ -287,7 +296,7 @@ def close(
         # uncommitted handoff file cannot falsely satisfy a close that commits only the
         # roadmap and strands the handoff outside the pushed tree.
         if status == "needs-human":
-            after_doc = yaml.safe_load(after) or {}
+            after_doc = _safe_load(after) or {}
             after_task = find_task(after_doc, task_id)
             missing = missing_handoff_docs_at_ref(
                 after_task.get("note") if after_task else None,

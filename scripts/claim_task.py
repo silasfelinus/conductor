@@ -72,6 +72,15 @@ PROJECTS_DIR = ROOT / "projects"
 MAX_ATTEMPTS = 4
 
 
+# libyaml's CSafeLoader returns the same objects as SafeLoader for Conductor's
+# roadmaps/ledgers about 10x faster; fall back when PyYAML lacks libyaml.
+_SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def _safe_load(stream):
+    return yaml.load(stream, Loader=_SAFE_LOADER)
+
+
 class ClaimError(Exception):
     def __init__(self, message: str, *, code: int = 1):
         super().__init__(message)
@@ -97,7 +106,7 @@ def check_claimable(project: str, task_id: str) -> str:
     if text is None:
         raise ClaimError(f"ERROR: {path} not found on origin/main", code=1)
 
-    doc = yaml.safe_load(text) or {}
+    doc = _safe_load(text) or {}
     task = find_task(doc, task_id)
     if task is None:
         raise ClaimError(f"ERROR: {project}/{task_id}: task not found in origin/main roadmap", code=1)
