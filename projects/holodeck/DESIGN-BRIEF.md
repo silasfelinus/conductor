@@ -264,3 +264,31 @@ requirement. No live deployment or personal data disclosure implied.
 ## Owner expansion (2026-12-16 PT): Kind Robots as a spatial world
 
 Every active front-end experience gets an authorized room or grouped station, including Kind Arcade, Kind Tarot and distinct board/card-game rooms. Start with actual interactive screen/table sessions, then native VR input and embodied source-authoritative gameplay. Space Couch is the priority pilot; preserve all existing game identities, state, privacy and rules. See [SPATIAL-ECOSYSTEM.md](SPATIAL-ECOSYSTEM.md) for route coverage, first-wave designs, adapter boundaries and acceptance; m9/t-044–t-057 track implementation. The original representative playtest remains a useful earlier slice, not expanded-project completion.
+
+## Assessment and phase order (owner-approved, 2026-12-18 PT)
+
+The project grew from about 24 to 82 tasks in four days while no headset
+session and no live mesh had happened. Phases, in order:
+
+0. **Playtest 0, Living Room (m10/t-083):** already-built room, presence,
+   voice/captions, media and Cube World on two Quest 2 headsets plus desktop.
+   Silas's headset session is the next step after the handoff, not a task.
+1. **First live mesh (t-085):** one mesh through queue, ComfyUI, headless
+   Blender, Alexandria and catalog into a room before any batch; then live
+   benchmarks (t-084) and the 18 hub pieces.
+2. **The sisters:** one reusable rigged humanoid base customized per character,
+   with Serendipity t-053 motion/viseme packs and voices (t-082/t-016/t-010).
+   Local image-to-3D gives static meshes; rigs are not generated per character.
+3. **Director:** Todo-backed applied revisions (t-018/t-019) before live LLM
+   scene commands (t-020/t-021).
+4. **Kind Robots World:** every active game gets a room with its actual game on
+   an in-room screen/table. Slime City alone gets native VR play (t-049/t-052);
+   Space Couch native play (t-051) is cancelled. See SPATIAL-ECOSYSTEM.md.
+5. **Later:** catalog-wide generation and fidelity expansion.
+
+Long-running tasks close on their agent software scope; live host evidence
+lives in its own task (t-012/t-013 split into t-084/t-085). Each of the six
+working lanes (media, Cube World, toolkit, avatar, Kind Robots World, asset
+foundry) stays in its zone; close superseded prep drafts rather than reviving
+them.
+

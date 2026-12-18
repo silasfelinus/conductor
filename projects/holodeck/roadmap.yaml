@@ -25,6 +25,7 @@ notes_from_silas: >-
   Owner follow-up 2026-12-16 PT: selectable full spatial manifestations, independent layouts and architecture, not recolors. Three first-hub interpretations with six genuinely distinct original KR 3D generated pieces each (18 total minimum), reusable semantic capabilities, safe switching, and two or three style variants for new original model families where appropriate. See HUB-MANIFESTATIONS.md and t-064–t-067.
   Owner follow-up 2026-12-16 PT: modular functional implements across style kits; mandatory large viewing/game/navigation screen and mirror/avatar station in every hub; style-specific tablet, suit and hands/gloves; globally user-linked avatar configuration editable via website or VR, preserved across styles. See t-068–t-070 and HUB-MANIFESTATIONS.md.
   Owner clarification 2026-12-16 PT: general-purpose local video generation is required in the all-tools spatial ecosystem, distinct from avatar animation or media playback; reuse the existing Kind Robots generator and Serendipity t-057.
+  Owner-approved assessment 2026-12-18 PT: Playtest 0 Living Room first (m10/t-083), then the first live mesh (t-085), the sisters on a reusable base rig with Serendipity t-053 packs, Director Todos before live LLM commands, then rooms for every game. Silas: "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Space Couch native gameplay t-051 cancelled; t-012/t-013 split so agent software can close (t-084/t-085).
 milestones:
   - id: m1
     title: "FOUNDATION — private shell and engine proof"
@@ -59,8 +60,12 @@ milestones:
     weight: 8
     status: in-progress
   - id: m9
-    title: "KIND ROBOTS WORLD — spatial destinations and native game adaptations"
+    title: "KIND ROBOTS WORLD — a room for every game; native VR play for Slime City"
     weight: 15
+    status: not-started
+  - id: m10
+    title: "PLAYTEST 0 — Living Room, the first headset session"
+    weight: 5
     status: not-started
 tasks:
   - id: t-001
@@ -416,6 +421,8 @@ tasks:
       Holodeck worker/holodeck-t012-archive-reuse-c43a89 at 2a7317db adds archive-first batch wrapper revalidating exact current entitlement-bound plan, source/tool fingerprint, content-addressed archive, engine receipts and every private model/provenance hash after scratch removal. Existing exporter fingerprint inputs unchanged. Integration regression checks scratch reclamation, archive hit and changed stored bytes rejection. CI pending; no real UE execution, Alexandria transfer, deletion or deployment. Remaining automatic acquisition discovery, partial windows, live benchmarks and host orchestration. Return ready after green merge.
 
       Holodeck #124 merged de3a766a at reviewed head 2a7317db after all three checks completed successfully. Verified archive-first conversion reuse on main, including integration regression after scratch reclamation. Remaining acquisition metadata discovery, partial-item resume, real benchmark and unattended orchestration. No host execution or live deletion.
+
+      Split 2026-12-18 PT (owner-approved assessment): live benchmark receipts through the leased mesh path move to t-084, and the first live mesh delivery to t-085. This task closes when its remaining agent software scope merges: acquisition metadata discovery, partial-item resume and unattended orchestration. Live host evidence is not part of this task anymore.
     updated: '2026-12-17T11:47:00Z'
   - id: t-013
     milestone: m4
@@ -521,6 +528,9 @@ tasks:
       User reports lingering node.exe console window. Branch worker/holodeck-t013-headless-60b8f2 at 0b9662e4 applies Windows CREATE_NO_WINDOW to mesh Node submit/poll, both preflight subprocesses, Blender validation and relay git build probes, preserving pipe ownership, timeout and exit semantics; POSIX flags zero. Existing LoRA trainer already hides Windows children. Portable regression covers Windows flag and subprocess pipe wiring. CI and physical desktop verification outstanding; no process killed or host changed.
 
       Conductor #9034 merged as f50c3f1c3d164c8d8be247e241f99ed99bdc6e1c from the exact head 0b9662e49b4c40520faa4fc1e62170fe392a6023, after all 22 checks passed. Silas approved the merge in the current session. Unattended Windows relay children now launch with CREATE_NO_WINDOW: mesh Node submit/poll, Node and Blender preflight, Blender validation and the relay's git probes. This is a partial slice. The relay has to pull Conductor and restart before it takes effect. Still to do: stage telemetry in #9036 (draft, paired with draft KR #7604), live Blender decimation and desktop verification, and a final mesh delivery receipt. No live job was changed and nothing was deployed.
+
+      Split 2026-12-18 PT (owner-approved assessment): the live Mushroom Throne pilot, live Blender decimation and final mesh delivery receipt move to t-085. This task closes when its remaining agent software scope merges: stage telemetry (Conductor #9036 with Kind Robots #7604) and the recovery retry budget. Live host evidence is not part of this task anymore.
+
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
@@ -545,7 +555,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-014, t-015, t-010, t-043, t-082]
+    depends_on: [t-014, t-015, t-010, t-043, t-082, t-085]
     note: >-
       Generate/reuse approved assets for two representative Dream locations, props and character avatars; bake static lighting and collision while preserving editable layers, evaluate humanoid and nonhumanoid rigs, optimize for Quest 2 budgets, animate and verify in both clients; record actual ArtJob receipts and manifests. Catalog-wide batches follow after playtest.
 
@@ -562,6 +572,8 @@ tasks:
       loading. A generated static mesh alone is not acceptance. Reuse the
       portable motion and timing assets with Serendipity t-053/t-054; keep
       existing representative scene/prop and nonhumanoid scope.
+
+      Assessment 2026-12-18 PT: the sisters use the t-082 base-rig approach with Serendipity t-053 motion and viseme packs; requires t-085 live mesh delivery first.
 
   - id: t-017
     milestone: m5
@@ -596,9 +608,12 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-011, t-017]
+    depends_on: [t-011, t-017, t-019]
     note: >-
       Typed allowlisted commands for room-scoped spawn/move/remove, lighting, sky palettes, moons, geometric shapes, procedural effects and transitions; explicit addressed voice or typed/menu intent, permissions, schema/range checks, rate limits, transaction/undo and prompt injection tests; no arbitrary code.
+
+      Assessment 2026-12-18 PT (owner-approved phase order): recorded requests become agent Todos and applied room revisions (t-018/t-019) before live LLM scene commands.
+
   - id: t-021
     milestone: m5
     title: "Deliver real-time scene direction and asynchronous asset synthesis"
@@ -623,7 +638,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-021, t-016, t-012, t-025, t-031, t-038, t-039, t-040, t-041, t-042, t-067]
+    depends_on: [t-021, t-016, t-012, t-025, t-031, t-038, t-039, t-040, t-041, t-042, t-067, t-084]
     note: >-
       Desktop/mobile browser and XR emulator tests, multiplayer soak, Quest 2 frame and memory budgets, mixed LLM/art/3D load and degradation; physical two-headset testing if available, otherwise explicit checklist and evidence gap. Final readiness retains actual t-012 benchmark evidence; do not equate implementation with measured performance.
 
@@ -1080,7 +1095,7 @@ tasks:
 
   - id: t-049
     milestone: m9
-    title: "Build shared VR card and board interaction adapter"
+    title: "Build Slime City native VR card and lane interaction adapter"
     status: waiting
     passes: 0
     stakes: reversible
@@ -1088,9 +1103,11 @@ tasks:
     note: >-
       Reusable legal-action/state adapter for native cards, hands, decks, tokens, dice, board spaces and seated/standing controller/touch/keyboard input. Server-authoritative sanitized per-player projections, explicit action IDs/revisions, idempotent outcomes, source RNG/save/multiplayer/award contracts, replayable public animation cues and reduced-motion alternatives. Verify seeded synthetic game without inventing new rules, cheating via client, leaked hands or double rewards.
 
+      Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Slime City (t-052) is the only game adapted for native VR play, so build this adapter for Slime City first; no generic multi-game abstraction is required. Reuse stays possible later, not a requirement.
+
   - id: t-050
     milestone: m9
-    title: "Space Couch first playable spatial voyage and custom couch room"
+    title: "Space Couch voyage room with playable screen/table sessions"
     status: waiting
     passes: 0
     stakes: reversible
@@ -1099,19 +1116,23 @@ tasks:
       Priority first game room, /play/game-of-captains (stable game-of-captains). Red couch spacecraft, force bubble, crew seats, captain console, starfield and actual Classic/Expedition screen/table sessions. Demonstrate selecting/resuming voyage, crew/destination encounter and outfit action using real source rules and saves. Preserve private clues and local-vs-network mode limits. No forced motion or real-world wagering.
       Integrate the authored Space Couch scene and fixture presentation from t-078; actual source-controlled voyage remains required.
 
+      Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Space Couch keeps its custom couch room and actual Classic/Expedition screen/table sessions, but is no longer the native-VR priority pilot; Slime City is. Native crew/encounter gameplay (former t-051) is cancelled.
+
   - id: t-051
     milestone: m9
     title: "Space Couch native crew, encounter and outfitting gameplay"
-    status: waiting
+    status: cancelled
     passes: 0
     stakes: reversible
     depends_on: [t-050, t-049]
     note: >-
       Translate confirmed gameplay into embodied beats: seated captain/crew, expandable couch seats/modules, planet/distress tableaux, encounter dice/results, private alien clue then legitimate reveal, optional holodeck doorway. Native source-authoritative actions with finite animations/skip and restore after reconnect; Classic and Expedition saves independent. Verify a full seeded voyage and Expedition through ending/score using existing rules, comfort and mixed desktop/XR inputs.
 
+      Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Cancelled: Space Couch is not adapted for native VR play. Its room and screen/table play remain in t-050. Preserve this ID; do not reopen without new owner direction.
+
   - id: t-052
     milestone: m9
-    title: "Slime City themed alley arena and native card gameplay"
+    title: "Slime City alley arena and native VR card gameplay (priority game)"
     status: waiting
     passes: 0
     stakes: reversible
@@ -1119,45 +1140,55 @@ tasks:
     note: >-
       Playable custom five-alley room, real /play/slime-city sessions then physical private hands, legal lane placement, confirmed fighter/evolution/combat beats and readable HUD. Preserve source modes, deck/collection/Meat/reward rules and current balance; verify seeded full match and Tower flow plus async/source multiplayer privacy, saves and no duplicate awards.
 
+      Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Slime City is the priority Holodeck game and the only one adapted for native VR play: real /play/slime-city screen session first, then native VR hands, lane placement and fighter/evolution/combat beats through t-049. Full original acceptance stands.
+
   - id: t-053
     milestone: m9
-    title: "Superfamous city studio and native board gameplay"
+    title: "Superfamous city studio room with playable screen/table sessions"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-045, t-049]
+    depends_on: [t-045]
     note: >-
       Playable custom /play/superfamous room, seven-location city board and spotlight scenes, physical tokens and sealed bids, reveal/showdown comics and public outcomes. Private starting hand/bids server-filtered; retain City Versus, online challenges and Legacy identities/saves. Verify full seeded City game and Legacy representative progression; no reveal before source permits.
 
+      Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Scope is now a themed room with the actual existing game playable on an in-room screen/table session (mode 1 of SPATIAL-ECOSYSTEM.md) plus room-level presentation. Native VR cards/boards/gestures and embodied gameplay beats for this game are out of scope; do not build them.
+
   - id: t-054
     milestone: m9
-    title: "Zuzu Shifting Lands journey room and native map/card gameplay"
+    title: "Zuzu Shifting Lands journey room with playable screen/table sessions"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-045, t-049]
+    depends_on: [t-045]
     note: >-
       Playable /play/zuzu-shifting-lands room, physical illustrated five-land board, reachability, encounter cards, source dice/skills and trials, unfolding land dioramas and journal. Keep Homestead distinct. Verify seeded full journey/endings and save/resume with source rules; no reroll on visual replay.
 
+      Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Scope is now a themed room with the actual existing game playable on an in-room screen/table session (mode 1 of SPATIAL-ECOSYSTEM.md) plus room-level presentation. Native VR cards/boards/gestures and embodied gameplay beats for this game are out of scope; do not build them.
+
   - id: t-055
     milestone: m9
-    title: "Downward Mobility office room and native file/dice gameplay"
+    title: "Downward Mobility office room with playable screen/table sessions"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-045, t-049]
+    depends_on: [t-045]
     note: >-
       Playable /play/shifting-desks custom office (Downward Mobility), native file/cards, cost choices, dice, signed Forms, PAL feedback, Successor and 90-Day Review beats. Preserve existing Daily Memo, source consequences and progression. Verify full source-authoritative orientation run, resume and private data; do not invent later levels.
 
+      Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Scope is now a themed room with the actual existing game playable on an in-room screen/table session (mode 1 of SPATIAL-ECOSYSTEM.md) plus room-level presentation. Native VR cards/boards/gestures and embodied gameplay beats for this game are out of scope; do not build them.
+
   - id: t-056
     milestone: m9
-    title: "Manifest remaining active games and adapt their gameplay loops"
+    title: "Manifest remaining active games as rooms with playable screen/table sessions"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-044, t-045, t-049]
+    depends_on: [t-044, t-045]
     note: >-
       Cover remaining active game inventory (including Deepheart/Checkmate Chaos if eligible; exclude the six explicitly delegated to t-058–t-063), distinct themed rooms or justified groupings, functional existing screen/table play and native card/board actions with confirmed spatial gameplay beats and complete representative source-authoritative loops. For other genres retain actual input and meaningful spatial treatment as appropriate. Split disjoint per-game PRs/tasks as inventory identifies bounded work; no duplicate rules, placeholder-only rooms or unreviewed new game scope.
+
+      Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Scope is now a themed room with the actual existing game playable on an in-room screen/table session (mode 1 of SPATIAL-ECOSYSTEM.md) plus room-level presentation. Native VR cards/boards/gestures and embodied gameplay beats for this game are out of scope; do not build them. Split per-game rooms or justified groupings as the inventory identifies them.
 
   - id: t-057
     milestone: m9
@@ -1165,9 +1196,11 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-046, t-047, t-048, t-051, t-052, t-053, t-054, t-055, t-056, t-024, t-058, t-059, t-060, t-061, t-062, t-063]
+    depends_on: [t-046, t-047, t-048, t-052, t-053, t-054, t-055, t-056, t-024, t-058, t-059, t-060, t-061, t-062, t-063]
     note: >-
       Audit complete active page coverage and named game adapters, grouped destinations and explicit exclusions, source-rule/save/reward parity, hidden information, auth/maturity, interrupted turns/reconnect, accessibility, actual input and performance across desktop/Quest targets. Run reproducible fixtures and integrated representative playtest handoff; distinguish simulated and actual XR. Existing t-024 remains the original smaller readiness slice, not a claim expanded m9 is finished. No publication or new human verdict gate.
+
+      Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Verify every active game has a room with working screen/table play, and Slime City native VR play; former t-051 is cancelled.
 
   - id: t-058
     milestone: m9
@@ -1199,15 +1232,19 @@ tasks:
     note: >-
       Resolve current authorized Cthulhuquarium route and source canon/runtime in t-044; interactive source tank first, then walkable glass tanks and creature care stations. Feed, clean, summon and inspect actual creatures using confirmed source actions; show existing quest, progression, currency and story effects without duplicate rewards. Use source-confirmed species and state; no invented creatures, second timer/economy or background mutation. Verify a representative care and progression loop, save/resume, retries, and desktop/XR controls.
 
+      Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Scope is now a themed room with the actual existing game playable on an in-room screen/table session (mode 1 of SPATIAL-ECOSYSTEM.md) plus room-level presentation. Native VR cards/boards/gestures and embodied gameplay beats for this game are out of scope; do not build them. Walkable themed set dressing stays in scope; game input stays the source game on the in-room screen.
+
   - id: t-061
     milestone: m9
     title: "The Ruler Is Hooked royal fishing pier"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-045, t-049]
+    depends_on: [t-045]
     note: >-
       Use /play/ruler-hooked, source fishing and kingdom decisions. Seated or standing dock with controller cast/reel gesture mapped to legal existing cast action (accessible button fallback), source catch/escape result, advisor cards and choice table, coins/shop and Fishopedia. Preserve save slots, catch RNG, kingdom effects and endings; no skill override of existing odds or invented economy. Verify seeded reign from start through ending and resume without reroll.
+
+      Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Scope is now a themed room with the actual existing game playable on an in-room screen/table session (mode 1 of SPATIAL-ECOSYSTEM.md) plus room-level presentation. Native VR cards/boards/gestures and embodied gameplay beats for this game are out of scope; do not build them. Walkable themed set dressing stays in scope; game input stays the source game on the in-room screen.
 
   - id: t-062
     milestone: m9
@@ -1215,9 +1252,11 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-045, t-049]
+    depends_on: [t-045]
     note: >-
       Use /play/crystal-street (Terrors on Crystal Street), current WIP rules and content. 1986 neighborhood with daytime destination stations and a nighttime card encounter table; gather source friends/gear/clues, resolve legal cards and confirmed nightmare beats. Preserve day/night state, unlocks, hidden information, endings and source save behavior; optional stylized scares/reduced effects. Verify a complete available source week or clearly report source WIP gaps, no fabricated completion or new rules.
+
+      Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Scope is now a themed room with the actual existing game playable on an in-room screen/table session (mode 1 of SPATIAL-ECOSYSTEM.md) plus room-level presentation. Native VR cards/boards/gestures and embodied gameplay beats for this game are out of scope; do not build them. Walkable themed set dressing stays in scope; game input stays the source game on the in-room screen.
 
   - id: t-063
     milestone: m9
@@ -1228,6 +1267,8 @@ tasks:
     depends_on: [t-045]
     note: >-
       Resolve current Memory Dungeon player routes and modes in t-044, not retired admin encounter pages. Create a themed connected dungeon/sea/stage experience using source maps, encounter, progress and chronicle state; native doorway or object selection only for legal source moves, show source-confirmed outcomes and resource meters. Keep private memory/progress data local to authorized player; no invented rooms, duplicated progression or forced locomotion. Verify representative stage and sublevel loop, save/resume, chronicle parity, denied actions and desktop/XR fallback.
+
+      Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Scope is now a themed room with the actual existing game playable on an in-room screen/table session (mode 1 of SPATIAL-ECOSYSTEM.md) plus room-level presentation. Native VR cards/boards/gestures and embodied gameplay beats for this game are out of scope; do not build them. Walkable themed set dressing stays in scope; game input stays the source game on the in-room screen.
 
   - id: t-064
     milestone: m5
@@ -1289,7 +1330,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-013, t-014, t-015]
+    depends_on: [t-013, t-014, t-015, t-085]
     note: >-
       Use existing KR ArtJob/ComfyUI/Blender/catalog delivery path to generate six distinct original models for each of three first-hub manifestations (18 minimum); choose independently shaped genre-specific equivalents for arrival/gateway, workstation, seating, architecture, focal object and exhibition/display. Original geometry/reference provenance, separate validated asset IDs/revisions, actual ArtJob receipts and delivered catalog bytes, measured budgets, visual review evidence. Recolors, repeated geometry, procedural placeholders and licensed-pack substitutes do not count toward the eighteen; use procedural or rights-cleared pack assets as supplemental dressing. Support two or three distinct style variants for new original asset families where appropriate; retain single-style exception with documented reason. No duplicate queue or unlicensed AI references.
 
@@ -1583,7 +1624,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-014, t-015]
+    depends_on: [t-014, t-015, t-085]
     note: >-
       Asset Foundry production slice of t-016: original reviewed canonical
       full-body/multiview references for the actual Serendipity and Sabrina
@@ -1599,3 +1640,37 @@ tasks:
       runtime loading and interactions as its acceptance, and t-016 retains
       its complete original scene, prop, nonhumanoid and integrated rig
       acceptance plus this prerequisite.
+
+      Assessment 2026-12-18 PT (owner-approved): consume Serendipity t-053 motion and viseme packs instead of authoring a second animation set; that task is a prerequisite even though cross-project depends_on is not supported. Realistic path: one reusable rigged humanoid base customized per sister (generated textures, hair, proportions, outfits) and checked against canon, not a fresh image-to-3D mesh rigged from scratch per character. Requires a real delivered mesh path (t-085).
+
+  - id: t-083
+    milestone: m10
+    title: "Assemble the Playtest 0 Living Room build and headset handoff"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-029, t-043]
+    note: >-
+      Owner-approved assessment 2026-12-18 PT: an early private playtest from already-built work, so headset evidence arrives before the rest of the project instead of after it. One shared room joined by two Quest 2 headsets and a desktop browser: presence and avatars, voice and captions as merged under t-009, music player, cinema and photo gallery, Cube World Carnage and Sprint, and a hub dressed with the t-043 procedural house-style kit. Integrate and fix only what this slice needs; no new features.
+
+      Deliver a ready-to-run script for starting the room service on Ferngrotto and a short checklist for Silas's session: join from each device, frame rate and comfort, voice, media and Cube World. Record what was and was not verified in emulation. Silas's headset session is the next step, not a roadmap task; his findings feed back as ordinary tasks. This does not replace t-024, which stays the full representative playtest. No deployment or public exposure.
+
+  - id: t-084
+    milestone: m4
+    title: "Record live 3D benchmark receipts through the leased mesh path"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-012, t-085]
+    note: >-
+      Split from t-012 on 2026-12-18 PT. Run the approved candidates through the actual leased ArtJob/relay mesh path and record real receipts: GPU time and memory, output quality, optimized size, triangle and texture budgets and effect on the existing art queue. Agent-run where the existing authenticated path allows it; otherwise hand Silas a ready-to-run script. Results set production throughput, not a guess.
+
+  - id: t-085
+    milestone: m4
+    title: "Deliver the first live mesh end to end (Mushroom Throne pilot)"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    note: >-
+      Split from t-013 on 2026-12-18 PT; the critical path for assets, the sisters, the hub pieces and Director. Mesh admission on the relay was enabled 2026-12-17 11:26 PST, but no mesh has completed. Submit the Mushroom Throne pilot (projects/holodeck/art/MUSHROOM-THRONE-PILOT.yaml) through the existing authenticated ArtJob path. Observe claim, ComfyUI generation, headless Blender validation and decimation, private Alexandria delivery and readback, and the DONE receipt. Then show the GLB in the Admin catalog and placed in a Holodeck room. Diagnose and fix failures through ordinary PRs. Where a host step is needed, hand Silas a ready-to-run script. No second queue, manual per-job GUI or deployment.
