@@ -1557,7 +1557,7 @@ tasks:
   - id: t-089
     milestone: m11
     title: "Unreal Export Engineer: one-command unattended vault conversion"
-    status: ready
+    status: claimed
     owner: worker
     passes: 0
     stakes: reversible
@@ -1566,6 +1566,9 @@ tasks:
       A vault-wide scheduler over the merged pack windows (tools/unreal-pack-windows.mjs) that one single-line command starts and reruns: walks every eligible pack from the t-087 inventory and t-088 ledger, resumes interrupted individual items (partial-item resume), skips verified conversions, continues past an isolated pack failure, coordinates GPU use with ComfyUI and Ollama instead of interrupting them, enforces disk and time budgets, archives completed batches and reclaims only its own verified scratch. Durable per-pack state and a summary report. Synthetic tests; real host proof on at least one full pack.
     note: >-
       Lane B (Unreal Export Engineer), m11 step 3. Partial-item resume transferred from t-012 2026-12-18 PT. Can be built against fixtures in parallel with t-087/t-088; live vault runs need their outputs. First full pack: Clay Forest Village (42 meshes, dependency audit done).
+    claimed_by: 20261218T1240Z-holodeck-t089-vault-ptolemy
+    claimed_at: '2026-12-18T12:19:31Z'
+    updated: '2026-12-18T12:19:31Z'
   - id: t-090
     milestone: m11
     title: "Material & Mesh Engineer: material baking and Quest optimization for imported assets"
