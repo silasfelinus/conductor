@@ -143,17 +143,19 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      PROGRESS 2026-12-18 (Kind Robots PR #7633): utils/screenfx/canvasEffect.ts (useCanvasEffect) now
-      owns the canvas lifecycle for 62 effects; net 3,144 lines eliminated, screenfx exact clones 295 ->
-      195 (7,000 -> 3,868 duplicated lines), 62/62 pixel-identical to main in motion and reduced-motion
-      passes. REMAINING in this task: about 62 canvas effects with a differently shaped lifecycle - 25
-      older ones sizing from window resize with no resizeCanvas, 14 with extra mount logic (seeded
-      conditional starts, extra listeners, stored favourites), 10 whose frame body returns early, 7 with a
-      non-canonical resizeCanvas, 4 whose still frames disagree between mount, resize and motion change,
-      plus tapestry-loom and ink-oracle - and a decision on whether the 17 non-canvas screenfx components
+      PROGRESS 2026-12-18 (Kind Robots PRs #7633 and its follow-up): utils/screenfx/canvasEffect.ts
+      (useCanvasEffect) now owns the canvas lifecycle for 72 effects; net 3,665 lines eliminated, screenfx
+      exact clones 295 -> 168 (7,000 -> 3,172 duplicated lines), 72/72 pixel-identical to main in motion
+      and reduced-motion passes. REMAINING in this task: 52 canvas effects with a differently shaped
+      lifecycle - 25 older ones sizing from window resize with no resizeCanvas (hand-written, little
+      shared shape), 15 with extra mount logic (seeded conditional starts, extra listeners, stored
+      favourites), 7 with a non-canonical resizeCanvas, 2 whose still frames disagree between mount and
+      motion change (cafe-window-rain, turtle-hatchling-moonrun), and one each with an early return that
+      stops its loop, a non-canonical motion cancel (shadow-puppet-theater) and resize code that touches
+      the canvas (tapestry-loom) - and a decision on whether the 17 non-canvas screenfx components
       (animation-layer, selector, tester, loader, CSS effects) share anything worth merging. Extend
-      useCanvasEffect for each group only where the old lifecycle is deleted in the same PR; verify with
-      the same per-effect pixel-hash comparison.
+      useCanvasEffect for a group only where the old lifecycle is deleted in the same PR and the saving
+      is real; verify with the same per-effect pixel-hash comparison.
       Original scope: largest exact-clone hotspot at baseline: 7,295 duplicated lines across components/screenfx/*.vue
       (windmill-polder-dusk, zoetrope-lantern-drum, tiny-weather-front, tidepool-ebb,
       tuning-fork-ripples, paper-lantern-rise, rice-terrace-monsoon, wind-chime-garden and more). Extract
