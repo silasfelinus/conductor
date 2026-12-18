@@ -1545,18 +1545,17 @@ tasks:
   - id: t-088
     milestone: m11
     title: "Vault Librarian: automatic pack-level entitlement discovery and ledger"
-    status: claimed
-    owner: worker
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
     acceptance: >-
       A local, read-only adapter that finds acquisition metadata Silas already has on Ferngrotto (Epic launcher and Fab records, download sidecars, receipts he points it at) and fills the existing fab-pack-policy ledger per pack: license (Fab Standard personal/professional, legacy Marketplace, UE-only, other), NoAI flag tracked separately, and separate conversion, private browser delivery and distribution permissions. Never infer a license from a folder name or a current public listing. Unmatched or ambiguous packs are held with a reason without blocking matched ones. No per-mesh prompts, no account login, no credentials read or printed. Hand Silas single-line read-only discovery commands; synthetic tests.
-    note: >-
+    note: |-
       Lane A (Vault Librarian), m11 step 2. Transferred from t-012 (acquisition metadata discovery) 2026-12-18 PT. Policy already on Holodeck main: tools/fab-pack-policy.mjs (#94).
-    claimed_by: 20261218T1300Z-holodeck-t088-ledger-ptolemy
-    claimed_at: '2026-12-18T12:35:58Z'
-    updated: '2026-12-18T12:35:58Z'
+
+      Partial t-088. Silas's read-only discovery on Ferngrotto 2026-12-18 PT found no machine-readable Fab purchase records: no Epic launcher .item manifests, and E:/Fab holds only readmes plus one Synty LICENCE.md, so there is nothing for an automatic adapter to read. Holodeck #181 merged 0d9f0804 from 9067c28f after all three checks passed: tools/fab-ledger.mjs writes the fab-pack-policy ledger from one owner attestation for the whole vault (one entry per single-mount Fab pack, Epic UE-only families Paragon/Infinity Blade/Automotive blocked, own-licence POLYGON held, never overwrites). Remaining: Silas runs the attestation command on Ferngrotto and the generated ledger is checked against the real vault; then close. No host execution or rights inferred by the agent.
+    updated: '2026-12-18T12:41:11+00:00'
   - id: t-089
     milestone: m11
     title: "Unreal Export Engineer: one-command unattended vault conversion"
