@@ -434,8 +434,8 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: claimed
-    updated: '2026-12-18T09:24:48.922Z'
+    status: review
+    updated: '2026-12-18T09:26:09.473Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -537,6 +537,8 @@ tasks:
       Conductor #9034 merged as f50c3f1c3d164c8d8be247e241f99ed99bdc6e1c from the exact head 0b9662e49b4c40520faa4fc1e62170fe392a6023, after all 22 checks passed. Silas approved the merge in the current session. Unattended Windows relay children now launch with CREATE_NO_WINDOW: mesh Node submit/poll, Node and Blender preflight, Blender validation and the relay's git probes. This is a partial slice. The relay has to pull Conductor and restart before it takes effect. Still to do: stage telemetry in #9036 (draft, paired with draft KR #7604), live Blender decimation and desktop verification, and a final mesh delivery receipt. No live job was changed and nothing was deployed.
 
       Split 2026-12-18 PT (owner-approved assessment): the live Mushroom Throne pilot, live Blender decimation and final mesh delivery receipt move to t-085. This task closes when its remaining agent software scope merges: stage telemetry (Conductor #9036 with Kind Robots #7604) and the recovery retry budget. Live host evidence is not part of this task anymore.
+
+      Recovered existing Kind Robots #7604, two-parent merge 0bc91ee1f308ff93adcacc5b4a2b824350680249 preserves current row/strip design, adapts mesh receipt and telemetry, preserves the repository's deleted legacy contract test by extracting only mesh behavior into a focused standalone test. Node 24 scratch assertion test passed; latest CI and visual proof pending. Partial t-013 only.
     owner: worker
     claimed_by: 20261218-holodeck-t013-closeout-9e82c1
     claimed_at: '2026-12-18T09:24:48.922Z'
@@ -909,7 +911,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -949,10 +951,9 @@ tasks:
       Holodeck PR #142 merged a9787090f88a2f299af8085248a6b68c77d31b1e at exact head 8848a5c1491c563071b3e1014f2ca223415e4163 after all three checks passed. Authorized bounded artwork collection metadata discovery landed. Flat/XR picker and actual image/mesh delivery remain. No deployment.
 
       Recovered original flat picker and extended same active task with private XR artwork collection browsing. Branch worker/holodeck-t039-flat-picker-98e74d2c at 92d8f2650af689660c18cd2d1f5b89fc546b1174, thirteen-file scoped diff inspected against main. Explicit refresh, browse, select and clear, revision-scoped cancellation and private metadata only; disjoint controller hit regions, stale response and lifecycle tests, flat browser smoke coverage. CI pending. No individual image bytes, asset placement, physical headset verification or deployment. Return ready after green merge.
-    updated: '2026-12-17T22:17:00Z'
-    owner: worker
-    claimed_by: 20261217T220400Z-holodeck-t039-recover-ef9a51c7
-    claimed_at: '2026-12-17T22:04:00Z'
+
+      Holodeck #168 merged fa63799f5a25ab8f4983ece11e408532df06507f at 4d0e778d58db65c43cbe1ca551794a744a16b2ae after bootstrap-tests and client-build completed successfully in run 50265507934. Fixed Node 24 strip-only unsupported constructor syntax and preserved slideshow tablet pages during normal merge with main. Private flat/XR collection selection landed; individual image and mesh delivery and final toolkit acceptance remain. No physical headset testing or deployment.
+    updated: '2026-12-18T09:25:46.330Z'
 
   - id: t-040
     milestone: m7
