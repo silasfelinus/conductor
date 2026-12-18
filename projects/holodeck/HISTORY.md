@@ -330,3 +330,13 @@ Holodeck worker/holodeck-t075-scoring-ef46b920 at 4ecd359f334736b60483ffe608ca46
 
 Holodeck PR #157 merged 4e472e8e14e245c3f889c4336347fe7e00894f5a at exact head 4ecd359f334736b60483ffe608ca460bed85657e after bootstrap-tests, client-build and GitGuardian passed. Isolated directional scoring, calibration, reach, audio-clock practice and synthetic fixtures delivered. t-037 retains runtime integration and real music acceptance. Learning: share chart and calibrated placement between rendering and scoring; do not create another clock. No deployment or physical test.
 <!-- note:end t-075 -->
+
+## t-080 — Author private Kind Tarot room and reading table fixtures
+
+<!-- note:begin t-080 -->
+Independent presentation slice of t-048. Author a quiet private reading room with seated accessible card table, inspection positions, orientation and spread display, privacy-aware concealment and reduced-motion interaction fixtures. Synthetic card descriptors only; no real draw, RNG, astrology, user birth data, reading generation or shared private projection. Test reach, focus, card orientation and concealed-state reset. t-048 retains actual authorized decks, daily draw, reversal, source readings and live acceptance.
+
+Holodeck worker/holodeck-t080-tarot-b7a29f1c at 56c4adc20fe866c927aedfa66c1a539a2dc451d2 authors procedural private Tarot room, seated card table, synthetic face/orientation/spread fixtures, explicit inspection, keyboard/touch/gamepad selection and concealment on release or source loss. Three fixture tests added; CI and rendered verification pending. No real draw, astrology, reading data or source launch.
+
+Holodeck #162 merged 271c274997929959af0daca1503b56ec814f9e28; head 1cbe14bc54bf8aa972f1d3de5c6fe2bea6bfdd78, workflow 50172669587 all jobs passed and GitGuardian green. Local production-build Chromium validated phone/tablet/desktop, upright/reversed faces, inspection, reduced motion and concealment on focus/source loss. Synthetic private presentation complete; source deck, real daily draw and physical headset acceptance remain t-048.
+<!-- note:end t-080 -->
