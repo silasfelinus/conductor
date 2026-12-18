@@ -1689,3 +1689,16 @@ tasks:
 
       Conductor worker/holodeck-t085-runtime-d0af54565f at 263dbde604f687e3d1021e079e998b1b3d789d7b prepares a separate digest-bound <=10k-triangle private runtime candidate using the trusted Blender probe, preserving the original approved mesh. Seven local synthetic validation cases executed via a minimal pytest-compatible harness; Python compilation passed. Real Blender execution, silhouette/Quest budget verification and room placement remain. Return ready after green merge; no catalog, host or job mutation.
 
+      Room placement 2026-12-18 PT: Holodeck #169 merged c8f89354 (all checks green, including the headset-emulator browser suite). The local Threshold loads the newest approved public catalog mesh beside the central tableau through a dev-only, read-only, cookie-stripped Vite proxy of the Kind Robots catalog routes, checks bytes and sha256 before loading and leaves the room unchanged on any failure. Live check: the dev proxy fetched the real catalog and the 7,554,148-byte model (200/200), and the throne rendered with no page errors. It is still the 90k original with a flat tint; swap in the <=10k runtime candidate (Conductor #9052, host run on Ferngrotto) once it is reviewed. Colour output is split to t-086.
+  - id: t-086
+    milestone: m4
+    title: "Add texture painting to the mesh pipeline (coloured props)"
+    status: waiting
+    owner: worker
+    passes: 0
+    stakes: reversible
+    depends_on: [t-085]
+    acceptance: >-
+      Both current profiles (mv-turbo and v2.1 in tools/hunyuan-workflow.mjs) end VoxelToMesh -> SaveGLB and declare outputKind geometry-only, and the Blender probe exports with materials NONE, so no delivered mesh can carry colour. Confirm which Hunyuan3D texture-paint nodes and checkpoints are actually registered on the Ferngrotto ComfyUI (read-only /object_info; t-012 notes texture node registration), add a separately named textured profile without changing the existing ones, keep the albedo texture through Blender validation and decimation within a stated Quest texture budget, and deliver one textured Mushroom Throne as a new ArtJob with its own receipt. The approved shape-only original stays immutable. Any model download or ComfyUI node install is a host step handed to Silas as a ready-to-run script.
+    note: >-
+      Split 2026-12-18 PT from t-085's follow-ups at Silas's request ("Can you do that?" on colour, headset size, room placement and catalog). Asset lane (t-012/t-013 owner); do not start a parallel worker. t-084 records the texture budget evidence.
