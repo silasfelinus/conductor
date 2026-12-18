@@ -752,10 +752,7 @@ tasks:
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
-    status: review
-    owner: worker
-    claimed_by: holodeck-t029-slideshow-71cb8a32
-    claimed_at: '2026-12-17T22:04:21.857Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-027, t-028]
@@ -773,7 +770,9 @@ tasks:
       worker/holodeck-t029-slideshow-71cb8a32 at 55670784b377f420d4fce8d95b6eddecf6a54295 adds private loaded-result photo slideshow, manual previous/next, explicit 5/10/20/30/60s rotation and pause, fresh authorized grant per photo with prior revocation, local fit/zoom continuity, native desktop/tablet controls and synthetic two-client browser tests. CI pending; return ready after merge for shared slideshows, subtitles and video fallback. No live media or deployment.
 
       Independent t-029 slice under the same existing claim: worker/holodeck-t029-video-fallback-56df81c2 at bde73f6ae67aebd52a8622fe48accba150808069 adds bounded local short-video H.264/AAC converter and actual synthetic FFmpeg CI tests without touching slideshow PR #160. No second claim, no enabled playback route, no deployment. Review and merge both scoped PRs before returning t-029 ready for remaining authorized integration, captions and shared slideshows.
-    updated: '2026-12-17T22:19:22.919Z'
+
+      Holodeck #163 merged 52c18f469c97d568c48d4705340ba76a398a0e0e at 7be426d81dfd31c6f18078b3b1470216b2f50883 and #160 merged dffbb29de889cf7f000b9a3a38e2c0f5f57b2989 at 55670784b377f420d4fce8d95b6eddecf6a54295 after both bootstrap-tests and client-build completed successfully on each head. Private slideshow and bounded short-video converter landed; shared slideshows, captions and authorized fallback integration remain.
+    updated: '2026-12-18T09:20:34.325Z'
   - id: t-030
     milestone: m7
     title: "Implement immersive 180/360 and stereoscopic VR video playback"
@@ -1546,11 +1545,8 @@ tasks:
   - id: t-077
     milestone: m8
     title: "Build isolated fireball gesture and magic target practice foundation"
-    status: review
-    owner: worker
-    claimed_by: 20261218T041302Z-holodeck-t077-81c5b4e7
-    claimed_at: '2026-12-18T04:13:02Z'
-    updated: '2026-12-18T04:14:31Z'
+    status: ready
+    updated: '2026-12-18T09:20:34.325Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034, t-035]
@@ -1558,6 +1554,8 @@ tasks:
       Owner-approved parallel engineering slice of t-042. Build bounded gesture/button recognition, stylized magic projectile rules, resettable targets, cooldowns, reduced-effects contract and deterministic synthetic tests. Coordinate shared projectile primitives with t-076 without duplicating infrastructure. No player targets, persistent room changes or live activation. t-042 retains shared equipment, XR effects and integrated acceptance.
 
       Holodeck worker/holodeck-t077-fireball-81c5b4e7 at 3ffa834ca970eb448351e05876672eb735e1bb24 adds bounded grip-armed forward gesture and edge-trigger fallback, shared cooldown, tracking-loss and reconnect cancellation, reduced-effects contract, six locally passing synthetic tests. Independent partial slice; return ready after green merge for projectile and targets using t-076 shared collision. No physical XR evidence, live activation or deployment.
+
+      Holodeck #167 merged d35a602f2d3c475368f4ab07c8394917eed3bace at exact head 3ffa834ca970eb448351e05876672eb735e1bb24; bootstrap-tests and client-build completed successfully. Deliberate gesture/button input and reduced effects landed. Projectile and target rules remain, using shared collision primitives; no physical verification.
 
   - id: t-078
     milestone: m9
