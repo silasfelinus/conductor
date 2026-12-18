@@ -340,3 +340,17 @@ Holodeck worker/holodeck-t080-tarot-b7a29f1c at 56c4adc20fe866c927aedfa66c1a539a
 
 Holodeck #162 merged 271c274997929959af0daca1503b56ec814f9e28; head 1cbe14bc54bf8aa972f1d3de5c6fe2bea6bfdd78, workflow 50172669587 all jobs passed and GitGuardian green. Local production-build Chromium validated phone/tablet/desktop, upright/reversed faces, inspection, reduced motion and concealment on focus/source loss. Synthetic private presentation complete; source deck, real daily draw and physical headset acceptance remain t-048.
 <!-- note:end t-080 -->
+
+## t-078 — Author Space Couch room and private voyage presentation fixtures
+
+<!-- note:begin t-078 -->
+Priority independent engineering slice of t-050. Implement a distinct authored red couch spacecraft scene with fixed seated camera, force bubble, starfield, crew seats, captain console and encounter/upgrade display stations using existing scene/manifestation contracts and procedural placeholders pending authorized asset resolution. Test spatial reach, collision, reduced-motion presentation and deterministic display of synthetic confirmed public receipts, without game rules, invented source contracts, secret clues, save handling or live launch. Keep Classic and Expedition presentation distinct. t-050 retains actual source sessions, saved modes, legal actions and playtest acceptance.
+
+Holodeck worker/holodeck-t078-space-couch-c2a91d7f at b5762d92a3b44699c67034418361ae70116fde92 authors procedural red couch spacecraft, crew cushions, force bubble, fixed deck and seated view, encounter/outfit stations, strict synthetic receipt presentation and reduced motion. Existing manifestation/clearance validator reused; two fixture tests added. Preview query only, no source sessions or catalog assets. CI and visual verification pending; t-050 retains actual source gameplay.
+
+Holodeck #155 merged c5668835a99952d6d7d346a057f7569bdb59099a; head b5762d92a3b44699c67034418361ae70116fde92 passed both jobs of CI 50166985305. Procedural authored spacecraft and synthetic presentation fixtures landed. Return ready for actual preview rendering verification and final fixture interaction review. No deployed or physical acceptance claimed.
+
+Holodeck worker/holodeck-t078-a3d14be4 at e9f9d5a939bf413248c6f588450cb0f1c838338e. Responsive Space Couch flight deck and captain console. Typecheck, production build, eight targeted fixture tests and existing-smoke Chromium module passed at 390×844, 768×1024, 1440×900 and 1280×720. Visually inspected desktop/mobile captain console and verified rendered view changes, Classic/Expedition, encounter/outfit and reduced motion. Current main advanced with unrelated avatar preview; verified no overlap. No deployment or actual source game integration.
+
+Holodeck #165 merged 4087566df30bdd82f96d3c6bc925643b7c1ece96; head e9f9d5a939bf413248c6f588450cb0f1c838338e, workflow 50222446218 both jobs and GitGuardian green. Responsive spacecraft overview and fixed seat, actual console display, Classic/Expedition and encounter/outfit fixtures, reduced motion and browser verification at four viewport sizes complete. Source gameplay, save parity and physical headset acceptance remain t-050.
+<!-- note:end t-078 -->
