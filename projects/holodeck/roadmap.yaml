@@ -333,10 +333,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: review
-    owner: worker
-    claimed_by: 20261218T041500Z-holodeck-t012-9dbbc8a411
-    claimed_at: '2026-12-18T04:14:48Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -430,7 +427,9 @@ tasks:
       Split 2026-12-18 PT (owner-approved assessment): live benchmark receipts through the leased mesh path move to t-084, and the first live mesh delivery to t-085. This task closes when its remaining agent software scope merges: acquisition metadata discovery, partial-item resume and unattended orchestration. Live host evidence is not part of this task anymore.
 
       Holodeck worker/holodeck-t012-pack-windows-9dbbc8a411 at a4defacfb57a66c6de1c960c804d49f053589c5f orchestrates bounded archive-first Unreal pack windows, immutable private delivery and archive verification, reports held items, stops at failed offsets or changed acquisition inputs, no automatic reclaim. Two local Node tests passed. No actual host conversion, entitlement discovery, partial-item resume or catalog promotion. Return ready after green merge.
-    updated: '2026-12-18T04:16:11Z'
+
+      Recovered previously stranded recorded branch as Holodeck #170; merged 4b156fd6febc11db5a72c5558f445454cfb484ac from exact head a4defacfb57a66c6de1c960c804d49f053589c5f. Holodeck CI run 50265980390 bootstrap-tests and client-build passed after rerunning unrelated browser timeout. Bounded archive-first pack windows and safe stop/resume landed. Acquisition metadata discovery and partial-item resume remain; live benchmark evidence belongs to t-084. No host execution or deployment.
+    updated: '2026-12-18T09:33:44.921Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
