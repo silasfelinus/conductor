@@ -434,8 +434,8 @@ tasks:
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
-    status: ready
-    updated: '2026-12-18T00:10:00Z'
+    status: claimed
+    updated: '2026-12-18T09:24:48.922Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -537,6 +537,9 @@ tasks:
       Conductor #9034 merged as f50c3f1c3d164c8d8be247e241f99ed99bdc6e1c from the exact head 0b9662e49b4c40520faa4fc1e62170fe392a6023, after all 22 checks passed. Silas approved the merge in the current session. Unattended Windows relay children now launch with CREATE_NO_WINDOW: mesh Node submit/poll, Node and Blender preflight, Blender validation and the relay's git probes. This is a partial slice. The relay has to pull Conductor and restart before it takes effect. Still to do: stage telemetry in #9036 (draft, paired with draft KR #7604), live Blender decimation and desktop verification, and a final mesh delivery receipt. No live job was changed and nothing was deployed.
 
       Split 2026-12-18 PT (owner-approved assessment): the live Mushroom Throne pilot, live Blender decimation and final mesh delivery receipt move to t-085. This task closes when its remaining agent software scope merges: stage telemetry (Conductor #9036 with Kind Robots #7604) and the recovery retry budget. Live host evidence is not part of this task anymore.
+    owner: worker
+    claimed_by: 20261218-holodeck-t013-closeout-9e82c1
+    claimed_at: '2026-12-18T09:24:48.922Z'
 
   - id: t-014
     milestone: m4
