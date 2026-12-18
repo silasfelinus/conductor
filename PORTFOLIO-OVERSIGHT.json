@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-18T05:36:16.591310+00:00",
+  "generated_at": "2026-12-18T12:59:32.247243+00:00",
   "summary": {
     "status": "action-needed",
-    "roadmap_errors": 1,
+    "roadmap_errors": 2,
     "roadmap_warnings": 16,
     "project_forward_drift": 0,
     "project_reverse_orphans": 0,
@@ -15,7 +15,7 @@
   "openai_scheduled_agent": {
     "overdue": true,
     "last_activity": "2026-12-06T10:01:07+00:00",
-    "hours_since": 283.59,
+    "hours_since": 290.97,
     "stale_hours": 6.0,
     "marker": "openai-scheduled-",
     "note": "Legacy git diagnostic only: OPENAI-SCHEDULED-HEARTBEAT.json and coordination markers do not determine ChatGPT scheduler health. Native ChatGPT task metadata is authoritative for scheduler liveness."
@@ -35,23 +35,30 @@
     "unresolved": null
   },
   "roadmap_audit": {
-    "generated_at": "2026-12-18T05:36:16.591318+00:00",
+    "generated_at": "2026-12-18T12:59:32.247249+00:00",
     "summary": {
-      "roadmaps": 107,
-      "active_projects": 4,
+      "roadmaps": 108,
+      "active_projects": 5,
       "continuous_projects": 14,
       "playtest_projects": 23,
-      "tasks": 3792,
-      "ready": 161,
-      "waiting": 166,
+      "tasks": 3813,
+      "ready": 180,
+      "waiting": 167,
       "needs_human": 29,
-      "in_progress": 17,
-      "done": 3234,
-      "errors": 1,
+      "in_progress": 11,
+      "done": 3240,
+      "errors": 2,
       "warnings": 16,
       "info": 139
     },
     "errors": [
+      {
+        "severity": "error",
+        "code": "READY_WITH_UNMET_DEPS",
+        "project": "essentialize",
+        "task": "t-007",
+        "message": "Ready task has unmet dependencies: t-004."
+      },
       {
         "severity": "error",
         "code": "READY_WITH_UNMET_DEPS",
