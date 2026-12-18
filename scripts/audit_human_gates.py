@@ -84,8 +84,17 @@ RESOLVED_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 
+# libyaml's CSafeLoader returns the same objects as SafeLoader for Conductor's
+# roadmaps/ledgers about 10x faster; fall back when PyYAML lacks libyaml.
+_SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def _safe_load(stream):
+    return yaml.load(stream, Loader=_SAFE_LOADER)
+
+
 def load_yaml(path: Path) -> dict[str, Any]:
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = _safe_load(path.read_text(encoding="utf-8"))
     return data if isinstance(data, dict) else {}
 
 

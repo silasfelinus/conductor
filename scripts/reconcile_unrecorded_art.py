@@ -82,6 +82,15 @@ LOOKUP_UNAVAILABLE_GRACE_HOURS = 48
 # --------------------------------------------------------------------------- targets
 
 
+# libyaml's CSafeLoader returns the same objects as SafeLoader for Conductor's
+# roadmaps/ledgers about 10x faster; fall back when PyYAML lacks libyaml.
+_SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def _safe_load(stream):
+    return yaml.load(stream, Loader=_SAFE_LOADER)
+
+
 class Target:
     """One thing that should own an ArtJob id but has none on disk."""
 
@@ -147,7 +156,7 @@ def ledger_targets(root: Path = ROOT) -> tuple[list[Target], dict]:
 def request_targets(path: Path = ART_PROMPTS) -> list[Target]:
     if not path.exists():
         return []
-    data = yaml.safe_load(path.read_text()) or {}
+    data = _safe_load(path.read_text()) or {}
     targets = []
     for entry in data.get("requests") or []:
         if not isinstance(entry, dict) or not entry.get("id") or not entry.get("prompt"):
@@ -361,7 +370,7 @@ def known_prompts(root: Path = ROOT, prompts_path: Path = ART_PROMPTS) -> dict[s
             if isinstance(subject, dict) and isinstance(lane, dict) and lane.get("key") != RECOVERED_LANE["key"]:
                 add(ledgers.compose_prompt(lane, subject))
     if prompts_path.exists():
-        data = yaml.safe_load(prompts_path.read_text()) or {}
+        data = _safe_load(prompts_path.read_text()) or {}
         for section in ("requests", "images"):
             for entry in data.get(section) or []:
                 if isinstance(entry, dict):
@@ -496,7 +505,7 @@ def now_utc() -> datetime:
 def load_report(path: Path = DEFAULT_REPORT) -> dict:
     if not path.exists():
         return {}
-    return yaml.safe_load(path.read_text()) or {}
+    return _safe_load(path.read_text()) or {}
 
 
 def actionable(report: dict, root: Path = ROOT, now: datetime | None = None) -> list[str]:

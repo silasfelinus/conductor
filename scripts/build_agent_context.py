@@ -30,6 +30,15 @@ ROOT = Path(__file__).resolve().parents[1]
 TERMINAL = {"done", "cancelled", "superseded", "dropped", "closed", "wontfix", "skipped", "retired"}
 
 
+# libyaml's CSafeLoader returns the same objects as SafeLoader for Conductor's
+# roadmaps/ledgers about 10x faster; fall back when PyYAML lacks libyaml.
+_SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def _safe_load(stream):
+    return yaml.load(stream, Loader=_SAFE_LOADER)
+
+
 def git_blob(raw: bytes) -> str:
     return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw, usedforsecurity=False).hexdigest()
 
@@ -81,7 +90,7 @@ def project_packet(root: Path, slug: str, lifecycle: str, source_commit: str,
     path = root / "projects" / slug / "roadmap.yaml"
     raw = path.read_bytes()
     text = raw.decode("utf-8")
-    roadmap = yaml.safe_load(text) or {}
+    roadmap = _safe_load(text) or {}
     kind = roadmap.get("kind", "software")
     tasks = [t for t in roadmap.get("tasks", []) if isinstance(t, dict) and t.get("id")]
     by_id = {str(t["id"]): t for t in tasks}
@@ -145,9 +154,9 @@ def generate(root: Path, source_commit: str, now: datetime) -> int:
     global_range, blocks = control_ranges(raw.decode("utf-8"))
     control_blob = git_blob(raw)
     overrides = load_project_overrides(root / "project-overrides.yaml")
-    priority = yaml.safe_load((root / "projects/priority.yaml").read_text(encoding="utf-8")) or {}
+    priority = _safe_load((root / "projects/priority.yaml").read_text(encoding="utf-8")) or {}
     issue_path = root / "docs/agents/master-issues.yaml"
-    issues = (yaml.safe_load(issue_path.read_text(encoding="utf-8")) or {}).get("master_issues", {}) if issue_path.exists() else {}
+    issues = (_safe_load(issue_path.read_text(encoding="utf-8")) or {}).get("master_issues", {}) if issue_path.exists() else {}
     out = root / "ops/agent-context"
     out.mkdir(parents=True, exist_ok=True)
     expected = set()

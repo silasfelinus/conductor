@@ -73,6 +73,15 @@ LEDGER_CELL_FAILED = re.compile(r"^\s*FAILED (\S+) \[([^\]]+)\]: (.*)$")
 QUOTED_RULE = re.compile(r"'([a-z0-9][a-z0-9-]*)'")
 
 
+# libyaml's CSafeLoader returns the same objects as SafeLoader for Conductor's
+# roadmaps/ledgers about 10x faster; fall back when PyYAML lacks libyaml.
+_SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def _safe_load(stream):
+    return yaml.load(stream, Loader=_SAFE_LOADER)
+
+
 def _detail(text: str) -> str:
     text = " ".join(text.split())
     return text if len(text) <= DETAIL_LIMIT else text[: DETAIL_LIMIT - 1] + "…"
@@ -188,7 +197,7 @@ def load(path: Path | None = None) -> list[dict]:
     path = path or HEALTH_FILE
     if not path.exists():
         return []
-    data = yaml.safe_load(path.read_text()) or {}
+    data = _safe_load(path.read_text()) or {}
     failures = data.get("failures") if isinstance(data, dict) else None
     return [entry for entry in failures or [] if isinstance(entry, dict)]
 

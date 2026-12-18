@@ -9,10 +9,19 @@ PROJECT_LIFECYCLE_STATUSES = ("active", "playtest", "continuous", "paused", "fin
 WORKABLE_PROJECT_STATUSES = ("active", "playtest", "continuous")
 
 
+# libyaml's CSafeLoader returns the same objects as SafeLoader for Conductor's
+# roadmaps/ledgers about 10x faster; fall back when PyYAML lacks libyaml.
+_SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def _safe_load(stream):
+    return yaml.load(stream, Loader=_SAFE_LOADER)
+
+
 def load_project_overrides(path: Path) -> dict[str, dict[str, Any]]:
     if not path.exists():
         return {}
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = _safe_load(path.read_text(encoding="utf-8")) or {}
     entries = data.get("overrides") or []
     if isinstance(entries, dict):
         return {str(slug): cfg for slug, cfg in entries.items() if isinstance(cfg, dict)}

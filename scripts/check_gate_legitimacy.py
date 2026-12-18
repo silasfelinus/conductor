@@ -113,6 +113,15 @@ DEPLOY_WAIT = re.compile(r"force update|not (?:yet )?deployed|merge != deploy|re
 DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
 
 
+# libyaml's CSafeLoader returns the same objects as SafeLoader for Conductor's
+# roadmaps/ledgers about 10x faster; fall back when PyYAML lacks libyaml.
+_SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def _safe_load(stream):
+    return yaml.load(stream, Loader=_SAFE_LOADER)
+
+
 def _as_date(value: Any) -> date | None:
     if isinstance(value, datetime):
         return value.date()
@@ -141,18 +150,15 @@ def _as_datetime(value: Any) -> datetime | None:
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
 
 
-def _load_tasks(projects_dir: Path, slug: str) -> dict[str, dict[str, Any]]:
-    data = yaml.safe_load((projects_dir / slug / "roadmap.yaml").read_text(encoding="utf-8")) or {}
-    return {
+def _load_tasks_and_kind(projects_dir: Path, slug: str) -> tuple[dict[str, dict[str, Any]], str]:
+    """Parse a gated project's roadmap once for both its tasks and its kind."""
+    data = _safe_load((projects_dir / slug / "roadmap.yaml").read_text(encoding="utf-8")) or {}
+    tasks = {
         str(t.get("id")): t
         for t in data.get("tasks", []) or []
         if isinstance(t, dict) and t.get("id")
     }
-
-
-def _kind(projects_dir: Path, slug: str) -> str:
-    data = yaml.safe_load((projects_dir / slug / "roadmap.yaml").read_text(encoding="utf-8")) or {}
-    return str(data.get("kind") or "software")
+    return tasks, str(data.get("kind") or "software")
 
 
 def _deps(task: dict[str, Any]) -> list[str]:
@@ -276,7 +282,7 @@ def check(
     for gate in scan(projects_dir=projects_dir):
         slug = gate["project"]
         if slug not in cache:
-            cache[slug] = (_load_tasks(projects_dir, slug), _kind(projects_dir, slug))
+            cache[slug] = _load_tasks_and_kind(projects_dir, slug)
         tasks, kind = cache[slug]
         task = tasks.get(str(gate["task_id"]))
         if task is None:

@@ -74,6 +74,15 @@ TERMINAL_STATUSES = {"DONE", "FAILED", "CANCELLED"}
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
+# libyaml's CSafeLoader returns the same objects as SafeLoader for Conductor's
+# roadmaps/ledgers about 10x faster; fall back when PyYAML lacks libyaml.
+_SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def _safe_load(stream):
+    return yaml.load(stream, Loader=_SAFE_LOADER)
+
+
 def ledger_relpath(path):
     """A ledger's path relative to the repo root (POSIX), the stable part of its request keys."""
     resolved = Path(path).resolve()
@@ -115,7 +124,7 @@ def load_cast_loras(series):
         return None
     if series not in _cast_cache:
         path = CAST_LORA_DIR / f"{series}.yaml"
-        _cast_cache[series] = yaml.safe_load(path.read_text()) if path.is_file() else None
+        _cast_cache[series] = _safe_load(path.read_text()) if path.is_file() else None
     return _cast_cache[series]
 
 
@@ -406,7 +415,7 @@ def split_header(text):
 
 def load_ledger(path):
     text = Path(path).read_text()
-    return split_header(text), yaml.safe_load(text) or {}
+    return split_header(text), _safe_load(text) or {}
 
 
 def save_ledger(path, header, ledger):
