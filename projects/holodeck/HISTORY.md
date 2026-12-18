@@ -484,3 +484,17 @@ Recovered existing Kind Robots #7604, two-parent merge 0bc91ee1f308ff93adcacc5b4
 
 Final software scope completed per the 2026-12-18 task split. Conductor #9032 finite recovery retry budget and #9036 stage telemetry (8c9fcd31eaccf8fc5ebd7db403926c020f1c0b73; all four workflows green) are on main. Kind Robots #7604 merged c219979a39b185411eee38f0918db4443c157a10 from d75e7cf07970c984aa8269175325f8de53e2284a after formatting, TypeScript, contract verifier and schema parity workflows all completed successfully; focused mesh summary assertions also passed locally. Preserved current row/strip layout and attempt-bound stage/receipt display. Live host candidate and deployment checks are separate t-085/t-084 work; no deployment or physical visual check claimed.
 <!-- note:end t-013 -->
+
+## t-077 — Build isolated fireball gesture and magic target practice foundation
+
+<!-- note:begin t-077 -->
+Owner-approved parallel engineering slice of t-042. Build bounded gesture/button recognition, stylized magic projectile rules, resettable targets, cooldowns, reduced-effects contract and deterministic synthetic tests. Coordinate shared projectile primitives with t-076 without duplicating infrastructure. No player targets, persistent room changes or live activation. t-042 retains shared equipment, XR effects and integrated acceptance.
+
+Holodeck worker/holodeck-t077-fireball-81c5b4e7 at 3ffa834ca970eb448351e05876672eb735e1bb24 adds bounded grip-armed forward gesture and edge-trigger fallback, shared cooldown, tracking-loss and reconnect cancellation, reduced-effects contract, six locally passing synthetic tests. Independent partial slice; return ready after green merge for projectile and targets using t-076 shared collision. No physical XR evidence, live activation or deployment.
+
+Holodeck #167 merged d35a602f2d3c475368f4ab07c8394917eed3bace at exact head 3ffa834ca970eb448351e05876672eb735e1bb24; bootstrap-tests and client-build completed successfully. Deliberate gesture/button input and reduced effects landed. Projectile and target rules remain, using shared collision primitives; no physical verification.
+
+Holodeck worker/holodeck-t077-finish-9e82c1 at ff3b934ad388aa8a256412a3e1b698860de4e6b5 completes the isolated deterministic magic projectile and resettable target practice foundation using t-076 shared swept collision and bounds plus t-077 gesture intents. Fixed steps, shared cooldown, FIFO cap, wall dissolution, lifetime, score and reset. Four targeted Node 24 tests pass, including input, bounds, replay, hit ordering and pause/reset. Full CI pending; t-042 retains renderer, equipment, private live runtime and physical acceptance. Close t-077 after verified green merge.
+
+Holodeck #167 merged d35a602f2d3c475368f4ab07c8394917eed3bace and final #171 merged 0dcded470f8c42135fbb4fd96ce16ee17bbbec92 from ff3b934ad388aa8a256412a3e1b698860de4e6b5. CI run 50266946665 bootstrap-tests and client-build both completed successfully; ten targeted Node 24 gesture and simulation tests also passed. Bounded gesture and trigger fallback, shared cooldown, deterministic magic projectiles and resettable local targets using t-076 swept collision, fixed tick, wall/lifetime/session bounds and reduced-effects contract complete. t-042 retains equipped input and visualization, tablet/desktop integration and physical acceptance. No live activation or deployment.
+<!-- note:end t-077 -->
