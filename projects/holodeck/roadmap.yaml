@@ -27,6 +27,7 @@ notes_from_silas: >-
   Owner clarification 2026-12-16 PT: general-purpose local video generation is required in the all-tools spatial ecosystem, distinct from avatar animation or media playback; reuse the existing Kind Robots generator and Serendipity t-057.
   Owner-approved assessment 2026-12-18 PT: Playtest 0 Living Room first (m10/t-083), then the first live mesh (t-085), the sisters on a reusable base rig with Serendipity t-053 packs, Director Todos before live LLM commands, then rooms for every game. Silas: "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Space Couch native gameplay t-051 cancelled; t-012/t-013 split so agent software can close (t-084/t-085).
   Owner note 2026-12-18 PT: a Meta Quest 3 arrives 2026-12-19; support Quest 3 alongside the two Quest 2 headsets. Quest 2 stays the performance floor (72 FPS budget); Quest 3 is an additional supported target for WebXR entry, controllers, comfort and media playback, including mixed Quest 2/Quest 3 sessions. Record physical evidence per device; emulator results do not count as either headset.
+  Owner-approved assessment 2026-12-18 PT (Unreal asset import recovery): give the acquired Fab/Unreal vault (264 pack groups) its own milestone m11, separate from AI mesh generation; both feed the same Kind Robots catalog. Turn the vault into a searchable, curated, reusable private library without recreating Unreal in Babylon. Every pack accounted for; not every asset converted. Build on the merged Holodeck tools and docs/unreal-import.md, no new importer or repository. Five lanes (Vault Librarian, Unreal Export, Material & Mesh, Character & Environment, Catalog & Runtime); Librarian and Export start in parallel. See UNREAL-LIBRARY.md and t-087–t-094.
 milestones:
   - id: m1
     title: "FOUNDATION — private shell and engine proof"
@@ -68,6 +69,10 @@ milestones:
     title: "PLAYTEST 0 — Living Room, the first headset session"
     weight: 5
     status: not-started
+  - id: m11
+    title: "UNREAL LIBRARY — the acquired Fab/Unreal vault as Holodeck-ready assets"
+    weight: 12
+    status: in-progress
 tasks:
   - id: t-001
     milestone: m1
@@ -334,103 +339,17 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: ready
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-001]
-    note: |-
+    note: >-
       Compare image-to-3D and text-to-3D providers for actual GPU fit, license, speed and mesh quality; define versioned GLB metadata, provenance, target budgets and storage root; measure mesh, bake, rig/viseme setup and representative Dream assembly separately; no unapproved installs.
 
-      Partial t-012 on Holodeck worker/holodeck-t012-c17e8b at 1f8860f1c42d37dac86d2ebe19eac324e6aaf494: upstream model/license screening, matched benchmark and draft asset contract, executable read-only GLB metrics and synthetic fixture tests. Actual GPU inference, final license/engine decision and host storage verification remain. Return ready after green merge.
+      Closed 2026-12-18 PT by owner-approved transfer to m11: acquisition discovery -> t-088, partial-item resume -> t-089; live benchmarks stay with t-084.
 
-      Holodeck PR #4 merged at 1d105080ec5a53ab6680059e95e32158110d47d5; bootstrap/GLB tests, client build/typecheck and security green. Actual GPU and texture/rig quality measurements, final engine/license and host storage evidence remain. No production writes or benchmark inference claimed.
-
-      Scoped benchmark receipt helper and tests on worker/holodeck-t012-7e89c2 at 6f015abe0cf5060b4053d37a73130a9854e86e2f. Hashes reference bytes, inspects successful GLB, validates measured host metadata and preserves missing measurements and failed attempts. No real GPU results claimed. Return ready after green merge for physical host evidence.
-
-      Holodeck PR #6 merged at 9ef1c77c3d7c6aa47c23adaafa044a5adf679fc7. Latest head 10edc7051bd2249e14c37a7b8d961d1a193603f5 passed bootstrap-tests, client-build and GitGuardian. Benchmark receipt CLI and four tests are on main. Actual Ferngrotto GPU runs, quality comparison, storage and provider decision remain; no host inference or production changes claimed.
-
-      Owner terminal inventory 2026-12-14 13:50 PT on Ferngrotto (Silas-PC): Node 24.14.1, npm 11.21.3, Git 2.51.1, gh and FFmpeg present; Python path requires version verification; Blender not on PATH (installation unknown). RTX 3060 12288 MiB with 9295 MiB used and GPU utilization 100%; driver 610.88; host RAM usage 91.4%; D: 173288271872 bytes free. ComfyUI, kr-ollama, kr-relay, kr-download, kr-lora-train and serendipity-voice online. Current resource snapshot is not an inference benchmark; do not interrupt active workloads. Owner given read-only Blender and Comfy 3D model/node inventory and isolated Holodeck checkout/server setup instructions. No provider install, private storage verification, GPU inference, source change or deployment performed. Remain ready for actual leased benchmark.
-
-      Holodeck worker/holodeck-t012-af52c9 at 0ba51c867887286ebd894b33e06d51002bce1197 documents owner-directed D: code/models, E: portable Blender, Alexandria durable files under /mnt/user/pc/kindrobots, private roots and owner local demo screenshot with 60 FPS overlay. Adds isolated storage compatibility probe and test for exclusive writes, sync, competing hard links and readback/cleanup. Actual SMB mapping and permission checks, inference benchmarks and provider selection remain. Await CI; no deployment or model installation.
-
-      Holodeck PR #15 merged at a7002529daa5984f45c9499764e153e1be29e8a7; latest head bd31a5c6cae33bf62c738a01d9422ed9797b46b2 passed all three checks in workflow 49407142843, including shared spawn reset after clearing Babylon movement inertia. Documents owner-approved local generation/staging on D:, Blender on E:, verified completed artifacts and persistent rooms on private Alexandria storage. Owner confirmed Blender 5.2.5 LTS portable config, glTF operator, and successful 2026-12-14 14:39 PT local cube export at D:/holodeck-work/preflight/blender-smoke.glb, 0.536021s, 1936 bytes, 12 estimated definition triangles, SHA-256 f5511374b6db5fc3fc9152c8152ea66c6b0ef0ce1c234838a758c5df3e7057f3 via repository inspector. This is an export smoke test, not mesh inference or complete visual/geometry validation. Live ComfyUI native Hunyuan3Dv2 and mesh/texture/export node registration, local checkpoints and reachable Alexandria UNC confirmed. Storage probe passes CI; actual SMB publication semantics, ACL, delivery, GPU benchmark, license and quality evidence remain. No host install or production mutation performed by agent.
-
-      Owner ran merged tools/storage-preflight.mjs against Alexandria //192.168.7.172/pc/kindrobots from Ferngrotto on 2026-12-14 PT. Report compatible true: existingDirectory, isolatedDirectory, exclusiveWriteAndSync, exclusiveLinkPublication, readbackAfterUnlink and revisionListing all true; cleanup complete. This establishes tested filesystem operations for the current interactive Windows account, not dedicated directory ACLs, service-account access, outage durability or production deployment. All generated assets must be produced and validated on local D: and only completed artifacts transferred to Alexandria with verified digest; room revision publication separately uses the tested exclusive mechanism. Actual GPU inference, matched quality/speed/VRAM comparison and model license decision remain. No code change or live production mutation by agent.
-
-      Holodeck worker/holodeck-t012-b8d13c at a2b4b4b87d720a3485115579b577b5f206b931ce implements deterministic API prompt preparation for owner-confirmed MV Turbo and v2.1 local checkpoints, live schema validation, geometry-only candidate receipt and scoped output inspection, with synthetic tests and official graph references. Owner directs no manual UI dependency; all generation on D: and verified delivery to Alexandria. Await CI. No actual GPU inference, queue integration or production asset delivery claimed. Return ready after partial merge.
-
-      Holodeck PR #16 merged at 0bfc056dbd0f70ff173dc989fb39a7d80f71a2b4; final head a2b4b4b87d720a3485115579b577b5f206b931ce passed bootstrap-tests, client-build and GitGuardian. Headless geometry graph preparation is on main. Real leased GPU runs, license and quality comparison remain outstanding. No inference evidence claimed.
-
-      Holodeck worker/holodeck-t012-9a3c47f1 at 19587a09acadb74c234c4832a7bb41ae67158a4f adds a deterministic data-only 18-run benchmark plan for three matched rights-cleared ArtImages, two installed geometry profiles and cold/two warm target conditions. Stable mesh-enqueue keys, input digest and seed matching, serial receipt reconciliation, duplicate rejection, and recovery-required stop are covered by seven synthetic tests. No GPU job, performance observation, license clearance or model selection claimed. Return ready after green merge for real leased runs and quality comparison.
-
-      Holodeck PR #27 merged at bb3457e53538ffeb727075299384854bab97f6bb; after two browser reconnect timeouts on old base, merged current main into branch non-force with three-file benchmark-only diff preserved. Final head 5badee715733405e27f869f5504cb5f6c1df22e6 passed all three checks. Reproducible 18-run benchmark planner on main. Actual leased GPU runs, quality/speed/VRAM comparison and license evidence remain; no inference or deployment.
-
-      Owner explicitly approves Mushroom Throne as first vertical slice. Conductor worker/holodeck-t012-mushroom-3af85b at bdab6cfc922cd0467c8c2fb7ee34768a08aedc75 adds one private Krea2 auto-submit ledger projects/holodeck/art/MUSHROOM-THRONE-PILOT.yaml, seed 93723, priority 20, 1024 square, isolated coherent prop. Mesh pilot stable key holodeck:pilot:mushroom-throne:v1, MV Turbo, seed 93723, target 10000 triangles. After green merge verify actual reference ArtJob and ArtImage receipt; return t-012 ready for real GPU runs. No mesh submission, inference or delivery claimed. t-013 still requires actual relay transport, recovery and completion before mesh admission.
-
-      Conductor PR #8915 merged at 08a581745c5ed564c74555f0e3b146b13f753694; all 17 latest-head checks successful. Canonical pilot ledger records Krea2 ArtJob 83859 PENDING and no ArtImage ID. Reference enqueue proven, not mesh inference. Return ready for actual leased benchmark after t-013 supports live dispatch and delivery. No production or GPU completion claimed.
-
-      Owner reports CinemAI.uproject UE5.6, installed UE5.7, priority pack counts and requests automated local conversion. Holodeck worker/holodeck-t012-unreal-eae7b1 at e10287ca51044dff9c2beb7e4f288ce6d9add904 adds disjoint package-only staging, unattended UE5.7 disk registry metadata scanner, per-pack types/dependencies, metadata-only candidate manifest with all license gates unreviewed/executable false, Node tests and host runbook. No original project modification, source assets committed, conversion, actual engine execution or license clearance. Return ready after green merge for real host preflight, approved export and benchmarks.
-
-      Holodeck #37 merged 3a7b210a after all three latest-head checks passed at e10287ca. Isolated Unreal inventory tooling landed. Host inventory, licensing review, approved export and actual benchmarks remain; no engine execution or deployment claimed.
-
-      Holodeck worker/holodeck-t012-export-f6b42c9e at 1bab728dd14978b75bc19a318d0671cbdb7ab88b adds non-executable static mesh export planning, inventory-bound pack rights evidence, cross-pack dependency traversal, deny-by-default unresolved and external dependencies, five fixture tests and host instructions. Actual inventory, rights verification, Unreal export, Blender validation and benchmarks remain. Return ready after green merge; no live asset export or deployment.
-
-      Holodeck #38 merged 00aef4fd after bootstrap-tests, client-build and GitGuardian completed successfully at 1bab728d. Static export planner delivered. Owner terminal evidence: installed E:/Games/UE_5.7 UE 5.7.4, isolated package copy 4292 files and 3762448412 bytes, commandlet success with zero errors or warnings; inventory and candidate manifest written locally. AlchemistsHouse contains 167 static meshes; Alchemist_table is a candidate with a direct material dependency. E:/Fab recursive portable-file inventory reports four GLBs and no FBX/GLTF/BLEND. Rights review, transitive material dependency evidence, actual export, Blender validation and GPU benchmark remain; no assets converted or production deployment.
-
-      Holodeck worker/holodeck-t012-source-glb-7e31c8d4 at 8e7d130e adds opt-in 512 MiB read-only source bundle inspection, 1 MiB streaming SHA-256, unchanged default 64 MiB and JSON 4 MiB limits, fixture covering bounds, truncation and independent digest. Owner inspected portable files: 113.23 MiB wall pack rejected by original cap; 0.48 MiB mercenary has 15476 definition triangles and zero skins/animations; Underworld asset kit 107 meshes and 79493 definition triangles; scene 92 meshes and 74137 definition triangles. No licensed import, runtime budget change or asset conversion. Return ready after green merge.
-
-      Holodeck #39 merged 9a1a4e7e after all three latest-head checks passed at 8e7d130e. Confirmed main contains --source-bundle. Owner's previous invocation ran before merge on 00aef4fd and was rejected by old CLI; rerun after fast-forward. Source inspection only; actual wall bundle metrics, acquired rights, export, validation and GPU benchmarks remain. No deployment or production changes.
-
-      Owner's real --source-bundle inspection at main 9a1a4e7e succeeded: medieval wall kit 118730812 bytes, 48 mesh definitions, 20769 definition triangles, three embedded images, one material, no skins or animations. Holodeck worker/holodeck-t012-static-export-94c18e2b at bff0260a adds a single-object, explicit locally reviewed rights/dependency-gated static mesh GLB exporter, fresh isolated registry digest check before asset loading, Unreal 5.7 API integration, bounded post-export metrics and synthetic gate tests. No live engine export, license approval, GPU lease, asset registration or deployment; actual host pilot and validation remain. Return ready after green merge.
-
-      Holodeck #40 merged 37bc0360 at reviewed head bff0260a after client reconnect browser test timeout rerun passed, bootstrap tests and GitGuardian green. Local isolated one-object static exporter is on main, with explicit pack rights and object dependency audit gates. No real export, rights approval, host validation, GPU scheduling or catalog delivery. Owner requires sample-first curation and strict licensing; original house-style starter kit tracked independently in t-043. Remaining t-012 benchmark/host pilot evidence open.
-
-      Holodeck branch worker/holodeck-t012-pack-triage-5d92a7 at 725075ed implements metadata-only bounded five-candidate sampling, evidence-backed house-style scoring, independent license-operation decisions, exact inventory/sample binding and non-executable recommendations. All three local Node tests passed and committed blob hashes match tested sources. No actual pack scored, previewed, converted or cleared. Return ready after green merge for real host measurements and licensed sample review.
-
-      Holodeck #42 merged e133242b; all three latest-head checks passed. Metadata-only sample curation delivered. Actual rights review, visual sample evidence, GPU benchmark and licensed export remain. No assets converted or deployed.
-
-      Holodeck worker/holodeck-t012-license-7d5ac1 at 5b71e05c3b8c2cdf0e75ef4228c4ca59aa7b0970 documents pinned upstream weight license evidence for both installed Hunyuan profiles and TripoSR comparison; explicit output territory and AI training restrictions, provenance and private-candidate-only catalog boundary. Documentation only; no local checkpoint hash, legal clearance, new install, benchmark or distribution. Return ready after green merge for real host evidence.
-
-      Holodeck #52 merged 9468922e at head 9dd4cfaf after successful Holodeck CI. Owner ran vault intake on Ferngrotto: 162903 recognized files, 264 pack/folder groups, 4 inspected GLBs, zero rejected or pending; private inventory retained locally. Owner verified Fab packs have Content/OriginalMountName layouts for CuteUnicorn, Kobo_ForestVillage and Low_Poly_Sci-Fi_Corridor. Private family scope recorded; no export, rights clearance or catalog admission. Next direct pack staging and bounded export batches remain.
-
-      Holodeck worker/holodeck-t012-fab-ec8b31 at b15e8d9272623184094370da5272a9ce0d948a09 accepts standalone Fab Content pack directories for isolated registry inventory and existing reviewed static pilot, preserves original mounts including hyphens, expands non-executable candidate discovery beyond priority packs, and adds two regression tests. Actual owner-verified layout informed changes; CI pending, no live UE export or rights clearance. Return ready after green merge for host proof and batch exporter.
-
-      Holodeck #67 merged c7636eba at b15e8d92 after all three checks passed. Ferngrotto owner ran isolated direct Fab scan in UE 5.7.4 with zero errors and warnings: 248 package files, 356404153 bytes, 255 registry entries, 42 static meshes, 115 textures, 68 materials, two worlds. Owner provided direct mesh dependencies: all simple props include /Script/NavigationSystem. Need narrow audited engine-module handling and complete transitive dependency review; no export or catalog admission. Owner confirmed E: source vault, bounded D: scratch (100+ GB free), Alexandria output. Bulk conversion must avoid permanent duplicate staging, reclaim only owned workspaces after verified delivery, and enforce scratch/free-space limits.
-
-      Holodeck worker/holodeck-t012-pot-3b17ea at e1b6d4cb accepts and records exactly the six stock UE 5.7 references from owner-provided pot dependency chain; unknown external and missing game paths still block. Adds configured 10 GiB cumulative staging and 30 GiB free-space preflight, not runtime quotas or automatic deletion. Two regression tests, CI pending, no acquired license review or real export. Return ready after green merge for host pilot, owned-workspace reclamation and batch conversion.
-
-      Holodeck #81 merged 50303ef4f476e712c2500eb4c7b47b0a44fdaad7 at exact head e1b6d4cb2ca3b40d34d520235d18b8ad5d6aff9a after all three checks passed and scoped five-file review. Audited stock dependencies and scratch budget guards on main. Return ready for real host pilot and remaining asset acceptance; no live export, license clearance or deployment.
-
-      Owner host proved first Unreal GLB export UE 5.7.4 at D:/holodeck-work/unreal-inventory-85Ydmo/4e7a02ccdc8ec4ff2596239853656acc.glb: 6228284 bytes SHA256 98e2cf7bdd7977d186582ee707b9cb1327ba9dfcae963bd93bc4be65af755b6c, 3520 triangles, one material, two embedded images, no errors; engine log reports Subsurface to Default Lit fallback despite empty receipt warning array. Local candidate only, no visual validation, catalog, transfer or acquired entitlement verified (owner entered y in manual evidence prompt). Owner explicitly requests automatic licensing rather than per-mesh prompts. Holodeck worker/holodeck-t012-license-auto-a61e90 at 353e7481 adds reusable local entitlement ledger classifier and opt-in pack-level registry-only candidate pilot, fail-closed unknown/UE-only/mixed mounts and no AI permission, two synthetic regression tests. Actual acquisition metadata discovery adapter, batches, storage cleanup and visual validation remain. CI pending. Return ready after green merge.
-
-      Holodeck #94 merged 40dcf807 at exact head 353e7481 after bootstrap-tests, client-build and GitGuardian all passed. Noninteractive pack-level policy now on main. Actual acquisition metadata discovery, batch conversion, owned scratch reclamation, visual validation and verified private delivery remain; no new host execution or entitlement proof.
-
-      Holodeck worker/holodeck-t012-batch-1e6f83 at 41eb9365 adds one-copy one-engine-session deterministic static mesh windows of up to 25 using the reusable pack ledger and fresh exact registry. Shared single-pilot export helper, per-object receipts, held dependency rows, inspection and interrupted-run accounting. Two Node regression tests; CI pending, no actual batch, rights discovery, verified delivery, deduplication or cleanup. Return ready after green merge for acquisition metadata discovery and durable batch delivery/resume. First live pot proof recorded previously.
-
-      Holodeck #99 merged 7423421491acd3f1c13bf7f8e23bf0ccbb47c13a at reviewed head 41eb93658adf69e45084c65aeda84240abe83287 after actual CI checks passed. Partial private implementation; return ready for remaining real asset and device acceptance. No production deployment verified.
-
-      Holodeck worker/holodeck-t012-delivery-9a4de2 at 29a3be64 adds private candidate delivery from exact current pack-policy batch plan and per-item engine receipts, independently inspected GLBs, content-addressed exclusive copy and SHA readback, separate immutable provenance markers, safe repeat delivery and held failed/unconfirmed items. Two regression tests; CI pending. No actual Alexandria delivery, acquired entitlement discovery, legacy pot migration, Blender approval, pre-export deduplication or scratch deletion. Return ready after green merge for acquisition metadata discovery and persistent resume/cleanup.
-
-      Holodeck PR #106 merged ed2a67ca8ec43f509113306d8c8b03fab0dc571c at exact head 29a3be644775a1f91c22c345b7eb601fcb0e0038 after all three checks passed. Immutable private candidate delivery and resume landed. Real Alexandria delivery, acquired entitlement discovery, validation and scratch cleanup remain. No deployment.
-
-      Holodeck worker/holodeck-t012-resume-4c91be at 233ddd6e fingerprints package and sidecar bytes, editor executable, exporter scripts and current entitlement-bound plan; reuses only exact fully completed retained windows after matching engine receipts and reinspection, verifies staged package digest and source identity before launch. Two regression tests, CI pending. Not whole-engine/driver fingerprint, no partial-item resume, acquisition discovery, scratch removal, real host execution or delivery. Return ready after merge for remaining storage lifecycle and live benchmarks.
-
-      Holodeck #111 merged 6548a12d at reviewed head 233ddd6e after all three check runs passed. Exact source package and exporter fingerprint reuse of complete retained batches on main. Automatic entitlement discovery, partial-item resume, durable delivery-linked cache and scratch lifecycle, actual host benchmark remain. No deployment or host execution.
-
-      Holodeck worker/holodeck-t012-archive-a82c4f at d44426f2 archives exact complete batch evidence after current package/executable/script identity, staged bytes, receipts and verified private delivery match. Explicit optional reclamation restricted to exact completed scratch child, rejects unknown top-level files and redirects, rereads archive and delivery before retiring/removing. Two synthetic tests including refusal and successful reclaim; CI pending. No actual host deletion, production delivery or deployment. No concurrent writer protection, automatic archival lookup or legacy pilot migration. Return ready for remaining acquisition discovery, archived reuse and live benchmarks.
-
-      Holodeck #116 merged 35f18bb2 at reviewed head d44426f2 after bootstrap-tests, client-build and GitGuardian passed. Verified batch archive and explicit optional scratch reclamation now on main. No live removal, transfer or deployment. Remaining archived conversion reuse, acquisition discovery, live asset benchmarks and partial-batch resume.
-
-      Holodeck worker/holodeck-t012-archive-reuse-c43a89 at 2a7317db adds archive-first batch wrapper revalidating exact current entitlement-bound plan, source/tool fingerprint, content-addressed archive, engine receipts and every private model/provenance hash after scratch removal. Existing exporter fingerprint inputs unchanged. Integration regression checks scratch reclamation, archive hit and changed stored bytes rejection. CI pending; no real UE execution, Alexandria transfer, deletion or deployment. Remaining automatic acquisition discovery, partial windows, live benchmarks and host orchestration. Return ready after green merge.
-
-      Holodeck #124 merged de3a766a at reviewed head 2a7317db after all three checks completed successfully. Verified archive-first conversion reuse on main, including integration regression after scratch reclamation. Remaining acquisition metadata discovery, partial-item resume, real benchmark and unattended orchestration. No host execution or live deletion.
-
-      Split 2026-12-18 PT (owner-approved assessment): live benchmark receipts through the leased mesh path move to t-084, and the first live mesh delivery to t-085. This task closes when its remaining agent software scope merges: acquisition metadata discovery, partial-item resume and unattended orchestration. Live host evidence is not part of this task anymore.
-
-      Holodeck worker/holodeck-t012-pack-windows-9dbbc8a411 at a4defacfb57a66c6de1c960c804d49f053589c5f orchestrates bounded archive-first Unreal pack windows, immutable private delivery and archive verification, reports held items, stops at failed offsets or changed acquisition inputs, no automatic reclaim. Two local Node tests passed. No actual host conversion, entitlement discovery, partial-item resume or catalog promotion. Return ready after green merge.
-
-      Recovered previously stranded recorded branch as Holodeck #170; merged 4b156fd6febc11db5a72c5558f445454cfb484ac from exact head a4defacfb57a66c6de1c960c804d49f053589c5f. Holodeck CI run 50265980390 bootstrap-tests and client-build passed after rerunning unrelated browser timeout. Bounded archive-first pack windows and safe stop/resume landed. Acquisition metadata discovery and partial-item resume remain; live benchmark evidence belongs to t-084. No host execution or deployment.
-    updated: '2026-12-18T09:33:44.921Z'
+      Full history: projects/holodeck/HISTORY.md#t-012
+    updated: '2026-12-18T12:00:00.000Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
@@ -1610,3 +1529,99 @@ tasks:
       Both current profiles (mv-turbo and v2.1 in tools/hunyuan-workflow.mjs) end VoxelToMesh -> SaveGLB and declare outputKind geometry-only, and the Blender probe exports with materials NONE, so no delivered mesh can carry colour. Confirm which Hunyuan3D texture-paint nodes and checkpoints are actually registered on the Ferngrotto ComfyUI (read-only /object_info; t-012 notes texture node registration), add a separately named textured profile without changing the existing ones, keep the albedo texture through Blender validation and decimation within a stated Quest texture budget, and deliver one textured Mushroom Throne as a new ArtJob with its own receipt. The approved shape-only original stays immutable. Any model download or ComfyUI node install is a host step handed to Silas as a ready-to-run script.
     note: >-
       Split 2026-12-18 PT from t-085's follow-ups at Silas's request ("Can you do that?" on colour, headset size, room placement and catalog). Asset lane (t-012/t-013 owner); do not start a parallel worker. t-084 records the texture budget evidence.
+  - id: t-087
+    milestone: m11
+    title: "Vault Librarian: one authoritative, resumable vault inventory"
+    status: ready
+    owner: worker
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      One resumable pack-level inventory covering every group under E:/Fab and E:/UE/CinemAI (264 recorded): file counts, bytes, asset classes, Content/<mount> layout, portable formats found before any Unreal conversion, and registry dependencies where an inventory exists. Reconcile Fab downloads against CinemAI content by mount, detect duplicate packs, versions and identical assets, and flag incomplete downloads and missing dependencies. Each pack gets a stable id and one accounting state (inventoried, portable-ready, needs-unreal, duplicate, incomplete, held). Extend tools/asset-intake.mjs and its cache rather than adding a second scanner; reports stay local, never committed. Deliver a single-line PowerShell command for Silas and synthetic tests.
+    note: >-
+      Lane A (Vault Librarian), m11 step 1. Owner-approved 2026-12-18 PT. Prior evidence: asset-intake scan found 162,903 files in 264 groups; UE inventory of CinemAI recorded 4,292 package files (3.76 GB), zero commandlet errors. See UNREAL-LIBRARY.md.
+  - id: t-088
+    milestone: m11
+    title: "Vault Librarian: automatic pack-level entitlement discovery and ledger"
+    status: ready
+    owner: worker
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      A local, read-only adapter that finds acquisition metadata Silas already has on Ferngrotto (Epic launcher and Fab records, download sidecars, receipts he points it at) and fills the existing fab-pack-policy ledger per pack: license (Fab Standard personal/professional, legacy Marketplace, UE-only, other), NoAI flag tracked separately, and separate conversion, private browser delivery and distribution permissions. Never infer a license from a folder name or a current public listing. Unmatched or ambiguous packs are held with a reason without blocking matched ones. No per-mesh prompts, no account login, no credentials read or printed. Hand Silas single-line read-only discovery commands; synthetic tests.
+    note: >-
+      Lane A (Vault Librarian), m11 step 2. Transferred from t-012 (acquisition metadata discovery) 2026-12-18 PT. Policy already on Holodeck main: tools/fab-pack-policy.mjs (#94).
+  - id: t-089
+    milestone: m11
+    title: "Unreal Export Engineer: one-command unattended vault conversion"
+    status: ready
+    owner: worker
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      A vault-wide scheduler over the merged pack windows (tools/unreal-pack-windows.mjs) that one single-line command starts and reruns: walks every eligible pack from the t-087 inventory and t-088 ledger, resumes interrupted individual items (partial-item resume), skips verified conversions, continues past an isolated pack failure, coordinates GPU use with ComfyUI and Ollama instead of interrupting them, enforces disk and time budgets, archives completed batches and reclaims only its own verified scratch. Durable per-pack state and a summary report. Synthetic tests; real host proof on at least one full pack.
+    note: >-
+      Lane B (Unreal Export Engineer), m11 step 3. Partial-item resume transferred from t-012 2026-12-18 PT. Can be built against fixtures in parallel with t-087/t-088; live vault runs need their outputs. First full pack: Clay Forest Village (42 meshes, dependency audit done).
+  - id: t-090
+    milestone: m11
+    title: "Material & Mesh Engineer: material baking and Quest optimization for imported assets"
+    status: ready
+    owner: worker
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Imported assets keep base colour, normal, roughness, metallic and emissive maps; compatible Unreal materials are baked; large modular GLBs (Medieval Walls, Underworld kit) split into individual pieces with snapping metadata; scale, orientation, origin and pivot normalized; collision mesh and thumbnail generated; side-by-side render check against the source. Reuse the t-015 inspect step, budget classes and decimation (Quest 2 is the floor) rather than a parallel optimizer; reuse shipped LODs when in budget. Evidence on real assets from Alchemist's House and one modular kit.
+    note: >-
+      Lane C (Material & Mesh Engineer), m11 step 4. Coordinate with t-015 (budget-at-request plan) and t-086 (texture path); AI-generated assets join the same optimization, validation and catalog steps.
+  - id: t-091
+    milestone: m11
+    title: "Character & Environment Engineer: skeletal meshes and animation clips"
+    status: ready
+    owner: worker
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Skeletal mesh GLB export keeping skeleton, skin weights and morph targets; animation clips extracted and named; reusable retargeting onto normalized humanoid, quadruped and creature skeletons; facial expression and viseme compatibility checked against the Holodeck avatar/NPC rig contract. Proven on Stylized Fantasy Creatures Bundle plus one of Cute Kitten, Cute Unicorn or Little Dragons, with playback verified in the Holodeck client. Same entitlement ledger and private delivery as static meshes.
+    note: >-
+      Lane D (Character & Environment Engineer), m11 step 5. Feeds t-082 (reusable base rig) and t-010 NPCs; the Mercenary GLB has no skeleton, so it is not a rig source.
+  - id: t-092
+    milestone: m11
+    title: "Character & Environment Engineer: environments, terrain, foliage and audio"
+    status: waiting
+    owner: worker
+    passes: 0
+    stakes: reversible
+    depends_on: [t-089, t-090]
+    acceptance: >-
+      Export Unreal world hierarchies and transforms and rebuild them as Holodeck scene contracts with instancing; recover landscape as heightmap or mesh plus baked textures; foliage as instanced simplified meshes; permitted sound effects and ambience converted to portable audio; supported lights and cameras translated. Niagara effects and advanced shaders are recreated natively only where worth it; Blueprints and Unreal plugins are skipped with a recorded reason. Proven on one world (Underworld scene or Clay Forest Village) and VRS Low Poly Nature.
+    note: >-
+      Lane D, m11 step 6. Procedural Sky, Advanced Cel Shader and Psychedelic Subspace are evaluate-and-recreate candidates, not imports.
+  - id: t-093
+    milestone: m11
+    title: "Catalog & Runtime Engineer: Unreal library in the Admin asset catalog"
+    status: waiting
+    owner: worker
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014, t-087, t-088]
+    acceptance: >-
+      Validated imported assets registered in the shared Kind Robots asset catalog with immutable provenance (pack, object path, ledger entry, receipts), previews and turntables, tags, categories, pack/theme/style grouping, performance metrics and usage restrictions. An Unreal/Fab Library panel on /admin/holodeck shows live counts (source packs, discovered assets, runtime ready), per-pack state filters (ready, processing, rights held, failed), each pack's processing history and hold reason, recovered previews, and a retry for one failed stage without restarting. Browsable from the VR tablet; approved assets available to the room editor and authorized Director commands. Admin-only for licensed material.
+    note: >-
+      Lane E (Catalog & Runtime Engineer), m11 step 7. Kind Robots owns the UI; extends t-014 rather than adding a second catalog. Layout sketch in UNREAL-LIBRARY.md.
+  - id: t-094
+    milestone: m11
+    title: "Catalog & Runtime Engineer: curated priority packs, representative rooms and full accounting"
+    status: waiting
+    owner: worker
+    passes: 0
+    stakes: reversible
+    depends_on: [t-089, t-090, t-093]
+    acceptance: >-
+      Priority packs processed first in the UNREAL-LIBRARY.md order; at least one representative room built from imported assets mixed with original KR assets; realistic scene complexity benchmarked; rejected and partial packs reviewed. Every pack in the t-087 inventory has a final state and a reason; originals untouched. Physical Quest 2 frame timing for the representative room recorded through t-084/Silas's headset session, not emulation.
+    note: >-
+      Lane E, m11 step 8 and the milestone's definition of done.
