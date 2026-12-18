@@ -431,7 +431,7 @@ tasks:
   - id: t-023
     milestone: m3
     title: "Fix Studio gallery inspection, complete Facet browsing and endless pagination"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-008]
@@ -453,10 +453,9 @@ tasks:
       KR 7571 head 83287aef4fc3f9b27bd76f90c21e9ab31587b85c adds read-only authenticated gallery audit across four viewports, actual cursor paging, large Facet catalog browsing, keyboard inspection and selection restoration. CI and live execution pending. No production generation. Return ready until real acceptance, rapid search, retry and revocation verified.
 
       KR #7571 merged 547a98f1f6a5a75467ed4dfea482ab512c7f4892 at a16c3aeaf0a773c78ba5caacf70db60170635e0f after all five workflows and actual checks passed. Read-only live-catalog browser harness on main. Actual authenticated execution, rapid search, retry and revocation acceptance remain; return ready.
-    updated: '2026-12-18T09:56:00Z'
-    owner: worker
-    claimed_by: 2026-12-18T095600Z-daily-dream-studio-t-023-a84f
-    claimed_at: '2026-12-18T09:56:00Z'
+
+      Live kindrobots.org/daily-dream-studio guest shell loaded successfully in a real browser, but the Family gallery is correctly gated behind sign-in. This session has no KR_API_TOKEN or authenticated browser session, so the remaining Family-only rapid-search, retry, revocation and device acceptance could not be honestly completed. No code defect was demonstrated; return ready and proceed with independent implementation work.
+    updated: '2026-12-18T10:01:00Z'
 
   - id: t-024
     milestone: m2
