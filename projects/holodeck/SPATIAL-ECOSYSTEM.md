@@ -5,6 +5,25 @@ Kind Robots website: every active, authorized front-end experience should
 have a meaningful physical destination or station. This is an additional
 milestone in the existing project, not a new game, identity or runtime.
 
+## Owner scope decision (Silas, 2026-12-18 PT): Slime City is the native VR game
+
+"Slime City is the one we care about. All games should have a room. But
+actually modified to play in vr: slime city only."
+
+- Every active game still gets a themed room (or justified grouping) with the
+  actual game playable on an in-room screen/table session (mode 1 below).
+- Only Slime City is adapted for native VR play (modes 2 and 3): t-049 builds
+  its card/lane adapter, t-052 its native gameplay. It is the priority game.
+- Space Couch keeps its custom couch room and screen/table voyages (t-050) but
+  is no longer the priority native pilot; its native gameplay (t-051) is
+  cancelled. Native card/board/gesture adaptations described below for other
+  games are out of scope; their walkable themed set dressing stays.
+- Art Studio and Hybridizer are creative tools, not games, and keep their
+  workbench scope (t-058/t-059).
+
+This section supersedes conflicting priority or native-adaptation wording
+elsewhere in this file.
+
 ## A world, not a sitemap made of doors
 
 Use the current Kind Robots resolved navigation, active Project presentation
@@ -64,7 +83,7 @@ hands, saves or birth data to spectators. No second economy, arbitrary script
 execution, credential injection, third-party assets without clearance, or
 new public deployment. Keep 3D assets in the approved existing pipeline.
 
-## Priority destination: Space Couch
+## Space Couch room (former priority destination; native play cancelled 2026-12-18)
 
 Source verified: content/channels/arcade/game-of-captains.md and
 utils/playbookKit/games/spaceCouch.ts. Route /play/game-of-captains, stable
@@ -115,7 +134,7 @@ art/rules and tests; no standalone reimplementations.
 
 These are explicit m9 deliverables, not optional examples or additional
 standalone games. Creative rooms may share the workshop wing but each has a
-distinct named destination and usable workflow. Space Couch retains priority.
+distinct named destination and usable workflow. Slime City holds priority (2026-12-18).
 
 | Destination | Functional first slice and native spatial adaptation |
 | --- | --- |
@@ -140,9 +159,9 @@ t-057 depends on all six. Original representative playtest is unchanged.
 ## Acceptance and rollout
 
 First parallel wave: route coverage inventory, safe surface adapter, shared
-room template, arcade and tarot, common tabletop action contract, Space
-Couch priority prototype. Then the named game-specific adapters/embodied
-beats, other rooms and coverage completion. The original Nexus Port
+room template, arcade and tarot, Slime City native adapter and Space Couch
+screen/table room. Then the other game rooms (screen/table play) and
+coverage completion. The original Nexus Port
 representative private playtest remains valuable before all this is complete.
 Final expanded-scope readiness requires every active page accounted for and
 the listed game loops verified; no open-ended human subjective gate.
