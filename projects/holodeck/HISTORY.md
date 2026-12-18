@@ -354,3 +354,17 @@ Holodeck worker/holodeck-t078-a3d14be4 at e9f9d5a939bf413248c6f588450cb0f1c83833
 
 Holodeck #165 merged 4087566df30bdd82f96d3c6bc925643b7c1ece96; head e9f9d5a939bf413248c6f588450cb0f1c838338e, workflow 50222446218 both jobs and GitGuardian green. Responsive spacecraft overview and fixed seat, actual console display, Classic/Expedition and encounter/outfit fixtures, reduced motion and browser verification at four viewport sizes complete. Source gameplay, save parity and physical headset acceptance remain t-050.
 <!-- note:end t-078 -->
+
+## t-079 — Author Kind Arcade cabinet hall and presentation fixtures
+
+<!-- note:begin t-079 -->
+Independent presentation slice of t-047. Author a walkable retro hall with bounded reusable cabinet stations, readable signs, seated/standing access, focus and selection fixtures, clear inactive/unsupported state and comfortable navigation. Use synthetic cabinet descriptors only, no production route registry, launch or scores. Test collision and reach, keyboard/controller selection and source-unavailable presentation. t-047 retains actual current authorized games, source input, save and leaderboard parity and live acceptance. Holodeck #161 at 331fac6b73ec2d4052b86e9fa898cd938613fb64: authored cabinet hall and private fixture interaction; both CI jobs passed 50169082033. Partial scope; preview locomotion and visual verification remain.
+
+Holodeck worker/holodeck-t079-arcade-6ce8b2f4 at 331fac6b73ec2d4052b86e9fa898cd938613fb64 authors four synthetic retro cabinet stations, clearance and reach fixtures, bounded navigation core, fixed seated/standing views, keyboard/touch/gamepad selection, focus release and unsupported/source-unavailable presentation. Two fixture tests added; CI and rendered verification pending. No game launch or scores. Return ready if preview locomotion or visual checks remain.
+
+Holodeck #161 merged 2241db4d2d8500634171c2c4cadda317e6af2a6c; CI 50169082033 both jobs passed. Arcade authored hall and selection fixtures landed. Return ready for free walking preview and rendered acceptance; no real source games or deployment.
+
+Holodeck worker/holodeck-t079-aeb457b4 at 7a7eb0bd62f32f588277754c226e9fc877c01c17. Walkable Kind Arcade hall, readable signs and cabinet inspection. Local client typecheck, production build, eight room unit tests and real Chromium module passed. Verified desktop, tablet, phone fit, touch/keyboard bounded steps and collision rejection, inspection and unavailable/unsupported samples. Standard gamepad edge handling implemented; physical controller and headset testing remain outstanding. No deployment or actual source game integration.
+
+Holodeck #166 merged abd797f5f5178063f95e7ec26e11c86f34751492; head 7a7eb0bd62f32f588277754c226e9fc877c01c17, CI 50222810509 both jobs and GitGuardian passed. Responsive sample hall with signs, seated/standing inspection, collision-checked steps and snap turns, keyboard/touch/gamepad inputs and unsupported/unavailable status. Chromium verified phone/tablet/desktop, touch and keyboard movement/blocked path and sample inspection. Real source game launch, source input/saves/leaderboards and physical controller/headset acceptance remain t-047.
+<!-- note:end t-079 -->

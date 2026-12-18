@@ -1541,22 +1541,18 @@ tasks:
   - id: t-077
     milestone: m8
     title: "Build isolated fireball gesture and magic target practice foundation"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261218T041302Z-holodeck-t077-81c5b4e7
     claimed_at: '2026-12-18T04:13:02Z'
-    updated: '2026-12-18T04:13:02Z'
+    updated: '2026-12-18T04:14:31Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034, t-035]
-    note: >-
-      Owner-approved parallel engineering slice of t-042. Build bounded
-      gesture/button recognition, stylized magic projectile rules, resettable
-      targets, cooldowns, reduced-effects contract and deterministic synthetic
-      tests. Coordinate shared projectile primitives with t-076 without
-      duplicating infrastructure. No player targets, persistent room changes
-      or live activation. t-042 retains shared equipment, XR effects and
-      integrated acceptance.
+    note: |-
+      Owner-approved parallel engineering slice of t-042. Build bounded gesture/button recognition, stylized magic projectile rules, resettable targets, cooldowns, reduced-effects contract and deterministic synthetic tests. Coordinate shared projectile primitives with t-076 without duplicating infrastructure. No player targets, persistent room changes or live activation. t-042 retains shared equipment, XR effects and integrated acceptance.
+
+      Holodeck worker/holodeck-t077-fireball-81c5b4e7 at 3ffa834ca970eb448351e05876672eb735e1bb24 adds bounded grip-armed forward gesture and edge-trigger fallback, shared cooldown, tracking-loss and reconnect cancellation, reduced-effects contract, six locally passing synthetic tests. Independent partial slice; return ready after green merge for projectile and targets using t-076 shared collision. No physical XR evidence, live activation or deployment.
 
   - id: t-078
     milestone: m9
@@ -1576,22 +1572,17 @@ tasks:
   - id: t-079
     milestone: m9
     title: "Author Kind Arcade cabinet hall and presentation fixtures"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261218T040927Z-holodeck-t079-aeb457b4
     claimed_at: '2026-12-18T04:09:27Z'
-    updated: '2026-12-18T04:11:38Z'
+    updated: '2026-12-18T04:14:32Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-007, t-072]
-    note: |-
-      Independent presentation slice of t-047. Author a walkable retro hall with bounded reusable cabinet stations, readable signs, seated/standing access, focus and selection fixtures, clear inactive/unsupported state and comfortable navigation. Use synthetic cabinet descriptors only, no production route registry, launch or scores. Test collision and reach, keyboard/controller selection and source-unavailable presentation. t-047 retains actual current authorized games, source input, save and leaderboard parity and live acceptance. Holodeck #161 at 331fac6b73ec2d4052b86e9fa898cd938613fb64: authored cabinet hall and private fixture interaction; both CI jobs passed 50169082033. Partial scope; preview locomotion and visual verification remain.
+    note: >-
+      Independent presentation slice of t-047.
 
-      Holodeck worker/holodeck-t079-arcade-6ce8b2f4 at 331fac6b73ec2d4052b86e9fa898cd938613fb64 authors four synthetic retro cabinet stations, clearance and reach fixtures, bounded navigation core, fixed seated/standing views, keyboard/touch/gamepad selection, focus release and unsupported/source-unavailable presentation. Two fixture tests added; CI and rendered verification pending. No game launch or scores. Return ready if preview locomotion or visual checks remain.
-
-      Holodeck #161 merged 2241db4d2d8500634171c2c4cadda317e6af2a6c; CI 50169082033 both jobs passed. Arcade authored hall and selection fixtures landed. Return ready for free walking preview and rendered acceptance; no real source games or deployment.
-
-      Holodeck worker/holodeck-t079-aeb457b4 at 7a7eb0bd62f32f588277754c226e9fc877c01c17. Walkable Kind Arcade hall, readable signs and cabinet inspection. Local client typecheck, production build, eight room unit tests and real Chromium module passed. Verified desktop, tablet, phone fit, touch/keyboard bounded steps and collision rejection, inspection and unavailable/unsupported samples. Standard gamepad edge handling implemented; physical controller and headset testing remain outstanding. No deployment or actual source game integration.
+      Full history: projects/holodeck/HISTORY.md#t-079
 
   - id: t-080
     milestone: m9
