@@ -1557,18 +1557,17 @@ tasks:
   - id: t-089
     milestone: m11
     title: "Unreal Export Engineer: one-command unattended vault conversion"
-    status: claimed
-    owner: worker
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
     acceptance: >-
       A vault-wide scheduler over the merged pack windows (tools/unreal-pack-windows.mjs) that one single-line command starts and reruns: walks every eligible pack from the t-087 inventory and t-088 ledger, resumes interrupted individual items (partial-item resume), skips verified conversions, continues past an isolated pack failure, coordinates GPU use with ComfyUI and Ollama instead of interrupting them, enforces disk and time budgets, archives completed batches and reclaims only its own verified scratch. Durable per-pack state and a summary report. Synthetic tests; real host proof on at least one full pack.
-    note: >-
+    note: |-
       Lane B (Unreal Export Engineer), m11 step 3. Partial-item resume transferred from t-012 2026-12-18 PT. Can be built against fixtures in parallel with t-087/t-088; live vault runs need their outputs. First full pack: Clay Forest Village (42 meshes, dependency audit done).
-    claimed_by: 20261218T1240Z-holodeck-t089-vault-ptolemy
-    claimed_at: '2026-12-18T12:19:31Z'
-    updated: '2026-12-18T12:19:31Z'
+
+      Partial t-089. Holodeck #180 merged 5f5d3b08 from 11b75c57 after bootstrap-tests, client-build and GitGuardian passed. tools/unreal-vault.mjs is the single rerunnable vault command: every needs-unreal Fab pack from the t-087 accounting is gated on the local entitlement ledger, inventoried once, then run through the archive-first pack windows to the end; durable atomic per-pack state, offset resume, three attempts then gave-up while other packs continue, max packs/hours budgets and an nvidia-smi busy check that stops cleanly instead of interrupting ComfyUI/Ollama. Two synthetic tests; 343 suite tests pass. Remaining: partial-item resume inside a window, automatic scratch reclamation, CinemAI project mounts, and a real host run on one full pack (needs ledger entries from t-088). No host execution or deployment.
+    updated: '2026-12-18T12:24:40+00:00'
   - id: t-090
     milestone: m11
     title: "Material & Mesh Engineer: material baking and Quest optimization for imported assets"
