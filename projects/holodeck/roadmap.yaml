@@ -464,6 +464,8 @@ tasks:
     depends_on: [t-013]
     note: >-
       Headless GLB conversion and inspection, safe imports, units/pivot/UV/materials, texture and geometry budgets, LOD/collision and optional rigging; validate malicious/malformed inputs, store locally.
+
+      Budget at request, Silas 2026-12-18 PT ("when we make our own 3D assets I don't want them to be ten times the needed triangles"). The Mushroom Throne pilot went 2M-ish Hunyuan source -> 90k delivery -> a separate manual 9k runtime pass with two host copy steps. Replace that with: (1) a budget class on the mesh3d request (prop <=10k, hero <=30k per HOUSE-STYLE.md; characters per the rig plan), default prop; (2) the relay decimates once from the full source straight to that class's budget, after the weld and open-edge tear guard added in Conductor #9055, and writes the runtime copy and its receipt into the delivery folder itself, keeping a <=90k master for re-derivation; (3) a front/three-quarter review render in the receipt so the Admin catalog approval is one click; (4) imported Unreal/Fab assets pass the same inspect step and budget classes, reusing their shipped LODs when within budget. No manual PowerShell or share copy for a normal asset.
   - id: t-016
     milestone: m4
     title: "Produce representative scene, props and rigged characters"
@@ -1594,6 +1596,8 @@ tasks:
       Room placement 2026-12-18 PT: Holodeck #169 merged c8f89354 (all checks green, including the headset-emulator browser suite). The local Threshold loads the newest approved public catalog mesh beside the central tableau through a dev-only, read-only, cookie-stripped Vite proxy of the Kind Robots catalog routes, checks bytes and sha256 before loading and leaves the room unchanged on any failure. Live check: the dev proxy fetched the real catalog and the 7,554,148-byte model (200/200), and the throne rendered with no page errors. It is still the 90k original with a flat tint; swap in the <=10k runtime candidate (Conductor #9052, host run on Ferngrotto) once it is reviewed. Colour output is split to t-086.
 
       Conductor #9052 merged 6cd26680b4c5ea12b04e24b851c8b33d5c632 from 263dbde604f687e3d1021e079e998b1b3d789d7b after all four latest-head workflows and their jobs completed successfully. Digest-bound private 10k candidate tooling landed. Real Blender execution, silhouette and Quest budget verification, and candidate substitution remain; original approved artifact is unchanged.
+
+      Headset version 2026-12-18 PT: first runtime candidate (47428646) was torn, 61% open edges, because glTF import leaves the mesh unwelded and Collapse decimation pulled it apart; never recorded. Conductor #9055 (merged 20d1f060) welds before decimating and refuses torn output, reproduced byte-for-byte with Blender 5.2.5. Regenerated on Ferngrotto: 9,000 triangles, 221,316 bytes, sha256 7759c9d9, closed surface. Kind Robots #7625 (merged 792cc0bd, deployed) serves it at /api/art/meshes/84083/runtime; recorded by admin at 2026-12-18T10:27:59Z after a side-by-side render review. Live checks: kindrobots.org/play/holodeck loads /runtime (200, rendered, no page errors) and the local Threshold loads /kr-mesh/84083/runtime (Holodeck #172). Remaining: physical Quest 2 frame timing (t-084) and colour (t-086).
   - id: t-086
     milestone: m4
     title: "Add texture painting to the mesh pipeline (coloured props)"
