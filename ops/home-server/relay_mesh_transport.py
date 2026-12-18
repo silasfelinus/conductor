@@ -31,7 +31,7 @@ class MeshTransport:
         self.agent_id = agent_id
         self.opener = opener if opener is not None else urllib.request.build_opener(NoRedirect())
 
-    def _post(self, job, operation, limit, *, delivery_digest=None):
+    def _post(self, job, operation, limit, *, delivery_digest=None, stage=None, timeout=60):
         if delivery_digest is not None and operation == "mesh-complete":
             mesh_payload({**job, "status": "RUNNING"})
             if job.get("status") not in {"RUNNING", "DONE"}:
@@ -43,6 +43,12 @@ class MeshTransport:
         packet = {"agentId": self.agent_id, "attempt": job["attempts"]}
         if delivery_digest is not None:
             packet["deliveryReceiptSha256"] = delivery_digest
+        if stage is not None:
+            if operation != "mesh-lease" or stage not in {
+                    "reference", "generating", "staging", "validating", "delivering",
+                    "acknowledging", "retrying", "blocked"}:
+                raise ValueError("Invalid mesh progress stage")
+            packet["stage"] = stage
         body = json.dumps(packet).encode()
         req = urllib.request.Request(
             f"{self.base_url}/api/art/queue/{job['id']}/{operation}",
@@ -50,7 +56,7 @@ class MeshTransport:
                                                "Authorization": f"Bearer {self.token}"},
         )
         try:
-            with self.opener.open(req, timeout=60) as response:
+            with self.opener.open(req, timeout=timeout) as response:
                 if response.status != 200:
                     raise ValueError("Mesh API rejected request")
                 raw = response.read(limit + 1)
@@ -91,8 +97,9 @@ class MeshTransport:
             mesh_payload(job)
         return job
 
-    def renew(self, job):
-        raw, mime = self._post(job, "mesh-lease", 64 * 1024)
+    def renew(self, job, *, stage=None):
+        raw, mime = self._post(job, "mesh-lease", 64 * 1024, stage=stage,
+                               timeout=8 if stage is not None else 60)
         if mime != "application/json":
             raise ValueError("Invalid mesh lease response type")
         result = json.loads(raw)
@@ -103,6 +110,10 @@ class MeshTransport:
                 or not isinstance(data.get("claimedAt"), str) or not data["claimedAt"]):
             raise ValueError("Mesh lease receipt does not match attempt")
         return True
+
+    def report_stage(self, job, stage):
+        """Best-effort reporting uses the same attempt-bound authenticated lease."""
+        return self.renew(job, stage=stage)
 
     def fetch_reference(self, job):
         raw, mime = self._post(job, "mesh-reference", MAX_REFERENCE_BYTES)

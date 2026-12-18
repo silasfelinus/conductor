@@ -23,7 +23,7 @@ from relay_mesh_executor import (
 
 def run_mesh_candidate(job, *, executor, lease, renew, fetch_reference,
                        poll_seconds=5.0, poll_limit=720, sleep=time.sleep,
-                       staging_root=None):
+                       staging_root=None, report_stage=lambda _stage: None):
     """Generate/resume one claimed attempt; return an inspected candidate only.
 
     renew(job) must confirm the same server claim, or raise. fetch_reference
@@ -51,6 +51,7 @@ def run_mesh_candidate(job, *, executor, lease, renew, fetch_reference,
         confirm()
         # Never stage changed source bytes for the same attempt. The immutable
         # filename also ties the executor journal to the exact original input.
+        report_stage("reference")
         raw = fetch_reference(job)
         if not isinstance(raw, bytes) or not 0 < len(raw) <= MAX_REFERENCE_BYTES:
             raise ValueError("Invalid mesh reference response")
@@ -72,6 +73,7 @@ def run_mesh_candidate(job, *, executor, lease, renew, fetch_reference,
         confirm()
         # The Node journal returns the original prompt receipt on a restart.
         # An exclusive intent with no receipt refuses a second POST.
+        report_stage("generating")
         submitted = executor.invoke("submit", job, reference, lease_held=lease.held)
         prompt_id = submitted["promptId"]
         for _ in range(poll_limit):
@@ -82,6 +84,7 @@ def run_mesh_candidate(job, *, executor, lease, renew, fetch_reference,
             if result.get("status") == "candidate":
                 confirm()
                 if staging_root is not None:
+                    report_stage("staging")
                     result = stage_mesh_candidate(
                         job, result, input_root=executor.input_root,
                         output_root=executor.config["outputRoot"], staging_root=staging_root,

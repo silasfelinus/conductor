@@ -247,6 +247,33 @@ def test_ordinary_failures_exhaust_retry_budget_without_releasing_gpu(tmp_path, 
     assert not GpuLease("other", lease.path).try_acquire("art")
 
 
+def test_reports_retry_and_blocked_without_releasing_reservation(tmp_path, monkeypatch):
+    lease = GpuLease("relay-a relay", tmp_path / "gpu.lease")
+    with lease.hold("art") as held:
+        assert held
+        lease.reserve_mesh(ATTEMPT)
+    now = [100.0]
+    stages = []
+    transport = SimpleNamespace(agent_id="relay-a", load_job=lambda _: JOB,
+                                renew=lambda _: True, fetch_reference=lambda _: b"fixture",
+                                report_stage=lambda job, stage: stages.append((job["id"], stage)))
+    runner = recovery.MeshRecovery(object(), transport, tmp_path, clock=lambda: now[0])
+
+    def fail(*_args, **kwargs):
+        kwargs["report_stage"]("generating")
+        raise ValueError("fixture failure")
+
+    monkeypatch.setattr(recovery, "run_mesh_candidate", fail)
+    for instant in (100, 105, 115):
+        now[0] = instant
+        with pytest.raises((ValueError, recovery.MeshReconciliationRequired)):
+            runner.recover(lease)
+    assert stages == [(12, "generating"), (12, "retrying"), (12, "generating"),
+                      (12, "retrying"), (12, "generating"), (12, "blocked")]
+    assert lease.mesh_reservation()["attemptId"] == ATTEMPT
+    assert not GpuLease("other", lease.path).try_acquire("art")
+
+
 def test_restart_uses_durable_staging_receipt_before_comfy(tmp_path, monkeypatch):
     import hashlib
     import json
