@@ -368,7 +368,7 @@ tasks:
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-013]
@@ -1495,7 +1495,7 @@ tasks:
   - id: t-084
     milestone: m4
     title: "Record live 3D benchmark receipts through the leased mesh path"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-012, t-085]
@@ -1510,19 +1510,10 @@ tasks:
     passes: 0
     stakes: reversible
     depends_on: []
-    note: |-
-      Split from t-013 on 2026-12-18 PT; the critical path for assets, the sisters, the hub pieces and Director. Mesh admission on the relay was enabled 2026-12-17 11:26 PST. Verified 2026-12-18 via the live queue API: ArtJob 84083 (holodeck:pilot:mushroom-throne:v1, mv-turbo, seed 93723, reference ArtImage 290125) reached DONE at 2026-12-17T23:13Z on attempt 1, claimed by Silas-PC, with a private-delivery receipt for model.glb (7,554,148 bytes, sha256 18f2e089db049304a16955aac28a29d8a49e3946709c831e7482e99b2307edc4), not catalogued. Remaining: show it on the Holodeck launch page (/admin/holodeck) through an admin-only route that re-verifies the delivered bytes against the receipt, then the Admin catalog record and placement in a Holodeck room, plus live Blender decimation evidence for this asset. Diagnose and fix failures through ordinary PRs. Where a host step is needed, hand Silas a ready-to-run script. No second queue, manual per-job GUI or deployment.
-      Kind Robots #7621 merged 637df2f6 and #7623 merged f84f5bc2 (all checks green); live production rendered the real throne signed out on kindrobots.org/play/holodeck at 1440x900 and 390x844 with no page errors. The /admin/holodeck launch page shows the Mushroom Throne as a rotatable three.js piece with its receipt state. Silas approved catalog entry and public viewing on 2026-12-18; approved through the new admin mesh-catalog route at 2026-12-18T02:51Z as "Mushroom Throne", public, bound to sha256 18f2e089. Without a catalog table yet (t-014), approval is a versioned meshCatalog entry on the ArtJob payload. Public /play/holodeck "First look" page and Projects tab; the public model route served the exact 7,554,148-byte GLB with a matching sha256. The asset is one 90,000-triangle mesh with no materials or textures (mv-turbo is shape-only), so it renders in neutral default shading; textured output is a follow-up for the pipeline. Remaining: placement in a Holodeck room, a proper Admin catalog (t-014) and Quest 2 budget evidence (well over a 10k-triangle prop target).
+    note: >-
+      Split from t-013 on 2026-12-18 PT; the critical path for assets, the sisters, the hub pieces and Director.
 
-      Conductor worker/holodeck-t085-runtime-d0af54565f at 263dbde604f687e3d1021e079e998b1b3d789d7b prepares a separate digest-bound <=10k-triangle private runtime candidate using the trusted Blender probe, preserving the original approved mesh. Seven local synthetic validation cases executed via a minimal pytest-compatible harness; Python compilation passed. Real Blender execution, silhouette/Quest budget verification and room placement remain. Return ready after green merge; no catalog, host or job mutation.
-
-      Room placement 2026-12-18 PT: Holodeck #169 merged c8f89354 (all checks green, including the headset-emulator browser suite). The local Threshold loads the newest approved public catalog mesh beside the central tableau through a dev-only, read-only, cookie-stripped Vite proxy of the Kind Robots catalog routes, checks bytes and sha256 before loading and leaves the room unchanged on any failure. Live check: the dev proxy fetched the real catalog and the 7,554,148-byte model (200/200), and the throne rendered with no page errors. It is still the 90k original with a flat tint; swap in the <=10k runtime candidate (Conductor #9052, host run on Ferngrotto) once it is reviewed. Colour output is split to t-086.
-
-      Conductor #9052 merged 6cd26680b4c5ea12b04e24b851c8b33d5c632 from 263dbde604f687e3d1021e079e998b1b3d789d7b after all four latest-head workflows and their jobs completed successfully. Digest-bound private 10k candidate tooling landed. Real Blender execution, silhouette and Quest budget verification, and candidate substitution remain; original approved artifact is unchanged.
-
-      Headset version 2026-12-18 PT: first runtime candidate (47428646) was torn, 61% open edges, because glTF import leaves the mesh unwelded and Collapse decimation pulled it apart; never recorded. Conductor #9055 (merged 20d1f060) welds before decimating and refuses torn output, reproduced byte-for-byte with Blender 5.2.5. Regenerated on Ferngrotto: 9,000 triangles, 221,316 bytes, sha256 7759c9d9, closed surface. Kind Robots #7625 (merged 792cc0bd, deployed) serves it at /api/art/meshes/84083/runtime; recorded by admin at 2026-12-18T10:27:59Z after a side-by-side render review. Live checks: kindrobots.org/play/holodeck loads /runtime (200, rendered, no page errors) and the local Threshold loads /kr-mesh/84083/runtime (Holodeck #172). Remaining: physical Quest 2 frame timing (t-084) and colour (t-086).
-
-      Done 2026-12-18 PT: delivered, shown on /admin/holodeck, catalogued and public, placed in the Threshold (Holodeck #169/#172), headset version 9,000 triangles / 221,316 bytes / sha256 7759c9d9 served at /api/art/meshes/84083/runtime after the weld fix (Conductor #9055). Physical Quest 2 timing moves to t-084; colour and budget-at-request move to t-015.
+      Full history: projects/holodeck/HISTORY.md#t-085
   - id: t-086
     milestone: m4
     title: "Add texture painting to the mesh pipeline (coloured props)"
@@ -1548,7 +1539,9 @@ tasks:
       Lane A (Vault Librarian), m11 step 1. Owner-approved 2026-12-18 PT. Prior evidence: asset-intake scan found 162,903 files in 264 groups; UE inventory of CinemAI recorded 4,292 package files (3.76 GB), zero commandlet errors. See UNREAL-LIBRARY.md.
 
       Partial t-087. Holodeck #174 merged 167f27c8 from 6014cdeb after bootstrap-tests, client-build and GitGuardian passed. asset-intake scan now writes a pack-level vault-accounting report: stable pack id and one rights-neutral state per pack (incomplete, duplicate, version-variant, portable-ready, needs-unreal, needs-blender, archive-only, textures-only, empty) with reasons; Fab-vs-CinemAI duplicates matched by Unreal mount and byte signature. Two synthetic tests; 331 suite tests pass. Remaining: real host run over E:/Fab and E:/UE/CinemAI (command handed to Silas), missing-dependency accounting from Unreal registry inventories, and identical-asset dedup beyond inspected GLBs. No host execution or deployment.
-    updated: '2026-12-18T10:51:40+00:00'
+
+      Host evidence 2026-12-18 PT. Silas ran tools/vault-accounting.mjs on Ferngrotto against the real vault inventory (162,903 files, 264 pack groups, 4 inspected GLBs, 0 pending) after Holodeck #178 (merged b61e39e9, all checks green) removed false version-variant matches caused by the shared Content/Fab mount. Result: 264 packs, each with one state: 259 needs-unreal, 3 portable-ready, 1 duplicate, 1 textures-only, 0 incomplete, 0 version-variant. Private report retained locally. Remaining: missing-dependency accounting from Unreal registry inventories and identical-asset dedup beyond inspected GLBs.
+    updated: '2026-12-18T12:09:02+00:00'
   - id: t-088
     milestone: m11
     title: "Vault Librarian: automatic pack-level entitlement discovery and ledger"
