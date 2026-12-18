@@ -1,6 +1,6 @@
 # Holodeck — design brief
 
-Owner direction 2026-12-12 PT; master issue [kind_robots#7258](https://github.com/silasfelinus/kind_robots/issues/7258). A finite software project, not a new main game. Goal: a persistent shared immersive space, hosted on Ferngrotto, accessible from multiple VR and non-VR screens, built from Kind Robots locations and characters. Target two Meta Quest 2 headsets plus a desktop browser in the same room. The ultimate experience is verbally directing an LLM to rewrite the shared world in real time.
+Owner direction 2026-12-12 PT; master issue [kind_robots#7258](https://github.com/silasfelinus/kind_robots/issues/7258). A finite software project, not a new main game. Goal: a persistent shared immersive space, hosted on Ferngrotto, accessible from multiple VR and non-VR screens, built from Kind Robots locations and characters. Target two Meta Quest 2 headsets, a Meta Quest 3 (owner note 2026-12-18 PT) and a desktop browser in the same room; Quest 2 remains the performance floor. The ultimate experience is verbally directing an LLM to rewrite the shared world in real time.
 
 ## Owner requirements
 - Ferngrotto hosts the persistent authoritative room service; reuse Kind Robots identity, local text generation and chat, not a parallel account or agent system.
@@ -45,7 +45,7 @@ Initial private playtest adds travel between two authorized Dream-backed rooms, 
 3. Shared human voice/text, character avatars, local conversational AI and accessibility/comfort.
 4. First-class reusable 3D asset pipeline, catalog, preview and production of representative room, prop and character.
 5. Authored tableaux and durable Todo-driven scene evolution; then validated live commands (move/spawn/remove from authorized room only, change lighting, environment and scene transitions), atomic revisions, undo/rollback, reconciliation and asynchronous asset generation.
-6. Security, load, persistence/restart, desktop and simulated XR QA; private deployment/runbook and playtest checklist for two Quest 2 headsets and desktop. Physical validation remains an explicit evidence gap until devices are available; do not invent a human verdict task or claim testing not done. No publication or deployment approval implied.
+6. Security, load, persistence/restart, desktop and simulated XR QA; private deployment/runbook and playtest checklist for Quest 2, Quest 3 and desktop. Physical validation remains an explicit evidence gap until devices are available; do not invent a human verdict task or claim testing not done. No publication or deployment approval implied.
 
 ## Exit criteria
 A private, usable playtest candidate: users join the same persistent room from VR and non-VR, see each other, talk to humans and existing AI characters, and return to the same world after reconnect/restart. Admin can edit location-backed rooms and generate/manage reusable 3D assets through ArtJobs. A spoken request can create an attributable Todo and later applied scene update; supported live commands modify the shared scene coherently with rollback and queued new assets. Test isolation, permissions, safe fallbacks, comfort, network failure and GPU coexistence. No arbitrary LLM execution, no destructive mutations outside room scope, no automatic paid fallback.
