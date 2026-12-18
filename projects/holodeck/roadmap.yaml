@@ -1549,8 +1549,8 @@ tasks:
   - id: t-077
     milestone: m8
     title: "Build isolated fireball gesture and magic target practice foundation"
-    status: claimed
-    updated: '2026-12-18T09:28:13.295Z'
+    status: review
+    updated: '2026-12-18T09:30:32.384Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034, t-035]
@@ -1560,6 +1560,8 @@ tasks:
       Holodeck worker/holodeck-t077-fireball-81c5b4e7 at 3ffa834ca970eb448351e05876672eb735e1bb24 adds bounded grip-armed forward gesture and edge-trigger fallback, shared cooldown, tracking-loss and reconnect cancellation, reduced-effects contract, six locally passing synthetic tests. Independent partial slice; return ready after green merge for projectile and targets using t-076 shared collision. No physical XR evidence, live activation or deployment.
 
       Holodeck #167 merged d35a602f2d3c475368f4ab07c8394917eed3bace at exact head 3ffa834ca970eb448351e05876672eb735e1bb24; bootstrap-tests and client-build completed successfully. Deliberate gesture/button input and reduced effects landed. Projectile and target rules remain, using shared collision primitives; no physical verification.
+
+      Holodeck worker/holodeck-t077-finish-9e82c1 at ff3b934ad388aa8a256412a3e1b698860de4e6b5 completes the isolated deterministic magic projectile and resettable target practice foundation using t-076 shared swept collision and bounds plus t-077 gesture intents. Fixed steps, shared cooldown, FIFO cap, wall dissolution, lifetime, score and reset. Four targeted Node 24 tests pass, including input, bounds, replay, hit ordering and pause/reset. Full CI pending; t-042 retains renderer, equipment, private live runtime and physical acceptance. Close t-077 after verified green merge.
     owner: worker
     claimed_by: 20261218-holodeck-t077-finish-9e82c1
     claimed_at: '2026-12-18T09:28:13.295Z'
