@@ -267,8 +267,9 @@ Every active front-end experience gets an authorized room or grouped station, in
 
 ## Assessment and phase order (owner-approved, 2026-12-18 PT)
 
-The project grew from about 24 to 82 tasks in four days while no headset
-session and no live mesh had happened. Phases, in order:
+The project grew from about 24 to 82 tasks in four days before any headset
+session; the first live mesh (Mushroom Throne, ArtJob 84083) completed on
+2026-12-17. Phases, in order:
 
 0. **Playtest 0, Living Room (m10/t-083):** already-built room, presence,
    voice/captions, media and Cube World on two Quest 2 headsets plus desktop.
