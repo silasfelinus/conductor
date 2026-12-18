@@ -1624,7 +1624,7 @@ tasks:
   - id: t-082
     milestone: m6
     title: "Gen-2 8-1: Reservoir Assault"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1643,10 +1643,23 @@ tasks:
       KR 6245f943 registers the existing Tidecoat test in the Maker workflow paths and execution steps. Prior Maker green did not execute the dedicated Reservoir drain/current witness. Partial scope only: require actual CI result before claiming verification; pump gallery, Gurgle, turbine Gear, connected Test/pacing, art and devices remain.
 
       KR #7585 merged 5d3ed0afe83a35db50abf669d1e8a0777b81ab58 from exact head 6245f9431f4d5d41fc8df2950c745ee12c0a42eb; all 14 latest-head check runs completed success or skipped. The maker-contract log now runs verifyCabinetSavePlumberTidecoat.test.ts and prints "Tidecoat: eight heroines and both pilots passed" and "Reservoir Empties: drain, Pearl and refill", so the dedicated Tidecoat witness is registered and executing. Partial: pump gallery, Gurgle, turbine Gear, connected Test/pacing, art and device evidence remain. Reconciled by scheduled reviewer session 20261217T2143Z-conductor-reviewer-6x25n4 (claim expired). Return ready.
-    updated: '2026-12-18T03:46:54Z'
+
+      2026-12-17 PT (scheduled Conductor agent session 20261218T0345Z-t082-turbine-m4pw4f):
+      kind_robots#7624 squash-merged as 2ea4a7cb from head 350b6ea6; every latest-head lean-
+      gate check passed (TypeScript, Contract verifiers, verify, Changed-file Prettier,
+      GitGuardian). The turbine intake secret is in: a 12-column tunnel off the basin floor
+      (cols 120-131, rows 20-22) is flooded and runs an eastward 2.2 current. The single
+      Golden Gear sits at (130,21); the old sky-room Gear spot is now a water heart. Local-
+      only checks, nothing committed per the KR lean-CI rules (#7614/#7616): the restored
+      Tidecoat/Reservoir Empties verifier passes, and a real-input witness ran for heroines
+      0/3/5 (Tidecoat, dive right+down, Gear in 1.22 s, current carries her east, swims back
+      out in 5.30 s, 0 deaths). The KR gameplay replay harness and Gears reachability test no
+      longer run in CI; device/playthrough QA is the human playtest per KR docs/ci-test-
+      lifecycle.md. Remaining: pump gallery, Gurgle, intake grille midpoint, connected
+      Test/pacing, art. Partial; back to ready.
+    updated: '2026-12-18T03:58:33Z'
     owner: worker
-    claimed_by: 20261218T0345Z-t082-turbine-m4pw4f
-    claimed_at: '2026-12-18T03:46:54Z'
+    implementation_pr: 'silasfelinus/kind_robots#7624'
   - id: t-083
     milestone: m6
     title: "Gen-2 8-2: The Pump Archives"
