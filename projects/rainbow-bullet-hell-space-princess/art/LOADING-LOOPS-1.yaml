@@ -1,0 +1,91 @@
+# Rainbow Bullet Hell Space Princess loading loops, round 1 (2026-12-18 PT, kind_robots#7642 work package 04).
+# Three looping loading scenes; each is two WAN 2.2 A14B first/last-frame clips (A->B, B->A) pinned to the
+# same two stills, so the pair loops with no jump. Round 1 renders frame A only. Frame B is a Flux Kontext
+# edit of the picked A (planned_frame_b_kontext), then clips use planned_clip_* (640x640, 16 fps, 2 s).
+# Silas asked for every Play game to get these and said to queue them, 2026-12-18 PT. auto_submit. Private, adults only.
+# Look: the classic (default) painted look in the Krea 2 house scenery lane wording from GEN2-ROUND-2.yaml, with
+# the ART-DIRECTION.md palette; Petal Wing and the Pearl Seahorse as in the shipped ship and boss ledgers. The
+# pilots stay out of view, and the freed seahorse follows WORLD-BIBLE's rule: save the life within, never harm it.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, explosion, debris, injured
+# animal, extra fins, extra eyes, duplicated ship, flicker, text, letters, numbers, watermark, logo, blurry,
+# photorealistic, 3d render
+round: rainbow-bullet-hell-space-princess-loading-loops-1
+project_slug: rainbow-bullet-hell-space-princess
+designer: Rainbow Space Princess loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Rainbow Space Princess: flat-colour western cartoon art style with clean bold outlines, like a modern animated
+    series, pastel rainbow space ocean in candy pink, lilac, peach, powder cyan, butter yellow and opalescent turquoise
+    against deep navy starry space, glowing sparkles, square composition with one continuous full-bleed scene, eye-level
+    camera held still. Hulls, panels and screens carry plain unlettered faces.'
+subjects:
+- key: rainbow-bullet-hell-space-princess-loading-seahorse-freed-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Pearl Seahorse freed'
+  size: 1024x1024
+  seed: 96431
+  prompt_prose: A giant robotic seahorse starship floats in a pink cloud sea among the stars, seen side-on in the middle
+    of the view with open space all around it, its tall coiled hull of iridescent pearly metal plates and a softly glowing
+    pearl in its throat. A spiky crystal clamp of harsh violet prism glass grips the crest of its head and pulses with
+    jagged violet light, its big round eyes are dull and glazed purple, and its tail is curled tight. Glass buoys bob
+    in the clouds below.
+  planned_frame_b_kontext: The violet crystal clamp has shattered into a drift of harmless pastel sparkles floating away
+    from the seahorse's head, its big round eyes are now bright, clear and happy with shining highlights, its throat
+    pearl glows a warm rose pink, its tail has uncurled in a relaxed spiral and little bubbles of light rise around it.
+    Keep the same robotic seahorse starship, the same pink cloud sea, stars and glass buoys, the same camera, framing
+    and lighting, and the same flat-colour western cartoon style.
+  planned_clip_a_to_b: The violet crystal clamp on the seahorse starship's crest cracks with a bright flash and bursts
+    into pastel sparkles that drift away; the seahorse blinks, its dull purple eyes clear to bright happy ones, its pearl
+    glows rose pink and its tail uncurls into a relaxed spiral. The camera does not move. Flat-colour western cartoon animation.
+  planned_clip_b_to_a: Pastel sparkles swirl back together on the seahorse starship's crest and harden into a spiky violet
+    crystal clamp; its happy eyes glaze over dull purple, its pearl dims and its tail curls up tight. The camera does
+    not move. Flat-colour western cartoon animation.
+- key: rainbow-bullet-hell-space-princess-loading-coral-choir-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Coral Choir blooms'
+  size: 1024x1024
+  seed: 96432
+  prompt_prose: A small floating island of coral drifts in the middle of a calm starry space ocean, seen straight on
+    with deep navy space all around it. Its branching coral towers, fans and round brain corals are closed up tight
+    and pale pearly grey, a few dim glass buoys hang near it, faint violet nebula currents swirl in the distance and
+    tiny pearly fish rest in its hollows.
+  planned_frame_b_kontext: The coral island has bloomed into song, every coral branch, fan and brain coral now open with
+    glowing blossoms in candy pink, lilac, powder cyan and butter yellow, streams of luminous bubbles and four-point
+    sparkles rising from it, the glass buoys lit, and the little pearly fish circling it in a bright shoal. Keep the
+    same coral island shape and position, the same starry space ocean and nebula, the same camera, framing and composition,
+    and the same flat-colour western cartoon style.
+  planned_clip_a_to_b: Light ripples up through the pale coral island and every branch and fan unfurls into glowing pastel
+    blossoms one after another, the buoys light up, luminous bubbles stream upward and the little fish dart out to circle
+    it in a bright shoal. The camera does not move. Flat-colour western cartoon animation.
+  planned_clip_b_to_a: The glowing coral blossoms fold closed one after another and fade back to pale pearly grey, the
+    bubbles thin out, the buoys dim and the little fish swim back into the coral's hollows to rest. The camera does not
+    move. Flat-colour western cartoon animation.
+- key: rainbow-bullet-hell-space-princess-loading-petal-wing-launch-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Petal Wing powers up'
+  size: 1024x1024
+  seed: 96433
+  prompt_prose: The Petal Wing, a sleek rose-gold and pink starfighter with pearl white accents, rests in its berth in
+    a pearly launch hangar aboard a mothership, seen side-on in the middle of the view. Its four swept swallowtail blades
+    shaped like petals are folded flat along its hull, its tinted cockpit canopy is dark, its thrusters are cold, and
+    the hangar's arched bay doors behind it are closed, lit only by soft lilac service lamps.
+  planned_frame_b_kontext: The Petal Wing's four swallowtail petal blades now fan wide open from its hull like a blooming
+    flower, its thrusters glow bright pink, its canopy lights softly, and the arched bay doors behind it stand open onto
+    a glowing pastel rainbow space ocean full of stars, with sparkles drifting through the hangar. Keep the same starfighter,
+    the same berth and hangar, the same camera, framing and lighting, and the same flat-colour western cartoon style.
+  planned_clip_a_to_b: The Petal Wing's canopy lights up, its four folded petal blades swing out and fan wide open like
+    a blooming flower, its thrusters ignite in bright pink glow and the bay doors behind it slide open onto a rainbow
+    space ocean as sparkles drift in. The camera does not move. Flat-colour western cartoon animation.
+  planned_clip_b_to_a: The bay doors behind the Petal Wing slide shut over the rainbow space ocean, its pink thrusters
+    cool and dim, its four petal blades fold back flat along its hull and its canopy goes dark under the soft lilac lamps.
+    The camera does not move. Flat-colour western cartoon animation.
