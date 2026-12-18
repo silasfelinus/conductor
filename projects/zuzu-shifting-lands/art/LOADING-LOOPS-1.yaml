@@ -1,0 +1,84 @@
+# Zuzu: Shifting Lands loading loops, round 1 (2026-12-18 PT, kind_robots#7642 work package 04).
+# Three looping loading scenes; each is two WAN 2.2 A14B first/last-frame clips (A->B, B->A) pinned to the
+# same two stills, so the pair loops with no jump. Round 1 renders frame A only. Frame B is a Flux Kontext
+# edit of the picked A (planned_frame_b_kontext), then clips use planned_clip_* (640x640, 16 fps, 2 s).
+# Silas asked for every Play game to get these and said to queue them, 2026-12-18 PT. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, face distortion, human face, human hands, extra limbs, flicker, text, letters, watermark, logo, blurry, photorealistic, 3d render, blood, gore
+round: zuzu-shifting-lands-loading-loops-1
+project_slug: zuzu-shifting-lands
+designer: 'Zuzu: Shifting Lands loading loops'
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Zuzu: Shifting Lands: hand-painted weird-west storybook painting, bold ink outlines, warm dusty earth tones,
+    dramatic practical light, square composition with one continuous full-bleed scene, eye-level camera held still. Every
+    figure is an anthropomorphic animal in worn frontier clothes, and surfaces and props carry plain unlettered faces.'
+subjects:
+- key: zuzu-shifting-lands-loading-buried-river-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The buried river'
+  size: 1024x1024
+  seed: 96331
+  prompt_prose: A wide dry river delta at golden hour, its bed of cracked pale mud winding away between low sandbanks,
+    a small weathered wooden rowboat lying stranded on its side in the dry channel, dead grey reeds along the banks. On
+    a flat rock at the left edge sits an adult green frog musician in a weathered brown waistcoat and a battered hat, his
+    long hollow reed pipe raised to his mouth, a thin trickle of water glinting at his feet. Long warm shadows and a hazy
+    amber sky.
+  planned_frame_b_kontext: The buried river has come back. Clear fresh water now fills the whole channel from bank to bank,
+    the rowboat floats upright on it, the reeds along the banks are tall and green, and the low sun glitters on small
+    ripples. Keep the same adult green frog musician on the same rock playing his reed pipe, the same sandbanks and sky,
+    the same camera, framing and golden-hour light, and the same hand-painted weird-west storybook style.
+  planned_clip_a_to_b: The frog musician plays his reed pipe and the thin trickle at his feet swells into a stream that
+    floods down the cracked channel, lifts the stranded rowboat upright and fills the delta bank to bank while the dead
+    reeds turn green and rise. Warm light glitters on the water. The camera does not move. Hand-painted storybook animation.
+  planned_clip_b_to_a: The frog musician plays his reed pipe as the river sinks away into the cracked mud, the rowboat
+    settles onto its side on the dry bed and the green reeds wilt to grey, leaving a thin trickle at his feet. Warm light
+    glitters on the trickle. The camera does not move. Hand-painted storybook animation.
+- key: zuzu-shifting-lands-loading-storm-reader-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Feathers in the draft'
+  size: 1024x1024
+  seed: 96332
+  prompt_prose: 'The dark mouth of a cave in a wet rock cliff, lit by one hanging oil lantern. Standing beside the entrance
+    is an adult crow storm-reader: a tall slender crow woman with glossy black feathers, a sharp grey beak and calm pale
+    eyes, wearing a long indigo coat sewn with small paper charms, holding up a tiny brass wind bell on a cord. Dozens of
+    plain indigo paper strips hang motionless on strings across the cave mouth, and wet stones glisten underfoot.'
+  planned_frame_b_kontext: A cold wind now streams out of the cave. Every indigo paper strip on the strings flies straight
+    out of the cave mouth, the paper charms on her coat flutter, her black head feathers are swept back, the tiny brass
+    wind bell swings sideways on its cord and the lantern flame leans hard away from the dark. Keep the same adult crow
+    storm-reader with the same face, coat and pose, the same cave mouth and lantern, the same camera, framing and lighting,
+    and the same hand-painted weird-west storybook style.
+  planned_clip_a_to_b: A cold current breathes out of the dark cave and builds into a steady wind; the hanging paper strips
+    lift and stream outward, the crow storm-reader's feathers and coat ripple back, and her little brass wind bell swings
+    and rings. The lantern flame leans away from the cave. The camera does not move. Hand-painted storybook animation.
+  planned_clip_b_to_a: The wind out of the cave dies away, the streaming paper strips sink slowly back to hang still on
+    their strings, the crow storm-reader's feathers and coat settle and her brass wind bell comes to rest. The lantern
+    flame straightens. The camera does not move. Hand-painted storybook animation.
+- key: zuzu-shifting-lands-loading-scarecrow-lantern-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: "Loading loop frame A: The scarecrow's lantern"
+  size: 1024x1024
+  seed: 96333
+  prompt_prose: A patched scarecrow of crossed wooden poles, stuffed burlap and a sagging old straw hat stands in a harvested
+    field at night beside a weathered grain shed with a crooked wooden fence. A dark unlit tin lantern hangs from one of
+    its outstretched pole arms. Short dry stubble covers the ground, a few stars and a thin moon hang in a deep blue sky,
+    and the grain shed's open door is a black square.
+  planned_frame_b_kontext: The tin lantern on the scarecrow's arm now burns bright and warm and has swung far out to one
+    side as if pushed, though nothing else moves, throwing a pool of golden light across the stubble and the shed wall,
+    with a few moths circling it. Keep the same scarecrow, field, grain shed, fence and night sky, the same camera and framing,
+    and the same hand-painted weird-west storybook style.
+  planned_clip_a_to_b: In the still night field the dark lantern on the scarecrow's arm flickers alight by itself and begins
+    to swing, arcing far out to one side as its golden light sweeps across the stubble and the grain shed, and moths gather
+    around it. The scarecrow's hat brim stirs. The camera does not move. Hand-painted storybook animation.
+  planned_clip_b_to_a: The glowing lantern swings back down to hang straight from the scarecrow's arm, its light shrinks
+    and goes out, and the moths drift away into the dark field. The scarecrow's hat brim stirs. The camera does not move.
+    Hand-painted storybook animation.

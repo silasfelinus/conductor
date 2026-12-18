@@ -1,0 +1,83 @@
+# Emperor of Dust loading loops, round 1 (2026-12-18 PT, kind_robots#7642 work package 04).
+# Three looping loading scenes; each is two WAN 2.2 A14B first/last-frame clips (A->B, B->A) pinned to the
+# same two stills, so the pair loops with no jump. Round 1 renders frame A only. Frame B is a Flux Kontext
+# edit of the picked A (planned_frame_b_kontext), then clips use planned_clip_* (640x640, 16 fps, 2 s).
+# Silas asked for every Play game to get these and said to queue them, 2026-12-18 PT. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, face distortion, extra limbs, flicker, text, letters, watermark, logo, blurry, human face on animal characters, modern weapons, photorealistic, 3d render, gore
+round: emperor-of-dust-loading-loops-1
+project_slug: emperor-of-dust
+designer: Emperor of Dust loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Emperor of Dust: weathered western comic painting of an original anthropomorphic frontier wasteland, kiln ochre,
+    deep crimson and tarnished brass palette, ash-grey sky, salvage and dust, warm directional light, square framing with
+    one continuous full-bleed scene, eye-level camera held still. Banners, papers and props carry plain unlettered faces.'
+subjects:
+- key: emperor-of-dust-loading-komodo-briefing-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Young Komodo''s briefing'
+  size: 1024x1024
+  seed: 96351
+  prompt_prose: Young Komodo, a lanky young adult anthropomorphic komodo dragon man with grey-green pebbled scales, a long
+    jaw and clever quick yellow eyes, stands upright beside an empty throne built from salvaged brass pipes, wagon wheels
+    and red patched leather in a dusty stone throne room at dawn. He wears a patched brass-buttoned long coat in faded crimson
+    and holds a thick closed leather ledger under one arm, his face dry and deadpan. Pale ochre light slants through a high
+    window behind him and dust drifts in the beam. He stands in the middle of the room with worn flagstones all around.
+  planned_frame_b_kontext: Young Komodo now holds the leather ledger open against his chest with one clawed hand and, with
+    the other, fans out three folded paper reports with plain blank faces, one eye ridge raised and a sly sideways grin showing
+    a row of small teeth. Keep the same young adult komodo dragon man, the same patched crimson coat, the same salvage throne
+    and throne room, the same camera, framing and dawn lighting, and the same weathered western comic painting style.
+  planned_clip_a_to_b: Young Komodo flips the leather ledger open, slides out three folded paper reports and fans them in
+    his claw like a winning hand of cards, his deadpan face cracking into a sly grin and one eye ridge lifting. Dust drifts
+    through the window light. The camera does not move. Western comic painting animation.
+  planned_clip_b_to_a: Young Komodo squares the three folded reports into a neat stack, tucks them back into the ledger, snaps
+    it shut and slides it under his arm, his grin settling back into a dry deadpan look. Dust drifts through the window light.
+    The camera does not move. Western comic painting animation.
+- key: emperor-of-dust-loading-fortress-night-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The Fortress keeps watch'
+  size: 1024x1024
+  seed: 96352
+  prompt_prose: The Fortress, a narrow walled tower of patched stone and riveted brass plates on top of a flat-topped red
+    mesa, seen from the dusty plain below at noon. Straight dirt roads radiate out from its single gate across the ochre wasteland,
+    ragged crimson banners hang limp from the battlements, and wagons of salvage sit parked near the foot of the mesa. An
+    ash-grey sky with a pale washed-out sun hangs above, with open dusty plain on both sides of the mesa.
+  planned_frame_b_kontext: 'Change the scene to night: the sky is deep indigo full of stars, every narrow window of the tower
+    glows warm brass gold, watchfires burn along the battlements, the crimson banners stir in a night wind and a string of
+    small lanterns runs out along each straight road from the gate. Keep the same Fortress, the same mesa, roads and wagons,
+    the same camera and framing, and the same weathered western comic painting style.'
+  planned_clip_a_to_b: The pale sun sinks and the ash-grey sky deepens to starry indigo; one by one the tower windows kindle
+    brass gold, watchfires flare along the walls and lanterns wink on down each road from the gate as the banners lift in
+    the night wind. The camera does not move. Western comic painting animation.
+  planned_clip_b_to_a: Dawn rises and the starry sky pales to ash grey; the lanterns along the roads go out one by one, the
+    watchfires sink to smoke, the tower windows dim and the crimson banners fall limp in the still noon air. The camera does
+    not move. Western comic painting animation.
+- key: emperor-of-dust-loading-dust-hourglass-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The hourglass of dust'
+  size: 1024x1024
+  seed: 96353
+  prompt_prose: A tall hourglass of tarnished brass and salvaged wagon-wheel spokes stands on a scarred wooden map table in
+    a dusty stone room, its upper glass bulb full of fine red-ochre dust and its lower bulb empty. Brass coins with plain
+    unmarked faces and a coil of rope lie on the table around its base, and warm lamplight from an oil lantern glows across
+    the glass. The hourglass stands in the centre of the table with open wood around it.
+  planned_frame_b_kontext: 'The upper bulb of the hourglass is now empty and the red-ochre dust has settled in the lower bulb
+    into a perfect tiny sculpture of the Fortress: a narrow walled tower on a flat-topped mesa with straight little roads
+    running out from its gate, all made of packed dust. Keep the same brass hourglass, the same map table, coins, rope and
+    lantern, the same camera, framing and lamplight, and the same weathered western comic painting style.'
+  planned_clip_a_to_b: Red-ochre dust pours in a thin stream through the waist of the brass hourglass and, as it lands, it
+    swirls and packs itself into a tiny walled tower on a mesa with little roads running from its gate. Lamplight glints on
+    the glass. The camera does not move. Western comic painting animation.
+  planned_clip_b_to_a: The tiny dust tower and mesa crumble into loose red-ochre powder, which streams upward through the
+    waist of the brass hourglass and fills the upper bulb again until the lower bulb is empty. Lamplight glints on the glass.
+    The camera does not move. Western comic painting animation.

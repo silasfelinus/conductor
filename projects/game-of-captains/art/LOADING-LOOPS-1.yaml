@@ -1,0 +1,86 @@
+# Space Couch loading loops, round 1 (2026-12-18 PT, kind_robots#7642 work package 04).
+# Three looping loading scenes; each is two WAN 2.2 A14B first/last-frame clips (A->B, B->A) pinned to the
+# same two stills, so the pair loops with no jump. Round 1 renders frame A only. Frame B is a Flux Kontext
+# edit of the picked A (planned_frame_b_kontext), then clips use planned_clip_* (640x640, 16 fps, 2 s).
+# Silas asked for every Play game to get these and said to queue them, 2026-12-18 PT. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, face distortion, extra limbs, flicker, text, letters, watermark, logo, blurry, conventional spaceship, cockpit, ship hull, photorealistic, 3d render
+round: game-of-captains-loading-loops-1
+project_slug: game-of-captains
+designer: Space Couch loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Space Couch: richly painted comic space opera, detailed scarlet velvet cloth and brass fittings, precise ink contours,
+    violet starlight and golden theatrical rim light. The spacecraft is one long scarlet velvet couch traveling through vacuum
+    within a faint translucent spherical protective bubble. Square framing with one continuous full-bleed scene, camera held
+    still. Surfaces and props carry plain unlettered faces.'
+subjects:
+- key: game-of-captains-loading-pocket-room-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The pocket room unfolds'
+  size: 1024x1024
+  seed: 96381
+  prompt_prose: The long scarlet velvet couch with a deep buttoned backrest, rolled arms and stubby brass feet floats empty
+    in open space in front of a swirling violet and rose nebula, seen straight on from the front. A faint soap-bubble shimmer
+    of its protective bubble surrounds it, and stars fill the dark around the bubble. The couch sits in the centre with open
+    space all around it.
+  planned_frame_b_kontext: 'Behind the couch''s backrest a cozy pocket war room has unfolded like a pop-up box: brass panelled
+    walls, two warm brass lamps, a rolled red rug and a round brass map table with a hovering glowing blue star chart above
+    it, all inside the same protective bubble while the couch sits unchanged in front. Keep the same scarlet couch, the same
+    nebula and stars, the same camera, framing and lighting, and the same richly painted comic space opera style.'
+  planned_clip_a_to_b: Brass panels fold up out of thin air behind the couch's backrest like a pop-up book, walls swing into
+    place, two lamps flick on, a rug unrolls and a round map table rises with a blue star chart spinning open above it. The
+    couch stays still in front. The camera does not move. Painted comic space opera animation.
+  planned_clip_b_to_a: The blue star chart folds shut, the map table sinks, the rug rolls up, the lamps click off and the
+    brass walls fold flat and vanish behind the couch's backrest, leaving the couch alone in its bubble. The camera does not
+    move. Painted comic space opera animation.
+- key: game-of-captains-loading-under-cushion-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Lost under the cushion'
+  size: 1024x1024
+  seed: 96382
+  prompt_prose: 'A close view of the middle seat of the long scarlet velvet couch in open space: three plump buttoned scarlet
+    velvet cushions in a row between two rolled arms with brass studs, the middle cushion sitting snugly in place. The faint
+    shimmer of the protective bubble curves behind the backrest, with violet starlight and a scattering of stars beyond. The
+    middle cushion is in the centre with the arms on either side.'
+  planned_frame_b_kontext: 'The middle cushion is now lifted and tipped up on its back edge, and in the gap beneath it swirls
+    a tiny glowing spiral galaxy of gold and violet stars, with lost things slowly orbiting it: a brass coin, a crumpled striped
+    sock, a small remote control with plain blank buttons, a brass wrench and a single earring. Keep the same scarlet couch,
+    cushions and arms, the same bubble and stars, the same camera, framing and lighting, and the same richly painted comic
+    space opera style.'
+  planned_clip_a_to_b: The middle cushion lifts and tips up on its back edge, and from the gap beneath a tiny spiral galaxy
+    swirls open, glowing gold and violet, while a lost coin, a sock, a remote, a wrench and an earring drift up and begin
+    to orbit it. The camera does not move. Painted comic space opera animation.
+  planned_clip_b_to_a: The coin, sock, remote, wrench and earring spiral down into the tiny galaxy, the galaxy winds itself
+    small and dim in the gap, and the middle cushion drops back down into place with a soft plump. The camera does not move.
+    Painted comic space opera animation.
+- key: game-of-captains-loading-fluke-recline-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Captain Fluke reclines'
+  size: 1024x1024
+  seed: 96383
+  prompt_prose: Captain Fluke, a rumpled middle-aged man with wild grey hair and grey stubble, in a patched teal dress coat
+    with a brass cuff on one wrist and shoes of two different colors, one red and one green, sits bolt upright in the middle
+    of the long scarlet velvet couch floating in open space. He gives a stiff, serious salute toward the wrong side, away
+    from the stars ahead. The faint protective bubble surrounds the couch, with a violet nebula behind and room all around
+    it.
+  planned_frame_b_kontext: 'The couch is now fully reclined: its backrest tilted far back and a padded scarlet footrest flipped
+    up at the front, and Captain Fluke lies back on it with both hands behind his head, eyes closed and a blissful contented
+    smile, his two different colored shoes propped up on the footrest. Keep the same middle-aged man, the same patched teal
+    coat and brass cuff, the same scarlet couch, bubble and nebula, the same camera, framing and lighting, and the same richly
+    painted comic space opera style.'
+  planned_clip_a_to_b: Captain Fluke drops his wrong-way salute, pulls a lever under the armrest, and the couch reclines with
+    a lurch, the backrest tipping far back and the footrest flipping up as he settles back with his hands behind his head
+    and a blissful smile. The camera does not move. Painted comic space opera animation.
+  planned_clip_b_to_a: The footrest folds down and the backrest swings upright, sitting Captain Fluke bolt upright again;
+    he opens his eyes, straightens his teal coat and snaps a stiff salute toward the wrong side. The camera does not move.
+    Painted comic space opera animation.
