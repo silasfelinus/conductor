@@ -1624,7 +1624,7 @@ tasks:
   - id: t-082
     milestone: m6
     title: "Gen-2 8-1: Reservoir Assault"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1643,7 +1643,10 @@ tasks:
       KR 6245f943 registers the existing Tidecoat test in the Maker workflow paths and execution steps. Prior Maker green did not execute the dedicated Reservoir drain/current witness. Partial scope only: require actual CI result before claiming verification; pump gallery, Gurgle, turbine Gear, connected Test/pacing, art and devices remain.
 
       KR #7585 merged 5d3ed0afe83a35db50abf669d1e8a0777b81ab58 from exact head 6245f9431f4d5d41fc8df2950c745ee12c0a42eb; all 14 latest-head check runs completed success or skipped. The maker-contract log now runs verifyCabinetSavePlumberTidecoat.test.ts and prints "Tidecoat: eight heroines and both pilots passed" and "Reservoir Empties: drain, Pearl and refill", so the dedicated Tidecoat witness is registered and executing. Partial: pump gallery, Gurgle, turbine Gear, connected Test/pacing, art and device evidence remain. Reconciled by scheduled reviewer session 20261217T2143Z-conductor-reviewer-6x25n4 (claim expired). Return ready.
-    updated: '2026-12-17 21:55:00+00:00'
+    updated: '2026-12-18T03:46:54Z'
+    owner: worker
+    claimed_by: 20261218T0345Z-t082-turbine-m4pw4f
+    claimed_at: '2026-12-18T03:46:54Z'
   - id: t-083
     milestone: m6
     title: "Gen-2 8-2: The Pump Archives"
