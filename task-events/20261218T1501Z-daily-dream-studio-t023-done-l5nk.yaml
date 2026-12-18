@@ -1,0 +1,21 @@
+version: 1
+project: daily-dream-studio
+task: t-023
+operation: done
+note: >-
+  Live rendered acceptance completed 2026-12-18 against kindrobots.org. API
+  paging read-only across all 8 resource kinds: 2,560 public all-ages items over
+  111 pages, no duplicates, no cursor stalls, ascending ids; signed-out 401,
+  over-long search 400, mature scope refused. Facet catalog 1,896 entries in 27
+  taxonomies, 17 with more than 24 entries. Gallery audit passed at 390x844,
+  768x1024, 1024x768 and 1440x900: real cursor paging to 48 resources, keyboard
+  inspection, Add/Remove, focus and scroll restored, 27 Facet categories, 45
+  facets browsed in one category, detail inside the viewport. Extra checks
+  passed on all four viewports with browser-injected responses: failed next page
+  shows alert and Retry next page then recovers to 48; refused (403) page stops
+  paging without a request loop; four rapid searches with slow early answers
+  show only the last search; Escape closes. Two real defects found and fixed:
+  the site header covered the picker's type tabs, search and close on desktop
+  and landscape tablet (kind_robots #7630, merged, deployed, re-verified live);
+  type tabs collapsed into a 252px column on phone (kind_robots #7632, merged;
+  phone functional before it, not yet re-screenshotted after deploy).
