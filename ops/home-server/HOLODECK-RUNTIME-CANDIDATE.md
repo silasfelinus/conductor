@@ -22,3 +22,16 @@ no ArtJob, catalog, room or relay state is changed. The printed receipt records
 actual Blender re-import metrics, source digest and candidate digest. Inspect
 silhouette and dimensions before authorizing placement; check rendering and
 frame timing on Quest 2 separately. Do not label it a textured output.
+
+## 2026-12-18: runtime-v1 was torn; regenerate
+
+The first candidate (sha256 47428646…, 702,356 bytes) passed every digest check
+but was 61% open edges: glTF import keeps one vertex per face corner, so the
+decimator treated the throne as loose triangles and pulled it apart. The probe
+now welds coincident points (a millionth of the model diagonal) before
+decimating, shades smooth, and refuses any result whose open-edge share
+exceeds max(1.5 x source, 2%). Reproduced locally with Blender 5.2.5 from the
+delivered original: old code gave byte-identical 47428646…; fixed code gives a
+closed 9,000-triangle mesh (0.06% open edges, 221,316 bytes). It was never
+recorded in Kind Robots. Regenerate to a new output directory and replace the
+unrecorded runtime-v1 folder's two files.
