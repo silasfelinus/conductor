@@ -45,9 +45,9 @@ def geometry_metrics(limit):
     return objects, triangles
 
 
-def simplify(objects, source_triangles, output):
+def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limit=MAX_TRIANGLES):
     # Only geometry is admitted by this pilot. Original bytes remain immutable.
-    ratio = TARGET_TRIANGLES / source_triangles
+    ratio = target / source_triangles
     for obj in objects:
         bpy.ops.object.select_all(action="DESELECT")
         obj.select_set(True)
@@ -58,29 +58,36 @@ def simplify(objects, source_triangles, output):
         modifier.use_collapse_triangulate = True
         if bpy.ops.object.modifier_apply(modifier=modifier.name) != {"FINISHED"}:
             raise ValueError("Mesh simplification failed")
-    geometry_metrics(MAX_TRIANGLES)
+    geometry_metrics(limit)
     if bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB",
                                  export_materials="NONE", export_animations=False) != {"FINISHED"}:
         raise ValueError("Optimized GLB export failed")
     # Validate the actual exported bytes by importing them into a clean scene.
     import_mesh(output)
-    return geometry_metrics(MAX_TRIANGLES)
+    return geometry_metrics(limit)
 
 
 def main():
     args = sys.argv[sys.argv.index("--") + 1:]
     model, report = map(Path, args[:2])
-    optimized = Path(args[2]) if len(args) == 3 else None
+    if len(args) not in (2, 3, 4):
+        raise ValueError("Expected model, report and optional optimized path/target")
+    optimized = Path(args[2]) if len(args) >= 3 else None
+    # An explicit runtime candidate has a stricter budget than the delivery lane.
+    limit = int(args[3]) if len(args) == 4 else MAX_TRIANGLES
+    if not 1000 <= limit <= MAX_TRIANGLES:
+        raise ValueError("Runtime triangle budget outside limits")
+    target = min(TARGET_TRIANGLES, int(limit * 0.9))
     import_mesh(model)
     objects, source_triangles = geometry_metrics(
-        MAX_SOURCE_TRIANGLES if optimized is not None else MAX_TRIANGLES
+        MAX_SOURCE_TRIANGLES if optimized is not None else limit
     )
     triangles = source_triangles
     method = "none"
-    if source_triangles > MAX_TRIANGLES:
+    if source_triangles > limit:
         if optimized is None:
             raise ValueError("Pilot geometry budget exceeded")
-        objects, triangles = simplify(objects, source_triangles, optimized)
+        objects, triangles = simplify(objects, source_triangles, optimized, target=target, limit=limit)
         method = "blender-decimate-collapse"
     report.write_text(json.dumps({"schemaVersion": 1, "blenderVersion": ".".join(map(str, bpy.app.version)),
                                   "meshObjects": len(objects), "triangles": triangles,

@@ -128,3 +128,57 @@ def test_oversize_derivative_requires_valid_metrics_and_bytes(staged, tmp_path):
         BlenderMeshValidator(sys.executable, run=run).validate(JOB, staging_root=tmp_path)
     assert not (folder / "validation.json").exists()
     assert not (folder / "validated.glb").exists()
+
+def test_runtime_candidate_preserves_delivered_source(tmp_path, monkeypatch):
+    from prepare_runtime_mesh import prepare
+    source = tmp_path / "delivered.glb"
+    output = tmp_path / "candidate"
+    data = glb()
+    derivative = glb({"extras": {"fixture": "runtime"}})
+    source.write_bytes(data)
+    monkeypatch.setenv("KR_API_TOKEN", "fixture-only")
+
+    def run(args, **kwargs):
+        assert args[-1] == "10000"
+        assert Path(args[-4]).read_bytes() == data
+        assert "--disable-autoexec" in args and "KR_API_TOKEN" not in kwargs["env"]
+        Path(args[-2]).write_bytes(derivative)
+        Path(args[-3]).write_text(json.dumps({
+            "schemaVersion": 1, "blenderVersion": "5.2.5",
+            "meshObjects": 1, "sourceTriangles": 90_000, "triangles": 9_000,
+            "optimization": "blender-decimate-collapse",
+        }))
+        return SimpleNamespace(returncode=0)
+
+    receipt = prepare(source, sha(data), Path(sys.executable), output, run=run)
+    assert receipt["approval"] == "not-reviewed"
+    assert receipt["sourceSha256"] == sha(data)
+    assert receipt["artifact"]["sha256"] == sha(derivative)
+    assert source.read_bytes() == data
+    assert (output / "model.glb").read_bytes() == derivative
+    assert json.loads((output / "receipt.json").read_text()) == receipt
+    with pytest.raises(ValueError, match="new absolute"):
+        prepare(source, sha(data), Path(sys.executable), output, run=run)
+
+
+def test_runtime_candidate_refuses_source_mismatch_and_oversize(tmp_path):
+    from prepare_runtime_mesh import prepare
+    source = tmp_path / "delivered.glb"
+    output = tmp_path / "candidate"
+    data = glb()
+    source.write_bytes(data)
+
+    def run(args, **kwargs):
+        Path(args[-2]).write_bytes(glb({"extras": {"fixture": "oversize"}}))
+        Path(args[-3]).write_text(json.dumps({
+            "schemaVersion": 1, "blenderVersion": "5.2.5",
+            "meshObjects": 1, "sourceTriangles": 90_000, "triangles": 10_001,
+            "optimization": "blender-decimate-collapse",
+        }))
+        return SimpleNamespace(returncode=0)
+
+    with pytest.raises(ValueError, match="Source SHA-256"):
+        prepare(source, "0" * 64, Path(sys.executable), output, run=run)
+    with pytest.raises(ValueError, match="Invalid runtime candidate metrics"):
+        prepare(source, sha(data), Path(sys.executable), output, run=run)
+    assert not output.exists()

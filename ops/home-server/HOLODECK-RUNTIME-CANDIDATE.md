@@ -1,0 +1,24 @@
+# Mushroom Throne runtime candidate (Holodeck t-085)
+
+ArtJob 84083's delivered, approved shape-only model is 90,000 triangles. Keep that
+artifact immutable. Before a room placement, prepare a separate private static
+candidate with the existing Blender probe, a 10,000-triangle maximum and
+a digest-bound receipt. This is not catalog promotion or a headset benchmark.
+
+On Ferngrotto after the software PR merges, run from the Conductor checkout
+with the existing Python and configured Blender executable:
+
+```powershell
+$cfg = pm2 env 2
+$b = (($cfg | Select-String '^KR_MESH_BLENDER_EXECUTABLE:').Line -replace '^KR_MESH_BLENDER_EXECUTABLE:\s*','').Trim()
+$s = (($cfg | Select-String '^KR_MESH_STAGING_ROOT:').Line -replace '^KR_MESH_STAGING_ROOT:\s*','').Trim()
+python ops/home-server/prepare_runtime_mesh.py --blender "$b" --source (Join-Path $s 'artjob-84083-attempt-1\validated.glb') --sha256 18f2e089db049304a16955aac28a29d8a49e3946709c831e7482e99b2307edc4 --output 'D:\holodeck-work\mushroom-throne-runtime-v1'
+```
+
+If the staging file no longer exists, use the immutable delivered model path
+instead; the same SHA must match. The destination must be absent. A failed
+attempt must not overwrite it. Only the new candidate directory is written;
+no ArtJob, catalog, room or relay state is changed. The printed receipt records
+actual Blender re-import metrics, source digest and candidate digest. Inspect
+silhouette and dimensions before authorizing placement; check rendering and
+frame timing on Quest 2 separately. Do not label it a textured output.
