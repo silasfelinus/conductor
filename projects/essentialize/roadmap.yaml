@@ -39,7 +39,7 @@ milestones:
   - id: m3
     title: "SHARED GAME UI — screen effects, panels and scrapbooks (target 3,000 net)"
     weight: 18
-    status: not-started
+    status: in-progress
   - id: m4
     title: "NARRATIVE — visual novel dialogue, choices, scenes and progression (target 4,000 net)"
     weight: 22
@@ -90,6 +90,11 @@ tasks:
     stakes: reversible
     depends_on: [t-002]
     note: >-
+      FINDING 2026-12-18 after t-002: most of the remaining engines are not structural duplicates of the
+      mood-score engine. Space Couch hands off to Kind Radio, Tarot / Checkmate / Deepheart / Superfamous /
+      Downward Mobility already ride utils/arcade/sound.ts, and Crystal Street and similar are cue-only.
+      Forcing them onto one engine would move complexity, not remove it. Take only the migrations that
+      measurably delete plumbing; m1 stands at 516 of its 1,000 target and may honestly close short.
       Candidates at baseline (per-game engines total 7,413 lines): Space Couch (gameOfCaptains/sound.ts
       CouchSound, 803), Downward Mobility (shiftingDesks DeskSound, 736), Slime City (817, uses the
       arcade MusicLoop/Note engine), Zuzu Showdown audio (444), Ruler Is Hooked audio (315), Crystal
@@ -138,7 +143,18 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      Largest exact-clone hotspot at baseline: 7,295 duplicated lines across components/screenfx/*.vue
+      PROGRESS 2026-12-18 (Kind Robots PR #7633): utils/screenfx/canvasEffect.ts (useCanvasEffect) now
+      owns the canvas lifecycle for 62 effects; net 3,144 lines eliminated, screenfx exact clones 295 ->
+      195 (7,000 -> 3,868 duplicated lines), 62/62 pixel-identical to main in motion and reduced-motion
+      passes. REMAINING in this task: about 62 canvas effects with a differently shaped lifecycle - 25
+      older ones sizing from window resize with no resizeCanvas, 14 with extra mount logic (seeded
+      conditional starts, extra listeners, stored favourites), 10 whose frame body returns early, 7 with a
+      non-canonical resizeCanvas, 4 whose still frames disagree between mount, resize and motion change,
+      plus tapestry-loom and ink-oracle - and a decision on whether the 17 non-canvas screenfx components
+      (animation-layer, selector, tester, loader, CSS effects) share anything worth merging. Extend
+      useCanvasEffect for each group only where the old lifecycle is deleted in the same PR; verify with
+      the same per-effect pixel-hash comparison.
+      Original scope: largest exact-clone hotspot at baseline: 7,295 duplicated lines across components/screenfx/*.vue
       (windmill-polder-dusk, zoetrope-lantern-drum, tiny-weather-front, tidepool-ebb,
       tuning-fork-ripples, paper-lantern-rise, rice-terrace-monsoon, wind-chime-garden and more). Extract
       the shared scaffold (canvas lifecycle, sizing, reduced-motion, pause/visibility) and keep each
