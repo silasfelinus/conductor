@@ -1,0 +1,28 @@
+version: 1
+project: daily-dream-studio
+task: t-019
+operation: done
+note: >-
+  Live acceptance completed on kindrobots.org, owner-approved. Three requests
+  delivered on three different models, each on its first render attempt with a
+  verified completion proof and equal request/completion workflow hashes:
+  request 1 Character 4305 on SDXL/dreamshaperXL_v21TurboDPMSDE (ArtJob 84146),
+  request 2 Location 5898 on Krea-2-Turbo (84147), request 3 Reward 3104 on
+  Illustrious/arthemyWesternArt_v30 (84148), all claimed by relay Silas-PC,
+  which advertises its checkpoint inventory. Review-stage per-output override
+  set and reset on request 2. Retry: request 3 was deliberately released as
+  failed at the pitch stage (FAILED, error visible), owner retry re-queued it,
+  and the three frozen ingredient rolls and the idempotency key were identical
+  after retry; it then ran to DELIVERED on its chosen model. Unavailable
+  checkpoint id, unknown engine and path-style model were each refused at draft
+  with a clear 400 and created nothing. Also verified: same request key and
+  same draft returns the same request, same key with a changed draft is 409,
+  request 4 cancelled from QUEUED and could not be resubmitted. Not exercised:
+  a render-level ArtJob failure and retry (no render failed). Observations for
+  follow-up, not blocking: ArtImage.checkpoint is null on the delivered images
+  (the relay upload sets it; provenance holds the model); a stale-revision
+  submit or retry answers 200 rather than 409; the Illustrious render ignored
+  most of the natural-language art prompt (orchid instead of the brooch), so
+  tag-style checkpoints may need a prompt adapter. Defect found and fixed:
+  Dream Collision starter rolled the retired MOOD taxonomy and was refused at
+  draft (kind_robots #7638, merged, now THEME).
