@@ -119,7 +119,9 @@ tasks:
       Kind Robots worker/holodeck-t002-browser-63c8f21a at 10aef1cd5b9d97d93eefd644d14793dbfdbab7ea adds a read-only authenticated Playwright acceptance script for three viewport sizes, art and Project receipts, unsaved draft retention, disabled writes, and inventory capture. No live authenticated execution yet. Return ready after green merge.
 
       Kind Robots PR #7582 merged at 81c11d1bf361fbd8cfef1ccf88526f95614302cc. Latest head 424c99c98af51718e8c48e7befc5a7f48ae26538 passed all six implementation workflows including contract tests. Read-only browser acceptance harness landed. Actual authenticated art delivery, Project placement and viewport acceptance remain unverified. No deployment claimed.
-    updated: '2026-12-17T19:07:10Z'
+
+      Section E handoff: all existing console build PRs merged; #7582 supplies utils/scripts/auditHolodeckAdmin.browser.mjs for the remaining read-only authenticated viewport and receipt acceptance. Last live inspection of /admin/holodeck redirected to sign-in; current runtime has neither HOLODECK_AUTH_STATE nor KR_API_TOKEN. Public Mushroom Throne page/asset delivery evidence on t-085 does not establish the private Admin art and Project placement receipts. Keep ready for authorized live acceptance; no active claim or pending implementation PR from this lane.
+    updated: '2026-12-18T04:15:55Z'
   - id: t-003
     milestone: m1
     title: "Prototype XR and flat client; settle engine and transport"
@@ -331,7 +333,7 @@ tasks:
   - id: t-012
     milestone: m4
     title: "Benchmark local 3D generation candidates and asset contract"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261218T041500Z-holodeck-t012-9dbbc8a411
     claimed_at: '2026-12-18T04:14:48Z'
@@ -426,7 +428,9 @@ tasks:
       Holodeck #124 merged de3a766a at reviewed head 2a7317db after all three checks completed successfully. Verified archive-first conversion reuse on main, including integration regression after scratch reclamation. Remaining acquisition metadata discovery, partial-item resume, real benchmark and unattended orchestration. No host execution or live deletion.
 
       Split 2026-12-18 PT (owner-approved assessment): live benchmark receipts through the leased mesh path move to t-084, and the first live mesh delivery to t-085. This task closes when its remaining agent software scope merges: acquisition metadata discovery, partial-item resume and unattended orchestration. Live host evidence is not part of this task anymore.
-    updated: '2026-12-18T04:14:48Z'
+
+      Holodeck worker/holodeck-t012-pack-windows-9dbbc8a411 at a4defacfb57a66c6de1c960c804d49f053589c5f orchestrates bounded archive-first Unreal pack windows, immutable private delivery and archive verification, reports held items, stops at failed offsets or changed acquisition inputs, no automatic reclaim. Two local Node tests passed. No actual host conversion, entitlement discovery, partial-item resume or catalog promotion. Return ready after green merge.
+    updated: '2026-12-18T04:16:11Z'
   - id: t-013
     milestone: m4
     title: "Extend existing ArtJob queue and relay for 3D output"
@@ -1051,7 +1055,9 @@ tasks:
       Kind Robots branch worker/holodeck-t044-channel-acl-9c6b2a at 333a2d4838de6f665cef829a586a82f335458d1d fixes channel-level access inheritance in spatial inventory classification and adds role/permission and Project mapping regression fixtures. CI pending; return ready after green merge. Live authenticated inventory remains unverified.
 
       Kind Robots #7598 merged 013facf7f5fe496c59a9bf46be461ade3c33c57a; head 333a2d4838de6f665cef829a586a82f335458d1d passed all six workflows. Channel-level role/permission inheritance classification and tests landed. Live authenticated capture remains unverified.
-    updated: '2026-12-17T21:52:00Z'
+
+      Section E handoff: #7546 recorded 175 static page paths and 10 runtime patterns, classifying all static entries; #7554, #7578, #7598 delivered administrator-only Project placement capture and role inheritance. #7582 provides a read-only authenticated browser capture harness. No authorized browser storage state or KR_API_TOKEN in this session; live role-resolved placement reconciliation remains necessary before t-045. Re-run against current main because source navigation has changed, including the new Holodeck public page. Keep ready with no active claim. Source bridge core t-072 and room fixtures t-078–080 are done; real source connections remain the dependent integration tasks.
+    updated: '2026-12-18T04:15:55Z'
 
   - id: t-045
     milestone: m9
@@ -1525,18 +1531,17 @@ tasks:
   - id: t-076
     milestone: m8
     title: "Build isolated superball launcher physics and target practice"
-    status: review
-    owner: worker
+    status: done
     claimed_by: 20261217T2158Z-holodeck-t076-6b7c4e91
     claimed_at: '2026-12-17T21:58:00Z'
-    updated: '2026-12-17T22:02:00Z'
+    updated: '2026-12-18T04:16:22Z'
     passes: 0
     stakes: reversible
     depends_on: [t-034, t-035]
-    note: |-
-      Owner-approved parallel engineering slice of t-042. Build deterministic bounded colorful bouncing projectiles, resettable local targets, lifetime and bounce limits, collision caps and synthetic tests. No persistent destruction, player targeting, realistic weapon simulation or shared registry edits. t-042 retains equipped input, visual pools, haptics, room cleanup and integrated acceptance.
+    note: >-
+      Owner-approved parallel engineering slice of t-042.
 
-      Holodeck worker/holodeck-t076-superballs-6b7c4e91 at 6ab7244f0973b954aaa8f84e24fdbd6704ff49e1 implements isolated deterministic colorful superballs, seeded resettable targets, swept collision helper shared with t-077, fixed ticks, bounded bounces, lifetime and collision budget, synthetic fixtures, editable FIFO cap (8/16/24/32/48) and same-tick ricochet scoring. No live activation, registry changes, players, persistent room mutation or deployment. CI pending; close t-076 after verified green merge.
+      Full history: projects/holodeck/HISTORY.md#t-076
 
   - id: t-077
     milestone: m8

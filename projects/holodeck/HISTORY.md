@@ -368,3 +368,13 @@ Holodeck worker/holodeck-t079-aeb457b4 at 7a7eb0bd62f32f588277754c226e9fc877c01c
 
 Holodeck #166 merged abd797f5f5178063f95e7ec26e11c86f34751492; head 7a7eb0bd62f32f588277754c226e9fc877c01c17, CI 50222810509 both jobs and GitGuardian passed. Responsive sample hall with signs, seated/standing inspection, collision-checked steps and snap turns, keyboard/touch/gamepad inputs and unsupported/unavailable status. Chromium verified phone/tablet/desktop, touch and keyboard movement/blocked path and sample inspection. Real source game launch, source input/saves/leaderboards and physical controller/headset acceptance remain t-047.
 <!-- note:end t-079 -->
+
+## t-076 — Build isolated superball launcher physics and target practice
+
+<!-- note:begin t-076 -->
+Owner-approved parallel engineering slice of t-042. Build deterministic bounded colorful bouncing projectiles, resettable local targets, lifetime and bounce limits, collision caps and synthetic tests. No persistent destruction, player targeting, realistic weapon simulation or shared registry edits. t-042 retains equipped input, visual pools, haptics, room cleanup and integrated acceptance.
+
+Holodeck worker/holodeck-t076-superballs-6b7c4e91 at 6ab7244f0973b954aaa8f84e24fdbd6704ff49e1 implements isolated deterministic colorful superballs, seeded resettable targets, swept collision helper shared with t-077, fixed ticks, bounded bounces, lifetime and collision budget, synthetic fixtures, editable FIFO cap (8/16/24/32/48) and same-tick ricochet scoring. No live activation, registry changes, players, persistent room mutation or deployment. CI pending; close t-076 after verified green merge.
+
+Holodeck #159 merged 7d7203b3f6118be661f664aef7efc9e89b743d91; head 26dd09951b4718a13658470b621b392ad4207819, workflow 50222962577 bootstrap-tests and client-build success, GitGuardian green. Verified canonical review and scoped ball simulation with bounded swept collision, oldest-first eviction, editable validated cap, deterministic ricochet scoring, targets, reset and expiry. No live activation. t-042 retains tablet UI integration, shared visual pools, equipment and physical acceptance.
+<!-- note:end t-076 -->
