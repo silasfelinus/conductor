@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import bpy
+import bmesh  # after bpy: bmesh only loads once bpy has
 
 MAX_TRIANGLES = 100_000
 TARGET_TRIANGLES = 90_000
@@ -45,10 +46,45 @@ def geometry_metrics(limit):
     return objects, triangles
 
 
+def weld_distance(objects):
+    # Merge only coincident points: a millionth of the model's diagonal.
+    points = [obj.matrix_world @ vertex.co for obj in objects for vertex in obj.data.vertices]
+    low = [min(point[i] for point in points) for i in range(3)]
+    high = [max(point[i] for point in points) for i in range(3)]
+    return max(math.dist(low, high) * 1e-6, 1e-9)
+
+
+def weld(mesh, distance):
+    shape = bmesh.new()
+    shape.from_mesh(mesh)
+    bmesh.ops.remove_doubles(shape, verts=shape.verts, dist=distance)
+    shape.to_mesh(mesh)
+    shape.free()
+
+
+def open_edge_fraction(objects, distance):
+    """Share of edges with one face once coincident points are merged."""
+    open_edges = edges = 0
+    for obj in objects:
+        shape = bmesh.new()
+        shape.from_mesh(obj.data)
+        bmesh.ops.remove_doubles(shape, verts=shape.verts, dist=distance)
+        edges += len(shape.edges)
+        open_edges += sum(1 for edge in shape.edges if len(edge.link_faces) == 1)
+        shape.free()
+    return open_edges / edges if edges else 1.0
+
+
 def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limit=MAX_TRIANGLES):
     # Only geometry is admitted by this pilot. Original bytes remain immutable.
     ratio = target / source_triangles
+    # glTF import keeps one vertex per face corner wherever normals split, so
+    # an unwelded mesh decimates as thousands of loose pieces and tears open
+    # (Mushroom Throne runtime-v1: 61% open edges from a closed source).
+    distance = weld_distance(objects)
+    source_open = open_edge_fraction(objects, distance)
     for obj in objects:
+        weld(obj.data, distance)
         bpy.ops.object.select_all(action="DESELECT")
         obj.select_set(True)
         bpy.context.view_layer.objects.active = obj
@@ -58,6 +94,9 @@ def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limi
         modifier.use_collapse_triangulate = True
         if bpy.ops.object.modifier_apply(modifier=modifier.name) != {"FINISHED"}:
             raise ValueError("Mesh simplification failed")
+        obj.data.shade_smooth()
+    if open_edge_fraction(objects, distance) > max(source_open * 1.5, 0.02):
+        raise ValueError("Mesh simplification tore the surface")
     geometry_metrics(limit)
     if bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB",
                                  export_materials="NONE", export_animations=False) != {"FINISHED"}:
