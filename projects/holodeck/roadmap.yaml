@@ -1532,18 +1532,17 @@ tasks:
   - id: t-087
     milestone: m11
     title: "Vault Librarian: one authoritative, resumable vault inventory"
-    status: claimed
-    owner: worker
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
     acceptance: >-
       One resumable pack-level inventory covering every group under E:/Fab and E:/UE/CinemAI (264 recorded): file counts, bytes, asset classes, Content/<mount> layout, portable formats found before any Unreal conversion, and registry dependencies where an inventory exists. Reconcile Fab downloads against CinemAI content by mount, detect duplicate packs, versions and identical assets, and flag incomplete downloads and missing dependencies. Each pack gets a stable id and one accounting state (inventoried, portable-ready, needs-unreal, duplicate, incomplete, held). Extend tools/asset-intake.mjs and its cache rather than adding a second scanner; reports stay local, never committed. Deliver a single-line PowerShell command for Silas and synthetic tests.
-    note: >-
+    note: |-
       Lane A (Vault Librarian), m11 step 1. Owner-approved 2026-12-18 PT. Prior evidence: asset-intake scan found 162,903 files in 264 groups; UE inventory of CinemAI recorded 4,292 package files (3.76 GB), zero commandlet errors. See UNREAL-LIBRARY.md.
-    claimed_by: 20261218T1230Z-holodeck-t087-accounting-ptolemy
-    claimed_at: '2026-12-18T10:47:13Z'
-    updated: '2026-12-18T10:47:13Z'
+
+      Partial t-087. Holodeck #174 merged 167f27c8 from 6014cdeb after bootstrap-tests, client-build and GitGuardian passed. asset-intake scan now writes a pack-level vault-accounting report: stable pack id and one rights-neutral state per pack (incomplete, duplicate, version-variant, portable-ready, needs-unreal, needs-blender, archive-only, textures-only, empty) with reasons; Fab-vs-CinemAI duplicates matched by Unreal mount and byte signature. Two synthetic tests; 331 suite tests pass. Remaining: real host run over E:/Fab and E:/UE/CinemAI (command handed to Silas), missing-dependency accounting from Unreal registry inventories, and identical-asset dedup beyond inspected GLBs. No host execution or deployment.
+    updated: '2026-12-18T10:51:40+00:00'
   - id: t-088
     milestone: m11
     title: "Vault Librarian: automatic pack-level entitlement discovery and ledger"
