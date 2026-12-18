@@ -613,3 +613,13 @@ Headset version 2026-12-18 PT: first runtime candidate (47428646) was torn, 61% 
 
 Done 2026-12-18 PT: delivered, shown on /admin/holodeck, catalogued and public, placed in the Threshold (Holodeck #169/#172), headset version 9,000 triangles / 221,316 bytes / sha256 7759c9d9 served at /api/art/meshes/84083/runtime after the weld fix (Conductor #9055). Physical Quest 2 timing moves to t-084; colour and budget-at-request move to t-015.
 <!-- note:end t-085 -->
+
+## t-088 — Vault Librarian: automatic pack-level entitlement discovery and ledger
+
+<!-- note:begin t-088 -->
+Lane A (Vault Librarian), m11 step 2. Transferred from t-012 (acquisition metadata discovery) 2026-12-18 PT. Policy already on Holodeck main: tools/fab-pack-policy.mjs (#94).
+
+Partial t-088. Silas's read-only discovery on Ferngrotto 2026-12-18 PT found no machine-readable Fab purchase records: no Epic launcher .item manifests, and E:/Fab holds only readmes plus one Synty LICENCE.md, so there is nothing for an automatic adapter to read. Holodeck #181 merged 0d9f0804 from 9067c28f after all three checks passed: tools/fab-ledger.mjs writes the fab-pack-policy ledger from one owner attestation for the whole vault (one entry per single-mount Fab pack, Epic UE-only families Paragon/Infinity Blade/Automotive blocked, own-licence POLYGON held, never overwrites). Remaining: Silas runs the attestation command on Ferngrotto and the generated ledger is checked against the real vault; then close. No host execution or rights inferred by the agent.
+
+Done. Host evidence 2026-12-18 PT: Silas ran tools/fab-ledger.mjs (Holodeck #181, merged 0d9f0804) on Ferngrotto as his explicit whole-vault attestation (Fab Standard License, personal tier, private household use). Ledger written to D:/holodeck-work/fab-entitlements.json: 219 single-mount Fab packs, 166 eligible, 52 blocked Unreal-Engine-only (Paragon 40, Infinity Blade 10, Automotive 2), 1 held on its own licence (POLYGON City), 24 skipped with a reason (no single Content mount). AI use not authorized for any pack. Read-only discovery had shown no machine-readable Fab purchase records exist on the host, so the pack-level ledger is attestation-based by necessity. The vault run then accepted the ledger and completed one pack (t-089). Agent inferred no rights.
+<!-- note:end t-088 -->
