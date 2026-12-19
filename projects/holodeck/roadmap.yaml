@@ -73,6 +73,10 @@ milestones:
     title: "UNREAL LIBRARY — the acquired Fab/Unreal vault as Holodeck-ready assets"
     weight: 12
     status: in-progress
+  - id: m12
+    title: "UNREAL WORLD BUILDER — round-trip room construction in the existing Unreal project"
+    weight: 10
+    status: not-started
 tasks:
   - id: t-001
     milestone: m1
@@ -1713,3 +1717,69 @@ tasks:
       Owner direction 2026-12-19 PT: "Add play steam library and virtual pc desktop on roadmap." Roadmap entry only. Release slot: Media lane, right after t-096 in the same Playtest 1 window; depends on t-096 because the simplest reliable path plays Steam games through the desktop stream.
 
       Context, not decisions. Library data: Steam's local libraryfolders and app manifest files on the host need no key; the Steam Web API owned-games list would add uninstalled games but needs an API key, which belongs in the host .secrets and is Silas's to create. Launch via Steam's own launch URLs or Big Picture mode. Native PC VR (SteamVR) titles cannot run inside a WebXR page; at most Holodeck can hand off to Steam Link or Air Link outside the browser, which is an open question for Silas, not in scope by default. Games with kernel anti-cheat may refuse injected or virtual input. Licensing: personal play of his own library on his own hardware matches Steam's Remote Play use; sharing a stream with other players is view-only unless a game supports Remote Play Together, and no game files are copied or redistributed.
+
+  - id: t-098
+    milestone: m12
+    title: "Reuse the existing Holodeck Unreal project and establish the room bridge contract"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-005, t-073]
+    acceptance: >-
+      Locate and verify the owner's existing Holodeck Unreal .uproject on Ferngrotto, its installed engine version, plugins, source/content roots and existing import tooling; do not create a replacement project. Extend the existing engine-neutral scene and manifestation contracts (coordinate t-064), with stable room, manifestation, entity and asset IDs, revision/base hashes, canonical units/axes and transform conversions, hierarchy, collision/nav, interaction anchors and opaque unsupported metadata. Document compatibility and fixture-test bidirectional mappings, including identity, nested transforms and unknown fields. Keep the authoritative room service and Kind Robots catalog/auth; no second world database or new queue.
+    note: >-
+      Owner direction 2026-12-19 PT: a space for map construction and editing, with 1:1 editing of Holodeck rooms in Unreal; explicitly reuse the existing Holodeck Unreal project. World Builder is an authoring-first milestone separate from m11 asset ingestion. Browser-first remains the shipping baseline; no rewrite, deployment, install or public release authorized. Independent of bulk vault conversion and Playtest 0.
+  - id: t-099
+    milestone: m12
+    title: "Open existing Holodeck rooms as editable Unreal levels"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-098]
+    acceptance: >-
+      An authenticated pull operation creates or updates an editable level in the existing Unreal project from an authorized room/manifestation revision, retaining stable Actor IDs and asset references, transforms, hierarchy, materials where supported, collision/nav, environment and lights. Reuse existing UE assets and permitted GLB imports by catalog ID without duplicate copies; unsupported elements have explicit preview proxies and preserved metadata. Demonstrate a room pull, reload and re-pull without duplicate Actors, lost properties or changes to the active Holodeck room; respect access revocation and maturity boundaries.
+  - id: t-100
+    milestone: m12
+    title: "Publish Unreal level edits back to Holodeck as versioned room revisions"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-099, t-088]
+    acceptance: >-
+      Export edited geometry and compatible materials using existing Unreal/glTF and m11 conversion tooling, with an entity-level room diff and catalog references rather than a flattened world that loses interaction identity. Validate permissions, target compatibility, per-asset acquisition/license/provenance, private-use and public-release flags, performance budgets, anchors and collision; hold assets without confirmed target rights or substitute a cleared proxy without losing the original reference. Stage/preview and explicitly publish to the private room service using existing immutable revisions, authorization and compare-and-swap; no silent last-writer-wins, active instance mutation or generated binaries in Git. Verify conflict detection, rollback, repeat publishing, deleted objects, rejected assets and preservation of unsupported metadata.
+  - id: t-101
+    milestone: m12
+    title: "Deliver the Unreal Holodeck World Builder panel and reusable room interaction components"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-100]
+    acceptance: >-
+      In the existing Unreal project, provide a dockable editor panel with authorized room and manifestation selection, Open/Refresh, search/browse the shared catalog, preview, validate, diff, Publish to Holodeck, and revision history/restore; visibly report conflicts and unsupported elements. Provide drag-and-drop semantic components for spawn, exits/teleporters, NPCs, screens/media, mirrors, game stations, workstations, equipment, lights and audio tied to the existing capability contracts, not duplicate game logic. Integrate original/AI-generated and permitted acquired assets via stable IDs and existing catalog, with explicit Unreal-only/portable/review-required flags. Keep the existing Admin and tablet editors as lighter tools.
+  - id: t-102
+    milestone: m12
+    title: "Prove repeatable Unreal-to-WebXR room round-trip spatial parity"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-101]
+    acceptance: >-
+      Open an actual existing room (prefer the launch hub or Living Room), edit architecture, furniture, lighting and interaction placements in Unreal, preview and publish a private revision, then reopen it in both Unreal and the current Babylon/WebXR client. Prove at least three round trips with stable identities, no duplicates/unintended deltas, measured coordinate/rotation/scale tolerances, working doors/NPC/screen/spawn anchors, equivalent collision and safe navigation, revision conflict/restore and a clear report of visual approximations. Test desktop and physical Quest 2/3 when available (Quest 2 remains 72 FPS performance floor); distinguish synthetic vs physical evidence. Scope exactness to spatial/semantic data, not pixel equality of Unreal-only shaders, physics or lighting.
+  - id: t-103
+    milestone: m12
+    title: "Synchronize World Builder with tablet and AI Director room editing"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-102, t-019, t-020, t-039]
+    acceptance: >-
+      Use the same immutable room revisions and validated scene commands from the Admin, VR tablet, Serendipity/Director and Unreal editor. Demonstrate an attributed Todo-backed room edit, pull it into Unreal, refine it visually, publish an authorized revision and inspect it from the tablet; then prove an allowlisted live AI edit survives the same round trip. Preserve role/resource grants, attribution, version conflicts instead of overwrites, undo and notifications; do not expose private media/credentials or execute arbitrary LLM code. Reuse ArtJob generation and existing Director work; no second agent queue or independent room authority.
+  - id: t-104
+    milestone: m12
+    title: "Evaluate optional Unreal runtime as a measured follow-up to World Builder"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-102]
+    acceptance: >-
+      Reuse the existing Unreal project and shared room contract for a small native OpenXR proof, using entitled Unreal-only assets only in the permitted runtime. Evaluate Quest Link/native Quest, LAN Pixel Streaming and experimental Unreal browser deployment where the installed/version-compatible engine supports them; no mandatory upgrade, install or public exposure. Record measured frame timing, latency, input/comfort, shared state/asset compatibility and GPU coexistence with ComfyUI/Ollama on Ferngrotto, with explicit unavailable/unsupported results and physical evidence distinguished from emulation. Recommend whether to retain editor-only Unreal or add an optional runtime; no commitment to a second game implementation, engine migration or expanded native game adaptations. This evaluation does not block the existing web-first playtest.
