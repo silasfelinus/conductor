@@ -1,0 +1,74 @@
+# Checkmate Chaos loading loops round 2 (2026-12-19 PT, kind_robots#7642 work package 04): frame B Kontext edits.
+# Each subject edits its finished frame A still (LOADING-LOOPS-1.yaml, or LOADING-LOOPS-1B.yaml where a scene
+# was replaced) into the loop's other endpoint. Round 3 pairs A and B as WAN 2.2 first/last clips (640x640,
+# 16 fps, 2 s) with the planned clip prompts carried here. Frame A stills were not eyeballed before this round
+# (no image access from the authoring session); review A and B together. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, extra pieces, duplicated
+# piece, melting board, warped squares, flicker, text, letters, numbers, watermark, logo, playing card pips, casino
+# chips, blurry, photorealistic, 3d render
+round: checkmate-chaos-loading-loops-2
+project_slug: checkmate-chaos
+designer: Checkmate Chaos loading loops (frame B)
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext
+  label: Flux Kontext dev, loading loop frame B edits of frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: checkmate-chaos-loading-sugar-promotion-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: Sugar promotion'
+  size: 1024x1024
+  seed: 97421
+  source_image_id: 290512
+  prompt_prose: The pink pawn has become a tall sugar-glass queen standing on the same square, translucent pink with a flowing
+    gown of spun sugar, a glittering emerald crown and a proud smile, with a burst of rainbow sprinkles and gold confetti
+    swirling around her. Keep the same checkerboard terrace and square, the same peppermint palace, clouds and dawn sky,
+    the same camera, framing and lighting, and the same dimensional painted fantasy style.
+  planned_clip_a_to_b: The little pink sugar-glass pawn shivers, sprinkles swirl up around it in a glittering spiral, and
+    it stretches upward and blossoms into a tall sugar-glass queen with a spun-sugar gown and an emerald crown, gold confetti
+    bursting around her. Candy-floss clouds drift. The camera does not move. Painted dimensional fantasy animation.
+  planned_clip_b_to_a: The sugar-glass queen curtseys, the confetti and sprinkles spiral in around her, and she shrinks
+    and rounds back down into the small pink pawn on its square as the last sprinkles settle on the tiles. Candy-floss clouds
+    drift. The camera does not move. Painted dimensional fantasy animation.
+- key: checkmate-chaos-loading-ember-vigil-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: Ember vigil'
+  size: 1024x1024
+  seed: 97422
+  source_image_id: 290513
+  prompt_prose: The iron brazier now blazes with warm orange flame, a candle glows in every broken arch and window, the
+    falling ash has become drifting golden embers, and small green seedlings have sprouted in the cracks between the limestone
+    and basalt squares around the ivory rook. Keep the same courtyard, arches, chessboard floor, brazier and rook, the same
+    camera, framing and composition, and the same dimensional painted fantasy style.
+  planned_clip_a_to_b: A spark catches in the dark brazier and it flares into warm orange flame; candlelight blooms from
+    arch to arch around the courtyard, the falling grey ash turns into drifting golden embers and green seedlings uncurl
+    from the cracks between the squares. The camera does not move. Painted dimensional fantasy animation.
+  planned_clip_b_to_a: The brazier's flame sinks to cold iron, the candles in the arches go out one by one, the drifting
+    golden embers fade into falling grey ash and the green seedlings fold back down into the cracks. Moonlight cools the
+    courtyard. The camera does not move. Painted dimensional fantasy animation.
+- key: checkmate-chaos-loading-neon-booster-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: Neon card pack'
+  size: 1024x1024
+  seed: 97423
+  source_image_id: 290514
+  prompt_prose: The foil packet has burst open at the top in a shower of sparkles, and three glowing cards fan up out of
+    it into the air above the pedestal, each card back deep plum lacquer with an embossed brass lattice and a ruby and turquoise
+    enamel rosette, light streaming from the open packet. Keep the same pedestal, packet, lantern, balcony and violet city
+    behind, the same camera, framing and lighting, and the same dimensional painted fantasy style.
+  planned_clip_a_to_b: The sealed foil packet trembles on its pedestal, its top seam splits open with a burst of sparkles
+    and light, and three glowing cards rise out of it and fan open in the air above it. City lights twinkle beyond the rail.
+    The camera does not move. Painted dimensional fantasy animation.
+  planned_clip_b_to_a: The three fanned cards close together and sink back down into the glowing packet, the torn top folds
+    shut and the seam seals with a last twinkle as the light fades. City lights twinkle beyond the rail. The camera does
+    not move. Painted dimensional fantasy animation.

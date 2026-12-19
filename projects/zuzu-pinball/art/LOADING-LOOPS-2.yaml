@@ -1,0 +1,74 @@
+# Zuzu: The Last Bell loading loops round 2 (2026-12-19 PT, kind_robots#7642 work package 04): frame B Kontext edits.
+# Each subject edits its finished frame A still (LOADING-LOOPS-1.yaml, or LOADING-LOOPS-1B.yaml where a scene
+# was replaced) into the loop's other endpoint. Round 3 pairs A and B as WAN 2.2 first/last clips (640x640,
+# 16 fps, 2 s) with the planned clip prompts carried here. Frame A stills were not eyeballed before this round
+# (no image access from the authoring session); review A and B together. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, extra jaws, extra limbs, second bell, extra balls, flicker, text, letters, numbers, score display, watermark, logo, blurry, photorealistic, 3d render, plastic toy, blood, gore
+round: zuzu-pinball-loading-loops-2
+project_slug: zuzu-pinball
+designer: 'Zuzu: The Last Bell loading loops (frame B)'
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext
+  label: Flux Kontext dev, loading loop frame B edits of frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: zuzu-pinball-loading-abbey-bell-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The Abbey bell'
+  size: 1024x1024
+  seed: 97341
+  source_image_id: 290503
+  prompt_prose: The bronze bell has swung far out to the right on its crossbeam, its mouth tipped up and its clapper visible,
+    glowing hot amber and red, and every lamp insert around it now blazes bright red and amber, with a shimmer of sound
+    rings in the air around the bell. The frayed rope still hangs slack. Keep the same raised deck, posts, crossbeam, upper
+    flippers, copper rails and steel ball, the same camera, framing and lighting, and the same hand-painted gouache weird-west
+    illustration style.
+  planned_clip_a_to_b: The still bronze bell begins to sway by itself beside its slack rope, swinging wider until it tips
+    far out to the right and tolls, flaring red and amber, as the lamp inserts around it blaze one after another. The steel
+    ball trembles against the flipper. The camera does not move. Hand-painted gouache animation.
+  planned_clip_b_to_a: The tolling bell swings back down from the right, its red glow fading, and settles to hang perfectly
+    still as the lamp inserts dim back to a soft amber. The steel ball trembles against the flipper. The camera does not
+    move. Hand-painted gouache animation.
+- key: zuzu-pinball-loading-river-croc-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The River Croc toy'
+  size: 1024x1024
+  seed: 97342
+  source_image_id: 290504
+  prompt_prose: The giant scarred olive-green crocodile has risen up out of the turquoise channel, head and front claws
+    above the water, jaws gaping wide open toward the camera to show jagged yellowed teeth, a pink mouth and a round dark
+    throat sized for a pinball, water spraying off his scales, the harpoon stub still in his back. The teal waterline insert
+    at the water's edge now glows bright turquoise. Keep the same channel, banks, reeds, copper ramp and steel ball, the
+    same camera, framing and lighting, and the same hand-painted gouache weird-west illustration style.
+  planned_clip_a_to_b: The amber eyes above the turquoise channel flare, the sculpted crocodile surges up out of the painted
+    water with spray flying off his scarred scales and swings his jaws wide open toward the steel ball, and the teal waterline
+    insert lights up. Ripples run along the channel. The camera does not move. Hand-painted gouache animation.
+  planned_clip_b_to_a: The sculpted crocodile snaps his jaws shut and sinks slowly back into the turquoise channel until
+    only his scarred ridge, harpoon stub and amber eyes show, and the teal waterline insert goes dark. Ripples run along
+    the channel. The camera does not move. Hand-painted gouache animation.
+- key: zuzu-pinball-loading-crypt-trapdoor-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The crypt trapdoor'
+  size: 1024x1024
+  seed: 97343
+  source_image_id: 290505
+  prompt_prose: The iron trapdoor now stands hinged wide open, and through it a narrow stone stair spirals down into a tiny
+    candlelit crypt glowing deep violet, with violet light pouring up out of the opening. The ring of violet lamp inserts
+    around it now blazes bright. Keep the same playfield, grave markers, ivy, lantern lamps and steel ball in the same place,
+    the same camera and framing, and the same hand-painted gouache weird-west illustration style.
+  planned_clip_a_to_b: The violet lamp inserts around the iron trapdoor light up one by one in a circle, the trapdoor shudders
+    and swings open on its riveted hinges, and violet light floods up from a spiral stone stair leading down into a tiny
+    crypt. The steel ball glints in the violet glow. The camera does not move. Hand-painted gouache animation.
+  planned_clip_b_to_a: The iron trapdoor swings slowly shut over the spiral stair, the violet light pinches out, and the
+    lamp inserts around it dim one by one until the playfield is lit only by amber lantern glow. The steel ball glints.
+    The camera does not move. Hand-painted gouache animation.

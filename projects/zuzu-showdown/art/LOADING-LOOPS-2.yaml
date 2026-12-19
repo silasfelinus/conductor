@@ -1,0 +1,76 @@
+# Zuzu Showdown loading loops round 2 (2026-12-19 PT, kind_robots#7642 work package 04): frame B Kontext edits.
+# Each subject edits its finished frame A still (LOADING-LOOPS-1.yaml, or LOADING-LOOPS-1B.yaml where a scene
+# was replaced) into the loop's other endpoint. Round 3 pairs A and B as WAN 2.2 first/last clips (640x640,
+# 16 fps, 2 s) with the planned clip prompts carried here. Frame A stills were not eyeballed before this round
+# (no image access from the authoring session); review A and B together. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, face distortion, extra limbs, second koala, second sword, flicker, text, letters, watermark, logo, blurry, smooth gradients, photorealistic, 3d render, blood, gore
+round: zuzu-showdown-loading-loops-2
+project_slug: zuzu-showdown
+designer: Zuzu Showdown loading loops (frame B)
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext
+  label: Flux Kontext dev, loading loop frame B edits of frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: zuzu-showdown-loading-heat-shimmer-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: Out of the heat shimmer'
+  size: 1024x1024
+  seed: 97301
+  source_image_id: 290509
+  prompt_prose: In the middle of the street, where the heat shimmer was, now stands a short, stocky adult koala ronin facing
+    the camera, standing upright on short legs, with grey fur, a big round head and a small round beer belly, wearing a
+    rust-brown poncho with orange zigzag trim, a dark tunic, an orange sash, dark brown cloth trousers and a wide conical
+    woven straw kasa shading his eyes, a sheathed katana strapped diagonally across his back with the hilt over his right
+    shoulder, his expression serious and still. Keep the same street, storefronts, bell tower, banner and tumbleweed, the
+    same camera, framing and noon lighting, and the same chunky pixel-art fighting-game style.
+  planned_clip_a_to_b: The heat shimmer in the middle of the empty street thickens and ripples, and a short stocky koala
+    ronin in a rust poncho and wide straw kasa steps forward out of it and stops, standing still with the katana hilt over
+    his right shoulder. The torn banner flutters and dust drifts across the street. The camera does not move. Pixel-art
+    fighting-game animation.
+  planned_clip_b_to_a: The stocky koala ronin in the rust poncho and wide straw kasa steps back into a rising wave of heat
+    shimmer and dissolves into it, leaving the dusty street empty and wavering in the noon heat. The torn banner flutters
+    and dust drifts across the street. The camera does not move. Pixel-art fighting-game animation.
+- key: zuzu-showdown-loading-dune-slump-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The dune wakes'
+  size: 1024x1024
+  seed: 97302
+  source_image_id: 290510
+  prompt_prose: 'The dune crest has slumped and an ancient, enormous komodo dragon has reared up out of it: a giant monitor
+    lizard, a scaled reptile with grey-brown hide like cracked desert stone, a heavy dewlap, cloudy old eyes, a long forked
+    tongue flicking out and sand pouring off his head and shoulders, looking down sleepily at the half-buried stagecoach.
+    Keep the same stagecoach, posts, sky and golden sun, the same camera, framing and lighting, and the same chunky pixel-art
+    fighting-game style.'
+  planned_clip_a_to_b: The crest of the dune trembles and slides, sand pours down its face, and the huge head and shoulders
+    of an ancient komodo dragon rise up out of it with sand streaming off his stony scales; he opens his cloudy eyes and
+    flicks his forked tongue. The sand plume blows in the wind. The camera does not move. Pixel-art fighting-game animation.
+  planned_clip_b_to_a: The ancient komodo dragon closes his cloudy eyes and sinks slowly back down into the dune, sand flowing
+    in over his head and shoulders until the crest is smooth and rippled again. The sand plume blows in the wind. The camera
+    does not move. Pixel-art fighting-game animation.
+- key: zuzu-showdown-loading-canyon-lightning-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: Storm Canyon flash'
+  size: 1024x1024
+  seed: 97303
+  source_image_id: 290511
+  prompt_prose: A huge forked lightning bolt now splits the sky above the canyon and lights the whole scene a hard white-blue,
+    so the crags, the dead tree and the wheeling crows stand out as sharp dark silhouettes and every puddle on the canyon
+    floor flashes bright. Keep the same canyon, crags, rain, tree and crows in the same places, the same camera and framing,
+    and the same chunky pixel-art fighting-game style.
+  planned_clip_a_to_b: The dark storm clouds over the canyon flicker, then a forked lightning bolt cracks down from the
+    sky and floods the canyon with white-blue light, turning the crags, the dead tree and the wheeling crows into black
+    silhouettes. Rain keeps falling in sheets. The camera does not move. Pixel-art fighting-game animation.
+  planned_clip_b_to_a: The lightning bolt fades and the white-blue glare drains out of the canyon, the silhouettes sink
+    back into the dark red rock and moon-blue shadow, and the crows keep wheeling under the clouds. Rain keeps falling in
+    sheets. The camera does not move. Pixel-art fighting-game animation.

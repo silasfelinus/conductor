@@ -1,0 +1,71 @@
+# The Bell That Never Rang loading loops round 2 (2026-12-19 PT, kind_robots#7642 work package 04): frame B Kontext edits.
+# Each subject edits its finished frame A still (LOADING-LOOPS-1.yaml, or LOADING-LOOPS-1B.yaml where a scene
+# was replaced) into the loop's other endpoint. Round 3 pairs A and B as WAN 2.2 first/last clips (640x640,
+# 16 fps, 2 s) with the planned clip prompts carried here. Frame A stills were not eyeballed before this round
+# (no image access from the authoring session); review A and B together. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, face distortion, extra limbs, extra dice, flicker, text, letters, numbers, watermark, logo, blurry, photorealistic, 3d render, anime, blood, gore
+round: zuzu-gamebook-loading-loops-2
+project_slug: zuzu-gamebook
+designer: The Bell That Never Rang loading loops (frame B)
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext
+  label: Flux Kontext dev, loading loop frame B edits of frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: zuzu-gamebook-loading-dice-tray-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The dice tray'
+  size: 1024x1024
+  seed: 97321
+  source_image_id: 290500
+  prompt_prose: Move the two bone dice to the far right corner of the tray, resting apart and showing different faces, one
+    tilted against the brass wall, with a faint scuff trail across the felt behind them. Keep the same dice tray, table,
+    straw kasa, twine and lantern, the same camera, framing and lantern light, and the same graphic-novel weird-west illustration
+    style.
+  planned_clip_a_to_b: The two bone dice jump up from the near left corner of the brass tray and tumble across the oxblood
+    felt, bouncing off each other and clacking against the far wall before settling in the far right corner. The lantern
+    flame flickers. The camera does not move. Inked graphic-novel animation.
+  planned_clip_b_to_a: The two bone dice hop up from the far right corner and tumble back across the oxblood felt, spinning
+    and bouncing, and come to rest side by side in the near left corner of the tray. The lantern flame flickers. The camera
+    does not move. Inked graphic-novel animation.
+- key: zuzu-gamebook-loading-abbess-shadow-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The shadow at the Mission'
+  size: 1024x1024
+  seed: 97322
+  source_image_id: 290501
+  prompt_prose: A long dark shadow now stretches across the whitewashed wall and the floor tiles, the flat silhouette of
+    a tall robed adult nun in a long veil and habit with a round otter head and small rounded ears, one hand raised in a
+    welcoming gesture. The candle flame leans toward the shadow. Keep the same archway, courtyard, fountain, lantern, jar
+    and bench, the same camera, framing and dusk light, and the same graphic-novel weird-west illustration style.
+  planned_clip_a_to_b: The candle flame in the niche shivers and leans, and a long shadow slides slowly across the whitewashed
+    wall and floor tiles until the tall veiled shape of a round-headed otter nun stands stretched over the archway, one
+    hand raised in welcome. Dust drifts in the dusk light. The camera does not move. Inked graphic-novel animation.
+  planned_clip_b_to_a: The tall veiled shadow of the otter nun slides slowly back across the wall and out of view, the candle
+    flame straightens, and the empty archway is left in still dusk light. Dust drifts in the dusk light. The camera does
+    not move. Inked graphic-novel animation.
+- key: zuzu-gamebook-loading-apple-tree-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The lone apple tree'
+  size: 1024x1024
+  seed: 97323
+  source_image_id: 290502
+  prompt_prose: The apple tree is now in full green leaf and pale blossom, its branches hung with round red apples, and
+    three red apples rest on the flat grey stone beneath it. Keep the same tree shape and outcrop, the same wasteland, storm-teal
+    sky and copper sunset light, the same camera and framing, and the same graphic-novel weird-west illustration style.
+  planned_clip_a_to_b: Buds swell along the bare twisted branches of the lone apple tree and burst into green leaves and
+    pale blossom, the blossom gives way to round red apples, and three apples drop and roll to rest on the stone below.
+    The clouds drift across the storm-teal sky. The camera does not move. Inked graphic-novel animation.
+  planned_clip_b_to_a: The red apples on the stone shrivel away, the apples and leaves on the branches wither and fall,
+    and the lone tree is left bare and twisted with a few dry leaves on the rock. The clouds drift across the storm-teal
+    sky. The camera does not move. Inked graphic-novel animation.

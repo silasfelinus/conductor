@@ -1,0 +1,73 @@
+# Sliding Tile Gallery loading loops round 2 (2026-12-19 PT, kind_robots#7642 work package 04): frame B Kontext edits.
+# Each subject edits its finished frame A still (LOADING-LOOPS-1.yaml, or LOADING-LOOPS-1B.yaml where a scene
+# was replaced) into the loop's other endpoint. Round 3 pairs A and B as WAN 2.2 first/last clips (640x640,
+# 16 fps, 2 s) with the planned clip prompts carried here. Frame A stills were not eyeballed before this round
+# (no image access from the authoring session); review A and B together. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, people, hands, face
+# distortion, tiles overlapping, extra tiles, flicker, text, letters, numbers, watermark, logo, blurry,
+# photorealistic, 3d render
+round: kind-sliding-tile-gallery-loading-loops-2
+project_slug: kind-sliding-tile-gallery
+designer: Sliding Tile Gallery loading loops (frame B)
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext
+  label: Flux Kontext dev, loading loop frame B edits of frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: kind-sliding-tile-gallery-loading-starlight-robot-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The robot who gathered starlight'
+  size: 1024x1024
+  seed: 97511
+  source_image_id: 290479
+  prompt_prose: The glass jar is now open and empty in the robot's raised hands, and the eight sparks of color have flown
+    up and spread into a huge glowing rainbow arching across the whole night sky above the hill in bands of peach, coral,
+    rose, amber, mint, sage, sky blue and violet, its light washing the grass and the robot's copper dome in soft color,
+    the robot's lamp eyes shining bright. Keep the same robot, the same hill, valley and houses, the same camera, framing
+    and composition, and the same warm hand-painted gouache postcard style.
+  planned_clip_a_to_b: The little copper robot lifts the glass jar high, the lid pops, and the eight glowing sparks of color
+    stream up out of it into the night sky and stretch into a huge rainbow that arches over the hill, color washing across
+    the grass. Stars twinkle. The camera does not move. Hand-painted postcard animation.
+  planned_clip_b_to_a: The huge rainbow over the hill gathers itself back into eight glowing sparks of color that swoop
+    down into the little robot's glass jar, the lid closes and the sparks bob about inside under the dark indigo sky again.
+    Stars twinkle. The camera does not move. Hand-painted postcard animation.
+- key: kind-sliding-tile-gallery-loading-last-tile-rainbow-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The last tile'
+  size: 1024x1024
+  seed: 97514
+  source_image_id: 290522
+  prompt_prose: 'Every tile is in its place: the last tile has slid into the top right corner, the rainbow arcs whole and
+    unbroken over the hills, and its colours glow so brightly that a soft rainbow of light lifts up off the tiles into the
+    air above the tray, with tiny sparkles drifting. Keep the same tray, tiles, tabletop and lamplight, the same camera
+    and framing, and the same painted postcard style.'
+  planned_clip_a_to_b: The last painted tile slides one space to the right and clicks into the top right corner, the broken
+    rainbow joins into one whole arc, and its colours glow and rise off the tiles as a soft rainbow of light with drifting
+    sparkles. The camera does not move. Painted postcard animation.
+  planned_clip_b_to_a: The rainbow of light sinks back down into the tiles and dims, and the top right tile slides one space
+    back to the left with a soft click, breaking the arc again. The camera does not move. Painted postcard animation.
+- key: kind-sliding-tile-gallery-loading-tile-pop-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: Rainbow tile pop'
+  size: 1024x1024
+  seed: 97515
+  source_image_id: 290523
+  prompt_prose: The three rose tiles in the middle row have popped into a bright burst of rainbow sparkles, confetti and
+    tiny hearts spraying up out of an empty three-tile gap, and a little rainbow arcs over the board from the burst. Every
+    other tile is unchanged. Keep the same board, the same tiles, the same camera, framing and lighting, and the same painted
+    postcard style.
+  planned_clip_a_to_b: The three rose tiles in the middle row glow, wobble and pop into a fountain of rainbow sparkles,
+    confetti and tiny hearts, and a little rainbow arcs up over the board from the empty gap. The camera does not move.
+    Painted postcard animation.
+  planned_clip_b_to_a: The rainbow, sparkles and confetti swirl back down into the gap and gather into three glossy rose
+    tiles that settle side by side in the middle row again. The camera does not move. Painted postcard animation.
