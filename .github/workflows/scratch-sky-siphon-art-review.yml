@@ -1,0 +1,82 @@
+name: Scratch Sky Siphon art review (temporary, not for merge)
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/scratch-sky-siphon-art-review.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  frames:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow>=10,<13'
+      - name: Fetch the four reviewed-to-be originals (read only)
+        env:
+          KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+          IMAGES: '84455:290635 84456:290636 84457:290637 84458:290638'
+        run: |
+          python - <<'PY'
+          import io, json, os, urllib.request, urllib.error
+          from urllib.parse import urljoin, urlparse
+          from PIL import Image
+          base = 'https://kindrobots.org'
+          token = os.environ['KR_API_TOKEN']
+          out = os.path.join(os.environ['RUNNER_TEMP'], 'review')
+          os.makedirs(out, exist_ok=True)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *a, **k):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect)
+          def get(url):
+              req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + token})
+              try:
+                  with opener.open(req, timeout=60) as r:
+                      return r.status, r.headers, r.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.headers, e.read()
+          manifest = []
+          for pair in os.environ['IMAGES'].split():
+              job, image = (int(x) for x in pair.split(':'))
+              code, _, body = get(f'{base}/api/art/queue/{job}')
+              data = json.loads(body).get('data') or {}
+              record = data.get('job') or data
+              assert record.get('status') == 'DONE' and record.get('artImageId') == image, (job, record.get('status'), record.get('artImageId'))
+              url = f'{base}/api/art/images/{image}/file'
+              for hop in range(4):
+                  code, headers, body = get(url)
+                  if code in (301, 302, 303, 307, 308):
+                      nxt = urljoin(url, headers['Location'])
+                      p = urlparse(nxt)
+                      assert p.scheme == 'https' and p.netloc == 'kindrobots.org' and p.path.startswith('/images/')
+                      url = nxt
+                      continue
+                  break
+              assert code == 200, code
+              img = Image.open(io.BytesIO(body)).convert('RGB')
+              img.save(os.path.join(out, f'{job}-{image}-full.png'))
+              small = img.copy(); small.thumbnail((768, 768))
+              small.save(os.path.join(out, f'{job}-{image}-small.png'))
+              manifest.append({'job': job, 'image': image, 'size': img.size})
+          with open(os.path.join(out, 'manifest.json'), 'w') as f:
+              json.dump(manifest, f, indent=2)
+          print(json.dumps(manifest, indent=2))
+          PY
+      - name: Publish frames to the art-review/sky-siphon-t086 branch
+        run: |
+          cd "$RUNNER_TEMP/review"
+          git init -q -b art-review/sky-siphon-t086
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -qm "Sky Siphon review frames from run ${{ github.run_id }}"
+          git push -q --force \
+            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" \
+            art-review/sky-siphon-t086
