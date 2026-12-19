@@ -1,0 +1,71 @@
+# Prom of Doom loading loops round 2 (2026-12-19 PT, kind_robots#7642 work package 04): frame B Kontext edits.
+# Each subject edits its finished frame A still from LOADING-LOOPS-1.yaml (source_image_id) into the loop's
+# other endpoint. Round 3 pairs A and B as WAN 2.2 first/last clips (640x640, 16 fps, 2 s) with the planned
+# clip prompts carried here. Frame A stills were not eyeballed before this round (no image access from the
+# authoring session); review A and B together. auto_submit. Private, adults only.
+round: comet-city-academy-loading-loops-2
+project_slug: comet-city-academy
+designer: Prom of Doom loading loops (frame B)
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext
+  label: Flux Kontext dev, loading loop frame B edits of frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: comet-city-academy-loading-city-shield-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The shield over Comet City'
+  size: 1024x1024
+  seed: 97361
+  source_image_id: 290458
+  prompt_prose: 'Change the scene to night: the crystal tips of all five shield towers blaze bright blue and a translucent
+    shimmering blue dome of light now curves over the whole city and harbor, the comet burns brighter overhead and the academy
+    windows glow warm amber. Keep the same academy towers, the same hill, bay and city skyline, the same camera and framing,
+    and the same hand-painted superhero comic style.'
+  planned_clip_a_to_b: The purple sunset darkens to night, the academy windows light up amber and the crystal tips of the
+    five shield towers flare blue; beams rise from each tower, meet high above the bay and spread into a shimmering blue
+    dome over the city as the comet brightens. The camera does not move. Hand-painted superhero comic animation.
+  planned_clip_b_to_a: The shimmering blue dome thins and draws back down into the five shield towers, their crystal tips
+    dim, the night sky warms back to a purple sunset, the academy windows go dark and the comet softens to a gentle glow.
+    The camera does not move. Hand-painted superhero comic animation.
+- key: comet-city-academy-loading-chandelier-flip-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The chandelier turns'
+  size: 1024x1024
+  seed: 97362
+  source_image_id: 290459
+  prompt_prose: The twelve-sided crystal chandelier now hangs upside down, its glass facets locked into a glowing brass
+    ring, and an enormous blue beam of light shoots straight up out of it through the glass roof into the night sky. A long
+    red crack runs across the roof glass and the blue paper garlands blow outward. Keep the same ballroom, columns, tables
+    and dance floor, the same camera, framing and lighting, and the same hand-painted superhero comic style.
+  planned_clip_a_to_b: The amber chandelier shivers, spins over until it hangs upside down, its facets snap into a brass
+    ring and a huge blue beam blasts up out of it through the glass roof as a red crack races across the glass and the garlands
+    whip outward. The camera does not move. Hand-painted superhero comic animation.
+  planned_clip_b_to_a: The blue beam pulls back down into the chandelier, the red crack in the roof glass seals over, the
+    brass ring unlocks and the chandelier spins back upright, settling into a calm warm amber glow as the garlands fall
+    still. The camera does not move. Hand-painted superhero comic animation.
+- key: comet-city-academy-loading-capes-and-tassels-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: Capes and tassels'
+  size: 1024x1024
+  seed: 97363
+  source_image_id: 290460
+  prompt_prose: The graduation gown has become a billowing hero cape of deep purple lined with gold, fastened at the collar
+    with a round gold clasp shaped like a small comet, its hem lifting outward as if in a strong wind, and the gold tassel
+    on the mortarboard glows like a tiny comet with a sparkling tail. Keep the same brass hook, door, desk lamp and window,
+    the same camera, framing and lighting, and the same hand-painted superhero comic style.
+  planned_clip_a_to_b: A gust sweeps through the dormitory, the purple gown on the hook flares out, its sleeves fold away
+    and it billows into a gold-lined hero cape with a comet clasp while the gold tassel above it lights up and sparkles
+    like a tiny comet. The camera does not move. Hand-painted superhero comic animation.
+  planned_clip_b_to_a: The wind drops, the purple cape settles and drapes down, its sleeves fold back out and it hangs as
+    a plain graduation gown again while the tassel's sparkle fades to soft gold. The camera does not move. Hand-painted
+    superhero comic animation.

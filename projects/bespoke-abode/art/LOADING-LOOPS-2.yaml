@@ -1,0 +1,78 @@
+# Bespoke Abode loading loops round 2 (2026-12-19 PT, kind_robots#7642 work package 04): frame B Kontext edits.
+# Each subject edits its finished frame A still from LOADING-LOOPS-1.yaml (source_image_id) into the loop's
+# other endpoint. Round 3 pairs A and B as WAN 2.2 first/last clips (640x640, 16 fps, 2 s) with the planned
+# clip prompts carried here. Frame A stills were not eyeballed before this round (no image access from the
+# authoring session); review A and B together. auto_submit. Private, adults only.
+round: bespoke-abode-loading-loops-2
+project_slug: bespoke-abode
+designer: Bespoke Abode loading loops (frame B)
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext
+  label: Flux Kontext dev, loading loop frame B edits of frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: bespoke-abode-loading-unpacking-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: Unpacking'
+  size: 1024x1024
+  seed: 97491
+  source_image_id: 290455
+  prompt_prose: The room is now fully furnished as a cozy everyday living room and the boxes are gone, a plump green sofa
+    with patterned cushions against the back wall, a round walnut coffee table on a striped wool rug, a tall bookcase of
+    plain unlettered colorful books and trinkets, a brass floor lamp glowing, a leafy potted fiddle-leaf fig by the window
+    and two small painted canvases hung on the plaster, three flattened cardboard boxes leaning neatly in the corner. Keep
+    the same room shell, walls, window and floorboards, the same isometric camera, framing and sunny lighting, and the same
+    polished cozy decorating game art style.
+  planned_clip_a_to_b: The tape on the moving boxes pops, the flaps spring open and furniture leaps out and grows to full
+    size, the green sofa sliding back against the wall, the rug unrolling, the coffee table, bookcase, lamp and fig plant
+    hopping into place, the canvases sticking to the wall and the empty boxes folding flat into the corner. The camera does
+    not move. Cozy isometric game animation.
+  planned_clip_b_to_a: The furniture shrinks and hops back into the cardboard boxes as they unfold from the corner, the
+    rug rolls up, the sofa, table, bookcase, lamp, fig plant and canvases tumble inside, the flaps fold shut and the boxes
+    stack neatly in the middle of the empty floor. The camera does not move. Cozy isometric game animation.
+- key: bespoke-abode-loading-dye-chair-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The dye job'
+  size: 1024x1024
+  seed: 97492
+  source_image_id: 290456
+  prompt_prose: Dye the armchair in a smooth ombre that runs from deep teal at its carved feet up through sea green and
+    periwinkle to rich violet at the top of its wings, the velvet catching a soft sheen, a few glossy drops of color sparkling
+    in the air around it. Keep the same armchair shape, tufting and walnut feet, the same side table and teacup, the same
+    floor tile and backdrop, the same isometric camera, framing and lighting, and the same polished cozy decorating game
+    art style.
+  planned_clip_a_to_b: A shimmer of color rises up the cream velvet armchair from its feet like ink soaking into fabric,
+    deep teal climbing into sea green, periwinkle and violet over the arms, back and wings, a few bright drops of color
+    twinkling in the air. The tea steams. The camera does not move. Cozy isometric game animation.
+  planned_clip_b_to_a: The ombre color drains back down the velvet armchair from the top of its wings to its carved feet
+    and fades away, leaving the velvet plain soft cream again, the twinkling drops of color winking out. The tea steams.
+    The camera does not move. Cozy isometric game animation.
+- key: bespoke-abode-loading-dollhouse-night-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: Dollhouse dusk'
+  size: 1024x1024
+  seed: 97493
+  source_image_id: 290457
+  prompt_prose: Change the time to night, the backdrop now a deep violet starry sky with a crescent moon, and every room
+    glowing with its own lights, candles flickering in the gothic parlour's chandelier, the villain lair's shark tank glowing
+    blue and a red alarm lamp pulsing, the opulent salon's crystal chandelier sparkling gold, floating pink hearts and a
+    star lamp in the kawaii bedroom, a warm reading lamp in the living room and fireflies and a string of lanterns in the
+    treehouse loft. Keep the same dollhouse, the same six rooms and furniture, the same isometric camera and framing, and
+    the same polished cozy decorating game art style.
+  planned_clip_a_to_b: The daytime sky behind the dollhouse fades through sunset into a starry violet night as a crescent
+    moon rises, and the rooms light up one after another, candles in the gothic parlour, the glowing shark tank, the sparkling
+    gold chandelier, the pink heart lamp, the reading lamp and the treehouse lanterns and fireflies. The camera does not
+    move. Cozy isometric game animation.
+  planned_clip_b_to_a: The night sky behind the dollhouse brightens through dawn into a soft blue day with fluffy clouds
+    as the moon sinks, and the room lights switch off one after another, the lanterns, the reading lamp, the heart lamp,
+    the chandeliers, the shark tank glow and the candles. The camera does not move. Cozy isometric game animation.
