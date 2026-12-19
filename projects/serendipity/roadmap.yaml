@@ -405,7 +405,7 @@ tasks:
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
   status: ready
-  updated: '2026-12-17T01:37:53Z'
+  updated: '2026-12-19T20:55:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -459,6 +459,8 @@ tasks:
     Owner-requested automatic local token activation on kind_robots worker/serendipity-t026-auto-connect-a017 at 550af8b31c70814d15d111254f401d4062388883. Explicit account/browser opt-in persists only a boolean; password manager silent mediation at authenticated page entry and account switch; manual required mediation fallback, exact account entry validation, cancellation on disable/account change/disconnect. No raw token storage, automatic microphone or GPU lease. Added storage/account-isolation contracts and updated security documentation. Browser auto sign-in support and installed end-to-end verification remain; return t-026 to ready after merge.
 
     KR #7392 merged 02b39c4a after all exact-head checks passed; branch janitor succeeded. Remembered local relay auto-connect landed. Actual installed silent credential retrieval, companion identity and responsive visual acceptance remain.
+
+    KR #7696 merged 04fc3aa7 (squash of aeee1b39), all latest-head checks green, no migration. Stage Voice shortcut opens the voice editor on the active companion; Sabrina Casanova has her own assistant:sabrina voice profile (mature-gated server-side, hidden again if eligibility is lost); spoken replies apply the saved Serendipity or Sabrina voice; Cabaret preset added. Installed visual check at 390/768/1440 and live playback remain.
 - id: t-027
   milestone: m10
   title: Benchmark and integrate local ComfyUI speech generation
@@ -498,7 +500,7 @@ tasks:
   milestone: m10
   title: Shared character voice resources and optional audio LoRA
   status: ready
-  updated: '2026-12-17T19:36:42.087Z'
+  updated: '2026-12-19T20:55:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -534,6 +536,8 @@ tasks:
     Kind Robots worker/serendipity-t028-device-41c829 at 620680334ca6de3502aa9c533b14c6245d8a05a6 connects the saved standard Serendipity assistant device voice profile to spoken reply playback via explicit apply action. Validates owner receipt, exact subject, available local device voice and bounded rate/pitch; keeps automatic speech opt-in and separate per-mode preferences, no implicit paid or neural fallback. Five-file scoped diff and regression assertions added; CI pending. Sabrina profile identity/access mapping, cross-surface Kokoro and neural rendering remain. Return ready after merge.
 
     Kind Robots #7588 merged 2f688a31023264a774ad23bf2d55bf2b992f6bfc at 5876cb8c3ff25f6e34af81938f226ad5378a1369; all 12 applicable checks passed. Saved standard assistant device voice playback on main. Sabrina identity, neural and cross-surface voice integration remain. Return ready.
+
+    KR #7696 merged 04fc3aa7, no migration. Kokoro engine added to character voice profiles (ids from the Chat Friend voice list) with in-browser preview; a character's saved Kokoro voice is now the default for Chat Friend calls, a chat's own pick still overrides. Mature bots/characters can hold profiles only for mature-eligible viewers. Engine-agnostic, so a local ComfyUI speech engine can plug in as another engine kind after t-027 numbers. Not verified on a live install. Audio LoRA untouched: needs t-027 Ferngrotto measurements and a supported adapter first.
 - id: t-029
   milestone: m10
   title: Reuse character voice profiles for Kind Radio podcasts and dialogue
