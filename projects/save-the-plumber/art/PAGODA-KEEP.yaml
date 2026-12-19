@@ -12,6 +12,12 @@ lanes:
   label: Krea 2
   engine: krea2
   prompt: prose
+- key: kontext-whistle
+  label: Flux Kontext dev, Steepwell source-preserving steam cue edit
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
 subjects:
 - key: pagoda-keep-tiers
   entity: location
@@ -154,6 +160,9 @@ subjects:
     krea2:
       status: DONE
       art_image_id: 290417
+  review:
+    krea2: 'KEEP: Agent visual review 2026-12-18 PT of exact public ArtImage 290417. Empty rising ochre fortress
+      with teal roofs, warm lanterns, violet sky and clear foreground. Use only as background with code-owned terrain.'
 - key: pagoda-sir-steepwell-whistle-r2
   entity: prop
   title: Sir Steepwell whistle tell (retry)
@@ -173,3 +182,25 @@ subjects:
     krea2:
       status: DONE
       art_image_id: 290418
+  review:
+    krea2: 'REJECT: Agent visual review 2026-12-18 PT of exact public ArtImage 290418 against idle 290364. Shield
+      moved from far right to near left; heavy outline, flat coloring, helmet visor shape and stance no longer match
+      the canonical resting sprite. Steam is in frame but not sufficient to accept a pose swap.'
+- key: pagoda-sir-steepwell-whistle-r3
+  lane: kontext-whistle
+  entity: prop
+  title: Sir Steepwell whistle tell (masked source edit)
+  size: 1024x1024
+  seed: 84573
+  source_image_id: 290364
+  source_margin: 0.04
+  mask_box:
+  - 0.75
+  - 0.02
+  - 0.97
+  - 0.26
+  prompt_prose: 'Edit only the open space immediately above the existing curved spout: add one compact pale cream
+    steam puff within the frame to signal a whistle. Keep the original spout silhouette, copper shading and existing
+    ink outline intact. Preserve the entire source character exactly, including shield on the far right, visor angle,
+    lid, gauntlets, segmented legs, stance, colors, proportions and position, with the same flat vivid magenta field.
+    No new pose, new armor, extra shield, movement, thick outlines or text. Keep all steam clear of the border.'
