@@ -585,7 +585,7 @@ tasks:
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-027, t-028]
@@ -609,7 +609,10 @@ tasks:
       Holodeck #175 merged 6ad6f1b5459107ad3dca63560f57fc28770de530 after client-build, bootstrap-tests and GitGuardian passed. Holodeck Media library browser (library tabs, Recent, folders, search, poster tiles, authorized photo thumbnails, resume) opens private viewing on the in-room screen; fixes in-room screen rendering solid white (emissive base colour) with a pixel assertion; tools/media-provision.mjs writes Alexandria media config and ID key and validates with the room-service loader. Remaining: owner provisioning on Ferngrotto, full-length transcoding fallback, captions, shared slideshows, poster frames. No live library, deployment or physical headset claimed.
 
       Holodeck #187 merged 16dcbaf (sidecar SRT/WebVTT subtitles, plain-text cues, in-room screen + escaped native track, CC controls), #190 merged 2f88dec (opt-in HOLODECK_VIDEO_FFMPEG full-length conversion: one-use loopback over verified range reads, MP4 H.264 copy/x264 or WebM VP8 for browsers without H.264, seek/resume restart, one per viewer, two at once) and #188 merged ffa041d (host-led shared photo slideshow, grants bound to the shown photo). All three checks green on each head; browser smoke covers subtitles, converted MKV with seek/revocation and two-client shared slideshow on desktop and Quest 2/3 emulators. Owner direction 2026-12-19: first plateau is single-user photo slideshow, film and 3D (3D by t-043 #189). Remaining: subtitles embedded in MKV, HEIC photos, mixed media kinds per walked library, live Ferngrotto/Alexandria run and physical headset check. No deployment.
-    updated: '2026-12-19T00:51:00Z'
+    updated: '2026-12-19T03:08:00Z'
+    owner: worker
+    claimed_by: 2026-12-19T030800Z-holodeck-t-029-qol-c4e7a1
+    claimed_at: '2026-12-19T03:08:00Z'
   - id: t-030
     milestone: m7
     title: "Implement immersive 180/360 and stereoscopic VR video playback"
