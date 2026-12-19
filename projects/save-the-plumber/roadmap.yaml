@@ -1600,7 +1600,7 @@ tasks:
   - id: t-086
     milestone: m6
     title: "Gen-2 8-3: The Sky Siphon"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1612,11 +1612,24 @@ tasks:
 
       KR #7587 squash merged 1d82e1ddd9a83b034068a1d0c037fd2c4b1d8d49 after all 15 exact-head checks completed successfully or skipped. Midpoint tower and ordinary input recovery witness landed. Partial: remaining Sky Siphon progression, art and devices.
       2026-12-19 PT (thread session 20261219T1935Z-plumber-t086-siphon-c7a1, Silas-directed World 8 finish): kind_robots#7685 squash-merged 91e4590e after all latest-head checks succeeded (TypeScript, Contract verifiers, Changed-file Prettier, verify). New utils/arcade/games/savePlumberSkySiphon.ts: the Gen-1 spine is the approach and the siphon rises east of it as twelve stacked 48-column chambers, each 12 rows above the last (stage 162 rows; spine rows offset by SKY_SIPHON_LIFT 138, spine Rose rails moved with it). Chambers: pistons over steaming sumps, belt stairs with Ballast Boots, Sailwing updrafts, Rose-rail sumps (ledges or the sump without the chapel), the valve hall (Mid: halfway valve recovery flag at chamber 6 of 12), and the Test, a full-stack climb with no power booths. Sub: three pipe-room side chambers in chambers 2, 7 and 10. Secret: the only Gear sits outside the siphon on a window ledge above the upper updraft's ceiling window (inherited Gen-1 Gear removed). Wildwater "Siphon Stalls" (new WildwaterDef.siphonStalls): the valve-hall tap hangs a water column from the floor through a ceiling hatch; any heroine swims up it to a Wildwater-only perch outside with the Pearl. Local real-input scratch replays (uncommitted, no new permanent test infrastructure): connected clear from the map 142.7 s, zero deaths, identical for heroines 0-7 (spine 51.0 s); Rose rails lit 146.3 s on the rails, unlit via the sumps; map return with 8-3 saved and 8-castle and 8-s reachable; window Gear 3.57 s into the upper draft, clear 150.0 s; Pearl 3.58 s after the tap; all three side chambers in and out by pipe; a vent death past the valve respawns on the halfway valve and the climb clears. Conductor #9113 merged the SKY-SIPHON.yaml art ledger; ArtJobs 84455 (interior), 84456 (halfway valve), 84457 (piston head), 84458 (ceiling window) are submitted. Partial: frame review of those four renders, keeper wiring (savePlumberArtDelivery.ts and savePlumberArt.ts), the guarded install and three-width cabinet captures (add a siphon batch to save-plumber-clock-spire-cabinet.yml) remain. This session cannot view renders (artifact host blocked), so review needs a session that can. Back to ready.
-    updated: '2026-12-19T20:16:17Z'
-    implementation_pr: 'silasfelinus/kind_robots#7685'
+
+      2026-12-19 PT (thread session 20261219T2016Z-plumber-t086-art-4b2e): kind_robots#7691
+      squash-merged 1437e0c1 after all latest-head checks succeeded. It wires the four
+      reviewed renders (SKY_SIPHON_DELIVERY_CANDIDATES in savePlumberArtDelivery.ts; faded
+      interior plane, halfway valve wheel, piston heads and the window and Stalls porthole
+      rings in savePlumberArt.ts and savePlumberPreview.ts) and adds a siphon batch to save-
+      plumber-clock-spire-cabinet.yml. Review: all four KEEP (SKY-SIPHON.yaml). Local real-
+      input replay after wiring: connected clear 142.7 s, zero deaths. Cabinet run 50537110615
+      (batch siphon, main 1437e0c1) read the four originals and drew them in 8-3 at 390x844,
+      768x1024 and 1440x900 (passed); its preflight then failed because the deployed site does
+      not yet know the new keepers (receipt endpoint 400), so the guarded install was skipped.
+      Remaining single step: after kind_robots 1437e0c1 or newer is deployed, dispatch save-
+      plumber-clock-spire-cabinet.yml with batch=siphon on main; when install and installed
+      captures pass, update approvals/2026-12-19-sky-siphon-keepers.json and close t-086. Back
+      to ready.
+    updated: '2026-12-19T20:55:30Z'
+    implementation_pr: 'silasfelinus/kind_robots#7691'
     owner: worker
-    claimed_by: 20261219T2016Z-plumber-t086-art-4b2e
-    claimed_at: '2026-12-19T20:16:17Z'
   - id: t-087
     milestone: m6
     title: "Gen-2 8-castle: Valveheart"
