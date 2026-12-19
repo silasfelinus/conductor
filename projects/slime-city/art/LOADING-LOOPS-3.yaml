@@ -1,0 +1,96 @@
+# Slime City loading loops, round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1) and frame B
+# (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop. 640x640, 16 fps, 2 s each.
+# Export drops the duplicated seam frame, encodes WebM + MP4 with frame A as poster, and wires the loops into the
+# per-game loading config. Silas, 2026-12-18 PT: "We might as well queue the other animations." The A and B stills
+# were not eyeballed before this round (the agent sandbox cannot reach kindrobots.org): review clips for on-model
+# ends and a clean seam before export. auto_submit. Private, adults only.
+round: slime-city-loading-loops-3
+project_slug: slime-city
+designer: Slime City loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, face distortion, extra limbs, flicker, text, letters,
+    watermark, logo, blurry, photorealistic, 3d render, gore
+subjects:
+- key: slime-city-loading-slime-rising-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Slime rising'
+  size: 640x640
+  seed: 96301
+  source_image_id: 290452
+  last_image_id: 290532
+  duration: 2
+  prompt_prose: The glowing green puddle on the manhole cover bubbles faster, bulges upward and stretches into a tall wobbling
+    blob that pops into a round slime creature with cat ears and a tail; it blinks its mismatched eyes and grins. Neon reflections
+    shimmer on the wet street. The camera does not move. Inked neon-punk comic animation.
+- key: slime-city-loading-slime-rising-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Slime rising'
+  size: 640x640
+  seed: 96401
+  source_image_id: 290532
+  last_image_id: 290452
+  duration: 2
+  prompt_prose: The grinning cat-eared slime creature wobbles, sags and melts down into a glowing green puddle over the
+    manhole cover with a soft splash, and one last bubble rises and pops. Neon reflections shimmer on the wet street. The
+    camera does not move. Inked neon-punk comic animation.
+- key: slime-city-loading-turf-flip-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Turf flip'
+  size: 640x640
+  seed: 96302
+  source_image_id: 290453
+  last_image_id: 290533
+  duration: 2
+  prompt_prose: A surge of blood-red light races down the alley from the far end toward the camera; each cyan neon sign
+    flickers and flips to red and pink as it passes, the hanging lab coats whip away into torn black bunting and the lamps
+    swing round into red spotlights. Rain keeps falling. The camera does not move. Inked neon-punk comic animation.
+- key: slime-city-loading-turf-flip-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Turf flip'
+  size: 640x640
+  seed: 96402
+  source_image_id: 290533
+  last_image_id: 290453
+  duration: 2
+  prompt_prose: A surge of cold cyan light races up the alley toward the far end; each red neon sign flickers and flips
+    back to cyan, the torn bunting flutters into hanging white lab coats and the spotlights settle back into cat-ear lamps.
+    Rain keeps falling. The camera does not move. Inked neon-punk comic animation.
+- key: slime-city-loading-meat-vending-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Meat vending machine'
+  size: 640x640
+  seed: 96303
+  source_image_id: 290454
+  last_image_id: 290534
+  duration: 2
+  prompt_prose: The vending machine shudders and its glass panels rattle, the coin slot flares green, the delivery flap
+    yawns open into a toothy brass mouth puffing green steam and a pale tentacle uncurls out of it, offering up a string-tied
+    paper parcel. Candle flames lean and flicker. The camera does not move. Inked neon-punk comic animation.
+- key: slime-city-loading-meat-vending-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Meat vending machine'
+  size: 640x640
+  seed: 96403
+  source_image_id: 290534
+  last_image_id: 290454
+  duration: 2
+  prompt_prose: The pale tentacle draws the paper parcel back inside, the toothy brass mouth snaps shut into a flat delivery
+    flap with a puff of green steam, the machine settles and the coin slot dims to a soft glow. Candle flames straighten.
+    The camera does not move. Inked neon-punk comic animation.

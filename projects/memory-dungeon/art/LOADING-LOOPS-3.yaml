@@ -1,0 +1,96 @@
+# Memory Dungeon loading loops, round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1) and frame B
+# (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop. 640x640, 16 fps, 2 s each.
+# Export drops the duplicated seam frame, encodes WebM + MP4 with frame A as poster, and wires the loops into the
+# per-game loading config. Silas, 2026-12-18 PT: "We might as well queue the other animations." The A and B stills
+# were not eyeballed before this round (the agent sandbox cannot reach kindrobots.org): review clips for on-model
+# ends and a clean seam before export. auto_submit. Private, adults only.
+round: memory-dungeon-loading-loops-3
+project_slug: memory-dungeon
+designer: Memory Dungeon loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, face distortion, extra eyes, extra limbs, flicker, text,
+    letters, watermark, logo, blurry, photorealistic, 3d render
+subjects:
+- key: memory-dungeon-loading-house-door-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The House door'
+  size: 640x640
+  seed: 96401
+  source_image_id: 290449
+  last_image_id: 290529
+  duration: 2
+  prompt_prose: The arched oak door creaks slowly open and warm candlelight spills across the step; inside, a staircase
+    unfolds upward into a starry sky and small lit rooms drift into place at odd angles. The lantern flame flickers. The
+    camera does not move. Hand-painted storybook animation.
+- key: memory-dungeon-loading-house-door-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The House door'
+  size: 640x640
+  seed: 96501
+  source_image_id: 290529
+  last_image_id: 290449
+  duration: 2
+  prompt_prose: The floating rooms drift up out of view and the starry staircase fades into darkness as the arched oak door
+    swings slowly shut, the spill of candlelight narrowing to a thin line and going out. The lantern flame flickers. The
+    camera does not move. Hand-painted storybook animation.
+- key: memory-dungeon-loading-reflection-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The reflection'
+  size: 640x640
+  seed: 96402
+  source_image_id: 290450
+  last_image_id: 290530
+  duration: 2
+  prompt_prose: A gust of wind ripples the puddle and breaks up the reflected face and moons; as the ripples settle, the
+    reflection re-forms as a pointed-eared, silver-haired fey face with the same startled expression. Fern fronds sway slightly.
+    The camera does not move. Hand-painted storybook animation.
+- key: memory-dungeon-loading-reflection-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The reflection'
+  size: 640x640
+  seed: 96502
+  source_image_id: 290530
+  last_image_id: 290450
+  duration: 2
+  prompt_prose: A gust of wind ripples the puddle and breaks up the reflected fey face and moons; as the ripples settle,
+    the reflection re-forms as a short-haired adult in a grey cardigan with the same startled expression. Fern fronds sway
+    slightly. The camera does not move. Hand-painted storybook animation.
+- key: memory-dungeon-loading-memory-card-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The memory card'
+  size: 640x640
+  seed: 96403
+  source_image_id: 290451
+  last_image_id: 290531
+  duration: 2
+  prompt_prose: The face-down card lifts at one corner and flips over with a soft glow, and a tiny landscape of briar hills,
+    a winding road and a crooked house grows up out of it like a pop-up book, its lanterns winking on. Lantern light flickers
+    on the flagstones. The camera does not move. Hand-painted storybook animation.
+- key: memory-dungeon-loading-memory-card-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The memory card'
+  size: 640x640
+  seed: 96503
+  source_image_id: 290531
+  last_image_id: 290451
+  duration: 2
+  prompt_prose: The tiny landscape folds and sinks back down into the card as its lanterns wink out, then the card flips
+    over to lie face down, showing its evergreen and gold back. Lantern light flickers on the flagstones. The camera does
+    not move. Hand-painted storybook animation.
