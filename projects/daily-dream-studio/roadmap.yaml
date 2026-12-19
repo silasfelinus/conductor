@@ -251,7 +251,7 @@ tasks:
   - id: t-016
     milestone: m5
     title: "Verify Mad Libs recipe end-to-end and return Studio to playtest"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-015, t-017, t-018, t-019, t-020, t-021, t-023]
@@ -323,15 +323,19 @@ tasks:
   - id: t-021
     milestone: m2
     title: "Generate reusable 3D assets from characters, pitches and other resources"
-    status: ready
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-020]
-    note: |-
-      Owner direction: make X characters or pitches into 3D models; important now while Holodeck infrastructure is being built. Coordinate with holodeck/t-012, t-013 and t-014 for the actual benchmark-approved model/profile, canonical ArtJob admission, one ComfyUI GPU lease, existing relay and download/delivery path, digest-verified GLB registration and authorized reusable 3D asset catalog. Do not create a separate mesh queue, relay, storage authority or GPU scheduler. Accept selected existing characters or selected pitches, generate appropriate full-body/turnaround reference images as a dependency if missing, then invoke the existing typed 3D job with exact authorized input art and model profile. Attach resulting validated assets and thumbnails with source resource/pitch, seed, profile and version provenance; allow reusable object/reward models too through the same typed operation. Distinguish static mesh from rigged/animated avatar; only expose rigging or animation when actual workflow supports it. Show explicit dependency/unavailable status until Holodeck capability is ready. Verify real delivered artifact and authorized preview; no fake mesh receipts.
+    note: >-
+      Owner direction: make X characters or pitches into 3D models, plus reusable object/reward models,
+      on Holodeck's existing queue, relay, delivery and catalog only.
 
-      First slice merged as KR #7668: a Characters in 3D run renders one pinned reference view per character through the sheet path, then queues one static mesh per view on the existing Holodeck mesh queue and records the verified delivery. Live delivery on kindrobots.org is next.
-    updated: '2026-12-19T10:22:11Z'
+      Built: KR #7668 (existing characters) and KR #7686 (approved pitches, objects from reward art,
+      retry of failed models, live model state). Live Dream Studio 3D run carried to t-016.
+
+      Full history: projects/daily-dream-studio/HISTORY.md#t-021
+    updated: '2026-12-19T20:05:00Z'
   - id: t-022
     milestone: m2
     title: "Generate location-derived walkable 3D landscapes for Holodeck"
