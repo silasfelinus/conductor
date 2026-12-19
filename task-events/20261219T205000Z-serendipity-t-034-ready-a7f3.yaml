@@ -1,0 +1,9 @@
+version: 1
+project: serendipity
+task: t-034
+operation: ready
+owner: worker
+session: 2026-12-19T203800Z-serendipity-t-034-a7f3
+updated: '2026-12-19T20:50:00Z'
+verify_pr: silasfelinus/kind_robots#7698
+note: 'PARTIAL. Holodeck #210 merged as 71eb8ab (bootstrap-tests, client-build green; local npm test 409 pass): verified PDF/EPUB/CBZ/CBR/TXT/MD are delivered through the bearer /content range read with byte-proven MIME; documents and models never get playback grants. Kind Robots #7698 merged as 61554cd (TypeScript, Contract verifiers, verify, Changed-file Prettier, GitGuardian green; local vue-tsc 0 errors, 1091 templates compile, verifySerendipityMediaReader.mjs passes). Collapsible private media stage on /serendipity, outside the panels: music/video via Holodeck playback grants (HEAD-probed cookie, 4-minute renew, revoke on close; bearer range-read local copy up to 96 MiB when the grant cookie is cross-site), optional compatible audio / converted MP4 on explicit request; images with slideshow; PDF in the browser viewer; CBZ page by page and EPUB chapter by chapter from range-read ZIP members, EPUB in a sandbox="" frame with default-src none; text/Markdown as text. Queue from results, next/previous, shuffle, mute, volume, ducking while companion speaks or mic hears speech; typed and wake-word commands (play music X, read comic X, show photos X, open movie X, pause, resume, next, previous, shuffle, mute, stop media), play only on exactly one match. Account/role/maturity change, page exit and renewal failure stop playback. No schema change. Remaining: browser/device fixture tests (phone/tablet/desktop) and access-revocation/account-change tests in a real browser, CBR (needs a RAR decoder), sharing (not built), live Ferngrotto TLS origin and Alexandria folders untested.'
