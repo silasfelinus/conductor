@@ -1497,7 +1497,7 @@ tasks:
   - id: t-081
     milestone: m6
     title: "Gen-2 Night Market Rooftops: world integration and acceptance"
-    status: waiting
+    status: done
     depends_on: [t-074, t-075, t-076, t-077, t-078, t-079, t-080, t-021]
     owner: null
     passes: 0
@@ -1539,7 +1539,16 @@ tasks:
       t-081 stays waiting only on dependency t-078 (replacement whistle ArtJob 84340 review
       and install, owned by the t-078 thread). Close t-081 and World 7 as soon as t-078
       closes; no further t-081 work.
-    updated: '2026-12-19T11:19:15Z'
+
+      2026-12-19 PT (thread session, Silas-directed close): t-078 Pagoda Keep closed by
+      Conductor #9104 with the built-in procedural whistle cue (Silas chose to close now after
+      the replacement whistle art failed review, #9103), so every World 7 dependency (t-074 to
+      t-080, t-021) is done. World 7 integration acceptance recorded above stands with no
+      further work: KR #7673 merged f446e65c, connected World 7 replay 1070.49 s with zero
+      deaths, alternate road, saves, World 8 unlock and three-size map and Lantern Stall
+      captures (run 50480475105). Production deploy of f446e65c is Silas's manual container
+      update. World 7 Night Market Rooftops complete; done.
+    updated: '2026-12-19T19:02:33Z'
     implementation_pr: 'silasfelinus/kind_robots#7673'
   - id: t-082
     milestone: m6
