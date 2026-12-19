@@ -55,7 +55,7 @@ milestones:
   - id: m7
     title: "CLOSEOUT — remeasure against the baseline"
     weight: 4
-    status: not-started
+    status: done
 tasks:
   - id: t-001
     milestone: m0
@@ -107,12 +107,13 @@ tasks:
   - id: t-004
     milestone: m1
     title: "One sound store and one game settings persistence path for the remaining games"
-    status: ready
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-002]
     note: >-
+      CLOSED 2026-12-19 as audited, nothing mechanical left (owner direction, Silas 2026-12-19).
       FINDING 2026-12-19: the remaining hand-written sound stores (tarot, rulerHooked and the like)
       and their settings persistence are small and differ per game; the exact-duplicate scan shows
       little left to fold here beyond what PR #7643 took. Expect tens of lines, not hundreds.
@@ -184,12 +185,13 @@ tasks:
   - id: t-007
     milestone: m3
     title: "Shared game UI: settings panels, pause/help chrome and scrapbook/collection displays"
-    status: ready
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-004]
     note: >-
+      CLOSED 2026-12-19 as audited, nothing mechanical left (owner direction, Silas 2026-12-19).
       FINDING 2026-12-19: the settings panels are small and distinct; narrative-ingredient-picker and
       multi-picker share about 110 lines but look different on purpose, so merging them risks the
       per-game look the project rules protect. No mechanical fold found beyond PR #7641.
@@ -226,12 +228,13 @@ tasks:
   - id: t-009
     milestone: m5
     title: "Board and arcade games on shared turn, selection, match-lifecycle, pause, score and restart helpers"
-    status: ready
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      CLOSED 2026-12-19 as audited, nothing mechanical left (owner direction, Silas 2026-12-19).
       FINDING 2026-12-19: exact duplication across board and arcade games is thin; a min-50-token
       clone scan of the game areas finds about 18,000 duplicated lines spread over 1,429 small
       clones, with no large shared block left after the screenfx and ComfyUI work. The 3,000-line
@@ -310,12 +313,28 @@ tasks:
   - id: t-012
     milestone: m7
     title: "Remeasure against the baseline and report the Essentialize result"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004, t-005, t-006, t-007, t-008, t-009, t-010, t-011]
     note: >-
+      CLOSEOUT 2026-12-19 (run on owner direction, Silas 2026-12-19) at Kind Robots main 32582e1d
+      against baseline 792cc0bd. Net lines eliminated by Essentialize PRs: 22,292 against the 15,000
+      ambition; 7,975 of that is consolidation of live plumbing and 14,317 is dead code, finished
+      scripts and small helpers, so the figure is passed mainly by deletion of unused code. By
+      milestone against target: m1 audio 516 of 1,000; m2 persistence 426 of 2,000; m3 shared UI
+      4,033 of 3,000; m4 narrative 723 of 4,000; m5 board and arcade 0 of 3,000; m6 tests, routes
+      and dead code 16,594 of 2,000. Line counts (other work also landed on main in the window):
+      production 1,633,113 to 1,627,468; scripts 60,323 to 51,701 (301 to 254 files); tests 25,565
+      to 25,761; config 1,219 unchanged. Areas: utils 901,971 to 900,919, components 334,763 to
+      332,899, server 184,685 to 182,770, stores 147,347 to 146,472, pages 59,844 to 59,898. Exact
+      clones (min 70 tokens): 968 to 698; duplicated lines 20,515 to 11,854 (1.77% to 1.04%).
+      ROOM LEFT, not scheduled: t-003 remaining sound engines; t-005 per-game account-save folds
+      (need per-game decisions and stored-save proof); t-006 about 22 screen effects at roughly 50
+      lines each; t-008 memory-dungeon collision stores, 120 to 200 lines, touches save format;
+      t-011 about 450 script-helper lines and the Stripe getter (human-reviewed change). These stay
+      open as ready; no new tasks were added.
       INTERIM REMEASURE 2026-12-19 at Kind Robots main 6b8463ed (before PR #7658), baseline method:
       production code 1,633,113 to 1,626,142 lines; scripts 60,323 to 51,967 (301 to 251 files);
       tests 25,565 to 25,622; config unchanged at 1,219. By area: utils 901,971 to 900,611,
