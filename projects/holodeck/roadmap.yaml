@@ -1296,8 +1296,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: claimed
-    updated: '2026-12-19T22:54:55.236Z'
+    status: review
+    updated: '2026-12-19T22:58:10.514Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1331,6 +1331,8 @@ tasks:
       Holodeck worker/holodeck-t069-body-preview-3bc81f72 at 1d51d0787a6e4523e4c1d4b36be374e92b154a89 adds low-complexity non-colliding remote torso from interpolated head pose, upright yaw with vertical-look guard, shared sanitized outfit color and teardown. Four-file scoped compare verified; three pure regression tests added, CI pending. Partial t-069: real approved wardrobe/body rigs, style preferences and editor presentation remain. No production mutation or deployment.
 
       Holodeck PR #158 merged 0991923cb5059aaef25e32122d4baaefe94ca201 after all three latest-head checks passed at 1d51d0787a6e4523e4c1d4b36be374e92b154a89. Procedural torso fallback landed. Partial t-069: approved rigs, wardrobe and style preferences remain. No deployment.
+
+      worker/holodeck-t069-wardrobe-320edf at e93d51ef0986a64f66d3b752dc8b517e5381e941 exposes private avatar preview, four palettes or custom colors, explicit account versus browser save and creator tablet Looks controls. The existing authenticated Kind Robots avatar endpoint still owns account revisions and room presence; no model import, data migration, production mutations or deployment. Unit tests, typecheck and build passed; browser checks pending. Return ready after merge for authorized model/rig wardrobe and physical playtest.
     owner: worker
     claimed_by: holodeck-t069-wardrobe-320edf
     claimed_at: '2026-12-19T22:54:55.236Z'
