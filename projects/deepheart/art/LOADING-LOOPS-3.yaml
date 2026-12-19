@@ -1,0 +1,95 @@
+# Deepheart loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: deepheart-loading-loops-3
+project_slug: deepheart
+designer: Deepheart loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, face distortion, extra limbs, flicker, text, letters,
+    watermark, logo, blurry, human hands, gore, photorealistic, 3d render
+subjects:
+- key: deepheart-loading-mimic-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The mimic wakes'
+  size: 640x640
+  seed: 98391
+  source_image_id: 290467
+  last_image_id: 290565
+  duration: 2
+  prompt_prose: The shut treasure chest twitches, its lock rattles, then the lid yawns open into a jagged-toothed mouth,
+    a long purple tongue unrolls over the gold coins and two little yellow eyes blink open under the lid. Candle flames
+    flicker in the niches. The camera does not move. Hand-inked fantasy animation.
+- key: deepheart-loading-mimic-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The mimic wakes'
+  size: 640x640
+  seed: 99391
+  source_image_id: 290565
+  last_image_id: 290467
+  duration: 2
+  prompt_prose: The mimic's yellow eyes squint shut, its purple tongue rolls back inside, the toothy lid clamps down and
+    the chest settles still on the flagstones, an ordinary chest once more. Candle flames flicker in the niches. The camera
+    does not move. Hand-inked fantasy animation.
+- key: deepheart-loading-drowned-tide-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The Drowned Halls fill'
+  size: 640x640
+  seed: 98392
+  source_image_id: 290468
+  last_image_id: 290566
+  duration: 2
+  prompt_prose: Water wells up between the marble floor stones, spreads into a sheet and rises steadily up the columns and
+    the throne's dais until it covers the seat, the crown glimmering beneath, as the floor candles lift and float on the
+    surface. The camera does not move. Hand-inked fantasy animation.
+- key: deepheart-loading-drowned-tide-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The Drowned Halls fill'
+  size: 640x640
+  seed: 99392
+  source_image_id: 290566
+  last_image_id: 290468
+  duration: 2
+  prompt_prose: The sea-green water drains down and away between the floor stones, the floating candles settle back onto
+    the wet marble, and the throne's seat and the pearl crown rise dripping into the air again. The camera does not move.
+    Hand-inked fantasy animation.
+- key: deepheart-loading-living-heart-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The living heart beats'
+  size: 640x640
+  seed: 98393
+  source_image_id: 290469
+  last_image_id: 290567
+  duration: 2
+  prompt_prose: 'The dim crystal gives one great slow beat: its grey crust cracks away, light swells up inside it to blazing
+    crimson and gold, and glowing veins race outward through the basalt walls as sparks lift off the magma. The camera does
+    not move. Hand-inked fantasy animation.'
+- key: deepheart-loading-living-heart-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The living heart beats'
+  size: 640x640
+  seed: 99393
+  source_image_id: 290567
+  last_image_id: 290469
+  duration: 2
+  prompt_prose: The blazing crystal's light ebbs, the glowing veins in the basalt fade back toward it, a grey crust creeps
+    across its facets and it settles back to a dim ember red, waiting for its next beat. The camera does not move. Hand-inked
+    fantasy animation.

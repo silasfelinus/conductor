@@ -1,0 +1,95 @@
+# Space Couch loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: game-of-captains-loading-loops-3
+project_slug: game-of-captains
+designer: Space Couch loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, face distortion, extra limbs, flicker, text, letters,
+    watermark, logo, blurry, conventional spaceship, cockpit, ship hull, photorealistic, 3d render
+subjects:
+- key: game-of-captains-loading-pocket-room-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The pocket room unfolds'
+  size: 640x640
+  seed: 98381
+  source_image_id: 290473
+  last_image_id: 290571
+  duration: 2
+  prompt_prose: Brass panels fold up out of thin air behind the couch's backrest like a pop-up book, walls swing into place,
+    two lamps flick on, a rug unrolls and a round map table rises with a blue star chart spinning open above it. The couch
+    stays still in front. The camera does not move. Painted comic space opera animation.
+- key: game-of-captains-loading-pocket-room-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The pocket room unfolds'
+  size: 640x640
+  seed: 99381
+  source_image_id: 290571
+  last_image_id: 290473
+  duration: 2
+  prompt_prose: The blue star chart folds shut, the map table sinks, the rug rolls up, the lamps click off and the brass
+    walls fold flat and vanish behind the couch's backrest, leaving the couch alone in its bubble. The camera does not move.
+    Painted comic space opera animation.
+- key: game-of-captains-loading-under-cushion-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Lost under the cushion'
+  size: 640x640
+  seed: 98382
+  source_image_id: 290474
+  last_image_id: 290572
+  duration: 2
+  prompt_prose: The middle cushion lifts and tips up on its back edge, and from the gap beneath a tiny spiral galaxy swirls
+    open, glowing gold and violet, while a lost coin, a sock, a remote, a wrench and an earring drift up and begin to orbit
+    it. The camera does not move. Painted comic space opera animation.
+- key: game-of-captains-loading-under-cushion-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Lost under the cushion'
+  size: 640x640
+  seed: 99382
+  source_image_id: 290572
+  last_image_id: 290474
+  duration: 2
+  prompt_prose: The coin, sock, remote, wrench and earring spiral down into the tiny galaxy, the galaxy winds itself small
+    and dim in the gap, and the middle cushion drops back down into place with a soft plump. The camera does not move. Painted
+    comic space opera animation.
+- key: game-of-captains-loading-fluke-recline-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Captain Fluke reclines'
+  size: 640x640
+  seed: 98383
+  source_image_id: 290475
+  last_image_id: 290573
+  duration: 2
+  prompt_prose: Captain Fluke drops his wrong-way salute, pulls a lever under the armrest, and the couch reclines with a
+    lurch, the backrest tipping far back and the footrest flipping up as he settles back with his hands behind his head
+    and a blissful smile. The camera does not move. Painted comic space opera animation.
+- key: game-of-captains-loading-fluke-recline-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Captain Fluke reclines'
+  size: 640x640
+  seed: 99383
+  source_image_id: 290573
+  last_image_id: 290475
+  duration: 2
+  prompt_prose: The footrest folds down and the backrest swings upright, sitting Captain Fluke bolt upright again; he opens
+    his eyes, straightens his teal coat and snaps a stiff salute toward the wrong side. The camera does not move. Painted
+    comic space opera animation.
