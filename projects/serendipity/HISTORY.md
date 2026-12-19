@@ -222,3 +222,19 @@ Roadmap-only branch worker/serendipity-t056-roadmap-audit-bf3a92c8 at d4e90b99a7
 
 Conductor #8950 merged at 3baba47172ebec708cf222142cf71d88ff64ed96; all latest-head checks completed green. Verified scoped roadmap acceptance and dependency updates for shared Chat Friend/Serendipity stack. Audit complete; runtime tasks remain independent.
 <!-- note:end t-056 -->
+
+## t-038 — Implement server-side GitHub repository and CI adapter
+
+<!-- note:begin t-038 -->
+Discover existing GitHub integration, use least-privilege server-held app/token and explicit repository allowlist configurable by owner; paginate PRs/issues, distinguish draft/conflict/pending/failed/ready/unknown with actual latest-head required checks, reviews and protections. Rate-limit, cache and surface freshness; no browser credentials.
+
+Initial read-only GitHub adapter on Kind Robots worker/serendipity-t038-github-read-c9b4f612 at defb38afc822ec20edd462bd0ddcdc9dbd360573. Admin-only server endpoint, explicit environment allowlist, existing server credential, bounded list and current-head check reads with cache and rate-limit cooldown, conservative fixture-backed readiness. Live protection and review evidence deliberately unknown; no merge actions or credential changes. Partial scope; return to ready after merge.
+
+Kind Robots #7496 merged at 82d669de982a9aa0550e8cbb59aa25cfd56a885c; verified latest head 0615b72205d3474c174c2baf427fedc8aaa1613c all required checks green and prune successful. Initial read-only adapter landed; authoritative protection and review evidence remain. Return to ready.
+
+Kind Robots worker/serendipity-t038-check-evidence-d378a1 at 3b4cc954e571491bad77f2052606ffd31eb762e9 adds individual commit-status contexts, exact-head check normalization, completeness checks against counts and pagination, rejects duplicate status contexts and foreign heads, adds PR author/created/base and observed mergeability metadata. Protection and review remain explicitly unverified; no merge action enabled. Three-file scoped diff and regression assertions added; CI pending. Return ready after merge.
+
+Kind Robots #7593 merged at c1b3178498a5b276374158bc0a44f53e7df2e4d6 after reviewer verification of latest head 477c38367bad1dca36a403b93ae61d4d0e2a4a4a (TypeScript, Contract verifiers, verify and all other checks green). Exact-head check/status normalization and completeness evidence landed. Authoritative branch-protection and review evidence remain unverified; partial scope, return to ready.
+
+Kind Robots #7679 merged at 99834a8e22d90ecb5015605f061862f808813375 after latest head 908f1798269afcaae806e8e4a01435191969340d passed TypeScript, Contract verifiers, verify, Changed-file Prettier and GitGuardian (autofix commit only). Completes the remaining scope: pull detail now reads base-branch rulesets and classic protection (required checks by name and app id, required approvals, stale dismissal, strict, merge queue, linear history) and latest per-reviewer review state; readiness is ready only on complete evidence and stays unknown when protection cannot be verified. Issue rows carry labels, assignees and comments, and ?issue=N reads one issue for t-041. Read-only, existing server GITHUB_TOKEN and SERENDIPITY_GITHUB_REPOSITORIES allowlist, no schema change. Live check against kind_robots #7676 read ready under the Main ruleset. Full scope done; unblocks t-039, t-040, t-041.
+<!-- note:end t-038 -->

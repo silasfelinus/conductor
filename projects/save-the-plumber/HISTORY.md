@@ -2401,3 +2401,94 @@ This session could not open the artifact PNGs because its network blocks the art
 storage host, so the capture images themselves were not viewed here. All authored beats,
 art and device evidence accounted for; done.
 <!-- note:end t-076 -->
+
+## t-078 — Gen-2 7-f: Pagoda Keep
+
+<!-- note:begin t-078 -->
+Canonical beat sheet: GEN2-WORLDS.md 7-f; new authored course, not a reused placeholder. 7-f Pagoda Keep (fortress, new, 5 min). Tiered floors with kettle steam vents. Mid: the third tier. Sub: a bell loft. Secret: the Gear is on the eaves outside. Wildwater, "Steeping": the keep fills with rising tea and floating cups become boats. Mid-boss Sir Steepwell: he whistles before he lunges, and she strikes when the steam stops. In phase two he boils over the floor. Test: steam-timed tiers. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
+
+KR df464895 authors a standalone five-tier Pagoda Keep approach with staggered steam vents, third-tier checkpoint, eaves Gear and a real-input route test registered in Maker CI. Temporary custom fixture finish intentionally not wired into campaign; Sir Steepwell, bell loft, Steeping/Pearl, final Test, full pacing, art and devices remain. Partial only, return ready after green merge.
+
+KR #7460 merged 6de3987c75527df6b5925887aa714270c1354e46; latest head 41201865a223d06d63450d63ddec86e8fb7c250e all 16 checks completed green or skipped. Approach tiers and eaves Gear delivered. Sir Steepwell, bell loft, Steeping/Pearl, final Test, connected pacing, art and device remain. Partial only.
+
+KR f2f656bb extends the tested Pagoda approach with a separate Sir Steepwell encounter fixture, named taunts, audible whistle before lunge, phase-two boiling vents, clear strike window and localized input regression. Uses existing dive/recovery/stomp boss machinery; no map registration yet because bell loft, Steeping, post-boss Test, connected victory/timing and original art/device acceptance remain. Maker CI required; partial only.
+
+KR #7475 merged 296f3421; latest head da81cd43 all 18 checks completed green or skipped. Sir Steepwell arena, whistle lunge, boiling floor and phase tests delivered. Remaining bell loft, Steeping/Pearl, post-boss Test, campaign registration, connected victory/timing and art/device acceptance. Partial only.
+
+KR #7489 merged 2af65940 (head 0f848387; all 16 latest-head checks success/skipped incl.
+maker-contract). Adds the bell loft Sub: rope ladder (col 181) from the fifth tier into
+a roofed loft (row 7, cols 179-188) holding a heart before Sir Steepwell and three
+tokens; its open right end drops back onto the tier. Real-input witness grabs the rope,
+climbs, takes heart and tokens and drops back with 0 deaths; approach clear 29.2 s.
+Remaining: Steeping Wildwater/Pearl, post-boss steam Test, campaign registration,
+connected victory/timing, art/device acceptance. Partial; back to ready.
+
+2026-12-16 PT (scheduled Conductor agent session 20261216T1745Z-t078-steeping-int3ju):
+kind_robots#7490 (branch claude/youthful-faraday-int3ju, head 5f244877, squash auto-merge)
+merged 2026-12-16T18:02:15Z as 673efd4d. All latest-head checks completed success or
+skipped, including maker-contract, TypeScript and contract shards 1-4. It adds the Steeping
+Wildwater and Pearl: a Wild Tap on the third tier past its kettle (102,17) fills the bay at
+cols 104-118 with rising tea (new WildwaterDef.steeping, 240 ticks, tier floor to row 5).
+Two floating cups (platform kind 'cup', cols 105/112) ride the surface as boats, and the
+Pearl sits over the far cup at (113,4). The tea drains on the Pearl or a death.
+Real-input witnesses for heroines 0 and 3: tap, board, ride twelve rows, hop cups, Pearl in
+5.82 s, drop back to the tier, 0 deaths. Approach clear is unchanged at 29.2 s. Remaining:
+post-boss steam Test, campaign registration, connected victory/timing, original art and
+device acceptance. Partial; back to ready.
+
+2026-12-16 PT (scheduled Conductor agent session 20261216T1945Z-t078-steamtest-pm3u):
+kind_robots#7492 (branch claude/youthful-faraday-pm3uox, head dc50efcb) squash auto-merged
+2026-12-16T20:07:29Z as 56361297; all 17 latest-head checks success or skipped, including
+maker-contract, TypeScript and contract shards 1-4. It adds the post-boss Test, "steam-timed tiers". On 7-f, Sir Steepwell's defeat now
+opens the arena's east wall (openSteepwellWall, steepwellOpen frees the arena camera) instead
+of clearing the stage. PAGODA_STEAM_TEST has four rising tiers (floors 13/12/11/10, cols
+244-291), each with a kettle vent on the tread. The top tier pairs vents 278/282, whose
+shared 92-tick quiet spell is the only way across. Then the goal is at col 288.
+Real-input witnesses for heroines 0 and 3: beat Sir Steepwell from the arena gate in
+14.75 s (dodge each whistle lunge, stomp in the recover window), wall opens, cross all four
+tiers in their quiet spells and clear in 11.37 s, 0 deaths. A negative witness shows that
+walking into the steaming top pair costs a heart. Approach (29.2 s) and Steeping Pearl
+(5.82 s) are unchanged. Remaining: campaign registration, connected approach-boss-Test
+victory and timing, original art and device acceptance. Partial; back to ready.
+
+KR 7d342fa4 connects Pagoda Keep as the playable fortress at 7-f, registers Gear and Pearl, constrains the encounter camera and boss bounds, and adds a connected controller-input map-to-map test for two heroines. CI not run locally; Maker and TypeScript CI required. Partial scope: pacing expansion, original art and device acceptance remain. Return ready after green merge.
+
+Kind Robots #7520 merged 68d004c78e66d31807199596adbe93994fc7a93f from exact head 7d7a18d8a9a44456f1704b2cff2699280bf7fba8. All 17 checks completed success or skipped, including maker-contract, TypeScript, Chromium and contract shards. Campaign registration, connected replay and next-node unlock delivered. Partial: pacing expansion, original art and device acceptance remain. Return ready.
+
+KR c8a410f1 expands the five Pagoda approach tiers from 200 to 560 columns with 15 additional timed kettle crossings and 10 three-tile rooftop gaps. Remaps existing eaves, bell loft, tea bay and boss/Test coordinates; preserves mechanics. Both connected and isolated input witnesses exercise annex crossings and assert no damage/deaths. Scoped two-file diff; connector-only, CI timing and route verification pending. Partial; return ready after green merge for timing adjustment if needed, original art and device acceptance.
+
+KR #7539 merged 8e3d4754fee7bd0bf2cde39a39c0e3900ea36160 from exact head c29b23f4a89227c29f8bb5203f321519524baa8d after all 15 check runs completed success or skipped. Maker log confirms 99.2 s approach and both connected heroine clears at 127.38 s, zero deaths, including Sir Steepwell and steam Test. Medium-course pacing now measured; original art and device acceptance remain. Partial, return ready.
+
+Conductor da3ad5bd adds a credential-free public-only exact-ID evidence retrieval workflow for all 19 unreviewed World 7 frames, including six Pagoda Keep images. Original image PNGs and contact sheets returned as short-retention Actions artifacts. No creative verdict or production mutation until the pixels are actually inspected.
+
+Acceptance reconciliation: Conductor #9029 merged; actual 19-frame World 7 review retained 15 and requested four replacements, including two Pagoda corrections. KR #7539 already merged with recorded 127.38s connected clear. Pagoda runtime art integration, replacement review, non-overwriting delivery and installed three-width captures remain; partial, return ready. No gameplay or production acceptance inferred.
+
+Conductor branch worker/save-the-plumber-t078-art-review-cc3b, commit b89aa6dd3cd0cc710ccc4ce0a579b904ca9326e3: inspected exact live public replacements, KEEP tiers 290417, REJECT whistle 290418 against 290364 idle (shield swaps sides, style and stance change). Ledger requests one masked source-preserving steam edit from 290364 using Kontext. No job receipt claimed. Partial: runtime integration, render review, guarded delivery and installed device verification remain. Return ready after green merge.
+
+Conductor PR #9080 merged after fixed art preflight and all three exact-head workflows succeeded. Skyline accepted; source-preserving masked whistle edit queued by merged ledger, job/render not yet verified. Five accepted originals remain to wire and deliver; validate whistle replacement before closing and keep procedural whistle cue.
+
+Integrate five reviewed Pagoda originals without changing steam, boss, loft, or cup mechanics. Keep procedural whistle and existing cues; guarded delivery and live device review remain separate.
+
+Kind Robots branch worker/save-the-plumber-t078-runtime-93d1 head efcb6d990ffefaa9da2fcedd4f8dd65599e68e20 pins five exact reviewed Pagoda keepers and uses skyline, loft interior, vent, cup deck and Steepwell idle in visual-only render paths. Code-owned rim, steam phases, cues, boss and gameplay untouched; procedural whistle cue until matching render arrives. Existing fetch and installed audit scripts accept pagoda batch. TS syntax parse and MJS check pass, pure registry verified exact five pairs and rejects unknown whistle/duplicates. CI, production installation and live screenshots pending. Partial, return ready.
+
+Kind Robots #7666 merged as 2d3f179747a4051820d69a3bfecaa6311495a488. All five reviewed originals now wired; exact-head four workflows green. Remaining replacement whistle render, guarded delivery and installed device verification. Partial.
+
+2026-12-19 PT: Conductor #9093 merged 40ea3810 (pins the eight earlier Pagoda subjects to krea2; the kontext lane had made every auto-art-generate run since #9080 fail on pagoda-keep-tiers and kept the whistle edit unsubmitted). Masked whistle edit pagoda-sir-steepwell-whistle-r3 submitted as ArtJob 84340, RUNNING at last ledger refresh. KR #7672 merged 64c94718 (pagoda batch in the existing World 7 cabinet workflow, now its default). Main run 50477547818 all steps success: five exact originals 290417/290361/290362/290363/290364 fetched, delivered non-overwriting and served with matching sha256; all five drawn in the cabinet from installed bytes at 390x844, 768x1024 and 1440x900, no console errors; captures in artifact plumber-pagoda-cabinet. Served images visually checked live. Remaining: review ArtJob 84340 against idle 290364, and if KEEP wire it as the whistle tell and deliver it with the same workflow; procedural whistle cue stays until then. Partial; return ready.
+
+2026-12-19 PT (thread session, Silas-directed close, his words: "Close now"): masked whistle
+edit ArtJob 84340 / ArtImage 290561 rendered and was reviewed REJECT (Conductor #9103: hard
+mask seam on the steam puff, white matte frame), so it was not installed. Silas chose to close
+with the five installed originals and the existing procedural whistle cue instead of a retry.
+Install evidence stands from KR #7672 and main run 50477547818 (five originals delivered,
+served sha256 matching, drawn at 390x844, 768x1024 and 1440x900). Connected replay 127.38 s,
+0 deaths (#7539). Done.
+<!-- note:end t-078 -->
+
+## t-081 — Gen-2 Night Market Rooftops: world integration and acceptance
+
+<!-- note:begin t-081 -->
+Verify every Night Market Rooftops course task and the full connected map; finish hub nodes 7-s Lantern Stall, rewards and post-boss NPC behavior; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel. Verify normal route without secret/chapel dependency, all alternate exits, mid-boss and castle outcome, next-world warp, interlude and world-completion recognition. Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
+2026-12-19 PT (thread session, Silas-directed World 7 acceptance): KR #7673 squash- merged f446e65c from head 39addd10 after all latest-head checks succeeded (TypeScript, Contract verifiers, Changed-file Prettier, verify). It finishes the 7-s Lantern Stall (barter the next tool-roll item or pay tokens; Bellows vial, Sailwing vial, Spare Heart; the repaired Umbrella Dragon keeps the stall with its own lines after 7-castle) and fixes two demonstrated World 7 regressions found by the connected pass: Laundry Line Leap (7-laundry) was missing from the Gear and Wildwater course lists, so its Gear and Pearl were dropped on save; and after the Bazaar refusal secret, Up from 7-3 chose the sky-5 warp and no direction reached 7-h, so the 7-3 to sky-5 warp now leaves downward with the sky-5 heading unchanged. Acceptance used the accepted per-course input drivers removed in KR #7616, restored only in an unmerged scratch run (no new permanent test infrastructure): all seven per-course witnesses still pass on main; scratch CI run 50480475105 (draft KR #7674, closed unmerged) recorded the connected saved World 7 adventure from the trailhead with real input and a reload after every course: 7-1 79.22 s, 7-2 169.33 s, 7-3 174.50 s, 7-h 167.67 s, 7-f 142.42 s, 7-4 111.37 s, 7-castle 225.98 s, total 1070.49 s (17m 50s), zero deaths, identical on a second run, WORLD 7 CLEAR! interlude, World 8 trailhead and 8-1 open, cloud save valid. Alternate road: stall purchase and barter persist across reload, Bazaar refusal earns the secret and opens sky-5 without completing 7-3, every World 7 path walkable both ways when fully unlocked, Umbrella Dragon hosts after the castle. All seven World 7 Gears and Pearls round-trip through the save; completion 7/7 courses, 7 Gears, 1/1 secret. Same run captured the real cabinet at 390x844, 768x1024 and 1440x900: World 7 map after the secret and after the castle, Lantern Stall before (Lantern Keeper) and after (DRAGON line) the castle, canvas inside the viewport, zero page errors; artifact 17306364041 (images not viewed in this session; artifact host blocked). Per-course installed-art three-width receipts: 7-1 artifact plumber-neon-tiles-cabinet, 7-2 run 50144955522, 7-3 run 50475735209, 7-h run 50166833179, 7-f run 50477547818, 7-4 run 50182090738, 7-castle run 50186070828. World 7 map plate and motion loop ship in public/save-the-plumber/maps/world-7.*. Production deploy of f446e65c is Silas's manual container update. Integration acceptance complete; t-081 stays waiting only on dependency t-078 (replacement whistle ArtJob 84340 review and install, owned by the t-078 thread). Close t-081 and World 7 as soon as t-078 closes; no further t-081 work.
+2026-12-19 PT (thread session, Silas-directed close): t-078 Pagoda Keep closed by Conductor #9104 with the built-in procedural whistle cue (Silas chose to close now after the replacement whistle art failed review, #9103), so every World 7 dependency (t-074 to t-080, t-021) is done. World 7 integration acceptance recorded above stands with no further work: KR #7673 merged f446e65c, connected World 7 replay 1070.49 s with zero deaths, alternate road, saves, World 8 unlock and three-size map and Lantern Stall captures (run 50480475105). Production deploy of f446e65c is Silas's manual container update. World 7 Night Market Rooftops complete; done.
+<!-- note:end t-081 -->
