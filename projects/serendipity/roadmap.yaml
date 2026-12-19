@@ -909,7 +909,7 @@ tasks:
 - id: t-046
   milestone: m14
   title: "Implement audited global override and preset contract"
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   depends_on: []
@@ -919,11 +919,13 @@ tasks:
     Kind Robots worker/serendipity-t046-override-4b21f9 at 3684ee1e9d35d856a7057595cabe8df3e4ecd28d implements a simulation-only typed global override contract: owner-admin check, bounded explicit audience and message, 1–60 minute expiry, reduce-only audio/motion settings, explicit confirmation and revision comparison, simulated audit receipt, restoration preserving personal preferences. Regression assertions wired into Command Center contract. No live endpoint, broadcast or persistence; CI pending. Real server authorization, persistence, preset editor and client propagation remain. Return ready after merge.
 
     Kind Robots #7597 merged 031fa4463fd9c30f5396e25ca0027c07d2bc605b at 8a92ab18cb62e2d04b81818d97514e3582831f48; all 10 applicable checks passed, autofix skipped. Simulation contract landed; real server authorization, persistence and client propagation remain. Return ready.
+
+    Kind Robots #7684 (worker/serendipity-t046-global-overrides-c7d2, head f4cb9923d369) replaces the simulation removed by Essentialize #7654 with a persisted contract: typed reduce-only registry (reduceMotion, muteAudio, pauseScreenEffects), owner-authored presets with revision compare-and-swap, single-row effective override (GlobalOverrideState) applied and restored by the owner admin only with explicit confirmation, expected revision and serializable transaction, append-only GlobalOverrideAudit receipts, 1-60 minute lazy expiry, active-sessions versus site-wide audience, public GET /api/serendipity/overrides/active for client propagation, and personal settings combined via effectiveSettings without being written. Store stores/globalOverrideStore.ts and read-only God Button habitat status. Additive migration 20261219190000_serendipity_global_overrides. Typecheck and local fixture behaviour checks passed; routes not exercised against a database; no override applied anywhere. t-047 builds controls and propagation on the store; t-051 reuses requireOverrideOwner/commitOverride.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Registry and preview/expiry/restoration tests are
     independent of installed device commissioning. Keep all broadcast and mutation
     trials simulated; live activation remains gated.
-  updated: '2026-12-19T19:01:48Z'
+  updated: '2026-12-19T19:55:00Z'
   owner: worker
   claimed_by: 20261219T1915Z-serendipity-t046-overrides-c7d2
   claimed_at: '2026-12-19T19:01:48Z'
