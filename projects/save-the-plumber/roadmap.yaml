@@ -1691,7 +1691,9 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '''2026-12-11T12:30:00Z'''
+
+      2026-12-19 PT (t-089 art pass): KR #7680 (58b9966c) adds the lamplight cabinet batch and a review_only dispatch that logs JPEG previews of the exact originals; KR #7693 (da983242) logs previews of every cabinet capture. Review-only run 50536681220 drew 82098/288396 gantry, 82099/288397 culvert and 82100/288398 flume in sky-1 at 390x844, 768x1024 and 1440x900. Gantry KEEP; culvert KEEP once repeated every 128 px (KR #7697, c17d14f7; at 16 px it read as static); flume REJECT (foreground plank bridges and ledges at the play line read as walkable). Install run 50538476272 on c17d14f7: both keepers written non-overwriting, served sha256 bd84202d (gantry) and 198f3d27 (culvert), both drawn from installed bytes at all three widths, no console errors. sky-1 has no stage plate, so without the flume it draws the code gradient sky. Retry lamplight-flume-r2 (empty lower third) queued in LAMPLIGHT-RAPIDS.yaml. Remaining: review, install and capture the flume retry, then close. Partial; stays ready.
+    updated: '2026-12-19T21:05:00Z'
   - id: t-090
     milestone: m6
     title: "Gen-2 sky-2: Orchard Updraft"
