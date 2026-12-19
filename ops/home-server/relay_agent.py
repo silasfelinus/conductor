@@ -836,14 +836,35 @@ def _combo_candidates(definition):
     return choices
 
 
+_CHECKPOINT_INVENTORY_WAIT_SECONDS = 10.0
+
+
 def checkpoint_inventory_for_claim():
-    """Advertise cached filename evidence without blocking the claim loop.
+    """Advertise cached filename evidence without stalling the claim loop.
 
     Do not refresh a stale snapshot's timestamp just because a poll succeeded.
     Reuse the existing object_info fetch and allow only one async refresh.
+
+    A stale snapshot gets one short, bounded wait for that refresh. The relay
+    polls only between jobs, and any job longer than the 15-minute snapshot
+    window leaves the cache stale at the next poll. Returning None there, and
+    again after every long job, meant work that needs this evidence (Dream
+    Studio sheet and reference views) was never offered while long jobs ran.
+    ComfyUI is idle at claim time, so the refresh normally lands in a second.
     """
-    if not _object_info_lock.acquire(blocking=False):
+    inventory, refresh = _cached_checkpoint_inventory()
+    if inventory is not None or refresh is None:
+        return inventory
+    refresh.join(_CHECKPOINT_INVENTORY_WAIT_SECONDS)
+    if refresh.is_alive():
         return None
+    return _cached_checkpoint_inventory(start_refresh=False)[0]
+
+
+def _cached_checkpoint_inventory(start_refresh=True):
+    """Return (inventory, refresh thread started or already running, if any)."""
+    if not _object_info_lock.acquire(blocking=False):
+        return None, None
     try:
         sampled_at = _object_info_cache["at"]
         info = _object_info_cache["data"]
@@ -859,17 +880,18 @@ def checkpoint_inventory_for_claim():
                 required = inputs.get("required")
                 if isinstance(required, dict):
                     names = _combo_candidates(required.get("ckpt_name"))
-                    return checkpoint_inventory(names, sampled_at, now)
-        return None
+                    return checkpoint_inventory(names, sampled_at, now), None
+        return None, None
 
     thread = _checkpoint_inventory_refresh["thread"]
-    if (
-        (thread is None or not thread.is_alive())
-        and now - _checkpoint_inventory_refresh["requested_at"] >= 60
-    ):
+    if thread is not None and thread.is_alive():
+        return None, thread
+    if start_refresh and now - _checkpoint_inventory_refresh["requested_at"] >= 60:
         _checkpoint_inventory_refresh["requested_at"] = now
-        _checkpoint_inventory_refresh["thread"] = warm_object_info_async()
-    return None
+        thread = warm_object_info_async()
+        _checkpoint_inventory_refresh["thread"] = thread
+        return None, thread
+    return None, None
 
 
 def _resolve_against_candidates(value, candidates):
