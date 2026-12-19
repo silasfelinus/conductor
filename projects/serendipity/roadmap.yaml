@@ -334,7 +334,7 @@ tasks:
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
   status: ready
-  updated: '2026-12-16T02:54:50.985Z'
+  updated: '2026-12-19T19:40:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -398,6 +398,8 @@ tasks:
     Accepted chat receipt recovery on kind_robots worker/serendipity-t025-receipt-resume-4f7d at 9b595d9fa3765d3b2755c617edb95b4568f7c57f. Preserve confirmed job ID, account, mode and model in the current private session after timeout, network interruption or explicit stop-following; Resume reply uses the existing GET receipt, never another enqueue. Lock new turn and mode switching until terminal outcome; no transcript persisted or historical automatic replay. Ten extracted helper checks passed and route assertions added. Full CI and physical commissioning pending; dedicated GPU residency and neural delivery remain. Return t-025 to ready after merge.
 
     KR #7443 merged c0ffe82ba4f7563cba00753f89b58830f0a6d241 with all seven exact-head CI workflows and branch janitor successful. Confirmed chat receipts can resume by GET only after stop/timeout/transient failure, avoiding duplicate generation. Neural/native speech, model residency and physical commissioning remain.
+
+    KR #7682 merged dcdf6cbf5c443343702a49cb26f4c12388146fc3 with all five latest-head checks successful (TypeScript, Contract verifiers, verify, Changed-file Prettier, GitGuardian) and the Prettier autofix skipped. Opt-in per-account conversation mode on the /serendipity and dock wake controls: "hey Serendipity, ..." or a partner alias starts a hands-free Chat Friend call that reuses the call lifecycle, art hold and turn deduplication; the spoken words become the first turn once the call connects, replies are spoken automatically, listening resumes after each reply, a whole-turn goodbye ends it and 45 s of quiet hangs up so queued art resumes. Falls back to a text when a call cannot start. Every call now holds the Windows app microphone lease while the relay is connected (no duplicate capture; lease loss drops to typing). No schema change. Remaining: tie the call art hold to the local relay dedicated GPU reservation, native app conversation mode, physical microphone/latency check on Ferngrotto. Back to ready.
 
 - id: t-026
   milestone: m10
