@@ -644,7 +644,7 @@ tasks:
 - id: t-033
   milestone: m10
   title: Shared Holodeck media catalog and authorized assistant search
-  status: ready
+  status: claimed
   passes: 0
   stakes: reversible
   gate_human: false
@@ -667,7 +667,7 @@ tasks:
     audit the merged catalog connection before writing any new index. Close on read-only
     fixture-backed search for allowed roots and at least one denied root/item per
     supported route; no real personal-folder scan implied.
-  updated: '2026-12-17T18:16:00Z'
+  updated: '2026-12-19T19:02:44Z'
   note: |-
     Partial shared media discovery on kind_robots worker/serendipity-t033-shared-media-c97e at 31ebbc45728f5f507398c63bf04ac7f331cf7504. Explicit typed find media/music/video/images commands and bounded Media panel consume existing Holodeck /media/libraries and /items contract using human JWT to operator-configured HTTPS origin (default disabled). Validate actor/library/kind/revision/opaque IDs, clear stale private results on scope change, no second crawler, raw paths, playback or actual live scan. Added synthetic receipt and intent regression assertions. CI, actual private host provisioning, folder/metadata search, native/leased voice intent, additional formats and playback remain. Return to ready after green merge.
 
@@ -684,6 +684,9 @@ tasks:
     Kind Robots worker/serendipity-t033-folders-38c5e2b1 at 7b26bf9015a3b68ae30532d48902ced0d7fb54dd adds private Media-tab folder descent/up, root and child pages, direct file listing and scoped search via existing Holodeck catalog with pinned revision, strict parent and continuation validation. Scoped five-file diff inspected, synthetic parser assertions authored; CI pending. Leased voice intent, maturity, provisioning and further formats remain; playback t-034. Return ready after green merge. No live media access or deployment.
 
     kind_robots #7560 squash merged 74f14c22effa9a175028bf012161f6f7cbf1b48d at exact head b7200fc4fb8ac96493aeb202a2dabf055566dae6; all substantive latest checks completed successfully and autofix was skipped. Reviewed five-file scoped folder navigation, direct files, revision-pinned opaque receipts and parser contract tests. Return ready for remaining discovery scope. No visual acceptance, live library scan or deployment verified.
+  owner: worker
+  claimed_by: 2026-12-19T190500Z-serendipity-t-033-doc7c4
+  claimed_at: '2026-12-19T19:02:44Z'
 - id: t-034
   milestone: m10
   title: Companion media playback and private viewing tools
