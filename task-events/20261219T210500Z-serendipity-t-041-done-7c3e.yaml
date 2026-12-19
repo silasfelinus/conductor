@@ -1,0 +1,17 @@
+version: 1
+project: serendipity
+task: t-041
+operation: done
+owner: worker
+session: 2026-12-19T2030Z-serendipity-delegation-t039-41-7c3e
+updated: '2026-12-19T21:05:00Z'
+verify_pr: silasfelinus/kind_robots#7694
+note: 'Kind Robots #7694 merged as b346d8ddff171044f11668cd6306634cb806d167 (head 9c7bb2ba02ca) with TypeScript, Contract verifiers, verify, Changed-file Prettier and GitGuardian green. No schema change, existing server GITHUB_TOKEN and SERENDIPITY_GITHUB_REPOSITORIES allowlist, no new secret. Issues view filters open issues by label and assignee, shows detail with labels, assignees, comments and Conductor task mentions. PATCH /api/serendipity/github/issue edits title/body/labels, closes as completed or not planned (confirmed) or reopens, refuses when updated_at moved (concurrent edit), never touches comments, returns GitHub''s result. Master roadmap issues ([ROADMAP] title, roadmap or conductor:skip label) are read-only and those labels cannot be added; closing never marks a Conductor task complete.'
+learning:
+  date: '2026-12-19'
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Comparing updated_at before an issue PATCH is a cheap guard against overwriting concurrent edits.

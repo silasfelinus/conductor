@@ -1,0 +1,17 @@
+version: 1
+project: serendipity
+task: t-040
+operation: done
+owner: worker
+session: 2026-12-19T2030Z-serendipity-delegation-t039-41-7c3e
+updated: '2026-12-19T21:05:00Z'
+verify_pr: silasfelinus/kind_robots#7694
+note: 'Kind Robots #7694 merged as b346d8ddff171044f11668cd6306634cb806d167 (head 9c7bb2ba02ca) with TypeScript, Contract verifiers, verify, Changed-file Prettier and GitGuardian green. No schema change, existing server GITHUB_TOKEN and SERENDIPITY_GITHUB_REPOSITORIES allowlist, no new secret. POST /api/serendipity/github/delegation creates one attributed AGENT Todo per repo/PR/head (key serendipity:github:<sha256>), carrying repo, PR link, head SHA, failing checks, conflict, desired outcome and optional owner notes; repeats return the existing Todo; picked up by the existing Serendipity worker dispatch queue; follows SERENDIPITY_AGENT_DISPATCH_ENABLED like todos.post. GET shows the Todo receipt and status for the current head. No code changes from the browser.'
+learning:
+  date: '2026-12-19'
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Keying fix Todos by repo, PR and head SHA deduplicates delegation without a new table.
