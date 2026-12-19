@@ -799,38 +799,48 @@ tasks:
 - id: t-039
   milestone: m12
   title: "Build GitHub PR habitat and guarded merge submission"
-  status: ready
+  status: claimed
   passes: 0
   stakes: reversible
   depends_on: [t-038]
-  note: >-
-    Across configured repos show PR title, author, age, head SHA, checks, conflict, review and
-    queue state; filter and focus details. Request supported merge/auto-merge only after
-    eligibility revalidation and explicit owner action; expected SHA for immediate merge, honor
-    protection, no bypass, show actual receipts and failures.
+  note: |-
+    Across configured repos show PR title, author, age, head SHA, checks, conflict, review and queue state; filter and focus details. Request supported merge/auto-merge only after eligibility revalidation and explicit owner action; expected SHA for immediate merge, honor protection, no bypass, show actual receipts and failures.
+
+    Serendipity GitHub delegation round (t-039, t-040, t-041) built together in one Kind Robots PR on the t-038 adapter.
+  owner: worker
+  claimed_by: 2026-12-19T2030Z-serendipity-delegation-t039-41-7c3e
+  claimed_at: '2026-12-19T20:30:00Z'
+  updated: '2026-12-19T20:30:00Z'
 - id: t-040
   milestone: m12
   title: "Delegate PR fixes to durable agent Todos"
-  status: ready
+  status: claimed
   passes: 0
   stakes: reversible
   depends_on: [t-038]
-  note: >-
-    Create attributed Todo with repo, PR number/link, head SHA, failing check or conflict, desired
-    outcome and optional owner notes; use existing Todo/Conductor pickup, deduplicate, show task
-    receipt and progress. No direct code changes from the browser.
+  note: |-
+    Create attributed Todo with repo, PR number/link, head SHA, failing check or conflict, desired outcome and optional owner notes; use existing Todo/Conductor pickup, deduplicate, show task receipt and progress. No direct code changes from the browser.
+
+    Serendipity GitHub delegation round (t-039, t-040, t-041) built together in one Kind Robots PR on the t-038 adapter.
+  owner: worker
+  claimed_by: 2026-12-19T2030Z-serendipity-delegation-t039-41-7c3e
+  claimed_at: '2026-12-19T20:30:00Z'
+  updated: '2026-12-19T20:30:00Z'
 - id: t-041
   milestone: m12
   title: "Build editable GitHub issues habitat"
-  status: ready
+  status: claimed
   passes: 0
   stakes: reversible
   depends_on: [t-038]
-  note: >-
-    List/filter open issues by repo, assignment and labels; view details; edit title/body/labels,
-    close with reason or reopen individually, confirm closure, preserve comments; protect
-    concurrent edits and surface upstream results. Distinguish master roadmaps from ordinary
-    issues; never silently mark Conductor tasks complete.
+  note: |-
+    List/filter open issues by repo, assignment and labels; view details; edit title/body/labels, close with reason or reopen individually, confirm closure, preserve comments; protect concurrent edits and surface upstream results. Distinguish master roadmaps from ordinary issues; never silently mark Conductor tasks complete.
+
+    Serendipity GitHub delegation round (t-039, t-040, t-041) built together in one Kind Robots PR on the t-038 adapter.
+  owner: worker
+  claimed_by: 2026-12-19T2030Z-serendipity-delegation-t039-41-7c3e
+  claimed_at: '2026-12-19T20:30:00Z'
+  updated: '2026-12-19T20:30:00Z'
 - id: t-042
   milestone: m13
   title: "Integrate Plex active playback summary"
