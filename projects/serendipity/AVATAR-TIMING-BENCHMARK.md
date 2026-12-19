@@ -32,3 +32,41 @@ speech/text must still be verified on the actual host.
 
 Test without a GPU:
 `python -m unittest discover -s ops/home-server -p test_avatar_timing_benchmark.py`.
+
+## Collecting a host receipt from the Serendipity stage
+
+Kind Robots #7688 drives the companion stage from the voice that actually
+plays: Kokoro call audio is turned into viseme timing from its samples and
+followed on the Web Audio clock; device voices follow word boundary events
+and are only an estimate. Admins see "Lip-sync timing (admin)" under the
+Serendipity settings. Each spoken turn's first sentence is recorded. After at
+least 5 cold turns (first reply after the voice loads; reload the page for each
+one) and 20 warm turns, press Copy receipt on the Kokoro row, save it as
+`receipt.json`, and run the analyzer below. Device-voice receipts are marked
+`synthetic` and never count as host evidence. The browser cannot read GPU
+memory, so `peakVramMiB` is 0 with `peakVramMeasured: false`; read VRAM from
+`nvidia-smi` during the same run. Skew includes one rendered frame of display
+delay but not compositor or monitor delay.
+
+```powershell
+cd D:\code\conductor
+git pull
+python ops\home-server\avatar_timing_benchmark.py $env:USERPROFILE\Downloads\receipt.json
+```
+
+## Installed engine inventory
+
+`ops/home-server/lipsync_engine_inventory.py` lists custom nodes and model
+files whose names match MuseTalk, LivePortrait, Wav2Lip, SadTalker,
+EchoMimic, Hallo, LatentSync, FantasyTalking, Sonic, WAN or VACE, with sizes
+and the first line of any license file. It reads names only, never opens
+weights, never starts ComfyUI or the GPU and installs nothing.
+
+```powershell
+cd D:\code\conductor
+git pull
+python ops\home-server\lipsync_engine_inventory.py D:\comfy\comfy-fast --models \\192.168.7.172\pc\ai\models
+```
+
+Test without a host:
+`python -m unittest discover -s ops/home-server -p test_lipsync_engine_inventory.py`.
