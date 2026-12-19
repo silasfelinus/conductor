@@ -300,11 +300,8 @@ tasks:
 - id: t-024
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
-  status: review
-  owner: worker
-  claimed_by: 20261217T2215Z-serendipity-t024-timing-93a0bf
-  claimed_at: '2026-12-17T22:15:09.205Z'
-  updated: '2026-12-17T22:16:35.818Z'
+  status: ready
+  updated: '2026-12-19T06:30:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -331,6 +328,8 @@ tasks:
     Kind Robots #7569 merged 3962c7e03ed113b2e78ecfb6851efb40ee09fe94 at a40cae6ec85e9c59d004ba8dcc5be70ed739b34d; all 12 applicable checks passed, formatting autofix skipped. Browser latency instrumentation on main. Host error audit, first token, actual audible sample and cold/warm measurements remain. Return ready.
 
     Kind Robots worker/serendipity-t024-timing-93a0bf at 40cbe7077453239e9ce0a29073d0bbf8786c0ba8 separates automatic speech-start observations from manual replay, marks resumed/stopped traces interrupted without losing original receipt identity, clears scoped chat state on account/access change, and labels browser observations accurately. Five-file scoped diff inspected; regression assertions added, CI pending. Physical audio, first-token and cold/warm host measurements remain. Return ready after merge.
+
+    Kind Robots #7611 merged a249db125c54a1f0a38bf0b2f2dd0a73932db634 at head f9dc764b4187a40c66a03aaeb0bcf65ea86b9387; 13 latest-head checks passed, one skipped. Automatic speech timing and interrupted-turn traces on main. Physical audio, first-token, host error audit and cold/warm Ferngrotto measurements remain. Return ready.
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
@@ -903,7 +902,7 @@ tasks:
 - id: t-045
   milestone: m14
   title: "Build personal Kind Robots resolution inbox"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   depends_on: []
@@ -911,14 +910,13 @@ tasks:
     Find actual notification/issue models; show unresolved owner-scoped items, distinguish read from resolved, expose supported actions and guided helper to diagnose/delegate using existing Todo receipts. No bulk resolution or parallel notification source.
 
     Kind Robots worker/serendipity-t045-inbox-37ab49 at 20157a93897484ca491509c5d0eb7f6aa852c92c adds admin-only owner-scoped recent ADMIN/SYSTEM notification inbox in Operations, read-only listing with no stale-notification deletion, existing individual mark-read endpoint, explicit read versus resolved distinction, account-scoped receipt checks and reset. Six-file diff inspected; source contract assertions added, CI pending. Actual resolution state, Conductor attention projection and durable agent delegation remain; return ready after merge.
+
+    Kind Robots #7595 merged 6a00a20e186adbd3dc383afb8ae95b99801f9a3d at head fc134a261c552337a4fc6cc0e732f887c21b1119; 5 latest-head checks passed, one skipped. Private admin notification inbox with individual acknowledgement on main. Actual resolution state, Conductor attention projection, durable Todo delegation and the authorized/denied cross-account fixtures remain. Return ready.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Use the existing notification model and durable Todo
     route. Demonstrate one authorized resolution/delegation fixture and one denied
     cross-account request before claiming code complete.
-  owner: worker
-  claimed_by: 20261217T2024Z-serendipity-t045-inbox-37ab49
-  claimed_at: '2026-12-17T20:23:49.690Z'
-  updated: '2026-12-17T20:25:03.085Z'
+  updated: '2026-12-19T06:30:00Z'
 
 - id: t-046
   milestone: m14
@@ -969,7 +967,7 @@ tasks:
 - id: t-049
   milestone: m13
   title: "Integrate Alexandria host and container health"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   depends_on: []
@@ -977,15 +975,14 @@ tasks:
     Audit existing Alexandria/Unraid monitoring, Netdata or equivalent private read-only metrics source and existing Dozzle at logs.acrocatranch.com. Verify installed versions, authorized connectivity and supported endpoints before selecting adapters. Show CPU, RAM, disk/pool capacity, container state and restarts, active health alarms, uptime and data freshness where supported; do not invent unavailable metrics. Keep service failures isolated, link to native tools, avoid new installs, exposure, credential changes or Docker socket access from the application. Use existing private transport or bounded read-only adapter.
 
     Kind Robots worker/serendipity-t049-health-8b321c at a8980bd440b3325926d3a0eafd02dd3d1366d80d adds a transport-independent bounded Alexandria metrics snapshot normalizer covering CPU, memory, storage pools, container state/restarts/health, uptime and alarms, with explicit unknown, partial, stale and unavailable states. Drops unrecognized fields, rejects invalid timestamps, duplicate names and oversized collections. Fixture assertions wired into Command Center contract. CI pending; installed monitoring source and authorized private transport, server route and UI remain. No live host calls. Return ready after merge.
+
+    Kind Robots #7605 merged c872d2ccc41a90552d1bd3e3b316cbec52c70e34 at head fa28587a9646e5eeea0a10fee5e8948d3a3d339d; 5 latest-head checks passed, one skipped. Bounded Alexandria health snapshot normalizer and fixtures on main. Installed monitoring source audit, authorized private transport, server route and UI remain; no live host calls yet. Return ready.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Implement bounded read-only adapter contracts with
     fixture CPU, memory, disk, container and outage cases. Report unavailable fields
     rather than filling zeros; installed host and credentials remain distinct from
     implementation.
-  owner: worker
-  claimed_by: 20261217T2154Z-serendipity-t049-health-8b321c
-  claimed_at: '2026-12-17T21:53:41.676Z'
-  updated: '2026-12-17T21:54:42.465Z'
+  updated: '2026-12-19T06:30:00Z'
 
 - id: t-050
   milestone: m13
@@ -1181,7 +1178,7 @@ tasks:
 - id: t-057
   milestone: m16
   title: "Expose shared local video generation through Serendipity"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1223,7 +1220,6 @@ tasks:
     Kind Robots #7586 merged ca9f27c4e40be50c2c6fe53ed3aea405139feb9a at 4160a50064b6d2d6b0f650663b38b96c2d4a9e94; all applicable latest-head checks passed. Pending cancellation on main; running worker acknowledgement, retry and live delivery remain. Return ready.
 
     Kind Robots worker/serendipity-t057-retry-draft-62f1c8 at 9a5fd795d53ce4085dc1478b111033dc548ccb65 adds read-only recovery of failed/cancelled private WAN render drafts. Owner-scoped JWT route validates saved request identity, private visibility, maturity and matching supported preset; returns full prompt and reference-required flag, never stored source bytes or a new job. Explicit submit continues existing receipt protection. Six-file diff inspected; regression assertions added, CI pending. Exact source/seed replay, source provenance and running cancellation remain. Return ready after merge.
-  owner: worker
-  claimed_by: 20261217T2205Z-serendipity-t057-retry-draft-62f1c8
-  claimed_at: '2026-12-17T22:05:12.371Z'
-  updated: '2026-12-17T22:06:45.950Z'
+
+    Kind Robots #7607 merged dd4952c60d7f0884f6143377187a703579d9221a at head f4e42820b408b7f23392f4601bab4298dbfaec2c; 4 latest-head checks passed, one neutral, one skipped. Failed/cancelled private render retry drafts on main. Exact source/seed replay, server-side source provenance, running cancellation, native voice and a verified live local render with Holodeck delivery remain. Return ready.
+  updated: '2026-12-19T06:30:00Z'
