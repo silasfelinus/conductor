@@ -623,3 +623,9 @@ Partial t-088. Silas's read-only discovery on Ferngrotto 2026-12-18 PT found no 
 
 Done. Host evidence 2026-12-18 PT: Silas ran tools/fab-ledger.mjs (Holodeck #181, merged 0d9f0804) on Ferngrotto as his explicit whole-vault attestation (Fab Standard License, personal tier, private household use). Ledger written to D:/holodeck-work/fab-entitlements.json: 219 single-mount Fab packs, 166 eligible, 52 blocked Unreal-Engine-only (Paragon 40, Infinity Blade 10, Automotive 2), 1 held on its own licence (POLYGON City), 24 skipped with a reason (no single Content mount). AI use not authorized for any pack. Read-only discovery had shown no machine-readable Fab purchase records exist on the host, so the pack-level ledger is attestation-based by necessity. The vault run then accepted the ledger and completed one pack (t-089). Agent inferred no rights.
 <!-- note:end t-088 -->
+
+## t-095 — Replace the First Light Threshold with a Kind Robots launch hub
+
+<!-- note:begin t-095 -->
+Owner direction 2026-12-19 PT after his headset test: a redone Kind Robots launch room instead of First Light, with a centre hub leading to all rooms. Holodeck PR #207 merged at d79aecdc368e81a43fca612e9284b653b1c17635 with all checks green: octagonal primitive hall, central core, seven doorways (Media Room, Cube World, Arcade Hall, Space Couch, Tarot Room, Hub Styles, Kind Robots World coming soon) opened by walking in, controller trigger or a nearby desktop click; spawn, reset and teleport floor unchanged; Media Room fires a cancelable holodeck:enter-room event for the room-access work. See holodeck docs/launch-hub.md. Preview rooms are still flat desktop pages; no physical headset evidence.
+<!-- note:end t-095 -->

@@ -2300,3 +2300,104 @@ KR fd668f45 pins all four visually reviewed Clock Spire originals 84062–84065/
 
 KR #7606 merged, all 16 exact-head workflows successful including gameplay. #7570 recorded two connected castle clears 226.77s, zero deaths, boss, normal exit/interlude/next-world unlock/save. Main acceptance run 50186070828 succeeded: four exact installed SHA-256 receipts 84062–84065/290352–290355 and original+installed browser witnesses at 390/768/1440. Prior course gameplay and art acceptance scope complete; no public release or human approval inferred.
 <!-- note:end t-080 -->
+
+## t-076 — Gen-2 7-3: Midnight Plumbing Bazaar
+
+<!-- note:begin t-076 -->
+Canonical beat sheet: GEN2-WORLDS.md 7-3; extend Gen-1 spine 7-3 without confusing it with node ID 7-3. 7-3 Midnight Plumbing Bazaar (level, Gen-1 7-3, 5 min). Three-way trade: at the pennant, three vendors each sell a route. The high road costs her current power, the middle road costs Gurgle (he waits at the node), and the low road costs a heart. Secret (⇢ sky-5): refuse all three. A fourth route through the drain grate under the stalls leads to the Bypass Valve on the water tower. Sub: each route is its own room chain. Gear: on the middle route. Wildwater, "Market Folds Up": the stalls fold into one tall tower. Test: whichever route she chose, each ends in its own beat. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
+
+Kind Robots 98733f57 adds the separate drain grate and sealed water tower with four ascending decks, relocates the Bypass Valve from the existing Gear room, retains the normal route, and adds two-heroine localized real-input secret witnesses to maker CI. Partial only: vendor choices and costs, middle-route Gear and all room chains, Market Folds Up, connected timing, art and device acceptance remain. No local execution claimed.
+
+Kind Robots #7366 merged as 83734710; all 19 latest-head checks successful or skipped. Drain and water tower secret delivered. Vendor costs and route chains, middle Gear, Market Folds Up, timing and art/device evidence remain.
+
+Audit existing 7-3 and deliver a scoped vendor-cost and route-chain slice; retain drain secret and normal route. No duplicate art requests. Return ready for remaining acceptance.
+
+KR #7448 head 5fcaa2bd adds the three pennant vendors with distinct initial sealed route rooms, power/Gurgle/heart costs, re-entry without double charge, companion waiting, middle-road Gear, and actual controller-input witnesses. Existing drain and ordinary spine retained. Scoped partial only: full room chains, refusal exit routing, Market Folds Up, timing, art/device acceptance remain. Maker and TypeScript CI must pass before merge; return ready afterward.
+
+KR #7448 merged 971f891e; exact head 9edbd7df all 17 checks success or skipped including Maker, TypeScript and Chromium. Vendor costs, initial sealed rooms, middle Gear and companion waiting delivered. Remaining full room chains, refusal/drain integration, Market Folds Up, timing and art/device. Return ready; partial only.
+
+KR 208e7436 adds a second sealed chamber to each paid road, with roof climb, stair hops and stall hurdles, reversible room portals and distinct exit heights. Extends the real-input vendor witness through all three chains and backtracking without a second charge. Partial: refusal route integration, Market Folds Up/Pearl, connected pacing and art/device evidence remain. Maker CI required; return ready after merge.
+
+KR #7468 merged d277e4e6a044b4aed19041a807b10bc0071f84b7; latest head 273e533814f24888d59704bfca7a8264634a02a8 all 16 checks completed green or skipped. Three distinct room chains and input tests landed. Refusal route integration, Market Folds Up/Pearl, full timing and art/device acceptance remain. Partial only.
+
+2026-12-16 PT (scheduled Conductor agent session 20261216T1450Z-t076-folds-):
+kind_robots#7488 (branch claude/youthful-faraday-09agkk, head 1e987e47, squash auto-
+merge enrolled) adds the Market Folds Up Wildwater and Pearl. A Wild Tap on the street
+past the pennant (205,16) folds the stalls into one striped tower
+(WildwaterDef.marketFolds, cols 207-218, rows 4-15) whose four zigzag Wildwater-only
+awnings (rows 13/10/7/4) climb to the Pearl on the crown (214,4); the ordinary street,
+drain secret and three paid roads are unchanged. Real-input witnesses in
+verifyCabinetSavePlumberBazaar for heroines 0 and 3: awnings are air before the tap,
+then tap, four awning jumps, Pearl taken in 4.23 s, awnings retract, zero deaths.
+Locally Bazaar, Wildwater, MovementReplay, Overworld, Art, FrontPage, LaundryLine and
+Teahouse pass; Preview needs the missing yaml package and verifySavePlumberLevels fails
+identically on unmodified main (1-3 autopilot). Remaining: refusal route integration,
+connected full-course timing, original art and device acceptance. Partial; return to
+ready after merge.
+
+kind_robots#7488 squash-merged 2026-12-16T15:08:00Z as 05cec9e6 from head 1e987e47; all
+latest-head checks completed success or skipped, including maker-contract, TypeScript,
+contract shards 1-4 and Changed-file Prettier. Market Folds Up Wildwater and Pearl
+delivered. Remaining: refusal route integration, connected full-course timing, original
+art and device acceptance. Partial; back to ready.
+
+2026-12-16 PT (scheduled Conductor agent session 20261216T1845Z-t076-refusal-znspd3):
+kind_robots#7491 (branch claude/youthful-faraday-znspd3, head dc746e11, squash auto-merge)
+merged 2026-12-16T19:05:28Z as 4d897454; all latest-head checks success or skipped, incl.
+maker-contract, TypeScript, contract shards 1-4 and Changed-file Prettier. Refusal route
+integration: once she pays any vendor this visit, the drain grate (278,16) stays shut
+(warn cue, no entry, no cost) and reads GRATE SHUT; unpaid it reads REFUSED ALL. The drain
+witness now starts at the last vendor, buys nothing, reaches the grate via the predictive
+pilot's button frames and climbs the tower with real input to the Bypass Valve in
+16.03 s, 0 deaths, heroines 0 and 3. A new witness pays each road, returns and proves the
+grate stays shut; it fails with the guard removed. Locally Bazaar, Gears
+--secret-exits-only, MovementReplay and Overworld pass. Remaining: connected full-course
+timing, original art and device acceptance. Partial; back to ready.
+2026-12-17 PT (scheduled Conductor agent session 20261217T0450Z-t076-connected-wq8):
+connected full-course timing. Measured the unmodified connected ordinary-input route at
+46.23 s, far below the 5 min profile. kind_robots#7549 (branch
+claude/youthful-faraday-wjq8w0, head 0f5b8cde) prepends Lantern Row, a 1344-column
+night-market approach: fourteen 96-column bays of varied stall-roof heights, every step
+a mandatory jump of 3 rows or less, awning token ledges, sign-mounted tea-kettle knights
+and two recovery flags (bays 4, 9). Every later 7-3 coordinate is offset by
+BAZAAR_SPINE, so drain, roads, finales and Market Folds Up witnesses are unchanged.
+verifyCabinetSavePlumberBazaar adds lane assertions and a connected map-to-map replay
+for heroines 3 and 0: 175.35 s, 0 deaths, Lantern Row left at 128.93 s, pennant at
+145.22 s, normal clear, map return, 7-h reachable, save records 7-3 (asserts 140-300 s,
+the 7-2 window). Locally Bazaar, MovementReplay, Overworld, LaundryLine, Pagoda,
+Teahouse and FrontPage pass; verifySavePlumberLevels fails identically on unmodified
+main (1-3 autopilot). Remaining: original Lantern Row/Bazaar art and device acceptance.
+kind_robots#7549 squash-merged as c22fb412 from head e0b2ca99; all latest-head checks success or skipped (maker-contract after a Gears seed-budget fix giving 7-3 the 7-2 300 s seed). Partial t-076, back to ready.
+
+Conductor branch worker/save-the-plumber-t076-art-review-87c2, commit 3e60d748789b3b8fa35e597ebcfe590f1413effa: visually reviewed actual public replacement images 290383 and 290416; both KEEP. Ledger records exact reviewed IDs. Partial: four accepted Bazaar originals still need runtime integration, delivery and installed device verification. Return ready after green merge.
+
+Conductor PR #9079 merged after all three head workflows succeeded. All four Bazaar source artworks passed review. Remaining runtime wiring, guarded originals installation and actual device receipts.
+
+Wire four exact approved Bazaar originals into existing visual-only slots, preserve code-owned paths and cues, then hand off for checks and guarded delivery.
+
+Kind Robots branch worker/save-the-plumber-t076-runtime-4a9c head e81d70059f09fba52e7448d87f587f79fe1ab189: pins all four approved Bazaar source IDs, renders Lantern Row backdrop, individual stall strips, unpaid drain and folded awnings, with no gameplay geometry or cue changes. Existing guarded fetch and installed verifier accept bazaar batch. All four TS files parsed locally with Node type stripping and MJS syntax check passed; full CI, installation and device receipts pending. Partial, return ready after green merge.
+
+Kind Robots #7661 squash-merged as ef4266522f0897fcfd5e76fecefe03597b0dd37e from e81d70059f09fba52e7448d87f587f79fe1ab189. All four exact-head workflows success; TypeScript, schema, format and contract verifiers green. All four original art slots wired, existing guarded scripts extended. Remaining real installed-original receipt and crop/device visual inspection; partial only.
+
+Reuse the existing main-only installed-art workflow and cabinet fixture for Bazaar, with explicit manual batch selection, without adding a workflow or PR gate. Prepare source, live receipt and three-device evidence; retain existing approval and conflict guards.
+
+Kind Robots branch worker/save-the-plumber-t076-device-8f11 head c9b9212051b6968e1973819843923bd649eeb234 reuses existing clock-spire cabinet workflow for Bazaar, retains clock-spire manual selection, preserves all main-only credential and curated non-overwriting gates. Existing browser fixture witnesses all four rendered Bazaar images and vendor, refusal and Wildwater labels at three widths. Existing receipt harness exercises bazaar batch. YAML and JS/TS syntax parsed locally, same main-only conditions verified. No new workflow or gate step; awaiting real CI and main original/install receipts. Partial until verified.
+
+Kind Robots #7667 merged as cd785577c9539f8522633bb3a12641ae5d47ac0d. Existing cabinet verification reused, all five latest-head workflows green including synthetic browser acceptance. Trusted main original and installed evidence pending; do not close until receipt verified. Partial.
+
+2026-12-19 PT (thread session, Silas-directed close): acceptance verified on Kind Robots
+main cd785577 (#7667). Main run 50475735209, World 7 installed-art cabinet acceptance
+with the bazaar batch, succeeded: the four approved originals 84098/290383,
+84067/290357, 84099/290416 and 84069/290359 were read from the art queue; the live
+registry reports all four already-delivered, installed sha256 44374bdf, 33edff18,
+e50debae and b138dd49; original and installed art were each drawn at 390x844, 768x1024
+and 1440x900 with the MID GURGLE, REFUSED ALL and MARKET FOLDS UP cues asserted, canvas
+inside the viewport and zero page errors. Twelve PNG captures are in artifact
+17304598892. Silas confirmed the production install and all three device checks the same
+day. Earlier evidence stands: connected map-to-map replay 175.35 s, 0 deaths (#7549);
+source images visually reviewed KEEP 2026-12-17/18 in art/MIDNIGHT-PLUMBING-BAZAAR.yaml.
+This session could not open the artifact PNGs because its network blocks the artifact
+storage host, so the capture images themselves were not viewed here. All authored beats,
+art and device evidence accounted for; done.
+<!-- note:end t-076 -->
