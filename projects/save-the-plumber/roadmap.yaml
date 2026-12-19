@@ -1574,7 +1574,7 @@ tasks:
   - id: t-083
     milestone: m6
     title: "Gen-2 8-2: The Pump Archives"
-    status: review
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1591,10 +1591,16 @@ tasks:
       Kind Robots #7575 squash-merged b2c1d8d4398b8ec119a14522eed07fdddc290aae from exact head 0707c517ead15560d3e8cdbb214b6466a47942ec after all 16 checks completed success or skipped. Maker job 154287876018 explicitly logged seven power booths OK. Partial: per-power obstacles, broken sixth booth, exhibits, reading room, Thermos Gear, connected pacing, original art and device acceptance remain.
 
       KR 94cded4a adds a furnished procedural reading alcove and midpoint recovery flag at col 250, row 16 above the existing dry floor, before the exhibit entrance. Existing map geometry, powers and Wildwater unchanged. Real-input walk and death/recovery regression added to existing Archives verifier. Partial; CI pending, per-power obstacles, broken booth Test, exhibits, Thermos Gear, connected pacing and art/device acceptance remain.
-    updated: '2026-12-17T22:10:00Z'
+
+      2026-12-19 PT bookkeeping: KR #7608 (reading room + midpoint flag, five stocked final
+      booths and the broken sixth Bellows cabinet) merged 426ac834 on 2026-12-17 PT, so the
+      task leaves review. Partial; back to ready. Remaining: per-power obstacles, broken-booth
+      Test obstacle, three framed exhibits, Thermos Gear, connected pacing, art and device
+      evidence.
+    updated: '2026-12-19T19:01:27Z'
     owner: worker
-    claimed_by: 20261217T220800Z-plumber-t083-94c7af
-    claimed_at: '2026-12-17T22:08:00Z'
+    claimed_by: null
+    claimed_at: null
   - id: t-084
     milestone: m6
     title: "Gen-2 8-h: The Curator's Gallery"
