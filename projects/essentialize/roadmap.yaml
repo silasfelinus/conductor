@@ -31,19 +31,19 @@ milestones:
   - id: m1
     title: "AUDIO & SETTINGS — one sound engine, one mix store, one settings path (target 1,000 net)"
     weight: 10
-    status: in-progress
+    status: done
   - id: m2
     title: "PERSISTENCE — saves, achievements, quests and rewards (target 2,000 net)"
     weight: 14
-    status: in-progress
+    status: done
   - id: m3
     title: "SHARED GAME UI — screen effects, panels and scrapbooks (target 3,000 net)"
     weight: 18
-    status: in-progress
+    status: done
   - id: m4
     title: "NARRATIVE — visual novel dialogue, choices, scenes and progression (target 4,000 net)"
     weight: 22
-    status: in-progress
+    status: done
   - id: m5
     title: "BOARD & ARCADE — turns, selection, match lifecycle, pause, scoring, restart (target 3,000 net)"
     weight: 18
@@ -51,7 +51,7 @@ milestones:
   - id: m6
     title: "TESTS, ROUTES & DEAD CODE — duplicated tests, generation routes, obsolete helpers (target 2,000 net)"
     weight: 10
-    status: in-progress
+    status: done
   - id: m7
     title: "CLOSEOUT — remeasure against the baseline"
     weight: 4
@@ -84,12 +84,17 @@ tasks:
   - id: t-003
     milestone: m1
     title: "Migrate the remaining synthesized game sound engines onto the shared engine plumbing"
-    status: ready
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-002]
     note: >-
+      CLOSED 2026-12-19 (Kind Robots PR #7670): the Memory Dungeon and Ruler Is Hooked scores now
+      run on the shared mood-score engine, net 160 lines; every scene, theme and cue produced an
+      identical note stream old against new. The other engines (Crystal Street, Cthulhuquarium,
+      Space Couch, Bespoke Abode, Slime City, Zuzu) are bespoke rather than copies and were left as
+      they are. m1 closes at 676 of its 1,000 target.
       FINDING 2026-12-18 after t-002: most of the remaining engines are not structural duplicates of the
       mood-score engine. Space Couch hands off to Kind Radio, Tarot / Checkmate / Deepheart / Superfamous /
       Downward Mobility already ride utils/arcade/sound.ts, and Crystal Street and similar are cue-only.
@@ -119,12 +124,17 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Route game saves, achievements, quests and rewards through the existing shared systems"
-    status: ready
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      CLOSED 2026-12-19 as audited: every achievement call goes through achievementStore (51 call
+      sites use rewardAchievementByCode, none talk to the API directly), reward grants go through
+      rewardStore and there is no per-game quest plumbing. The per-game account stores were
+      re-read: only Deepheart and Ruler Is Hooked share a shape, and folding those two saves about
+      as many lines as the shared helper costs, so nothing was changed. m2 closes at 426 of 2,000.
       PROGRESS 2026-12-18 (Kind Robots PR #7639): the six per-game ArcadeCabinetSave routes (Ruler Is
       Hooked, Deepheart, Crystal Street, Kind Tarot, MONSTRIQUE, Bespoke Abode) now write through the
       existing server/utils/gameSaves.ts compare-and-swap, net 77 lines; rows and responses unchanged.
@@ -142,12 +152,17 @@ tasks:
   - id: t-006
     milestone: m3
     title: "Collapse the components/screenfx clone family onto one shared scaffold"
-    status: ready
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      CLOSED 2026-12-19 (Kind Robots PR #7669): 21 more screen effects moved onto useCanvasEffect,
+      net 1,146 lines; all 21 are pixel-identical to their old versions in motion and
+      reduced-motion passes. Left as they are: six effects that restart their cycle or keep a
+      module-level pixel ratio on resize, and the 25 older window-sized effects, which share little
+      beyond a few lines each. m3 closes at 5,179 against 3,000.
       FINDING 2026-12-19: of the 70 effects not yet on the scaffold, 17 do not use a canvas and
       several of the 25 with no resize function (constellation, fire, firefly, fireworks,
       floating-hearts and similar) are older window-sized effects with no DPR or reduced-motion
@@ -187,12 +202,16 @@ tasks:
   - id: t-008
     milestone: m4
     title: "Visual novel and narrative games on one dialogue, choice, scene and progression runtime"
-    status: ready
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      CLOSED 2026-12-19 (Kind Robots PR #7671): the Briar, Earth and finale collision stores share
+      one travel-journal helper, net 145 lines; storage keys, saved shape and notices unchanged, and
+      16,996 replayed states were identical old against new, including saves written by the old
+      stores. m4 closes at 868 of 4,000: the rest of the narrative similarity is authored content.
       FINDING 2026-12-19: outside MONSTRIQUE (done in PR #7643) and the Every Villain lair stages
       (done in PR #7640), similarity between narrative games is authored content and layout data,
       not runtime code. The memory-dungeon earth, briar and finale collision stores share a journal
@@ -234,12 +253,16 @@ tasks:
   - id: t-011
     milestone: m6
     title: "Remove finished one-off scripts, duplicated tests and dead helpers"
-    status: ready
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      CLOSED 2026-12-19 (Kind Robots PR #7670): the five facet curation scripts and three Mandarin
+      audit scripts share their lookup and fixture helpers, net 164 lines. Left on purpose: script
+      helper families that are variants rather than copies, and the six-copy Stripe client getter,
+      which stays for a human-reviewed payments change. m6 closes at 16,758.
       PROGRESS 2026-12-19 (Kind Robots PR #7660): 32 private server copies of asRecord, resolveSeed,
       seconds and five sibling helpers now import the existing shared ones, net 171 lines. Project
       running total: 22,292 net lines (14,317 this task, 7,975 consolidation of live plumbing). The
@@ -292,6 +315,14 @@ tasks:
     stakes: reversible
     depends_on: [t-003, t-004, t-005, t-006, t-007, t-008, t-009, t-010, t-011]
     note: >-
+      FINAL 2026-12-19 (owner direction, Silas: finish the five open tasks and close for good) at
+      Kind Robots main 868fbbf3 against baseline 792cc0bd. Net lines eliminated: 23,907 against the
+      15,000 ambition; 9,426 is consolidation of live plumbing and 14,481 is dead code, finished
+      scripts and small helpers. By milestone: m1 676 of 1,000; m2 426 of 2,000; m3 5,179 of 3,000;
+      m4 868 of 4,000; m5 0 of 3,000; m6 16,758 of 2,000. Line counts (other work also landed in the
+      window): production 1,633,113 to 1,627,903; scripts 60,323 to 51,564; tests 25,565 to 26,138.
+      Exact clones (min 70 tokens): 968 to 649; duplicated lines 20,515 to 10,709 (1.77% to 0.94%).
+      All twelve tasks are done; the project is finished.
       CLOSEOUT 2026-12-19 (run on owner direction, Silas 2026-12-19) at Kind Robots main 32582e1d against baseline 792cc0bd.
 
       Full history: projects/essentialize/HISTORY.md#t-012
