@@ -943,16 +943,16 @@ tasks:
 - id: t-047
   milestone: m14
   title: "Build God Button habitat and connected-client propagation"
-  status: ready
+  status: done
   passes: 0
   stakes: reversible
   depends_on: [t-046]
   note: >-
     Owner-managed presets, preview diff, audience/message/duration, explicit confirmation,
-    receipt, active override and restore. Deliver authenticated versioned changes to active
-    clients and reconcile on reconnect/refresh; honor expiry, reduced motion/accessibility and
-    preserve personal settings. Distinguish delivery from acknowledgement; test with simulated
-    clients.
+    receipt, active override and restore; versioned client propagation with delivery and
+    acknowledgement. Kind Robots #7699 merged e9fc26c; no migration.
+
+    Full history: projects/serendipity/HISTORY.md#t-047
 - id: t-048
   milestone: m15
   title: "Verify security, failure isolation and operational readiness"
