@@ -1,31 +1,31 @@
 {
-  "generated_at": "2026-12-18T22:09:49.965606+00:00",
+  "generated_at": "2026-12-19T05:26:48.499378+00:00",
   "summary": {
     "status": "action-needed",
-    "roadmap_errors": 2,
-    "roadmap_warnings": 16,
+    "roadmap_errors": 1,
+    "roadmap_warnings": 17,
     "project_forward_drift": 0,
     "project_reverse_orphans": 0,
     "project_unresolved": null,
     "openai_scheduled_agent_overdue": true,
     "openai_scheduled_agent_authoritative": false,
-    "intent_review_due": false,
-    "intent_review_upcoming": true
+    "intent_review_due": true,
+    "intent_review_upcoming": false
   },
   "openai_scheduled_agent": {
     "overdue": true,
     "last_activity": "2026-12-06T10:01:07+00:00",
-    "hours_since": 300.15,
+    "hours_since": 307.43,
     "stale_hours": 6.0,
     "marker": "openai-scheduled-",
     "note": "Legacy git diagnostic only: OPENAI-SCHEDULED-HEARTBEAT.json and coordination markers do not determine ChatGPT scheduler health. Native ChatGPT task metadata is authoritative for scheduler liveness."
   },
   "intent_review": {
-    "due": false,
-    "upcoming": true,
+    "due": true,
+    "upcoming": false,
     "last_report": "INTENT-AUDIT-2026-12-16.md",
-    "days_since": 2,
-    "days_until_due": 1.0,
+    "days_since": 3,
+    "days_until_due": 0.0,
     "stale_days": 3.0,
     "failed_attempt": null
   },
@@ -35,30 +35,23 @@
     "unresolved": null
   },
   "roadmap_audit": {
-    "generated_at": "2026-12-18T22:09:49.965613+00:00",
+    "generated_at": "2026-12-19T05:26:48.499384+00:00",
     "summary": {
       "roadmaps": 108,
       "active_projects": 5,
       "continuous_projects": 14,
       "playtest_projects": 23,
       "tasks": 3813,
-      "ready": 177,
-      "waiting": 167,
+      "ready": 171,
+      "waiting": 166,
       "needs_human": 29,
-      "in_progress": 11,
-      "done": 3243,
-      "errors": 2,
-      "warnings": 16,
+      "in_progress": 8,
+      "done": 3253,
+      "errors": 1,
+      "warnings": 17,
       "info": 139
     },
     "errors": [
-      {
-        "severity": "error",
-        "code": "READY_WITH_UNMET_DEPS",
-        "project": "essentialize",
-        "task": "t-007",
-        "message": "Ready task has unmet dependencies: t-004."
-      },
       {
         "severity": "error",
         "code": "READY_WITH_UNMET_DEPS",
@@ -74,6 +67,13 @@
         "project": "comic-film",
         "task": "t-009",
         "message": "Reversible software task is human-gated without an obvious hard-gate reason in its note."
+      },
+      {
+        "severity": "warning",
+        "code": "STALE_IN_PROGRESS",
+        "project": "interface-vision",
+        "task": "t-105",
+        "message": "Task has remained review for 3 days."
       },
       {
         "severity": "warning",
