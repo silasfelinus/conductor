@@ -1,0 +1,65 @@
+# t-086: Sky Siphon (8-3). The shared World 8 sky backdrop stays as the far plane.
+# Piston motion, updraft lift, vents, the Siphon Stalls column and all collision stay code-owned.
+# Public game art per existing owner direction; use the established art pipeline.
+round: save-the-plumber-sky-siphon
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: sky-siphon-interior
+  lane: krea2
+  entity: location
+  title: Sky Siphon interior climb
+  size: 1344x768
+  seed: 86301
+  negative: text, letters, numbers, signage, logo, watermark, interface, people, creatures, photorealism, fisheye,
+    perspective distortion, foreground platforms, letterbox bars
+  prompt_prose: Original painted storybook side-scrolling platformer background, the inside of a colossal brass and
+    teal enamel siphon pipe rising into the night sky. Curved riveted copper panels, round glass portholes showing
+    deep blue stars, slim pressure pipes and gauges along the walls, faint glints of hanging water droplets. Straight
+    side view, calm open middle band, muted teal and plum mid-tones with warm brass highlights, clean readable
+    shapes, no foreground objects.
+- key: sky-siphon-halfway-valve
+  lane: krea2
+  entity: prop
+  title: Halfway valve wheel
+  size: 768x768
+  seed: 86302
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background,
+    photorealism, cropped object
+  prompt_prose: One large spoked brass valve wheel mounted on a squat riveted pipe junction with a small round
+    pressure gauge beside it. Strict side elevation, isolated object on a flat vivid magenta chroma-key field with
+    generous margins, hand-painted warm brass and teal enamel, dark navy outlines, storybook platformer sprite.
+- key: sky-siphon-piston-head
+  lane: krea2
+  entity: prop
+  title: Siphon piston head
+  size: 768x512
+  seed: 86303
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background,
+    photorealism, cropped object, perspective
+  prompt_prose: One wide flat brass piston head with a perfectly straight level top surface, a ring of rivets round
+    its rim and a short polished steel rod beneath it. Strict side elevation, isolated on a flat vivid magenta
+    chroma-key field with generous margins, hand-painted storybook platformer sprite, warm brass and dark navy
+    outlines.
+- key: sky-siphon-window
+  lane: krea2
+  entity: prop
+  title: Siphon ceiling window frame
+  size: 768x768
+  seed: 86304
+  negative: text, letters, numbers, logo, watermark, interface, people, scenery, photorealism, cropped object,
+    glass panes, solid filled centre, shadows on background
+  prompt_prose: Isolated original painted storybook platformer prop, a round riveted brass porthole frame with a
+    thick rim and four small bolts, its centre completely open and empty. Strict front elevation. Flat vivid green
+    chroma-key background visible through the open centre and around the entire silhouette, generous margin. Warm
+    brass with teal patina, dark navy outlines.
