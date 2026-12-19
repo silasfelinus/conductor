@@ -585,7 +585,7 @@ tasks:
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-027, t-028]
@@ -615,7 +615,10 @@ tasks:
       worker/holodeck-t029-media-transport-cace9f at bf6635813c3962b3ecf04839a2e3d0d6157dd32d adds private playback and scrubbing on the media wall, desktop and creator tablet and shuffle play using the existing authorized catalog. Unit suites, typecheck and build passed locally; browser CI pending. Return ready after merge for the remaining t-029 scope; no deployment or physical headset verification.
 
       Holodeck #216 merged at 7dfc0c308ab30ec8da6464871760778db19875bf after bootstrap-tests, client-build (including browser smoke) and GitGuardian succeeded on bf6635813c3962b3ecf04839a2e3d0d6157dd32d. Private wall, tablet and desktop transport add play/pause, track/slide or time skips, a seek timeline and shuffle play; paused converted media no longer resumes on seek. No deployment or physical headset validation. Existing remaining t-029 formats, live-host and physical verification stay open.
-    updated: '2026-12-19T22:52:24.536Z'
+    updated: '2026-12-19T23:05:22.693Z'
+    owner: worker
+    claimed_by: holodeck-t029-public-access-a500c317
+    claimed_at: '2026-12-19T23:05:22.693Z'
   - id: t-030
     milestone: m7
     title: "Implement immersive 180/360 and stereoscopic VR video playback"
