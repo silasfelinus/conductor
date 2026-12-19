@@ -1,0 +1,95 @@
+# Zuzu: The Last Bell loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: zuzu-pinball-loading-loops-3
+project_slug: zuzu-pinball
+designer: 'Zuzu: The Last Bell loading loops'
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, extra jaws, extra limbs, second bell, extra balls, flicker,
+    text, letters, numbers, score display, watermark, logo, blurry, photorealistic, 3d render, plastic toy, blood, gore
+subjects:
+- key: zuzu-pinball-loading-abbey-bell-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The Abbey bell'
+  size: 640x640
+  seed: 98341
+  source_image_id: 290503
+  last_image_id: 290607
+  duration: 2
+  prompt_prose: The still bronze bell begins to sway by itself beside its slack rope, swinging wider until it tips far out
+    to the right and tolls, flaring red and amber, as the lamp inserts around it blaze one after another. The steel ball
+    trembles against the flipper. The camera does not move. Hand-painted gouache animation.
+- key: zuzu-pinball-loading-abbey-bell-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The Abbey bell'
+  size: 640x640
+  seed: 99341
+  source_image_id: 290607
+  last_image_id: 290503
+  duration: 2
+  prompt_prose: The tolling bell swings back down from the right, its red glow fading, and settles to hang perfectly still
+    as the lamp inserts dim back to a soft amber. The steel ball trembles against the flipper. The camera does not move.
+    Hand-painted gouache animation.
+- key: zuzu-pinball-loading-river-croc-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The River Croc toy'
+  size: 640x640
+  seed: 98342
+  source_image_id: 290504
+  last_image_id: 290608
+  duration: 2
+  prompt_prose: The amber eyes above the turquoise channel flare, the sculpted crocodile surges up out of the painted water
+    with spray flying off his scarred scales and swings his jaws wide open toward the steel ball, and the teal waterline
+    insert lights up. Ripples run along the channel. The camera does not move. Hand-painted gouache animation.
+- key: zuzu-pinball-loading-river-croc-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The River Croc toy'
+  size: 640x640
+  seed: 99342
+  source_image_id: 290608
+  last_image_id: 290504
+  duration: 2
+  prompt_prose: The sculpted crocodile snaps his jaws shut and sinks slowly back into the turquoise channel until only his
+    scarred ridge, harpoon stub and amber eyes show, and the teal waterline insert goes dark. Ripples run along the channel.
+    The camera does not move. Hand-painted gouache animation.
+- key: zuzu-pinball-loading-crypt-trapdoor-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The crypt trapdoor'
+  size: 640x640
+  seed: 98343
+  source_image_id: 290505
+  last_image_id: 290609
+  duration: 2
+  prompt_prose: The violet lamp inserts around the iron trapdoor light up one by one in a circle, the trapdoor shudders
+    and swings open on its riveted hinges, and violet light floods up from a spiral stone stair leading down into a tiny
+    crypt. The steel ball glints in the violet glow. The camera does not move. Hand-painted gouache animation.
+- key: zuzu-pinball-loading-crypt-trapdoor-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The crypt trapdoor'
+  size: 640x640
+  seed: 99343
+  source_image_id: 290609
+  last_image_id: 290505
+  duration: 2
+  prompt_prose: The iron trapdoor swings slowly shut over the spiral stair, the violet light pinches out, and the lamp inserts
+    around it dim one by one until the playfield is lit only by amber lantern glow. The steel ball glints. The camera does
+    not move. Hand-painted gouache animation.

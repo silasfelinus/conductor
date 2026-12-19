@@ -1,0 +1,95 @@
+# Superfamous loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: superfamous-loading-loops-3
+project_slug: superfamous
+designer: Superfamous loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, face distortion, extra limbs, flicker, text, letters,
+    watermark, logo, blurry, known superhero costume, franchise emblem, celebrity likeness, photorealistic, gore
+subjects:
+- key: superfamous-loading-nobody-figurine-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: From nobody to superfamous'
+  size: 640x640
+  seed: 98371
+  source_image_id: 290494
+  last_image_id: 290598
+  duration: 2
+  prompt_prose: Color floods up the grey pewter miniature from its base like fresh paint, the hoodie becomes a gold and
+    teal bodysuit, a violet half-cape flicks out behind him and he straightens from a slouch into a proud fists-on-hips
+    stance as a golden spotlight blooms. The camera does not move. Dimensional painted animation.
+- key: superfamous-loading-nobody-figurine-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: From nobody to superfamous'
+  size: 640x640
+  seed: 99371
+  source_image_id: 290598
+  last_image_id: 290494
+  duration: 2
+  prompt_prose: The golden spotlight fades, the paint drains down off the miniature into its base, the cape folds away into
+    a grey hoodie and the little figure slumps back into a shy slouch with his hands in his pockets. The camera does not
+    move. Dimensional painted animation.
+- key: superfamous-loading-premiere-night-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Premiere night'
+  size: 640x640
+  seed: 98372
+  source_image_id: 290495
+  last_image_id: 290599
+  duration: 2
+  prompt_prose: The marquee bulbs blink on in a running wave of gold, the four searchlights flare and swing their beams
+    up across the darkening sky, the press cameras pop with flashes and gold confetti begins to fall over the red carpet.
+    The camera does not move. Dimensional painted animation.
+- key: superfamous-loading-premiere-night-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Premiere night'
+  size: 640x640
+  seed: 99372
+  source_image_id: 290599
+  last_image_id: 290495
+  duration: 2
+  prompt_prose: The confetti settles and fades, the searchlights swing down and go dark, the camera flashes stop and the
+    marquee bulbs blink out in a running wave as the sky softens back to blue dusk. The camera does not move. Dimensional
+    painted animation.
+- key: superfamous-loading-sealed-bid-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The sealed bid'
+  size: 640x640
+  seed: 98373
+  source_image_id: 290496
+  last_image_id: 290600
+  duration: 2
+  prompt_prose: The shut ballot box trembles, its stepped lid springs open and a fountain of brass tokens leaps out with
+    a small golden shield token shooting up highest, glowing, as gold sparkles scatter across the felt. The camera does
+    not move. Dimensional painted animation.
+- key: superfamous-loading-sealed-bid-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The sealed bid'
+  size: 640x640
+  seed: 99373
+  source_image_id: 290600
+  last_image_id: 290496
+  duration: 2
+  prompt_prose: The fountain of brass tokens and the glowing golden shield token drop back down into the ballot box, the
+    sparkles fade and the stepped lid snaps shut, leaving the box sitting quietly on the felt. The camera does not move.
+    Dimensional painted animation.

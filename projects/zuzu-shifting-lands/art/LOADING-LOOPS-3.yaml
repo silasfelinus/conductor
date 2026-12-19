@@ -1,0 +1,95 @@
+# Zuzu: Shifting Lands loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: zuzu-shifting-lands-loading-loops-3
+project_slug: zuzu-shifting-lands
+designer: 'Zuzu: Shifting Lands loading loops'
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, face distortion, human face, human hands, extra limbs,
+    flicker, text, letters, watermark, logo, blurry, photorealistic, 3d render, blood, gore
+subjects:
+- key: zuzu-shifting-lands-loading-buried-river-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The buried river'
+  size: 640x640
+  seed: 98331
+  source_image_id: 290506
+  last_image_id: 290610
+  duration: 2
+  prompt_prose: The frog musician plays his reed pipe and the thin trickle at his feet swells into a stream that floods
+    down the cracked channel, lifts the stranded rowboat upright and fills the delta bank to bank while the dead reeds turn
+    green and rise. Warm light glitters on the water. The camera does not move. Hand-painted storybook animation.
+- key: zuzu-shifting-lands-loading-buried-river-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The buried river'
+  size: 640x640
+  seed: 99331
+  source_image_id: 290610
+  last_image_id: 290506
+  duration: 2
+  prompt_prose: The frog musician plays his reed pipe as the river sinks away into the cracked mud, the rowboat settles
+    onto its side on the dry bed and the green reeds wilt to grey, leaving a thin trickle at his feet. Warm light glitters
+    on the trickle. The camera does not move. Hand-painted storybook animation.
+- key: zuzu-shifting-lands-loading-storm-reader-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Feathers in the draft'
+  size: 640x640
+  seed: 98332
+  source_image_id: 290507
+  last_image_id: 290611
+  duration: 2
+  prompt_prose: A cold current breathes out of the dark cave and builds into a steady wind; the hanging paper strips lift
+    and stream outward, the crow storm-reader's feathers and coat ripple back, and her little brass wind bell swings and
+    rings. The lantern flame leans away from the cave. The camera does not move. Hand-painted storybook animation.
+- key: zuzu-shifting-lands-loading-storm-reader-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Feathers in the draft'
+  size: 640x640
+  seed: 99332
+  source_image_id: 290611
+  last_image_id: 290507
+  duration: 2
+  prompt_prose: The wind out of the cave dies away, the streaming paper strips sink slowly back to hang still on their strings,
+    the crow storm-reader's feathers and coat settle and her brass wind bell comes to rest. The lantern flame straightens.
+    The camera does not move. Hand-painted storybook animation.
+- key: zuzu-shifting-lands-loading-scarecrow-lantern-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The scarecrow''s lantern'
+  size: 640x640
+  seed: 98333
+  source_image_id: 290508
+  last_image_id: 290612
+  duration: 2
+  prompt_prose: In the still night field the dark lantern on the scarecrow's arm flickers alight by itself and begins to
+    swing, arcing far out to one side as its golden light sweeps across the stubble and the grain shed, and moths gather
+    around it. The scarecrow's hat brim stirs. The camera does not move. Hand-painted storybook animation.
+- key: zuzu-shifting-lands-loading-scarecrow-lantern-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The scarecrow''s lantern'
+  size: 640x640
+  seed: 99333
+  source_image_id: 290612
+  last_image_id: 290508
+  duration: 2
+  prompt_prose: The glowing lantern swings back down to hang straight from the scarecrow's arm, its light shrinks and goes
+    out, and the moths drift away into the dark field. The scarecrow's hat brim stirs. The camera does not move. Hand-painted
+    storybook animation.

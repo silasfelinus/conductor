@@ -1,0 +1,95 @@
+# Ecotone loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: weird-humboldt-loading-loops-3
+project_slug: weird-humboldt
+designer: Ecotone loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, face distortion, extra limbs, flicker, text, letters,
+    watermark, logo, blurry, anthro, photorealistic, 3d render, gore
+subjects:
+- key: weird-humboldt-loading-marsh-futures-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The marsh slips'
+  size: 640x640
+  seed: 98401
+  source_image_id: 290497
+  last_image_id: 290601
+  duration: 2
+  prompt_prose: A ripple of teal light spreads out across the marsh ponds, the fog warms to amber, glowing seed lights lift
+    off the reed tips and drift over the water, and two pale moons fade into view in the fog while the heron stays perfectly
+    still. The camera does not move. Painterly animation.
+- key: weird-humboldt-loading-marsh-futures-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The marsh slips'
+  size: 640x640
+  seed: 99401
+  source_image_id: 290601
+  last_image_id: 290497
+  duration: 2
+  prompt_prose: The glowing seed lights settle back onto the reed tips and go out, the teal glow drains from the ponds,
+    the two moons fade away and the fog cools back to pearl grey while the heron stays perfectly still. The camera does
+    not move. Painterly animation.
+- key: weird-humboldt-loading-moss-sleeper-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The moss sleeper'
+  size: 640x640
+  seed: 98402
+  source_image_id: 290498
+  last_image_id: 290602
+  duration: 2
+  prompt_prose: The mossy log stirs, ferns tremble, and it heaves up and unfolds into a huge shaggy adult sasquatch who
+    sits up, shakes loose a few moss crumbs and gives a long yawn with one arm stretched toward the sunbeams. The camera
+    does not move. Painterly animation.
+- key: weird-humboldt-loading-moss-sleeper-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The moss sleeper'
+  size: 640x640
+  seed: 99402
+  source_image_id: 290602
+  last_image_id: 290498
+  duration: 2
+  prompt_prose: The mossy sasquatch finishes its yawn, lowers its arm, lies back down and curls up along the forest floor
+    until its shaggy moss-grown back settles into the shape of a long fallen log again. The camera does not move. Painterly
+    animation.
+- key: weird-humboldt-loading-fickle-hill-signal-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Signal on Fickle Hill'
+  size: 640x640
+  seed: 98403
+  source_image_id: 290499
+  last_image_id: 290603
+  duration: 2
+  prompt_prose: The truck's dashboard flickers on amber, the antenna lights up green from base to tip, and a ribbon of green
+    light unspools from it, curling down over the ridge and weaving through the redwood tops in the fog. The camera does
+    not move. Painterly animation.
+- key: weird-humboldt-loading-fickle-hill-signal-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Signal on Fickle Hill'
+  size: 640x640
+  seed: 99403
+  source_image_id: 290603
+  last_image_id: 290499
+  duration: 2
+  prompt_prose: The ribbon of green light winds back up out of the redwoods and into the antenna tip, the antenna's glow
+    drains down to its base, the dashboard light clicks off and the ridge goes dark and foggy again. The camera does not
+    move. Painterly animation.

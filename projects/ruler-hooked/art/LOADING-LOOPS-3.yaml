@@ -1,0 +1,97 @@
+# The Ruler Is Hooked loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: ruler-hooked-loading-loops-3
+project_slug: ruler-hooked
+designer: The Ruler Is Hooked loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, hands, person, crown on a head, extra fins, flicker, text,
+    letters, watermark, logo, blurry, photorealistic, 3d render, sepia, parchment
+subjects:
+- key: ruler-hooked-loading-the-bite-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The bite'
+  size: 640x640
+  seed: 98461
+  source_image_id: 290488
+  last_image_id: 290589
+  duration: 2
+  prompt_prose: The red-and-white float trembles and dips under, the turquoise water bulges and a coral and gold koi with
+    six sunbeam fins bursts up out of the lake in a shining arc, spray flying and bands of rainbow light sweeping across
+    the ripples as the line pulls taut. The camera does not move. Psychedelic rainbow storybook animation.
+- key: ruler-hooked-loading-the-bite-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The bite'
+  size: 640x640
+  seed: 99461
+  source_image_id: 290589
+  last_image_id: 290488
+  duration: 2
+  prompt_prose: The leaping sunbeam-finned koi curls back down and slips into the lake with a bright splash, the spray falls,
+    the line goes slack and the red-and-white float bobs back up and rocks gently in spreading rings. The camera does not
+    move. Psychedelic rainbow storybook animation.
+- key: ruler-hooked-loading-far-shore-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The far shore'
+  size: 640x640
+  seed: 98462
+  source_image_id: 290489
+  last_image_id: 290590
+  duration: 2
+  prompt_prose: Across the lake the tangled forest folds down and away like a closing pop-up book, and rows of tiny white
+    cottages sprout up the hill in its place one after another like mushrooms, violet smokestacks pop up and start puffing
+    curly purple smog, scaffolding clatters into place. The water ripples gently. The camera does not move. Psychedelic
+    rainbow storybook animation.
+- key: ruler-hooked-loading-far-shore-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The far shore'
+  size: 640x640
+  seed: 99462
+  source_image_id: 290590
+  last_image_id: 290489
+  duration: 2
+  prompt_prose: Across the lake the white cottages, smokestacks and scaffolding sink back into the hill one after another,
+    the purple smog curls away into the clouds, and the tangled emerald and violet forest springs back up and crowds the
+    shore again, the heron stepping back into the reeds. The water ripples gently. The camera does not move. Psychedelic
+    rainbow storybook animation.
+- key: ruler-hooked-loading-tackle-box-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The royal tackle box'
+  size: 640x640
+  seed: 98463
+  source_image_id: 290490
+  last_image_id: 290591
+  duration: 2
+  prompt_prose: The brass clasps spring open by themselves, the lid flips back and three trays of glittering rainbow lures
+    unfold upward like a little staircase, lifting the golden crown up to the top step where it wobbles and settles. The
+    dragonfly darts aside. The camera does not move. Psychedelic rainbow storybook animation.
+- key: ruler-hooked-loading-tackle-box-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The royal tackle box'
+  size: 640x640
+  seed: 99463
+  source_image_id: 290591
+  last_image_id: 290490
+  duration: 2
+  prompt_prose: The trays of glittering rainbow lures fold back down into the tackle box one by one, carrying the golden
+    crown down with them, the lid swings shut with the crown landing crooked on top and the brass clasps snap closed. The
+    dragonfly darts back. The camera does not move. Psychedelic rainbow storybook animation.
