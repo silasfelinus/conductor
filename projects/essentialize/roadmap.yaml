@@ -154,6 +154,12 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      FINDING 2026-12-19: of the 70 effects not yet on the scaffold, 17 do not use a canvas and
+      several of the 25 with no resize function (constellation, fire, firefly, fireworks,
+      floating-hearts and similar) are older window-sized effects with no DPR or reduced-motion
+      handling; moving them onto the scaffold would change behaviour for little saving. Expect the
+      convertible remainder to be the 15 with extra onMounted work and the 7 with a non-canonical
+      resize, not all 52.
       PROGRESS 2026-12-18 (Kind Robots PRs #7633 and its follow-up): utils/screenfx/canvasEffect.ts
       (useCanvasEffect) now owns the canvas lifecycle for 72 effects; net 3,665 lines eliminated, screenfx
       exact clones 295 -> 168 (7,000 -> 3,172 duplicated lines), 72/72 pixel-identical to main in motion
@@ -243,6 +249,14 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      PROGRESS 2026-12-19 (Kind Robots PR #7654, removal approved by Silas 2026-12-19): removed 43
+      unreferenced utils/scripts files and 27 modules with no importer and no used export, net 12,065
+      lines. Kept on purpose: exportCollectibleLedger and exportMemoryArtRequests (live art ledgers
+      name them as generators), unreferenced *.test.ts and *.selftest.ts files, and five modules whose
+      export names also appear elsewhere (enrichedAnimalData, solitaireEngine, chessweeper/seededEngine,
+      slimeCity/mercenaryBridge, comments/connectionAssignments). The 45-script and 20-module items
+      listed below are therefore done. Project running total: 21,551 net lines against the 15,000
+      ambition, of which 13,576 is this task (dead code, scripts, route helpers) and 7,975 the rest.
       PROGRESS 2026-12-19 (Kind Robots PR #7652): 43 route-local copies of ten small request-value
       helpers now come from server/utils/requestValues.ts, coloringBookYaml.ts and
       parseAgentProfileId, net 124 lines. An identical-function scan of server/ still shows roughly
