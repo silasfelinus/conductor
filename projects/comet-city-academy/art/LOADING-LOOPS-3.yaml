@@ -1,0 +1,95 @@
+# Prom of Doom loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: comet-city-academy-loading-loops-3
+project_slug: comet-city-academy
+designer: Prom of Doom loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, face distortion, extra limbs, flicker, text, letters,
+    watermark, logo, blurry, known superhero costume, franchise emblem, photorealistic, 3d render, gore
+subjects:
+- key: comet-city-academy-loading-city-shield-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The shield over Comet City'
+  size: 640x640
+  seed: 98361
+  source_image_id: 290458
+  last_image_id: 290538
+  duration: 2
+  prompt_prose: The purple sunset darkens to night, the academy windows light up amber and the crystal tips of the five
+    shield towers flare blue; beams rise from each tower, meet high above the bay and spread into a shimmering blue dome
+    over the city as the comet brightens. The camera does not move. Hand-painted superhero comic animation.
+- key: comet-city-academy-loading-city-shield-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The shield over Comet City'
+  size: 640x640
+  seed: 99361
+  source_image_id: 290538
+  last_image_id: 290458
+  duration: 2
+  prompt_prose: The shimmering blue dome thins and draws back down into the five shield towers, their crystal tips dim,
+    the night sky warms back to a purple sunset, the academy windows go dark and the comet softens to a gentle glow. The
+    camera does not move. Hand-painted superhero comic animation.
+- key: comet-city-academy-loading-chandelier-flip-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The chandelier turns'
+  size: 640x640
+  seed: 98362
+  source_image_id: 290459
+  last_image_id: 290539
+  duration: 2
+  prompt_prose: The amber chandelier shivers, spins over until it hangs upside down, its facets snap into a brass ring and
+    a huge blue beam blasts up out of it through the glass roof as a red crack races across the glass and the garlands whip
+    outward. The camera does not move. Hand-painted superhero comic animation.
+- key: comet-city-academy-loading-chandelier-flip-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The chandelier turns'
+  size: 640x640
+  seed: 99362
+  source_image_id: 290539
+  last_image_id: 290459
+  duration: 2
+  prompt_prose: The blue beam pulls back down into the chandelier, the red crack in the roof glass seals over, the brass
+    ring unlocks and the chandelier spins back upright, settling into a calm warm amber glow as the garlands fall still.
+    The camera does not move. Hand-painted superhero comic animation.
+- key: comet-city-academy-loading-capes-and-tassels-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Capes and tassels'
+  size: 640x640
+  seed: 98363
+  source_image_id: 290460
+  last_image_id: 290540
+  duration: 2
+  prompt_prose: A gust sweeps through the dormitory, the purple gown on the hook flares out, its sleeves fold away and it
+    billows into a gold-lined hero cape with a comet clasp while the gold tassel above it lights up and sparkles like a
+    tiny comet. The camera does not move. Hand-painted superhero comic animation.
+- key: comet-city-academy-loading-capes-and-tassels-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Capes and tassels'
+  size: 640x640
+  seed: 99363
+  source_image_id: 290540
+  last_image_id: 290460
+  duration: 2
+  prompt_prose: The wind drops, the purple cape settles and drapes down, its sleeves fold back out and it hangs as a plain
+    graduation gown again while the tassel's sparkle fades to soft gold. The camera does not move. Hand-painted superhero
+    comic animation.

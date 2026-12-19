@@ -1,0 +1,96 @@
+# Cthulhuquarium loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: cthulhuquarium-loading-loops-3
+project_slug: cthulhuquarium
+designer: Cthulhuquarium loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, window, street, outdoors, people, face distortion, extra
+    eyes on the crab, flicker, text, letters, watermark, logo, blurry, 3d render, gore, blood
+subjects:
+- key: cthulhuquarium-loading-covered-tank-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The covered tank'
+  size: 640x640
+  seed: 98471
+  source_image_id: 290464
+  last_image_id: 290544
+  duration: 2
+  prompt_prose: The black silk cloth slides slowly off the little tank by itself and slumps onto the counter, emerald light
+    blooming out across the wood, and inside a small orange fish with three round eyes swims up and presses its nose to
+    the glass, its veil fin drifting. The gas lamp flickers. The camera does not move. Hand-tinted Victorian photograph
+    animation.
+- key: cthulhuquarium-loading-covered-tank-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The covered tank'
+  size: 640x640
+  seed: 99471
+  source_image_id: 290544
+  last_image_id: 290464
+  duration: 2
+  prompt_prose: The three-eyed orange fish backs away into the weed as the black silk cloth lifts from the counter by itself
+    and drapes slowly back over the little tank, the emerald light narrowing to a faint glow under its hem. The gas lamp
+    flickers. The camera does not move. Hand-tinted Victorian photograph animation.
+- key: cthulhuquarium-loading-aisle-wakes-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The aisle wakes'
+  size: 640x640
+  seed: 98472
+  source_image_id: 290465
+  last_image_id: 290545
+  duration: 2
+  prompt_prose: The gas lamps along the aisle dim one after another down to small blue flames, and as each goes low the
+    tanks beside it brighten to a soft green glow and pairs of pale round eyes open in the murk and drift up close to the
+    glass, all turning toward the viewer. The camera does not move. Hand-tinted Victorian photograph animation.
+- key: cthulhuquarium-loading-aisle-wakes-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The aisle wakes'
+  size: 640x640
+  seed: 99472
+  source_image_id: 290545
+  last_image_id: 290465
+  duration: 2
+  prompt_prose: The pale round eyes in the tanks blink slowly and sink back into the murk, the green glow fades, and the
+    gas lamps along the aisle brighten one after another back to warm flames, lazy fish silhouettes drifting in the water
+    again. The camera does not move. Hand-tinted Victorian photograph animation.
+- key: cthulhuquarium-loading-collector-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The Collector'
+  size: 640x640
+  seed: 98473
+  source_image_id: 290466
+  last_image_id: 290546
+  duration: 2
+  prompt_prose: The winding key on the brass crab's side turns, its lens eyes rise on their stalks, it rears up and lifts
+    both claws, and the lid of its coin drum springs open as a spray of tarnished coins fountains up into the green water,
+    bubbles rising. The camera does not move. Hand-tinted Victorian photograph animation.
+- key: cthulhuquarium-loading-collector-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The Collector'
+  size: 640x640
+  seed: 99473
+  source_image_id: 290546
+  last_image_id: 290466
+  duration: 2
+  prompt_prose: The spray of tarnished coins tumbles back down into the brass crab's coin drum, the lid clicks shut, the
+    crab lowers its claws and settles onto the gravel as its lens eyes sink back on their stalks and the key winds down.
+    Bubbles rise. The camera does not move. Hand-tinted Victorian photograph animation.
