@@ -1,0 +1,93 @@
+# Sliding Tile Gallery loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: kind-sliding-tile-gallery-loading-loops-3
+project_slug: kind-sliding-tile-gallery
+designer: Sliding Tile Gallery loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, people, hands, face distortion, tiles overlapping, extra
+    tiles, flicker, text, letters, numbers, watermark, logo, blurry, photorealistic, 3d render
+subjects:
+- key: kind-sliding-tile-gallery-loading-starlight-robot-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The robot who gathered starlight'
+  size: 640x640
+  seed: 98511
+  source_image_id: 290479
+  last_image_id: 290577
+  duration: 2
+  prompt_prose: The little copper robot lifts the glass jar high, the lid pops, and the eight glowing sparks of color stream
+    up out of it into the night sky and stretch into a huge rainbow that arches over the hill, color washing across the
+    grass. Stars twinkle. The camera does not move. Hand-painted postcard animation.
+- key: kind-sliding-tile-gallery-loading-starlight-robot-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The robot who gathered starlight'
+  size: 640x640
+  seed: 99511
+  source_image_id: 290577
+  last_image_id: 290479
+  duration: 2
+  prompt_prose: The huge rainbow over the hill gathers itself back into eight glowing sparks of color that swoop down into
+    the little robot's glass jar, the lid closes and the sparks bob about inside under the dark indigo sky again. Stars
+    twinkle. The camera does not move. Hand-painted postcard animation.
+- key: kind-sliding-tile-gallery-loading-last-tile-rainbow-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The last tile'
+  size: 640x640
+  seed: 98514
+  source_image_id: 290522
+  last_image_id: 290578
+  duration: 2
+  prompt_prose: The last painted tile slides one space to the right and clicks into the top right corner, the broken rainbow
+    joins into one whole arc, and its colours glow and rise off the tiles as a soft rainbow of light with drifting sparkles.
+    The camera does not move. Painted postcard animation.
+- key: kind-sliding-tile-gallery-loading-last-tile-rainbow-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The last tile'
+  size: 640x640
+  seed: 99514
+  source_image_id: 290578
+  last_image_id: 290522
+  duration: 2
+  prompt_prose: The rainbow of light sinks back down into the tiles and dims, and the top right tile slides one space back
+    to the left with a soft click, breaking the arc again. The camera does not move. Painted postcard animation.
+- key: kind-sliding-tile-gallery-loading-tile-pop-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Rainbow tile pop'
+  size: 640x640
+  seed: 98515
+  source_image_id: 290523
+  last_image_id: 290579
+  duration: 2
+  prompt_prose: The three rose tiles in the middle row glow, wobble and pop into a fountain of rainbow sparkles, confetti
+    and tiny hearts, and a little rainbow arcs up over the board from the empty gap. The camera does not move. Painted postcard
+    animation.
+- key: kind-sliding-tile-gallery-loading-tile-pop-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Rainbow tile pop'
+  size: 640x640
+  seed: 99515
+  source_image_id: 290579
+  last_image_id: 290523
+  duration: 2
+  prompt_prose: The rainbow, sparkles and confetti swirl back down into the gap and gather into three glossy rose tiles
+    that settle side by side in the middle row again. The camera does not move. Painted postcard animation.

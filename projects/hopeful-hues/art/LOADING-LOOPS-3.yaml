@@ -1,0 +1,96 @@
+# Hopeful Hues loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: hopeful-hues-loading-loops-3
+project_slug: hopeful-hues
+designer: Hopeful Hues loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, people, face distortion, extra limbs, flicker, text, letters,
+    numbers, watermark, logo, blurry, photorealistic, 3d render, dark, scary
+subjects:
+- key: hopeful-hues-loading-robot-at-the-door-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: A robot at the door'
+  size: 640x640
+  seed: 98481
+  source_image_id: 290476
+  last_image_id: 290574
+  duration: 2
+  prompt_prose: A sweep of rainbow color washes up the little grey robot from its wheels to its head, stripe by stripe,
+    its face screen blinks from sad eyes to happy crescents, the heart on its chest lights up pink and it throws its arms
+    up as sparkles pop around it and the puddle below turns to rainbow. The camera does not move. Hopecore storybook animation.
+- key: hopeful-hues-loading-robot-at-the-door-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: A robot at the door'
+  size: 640x640
+  seed: 99481
+  source_image_id: 290574
+  last_image_id: 290476
+  duration: 2
+  prompt_prose: The rainbow stripes on the little robot drip softly down into grey from its head to its wheels, its arms
+    sink to its lap, its face screen blinks back to two round sad eyes, the heart dims and the puddle below fades grey.
+    The camera does not move. Hopecore storybook animation.
+- key: hopeful-hues-loading-rainbow-falls-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Rainbow Falls'
+  size: 640x640
+  seed: 98482
+  source_image_id: 290477
+  last_image_id: 290575
+  duration: 2
+  prompt_prose: The little grey raincloud stops drizzling and smiles as color pours down from it into the waterfall, the
+    grey trickle swells into a roaring cascade of rainbow bands, and color spreads outward across the cliff, the seashell
+    staircase, the hibiscus and the palms as the lagoon lights up turquoise. The camera does not move. Hopecore storybook
+    animation.
+- key: hopeful-hues-loading-rainbow-falls-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Rainbow Falls'
+  size: 640x640
+  seed: 99482
+  source_image_id: 290575
+  last_image_id: 290477
+  duration: 2
+  prompt_prose: The rainbow waterfall slows and thins back to a soft grey trickle, the color drains gently from the cliff,
+    the seashell staircase and the palms, the lagoon dulls to grey and the little cloud shrinks into a shy grey raincloud
+    that starts to drizzle again. The camera does not move. Hopecore storybook animation.
+- key: hopeful-hues-loading-jewel-rainbow-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The jewel rainbow'
+  size: 640x640
+  seed: 98484
+  source_image_id: 290521
+  last_image_id: 290576
+  duration: 2
+  prompt_prose: One by one the grey jewels light up in ruby, tangerine, citrine, emerald, sapphire and amethyst and float
+    up into an arc, a rainbow streams out of them across the sky and the little cloud turns white and smiles. Palm leaves
+    sway. The camera does not move. Hopecore storybook animation.
+- key: hopeful-hues-loading-jewel-rainbow-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The jewel rainbow'
+  size: 640x640
+  seed: 99484
+  source_image_id: 290576
+  last_image_id: 290521
+  duration: 2
+  prompt_prose: The rainbow fades back into the arc of jewels, they dim to grey one by one and tumble softly down into a
+    heap on the sand, and the little cloud greys over and starts to drizzle again. Palm leaves sway. The camera does not
+    move. Hopecore storybook animation.
