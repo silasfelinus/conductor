@@ -113,6 +113,9 @@ tasks:
     stakes: reversible
     depends_on: [t-002]
     note: >-
+      FINDING 2026-12-19: the remaining hand-written sound stores (tarot, rulerHooked and the like)
+      and their settings persistence are small and differ per game; the exact-duplicate scan shows
+      little left to fold here beyond what PR #7643 took. Expect tens of lines, not hundreds.
       PROGRESS 2026-12-18 (Kind Robots PR #7643): 16 Pinia stores shared one set of safe localStorage
       and JSON-parse helpers by copy; they now import stores/helpers/safeStorage.ts, net 349 lines,
       keys and stored shapes untouched. themeStore and butterflyStore keep their own (they differ).
@@ -187,6 +190,9 @@ tasks:
     stakes: reversible
     depends_on: [t-004]
     note: >-
+      FINDING 2026-12-19: the settings panels are small and distinct; narrative-ingredient-picker and
+      multi-picker share about 110 lines but look different on purpose, so merging them risks the
+      per-game look the project rules protect. No mechanical fold found beyond PR #7641.
       PROGRESS 2026-12-18 (Kind Robots PR #7641): the Character and Reward Facet pickers and their two
       stores were twins; they are now components/facets/owner-facet-picker.vue and
       stores/helpers/ownerFacetStore.ts, net 368 lines, each kind keeping its own wording.
@@ -203,6 +209,11 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      FINDING 2026-12-19: outside MONSTRIQUE (done in PR #7643) and the Every Villain lair stages
+      (done in PR #7640), similarity between narrative games is authored content and layout data,
+      not runtime code. The memory-dungeon earth, briar and finale collision stores share a journal
+      core (120 to 200 lines possible) but differ in sync rules and touch the save format, so that
+      fold needs stored-fixture proof first.
       PROGRESS 2026-12-18 (Kind Robots PR #7643): MONSTRIQUE's prologue, five chapters, epilogues and
       romance modules carried 31 copies of six case-state tools; they now import
       utils/monstressConvention/caseTools.ts, net 133 lines, proven identical over 54,000 seeded
@@ -221,6 +232,10 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      FINDING 2026-12-19: exact duplication across board and arcade games is thin; a min-50-token
+      clone scan of the game areas finds about 18,000 duplicated lines spread over 1,429 small
+      clones, with no large shared block left after the screenfx and ComfyUI work. The 3,000-line
+      target for this milestone is not reachable by removing duplicates alone.
       PROGRESS 2026-12-18 (Kind Robots PR #7640): the five Every Villain Tactics origin lair files each
       carried the same 150-line stage builder; one builder in utils/everyVillainTactics/lairStage.ts
       now takes each origin's four lines of voice, net 590 lines, all 40 presets byte-identical.
@@ -249,12 +264,22 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      PROGRESS 2026-12-19 (Kind Robots PRs #7657 and #7658): sibling server routes now share scenario
+      visibility, bot write guards, tzaddik candidates, worker user and OpenAI-compatible helpers
+      (net 261 lines), and 36 verbatim function copies in the facet, seed and ownership scripts moved
+      into utils/scripts/lib (net 309 lines). Project running total: 22,121 net lines, of which
+      14,146 is this task (dead code, scripts, route and script helpers) and 7,975 is consolidation
+      of live game, store and component plumbing. REMAINING here: about 350 identical-helper lines
+      in server/ and about 450 in utils/scripts and scripts/, most of them closing over module state
+      (prisma client, failure counter, repo root) so each needs a small signature change rather than
+      a move; the Stripe client getter stays for a human-reviewed change.
       PROGRESS 2026-12-19 (Kind Robots PR #7654, removal approved by Silas 2026-12-19): removed 43
       unreferenced utils/scripts files and 27 modules with no importer and no used export, net 12,065
       lines. Kept on purpose: exportCollectibleLedger and exportMemoryArtRequests (live art ledgers
-      name them as generators), unreferenced *.test.ts and *.selftest.ts files, and five modules whose
-      export names also appear elsewhere (enrichedAnimalData, solitaireEngine, chessweeper/seededEngine,
-      slimeCity/mercenaryBridge, comments/connectionAssignments). The 45-script and 20-module items
+      name them as generators), unreferenced *.test.ts and *.selftest.ts files, and four modules whose
+      export names also appear elsewhere (solitaireEngine, chessweeper/seededEngine,
+      slimeCity/mercenaryBridge, comments/connectionAssignments). CORRECTION 2026-12-19:
+      stores/utils/enrichedAnimalData was listed here as unproven; it is in use and stays. The 45-script and 20-module items
       listed below are therefore done. Project running total: 21,551 net lines against the 15,000
       ambition, of which 13,576 is this task (dead code, scripts, route helpers) and 7,975 the rest.
       PROGRESS 2026-12-19 (Kind Robots PR #7652): 43 route-local copies of ten small request-value
@@ -287,6 +312,13 @@ tasks:
     stakes: reversible
     depends_on: [t-003, t-004, t-005, t-006, t-007, t-008, t-009, t-010, t-011]
     note: >-
+      INTERIM REMEASURE 2026-12-19 at Kind Robots main 6b8463ed (before PR #7658), baseline method:
+      production code 1,633,113 to 1,626,142 lines; scripts 60,323 to 51,967 (301 to 251 files);
+      tests 25,565 to 25,622; config unchanged at 1,219. By area: utils 901,971 to 900,611,
+      components 334,763 to 332,503, server 184,685 to 182,156, stores 147,347 to 146,472, pages
+      59,844 to 59,890. Exact clones (min 70 tokens) 968 to 715; duplicated lines 20,515 to 12,196
+      (1.77% to 1.07%). The 15,000 net figure is passed mainly through dead-code removal; whether
+      that satisfies a goal worded as duplicated plumbing is the owner's call.
       Re-run the BASELINE-2026-12-18.md method on current main, report per-bucket and per-area deltas,
       net lines eliminated per milestone against its target, the exact-clone delta, and whether the
       15,000 net goal is met. Content deletions do not count. If the clone analysis showed more room,
