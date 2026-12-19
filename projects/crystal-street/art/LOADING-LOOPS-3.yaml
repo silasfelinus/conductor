@@ -1,0 +1,95 @@
+# Terrors on Crystal Street loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: crystal-street-loading-loops-3
+project_slug: crystal-street
+designer: Terrors on Crystal Street loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, gore, blood, wounds, people, children, face distortion,
+    extra eyes, extra wings, flicker, text, letters, numbers, watermark, logo, blurry, photorealistic, 3d render
+subjects:
+- key: crystal-street-loading-hungry-house-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The Hungry House wakes'
+  size: 640x640
+  seed: 98441
+  source_image_id: 290461
+  last_image_id: 290541
+  duration: 2
+  prompt_prose: The golden afternoon sinks into midnight in a rush of violet as a full moon rises; the house's upstairs
+    curtains flick open into glowing magenta eyes, the front door stretches into a wide grin spilling pink light and the
+    jack-o-lanterns flare. Leaves swirl across the lawn. The camera does not move. Airbrushed 1986 horror-comedy animation.
+- key: crystal-street-loading-hungry-house-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The Hungry House wakes'
+  size: 640x640
+  seed: 99441
+  source_image_id: 290541
+  last_image_id: 290461
+  duration: 2
+  prompt_prose: The house's grin shrinks back into a neat red front door, its glowing magenta eyes close into curtained
+    windows and the moon sinks as golden afternoon sun washes back over the tidy lawn. Leaves drift down. The camera does
+    not move. Airbrushed 1986 horror-comedy animation.
+- key: crystal-street-loading-oddment-and-daughters-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Oddment and Daughters opens'
+  size: 640x640
+  seed: 98442
+  source_image_id: 290462
+  last_image_id: 290542
+  duration: 2
+  prompt_prose: The little brass bell rings by itself, the string of bulbs flickers on, and the trailer's side panels swing
+    up into awnings and fold down into a counter, revealing glowing shelves of odd curios as the lava lamp begins to bubble.
+    The camera does not move. Airbrushed 1986 horror-comedy animation.
+- key: crystal-street-loading-oddment-and-daughters-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Oddment and Daughters opens'
+  size: 640x640
+  seed: 99442
+  source_image_id: 290542
+  last_image_id: 290462
+  duration: 2
+  prompt_prose: The lava lamp stills, the trailer's counter folds up and the awnings swing down to latch the glowing shelves
+    away, the bulbs flicker out and the brass bell gives one last swing. The camera does not move. Airbrushed 1986 horror-comedy
+    animation.
+- key: crystal-street-loading-mallrat-mothman-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The Mallrat Mothman lands'
+  size: 640x640
+  seed: 98443
+  source_image_id: 290463
+  last_image_id: 290543
+  duration: 2
+  prompt_prose: A huge pale-green moth drifts down through the moonlit skylight in a swirl of dust and lands on the drained
+    fountain's rim, spreading its wings wide as its red eyes glow and the dead neon along its wing veins and the walls flickers
+    on. The camera does not move. Airbrushed 1986 horror-comedy animation.
+- key: crystal-street-loading-mallrat-mothman-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The Mallrat Mothman lands'
+  size: 640x640
+  seed: 99443
+  source_image_id: 290543
+  last_image_id: 290463
+  duration: 2
+  prompt_prose: The huge moth folds and beats its neon-veined wings, lifts off the fountain rim in a swirl of dust and flutters
+    up out through the moonlit skylight as the neon along the walls flickers dark. The camera does not move. Airbrushed
+    1986 horror-comedy animation.

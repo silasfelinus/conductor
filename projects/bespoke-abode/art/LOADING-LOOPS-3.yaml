@@ -1,0 +1,97 @@
+# Bespoke Abode loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: bespoke-abode-loading-loops-3
+project_slug: bespoke-abode
+designer: Bespoke Abode loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, camera rotation, zoom, cut, scene change, people, hands, warped perspective, flicker,
+    text, letters, watermark, logo, blurry, photorealistic, 3d render
+subjects:
+- key: bespoke-abode-loading-unpacking-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Unpacking'
+  size: 640x640
+  seed: 98491
+  source_image_id: 290455
+  last_image_id: 290535
+  duration: 2
+  prompt_prose: The tape on the moving boxes pops, the flaps spring open and furniture leaps out and grows to full size,
+    the green sofa sliding back against the wall, the rug unrolling, the coffee table, bookcase, lamp and fig plant hopping
+    into place, the canvases sticking to the wall and the empty boxes folding flat into the corner. The camera does not
+    move. Cozy isometric game animation.
+- key: bespoke-abode-loading-unpacking-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Unpacking'
+  size: 640x640
+  seed: 99491
+  source_image_id: 290535
+  last_image_id: 290455
+  duration: 2
+  prompt_prose: The furniture shrinks and hops back into the cardboard boxes as they unfold from the corner, the rug rolls
+    up, the sofa, table, bookcase, lamp, fig plant and canvases tumble inside, the flaps fold shut and the boxes stack neatly
+    in the middle of the empty floor. The camera does not move. Cozy isometric game animation.
+- key: bespoke-abode-loading-dye-chair-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The dye job'
+  size: 640x640
+  seed: 98492
+  source_image_id: 290456
+  last_image_id: 290536
+  duration: 2
+  prompt_prose: A shimmer of color rises up the cream velvet armchair from its feet like ink soaking into fabric, deep teal
+    climbing into sea green, periwinkle and violet over the arms, back and wings, a few bright drops of color twinkling
+    in the air. The tea steams. The camera does not move. Cozy isometric game animation.
+- key: bespoke-abode-loading-dye-chair-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The dye job'
+  size: 640x640
+  seed: 99492
+  source_image_id: 290536
+  last_image_id: 290456
+  duration: 2
+  prompt_prose: The ombre color drains back down the velvet armchair from the top of its wings to its carved feet and fades
+    away, leaving the velvet plain soft cream again, the twinkling drops of color winking out. The tea steams. The camera
+    does not move. Cozy isometric game animation.
+- key: bespoke-abode-loading-dollhouse-night-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Dollhouse dusk'
+  size: 640x640
+  seed: 98493
+  source_image_id: 290457
+  last_image_id: 290537
+  duration: 2
+  prompt_prose: The daytime sky behind the dollhouse fades through sunset into a starry violet night as a crescent moon
+    rises, and the rooms light up one after another, candles in the gothic parlour, the glowing shark tank, the sparkling
+    gold chandelier, the pink heart lamp, the reading lamp and the treehouse lanterns and fireflies. The camera does not
+    move. Cozy isometric game animation.
+- key: bespoke-abode-loading-dollhouse-night-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Dollhouse dusk'
+  size: 640x640
+  seed: 99493
+  source_image_id: 290537
+  last_image_id: 290457
+  duration: 2
+  prompt_prose: The night sky behind the dollhouse brightens through dawn into a soft blue day with fluffy clouds as the
+    moon sinks, and the room lights switch off one after another, the lanterns, the reading lamp, the heart lamp, the chandeliers,
+    the shark tank glow and the candles. The camera does not move. Cozy isometric game animation.
