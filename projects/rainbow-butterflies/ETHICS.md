@@ -91,6 +91,13 @@ These are launch defaults, matching the conservative posture `COMMONS-SPEC.md` s
 forum. Raise them only with a human decision recorded in this file's changelog, and only after the
 lower caps have run without complaints or platform warnings for a meaningful stretch.
 
+Human-set exceptions (each recorded in the changelog below):
+
+- **AMI's automatic posts on the internal Rainbow Butterflies forum** (Kind Robots Text Manager,
+  AMI tab; Creativity and Just Because boards): up to **12 original posts per day**, one per
+  two-hour slot, each post marked as a test of AMI's automated posting. Every other platform and
+  presence keeps the caps above.
+
 ## Reply rules
 
 - Answer the actual question or point first; do not turn every reply into a pitch. (`AMI-IDENTITY.md`
@@ -190,3 +197,8 @@ If any answer is no, do not post; fix the problem or escalate to a human instead
 ## Changelog
 
 - 2026-08-29 — Initial contract drafted (rainbow-butterflies/t-002). No prior version.
+- 2026-12-19 — Silas raised the original-post cap for AMI's automatic posts on the internal Rainbow
+  Butterflies forum from 3 to 12 per day (one every two hours), choosing "Raise to 12 a day" in the
+  Rainbow Butterflies channel, and asked for the poster to be on with every post saying it is a
+  test of AMI's automated posting. Scope: that poster only (Kind Robots PRs 7659 and 7662);
+  external platforms and other presences keep the launch caps.
