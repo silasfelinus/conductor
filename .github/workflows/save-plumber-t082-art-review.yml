@@ -1,0 +1,37 @@
+name: Save the Plumber t-082 art review copy
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/save-plumber-t082-art-review.yml'
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow>=10,<13'
+      - name: Copy the four public Reservoir Assault ArtImages to a review branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir review && cd review
+          python - <<'PY'
+          import io
+          from urllib.request import Request, urlopen
+          from PIL import Image
+          for name, image in [("reservoir-dam-walk", 290631), ("reservoir-intake-grille", 290632), ("reservoir-pump-gallery", 290633), ("reservoir-beached-machinery", 290634)]:
+              url = f"https://kindrobots.org/api/art/images/{image}/file"
+              with urlopen(Request(url, headers={"User-Agent": "Plumber-public-art-review/1.0"}), timeout=60) as r:
+                  data = r.read(20 * 1024 * 1024)
+              with Image.open(io.BytesIO(data)) as im:
+                  print(name, image, im.format, im.size, im.mode)
+                  im.convert("RGB").save(f"{name}-{image}.png")
+          PY
+          git init -q && git checkout -q -b review/t082-reservoir-art
+          git -c user.name=github-actions -c user.email=actions@github.com add . 
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Reservoir Assault render copies for review"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:refs/heads/review/t082-reservoir-art --force
