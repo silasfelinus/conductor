@@ -1,6 +1,6 @@
 # Local speech candidate and benchmark (t-027)
 
-Status: offline fixture and candidate selection, not installed or benchmarked.
+Status: owner-run staging and GPU window ready (SpeechGen-1 to 3); not yet run on Ferngrotto.
 
 ## Candidate
 
@@ -112,3 +112,53 @@ cache). Check any additional owner-confirmed model location before authorizing
 downloads. Point the isolated speech process at the verified existing TTS
 root only after confirming compatible dependencies and exclusive GPU ownership.
 No actual host discovery was run by the connector agent.
+
+## Owner-run sequence (2026-12-19)
+
+Reuses the verified text stack instead of a second Python and torch install.
+The speech process runs `D:\comfy-text-benchmark\venv` and its ComfyUI 0.41.0
+source unchanged, with `--base-directory D:\comfy-speech-benchmark` (own
+custom_nodes, models, output) and `PYTHONPATH` set to
+`D:\comfy-speech-benchmark\site-overlay`. The overlay holds only what the
+pinned node adds; torch, torchvision and numpy are always the text venv's own
+and are never shadowed. The text backend never sees the overlay. Every speech
+child runs with `HF_HUB_OFFLINE=1`, so the node cannot auto-download.
+
+`openai-whisper` is left out of the overlay: only the node's transcription
+helper imports it, inside try/except, and PyPI ships it as source only.
+
+1. `SpeechGen-1-CheckDependencies.ps1` (read-only, no install, no GPU).
+   Lists speech snapshots already in the known roots, then runs a pip dry-run
+   inside the text venv with every installed version as a constraint and
+   `torchaudio` pinned to the exact torch build. A compatible result writes a
+   `speech-resolution-*` folder with the report, hash lock and summary under
+   `D:\speech-receipts`. A conflict names the package; rerun with
+   `-AllowUpgrade <name>` to let only the overlay carry a newer copy.
+2. `SpeechGen-2-Stage.ps1 -Resolution speech-resolution-*` (downloads,
+   owner-authorized). Models: reuse a verified snapshot or download the pinned
+   revisions (about 7 GB) and verify every file. Node: pinned checkout into
+   `custom_nodes\ComfyUI-QwenTTS`, requirements blob checked. Overlay:
+   `--no-deps --require-hashes --only-binary` into a temp folder, published
+   only after success, then an import check that torchaudio matches torch,
+   transformers is at least 4.57.0 and CUDA was not initialised. ACLs are
+   reset so the PM2 account can read the new trees.
+3. `SpeechGen-3-BenchmarkWindow.ps1` (exclusive GPU window, about 20 minutes).
+   One-shot PM2 app `kr-speech-bench`. Native SAPI is timed on the same lines
+   first. Then the shared GPU lease, art pause, live ComfyUI stop, and per
+   cycle and model size: start the isolated speech process (loopback 8192),
+   one cold render, warm renders of both lines and both stock speakers with
+   distinct seeds, a final render with `unload_models=True`, a check that the
+   node itself returned the VRAM, process stop and a second VRAM check. Art
+   resumes only when every release verified. Receipt:
+   `D:\speech-receipts\t027-window-<session>.json`.
+
+Measured per render: submission to complete FLAC, audio duration from the
+FLAC header, real-time factor, peak VRAM, minimum free RAM. First playable
+audio stays null: SaveAudio writes complete files only.
+
+Not covered by this slice: routing production `qwen-tts` ArtJobs. Kind Robots
+already holds them back from any relay that does not advertise the exact
+model revision (`qwenSpeechRevisions`). The relay should advertise it only
+after a passing window receipt and an owner decision on where the node runs
+(live ComfyUI or the isolated process under the GPU lease). Companion reply
+speech stays on browser speech until the warm reply numbers are known.
