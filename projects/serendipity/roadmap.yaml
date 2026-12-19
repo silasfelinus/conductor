@@ -1010,7 +1010,7 @@ tasks:
   milestone: m16
   title: Benchmark local real-time lip sync and avatar animation
   status: ready
-  updated: '2026-12-17T19:33:56.358Z'
+  updated: '2026-12-19T20:10:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1047,6 +1047,8 @@ tasks:
     Conductor worker/serendipity-t052-benchmark-9ac310 at 2e51d3095c9cc9bf687143df2d2109fc7c58ce4b closes short-burst and hidden-stall false positives in offline timing analysis. Every turn needs at least 1000 ms sustained capture and no inter-frame gap above 100 ms; reports worst gap and per-turn p95 gap. Two regression cases added and six-test suite connected to standard tests discovery. Scoped four-file diff checked; executable CI pending. Thresholds are baseline safeguards, not measured host performance. Host measurement, engine inventory and actual playback remain. Return ready after merge.
 
     silasfelinus/conductor #9022 merged 30fffa77e058d6723b5912c10a4523f767174b9f at 2e51d3095c9cc9bf687143df2d2109fc7c58ce4b; all applicable latest-head checks passed. Sustained frame timing safeguards on main; actual host measurements remain. Return ready.
+
+    Kind Robots #7688 merged bca0758678864052da5899f24c927d901f033ae1 at head da8543f0d1c578c4320acccd7493f1476a5941a7 with all checks green (TypeScript, Contract verifiers, Changed-file Prettier). The Serendipity stage now derives deterministic visemes from the Kokoro samples the call actually plays and from device-voice word boundaries, follows them on the audio clock in serendipityMouthStore, returns to rest on stop or barge-in, moves the stage portrait and exposes data-viseme for t-053 mouth art. An admin panel copies analyzer-format receipts (Kokoro clock as host; device estimate as synthetic; peakVramMiB 0 and peakVramMeasured false). Conductor #9116 merged eee18c936ccd2493676fc3c9754ca5d81b5e5db5 at head 514011b6d280a9ddafd1f105f2acbc1938c761e3, all checks green: read-only ops/home-server/lipsync_engine_inventory.py plus receipt and inventory steps in AVATAR-TIMING-BENCHMARK.md. Behaviour assertions and a synthetic store harness passed the analyzer; that is not host evidence. Left for Silas on Ferngrotto: run the engine inventory, collect 5 cold and 20 warm Kokoro turns, read VRAM with nvidia-smi during the run, and judge quality. Installed engine comparison and reviewed mouth assets (t-053) remain. Partial scope; return ready.
 - id: t-053
   milestone: m16
   title: Build reusable animated character motion and viseme packs
