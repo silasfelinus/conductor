@@ -1,0 +1,120 @@
+# Save the Plumber, t-025 (2026-12-19 PT): odette motion clips still missing after the SKID-1 review: climb, landing, skid.
+# Climb: whole-loop clips from each KEEP near-arm reach back to itself, exactly two pulls, the method that held for
+# Priya's run (RUN-LOOP-1 290433); the half-pair climbs seamed badly for Hodan and Priya. Ji-woo 289988, Odette
+# 289999, Hodan 290237, Priya 290280, Tala 288460. Skid: Odette 289993->290427, Priya 290272->290424 and Hodan
+# 290230->290420 (no dust; 290434's streak shifted the figure), prompted to brake from frame 0 because SKID-1 ran on and
+# snapped. Odette landing 289996->289992 and Priya hurt 290271->290278 retries. Two seeds each; public per Silas
+# (2026-12-19). 20 cells. auto_submit: true. Nova needs key poses first and is not in this round.
+# This ledger: 6 cells for odette.
+round: save-the-plumber-gen2-odette-motion-4
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, turning toward the viewer, facing the camera, front
+    view, morphing, ghosting, double exposure, transparent body, faded limbs, motion blur, face drift, off-model hair, outfit
+    change, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo, 3d render, blur,
+    background scenery, heavy shadow, cropping, cheering, arms overhead
+subjects:
+- key: gen2-odette-motion-climb-loop-r2-a
+  entity: heroine-animation
+  title: Odette climb cycle, whole loop from the near-arm reach back to itself (seed a)
+  size: 640x640
+  seed: 84642
+  source_image_id: 289999
+  last_image_id: 289999
+  duration: 2
+  loop: true
+  prompt_prose: 'Odette, a spry, sturdy, rounded Black grandmother with deep brown skin, climbs an invisible ladder in exact
+    right-facing side profile on a plain white background, holding nothing. She makes exactly two even pulls, hand over
+    hand: the high fist pulls down to her chest while the other fist reaches straight up, then they swap back, and the raised
+    knee drops while the other knee lifts, so she ends in the same pose she started in. Her body stays centred at one height
+    and never turns toward the viewer. Her silver-grey locs bun, round gold-rimmed glasses, brass goggles, plum knitted
+    cardigan, denim overalls with a steel-grey wrench on the bib, mustard scarf and green sneakers stay exactly the same
+    and fully opaque. Complete body stays visible, camera and white background do not move.'
+- key: gen2-odette-motion-climb-loop-r2-b
+  entity: heroine-animation
+  title: Odette climb cycle, whole loop from the near-arm reach back to itself (seed b)
+  size: 640x640
+  seed: 84643
+  source_image_id: 289999
+  last_image_id: 289999
+  duration: 2
+  loop: true
+  prompt_prose: 'Odette, a spry, sturdy, rounded Black grandmother with deep brown skin, climbs an invisible ladder in exact
+    right-facing side profile on a plain white background, holding nothing. She makes exactly two even pulls, hand over
+    hand: the high fist pulls down to her chest while the other fist reaches straight up, then they swap back, and the raised
+    knee drops while the other knee lifts, so she ends in the same pose she started in. Her body stays centred at one height
+    and never turns toward the viewer. Her silver-grey locs bun, round gold-rimmed glasses, brass goggles, plum knitted
+    cardigan, denim overalls with a steel-grey wrench on the bib, mustard scarf and green sneakers stay exactly the same
+    and fully opaque. Complete body stays visible, camera and white background do not move.'
+- key: gen2-odette-motion-skid-r2-a
+  entity: heroine-animation
+  title: Odette skid, braking from the first frame (seed a)
+  size: 640x640
+  seed: 84650
+  source_image_id: 289993
+  last_image_id: 290427
+  duration: 1
+  loop: false
+  prompt_prose: Odette, a spry, sturdy, rounded Black grandmother with deep brown skin, in exact right-facing side profile
+    on a plain white background starts braking at once in the very first frame and takes no more running strides. She leans
+    back, plants both feet ahead of her hips and slides to a stop, arms swinging back for balance, and settles into the
+    leaning stop pose. She stays in profile facing right the whole time and never turns toward the viewer or raises her
+    arms overhead. Her silver-grey locs bun, round gold-rimmed glasses, brass goggles, plum knitted cardigan, denim overalls
+    with a steel-grey wrench on the bib, mustard scarf and green sneakers stay exactly the same and fully opaque. Complete
+    body stays visible, camera and white background do not move.
+- key: gen2-odette-motion-skid-r2-b
+  entity: heroine-animation
+  title: Odette skid, braking from the first frame (seed b)
+  size: 640x640
+  seed: 84651
+  source_image_id: 289993
+  last_image_id: 290427
+  duration: 1
+  loop: false
+  prompt_prose: Odette, a spry, sturdy, rounded Black grandmother with deep brown skin, in exact right-facing side profile
+    on a plain white background starts braking at once in the very first frame and takes no more running strides. She leans
+    back, plants both feet ahead of her hips and slides to a stop, arms swinging back for balance, and settles into the
+    leaning stop pose. She stays in profile facing right the whole time and never turns toward the viewer or raises her
+    arms overhead. Her silver-grey locs bun, round gold-rimmed glasses, brass goggles, plum knitted cardigan, denim overalls
+    with a steel-grey wrench on the bib, mustard scarf and green sneakers stay exactly the same and fully opaque. Complete
+    body stays visible, camera and white background do not move.
+- key: gen2-odette-motion-landing-r2-a
+  entity: heroine-animation
+  title: Odette landing, fall pose down into her idle stance (seed a)
+  size: 640x640
+  seed: 84656
+  source_image_id: 289996
+  last_image_id: 289992
+  duration: 1
+  loop: false
+  prompt_prose: 'Odette, a spry, sturdy, rounded Black grandmother with deep brown skin, in exact right-facing side profile
+    on a plain white background lands from a fall: her legs reach down, her sneakers touch the ground, her knees bend softly
+    to absorb it and she straightens up into a relaxed standing pose. She stays in profile, does not walk or step forward
+    and never turns toward the viewer. Her silver-grey locs bun, round gold-rimmed glasses, brass goggles, plum knitted
+    cardigan, denim overalls with a steel-grey wrench on the bib, mustard scarf and green sneakers stay exactly the same
+    and fully opaque. Complete body stays visible, camera and white background do not move.'
+- key: gen2-odette-motion-landing-r2-b
+  entity: heroine-animation
+  title: Odette landing, fall pose down into her idle stance (seed b)
+  size: 640x640
+  seed: 84657
+  source_image_id: 289996
+  last_image_id: 289992
+  duration: 1
+  loop: false
+  prompt_prose: 'Odette, a spry, sturdy, rounded Black grandmother with deep brown skin, in exact right-facing side profile
+    on a plain white background lands from a fall: her legs reach down, her sneakers touch the ground, her knees bend softly
+    to absorb it and she straightens up into a relaxed standing pose. She stays in profile, does not walk or step forward
+    and never turns toward the viewer. Her silver-grey locs bun, round gold-rimmed glasses, brass goggles, plum knitted
+    cardigan, denim overalls with a steel-grey wrench on the bib, mustard scarf and green sneakers stay exactly the same
+    and fully opaque. Complete body stays visible, camera and white background do not move.'

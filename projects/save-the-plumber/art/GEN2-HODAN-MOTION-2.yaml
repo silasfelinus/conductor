@@ -1,0 +1,90 @@
+# Save the Plumber, t-025 (2026-12-19 PT): hodan motion clips still missing after the SKID-1 review: climb, skid.
+# Climb: whole-loop clips from each KEEP near-arm reach back to itself, exactly two pulls, the method that held for
+# Priya's run (RUN-LOOP-1 290433); the half-pair climbs seamed badly for Hodan and Priya. Ji-woo 289988, Odette
+# 289999, Hodan 290237, Priya 290280, Tala 288460. Skid: Odette 289993->290427, Priya 290272->290424 and Hodan
+# 290230->290420 (no dust; 290434's streak shifted the figure), prompted to brake from frame 0 because SKID-1 ran on and
+# snapped. Odette landing 289996->289992 and Priya hurt 290271->290278 retries. Two seeds each; public per Silas
+# (2026-12-19). 20 cells. auto_submit: true. Nova needs key poses first and is not in this round.
+# This ledger: 4 cells for hodan.
+round: save-the-plumber-gen2-hodan-motion-2
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, turning toward the viewer, facing the camera, front
+    view, morphing, ghosting, double exposure, transparent body, faded limbs, motion blur, face drift, off-model hair, outfit
+    change, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo, 3d render, blur,
+    background scenery, heavy shadow, cropping, cheering, arms overhead
+subjects:
+- key: gen2-hodan-motion-climb-loop-r2-a
+  entity: heroine-animation
+  title: Hodan climb cycle, whole loop from the near-arm reach back to itself (seed a)
+  size: 640x640
+  seed: 84644
+  source_image_id: 290237
+  last_image_id: 290237
+  duration: 2
+  loop: true
+  prompt_prose: 'Hodan, a very tall, lanky Somali woman with dark brown skin, climbs an invisible ladder in exact right-facing
+    side profile on a plain white background, holding nothing. She makes exactly two even pulls, hand over hand: the high
+    fist pulls down to her chest while the other fist reaches straight up, then they swap back, and the raised knee drops
+    while the other knee lifts, so she ends in the same pose she started in. Her body stays centred at one height and never
+    turns toward the viewer. Her sporty fitted teal hijab, brass goggles over the hijab, long-sleeved coral tunic, loose
+    olive cargo trousers, cream scarf, white high-top sneakers and the small wrench on her belt stay exactly the same and
+    fully opaque. Complete body stays visible, camera and white background do not move.'
+- key: gen2-hodan-motion-climb-loop-r2-b
+  entity: heroine-animation
+  title: Hodan climb cycle, whole loop from the near-arm reach back to itself (seed b)
+  size: 640x640
+  seed: 84645
+  source_image_id: 290237
+  last_image_id: 290237
+  duration: 2
+  loop: true
+  prompt_prose: 'Hodan, a very tall, lanky Somali woman with dark brown skin, climbs an invisible ladder in exact right-facing
+    side profile on a plain white background, holding nothing. She makes exactly two even pulls, hand over hand: the high
+    fist pulls down to her chest while the other fist reaches straight up, then they swap back, and the raised knee drops
+    while the other knee lifts, so she ends in the same pose she started in. Her body stays centred at one height and never
+    turns toward the viewer. Her sporty fitted teal hijab, brass goggles over the hijab, long-sleeved coral tunic, loose
+    olive cargo trousers, cream scarf, white high-top sneakers and the small wrench on her belt stay exactly the same and
+    fully opaque. Complete body stays visible, camera and white background do not move.'
+- key: gen2-hodan-motion-skid-r2-a
+  entity: heroine-animation
+  title: Hodan skid, braking from the first frame (seed a)
+  size: 640x640
+  seed: 84654
+  source_image_id: 290230
+  last_image_id: 290420
+  duration: 1
+  loop: false
+  prompt_prose: Hodan, a very tall, lanky Somali woman with dark brown skin, in exact right-facing side profile on a plain
+    white background starts braking at once in the very first frame and takes no more running strides. She leans back, plants
+    both feet ahead of her hips and slides to a stop, arms swinging back for balance, and settles into the leaning stop
+    pose. She stays in profile facing right the whole time and never turns toward the viewer or raises her arms overhead.
+    No dust or streaks appear on the ground. Her sporty fitted teal hijab, brass goggles over the hijab, long-sleeved coral
+    tunic, loose olive cargo trousers, cream scarf, white high-top sneakers and the small wrench on her belt stay exactly
+    the same and fully opaque. Complete body stays visible, camera and white background do not move.
+- key: gen2-hodan-motion-skid-r2-b
+  entity: heroine-animation
+  title: Hodan skid, braking from the first frame (seed b)
+  size: 640x640
+  seed: 84655
+  source_image_id: 290230
+  last_image_id: 290420
+  duration: 1
+  loop: false
+  prompt_prose: Hodan, a very tall, lanky Somali woman with dark brown skin, in exact right-facing side profile on a plain
+    white background starts braking at once in the very first frame and takes no more running strides. She leans back, plants
+    both feet ahead of her hips and slides to a stop, arms swinging back for balance, and settles into the leaning stop
+    pose. She stays in profile facing right the whole time and never turns toward the viewer or raises her arms overhead.
+    No dust or streaks appear on the ground. Her sporty fitted teal hijab, brass goggles over the hijab, long-sleeved coral
+    tunic, loose olive cargo trousers, cream scarf, white high-top sneakers and the small wrench on her belt stay exactly
+    the same and fully opaque. Complete body stays visible, camera and white background do not move.
