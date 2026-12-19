@@ -782,7 +782,7 @@ tasks:
 - id: t-038
   milestone: m12
   title: "Implement server-side GitHub repository and CI adapter"
-  status: ready
+  status: claimed
   passes: 0
   stakes: reversible
   depends_on: []
@@ -801,7 +801,10 @@ tasks:
     fixture-backed current-head status mapping (pending, failed, success, conflict,
     unknown). Only enable real upstream calls for already-configured allowlisted
     credentials; do not block fixture work on live credentials.
-  updated: '2026-12-17 21:20:00+00:00'
+  updated: '2026-12-19T19:00:20Z'
+  owner: worker
+  claimed_by: 2026-12-19T19:05:00Z-t038-protection
+  claimed_at: '2026-12-19T19:00:20Z'
 - id: t-039
   milestone: m12
   title: "Build GitHub PR habitat and guarded merge submission"
