@@ -1,14 +1,14 @@
 # Conductor Portfolio Oversight
 
-Generated: `2026-12-19T12:29:14.142406+00:00`
+Generated: `2026-12-19T21:28:45.975097+00:00`
 
-Overall status: **action-needed**
+Overall status: **semantic-review-due**
 
 This is a deterministic sensor. For semantic roadmap/progress intent review, follow `projects/conductor/OVERSIGHT-AGENT.md`.
 
 ## Legacy OpenAI scheduled-agent git diagnostic
 
-- Latest visible OpenAI scheduled-Agent activity: `2026-12-06T10:01:07+00:00` (314.47h ago; overdue at 6.0h).
+- Latest visible OpenAI scheduled-Agent activity: `2026-12-06T10:01:07+00:00` (323.46h ago; overdue at 6.0h).
 - Stale by legacy threshold: **true**
 - Authoritative for ChatGPT scheduler health: **false**
 - Note: Legacy git diagnostic only: OPENAI-SCHEDULED-HEARTBEAT.json and coordination markers do not determine ChatGPT scheduler health. Native ChatGPT task metadata is authoritative for scheduler liveness.
@@ -20,10 +20,8 @@ This is a deterministic sensor. For semantic roadmap/progress intent review, fol
 
 ## Roadmap/CONTROL structural audit
 
-- Errors: **2**
+- Errors: **0**
 - Warnings: **17**
-  - **WAITING_WITH_SATISFIED_DEPS** — `save-the-plumber` / `t-093`: All dependencies are satisfied; resolver should promote this task to ready.
-  - **READY_WITH_UNMET_DEPS** — `text-generation` / `t-024`: Ready task has unmet dependencies: t-023.
 - Warning details remain in `ROADMAP-AUDIT.md`; errors above take precedence for this sensor.
 
 ## Semantic intent review
