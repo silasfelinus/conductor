@@ -1718,7 +1718,7 @@ tasks:
   - id: t-105
     milestone: m7
     title: "Dynamic skies and music pulse effects timed to the room's music or sound"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1728,6 +1728,10 @@ tasks:
       Owner direction 2026-12-19 PT: "we want dynamic skies and we want music pulse effects that are timed to the music or sound. So for example, trippy psychedelic beats, sky changes patterns, etc. this is a much desired upgrade". Roadmap entry only; no build started here. Release slot: Media lane, free to start now, landing in the Playtest 1 window beside t-096. Ready with no dependencies because everything it builds on is already merged (music player t-027, cinema and shared media from t-029, the room backdrop and the launch hub from Holodeck #207) and the owner called it a much desired upgrade. It does not block Playtest 0 and is not part of the t-083 slice, which takes no new features. It may land as two PRs, sky first and pulse second; return to ready between them.
 
       Context, not decisions. Today the client draws a flat clear colour from the room's environment.background, and the music player is an HTML audio element whose single Web Audio graph lives in the client's spatial room audio module, so an analyser can tap that graph. The Director's sky palette commands (t-020) should drive this sky contract rather than add a second one. t-092 lists Procedural Sky and Psychedelic Subspace from the Unreal vault as evaluate-and-recreate candidates; this task is where a native recreation would land, as visual reference only, with no Unreal code or pack assets copied. The Looks colour grades (t-039) stay a separate personal filter. Room-joining work started the same day (hub, media and cube rooms as one walk-through space) touches the same room backdrop, so coordinate rather than collide. Open questions for Silas, none blocking: which presets come first, whether cinema sound should drive pulses by default or only when asked (a pulsing sky can distract from a film), and whether live voices should ever drive it (default no; nothing is recorded either way).
+    owner: worker
+    claimed_by: 2026-12-19T232800Z-holodeck-t-105-sky-pulse-c4e1
+    claimed_at: '2026-12-19T23:16:16Z'
+    updated: '2026-12-19T23:16:16Z'
 
   - id: t-096
     milestone: m7
