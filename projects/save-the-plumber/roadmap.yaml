@@ -1500,7 +1500,7 @@ tasks:
   - id: t-083
     milestone: m6
     title: "Gen-2 8-2: The Pump Archives"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1544,11 +1544,26 @@ tasks:
       52.6 s. Art requested in PUMP-ARCHIVES.yaml (conductor#9115): stacks backdrop, power
       booth, exhibit frame, reading room. Remaining: render review, art wiring and install,
       three-width cabinet captures.
-    updated: '2026-12-19T19:38:19Z'
+
+      2026-12-19 PT (session 20261219T1930Z-plumber-t083-duet): all four PUMP-ARCHIVES.yaml
+      renders finished: stacks 84459/290639 (1344x768), power booth 84460/290640 (768x768),
+      exhibit frame 84461/290641 (768x1024), reading room 84462/290642 (1344x768).
+      kind_robots#7689 squash-merged d732c35d after all latest-head checks passed:
+      PUMP_ARCHIVES_DELIVERY_CANDIDATES, pumpArchivesArt('8-2') wiring (stacks backdrop, booth
+      cabinets, exhibit-door frames, reading-room plate, each with the code-drawn fallback)
+      and a pump-archives batch in save-plumber-clock-spire-cabinet.yml and its scripts. Main
+      run 50534295854 read all four originals and drew them in the cabinet at 390x844,
+      768x1024 and 1440x900 with no page errors (artifact plumber-pump-archives-cabinet); its
+      keeper preflight failed as expected because production does not have #7689 yet. Not yet
+      done: a visual KEEP/REJECT review of the four originals (this session cannot reach
+      kindrobots.org or Actions artifact storage), the KR deploy of sha-d732c35 or newer, then
+      a workflow_dispatch of the cabinet workflow with batch pump-archives on main to install
+      and capture the installed art, then close. Partial; back to ready.
+    updated: '2026-12-19T20:25:25Z'
     owner: worker
-    claimed_by: 20261219T1930Z-plumber-t083-duet
-    claimed_at: '2026-12-19T19:38:19Z'
-    implementation_pr: 'silasfelinus/kind_robots#7687'
+    claimed_by: null
+    claimed_at: null
+    implementation_pr: 'silasfelinus/kind_robots#7689'
   - id: t-084
     milestone: m6
     title: "Gen-2 8-h: The Curator's Gallery"
