@@ -461,7 +461,7 @@ tasks:
   milestone: m10
   title: Benchmark and integrate local ComfyUI speech generation
   status: ready
-  updated: '2026-12-16T04:55:00Z'
+  updated: '2026-12-19T19:20:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -490,6 +490,8 @@ tasks:
     Owner feedback: reuse verified Text Generation infrastructure and check existing TTS snapshots before download. Branch worker/serendipity-t027-reuse-speech-inventory-b4d2 at d6cdde1e3d87df30dc104ef53fac39eaf5d56ccc adds read-only known-root inventory, verified reuse and duplicate-download refusal plus cross-project receipts and regression tests. No live host scan or download.
 
     Intent audit 2026-12-16 PT requeue. t-027 has been in review since 2026-12-14T22:36Z with no open PR. Its last recorded slice, branch worker/serendipity-t027-reuse-speech-inventory-b4d2, merged as Conductor #8889 on 2026-12-14T23:36:56Z (read-only known-root TTS inventory and duplicate-download refusal). Earlier slices #8870, #8888 and Kind Robots #7358 also merged. Partial only. Still to do, per the note: real host staging and dependency lock, GPU trials with measured cold/warm first audio and full render, relay execution, and durable audio delivery through the ArtJob/media pipeline. Reconcile with t-056's shared voice-stack boundaries (#8950).
+
+    2026-12-19 owner-run sequence on branch worker/serendipity-t027-speech-window-c4e1: SpeechGen-1 (read-only pip dry-run inside the verified text venv with every installed version held, torchaudio pinned to the shared torch build), SpeechGen-2 (pinned node checkout plus hash-locked site overlay, import check; text venv, live ComfyUI and GPU untouched) and SpeechGen-3 (one-shot PM2 exclusive window: SAPI baseline, art pause, cold and warm renders of both sizes with distinct seeds, node and process release verification, art restore). Reuses the text stack per owner feedback; openai-whisper omitted (optional import, source-only). Simulated and unit tested only. Still to do: owner runs the three steps on Ferngrotto, record measured numbers, then decide where production qwen-tts ArtJobs run before the relay advertises qwenSpeechRevisions.
 - id: t-028
   milestone: m10
   title: Shared character voice resources and optional audio LoRA

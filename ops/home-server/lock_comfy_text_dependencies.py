@@ -63,7 +63,7 @@ def wheel_filename(url):
     return parts
 
 
-def lock_report(report):
+def lock_report(report, required=("torch", "comfyui-frontend-package")):
     if not isinstance(report, dict) or report.get("version") != "1":
         raise ValueError("expected pip installation report format 1")
     env = report.get("environment")
@@ -105,8 +105,8 @@ def lock_report(report):
             raise ValueError("every wheel needs a full SHA-256 hash")
         locked[name] = f"{name}=={version} --hash=sha256:{digest}"
 
-    if not {"torch", "comfyui-frontend-package"}.issubset(locked):
-        raise ValueError("missing ComfyUI core dependencies")
+    if not set(required).issubset(locked):
+        raise ValueError("missing core dependencies: " + ", ".join(sorted(set(required) - set(locked))))
     return "\n".join(locked[name] for name in sorted(locked)) + "\n"
 
 
