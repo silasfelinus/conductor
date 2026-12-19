@@ -278,6 +278,15 @@ Kind Robots #7684 (worker/serendipity-t046-global-overrides-c7d2, head f4cb9923d
 Kind Robots #7684 merged as 7f8d4dd763d5d5b5867fc9c9654bb4bd87878fda (head f4cb9923d369) with TypeScript, Contract verifiers, schema/migration parity, Changed-file Prettier and GitGuardian green. Full t-046 scope: allowlisted typed reduce-only registry, persisted owner-authored presets, owner-admin apply/restore with confirmation, revision compare-and-swap and serializable transactions, audit receipts, preview diff, 1-60 minute expiry, audience semantics and a public read contract; personal defaults untouched. Additive migration 20261219190000_serendipity_global_overrides ships with the next image. No override applied. Controls, preset editor UI and client propagation are t-047.
 <!-- note:end t-046 -->
 
+## t-047 — Build God Button habitat and connected-client propagation
+
+<!-- note:begin t-047 -->
+Owner-managed presets, preview diff, audience/message/duration, explicit confirmation, receipt, active override and restore. Deliver authenticated versioned changes to active clients and reconcile on reconnect/refresh; honor expiry, reduced motion/accessibility and preserve personal settings. Distinguish delivery from acknowledgement; test with simulated clients.
+
+Kind Robots #7699 squash merged e9fc26c053812fa9073cf55511a74a687a7fd859 at head a736db8fb832 (TypeScript, Contract verifiers, verify, Changed-file Prettier, GitGuardian green; autofix skipped). Owner-only God Button controls (saved or custom preset, save/edit/two-step retire, preview with turn-on diff and end time, explicit confirmation checkbox for apply and for restore, receipts); non-owner admins read-only. Client plugin runs a revision-ordered sync of GET /api/serendipity/overrides/active (20 s visible, 60 s hidden, backoff to 2 min, immediate on focus/visibility/online), local expiry timers, per-tab client id and session start in session storage (reload stays inside active-sessions). Effects add to personal settings without writing them: reduce-motion root class with CSS kill switch, media muting plus a Web Audio output gain gate (analysis and offline contexts untouched), pause of screen effects and startup animation without clearing chosen effects; accessible role=status notice, dismissible per revision. Public POST /api/serendipity/overrides/ack accepts only the current revision; admin view reports delivered vs acknowledged vs affected pages (in memory, per process, bounded). No migration.
+Verified: vue-tsc 0 errors, 1093 templates compile, ESLint and Prettier clean on changed files, contract verifiers green; local simulation of 43 pages (clock skew, offline, failed ack, late page, reload, expiry, restore of lapsed override, stale response and stale ack, site-wide new visitor, tracker cap). Not exercised in a real browser or against MariaDB; no override applied anywhere. Live browser and multi-device checks belong to t-048.
+<!-- note:end t-047 -->
+
 ## t-039 — Build GitHub PR habitat and guarded merge submission
 
 <!-- note:begin t-039 -->
