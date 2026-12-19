@@ -1,0 +1,77 @@
+# Zuzu: Ghost Trail loading loops round 2 (2026-12-19 PT, kind_robots#7642 work package 04): frame B Kontext edits.
+# Each subject edits its finished frame A still (LOADING-LOOPS-1.yaml, or LOADING-LOOPS-1B.yaml where a scene
+# was replaced) into the loop's other endpoint. Round 3 pairs A and B as WAN 2.2 first/last clips (640x640,
+# 16 fps, 2 s) with the planned clip prompts carried here. Frame A stills were not eyeballed before this round
+# (no image access from the authoring session); review A and B together. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, face distortion, extra limbs, extra eyes, flicker, text, letters, watermark, logo, blurry, photorealistic, 3d render, blood, gore, corpse
+round: kr-arcade-loading-loops-2
+project_slug: kr-arcade
+designer: 'Zuzu: Ghost Trail loading loops (frame B)'
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext
+  label: Flux Kontext dev, loading loop frame B edits of frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: kr-arcade-loading-shrine-bell-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The silent bell shrine'
+  size: 1024x1024
+  seed: 97311
+  source_image_id: 290482
+  prompt_prose: The small iron bell in the shrine now glows a bright spectral cyan, the three candles burn with cyan flames,
+    and a row of glowing cyan dotted spirit planks now bridges the dark gap from the shrine to the far side of the trail,
+    faint cyan wisps drifting up from them. The lantern post on the far side now glows amber. Keep the same shrine, chasm,
+    trail, moon and stars, the same camera, framing and night lighting, and the same painterly haunted weird-west game art
+    style.
+  planned_clip_a_to_b: The small iron bell in the shrine sways once and lights up spectral cyan, the candles flare into
+    cyan flame, and one by one glowing cyan planks blink into place across the dark gap until the trail is bridged; the
+    far lantern post lights amber. Wisps drift up from the chasm. The camera does not move. Painterly haunted weird-west
+    animation.
+  planned_clip_b_to_a: The cyan glow fades from the shrine bell and the candles gutter out, the spirit planks blink away
+    one by one from the far side back to the shrine, and the far lantern post goes dark, leaving the gap open and black.
+    Wisps drift up from the chasm. The camera does not move. Painterly haunted weird-west animation.
+- key: kr-arcade-loading-poncho-crate-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The poncho crate'
+  size: 1024x1024
+  seed: 97312
+  source_image_id: 290483
+  prompt_prose: The crate lid is now flung open and propped back, warm amber light spills up out of it, and floating in
+    the air just above the open crate are a rust-brown poncho with orange zigzag trim spread wide and open, billowing gently,
+    and a wide conical woven straw kasa hat with an orange band hovering above it, both gently glowing. Keep the same crate,
+    lantern post, fence, grave markers and dead tree, the same camera, framing and moonlight, and the same painterly haunted
+    weird-west game art style.
+  planned_clip_a_to_b: The closed crate rattles and hops on the dusty trail, its lid bursts open with a puff of dust and
+    amber light, and a rust-brown poncho and a wide straw kasa float up out of it and hang glowing in the air. Dry leaves
+    swirl around the crate. The camera does not move. Painterly haunted weird-west animation.
+  planned_clip_b_to_a: The glowing rust-brown poncho and straw kasa drift slowly back down into the crate, the amber light
+    dims and the lid swings shut with a soft thump and a puff of dust. Dry leaves swirl around the crate. The camera does
+    not move. Painterly haunted weird-west animation.
+- key: kr-arcade-loading-ferryman-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The Drowned Ferryman'
+  size: 1024x1024
+  seed: 97313
+  source_image_id: 290484
+  prompt_prose: A black wooden skiff has now glided out of the fog and stopped beside the mooring post, and standing in
+    it is the Drowned Ferryman, a tall gaunt adult boatman in a sodden dark hood and a long dripping coat with a rusty chain
+    wound around his chest, his face hidden in shadow except for two faint glowing eyes, holding a long dripping oar. The
+    iron lantern on the post now burns with a pale green light that glows on the water. Keep the same dock, floodwater,
+    fog, fence posts, cart wheel, cattails and moon, the same camera, framing and lighting, and the same painterly haunted
+    weird-west game art style.
+  planned_clip_a_to_b: A dark shape grows in the fog bank and a black skiff glides slowly out across the still floodwater,
+    poled by a tall hooded ferryman with a long oar, and stops beside the mooring post as the iron lantern flickers alight
+    with pale green fire. Ripples spread across the water. The camera does not move. Painterly haunted weird-west animation.
+  planned_clip_b_to_a: The hooded ferryman pushes off with his long oar and the black skiff glides slowly backward into
+    the fog bank until it vanishes, and the pale green lantern on the mooring post dims and goes dark. Ripples spread across
+    the water. The camera does not move. Painterly haunted weird-west animation.

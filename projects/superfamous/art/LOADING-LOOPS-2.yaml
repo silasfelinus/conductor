@@ -1,0 +1,73 @@
+# Superfamous loading loops round 2 (2026-12-19 PT, kind_robots#7642 work package 04): frame B Kontext edits.
+# Each subject edits its finished frame A still (LOADING-LOOPS-1.yaml, or LOADING-LOOPS-1B.yaml where a scene
+# was replaced) into the loop's other endpoint. Round 3 pairs A and B as WAN 2.2 first/last clips (640x640,
+# 16 fps, 2 s) with the planned clip prompts carried here. Frame A stills were not eyeballed before this round
+# (no image access from the authoring session); review A and B together. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, face distortion, extra limbs, flicker, text, letters, watermark, logo, blurry, known superhero costume, franchise emblem, celebrity likeness, photorealistic, gore
+round: superfamous-loading-loops-2
+project_slug: superfamous
+designer: Superfamous loading loops (frame B)
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext
+  label: Flux Kontext dev, loading loop frame B edits of frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: superfamous-loading-nobody-figurine-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: From nobody to superfamous'
+  size: 1024x1024
+  seed: 97371
+  source_image_id: 290494
+  prompt_prose: The miniature is now fully painted as a confident hero standing tall, fists on hips, chin up, in a gold
+    and teal bodysuit with a short violet half-cape and a small abstract gold diamond emblem on the chest, glossy fresh
+    paint catching the light, a soft golden spotlight glow around him and the brass base polished bright. Keep the same
+    miniature's face and build, the same felt tabletop, brass rim and tokens, the same camera, framing and lamplight, and
+    the same dimensional painted style.
+  planned_clip_a_to_b: Color floods up the grey pewter miniature from its base like fresh paint, the hoodie becomes a gold
+    and teal bodysuit, a violet half-cape flicks out behind him and he straightens from a slouch into a proud fists-on-hips
+    stance as a golden spotlight blooms. The camera does not move. Dimensional painted animation.
+  planned_clip_b_to_a: The golden spotlight fades, the paint drains down off the miniature into its base, the cape folds
+    away into a grey hoodie and the little figure slumps back into a shy slouch with his hands in his pockets. The camera
+    does not move. Dimensional painted animation.
+- key: superfamous-loading-premiere-night-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: Premiere night'
+  size: 1024x1024
+  seed: 97372
+  source_image_id: 290495
+  prompt_prose: 'Change the scene to full premiere night: every marquee bulb blazes gold, the four searchlights throw crossing
+    white beams high into a midnight blue sky, bright camera flashes burst from the three press cameras and gold confetti
+    drifts down over the red carpet. Keep the same Art Deco theatre, carpet, ropes, cameras and street, the same camera
+    and framing, and the same dimensional painted style.'
+  planned_clip_a_to_b: The marquee bulbs blink on in a running wave of gold, the four searchlights flare and swing their
+    beams up across the darkening sky, the press cameras pop with flashes and gold confetti begins to fall over the red
+    carpet. The camera does not move. Dimensional painted animation.
+  planned_clip_b_to_a: The confetti settles and fades, the searchlights swing down and go dark, the camera flashes stop
+    and the marquee bulbs blink out in a running wave as the sky softens back to blue dusk. The camera does not move. Dimensional
+    painted animation.
+- key: superfamous-loading-sealed-bid-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The sealed bid'
+  size: 1024x1024
+  seed: 97373
+  source_image_id: 290496
+  prompt_prose: The stepped lid of the ballot box has sprung open and a fountain of round brass tokens bursts up out of
+    it, with one small glowing golden shield-shaped token rising highest in the middle and sparkles of gold light scattering
+    over the felt. Keep the same brass and black enamel box, the same felt board, rim and token stack, the same camera,
+    framing and lamplight, and the same dimensional painted style.
+  planned_clip_a_to_b: The shut ballot box trembles, its stepped lid springs open and a fountain of brass tokens leaps out
+    with a small golden shield token shooting up highest, glowing, as gold sparkles scatter across the felt. The camera
+    does not move. Dimensional painted animation.
+  planned_clip_b_to_a: The fountain of brass tokens and the glowing golden shield token drop back down into the ballot box,
+    the sparkles fade and the stepped lid snaps shut, leaving the box sitting quietly on the felt. The camera does not move.
+    Dimensional painted animation.

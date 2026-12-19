@@ -1,0 +1,77 @@
+# Monstrique loading loops round 2 (2026-12-19 PT, kind_robots#7642 work package 04): frame B Kontext edits.
+# Each subject edits its finished frame A still (LOADING-LOOPS-1.yaml, or LOADING-LOOPS-1B.yaml where a scene
+# was replaced) into the loop's other endpoint. Round 3 pairs A and B as WAN 2.2 first/last clips (640x640,
+# 16 fps, 2 s) with the planned clip prompts carried here. Frame A stills were not eyeballed before this round
+# (no image access from the authoring session); review A and B together. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, gore, blood, knife, nudity,
+# human face on the alligator, face distortion, extra limbs, flicker, text, letters, numbers, watermark, logo, blurry,
+# photorealistic, 3d render
+round: monstress-convention-loading-loops-2
+project_slug: monstress-convention
+designer: Monstrique loading loops (frame B)
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext
+  label: Flux Kontext dev, loading loop frame B edits of frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: monstress-convention-loading-albina-curtain-call-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: Albina''s curtain call'
+  size: 1024x1024
+  seed: 97451
+  source_image_id: 290485
+  prompt_prose: Every bulb around the vanity mirror now blazes warm gold, a bright spotlight beams down, and Albina has
+    risen from the armchair to her full height on her powerful hind legs, arms flung wide in a grand old-Hollywood curtain
+    call, chin raised, pink eyes sparkling, the feather stole and dressing gown flaring, a few rose petals in the air. Keep
+    the same Albina with milk-white scales, pink eyes, lipstick, gown, stole, pearls and crown, the same dressing room,
+    mirror, gramophone and arches, the same camera, framing and composition, and the same hand-painted cartoon adventure
+    style.
+  planned_clip_a_to_b: The bulbs around the vanity mirror pop on one after another and a spotlight snaps down; the dozing
+    milk-white alligator diva startles awake, rises from her velvet armchair onto her hind legs and flings her arms wide
+    in a grand curtain call, stole flaring as rose petals drift down. The camera does not move. Hand-painted cartoon adventure
+    animation.
+  planned_clip_b_to_a: The milk-white alligator diva takes a deep bow, sinks back into her velvet armchair and nods off
+    with a sigh, the spotlight fades and the bulbs around the vanity mirror wink out one after another into gloomy blue
+    shadow. The camera does not move. Hand-painted cartoon adventure animation.
+- key: monstress-convention-loading-last-call-neon-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: Last Call lights up'
+  size: 1024x1024
+  seed: 97452
+  source_image_id: 290486
+  prompt_prose: The cocktail-glass neon sign now blazes hot pink and teal with a glowing olive, every room window glows
+    in a different warm colour, string lights along the turquoise balcony railing shine, and the puddles in the parking
+    lot reflect all the neon in bright rippling streaks. Keep the same motel, sign, balcony, sedan and rain, the same camera,
+    framing and composition, and the same hand-painted cartoon adventure style.
+  planned_clip_a_to_b: The cocktail-glass sign sputters, buzzes and blazes on in hot pink and teal, then the motel's windows
+    light up room by room along both floors, the balcony string lights flick on and the neon spills across the rain-rippled
+    puddles. The camera does not move. Hand-painted cartoon adventure animation.
+  planned_clip_b_to_a: The motel's windows go dark room by room, the balcony string lights flick off, and the cocktail-glass
+    sign buzzes, sputters and fades out, leaving one weak wall lamp flickering over the rain-rippled puddles. The camera
+    does not move. Hand-painted cartoon adventure animation.
+- key: monstress-convention-loading-ice-machine-b
+  lane: kontext
+  entity: loading-loop
+  title: 'Loading loop frame B: The ice machine clanks'
+  size: 1024x1024
+  seed: 97453
+  source_image_id: 290487
+  prompt_prose: The ice machine's door has flung open and a jolly avalanche of glittering ice cubes is tumbling out across
+    the floor in a heap, a cold mist billowing out, the machine rocking on its feet, the chrome scoop swinging on its hook
+    and the fluorescent tube flickering. Keep the same ice machine, alcove, tiles, scoop and puddle, the same camera, framing
+    and lighting, and the same hand-painted cartoon adventure style.
+  planned_clip_a_to_b: The ice machine shudders and clanks, its frosty door bangs open and a jolly avalanche of glittering
+    ice cubes tumbles out across the floor in a cold mist, the scoop swinging on its hook as the fluorescent tube flickers.
+    The camera does not move. Hand-painted cartoon adventure animation.
+  planned_clip_b_to_a: The heap of ice cubes slides back up across the floor and pours into the rocking ice machine like
+    a rewound tape, the cold mist curls back inside and the frosty door clanks shut, the scoop settling on its hook. The
+    camera does not move. Hand-painted cartoon adventure animation.
