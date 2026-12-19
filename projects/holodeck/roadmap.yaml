@@ -822,7 +822,7 @@ tasks:
     milestone: m4
     title: "Build original Kind Robots house-style modular starter kit"
     status: ready
-    updated: '2026-12-19T00:07:45Z'
+    updated: '2026-12-19T00:30:22Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -861,6 +861,20 @@ tasks:
       (meshCatalog in the job payload) and nothing lists portable-candidates from the read-
       only /app/3d-assets mount. Needs a catalog slice for non-job assets, shared with t-093.
       No Babylon load, headset, visual review or catalog write. Return ready.
+
+      Holodeck #189 merged b5e9e49b after bootstrap-tests, client-build and GitGuardian passed
+      at c64addb4. Owner direction 2026-12-18 PT reshaped admission: 3D is the third single-
+      user playback type beside slideshows and films, folder and format agnostic. The media
+      catalog now indexes GLB, glTF, OBJ, STL and FBX in any provisioned library with header
+      sniffing; the client loads a model privately at real metre scale (fitted when out of
+      range) through the existing authorized range reads; media-provision adds
+      kindrobots/3d-assets as the 3D assets library, and Holodeck intake folders show the
+      receipt's original file name (nexus-lounge, wall, ...). No Kind Robots catalog table was
+      added: the existing Holodeck media catalog already owns folder-agnostic indexing and
+      authorization. 364 root and 18 room-service tests pass; client typecheck and build
+      clean. No browser load of a real model, headset, visual review or host re-provisioning
+      evidence. Silas needs to rerun tools/media-provision.mjs on the room-service host and
+      restart it to see the 3D assets library. Return ready.
   - id: t-044
     milestone: m9
     title: "Audit active Kind Robots surfaces and map spatial destinations"
