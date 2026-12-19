@@ -1,0 +1,47 @@
+# Hopeful Hues loading loops, round 1B replacements (2026-12-19 PT, kind_robots#7642 work package 04).
+# Same model as LOADING-LOOPS-1.yaml: each scene is two WAN 2.2 A14B first/last-frame clips (A->B, B->A) pinned to
+# the same two stills, so the pair loops with no jump. This round renders frame A only; frame B is a Flux Kontext
+# edit of the picked A (planned_frame_b_kontext), then clips use planned_clip_* (640x640, 16 fps, 2 s).
+# Silas, 2026-12-19 PT (verbatim): "I would prefer fever dream over classic. Sliding puzzle is a candy crush clone.
+# Whatever's clever. Hues is puzzle bobble with gems or something. It could be completely off-center. Something with
+# rainbows is the important thing". auto_submit. Private, adults only.
+# Replaces only the dye-bottle scene in LOADING-LOOPS-1.yaml with a jewel scene, since the game is a jewel puzzle
+# and rainbows matter most. The kind robot and Rainbow Falls scenes in LOADING-LOOPS-1.yaml stay in use.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, people, face distortion,
+# extra limbs, flicker, text, letters, numbers, watermark, logo, blurry, photorealistic, 3d render, dark, scary
+round: hopeful-hues-loading-loops-1b
+project_slug: hopeful-hues
+designer: Hopeful Hues loading loops (1B)
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: lush tropical hopecore cutecore 2D hand-painted storybook game illustration, pastel rainbow palette, rounded friendly
+    shapes, glowing light, glossy faceted jewels, unlettered surfaces, square framing with one continuous full-bleed scene,
+    eye-level camera held still
+subjects:
+- key: hopeful-hues-loading-jewel-rainbow-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The jewel rainbow'
+  size: 1024x1024
+  seed: 96484
+  prompt_prose: A pastel tropical beach at dawn, soft pink sand, a calm turquoise lagoon and leaning palm trees, and in
+    the middle of the sand a small heap of six round faceted jewels lies jumbled together, every one cloudy and grey as
+    stone. A shy little grey raincloud with a sleepy face drizzles over the heap, and a tiny hermit crab peeks out from
+    behind it. Plenty of open sky and sand around the jewels.
+  planned_frame_b_kontext: The six jewels now glow ruby red, tangerine, citrine yellow, emerald, sapphire and amethyst,
+    floating in a curved arc above the sand, and a bright rainbow beams out of the arc and sweeps across the whole sky;
+    the raincloud is fluffy white and smiling and the hermit crab has climbed on top of its shell to look. Keep the same
+    beach, lagoon and palms, the same camera, framing and lighting, and the same hopecore hand-painted storybook style.
+  planned_clip_a_to_b: One by one the grey jewels light up in ruby, tangerine, citrine, emerald, sapphire and amethyst and
+    float up into an arc, a rainbow streams out of them across the sky and the little cloud turns white and smiles. Palm
+    leaves sway. The camera does not move. Hopecore storybook animation.
+  planned_clip_b_to_a: The rainbow fades back into the arc of jewels, they dim to grey one by one and tumble softly down
+    into a heap on the sand, and the little cloud greys over and starts to drizzle again. Palm leaves sway. The camera does
+    not move. Hopecore storybook animation.

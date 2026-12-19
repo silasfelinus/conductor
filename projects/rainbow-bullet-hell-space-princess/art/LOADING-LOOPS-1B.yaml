@@ -1,0 +1,93 @@
+# Rainbow Bullet Hell Space Princess loading loops, round 1B replacements (2026-12-19 PT, kind_robots#7642 work package 04).
+# Same model as LOADING-LOOPS-1.yaml: each scene is two WAN 2.2 A14B first/last-frame clips (A->B, B->A) pinned to
+# the same two stills, so the pair loops with no jump. This round renders frame A only; frame B is a Flux Kontext
+# edit of the picked A (planned_frame_b_kontext), then clips use planned_clip_* (640x640, 16 fps, 2 s).
+# Silas, 2026-12-19 PT (verbatim): "I would prefer fever dream over classic. Sliding puzzle is a candy crush clone.
+# Whatever's clever. Hues is puzzle bobble with gems or something. It could be completely off-center. Something with
+# rainbows is the important thing". auto_submit. Private, adults only.
+# Replaces all three classic-look scenes in LOADING-LOOPS-1.yaml with the Fever Dream doodle look
+# (DOODLE-DIRECTION.md; medium wording from art/ENDINGS-FEVER-DREAM-2026-11-22.yaml). The pilots stay out of view;
+# the freed seahorse follows WORLD-BIBLE's rule: break the collar, never harm the creature.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, explosion, debris, injured
+# animal, extra fins, extra eyes, extra tails, duplicated ship, people, flicker, text, letters, numbers, watermark,
+# logo, blurry, photorealistic, 3d render, dark, scary
+round: rainbow-bullet-hell-space-princess-loading-loops-1b
+project_slug: rainbow-bullet-hell-space-princess
+designer: Rainbow Bullet Hell Space Princess loading loops (1B)
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Rainbow Space Princess, Fever Dream look: 1980s neon rainbow airbrush school-folder sticker art, glossy soft
+    airbrushed shading, clean confident outlines, saturated hot pink, electric purple, turquoise, lime, sunshine yellow
+    and tangerine blended in rainbow gradients across deep-violet starry space, glitter sparkles, four-point twinkles, little
+    hearts and stars, joyful and never scary, square composition with one continuous full-bleed scene, eye-level camera
+    held still. Hulls, panels and screens carry plain unlettered faces.'
+subjects:
+- key: rainbow-bullet-hell-space-princess-loading-doodle-seahorse-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Doodle seahorse freed'
+  size: 1024x1024
+  seed: 96434
+  prompt_prose: A giant glossy pearl-pink robotic seahorse starship floats in the middle of a glittering neon rainbow ocean
+    of space, its curled tail and long snout outlined in clean bold lines, its big glossy eyes half-closed and dazed. A
+    glowing violet obedience collar ring with blinking lights is snapped around its neck, and a tiny grumpy grey storm cloud
+    hovers above its head. Bubbles, four-point twinkles and little doodled hearts float in the deep-violet starry sky all
+    around it, with plenty of open space around the seahorse.
+  planned_frame_b_kontext: The violet collar has burst apart into a puff of pink hearts and gold sparkles floating around
+    the seahorse's neck, its big glossy eyes are wide open and shining, it wears a huge happy grin, and the tiny storm cloud
+    above it has turned into a small fluffy white cloud with a little rainbow. Keep the same seahorse starship, the same
+    rainbow ocean and starry sky, the same camera, framing and lighting, and the same 1980s neon airbrush sticker art style.
+  planned_clip_a_to_b: The violet collar on the dazed pearl-pink seahorse flickers, cracks and pops into a burst of pink
+    hearts and gold sparkles, its big eyes blink wide open into a happy grin, and the grumpy storm cloud above it puffs
+    white and sprouts a little rainbow. Bubbles and twinkles drift. The camera does not move. Glossy neon airbrush sticker
+    animation.
+  planned_clip_b_to_a: The pink hearts and sparkles around the happy seahorse swirl back together into a glowing violet
+    collar around its neck, its eyes droop half-closed and dazed, and the little rainbow cloud above it greys over into
+    a grumpy storm cloud. Bubbles and twinkles drift. The camera does not move. Glossy neon airbrush sticker animation.
+- key: rainbow-bullet-hell-space-princess-loading-biscuit-cockpit-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Biscuit wakes up'
+  size: 1024x1024
+  seed: 96435
+  prompt_prose: 'A rose-pink cat-shaped starfighter seen from the front and a little above, parked in deep-violet starry
+    space beside a swirling rainbow nebula: the ship has two pointed cat ears on its hull, long silver whiskers along its
+    nose and a curling tail fin, and its round glass canopy is open. Curled up asleep on the ship''s dashboard is Biscuit,
+    a chunky ginger tabby cat with one torn ear, nose tucked under his tail. Hearts and four-point twinkles float around
+    the ship, which sits in the middle with open sky all around.'
+  planned_frame_b_kontext: Biscuit the ginger tabby is now sitting up tall on the dashboard, ears pricked, tail straight
+    up and a fierce happy grin, the ship's two cat-ear tips glow hot pink, and a stream of little glowing heart-shaped shots
+    fans out from the starfighter's nose into space. Keep the same cat-shaped starfighter, the same cat, the same nebula
+    and starry sky, the same camera, framing and lighting, and the same 1980s neon airbrush sticker art style.
+  planned_clip_a_to_b: The sleeping ginger tabby on the pink starfighter's dashboard flicks one torn ear, uncurls and sits
+    bolt upright with a fierce grin and his tail up, the ship's cat ears light up hot pink and a stream of glowing heart
+    shots fans out of its nose. The nebula swirls softly. The camera does not move. Glossy neon airbrush sticker animation.
+  planned_clip_b_to_a: The stream of heart shots fades out, the ship's cat ears dim, and the ginger tabby yawns, turns around
+    once and curls back up asleep on the dashboard with his nose under his tail. The nebula swirls softly. The camera does
+    not move. Glossy neon airbrush sticker animation.
+- key: rainbow-bullet-hell-space-princess-loading-doodle-sky-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The sky gets doodled'
+  size: 1024x1024
+  seed: 96436
+  prompt_prose: A wide calm stretch of deep-violet starry space, nearly empty, with soft scattered stars and a few four-point
+    twinkles, and one small glossy pink heart sticker floating alone in the middle. Far below, the curved glow of a turquoise
+    rainbow ocean horizon runs across the bottom edge. Lots of open sky.
+  planned_frame_b_kontext: 'The same sky is now crammed with joyful doodles: a huge glossy rainbow arcs across the whole
+    sky, a lime planet with leopard spots and a sunshine-yellow moon with zebra stripes float on either side, and hearts,
+    stars, bubbles and sparkles fill every gap, the small pink heart still in the middle. Keep the same horizon, the same
+    camera, framing and lighting, and the same 1980s neon airbrush sticker art style.'
+  planned_clip_a_to_b: From the small pink heart in the middle a rainbow sweeps out across the sky as if airbrushed in one
+    stroke, then a leopard-spotted planet, a zebra-striped moon, hearts, stars and bubbles pop in one by one until the sky
+    is full. The camera does not move. Glossy neon airbrush sticker animation.
+  planned_clip_b_to_a: The doodles pop away one by one, bubbles, stars, hearts, the striped moon and the spotted planet,
+    and the rainbow shrinks back into the small pink heart, leaving the calm starry sky. The camera does not move. Glossy
+    neon airbrush sticker animation.
