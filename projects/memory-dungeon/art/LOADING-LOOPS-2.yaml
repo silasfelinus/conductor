@@ -1,0 +1,73 @@
+# Memory Dungeon loading loops, round 2 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Frame B: a Flux Kontext edit of each scene's DONE frame A from LOADING-LOOPS-1.yaml, so camera, layout and light
+# match and the WAN clips transform instead of cutting. Round 3 pins A and B at both ends of two clips per scene
+# (planned_clip_a_to_b, planned_clip_b_to_a). Silas, 2026-12-18 PT: "We might as well queue the other animations."
+# The frame A stills were not eyeballed before this round (the agent sandbox cannot reach kindrobots.org); review
+# A and B together before round 3. auto_submit. Private, adults only.
+# WAN negative for the clip round: camera movement, camera pan, zoom, cut, scene change, face distortion, extra eyes, extra limbs, flicker, text, letters, watermark, logo, blurry, photorealistic, 3d render
+round: memory-dungeon-loading-loops-2
+project_slug: memory-dungeon
+designer: Memory Dungeon loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext-frames
+  label: Flux Kontext dev (fp8), loading loop frame B from the approved frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: memory-dungeon-loading-house-door-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: The House door'
+  size: 1024x1024
+  seed: 96301
+  source_image_id: 290449
+  prompt_prose: The arched oak door now stands wide open. Through the doorway, instead of a hallway, a wooden staircase
+    climbs up and away into a night sky full of stars, passing small lit rooms that float in the air at odd angles, a bookshelf,
+    a bed and a kitchen table hanging sideways, with warm candlelight spilling out over the step. Keep the same door frame,
+    briars, lantern, house front and dusk sky, the same camera and framing, and the same hand-painted gouache and ink style.
+  planned_clip_a_to_b: The arched oak door creaks slowly open and warm candlelight spills across the step; inside, a staircase
+    unfolds upward into a starry sky and small lit rooms drift into place at odd angles. The lantern flame flickers. The
+    camera does not move. Hand-painted storybook animation.
+  planned_clip_b_to_a: The floating rooms drift up out of view and the starry staircase fades into darkness as the arched
+    oak door swings slowly shut, the spill of candlelight narrowing to a thin line and going out. The lantern flame flickers.
+    The camera does not move. Hand-painted storybook animation.
+- key: memory-dungeon-loading-reflection-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: The reflection'
+  size: 1024x1024
+  seed: 96302
+  source_image_id: 290450
+  prompt_prose: Change the face reflected in the puddle to an androgynous adult fey traveller with long pointed ears, short
+    silver hair and a dark green cloak, wearing the same startled, careful expression. Keep the same puddle, the same three
+    moons in the water, the same bracken and leaves, the same camera from directly above, and the same hand-painted gouache
+    and ink style.
+  planned_clip_a_to_b: A gust of wind ripples the puddle and breaks up the reflected face and moons; as the ripples settle,
+    the reflection re-forms as a pointed-eared, silver-haired fey face with the same startled expression. Fern fronds sway
+    slightly. The camera does not move. Hand-painted storybook animation.
+  planned_clip_b_to_a: A gust of wind ripples the puddle and breaks up the reflected fey face and moons; as the ripples
+    settle, the reflection re-forms as a short-haired adult in a grey cardigan with the same startled expression. Fern fronds
+    sway slightly. The camera does not move. Hand-painted storybook animation.
+- key: memory-dungeon-loading-memory-card-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: The memory card'
+  size: 1024x1024
+  seed: 96303
+  source_image_id: 290451
+  prompt_prose: 'Turn the card face up. Growing out of its painted face like a pop-up book stands a tiny landscape: rolling
+    briar hills, a winding dirt road with pinprick lanterns and a small crooked many-windowed house on the highest hill,
+    all rising a hand''s height above the card. Keep the same flagstone floor, the same card size and position, the same
+    lantern light and shadow, the same camera, and the same hand-painted gouache and ink style.'
+  planned_clip_a_to_b: The face-down card lifts at one corner and flips over with a soft glow, and a tiny landscape of briar
+    hills, a winding road and a crooked house grows up out of it like a pop-up book, its lanterns winking on. Lantern light
+    flickers on the flagstones. The camera does not move. Hand-painted storybook animation.
+  planned_clip_b_to_a: The tiny landscape folds and sinks back down into the card as its lanterns wink out, then the card
+    flips over to lie face down, showing its evergreen and gold back. Lantern light flickers on the flagstones. The camera
+    does not move. Hand-painted storybook animation.
