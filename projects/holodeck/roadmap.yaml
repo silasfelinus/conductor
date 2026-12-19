@@ -585,7 +585,7 @@ tasks:
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-027, t-028]
@@ -607,7 +607,10 @@ tasks:
       Holodeck #163 merged 52c18f469c97d568c48d4705340ba76a398a0e0e at 7be426d81dfd31c6f18078b3b1470216b2f50883 and #160 merged dffbb29de889cf7f000b9a3a38e2c0f5f57b2989 at 55670784b377f420d4fce8d95b6eddecf6a54295 after both bootstrap-tests and client-build completed successfully on each head. Private slideshow and bounded short-video converter landed; shared slideshows, captions and authorized fallback integration remain.
 
       Holodeck #175 merged 6ad6f1b5459107ad3dca63560f57fc28770de530 after client-build, bootstrap-tests and GitGuardian passed. Holodeck Media library browser (library tabs, Recent, folders, search, poster tiles, authorized photo thumbnails, resume) opens private viewing on the in-room screen; fixes in-room screen rendering solid white (emissive base colour) with a pixel assertion; tools/media-provision.mjs writes Alexandria media config and ID key and validates with the room-service loader. Remaining: owner provisioning on Ferngrotto, full-length transcoding fallback, captions, shared slideshows, poster frames. No live library, deployment or physical headset claimed.
-    updated: '2026-12-18T09:20:34.325Z'
+    updated: '2026-12-19T00:03:45Z'
+    owner: worker
+    claimed_by: 2026-12-19T000900Z-holodeck-t-029-subs-7f3a
+    claimed_at: '2026-12-19T00:03:45Z'
   - id: t-030
     milestone: m7
     title: "Implement immersive 180/360 and stereoscopic VR video playback"
