@@ -1736,7 +1736,7 @@ tasks:
   - id: t-096
     milestone: m7
     title: "Virtual PC desktop: see and use Silas's PC desktop on a screen in the room"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1747,10 +1747,9 @@ tasks:
       Context, not decisions. Capture/encode options on Ferngrotto: a small host agent using Windows Desktop Duplication or Windows.Graphics.Capture with NVENC into WebRTC (browser-native on Quest), an existing open-source WebRTC desktop streamer if one fits Windows, or Sunshine on the host with a browser-side client (Moonlight's protocol is not browser-native, so this needs a bridge). Input injection on the host via the standard Windows input API; virtual gamepad needs a driver such as ViGEmBus, which would be a host install for Silas to approve and run. Open questions: which machine is the desktop (Ferngrotto itself or another PC), target resolution and bitrate for Quest 2 video decode inside a Babylon video texture, whether the stream shares the GPU acceptably with generation jobs, and multi-monitor handling. Remote control of a real PC is the highest-trust surface in Holodeck: admin-only, LAN-only, revocable, no guest control by default.
 
       Implementation on Holodeck branch worker/holodeck-t-096-desktop-7b3e, awaiting CI and merge. Desktop host inside the room service (FFmpeg capture, PowerShell SendInput helper, admin-only owner, explicit view-only share, optional guest control, endings), in-room picture on the cinema screen via WebCodecs, flat and controller pointing, tablet Desktop page and keyboard, holodeck-up --desktop on|off. Verified here: npm test 434 pass, room-service 22 pass, client typecheck and build, real FFmpeg stream proof. Not verified: anything on Windows, any physical headset, latency and GPU load. Desktop is refused through public names (tailnet origin only).
-    owner: worker
-    claimed_by: 2026-12-19T230500Z-holodeck-t-096-desktop-7b3e
-    claimed_at: '2026-12-19T23:01:44Z'
-    updated: '2026-12-19T23:20:08Z'
+
+      Software merged as silasfelinus/holodeck#224 (3ec23bf): admin-only desktop host in the room service, view-only explicit sharing, optional guest control, endings, WebCodecs picture on the cinema screen, flat and controller pointing, tablet page and keyboard, holodeck-up --desktop on|off, docs/virtual-desktop.md. Browser smoke covers a synthetic stream decoded in Chromium with input reaching a stand-in. Remaining for done: first run on Ferngrotto (FFmpeg capture path, PowerShell input helper, display scaling, monitors), Quest 2 at 72 FPS and Quest 3 with the stream, glass-to-glass latency, GPU encode load beside other jobs and a busy gate. Desktop is offered on the tailnet origin only; allowing the public name is an owner decision.
+    updated: '2026-12-19T23:45:22Z'
   - id: t-097
     milestone: m7
     title: "Steam library: browse and play Silas's Steam games from inside Holodeck"
