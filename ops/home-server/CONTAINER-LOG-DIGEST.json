@@ -1,420 +1,240 @@
 {
-  "generated_at": "2026-12-18T15:00:02.274274+00:00",
+  "generated_at": "2026-12-19T15:00:01.674795+00:00",
   "host": "alexandria",
   "new": [
     {
       "baseline": null,
       "container": "proxysql",
-      "count": 1095,
-      "fingerprint": "010ce32319d5",
-      "sample": "2026-12-17 09:30:52 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 4 , user kindrobot, query SELECT `ChatMessage`.`id`, `ChatMessage`.`threadId` FROM `ChatMess",
+      "count": 7,
+      "fingerprint": "38c234a558d1",
+      "sample": "2026-12-18 18:05:18 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 1176 , user kindrobot, query SELECT `Character`.`id`, `Character`.`createdAt`, `Character`.`",
       "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `chatmessage`.`id`, `chatmessage`.`threadid` from `chatmessage` left join `chatthread` as `j0` on (`j0`.`id`) = (`chatmessage`.`threadid`) where (`chatmessage`.`sender` = "
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `character`.`id`, `character`.`createdat`, `character`.`updatedat`, `character`.`name`, `character`.`honorific`, `character`.`title`, `character`.`role`, `character`.`spec"
     },
     {
       "baseline": null,
       "container": "proxysql",
-      "count": 235,
-      "fingerprint": "993b76b9f7b7",
-      "sample": "2026-12-17 09:31:09 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 35 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `ArtJob`.`status` FROM `ArtJob`",
+      "count": 6,
+      "fingerprint": "e15ac48aee10",
+      "sample": "2026-12-18 18:05:18 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 1180 , user kindrobot, query SELECT `ArtImage`.`id`, `ArtImage`.`createdAt`, `ArtImage`.`upd",
       "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `artjob`.`status` from `artjob` where `artjob`.`createdat` >= ? group by `artjob`.`status`"
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artimage`.`id`, `artimage`.`createdat`, `artimage`.`updatedat`, `artimage`.`filename`, `artimage`.`filetype`, `artimage`.`path`, `artimage`.`imagepath`, `artimage`.`artpr"
     },
     {
       "baseline": null,
       "container": "proxysql",
-      "count": 234,
-      "fingerprint": "dd842dcdbf48",
-      "sample": "2026-12-17 09:31:05 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 43 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `ArtImage`.`serverName` FROM `A",
+      "count": 5,
+      "fingerprint": "0307c55b574c",
+      "sample": "2026-12-18 18:05:18 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 1182 , user kindrobot, query SELECT `Reward`.`id`, `Reward`.`createdAt`, `Reward`.`updatedAt",
       "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `artimage`.`servername` from `artimage` where `artimage`.`createdat` >= ? group by `artimage`.`servername`"
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `reward`.`id`, `reward`.`createdat`, `reward`.`updatedat`, `reward`.`name`, `reward`.`slug`, `reward`.`description`, `reward`.`flavortext`, `reward`.`effect`, `reward`.`ic"
     },
     {
       "baseline": null,
-      "container": "proxysql",
-      "count": 46,
-      "fingerprint": "b154641729cb",
-      "sample": "2026-12-17 09:50:45 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 36 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `ArtJob`.`status` FROM `ArtJob`",
+      "container": "jellyfin",
+      "count": 3,
+      "fingerprint": "9bad6ba39a21",
+      "sample": "[04:49:12] [WRN] [67] Jellyfin.Api.Controllers.DynamicHlsController: cannot serve <REDACTED-BLOB>.mp4 as it doesn't exist and no transcode is running",
       "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `artjob`.`status` from `artjob` where <num>=<num> group by `artjob`.`status`"
+      "skeleton": "[<ts>] [wrn] [<num>] jellyfin.api.controllers.dynamichlscontroller: cannot serve <redacted-blob>.mp4 as it doesn't exist and no transcode is running"
     },
     {
       "baseline": null,
-      "container": "proxysql",
-      "count": 34,
-      "fingerprint": "2c9cfc17071d",
-      "sample": "2026-12-17 10:25:53 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 154 , user kindrobot_migrate, query",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot_migrate, query"
-    },
-    {
-      "baseline": null,
-      "container": "critical-mass",
-      "count": 28,
-      "fingerprint": "946f0f601424",
-      "sample": "2026-12-17 14:44:38: \u26a0\ufe0f [coinbase] Metrics update failed (using cached): Coinbase API 500: Something went wrong (INTERNAL) {\"exchange\":\"coinbase\",\"pair\":\"DOGE-USD\",\"error\":\"Coinbase API 500: Something",
-      "severity": "error",
-      "skeleton": "<ts>: \u26a0\ufe0f [coinbase] metrics update failed (using cached): coinbase api <num>: something went wrong (internal) {<str>:<str>,<str>:<str>,<str>:<str>}"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 14,
-      "fingerprint": "956ee5933c4e",
-      "sample": "2026-12-17 13:57:08 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 104 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `TextJob`.`status` FROM `TextJ",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `textjob`.`status` from `textjob` where <num>=<num> group by `textjob`.`status`"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 10,
-      "fingerprint": "b4c0605bfa2e",
-      "sample": "2026-12-17 12:26:40 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 215 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `SlimeCityMatch`.`mode`, `Slim",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `slimecitymatch`.`mode`, `slimecitymatch`.`teamid`, `slimecitymatch`.`foeid`, `slimecitymatch`.`result` from `slimecitymatch` where (`slimecitym"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
+      "container": "auth",
       "count": 2,
-      "fingerprint": "71866cbdc361",
-      "sample": "2026-12-17 14:53:27 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 288 , user kindrobot, query SELECT `ArtImage`.`id`, `ArtImage`.`imagePath`, `ArtImage`.`path",
+      "fingerprint": "2a239557ebc5",
+      "sample": "time=\"2026-12-19T01:26:56-08:00\" level=warning msg=\"An anonymous user attempted to access an elevated protected endpoint.\" method=GET path=/api/secondfactor/totp/register remote_ip=34.96.41.17",
       "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artimage`.`id`, `artimage`.`imagepath`, `artimage`.`path`, `artimage`.`filename`, `artimage`.`ismature`, `t1`.`b` as `dreamtoartimage@dream` from `artimage` inner join `_"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 2,
-      "fingerprint": "5ab4ea724202",
-      "sample": "2026-12-17 14:53:27 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 295 , user kindrobot, query SELECT `ArtImage`.`id`, `ArtImage`.`imagePath`, `ArtImage`.`path",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artimage`.`id`, `artimage`.`imagepath`, `artimage`.`path`, `artimage`.`filename`, `artimage`.`ismature`, `t0`.`a` as `artcollectiontoartimage@artcollection` from `artimag"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 2,
-      "fingerprint": "cc39d7354684",
-      "sample": "2026-12-17 16:32:54 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 404 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `HybridizerFusion`.`status` FR",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `hybridizerfusion`.`status` from `hybridizerfusion` where (`hybridizerfusion`.`ispublic` = ? or `hybridizerfusion`.`creatoruserid` = ?) group by"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 2,
-      "fingerprint": "6be9eac1d154",
-      "sample": "2026-12-18 01:56:57 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 484 , user kindrobot, query SELECT `ArtCollection`.`id`, `ArtCollection`.`createdAt`, `ArtCo",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artcollection`.`id`, `artcollection`.`createdat`, `artcollection`.`updatedat`, `artcollection`.`label`, `artcollection`.`description`, `artcollection`.`imagepath`, `artco"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 2,
-      "fingerprint": "a72c53458661",
-      "sample": "2026-12-18 01:56:57 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 482 , user kindrobot, query SELECT `ArtImage`.`id`, `ArtImage`.`createdAt`, `ArtImage`.`upda",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artimage`.`id`, `artimage`.`createdat`, `artimage`.`updatedat`, `artimage`.`filename`, `artimage`.`filetype`, `artimage`.`path`, `artimage`.`imagepath`, `artimage`.`thumb"
-    },
-    {
-      "baseline": null,
-      "container": "radarr",
-      "count": 2,
-      "fingerprint": "dff4c556df30",
-      "sample": "[Warn] SkyHookProxy: Couldn't map movie Dr. Jekyll and Ms. Hyde to a movie on The Movie DB. It will not be added :(",
-      "severity": "warn",
-      "skeleton": "[warn] skyhookproxy: couldn't map movie dr. jekyll and ms. hyde to a movie on the movie db. it will not be added :("
-    },
-    {
-      "baseline": null,
-      "container": "radarr",
-      "count": 2,
-      "fingerprint": "286170529f4f",
-      "sample": "[Warn] MediaCoverMapper: File /config/MediaCover/13576/poster.jpg not found",
-      "severity": "warn",
-      "skeleton": "[warn] mediacovermapper: file <path>"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 1,
-      "fingerprint": "c23551aeaa83",
-      "sample": "2026-12-17 13:49:45 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 248 , user kindrobot, query SELECT AVG(`ArcadeGuestRating`.`rating`) AS `_avg$rating`, COUNT",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select avg(`arcadeguestrating`.`rating`) as `_avg$rating`, count(`arcadeguestrating`.`rating`) as `_count$rating`, `arcadeguestrating`.`gameslug` from `arcadeguestrating` where `"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 1,
-      "fingerprint": "9479184d6258",
-      "sample": "2026-12-17 13:49:45 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 247 , user kindrobot, query SELECT AVG(`ArcadeReview`.`rating`) AS `_avg$rating`, COUNT(`Arc",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select avg(`arcadereview`.`rating`) as `_avg$rating`, count(`arcadereview`.`rating`) as `_count$rating`, `arcadereview`.`gameslug` from `arcadereview` where `arcadereview`.`games"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 1,
-      "fingerprint": "d8bc7d384c46",
-      "sample": "2026-12-17 15:50:34 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 373 , user kindrobot, query SELECT `Dream`.`id`, `Dream`.`title`, `Dream`.`slug`, `Dream`.`d",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `dream`.`id`, `dream`.`title`, `dream`.`slug`, `dream`.`dreamtype`, `dream`.`imagepath`, `dream`.`highlightimage`, `dream`.`icon`, `t0`.`b` as `dreamtoscenario@scenario` f"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 1,
-      "fingerprint": "42e0b24a17da",
-      "sample": "2026-12-17 15:50:34 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 375 , user kindrobot, query SELECT `Character`.`id`, `Character`.`name`, `Character`.`honori",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `character`.`id`, `character`.`name`, `character`.`honorific`, `character`.`title`, `character`.`role`, `character`.`class`, `character`.`species`, `character`.`genre`, `c"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 1,
-      "fingerprint": "7191df187b60",
-      "sample": "2026-12-17 16:36:59 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 432 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `Log`.`message` FROM `Log` WHE",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `log`.`message` from `log` where (`log`.`username` = ? and `log`.`message` like concat(<str>, ?, <str>)) group by `log`.`message`"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 1,
-      "fingerprint": "59a0c2d4acef",
-      "sample": "2026-12-17 17:46:34 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 172 , user kindrobot, query SELECT `HybridizerFusion`.`id`, `HybridizerFusion`.`leftKey`, `H",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `hybridizerfusion`.`id`, `hybridizerfusion`.`leftkey`, `hybridizerfusion`.`rightkey`, `hybridizerfusion`.`recipeversion`, `hybridizerfusion`.`title`, `hybridizerfusion`.`d"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 1,
-      "fingerprint": "10ec7b95d840",
-      "sample": "2026-12-18 01:56:57 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 487 , user kindrobot, query SELECT `Bot`.`id`, `Bot`.`createdAt`, `Bot`.`updatedAt`, `Bot`.`",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `bot`.`id`, `bot`.`createdat`, `bot`.`updatedat`, `bot`.`bottype`, `bot`.`name`, `bot`.`subtitle`, `bot`.`description`, `bot`.`avatarimage`, `bot`.`botintro`, `bot`.`useri"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 1,
-      "fingerprint": "4e205a3337c1",
-      "sample": "2026-12-18 01:56:57 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 486 , user kindrobot, query SELECT `Scenario`.`id`, `Scenario`.`createdAt`, `Scenario`.`upda",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `scenario`.`id`, `scenario`.`createdat`, `scenario`.`updatedat`, `scenario`.`title`, `scenario`.`description`, `scenario`.`intros`, `scenario`.`userid`, `scenario`.`artima"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 1,
-      "fingerprint": "569f882a32a1",
-      "sample": "2026-12-18 01:56:57 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 485 , user kindrobot, query SELECT `Character`.`id`, `Character`.`createdAt`, `Character`.`u",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `character`.`id`, `character`.`createdat`, `character`.`updatedat`, `character`.`name`, `character`.`achievements`, `character`.`alignment`, `character`.`experience`, `cha"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 1,
-      "fingerprint": "a4f133556607",
-      "sample": "2026-12-18 01:56:57 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 479 , user kindrobot, query SELECT `Reward`.`id`, `Reward`.`createdAt`, `Reward`.`updatedAt`",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `reward`.`id`, `reward`.`createdat`, `reward`.`updatedat`, `reward`.`icon`, `reward`.`collection`, `reward`.`rarity`, `reward`.`userid`, `reward`.`artimageid`, `reward`.`p"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 1,
-      "fingerprint": "8ac26a73d723",
-      "sample": "2026-12-18 04:31:01 MySQL_Session.cpp:9541:handler___status_WAITING_CLIENT_DATA___STATE_SLEEP___MYSQL_COM_QUERY_qpo(): [WARNING] Unable to parse multi-statements command with SET statement from client",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_session.cpp<ip>handler___status_waiting_client_data___state_sleep___mysql_com_query_qpo(): [warning] unable to parse multi-statements command with set statement from client <ip>: setting lock hostgroup. command: -- dream studio (conductor daily-dream-studio t-<num>): the <str> starter"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 1,
-      "fingerprint": "6a717f85f058",
-      "sample": "-- acceptance recipe could not run.",
-      "severity": "other",
-      "skeleton": "-- acceptance recipe could not run."
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "7e7715f3c55c",
-      "sample": "[2026-12-17 08:25:55.389] INFO: [SocketAuthority] Socket vAFbmvaUu3ZoU5uxAABP disconnected from client \"superkate\" after 95111ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket vafbmvauu3zou5uxaabp disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "1b4029248bf5",
-      "sample": "[2026-12-17 09:09:07.889] INFO: [SocketAuthority] Socket NLKhkSZl1e1R062LAABT disconnected from client \"superkate\" after 120736ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket nlkhkszl1e1r062laabt disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "165f198022e9",
-      "sample": "[2026-12-17 12:42:40.549] INFO: [SocketAuthority] Socket X51RLhv9hczq2_aBAABX disconnected from client \"superkate\" after 120525ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket x51rlhv9hczq2_abaabx disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "830fd78cd041",
-      "sample": "[2026-12-17 12:44:42.451] INFO: [SocketAuthority] Socket I0KSNgL4OZFfiEvoAABZ disconnected from client \"superkate\" after 95352ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket i0ksngl4ozffievoaabz disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "2a204abc0891",
-      "sample": "[2026-12-17 12:46:52.663] INFO: [SocketAuthority] Socket R0WCdv4Xq_WmjWs8AABb disconnected from client \"superkate\" after 95069ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket r0wcdv4xq_wmjws8aabb disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "3fee30351dca",
-      "sample": "[2026-12-17 14:43:15.062] INFO: [SocketAuthority] Socket BchIAyij3c8QnsmeAABd disconnected from client \"fiftyone50\" after 397538ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket bchiayij3c8qnsmeaabd disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "92889f931015",
-      "sample": "[2026-12-17 14:53:53.951] INFO: [SocketAuthority] Socket 3BAWmGm1bQqG9ZkgAABf disconnected from client \"fiftyone50\" after 397418ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket 3bawmgm1bqqg9zkgaabf disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "134679df0ef8",
-      "sample": "[2026-12-17 15:03:56.459] INFO: [SocketAuthority] Socket FNtwT-xcSvJIOH3lAABh disconnected from client \"fiftyone50\" after 95139ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket fntwt-xcsvjioh3laabh disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "87f6e7cdbd6a",
-      "sample": "[2026-12-17 15:22:28.931] INFO: [SocketAuthority] Socket _z_26BB68JrV2chCAABj disconnected from client \"fiftyone50\" after 95268ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket _z_26bb68jrv2chcaabj disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "19add424cd33",
-      "sample": "[2026-12-17 20:24:35.002] INFO: [SocketAuthority] Socket IBKgn_4lZi7gh_W0AABl disconnected from client \"superkate\" after 145904ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket ibkgn_4lzi7gh_w0aabl disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "aa3251997696",
-      "sample": "[2026-12-17 20:42:46.094] INFO: [SocketAuthority] Socket 5Mj6pMkQHWxtu02mAABn disconnected from client \"superkate\" after 120481ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket 5mj6pmkqhwxtu02maabn disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "b79617f3f77a",
-      "sample": "[2026-12-17 21:32:27.507] INFO: [SocketAuthority] Socket eoWHi3LvKjyaSoExAABp disconnected from client \"poopyloopy\" after 121597ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket eowhi3lvkjyasoexaabp disconnected from client <str> after <num> (reason: ping timeout)"
-    },
-    {
-      "baseline": null,
-      "container": "audiobookshelf",
-      "count": 1,
-      "fingerprint": "970b746ea1d2",
-      "sample": "[2026-12-18 01:48:18.032] INFO: [SocketAuthority] Socket fka0Jk9jGwl7-V3yAABt disconnected from client \"fiftyone50\" after 120438ms (Reason: ping timeout)",
-      "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket fka0jk9jgwl7-v3yaabt disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "time=<str> level=warning msg=<str> method=get path=<path>"
     },
     {
       "baseline": null,
       "container": "sonarr",
       "count": 1,
-      "fingerprint": "27a0af9df20f",
-      "sample": "[Error] RefreshSeriesService: Couldn't refresh info for [412031][Tomodachi Game]",
+      "fingerprint": "a35574dd2dbb",
+      "sample": "[Error] RefreshSeriesService: Series 'Mobile Suit SD Gundam' (tvdbid 457833) was not found, it may have been removed from TheTVDB.",
       "severity": "error",
-      "skeleton": "[error] refreshseriesservice: couldn't refresh info for [<num>][tomodachi game]"
+      "skeleton": "[error] refreshseriesservice: series <str> (tvdbid <num>) was not found, it may have been removed from thetvdb."
     },
     {
       "baseline": null,
-      "container": "sonarr",
+      "container": "rainbowbutterflies",
       "count": 1,
-      "fingerprint": "b1180d5da821",
-      "sample": "[Error] RefreshSeriesService: Couldn't refresh info for [75442][Tots TV]",
-      "severity": "error",
-      "skeleton": "[error] refreshseriesservice: couldn't refresh info for [<num>][tots tv]"
+      "fingerprint": "5f595fc0a8aa",
+      "sample": "[request error] [fatal] [GET] https://rainbowbutterflies.<REDACTED-BLOB>",
+      "severity": "fatal",
+      "skeleton": "[request error] [fatal] [get] <url>"
     },
     {
       "baseline": null,
-      "container": "sonarr",
+      "container": "rainbowbutterflies",
       "count": 1,
-      "fingerprint": "367d15d83941",
-      "sample": "[Error] RefreshSeriesService: Couldn't refresh info for [372648][Traces]",
-      "severity": "error",
-      "skeleton": "[error] refreshseriesservice: couldn't refresh info for [<num>][traces]"
+      "fingerprint": "b531af55996d",
+      "sample": "fatal: true",
+      "severity": "fatal",
+      "skeleton": "fatal: true"
     },
     {
       "baseline": null,
-      "container": "sonarr",
+      "container": "rainbowbutterflies",
       "count": 1,
-      "fingerprint": "5635eee66c89",
-      "sample": "[Error] RefreshSeriesService: Couldn't refresh info for [403226][Trese]",
-      "severity": "error",
-      "skeleton": "[error] refreshseriesservice: couldn't refresh info for [<num>][trese]"
+      "fingerprint": "379d8570181d",
+      "sample": "fatal: true,",
+      "severity": "fatal",
+      "skeleton": "fatal: true,"
     },
     {
       "baseline": null,
-      "container": "sonarr",
+      "container": "proxysql",
       "count": 1,
-      "fingerprint": "0208f431a38e",
-      "sample": "[Error] RefreshSeriesService: Couldn't refresh info for [196351][T.U.F.F. Puppy]",
-      "severity": "error",
-      "skeleton": "[error] refreshseriesservice: couldn't refresh info for [<num>][t.u.f.f. puppy]"
+      "fingerprint": "ee4fc66ad858",
+      "sample": "2026-12-19 03:16:20 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 1327 , user kindrobot, query SELECT `ArtCollection`.`id`, `ArtCollection`.`slug`, `ArtCollec",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artcollection`.`id`, `artcollection`.`slug`, `artcollection`.`label`, `t0`.`b` as `artcollectiontoartimage@artimage` from `artcollection` inner join `_artcollectiontoarti"
     },
     {
       "baseline": null,
-      "container": "kapowarr",
+      "container": "proxysql",
       "count": 1,
-      "fingerprint": "0b52d7444de3",
-      "sample": "\u001b[1;31:40m[04:39:24][ERROR] Could not queue what the search found for volume 155 (A1); continuing with the rest of the library",
+      "fingerprint": "cc635f8a535e",
+      "sample": "2026-12-19 03:16:26 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 1321 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `ArchiveEntry`.`parentFolder`",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `archiveentry`.`parentfolder` from `archiveentry` where `archiveentry`.`isactive` = ? group by `archiveentry`.`parentfolder`"
+    },
+    {
+      "baseline": null,
+      "container": "prowlarr",
+      "count": 1,
+      "fingerprint": "7b39c43e533f",
+      "sample": "[Warn] HttpClient: HTTP Error - Res: HTTP/2.0 [GET] https://sonarr.acrocatranch.com/api/v3/indexer: 502.BadGateway (11 bytes)",
+      "severity": "warn",
+      "skeleton": "[warn] httpclient: http error - res: http/<num> [get] <url> <num>.badgateway (<num> bytes)"
+    },
+    {
+      "baseline": null,
+      "container": "prowlarr",
+      "count": 1,
+      "fingerprint": "5c3c93805115",
+      "sample": "[Warn] ApplicationService: NzbDrone.Core.Applications.ApplicationService HTTP request failed: [502:BadGateway] [GET] at [https://sonarr.acrocatranch.com/api/v3/indexer]",
+      "severity": "warn",
+      "skeleton": "[warn] applicationservice: nzbdrone.core.applications.applicationservice http request failed: [<num>:badgateway] [get] at [<url>"
+    },
+    {
+      "baseline": null,
+      "container": "prowlarr",
+      "count": 1,
+      "fingerprint": "3a0b3ca6dfe9",
+      "sample": "[v3.2.0.5840] NzbDrone.Common.Http.HttpException: HTTP request failed: [502:BadGateway] [GET] at [https://sonarr.acrocatranch.com/api/v3/indexer]",
       "severity": "error",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][error] could not queue what the search found for volume <num> (a1); continuing with the rest of the library"
+      "skeleton": "[v3.<num>.<num>] nzbdrone.common.http.httpexception: http request failed: [<num>:badgateway] [get] at [<url>"
+    },
+    {
+      "baseline": null,
+      "container": "subtitles",
+      "count": 1,
+      "fingerprint": "8715428438fa",
+      "sample": "2026-12-18 18:40:37,589 - root                             (1527c3dfeb30) :  ERROR (utils:92) - BAZARR Error trying to get series from Sonarr. Connection Error.",
+      "severity": "error",
+      "skeleton": "<ts> - root (<hex>) : error (utils:<num>) - bazarr error trying to get series from sonarr. connection error."
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "8efad20adf63",
+      "sample": "[2026-12-18 07:10:57.752] INFO: [SocketAuthority] Socket b94ul1WHJ4_oHGOpAABx disconnected from client \"superkate\" after 195520ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket b94ul1whj4_ohgopaabx disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "642de9eada99",
+      "sample": "[2026-12-18 08:25:56.346] INFO: [SocketAuthority] Socket DbSs8tP_pFL9M0FLAABz disconnected from client \"superkate\" after 95230ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket dbss8tp_pfl9m0flaabz disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "c709b10aead4",
+      "sample": "[2026-12-18 08:50:09.055] INFO: [SocketAuthority] Socket 6EI_VEDUpS4vWnk_AAB1 disconnected from client \"superkate\" after 95096ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket 6ei_vedups4vwnk_aab1 disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "59efb6b157e8",
+      "sample": "[2026-12-18 09:26:58.741] INFO: [SocketAuthority] Socket Rw3IJ90koN2dFhzHAAB3 disconnected from client \"superkate\" after 172014ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket rw3ij90kon2dfhzhaab3 disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "55136509588c",
+      "sample": "[2026-12-18 09:40:40.942] INFO: [SocketAuthority] Socket W6tpW1QvaoNR-HsAAAB5 disconnected from client \"superkate\" after 172446ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket w6tpw1qvaonr-hsaaab5 disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "33efc4d41e2b",
+      "sample": "[2026-12-18 09:49:51.875] INFO: [SocketAuthority] Socket fnemLkIUJ8kRaEDeAAB7 disconnected from client \"superkate\" after 95146ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket fnemlkiuj8kraedeaab7 disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "bdfbfd1d4d3f",
+      "sample": "[2026-12-18 13:01:35.627] INFO: [SocketAuthority] Socket gm8bSDywRvAh_SLnAAB_ disconnected from client \"superkate\" after 203084ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket gm8bsdywrvah_slnaab_ disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "16125093ea93",
+      "sample": "[2026-12-18 13:54:34.666] INFO: [SocketAuthority] Socket d5q4JMENbuhkpLtJAACB disconnected from client \"superkate\" after 307159ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket d5q4jmenbuhkpltjaacb disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "a75ff45a3a22",
+      "sample": "[2026-12-18 19:30:54.511] INFO: [SocketAuthority] Socket vtfrne5YB_OqA-TpAACF disconnected from client \"superkate\" after 145442ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket vtfrne5yb_oqa-tpaacf disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "be2c075cb064",
+      "sample": "[2026-12-18 19:35:27.413] INFO: [SocketAuthority] Socket k0AlkcSBipdqFVNGAACH disconnected from client \"superkate\" after 95144ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket k0alkcsbipdqfvngaach disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "3f50cb5209bf",
+      "sample": "[2026-12-18 20:56:38.836] INFO: [SocketAuthority] Socket oQkQVQXejaWr_hpxAACJ disconnected from client \"poopyloopy\" after 222345ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket oqkqvqxejawr_hpxaacj disconnected from client <str> after <num> (reason: ping timeout)"
     }
   ],
   "quiet": [
@@ -428,7 +248,7 @@
       "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=prediction err=scorecard maintenance lock <path>"
     },
     {
-      "baseline": 136.5,
+      "baseline": 136.0,
       "container": "critical-mass",
       "count": 0,
       "fingerprint": "66e5e147a739",
@@ -437,34 +257,7 @@
       "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=outcome err=scorecard maintenance lock <path>"
     },
     {
-      "baseline": 135.0,
-      "container": "netdata",
-      "count": 0,
-      "fingerprint": "2107195e439a",
-      "sample": "2026-12-17T01:41:09.761985Z  WARN ThreadId(09) journal_registry::registry::monitor: 23: Failed to send file system event: receiver dropped (channel closed)",
-      "severity": "error",
-      "skeleton": "<ts> warn threadid(<num>) journal_registry<ip>registry<ip>monitor: <num>: failed to send file system event: receiver dropped (channel closed)"
-    },
-    {
-      "baseline": 110.0,
-      "container": "requests",
-      "count": 0,
-      "fingerprint": "b0b22d3dd961",
-      "sample": "2026-12-17T12:34:19.669Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to fetch TV show details: Request failed with status code 404\",\"title\":\"Eddsworld\"}",
-      "severity": "error",
-      "skeleton": "<ts> [error][sonarr scan]: failed to process sonarr media {<str>:<str>,<str>:<str>}"
-    },
-    {
-      "baseline": 18.0,
-      "container": "radarr",
-      "count": 0,
-      "fingerprint": "4d229acc8094",
-      "sample": "[Warn] DownloadMonitoringService: Unable to retrieve queue and history items from QBtorrent",
-      "severity": "warn",
-      "skeleton": "[warn] downloadmonitoringservice: unable to retrieve queue and history items from qbtorrent"
-    },
-    {
-      "baseline": 18.0,
+      "baseline": 14.0,
       "container": "radarr",
       "count": 0,
       "fingerprint": "58e854eb0a46",
@@ -473,7 +266,7 @@
       "skeleton": "---> system.net.sockets.socketexception (<num>): connection refused"
     },
     {
-      "baseline": 18.0,
+      "baseline": 14.0,
       "container": "radarr",
       "count": 0,
       "fingerprint": "7cd62f8babce",
@@ -482,7 +275,7 @@
       "skeleton": "[v7.<num>.<num>] system.net.http.httprequestexception: one or more errors occurred. (connection refused) (<ip>)"
     },
     {
-      "baseline": 18.0,
+      "baseline": 14.0,
       "container": "radarr",
       "count": 0,
       "fingerprint": "ad9cdf990298",
@@ -491,7 +284,16 @@
       "skeleton": "---> system.aggregateexception: one or more errors occurred. (connection refused)"
     },
     {
-      "baseline": 14.0,
+      "baseline": 11.0,
+      "container": "radarr",
+      "count": 0,
+      "fingerprint": "4d229acc8094",
+      "sample": "[Warn] DownloadMonitoringService: Unable to retrieve queue and history items from QBtorrent",
+      "severity": "warn",
+      "skeleton": "[warn] downloadmonitoringservice: unable to retrieve queue and history items from qbtorrent"
+    },
+    {
+      "baseline": 10.0,
       "container": "critical-mass",
       "count": 0,
       "fingerprint": "fdc467da6935",
@@ -505,74 +307,38 @@
     "containers_scanned": 45,
     "containers_total": 45,
     "high_cardinality": [],
-    "lines_matched": 18860,
-    "lines_read": 186136,
+    "lines_matched": 32569,
+    "lines_read": 181624,
     "signatures_total": 196,
     "truncated": []
   },
   "spiking": [
     {
       "baseline": 0.0,
-      "container": "kapowarr",
-      "count": 6639,
-      "fingerprint": "512bc9539252",
-      "sample": "\u001b[1;31:40m[20:09:01][WARNING] GET request failed for url https://comicvine.gamespot.<REDACTED-BLOB>.jpg (ConnectionTimeoutError: Connection timeout to host https://comicvine.gamespot.<REDACTED-BLOB>.j",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request failed for url <url> (connectiontimeouterror: connection timeout to host <url> retrying for round <num>..."
-    },
-    {
-      "baseline": 0.0,
-      "container": "kapowarr",
-      "count": 155,
-      "fingerprint": "9c5d6305b2fd",
-      "sample": "\u001b[1;31:40m[04:06:09][WARNING] Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'RemoteDisconnected('Remote end closed connection without respon",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] retrying (retry(total=<num>, connect=none, read=none, redirect=none, status=none)) after connection broken by <str>remote end closed connection without response')': /api?mode=queue&output=json&apikey=<redacted>"
-    },
-    {
-      "baseline": 6.0,
       "container": "qbit",
-      "count": 149,
+      "count": 11387,
+      "fingerprint": "781a7cbe7f66",
+      "sample": "2026-12-19 14:34:00 AEAD Decrypt error: bad packet ID (may be a replay): [ #10005079 ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings",
+      "severity": "error",
+      "skeleton": "<ts> aead decrypt error: bad packet id (may be a replay): [ #<hex> ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings"
+    },
+    {
+      "baseline": 7.0,
+      "container": "qbit",
+      "count": 8613,
       "fingerprint": "33efb81c8953",
-      "sample": "2026-12-18 09:46:22 AEAD Decrypt error: bad packet ID (may be a replay): [ #1284848 ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings",
+      "sample": "2026-12-19 14:09:47 AEAD Decrypt error: bad packet ID (may be a replay): [ #7551255 ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings",
       "severity": "error",
       "skeleton": "<ts> aead decrypt error: bad packet id (may be a replay): [ #<num> ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings"
     },
     {
       "baseline": 0.0,
       "container": "kapowarr",
-      "count": 115,
-      "fingerprint": "5f87adda8786",
-      "sample": "\u001b[1;31:40m[04:07:10][WARNING] Unable to add indexer download; fail_reason=\"This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.\"",
+      "count": 1078,
+      "fingerprint": "512bc9539252",
+      "sample": "\u001b[1;31:40m[06:06:06][WARNING] GET request failed for url https://comicvine.gamespot.<REDACTED-BLOB>.jpg (ConnectionTimeoutError: Connection timeout to host https://comicvine.gamespot.<REDACTED-BLOB>.j",
       "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] unable to add indexer download; fail_reason=<str>"
-    },
-    {
-      "baseline": 0.0,
-      "container": "kapowarr",
-      "count": 103,
-      "fingerprint": "16185a7aa503",
-      "sample": "\u001b[1;31:40m[04:07:10][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] failed to enqueue download: this release does not match the issue you asked for. use download anyway (next to download) to add it regardless."
-    },
-    {
-      "baseline": 14.0,
-      "container": "kapowarr",
-      "count": 93,
-      "fingerprint": "9dfcdf588b86",
-      "sample": "Traceback (most recent call last):",
-      "severity": "error",
-      "skeleton": "traceback (most recent call last):"
-    },
-    {
-      "baseline": 7.0,
-      "container": "scoopspress",
-      "count": 82,
-      "fingerprint": "4798ff1f70e0",
-      "sample": "[Thu Dec 17 18:41:01.039642 2026] [php:warn] [pid 92:tid 92] [client 74.7.227.58:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90, referer: ",
-      "severity": "warn",
-      "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>, referer: <url>"
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request failed for url <url> (connectiontimeouterror: connection timeout to host <url> retrying for round <num>..."
     },
     {
       "baseline": 0.0,
@@ -594,28 +360,55 @@
     },
     {
       "baseline": 0.0,
-      "container": "kapowarr",
+      "container": "komga",
       "count": 66,
-      "fingerprint": "aa4df17ab706",
-      "sample": "\u001b[1;31:40m[20:09:37][WARNING] Orphaned downloads:     e.g. /app/temp_downloads/Ultimate.Spider-Man.004._Shan-Empire_.cbz-xpost.10/Ultimate.Spider-Man.004.(Shan-Empire).cbz",
+      "fingerprint": "c4a56760173f",
+      "sample": "2026-12-18T07:42:36.574-08:00  WARN 1 --- [taskProcessor-5] org.apache.pdfbox.pdfparser.COSParser    : found wrong object number. expected [2] found [1]",
       "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: e.g. <path>"
+      "skeleton": "<ts> warn <num> --- [taskprocessor-<num>] org.apache.pdfbox.pdfparser.cosparser : found wrong object number. expected [<num>] found [<num>]"
+    },
+    {
+      "baseline": 0.0,
+      "container": "files",
+      "count": 36,
+      "fingerprint": "ea1c2b5e7819",
+      "sample": "2026/12/18 09:20:57 [ERROR] Video preview generation failed for 'anniversary (2025) {imdb-tt12583926} [amzn][webdl-1080p][eac3 atmos 5.1][h264]-flux.mkv' (path: /movies/unsorted/anniversary (2025)/ann",
+      "severity": "error",
+      "skeleton": "<num>/<num>/<num> <ts> [error] video preview generation failed for <str> (path: <path>"
     },
     {
       "baseline": 0.0,
       "container": "kapowarr",
-      "count": 54,
-      "fingerprint": "be33d366519a",
-      "sample": "--- Logging error ---",
-      "severity": "error",
-      "skeleton": "--- logging error ---"
+      "count": 34,
+      "fingerprint": "5f87adda8786",
+      "sample": "\u001b[1;31:40m[04:42:39][WARNING] Unable to add indexer download; fail_reason=\"The indexer could not be reached just now\"",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] unable to add indexer download; fail_reason=<str>"
+    },
+    {
+      "baseline": 0.0,
+      "container": "kapowarr",
+      "count": 33,
+      "fingerprint": "16185a7aa503",
+      "sample": "\u001b[1;31:40m[04:42:50][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] failed to enqueue download: this release does not match the issue you asked for. use download anyway (next to download) to add it regardless."
+    },
+    {
+      "baseline": 0.0,
+      "container": "proxysql",
+      "count": 32,
+      "fingerprint": "256cd3416fc7",
+      "sample": "2026-12-18 15:44:02 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 420 , user kindrobot, query",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query"
     },
     {
       "baseline": 4.0,
       "container": "subtitles",
       "count": 28,
       "fingerprint": "581e297308ed",
-      "sample": "2026-12-17 07:35:40,698 - root                             (1527c3dfeb30) :  ERROR (utils:63) - BAZARR Error ('.bin' is not a valid video extension) trying to get video information for this file: /pc/",
+      "sample": "2026-12-18 07:35:21,144 - root                             (1527c3dfeb30) :  ERROR (utils:63) - BAZARR Error ('.bin' is not a valid video extension) trying to get video information for this file: /pc/",
       "severity": "error",
       "skeleton": "<ts> - root (<hex>) : error (utils:<num>) - bazarr error (<str> is not a valid video extension) trying to get video information for this file: <path>"
     },
@@ -624,7 +417,7 @@
       "container": "sonarr",
       "count": 27,
       "fingerprint": "95a902660124",
-      "sample": "[Error] Sabnzbd: Downloading nzb for episode 'That.70s.Show.S03E02.Red.Sees.Red.1080p.BluRay.REMUX.DTS-HD.MA.5.1.AVC-WolfByte' failed (https://prowlarr.acrocatranch.com/27/download?apikey=<REDACTED>",
+      "sample": "[Error] Sabnzbd: Downloading nzb for episode '[Some-Stuffs] Pocket Monsters (2023) 162 (1080p) [F41F6727]' failed (https://prowlarr.acrocatranch.com/27/download?apikey=<REDACTED>",
       "severity": "error",
       "skeleton": "[error] sabnzbd: downloading nzb for episode <str> failed (<url>"
     },
@@ -633,7 +426,7 @@
       "container": "sonarr",
       "count": 27,
       "fingerprint": "c52d93b2c84c",
-      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release 'That.70s.Show.S03E02.Red.Sees.Red.1080p.BluRay.REMUX.DTS-HD.MA.5.1.AVC-WolfByte' from Indexer NzbPlanet (Prowlarr) to download queue.",
+      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release '[Some-Stuffs] Pocket Monsters (2023) 162 (1080p) [F41F6727]' from Indexer NzbPlanet (Prowlarr) to download queue.",
       "severity": "warn",
       "skeleton": "[warn] processdownloaddecisions: couldn't add release <str> from indexer nzbplanet (prowlarr) to download queue."
     },
@@ -657,158 +450,149 @@
     },
     {
       "baseline": 0.0,
-      "container": "proxysql",
-      "count": 26,
-      "fingerprint": "256cd3416fc7",
-      "sample": "2026-12-17 11:59:56 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 198 , user kindrobot, query",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query"
+      "container": "kapowarr",
+      "count": 24,
+      "fingerprint": "be33d366519a",
+      "sample": "--- Logging error ---",
+      "severity": "error",
+      "skeleton": "--- logging error ---"
     },
     {
       "baseline": 0.0,
       "container": "kapowarr",
-      "count": 24,
-      "fingerprint": "6c8b3d58f4a7",
-      "sample": "\u001b[1;31:40m[04:06:43][WARNING] The file/folder /content/Hello Kitty Cinnamoroll (Unknown Year)/Hello Kitty and Friends - Cinnamoroll (2026) (digital) (Salem-Empire).cbr already exists; replacing with d",
+      "count": 23,
+      "fingerprint": "9c5d6305b2fd",
+      "sample": "\u001b[1;31:40m[04:42:45][WARNING] Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'RemoteDisconnected('Remote end closed connection without respon",
       "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] the file/folder <path>"
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] retrying (retry(total=<num>, connect=none, read=none, redirect=none, status=none)) after connection broken by <str>remote end closed connection without response')': /api?mode=queue&output=json&apikey=<redacted>"
+    },
+    {
+      "baseline": 0.0,
+      "container": "sonarr",
+      "count": 21,
+      "fingerprint": "f02f2e89bcef",
+      "sample": "[Warn] QualityFinder: Unable to find exact quality for DVD and 576. Using Bluray-576p as fallback",
+      "severity": "warn",
+      "skeleton": "[warn] qualityfinder: unable to find exact quality for dvd and <num>. using bluray-576p as fallback"
+    },
+    {
+      "baseline": 0.0,
+      "container": "files",
+      "count": 21,
+      "fingerprint": "30db271480fb",
+      "sample": "2026/12/18 09:20:57 [ERROR] error getting directory preview: failed to create image for video file: ffmpeg CaptureFrame: ffmpeg: encode failed: context deadline exceeded",
+      "severity": "error",
+      "skeleton": "<num>/<num>/<num> <ts> [error] error getting directory preview: failed to create image for video file: ffmpeg captureframe: ffmpeg: encode failed: context deadline exceeded"
     }
   ],
   "top": [
     {
       "baseline": null,
-      "container": "kapowarr",
-      "count": 6639,
-      "fingerprint": "512bc9539252",
-      "sample": "\u001b[1;31:40m[20:09:01][WARNING] GET request failed for url https://comicvine.gamespot.<REDACTED-BLOB>.jpg (ConnectionTimeoutError: Connection timeout to host https://comicvine.gamespot.<REDACTED-BLOB>.j",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request failed for url <url> (connectiontimeouterror: connection timeout to host <url> retrying for round <num>..."
+      "container": "qbit",
+      "count": 11387,
+      "fingerprint": "781a7cbe7f66",
+      "sample": "2026-12-19 14:34:00 AEAD Decrypt error: bad packet ID (may be a replay): [ #10005079 ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings",
+      "severity": "error",
+      "skeleton": "<ts> aead decrypt error: bad packet id (may be a replay): [ #<hex> ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings"
+    },
+    {
+      "baseline": null,
+      "container": "qbit",
+      "count": 8613,
+      "fingerprint": "33efb81c8953",
+      "sample": "2026-12-19 14:09:47 AEAD Decrypt error: bad packet ID (may be a replay): [ #7551255 ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings",
+      "severity": "error",
+      "skeleton": "<ts> aead decrypt error: bad packet id (may be a replay): [ #<num> ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings"
     },
     {
       "baseline": null,
       "container": "jellyfin",
-      "count": 3851,
+      "count": 3744,
       "fingerprint": "0adacf397c67",
-      "sample": "[h264 @ 0x14c731ccf500] Error splitting the input into NAL units.",
+      "sample": "[h264 @ 0x14a6328cf500] Error splitting the input into NAL units.",
       "severity": "error",
       "skeleton": "[h264 @ <hex>] error splitting the input into nal units."
     },
     {
       "baseline": null,
       "container": "jellyfin",
-      "count": 3851,
+      "count": 3744,
       "fingerprint": "7f642122dd3d",
-      "sample": "[vist#0:0/h264 @ 0x14c731cb9480] [dec:h264 @ 0x14c731c9d640] Error submitting packet to decoder: Invalid data found when processing input",
+      "sample": "[vist#0:0/h264 @ 0x14a6328b9480] [dec:h264 @ 0x14a63289d640] Error submitting packet to decoder: Invalid data found when processing input",
       "severity": "error",
       "skeleton": "[vist#<num>:<num>/h264 @ <hex>] [dec:h264 @ <hex>] error submitting packet to decoder: invalid data found when processing input"
     },
     {
       "baseline": null,
+      "container": "kapowarr",
+      "count": 1078,
+      "fingerprint": "512bc9539252",
+      "sample": "\u001b[1;31:40m[06:06:06][WARNING] GET request failed for url https://comicvine.gamespot.<REDACTED-BLOB>.jpg (ConnectionTimeoutError: Connection timeout to host https://comicvine.gamespot.<REDACTED-BLOB>.j",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request failed for url <url> (connectiontimeouterror: connection timeout to host <url> retrying for round <num>..."
+    },
+    {
+      "baseline": null,
       "container": "proxysql",
-      "count": 1095,
+      "count": 868,
       "fingerprint": "010ce32319d5",
-      "sample": "2026-12-17 09:30:52 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 4 , user kindrobot, query SELECT `ChatMessage`.`id`, `ChatMessage`.`threadId` FROM `ChatMess",
+      "sample": "2026-12-18 07:00:38 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 4 , user kindrobot, query SELECT `ChatMessage`.`id`, `ChatMessage`.`threadId` FROM `ChatMess",
       "severity": "warn",
       "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `chatmessage`.`id`, `chatmessage`.`threadid` from `chatmessage` left join `chatthread` as `j0` on (`j0`.`id`) = (`chatmessage`.`threadid`) where (`chatmessage`.`sender` = "
     },
     {
       "baseline": null,
       "container": "proxysql",
-      "count": 390,
+      "count": 422,
       "fingerprint": "a9cfc33818b3",
-      "sample": "2026-12-17 10:25:52 MySQL_Thread.cpp:5221:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:59122 , user 'kindrobot_migrate' , hostgroup 30 , connection 73011",
+      "sample": "2026-12-18 12:25:59 MySQL_Thread.cpp:5221:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:50338 , user 'kindrobot_migrate' , hostgroup 30 , connection 106730",
       "severity": "warn",
       "skeleton": "<ts> mysql_thread.cpp<ip>processallsessions_healthy0(): [warning] closing unhealthy client connection <ip> , user <str> , hostgroup <num> , connection <num>"
     },
     {
       "baseline": null,
       "container": "proxysql",
-      "count": 235,
-      "fingerprint": "993b76b9f7b7",
-      "sample": "2026-12-17 09:31:09 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 35 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `ArtJob`.`status` FROM `ArtJob`",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `artjob`.`status` from `artjob` where `artjob`.`createdat` >= ? group by `artjob`.`status`"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 234,
+      "count": 226,
       "fingerprint": "dd842dcdbf48",
-      "sample": "2026-12-17 09:31:05 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 43 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `ArtImage`.`serverName` FROM `A",
+      "sample": "2026-12-18 07:01:02 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 43 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `ArtImage`.`serverName` FROM `A",
       "severity": "warn",
       "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `artimage`.`servername` from `artimage` where `artimage`.`createdat` >= ? group by `artimage`.`servername`"
     },
     {
       "baseline": null,
-      "container": "kapowarr",
-      "count": 155,
-      "fingerprint": "9c5d6305b2fd",
-      "sample": "\u001b[1;31:40m[04:06:09][WARNING] Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'RemoteDisconnected('Remote end closed connection without respon",
+      "container": "proxysql",
+      "count": 223,
+      "fingerprint": "993b76b9f7b7",
+      "sample": "2026-12-18 07:01:02 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 35 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `ArtJob`.`status` FROM `ArtJob`",
       "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] retrying (retry(total=<num>, connect=none, read=none, redirect=none, status=none)) after connection broken by <str>remote end closed connection without response')': /api?mode=queue&output=json&apikey=<redacted>"
-    },
-    {
-      "baseline": null,
-      "container": "qbit",
-      "count": 149,
-      "fingerprint": "33efb81c8953",
-      "sample": "2026-12-18 09:46:22 AEAD Decrypt error: bad packet ID (may be a replay): [ #1284848 ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings",
-      "severity": "error",
-      "skeleton": "<ts> aead decrypt error: bad packet id (may be a replay): [ #<num> ] -- see the man page entry for --replay-window for more info or silence this warning with --mute-replay-warnings"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 115,
-      "fingerprint": "5f87adda8786",
-      "sample": "\u001b[1;31:40m[04:07:10][WARNING] Unable to add indexer download; fail_reason=\"This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.\"",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] unable to add indexer download; fail_reason=<str>"
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `artjob`.`status` from `artjob` where `artjob`.`createdat` >= ? group by `artjob`.`status`"
     },
     {
       "baseline": null,
       "container": "netdata",
-      "count": 108,
-      "fingerprint": "8ef3774a1987",
-      "sample": "time=2026-12-17T07:01:04.363-08:00 comm=apps.plugin source=collector level=error errno=\"3, No such process\" tid=1476450  msg=\"Cannot process /host/proc/3704813/status (command 's6-ftrigrd')\"",
+      "count": 136,
+      "fingerprint": "2107195e439a",
+      "sample": "2026-12-19T01:41:17.040379Z  WARN ThreadId(09) journal_registry::registry::monitor: 23: Failed to send file system event: receiver dropped (channel closed)",
       "severity": "error",
-      "skeleton": "time=<ts> comm=apps.plugin source=collector level=error errno=<str> tid=<num> msg=\"cannot process <path>"
+      "skeleton": "<ts> warn threadid(<num>) journal_registry<ip>registry<ip>monitor: <num>: failed to send file system event: receiver dropped (channel closed)"
     },
     {
       "baseline": null,
-      "container": "kapowarr",
-      "count": 103,
-      "fingerprint": "16185a7aa503",
-      "sample": "\u001b[1;31:40m[04:07:10][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
+      "container": "proxysql",
+      "count": 121,
+      "fingerprint": "b154641729cb",
+      "sample": "2026-12-18 07:06:09 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 36 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `ArtJob`.`status` FROM `ArtJob`",
       "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] failed to enqueue download: this release does not match the issue you asked for. use download anyway (next to download) to add it regardless."
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `artjob`.`status` from `artjob` where <num>=<num> group by `artjob`.`status`"
     },
     {
       "baseline": null,
-      "container": "scoopspress",
-      "count": 96,
-      "fingerprint": "6497ddc377f6",
-      "sample": "[Thu Dec 17 13:30:17.650629 2026] [php:warn] [pid 25:tid 25] [client 75.111.66.70:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90",
-      "severity": "warn",
-      "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 93,
-      "fingerprint": "9dfcdf588b86",
-      "sample": "Traceback (most recent call last):",
+      "container": "requests",
+      "count": 110,
+      "fingerprint": "b0b22d3dd961",
+      "sample": "2026-12-19T12:34:29.272Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to get TV show using the external TVDB ID: No show returned from API for ID 265411\",\"title\"",
       "severity": "error",
-      "skeleton": "traceback (most recent call last):"
-    },
-    {
-      "baseline": null,
-      "container": "scoopspress",
-      "count": 82,
-      "fingerprint": "4798ff1f70e0",
-      "sample": "[Thu Dec 17 18:41:01.039642 2026] [php:warn] [pid 92:tid 92] [client 74.7.227.58:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90, referer: ",
-      "severity": "warn",
-      "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>, referer: <url>"
+      "skeleton": "<ts> [error][sonarr scan]: failed to process sonarr media {<str>:<str>,<str>:<str>}"
     },
     {
       "baseline": null,
@@ -831,36 +615,45 @@
     {
       "baseline": null,
       "container": "netdata",
-      "count": 72,
-      "fingerprint": "29a758d0ae5d",
-      "sample": "time=2026-12-17T07:41:35.041-08:00 comm=tc-qos-helper.sh source=collector level=warning tid=44962 thread=tc-qos-helper request=\"'/usr/libexec/netdata/plugins.d/tc-qos-helper.sh' '1' \" msg=\"FireQOS is ",
+      "count": 80,
+      "fingerprint": "24756dae8afd",
+      "sample": "time=2026-12-18T17:41:25.591-08:00 comm=spawn-unnamed source=collector level=warning tid=1862855  msg=\"SPAWN SERVER: child with pid 1862856 (request 1) exited with exit code 1: /usr/libexec/netdata/pl",
       "severity": "warn",
-      "skeleton": "time=<ts> comm=tc-qos-helper.sh source=collector level=warning tid=<num> thread=tc-qos-helper request=\"'<path>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 66,
-      "fingerprint": "aa4df17ab706",
-      "sample": "\u001b[1;31:40m[20:09:37][WARNING] Orphaned downloads:     e.g. /app/temp_downloads/Ultimate.Spider-Man.004._Shan-Empire_.cbz-xpost.10/Ultimate.Spider-Man.004.(Shan-Empire).cbz",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: e.g. <path>"
+      "skeleton": "time=<ts> comm=spawn-unnamed source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
     },
     {
       "baseline": null,
       "container": "netdata",
-      "count": 59,
-      "fingerprint": "24756dae8afd",
-      "sample": "time=2026-12-17T08:20:58.624-08:00 comm=spawn-unnamed source=collector level=warning tid=562534  msg=\"SPAWN SERVER: child with pid 562535 (request 1) exited with exit code 1: /usr/libexec/netdata/plug",
+      "count": 71,
+      "fingerprint": "8ef3774a1987",
+      "sample": "time=2026-12-18T17:45:31.282-08:00 comm=apps.plugin source=collector level=error errno=\"3, No such process\" tid=1859734  msg=\"Cannot process /host/proc/1925153/limits (command 'get_ud_stats')\"",
+      "severity": "error",
+      "skeleton": "time=<ts> comm=apps.plugin source=collector level=error errno=<str> tid=<num> msg=\"cannot process <path>"
+    },
+    {
+      "baseline": null,
+      "container": "komga",
+      "count": 66,
+      "fingerprint": "c4a56760173f",
+      "sample": "2026-12-18T07:42:36.574-08:00  WARN 1 --- [taskProcessor-5] org.apache.pdfbox.pdfparser.COSParser    : found wrong object number. expected [2] found [1]",
       "severity": "warn",
-      "skeleton": "time=<ts> comm=spawn-unnamed source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
+      "skeleton": "<ts> warn <num> --- [taskprocessor-<num>] org.apache.pdfbox.pdfparser.cosparser : found wrong object number. expected [<num>] found [<num>]"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 62,
+      "fingerprint": "6be9eac1d154",
+      "sample": "2026-12-18 12:28:24 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 872 , user kindrobot, query SELECT `ArtCollection`.`id`, `ArtCollection`.`createdAt`, `ArtCo",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artcollection`.`id`, `artcollection`.`createdat`, `artcollection`.`updatedat`, `artcollection`.`label`, `artcollection`.`description`, `artcollection`.`imagepath`, `artco"
     },
     {
       "baseline": null,
       "container": "jellyfin",
       "count": 55,
       "fingerprint": "88ae24b890c7",
-      "sample": "[03:02:27] [ERR] [196] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
+      "sample": "[03:02:14] [ERR] [158] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
       "severity": "error",
       "skeleton": "[<ts>] [err] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: error creating trickplay images."
     },
@@ -878,27 +671,45 @@
       "container": "jellyfin",
       "count": 55,
       "fingerprint": "1216e7532b7e",
-      "sample": "[03:02:27] [WRN] [196] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Pruning trickplay files for /personal/silas/video/vids/badfamilypov.25.06.28.the.best.stepdaughters.have.an.oral.fixa",
+      "sample": "[03:02:14] [WRN] [158] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Pruning trickplay files for /personal/silas/video/vids/badfamilypov.25.06.28.the.best.stepdaughters.have.an.oral.fixa",
       "severity": "warn",
       "skeleton": "[<ts>] [wrn] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: pruning trickplay files for <path>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 54,
-      "fingerprint": "be33d366519a",
-      "sample": "--- Logging error ---",
-      "severity": "error",
-      "skeleton": "--- logging error ---"
     },
     {
       "baseline": null,
       "container": "jellyfin",
       "count": 54,
       "fingerprint": "aa2b230dac1a",
-      "sample": "[vost#0:0/mjpeg @ 0x152b6f6b8100] [enc:mjpeg @ 0x152b6f609480] Error submitting video frame to the encoder",
+      "sample": "[vost#0:0/mjpeg @ 0x1458092b8100] [enc:mjpeg @ 0x145809209480] Error submitting video frame to the encoder",
       "severity": "error",
       "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error submitting video frame to the encoder"
+    },
+    {
+      "baseline": null,
+      "container": "jellyfin",
+      "count": 54,
+      "fingerprint": "62765883ae17",
+      "sample": "[vost#0:0/mjpeg @ 0x1458092b8100] [enc:mjpeg @ 0x145809209480] Error encoding a frame: Invalid argument",
+      "severity": "error",
+      "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] [enc:mjpeg @ <hex>] error encoding a frame: invalid argument"
+    },
+    {
+      "baseline": null,
+      "container": "jellyfin",
+      "count": 54,
+      "fingerprint": "baa3f4eb44ca",
+      "sample": "[vost#0:0/mjpeg @ 0x1458092b8100] Task finished with error code: -22 (Invalid argument)",
+      "severity": "error",
+      "skeleton": "[vost#<num>:<num>/mjpeg @ <hex>] task finished with error code: -<num> (invalid argument)"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 51,
+      "fingerprint": "a72c53458661",
+      "sample": "2026-12-18 12:28:24 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 873 , user kindrobot, query SELECT `ArtImage`.`id`, `ArtImage`.`createdAt`, `ArtImage`.`upda",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artimage`.`id`, `artimage`.`createdat`, `artimage`.`updatedat`, `artimage`.`filename`, `artimage`.`filetype`, `artimage`.`path`, `artimage`.`imagepath`, `artimage`.`thumb"
     }
   ],
   "version": 1,
