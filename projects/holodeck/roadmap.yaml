@@ -585,7 +585,7 @@ tasks:
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-027, t-028]
@@ -611,7 +611,10 @@ tasks:
       Holodeck #187 merged 16dcbaf (sidecar SRT/WebVTT subtitles, plain-text cues, in-room screen + escaped native track, CC controls), #190 merged 2f88dec (opt-in HOLODECK_VIDEO_FFMPEG full-length conversion: one-use loopback over verified range reads, MP4 H.264 copy/x264 or WebM VP8 for browsers without H.264, seek/resume restart, one per viewer, two at once) and #188 merged ffa041d (host-led shared photo slideshow, grants bound to the shown photo). All three checks green on each head; browser smoke covers subtitles, converted MKV with seek/revocation and two-client shared slideshow on desktop and Quest 2/3 emulators. Owner direction 2026-12-19: first plateau is single-user photo slideshow, film and 3D (3D by t-043 #189). Remaining: subtitles embedded in MKV, HEIC photos, mixed media kinds per walked library, live Ferngrotto/Alexandria run and physical headset check. No deployment.
 
       QoL pass from Silas's 2026-12-19 request merged on Holodeck main, all latest-head checks green: #199 (49d12a4) media-provision --folder/--private-folder custom folders listing every kind, kept on rerun, --clear-folders; Photos and Kind Robots art also list videos (they re-index once). #200 (da8ff83) styled media stations around the cinema screen from primitives, one per Nexus Port kit (Bio-Tech Nexus default, Storybook Cottage, Cyberpunk Operations) plus plain, at most 24 parts and 4 merged meshes each, toolkit and tablet Looks selection, browser smoke asserts switching. #201 (2fe2459) creator tablet Library tab browsing the Holodeck Media library in VR (libraries, folders, photos, films, tracks, 3D models, Up/Stop/paging) and left X play/pause, Y next on Quest 2/3 Touch controllers (also t-039 toolkit scope). Remaining for t-029: embedded MKV subtitles, HEIC photos, .gltf/.obj with separate companion files, live Ferngrotto run and physical Quest 2/3 checks. No deployment.
-    updated: '2026-12-19T04:15:00Z'
+    updated: '2026-12-19T22:38:02.736Z'
+    owner: worker
+    claimed_by: holodeck-t029-media-transport-cace9f
+    claimed_at: '2026-12-19T22:38:02.736Z'
   - id: t-030
     milestone: m7
     title: "Implement immersive 180/360 and stereoscopic VR video playback"
