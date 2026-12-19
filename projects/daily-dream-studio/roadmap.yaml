@@ -307,7 +307,7 @@ tasks:
     milestone: m2
     title: "Generalize recipe inputs and typed chained outputs; deliver character sheets"
     status: review
-    updated: '2026-12-18T10:13:00Z'
+    updated: '2026-12-19T05:09:30+00:00'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-017, t-024]
@@ -347,6 +347,8 @@ tasks:
       KR #7590 merged b6983bfc532d415e57dd90128570aacf1d244d63 at 25b8576ee29c551a5fa4c6eca9f22a490f873afa after seven successful latest-head workflows and actual checks. Ordered frozen ingredient execution landed. Broader approved-pitch chaining and actual character-sheet delivery remain; return ready.
 
       Kind Robots commit 86d47b14d8943b6a5456498956f7bd8c23a96b25 freezes stable owner-bound approved-pitch materialization unit identities, validates the frozen source/profile receipt on saved-run reads, and shows the exact pending resource count instead of an opaque unavailable message. No catalog rows, TextJobs, ArtJobs or production generation are created. Partial t-020; the materialization executor and downstream chaining remain.
+
+      Picked up from the stale 2026-12-18 claim at the owner's direction. Merged with green checks: KR #7651 (sheet views are offloaded verbatim so their bytes still match the completion proof; before this no sheet view could attach on production), KR #7663 (lands the stranded 86d47b14 slice with its type error fixed, plus the approved-pitch executor: a run of one approved-pitch source and one materialize step adopts, in frozen order, the catalog resource each pitch's own request delivered; no catalog row, TextJob or ArtJob is created, so a pitch is never created twice), KR #7664 (downstream chaining: approved character pitches, then adopted characters, then sheet views through the existing sheet executor; and a stranded sheet run whose finished render cannot be attached can now be cancelled), KR #7665 (composer: Character sheets preset gains an Approved pitches source, up to five). Live on kindrobots.org: recipe run 3 delivered a real 2-view sheet for Character 4305 (ArtJobs 84228, 84229, images 290527, 290528, primary art unchanged); stranded run 2 cancelled through the new path; the composer lists the approved pitch, plans "materialize 1, character sheet 2" and fits at 390x844 and 1440x900; chained run 4 was prepared from approved pitch 4 and its adoption recorded Character 4305 with no new creation. Still owed before done: render and attach run 4's two views (owner approval for the generation pending); a failed-view retry and cancel-remaining have not been exercised live (no view has failed). Fail-closed by design and not built: more than one resource per pitch, ingredients or review on chained steps, chains other than pitch to character to sheet. The pruned starter-preset and custom-editor tests (KR #7616) were not restored; one contract test covers the new ledger (utils/scripts/verifyDailyDreamMaterializeRun.test.ts).
     owner: worker
     claimed_by: 2026-12-18T100230Z-daily-dream-studio-t-020-b7e4
     claimed_at: '2026-12-18T10:02:30Z'

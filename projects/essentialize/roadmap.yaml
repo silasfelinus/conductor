@@ -47,7 +47,7 @@ milestones:
   - id: m5
     title: "BOARD & ARCADE — turns, selection, match lifecycle, pause, scoring, restart (target 3,000 net)"
     weight: 18
-    status: in-progress
+    status: done
   - id: m6
     title: "TESTS, ROUTES & DEAD CODE — duplicated tests, generation routes, obsolete helpers (target 2,000 net)"
     weight: 10
@@ -114,18 +114,8 @@ tasks:
     depends_on: [t-002]
     note: >-
       CLOSED 2026-12-19 as audited, nothing mechanical left (owner direction, Silas 2026-12-19).
-      FINDING 2026-12-19: the remaining hand-written sound stores (tarot, rulerHooked and the like)
-      and their settings persistence are small and differ per game; the exact-duplicate scan shows
-      little left to fold here beyond what PR #7643 took. Expect tens of lines, not hundreds.
-      PROGRESS 2026-12-18 (Kind Robots PR #7643): 16 Pinia stores shared one set of safe localStorage
-      and JSON-parse helpers by copy; they now import stores/helpers/safeStorage.ts, net 349 lines,
-      keys and stored shapes untouched. themeStore and butterflyStore keep their own (they differ).
-      REMAINING: fold the remaining hand-written sound stores (slimeCitySound 345, checkmateChaosSound 149,
-      spaceCouchSoundStore 129, tarotSoundStore 61, rulerHookedAudioStore 74) into
-      stores/helpers/moodSoundStore.ts or one shared helper beside it, then the per-game settings
-      stores and panels that re-implement read/parse/persist of preferences (e.g.
-      checkmateChaosSettings, shiftingDesks preferences). Preserve every localStorage key and stored
-      format; existing player preferences must load unchanged.
+
+      Full history: projects/essentialize/HISTORY.md#t-004
   - id: t-005
     milestone: m2
     title: "Route game saves, achievements, quests and rewards through the existing shared systems"
@@ -192,16 +182,8 @@ tasks:
     depends_on: [t-004]
     note: >-
       CLOSED 2026-12-19 as audited, nothing mechanical left (owner direction, Silas 2026-12-19).
-      FINDING 2026-12-19: the settings panels are small and distinct; narrative-ingredient-picker and
-      multi-picker share about 110 lines but look different on purpose, so merging them risks the
-      per-game look the project rules protect. No mechanical fold found beyond PR #7641.
-      PROGRESS 2026-12-18 (Kind Robots PR #7641): the Character and Reward Facet pickers and their two
-      stores were twins; they are now components/facets/owner-facet-picker.vue and
-      stores/helpers/ownerFacetStore.ts, net 368 lines, each kind keeping its own wording.
-      REMAINING: one configurable settings panel and mixer (each game passes its sections), one scrapbook /
-      unlockable-collection display over existing collection data, and shared pause/help chrome
-      following the UI surface standards and the one-header console contract. Game themes and art stay
-      per-game. Browser-verify each migrated game.
+
+      Full history: projects/essentialize/HISTORY.md#t-007
   - id: t-008
     milestone: m4
     title: "Visual novel and narrative games on one dialogue, choice, scene and progression runtime"
@@ -235,17 +217,8 @@ tasks:
     depends_on: [t-001]
     note: >-
       CLOSED 2026-12-19 as audited, nothing mechanical left (owner direction, Silas 2026-12-19).
-      FINDING 2026-12-19: exact duplication across board and arcade games is thin; a min-50-token
-      clone scan of the game areas finds about 18,000 duplicated lines spread over 1,429 small
-      clones, with no large shared block left after the screenfx and ComfyUI work. The 3,000-line
-      target for this milestone is not reachable by removing duplicates alone.
-      PROGRESS 2026-12-18 (Kind Robots PR #7640): the five Every Villain Tactics origin lair files each
-      carried the same 150-line stage builder; one builder in utils/everyVillainTactics/lairStage.ts
-      now takes each origin's four lines of voice, net 590 lines, all 40 presets byte-identical.
-      REMAINING: Board: Checkmate Chaos, Chessweeper, Every Villain Tactics, Slime City, Kind Solitaire and similar
-      turn-based games. Arcade: utils/arcade and the arcade cabinet games. Extend existing helpers
-      (stores/helpers/onlineGameMatch.ts, onlineMatchSession.ts, utils/arcade) before adding any.
-      Mechanics and feel stay per game; prove rules equivalence on the pure logic.
+
+      Full history: projects/essentialize/HISTORY.md#t-009
   - id: t-010
     milestone: m6
     title: "Consolidate the duplicated ComfyUI generation route bodies"
@@ -319,30 +292,6 @@ tasks:
     stakes: reversible
     depends_on: [t-003, t-004, t-005, t-006, t-007, t-008, t-009, t-010, t-011]
     note: >-
-      CLOSEOUT 2026-12-19 (run on owner direction, Silas 2026-12-19) at Kind Robots main 32582e1d
-      against baseline 792cc0bd. Net lines eliminated by Essentialize PRs: 22,292 against the 15,000
-      ambition; 7,975 of that is consolidation of live plumbing and 14,317 is dead code, finished
-      scripts and small helpers, so the figure is passed mainly by deletion of unused code. By
-      milestone against target: m1 audio 516 of 1,000; m2 persistence 426 of 2,000; m3 shared UI
-      4,033 of 3,000; m4 narrative 723 of 4,000; m5 board and arcade 0 of 3,000; m6 tests, routes
-      and dead code 16,594 of 2,000. Line counts (other work also landed on main in the window):
-      production 1,633,113 to 1,627,468; scripts 60,323 to 51,701 (301 to 254 files); tests 25,565
-      to 25,761; config 1,219 unchanged. Areas: utils 901,971 to 900,919, components 334,763 to
-      332,899, server 184,685 to 182,770, stores 147,347 to 146,472, pages 59,844 to 59,898. Exact
-      clones (min 70 tokens): 968 to 698; duplicated lines 20,515 to 11,854 (1.77% to 1.04%).
-      ROOM LEFT, not scheduled: t-003 remaining sound engines; t-005 per-game account-save folds
-      (need per-game decisions and stored-save proof); t-006 about 22 screen effects at roughly 50
-      lines each; t-008 memory-dungeon collision stores, 120 to 200 lines, touches save format;
-      t-011 about 450 script-helper lines and the Stripe getter (human-reviewed change). These stay
-      open as ready; no new tasks were added.
-      INTERIM REMEASURE 2026-12-19 at Kind Robots main 6b8463ed (before PR #7658), baseline method:
-      production code 1,633,113 to 1,626,142 lines; scripts 60,323 to 51,967 (301 to 251 files);
-      tests 25,565 to 25,622; config unchanged at 1,219. By area: utils 901,971 to 900,611,
-      components 334,763 to 332,503, server 184,685 to 182,156, stores 147,347 to 146,472, pages
-      59,844 to 59,890. Exact clones (min 70 tokens) 968 to 715; duplicated lines 20,515 to 12,196
-      (1.77% to 1.07%). The 15,000 net figure is passed mainly through dead-code removal; whether
-      that satisfies a goal worded as duplicated plumbing is the owner's call.
-      Re-run the BASELINE-2026-12-18.md method on current main, report per-bucket and per-area deltas,
-      net lines eliminated per milestone against its target, the exact-clone delta, and whether the
-      15,000 net goal is met. Content deletions do not count. If the clone analysis showed more room,
-      say so with numbers; do not add tasks without owner direction.
+      CLOSEOUT 2026-12-19 (run on owner direction, Silas 2026-12-19) at Kind Robots main 32582e1d against baseline 792cc0bd.
+
+      Full history: projects/essentialize/HISTORY.md#t-012
