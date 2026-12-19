@@ -585,7 +585,7 @@ tasks:
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-027, t-028]
@@ -611,7 +611,9 @@ tasks:
       Holodeck #187 merged 16dcbaf (sidecar SRT/WebVTT subtitles, plain-text cues, in-room screen + escaped native track, CC controls), #190 merged 2f88dec (opt-in HOLODECK_VIDEO_FFMPEG full-length conversion: one-use loopback over verified range reads, MP4 H.264 copy/x264 or WebM VP8 for browsers without H.264, seek/resume restart, one per viewer, two at once) and #188 merged ffa041d (host-led shared photo slideshow, grants bound to the shown photo). All three checks green on each head; browser smoke covers subtitles, converted MKV with seek/revocation and two-client shared slideshow on desktop and Quest 2/3 emulators. Owner direction 2026-12-19: first plateau is single-user photo slideshow, film and 3D (3D by t-043 #189). Remaining: subtitles embedded in MKV, HEIC photos, mixed media kinds per walked library, live Ferngrotto/Alexandria run and physical headset check. No deployment.
 
       QoL pass from Silas's 2026-12-19 request merged on Holodeck main, all latest-head checks green: #199 (49d12a4) media-provision --folder/--private-folder custom folders listing every kind, kept on rerun, --clear-folders; Photos and Kind Robots art also list videos (they re-index once). #200 (da8ff83) styled media stations around the cinema screen from primitives, one per Nexus Port kit (Bio-Tech Nexus default, Storybook Cottage, Cyberpunk Operations) plus plain, at most 24 parts and 4 merged meshes each, toolkit and tablet Looks selection, browser smoke asserts switching. #201 (2fe2459) creator tablet Library tab browsing the Holodeck Media library in VR (libraries, folders, photos, films, tracks, 3D models, Up/Stop/paging) and left X play/pause, Y next on Quest 2/3 Touch controllers (also t-039 toolkit scope). Remaining for t-029: embedded MKV subtitles, HEIC photos, .gltf/.obj with separate companion files, live Ferngrotto run and physical Quest 2/3 checks. No deployment.
-    updated: '2026-12-19T22:38:02.736Z'
+
+      worker/holodeck-t029-media-transport-cace9f at bf6635813c3962b3ecf04839a2e3d0d6157dd32d adds private playback and scrubbing on the media wall, desktop and creator tablet and shuffle play using the existing authorized catalog. Unit suites, typecheck and build passed locally; browser CI pending. Return ready after merge for the remaining t-029 scope; no deployment or physical headset verification.
+    updated: '2026-12-19T22:39:09.626Z'
     owner: worker
     claimed_by: holodeck-t029-media-transport-cace9f
     claimed_at: '2026-12-19T22:38:02.736Z'
@@ -748,7 +750,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -790,7 +792,9 @@ tasks:
       Recovered original flat picker and extended same active task with private XR artwork collection browsing. Branch worker/holodeck-t039-flat-picker-98e74d2c at 92d8f2650af689660c18cd2d1f5b89fc546b1174, thirteen-file scoped diff inspected against main. Explicit refresh, browse, select and clear, revision-scoped cancellation and private metadata only; disjoint controller hit regions, stale response and lifecycle tests, flat browser smoke coverage. CI pending. No individual image bytes, asset placement, physical headset verification or deployment. Return ready after green merge.
 
       Holodeck #168 merged fa63799f5a25ab8f4983ece11e408532df06507f at 4d0e778d58db65c43cbe1ca551794a744a16b2ae after bootstrap-tests and client-build completed successfully in run 50265507934. Fixed Node 24 strip-only unsupported constructor syntax and preserved slideshow tablet pages during normal merge with main. Private flat/XR collection selection landed; individual image and mesh delivery and final toolkit acceptance remain. No physical headset testing or deployment.
-    updated: '2026-12-19T22:37:22.487Z'
+
+      Holodeck worker/holodeck-t039-xr-comfort-cace9f at 8e2c5ecdcf256067bb1ec79781ca05029283038e adds viewer-facing grip-bound tablet, near-field grip handoff and stow, original rounded controller glove geometry, and tablet-only microphone status without changing voice gating. Typecheck, build, unit suite and targeted Quest 2 emulator entry/tilt/near-far handoff/stow passed. No physical headset testing or deployment. Return ready after merge for remaining toolkit scope.
+    updated: '2026-12-19T22:39:08.170Z'
     owner: worker
     claimed_by: 20261219T223722Z-holodeck-t039-xr-comfort-cace9f
     claimed_at: '2026-12-19T22:37:22.487Z'
