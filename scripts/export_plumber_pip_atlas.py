@@ -61,6 +61,17 @@ Both heroines' climb halves stay unpinned: the sharp pairs (Hodan 290344/290346,
 Priya 290378/290381) seam at 13-17 mean masked difference against 4-6 for kept
 loops, and Hodan's dip through a front guard and a planted stride. Priya hurt
 290376/290377 REJECT (smear, turn toward the viewer).
+
+2026-12-19 PT review of GEN2-HEROINE-SKID-1 and RUN-LOOP-1 seed b: Hodan hurt 290443
+keeps frames 8-16 (0-7 are unchanged idle). Hodan skid 290434 is sharp from
+frame 6 but stays unpinned: its flat dust streak vanishes between frames 10
+and 11, which shifts the bbox-centred figure about 45 px of a 160 px cell. Ji-woo skid 290440 keeps frames
+8-16, the planted brace with the arm thrown back (6-7 ghost an arm; 9-16 alone
+would fall under the 500 ms floor). Priya's
+whole-loop run 290433 keeps frames 0-31: frame 32 repeats frame 0 (mean
+difference 3.6 against a 15.1 average step), so dropping it closes the loop
+without a hitch. Priya and Odette skid clips, Hodan skid seed b and hurt seed a
+are rejected (verdicts in the ledger).
 """
 
 from __future__ import annotations
@@ -120,9 +131,14 @@ HEROINES = {
             "idle": (290098,),
             "jump": (290183,),
             "landing": (290249,),
+            "skid": (290440,),
             "hurt": (290316,),
         },
-        "source_frames": {290183: ((0, 1), (6, 16)), 290316: (8, 16)},
+        "source_frames": {
+            290183: ((0, 1), (6, 16)),
+            290440: (8, 16),
+            290316: (8, 16),
+        },
     },
     "odette": {
         "clips": {
@@ -137,16 +153,18 @@ HEROINES = {
             "idle": (290338,),
             "jump": (290340,),
             "landing": (290342,),
+            "hurt": (290443,),
         },
-        "source_frames": {},
+        "source_frames": {290443: (8, 16)},
     },
     "priya": {
         "clips": {
             "idle": (290347,),
+            "run": (290433,),
             "jump": (290373,),
             "landing": (290375,),
         },
-        "source_frames": {290373: ((0, 1), (8, 16))},
+        "source_frames": {290433: (0, 31), 290373: ((0, 1), (8, 16))},
     },
 }
 # Pip aliases kept for existing callers and tests.
