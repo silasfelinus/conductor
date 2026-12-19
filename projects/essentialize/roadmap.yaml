@@ -35,7 +35,7 @@ milestones:
   - id: m2
     title: "PERSISTENCE — saves, achievements, quests and rewards (target 2,000 net)"
     weight: 14
-    status: not-started
+    status: in-progress
   - id: m3
     title: "SHARED GAME UI — screen effects, panels and scrapbooks (target 3,000 net)"
     weight: 18
@@ -43,11 +43,11 @@ milestones:
   - id: m4
     title: "NARRATIVE — visual novel dialogue, choices, scenes and progression (target 4,000 net)"
     weight: 22
-    status: not-started
+    status: in-progress
   - id: m5
     title: "BOARD & ARCADE — turns, selection, match lifecycle, pause, scoring, restart (target 3,000 net)"
     weight: 18
-    status: not-started
+    status: in-progress
   - id: m6
     title: "TESTS, ROUTES & DEAD CODE — duplicated tests, generation routes, obsolete helpers (target 2,000 net)"
     weight: 10
@@ -113,7 +113,10 @@ tasks:
     stakes: reversible
     depends_on: [t-002]
     note: >-
-      Fold the remaining hand-written sound stores (slimeCitySound 345, checkmateChaosSound 149,
+      PROGRESS 2026-12-18 (Kind Robots PR #7643): 16 Pinia stores shared one set of safe localStorage
+      and JSON-parse helpers by copy; they now import stores/helpers/safeStorage.ts, net 349 lines,
+      keys and stored shapes untouched. themeStore and butterflyStore keep their own (they differ).
+      REMAINING: fold the remaining hand-written sound stores (slimeCitySound 345, checkmateChaosSound 149,
       spaceCouchSoundStore 129, tarotSoundStore 61, rulerHookedAudioStore 74) into
       stores/helpers/moodSoundStore.ts or one shared helper beside it, then the per-game settings
       stores and panels that re-implement read/parse/persist of preferences (e.g.
@@ -128,7 +131,15 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      Inventory per-game save serialization/recovery, achievement triggers/notifications, quest
+      PROGRESS 2026-12-18 (Kind Robots PR #7639): the six per-game ArcadeCabinetSave routes (Ruler Is
+      Hooked, Deepheart, Crystal Street, Kind Tarot, MONSTRIQUE, Bespoke Abode) now write through the
+      existing server/utils/gameSaves.ts compare-and-swap, net 77 lines; rows and responses unchanged.
+      FINDING: the client-side account stores (rulerHookedAccountStore, deepheartAccountStore,
+      crystalStreetStore, tarotReaderStore, monstriquePublicStore, campaignSlotCloud, plumberCloud)
+      each merge local and account progress by game-specific rules, so they are not copies of
+      gameSaveStore; migrating one means changing how that game reconciles saves and needs a
+      per-game decision and stored-fixture proof, not a mechanical fold.
+      REMAINING: inventory per-game save serialization/recovery, achievement triggers/notifications, quest
       objectives/completion and reward grants that bypass the existing shared achievement, quest, save
       and reward infrastructure (stores/helpers, utils/achievements, rewardStore). Migrate the bypassing
       implementations and delete them. Existing saves, earned achievements and quest progress must
@@ -170,7 +181,10 @@ tasks:
     stakes: reversible
     depends_on: [t-004]
     note: >-
-      One configurable settings panel and mixer (each game passes its sections), one scrapbook /
+      PROGRESS 2026-12-18 (Kind Robots PR #7641): the Character and Reward Facet pickers and their two
+      stores were twins; they are now components/facets/owner-facet-picker.vue and
+      stores/helpers/ownerFacetStore.ts, net 368 lines, each kind keeping its own wording.
+      REMAINING: one configurable settings panel and mixer (each game passes its sections), one scrapbook /
       unlockable-collection display over existing collection data, and shared pause/help chrome
       following the UI surface standards and the one-header console contract. Game themes and art stay
       per-game. Browser-verify each migrated game.
@@ -183,7 +197,11 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      Audit the narrative games (MONSTRIQUE, Prom of Doom / Comet City Academy, Crystal Street, Memory
+      PROGRESS 2026-12-18 (Kind Robots PR #7643): MONSTRIQUE's prologue, five chapters, epilogues and
+      romance modules carried 31 copies of six case-state tools; they now import
+      utils/monstressConvention/caseTools.ts, net 133 lines, proven identical over 54,000 seeded
+      random playthrough steps.
+      REMAINING: audit the narrative games (MONSTRIQUE, Prom of Doom / Comet City Academy, Crystal Street, Memory
       Dungeon, Deepheart, Ruler Is Hooked, Superfamous, Zuzu Gamebook, Shifting Lands and others) for
       re-implemented dialogue playback, choice handling, scene transitions and progression. Extend the
       existing components/narrative runtime and kr-choice-hand; migrate games onto it one at a time.
@@ -197,7 +215,10 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
-      Board: Checkmate Chaos, Chessweeper, Every Villain Tactics, Slime City, Kind Solitaire and similar
+      PROGRESS 2026-12-18 (Kind Robots PR #7640): the five Every Villain Tactics origin lair files each
+      carried the same 150-line stage builder; one builder in utils/everyVillainTactics/lairStage.ts
+      now takes each origin's four lines of voice, net 590 lines, all 40 presets byte-identical.
+      REMAINING: Board: Checkmate Chaos, Chessweeper, Every Villain Tactics, Slime City, Kind Solitaire and similar
       turn-based games. Arcade: utils/arcade and the arcade cabinet games. Extend existing helpers
       (stores/helpers/onlineGameMatch.ts, onlineMatchSession.ts, utils/arcade) before adding any.
       Mechanics and feel stay per game; prove rules equivalence on the pure logic.
@@ -222,6 +243,13 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     note: >-
+      PROGRESS 2026-12-19 (Kind Robots PR #7652): 43 route-local copies of ten small request-value
+      helpers now come from server/utils/requestValues.ts, coloringBookYaml.ts and
+      parseAgentProfileId, net 124 lines. An identical-function scan of server/ still shows roughly
+      350 removable lines in the same vein (botcafe endpoint resolvers, asRecord/record guards,
+      seeded-RNG helpers, facet alias normalisers); each needs a uniquely named home in server/utils
+      because Nitro auto-imports exports. The Stripe client getter (6 copies) is deliberately left
+      for a human-reviewed change.
       PROGRESS 2026-12-18 (Kind Robots PR #7637): removed the eight finished Cypress auth-migration
       codemods, net 1,387 lines. REMAINING in this task: 45 more utils/scripts files (about 8,900 lines)
       are referenced nowhere in either repo, but most are playtest, balance-report, export or backfill
