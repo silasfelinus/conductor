@@ -13,6 +13,9 @@ notes_from_silas: >-
   next generation round. Support checkpoint and theme/style art sets, fixed and random resources,
   compact reusable image prompts across the existing art generator. See DESIGN-BRIEF.md for scope
   and examples; no new priority specified, no nonblocking human verdict task.
+  Owner direction 2026-12-19 PT: withdraw location-derived walkable 3D landscapes from
+  Dream Studio's scope; complete only reusable 3D asset generation (t-021) and final
+  end-to-end acceptance (t-016). Holodeck's independent scope is unchanged.
 milestones:
   - id: m1
     title: "SHAPE — reuse and contracts"
@@ -251,7 +254,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-014, t-015, t-017, t-018, t-019, t-020, t-021, t-022, t-023]
+    depends_on: [t-014, t-015, t-017, t-018, t-019, t-020, t-021, t-023]
     note: >-
       Verify five independent text-only character pitches with fixed vampire hunter phrase,
       fixed anthropomorphic facet, one random animal facet and two random genre facets per
@@ -263,7 +266,7 @@ tasks:
       larger batches through pagination and bounded queue submissions, mixed per-preset pitch counts,
       editing saved presets without mutating submitted requests, and real preset artwork delivery.
       Also verify per-output checkpoint selection, character-sheet and pitch-to-asset lineage,
-      validated 3D catalog delivery and a genuinely walkable Holodeck location; no duplicate queues.
+      validated reusable 3D catalog delivery; no duplicate queues.
       No production generation without appropriate authorization.
   - id: t-017
     milestone: m2
@@ -332,12 +335,17 @@ tasks:
   - id: t-022
     milestone: m2
     title: "Generate location-derived walkable 3D landscapes for Holodeck"
-    status: waiting
+    status: cancelled
+    updated: '2026-12-19T18:55:51.854Z'
     passes: 0
     stakes: reversible
     depends_on: [t-020, t-021]
     note: >-
-      Owner direction: make X locations into 3D modeled VR landscapes. Accept selected
+      Cancelled by Silas on 2026-12-19 PT: walk back the landscape expectation; only t-021
+      and t-016 remain. This is scope withdrawal, not a verified implementation or a
+      change to Holodeck's independent roadmap.
+
+      Historical owner direction (withdrawn): make X locations into 3D modeled VR landscapes. Accept selected
       locations or approved location pitches; preserve identity, art and textual
       direction. Compose a typed scene plan with terrain, structures, props, lighting,
       sky, walkable paths, spawn/teleport points and collision geometry. Prefer
