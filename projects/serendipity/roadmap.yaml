@@ -1081,7 +1081,7 @@ tasks:
     private conversation text into art prompts. No unreviewed identity drift.
 
     Holodeck consumer (owner-approved assessment 2026-12-18 PT): Holodeck t-082/t-016 reuse these packs for the in-world Serendipity and Sabrina rigs instead of authoring a second animation set; keep clips portable to a reusable humanoid base rig.
-  updated: '2026-12-19T20:45:00Z'
+  updated: '2026-12-19T21:10:00Z'
   note: |-
     Initial motion-source pilot on worker/serendipity-t053-motion-a18e at e7fe2689706b09015587262d2f8f80da69ced9f6. Four private WAN clips, two per sister (breathing/blink and listening nod), anchored to delivered original portraits ArtImages 290048 and 290047, 512x768, 16fps, two seconds, same first/last frame, priority 5. Separate mature ledger, no conversation text, neutral mouth for later live sync. Exact ArtJob receipts, frame/loop identity review, cache delivery, further motion/viseme packs and 3D rigs remain. Return to ready after green merge.
 
@@ -1096,6 +1096,10 @@ tasks:
     Kind Robots #7573 merged 2d40eaa3f34bdcbaaa744f6ff499ff1c8e3442e8 at daba617bdd16f2b92620219b9ea778cfd8dea301; all applicable latest-head checks passed. Original motion candidate preview on main; actual private frame/identity verification and automatic cache promotion remain. Return ready.
 
     Viseme pack request on worker/serendipity-t053-mouth-visemes: projects/serendipity/art/SERENDIPITY-MOUTH-VISEMES-1.yaml and SABRINA-MOUTH-VISEMES-1.yaml (mature ledger) queue eight private masked Flux Kontext mouth edits per sister, one per Kind Robots viseme (rest, closed, teeth, tongue, wide, open, round, narrow), from narrator portraits 290048/290047 at 832x1248, mask box [0.32, 0.13, 0.68, 0.35], priority 5, auto_submit. The box was placed from the portrait framing without viewing pixels; rest is a drift control. Queued is not rendered or reviewed. Kind Robots wiring, job receipts, identity and mouth placement review remain. Partial scope; return ready after merge.
+
+    Conductor #9123 merged 924f21545ba136e286c17eaeb56979d74fc30c1d; all 14 checks green. Auto Art Generate run 50537187542 (dispatched after two runs stopped on a Kind Robots HTTP 502 in the Memory Dungeon reconcile step) submitted all 16 cells: Serendipity ArtJobs 84472-84479 and Sabrina 84464-84471 (rest, closed, teeth, tongue, wide, open, round, narrow). Not yet seen rendered or reviewed.
+
+    Kind Robots #7702 merged 1286707e29662c6c88ddc07af5fbf838126ffa4b at head abb977ff942a7e1b998d48dac72467fe579b20de; all checks green (TypeScript, Contract verifiers, Changed-file Prettier). Adds GET /api/serendipity/mouth-art/[slot] (Family/Admin, mature gate, private images owned like portrait ArtJob 83775), serendipityMouthArtStore and a stage overlay that shows the current viseme's shape inside the feathered MOUTH_BOX over the original narrator portrait while speaking, only when all eight shapes load. Both sisters stay reviewed false, so only admins see them by ticking the preview box in the Lip-sync timing (admin) panel, which also outlines the box on a whole frame and crops each shape. vue-tsc and template compile passed locally; no browser or live request run. No migration. Left: delivered renders, Silas's placement and identity review, then reviewed true per sister; motion loops, rig assets and Holodeck reuse remain. Partial scope; return ready.
 - id: t-054
   milestone: m16
   title: Implement synchronized interactive avatar video chat
