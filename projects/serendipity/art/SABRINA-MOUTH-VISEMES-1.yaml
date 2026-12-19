@@ -1,0 +1,222 @@
+# Serendipity t-053 (2026-12-19 PT): eight lip-sync mouth shapes for Sabrina, one per viseme in
+# Kind Robots utils/serendipityViseme.ts (rest, closed, teeth, tongue, wide, open, round, narrow).
+# Each is a masked Flux Kontext edit of the delivered narrator portrait ArtImage 290047 (ArtJob 83774),
+# so only the mask box may change and the face stays the original. The box was placed from the portrait's
+# upper-thigh framing without seeing its pixels; review that the mouth sits inside it. Kind Robots shows each
+# shape over the original portrait inside the same box, feathered, so the box here must match MOUTH_BOX in
+# utils/serendipityMouthArt.ts. "rest" is a control: it shows whether the edit alone shifts color or detail.
+# Private, mature ledger, no conversation text. Queued is not rendered or reviewed.
+round: serendipity-sabrina-mouth-visemes-1
+project_slug: serendipity
+task: t-053
+designer: Serendipity companion mouth shapes
+auto_submit: true
+priority: 5
+is_public: false
+is_mature: true
+cast_loras: false
+lanes:
+- key: kontext-mouth
+  label: Flux Kontext masked mouth edit of the Sabrina narrator portrait
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: sabrina-mouth-rest-1
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: rest'
+  asset: serendipity/narrators/sabrina-mouth-rest-1
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 812920
+  mask_box:
+  - 0.32
+  - 0.13
+  - 0.68
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips softly together and relaxed in her calm resting expression between
+    words, corners neither raised nor lowered, jaw at ease, upper and lower lip meeting along one smooth line. Keep everything
+    else exactly the same: Sabrina Casanova, with warm olive skin, violet almond-shaped eyes, arched dark eyebrows, a few
+    freckles across her nose, elegant smile lines, dramatic gothic makeup, platinum-white waves and one broad raven-black
+    forelock, the same face, nose, chin, eyes and gaze, the same head angle, the same skin tone and lighting, the same outfit
+    and background, and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the rest viseme, sits in the same place as the original mouth, and the eyes, nose, chin,
+    skin, freckles and hair match the original portrait, so the shape can be swapped in during speech without a visible
+    jump.
+  fail: Mouth moved, resized or doubled, a different face or expression, changed eyes or nose, a visible seam or color shift
+    at the mask edge, or a mouth shape that reads as another viseme.
+- key: sabrina-mouth-closed-1
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: closed'
+  asset: serendipity/narrators/sabrina-mouth-closed-1
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 812921
+  mask_box:
+  - 0.32
+  - 0.13
+  - 0.68
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips pressed gently together and very slightly rolled in, the shape of
+    saying m, b or p. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, violet almond-shaped
+    eyes, arched dark eyebrows, a few freckles across her nose, elegant smile lines, dramatic gothic makeup, platinum-white
+    waves and one broad raven-black forelock, the same face, nose, chin, eyes and gaze, the same head angle, the same skin
+    tone and lighting, the same outfit and background, and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the closed viseme, sits in the same place as the original mouth, and the eyes, nose,
+    chin, skin, freckles and hair match the original portrait, so the shape can be swapped in during speech without a visible
+    jump.
+  fail: Mouth moved, resized or doubled, a different face or expression, changed eyes or nose, a visible seam or color shift
+    at the mask edge, or a mouth shape that reads as another viseme.
+- key: sabrina-mouth-teeth-1
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: teeth'
+  asset: serendipity/narrators/sabrina-mouth-teeth-1
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 812922
+  mask_box:
+  - 0.32
+  - 0.13
+  - 0.68
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Upper front teeth resting lightly on the soft lower lip, the shape of saying
+    f or v. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, violet almond-shaped eyes, arched
+    dark eyebrows, a few freckles across her nose, elegant smile lines, dramatic gothic makeup, platinum-white waves and
+    one broad raven-black forelock, the same face, nose, chin, eyes and gaze, the same head angle, the same skin tone and
+    lighting, the same outfit and background, and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the teeth viseme, sits in the same place as the original mouth, and the eyes, nose, chin,
+    skin, freckles and hair match the original portrait, so the shape can be swapped in during speech without a visible
+    jump.
+  fail: Mouth moved, resized or doubled, a different face or expression, changed eyes or nose, a visible seam or color shift
+    at the mask edge, or a mouth shape that reads as another viseme.
+- key: sabrina-mouth-tongue-1
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: tongue'
+  asset: serendipity/narrators/sabrina-mouth-tongue-1
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 812923
+  mask_box:
+  - 0.32
+  - 0.13
+  - 0.68
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips slightly parted with the teeth a little apart and the tongue tip touching
+    just behind the upper teeth, the shape of saying t, d, n or l. Keep everything else exactly the same: Sabrina Casanova,
+    with warm olive skin, violet almond-shaped eyes, arched dark eyebrows, a few freckles across her nose, elegant smile
+    lines, dramatic gothic makeup, platinum-white waves and one broad raven-black forelock, the same face, nose, chin, eyes
+    and gaze, the same head angle, the same skin tone and lighting, the same outfit and background, and the same refined
+    painted linework and shading.'
+  pass: The mouth clearly reads as the tongue viseme, sits in the same place as the original mouth, and the eyes, nose,
+    chin, skin, freckles and hair match the original portrait, so the shape can be swapped in during speech without a visible
+    jump.
+  fail: Mouth moved, resized or doubled, a different face or expression, changed eyes or nose, a visible seam or color shift
+    at the mask edge, or a mouth shape that reads as another viseme.
+- key: sabrina-mouth-wide-1
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: wide'
+  asset: serendipity/narrators/sabrina-mouth-wide-1
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 812924
+  mask_box:
+  - 0.32
+  - 0.13
+  - 0.68
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips stretched wide into a broad horizontal ee shape, with the upper and
+    lower teeth just visible. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, violet almond-shaped
+    eyes, arched dark eyebrows, a few freckles across her nose, elegant smile lines, dramatic gothic makeup, platinum-white
+    waves and one broad raven-black forelock, the same face, nose, chin, eyes and gaze, the same head angle, the same skin
+    tone and lighting, the same outfit and background, and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the wide viseme, sits in the same place as the original mouth, and the eyes, nose, chin,
+    skin, freckles and hair match the original portrait, so the shape can be swapped in during speech without a visible
+    jump.
+  fail: Mouth moved, resized or doubled, a different face or expression, changed eyes or nose, a visible seam or color shift
+    at the mask edge, or a mouth shape that reads as another viseme.
+- key: sabrina-mouth-open-1
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: open'
+  asset: serendipity/narrators/sabrina-mouth-open-1
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 812925
+  mask_box:
+  - 0.32
+  - 0.13
+  - 0.68
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Jaw relaxed and dropped into an open ah shape, showing a hint of the upper
+    teeth and the soft dark inside of the mouth. Keep everything else exactly the same: Sabrina Casanova, with warm olive
+    skin, violet almond-shaped eyes, arched dark eyebrows, a few freckles across her nose, elegant smile lines, dramatic
+    gothic makeup, platinum-white waves and one broad raven-black forelock, the same face, nose, chin, eyes and gaze, the
+    same head angle, the same skin tone and lighting, the same outfit and background, and the same refined painted linework
+    and shading.'
+  pass: The mouth clearly reads as the open viseme, sits in the same place as the original mouth, and the eyes, nose, chin,
+    skin, freckles and hair match the original portrait, so the shape can be swapped in during speech without a visible
+    jump.
+  fail: Mouth moved, resized or doubled, a different face or expression, changed eyes or nose, a visible seam or color shift
+    at the mask edge, or a mouth shape that reads as another viseme.
+- key: sabrina-mouth-round-1
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: round'
+  asset: serendipity/narrators/sabrina-mouth-round-1
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 812926
+  mask_box:
+  - 0.32
+  - 0.13
+  - 0.68
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips rounded into a medium open oh circle, corners drawn in toward the
+    center, a small dark opening between the lips and the jaw lowered slightly, the shape of saying oh or aw. Keep everything
+    else exactly the same: Sabrina Casanova, with warm olive skin, violet almond-shaped eyes, arched dark eyebrows, a few
+    freckles across her nose, elegant smile lines, dramatic gothic makeup, platinum-white waves and one broad raven-black
+    forelock, the same face, nose, chin, eyes and gaze, the same head angle, the same skin tone and lighting, the same outfit
+    and background, and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the round viseme, sits in the same place as the original mouth, and the eyes, nose, chin,
+    skin, freckles and hair match the original portrait, so the shape can be swapped in during speech without a visible
+    jump.
+  fail: Mouth moved, resized or doubled, a different face or expression, changed eyes or nose, a visible seam or color shift
+    at the mask edge, or a mouth shape that reads as another viseme.
+- key: sabrina-mouth-narrow-1
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: narrow'
+  asset: serendipity/narrators/sabrina-mouth-narrow-1
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 812927
+  mask_box:
+  - 0.32
+  - 0.13
+  - 0.68
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips pushed gently forward into a small tight round oo pucker, corners
+    drawn close together, only a tiny dark opening at the center, the shape of saying oo or w. Keep everything else exactly
+    the same: Sabrina Casanova, with warm olive skin, violet almond-shaped eyes, arched dark eyebrows, a few freckles across
+    her nose, elegant smile lines, dramatic gothic makeup, platinum-white waves and one broad raven-black forelock, the
+    same face, nose, chin, eyes and gaze, the same head angle, the same skin tone and lighting, the same outfit and background,
+    and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the narrow viseme, sits in the same place as the original mouth, and the eyes, nose,
+    chin, skin, freckles and hair match the original portrait, so the shape can be swapped in during speech without a visible
+    jump.
+  fail: Mouth moved, resized or doubled, a different face or expression, changed eyes or nose, a visible seam or color shift
+    at the mask edge, or a mouth shape that reads as another viseme.
