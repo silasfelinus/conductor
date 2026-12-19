@@ -277,3 +277,33 @@ Kind Robots #7684 (worker/serendipity-t046-global-overrides-c7d2, head f4cb9923d
 
 Kind Robots #7684 merged as 7f8d4dd763d5d5b5867fc9c9654bb4bd87878fda (head f4cb9923d369) with TypeScript, Contract verifiers, schema/migration parity, Changed-file Prettier and GitGuardian green. Full t-046 scope: allowlisted typed reduce-only registry, persisted owner-authored presets, owner-admin apply/restore with confirmation, revision compare-and-swap and serializable transactions, audit receipts, preview diff, 1-60 minute expiry, audience semantics and a public read contract; personal defaults untouched. Additive migration 20261219190000_serendipity_global_overrides ships with the next image. No override applied. Controls, preset editor UI and client propagation are t-047.
 <!-- note:end t-046 -->
+
+## t-039 — Build GitHub PR habitat and guarded merge submission
+
+<!-- note:begin t-039 -->
+Across configured repos show PR title, author, age, head SHA, checks, conflict, review and queue state; filter and focus details. Request supported merge/auto-merge only after eligibility revalidation and explicit owner action; expected SHA for immediate merge, honor protection, no bypass, show actual receipts and failures.
+
+Serendipity GitHub delegation round (t-039, t-040, t-041) built together in one Kind Robots PR on the t-038 adapter.
+
+Kind Robots #7694 merged as b346d8ddff171044f11668cd6306634cb806d167 (head 9c7bb2ba02ca) with TypeScript, Contract verifiers, verify, Changed-file Prettier and GitGuardian green. No schema change, existing server GITHUB_TOKEN and SERENDIPITY_GITHUB_REPOSITORIES allowlist, no new secret. Operations GitHub habitat lists PRs per allowlisted repo with title, author, age, head SHA, latest-head checks, conflict/merge state, review and auto-merge/queue state, with focused detail. POST /api/serendipity/github/merge (admin JWT, explicit confirm) re-reads uncached; immediate merge only when the adapter reads ready with verified protection, sending the expected head SHA; auto-merge (GraphQL expectedHeadOid) only while pending with verified protection and at least one required check; merge queue, unknown protection or disallowed method refused without sending. GitHub receipt or failure shown in page receipts. Live write scope of the server token not exercised.
+<!-- note:end t-039 -->
+
+## t-040 — Delegate PR fixes to durable agent Todos
+
+<!-- note:begin t-040 -->
+Create attributed Todo with repo, PR number/link, head SHA, failing check or conflict, desired outcome and optional owner notes; use existing Todo/Conductor pickup, deduplicate, show task receipt and progress. No direct code changes from the browser.
+
+Serendipity GitHub delegation round (t-039, t-040, t-041) built together in one Kind Robots PR on the t-038 adapter.
+
+Kind Robots #7694 merged as b346d8ddff171044f11668cd6306634cb806d167 (head 9c7bb2ba02ca) with TypeScript, Contract verifiers, verify, Changed-file Prettier and GitGuardian green. No schema change, existing server GITHUB_TOKEN and SERENDIPITY_GITHUB_REPOSITORIES allowlist, no new secret. POST /api/serendipity/github/delegation creates one attributed AGENT Todo per repo/PR/head (key serendipity:github:<sha256>), carrying repo, PR link, head SHA, failing checks, conflict, desired outcome and optional owner notes; repeats return the existing Todo; picked up by the existing Serendipity worker dispatch queue; follows SERENDIPITY_AGENT_DISPATCH_ENABLED like todos.post. GET shows the Todo receipt and status for the current head. No code changes from the browser.
+<!-- note:end t-040 -->
+
+## t-041 — Build editable GitHub issues habitat
+
+<!-- note:begin t-041 -->
+List/filter open issues by repo, assignment and labels; view details; edit title/body/labels, close with reason or reopen individually, confirm closure, preserve comments; protect concurrent edits and surface upstream results. Distinguish master roadmaps from ordinary issues; never silently mark Conductor tasks complete.
+
+Serendipity GitHub delegation round (t-039, t-040, t-041) built together in one Kind Robots PR on the t-038 adapter.
+
+Kind Robots #7694 merged as b346d8ddff171044f11668cd6306634cb806d167 (head 9c7bb2ba02ca) with TypeScript, Contract verifiers, verify, Changed-file Prettier and GitGuardian green. No schema change, existing server GITHUB_TOKEN and SERENDIPITY_GITHUB_REPOSITORIES allowlist, no new secret. Issues view filters open issues by label and assignee, shows detail with labels, assignees, comments and Conductor task mentions. PATCH /api/serendipity/github/issue edits title/body/labels, closes as completed or not planned (confirmed) or reopens, refuses when updated_at moved (concurrent edit), never touches comments, returns GitHub's result. Master roadmap issues ([ROADMAP] title, roadmap or conductor:skip label) are read-only and those labels cannot be added; closing never marks a Conductor task complete.
+<!-- note:end t-041 -->
