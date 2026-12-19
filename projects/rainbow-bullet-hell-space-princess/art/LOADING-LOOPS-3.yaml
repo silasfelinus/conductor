@@ -1,0 +1,96 @@
+# Rainbow Space Princess loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: rainbow-bullet-hell-space-princess-loading-loops-3
+project_slug: rainbow-bullet-hell-space-princess
+designer: Rainbow Space Princess loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, explosion, debris, injured animal, extra fins, extra eyes,
+    extra tails, duplicated ship, people, flicker, text, letters, numbers, watermark, logo, blurry, photorealistic, 3d render,
+    dark, scary
+subjects:
+- key: rainbow-bullet-hell-space-princess-loading-doodle-seahorse-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Doodle seahorse freed'
+  size: 640x640
+  seed: 98434
+  source_image_id: 290524
+  last_image_id: 290586
+  duration: 2
+  prompt_prose: The violet collar on the dazed pearl-pink seahorse flickers, cracks and pops into a burst of pink hearts
+    and gold sparkles, its big eyes blink wide open into a happy grin, and the grumpy storm cloud above it puffs white and
+    sprouts a little rainbow. Bubbles and twinkles drift. The camera does not move. Glossy neon airbrush sticker animation.
+- key: rainbow-bullet-hell-space-princess-loading-doodle-seahorse-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Doodle seahorse freed'
+  size: 640x640
+  seed: 99434
+  source_image_id: 290586
+  last_image_id: 290524
+  duration: 2
+  prompt_prose: The pink hearts and sparkles around the happy seahorse swirl back together into a glowing violet collar
+    around its neck, its eyes droop half-closed and dazed, and the little rainbow cloud above it greys over into a grumpy
+    storm cloud. Bubbles and twinkles drift. The camera does not move. Glossy neon airbrush sticker animation.
+- key: rainbow-bullet-hell-space-princess-loading-biscuit-cockpit-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Biscuit wakes up'
+  size: 640x640
+  seed: 98435
+  source_image_id: 290525
+  last_image_id: 290587
+  duration: 2
+  prompt_prose: The sleeping ginger tabby on the pink starfighter's dashboard flicks one torn ear, uncurls and sits bolt
+    upright with a fierce grin and his tail up, the ship's cat ears light up hot pink and a stream of glowing heart shots
+    fans out of its nose. The nebula swirls softly. The camera does not move. Glossy neon airbrush sticker animation.
+- key: rainbow-bullet-hell-space-princess-loading-biscuit-cockpit-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Biscuit wakes up'
+  size: 640x640
+  seed: 99435
+  source_image_id: 290587
+  last_image_id: 290525
+  duration: 2
+  prompt_prose: The stream of heart shots fades out, the ship's cat ears dim, and the ginger tabby yawns, turns around once
+    and curls back up asleep on the dashboard with his nose under his tail. The nebula swirls softly. The camera does not
+    move. Glossy neon airbrush sticker animation.
+- key: rainbow-bullet-hell-space-princess-loading-doodle-sky-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The sky gets doodled'
+  size: 640x640
+  seed: 98436
+  source_image_id: 290526
+  last_image_id: 290588
+  duration: 2
+  prompt_prose: From the small pink heart in the middle a rainbow sweeps out across the sky as if airbrushed in one stroke,
+    then a leopard-spotted planet, a zebra-striped moon, hearts, stars and bubbles pop in one by one until the sky is full.
+    The camera does not move. Glossy neon airbrush sticker animation.
+- key: rainbow-bullet-hell-space-princess-loading-doodle-sky-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The sky gets doodled'
+  size: 640x640
+  seed: 99436
+  source_image_id: 290588
+  last_image_id: 290526
+  duration: 2
+  prompt_prose: The doodles pop away one by one, bubbles, stars, hearts, the striped moon and the spotted planet, and the
+    rainbow shrinks back into the small pink heart, leaving the calm starry sky. The camera does not move. Glossy neon airbrush
+    sticker animation.

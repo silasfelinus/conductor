@@ -1,0 +1,95 @@
+# Downward Mobility loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: shifting-desks-loading-loops-3
+project_slug: shifting-desks
+designer: Downward Mobility loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, people, children, face distortion, extra limbs, flicker,
+    text, letters, numbers, watermark, logo, blurry, photorealistic, photograph, 3d render, blood, gore, wound
+subjects:
+- key: shifting-desks-loading-bear-wakes-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The bear wakes'
+  size: 640x640
+  seed: 98501
+  source_image_id: 290491
+  last_image_id: 290595
+  duration: 2
+  prompt_prose: A warm orange glow thumps once, twice inside the limp teddy bear's quilted belly hatch, the bear jerks upright
+    on its tiny red chair, straightens its head, turns its button eyes to the viewer and lifts one paw in a cheerful wave
+    as its heartbeat glow pulses steadily. The speaker grille glows. The camera does not move. Screen-printed gouache animation.
+- key: shifting-desks-loading-bear-wakes-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The bear wakes'
+  size: 640x640
+  seed: 99501
+  source_image_id: 290595
+  last_image_id: 290491
+  duration: 2
+  prompt_prose: The teddy bear's heartbeat glow slows and fades, its waving paw drops to its lap, and it slumps slowly back
+    down on its tiny red chair with its head lolling to one side, limp and still again. The speaker grille glows. The camera
+    does not move. Screen-printed gouache animation.
+- key: shifting-desks-loading-going-down-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Going down'
+  size: 640x640
+  seed: 98502
+  source_image_id: 290492
+  last_image_id: 290596
+  duration: 2
+  prompt_prose: The dial needle above the brass elevator doors twitches, the doors slide smoothly apart and green vault
+    light spills out across the welcome mat as the cathedral of brass pneumatic tubes is revealed curving away into the
+    deep. The rubber plant's leaves sway. The camera does not move. Screen-printed gouache animation.
+- key: shifting-desks-loading-going-down-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Going down'
+  size: 640x640
+  seed: 99502
+  source_image_id: 290596
+  last_image_id: 290492
+  duration: 2
+  prompt_prose: The brass elevator doors slide smoothly shut over the green-lit cathedral of pneumatic tubes, the green
+    light narrows to a thin line on the welcome mat and is gone, and the dial needle settles pointing straight down. The
+    rubber plant's leaves sway. The camera does not move. Screen-printed gouache animation.
+- key: shifting-desks-loading-tube-mail-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Tube mail'
+  size: 640x640
+  seed: 98503
+  source_image_id: 290493
+  last_image_id: 290597
+  duration: 2
+  prompt_prose: A round bulge comes sliding down the brass pneumatic tube, swells big just above the hatch, and the delivery
+    hatch pops open with a puff of steam as a brass canister and a fan of blank manila forms burst out and flutter down
+    into the wire inbox tray. The terminal screen glows. The camera does not move. Screen-printed gouache animation.
+- key: shifting-desks-loading-tube-mail-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Tube mail'
+  size: 640x640
+  seed: 99503
+  source_image_id: 290597
+  last_image_id: 290493
+  duration: 2
+  prompt_prose: The fluttering manila forms and the brass canister are sucked back up out of the wire tray into the hatch,
+    the hatch snaps shut, and the round bulge in the brass tube slides back up the wall and out of sight, leaving the tube
+    slim and still. The terminal screen glows. The camera does not move. Screen-printed gouache animation.

@@ -1,0 +1,95 @@
+# Monstrique loading loops round 3 (2026-12-19 PT, kind_robots#7642 work package 04).
+# Two WAN 2.2 A14B first/last-frame clips per scene, pinned to the scene's frame A (LOADING-LOOPS-1, or -1B where a
+# scene was replaced) and frame B (LOADING-LOOPS-2): A to B, then B to A, so the pair plays as one seamless 4 s loop.
+# 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
+# before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
+# a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
+round: monstress-convention-loading-loops-3
+project_slug: monstress-convention
+designer: Monstrique loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, gore, blood, knife, nudity, human face on the alligator,
+    face distortion, extra limbs, flicker, text, letters, numbers, watermark, logo, blurry, photorealistic, 3d render
+subjects:
+- key: monstress-convention-loading-albina-curtain-call-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Albina''s curtain call'
+  size: 640x640
+  seed: 98451
+  source_image_id: 290485
+  last_image_id: 290583
+  duration: 2
+  prompt_prose: The bulbs around the vanity mirror pop on one after another and a spotlight snaps down; the dozing milk-white
+    alligator diva startles awake, rises from her velvet armchair onto her hind legs and flings her arms wide in a grand
+    curtain call, stole flaring as rose petals drift down. The camera does not move. Hand-painted cartoon adventure animation.
+- key: monstress-convention-loading-albina-curtain-call-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Albina''s curtain call'
+  size: 640x640
+  seed: 99451
+  source_image_id: 290583
+  last_image_id: 290485
+  duration: 2
+  prompt_prose: The milk-white alligator diva takes a deep bow, sinks back into her velvet armchair and nods off with a
+    sigh, the spotlight fades and the bulbs around the vanity mirror wink out one after another into gloomy blue shadow.
+    The camera does not move. Hand-painted cartoon adventure animation.
+- key: monstress-convention-loading-last-call-neon-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Last Call lights up'
+  size: 640x640
+  seed: 98452
+  source_image_id: 290486
+  last_image_id: 290584
+  duration: 2
+  prompt_prose: The cocktail-glass sign sputters, buzzes and blazes on in hot pink and teal, then the motel's windows light
+    up room by room along both floors, the balcony string lights flick on and the neon spills across the rain-rippled puddles.
+    The camera does not move. Hand-painted cartoon adventure animation.
+- key: monstress-convention-loading-last-call-neon-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Last Call lights up'
+  size: 640x640
+  seed: 99452
+  source_image_id: 290584
+  last_image_id: 290486
+  duration: 2
+  prompt_prose: The motel's windows go dark room by room, the balcony string lights flick off, and the cocktail-glass sign
+    buzzes, sputters and fades out, leaving one weak wall lamp flickering over the rain-rippled puddles. The camera does
+    not move. Hand-painted cartoon adventure animation.
+- key: monstress-convention-loading-ice-machine-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The ice machine clanks'
+  size: 640x640
+  seed: 98453
+  source_image_id: 290487
+  last_image_id: 290585
+  duration: 2
+  prompt_prose: The ice machine shudders and clanks, its frosty door bangs open and a jolly avalanche of glittering ice
+    cubes tumbles out across the floor in a cold mist, the scoop swinging on its hook as the fluorescent tube flickers.
+    The camera does not move. Hand-painted cartoon adventure animation.
+- key: monstress-convention-loading-ice-machine-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The ice machine clanks'
+  size: 640x640
+  seed: 99453
+  source_image_id: 290585
+  last_image_id: 290487
+  duration: 2
+  prompt_prose: The heap of ice cubes slides back up across the floor and pours into the rocking ice machine like a rewound
+    tape, the cold mist curls back inside and the frosty door clanks shut, the scoop settling on its hook. The camera does
+    not move. Hand-painted cartoon adventure animation.
