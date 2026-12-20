@@ -761,7 +761,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -807,7 +807,10 @@ tasks:
       Holodeck worker/holodeck-t039-xr-comfort-cace9f at 8e2c5ecdcf256067bb1ec79781ca05029283038e adds viewer-facing grip-bound tablet, near-field grip handoff and stow, original rounded controller glove geometry, and tablet-only microphone status without changing voice gating. Typecheck, build, unit suite and targeted Quest 2 emulator entry/tilt/near-far handoff/stow passed. No physical headset testing or deployment. Return ready after merge for remaining toolkit scope.
 
       Holodeck #217 merged f558199b157b3b539c2eb74dec73941cdbf96d1f after exact 9cb914989ac8e13f46a8e48f644c675699475a44 passed bootstrap-tests, client-build and GitGuardian. Viewer-facing grip-bound tablet, near-field handoff and stow, rounded controller gloves, and tablet-only microphone state landed. Browser smoke verified the real routed Jukebox actions, synthetic voice gating and Quest 2/3 emulation. Remains ready for physical play, individual assets and remaining toolkit acceptance. No deployment or physical test.
-    updated: '2026-12-20T00:20:27.534Z'
+    updated: '2026-12-20T05:53:56.839Z'
+    owner: worker
+    claimed_by: 2026-12-20T0558Z-holodeck-t039-hub-access-3c52756c
+    claimed_at: '2026-12-20T05:53:56.839Z'
 
   - id: t-040
     milestone: m7
@@ -1234,7 +1237,7 @@ tasks:
   - id: t-066
     milestone: m5
     title: "Author three independently arranged first-hub manifestations"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-004]
@@ -1261,10 +1264,7 @@ tasks:
       Direct owner follow-up prioritizes the entry hub and media room(s) with curated free assets independent of Unreal imports. Holodeck worker/holodeck-t066-atrium-7b38 at 8284d2467c127bc5e6e970d82a6f462a04a30664 warms the live arrival hall and default cinema station with botanical geometry, warm materials and canopy while preserving portals and screen dimensions; adds bounded local Poly Haven CC0 intake to self-contained GLB candidates with source receipts. Ten targeted layout tests passed and fern GLB buffer/texture embedding independently verified. No binaries in Git, catalog admission, Ferngrotto delivery, actual rendered or headset verification, or deployment. Review scoped partial work; return ready after green merge for asset-backed placement and visual inspection.
 
       Holodeck #218 merged 3ac7fb746dbf0b15be912cecc8f39f700e3aa2df at exact head 8284d2467c127bc5e6e970d82a6f462a04a30664 after GitGuardian Security Checks, bootstrap-tests and client-build (including browser fixture) completed successfully. Four private Poly Haven candidate GLBs downloaded and Blender-imported; potted plant optimized from 69,806 to 8,496 triangles and reimported with six packed textures. Private candidate checkpoint saved, no live placement, catalog approval, deployment or headset evidence. Return ready for real asset-backed placement.
-    updated: '2026-12-20T00:43:40.294Z'
-    owner: worker
-    claimed_by: 20261220-launch-n3rwsfw6
-    claimed_at: '2026-12-20T00:43:40.294Z'
+    updated: '2026-12-20T05:54:09Z'
 
   - id: t-067
     milestone: m5
@@ -1627,7 +1627,7 @@ tasks:
   - id: t-089
     milestone: m11
     title: "Unreal Export Engineer: one-command unattended vault conversion"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1643,10 +1643,7 @@ tasks:
       Host evidence 2026-12-18/19 PT and three fixes. Survey of six packs showed every hold was a stock engine material function; Holodeck #192 merged f87aa8ee widened the audited engine allow-list (Abandoned Hospital 0 to 43 exportable, Abandoned Lighthouse 45 to 101). Four packs then failed on a missing private delivery folder; #194 merged 3f4255f7 added a private-root preflight and forgives attempts lost to it; Silas created the folder. The next run stopped gpu-busy (99 percent) after both exportable packs failed with "Unreal scratch budget exceeded" because survey inventories kept their staged package copies. #197 merged 44799ae4 after all three checks passed: inventory reports are kept under vault-inventories and only tool-made staging is removed, completed batches use the archive tool's verified reclaim, and a full budget is a clean scratch-budget stop that costs no attempt. Silas deleted the 52 Unreal-Engine-only packs from the vault (197 folders remain). Still zero models delivered. Remaining: a host run that actually delivers models, partial-item resume inside a window, CinemAI project mounts and the 24 packs without a single mount; held engine textures (WorldGridMaterial and four others) need a decision.
 
       Host evidence 2026-12-19 UTC, Ferngrotto, Holodeck main with #197: first vault pack delivered. "Abandoned Hospital" went done with 43 of 43 convertible static meshes delivered to the private Alexandria root (3 held on engine textures); the Unreal commandlet took 20m21s with 0 errors and 4 glTF warnings (Two Sided Foliage written as Default Lit; an index accessor warning on SM_Object_01). The scratch-budget failures were forgiven as designed. The run then stopped gpu-busy at 100 percent with 3 planned packs pending (Lighthouse 101, Magic FX 13 2, Village Pack 124). Counts: done 1, pending 163, held 93, blocked-dependencies 2, not-unreal 5. Models are private candidates only: no visual check, no catalog approval yet. Remaining: the rest of the vault, whether the GPU gate is reading the converter's own load, partial-item resume, CinemAI project mounts, the 24 packs without a single mount, and a decision on held engine textures.
-    updated: '2026-12-20T00:42:20Z'
-    owner: worker
-    claimed_by: 2026-12-20T004220Z-holodeck-t089-7d1c
-    claimed_at: '2026-12-20T00:42:20Z'
+    updated: '2026-12-20T05:54:09Z'
   - id: t-090
     milestone: m11
     title: "Material & Mesh Engineer: material baking and Quest optimization for imported assets"
@@ -1750,9 +1747,9 @@ tasks:
     stakes: reversible
     depends_on: [t-095]
     note: >-
-      Owner direction 2026-12-19 PT: "the rooms that are available (media, hub, cube) should be connected. That means their rules take place when walking into their space, but no teleporting. Don't waste my time with closing my app because I clicked on a door that isn't available. It's not friendly. Just build it and or say it isn't available in the meantime. We want one seamless space."
+      Owner direction 2026-12-19 PT: "the rooms that are available (media, hub, cube) should be connected.
 
-      Holodeck PR #222 merged at 5f2a6f8 (it carries the closed #220); #226 steadied the browser smoke's jukebox stage first, and #231 (merge 1766093) fixed room visits past five minutes ending in "Access denied", which the longer smoke exposed. The hall moved south (centre z -14.8) so its north doorway opens, with no membrane, into a Media Room wing built around the world origin, where a default room's spawn, screen, jukebox and poster wall already stand; a joined room keeps its own coordinates. Its east doorway opens into a Cube World studio running a local, unranked sixty-second practice with the flat page's rules (point at the scoreboard to start or pause; walking out pauses). Joining a room no longer hides the hall or swaps the scene, joining in the headset moves nobody, and a dropped or refused room no longer ends the VR session. data-zone (hub, media-room, cube-world) applies each room's background, ambient light and t-105 sky inside its walls. Arcade Hall, Space Couch, Tarot Room, Hub Styles and Kind Robots World say "not built yet" in their doorways and never navigate or leave VR; flat previews are a new-tab link on desktop. See holodeck docs/launch-hub.md. Not done: Cube World's Carnage, Sprint and ranked modes in the room (flat page only), and rooms whose spawn is not the default one lining up with the wing. Emulated Quest checks only; no physical headset evidence.
+      Full history: projects/holodeck/HISTORY.md#t-106
 
   - id: t-096
     milestone: m7
