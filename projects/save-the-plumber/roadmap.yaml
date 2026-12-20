@@ -1622,7 +1622,7 @@ tasks:
   - id: t-086
     milestone: m6
     title: "Gen-2 8-3: The Sky Siphon"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1649,7 +1649,18 @@ tasks:
       plumber-clock-spire-cabinet.yml with batch=siphon on main; when install and installed
       captures pass, update approvals/2026-12-19-sky-siphon-keepers.json and close t-086. Back
       to ready.
-    updated: '2026-12-19T20:55:30Z'
+
+      2026-12-20 PT (thread session 20261219T2016Z-plumber-t086-art-4b2e): after the owner's
+      Kind Robots deploy, kind_robots run 50562770428 (save-plumber-clock-spire-cabinet.yml,
+      batch siphon, main cc6132cf) passed every step: originals read, preflight against the
+      deployed keeper registry, guarded install of the four reviewed keepers
+      (APPROVED_CURATED_ART_DELIVERY, receipt approvals/2026-12-19-sky-siphon-keepers.json),
+      and installed captures of 8-3 at 390x844, 768x1024 and 1440x900, checked by eye from the
+      logged previews (interior plane, halfway valve wheel, piston heads, ceiling window
+      ring). With the connected real-input clear (142.7 s, zero deaths, all heroines),
+      secrets, respawn, return and side chambers recorded above, every listed beat is
+      delivered. Done.
+    updated: '2026-12-20T01:06:17Z'
     implementation_pr: 'silasfelinus/kind_robots#7691'
     owner: worker
   - id: t-087
