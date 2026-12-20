@@ -1328,8 +1328,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: claimed
-    updated: '2026-12-20T23:37:53.446Z'
+    status: review
+    updated: '2026-12-20T23:47:03.275Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1367,6 +1367,8 @@ tasks:
       worker/holodeck-t069-wardrobe-320edf at e93d51ef0986a64f66d3b752dc8b517e5381e941 exposes private avatar preview, four palettes or custom colors, explicit account versus browser save and creator tablet Looks controls. The existing authenticated Kind Robots avatar endpoint still owns account revisions and room presence; no model import, data migration, production mutations or deployment. Unit tests, typecheck and build passed; browser checks pending. Return ready after merge for authorized model/rig wardrobe and physical playtest.
 
       Holodeck #219 merged at 6f26814e0094de52900f3bf695b0eca0e5a76894 after bootstrap-tests, client-build including browser smoke, and GitGuardian passed at dd87007ab8a2a069dd97e8b963f8d0008fae4319. Clean merge-tree integration against #218. My avatar and the tablet wardrobe provide private preset and color edits, explicit browser saves for guests, separate authenticated account saves across browser profiles, and saved glove color in XR. Browser guest persistence, account save/reload and scope switching proved in Chromium against a disposable room service; no production writes or physical headset validation. Leave ready for authorized model/rig and wardrobe geometry work.
+
+      Partial wardrobe implementation: Kind Robots 949f2d14e290bcca196fbbcc676a5f8c26fb8ce9 adds an admin costume catalogue with digest-bound candidate marking and Eidoverse import-and-fit requests; Holodeck e9b44b5605aff49878e25f9a04ce6b2a2cff0c5a adds fitted original starter geometry in four independently saved slots. Three catalogue and ten wardrobe/geometry tests passed locally. Catalogued external wearables still need authorized import, fitting and activation; live VR acceptance remains. Paired PRs, merge Kind Robots before Holodeck; no deployment.
     owner: worker
     claimed_by: 20261220T233753446Z-holodeck-t069-costume-c9e2
     claimed_at: '2026-12-20T23:37:53.446Z'
