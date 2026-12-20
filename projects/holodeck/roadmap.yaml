@@ -262,8 +262,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: review
-    updated: '2026-12-20T22:32:25.731Z'
+    status: ready
+    updated: '2026-12-20T23:31:31.966Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -318,9 +318,8 @@ tasks:
       Silas 2026-12-19 PT asked to start testing the sisters in Holodeck now, even as defaults, dressed through the avatar maker. kind_robots #7706 merged 79df27e (HolodeckCompanionAvatar, additive migration 20261220020000_holodeck_companion_avatar; GET/PUT /api/holodeck/companion-avatars, owner-only saves, Sabrina listed only for mature-allowed accounts) and holodeck #230 merged 246f3fd (room-service POST /account/companions, both sisters stand by the hub spawn in their saved looks on a placeholder procedural body with name cards; signed out, Serendipity default only). Partial t-010: real rigs (t-082), speech, gaze and turn-taking integration remain. No headset evidence.
 
       Holodeck worker/holodeck-t010-skinned-companions-a9c6 at 4785b4b178cff1a06085ba61821262fc882f8ced replaces capsule companion figures with distinct original stylized weighted humanoid previews sharing a 17-joint Babylon skeleton, idle pose, saved colors and unchanged roster access; pure geometry hierarchy and skin-weight test passed locally, all three committed blobs match, scoped compare verified. CI and rendered visual acceptance pending. Not t-082 approved catalog GLB, no motion/viseme pack, production deployment, or headset evidence. Partial t-010; return ready after green merge.
-    owner: worker
-    claimed_by: 20261220T222939015Z-holodeck-t010-rigpreview-a9c6
-    claimed_at: '2026-12-20T22:29:39.015Z'
+
+      Holodeck PR #243 merged 35857f9621ee54b860f3c69a8e6be1e583f315ba at head 59d31fd74c3304bd244f3c28a9a4ad9d832c2fbb. Workflow 50689205225 completed successfully, bootstrap-tests and client-build including browser smoke green. Shared skinned preview only; canonical rig, interchangeable garments, speech/viseme and physical headset verification remain. No deployment claimed.
 
   - id: t-011
     milestone: m3
