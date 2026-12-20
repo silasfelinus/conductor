@@ -41,7 +41,7 @@ Target <3 s to first spoken response; not measured or guaranteed.
 Owner asked for a guided way to try the built features from inside the
 Holodeck, with each answer recorded as it is given. Holodeck #238 and
 Kind Robots #7712 add an owner-only Walkthrough on the creator tablet and the
-flat page: 26 steps covering the sisters and their wardrobe, the shared media
+flat page: 25 steps covering the sisters and their wardrobe, the shared media
 library, the PC screen, Serendipity's page following the step, a typed and
 spoken reply, turn timing, conversation mode, both voices, lip sync and mouth
 art, the Media panel, video, and the Operations tiles (God Button preview
