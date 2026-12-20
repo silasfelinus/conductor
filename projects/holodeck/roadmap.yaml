@@ -761,7 +761,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -807,7 +807,9 @@ tasks:
       Holodeck worker/holodeck-t039-xr-comfort-cace9f at 8e2c5ecdcf256067bb1ec79781ca05029283038e adds viewer-facing grip-bound tablet, near-field grip handoff and stow, original rounded controller glove geometry, and tablet-only microphone status without changing voice gating. Typecheck, build, unit suite and targeted Quest 2 emulator entry/tilt/near-far handoff/stow passed. No physical headset testing or deployment. Return ready after merge for remaining toolkit scope.
 
       Holodeck #217 merged f558199b157b3b539c2eb74dec73941cdbf96d1f after exact 9cb914989ac8e13f46a8e48f644c675699475a44 passed bootstrap-tests, client-build and GitGuardian. Viewer-facing grip-bound tablet, near-field handoff and stow, rounded controller gloves, and tablet-only microphone state landed. Browser smoke verified the real routed Jukebox actions, synthetic voice gating and Quest 2/3 emulation. Remains ready for physical play, individual assets and remaining toolkit acceptance. No deployment or physical test.
-    updated: '2026-12-20T05:53:56.839Z'
+
+      Holodeck worker/holodeck-t039-hub-dressing-access-3c52756c at 27936832473fa8d4724be62f1989fb6159a71a53 restores companions relative to launch-hub spawn, adds visible private dressing mirror with flat/XR wardrobe activation, and show/hide flat tablet controls. Seven focused Node tests passed; browser smoke added, CI pending. Partial t-039; true 3D reflection and headset verification remain. No deployment.
+    updated: '2026-12-20T05:56:40.084Z'
     owner: worker
     claimed_by: 2026-12-20T0558Z-holodeck-t039-hub-access-3c52756c
     claimed_at: '2026-12-20T05:53:56.839Z'
