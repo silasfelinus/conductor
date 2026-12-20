@@ -126,3 +126,30 @@ def test_completion_exact_receipt_and_done_replay():
                                "application/json")
     with pytest.raises(ValueError, match="does not match"):
         transport.complete(JOB, digest)
+
+
+def test_failure_receipt_and_terminal_release_read():
+    data = {"jobId": 12, "attempt": 2, "status": "FAILED", "reason": "surface-torn"}
+    transport, opener = client(Response(json.dumps({"success": True, "data": data}).encode(),
+                                        "application/json"))
+    assert transport.fail(JOB, "surface-torn") is True
+    request, _ = opener.calls[-1]
+    assert request.full_url.endswith("/12/mesh-fail")
+    assert json.loads(request.data) == {"agentId": "relay-a", "attempt": 2, "reason": "surface-torn"}
+    with pytest.raises(ValueError, match="rejection reason"):
+        transport.fail(JOB, "anything else")
+    with pytest.raises(ValueError, match="does not match"):
+        transport.fail(JOB, "empty-mesh")
+
+    def read(**changes):
+        job = {**JOB, "status": "FAILED", "claimedBy": None, **changes}
+        opener.response = Response(json.dumps({"success": True, "data": {"job": job}}).encode(),
+                                   "application/json")
+        return transport.released(12, 2)
+
+    assert read() is True and read(status="CANCELLED", claimedBy="relay-a") is True
+    assert read(status="RUNNING", claimedBy="relay-a") is False
+    assert read(attempts=3) is False and read(claimedBy="relay-b") is False
+    opener.response = urllib.error.URLError("unreachable")
+    with pytest.raises(ValueError, match="read failed"):
+        transport.released(12, 2)

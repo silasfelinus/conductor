@@ -15,6 +15,18 @@ from relay_subprocess import background_creation_flags
 MAX_JSON_BYTES = 4 * 1024 * 1024
 MAX_TRIANGLES = 100_000
 MAX_SOURCE_TRIANGLES = 2_000_000
+REJECTIONS = {
+    "import-failed", "nonfinite-geometry", "not-static", "empty-mesh", "degenerate-triangle",
+    "over-budget", "missing-geometry", "simplify-failed", "surface-torn", "export-failed",
+}
+
+
+class MeshRejected(ValueError):
+    """Blender examined the staged bytes and refused them; a retry cannot pass."""
+
+    def __init__(self, reason):
+        super().__init__(f"Blender rejected staged mesh ({reason})")
+        self.reason = reason
 
 
 def _check_metrics(metrics, *, optimized):
@@ -125,6 +137,15 @@ class BlenderMeshValidator:
                 creationflags=background_creation_flags(),
             )
             if result.returncode != 0:
+                # Only a reason the probe wrote itself is final. A crash, a
+                # timeout or a missing report stays an ordinary retryable error.
+                try:
+                    verdict, _ = _json(report)
+                except (OSError, ValueError):
+                    verdict = None
+                if (isinstance(verdict, dict) and set(verdict) == {"schemaVersion", "rejected"}
+                        and verdict["schemaVersion"] == 1 and verdict["rejected"] in REJECTIONS):
+                    raise MeshRejected(verdict["rejected"])
                 raise ValueError(f"Blender rejected staged mesh (exit={result.returncode})")
             metrics, _ = _json(report)
             optimized = optimized_path.exists() or optimized_path.is_symlink()
