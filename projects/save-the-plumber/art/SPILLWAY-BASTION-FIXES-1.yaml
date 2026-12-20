@@ -1,0 +1,31 @@
+# t-085 Spillway Bastion (8-f), 2026-12-20 PT: redraw Undercurator Ewer's standing idle pose.
+# 290673 (SPILLWAY-BASTION spillway-bastion-ewer-idle) was rejected: it reads as a photographed ceramic jug and is
+# off-model against the kept bow tell 290674 (no pouring spout). The other four Spillway Bastion keepers stand.
+# 1 subject x 1 lane = 1 cell. auto_submit: true. Public by owner direction. Queued is not rendered. Review it
+# against the bow tell for the same model and style, then install it in the Ewer idle slot.
+round: save-the-plumber-spillway-bastion-fixes-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: spillway-bastion-ewer-idle-c2
+  lane: krea2
+  entity: prop
+  title: Undercurator Ewer standing idle (on model with the bow)
+  size: 1024x1024
+  seed: 85514
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background, photorealism,
+    photograph, product shot, ceramic studio photo, glossy 3d render, cropped object, human face, spilled puddle
+  prompt_prose: The same original water jug butler drawn as a flat storybook cartoon, tall round teal body with
+    a white rim, curved pouring spout, looped handle, small round spectacles and red bow tie, standing upright and
+    still, facing right, both white gloves resting on its round belly. Full-body side elevation, isolated on flat
+    vivid magenta chroma-key field, painted storybook style, flat cel shading, deep navy outlines.
