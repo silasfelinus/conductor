@@ -1,0 +1,111 @@
+# Checkmate Chaos board surfaces (t-028), 2026-12-20 PT. Flat top-down materials for the light squares,
+# dark squares and board surround of each world. The game tiles one texture across all squares of a
+# colour, so every prompt asks for even, low-contrast detail. Kept renders are resized and committed to
+# kind_robots under public/checkmate-chaos/<asset>.webp after review. Private.
+round: checkmate-chaos-board-surfaces-round-1
+project_slug: checkmate-chaos
+designer: Checkmate Chaos original game artwork
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 850
+status: awaiting-submission
+lanes:
+- key: surface
+  label: Krea 2 (flat board material)
+  engine: krea2
+  prompt: prose
+  prefix: A flat surface material seen straight down from directly above, filling the whole image edge to edge,
+  suffix: even shadowless light, uniform detail across the whole surface, hand-painted fantasy game material
+subjects:
+- key: ashen-light-tile
+  lane: surface
+  entity: board-surface
+  title: Ashen Checkmate light square
+  asset: boards/ashen/light-tile
+  size: 1024x1024
+  seed: 942101
+  task: t-028
+  prompt_prose: one broad slab of pale ivory limestone, fine chisel marks worn smooth by centuries of footsteps,
+    faint grey hairline veins and soft warm cream mottling
+- key: ashen-dark-tile
+  lane: surface
+  entity: board-surface
+  title: Ashen Checkmate dark square
+  asset: boards/ashen/dark-tile
+  size: 1024x1024
+  seed: 942102
+  task: t-028
+  prompt_prose: one broad slab of dusty mauve slate with a fine grain, soft ash-grey mottling like settled soot,
+    and a few hairline cracks holding a dim orange ember glow
+- key: ashen-frame
+  lane: surface
+  entity: board-surface
+  title: Ashen Checkmate board surround
+  asset: boards/ashen/frame
+  size: 1024x1024
+  seed: 942103
+  task: t-028
+  prompt_prose: charred plum-brown oak planks laid side by side, deep scorched grain with blackened knots, and rows
+    of tiny brass studs sunk into the old wood
+- key: sugarbomb-light-tile
+  lane: surface
+  entity: board-surface
+  title: Sugarbomb Kingdom light square
+  asset: boards/sugarbomb/light-tile
+  size: 1024x1024
+  seed: 942104
+  task: t-028
+  prompt_prose: a crisp white sugar wafer biscuit with a fine shallow waffle grid pressed into it, pale golden baked
+    edges on each little square and a light dusting of icing sugar
+- key: sugarbomb-dark-tile
+  lane: surface
+  entity: board-surface
+  title: Sugarbomb Kingdom dark square
+  asset: boards/sugarbomb/dark-tile
+  size: 1024x1024
+  seed: 942105
+  task: t-028
+  prompt_prose: smooth matte strawberry pink fondant icing rolled perfectly flat, with a thin scatter of tiny rainbow
+    sprinkles pressed level into it and faint rolling-pin marks
+- key: sugarbomb-frame
+  lane: surface
+  entity: board-surface
+  title: Sugarbomb Kingdom board surround
+  asset: boards/sugarbomb/frame
+  size: 1024x1024
+  seed: 942106
+  task: t-028
+  prompt_prose: glossy magenta boiled hard candy swirled with thin white ribbon stripes like a pulled lollipop,
+    tiny trapped air bubbles and a wet sugar shine
+- key: jackpot-light-tile
+  lane: surface
+  entity: board-surface
+  title: Jackpot Apocalypse light square
+  asset: boards/jackpot/light-tile
+  size: 1024x1024
+  seed: 942107
+  task: t-028
+  prompt_prose: pale mint green wool gaming-table felt, fine woven fibres with a soft brushed nap, a few faint lighter
+    scuffs where dice have rolled across it
+- key: jackpot-dark-tile
+  lane: surface
+  entity: board-surface
+  title: Jackpot Apocalypse dark square
+  asset: boards/jackpot/dark-tile
+  size: 1024x1024
+  seed: 942108
+  task: t-028
+  prompt_prose: deep emerald green baize stretched tight over a gaming table, dense short woven fibres, a velvety
+    brushed nap and a faint chalk-dust haze
+- key: jackpot-frame
+  lane: surface
+  entity: board-surface
+  title: Jackpot Apocalypse board surround
+  asset: boards/jackpot/frame
+  size: 1024x1024
+  seed: 942109
+  task: t-028
+  prompt_prose: mirror-gloss black lacquered piano wood with fine parallel gold pinstripe inlay lines, tiny art
+    deco fan motifs between the stripes and soft reflected highlights

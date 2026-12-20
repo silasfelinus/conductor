@@ -1,0 +1,397 @@
+# Checkmate Chaos painted chess pieces (t-028), 2026-12-20 PT. Silas: "Much better style upgrades for the board
+# and pieces. Ours currently look like glorified icons. Maybe they are. They need to be special".
+# Thirty-six individual piece sculptures, six shapes per side for each of the three worlds, in two prose
+# lanes so the crisper lane can be kept per piece (keep_lane). Each is painted alone on flat grey for
+# cut-out; the two sides of a world share one shape description so their outlines match. Shared camera
+# and background wording lives in the lane prefix and suffix. After review the kept renders are cut out,
+# trimmed and committed to kind_robots under public/checkmate-chaos/<asset>.webp. Candidates only until
+# then: queued is not rendered, rendered is not reviewed. Private.
+round: checkmate-chaos-board-pieces-round-1
+project_slug: checkmate-chaos
+designer: Checkmate Chaos original game artwork
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 850
+status: awaiting-submission
+lanes:
+- key: zimage
+  label: Z-Image Turbo (single painted chess piece)
+  engine: zimage
+  prompt: prose
+  prefix: A single chess piece sculpture standing upright, seen straight on at eye level, the whole piece in view
+    from its round base to its top with wide empty margins, centred on a flat plain medium grey background,
+  suffix: soft even studio light from the upper left, a small soft contact shadow directly beneath the base, hand-painted
+    fantasy game art, rich stylised materials
+- key: krea2
+  label: Krea 2 (single painted chess piece)
+  engine: krea2
+  prompt: prose
+  prefix: A single chess piece sculpture standing upright, seen straight on at eye level, the whole piece in view
+    from its round base to its top with wide empty margins, centred on a flat plain medium grey background,
+  suffix: soft even studio light from the upper left, a small soft contact shadow directly beneath the base, hand-painted
+    fantasy game art, rich stylised materials
+subjects:
+- key: ashen-white-king
+  entity: chess-piece
+  title: Ashen Checkmate white king
+  asset: pieces/ashen/white-king
+  size: 768x1024
+  seed: 942001
+  task: t-028
+  prompt_prose: a tall chess king shaped like a slender cathedral spire, a narrow waist above a wide stepped round
+    base, a collar of pointed gothic arches beneath a heavy crown topped with a bold cross, carved from pale ivory
+    limestone with warm cream highlights and thin brass inlay lines
+- key: ashen-white-queen
+  entity: chess-piece
+  title: Ashen Checkmate white queen
+  asset: pieces/ashen/white-queen
+  size: 768x1024
+  seed: 942002
+  task: t-028
+  prompt_prose: a tall chess queen with a flared bell-shaped stem rising from a wide round base, slim shoulders,
+    a rose window carved on her chest, and a crown of nine sharp spikes around a small central orb, carved from
+    pale ivory limestone with warm cream highlights and thin brass inlay lines
+- key: ashen-white-rook
+  entity: chess-piece
+  title: Ashen Checkmate white rook
+  asset: pieces/ashen/white-rook
+  size: 768x1024
+  seed: 942003
+  task: t-028
+  prompt_prose: a squat chess rook built as a round masonry bell tower, thick walls of stacked stone blocks, one
+    arched doorway, a narrow arrow-slit window, and a flat top ringed with five square battlements, carved from
+    pale ivory limestone with warm cream highlights and thin brass inlay lines
+- key: ashen-white-bishop
+  entity: chess-piece
+  title: Ashen Checkmate white bishop
+  asset: pieces/ashen/white-bishop
+  size: 768x1024
+  seed: 942004
+  task: t-028
+  prompt_prose: a chess bishop shaped like a hooded abbot statue, a smooth teardrop mitre head with one deep diagonal
+    slit, a beaded collar, and a tapering fluted body on a wide round base, carved from pale ivory limestone with
+    warm cream highlights and thin brass inlay lines
+- key: ashen-white-knight
+  entity: chess-piece
+  title: Ashen Checkmate white knight
+  asset: pieces/ashen/white-knight
+  size: 768x1024
+  seed: 942005
+  task: t-028
+  prompt_prose: a chess knight carved as a snarling gargoyle warhorse head and arched neck in profile facing left,
+    flared nostrils, pointed ears, a swept-back mane of flame-shaped locks, set on a round pedestal base, carved
+    from pale ivory limestone with warm cream highlights and thin brass inlay lines
+- key: ashen-white-pawn
+  entity: chess-piece
+  title: Ashen Checkmate white pawn
+  asset: pieces/ashen/white-pawn
+  size: 768x1024
+  seed: 942006
+  task: t-028
+  prompt_prose: a short chess pawn shaped like a small hooded monk, a smooth round ball head above a simple collar
+    ring, a plain bell-shaped body and a wide round base, carved from pale ivory limestone with warm cream highlights
+    and thin brass inlay lines
+- key: ashen-black-king
+  entity: chess-piece
+  title: Ashen Checkmate black king
+  asset: pieces/ashen/black-king
+  size: 768x1024
+  seed: 942007
+  task: t-028
+  prompt_prose: a tall chess king shaped like a slender cathedral spire, a narrow waist above a wide stepped round
+    base, a collar of pointed gothic arches beneath a heavy crown topped with a bold cross, carved from charcoal
+    black basalt threaded with thin glowing orange ember cracks and tarnished bronze trim
+- key: ashen-black-queen
+  entity: chess-piece
+  title: Ashen Checkmate black queen
+  asset: pieces/ashen/black-queen
+  size: 768x1024
+  seed: 942008
+  task: t-028
+  prompt_prose: a tall chess queen with a flared bell-shaped stem rising from a wide round base, slim shoulders,
+    a rose window carved on her chest, and a crown of nine sharp spikes around a small central orb, carved from
+    charcoal black basalt threaded with thin glowing orange ember cracks and tarnished bronze trim
+- key: ashen-black-rook
+  entity: chess-piece
+  title: Ashen Checkmate black rook
+  asset: pieces/ashen/black-rook
+  size: 768x1024
+  seed: 942009
+  task: t-028
+  prompt_prose: a squat chess rook built as a round masonry bell tower, thick walls of stacked stone blocks, one
+    arched doorway, a narrow arrow-slit window, and a flat top ringed with five square battlements, carved from
+    charcoal black basalt threaded with thin glowing orange ember cracks and tarnished bronze trim
+- key: ashen-black-bishop
+  entity: chess-piece
+  title: Ashen Checkmate black bishop
+  asset: pieces/ashen/black-bishop
+  size: 768x1024
+  seed: 942010
+  task: t-028
+  prompt_prose: a chess bishop shaped like a hooded abbot statue, a smooth teardrop mitre head with one deep diagonal
+    slit, a beaded collar, and a tapering fluted body on a wide round base, carved from charcoal black basalt threaded
+    with thin glowing orange ember cracks and tarnished bronze trim
+- key: ashen-black-knight
+  entity: chess-piece
+  title: Ashen Checkmate black knight
+  asset: pieces/ashen/black-knight
+  size: 768x1024
+  seed: 942011
+  task: t-028
+  prompt_prose: a chess knight carved as a snarling gargoyle warhorse head and arched neck in profile facing left,
+    flared nostrils, pointed ears, a swept-back mane of flame-shaped locks, set on a round pedestal base, carved
+    from charcoal black basalt threaded with thin glowing orange ember cracks and tarnished bronze trim
+- key: ashen-black-pawn
+  entity: chess-piece
+  title: Ashen Checkmate black pawn
+  asset: pieces/ashen/black-pawn
+  size: 768x1024
+  seed: 942012
+  task: t-028
+  prompt_prose: a short chess pawn shaped like a small hooded monk, a smooth round ball head above a simple collar
+    ring, a plain bell-shaped body and a wide round base, carved from charcoal black basalt threaded with thin glowing
+    orange ember cracks and tarnished bronze trim
+- key: sugarbomb-white-king
+  entity: chess-piece
+  title: Sugarbomb Kingdom white king
+  asset: pieces/sugarbomb/white-king
+  size: 768x1024
+  seed: 942013
+  task: t-028
+  prompt_prose: a tall chess king made as a candy monarch, a striped peppermint-stick column body on a wide cookie
+    base, a ruffled frosting collar, and a gumdrop crown topped with a bold sugar cross, made of white meringue
+    and vanilla fondant with pastel pink and mint sprinkles under a glossy sugar glaze
+- key: sugarbomb-white-queen
+  entity: chess-piece
+  title: Sugarbomb Kingdom white queen
+  asset: pieces/sugarbomb/white-queen
+  size: 768x1024
+  seed: 942014
+  task: t-028
+  prompt_prose: a tall chess queen made as a swirled confection, a flared meringue skirt on a wide cookie base,
+    a narrow waist tied with a licorice ribbon, and a crown of seven points each tipped with a round candy pearl,
+    made of white meringue and vanilla fondant with pastel pink and mint sprinkles under a glossy sugar glaze
+- key: sugarbomb-white-rook
+  entity: chess-piece
+  title: Sugarbomb Kingdom white rook
+  asset: pieces/sugarbomb/white-rook
+  size: 768x1024
+  seed: 942015
+  task: t-028
+  prompt_prose: a squat chess rook built as a round three-tier layer cake tower, thick piped icing between the sponge
+    tiers, a small wafer-biscuit doorway at the bottom, a cherry-sized window above it, and a flat top ringed with
+    five square marshmallow battlements, made of white meringue and vanilla fondant with pastel pink and mint sprinkles
+    under a glossy sugar glaze
+- key: sugarbomb-white-bishop
+  entity: chess-piece
+  title: Sugarbomb Kingdom white bishop
+  asset: pieces/sugarbomb/white-bishop
+  size: 768x1024
+  seed: 942016
+  task: t-028
+  prompt_prose: a chess bishop whose head is an upside-down ice cream cone mitre with one deep diagonal notch, above
+    a scoop-shaped collar, a twisted ribbon-candy body and a wide cookie base, made of white meringue and vanilla
+    fondant with pastel pink and mint sprinkles under a glossy sugar glaze
+- key: sugarbomb-white-knight
+  entity: chess-piece
+  title: Sugarbomb Kingdom white knight
+  asset: pieces/sugarbomb/white-knight
+  size: 768x1024
+  seed: 942017
+  task: t-028
+  prompt_prose: a chess knight sculpted as a carousel horse head and arched neck in profile facing left, a curled
+    whipped-cream mane, a candy bridle with a round button, set on a round cookie pedestal, made of white meringue
+    and vanilla fondant with pastel pink and mint sprinkles under a glossy sugar glaze
+- key: sugarbomb-white-pawn
+  entity: chess-piece
+  title: Sugarbomb Kingdom white pawn
+  asset: pieces/sugarbomb/white-pawn
+  size: 768x1024
+  seed: 942018
+  task: t-028
+  prompt_prose: a short chess pawn made as a plump round gumball head on a small frosting collar, a little cupcake-shaped
+    body and a wide cookie base, made of white meringue and vanilla fondant with pastel pink and mint sprinkles
+    under a glossy sugar glaze
+- key: sugarbomb-black-king
+  entity: chess-piece
+  title: Sugarbomb Kingdom black king
+  asset: pieces/sugarbomb/black-king
+  size: 768x1024
+  seed: 942019
+  task: t-028
+  prompt_prose: a tall chess king made as a candy monarch, a striped peppermint-stick column body on a wide cookie
+    base, a ruffled frosting collar, and a gumdrop crown topped with a bold sugar cross, made of dark chocolate
+    and deep blackberry candy with hot pink icing piping under a glossy glaze
+- key: sugarbomb-black-queen
+  entity: chess-piece
+  title: Sugarbomb Kingdom black queen
+  asset: pieces/sugarbomb/black-queen
+  size: 768x1024
+  seed: 942020
+  task: t-028
+  prompt_prose: a tall chess queen made as a swirled confection, a flared meringue skirt on a wide cookie base,
+    a narrow waist tied with a licorice ribbon, and a crown of seven points each tipped with a round candy pearl,
+    made of dark chocolate and deep blackberry candy with hot pink icing piping under a glossy glaze
+- key: sugarbomb-black-rook
+  entity: chess-piece
+  title: Sugarbomb Kingdom black rook
+  asset: pieces/sugarbomb/black-rook
+  size: 768x1024
+  seed: 942021
+  task: t-028
+  prompt_prose: a squat chess rook built as a round three-tier layer cake tower, thick piped icing between the sponge
+    tiers, a small wafer-biscuit doorway at the bottom, a cherry-sized window above it, and a flat top ringed with
+    five square marshmallow battlements, made of dark chocolate and deep blackberry candy with hot pink icing piping
+    under a glossy glaze
+- key: sugarbomb-black-bishop
+  entity: chess-piece
+  title: Sugarbomb Kingdom black bishop
+  asset: pieces/sugarbomb/black-bishop
+  size: 768x1024
+  seed: 942022
+  task: t-028
+  prompt_prose: a chess bishop whose head is an upside-down ice cream cone mitre with one deep diagonal notch, above
+    a scoop-shaped collar, a twisted ribbon-candy body and a wide cookie base, made of dark chocolate and deep blackberry
+    candy with hot pink icing piping under a glossy glaze
+- key: sugarbomb-black-knight
+  entity: chess-piece
+  title: Sugarbomb Kingdom black knight
+  asset: pieces/sugarbomb/black-knight
+  size: 768x1024
+  seed: 942023
+  task: t-028
+  prompt_prose: a chess knight sculpted as a carousel horse head and arched neck in profile facing left, a curled
+    whipped-cream mane, a candy bridle with a round button, set on a round cookie pedestal, made of dark chocolate
+    and deep blackberry candy with hot pink icing piping under a glossy glaze
+- key: sugarbomb-black-pawn
+  entity: chess-piece
+  title: Sugarbomb Kingdom black pawn
+  asset: pieces/sugarbomb/black-pawn
+  size: 768x1024
+  seed: 942024
+  task: t-028
+  prompt_prose: a short chess pawn made as a plump round gumball head on a small frosting collar, a little cupcake-shaped
+    body and a wide cookie base, made of dark chocolate and deep blackberry candy with hot pink icing piping under
+    a glossy glaze
+- key: jackpot-white-king
+  entity: chess-piece
+  title: Jackpot Apocalypse white king
+  asset: pieces/jackpot/white-king
+  size: 768x1024
+  seed: 942025
+  task: t-028
+  prompt_prose: a tall chess king styled as a casino high roller trophy, a stack of poker chips forming the wide
+    round base, a slender fluted column body, and a heavy crown topped with a bold cross set with one spade-shaped
+    jewel, made of polished ivory resin with gleaming gold trim and small red felt accents
+- key: jackpot-white-queen
+  entity: chess-piece
+  title: Jackpot Apocalypse white queen
+  asset: pieces/jackpot/white-queen
+  size: 768x1024
+  seed: 942026
+  task: t-028
+  prompt_prose: a tall chess queen styled as an art deco showpiece, a flared fan-shaped body rising from a poker
+    chip base, a narrow waist, a heart-shaped jewel on her chest, and a crown of eight sharp points each tipped
+    with a small bead, made of polished ivory resin with gleaming gold trim and small red felt accents
+- key: jackpot-white-rook
+  entity: chess-piece
+  title: Jackpot Apocalypse white rook
+  asset: pieces/jackpot/white-rook
+  size: 768x1024
+  seed: 942027
+  task: t-028
+  prompt_prose: a squat chess rook built as a tall neat stack of thick poker chips forming a round tower, ridged
+    chip edges all the way up, and a flat top ringed with five square battlements like a castle turret, made of
+    polished ivory resin with gleaming gold trim and small red felt accents
+- key: jackpot-white-bishop
+  entity: chess-piece
+  title: Jackpot Apocalypse white bishop
+  asset: pieces/jackpot/white-bishop
+  size: 768x1024
+  seed: 942028
+  task: t-028
+  prompt_prose: a chess bishop with a smooth teardrop mitre head cut by one deep diagonal slit, a small roulette
+    ball resting at its tip, a collar shaped like a roulette wheel rim, and a tapering body on a poker chip base,
+    made of polished ivory resin with gleaming gold trim and small red felt accents
+- key: jackpot-white-knight
+  entity: chess-piece
+  title: Jackpot Apocalypse white knight
+  asset: pieces/jackpot/white-knight
+  size: 768x1024
+  seed: 942029
+  task: t-028
+  prompt_prose: a chess knight sculpted as a sleek art deco horse head and arched neck in profile facing left, a
+    stepped geometric mane like a fanned deck of playing cards, a diamond-shaped eye, set on a poker chip pedestal,
+    made of polished ivory resin with gleaming gold trim and small red felt accents
+- key: jackpot-white-pawn
+  entity: chess-piece
+  title: Jackpot Apocalypse white pawn
+  asset: pieces/jackpot/white-pawn
+  size: 768x1024
+  seed: 942030
+  task: t-028
+  prompt_prose: a short chess pawn with a smooth round ball head like a roulette ball, a simple collar ring, a small
+    bell-shaped body, and one thick poker chip as its wide round base, made of polished ivory resin with gleaming
+    gold trim and small red felt accents
+- key: jackpot-black-king
+  entity: chess-piece
+  title: Jackpot Apocalypse black king
+  asset: pieces/jackpot/black-king
+  size: 768x1024
+  seed: 942031
+  task: t-028
+  prompt_prose: a tall chess king styled as a casino high roller trophy, a stack of poker chips forming the wide
+    round base, a slender fluted column body, and a heavy crown topped with a bold cross set with one spade-shaped
+    jewel, made of glossy black lacquer with gleaming gold trim and emerald green neon edge light
+- key: jackpot-black-queen
+  entity: chess-piece
+  title: Jackpot Apocalypse black queen
+  asset: pieces/jackpot/black-queen
+  size: 768x1024
+  seed: 942032
+  task: t-028
+  prompt_prose: a tall chess queen styled as an art deco showpiece, a flared fan-shaped body rising from a poker
+    chip base, a narrow waist, a heart-shaped jewel on her chest, and a crown of eight sharp points each tipped
+    with a small bead, made of glossy black lacquer with gleaming gold trim and emerald green neon edge light
+- key: jackpot-black-rook
+  entity: chess-piece
+  title: Jackpot Apocalypse black rook
+  asset: pieces/jackpot/black-rook
+  size: 768x1024
+  seed: 942033
+  task: t-028
+  prompt_prose: a squat chess rook built as a tall neat stack of thick poker chips forming a round tower, ridged
+    chip edges all the way up, and a flat top ringed with five square battlements like a castle turret, made of
+    glossy black lacquer with gleaming gold trim and emerald green neon edge light
+- key: jackpot-black-bishop
+  entity: chess-piece
+  title: Jackpot Apocalypse black bishop
+  asset: pieces/jackpot/black-bishop
+  size: 768x1024
+  seed: 942034
+  task: t-028
+  prompt_prose: a chess bishop with a smooth teardrop mitre head cut by one deep diagonal slit, a small roulette
+    ball resting at its tip, a collar shaped like a roulette wheel rim, and a tapering body on a poker chip base,
+    made of glossy black lacquer with gleaming gold trim and emerald green neon edge light
+- key: jackpot-black-knight
+  entity: chess-piece
+  title: Jackpot Apocalypse black knight
+  asset: pieces/jackpot/black-knight
+  size: 768x1024
+  seed: 942035
+  task: t-028
+  prompt_prose: a chess knight sculpted as a sleek art deco horse head and arched neck in profile facing left, a
+    stepped geometric mane like a fanned deck of playing cards, a diamond-shaped eye, set on a poker chip pedestal,
+    made of glossy black lacquer with gleaming gold trim and emerald green neon edge light
+- key: jackpot-black-pawn
+  entity: chess-piece
+  title: Jackpot Apocalypse black pawn
+  asset: pieces/jackpot/black-pawn
+  size: 768x1024
+  seed: 942036
+  task: t-028
+  prompt_prose: a short chess pawn with a smooth round ball head like a roulette ball, a simple collar ring, a small
+    bell-shaped body, and one thick poker chip as its wide round base, made of glossy black lacquer with gleaming
+    gold trim and emerald green neon edge light
