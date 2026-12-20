@@ -1622,7 +1622,7 @@ tasks:
   - id: t-090
     milestone: m6
     title: "Gen-2 sky-2: Orchard Updraft"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020, t-043]
     owner: worker
     passes: 0
@@ -1638,9 +1638,24 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '2026-12-20T11:11:51Z'
-    claimed_by: 20261220T1110Z-plumber-t090-orchard
-    claimed_at: '2026-12-20T11:11:51Z'
+
+      2026-12-20 PT partial delivery (session 20261220T1110Z-plumber-t090-orchard):
+      kind_robots#7717 merged 9e35266c builds sky-2 Orchard Updraft
+      (utils/arcade/games/savePlumberOrchardUpdraft.ts, 1100 cols, hostWorld 3): 3-1
+      springfruit-slope opening, cloud islands in gusting winds, secret Bypass Valve under the
+      lowest cloud (exit secret opens the sky-2 -> w6-start downspout), carried-fruit Gear
+      ledge in a steady crosswind, Wildwater Fruit Becomes Moons (new WildwaterDef.fruitMoons:
+      low gravity, three orbiting moons she bounces up to the Pearl on a hanging pillar), Test
+      springfruit chain over eight posts in alternating crosswinds, checkpoints
+      200/470/790/965. Real-input scratch replays (not committed): all 8 heroines clear in
+      109.0 s with 0 deaths; secret 8/8 with downspout open; Gear 8/8; Pearl 8/8; pillar
+      unreachable without moons (best row 11.9 vs 4); respawn at 470; map return opens sky-3.
+      Measured expert clear 109.0 s is under the 4-6 min beat-sheet length. Art round
+      conductor#9151 merged (art/ORCHARD-UPDRAFT.yaml, 4 krea2 cells). Remaining: review
+      renders, wire delivery + cabinet batch, guarded install after KR deploy of an image with
+      9e35266c, 390/768/1440 captures, close.
+    updated: '2026-12-20T12:00:36Z'
+    implementation_pr: 'silasfelinus/kind_robots#7717'
   - id: t-091
     milestone: m6
     title: "Gen-2 sky-3: Cloudwell"
