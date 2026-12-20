@@ -370,7 +370,7 @@ tasks:
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-013]
@@ -379,10 +379,9 @@ tasks:
       First slice (2026-12-18 PT, see ASSET-PIPELINE.md): an /admin review card per delivered mesh showing the receipt's review render, triangles, bytes and budget class, with one Approve (catalogue, public unless mature, runtime copy recorded) and one Reject. Reuse the existing mesh-catalog and mesh-runtime routes; no second catalog. The t-002 room console is not a prerequisite for this card.
 
       Scoped worker branch connects the XR Objects tablet to admin-only approved runtime mesh browsing, pinned room placement and authorized model loading; three focused tests passed. Eidoverse source inventory recorded; import staging, thumbnails and remaining transform controls are unfinished. Full CI and live Quest verification pending.
-    owner: worker
-    claimed_by: 2026-12-19T230600Z-holodeck-t014-c429
-    claimed_at: '2026-12-19T23:06:00Z'
-    updated: '2026-12-19T23:15:00Z'
+
+      Holodeck #223 merged 5b20580c. Tablet approved-runtime catalog, persistent placement, move, rotation and scale merged; bootstrap, client including browser, and security checks passed. Remaining private external candidate intake and catalog lifecycle; no live deployment.
+    updated: '2026-12-20T22:27:06Z'
   - id: t-015
     milestone: m4
     title: "One-pass asset pipeline: budgeted, coloured, auto-reviewed meshes"
@@ -1640,7 +1639,7 @@ tasks:
   - id: t-089
     milestone: m11
     title: "Unreal Export Engineer: one-command unattended vault conversion"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1658,10 +1657,9 @@ tasks:
       Host evidence 2026-12-19 UTC, Ferngrotto, Holodeck main with #197: first vault pack delivered. "Abandoned Hospital" went done with 43 of 43 convertible static meshes delivered to the private Alexandria root (3 held on engine textures); the Unreal commandlet took 20m21s with 0 errors and 4 glTF warnings (Two Sided Foliage written as Default Lit; an index accessor warning on SM_Object_01). The scratch-budget failures were forgiven as designed. The run then stopped gpu-busy at 100 percent with 3 planned packs pending (Lighthouse 101, Magic FX 13 2, Village Pack 124). Counts: done 1, pending 163, held 93, blocked-dependencies 2, not-unreal 5. Models are private candidates only: no visual check, no catalog approval yet. Remaining: the rest of the vault, whether the GPU gate is reading the converter's own load, partial-item resume, CinemAI project mounts, the 24 packs without a single mount, and a decision on held engine textures.
 
       Partial: existing vault scheduler now lists canonical pack IDs, durably queues individual requests, and runs queued-only with existing entitlement, GPU and resume gates. Six synthetic tests pass. Host bridge and actual runtime promotion remain.
-    updated: '2026-12-20T21:58:28Z'
-    owner: worker
-    claimed_by: 20261220T215614Z-holodeck-t089-dc71
-    claimed_at: '2026-12-20T21:56:14Z'
+
+      Holodeck #241 merged 3699f5d8. Durable per-pack queue and queued-only runner merged; all three CI checks passed. Remaining background worker bridge, partial-item resume and CinemAI mounts.
+    updated: '2026-12-20T22:27:06Z'
   - id: t-090
     milestone: m11
     title: "Material & Mesh Engineer: material baking and Quest optimization for imported assets"
