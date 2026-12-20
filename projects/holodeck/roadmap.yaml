@@ -1325,8 +1325,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: ready
-    updated: '2026-12-19T23:17:13.984Z'
+    status: claimed
+    updated: '2026-12-20T23:37:53.446Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1364,6 +1364,9 @@ tasks:
       worker/holodeck-t069-wardrobe-320edf at e93d51ef0986a64f66d3b752dc8b517e5381e941 exposes private avatar preview, four palettes or custom colors, explicit account versus browser save and creator tablet Looks controls. The existing authenticated Kind Robots avatar endpoint still owns account revisions and room presence; no model import, data migration, production mutations or deployment. Unit tests, typecheck and build passed; browser checks pending. Return ready after merge for authorized model/rig wardrobe and physical playtest.
 
       Holodeck #219 merged at 6f26814e0094de52900f3bf695b0eca0e5a76894 after bootstrap-tests, client-build including browser smoke, and GitGuardian passed at dd87007ab8a2a069dd97e8b963f8d0008fae4319. Clean merge-tree integration against #218. My avatar and the tablet wardrobe provide private preset and color edits, explicit browser saves for guests, separate authenticated account saves across browser profiles, and saved glove color in XR. Browser guest persistence, account save/reload and scope switching proved in Chromium against a disposable room service; no production writes or physical headset validation. Leave ready for authorized model/rig and wardrobe geometry work.
+    owner: worker
+    claimed_by: 20261220T233753446Z-holodeck-t069-costume-c9e2
+    claimed_at: '2026-12-20T23:37:53.446Z'
 
   - id: t-070
     milestone: m3
