@@ -1673,20 +1673,21 @@ tasks:
   - id: t-090
     milestone: m11
     title: "Material & Mesh Engineer: material baking and Quest optimization for imported assets"
-    status: claimed
+    status: review
     owner: worker
     passes: 0
     stakes: reversible
     depends_on: []
     acceptance: >-
       Imported assets keep base colour, normal, roughness, metallic and emissive maps; compatible Unreal materials are baked; large modular GLBs (Medieval Walls, Underworld kit) split into individual pieces with snapping metadata; scale, orientation, origin and pivot normalized; collision mesh and thumbnail generated; side-by-side render check against the source. Reuse the t-015 inspect step, budget classes and decimation (Quest 2 is the floor) rather than a parallel optimizer; reuse shipped LODs when in budget. Evidence on real assets from Alchemist's House and one modular kit.
-    note: >-
+    note: |-
       Lane C (Material & Mesh Engineer), m11 step 4. Coordinate with t-015 (budget-at-request plan) and t-086 (texture path); AI-generated assets join the same optimization, validation and catalog steps.
-
       Shared step (2026-12-18 PT, ASSET-PIPELINE.md): mesh weld, budget-class decimation, tear guard, validation and review render are owned by t-015 in ops/home-server/relay_mesh_blender_probe.py. Call it; add only import-specific work here (material baking, reusing in-budget pack LODs). Budget classes: prop <=10k, hero <=30k triangles.
+
+      Partial: added bounded batch preparation of delivered Unreal static props through Conductor prepare_runtime_mesh.py; validates source, current entitlement, runtime budget and provenance; private immutable review receipts, reuse and held failures. Three synthetic delivery-to-preparation tests pass. Actual Blender/host proof, material visual check, preview, modular snapping, collision and automatic worker/catalog registration remain.
     claimed_by: 20261220T223218Z-holodeck-t090-candidate-prep-f116
     claimed_at: '2026-12-20T22:32:18Z'
-    updated: '2026-12-20T22:32:18Z'
+    updated: '2026-12-20T22:34:38Z'
   - id: t-091
     milestone: m11
     title: "Character & Environment Engineer: skeletal meshes and animation clips"
