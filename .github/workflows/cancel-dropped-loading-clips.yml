@@ -1,0 +1,42 @@
+name: Cancel Dropped Loading Clips
+
+# One-time cleanup (2026-12-19 PT): cancel the PENDING loading loop clips that Silas dropped
+# when he cut the plan to two animations per game. Runs once on merge of the cancel list and
+# can be re-run by hand. Only PENDING jobs are cancelled; anything already rendering is left.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ops/cancel-dropped-loading-clips-2026-12-19.yaml"
+  workflow_dispatch:
+
+concurrency:
+  group: cancel-dropped-loading-clips
+  cancel-in-progress: false
+
+jobs:
+  cancel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: conductor
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install pyyaml
+
+      - name: Cancel pending dropped clips
+        working-directory: conductor
+        env:
+          KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+          KR_BASE_URL: https://kindrobots.org
+        run: python scripts/cancel_pending_art_jobs.py ops/cancel-dropped-loading-clips-2026-12-19.yaml --live
