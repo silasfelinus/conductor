@@ -4,7 +4,8 @@
 # 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
 # before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
 # a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
-# 2026-12-19 PT: Silas cut the plan to two loading animations per game. Kept scene: rainbow-falls. Other scenes' clips carry 'Dropped' notes.
+# 2026-12-19 PT: Silas cut the plan to two loading animations per game; 2026-12-20 PT the unstarted extra clips were
+# cancelled. 2026-12-20 PT he brought every scene back: the cancelled clips are re-queued at priority 1 (last).
 round: hopeful-hues-loading-loops-3
 project_slug: hopeful-hues
 designer: Hopeful Hues loading loops
@@ -23,13 +24,15 @@ lanes:
     text, letters, numbers, watermark, logo, blurry, photorealistic, 3d render, dark, scary
 subjects:
 - key: hopeful-hues-loading-robot-at-the-door-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every
+    loading loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the
+    additional ones last priority"). Cancelled job 84366.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: A robot at the door'
   size: 640x640
   seed: 98481
+  priority: 1
   source_image_id: 290476
   last_image_id: 290574
   duration: 2
@@ -37,32 +40,22 @@ subjects:
     stripe, its face screen blinks from sad eyes to happy crescents, the heart on its chest lights up pink and it
     throws its arms up as sparkles pop around it and the puddle below turns to rainbow. The camera does not move.
     Hopecore storybook animation.
-  jobs:
-    wan-clips: 84366
-  art:
-    wan-clips:
-      status: CANCELLED
-      art_image_id: null
 - key: hopeful-hues-loading-robot-at-the-door-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every
+    loading loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the
+    additional ones last priority"). Cancelled job 84367.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: A robot at the door'
   size: 640x640
   seed: 99481
+  priority: 1
   source_image_id: 290574
   last_image_id: 290476
   duration: 2
   prompt_prose: The rainbow stripes on the little robot drip softly down into grey from its head to its wheels,
     its arms sink to its lap, its face screen blinks back to two round sad eyes, the heart dims and the puddle below
     fades grey. The camera does not move. Hopecore storybook animation.
-  jobs:
-    wan-clips: 84367
-  art:
-    wan-clips:
-      status: CANCELLED
-      art_image_id: null
 - key: hopeful-hues-loading-rainbow-falls-a-to-b
   lane: wan-clips
   entity: loading-loop
@@ -101,42 +94,34 @@ subjects:
       status: PENDING
       art_image_id: null
 - key: hopeful-hues-loading-jewel-rainbow-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every
+    loading loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the
+    additional ones last priority"). Cancelled job 84370.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: The jewel rainbow'
   size: 640x640
   seed: 98484
+  priority: 1
   source_image_id: 290521
   last_image_id: 290576
   duration: 2
   prompt_prose: One by one the grey jewels light up in ruby, tangerine, citrine, emerald, sapphire and amethyst
     and float up into an arc, a rainbow streams out of them across the sky and the little cloud turns white and
     smiles. Palm leaves sway. The camera does not move. Hopecore storybook animation.
-  jobs:
-    wan-clips: 84370
-  art:
-    wan-clips:
-      status: CANCELLED
-      art_image_id: null
 - key: hopeful-hues-loading-jewel-rainbow-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every
+    loading loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the
+    additional ones last priority"). Cancelled job 84371.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: The jewel rainbow'
   size: 640x640
   seed: 99484
+  priority: 1
   source_image_id: 290576
   last_image_id: 290521
   duration: 2
   prompt_prose: The rainbow fades back into the arc of jewels, they dim to grey one by one and tumble softly down
     into a heap on the sand, and the little cloud greys over and starts to drizzle again. Palm leaves sway. The
     camera does not move. Hopecore storybook animation.
-  jobs:
-    wan-clips: 84371
-  art:
-    wan-clips:
-      status: CANCELLED
-      art_image_id: null
