@@ -1640,7 +1640,7 @@ tasks:
   - id: t-089
     milestone: m11
     title: "Unreal Export Engineer: one-command unattended vault conversion"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1656,7 +1656,10 @@ tasks:
       Host evidence 2026-12-18/19 PT and three fixes. Survey of six packs showed every hold was a stock engine material function; Holodeck #192 merged f87aa8ee widened the audited engine allow-list (Abandoned Hospital 0 to 43 exportable, Abandoned Lighthouse 45 to 101). Four packs then failed on a missing private delivery folder; #194 merged 3f4255f7 added a private-root preflight and forgives attempts lost to it; Silas created the folder. The next run stopped gpu-busy (99 percent) after both exportable packs failed with "Unreal scratch budget exceeded" because survey inventories kept their staged package copies. #197 merged 44799ae4 after all three checks passed: inventory reports are kept under vault-inventories and only tool-made staging is removed, completed batches use the archive tool's verified reclaim, and a full budget is a clean scratch-budget stop that costs no attempt. Silas deleted the 52 Unreal-Engine-only packs from the vault (197 folders remain). Still zero models delivered. Remaining: a host run that actually delivers models, partial-item resume inside a window, CinemAI project mounts and the 24 packs without a single mount; held engine textures (WorldGridMaterial and four others) need a decision.
 
       Host evidence 2026-12-19 UTC, Ferngrotto, Holodeck main with #197: first vault pack delivered. "Abandoned Hospital" went done with 43 of 43 convertible static meshes delivered to the private Alexandria root (3 held on engine textures); the Unreal commandlet took 20m21s with 0 errors and 4 glTF warnings (Two Sided Foliage written as Default Lit; an index accessor warning on SM_Object_01). The scratch-budget failures were forgiven as designed. The run then stopped gpu-busy at 100 percent with 3 planned packs pending (Lighthouse 101, Magic FX 13 2, Village Pack 124). Counts: done 1, pending 163, held 93, blocked-dependencies 2, not-unreal 5. Models are private candidates only: no visual check, no catalog approval yet. Remaining: the rest of the vault, whether the GPU gate is reading the converter's own load, partial-item resume, CinemAI project mounts, the 24 packs without a single mount, and a decision on held engine textures.
-    updated: '2026-12-20T05:54:09Z'
+    updated: '2026-12-20T21:56:14Z'
+    owner: worker
+    claimed_by: 20261220T215614Z-holodeck-t089-dc71
+    claimed_at: '2026-12-20T21:56:14Z'
   - id: t-090
     milestone: m11
     title: "Material & Mesh Engineer: material baking and Quest optimization for imported assets"
