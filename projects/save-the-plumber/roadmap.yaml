@@ -1490,9 +1490,9 @@ tasks:
   - id: t-084
     milestone: m6
     title: "Gen-2 8-h: The Curator's Gallery"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -1506,7 +1506,9 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '''2026-12-11T12:30:00Z'''
+    updated: '2026-12-20T11:11:36Z'
+    claimed_by: 20261220T1110Z-plumber-t084-gallery
+    claimed_at: '2026-12-20T11:11:36Z'
   - id: t-085
     milestone: m6
     title: "Gen-2 8-f: Spillway Bastion"
