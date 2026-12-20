@@ -759,7 +759,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -803,10 +803,9 @@ tasks:
       Holodeck #168 merged fa63799f5a25ab8f4983ece11e408532df06507f at 4d0e778d58db65c43cbe1ca551794a744a16b2ae after bootstrap-tests and client-build completed successfully in run 50265507934. Fixed Node 24 strip-only unsupported constructor syntax and preserved slideshow tablet pages during normal merge with main. Private flat/XR collection selection landed; individual image and mesh delivery and final toolkit acceptance remain. No physical headset testing or deployment.
 
       Holodeck worker/holodeck-t039-xr-comfort-cace9f at 8e2c5ecdcf256067bb1ec79781ca05029283038e adds viewer-facing grip-bound tablet, near-field grip handoff and stow, original rounded controller glove geometry, and tablet-only microphone status without changing voice gating. Typecheck, build, unit suite and targeted Quest 2 emulator entry/tilt/near-far handoff/stow passed. No physical headset testing or deployment. Return ready after merge for remaining toolkit scope.
-    updated: '2026-12-19T22:39:08.170Z'
-    owner: worker
-    claimed_by: 20261219T223722Z-holodeck-t039-xr-comfort-cace9f
-    claimed_at: '2026-12-19T22:37:22.487Z'
+
+      Holodeck #217 merged f558199b157b3b539c2eb74dec73941cdbf96d1f after exact 9cb914989ac8e13f46a8e48f644c675699475a44 passed bootstrap-tests, client-build and GitGuardian. Viewer-facing grip-bound tablet, near-field handoff and stow, rounded controller gloves, and tablet-only microphone state landed. Browser smoke verified the real routed Jukebox actions, synthetic voice gating and Quest 2/3 emulation. Remains ready for physical play, individual assets and remaining toolkit acceptance. No deployment or physical test.
+    updated: '2026-12-20T00:20:27.534Z'
 
   - id: t-040
     milestone: m7
