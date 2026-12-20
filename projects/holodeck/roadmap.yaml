@@ -1639,7 +1639,7 @@ tasks:
   - id: t-089
     milestone: m11
     title: "Unreal Export Engineer: one-command unattended vault conversion"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1659,7 +1659,10 @@ tasks:
       Partial: existing vault scheduler now lists canonical pack IDs, durably queues individual requests, and runs queued-only with existing entitlement, GPU and resume gates. Six synthetic tests pass. Host bridge and actual runtime promotion remain.
 
       Holodeck #241 merged 3699f5d8. Durable per-pack queue and queued-only runner merged; all three CI checks passed. Remaining background worker bridge, partial-item resume and CinemAI mounts.
-    updated: '2026-12-20T22:27:06Z'
+    updated: '2026-12-20T22:28:08Z'
+    owner: worker
+    claimed_by: 20261220T222808Z-holodeck-t089-watch-28b3
+    claimed_at: '2026-12-20T22:28:08Z'
   - id: t-090
     milestone: m11
     title: "Material & Mesh Engineer: material baking and Quest optimization for imported assets"
