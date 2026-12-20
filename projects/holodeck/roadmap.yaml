@@ -386,6 +386,8 @@ tasks:
       Scoped worker branch connects the XR Objects tablet to admin-only approved runtime mesh browsing, pinned room placement and authorized model loading; three focused tests passed. Eidoverse source inventory recorded; import staging, thumbnails and remaining transform controls are unfinished. Full CI and live Quest verification pending.
 
       Holodeck #223 merged 5b20580c. Tablet approved-runtime catalog, persistent placement, move, rotation and scale merged; bootstrap, client including browser, and security checks passed. Remaining private external candidate intake and catalog lifecycle; no live deployment.
+
+      Owner report 2026-12-20 PT: no Eidoverse or fern asset was reachable in Holodeck. Cause: #223 recorded the inventory only and the #218 Poly Haven script ran only in a worker sandbox, so no bytes reached Alexandria. Holodeck #246 (merged ee55069b) adds tools/open-assets.mjs: one host command fetches the 59 CC0 Eidoverse models and four CC0 Poly Haven props (fern included) into the private 3D assets media library as Eidoverse and Poly Haven folders, hash-checked, for single-viewer playback from the tablet Library. This is not catalogue admission: runtime copies of 10k triangles or fewer and approval for room placement remain here and in t-015. Host run and headset check are the owner's.
     updated: '2026-12-20T22:27:06Z'
   - id: t-015
     milestone: m4
