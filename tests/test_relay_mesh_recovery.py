@@ -353,8 +353,8 @@ def test_validator_rejection_fails_the_job_and_frees_the_gpu(tmp_path, monkeypat
     failures, logged = [], []
     confirmed = [False]
 
-    def fail(job, reason):
-        failures.append((job["id"], reason))
+    def fail(job, reason, detail=None):
+        failures.append((job["id"], reason, detail))
         return confirmed[0]
 
     def validate(job, **_kwargs):
@@ -374,7 +374,7 @@ def test_validator_rejection_fails_the_job_and_frees_the_gpu(tmp_path, monkeypat
     confirmed[0] = True
     runner._retry_at = 0.0
     assert runner.recover(lease) is True
-    assert failures == [(12, "surface-torn")] * 2
+    assert failures == [(12, "surface-torn", None)] * 2
     assert lease.mesh_reservation() is None and "surface-torn" in logged[-1]
     assert runner.recover(lease) is False
     other = GpuLease("other", lease.path)
@@ -409,3 +409,29 @@ def test_server_terminal_failure_releases_even_with_the_circuit_open(tmp_path, m
     assert runner.recover(lease) is True
     assert lease.mesh_reservation() is None
     assert runner.recover(lease) is False
+
+
+def test_size_refusal_reports_and_logs_what_blender_measured(tmp_path, monkeypatch):
+    from relay_mesh_validation import MeshRejected
+    lease = _reserved(tmp_path)
+    failures, logged = [], []
+    detail = {"stage": "source", "triangles": 2_345_678, "meshObjects": 1}
+
+    def fail(job, reason, detail=None):
+        failures.append((reason, detail))
+        return True
+
+    def validate(job, **_kwargs):
+        raise MeshRejected("over-budget", detail)
+
+    transport = SimpleNamespace(agent_id="relay-a", load_job=lambda _: JOB, renew=lambda _: True,
+                                fetch_reference=lambda _: b"fixture", fail=fail,
+                                released=lambda *_: False)
+    monkeypatch.setattr(recovery, "run_mesh_candidate", lambda *_a, **_k: {"status": "staged-candidate"})
+    monkeypatch.setattr(recovery, "deliver_validated_mesh", lambda *_a, **_k: pytest.fail("delivered"))
+    runner = recovery.MeshRecovery(object(), transport, tmp_path, tmp_path / "private",
+                                   validator=SimpleNamespace(validate=validate), log=logged.append)
+    assert runner.recover(lease) is True
+    assert failures == [("over-budget", detail)]
+    assert lease.mesh_reservation() is None
+    assert "source 2345678 triangles in 1 objects" in logged[-1]
