@@ -1461,7 +1461,7 @@ tasks:
   - id: t-082
     milestone: m6
     title: "Gen-2 8-1: Reservoir Assault"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1517,8 +1517,20 @@ tasks:
       pre-#7616 Tidecoat/Reservoir Empties verifier passes. Art requested in RESERVOIR-ASSAULT.yaml
       (Conductor #9108: dam walk, intake grille, pump gallery, beached machinery). Remaining:
       render review, runtime wiring, guarded install, device captures. Partial.
-    updated: '2026-12-19T20:43:26Z'
-    implementation_pr: 'silasfelinus/kind_robots#7624'
+
+      2026-12-20 PT (thread session 20261219T192500Z-t082-reservoir-thread): CLOSED. Live KR now
+      runs an image that includes kind_robots#7690 (sha-2f26c97). KR run 50563392993
+      (save-plumber-clock-spire-cabinet, batch reservoir, head 256660cb) passed every step:
+      originals 84451/290631, 84452/290632, 84453/290633, 84454/290634 drawn at 390x844,
+      768x1024 and 1440x900 (4 assets each); preflight against the deployed registry
+      (would-write x4); guarded install; installed sha256 dam walk c8517a79..., intake grille
+      7131693c..., pump gallery 6861ea64..., beached machinery 906fbb78...; installed art drawn
+      at all three sizes (4 assets each). Captures: artifact 17339664110 (plumber-reservoir-cabinet).
+      Gameplay from kind_robots#7683 (local real-input evidence, nothing committed): clear-time
+      pilot 160.4 s, connected replay for all 8 heroines 165.42 s with 0 deaths, Gear route
+      saved. Art KEEP reviews in Conductor #9121; ledger #9108. Nothing remaining.
+    updated: '2026-12-20T01:15:03Z'
+    implementation_pr: 'silasfelinus/kind_robots#7683'
   - id: t-083
     milestone: m6
     title: "Gen-2 8-2: The Pump Archives"
