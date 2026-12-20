@@ -1737,6 +1737,19 @@ tasks:
       All software scope merged on Holodeck main: #227 (sky, merge 6c979ee) and #228 (music pulse, merge 8195828), every check green (unit, room-service, browser smoke with Quest emulator). Eight shader skies, optional versioned environment.sky with background fallback, owner-only room sky command, personal preset, reduced effects and one-press off, automatic detail steps; pulse from the music player or shared media via the existing spatial graph or a listen-only captureStream analyser, Beat Breaker's estimateTempo reused, 3-flashes-a-second guard, 20% brightness cap, ambient light, hub and station trim, floor ripples, tablet and desktop controls with beat offset. Only the physical measurements remain: 72 FPS on Quest 2 with music and the heaviest sky at full strength, Quest 3 and desktop, and beat-to-visual offset under 50 ms. Emulator results are emulation only.
     updated: '2026-12-20T00:03:07Z'
 
+  - id: t-106
+    milestone: m10
+    title: "Join the launch hub, Media Room and Cube World into one walkable space"
+    status: done
+    updated: '2026-12-20T01:40:05Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-095]
+    note: >-
+      Owner direction 2026-12-19 PT: "the rooms that are available (media, hub, cube) should be connected. That means their rules take place when walking into their space, but no teleporting. Don't waste my time with closing my app because I clicked on a door that isn't available. It's not friendly. Just build it and or say it isn't available in the meantime. We want one seamless space."
+
+      Holodeck PR #222 merged at 5f2a6f8 (it carries the closed #220); #226 steadied the browser smoke's jukebox stage first, and #231 (merge 1766093) fixed room visits past five minutes ending in "Access denied", which the longer smoke exposed. The hall moved south (centre z -14.8) so its north doorway opens, with no membrane, into a Media Room wing built around the world origin, where a default room's spawn, screen, jukebox and poster wall already stand; a joined room keeps its own coordinates. Its east doorway opens into a Cube World studio running a local, unranked sixty-second practice with the flat page's rules (point at the scoreboard to start or pause; walking out pauses). Joining a room no longer hides the hall or swaps the scene, joining in the headset moves nobody, and a dropped or refused room no longer ends the VR session. data-zone (hub, media-room, cube-world) applies each room's background, ambient light and t-105 sky inside its walls. Arcade Hall, Space Couch, Tarot Room, Hub Styles and Kind Robots World say "not built yet" in their doorways and never navigate or leave VR; flat previews are a new-tab link on desktop. See holodeck docs/launch-hub.md. Not done: Cube World's Carnage, Sprint and ranked modes in the room (flat page only), and rooms whose spawn is not the default one lining up with the wing. Emulated Quest checks only; no physical headset evidence.
+
   - id: t-096
     milestone: m7
     title: "Virtual PC desktop: see and use Silas's PC desktop on a screen in the room"
