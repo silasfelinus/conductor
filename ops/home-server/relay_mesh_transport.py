@@ -6,6 +6,7 @@ import urllib.request
 from urllib.parse import urlsplit
 
 from relay_mesh_executor import MAX_REFERENCE_BYTES, mesh_payload
+from relay_mesh_validation import rejection_detail
 
 REJECTIONS = {
     "import-failed", "nonfinite-geometry", "not-static", "empty-mesh", "degenerate-triangle",
@@ -37,7 +38,7 @@ class MeshTransport:
         self.opener = opener if opener is not None else urllib.request.build_opener(NoRedirect())
 
     def _post(self, job, operation, limit, *, delivery_digest=None, stage=None, reason=None,
-              timeout=60):
+              detail=None, timeout=60):
         if delivery_digest is not None and operation == "mesh-complete":
             mesh_payload({**job, "status": "RUNNING"})
             if job.get("status") not in {"RUNNING", "DONE"}:
@@ -59,6 +60,10 @@ class MeshTransport:
             if operation != "mesh-fail" or reason not in REJECTIONS:
                 raise ValueError("Invalid mesh rejection reason")
             packet["reason"] = reason
+        if detail is not None:
+            if reason is None or rejection_detail(detail) != detail:
+                raise ValueError("Invalid mesh rejection detail")
+            packet["detail"] = detail
         body = json.dumps(packet).encode()
         req = urllib.request.Request(
             f"{self.base_url}/api/art/queue/{job['id']}/{operation}",
@@ -152,9 +157,18 @@ class MeshTransport:
             raise ValueError("Mesh completion receipt does not match attempt")
         return True
 
-    def fail(self, job, reason):
+    def fail(self, job, reason, detail=None):
         """Record a validator rejection; only the exact receipt permits release."""
-        raw, mime = self._post(job, "mesh-fail", 64 * 1024, reason=reason)
+        try:
+            raw, mime = self._post(job, "mesh-fail", 64 * 1024, reason=reason, detail=detail)
+        except ValueError as error:
+            # A server that predates the counts answers 400 to them. The
+            # refusal still has to land so the GPU goes back to the queue.
+            cause = error.__cause__
+            if (detail is None or not isinstance(cause, urllib.error.HTTPError)
+                    or cause.code != 400):
+                raise
+            raw, mime = self._post(job, "mesh-fail", 64 * 1024, reason=reason)
         if mime != "application/json":
             raise ValueError("Invalid mesh failure response type")
         result = json.loads(raw)

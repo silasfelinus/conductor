@@ -212,13 +212,19 @@ class MeshRecovery:
                         # The prompt has finished and the same bytes can never
                         # pass, so this is a terminal outcome: record it on
                         # the server, then give the GPU back to the queue.
-                        if self.transport.fail(job, rejection.reason) is not True:
+                        if self.transport.fail(job, rejection.reason,
+                                               detail=rejection.detail) is not True:
                             raise MeshReconciliationRequired("Mesh failure not confirmed") from rejection
                         lease.clear_mesh_reservation(attempt, reconciled=True)
                         self.staged = None
                         self.delivered = None
+                        measured = ""
+                        if rejection.detail is not None:
+                            measured = (f", {rejection.detail['stage']} "
+                                        f"{rejection.detail['triangles']} triangles in "
+                                        f"{rejection.detail['meshObjects']} objects")
                         self._log(f"mesh job {job_id}: failed, Blender rejected the mesh "
-                                  f"({rejection.reason}); GPU reservation released")
+                                  f"({rejection.reason}{measured}); GPU reservation released")
                         return True
                     if self.transport.renew(job) is not True:
                         raise MeshReconciliationRequired("Mesh lease lost after validation")

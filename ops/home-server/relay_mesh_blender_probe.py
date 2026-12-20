@@ -15,9 +15,12 @@ MAX_SOURCE_TRIANGLES = 2_000_000
 class Reject(ValueError):
     """The geometry itself is unacceptable; the same bytes always fail."""
 
-    def __init__(self, reason):
+    def __init__(self, reason, detail=None):
         super().__init__(reason)
         self.reason = reason
+        # Only a size refusal carries what was measured, so the operator can
+        # tell a too-big model from one that would not simplify far enough.
+        self.detail = detail
 
 
 def import_mesh(model):
@@ -27,7 +30,7 @@ def import_mesh(model):
         raise Reject("import-failed")
 
 
-def geometry_metrics(limit):
+def geometry_metrics(limit, stage="source"):
     triangles = 0
     objects = []
     for obj in bpy.context.scene.objects:
@@ -47,8 +50,9 @@ def geometry_metrics(limit):
         if not mesh.loop_triangles or any(not math.isfinite(tri.area) or tri.area <= 0 for tri in mesh.loop_triangles):
             raise Reject("degenerate-triangle")
         triangles += len(mesh.loop_triangles)
-        if len(objects) > 128 or triangles > limit:
-            raise Reject("over-budget")
+    if len(objects) > 128 or triangles > limit:
+        raise Reject("over-budget", {"stage": stage, "triangles": triangles,
+                                     "meshObjects": len(objects)})
     if not objects or not triangles:
         raise Reject("missing-geometry")
     return objects, triangles
@@ -105,13 +109,13 @@ def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limi
         obj.data.shade_smooth()
     if open_edge_fraction(objects, distance) > max(source_open * 1.5, 0.02):
         raise Reject("surface-torn")
-    geometry_metrics(limit)
+    geometry_metrics(limit, "simplified")
     if bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB",
                                  export_materials="NONE", export_animations=False) != {"FINISHED"}:
         raise Reject("export-failed")
     # Validate the actual exported bytes by importing them into a clean scene.
     import_mesh(output)
-    return geometry_metrics(limit)
+    return geometry_metrics(limit, "simplified")
 
 
 def main():
@@ -134,12 +138,16 @@ def main():
         method = "none"
         if source_triangles > limit:
             if optimized is None:
-                raise Reject("over-budget")
+                raise Reject("over-budget", {"stage": "source", "triangles": source_triangles,
+                                             "meshObjects": len(objects)})
             objects, triangles = simplify(objects, source_triangles, optimized, target=target, limit=limit)
             method = "blender-decimate-collapse"
     except Reject as rejection:
         # Name the reason for the relay, then still exit nonzero.
-        report.write_text(json.dumps({"schemaVersion": 1, "rejected": rejection.reason}), encoding="utf-8")
+        verdict = {"schemaVersion": 1, "rejected": rejection.reason}
+        if rejection.detail is not None:
+            verdict["detail"] = rejection.detail
+        report.write_text(json.dumps(verdict), encoding="utf-8")
         raise
     report.write_text(json.dumps({"schemaVersion": 1, "blenderVersion": ".".join(map(str, bpy.app.version)),
                                   "meshObjects": len(objects), "triangles": triangles,
