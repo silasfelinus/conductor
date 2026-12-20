@@ -1836,7 +1836,7 @@ tasks:
       Lidarr: Silas will add Lidarr to Unraid himself; it is not a task here. Once it fills a music folder, that folder plugs into the existing media-provision --folder option (Holodeck #199) with no new build, and owned files are what the room-wide music player and the t-105 music pulse can use.
 
       Context, not decisions. The Web Playback SDK needs Premium and browser DRM (EME/Widevine); whether the Quest browser supports it is the main open question, checked first. The SDK plays inside Spotify's own frame, so its audio cannot enter the room's audio graph, and Spotify's developer policy restricts syncing its recordings to visual media and no longer offers audio-analysis data to new apps; so the t-105 pulse does not react to Spotify by default (the sky keeps its calm drift), and any Spotify-driven effect waits on the current policy wording and Silas's choice. No downloading, caching or recording of Spotify audio.
-- id: t-109
+  - id: t-109
     milestone: m7
     title: "Fix media browser latency: indexed navigation and cached image previews"
     status: ready
