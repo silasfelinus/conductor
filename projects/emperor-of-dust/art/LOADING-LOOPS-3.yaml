@@ -4,7 +4,8 @@
 # 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
 # before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
 # a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
-# 2026-12-19 PT: Silas cut the plan to two loading animations per game. Kept scene: fortress-night. Other scenes' clips carry 'Dropped' notes.
+# 2026-12-19 PT: Silas cut the plan to two loading animations per game; 2026-12-20 PT the unstarted extra clips were
+# cancelled. 2026-12-20 PT he brought every scene back: the cancelled clips are re-queued at priority 1 (last).
 round: emperor-of-dust-loading-loops-3
 project_slug: emperor-of-dust
 designer: Emperor of Dust loading loops
@@ -23,45 +24,37 @@ lanes:
     watermark, logo, blurry, human face on animal characters, modern weapons, photorealistic, 3d render, gore
 subjects:
 - key: emperor-of-dust-loading-komodo-briefing-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every
+    loading loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the
+    additional ones last priority"). Cancelled job 84354.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: Young Komodo''s briefing'
   size: 640x640
   seed: 98351
+  priority: 1
   source_image_id: 290470
   last_image_id: 290568
   duration: 2
   prompt_prose: Young Komodo flips the leather ledger open, slides out three folded paper reports and fans them
     in his claw like a winning hand of cards, his deadpan face cracking into a sly grin and one eye ridge lifting.
     Dust drifts through the window light. The camera does not move. Western comic painting animation.
-  jobs:
-    wan-clips: 84354
-  art:
-    wan-clips:
-      status: CANCELLED
-      art_image_id: null
 - key: emperor-of-dust-loading-komodo-briefing-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every
+    loading loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the
+    additional ones last priority"). Cancelled job 84355.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: Young Komodo''s briefing'
   size: 640x640
   seed: 99351
+  priority: 1
   source_image_id: 290568
   last_image_id: 290470
   duration: 2
   prompt_prose: Young Komodo squares the three folded reports into a neat stack, tucks them back into the ledger,
     snaps it shut and slides it under his arm, his grin settling back into a dry deadpan look. Dust drifts through
     the window light. The camera does not move. Western comic painting animation.
-  jobs:
-    wan-clips: 84355
-  art:
-    wan-clips:
-      status: CANCELLED
-      art_image_id: null
 - key: emperor-of-dust-loading-fortress-night-a-to-b
   lane: wan-clips
   entity: loading-loop
@@ -99,42 +92,34 @@ subjects:
       status: PENDING
       art_image_id: null
 - key: emperor-of-dust-loading-dust-hourglass-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every
+    loading loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the
+    additional ones last priority"). Cancelled job 84358.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: The hourglass of dust'
   size: 640x640
   seed: 98353
+  priority: 1
   source_image_id: 290472
   last_image_id: 290570
   duration: 2
   prompt_prose: Red-ochre dust pours in a thin stream through the waist of the brass hourglass and, as it lands,
     it swirls and packs itself into a tiny walled tower on a mesa with little roads running from its gate. Lamplight
     glints on the glass. The camera does not move. Western comic painting animation.
-  jobs:
-    wan-clips: 84358
-  art:
-    wan-clips:
-      status: CANCELLED
-      art_image_id: null
 - key: emperor-of-dust-loading-dust-hourglass-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every
+    loading loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the
+    additional ones last priority"). Cancelled job 84359.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: The hourglass of dust'
   size: 640x640
   seed: 99353
+  priority: 1
   source_image_id: 290570
   last_image_id: 290472
   duration: 2
   prompt_prose: The tiny dust tower and mesa crumble into loose red-ochre powder, which streams upward through the
     waist of the brass hourglass and fills the upper bulb again until the lower bulb is empty. Lamplight glints
     on the glass. The camera does not move. Western comic painting animation.
-  jobs:
-    wan-clips: 84359
-  art:
-    wan-clips:
-      status: CANCELLED
-      art_image_id: null

@@ -4,7 +4,8 @@
 # 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
 # before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
 # a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
-# 2026-12-19 PT: Silas cut the plan to two loading animations per game. Kept scene: pumpbug-wakes. Other scenes' clips carry 'Dropped' notes.
+# 2026-12-19 PT: Silas cut the plan to two loading animations per game; 2026-12-20 PT the unstarted extra clips were
+# cancelled. 2026-12-20 PT he brought every scene back: the cancelled clips are re-queued at priority 1 (last).
 round: save-the-plumber-loading-loops-3
 project_slug: save-the-plumber
 designer: Save the Plumber loading loops
@@ -61,53 +62,47 @@ subjects:
       status: PENDING
       art_image_id: null
 - key: save-the-plumber-loading-downstream-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every
+    loading loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the
+    additional ones last priority"). Cancelled job 84404.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: Downstream'
   size: 640x640
   seed: 98412
+  priority: 1
   source_image_id: 290519
   last_image_id: 290593
   duration: 2
   prompt_prose: The rising ribbons of water slow, hang for a moment and then tumble back down over the fountain's
     tiers into the basin; the clouds part, warm apricot sunlight sweeps across the courtyard and the drooping bluebells
     lift and open. The camera does not move. Painted storybook cartoon animation.
-  jobs:
-    wan-clips: 84404
-  art:
-    wan-clips:
-      status: CANCELLED
-      art_image_id: null
 - key: save-the-plumber-loading-downstream-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every
+    loading loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the
+    additional ones last priority"). Cancelled job 84405.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: Downstream'
   size: 640x640
   seed: 99412
+  priority: 1
   source_image_id: 290593
   last_image_id: 290519
   duration: 2
   prompt_prose: The falling water slows, hangs for a moment and then lifts back up off the tiers in glittering ribbons
     rising into the sky; grey clouds close over the sun, the courtyard cools to blue and the bluebells droop shut.
     The camera does not move. Painted storybook cartoon animation.
-  jobs:
-    wan-clips: 84405
-  art:
-    wan-clips:
-      status: CANCELLED
-      art_image_id: null
 - key: save-the-plumber-loading-bottled-storm-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every
+    loading loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the
+    additional ones last priority"). Cancelled job 84406.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: Bottled Storm'
   size: 640x640
   seed: 98413
+  priority: 1
   source_image_id: 290520
   last_image_id: 290594
   duration: 2
@@ -115,29 +110,19 @@ subjects:
     and puffs up into a fluffy thundercloud over the workbench, sprinkling rain and crackling with little lightning
     sparks while loose papers flutter. The lamp glow flickers. The camera does not move. Painted storybook cartoon
     animation.
-  jobs:
-    wan-clips: 84406
-  art:
-    wan-clips:
-      status: CANCELLED
-      art_image_id: null
 - key: save-the-plumber-loading-bottled-storm-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every
+    loading loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the
+    additional ones last priority"). Cancelled job 84407.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: Bottled Storm'
   size: 640x640
   seed: 99413
+  priority: 1
   source_image_id: 290594
   last_image_id: 290520
   duration: 2
   prompt_prose: The fluffy thundercloud shrinks and swirls back down into the bottle's neck, the last spark of lightning
     ducks inside, the hovering cork drops back into place with a pop and the papers settle. The lamp glow flickers.
     The camera does not move. Painted storybook cartoon animation.
-  jobs:
-    wan-clips: 84407
-  art:
-    wan-clips:
-      status: CANCELLED
-      art_image_id: null
