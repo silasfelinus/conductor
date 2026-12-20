@@ -35,3 +35,22 @@ Owner requested dedicated conversation mode, character/voice selectors,
 presets and local ComfyUI voice generation including reusable character
 voice resources and optional actual audio LoRA. Reopened tasks t-024–t-030.
 Target <3 s to first spoken response; not measured or guaranteed.
+
+## In-Holodeck walkthrough, 2026-12-19 PT
+
+Owner asked for a guided way to try the built features from inside the
+Holodeck, with each answer recorded as it is given. Holodeck #238 and
+Kind Robots #7712 add an owner-only Walkthrough on the creator tablet and the
+flat page: 26 steps covering the sisters and their wardrobe, the shared media
+library, the PC screen, Serendipity's page following the step, a typed and
+spoken reply, turn timing, conversation mode, both voices, lip sync and mouth
+art, the Media panel, video, and the Operations tiles (God Button preview
+only). See the Holodeck repository's docs/serendipity-walkthrough.md.
+
+Reading results: `GET /api/holodeck/walkthrough/report` with an admin
+credential, or the issue labelled `project:serendipity` that the owner files
+from the walkthrough's Results page. Treat a Problem row as a reported defect.
+A Works row confirms that one step; it does not replace the physical checks
+above. Not in the walkthrough: the PowerShell speech benchmark, lip-sync timing
+receipts, the Windows microphone app and the dedicated-conversation handoff.
+Untested on a headset, a live database and the real host as of this note.
