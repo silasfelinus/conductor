@@ -263,7 +263,7 @@ tasks:
     milestone: m3
     title: "Build character-linked conversational avatars"
     status: ready
-    updated: '2026-12-17T20:35:46Z'
+    updated: '2026-12-20T02:05:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -314,6 +314,8 @@ tasks:
       Holodeck worker/holodeck-t010-character-labels-f8c63a92 at b63b25435d019bcc1e17fd2ceaf5c9e9f2fbc2f4 resolves selected NPC name through authorized Kind Robots by-ID API using current room-derived character identity and revision; active/general only, no biography or voice data, late replies discarded on selection/revision/session change. Six-file scoped compare verified, added synthetic HTTP authorization/revocation tests; CI pending. Partial t-010. Actual rigs, asset catalog and addressed conversation remain; no production mutation or deployment.
 
       PR #148 merged ead30c0f9247f3cbb09c9473369527e043b372d3 at 46b5ba2bf8618016a25c72f0061de2b2ca6f38ff. All three checks passed, workflow 50150060523. Authorized character labels on desktop and native tablet landed. Partial t-010: actual rigs, asset delivery and addressed conversation remain. No production mutation or deployment.
+
+      Silas 2026-12-19 PT asked to start testing the sisters in Holodeck now, even as defaults, dressed through the avatar maker. kind_robots #7706 merged 79df27e (HolodeckCompanionAvatar, additive migration 20261220020000_holodeck_companion_avatar; GET/PUT /api/holodeck/companion-avatars, owner-only saves, Sabrina listed only for mature-allowed accounts) and holodeck #230 merged 246f3fd (room-service POST /account/companions, both sisters stand by the hub spawn in their saved looks on a placeholder procedural body with name cards; signed out, Serendipity default only). Partial t-010: real rigs (t-082), speech, gaze and turn-taking integration remain. No headset evidence.
 
   - id: t-011
     milestone: m3
@@ -1502,7 +1504,7 @@ tasks:
     milestone: m3
     title: "Build independent flat procedural avatar editor and preview"
     status: ready
-    updated: '2026-12-18T06:35:28Z'
+    updated: '2026-12-20T02:05:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1518,6 +1520,8 @@ tasks:
       real approved wardrobe and body assets and cross-style preferences;
       t-070 retains native immersive mirror, website parity, asset fit,
       cross-device live evidence and full original acceptance.
+
+      holodeck #230 (246f3fd) adds You / Serendipity / Sabrina tabs to the flat avatar maker and a Who button on the VR tablet; the owner dresses each sister from her own presets and the four colors, saved through kind_robots #7706. Unsaved previews never reach the room. Synthetic tests only; physical headset unverified.
 
   - id: t-082
     milestone: m4
