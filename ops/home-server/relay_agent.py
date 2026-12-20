@@ -1963,7 +1963,7 @@ def main():
             from relay_mesh_recovery import build_mesh_recovery
             mesh_recovery = build_mesh_recovery(
                 base_url=KR_BASE_URL, token=KR_RELAY_TOKEN,
-                agent_id=AGENT_ID, comfy_url=COMFY_URL,
+                agent_id=AGENT_ID, comfy_url=COMFY_URL, log=log,
             )
             log("mesh recovery enabled; fresh admission " +
                 ("enabled" if getattr(mesh_recovery, "admission_enabled", False) else "disabled"))
