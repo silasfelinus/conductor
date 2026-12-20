@@ -34,7 +34,12 @@ _ALLOWED = re.compile(r"[^A-Za-z0-9_.:/#@+=-]")
 # Fields of a ledger subject / lane that decide what renders. Curation fields added after a
 # render (art, review, rejected, notes ...) are deliberately excluded so the key never drifts.
 _SUBJECT_RENDER_PREFIXES = ("prompt", "negative", "source_", "last_image", "reference_", "mask_")
-_SUBJECT_RENDER_FIELDS = ("size", "seed", "denoise", "loras", "duration", "loop", "entity_art", "inpaint_encoding")
+# `render_nonce` lets a ledger cell whose job was cancelled ask for a fresh render: without it the
+# cell keeps its old key, and reconcile_unrecorded_art.py writes the cancelled job id straight back
+# (loading loops, 2026-12-20 PT: 68 re-queued clips came back CANCELLED that way). Unset, it is skipped.
+_SUBJECT_RENDER_FIELDS = (
+    "size", "seed", "denoise", "loras", "duration", "loop", "entity_art", "inpaint_encoding", "render_nonce",
+)
 _LANE_RENDER_FIELDS = (
     "engine", "checkpoint", "inpaint_encoding", "prompt", "prefix", "suffix", "steps", "cfg", "sampler", "guidance",
     "denoise", "loras", "seed", "fps", "output_format",
