@@ -1717,7 +1717,7 @@ tasks:
   - id: t-105
     milestone: m7
     title: "Dynamic skies and music pulse effects timed to the room's music or sound"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1728,10 +1728,9 @@ tasks:
       Context, not decisions. Today the client draws a flat clear colour from the room's environment.background, and the music player is an HTML audio element whose single Web Audio graph lives in the client's spatial room audio module, so an analyser can tap that graph. The Director's sky palette commands (t-020) should drive this sky contract rather than add a second one. t-092 lists Procedural Sky and Psychedelic Subspace from the Unreal vault as evaluate-and-recreate candidates; this task is where a native recreation would land, as visual reference only, with no Unreal code or pack assets copied. The Looks colour grades (t-039) stay a separate personal filter. Room-joining work started the same day (hub, media and cube rooms as one walk-through space) touches the same room backdrop, so coordinate rather than collide. Open questions for Silas, none blocking: which presets come first, whether cinema sound should drive pulses by default or only when asked (a pulsing sky can distract from a film), and whether live voices should ever drive it (default no; nothing is recorded either way).
 
       Part 1 (sky) on Holodeck branch worker/holodeck-t105-sky-c4e1, awaiting CI and merge: eight shader skies (day, sunset, starfield with moons, aurora, kaleidoscope, plasma, tunnel, fractal bloom) drawn into a stepped equirect texture on a camera-following dome with no post-process; optional versioned environment.sky with background fallback; owner-only room-service sky command; personal preset, reduced effects and one-press off on desktop and tablet; automatic detail steps. Verified here: npm test 431 pass incl. new sky tests, shader compiled and rendered in Mesa llvmpipe. Not verified here: room-service integration and browser smoke (CI), any physical headset. Part 2 (music pulse) follows; task returns to ready between them.
-    owner: worker
-    claimed_by: 2026-12-19T232800Z-holodeck-t-105-sky-pulse-c4e1
-    claimed_at: '2026-12-19T23:16:16Z'
-    updated: '2026-12-19T23:34:30Z'
+
+      All software scope merged on Holodeck main: #227 (sky, merge 6c979ee) and #228 (music pulse, merge 8195828), every check green (unit, room-service, browser smoke with Quest emulator). Eight shader skies, optional versioned environment.sky with background fallback, owner-only room sky command, personal preset, reduced effects and one-press off, automatic detail steps; pulse from the music player or shared media via the existing spatial graph or a listen-only captureStream analyser, Beat Breaker's estimateTempo reused, 3-flashes-a-second guard, 20% brightness cap, ambient light, hub and station trim, floor ripples, tablet and desktop controls with beat offset. Only the physical measurements remain: 72 FPS on Quest 2 with music and the heaviest sky at full strength, Quest 3 and desktop, and beat-to-visual offset under 50 ms. Emulator results are emulation only.
+    updated: '2026-12-20T00:03:07Z'
 
   - id: t-096
     milestone: m7
