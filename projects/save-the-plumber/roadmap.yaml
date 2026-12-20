@@ -1534,7 +1534,7 @@ tasks:
   - id: t-083
     milestone: m6
     title: "Gen-2 8-2: The Pump Archives"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1593,11 +1593,19 @@ tasks:
       kindrobots.org or Actions artifact storage), the KR deploy of sha-d732c35 or newer, then
       a workflow_dispatch of the cabinet workflow with batch pump-archives on main to install
       and capture the installed art, then close. Partial; back to ready.
-    updated: '2026-12-19T20:25:25Z'
+
+      2026-12-20 closed: gameplay kind_robots#7687 (power gates for all seven powers, three
+      framed exhibits, Thermos Gear, broken-booth Test; real-input clear 52.8 s and full visit
+      89 s, 0 deaths). Art: four renders reviewed KEEP (Conductor #9137), wired in
+      kind_robots#7689, keying kind_robots#7705, booth visible kind_robots#7707. Installed by
+      cabinet run 50563791908 (installed media equal to the reviewed originals) and re-
+      captured at 390x844, 768x1024 and 1440x900 on bc0799f2 in run 50564643843. Live site
+      needs a KR deploy of sha-bc0799f or newer for the booth and keying fixes.
+    updated: '2026-12-20T01:26:26Z'
     owner: worker
     claimed_by: null
     claimed_at: null
-    implementation_pr: 'silasfelinus/kind_robots#7689'
+    implementation_pr: 'silasfelinus/kind_robots#7707'
   - id: t-084
     milestone: m6
     title: "Gen-2 8-h: The Curator's Gallery"
