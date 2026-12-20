@@ -374,7 +374,7 @@ tasks:
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-013]
@@ -385,7 +385,9 @@ tasks:
       Scoped worker branch connects the XR Objects tablet to admin-only approved runtime mesh browsing, pinned room placement and authorized model loading; three focused tests passed. Eidoverse source inventory recorded; import staging, thumbnails and remaining transform controls are unfinished. Full CI and live Quest verification pending.
 
       Holodeck #223 merged 5b20580c. Tablet approved-runtime catalog, persistent placement, move, rotation and scale merged; bootstrap, client including browser, and security checks passed. Remaining private external candidate intake and catalog lifecycle; no live deployment.
-    updated: '2026-12-20T23:44:21Z'
+
+      Partial cross-repo scope: Kind Robots private import receipts, review preview/approval panel, catalog registration using existing ArtJob, admin-only runtime serving; Holodeck forwards actor bearer, lists approved imported assets and permits private imports in owner-only rooms. Two focused receipt tests and five adapter/tablet tests passed; room-service integration fixture added, CI and visual verification pending. No deployment or host environment changes. Catalog window pagination, automatic prepare/ledger handoff and external CC0 intake remain.
+    updated: '2026-12-20T23:52:16Z'
     owner: worker
     claimed_by: 20261220T234421Z-holodeck-t014-import-catalog-67ea
     claimed_at: '2026-12-20T23:44:21Z'
@@ -1527,8 +1529,8 @@ tasks:
   - id: t-081
     milestone: m3
     title: "Build independent flat procedural avatar editor and preview"
-    status: ready
-    updated: '2026-12-20T02:05:00Z'
+    status: claimed
+    updated: '2026-12-20T23:51:49.426Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1546,6 +1548,9 @@ tasks:
       cross-device live evidence and full original acceptance.
 
       holodeck #230 (246f3fd) adds You / Serendipity / Sabrina tabs to the flat avatar maker and a Who button on the VR tablet; the owner dresses each sister from her own presets and the four colors, saved through kind_robots #7706. Unsaved previews never reach the room. Synthetic tests only; physical headset unverified.
+    owner: worker
+    claimed_by: 20261220T2347Z-holodeck-t081-fullbody-3c52756c
+    claimed_at: '2026-12-20T23:51:49.426Z'
 
   - id: t-082
     milestone: m4
@@ -1651,7 +1656,7 @@ tasks:
   - id: t-089
     milestone: m11
     title: "Unreal Export Engineer: one-command unattended vault conversion"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1673,10 +1678,9 @@ tasks:
       Holodeck #241 merged 3699f5d8. Durable per-pack queue and queued-only runner merged; all three CI checks passed. Remaining background worker bridge, partial-item resume and CinemAI mounts.
 
       Partial: watch mode continuously drains the existing selected queue under PM2, idles, recovers from GPU or private root unavailability, serializes manual and automatic converters and checkpoints completed windows before retry. Ten synthetic tests pass. Remaining private catalog registration, authenticated tablet bridge and live host run.
-    updated: '2026-12-20T22:30:45Z'
-    owner: worker
-    claimed_by: 20261220T222808Z-holodeck-t089-watch-28b3
-    claimed_at: '2026-12-20T22:28:08Z'
+
+      #242 all three checks green; squash commit 83894ea8 verified in main history and exact worker blob matches branch. PR metadata still reports open / merge in progress despite actual squash on main. Automatic watch worker and per-window checkpointing land; remaining host integration and per-item resume.
+    updated: '2026-12-20T23:52:16Z'
   - id: t-090
     milestone: m11
     title: "Material & Mesh Engineer: material baking and Quest optimization for imported assets"
