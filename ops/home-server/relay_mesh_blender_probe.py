@@ -12,11 +12,19 @@ TARGET_TRIANGLES = 90_000
 MAX_SOURCE_TRIANGLES = 2_000_000
 
 
+class Reject(ValueError):
+    """The geometry itself is unacceptable; the same bytes always fail."""
+
+    def __init__(self, reason):
+        super().__init__(reason)
+        self.reason = reason
+
+
 def import_mesh(model):
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
     if bpy.ops.import_scene.gltf(filepath=str(model)) != {"FINISHED"}:
-        raise ValueError("GLB import failed")
+        raise Reject("import-failed")
 
 
 def geometry_metrics(limit):
@@ -24,25 +32,25 @@ def geometry_metrics(limit):
     objects = []
     for obj in bpy.context.scene.objects:
         if not all(math.isfinite(value) for row in obj.matrix_world for value in row):
-            raise ValueError("Nonfinite transform")
+            raise Reject("nonfinite-geometry")
         if obj.type == "EMPTY":
             continue
         if obj.type != "MESH" or obj.modifiers or obj.data.shape_keys:
-            raise ValueError("Expected static geometry")
+            raise Reject("not-static")
         objects.append(obj)
         mesh = obj.data
         if not mesh.vertices or not mesh.polygons:
-            raise ValueError("Empty mesh")
+            raise Reject("empty-mesh")
         if not all(math.isfinite(value) for vertex in mesh.vertices for value in obj.matrix_world @ vertex.co):
-            raise ValueError("Nonfinite vertex")
+            raise Reject("nonfinite-geometry")
         mesh.calc_loop_triangles()
         if not mesh.loop_triangles or any(not math.isfinite(tri.area) or tri.area <= 0 for tri in mesh.loop_triangles):
-            raise ValueError("Degenerate triangle")
+            raise Reject("degenerate-triangle")
         triangles += len(mesh.loop_triangles)
         if len(objects) > 128 or triangles > limit:
-            raise ValueError("Pilot geometry budget exceeded")
+            raise Reject("over-budget")
     if not objects or not triangles:
-        raise ValueError("Missing geometry")
+        raise Reject("missing-geometry")
     return objects, triangles
 
 
@@ -93,14 +101,14 @@ def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limi
         modifier.ratio = ratio
         modifier.use_collapse_triangulate = True
         if bpy.ops.object.modifier_apply(modifier=modifier.name) != {"FINISHED"}:
-            raise ValueError("Mesh simplification failed")
+            raise Reject("simplify-failed")
         obj.data.shade_smooth()
     if open_edge_fraction(objects, distance) > max(source_open * 1.5, 0.02):
-        raise ValueError("Mesh simplification tore the surface")
+        raise Reject("surface-torn")
     geometry_metrics(limit)
     if bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB",
                                  export_materials="NONE", export_animations=False) != {"FINISHED"}:
-        raise ValueError("Optimized GLB export failed")
+        raise Reject("export-failed")
     # Validate the actual exported bytes by importing them into a clean scene.
     import_mesh(output)
     return geometry_metrics(limit)
@@ -117,17 +125,22 @@ def main():
     if not 1000 <= limit <= MAX_TRIANGLES:
         raise ValueError("Runtime triangle budget outside limits")
     target = min(TARGET_TRIANGLES, int(limit * 0.9))
-    import_mesh(model)
-    objects, source_triangles = geometry_metrics(
-        MAX_SOURCE_TRIANGLES if optimized is not None else limit
-    )
-    triangles = source_triangles
-    method = "none"
-    if source_triangles > limit:
-        if optimized is None:
-            raise ValueError("Pilot geometry budget exceeded")
-        objects, triangles = simplify(objects, source_triangles, optimized, target=target, limit=limit)
-        method = "blender-decimate-collapse"
+    try:
+        import_mesh(model)
+        objects, source_triangles = geometry_metrics(
+            MAX_SOURCE_TRIANGLES if optimized is not None else limit
+        )
+        triangles = source_triangles
+        method = "none"
+        if source_triangles > limit:
+            if optimized is None:
+                raise Reject("over-budget")
+            objects, triangles = simplify(objects, source_triangles, optimized, target=target, limit=limit)
+            method = "blender-decimate-collapse"
+    except Reject as rejection:
+        # Name the reason for the relay, then still exit nonzero.
+        report.write_text(json.dumps({"schemaVersion": 1, "rejected": rejection.reason}), encoding="utf-8")
+        raise
     report.write_text(json.dumps({"schemaVersion": 1, "blenderVersion": ".".join(map(str, bpy.app.version)),
                                   "meshObjects": len(objects), "triangles": triangles,
                                   "sourceTriangles": source_triangles, "optimization": method}), encoding="utf-8")
