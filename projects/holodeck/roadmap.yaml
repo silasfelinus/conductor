@@ -1856,15 +1856,17 @@ tasks:
   - id: t-109
     milestone: m7
     title: "Fix media browser latency: indexed navigation and cached image previews"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: holodeck-t109-20261220-2349-7af3
     claimed_at: '2026-12-20T23:49:33.854Z'
-    updated: '2026-12-20T23:49:33.854Z'
+    updated: '2026-12-20T23:50:32.384Z'
     passes: 0
     stakes: reversible
     depends_on: []
     acceptance: >-
       Instrument the actual folder-click-to-first-rows and photo-click-to-first-pixels path, separating authorization, index access, share IO, thumbnail queue, grant creation and image transfer; report cold/warm p50/p95 in milliseconds and bytes transferred, not just a spinner. On a provisioned library, target warm first page within 300 ms and cached screen preview within 500 ms on LAN (measure Ferngrotto/Alexandria and desktop/Quest; do not claim targets met from fixtures alone). Render the first folder and item pages concurrently and progressively, fetch subsequent pages on demand or in bounded background work, preserve ordering, correct slideshow navigation and revision consistency, cancel stale navigation, and reuse recent folder metadata in the current authorized session. Use the existing persistent signed index and folder-keyed lookup for warm browsing; no recursive filesystem traversal or whole-library filter per ordinary folder page. Crawl incrementally in bounded background work, preserve stale-while-refresh and prior good index, skip unchanged work where safe, and avoid probing irrelevant file types. Generate small server-side thumbnails and screen-sized previews with bounded concurrency, cache them on Ferngrotto outside library roots by stable source fingerprint and variant; do not pull full originals to make thumbnails in the headset. Prioritize clicked images over speculative previews, warm neighboring images only within a bounded budget, allow explicit original-resolution viewing, and invalidate on source change or authorization loss. Retain existing opaque IDs, containment, role and owner-only private root policy, guest browse but no playback, live authorization for byte delivery and revocation semantics; no new public exposure. Use synthetic slow-share and large-folder tests covering request counts, first-page behavior, cancellation, cache hits, invalidation and cross-user denial. No production deployment or configuration change without authorization.
-    note: >-
+    note: |-
       Owner reported 5–10 second folder opens and 20–30 second photo opens on 2026-12-20 PT. Source inspection verifies mediaBrowser.ts openFolder serially drains all folder pages then all item pages before render, often up to 600 entries or 4000 films; thumbnail downloads original file ranges and resizes in browser, and wall art requests can repeat. packages/media-catalog/index.ts scans the whole snapshot array for each folder page despite a persistent index, checks root paths per browse and calls identity twice per request; kr-adapter identifies via a remote /api/users/me call. These are plausible compounded delays; profile live transport to establish actual contributions. Keep this defect separate from existing t-029 public access PR #221, coordinate and rebase instead of weakening ACLs or duplicating media infrastructure. Targets are engineering proposals, not measurements.
+
+      Folder navigation slice: concurrent first pages, cancellable bounded background paging, revision checks, snapshot-local indexed folder lookups; 24 targeted catalog tests pass locally. Remaining image variants and live measurements. Implementation branch worker/holodeck-t109-folder-7af3.
