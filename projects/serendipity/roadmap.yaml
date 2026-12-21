@@ -1296,7 +1296,7 @@ tasks:
 - id: t-059
   milestone: m17
   title: Review and submit Serendipity project and task proposals
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1310,11 +1310,11 @@ tasks:
     writes. AI work orders keep the existing attributed AGENT Todo path. A pitch never
     implies that a project was created, a person assigned, or any message sent. Test
     invalid inputs, role loss, retries, and the Serendipity entry point.
-  owner: worker
-  claimed_by: 2026-12-21T220614Z-serendipity-t059-66ea
-  claimed_at: '2026-12-21T22:14:04.174Z'
-  updated: '2026-12-21T22:14:52.985Z'
-  note: 'Kind Robots worker/serendipity-t059-project-proposals-66ea at cdee0a43df5cd2e541086c35e41ca31c2e8cef09 implements an explicitly confirmed public Conductor pitch preview and retry-safe receipt, with private draft copy and existing AGENT Todos unchanged. Six behavior tests and a 390px touch Chromium form/store fixture passed with mocked identity/transport and zero production requests. Actual admin-to-live GitHub write, independent agent intake/assignment, and physical testing are not claimed.'
+  updated: '2026-12-21T22:21:28.225Z'
+  note: |-
+    Kind Robots worker/serendipity-t059-project-proposals-66ea at cdee0a43df5cd2e541086c35e41ca31c2e8cef09 implements an explicitly confirmed public Conductor pitch preview and retry-safe receipt, with private draft copy and existing AGENT Todos unchanged. Six behavior tests and a 390px touch Chromium form/store fixture passed with mocked identity/transport and zero production requests. Actual admin-to-live GitHub write, independent agent intake/assignment, and physical testing are not claimed.
+
+    Kind Robots #7750 merged 67070597b5f07816ff9fb04f692a5033991f11d5 at exact head d1129c0625fd43035f45f1df3f8dbc6a1ef4a76a after all required CI, formatting and GitGuardian checks passed. Scoped project/task proposal form and retry-safe confirmed receipt, not project creation or assignment, now in main. Six contract behavior tests passed; isolated signed-in/role-revoked H3 transport simulation and 390px Chromium touch fixture passed with no live writes. Keep ready for deployment verification and first individually authorized live pitch and projection round trip; do not publish a test pitch without that approval.
 - id: t-060
   milestone: m17
   title: Give Serendipity inspectable account-and-persona-scoped work memory
