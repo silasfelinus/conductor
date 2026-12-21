@@ -496,6 +496,36 @@ def start_heartbeat_thread():
     return thread
 
 
+MESH_SETUP_RETRY_SECONDS = 300
+
+
+def start_mesh_recovery(*, quiet=False):
+    """(recovery or None, True when only a configured folder was missing)."""
+    if os.environ.get("KR_MESH_RECOVERY_ENABLED", "").strip() != "1":
+        return None, False
+    try:
+        from relay_mesh_recovery import MeshSetupMissing, build_mesh_recovery
+    except Exception as error:  # noqa: BLE001 - ordinary art remains available
+        log(f"mesh recovery unavailable ({type(error).__name__})")
+        return None, False
+    try:
+        recovery = build_mesh_recovery(
+            base_url=KR_BASE_URL, token=KR_RELAY_TOKEN,
+            agent_id=AGENT_ID, comfy_url=COMFY_URL, log=log,
+        )
+    except MeshSetupMissing as error:
+        if not quiet:
+            log(f"mesh recovery unavailable ({error.setting} directory not found); "
+                f"retrying every {MESH_SETUP_RETRY_SECONDS}s")
+        return None, True
+    except Exception as error:  # noqa: BLE001 - ordinary art remains available
+        log(f"mesh recovery unavailable ({type(error).__name__})")
+        return None, False
+    log("mesh recovery enabled; fresh admission " +
+        ("enabled" if getattr(recovery, "admission_enabled", False) else "disabled"))
+    return recovery, False
+
+
 def claim_job(*, mesh_capable=False):
     inventory = checkpoint_inventory_for_claim()
     status, response = http_json(
@@ -1957,23 +1987,17 @@ def main():
     # must still respect a durable mesh reservation left by its predecessor.
     from gpu_lease import GpuLease
     art_only_lease = GpuLease(f"{AGENT_ID} relay") if scheduler is None else None
-    mesh_recovery = None
-    if os.environ.get("KR_MESH_RECOVERY_ENABLED", "").strip() == "1":
-        try:
-            from relay_mesh_recovery import build_mesh_recovery
-            mesh_recovery = build_mesh_recovery(
-                base_url=KR_BASE_URL, token=KR_RELAY_TOKEN,
-                agent_id=AGENT_ID, comfy_url=COMFY_URL, log=log,
-            )
-            log("mesh recovery enabled; fresh admission " +
-                ("enabled" if getattr(mesh_recovery, "admission_enabled", False) else "disabled"))
-        except Exception as error:  # noqa: BLE001 - ordinary art remains available
-            mesh_recovery = None
-            log(f"mesh recovery unavailable ({type(error).__name__})")
+    mesh_recovery, mesh_missing = start_mesh_recovery()
+    mesh_retry_at = time.monotonic() + MESH_SETUP_RETRY_SECONDS
     art_idle = False
     while True:
         job = None
         try:
+            # A missing mesh folder (an offline share at startup) must not
+            # switch 3D off until the next manual restart: look again.
+            if mesh_missing and time.monotonic() >= mesh_retry_at:
+                mesh_recovery, mesh_missing = start_mesh_recovery(quiet=True)
+                mesh_retry_at = time.monotonic() + MESH_SETUP_RETRY_SECONDS
             # A committed mesh can be validated/delivered without the model
             # share or ComfyUI. Fresh generation still passes both gates.
             if mesh_recovery is not None:
