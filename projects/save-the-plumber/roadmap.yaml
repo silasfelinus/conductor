@@ -1632,7 +1632,7 @@ tasks:
   - id: t-092
     milestone: m6
     title: "Gen-2 sky-4: Prism Rain"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020, t-068]
     owner: worker
     passes: 0
@@ -1653,7 +1653,13 @@ tasks:
       kind_robots. Art queued as ArtJobs 84719-84722 (PRISM-RAIN.yaml). Remaining: review the
       four renders, wire and install them, verify at three sizes on the deployed build, then
       close. Needs Silas's manual KR deploy of sha-5098865 or newer. Partial; stays ready.
-    updated: '2026-12-21T21:03:01Z'
+
+      2026-12-21: CLOSED. Four reviewed renders (290875-290878) wired in kind_robots#7748 and
+      installed, run 50917304611. The live site carried the keeper registry from
+      kind_robots#7748, all four renders were installed without overwriting, and captures
+      drawn from the installed bytes at 390x844, 768x1024 and 1440x900 look right. No human
+      first-clear time was recorded; the clear times above are expert-route floors.
+    updated: '2026-12-21T22:46:14Z'
     implementation_pr: 'silasfelinus/kind_robots#7742'
   - id: t-093
     milestone: m6
