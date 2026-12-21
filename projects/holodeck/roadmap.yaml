@@ -262,8 +262,8 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Build character-linked conversational avatars"
-    status: review
-    updated: '2026-12-20T22:32:25.731Z'
+    status: ready
+    updated: '2026-12-20T23:31:31.966Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -318,9 +318,8 @@ tasks:
       Silas 2026-12-19 PT asked to start testing the sisters in Holodeck now, even as defaults, dressed through the avatar maker. kind_robots #7706 merged 79df27e (HolodeckCompanionAvatar, additive migration 20261220020000_holodeck_companion_avatar; GET/PUT /api/holodeck/companion-avatars, owner-only saves, Sabrina listed only for mature-allowed accounts) and holodeck #230 merged 246f3fd (room-service POST /account/companions, both sisters stand by the hub spawn in their saved looks on a placeholder procedural body with name cards; signed out, Serendipity default only). Partial t-010: real rigs (t-082), speech, gaze and turn-taking integration remain. No headset evidence.
 
       Holodeck worker/holodeck-t010-skinned-companions-a9c6 at 4785b4b178cff1a06085ba61821262fc882f8ced replaces capsule companion figures with distinct original stylized weighted humanoid previews sharing a 17-joint Babylon skeleton, idle pose, saved colors and unchanged roster access; pure geometry hierarchy and skin-weight test passed locally, all three committed blobs match, scoped compare verified. CI and rendered visual acceptance pending. Not t-082 approved catalog GLB, no motion/viseme pack, production deployment, or headset evidence. Partial t-010; return ready after green merge.
-    owner: worker
-    claimed_by: 20261220T222939015Z-holodeck-t010-rigpreview-a9c6
-    claimed_at: '2026-12-20T22:29:39.015Z'
+
+      Holodeck PR #243 merged 35857f9621ee54b860f3c69a8e6be1e583f315ba at head 59d31fd74c3304bd244f3c28a9a4ad9d832c2fbb. Workflow 50689205225 completed successfully, bootstrap-tests and client-build including browser smoke green. Shared skinned preview only; canonical rig, interchangeable garments, speech/viseme and physical headset verification remain. No deployment claimed.
 
   - id: t-011
     milestone: m3
@@ -375,7 +374,7 @@ tasks:
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
-    status: ready
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-013]
@@ -387,8 +386,13 @@ tasks:
 
       Holodeck #223 merged 5b20580c. Tablet approved-runtime catalog, persistent placement, move, rotation and scale merged; bootstrap, client including browser, and security checks passed. Remaining private external candidate intake and catalog lifecycle; no live deployment.
 
-      Owner report 2026-12-20 PT: no Eidoverse or fern asset was reachable in Holodeck. Cause: #223 recorded the inventory only and the #218 Poly Haven script ran only in a worker sandbox, so no bytes reached Alexandria. Holodeck #246 (merged ee55069b) adds tools/open-assets.mjs: one host command fetches the 59 CC0 Eidoverse models and four CC0 Poly Haven props (fern included) into the private 3D assets media library as Eidoverse and Poly Haven folders, hash-checked, for single-viewer playback from the tablet Library. This is not catalogue admission: runtime copies of 10k triangles or fewer and approval for room placement remain here and in t-015. Host run and headset check are the owner's.
-    updated: '2026-12-20T22:27:06Z'
+      Partial cross-repo scope: Kind Robots private import receipts, review preview/approval panel, catalog registration using existing ArtJob, admin-only runtime serving; Holodeck forwards actor bearer, lists approved imported assets and permits private imports in owner-only rooms. Two focused receipt tests and five adapter/tablet tests passed; room-service integration fixture added, CI and visual verification pending. No deployment or host environment changes. Catalog window pagination, automatic prepare/ledger handoff and external CC0 intake remain.
+
+      Owner report 2026-12-20 PT: no Eidoverse or fern asset was reachable in Holodeck. Cause: #223 recorded the inventory only and the #218 Poly Haven script ran only in a worker sandbox, so no bytes reached Alexandria. Holodeck #246 (merged ee55069b) adds tools/open-assets.mjs: one host command fetches the 59 CC0 Eidoverse models and four CC0 Poly Haven props (fern included) into the private 3D assets media library as Eidoverse and Poly Haven folders, hash-checked, for single-viewer playback from the tablet Library. This is not catalogue admission: runtime copies of 10k triangles or fewer and approval for room placement remain here and in t-015. The host run and physical headset check remain unverified.
+    updated: '2026-12-20T23:52:16Z'
+    owner: worker
+    claimed_by: 20261220T234421Z-holodeck-t014-import-catalog-67ea
+    claimed_at: '2026-12-20T23:44:21Z'
   - id: t-015
     milestone: m4
     title: "One-pass asset pipeline: budgeted, coloured, auto-reviewed meshes"
@@ -1328,8 +1332,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: ready
-    updated: '2026-12-19T23:17:13.984Z'
+    status: review
+    updated: '2026-12-20T23:47:03.275Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1367,6 +1371,11 @@ tasks:
       worker/holodeck-t069-wardrobe-320edf at e93d51ef0986a64f66d3b752dc8b517e5381e941 exposes private avatar preview, four palettes or custom colors, explicit account versus browser save and creator tablet Looks controls. The existing authenticated Kind Robots avatar endpoint still owns account revisions and room presence; no model import, data migration, production mutations or deployment. Unit tests, typecheck and build passed; browser checks pending. Return ready after merge for authorized model/rig wardrobe and physical playtest.
 
       Holodeck #219 merged at 6f26814e0094de52900f3bf695b0eca0e5a76894 after bootstrap-tests, client-build including browser smoke, and GitGuardian passed at dd87007ab8a2a069dd97e8b963f8d0008fae4319. Clean merge-tree integration against #218. My avatar and the tablet wardrobe provide private preset and color edits, explicit browser saves for guests, separate authenticated account saves across browser profiles, and saved glove color in XR. Browser guest persistence, account save/reload and scope switching proved in Chromium against a disposable room service; no production writes or physical headset validation. Leave ready for authorized model/rig and wardrobe geometry work.
+
+      Partial wardrobe implementation: Kind Robots 949f2d14e290bcca196fbbcc676a5f8c26fb8ce9 adds an admin costume catalogue with digest-bound candidate marking and Eidoverse import-and-fit requests; Holodeck e9b44b5605aff49878e25f9a04ce6b2a2cff0c5a adds fitted original starter geometry in four independently saved slots. Three catalogue and ten wardrobe/geometry tests passed locally. Catalogued external wearables still need authorized import, fitting and activation; live VR acceptance remains. Paired PRs, merge Kind Robots before Holodeck; no deployment.
+    owner: worker
+    claimed_by: 20261220T233753446Z-holodeck-t069-costume-c9e2
+    claimed_at: '2026-12-20T23:37:53.446Z'
 
   - id: t-070
     milestone: m3
@@ -1522,8 +1531,8 @@ tasks:
   - id: t-081
     milestone: m3
     title: "Build independent flat procedural avatar editor and preview"
-    status: ready
-    updated: '2026-12-20T02:05:00Z'
+    status: claimed
+    updated: '2026-12-20T23:51:49.426Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1541,6 +1550,9 @@ tasks:
       cross-device live evidence and full original acceptance.
 
       holodeck #230 (246f3fd) adds You / Serendipity / Sabrina tabs to the flat avatar maker and a Who button on the VR tablet; the owner dresses each sister from her own presets and the four colors, saved through kind_robots #7706. Unsaved previews never reach the room. Synthetic tests only; physical headset unverified.
+    owner: worker
+    claimed_by: 20261220T2347Z-holodeck-t081-fullbody-3c52756c
+    claimed_at: '2026-12-20T23:51:49.426Z'
 
   - id: t-082
     milestone: m4
@@ -1646,7 +1658,7 @@ tasks:
   - id: t-089
     milestone: m11
     title: "Unreal Export Engineer: one-command unattended vault conversion"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1668,15 +1680,13 @@ tasks:
       Holodeck #241 merged 3699f5d8. Durable per-pack queue and queued-only runner merged; all three CI checks passed. Remaining background worker bridge, partial-item resume and CinemAI mounts.
 
       Partial: watch mode continuously drains the existing selected queue under PM2, idles, recovers from GPU or private root unavailability, serializes manual and automatic converters and checkpoints completed windows before retry. Ten synthetic tests pass. Remaining private catalog registration, authenticated tablet bridge and live host run.
-    updated: '2026-12-20T22:30:45Z'
-    owner: worker
-    claimed_by: 20261220T222808Z-holodeck-t089-watch-28b3
-    claimed_at: '2026-12-20T22:28:08Z'
+
+      #242 all three checks green; squash commit 83894ea8 verified in main history and exact worker blob matches branch. PR metadata still reports open / merge in progress despite actual squash on main. Automatic watch worker and per-window checkpointing land; remaining host integration and per-item resume.
+    updated: '2026-12-20T23:52:16Z'
   - id: t-090
     milestone: m11
     title: "Material & Mesh Engineer: material baking and Quest optimization for imported assets"
-    status: review
-    owner: worker
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1687,9 +1697,9 @@ tasks:
       Shared step (2026-12-18 PT, ASSET-PIPELINE.md): mesh weld, budget-class decimation, tear guard, validation and review render are owned by t-015 in ops/home-server/relay_mesh_blender_probe.py. Call it; add only import-specific work here (material baking, reusing in-budget pack LODs). Budget classes: prop <=10k, hero <=30k triangles.
 
       Partial: added bounded batch preparation of delivered Unreal static props through Conductor prepare_runtime_mesh.py; validates source, current entitlement, runtime budget and provenance; private immutable review receipts, reuse and held failures. Three synthetic delivery-to-preparation tests pass. Actual Blender/host proof, material visual check, preview, modular snapping, collision and automatic worker/catalog registration remain.
-    claimed_by: 20261220T223218Z-holodeck-t090-candidate-prep-f116
-    claimed_at: '2026-12-20T22:32:18Z'
-    updated: '2026-12-20T22:34:38Z'
+
+      Holodeck #244 merged 9a07e283 after all three checks passed; runtime candidate validation and private immutable receipts now on main. Material visual comparison, live Blender evidence and automation remain.
+    updated: '2026-12-20T23:43:46Z'
   - id: t-091
     milestone: m11
     title: "Character & Environment Engineer: skeletal meshes and animation clips"
@@ -1849,3 +1859,20 @@ tasks:
       Lidarr: Silas will add Lidarr to Unraid himself; it is not a task here. Once it fills a music folder, that folder plugs into the existing media-provision --folder option (Holodeck #199) with no new build, and owned files are what the room-wide music player and the t-105 music pulse can use.
 
       Context, not decisions. The Web Playback SDK needs Premium and browser DRM (EME/Widevine); whether the Quest browser supports it is the main open question, checked first. The SDK plays inside Spotify's own frame, so its audio cannot enter the room's audio graph, and Spotify's developer policy restricts syncing its recordings to visual media and no longer offers audio-analysis data to new apps; so the t-105 pulse does not react to Spotify by default (the sky keeps its calm drift), and any Spotify-driven effect waits on the current policy wording and Silas's choice. No downloading, caching or recording of Spotify audio.
+  - id: t-109
+    milestone: m7
+    title: "Fix media browser latency: indexed navigation and cached image previews"
+    status: review
+    owner: worker
+    claimed_by: holodeck-t109-20261220-2349-7af3
+    claimed_at: '2026-12-20T23:49:33.854Z'
+    updated: '2026-12-20T23:50:32.384Z'
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Instrument the actual folder-click-to-first-rows and photo-click-to-first-pixels path, separating authorization, index access, share IO, thumbnail queue, grant creation and image transfer; report cold/warm p50/p95 in milliseconds and bytes transferred, not just a spinner. On a provisioned library, target warm first page within 300 ms and cached screen preview within 500 ms on LAN (measure Ferngrotto/Alexandria and desktop/Quest; do not claim targets met from fixtures alone). Render the first folder and item pages concurrently and progressively, fetch subsequent pages on demand or in bounded background work, preserve ordering, correct slideshow navigation and revision consistency, cancel stale navigation, and reuse recent folder metadata in the current authorized session. Use the existing persistent signed index and folder-keyed lookup for warm browsing; no recursive filesystem traversal or whole-library filter per ordinary folder page. Crawl incrementally in bounded background work, preserve stale-while-refresh and prior good index, skip unchanged work where safe, and avoid probing irrelevant file types. Generate small server-side thumbnails and screen-sized previews with bounded concurrency, cache them on Ferngrotto outside library roots by stable source fingerprint and variant; do not pull full originals to make thumbnails in the headset. Prioritize clicked images over speculative previews, warm neighboring images only within a bounded budget, allow explicit original-resolution viewing, and invalidate on source change or authorization loss. Retain existing opaque IDs, containment, role and owner-only private root policy, guest browse but no playback, live authorization for byte delivery and revocation semantics; no new public exposure. Use synthetic slow-share and large-folder tests covering request counts, first-page behavior, cancellation, cache hits, invalidation and cross-user denial. No production deployment or configuration change without authorization.
+    note: |-
+      Owner reported 5–10 second folder opens and 20–30 second photo opens on 2026-12-20 PT. Source inspection verifies mediaBrowser.ts openFolder serially drains all folder pages then all item pages before render, often up to 600 entries or 4000 films; thumbnail downloads original file ranges and resizes in browser, and wall art requests can repeat. packages/media-catalog/index.ts scans the whole snapshot array for each folder page despite a persistent index, checks root paths per browse and calls identity twice per request; kr-adapter identifies via a remote /api/users/me call. These are plausible compounded delays; profile live transport to establish actual contributions. Keep this defect separate from existing t-029 public access PR #221, coordinate and rebase instead of weakening ACLs or duplicating media infrastructure. Targets are engineering proposals, not measurements.
+
+      Folder navigation slice: concurrent first pages, cancellable bounded background paging, revision checks, snapshot-local indexed folder lookups; 24 targeted catalog tests pass locally. Remaining image variants and live measurements. Implementation branch worker/holodeck-t109-folder-7af3.
