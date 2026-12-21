@@ -1251,3 +1251,27 @@ tasks:
 
     Kind Robots #7607 merged dd4952c60d7f0884f6143377187a703579d9221a at head f4e42820b408b7f23392f4601bab4298dbfaec2c; 4 latest-head checks passed, one neutral, one skipped. Failed/cancelled private render retry drafts on main. Exact source/seed replay, server-side source provenance, running cancellation, native voice and a verified live local render with Holodeck delivery remain. Return ready.
   updated: '2026-12-19T06:30:00Z'
+- id: t-058
+  milestone: m10
+  title: Serendipity voice on tablets and the Quest browser, and a talk point inside Holodeck
+  status: done
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: []
+  acceptance: >-
+    Owner report 2026-12-21 PT: iPad testing stalled on "Voice relay offline" and
+    "This browser cannot recognize speech on the device"; wants a Serendipity access
+    point fully inside VR rather than through the virtual desktop. On a device with no
+    Windows relay, talk by voice with in-page speech recognition (no paid service, sound
+    stays on the device) and hear the reply in the companion's voice; in Holodeck, talk
+    and type with Serendipity (and Sabrina for mature accounts) from the hall, through
+    Kind Robots' own chat. Quest 2 at 72 FPS is the floor.
+  updated: '2026-12-21T11:00:00Z'
+  note: >-
+    Kind Robots #7734 merged 6bc96bc: Talk button on /serendipity when no relay answers,
+    Whisper (Xenova/whisper-base.en, tiny.en on Quest) in a worker loaded from jsDelivr
+    and Hugging Face like Kokoro, reply spoken with Kokoro in the saved voice; Chat
+    Friend calls fall back to the same recognizer; relay absence and wake word no longer
+    shown as errors. Holodeck #263 merged 2e8b77f: talk card beside the sisters (Talk, Type, Quiet, sister tabs), /account/companion-chat room-service relay to Kind Robots /api/serendipity/chat, headset Whisper tiny.en in a worker, browser voice with captions fallback, sister nods while speaking. Untested on a real iPad or Quest: Whisper speed,
+    first load, mic prompt, whether the Quest browser has a speech voice.
