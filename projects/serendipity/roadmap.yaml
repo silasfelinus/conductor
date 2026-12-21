@@ -333,8 +333,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: ready
-  updated: '2026-12-21T20:39:44.579Z'
+  status: claimed
+  updated: '2026-12-21T20:40:36.505Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -408,6 +408,9 @@ tasks:
     Branch worker/serendipity-t025-call-hint-2c4a at 03772aa51c81112eb868c8d1f78d4af4c1de1123 accepts existing authenticated summary conversation hint only for installed models with expiry <=45 seconds; refreshes intent and lane controls between claims, honors local explicit intent, retains shared GPU and verified release. 42 direct scheduler behavior tests passed, compileall passed; pytest unavailable locally, full CI pending. Partial scope; first-call model selection before first turn and physical overlap commissioning remain. Return ready after merge.
 
     Conductor #9188 merged d6829b0dd93f0ac6651ba66f623f943d087cc9d2, all 18 latest-head checks passed. Authenticated browser call warm-residency hint integrated. Remaining first-turn model selection, live host commissioning, CPU/concurrent admission. No host deployment or measurements.
+  owner: worker
+  claimed_by: gpu-first-call-20261221204036505-7ab2
+  claimed_at: '2026-12-21T20:40:36.505Z'
 
 - id: t-026
   milestone: m10
