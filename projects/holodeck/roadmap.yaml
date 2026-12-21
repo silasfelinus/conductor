@@ -690,7 +690,7 @@ tasks:
   - id: t-032
     milestone: m7
     title: "Build Infinite Gallery programmable multimedia rooms and screen layouts"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-028, t-007]
@@ -746,11 +746,20 @@ tasks:
       media. Remaining t-032 scope: gallery tablet and point-at-screen controls, Infinite
       Museum, Psychedelia, Bioluminescence and The Void, asset kits, stress tests, shared
       sessions and hub access. The browser job runs close to its 15 minute limit on slow runners.
-    updated: '2026-12-21T22:31:29Z'
-    implementation_pr: 'silasfelinus/holodeck#276'
+
+      2026-12-21 hub access: holodeck#280 merged as 8219579e76bc49c2f6067c8857f76f752fb56db0
+      from 7ddd4d935292e82dff2838196c0aac84e1c78e51 after bootstrap-tests, client-build and
+      GitGuardian passed. Owner direction 2026-12-21: 'Link should be inside the holodeck hub,
+      not only reachable outside for testing. I'm very adamant about these things.' A lit
+      free-standing gate in the hub hall, ahead of the spawn and left of the Media Room
+      doorway (all eight walls hold doorways), opens the gallery by walking in, clicking or a
+      controller ray, on the flat page and in VR; leaving returns in front of it. Every later
+      destination needs its way in inside the hall before it is called reachable. Browser
+      smoke walks in on the flat page and enters in an emulated Quest 3. Not yet: physical
+      Quest 2. Hub access is no longer remaining scope.
+    updated: '2026-12-21T22:31:42Z'
+    implementation_pr: 'silasfelinus/holodeck#280'
     owner: worker
-    claimed_by: t032-hub-gate-179789228832376
-    claimed_at: '2026-12-21T22:31:29Z'
 
   - id: t-033
     milestone: m7
