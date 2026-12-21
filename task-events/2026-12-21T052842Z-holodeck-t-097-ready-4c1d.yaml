@@ -1,0 +1,8 @@
+version: 1
+project: holodeck
+task: t-097
+operation: ready
+session: 2026-12-21T044500Z-holodeck-t-097-4c1d
+updated: '2026-12-21T05:28:42Z'
+note: >-
+  Software merged as silasfelinus/holodeck#255 (395ab7a): admin-only Steam shelf on the tablet (Desktop > Steam games) and flat desktop panel, read from Steam's local files only (libraryfolders.vdf, app manifests, LastPlayed, cached covers; no login or Web API key), searchable and sortable; Play starts the t-096 desktop if needed and launches through steam.exe -applaunch onto the in-room screen; one game at a time; refused while nvidia-smi shows a generation program or over 85% GPU memory, with a Launch anyway override; gentle quit then end; controller game keys (sticks as WASD and arrows, A Space, stick presses Shift and Enter) with teleport and walking parked; launch forgotten when the desktop ends; holodeck-up --steam on|off; docs/steam-library.md. Also fixed a voice status race the browser smoke caught. Remaining for done: first run on Ferngrotto against real Steam (registry values, -applaunch, cover cache layout, quit script, nvidia-smi threshold), physical Quest 2 at 72 FPS during play with recorded input latency on a controller-friendly game, Quest 3 and desktop. A virtual gamepad needs a ViGEmBus driver install on Ferngrotto, which is Silas's decision; game keys use the keyboard meanwhile.
