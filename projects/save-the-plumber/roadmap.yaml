@@ -1503,7 +1503,7 @@ tasks:
   - id: t-085
     milestone: m6
     title: "Gen-2 8-f: Spillway Bastion"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020, t-036, t-044, t-053, t-061, t-070, t-078]
     owner: worker
     passes: 0
@@ -1530,7 +1530,17 @@ tasks:
       art/SPILLWAY-BASTION.yaml (interior, gatehouse, curtain, Ewer idle and bow) submitted in
       the same PR. Remaining: review renders, wire delivery + cabinet batch, guarded install
       after deploy, 390/768/1440 captures, close.
-    updated: '2026-12-20T11:33:32Z'
+
+      2026-12-21 close (next-three-courses thread): all art installed on live KR. Cabinet run
+      50725698611 (batch spillway-bastion): interior, gatehouse, curtain installed
+      (84529-84531 / 290670-290672). After Silas deployed sha-57078f5+, run 50761530611 (batch
+      spillway-ewer): Ewer bow 84533/290674 and redrawn idle 84617/290714 installed. Installed
+      art captured at 390x844, 768x1024 and 1440x900 and checked. Gameplay KR #7716, art
+      wiring KR #7718/#7719/#7730, reviews Conductor #9156/#9163. Evidence: real-input clear
+      61.1 s 0 deaths all 8 heroines; full visit with tunnels, Gear and Pearl 97.9 s; Ewer
+      bows before each pour and plays the seven earlier mid-bosses' tricks in order (Test);
+      normal exit opens 8-3; respawn at gatehouse.
+    updated: '2026-12-21T08:40:13Z'
     implementation_pr: 'silasfelinus/kind_robots#7716'
   - id: t-086
     milestone: m6
