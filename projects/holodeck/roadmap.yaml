@@ -690,7 +690,7 @@ tasks:
   - id: t-032
     milestone: m7
     title: "Build Infinite Gallery programmable multimedia rooms and screen layouts"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-028, t-007]
@@ -731,11 +731,24 @@ tasks:
       Quest 2, measured limits. Remaining t-032 scope: Floating Dreamscape and Infinite Museum
       layouts, environments, gallery tablet and point-at-screen controls, shared sessions,
       stress tests and hub access.
-    updated: '2026-12-21T20:23:33Z'
-    implementation_pr: 'silasfelinus/holodeck#272'
+
+      Owner roadmap Phase 2, Floating Dreamscape (2026-12-21): holodeck#276 merged
+      4b30a839360f733ca680d40f5e8a9e2f905bcece from c5140c28b4ea018df48eb307933bf3aac6bca574
+      after bootstrap-tests, client-build and GitGuardian passed. Second layout on the same
+      screens, programs, budget and saved walls (configuration version 2; version 1 upgraded
+      on read): sphere, rings, spiral and clusters with distance 4-18 m, size and density, no
+      screen hiding another from home, fleets to 200 moving out until they fit. Environments
+      Cosmic Void, Oceanic Dream, Cloud Kingdom (panorama drawn once, baked light, 11-16
+      procedural props, optional motion), also usable behind the Wall of Wonders. No floor:
+      standing still by default, six rings of light to teleport to, optional flight. Panel and
+      lectern controls. Browser smoke covers the flat page and an emulated Quest 3 (heights,
+      flight, return to the hub floor). Not yet: physical Quest 2, measured frame rate, real
+      media. Remaining t-032 scope: gallery tablet and point-at-screen controls, Infinite
+      Museum, Psychedelia, Bioluminescence and The Void, asset kits, stress tests, shared
+      sessions and hub access. The browser job runs close to its 15 minute limit on slow runners.
+    updated: '2026-12-21T21:29:16Z'
+    implementation_pr: 'silasfelinus/holodeck#276'
     owner: worker
-    claimed_by: 2026-12-21T20:30:00Z-t032-dreamscape
-    claimed_at: '2026-12-21T20:23:33Z'
 
   - id: t-033
     milestone: m7
