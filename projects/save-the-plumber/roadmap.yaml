@@ -1634,7 +1634,7 @@ tasks:
   - id: t-092
     milestone: m6
     title: "Gen-2 sky-4: Prism Rain"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020, t-068]
     owner: worker
     passes: 0
@@ -1646,9 +1646,17 @@ tasks:
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
       Rose Chapel obligation (recorded 2026-12-14 PT when t-067 closed, kind_robots#7337): sky-4 Prism Rain must add switchBlocks: roseRails(...) spanning its chase gaps at the walking surface, gated by roseRailsPowered (ROSE_CHAPEL_CODE / ROSE_RAIL_NODES in savePlumberLevels.ts), with an ordinary-input witness that the rail carries her only after 6-c is cleared; verifyCabinetSavePlumberRoseChapel fails until this course is wired.
-    claimed_by: 20261221T2115Z-plumber-t092-prism-rain
-    claimed_at: '2026-12-21T20:50:42Z'
-    updated: '2026-12-21T20:50:42Z'
+
+      2026-12-21: course merged in kind_robots#7742. Real-input replays with all eight
+      heroines, 0 deaths: clear 92.2 s, Gear 96.7 s, Pearl 96.7 s, secret 47.5 s (three
+      ricochets, down-warp to World 8) (expert-route floors, not a human first clear). Rose
+      Chapel obligation met: the rails span nine squall gaps, a straight run falls without 6-c
+      and is carried with it. verifyCabinetSavePlumberRoseChapel no longer exists in
+      kind_robots. Art queued as ArtJobs 84719-84722 (PRISM-RAIN.yaml). Remaining: review the
+      four renders, wire and install them, verify at three sizes on the deployed build, then
+      close. Needs Silas's manual KR deploy of sha-5098865 or newer. Partial; stays ready.
+    updated: '2026-12-21T21:03:01Z'
+    implementation_pr: 'silasfelinus/kind_robots#7742'
   - id: t-093
     milestone: m6
     title: "Gen-2 sky-5: Lantern Comet"
