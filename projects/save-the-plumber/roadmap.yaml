@@ -1531,9 +1531,9 @@ tasks:
   - id: t-087
     milestone: m6
     title: "Gen-2 8-castle: Valveheart"
-    status: ready
+    status: claimed
     depends_on: [t-002, t-011, t-020]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -1547,7 +1547,9 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '''2026-12-11T12:30:00Z'''
+    updated: '2026-12-21T20:38:18Z'
+    claimed_by: 20261221T2045Z-plumber-t087-valveheart
+    claimed_at: '2026-12-21T20:38:18Z'
   - id: t-088
     milestone: m6
     title: "Gen-2 Stardrain Citadel: world integration and acceptance"
@@ -1611,7 +1613,7 @@ tasks:
     title: "Gen-2 sky-3: Cloudwell"
     status: ready
     depends_on: [t-002, t-011, t-020, t-058]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -1619,12 +1621,22 @@ tasks:
       sky-3 Cloudwell (spout from 5-2). Glider endurance through 5-2's corridors turned vertical. Wildwater, "Well Fills": a well of cloud water to swim through. Test: one glide with three gauge refills.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      2026-12-21: course merged in kind_robots#7741. Real-input replays from the map node with
+      all eight heroines, 0 deaths: clear 114.5 s, Gear 117.2 s, Pearl 133.1 s (expert-route
+      floors, not a human first clear); sky-4 opens, respawn at the last flag works, the Test
+      fails without gauge refills. Art queued as ArtJobs 84711-84714 (CLOUDWELL.yaml).
+      Remaining: review the four renders, wire and install them, verify at three sizes on the
+      deployed build, then close. Needs Silas's manual KR deploy of sha-5098865 or newer.
+      Partial; stays ready.
+    updated: '2026-12-21T21:02:46Z'
+    implementation_pr: 'silasfelinus/kind_robots#7741'
   - id: t-092
     milestone: m6
     title: "Gen-2 sky-4: Prism Rain"
     status: ready
     depends_on: [t-002, t-011, t-020, t-068]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -1634,12 +1646,23 @@ tasks:
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
       Rose Chapel obligation (recorded 2026-12-14 PT when t-067 closed, kind_robots#7337): sky-4 Prism Rain must add switchBlocks: roseRails(...) spanning its chase gaps at the walking surface, gated by roseRailsPowered (ROSE_CHAPEL_CODE / ROSE_RAIL_NODES in savePlumberLevels.ts), with an ordinary-input witness that the rail carries her only after 6-c is cleared; verifyCabinetSavePlumberRoseChapel fails until this course is wired.
+
+      2026-12-21: course merged in kind_robots#7742. Real-input replays with all eight
+      heroines, 0 deaths: clear 92.2 s, Gear 96.7 s, Pearl 96.7 s, secret 47.5 s (three
+      ricochets, down-warp to World 8) (expert-route floors, not a human first clear). Rose
+      Chapel obligation met: the rails span nine squall gaps, a straight run falls without 6-c
+      and is carried with it. verifyCabinetSavePlumberRoseChapel no longer exists in
+      kind_robots. Art queued as ArtJobs 84719-84722 (PRISM-RAIN.yaml). Remaining: review the
+      four renders, wire and install them, verify at three sizes on the deployed build, then
+      close. Needs Silas's manual KR deploy of sha-5098865 or newer. Partial; stays ready.
+    updated: '2026-12-21T21:03:01Z'
+    implementation_pr: 'silasfelinus/kind_robots#7742'
   - id: t-093
     milestone: m6
     title: "Gen-2 sky-5: Lantern Comet"
     status: ready
     depends_on: [t-002, t-011, t-020, t-076]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -1647,6 +1670,15 @@ tasks:
       sky-5 Lantern Comet (spout from 7-3). A night chase of 7-1's sign run along a comet tail. Wildwater, "Tail Catches": she rides the comet. Test: a forced-speed run.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      2026-12-21: course merged in kind_robots#7744. Real-input replays with all eight
+      heroines, 0 deaths: clear 116.4 s, Gear 120.2 s, Pearl 108.7 s (expert-route floors, not
+      a human first clear); sky-6 opens, respawn after a comet fall and in the Test works. Art
+      queued as ArtJobs 84715-84718 (LANTERN-COMET.yaml). Remaining: review the four renders,
+      wire and install them, verify at three sizes on the deployed build, then close. Needs
+      Silas's manual KR deploy of sha-5098865 or newer. Partial; stays ready.
+    updated: '2026-12-21T21:03:05Z'
+    implementation_pr: 'silasfelinus/kind_robots#7744'
   - id: t-094
     milestone: m6
     title: "Gen-2 sky-6: The Headwater"

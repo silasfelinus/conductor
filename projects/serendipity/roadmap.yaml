@@ -301,7 +301,7 @@ tasks:
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
   status: ready
-  updated: '2026-12-19T06:30:00Z'
+  updated: '2026-12-21T20:52:49.260Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -330,11 +330,15 @@ tasks:
     Kind Robots worker/serendipity-t024-timing-93a0bf at 40cbe7077453239e9ce0a29073d0bbf8786c0ba8 separates automatic speech-start observations from manual replay, marks resumed/stopped traces interrupted without losing original receipt identity, clears scoped chat state on account/access change, and labels browser observations accurately. Five-file scoped diff inspected; regression assertions added, CI pending. Physical audio, first-token and cold/warm host measurements remain. Return ready after merge.
 
     Kind Robots #7611 merged a249db125c54a1f0a38bf0b2f2dd0a73932db634 at head f9dc764b4187a40c66a03aaeb0bcf65ea86b9387; 13 latest-head checks passed, one skipped. Automatic speech timing and interrupted-turn traces on main. Physical audio, first-token, host error audit and cold/warm Ferngrotto measurements remain. Return ready.
+
+    Structured durable TextJob attempt latency receipts and aggregate cold/warm report; 70 direct synthetic test functions and compile verification. Full CI and actual Ferngrotto host timing evidence remain outstanding; partial scope, return ready.
+
+    Conductor #9189 merged 25153768304d468095e6b80b75f8bbda5e4fc969 at 462f7394ed021bd0958fb822e8377e10f3260213; all 18 latest-head checks passed including full pytest. Structured cold/warm durable text attempt telemetry and aggregate report on main. 80 direct synthetic cases also passed; actual host measurements, audio timing and live worker error commissioning remain. Return ready.
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
   status: ready
-  updated: '2026-12-19T19:40:00Z'
+  updated: '2026-12-21T20:49:41.756Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -400,6 +404,18 @@ tasks:
     KR #7443 merged c0ffe82ba4f7563cba00753f89b58830f0a6d241 with all seven exact-head CI workflows and branch janitor successful. Confirmed chat receipts can resume by GET only after stop/timeout/transient failure, avoiding duplicate generation. Neural/native speech, model residency and physical commissioning remain.
 
     KR #7682 merged dcdf6cbf5c443343702a49cb26f4c12388146fc3 with all five latest-head checks successful (TypeScript, Contract verifiers, verify, Changed-file Prettier, GitGuardian) and the Prettier autofix skipped. Opt-in per-account conversation mode on the /serendipity and dock wake controls: "hey Serendipity, ..." or a partner alias starts a hands-free Chat Friend call that reuses the call lifecycle, art hold and turn deduplication; the spoken words become the first turn once the call connects, replies are spoken automatically, listening resumes after each reply, a whole-turn goodbye ends it and 45 s of quiet hangs up so queued art resumes. Falls back to a text when a call cannot start. Every call now holds the Windows app microphone lease while the relay is connected (no duplicate capture; lease loss drops to typing). No schema change. Remaining: tie the call art hold to the local relay dedicated GPU reservation, native app conversation mode, physical microphone/latency check on Ferngrotto. Back to ready.
+
+    Scoped branch worker/serendipity-t025-gpu-residency-9f31 at 61ddac9cb152633fddde869d12d965371b522921 adds explicit predictive model warmup, bounded configurable conversation residency, boundary priority, sanitized timing and gated overlap benchmark. 52 direct unparameterized synthetic test functions passed; pytest not installed, full CI pending. Physical overlap and production CPU fallback remain unverified and disabled; return ready after merge.
+
+    Conductor #9186 merged 46620fe63b5038c7595bd100fbe140937abc8cb5; all 18 latest-head checks succeeded, including full Python suite. Predictive warmup, priority and guarded benchmark are on main. Remaining: host overlap measurements, production CPU/concurrent admission, Chat Friend reservation integration and commissioning. No live deployment or host measurement claimed.
+
+    Branch worker/serendipity-t025-call-hint-2c4a at 03772aa51c81112eb868c8d1f78d4af4c1de1123 accepts existing authenticated summary conversation hint only for installed models with expiry <=45 seconds; refreshes intent and lane controls between claims, honors local explicit intent, retains shared GPU and verified release. 42 direct scheduler behavior tests passed, compileall passed; pytest unavailable locally, full CI pending. Partial scope; first-call model selection before first turn and physical overlap commissioning remain. Return ready after merge.
+
+    Conductor #9188 merged d6829b0dd93f0ac6651ba66f623f943d087cc9d2, all 18 latest-head checks passed. Authenticated browser call warm-residency hint integrated. Remaining first-turn model selection, live host commissioning, CPU/concurrent admission. No host deployment or measurements.
+
+    Kind Robots branch worker/serendipity-t025-first-call-7ab2 at a16df6737d66692bd9d9c9536422930e2854e9ad replaces previous-job model hint with current verified model selection for the active call owner and owned matching thread, including ringing before the first turn. Reuses canonical maturity and full role checks, returns no hint for missing/inactive/revoked owner or model, and never creates a job. Nine injected behavior cases passed; full TypeScript CI pending. Partial, return ready after merge; Ferngrotto benchmark and production concurrent admission remain.
+
+    Kind Robots #7740 merged 4d7766be11ce875506889061bcd996e962b02c71 at a16df6737d66692bd9d9c9536422930e2854e9ad; five successful checks, autofix skipped. Ringing call now provides first-call model choice to existing predictive warmup. Nine injected behavior cases passed. Actual Ferngrotto deployment, wake and overlap evidence remain outstanding; return ready.
 
 - id: t-026
   milestone: m10
@@ -1272,3 +1288,47 @@ tasks:
     Kind Robots #7734 merged 6bc96bc: Talk button on /serendipity when no relay answers, Whisper (Xenova/whisper-base.en, tiny.en on Quest) in a worker loaded from jsDelivr and Hugging Face like Kokoro, reply spoken with Kokoro in the saved voice; Chat Friend calls fall back to the s
 
     Full history: projects/serendipity/HISTORY.md#t-058
+- id: t-001
+  title: "Serendipity Holodeck walkthrough results (2026-12-21)"
+  status: ready
+  stakes: reversible
+  owner: null
+  passes: 0
+  source_issue: "silasfelinus/kind_robots#7733"
+  updated: '2026-12-21'
+  note: |-
+    FROM GITHUB ISSUE silasfelinus/kind_robots#7733 (https://github.com/silasfelinus/kind_robots/issues/7733), opened by @silasfelinus on 2026-12-21. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#7733`) so it closes on merge; the bridge closes it otherwise once this task is done.
+
+    ## Serendipity Holodeck walkthrough results
+
+    25 of 25 steps answered: 11 work, 12 with a problem, 2 skipped.
+
+    | Step | Result | Reason | Note | Tested in | Holodeck build | Answered |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | Signed in and in your room (`room-joined`) | Works |  |  | Headset | `fabe4dc` | 2026-12-20 22:08Z |
+    | Serendipity stands in the hall (`serendipity-standing`) | Works |  |  | Headset | `fabe4dc` | 2026-12-20 22:08Z |
+    | Sabrina stands beside her (`sabrina-standing`) | Works |  |  | Headset | `fabe4dc` | 2026-12-20 22:08Z |
+    | Dress Serendipity (`dress-serendipity`) | Works |  |  | Headset | `fabe4dc` | 2026-12-20 22:09Z |
+    | Dress Sabrina (`dress-sabrina`) | Works |  |  | Headset | `fabe4dc` | 2026-12-20 22:09Z |
+    | Saved looks survive a reload (`looks-persist`) | Works |  |  | Headset | `fabe4dc` | 2026-12-20 22:09Z |
+    | The Library lists every library (`library-all`) | Problem | Something else |  | Headset | `fabe4dc` | 2026-12-20 22:12Z |
+    | Style opens the Looks page (`library-style`) | Works |  |  | Headset | `fabe4dc` | 2026-12-20 22:12Z |
+    | Play music from the Library (`library-music`) | Works |  |  | Headset | `fabe4dc` | 2026-12-20 22:12Z |
+    | A film and a photo on the screen (`library-screen`) | Problem | The photo did not show |  | Headset | `fabe4dc` | 2026-12-20 22:14Z |
+    | Bring up the PC screen (`pc-screen`) | Works |  |  | Headset | `fabe4dc` | 2026-12-20 22:14Z |
+    | Open Serendipity on that PC (`page-follows`) | Works |  |  | Headset | `fabe4dc` | 2026-12-20 22:16Z |
+    | Ask Serendipity something (`companion-reply`) | Problem | No answer came |  | Headset | `fabe4dc` | 2026-12-20 22:19Z |
+    | How fast she answers (`turn-timing`) | Problem | It says Resumed turn |  | Headset | `fabe4dc` | 2026-12-20 22:19Z |
+    | Conversation mode (`conversation-mode`) | Problem | Something else |  | Headset | `fabe4dc` | 2026-12-21 08:49Z |
+    | Give Serendipity her voice (`serendipity-voice`) | Problem | Something else |  | Headset | `fabe4dc` | 2026-12-21 08:57Z |
+    | Sabrina's own voice and Cabaret (`sabrina-voice`) | Problem | Something else |  | Headset | `fabe4dc` | 2026-12-21 09:02Z |
+    | Her portrait moves as she speaks (`lip-sync`) | Problem | Something else |  | Headset | `fabe4dc` | 2026-12-21 09:02Z |
+    | Review the drawn mouth shapes (`mouth-art`) | Problem | Something else |  | Headset | `63ad008` | 2026-12-21 09:52Z |
+    | Serendipity's Media panel (`media-browse`) | Problem | Media service not configured |  | Headset | `63ad008` | 2026-12-21 09:53Z |
+    | Play and read from the page (`media-play`) | Problem | Something else |  | Headset | `63ad008` | 2026-12-21 09:53Z |
+    | Queue a short video (`video-create`) | Skipped |  |  | Headset | `63ad008` | 2026-12-21 09:54Z |
+    | Operations: GitHub (`ops-github`) | Problem | The tile is empty or shows an error |  | Headset | `63ad008` | 2026-12-21 09:54Z |
+    | Operations: inbox and Alexandria (`ops-inbox`) | Works |  |  | Headset | `63ad008` | 2026-12-21 09:54Z |
+    | God Button: preview only (`god-bu
+
+    [... truncated; read the full issue at https://github.com/silasfelinus/kind_robots/issues/7733]

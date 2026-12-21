@@ -185,9 +185,80 @@ requests are ignored. This is an intent, not the GPU lock.
 At a safe art boundary, with both queues unpaused and a confirmed summary,
 the scheduler admits the selected model under the existing OS GPU lease and
 keeps the batch open across empty claims while the request remains valid.
-After the first inference the model stays warm. No speculative preload.
-Each window is bounded by the existing batch job limit and 90 seconds (a
+The scheduler preloads the exact installed model under the lease immediately,
+before claiming the first TextJob. It reports warming and ready phases and
+logs preload and emits structured numeric TextJob timing receipts keyed by
+job ID and claim attempt (no prompts, generated content or lease tokens).
+Receipts distinguish confirmed claim, cold load, first nonempty streamed
+content, first content since executor entry, generation completion and
+confirmed durable terminal transition. First content is not necessarily the
+first token. On a private host log window, run
+`python ops/home-server/text_latency_report.py <log-path>` to produce
+aggregate cold/warm medians, p95 and sample counts. Failed attempts, missing
+terminal or first-content receipts and conflicting duplicates are counted
+separately, not mixed into successful latency samples. These instrumentation
+changes do not themselves constitute a Ferngrotto measurement.
+Each window is bounded by the existing batch job limit and configurable
+KR_TEXT_CONVERSATION_WARM_SECONDS (default 90, range 15–900 seconds; a
 running inference finishes normally); release verifies model unload and VRAM
 recovery, then yields an art admission boundary even if the request renewed.
 Disconnect/expiry or pause ends the window at a safe boundary.
 No request means unchanged shared scheduling.
+
+
+### Interactive latency and overlap commissioning (2026-12-21)
+
+Historical host evidence is in [FERNGROTTO-BASELINE.md](FERNGROTTO-BASELINE.md)
+and [t-021 history](HISTORY.md#t-021): first cold 4B load 75.53 s,
+87.68 tokens/s; sustained mixed-load receipt 12/12 local DONE, 4B median
+84.6 tokens/s and 8B 42.2 tokens/s. The mixed host window had **zero running
+Comfy samples and an empty art queue**. The local drill proved serialization,
+not co-resident inference. The prior still-image cadence of 114.91 seconds
+per delivery is not a controlled overlap baseline.
+
+An explicit renewable conversation intent can now warm its model before the
+first request at the next safe boundary. Ordinary TextJobs with priority at
+or above KR_TEXT_INTERACTIVE_PRIORITY (default 80) are eligible at a boundary
+even without an imminent deadline; imminent deadlines still win. No running
+art is interrupted. A longer reservation trades art throughput for latency;
+the reservation ends at expiry, pause, job/window bound, or verified release.
+It does not reserve VRAM for 15 minutes after disconnect.
+
+The new text_overlap_benchmark.py defaults to a 12-cell unexecuted plan:
+4B/8B × image/video/mesh × GPU/CPU-only text. Live cells require an explicit
+authorized maintenance window, a vetted synthetic local Comfy API fixture,
+and measured incremental solo VRAM/RAM peak budgets. The combined budget
+must fit with 1 GiB VRAM and 2 GiB RAM headroom before prompt submission.
+For each cell compare with that exact fixture's solo art duration and the
+same model/context's solo text latency and throughput. The benchmark holds
+the existing host-wide lease plus its own art queue pause and waits for the
+exact test prompt to run before issuing a streamed text request. It reports
+actual first chunk, tokens/s, peak VRAM, minimum available RAM, and sampled
+overlap only when the exact Comfy prompt is running and Ollama placement
+matches the selected route. CPU placement must report zero size_vram.
+It never logs prompt contents, generated text, or output paths.
+
+Run the plan with `python ops/home-server/text_overlap_benchmark.py`.
+An authorized host cell has the form
+`python ops/home-server/text_overlap_benchmark.py --live --authorize-window --kind image --model qwen3:4b --route gpu --workflow <vetted-api-json> --art-peak-mib <measured> --text-peak-mib <measured> --ram-peak-mib <measured>`.
+Save aggregate output privately. No real cells have been executed by this
+patch. If any cell does not fit, fails, or cannot prove overlap and release,
+do not enable that combination. Unconfirmed prompt submission or release
+leaves the owned pause intact; never clear it blindly. Benchmark workers
+must have exclusive control of the private engine endpoints during the
+window. Production concurrent GPU admission and CPU fallback remain
+disabled pending host evidence and integration with durable job leases.
+
+
+### Browser Chat Friend reservation
+
+The existing authenticated TextJob summary may include a live connected-call
+hint containing only the exact model and UTC expiry. The scheduler accepts it
+only when that model is locally installed and the expiry is within 45 seconds.
+Local explicit conversation requests take precedence. Between every dedicated
+claim the worker refreshes the hint and both queue controls; disappearance,
+invalid expiry, API loss or pause releases the batch safely. No summary poll runs
+during a live TextJob lease. A call without any known model (e.g. before its first
+turn) remains ordinary queued work until the server can identify the model.
+The same bounded warmup, exclusive lease, verified handback and art fairness
+apply. No separate call scheduler or queue is introduced.

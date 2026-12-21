@@ -14,7 +14,10 @@ notes_from_silas: >-
   and permissions before attaching or using protected assets. Holodeck t-111 and t-113–t-124 moved
   from Conductor #9182 with original IDs, acceptance and evidence; old tasks are non-actionable redirects.
   Keep Holodeck's runtime authority, Kind Robots' application/catalog/identity authority and Conductor's
-  coordination authority. No new account, public deployment or commercial release authorized.
+  coordination authority. Triangle Hero (triangle and cowbell) is the flagship launch, with art-led Kind Robots
+  navigation and front-end splashes. The protected Music Manager is linked from the Kind Band portal,
+  not global Admin. Holodeck m14 retains the active Hero implementation lane and its owners.
+  No new account, public deployment or commercial release authorized.
 milestones:
   - id: m1
     title: "MUSIC MANAGER — catalog, sources and processing"
@@ -66,7 +69,7 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     acceptance: >-
-      Build a designed responsive admin Music Manager reachable from the existing Kind Robots Admin dashboard; searchable and filterable song catalog and collections, create/edit title metadata, inspect source/rights and arrangement availability, bulk selection, source upload/link, processing job progress, retry, editing, audition and launch in Holodeck. Incremental delivery allowed; unavailable actions must be labelled and disabled rather than fake success. Use existing auth, catalog, queue and media grants, no separate credentials. Expose a versioned authorized read adapter to Holodeck with only playable parts and permitted recordings. Verify CRUD, pagination, filters, state transitions, responsive and unauthorized requests.
+      Build a designed responsive admin-only Music Manager linked from the Kind Band Play portal (/play/kind-band), not the global Admin dashboard; searchable and filterable song catalog and collections, create/edit title metadata, inspect source/rights and arrangement availability, bulk selection, source upload/link, processing job progress, retry, editing, audition and launch in Holodeck. Incremental delivery allowed; unavailable actions must be labelled and disabled rather than fake success. Use existing auth, catalog, queue and media grants, no separate credentials. Expose a versioned authorized read adapter to Holodeck with only playable parts and permitted recordings. Verify CRUD, pagination, filters, state transitions, responsive and unauthorized requests.
   - id: t-003
     milestone: m1
     title: "Authorized source attachments and provenance"

@@ -78,6 +78,10 @@ milestones:
     title: "UNREAL WORLD BUILDER — round-trip room construction in the existing Unreal project"
     weight: 10
     status: not-started
+  - id: m14
+    title: "KIND BAND HEROES — single-player instrument hero games, flat on Play and in VR"
+    weight: 10
+    status: in-progress
 tasks:
   - id: t-001
     milestone: m1
@@ -708,10 +712,30 @@ tasks:
       worker/holodeck-t032-foldersets-1d9846c2 at 8b4d5999554a47065944387ba36579fb024f428b adds strict account-private named gallery folderset persistence and authenticated HTTPS GET/POST route, atomic revisioned storage, catalog authorization on load/save, hidden-set preservation and bounded folder/dwell settings. Four-file scope inspected; storage, stale write, revocation, isolation and symlink tests added. CI pending. Return ready after merge for folderset UI, authoritative room protocol, rolling wings and playback grants. No production or live media access.
 
       #154 merged d13e8ab7e0ad443b410b049c99eae9d59a764a47 from 8b4d5999554a47065944387ba36579fb024f428b after three checks passed. Account-private folderset persistence on main. Remaining UI, room protocol, rolling wings and grant lifecycle. No live media or deployment.
-    updated: '2026-12-21T11:41:26Z'
+
+      Owner roadmap Phase 1 (2026-12-21): holodeck#272 merged
+      2ddf966ee8f6bb7862516a56fdadbba067daa3d0 from 3ec58f36186cb39328f6271a7e9e40a0cdba861a
+      after bootstrap-tests, client-build and GitGuardian passed. Infinite Gallery is a
+      separate destination (far west floor; dock button, tablet Comfort row, in-gallery arch;
+      no hub doorway yet, all eight hall walls are taken). Screen engine: MAX_GALLERY_FRAMES
+      12 -> 256, four tiers (default 1/3/12/20 = 36, up to 200), per-tier/per-screen shapes
+      and overrides, groups by tier or screen, slideshow (3-600 s, independent or
+      synchronized), random video playlists (one decoder per synchronized group), fixed,
+      pattern, off, pause/next/reshuffle, muted-by-default audio with one-group focus, decoder
+      budget Quest 2 4 / desktop 6. Wall of Wonders: centred giant in a curved 16:9-cell
+      mosaic with rows, columns, cell, spacing, curvature, distance and elevation. Named saved
+      walls via account-private revisioned GET/POST /media/gallery-configs with catalog
+      recheck and hidden-wall preservation. Lectern board for the headset, desktop panel with
+      diagnostics. 17 unit tests; browser smoke covers entry, 36/100 screens and a board
+      click. Not yet: real-media playback in a browser, Quest emulator gallery pass, physical
+      Quest 2, measured limits. Remaining t-032 scope: Floating Dreamscape and Infinite Museum
+      layouts, environments, gallery tablet and point-at-screen controls, shared sessions,
+      stress tests and hub access.
+    updated: '2026-12-21T20:23:33Z'
+    implementation_pr: 'silasfelinus/holodeck#272'
     owner: worker
-    claimed_by: 2026-12-21T11:45:00Z-t032-screen-engine
-    claimed_at: '2026-12-21T11:41:26Z'
+    claimed_by: 2026-12-21T20:30:00Z-t032-dreamscape
+    claimed_at: '2026-12-21T20:23:33Z'
 
   - id: t-033
     milestone: m7
@@ -1720,7 +1744,11 @@ tasks:
       #242 all three checks green; squash commit 83894ea8 verified in main history and exact worker blob matches branch. PR metadata still reports open / merge in progress despite actual squash on main. Automatic watch worker and per-window checkpointing land; remaining host integration and per-item resume.
 
       Owner direction 2026-12-19 PT: private-first processing. Where local copying/conversion is permitted, process eligible private assets even when public rights remain unconfirmed; record confirm-or-replace-before-public and do not expose them publicly. Keep private-use/conversion and public distribution checks separate; hold incompatible and unresolved private permission cases rather than bypassing the ledger.
-    updated: '2026-12-20T23:52:16Z'
+
+      Tablet bridge landed (owner request 2026-12-21 for a tablet list of vault packs not imported yet, with Import). Holodeck #273 merged 950d1086 after bootstrap-tests, client-build and GitGuardian passed: tablet Objects > Assets > Unreal vault lists every vault pack with its state, filters and name search, and Import queues one canonical pack id for the PM2 holodeck-import watcher. Admin room members only; off unless holodeck-up --vault names the workspace; the room service runs the vault tool in its own process. Vault commands take "latest" for the newest inventory; new "unimported WORKSPACE [SEARCH]" command. Not run on Ferngrotto or a headset yet. Remaining: live host run of the bridge, partial-item resume, CinemAI mounts, and making delivered candidates browsable (t-090/t-093).
+
+      Converted packs browsable (owner request 2026-12-21: open converted vault packs in the 3D library, private and admin-only). Holodeck #274 merged 935bb159 after bootstrap-tests, client-build and GitGuardian passed: tools/unreal-library.mjs copies still-entitled delivered candidates (runtime-v1 preferred; originals over 32 MB or 250k triangles held for Quest 2) to <private>/unreal-library/<Pack>/<Asset>.glb and records the media library "3D assets · Unreal vault" with adminOnly (media catalog roots now support it; media-provision keeps it). The holodeck-import watcher refreshes it after each converted pack. "unimported" now prints scan totals and searches file names inside packs. Single-viewer playback only; room placement and catalog registration remain t-090/t-093. Not run on Ferngrotto or a headset yet.
+    updated: '2026-12-21 13:20:00+00:00'
   - id: t-090
     milestone: m11
     title: "Material & Mesh Engineer: material baking and Quest optimization for imported assets"
@@ -2137,3 +2165,67 @@ tasks:
     depends_on: []
     note: >-
       Owner-directed transfer 2026-12-21 PT to kind-band/t-124; this is a historical redirect, not completion or cancellation of the feature. Full acceptance, prior notes and receipts are retained under the same task ID in projects/kind-band/roadmap.yaml. Do not claim or implement here.
+  - id: t-125
+    milestone: m14
+    title: "Kind Band: shared hero core for scoring, instruments, charts, songs and sound"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    note: >-
+      Owner direction 2026-12-21 PT (Kind Band channel): "It Should also have a play front end where it can be experienced 2d via the play link. So strongly desire that we have visuals that rival your expected aaa console video game experience. Desired first playable slice for modes should include our demo: triangle hero, which allows the user to 2d or vr play a triangle or cowbell (really love this idea, so silly). Obviously need don't fear the reaper. Additions are Spoons Hero and Harmonica Hero. Focus on single player for now". Personal and family use for now. Brief: KIND-BAND.md. t-125 to t-128 are held by Silas's Claude session for that channel; other workers leave them alone.
+      Renderer-free packages/hero in holodeck, carried into kind_robots utils/kindBand/hero; the sax and accordion trainers score through it too. Extends t-111; no second beat, scoring or song engine.
+  - id: t-126
+    milestone: m14
+    title: "Kind Band: Triangle Hero on the Kind Robots Play section"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-125]
+    note: >-
+      kind_robots /play/kind-band, triangle and cowbell. Title, song choice, play, results, settings and timing calibration; keyboard, touch and gamepad. Staging, lighting, runway, hit effects, crowd and score feedback belong to this task, not a later pass. Phone and desktop.
+  - id: t-127
+    milestone: m14
+    title: "Kind Band: triangle and cowbell on the VR Band Stage"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-125]
+    note: >-
+      Strike with a controller while the runway comes toward the player. Quest 2 at 72 FPS stays the floor; emulator results are not headset evidence.
+  - id: t-128
+    milestone: m14
+    title: "Kind Band: play cowbell along to your own copy of a song"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-125]
+    note: >-
+      The route for "(Don't Fear) The Reaper", which is under copyright. The player opens their own file, the beat is found on their device and can be nudged, and the file is never uploaded, committed or hosted. No lyrics, transcription or soundalike. In VR, from the authorized Holodeck media library; t-114 and t-116 keep library matching and chart editing.
+  - id: t-129
+    milestone: m14
+    title: "Kind Band: Spoons Hero"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-126]
+    note: >-
+      Knee, palm and finger-rake lanes on the shared core, with its own songs and staging, flat and VR.
+  - id: t-130
+    milestone: m14
+    title: "Kind Band: Harmonica Hero"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-126]
+    note: >-
+      Pitched: hole lanes with blow and draw, held notes and bends on the shared core, flat and VR.
+  - id: t-131
+    milestone: m14
+    title: "Kind Band: game standard for the flat hero games"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-126]
+    note: >-
+      Account saves, achievements, scrapbook, quests and generated art through the shared services, per docs/agents/main-game-standard.md. Single player is the owner's stated scope.

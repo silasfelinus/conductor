@@ -148,6 +148,10 @@ class Executor:
         self.batch_model = model
         self.events.append(("begin", model))
 
+    def prewarm(self, keep_alive_s=120):
+        self.resident = [self.batch_model]
+        self.events.append(("prewarm", self.batch_model))
+
     def end_batch(self):
         model, self.batch_model = self.batch_model, None
         self.events.append(("end", model))
@@ -559,7 +563,7 @@ def test_dedicated_window_keeps_model_until_expiry_and_yields_art(tmp_path):
     assert clock.t == 1003
     assert api.calls.count("complete") == 1
     assert scheduler.executor.events == [("unload_all",), ("begin", "qwen3:4b"),
-                                         ("run", 1), ("end", "qwen3:4b")]
+                                         ("prewarm", "qwen3:4b"), ("run", 1), ("end", "qwen3:4b")]
     assert scheduler.executor.resident == []
     assert not scheduler.lease.held
     assert scheduler.turn(False) == "art"
@@ -590,3 +594,129 @@ def test_dedicated_release_failure_quarantines(tmp_path):
     assert scheduler.quarantined
     with scheduler.art_lease() as held:
         assert not held
+
+def test_high_priority_text_does_not_need_deadline(tmp_path):
+    assert decide([group("chat", priority=80), group("bulk")]).reason == "interactive priority"
+    assert decide([group("bulk", priority=79)]).action == "art"
+
+
+def test_predictive_preload_without_claim_and_expiry(tmp_path):
+    scheduler, api, clock, _ = make(tmp_path)
+    scheduler.now = lambda: NOW + timedelta(seconds=clock.t - 1000)
+    path = tmp_path / "request.json"
+    scheduler.conversation_request = path
+    request_conversation(path, NOW, ttl=3_000)
+    assert scheduler.turn(False) == "text"
+    assert ("prewarm", "qwen3:4b") in scheduler.executor.events
+    assert "complete" not in api.calls
+    assert not scheduler.executor.resident
+    assert not scheduler.lease.held
+
+
+def test_prewarm_error_releases_without_claim(tmp_path):
+    class FailedWarm(Executor):
+        def prewarm(self, keep_alive_s=120):
+            super().prewarm(keep_alive_s)
+            raise ValueError("load failed")
+
+    scheduler, api, clock, _ = make(tmp_path, jobs(1), executor=FailedWarm())
+    path = tmp_path / "request.json"
+    scheduler.conversation_request = path
+    request_conversation(path, NOW)
+    assert scheduler.turn(False) == "text"
+    assert "claim" not in api.calls
+    assert not scheduler.executor.resident
+    assert not scheduler.lease.held
+
+
+def test_conversation_warm_window_config_bounds():
+    assert gs.Policy.from_env({"KR_TEXT_CONVERSATION_WARM_SECONDS": "9999"}).conversation_max_s == 900
+    assert gs.Policy.from_env({"KR_TEXT_CONVERSATION_WARM_SECONDS": "1"}).conversation_max_s == 15
+
+def test_server_hint_is_validated_and_warms_without_local_file(tmp_path):
+    scheduler, api, clock, _ = make(tmp_path)
+    scheduler.now = lambda: NOW + timedelta(seconds=clock.t - 1000)
+    expiry = (NOW + timedelta(seconds=3)).isoformat()
+
+    def post(body):
+        status, result = api(body)
+        if body["operation"] == "summary":
+            result["data"]["conversation"] = {"model": "qwen3:4b", "expiresAt": expiry}
+        return status, result
+
+    scheduler.post = post
+    assert scheduler.turn(False) == "text"
+    assert ("prewarm", "qwen3:4b") in scheduler.executor.events
+    assert clock.t == 1003
+    assert not scheduler.lease.held
+    assert "complete" not in api.calls
+
+
+def test_server_hint_ends_on_disconnect_before_next_claim(tmp_path):
+    scheduler, api, clock, _ = make(tmp_path, jobs(1))
+    scheduler.now = lambda: NOW + timedelta(seconds=clock.t - 1000)
+
+    def post(body):
+        status, result = api(body)
+        if body["operation"] == "summary" and "complete" not in api.calls:
+            result["data"]["conversation"] = {
+                "model": "qwen3:4b", "expiresAt": (NOW + timedelta(seconds=45)).isoformat()}
+        return status, result
+
+    scheduler.post = post
+    assert scheduler.turn(False) == "text"
+    assert api.calls.count("claim") == 1
+    assert api.calls.count("complete") == 1
+    assert scheduler.requested_conversation() is None
+    assert not scheduler.lease.held
+
+
+def test_server_hint_rejects_uninstalled_malformed_expired_or_future(tmp_path):
+    for model, expiry in (("unknown", NOW.isoformat()), ("qwen3:4b", "bad"),
+                          ("qwen3:4b", NOW.isoformat()),
+                          ("qwen3:4b", (NOW + timedelta(seconds=46)).isoformat())):
+        scheduler, api, _, _ = make(tmp_path)
+        def post(body):
+            status, result = api(body)
+            if body["operation"] == "summary":
+                result["data"]["conversation"] = {"model": model, "expiresAt": expiry}
+            return status, result
+        scheduler.post = post
+        assert scheduler.turn(False) == "art"
+        assert not any(event[0] == "prewarm" for event in scheduler.executor.events)
+
+
+def test_local_request_wins_conflicting_server_hint(tmp_path):
+    scheduler, api, _, _ = make(tmp_path)
+    path = tmp_path / "intent.json"
+    scheduler.conversation_request = path
+    request_conversation(path, NOW, model="qwen3:8b")
+    scheduler.inventory = ["qwen3:4b", "qwen3:8b"]
+    scheduler.server_conversation = ("qwen3:4b", NOW + timedelta(seconds=45))
+    assert scheduler.requested_conversation() == "qwen3:8b"
+
+
+def test_server_hint_renews_across_cold_preload(tmp_path):
+    scheduler, api, clock, _ = make(tmp_path, jobs(1))
+    scheduler.now = lambda: NOW + timedelta(seconds=clock.t - 1000)
+
+    class ColdExecutor(Executor):
+        def prewarm(self, keep_alive_s=120):
+            super().prewarm(keep_alive_s)
+            clock.t += 50
+
+    scheduler.executor = ColdExecutor()
+
+    def post(body):
+        status, result = api(body)
+        if body["operation"] == "summary" and "complete" not in api.calls:
+            result["data"]["conversation"] = {
+                "model": "qwen3:4b",
+                "expiresAt": (scheduler.now() + timedelta(seconds=30)).isoformat(),
+            }
+        return status, result
+
+    scheduler.post = post
+    assert scheduler.turn(False) == "text"
+    assert api.calls.count("complete") == 1
+    assert not scheduler.lease.held

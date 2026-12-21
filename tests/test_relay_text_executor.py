@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ops/home-server"))
 from relay_text_job import ExecutionFailed
 from relay_text_executor import OllamaExecutor, UnsafeEngineState, make_worker_post, make_dream_pitch_post
 
-JOB = {"provider": "ollama", "model": "qwen", "request": {
+JOB = {"id": 7, "attempt": 1, "provider": "ollama", "model": "qwen", "request": {
     "messages": [{"role": "user", "content": "private"}],
     "maxTokens": 20, "temperature": 0, "format": "json"}}
 
@@ -200,3 +200,33 @@ def test_ollama_duration_excludes_cold_load():
                      reply({"done": True}), reply({"models": []})])
     result = OllamaExecutor(client)(JOB, lambda: None)
     assert result["durationMs"] == 1000
+
+def test_predictive_load_requires_batch_and_records_no_prompt():
+    client = Client([reply({"models": []}), reply({"done": True}),
+                     reply({"models": [{"name": "qwen:latest"}]}),
+                     stream(row("{}", True)), reply({}), reply({"models": []})])
+    logs = []
+    executor = OllamaExecutor(client, log=logs.append)
+    with pytest.raises(UnsafeEngineState):
+        executor.prewarm()
+    executor.begin_batch("qwen")
+    executor.prewarm()
+    assert executor(JOB, lambda: None)["text"] == "{}"
+    executor.end_batch()
+    assert len(logs) == 3
+    assert all("job=7 attempt=1" in line and "residency=warm" in line for line in logs)
+    assert "phase=stream_first_content" in logs[0]
+    assert "phase=executor_first_content" in logs[1]
+    assert "phase=generation_complete" in logs[2]
+    assert "private" not in logs[0]
+
+def test_cold_job_records_load_and_real_first_content_only():
+    client = Client([reply({"models": []}), reply({"done": True}),
+                     stream(row(""), row("{}", True)), reply({}), reply({"models": []})])
+    logs = []
+    result = OllamaExecutor(client, log=logs.append)(JOB, lambda: None)
+    assert result["text"] == "{}"
+    assert len(logs) == 4
+    assert [line.split("phase=")[1].split()[0] for line in logs] == [
+        "cold_load", "stream_first_content", "executor_first_content", "generation_complete"]
+    assert all("residency=cold" in line and "job=7 attempt=1" in line for line in logs)

@@ -14,7 +14,7 @@ spec.loader.exec_module(worker)
 
 TOKEN = "01234567-89ab-4cde-8f01-23456789abcd"
 NOW = datetime(2026, 12, 12, tzinfo=timezone.utc)
-JOB = {"id": 7, "leaseToken": TOKEN, "provider": "ollama", "model": "m",
+JOB = {"id": 7, "attempt": 1, "leaseToken": TOKEN, "provider": "ollama", "model": "m",
        "request": {"messages": []}, "deadlineAt": None}
 RESULT = {"provider": "ollama", "model": "m", "text": "private"}
 
@@ -140,3 +140,41 @@ def test_deadline_stops_before_engine():
     assert rig.run() == "expired"
     assert rig.executions == 0
     assert rig.calls[-1]["retryable"] is False
+
+def test_latency_correlates_confirmed_attempt_without_private_data():
+    rig = Rig()
+    logs = []
+    clock = iter([10, 12]).__next__
+    assert rig.run(log=logs.append, clock=clock) == "done"
+    assert logs == [
+        "text latency: job=7 attempt=1 phase=claim ms=0 residency=unknown",
+        "text latency: job=7 attempt=1 phase=durable_done ms=2000 residency=unknown",
+    ]
+    assert TOKEN not in str(logs) and "private" not in str(logs)
+
+
+def test_unconfirmed_completion_never_logs_done():
+    rig = Rig()
+    post = rig.post
+    logs = []
+    def uncertain(body):
+        if body["operation"] == "complete":
+            return 503, {}
+        return post(body)
+    with pytest.raises(worker.LeaseLost):
+        rig.run(log=logs.append, post=uncertain)
+    assert len(logs) == 1 and "phase=claim" in logs[0]
+
+
+def test_diagnostic_writer_failure_does_not_change_job():
+    rig = Rig()
+    def fail(_line):
+        raise OSError("log unavailable")
+    assert rig.run(log=fail) == "done"
+
+
+def test_latency_ignores_invalid_attempt_identity_and_phase():
+    logs = []
+    worker.emit_text_latency(logs.append, {**JOB, "attempt": TOKEN}, "claim", 0)
+    worker.emit_text_latency(logs.append, JOB, TOKEN, 0)
+    assert not logs

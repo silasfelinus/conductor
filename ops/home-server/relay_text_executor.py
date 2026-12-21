@@ -10,7 +10,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from relay_text_job import Cancelled, DeadlineExpired, ExecutionFailed, LeaseLost
+from relay_text_job import Cancelled, DeadlineExpired, ExecutionFailed, LeaseLost, emit_text_latency
 
 OLLAMA = "http://127.0.0.1:11434"
 MAX_BODY = 4 * 1024 * 1024
@@ -115,11 +115,13 @@ class OllamaExecutor:
     exception inside a batch ends it with an immediate verified release.
     """
 
-    def __init__(self, opener=None, clock=time.monotonic, sleep=time.sleep):
+    def __init__(self, opener=None, clock=time.monotonic, sleep=time.sleep, log=None):
         self.client = opener or _opener()
         self.clock = clock
         self.sleep = sleep
         self.batch_model = None
+        self.log = log
+        self.batch_keep_alive = BATCH_KEEP_ALIVE
 
     def begin_batch(self, model):
         """Start a same-model batch. Ollama must be empty first."""
@@ -134,6 +136,16 @@ class OllamaExecutor:
         if resident:
             raise UnsafeEngineState("Ollama was not empty before admission")
         self.batch_model = model
+        self.batch_keep_alive = BATCH_KEEP_ALIVE
+
+    def prewarm(self, keep_alive_s=120):
+        """Load only the scheduler-admitted model before the first job claim."""
+        if self.batch_model is None:
+            raise UnsafeEngineState("Prewarm requires an admitted batch")
+        if type(keep_alive_s) is not int or not 15 <= keep_alive_s <= 900:
+            raise ValueError("Invalid conversation residency window")
+        self.batch_keep_alive = f"{keep_alive_s}s"
+        self._load(self.batch_model)
 
     def end_batch(self):
         """Close the batch with a verified unload (no-op if none is open)."""
@@ -186,7 +198,7 @@ class OllamaExecutor:
         the first chat request of a batch waited out the load inside the 15 s
         stream timeout, failing every cold 8B attempt (t-021 Ferngrotto run).
         """
-        body = {"model": model, "keep_alive": BATCH_KEEP_ALIVE, "stream": False}
+        body = {"model": model, "keep_alive": self.batch_keep_alive, "stream": False}
         with self.client.open(_request(OLLAMA + "/api/generate", body), timeout=LOAD_TIMEOUT) as response:
             receipt = _read_json(response)
         if receipt.get("done") is not True:
@@ -205,6 +217,7 @@ class OllamaExecutor:
         raise UnsafeEngineState("Ollama release not verified") from None
 
     def __call__(self, job, checkpoint):
+        execution_started = self.clock()
         request = job["request"]
         model = job["model"]
         if job.get("provider") != "ollama" or not isinstance(model, str) or not model:
@@ -234,21 +247,25 @@ class OllamaExecutor:
                 for m in resident)):
             raise UnsafeEngineState("Ollama was not empty before admission")
 
+        residency = "warm" if resident else "cold"
         checkpoint()
         options = {"num_ctx": 4096, "num_predict": max_tokens}
         if temperature is not None:
             options["temperature"] = temperature
         body = {"model": model, "messages": messages, "stream": True, "think": False,
-                "keep_alive": BATCH_KEEP_ALIVE if batch is not None else 0,
+                "keep_alive": self.batch_keep_alive if batch is not None else 0,
                 "options": options}
         if fmt == "json":
             body["format"] = "json"
         ok = False
         try:
             if not resident:
+                load_started = self.clock()
                 self._load(model)
+                emit_text_latency(self.log, job, "cold_load", self.clock() - load_started, residency)
                 checkpoint()
-            result = self._generate(model, body, checkpoint)
+            result = self._generate(model, body, checkpoint, job, execution_started, residency)
+            emit_text_latency(self.log, job, "generation_complete", self.clock() - execution_started, residency)
             ok = True
         except (Cancelled, DeadlineExpired, LeaseLost):
             raise
@@ -263,7 +280,7 @@ class OllamaExecutor:
                 self._release(model)
         return result
 
-    def _generate(self, model, body, checkpoint):
+    def _generate(self, model, body, checkpoint, job, execution_started, residency):
         started = self.clock()
         last_heartbeat = started
         chunks = []
@@ -291,6 +308,10 @@ class OllamaExecutor:
                 if not isinstance(msg, dict) or not isinstance(msg.get("content"), str):
                     raise ValueError("Invalid Ollama message")
                 text = msg["content"]
+                if text and count == 0:
+                    first = self.clock()
+                    emit_text_latency(self.log, job, "stream_first_content", first - started, residency)
+                    emit_text_latency(self.log, job, "executor_first_content", first - execution_started, residency)
                 count += len(text)
                 if count > MAX_TEXT:
                     raise ValueError("Text exceeded bound")

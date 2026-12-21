@@ -72,6 +72,11 @@ whole-loop run 290433 keeps frames 0-31: frame 32 repeats frame 0 (mean
 difference 3.6 against a 15.1 average step), so dropping it closes the loop
 without a hitch. Priya and Odette skid clips, Hodan skid seed b and hurt seed a
 are rejected (verdicts in the ledger).
+
+2026-12-21 PT review of GEN2-NOVA-MOTION-2: Nova idle 290827 keeps frames 0-31, a
+steady whole loop from standing pose 290713 with one blade and one boot throughout
+(frame 32 repeats frame 0). Her jump and hurt clips are rejected (verdicts in the
+ledger), so every other Nova pose keeps the painted art.
 """
 
 from __future__ import annotations
@@ -165,6 +170,12 @@ HEROINES = {
             "landing": (290375,),
         },
         "source_frames": {290433: (0, 31), 290373: ((0, 1), (8, 16))},
+    },
+    "nova": {
+        "clips": {
+            "idle": (290827,),
+        },
+        "source_frames": {290827: (0, 31)},
     },
 }
 # Pip aliases kept for existing callers and tests.

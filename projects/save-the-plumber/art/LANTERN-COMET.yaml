@@ -1,0 +1,75 @@
+# t-093: Lantern Comet (sky-5). Letter signs, their lighting, the comet's passes and flight, the forced run and all collision stay code-owned.
+# The backdrop keeps its lower third empty so nothing painted reads as a sign or roof at play height.
+# Public game art per existing owner direction; use the established art pipeline.
+round: save-the-plumber-lantern-comet
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: lantern-comet-backdrop
+  lane: krea2
+  entity: location
+  title: Lantern Comet night backdrop
+  size: 1344x768
+  seed: 93301
+  negative: text, letters, numbers, signage, logo, watermark, interface, people, creatures, photorealism, fisheye,
+    perspective distortion, foreground platforms, bridges, walkways, ledges, ground plane, letterbox bars
+  prompt_prose: Original painted storybook side-scrolling platformer background, a deep indigo night sky high above
+    a sleeping city, a broad soft band of gold and rose stardust sweeping in a long gentle arc across the upper
+    half of the picture, tiny distant paper lanterns drifting far away near the top, small warm stars. The whole
+    lower third of the picture is open, empty, dark plum sky fading to soft haze. Straight side view, muted indigo,
+    plum and warm gold tones, clean readable shapes, no foreground objects.
+  jobs:
+    krea2: 84715
+- key: lantern-comet-comet
+  lane: krea2
+  entity: prop
+  title: The lantern comet
+  size: 1024x512
+  seed: 93302
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background, photorealism,
+    cropped object, face, eyes, perspective, people, animals
+  prompt_prose: One flying comet facing right whose head is a big round glowing paper lantern with brass caps at
+    its top and bottom, a long tapering tail of golden sparks and small folded-paper streamers trailing straight
+    behind it to the left, the upper edge of the tail level and flat. Strict side elevation, isolated on a flat
+    vivid magenta chroma-key field with generous margins, hand-painted storybook platformer sprite, dark navy outlines.
+    Warm amber, gold and vermilion glow.
+  jobs:
+    krea2: 84716
+- key: lantern-comet-barge
+  lane: krea2
+  entity: prop
+  title: Lantern barge
+  size: 768x512
+  seed: 93303
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background, photorealism,
+    cropped object, perspective, people
+  prompt_prose: One floating rooftop barge with a perfectly flat level top of dark glazed tiles, a red painted wooden
+    hull rounded underneath, three small round paper lanterns hanging from its lower edge. Strict side elevation,
+    isolated on a flat vivid magenta chroma-key field with generous margins, hand-painted storybook platformer sprite,
+    dark navy outlines. Deep teal tiles, vermilion wood and warm lantern gold.
+  jobs:
+    krea2: 84717
+- key: lantern-comet-block
+  lane: krea2
+  entity: prop
+  title: Hanging lantern crate
+  size: 512x512
+  seed: 93304
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background, photorealism,
+    cropped object, face, eyes, perspective
+  prompt_prose: One square paper lantern crate with a dark lacquered wooden lattice on all sides and a warm amber
+    glow inside, plain flat top and bottom edges, a short loop of cord on top. Strict side elevation, isolated on
+    a flat vivid magenta chroma-key field with generous margins, hand-painted storybook platformer sprite, dark
+    navy outlines. Dark lacquer, amber glow and vermilion trim.
+  jobs:
+    krea2: 84718
