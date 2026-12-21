@@ -333,8 +333,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: review
-  updated: '2026-12-21T12:56:56.347Z'
+  status: ready
+  updated: '2026-12-21T20:20:59.771Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -402,9 +402,8 @@ tasks:
     KR #7682 merged dcdf6cbf5c443343702a49cb26f4c12388146fc3 with all five latest-head checks successful (TypeScript, Contract verifiers, verify, Changed-file Prettier, GitGuardian) and the Prettier autofix skipped. Opt-in per-account conversation mode on the /serendipity and dock wake controls: "hey Serendipity, ..." or a partner alias starts a hands-free Chat Friend call that reuses the call lifecycle, art hold and turn deduplication; the spoken words become the first turn once the call connects, replies are spoken automatically, listening resumes after each reply, a whole-turn goodbye ends it and 45 s of quiet hangs up so queued art resumes. Falls back to a text when a call cannot start. Every call now holds the Windows app microphone lease while the relay is connected (no duplicate capture; lease loss drops to typing). No schema change. Remaining: tie the call art hold to the local relay dedicated GPU reservation, native app conversation mode, physical microphone/latency check on Ferngrotto. Back to ready.
 
     Scoped branch worker/serendipity-t025-gpu-residency-9f31 at 61ddac9cb152633fddde869d12d965371b522921 adds explicit predictive model warmup, bounded configurable conversation residency, boundary priority, sanitized timing and gated overlap benchmark. 52 direct unparameterized synthetic test functions passed; pytest not installed, full CI pending. Physical overlap and production CPU fallback remain unverified and disabled; return ready after merge.
-  owner: worker
-  claimed_by: gpu-interactive-20261221125133319-9f31
-  claimed_at: '2026-12-21T12:51:33.319Z'
+
+    Conductor #9186 merged 46620fe63b5038c7595bd100fbe140937abc8cb5; all 18 latest-head checks succeeded, including full Python suite. Predictive warmup, priority and guarded benchmark are on main. Remaining: host overlap measurements, production CPU/concurrent admission, Chat Friend reservation integration and commissioning. No live deployment or host measurement claimed.
 
 - id: t-026
   milestone: m10
