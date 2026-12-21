@@ -283,6 +283,9 @@ class OllamaExecutor:
     def _generate(self, model, body, checkpoint, job, execution_started, residency):
         started = self.clock()
         last_heartbeat = started
+        last_progress = None
+        preview_size = 0
+        stream_companion = job.get("streamCompanionText") is True and body.get("format") != "json"
         chunks = []
         count = 0
         total_bytes = 0
@@ -316,6 +319,13 @@ class OllamaExecutor:
                 if count > MAX_TEXT:
                     raise ValueError("Text exceeded bound")
                 chunks.append(text)
+                if (stream_companion and text.strip() and preview_size < 4096
+                        and row.get("done") is not True
+                        and (last_progress is None or now - last_progress >= 0.75)):
+                    preview = "".join(chunks)[:4096]
+                    checkpoint(preview=preview)
+                    preview_size = len(preview)
+                    last_progress = last_heartbeat = self.clock()
                 if row.get("done") is True:
                     terminal = row
                     break

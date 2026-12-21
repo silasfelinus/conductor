@@ -30,6 +30,7 @@ notes_from_silas: >-
   Owner follow-up 2026-12-15 PT: the two sisters must also be fully rigged, interactive 3D
   inhabitants of Holodeck; reuse character identity, speech and timing, not duplicate assistants.
   Owner clarification 2026-12-16 PT: expose general-purpose local video generation in the assistant, distinct from video conversation; share the existing Video Generator with Holodeck.
+  Owner follow-up 2026-12-21 PT: make Serendipity and Sabrina text like people and grow Serendipity into a private working agent. Start with approved project/task work, account- and persona-scoped memory, original Kind Band audio and art, sourced web research, and durable follow-through. Reuse Chat Friend, Conductor, ArtJob and TextJob rather than creating second owners.
 milestones:
 - id: m6
   title: Windows-first independent voice runtime and protocol
@@ -75,6 +76,10 @@ milestones:
   title: Real-time animated video companions
   weight: 20
   status: not-started
+- id: m17
+  title: "PRIVATE AGENT — project work, memory, tools and follow-through"
+  weight: 24
+  status: in-progress
 tasks:
 - id: t-013
   milestone: m6
@@ -1288,6 +1293,136 @@ tasks:
     Kind Robots #7734 merged 6bc96bc: Talk button on /serendipity when no relay answers, Whisper (Xenova/whisper-base.en, tiny.en on Quest) in a worker loaded from jsDelivr and Hugging Face like Kokoro, reply spoken with Kokoro in the saved voice; Chat Friend calls fall back to the s
 
     Full history: projects/serendipity/HISTORY.md#t-058
+- id: t-059
+  milestone: m17
+  title: Review and submit Serendipity project and task proposals
+  status: ready
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: [t-019]
+  acceptance: >-
+    From Serendipity, prepare a new project or a task for an existing Conductor project,
+    review the exact title, scope and optional human owner suggestion, then submit to
+    the existing public Conductor pitch review lane only after an explicit signed-in admin action
+    approving that public destination. Keep private work and personal data out of pitches.
+    Provide a real durable receipt and recover same-request retries without duplicate
+    writes. AI work orders keep the existing attributed AGENT Todo path. A pitch never
+    implies that a project was created, a person assigned, or any message sent. Test
+    invalid inputs, role loss, retries, and the Serendipity entry point.
+  updated: '2026-12-21T22:21:28.225Z'
+  note: |-
+    Kind Robots worker/serendipity-t059-project-proposals-66ea at cdee0a43df5cd2e541086c35e41ca31c2e8cef09 implements an explicitly confirmed public Conductor pitch preview and retry-safe receipt, with private draft copy and existing AGENT Todos unchanged. Six behavior tests and a 390px touch Chromium form/store fixture passed with mocked identity/transport and zero production requests. Actual admin-to-live GitHub write, independent agent intake/assignment, and physical testing are not claimed.
+
+    Kind Robots #7750 merged 67070597b5f07816ff9fb04f692a5033991f11d5 at exact head d1129c0625fd43035f45f1df3f8dbc6a1ef4a76a after all required CI, formatting and GitGuardian checks passed. Scoped project/task proposal form and retry-safe confirmed receipt, not project creation or assignment, now in main. Six contract behavior tests passed; isolated signed-in/role-revoked H3 transport simulation and 390px Chromium touch fixture passed with no live writes. Keep ready for deployment verification and first individually authorized live pitch and projection round trip; do not publish a test pitch without that approval.
+- id: t-060
+  milestone: m17
+  title: Give Serendipity inspectable account-and-persona-scoped work memory
+  status: review
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: [t-020]
+  acceptance: >-
+    Reuse the shared Chat Friend PartnerMemory, thread ownership and persona identity.
+    Connect user-reviewed project context and persistent work preferences without a parallel
+    store, cross-account or cross-persona retrieval, or automatic ingestion of private
+    transcripts or credentials. Support inspecting, editing and forgetting what is recalled;
+    distinguish memories from authored instructions and show the relevant source or receipt.
+    Verify two accounts, two personas, opt-out, scope changes and prompt injection handling.
+  updated: '2026-12-21T22:35:54.371Z'
+  note: |-
+    Kind Robots worker/serendipity-t060-memory-recall-66ea at 46cd19c42e4df9a416d377c8f768ae901a924c35 hardens existing PartnerMemory recall for the signed-in account and exact partner/crossover, repeats scope on matched rows and active counters, and bounds/quotes remembered text as context, not authority. Three behavior tests, focused strict TypeScript, and actual recall service with fake Prisma (two accounts, two bots and crossover) passed. No new ingestion, memory store or tool access. Governed project context and opt-in integration remain; return ready after merged.
+
+    Kind Robots #7751 merged c43f596d75c4976e96a93c00164b0b9fbd83323c on exact 46cd19c42e4df9a416d377c8f768ae901a924c35 after all CI passed. Existing reply/call/first-text memory recall now requires the matching account and exact bot, character or crossover, repeats active/persona scope on second-pass reads and usage updates, and quotes bounded memory as context only. Three behavior tests, focused strict TypeScript and actual recall service with fake Prisma passed. Return ready: private work-context selection, opt-in/forget verification across agent surfaces and live acceptance are still needed. No deployment, permission expansion or new ingestion.
+
+    Kind Robots worker/serendipity-t060-reviewed-work-memory-66ea at e3d4955c9d5e3dce19222cea15137157d941f69f adds opt-in reviewed PartnerMemory context to existing private AI work drafts, no new store or auto-ingestion. The exact account and persona are checked again before dispatch, edits and forgetting invalidate stale picks, existing edit and forget controls remain, and provenance and authorized-worker audience are explicit. Four exact unit tests, formatting, Vue compilation, and a 390px touch mock-transport walkthrough of the same state flow passed; no hosted write or production device test.
+  owner: worker
+  claimed_by: 2026-12-21T222950Z-serendipity-t060-work-memory-66ea
+  claimed_at: '2026-12-21T22:29:18.063Z'
+- id: t-061
+  milestone: m17
+  title: Admit accepted proposals as projects and explicitly owned roadmap tasks
+  status: waiting
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: [t-059]
+  acceptance: >-
+    Use existing Conductor intake and roadmap/write-review protocols. Preview actual target,
+    first tasks, ownership and approval scope; verify an explicitly chosen human owner or
+    allowed agent work lane, preserve gates, and never send a notification by inference.
+    Verify canonical new project or task and its commit-stamped projection before reporting
+    creation or assignment. Never use AGENT Todos as a human task list or treat a model
+    output as permission. Test dedupe, partial failures and role revocation.
+- id: t-062
+  milestone: m17
+  title: Produce reviewed Kind Band song and artwork assets through existing tools
+  status: waiting
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: [t-059]
+  acceptance: >-
+    Let Serendipity draft one original or verified public-domain triangle/cowbell exercise
+    and one original instrument-art request, hand approved work through existing Kind Band
+    tooling, authorized TextJobs and ArtJobs, then show real outputs with provenance, QA
+    and truthful queued/rendered/attached states. No second render queue, unapproved
+    downloads, posting, spend, or protected recording/lyric replication.
+- id: t-063
+  milestone: m17
+  title: Give Serendipity bounded web research with visible sources
+  status: ready
+  updated: '2026-12-21T22:39:58Z'
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: [t-019]
+  acceptance: >-
+    Begin with explicit read-only public web search, source links and timestamps. Isolate
+    untrusted page text from instructions; limit network destinations, redirects, content
+    and time, disallow local/private network discovery, arbitrary shell, credentials,
+    outbound messages and background changes. Expose failure and uncertainty; test
+    redirection, prompt injection, offline/degraded operation and source verification.
+  note: |-
+    First cache-only slice Kind Robots worker/serendipity-t063-cached-news-a0c9 at 92ce70eb98d97947afc88ec0a7f46089adda72a0. Search news sources is manual, read-only, limited to articles already cached through the existing approved newsfeed, with timestamp and safe outlet link. No new outbound URL or tool authority. Synthetic cache, freshness, injection-as-text and bad-link tests passed. General web search still needs an approved provider; do not close t-063 as done on this PR.
+
+    Kind Robots #7752 merged at 8318f271ad7b07f8724d2b75d5b9d53ae26367b9 after all exact-head checks passed. Explicit cached news only; actual H3 route with synthetic auth/cache, Vue/Pinia Chromium fixture at 390/768/1440, and mock RSS safety checks passed. No new egress/provider or deployment verification. Existing Unraid Node cache can be cold; return to ready for owner's approved general public web provider decision and further host/phone acceptance. No credentials or spend authorized by this slice.
+- id: t-064
+  milestone: m17
+  title: Track agent work across sessions and report verified outcomes
+  status: waiting
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: [t-059, t-060, t-061]
+  acceptance: >-
+    Persist account-scoped work plan references, approved actions, attempts, pause/stop,
+    artifacts, blockers and completion evidence using existing Conductor and job receipts.
+    Use least-privilege allowlisted tools; bounded retries and approved destinations only.
+    Check progress and publish nothing by default. Keep reportable status distinct from
+    planned or queued work. Verify restart, replays, role loss and independent accounts.
+- id: t-065
+  milestone: m10
+  title: Give Serendipity real texting receipts, streaming and a bounded partner picker
+  status: ready
+  updated: '2026-12-21T22:19:54Z'
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: []
+  acceptance: >-
+    Reuse shared Chat Friend/Bot Narrator threading. Show Seen only when a trusted worker
+    picks up the request, Typing during active generation, and actual incremental Ollama
+    text in the reply bubble. Preserve durable TextJob leases, final results, stop and
+    retry; don't stream structured encounter/crossover payloads as natural chat. Page
+    the 1,200-plus partner catalog for characters, bots and narrators with search, scoped
+    maturity filters, and stable mobile navigation. Verify indicators, stream reconciliation,
+    account isolation, accessibility and real-phone input/audio independently of fixtures.
+  note: |-
+    Kind Robots head 52f98afcf3092cc695f8dadb1432b6cdf513a57e and Conductor relay head c05f6719db1663dd57588afdab4d465cf918f82d on worker/serendipity-t065-texting-a63f. TextJob/security and Vue compile tests, 37 relay tests, Chromium component fixture at 390/768/1440 widths. Website and relay CI plus physical phone and live local worker validation remain; do not close this task as accepted yet.
+
+    Code slices merged after exact CI: Kind Robots #7749 at 35239d319d6761d365180377406fef9f6e10b102 and Conductor #9205 at 589b47302b5aa65178e261015ecac2d7129edc19. Real Vue component fixtures passed at 390, 768 and 1440 px; real Pinia stores tested with synthetic receipts, search races and account switches; TextJob/security contracts and 37 relay tests passed. No relay install, live deployment or signed-in physical phone/Quest verification was performed. Return to ready for a separately approved relay rollout and actual private local-worker and phone acceptance.
 - id: t-001
   title: "Serendipity Holodeck walkthrough results (2026-12-21)"
   status: ready

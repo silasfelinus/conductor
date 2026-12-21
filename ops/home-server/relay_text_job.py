@@ -119,8 +119,9 @@ def run_one_text_job(*, enabled, admission, post, execute, worker_id, models,
         def operation(name, **fields):
             return _call(post, {"operation": name, **identity, **fields})
 
-        def checkpoint():
-            receipt = operation("heartbeat")
+        def checkpoint(*, preview=None):
+            progress = {"preview": preview} if preview is not None else {}
+            receipt = operation("heartbeat", **progress)
             if receipt.get("cancelRequested") is True:
                 raise Cancelled("TextJob cancelled")
             if receipt.get("cancelRequested") is not False:
