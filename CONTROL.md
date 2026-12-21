@@ -168,6 +168,15 @@ Stockfish. Apply full new main-game defaults, including card art and card-specif
 Master issue: kind_robots#6555. Full finite build to playtest; release remains separate.
 
 
+### kind-band  (software)
+
+**Direction (Silas, 2026-12-21 PT):** Instrument hero games, single player first, personal and
+family use. Playable flat from Play and in VR on the Holodeck Band Stage, with visuals that rival
+an AAA console game. First slice is Triangle Hero (triangle and cowbell); Spoons Hero and Harmonica
+Hero follow on the same core. Copyrighted songs only through the player's own file, on their own
+device. Holodeck t-111 and t-113 to t-120 keep the instruments, song library and family band.
+
+
 ### tzaddik-gallery  (software)
 **Direction (2026-09-26, new project):** Build a playful Kind Robots pop-culture
 gallery around the borrowed idea of 36 living "just people" keeping the world

@@ -1,0 +1,96 @@
+# Owner-directed new project, 2026-12-21 PT. See DESIGN-BRIEF.md. Shares the Holodeck master issue (kind_robots#7258).
+project: kind-band
+kind: software
+goal: >-
+  Single-player instrument hero games with console-quality visuals, playable flat from the Kind
+  Robots Play section and in VR on the Holodeck Band Stage, starting with Triangle Hero (triangle
+  and cowbell), then Spoons Hero and Harmonica Hero, on one shared scoring, song and sound core.
+notes_from_silas: |-
+  2026-12-21 PT, verbatim: "New additions and clarifications for kind band. It Should also have a play front end where it can be experienced 2d via the play link. So strongly desire that we have visuals that rival your expected aaa console video game experience. Desired first playable slice for modes should include our demo: triangle hero, which allows the user to 2d or vr play a triangle or cowbell (really love this idea, so silly). Obviously need don't fear the reaper. Additions are Spoons Hero and Harmonica Hero. Focus on single player for now,"
+  Personal and family use for now. Single player is the owner's stated scope, so the asynchronous multiplayer default for new main games does not apply until he asks for it.
+  The instruments, live band, song library and family band stay in projects/holodeck (t-111, t-113 to t-120).
+milestones:
+  - id: m1
+    title: "TRIANGLE HERO: the first playable slice, flat and VR"
+    weight: 60
+    status: in-progress
+  - id: m2
+    title: "MORE INSTRUMENTS: Spoons Hero and Harmonica Hero"
+    weight: 25
+    status: not-started
+  - id: m3
+    title: "GAME STANDARD: saves, achievements, art, tutorial, playtest handoff"
+    weight: 15
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Shared hero core: scoring, instruments, charts, songs, sound"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    note: >-
+      holodeck packages/hero, renderer-free, used by the sax and accordion trainers as well.
+      Triangle and cowbell definitions, three difficulty levels, rolls, Grandeur (star power),
+      original and public-domain songs as note data, Web Audio synthesis. Deterministic tests.
+      Held by Silas's Claude session for his Kind Band channel; other workers leave m1 alone.
+  - id: t-002
+    milestone: m1
+    title: "Triangle Hero on Play: the flat game with console-quality staging"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      kind_robots /play/kind-band. Title, song choice, play, results, settings, timing calibration;
+      keyboard, touch and gamepad. Staging, lighting, runway, hit effects, crowd and score feedback
+      are part of this task, not a later pass. Phone and desktop.
+  - id: t-003
+    milestone: m1
+    title: "Triangle and cowbell on the VR Band Stage"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      holodeck. Strike with a controller; the runway comes toward the player. Quest 2 at 72 FPS is
+      the floor. Emulator results are not headset evidence.
+  - id: t-004
+    milestone: m1
+    title: "Play along to your own copy: beat finding, cowbell chart, timing nudge"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    note: >-
+      The route for "(Don't Fear) The Reaper". The player's own file, analysed on their device,
+      never uploaded, committed or hosted. In VR, from the authorised Holodeck media library.
+  - id: t-005
+    milestone: m2
+    title: "Spoons Hero"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    note: >-
+      Knee, palm and finger-rake lanes on the shared core, its own songs and staging.
+  - id: t-006
+    milestone: m2
+    title: "Harmonica Hero"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    note: >-
+      Pitched: hole lanes with blow and draw, held notes and bends on the shared core.
+  - id: t-007
+    milestone: m3
+    title: "Main-game standard for the hero games"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    note: >-
+      Account saves, achievements, scrapbook, quests and generated art through the shared
+      services, per docs/agents/main-game-standard.md, with single player as the owner's scope.
