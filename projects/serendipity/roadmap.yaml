@@ -338,8 +338,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: review
-  updated: '2026-12-21T20:42:38.434Z'
+  status: ready
+  updated: '2026-12-21T20:49:41.756Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -415,9 +415,8 @@ tasks:
     Conductor #9188 merged d6829b0dd93f0ac6651ba66f623f943d087cc9d2, all 18 latest-head checks passed. Authenticated browser call warm-residency hint integrated. Remaining first-turn model selection, live host commissioning, CPU/concurrent admission. No host deployment or measurements.
 
     Kind Robots branch worker/serendipity-t025-first-call-7ab2 at a16df6737d66692bd9d9c9536422930e2854e9ad replaces previous-job model hint with current verified model selection for the active call owner and owned matching thread, including ringing before the first turn. Reuses canonical maturity and full role checks, returns no hint for missing/inactive/revoked owner or model, and never creates a job. Nine injected behavior cases passed; full TypeScript CI pending. Partial, return ready after merge; Ferngrotto benchmark and production concurrent admission remain.
-  owner: worker
-  claimed_by: gpu-first-call-20261221204036505-7ab2
-  claimed_at: '2026-12-21T20:40:36.505Z'
+
+    Kind Robots #7740 merged 4d7766be11ce875506889061bcd996e962b02c71 at a16df6737d66692bd9d9c9536422930e2854e9ad; five successful checks, autofix skipped. Ringing call now provides first-call model choice to existing predictive warmup. Nine injected behavior cases passed. Actual Ferngrotto deployment, wake and overlap evidence remain outstanding; return ready.
 
 - id: t-026
   milestone: m10
