@@ -1844,20 +1844,21 @@ tasks:
   - id: t-097
     milestone: m7
     title: "Steam library: browse and play Silas's Steam games from inside Holodeck"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: []
     acceptance: >-
       An admin-only Steam shelf on the tablet and in the room lists the games installed in Silas's Steam library on Ferngrotto (name, cover art, installed size, last played where available), searchable and sortable, reading local Steam library data on the host rather than requiring a login from Holodeck. Choosing a game launches it on the host through Steam's own launch path and plays it on an in-room screen through the t-096 desktop stream (or a game-window crop of it), with a Quest controller or a paired gamepad mapped to the game and a quit/return-to-library control on the tablet. One game at a time; launching is refused while a generation job holds the GPU unless Silas overrides, using the same busy gate as t-096. Spectators see it only through t-096's explicit share. Never reads, stores or types Steam credentials; Steam must already be signed in on the host by Silas. Measured on physical Quest 2 at the 72 FPS floor during play with recorded input latency on at least one controller-friendly game, plus Quest 3 and desktop; synthetic tests for library parsing, launch/quit, refusal paths and disconnect cleanup.
-    note: >-
+    note: |-
       Owner direction 2026-12-19 PT: "Add play steam library and virtual pc desktop on roadmap." Roadmap entry only. Release slot: Media lane, right after t-096 in the same Playtest 1 window. Builds on the t-096 desktop stream, merged as silasfelinus/holodeck#224 and confirmed working on Ferngrotto by Silas (2026-12-20 PT: "Virtual desktop Confirmed working"); owner direction 2026-12-20 PT: "Start the Steam build", so the earlier wait on t-096's headset measurements is removed.
-
       Context, not decisions. Library data: Steam's local libraryfolders and app manifest files on the host need no key; the Steam Web API owned-games list would add uninstalled games but needs an API key, which belongs in the host .secrets and is Silas's to create. Launch via Steam's own launch URLs or Big Picture mode. Native PC VR (SteamVR) titles cannot run inside a WebXR page; at most Holodeck can hand off to Steam Link or Air Link outside the browser, which is an open question for Silas, not in scope by default. Games with kernel anti-cheat may refuse injected or virtual input. Licensing: personal play of his own library on his own hardware matches Steam's Remote Play use; sharing a stream with other players is view-only unless a game supports Remote Play Together, and no game files are copied or redistributed.
+
+      Implementation PR silasfelinus/holodeck#255 opened: admin-only Steam shelf on the tablet and flat page, launch through steam.exe -applaunch onto the t-096 desktop stream, one game at a time, busy-GPU refusal with override, quit, controller game keys, holodeck-up --steam on. Synthetic and room-service integration tests pass locally.
     owner: worker
     claimed_by: 2026-12-21T044500Z-holodeck-t-097-4c1d
     claimed_at: '2026-12-21T05:08:57Z'
-    updated: '2026-12-21T05:08:57Z'
+    updated: '2026-12-21T05:10:37Z'
   - id: t-107
     milestone: m7
     title: "YouTube: each player watches YouTube on their own account on the room's cinema screen, all controlled in VR"
