@@ -1496,25 +1496,8 @@ tasks:
     stakes: reversible
     note: >-
       Canonical beat sheet: GEN2-WORLDS.md 8-h; new authored course, not a reused placeholder.
-      8-h The Curator's Gallery (Hush House, new, 5 min). Exit logic, built on memory: paintings of the seven worlds are doors, and the exit is the painting that matches her current save. A world whose river she has freed is painted with its water running downhill. Mid: the sculpture hall. Sub: the restoration studio. Secret (⇢ 8-castle): the painting of Valveheart's service lift is a back gate past 8-f and 8-3, a deliberate replay shortcut that still leads to the full boss. Wildwater, "Paint Runs": the paintings drip and flood the gallery with paint currents. Test: a sequence of four paintings.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-
-      2026-12-20 PT (thread session 20261220T1110Z-plumber-t084-gallery, Silas-directed World 8 finish; the 2026-12-11 hold no longer applies: t-025 is not in depends_on and the task was ready): kind_robots#7715 squash-merged ed1f004a after all latest-head checks succeeded (TypeScript, Contract verifiers, Changed-file Prettier, verify). New utils/arcade/games/savePlumberCuratorsGallery.ts, registered as the 8-h node course: twelve 224-column Hush House rooms (mazeRooms) plus a sealed restoration studio. Exit logic: new StageDef.galleryWorlds names the world painted over each room's two doors; the leading door is the painting whose river matches the save (downhill once that world's castle is cleared, uphill before), a wrong painting loops back a room; doors draw as gilt frames round that world's shipped map plate with the river streaming down or up. Wings for Worlds 1-7; Mid: the Sculpture Hall pennant (hangs World 8, uphill until Valveheart). Sub: the restoration studio by floor pipe from the Crystal Wing, with the Gear up a ladder. Secret: the service-lift painting on the studio's top ledge reports exit secret and opens the 8-h to 8-castle back gate (8-h added to SECRET_EXITS_READY). Wildwater "Paint Runs" (new WildwaterDef.paintRuns): the Orchard Wing tap floods the room with buoyant banded paint with a westward current; she floats up to the Pearl. Test: the Long Gallery, four rooms whose velvet ropes rehang the pair (flips). Local real-input scratch replays from a resumed World 8 map save (uncommitted, no new permanent test infrastructure): normal clear 160.82 s, 0 deaths, all 8 heroines, map return with 8-h done; Gear + Pearl clear 210.95 s all 8; secret exit for all 8 with 8-h to 8-castle open and 8-h to 8-f still shut; a downspout save (Worlds 6-7 not freed) flips the leading painting in four rooms, clears in 160.78 s, and its downhill World 6 painting loops back; pumpbug death past the pennant respawns at the Sculpture Hall pennant (col 1008) and clears. Art round: CURATORS-GALLERY.yaml (halls backdrop, painting-door frame, sculpture plinth, restoration studio). Partial: render review, keeper wiring, guarded install and three-width cabinet captures remain. Deploy image for the course: sha-ed1f004 or newer. Back to ready.
-
-      2026-12-21 close (next-three-courses thread): art installed on live KR after Silas's
-      deploy of sha-d1c8794+. Cabinet run 50725265929 (batch curators-gallery): 4 installed
-      sha256 receipts (84525-84528 / 290666-290669); installed art captured at 390x844,
-      768x1024 and 1440x900 and checked. Gameplay KR #7715, art wiring KR #7718/#7719, reviews
-      Conductor #9156. Evidence: real-input clear 160.8 s 0 deaths all 8 heroines; Gear+Pearl
-      211 s; secret service-lift painting opens 8-castle; save-dependent paintings verified
-      for two saves; respawn at Sculpture Hall.
+      Full history: projects/save-the-plumber/HISTORY.md#t-084
     updated: '2026-12-21T05:08:47Z'
     implementation_pr: 'silasfelinus/kind_robots#7715'
   - id: t-085
@@ -1637,38 +1620,8 @@ tasks:
     stakes: reversible
     note: >-
       Canonical beat sheet: GEN2-WORLDS.md sky-2; new authored course, not a reused placeholder.
-      sky-2 Orchard Updraft (spout from 3-3). Springfruit in wind, opening on 3-1's slope. Secret (⇢ w6-start downspout): the Bypass Valve is under the lowest cloud. Wildwater, "Fruit Becomes Moons": fruit orbits her in low gravity. Test: a springfruit chain in a crosswind.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-
-      2026-12-20 PT partial delivery (session 20261220T1110Z-plumber-t090-orchard):
-      kind_robots#7717 merged 9e35266c builds sky-2 Orchard Updraft
-      (utils/arcade/games/savePlumberOrchardUpdraft.ts, 1100 cols, hostWorld 3): 3-1
-      springfruit-slope opening, cloud islands in gusting winds, secret Bypass Valve under the
-      lowest cloud (exit secret opens the sky-2 -> w6-start downspout), carried-fruit Gear
-      ledge in a steady crosswind, Wildwater Fruit Becomes Moons (new WildwaterDef.fruitMoons:
-      low gravity, three orbiting moons she bounces up to the Pearl on a hanging pillar), Test
-      springfruit chain over eight posts in alternating crosswinds, checkpoints
-      200/470/790/965. Real-input scratch replays (not committed): all 8 heroines clear in
-      109.0 s with 0 deaths; secret 8/8 with downspout open; Gear 8/8; Pearl 8/8; pillar
-      unreachable without moons (best row 11.9 vs 4); respawn at 470; map return opens sky-3.
-      Measured expert clear 109.0 s is under the 4-6 min beat-sheet length. Art round
-      conductor#9151 merged (art/ORCHARD-UPDRAFT.yaml, 4 krea2 cells). Remaining: review
-      renders, wire delivery + cabinet batch, guarded install after KR deploy of an image with
-      9e35266c, 390/768/1440 captures, close.
-
-      2026-12-21 close (next-three-courses thread): art installed on live KR after Silas's
-      deploy of sha-d1c8794+. Cabinet run 50725268173 (batch orchard-updraft): 4 installed
-      sha256 receipts (84534-84537 / 290675-290678); installed art captured at 390x844,
-      768x1024 and 1440x900 and checked. Gameplay KR #7717, art wiring KR #7718/#7719, reviews
-      Conductor #9156. Evidence: real-input clear 109.0 s 0 deaths all 8 heroines; secret exit
-      opens sky-2 to w6-start downspout; Gear and Pearl 8/8; respawn at checkpoint.
+      Full history: projects/save-the-plumber/HISTORY.md#t-090
     updated: '2026-12-21T05:08:50Z'
     implementation_pr: 'silasfelinus/kind_robots#7717'
   - id: t-091
