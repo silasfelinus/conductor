@@ -576,3 +576,17 @@ Installed (2026-12-21): KR #7721 (shared board) merged as e215b1fd, KR #7732 (pi
 
 Second takes (2026-12-21, owner said yes): BOARD-PIECES-ROUND-2.yaml rendered two Krea 2 takes each of those two pieces. Take A of each (ArtImage 290833 king, 290835 pawn) now reads as its side and replaced the round-1 file in KR #7736, merged as 9ec6af2d; takes B (290834, 290836) were set aside.
 <!-- note:end t-028 -->
+
+## t-029 — Land a chaos rule every third move, trading sides
+
+<!-- note:begin t-029 -->
+Owner-directed (Silas, 2026-12-20 PT): "Rules should be every three moves though". Asked whether that meant single turns or full rounds, he answered "Single turns" (2026-12-21 PT). Playtest iteration; the project stays playtest/normal.
+
+Found: nothing landed on a timer. Rules changed only when a player played a card, or stayed fixed for a whole authored scenario.
+
+KR #7739 merged as eea90d1f. Constructed, Shared, draft and new solo-run battles (run version 3), local, CPU and online, now run a chaos clock: after every third turn, both players counted, a rule lands for White, then Black, and so on. The 22 rules reuse existing card effects. The schedule is frozen per match, so matches and saved runs already in progress continue without a clock. Classic, Chess960, campaign chapters and puzzles are unchanged. A counter beside the board shows the turns left, the next owner and the active rules; the move history names each landing; the tutorial gained a lesson.
+
+Verified: 26 CPU games (owner and timing of each landing, king safety, replay and save equality), all five online rule sets for new and in-progress matches with no hidden data in player views, and 24 solo runs with the clock against 24 without. Played in Chromium at 390x844, 768x1024, 1440x900 and 844x390: pass and play, CPU, and online Shared through the real match service with an in-memory store. Not seen: the live site (deploy is manual), and a draft or solo run on screen. No schema change.
+
+For the later stacking-powers work: `keep` in the schedule already allows several landed rules per player. What limits stacking is the duplicate rule-key check in effectSlots.ts and ACTIVE_LIMIT for played cards.
+<!-- note:end t-029 -->
