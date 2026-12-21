@@ -448,3 +448,25 @@ def test_missing_mesh_folder_names_only_its_setting(tmp_path):
         recovery.build_mesh_recovery(base_url="", token="", agent_id="", comfy_url="", env=env)
     assert error.value.setting == "KR_MESH_PRIVATE_DELIVERY_ROOT"
     assert str(offline) not in str(error.value)
+
+
+def test_unreachable_share_counts_as_a_missing_folder(tmp_path, monkeypatch):
+    env = {"KR_MESH_RECOVERY_ENABLED": "1"}
+    for setting in recovery.MESH_DIRECTORY_SETTINGS:
+        (tmp_path / setting).mkdir()
+        env[setting] = str(tmp_path / setting)
+    share = str(tmp_path / "KR_MESH_PRIVATE_DELIVERY_ROOT")
+    real_resolve = recovery.Path.resolve
+
+    def resolve(self, strict=False):
+        if str(self) == share:
+            error = OSError(22, "The network name is no longer available")
+            error.winerror = 64
+            raise error
+        return real_resolve(self, strict=strict)
+
+    monkeypatch.setattr(recovery.Path, "resolve", resolve)
+    with pytest.raises(recovery.MeshSetupMissing) as error:
+        recovery.build_mesh_recovery(base_url="", token="", agent_id="", comfy_url="", env=env)
+    assert error.value.detail == "KR_MESH_PRIVATE_DELIVERY_ROOT directory unreachable (WinError 64)"
+    assert share not in str(error.value)

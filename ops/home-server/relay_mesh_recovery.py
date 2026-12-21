@@ -260,13 +260,25 @@ class MeshSetupMissing(FileNotFoundError):
     to check. The same configuration may succeed once the folder is back.
     """
 
-    def __init__(self, setting):
-        super().__init__(f"{setting} directory not found")
+    def __init__(self, setting, code=None):
+        detail = f"{setting} directory not found" if code is None else f"{setting} directory unreachable ({code})"
+        super().__init__(detail)
         self.setting = setting
+        self.detail = detail
 
 
 MESH_DIRECTORY_SETTINGS = ("KR_MESH_STAGING_ROOT", "KR_HOLODECK_CHECKOUT", "KR_MESH_INPUT_ROOT",
                            "KR_MESH_OUTPUT_ROOT", "KR_MESH_JOURNAL_ROOT", "KR_MESH_PRIVATE_DELIVERY_ROOT")
+
+
+def _os_code(error):
+    """A number for the log, never a path: WinError first, then errno."""
+    winerror = getattr(error, "winerror", None)
+    if isinstance(winerror, int):
+        return f"WinError {winerror}"
+    if isinstance(error.errno, int):
+        return f"errno {error.errno}"
+    return type(error).__name__
 
 
 def _require_directories(env):
@@ -278,10 +290,17 @@ def _require_directories(env):
             raise KeyError(setting)
         path = Path(value)
         if path.is_absolute():
+            # An offline network share raises other OSErrors on Windows
+            # (WinError 53, 64, 1231...), not only FileNotFoundError.
             try:
                 path.resolve(strict=True)
+                reachable = path.is_dir()
             except FileNotFoundError:
                 raise MeshSetupMissing(setting) from None
+            except OSError as error:
+                raise MeshSetupMissing(setting, _os_code(error)) from None
+            if not reachable:
+                raise MeshSetupMissing(setting)
 
 
 def build_mesh_recovery(*, base_url, token, agent_id, comfy_url, env=None, log=None):
