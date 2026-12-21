@@ -300,8 +300,8 @@ tasks:
 - id: t-024
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
-  status: ready
-  updated: '2026-12-19T06:30:00Z'
+  status: claimed
+  updated: '2026-12-21T20:43:52.754Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -330,6 +330,9 @@ tasks:
     Kind Robots worker/serendipity-t024-timing-93a0bf at 40cbe7077453239e9ce0a29073d0bbf8786c0ba8 separates automatic speech-start observations from manual replay, marks resumed/stopped traces interrupted without losing original receipt identity, clears scoped chat state on account/access change, and labels browser observations accurately. Five-file scoped diff inspected; regression assertions added, CI pending. Physical audio, first-token and cold/warm host measurements remain. Return ready after merge.
 
     Kind Robots #7611 merged a249db125c54a1f0a38bf0b2f2dd0a73932db634 at head f9dc764b4187a40c66a03aaeb0bcf65ea86b9387; 13 latest-head checks passed, one skipped. Automatic speech timing and interrupted-turn traces on main. Physical audio, first-token, host error audit and cold/warm Ferngrotto measurements remain. Return ready.
+  owner: worker
+  claimed_by: gpu-latency-20261221204352754-c18a
+  claimed_at: '2026-12-21T20:43:52.754Z'
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
