@@ -2020,3 +2020,41 @@ tasks:
     claimed_by: 2026-12-21T111500Z-holodeck-t-111-b7d2
     claimed_at: '2026-12-21T11:04:00Z'
     updated: '2026-12-21T11:04:00Z'
+  - id: t-113
+    milestone: m7
+    title: "Band song library: authorized MIDI, MusicXML and rhythm-chart import"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Deliver a reusable versioned note-chart format for pitches, onsets, durations, tempo changes, meter, instrument parts, transposition and difficulty. Import bounded Standard MIDI Files and MusicXML with explicit part selection and validation; support compatible chart-only rhythm-game imports as mapped rhythm lanes, not invented sax pitches. Curate freely licensed or public-domain source adapters and a verified starter collection including Bach BWV 1013 alto sax arrangement from Mutopia. Record source URL, attribution, distinct composition/arrangement/recording permissions, chart version and import receipt; use licensed or original instrument profiles and existing asset storage. Reject unsafe archives, executable payloads, oversized/malformed inputs and unapproved remote origins. Seed playable original/public-domain exercises, verify note timing, transposition, tempo changes, bounds and round trips with deterministic tests. No generated audio committed or private media exposed.
+    note: >-
+      Owner direction 2026-12-21 PT: make the band and sax/accordion hero a flagship family experience; online song gallery and downloads, matching a recording from the existing MP3 collection, practice and playing as a band with friends. This is an independent import foundation alongside the active t-111 instrument and trainer implementation, not a second beat engine.
+  - id: t-114
+    milestone: m7
+    title: "In-world song gallery and recording alignment for the private music library"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-113]
+    acceptance: >-
+      Build an art-first song browser reachable from the shared band programming screen and tablet, on flat and XR clients. Search approved chart catalogs with provenance, import explicitly, show local matched/unmatched status and offer matching against indexed authorized Alexandria audio by artist/title/duration and optional local fingerprint; confirm ambiguous recordings and support offset, tempo/section alignment and manual correction. Play a verified aligned chart with its authorized local backing track or a synthesized backing from its own note data. Persist chart-to-recording links by opaque authorized media IDs and version, not raw paths, with revocation enforced at playback. Use existing music playback, permissions and job infrastructure; no automatic third-party audio downloads, new library exposure or public sharing. Verify match ambiguity, recordings with different intros/versions, offset correction, access denial and tablet/desktop controls.
+  - id: t-115
+    milestone: m7
+    title: "Family band performance and progressive saxophone/accordion mastery"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-111, t-114]
+    acceptance: >-
+      Reuse t-111's shared beat engine and instrument models: host a private session, assign distinct instrument or part slots to authorized friends/family, fill empty slots with auto-play, synchronize count-in and chart timeline across clients, handle late join/reconnect, drift and per-user calibration. Offer free jam, solo lessons, phrase loops, tempo slowdown, easy-to-authentic difficulty, interactive fingering/button maps, sustain and timing feedback, per-part scores and personal progression saved against Kind Robots identity. Explain simplified controls versus authentic fingerings. Include an original visually distinct performance and lesson UI with clear XR targets, readable desktop controls and individual volume/mute. Preserve per-user recording permissions and explicit sharing consent; do not broadcast private media or live recorded microphones. Verify deterministic scores and multiplayer synchronization, and collect measured Quest 2 latency/frame pacing and Quest 3/desktop mixed-session evidence before calling it ready.
+  - id: t-116
+    milestone: m7
+    title: "Local audio-to-chart creation and editing for authorized recordings"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-113]
+    acceptance: >-
+      Evaluate an offline Basic Pitch-style audio-to-MIDI transcription path on Ferngrotto through the existing authorized local job/lease infrastructure, prioritizing isolated instrument tracks or melodies. No external upload or new GPU service. Provide a tablet-accessible queued job with provenance, progress, preview, confidence limitations, editable notes/timing and explicit save as private chart; reuse t-113's chart format. Support selection of original stem or accessible backing where separation is available; do not claim reliable sax/accordion transcription from arbitrary full mixes. Demonstrate real synthetic/public-domain input and measured runtime; verify authorization, bounded resource use, correction and failure handling. No public export or redistribution by default.
