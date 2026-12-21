@@ -1999,7 +1999,7 @@ tasks:
   - id: t-098
     milestone: m12
     title: "Reuse the existing Holodeck Unreal project and establish the room bridge contract"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005, t-073]
@@ -2007,6 +2007,10 @@ tasks:
       Locate and verify the owner's existing Holodeck Unreal .uproject on Ferngrotto, its installed engine version, plugins, source/content roots and existing import tooling; do not create a replacement project. Extend the existing engine-neutral scene and manifestation contracts (coordinate t-064), with stable room, manifestation, entity and asset IDs, revision/base hashes, canonical units/axes and transform conversions, hierarchy, collision/nav, interaction anchors and opaque unsupported metadata. Document compatibility and fixture-test bidirectional mappings, including identity, nested transforms and unknown fields. Keep the authoritative room service and Kind Robots catalog/auth; no second world database or new queue.
     note: >-
       Owner direction 2026-12-19 PT: a space for map construction and editing, with 1:1 editing of Holodeck rooms in Unreal; explicitly reuse the existing Holodeck Unreal project. World Builder is an authoring-first milestone separate from m11 asset ingestion. Browser-first remains the shipping baseline; no rewrite, deployment, install or public release authorized. Independent of bulk vault conversion and Playtest 0.
+    owner: worker
+    claimed_by: 2026-12-21T215331Z-holodeck-t-098-wegbhc
+    claimed_at: '2026-12-21T21:53:31Z'
+    updated: '2026-12-21T21:53:31Z'
   - id: t-099
     milestone: m12
     title: "Open existing Holodeck rooms as editable Unreal levels"
