@@ -1384,6 +1384,8 @@ tasks:
       Holodeck #219 merged at 6f26814e0094de52900f3bf695b0eca0e5a76894 after bootstrap-tests, client-build including browser smoke, and GitGuardian passed at dd87007ab8a2a069dd97e8b963f8d0008fae4319. Clean merge-tree integration against #218. My avatar and the tablet wardrobe provide private preset and color edits, explicit browser saves for guests, separate authenticated account saves across browser profiles, and saved glove color in XR. Browser guest persistence, account save/reload and scope switching proved in Chromium against a disposable room service; no production writes or physical headset validation. Leave ready for authorized model/rig and wardrobe geometry work.
 
       Partial wardrobe implementation: Kind Robots 949f2d14e290bcca196fbbcc676a5f8c26fb8ce9 adds an admin costume catalogue with digest-bound candidate marking and Eidoverse import-and-fit requests; Holodeck e9b44b5605aff49878e25f9a04ce6b2a2cff0c5a adds fitted original starter geometry in four independently saved slots. Three catalogue and ten wardrobe/geometry tests passed locally. Catalogued external wearables still need authorized import, fitting and activation; live VR acceptance remains. Paired PRs, merge Kind Robots before Holodeck; no deployment.
+
+      Holodeck PR #257 merged 6af538aecf99ade34b0338a0a200e1cc71e34861 at head db5ddf42e32e336ed9372c548734230a8a238f10 after all three checks passed (client-build on its one rerun; the first run failed in the voice chat step, as two other branches did the same night). Players now have a body on the sisters' 17-joint skinned costume rig (shared rigBody.ts, player silhouette), and You can pick the starter costume pieces, saved in the existing Kind Robots payload. Peers still see palette proxies because presence strips pieces; moving peers onto the rig remains. Synthetic tests only; headset unverified. No deployment.
     owner: worker
     claimed_by: 20261220T233753446Z-holodeck-t069-costume-c9e2
     claimed_at: '2026-12-20T23:37:53.446Z'
@@ -1397,6 +1399,8 @@ tasks:
     depends_on: [t-069, t-068, t-007, t-039, t-081]
     note: >-
       Create discoverable account-linked website avatar editor and in-world mirror/dressing station in each hub; shared profile API, preview body/head/hands and clothing, inspect rotation/full-body view, customize supported appearance, equipment and style outfit, save/cancel/reset and reload across clients. Mirror uses local rendered avatar and tracked head/hand pose with bounded render budget and no camera/video capture; desktop preview equivalent, touch/controller accessibility, seated/standing calibration and private customization. Apply authorized sanitized appearance to other players and keep identity stable across styles. Verify website-to-VR and VR-to-website save/reload, style switching, outfit fit, missing/revoked assets, guest isolation, two-user presence and Quest emulator performance. Physical evidence distinct. No deployment.
+
+      Holodeck PR #257 (6af538a) turns the hub dressing mirror into a real MirrorTexture reflection of the room, the sisters and your own rig body wearing the maker's current look (unsaved edits included), placed from tracked head pose with a distance and facing refresh rule for Quest 2. Website parity, other hubs, peer costumes, hands and physical evidence remain. No deployment.
 
   - id: t-071
     milestone: m9
@@ -1561,6 +1565,8 @@ tasks:
       cross-device live evidence and full original acceptance.
 
       holodeck #230 (246f3fd) adds You / Serendipity / Sabrina tabs to the flat avatar maker and a Who button on the VR tablet; the owner dresses each sister from her own presets and the four colors, saved through kind_robots #7706. Unsaved previews never reach the room. Synthetic tests only; physical headset unverified.
+
+      Holodeck PR #257 (6af538a) opens costume pieces to You in the flat maker and VR tablet, and the hub mirror now reflects your own costume-rig body. Synthetic tests only.
 
   - id: t-082
     milestone: m4
