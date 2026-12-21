@@ -7,6 +7,7 @@ executor. Do not call from a second worker process.
 
 from datetime import datetime, timezone
 import re
+import time
 
 
 class LeaseLost(RuntimeError):
@@ -44,8 +45,31 @@ def _call(post, body):
     return data
 
 
+LATENCY_PHASES = frozenset({
+    "claim", "cold_load", "stream_first_content", "executor_first_content",
+    "generation_complete", "durable_done", "failed_attempt", "cancelled", "expired",
+})
+
+
+def emit_text_latency(log, job, phase, elapsed_s, residency="unknown"):
+    """Correlate numeric attempt timings without logging request/result data."""
+    if log is None or phase not in LATENCY_PHASES or residency not in ("cold", "warm", "unknown"):
+        return
+    job_id, attempt = job.get("id"), job.get("attempt")
+    if (type(job_id) is not int or not 0 < job_id < 2 ** 53
+            or type(attempt) is not int or not 0 < attempt < 2 ** 31):
+        return
+    try:
+        ms = round(elapsed_s * 1000)
+        if ms < 0:
+            return
+        log(f"text latency: job={job_id} attempt={attempt} phase={phase} ms={ms} residency={residency}")
+    except Exception:
+        pass  # diagnostic failures must not change a durable job outcome
+
+
 def run_one_text_job(*, enabled, admission, post, execute, worker_id, models,
-                     now=lambda: datetime.now(timezone.utc)):
+                     now=lambda: datetime.now(timezone.utc), clock=time.monotonic, log=None):
     """Claim and process at most one job inside the scheduler's GPU admission.
 
     admission() is a context manager yielding True only while exclusive GPU
@@ -86,6 +110,11 @@ def run_one_text_job(*, enabled, admission, post, execute, worker_id, models,
                 or not isinstance(token, str) or not TOKEN.fullmatch(token)):
             raise LeaseLost("Invalid TextJob lease identity")
         identity = {"id": job_id, "leaseToken": token}
+        claim_received = clock()
+        emit_text_latency(log, job, "claim", 0)
+
+        def timing(phase):
+            emit_text_latency(log, job, phase, clock() - claim_received)
 
         def operation(name, **fields):
             return _call(post, {"operation": name, **identity, **fields})
@@ -121,16 +150,20 @@ def run_one_text_job(*, enabled, admission, post, execute, worker_id, models,
                 raise ExecutionFailed("Invalid executor result")
         except Cancelled:
             operation("fail", cancelled=True, retryable=False, error="TextJob cancelled")
+            timing("cancelled")
             return "cancelled"
         except DeadlineExpired:
             operation("fail", retryable=False, error="TextJob deadline passed")
+            timing("expired")
             return "expired"
         except ExecutionFailed:
             # Do not include prompts, tokens, raw responses or exception text.
             operation("fail", retryable=True, error="Local text generation failed")
+            timing("failed_attempt")
             return "failed"
         # Completion errors are uncertain; do not issue a second terminal write.
         receipt = operation("complete", result=result)
         if receipt.get("id") != job_id or receipt.get("status") != "DONE":
             raise LeaseLost("TextJob completion not confirmed")
+        timing("durable_done")
         return "done"

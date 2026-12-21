@@ -536,7 +536,8 @@ class TextScheduler:
                     outcome = run_one_text_job(
                         enabled=True, admission=lambda: nullcontext(True), post=self.post,
                         execute=self.executor, worker_id=self.worker_id,
-                        models={PROVIDER: [decision.model]}, now=self.now)
+                        models={PROVIDER: [decision.model]}, now=self.now,
+                        clock=self.clock, log=self.log)
                     if outcome == "empty" and dedicated:
                         # Recheck intent and both lane controls before the next claim.
                         self.sleep(self.policy.poll_s)

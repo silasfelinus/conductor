@@ -10,7 +10,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from relay_text_job import Cancelled, DeadlineExpired, ExecutionFailed, LeaseLost
+from relay_text_job import Cancelled, DeadlineExpired, ExecutionFailed, LeaseLost, emit_text_latency
 
 OLLAMA = "http://127.0.0.1:11434"
 MAX_BODY = 4 * 1024 * 1024
@@ -217,6 +217,7 @@ class OllamaExecutor:
         raise UnsafeEngineState("Ollama release not verified") from None
 
     def __call__(self, job, checkpoint):
+        execution_started = self.clock()
         request = job["request"]
         model = job["model"]
         if job.get("provider") != "ollama" or not isinstance(model, str) or not model:
@@ -246,6 +247,7 @@ class OllamaExecutor:
                 for m in resident)):
             raise UnsafeEngineState("Ollama was not empty before admission")
 
+        residency = "warm" if resident else "cold"
         checkpoint()
         options = {"num_ctx": 4096, "num_predict": max_tokens}
         if temperature is not None:
@@ -260,9 +262,10 @@ class OllamaExecutor:
             if not resident:
                 load_started = self.clock()
                 self._load(model)
-                self._timing("cold_load", load_started)
+                emit_text_latency(self.log, job, "cold_load", self.clock() - load_started, residency)
                 checkpoint()
-            result = self._generate(model, body, checkpoint)
+            result = self._generate(model, body, checkpoint, job, execution_started, residency)
+            emit_text_latency(self.log, job, "generation_complete", self.clock() - execution_started, residency)
             ok = True
         except (Cancelled, DeadlineExpired, LeaseLost):
             raise
@@ -277,14 +280,7 @@ class OllamaExecutor:
                 self._release(model)
         return result
 
-    def _timing(self, phase, started):
-        if self.log is not None:
-            try:
-                self.log(f"text inference: {phase}_ms={round((self.clock() - started) * 1000)}")
-            except Exception:
-                pass  # diagnostics must never change a durable job outcome
-
-    def _generate(self, model, body, checkpoint):
+    def _generate(self, model, body, checkpoint, job, execution_started, residency):
         started = self.clock()
         last_heartbeat = started
         chunks = []
@@ -313,7 +309,9 @@ class OllamaExecutor:
                     raise ValueError("Invalid Ollama message")
                 text = msg["content"]
                 if text and count == 0:
-                    self._timing("first_token", started)
+                    first = self.clock()
+                    emit_text_latency(self.log, job, "stream_first_content", first - started, residency)
+                    emit_text_latency(self.log, job, "executor_first_content", first - execution_started, residency)
                 count += len(text)
                 if count > MAX_TEXT:
                     raise ValueError("Text exceeded bound")
