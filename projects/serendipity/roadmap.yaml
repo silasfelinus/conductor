@@ -1372,11 +1372,8 @@ tasks:
 - id: t-063
   milestone: m17
   title: Give Serendipity bounded web research with visible sources
-  status: review
-  owner: "2026-12-21T222250Z-serendipity-t063-cached-news-a0c9"
-  claimed_by: "2026-12-21T222250Z-serendipity-t063-cached-news-a0c9"
-  claimed_at: '2026-12-21T22:29:56Z'
-  updated: '2026-12-21T22:34:12Z'
+  status: ready
+  updated: '2026-12-21T22:39:58Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1387,7 +1384,10 @@ tasks:
     and time, disallow local/private network discovery, arbitrary shell, credentials,
     outbound messages and background changes. Expose failure and uncertainty; test
     redirection, prompt injection, offline/degraded operation and source verification.
-  note: 'First cache-only slice Kind Robots worker/serendipity-t063-cached-news-a0c9 at 92ce70eb98d97947afc88ec0a7f46089adda72a0. Search news sources is manual, read-only, limited to articles already cached through the existing approved newsfeed, with timestamp and safe outlet link. No new outbound URL or tool authority. Synthetic cache, freshness, injection-as-text and bad-link tests passed. General web search still needs an approved provider; do not close t-063 as done on this PR.'
+  note: |-
+    First cache-only slice Kind Robots worker/serendipity-t063-cached-news-a0c9 at 92ce70eb98d97947afc88ec0a7f46089adda72a0. Search news sources is manual, read-only, limited to articles already cached through the existing approved newsfeed, with timestamp and safe outlet link. No new outbound URL or tool authority. Synthetic cache, freshness, injection-as-text and bad-link tests passed. General web search still needs an approved provider; do not close t-063 as done on this PR.
+
+    Kind Robots #7752 merged at 8318f271ad7b07f8724d2b75d5b9d53ae26367b9 after all exact-head checks passed. Explicit cached news only; actual H3 route with synthetic auth/cache, Vue/Pinia Chromium fixture at 390/768/1440, and mock RSS safety checks passed. No new egress/provider or deployment verification. Existing Unraid Node cache can be cold; return to ready for owner's approved general public web provider decision and further host/phone acceptance. No credentials or spend authorized by this slice.
 - id: t-064
   milestone: m17
   title: Track agent work across sessions and report verified outcomes
