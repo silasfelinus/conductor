@@ -92,6 +92,8 @@ class Policy:
     settle_s: int = 60               # wait for ComfyUI /free to take effect
     release_wait_s: int = 30         # wait for VRAM to come back after unload
     recovery_retry_s: int = 60
+    conversation_max_s: int = CONVERSATION_BATCH_S
+    interactive_priority: int = 80
 
     @classmethod
     def from_env(cls, env=None):
@@ -105,6 +107,8 @@ class Policy:
             batch_max_s=_env_int(env, "KR_TEXT_BATCH_MAX_SECONDS", 300, 30, 3600),
             min_free_vram_mib=_env_int(env, "KR_TEXT_MIN_FREE_VRAM_MIB", 7168, 1024, 49152),
             vram_tolerance_mib=_env_int(env, "KR_TEXT_VRAM_TOLERANCE_MIB", 768, 128, 8192),
+            conversation_max_s=_env_int(env, "KR_TEXT_CONVERSATION_WARM_SECONDS", 90, 15, 900),
+            interactive_priority=_env_int(env, "KR_TEXT_INTERACTIVE_PRIORITY", 80, 1, 100),
         )
 
 
@@ -184,8 +188,11 @@ def decide(summary, *, art_paused, art_idle, art_jobs_since_text, policy, now):
     groups = sorted(summary.groups, key=_order)
     urgent = [g for g in groups if g.earliest_deadline is not None
               and (g.earliest_deadline - now).total_seconds() <= policy.escalate_s]
+    interactive = [g for g in groups if g.max_priority >= policy.interactive_priority]
     if urgent:
         pick, reason = urgent[0], "deadline escalation"
+    elif interactive:
+        pick, reason = interactive[0], "interactive priority"
     elif art_idle:
         pick, reason = groups[0], "art idle"
     else:
@@ -430,7 +437,7 @@ class TextScheduler:
         if dedicated and summary is not None and not summary.paused and not art_paused:
             decision = Decision("text", "dedicated conversation", dedicated,
                                 self.policy.batch_max_jobs,
-                                min(self.policy.batch_max_s, CONVERSATION_BATCH_S))
+                                self.policy.conversation_max_s)
             try:
                 return self.run_batch(decision, dedicated=True)
             finally:
@@ -479,6 +486,14 @@ class TextScheduler:
                      f"<= {decision.max_jobs} jobs / {decision.max_s}s)")
             started, done, outcomes = self.clock(), 0, {}
             try:
+                if dedicated and self.requested_conversation() == decision.model:
+                    self._set_gpu("text", "warming conversation model", decision.model)
+                    self._report()
+                    warm_started = self.clock()
+                    self.executor.prewarm(self.policy.conversation_max_s)
+                    self.log(f"gpu scheduler: conversation preload {self.clock() - warm_started:.1f}s")
+                    self._set_gpu("text", "conversation model ready", decision.model)
+                    self._report()
                 while done < decision.max_jobs and self.clock() - started < decision.max_s:
                     if dedicated and self.requested_conversation() != decision.model:
                         break
@@ -551,7 +566,7 @@ def build_from_env(*, agent_id, base_url, token, log, env=None):
         post=make_worker_post(base_url, token),
         telemetry_post=make_worker_post(base_url, token),
         conversation_request=conversation_request_path(env),
-        executor=OllamaExecutor(),
+        executor=OllamaExecutor(log=log),
         host=LiveHost(),
         lease=GpuLease(f"{agent_id} relay"),
         policy=Policy.from_env(env),

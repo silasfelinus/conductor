@@ -148,6 +148,10 @@ class Executor:
         self.batch_model = model
         self.events.append(("begin", model))
 
+    def prewarm(self, keep_alive_s=120):
+        self.resident = [self.batch_model]
+        self.events.append(("prewarm", self.batch_model))
+
     def end_batch(self):
         model, self.batch_model = self.batch_model, None
         self.events.append(("end", model))
@@ -559,7 +563,7 @@ def test_dedicated_window_keeps_model_until_expiry_and_yields_art(tmp_path):
     assert clock.t == 1003
     assert api.calls.count("complete") == 1
     assert scheduler.executor.events == [("unload_all",), ("begin", "qwen3:4b"),
-                                         ("run", 1), ("end", "qwen3:4b")]
+                                         ("prewarm", "qwen3:4b"), ("run", 1), ("end", "qwen3:4b")]
     assert scheduler.executor.resident == []
     assert not scheduler.lease.held
     assert scheduler.turn(False) == "art"
@@ -590,3 +594,41 @@ def test_dedicated_release_failure_quarantines(tmp_path):
     assert scheduler.quarantined
     with scheduler.art_lease() as held:
         assert not held
+
+def test_high_priority_text_does_not_need_deadline(tmp_path):
+    assert decide([group("chat", priority=80), group("bulk")]).reason == "interactive priority"
+    assert decide([group("bulk", priority=79)]).action == "art"
+
+
+def test_predictive_preload_without_claim_and_expiry(tmp_path):
+    scheduler, api, clock, _ = make(tmp_path)
+    scheduler.now = lambda: NOW + timedelta(seconds=clock.t - 1000)
+    path = tmp_path / "request.json"
+    scheduler.conversation_request = path
+    request_conversation(path, NOW, ttl=3_000)
+    assert scheduler.turn(False) == "text"
+    assert ("prewarm", "qwen3:4b") in scheduler.executor.events
+    assert "complete" not in api.calls
+    assert not scheduler.executor.resident
+    assert not scheduler.lease.held
+
+
+def test_prewarm_error_releases_without_claim(tmp_path):
+    class FailedWarm(Executor):
+        def prewarm(self, keep_alive_s=120):
+            super().prewarm(keep_alive_s)
+            raise ValueError("load failed")
+
+    scheduler, api, clock, _ = make(tmp_path, jobs(1), executor=FailedWarm())
+    path = tmp_path / "request.json"
+    scheduler.conversation_request = path
+    request_conversation(path, NOW)
+    assert scheduler.turn(False) == "text"
+    assert "claim" not in api.calls
+    assert not scheduler.executor.resident
+    assert not scheduler.lease.held
+
+
+def test_conversation_warm_window_config_bounds():
+    assert gs.Policy.from_env({"KR_TEXT_CONVERSATION_WARM_SECONDS": "9999"}).conversation_max_s == 900
+    assert gs.Policy.from_env({"KR_TEXT_CONVERSATION_WARM_SECONDS": "1"}).conversation_max_s == 15
