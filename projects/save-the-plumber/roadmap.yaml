@@ -1664,7 +1664,7 @@ tasks:
   - id: t-093
     milestone: m6
     title: "Gen-2 sky-5: Lantern Comet"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020, t-076]
     owner: worker
     passes: 0
@@ -1681,7 +1681,13 @@ tasks:
       queued as ArtJobs 84715-84718 (LANTERN-COMET.yaml). Remaining: review the four renders,
       wire and install them, verify at three sizes on the deployed build, then close. Needs
       Silas's manual KR deploy of sha-5098865 or newer. Partial; stays ready.
-    updated: '2026-12-21T21:03:05Z'
+
+      2026-12-21: CLOSED. Four reviewed renders (290871-290874) wired in kind_robots#7748 and
+      installed, run 50917317841. The live site carried the keeper registry from
+      kind_robots#7748, all four renders were installed without overwriting, and captures
+      drawn from the installed bytes at 390x844, 768x1024 and 1440x900 look right. No human
+      first-clear time was recorded; the clear times above are expert-route floors.
+    updated: '2026-12-21T22:46:17Z'
     implementation_pr: 'silasfelinus/kind_robots#7744'
   - id: t-094
     milestone: m6
