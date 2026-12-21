@@ -175,6 +175,14 @@ A line reading `tick as <you> - pm2 apps: comfyui, ...` means it still sees the
 daemon. `pm2 apps: NONE VISIBLE` means it does not, and the popup fix has
 silently cost you the watchdog.
 
+ComfyUI can miss both HTTP probes while processing work. If PM2's own
+process still owns the port and its CPU or read/write counters advance during
+the probes, the watchdog logs `BUSY` and leaves it alone. A listening process
+without observed activity gets one more watchdog tick before a restart.
+A continuous 30-minute HTTP blackout still triggers recovery even if the
+process is active. A successful HTTP response clears that history. The
+separate startup limits for an engine that has not opened the port are unchanged.
+
 ### Email alerts on restart
 
 The watchdog can email you when it has to restart a hung backend (and, more

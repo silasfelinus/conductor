@@ -257,6 +257,7 @@ function Send-Alert($subject, $body) {
 # already defined above, so the functions below resolve to THIS script's own
 # Write-Log and pick up the $comfyDir/$comfyPython this script already computed.
 . (Join-Path $PSScriptRoot 'lib\Restart-ComfySupervised.ps1')
+. (Join-Path $PSScriptRoot 'lib\ComfyLiveness.ps1')
 
 function Get-PortOwnerReport($port, $expectedPid) {
     if (-not $port) { return '' }
@@ -400,7 +401,7 @@ function Get-PowerTransitions($since) {
 # enough: an engine blocked on an SMB read burns little CPU while its I/O
 # counters climb steadily, and that is precisely the slow-boot case this has to
 # tell apart from a wedge. Returns $null when the pid is gone.
-function Get-EngineProgress($enginePid) {
+function Get-EngineProgress($enginePid, [switch]$IgnoreOtherIo) {
     if (-not $enginePid) { return $null }
     $proc = Get-CimInstance Win32_Process -Filter "ProcessId = $enginePid" -ErrorAction SilentlyContinue
     if (-not $proc) { return $null }
@@ -410,7 +411,9 @@ function Get-EngineProgress($enginePid) {
         if ($null -ne $proc.$field) { $cpu += [double]$proc.$field }
     }
     $io = [double]0
-    foreach ($field in @('ReadOperationCount', 'WriteOperationCount', 'OtherOperationCount')) {
+    $ioFields = @('ReadOperationCount', 'WriteOperationCount')
+    if (-not $IgnoreOtherIo) { $ioFields += 'OtherOperationCount' }
+    foreach ($field in $ioFields) {
         if ($null -ne $proc.$field) { $io += [double]$proc.$field }
     }
     return "$([int]$enginePid)|$cpu|$io"
@@ -944,6 +947,7 @@ if ($shareProbePath) {
     }
 }
 
+$comfyAnsweredThisTick = $false
 foreach ($t in $targets) {
     if (-not $pm2Visible) { continue }
 
@@ -1219,6 +1223,7 @@ foreach ($t in $targets) {
     # status branches, because a second copy answers /system_stats perfectly
     # well AND because the states that create orphans never reach this line.
 
+    $beforeProbeProgress = if ($t.Name -eq 'comfyui') { Get-EngineProgress $pm2Pid -IgnoreOtherIo }
     $ok = $false
     try {
         $resp = Invoke-WebRequest -Uri $t.Url -TimeoutSec 20 -UseBasicParsing
@@ -1278,18 +1283,44 @@ foreach ($t in $targets) {
             continue
         }
 
+        if ($t.Name -eq 'comfyui') {
+            # Compare fresh samples across the failed probes, not counters
+            # that may have advanced before an engine stopped doing work.
+            $afterProbeProgress = Get-EngineProgress $pm2Pid -IgnoreOtherIo
+            $activeDuringProbe = [bool]($beforeProbeProgress -and $afterProbeProgress -and
+                $beforeProbeProgress -ne $afterProbeProgress)
+            $listenerPid = Get-PortListenerPid $t.Port
+            $decision = Get-ComfyLivenessDecision -State $alertState -EnginePid $pm2Pid `
+                -ListenerPid $listenerPid -MadeProgress $activeDuringProbe `
+                -NowSeconds ([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())
+            Save-AlertState $alertState
+            if ($decision -eq 'busy') {
+                Write-Log "$($t.Name): BUSY - HTTP timed out, but the supervised listener is up and process counters advanced during the probes; leaving it alone"
+                continue
+            }
+            if ($decision -eq 'check-again') {
+                Write-Log "$($t.Name): HTTP timed out and no progress was observed, but the supervised listener is up; confirming next tick"
+                continue
+            }
+            if ($decision -in @('stalled', 'blackout-limit')) {
+                Write-Log "$($t.Name): restarting supervised listener after sustained HTTP failure ($decision)"
+            }
+        } else {
+            $decision = 'no-owned-listener'
+        }
+
         # Past the floor, but still demonstrably working. A boot that outruns
         # the grace is a slow boot, not a wedge, and restarting it is the
         # 2026-09-19 incident: the watchdog killing a booting engine and
         # starting the boot over, forever. Bounded by the ceiling so a livelock
         # cannot extend this indefinitely.
-        if ($engineMadeProgress -and $null -ne $engineAgeMinutes -and
+        if ($decision -eq 'no-owned-listener' -and $engineMadeProgress -and $null -ne $engineAgeMinutes -and
             $engineAgeMinutes -lt $engineStartupCeilingMinutes) {
             Write-Log "$($t.Name): probe failed and pm2's engine (pid $pm2Pid) is $([math]::Round($engineAgeMinutes,1)) min old, past the $engineStartupGraceMinutes-min grace - but its CPU/IO counters advanced since the last tick, so it is working (a slow boot), not wedged; probing next tick (ceiling $engineStartupCeilingMinutes min)"
             continue
         }
 
-        if ($null -ne $engineAgeMinutes -and $engineAgeMinutes -ge $engineStartupCeilingMinutes) {
+        if ($decision -eq 'no-owned-listener' -and $null -ne $engineAgeMinutes -and $engineAgeMinutes -ge $engineStartupCeilingMinutes) {
             Write-Log "$($t.Name): pm2's engine (pid $pm2Pid) is $([math]::Round($engineAgeMinutes,1)) min old, past the $engineStartupCeilingMinutes-min ceiling - restarting whether or not it looks busy"
         }
 
@@ -1335,6 +1366,14 @@ foreach ($t in $targets) {
             }
         }
     } else {
+        if ($t.Name -eq 'comfyui') {
+            $comfyAnsweredThisTick = $true
+            if ($alertState.ContainsKey('comfy_http_pid')) {
+                Clear-ComfyLivenessState $alertState
+                Save-AlertState $alertState
+            }
+        }
+
         # Answering. If a watchdog restart was awaiting a verdict, this is it.
         $pendingKey = "restartpending_$($t.Name)"
         $pendingSince = ''
@@ -1418,7 +1457,7 @@ if (-not $krToken) {
                 # EMAIL ALWAYS (not cooldown-gated). Naturally self-limits: emails
                 # stop once failures stop accruing (delta returns to ~0).
                 Send-Alert "RENDER FAILURES: +$deltaFailed failed on $hostName (only +$deltaDone done)" `
-                    "The art pipeline logged $deltaFailed new FAILED job(s) and only $deltaDone new DONE since the last check (all-time totals now DONE=$done FAILED=$failed) as of $stamp on $hostName. ComfyUI is still answering its API, so this is a RENDER failure, not a hang. The model share $shareProbePath is $(if ($shareOk) { 'readable' } else { 'NOT READABLE - that is almost certainly the cause; see the share watchdog alert' }). If the share is fine, check the newest FAILED job's error (bad model/encoder/checkpoint or a broken custom node). See /api/art/queue/stats recentFailed and pm2 logs."
+                    "The art pipeline logged $deltaFailed new FAILED job(s) and only $deltaDone new DONE since the last check (all-time totals now DONE=$done FAILED=$failed) as of $stamp on $hostName. This is a render failure count, not a verdict on API liveness. The model share $shareProbePath is $(if ($shareOk) { 'readable' } else { 'NOT READABLE - that is almost certainly the cause; see the share watchdog alert' }). If the share is fine, check the newest FAILED job's error (bad model/encoder/checkpoint or a broken custom node). See /api/art/queue/stats recentFailed and pm2 logs."
 
                 # RESTART comfyui at most once per cooldown, in case it's a wedged
                 # GPU/driver state a restart can shake loose - but never while the
@@ -1439,6 +1478,8 @@ if (-not $krToken) {
                     Write-Log "render watchdog: comfyui restart suppressed (pm2 status is 'stopped' - deliberate, leaving it alone)"
                 } elseif (-not $shareOk) {
                     Write-Log "render watchdog: comfyui restart suppressed (model share is down - see share watchdog)"
+                } elseif (-not $comfyAnsweredThisTick) {
+                    Write-Log "render watchdog: comfyui restart suppressed (liveness not confirmed this tick; liveness watchdog owns recovery)"
                 } elseif (Test-AlertDue $alertState 'render-watchdog-restart') {
                     Write-Log "render watchdog: failure spike (+$deltaFailed) - restarting comfyui via pm2"
                     Restart-Supervised 'comfyui'
