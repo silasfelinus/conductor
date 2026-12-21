@@ -1844,7 +1844,7 @@ tasks:
   - id: t-097
     milestone: m7
     title: "Steam library: browse and play Silas's Steam games from inside Holodeck"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1855,10 +1855,9 @@ tasks:
       Context, not decisions. Library data: Steam's local libraryfolders and app manifest files on the host need no key; the Steam Web API owned-games list would add uninstalled games but needs an API key, which belongs in the host .secrets and is Silas's to create. Launch via Steam's own launch URLs or Big Picture mode. Native PC VR (SteamVR) titles cannot run inside a WebXR page; at most Holodeck can hand off to Steam Link or Air Link outside the browser, which is an open question for Silas, not in scope by default. Games with kernel anti-cheat may refuse injected or virtual input. Licensing: personal play of his own library on his own hardware matches Steam's Remote Play use; sharing a stream with other players is view-only unless a game supports Remote Play Together, and no game files are copied or redistributed.
 
       Implementation PR silasfelinus/holodeck#255 opened: admin-only Steam shelf on the tablet and flat page, launch through steam.exe -applaunch onto the t-096 desktop stream, one game at a time, busy-GPU refusal with override, quit, controller game keys, holodeck-up --steam on. Synthetic and room-service integration tests pass locally.
-    owner: worker
-    claimed_by: 2026-12-21T044500Z-holodeck-t-097-4c1d
-    claimed_at: '2026-12-21T05:08:57Z'
-    updated: '2026-12-21T05:10:37Z'
+
+      Software merged as silasfelinus/holodeck#255 (395ab7a): admin-only Steam shelf on the tablet (Desktop > Steam games) and flat desktop panel, read from Steam's local files only (libraryfolders.vdf, app manifests, LastPlayed, cached covers; no login or Web API key), searchable and sortable; Play starts the t-096 desktop if needed and launches through steam.exe -applaunch onto the in-room screen; one game at a time; refused while nvidia-smi shows a generation program or over 85% GPU memory, with a Launch anyway override; gentle quit then end; controller game keys (sticks as WASD and arrows, A Space, stick presses Shift and Enter) with teleport and walking parked; launch forgotten when the desktop ends; holodeck-up --steam on|off; docs/steam-library.md. Also fixed a voice status race the browser smoke caught. Remaining for done: first run on Ferngrotto against real Steam (registry values, -applaunch, cover cache layout, quit script, nvidia-smi threshold), physical Quest 2 at 72 FPS during play with recorded input latency on a controller-friendly game, Quest 3 and desktop. A virtual gamepad needs a ViGEmBus driver install on Ferngrotto, which is Silas's decision; game keys use the keyboard meanwhile.
+    updated: '2026-12-21T05:28:42Z'
   - id: t-107
     milestone: m7
     title: "YouTube: each player watches YouTube on their own account on the room's cinema screen, all controlled in VR"
