@@ -6,4 +6,4 @@ Reuse the existing verified Chessweeper world/board/piece imagery read-only wher
 
 ## Board and pieces (t-028)
 
-`BOARD-PIECES-ROUND-1.yaml` and `BOARD-SURFACES-ROUND-1.yaml` request original painted chess pieces and flat board materials for the three worlds. These replace the reused Chessweeper piece atlases, whose cells carry an opaque grey ground. Kept renders are cut out and committed to kind_robots under `public/checkmate-chaos/`; see HISTORY.md#t-028 for the delivery contract.
+`BOARD-PIECES-ROUND-1.yaml` and `BOARD-SURFACES-ROUND-1.yaml` request original painted chess pieces and flat board materials for the three worlds. These replace the reused Chessweeper piece atlases, whose cells carry an opaque grey ground. Kept renders are cut out and committed to kind_robots under `public/checkmate-chaos/`; see HISTORY.md#t-028 for the delivery contract. `BOARD-PIECES-ROUND-2.yaml` asks for two second takes each of the two weakest round-1 pieces (Sugarbomb black king, Jackpot white pawn).
