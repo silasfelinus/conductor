@@ -84,6 +84,28 @@ def test_ollama_stream_and_verified_release():
     assert body["options"]["temperature"] == 0
 
 
+def test_companion_snapshot_is_upstream_content_before_terminal_frame():
+    job = {**JOB, "streamCompanionText": True,
+           "request": {**JOB["request"], "format": "text"}}
+    client = Client([reply({"models": []}), reply({"done": True}),
+                     stream(row("first words"), row(" then more"), row("!", True)),
+                     reply({"done": True}), reply({"models": []})])
+    partials = []
+    result = OllamaExecutor(client, clock=lambda: 0)(
+        job, lambda **status: partials.append(status.get("preview")) if status else None)
+    assert partials == ["first words"]
+    assert result["text"] == "first words then more!"
+
+
+def test_structured_generation_never_sends_companion_snapshot():
+    job = {**JOB, "streamCompanionText": True}
+    client = Client([reply({"models": []}), reply({"done": True}),
+                     stream(row('{"x":'), row('true}', True)),
+                     reply({"done": True}), reply({"models": []})])
+    result = OllamaExecutor(client)(job, lambda: None)
+    assert result["text"] == '{"x":true}'
+
+
 def test_foreign_residency_not_unloaded():
     client = Client([reply({"models": [{"name": "other"}]})])
     with pytest.raises(UnsafeEngineState):
