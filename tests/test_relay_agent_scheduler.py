@@ -212,3 +212,34 @@ def test_committed_mesh_recovery_precedes_unavailable_engine_and_share(relay, mo
     events = drive(relay, monkeypatch, [{"id": 7}], ticks=1)
     assert calls
     assert not any(event[0] in ("claim", "process") for event in events)
+
+
+def test_missing_mesh_folder_at_startup_is_retried(relay, monkeypatch):
+    import relay_mesh_recovery
+    monkeypatch.setenv("KR_MESH_RECOVERY_ENABLED", "1")
+    monkeypatch.setattr(relay, "build_text_scheduler", lambda: None)
+    monkeypatch.setattr(relay, "MESH_SETUP_RETRY_SECONDS", 0)
+    builds = []
+
+    def build(**kwargs):
+        builds.append(1)
+        if len(builds) == 1:
+            raise relay_mesh_recovery.MeshSetupMissing("KR_MESH_PRIVATE_DELIVERY_ROOT")
+        return SimpleNamespace(admission_enabled=True, recover=lambda lease, **kw: False)
+
+    monkeypatch.setattr(relay_mesh_recovery, "build_mesh_recovery", build)
+    capable = []
+    monkeypatch.setattr(relay, "claim_job", lambda *, mesh_capable=False: capable.append(mesh_capable))
+    ticks = iter(range(2))
+
+    def sleep(seconds):
+        if next(ticks, None) is None:
+            raise Stop()
+
+    monkeypatch.setattr(relay.time, "sleep", sleep)
+    with pytest.raises(Stop):
+        relay.main()
+    logs = [e[1] for e in relay.events if e[0] == "log"]
+    assert any("KR_MESH_PRIVATE_DELIVERY_ROOT directory not found" in line for line in logs)
+    assert any("fresh admission enabled" in line for line in logs)
+    assert len(builds) == 2 and capable and capable[-1] is True

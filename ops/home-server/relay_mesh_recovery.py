@@ -253,12 +253,44 @@ class MeshRecovery:
         self.delivered = None
 
 
+class MeshSetupMissing(FileNotFoundError):
+    """A configured mesh directory is absent, e.g. a share that is offline.
+
+    Names only the setting, never its path, so the relay log can say which one
+    to check. The same configuration may succeed once the folder is back.
+    """
+
+    def __init__(self, setting):
+        super().__init__(f"{setting} directory not found")
+        self.setting = setting
+
+
+MESH_DIRECTORY_SETTINGS = ("KR_MESH_STAGING_ROOT", "KR_HOLODECK_CHECKOUT", "KR_MESH_INPUT_ROOT",
+                           "KR_MESH_OUTPUT_ROOT", "KR_MESH_JOURNAL_ROOT", "KR_MESH_PRIVATE_DELIVERY_ROOT")
+
+
+def _require_directories(env):
+    for setting in MESH_DIRECTORY_SETTINGS:
+        value = env.get(setting, "").strip()
+        if setting == "KR_MESH_PRIVATE_DELIVERY_ROOT" and not value:
+            continue  # optional: absent means no Blender delivery
+        if not value:
+            raise KeyError(setting)
+        path = Path(value)
+        if path.is_absolute():
+            try:
+                path.resolve(strict=True)
+            except FileNotFoundError:
+                raise MeshSetupMissing(setting) from None
+
+
 def build_mesh_recovery(*, base_url, token, agent_id, comfy_url, env=None, log=None):
     """Opt-in recovery; fresh admission requires the complete configured path."""
     env = os.environ if env is None else env
     if env.get("KR_MESH_RECOVERY_ENABLED", "").strip() != "1":
         return None
     from relay_mesh_executor import _local_directory
+    _require_directories(env)
     staging = _local_directory(env["KR_MESH_STAGING_ROOT"])
     executor = MeshExecutor(
         checkout=env["KR_HOLODECK_CHECKOUT"],

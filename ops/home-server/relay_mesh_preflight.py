@@ -59,7 +59,8 @@ def preflight(env=None, *, run=subprocess.run, build=build_mesh_recovery):
             raise ValueError("Configuration incomplete")
         checks["configuration"] = {"ok": True}
     except Exception as exc:
-        checks["configuration"] = {"ok": False, "errorType": type(exc).__name__}
+        checks["configuration"] = {"ok": False, "errorType": type(exc).__name__,
+                                   **({"setting": exc.setting} if hasattr(exc, "setting") else {})}
         return {"schemaVersion": 1, "hostReady": False, "checks": checks,
                 "serverVerified": False, "storageAclVerified": False, "admissionChanged": False}
     child_env = {k: v for k, v in env.items() if k.upper() in CHILD_ENV}

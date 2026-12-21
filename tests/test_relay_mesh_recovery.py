@@ -435,3 +435,16 @@ def test_size_refusal_reports_and_logs_what_blender_measured(tmp_path, monkeypat
     assert failures == [("over-budget", detail)]
     assert lease.mesh_reservation() is None
     assert "source 2345678 triangles in 1 objects" in logged[-1]
+
+
+def test_missing_mesh_folder_names_only_its_setting(tmp_path):
+    env = {"KR_MESH_RECOVERY_ENABLED": "1"}
+    for setting in recovery.MESH_DIRECTORY_SETTINGS:
+        (tmp_path / setting).mkdir()
+        env[setting] = str(tmp_path / setting)
+    offline = tmp_path / "offline-share" / "3d-assets"
+    env["KR_MESH_PRIVATE_DELIVERY_ROOT"] = str(offline)
+    with pytest.raises(recovery.MeshSetupMissing) as error:
+        recovery.build_mesh_recovery(base_url="", token="", agent_id="", comfy_url="", env=env)
+    assert error.value.setting == "KR_MESH_PRIVATE_DELIVERY_ROOT"
+    assert str(offline) not in str(error.value)
