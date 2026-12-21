@@ -30,6 +30,7 @@ notes_from_silas: >-
   Owner follow-up 2026-12-15 PT: the two sisters must also be fully rigged, interactive 3D
   inhabitants of Holodeck; reuse character identity, speech and timing, not duplicate assistants.
   Owner clarification 2026-12-16 PT: expose general-purpose local video generation in the assistant, distinct from video conversation; share the existing Video Generator with Holodeck.
+  Owner follow-up 2026-12-21 PT: make Serendipity and Sabrina text like people and grow Serendipity into a private working agent. Start with approved project/task work, account- and persona-scoped memory, original Kind Band audio and art, sourced web research, and durable follow-through. Reuse Chat Friend, Conductor, ArtJob and TextJob rather than creating second owners.
 milestones:
 - id: m6
   title: Windows-first independent voice runtime and protocol
@@ -75,6 +76,10 @@ milestones:
   title: Real-time animated video companions
   weight: 20
   status: not-started
+- id: m17
+  title: "PRIVATE AGENT — project work, memory, tools and follow-through"
+  weight: 24
+  status: in-progress
 tasks:
 - id: t-013
   milestone: m6
@@ -1288,6 +1293,111 @@ tasks:
     Kind Robots #7734 merged 6bc96bc: Talk button on /serendipity when no relay answers, Whisper (Xenova/whisper-base.en, tiny.en on Quest) in a worker loaded from jsDelivr and Hugging Face like Kokoro, reply spoken with Kokoro in the saved voice; Chat Friend calls fall back to the s
 
     Full history: projects/serendipity/HISTORY.md#t-058
+- id: t-059
+  milestone: m17
+  title: Review and submit Serendipity project and task proposals
+  status: ready
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: [t-019]
+  acceptance: >-
+    From Serendipity, prepare a new project or a task for an existing Conductor project,
+    review the exact title, scope and optional human owner suggestion, then submit to
+    the existing public Conductor pitch review lane only after an explicit signed-in admin action
+    approving that public destination. Keep private work and personal data out of pitches.
+    Provide a real durable receipt and recover same-request retries without duplicate
+    writes. AI work orders keep the existing attributed AGENT Todo path. A pitch never
+    implies that a project was created, a person assigned, or any message sent. Test
+    invalid inputs, role loss, retries, and the Serendipity entry point.
+- id: t-060
+  milestone: m17
+  title: Give Serendipity inspectable account-and-persona-scoped work memory
+  status: ready
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: [t-020]
+  acceptance: >-
+    Reuse the shared Chat Friend PartnerMemory, thread ownership and persona identity.
+    Connect user-reviewed project context and persistent work preferences without a parallel
+    store, cross-account or cross-persona retrieval, or automatic ingestion of private
+    transcripts or credentials. Support inspecting, editing and forgetting what is recalled;
+    distinguish memories from authored instructions and show the relevant source or receipt.
+    Verify two accounts, two personas, opt-out, scope changes and prompt injection handling.
+- id: t-061
+  milestone: m17
+  title: Admit accepted proposals as projects and explicitly owned roadmap tasks
+  status: waiting
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: [t-059]
+  acceptance: >-
+    Use existing Conductor intake and roadmap/write-review protocols. Preview actual target,
+    first tasks, ownership and approval scope; verify an explicitly chosen human owner or
+    allowed agent work lane, preserve gates, and never send a notification by inference.
+    Verify canonical new project or task and its commit-stamped projection before reporting
+    creation or assignment. Never use AGENT Todos as a human task list or treat a model
+    output as permission. Test dedupe, partial failures and role revocation.
+- id: t-062
+  milestone: m17
+  title: Produce reviewed Kind Band song and artwork assets through existing tools
+  status: waiting
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: [t-059]
+  acceptance: >-
+    Let Serendipity draft one original or verified public-domain triangle/cowbell exercise
+    and one original instrument-art request, hand approved work through existing Kind Band
+    tooling, authorized TextJobs and ArtJobs, then show real outputs with provenance, QA
+    and truthful queued/rendered/attached states. No second render queue, unapproved
+    downloads, posting, spend, or protected recording/lyric replication.
+- id: t-063
+  milestone: m17
+  title: Give Serendipity bounded web research with visible sources
+  status: ready
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: [t-019]
+  acceptance: >-
+    Begin with explicit read-only public web search, source links and timestamps. Isolate
+    untrusted page text from instructions; limit network destinations, redirects, content
+    and time, disallow local/private network discovery, arbitrary shell, credentials,
+    outbound messages and background changes. Expose failure and uncertainty; test
+    redirection, prompt injection, offline/degraded operation and source verification.
+- id: t-064
+  milestone: m17
+  title: Track agent work across sessions and report verified outcomes
+  status: waiting
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: [t-059, t-060, t-061]
+  acceptance: >-
+    Persist account-scoped work plan references, approved actions, attempts, pause/stop,
+    artifacts, blockers and completion evidence using existing Conductor and job receipts.
+    Use least-privilege allowlisted tools; bounded retries and approved destinations only.
+    Check progress and publish nothing by default. Keep reportable status distinct from
+    planned or queued work. Verify restart, replays, role loss and independent accounts.
+- id: t-065
+  milestone: m10
+  title: Give Serendipity real texting receipts, streaming and a bounded partner picker
+  status: ready
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: []
+  acceptance: >-
+    Reuse shared Chat Friend/Bot Narrator threading. Show Seen only when a trusted worker
+    picks up the request, Typing during active generation, and actual incremental Ollama
+    text in the reply bubble. Preserve durable TextJob leases, final results, stop and
+    retry; don't stream structured encounter/crossover payloads as natural chat. Page
+    the 1,200-plus partner catalog for characters, bots and narrators with search, scoped
+    maturity filters, and stable mobile navigation. Verify indicators, stream reconciliation,
+    account isolation, accessibility and real-phone input/audio independently of fixtures.
 - id: t-001
   title: "Serendipity Holodeck walkthrough results (2026-12-21)"
   status: ready
