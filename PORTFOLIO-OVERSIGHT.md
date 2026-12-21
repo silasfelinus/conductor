@@ -1,22 +1,21 @@
 # Conductor Portfolio Oversight
 
-Generated: `2026-12-21T05:53:02.505075+00:00`
+Generated: `2026-12-21T15:45:19.942215+00:00`
 
-Overall status: **semantic-review-due**
+Overall status: **unresolved**
 
 This is a deterministic sensor. For semantic roadmap/progress intent review, follow `projects/conductor/OVERSIGHT-AGENT.md`.
 
 ## Legacy OpenAI scheduled-agent git diagnostic
 
-- Latest visible OpenAI scheduled-Agent activity: `2026-12-06T10:01:07+00:00` (355.87h ago; overdue at 6.0h).
+- Latest visible OpenAI scheduled-Agent activity: `2026-12-06T10:01:07+00:00` (365.74h ago; overdue at 6.0h).
 - Stale by legacy threshold: **true**
 - Authoritative for ChatGPT scheduler health: **false**
 - Note: Legacy git diagnostic only: OPENAI-SCHEDULED-HEARTBEAT.json and coordination markers do not determine ChatGPT scheduler health. Native ChatGPT task metadata is authoritative for scheduler liveness.
 
 ## Kind Robots ↔ Conductor project parity
 
-- Forward drift (KR row claims missing roadmap): **0**
-- Reverse orphans (active Conductor roadmap missing KR row): **0**
+- **UNRESOLVED:** Kind Robots project parity check failed: HTTPError: HTTP Error 500: Internal Server Error
 
 ## Roadmap/CONTROL structural audit
 
