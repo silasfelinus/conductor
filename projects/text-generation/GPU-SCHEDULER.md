@@ -238,3 +238,17 @@ leaves the owned pause intact; never clear it blindly. Benchmark workers
 must have exclusive control of the private engine endpoints during the
 window. Production concurrent GPU admission and CPU fallback remain
 disabled pending host evidence and integration with durable job leases.
+
+
+### Browser Chat Friend reservation
+
+The existing authenticated TextJob summary may include a live connected-call
+hint containing only the exact model and UTC expiry. The scheduler accepts it
+only when that model is locally installed and the expiry is within 45 seconds.
+Local explicit conversation requests take precedence. Between every dedicated
+claim the worker refreshes the hint and both queue controls; disappearance,
+invalid expiry, API loss or pause releases the batch safely. No summary poll runs
+during a live TextJob lease. A call without any known model (e.g. before its first
+turn) remains ordinary queued work until the server can identify the model.
+The same bounded warmup, exclusive lease, verified handback and art fairness
+apply. No separate call scheduler or queue is introduced.

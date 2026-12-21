@@ -40,6 +40,7 @@ from relay_text_executor import UnsafeEngineState
 
 PROVIDER = "ollama"  # the live scheduler serves the default engine (t-015)
 CONVERSATION_TTL_MS = 30_000
+SERVER_CONVERSATION_TTL_S = 45
 CONVERSATION_BATCH_S = 90
 
 
@@ -126,6 +127,7 @@ class Group:
 class Summary:
     paused: bool
     groups: tuple
+    conversation: tuple | None = None
 
 
 @dataclass(frozen=True)
@@ -167,7 +169,20 @@ def parse_summary(data, inventory):
             continue
         groups.append(Group(PROVIDER, row["model"], pending, priority,
                             _time(row.get("earliestDeadlineAt")), _time(row.get("oldestCreatedAt"))))
-    return Summary(data["paused"], tuple(groups))
+    # The trusted summary can propose a live Chat Friend conversation. It
+    # conveys intent only, never a lease, prompt, account, or job identity.
+    hint = data.get("conversation")
+    conversation = None
+    if isinstance(hint, dict):
+        model = hint.get("model")
+        if isinstance(model, str) and model in inventory:
+            try:
+                expiry = _time(hint.get("expiresAt"))
+                if expiry is not None:
+                    conversation = (model, expiry)
+            except (TypeError, ValueError, OverflowError):
+                pass
+    return Summary(data["paused"], tuple(groups), conversation)
 
 
 def _order(group):
@@ -230,6 +245,7 @@ class TextScheduler:
         self.telemetry_thread = None
         self.conversation_request = conversation_request
         self.conversation_yield = False
+        self.server_conversation = None
         self.worker_id, self.post, self.executor, self.host = worker_id, post, executor, host
         self.lease, self.policy, self.log = lease, policy, log
         self.quarantine_path = Path(quarantine_path)
@@ -382,11 +398,29 @@ class TextScheduler:
             self.last_hold = reason
         return "hold"
 
+    def _read_summary(self, inventory):
+        # Remove old intent on unavailable/malformed responses. A past call
+        # must not hold art after a disconnect or a failed poll.
+        self.server_conversation = None
+        status, response = self._summary(inventory)
+        if status != 200 or not isinstance(response, dict) or response.get("success") is not True:
+            raise ValueError("summary not confirmed")
+        summary = parse_summary(response.get("data"), inventory)
+        if not summary.paused:
+            self.server_conversation = summary.conversation
+        return summary
+
     def requested_conversation(self):
-        if self.conversation_request is None:
-            return None
-        model = conversation_model(self.conversation_request, self.now())
-        return model if model in self.inventory else None
+        now = self.now()
+        if self.conversation_request is not None:
+            model = conversation_model(self.conversation_request, now)
+            if model in self.inventory:
+                return model
+        if self.server_conversation is not None:
+            model, expiry = self.server_conversation
+            if model in self.inventory and 0 < (expiry - now).total_seconds() <= SERVER_CONVERSATION_TTL_S:
+                return model
+        return None
 
     def turn(self, art_idle):
         if self.quarantined or not self.recovered:
@@ -421,10 +455,7 @@ class TextScheduler:
             except Exception:
                 self.log("gpu scheduler: Dream pitch reconciliation unavailable")
         try:
-            status, response = self._summary(inventory)
-            if status != 200 or not isinstance(response, dict) or response.get("success") is not True:
-                raise ValueError("summary not confirmed")
-            summary = parse_summary(response.get("data"), inventory)
+            summary = self._read_summary(inventory)
         except Exception:
             summary = None
         dedicated = self.requested_conversation()
@@ -495,21 +526,19 @@ class TextScheduler:
                     self._set_gpu("text", "conversation model ready", decision.model)
                     self._report()
                 while done < decision.max_jobs and self.clock() - started < decision.max_s:
-                    if dedicated and self.requested_conversation() != decision.model:
-                        break
+                    if dedicated:
+                        # Between claims only: summary may reap an abandoned
+                        # lease; never call it during active generation.
+                        refreshed = self._read_summary(self.inventory)
+                        if (refreshed.paused or self.requested_conversation() != decision.model
+                                or bool((self.host.queue_state() or {}).get("paused"))):
+                            break
                     outcome = run_one_text_job(
                         enabled=True, admission=lambda: nullcontext(True), post=self.post,
                         execute=self.executor, worker_id=self.worker_id,
                         models={PROVIDER: [decision.model]}, now=self.now)
                     if outcome == "empty" and dedicated:
-                        # No job owns a TextJob lease at this point. Recheck lane
-                        # controls before holding a warm model for another turn.
-                        status, response = self._summary(self.inventory)
-                        if (status != 200 or not isinstance(response, dict)
-                                or response.get("success") is not True
-                                or parse_summary(response.get("data"), self.inventory).paused
-                                or bool((self.host.queue_state() or {}).get("paused"))):
-                            break
+                        # Recheck intent and both lane controls before the next claim.
                         self.sleep(self.policy.poll_s)
                         continue
                     if outcome in ("empty", "not-admitted", "disabled"):
