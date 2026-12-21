@@ -1510,36 +1510,8 @@ tasks:
     stakes: reversible
     note: >-
       Canonical beat sheet: GEN2-WORLDS.md 8-f; new authored course, not a reused placeholder.
-      8-f Spillway Bastion (fortress, new, 5.5 min). A reversing spillway. Mid: the gatehouse. Sub: the overflow tunnels. Secret: the Gear is behind the spillway curtain. Wildwater, "Backflow": the spillway runs uphill as a moving staircase. Mid-boss Undercurator Ewer: bows before each pour. In phase two Ewer does the seven earlier mid-bosses' tricks in miniature, in order. Test: the medley.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
-      2026-12-20 PT partial (session 20261220T1110Z-plumber-t085-bastion): kind_robots#7716
-      builds 8-f Spillway Bastion in new savePlumberSpillwayBastion.ts: reversing spillway
-      (StageDef.spillwayFlow: every belt span on the west climb and east descent turns round
-      every 300 ticks, 75-tick amber warning), gatehouse pennant (Mid) with two steam vents,
-      overflow tunnels pipe room (Sub: baffles, 9 tokens, heart), Gear on a ledge behind the
-      spillway curtain, Wildwater Backflow (WildwaterDef.backflow: eight water steps ride up
-      the east spillway to a spray-held crest Pearl above the gatehouse), Undercurator Ewer
-      (StageDef.ewer: bows before each pour; phase two plays Flange roller, Brine clacks,
-      Pulpjaw drips, Calliope notes, Weathercock gale, Echo Warden rings, Steepwell lunge in
-      order; dizzy bow takes the last stomp; the medley is the Test). Local real-input replays
-      from the World 8 map (not committed): normal clear 61.10 s, 0 deaths, heroines 0-7; full
-      visit with tunnels, curtain Gear and Backflow Pearl 97.90 s, 0 deaths; map return opens
-      8-3; pit death respawns at the gatehouse pennant; render smoke test clean. Art round
-      art/SPILLWAY-BASTION.yaml (interior, gatehouse, curtain, Ewer idle and bow) submitted in
-      the same PR. Remaining: review renders, wire delivery + cabinet batch, guarded install
-      after deploy, 390/768/1440 captures, close.
-
-      2026-12-21 close (next-three-courses thread): all art installed on live KR. Cabinet run
-      50725698611 (batch spillway-bastion): interior, gatehouse, curtain installed
-      (84529-84531 / 290670-290672). After Silas deployed sha-57078f5+, run 50761530611 (batch
-      spillway-ewer): Ewer bow 84533/290674 and redrawn idle 84617/290714 installed. Installed
-      art captured at 390x844, 768x1024 and 1440x900 and checked. Gameplay KR #7716, art
-      wiring KR #7718/#7719/#7730, reviews Conductor #9156/#9163. Evidence: real-input clear
-      61.1 s 0 deaths all 8 heroines; full visit with tunnels, Gear and Pearl 97.9 s; Ewer
-      bows before each pour and plays the seven earlier mid-bosses' tricks in order (Test);
-      normal exit opens 8-3; respawn at gatehouse.
+      Full history: projects/save-the-plumber/HISTORY.md#t-085
     updated: '2026-12-21T08:40:13Z'
     implementation_pr: 'silasfelinus/kind_robots#7716'
   - id: t-086
