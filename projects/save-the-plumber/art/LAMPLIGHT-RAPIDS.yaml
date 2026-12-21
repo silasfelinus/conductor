@@ -4,7 +4,7 @@
 round: save-the-plumber-lamplight-rapids
 project_slug: save-the-plumber
 designer: Save the Plumber art bay
-is_public: false
+is_public: true
 is_mature: false
 cast_loras: false
 auto_submit: true
@@ -33,6 +33,11 @@ subjects:
     krea2:
       status: DONE
       art_image_id: 288396
+  review:
+    krea2: 'KEEP: Agent visual review 2026-12-19 PT of exact ArtImage 288396, read through Kind Robots review-only
+      cabinet run 50536681220. Weathered teal timber gantry with copper brackets and a hanging amber lantern on
+      a flat violet-magenta field; keys cleanly and reads as a small lamp gantry above each raft leg. Installed
+      by run 50538476272.'
 - key: lamplight-culvert
   entity: tile
   title: Lamplight Rapids low culvert stone
@@ -50,6 +55,10 @@ subjects:
     krea2:
       status: DONE
       art_image_id: 288397
+  review:
+    krea2: 'KEEP: Agent visual review 2026-12-19 PT of exact ArtImage 288397 (run 50536681220). Slate-blue and teal
+      rounded masonry with sparse amber flecks; a 4x3 tiling at 128 px joins cleanly. Drawn every 16 px it read
+      as static, so Kind Robots #7697 repeats it every 128 px. Installed by run 50538476272.'
 - key: lamplight-flume
   entity: prop
   title: Lamplight Rapids flume backdrop
@@ -68,3 +77,27 @@ subjects:
     krea2:
       status: DONE
       art_image_id: 288398
+  review:
+    krea2: 'REJECT: Agent visual review 2026-12-19 PT of exact ArtImage 288398, in game at 390x844, 768x1024 and
+      1440x900 (run 50536681220). The twilight river, aqueducts and lanterns are good, but thick plank bridges and
+      rock ledges fill the lower third and sit at the play line, where they read as walkable slopes beside real
+      terrain. A band crop enlarges the middle piers to foreground size, so it does not fix it. Not installed.'
+- key: lamplight-flume-r2
+  entity: prop
+  title: Lamplight Rapids flume backdrop (retry)
+  size: 1344x768
+  seed: 83424
+  negative: text, letters, logo, watermark, interface, characters, people, creatures, foreground bridges, planks,
+    boardwalks, piers, docks, foreground rocks, ledges, cliffs, platforms, stairs, perspective, photorealism, collage,
+    border, letterbox bars
+  prompt_prose: 'Wide flat side-scrolling theatre backdrop, original painted storybook style: a fantastical river
+    winding high among twilight clouds, with small distant wooden aqueducts, misty falls and tiny amber lanterns
+    on far piers, all confined to the upper and middle band. The lower third is only calm open blue-green river
+    water fading into low mist, with no bridges, planks, piers, rocks, ledges or any object that could look like
+    a platform. Deep indigo clouds, warm copper accents, simple distinct shapes, atmospheric depth.'
+  jobs:
+    krea2: 84518
+  art:
+    krea2:
+      status: PENDING
+      art_image_id: null

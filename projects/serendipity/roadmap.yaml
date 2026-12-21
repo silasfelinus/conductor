@@ -405,7 +405,7 @@ tasks:
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets
   status: ready
-  updated: '2026-12-17T01:37:53Z'
+  updated: '2026-12-19T20:55:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -459,6 +459,8 @@ tasks:
     Owner-requested automatic local token activation on kind_robots worker/serendipity-t026-auto-connect-a017 at 550af8b31c70814d15d111254f401d4062388883. Explicit account/browser opt-in persists only a boolean; password manager silent mediation at authenticated page entry and account switch; manual required mediation fallback, exact account entry validation, cancellation on disable/account change/disconnect. No raw token storage, automatic microphone or GPU lease. Added storage/account-isolation contracts and updated security documentation. Browser auto sign-in support and installed end-to-end verification remain; return t-026 to ready after merge.
 
     KR #7392 merged 02b39c4a after all exact-head checks passed; branch janitor succeeded. Remembered local relay auto-connect landed. Actual installed silent credential retrieval, companion identity and responsive visual acceptance remain.
+
+    KR #7696 merged 04fc3aa7 (squash of aeee1b39), all latest-head checks green, no migration. Stage Voice shortcut opens the voice editor on the active companion; Sabrina Casanova has her own assistant:sabrina voice profile (mature-gated server-side, hidden again if eligibility is lost); spoken replies apply the saved Serendipity or Sabrina voice; Cabaret preset added. Installed visual check at 390/768/1440 and live playback remain.
 - id: t-027
   milestone: m10
   title: Benchmark and integrate local ComfyUI speech generation
@@ -498,7 +500,7 @@ tasks:
   milestone: m10
   title: Shared character voice resources and optional audio LoRA
   status: ready
-  updated: '2026-12-17T19:36:42.087Z'
+  updated: '2026-12-19T20:55:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -534,6 +536,8 @@ tasks:
     Kind Robots worker/serendipity-t028-device-41c829 at 620680334ca6de3502aa9c533b14c6245d8a05a6 connects the saved standard Serendipity assistant device voice profile to spoken reply playback via explicit apply action. Validates owner receipt, exact subject, available local device voice and bounded rate/pitch; keeps automatic speech opt-in and separate per-mode preferences, no implicit paid or neural fallback. Five-file scoped diff and regression assertions added; CI pending. Sabrina profile identity/access mapping, cross-surface Kokoro and neural rendering remain. Return ready after merge.
 
     Kind Robots #7588 merged 2f688a31023264a774ad23bf2d55bf2b992f6bfc at 5876cb8c3ff25f6e34af81938f226ad5378a1369; all 12 applicable checks passed. Saved standard assistant device voice playback on main. Sabrina identity, neural and cross-surface voice integration remain. Return ready.
+
+    KR #7696 merged 04fc3aa7, no migration. Kokoro engine added to character voice profiles (ids from the Chat Friend voice list) with in-browser preview; a character's saved Kokoro voice is now the default for Chat Friend calls, a chat's own pick still overrides. Mature bots/characters can hold profiles only for mature-eligible viewers. Engine-agnostic, so a local ComfyUI speech engine can plug in as another engine kind after t-027 numbers. Not verified on a live install. Audio LoRA untouched: needs t-027 Ferngrotto measurements and a supported adapter first.
 - id: t-029
   milestone: m10
   title: Reuse character voice profiles for Kind Radio podcasts and dialogue
@@ -557,6 +561,7 @@ tasks:
   milestone: m10
   title: Close commissioning defects and verify physical voice pipeline
   status: waiting
+  updated: '2026-12-20T06:35:00Z'
   owner: worker
   passes: 0
   stakes: reversible
@@ -582,6 +587,22 @@ tasks:
     workload; publish p50/p95 time to first audible speech, errors, duplicate replies
     and GPU release. Under 3 seconds is a target, not grounds to fabricate a pass.
     Record host evidence or explicit unavailable capability.
+  note: >-
+    Silas 2026-12-19 PT asked for a step-by-step walkthrough inside the Holodeck
+    to test and confirm the Serendipity features, setting the stage as needed,
+    with answers recorded automatically. kind_robots #7712 merged ffec0f4
+    (additive migration 20261220040000_holodeck_walkthrough: append-only
+    HolodeckWalkthroughAnswer and one-row HolodeckWalkthroughStage; owner-only
+    routes under /api/holodeck/walkthrough; the Serendipity page follows the
+    current step, switching panel and companion, with a banner) and holodeck
+    #238 merged 832cbcf (25-step script, tablet page and flat panel, room-service
+    POST /account/walkthrough relay). Results reach agents two ways: GET
+    /api/holodeck/walkthrough/report for an admin credential, and an issue
+    labelled project:serendipity that the owner files from the Results page with
+    two presses. A Problem row there is a reported defect; a Works row confirms
+    that step only and is not the commissioning evidence this task requires
+    (latency distributions, reboot recovery, mixed workloads). Status unchanged.
+    Nothing was run on a headset, a live database or the real host.
 
 - id: t-031
   milestone: m10
@@ -939,16 +960,16 @@ tasks:
 - id: t-047
   milestone: m14
   title: "Build God Button habitat and connected-client propagation"
-  status: ready
+  status: done
   passes: 0
   stakes: reversible
   depends_on: [t-046]
   note: >-
     Owner-managed presets, preview diff, audience/message/duration, explicit confirmation,
-    receipt, active override and restore. Deliver authenticated versioned changes to active
-    clients and reconcile on reconnect/refresh; honor expiry, reduced motion/accessibility and
-    preserve personal settings. Distinguish delivery from acknowledgement; test with simulated
-    clients.
+    receipt, active override and restore; versioned client propagation with delivery and
+    acknowledgement. Kind Robots #7699 merged e9fc26c; no migration.
+
+    Full history: projects/serendipity/HISTORY.md#t-047
 - id: t-048
   milestone: m15
   title: "Verify security, failure isolation and operational readiness"
@@ -1077,7 +1098,7 @@ tasks:
     private conversation text into art prompts. No unreviewed identity drift.
 
     Holodeck consumer (owner-approved assessment 2026-12-18 PT): Holodeck t-082/t-016 reuse these packs for the in-world Serendipity and Sabrina rigs instead of authoring a second animation set; keep clips portable to a reusable humanoid base rig.
-  updated: '2026-12-19T20:45:00Z'
+  updated: '2026-12-19T21:10:00Z'
   note: |-
     Initial motion-source pilot on worker/serendipity-t053-motion-a18e at e7fe2689706b09015587262d2f8f80da69ced9f6. Four private WAN clips, two per sister (breathing/blink and listening nod), anchored to delivered original portraits ArtImages 290048 and 290047, 512x768, 16fps, two seconds, same first/last frame, priority 5. Separate mature ledger, no conversation text, neutral mouth for later live sync. Exact ArtJob receipts, frame/loop identity review, cache delivery, further motion/viseme packs and 3D rigs remain. Return to ready after green merge.
 
@@ -1092,6 +1113,10 @@ tasks:
     Kind Robots #7573 merged 2d40eaa3f34bdcbaaa744f6ff499ff1c8e3442e8 at daba617bdd16f2b92620219b9ea778cfd8dea301; all applicable latest-head checks passed. Original motion candidate preview on main; actual private frame/identity verification and automatic cache promotion remain. Return ready.
 
     Viseme pack request on worker/serendipity-t053-mouth-visemes: projects/serendipity/art/SERENDIPITY-MOUTH-VISEMES-1.yaml and SABRINA-MOUTH-VISEMES-1.yaml (mature ledger) queue eight private masked Flux Kontext mouth edits per sister, one per Kind Robots viseme (rest, closed, teeth, tongue, wide, open, round, narrow), from narrator portraits 290048/290047 at 832x1248, mask box [0.32, 0.13, 0.68, 0.35], priority 5, auto_submit. The box was placed from the portrait framing without viewing pixels; rest is a drift control. Queued is not rendered or reviewed. Kind Robots wiring, job receipts, identity and mouth placement review remain. Partial scope; return ready after merge.
+
+    Conductor #9123 merged 924f21545ba136e286c17eaeb56979d74fc30c1d; all 14 checks green. Auto Art Generate run 50537187542 (dispatched after two runs stopped on a Kind Robots HTTP 502 in the Memory Dungeon reconcile step) submitted all 16 cells: Serendipity ArtJobs 84472-84479 and Sabrina 84464-84471 (rest, closed, teeth, tongue, wide, open, round, narrow). Not yet seen rendered or reviewed.
+
+    Kind Robots #7702 merged 1286707e29662c6c88ddc07af5fbf838126ffa4b at head abb977ff942a7e1b998d48dac72467fe579b20de; all checks green (TypeScript, Contract verifiers, Changed-file Prettier). Adds GET /api/serendipity/mouth-art/[slot] (Family/Admin, mature gate, private images owned like portrait ArtJob 83775), serendipityMouthArtStore and a stage overlay that shows the current viseme's shape inside the feathered MOUTH_BOX over the original narrator portrait while speaking, only when all eight shapes load. Both sisters stay reviewed false, so only admins see them by ticking the preview box in the Lip-sync timing (admin) panel, which also outlines the box on a whole frame and crops each shape. vue-tsc and template compile passed locally; no browser or live request run. No migration. Left: delivered renders, Silas's placement and identity review, then reviewed true per sister; motion loops, rig assets and Holodeck reuse remain. Partial scope; return ready.
 - id: t-054
   milestone: m16
   title: Implement synchronized interactive avatar video chat

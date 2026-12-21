@@ -264,7 +264,7 @@ tasks:
     milestone: m3
     title: "Build character-linked conversational avatars"
     status: ready
-    updated: '2026-12-17T20:35:46Z'
+    updated: '2026-12-20T23:31:31.966Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -315,6 +315,12 @@ tasks:
       Holodeck worker/holodeck-t010-character-labels-f8c63a92 at b63b25435d019bcc1e17fd2ceaf5c9e9f2fbc2f4 resolves selected NPC name through authorized Kind Robots by-ID API using current room-derived character identity and revision; active/general only, no biography or voice data, late replies discarded on selection/revision/session change. Six-file scoped compare verified, added synthetic HTTP authorization/revocation tests; CI pending. Partial t-010. Actual rigs, asset catalog and addressed conversation remain; no production mutation or deployment.
 
       PR #148 merged ead30c0f9247f3cbb09c9473369527e043b372d3 at 46b5ba2bf8618016a25c72f0061de2b2ca6f38ff. All three checks passed, workflow 50150060523. Authorized character labels on desktop and native tablet landed. Partial t-010: actual rigs, asset delivery and addressed conversation remain. No production mutation or deployment.
+
+      Silas 2026-12-19 PT asked to start testing the sisters in Holodeck now, even as defaults, dressed through the avatar maker. kind_robots #7706 merged 79df27e (HolodeckCompanionAvatar, additive migration 20261220020000_holodeck_companion_avatar; GET/PUT /api/holodeck/companion-avatars, owner-only saves, Sabrina listed only for mature-allowed accounts) and holodeck #230 merged 246f3fd (room-service POST /account/companions, both sisters stand by the hub spawn in their saved looks on a placeholder procedural body with name cards; signed out, Serendipity default only). Partial t-010: real rigs (t-082), speech, gaze and turn-taking integration remain. No headset evidence.
+
+      Holodeck worker/holodeck-t010-skinned-companions-a9c6 at 4785b4b178cff1a06085ba61821262fc882f8ced replaces capsule companion figures with distinct original stylized weighted humanoid previews sharing a 17-joint Babylon skeleton, idle pose, saved colors and unchanged roster access; pure geometry hierarchy and skin-weight test passed locally, all three committed blobs match, scoped compare verified. CI and rendered visual acceptance pending. Not t-082 approved catalog GLB, no motion/viseme pack, production deployment, or headset evidence. Partial t-010; return ready after green merge.
+
+      Holodeck PR #243 merged 35857f9621ee54b860f3c69a8e6be1e583f315ba at head 59d31fd74c3304bd244f3c28a9a4ad9d832c2fbb. Workflow 50689205225 completed successfully, bootstrap-tests and client-build including browser smoke green. Shared skinned preview only; canonical rig, interchangeable garments, speech/viseme and physical headset verification remain. No deployment claimed.
 
   - id: t-011
     milestone: m3
@@ -369,16 +375,25 @@ tasks:
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
-    status: ready
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-013]
-    note: >-
+    note: |-
       Prompt/image references, queue status, 3D preview and thumbnails, approval/reject, job controls, asset versions and links to locations/characters/resources; authorized reusable search and licensed external import candidates with provenance/validation; role checks and existing ArtJob visibility.
-
       First slice (2026-12-18 PT, see ASSET-PIPELINE.md): an /admin review card per delivered mesh showing the receipt's review render, triangles, bytes and budget class, with one Approve (catalogue, public unless mature, runtime copy recorded) and one Reject. Reuse the existing mesh-catalog and mesh-runtime routes; no second catalog. The t-002 room console is not a prerequisite for this card.
 
       Owner clarification 2026-12-19 PT: catalog essential licensed/open hands, rigs, animations, furniture, modular architecture, tools and materials. Track source, attribution, pack license, private copying/conversion/use and public distribution permissions separately, status (cleared, private-only, unverified/staged, replace-before-release, restricted) and confirm/replace-before-public. Distinguish permitted private runtime from staging and public eligibility; preserve authorization and maturity rules. A permitted private asset need not await public clearance. Future public-release audit must resolve or replace ineligible assets before exposure; no release is planned or authorized.
+
+      Scoped worker branch connects the XR Objects tablet to admin-only approved runtime mesh browsing, pinned room placement and authorized model loading; three focused tests passed. Eidoverse source inventory recorded; import staging, thumbnails and remaining transform controls are unfinished. Full CI and live Quest verification pending.
+
+      Holodeck #223 merged 5b20580c. Tablet approved-runtime catalog, persistent placement, move, rotation and scale merged; bootstrap, client including browser, and security checks passed. Remaining private external candidate intake and catalog lifecycle; no live deployment.
+
+      Partial cross-repo scope: Kind Robots private import receipts, review preview/approval panel, catalog registration using existing ArtJob, admin-only runtime serving; Holodeck forwards actor bearer, lists approved imported assets and permits private imports in owner-only rooms. Two focused receipt tests and five adapter/tablet tests passed; room-service integration fixture added, CI and visual verification pending. No deployment or host environment changes. Catalog window pagination, automatic prepare/ledger handoff and external CC0 intake remain.
+    updated: '2026-12-20T23:52:16Z'
+    owner: worker
+    claimed_by: 20261220T234421Z-holodeck-t014-import-catalog-67ea
+    claimed_at: '2026-12-20T23:44:21Z'
   - id: t-015
     milestone: m4
     title: "One-pass asset pipeline: budgeted, coloured, auto-reviewed meshes"
@@ -499,6 +514,7 @@ tasks:
     milestone: m6
     title: "Prepare private Holodeck playtest handoff"
     status: waiting
+    updated: '2026-12-20T06:35:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-022, t-023]
@@ -512,6 +528,16 @@ tasks:
       Sabrina's scenario requires an authorized mature room and participants.
       Report actual asset/voice/turn receipts and physical evidence gaps,
       not a placeholder character or silent model as completion.
+
+      Silas 2026-12-19 PT asked for an in-Holodeck walkthrough of the Serendipity
+      features with automatic answers. holodeck #238 merged 832cbcf: an owner-only
+      Walkthrough page on the creator tablet and a flat panel, 25 steps
+      (docs/serendipity-walkthrough.md), each press saved to Kind Robots through
+      POST /account/walkthrough (kind_robots #7712, ffec0f4), stage buttons that
+      open the tablet page a step uses or stand the owner at the sisters or the
+      Media Room screen. Covered by unit, room-service and browser smoke checks;
+      no physical headset evidence. Its answers can feed this handoff; status
+      unchanged.
 
   - id: t-025
     milestone: m1
@@ -588,7 +614,7 @@ tasks:
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
-    status: ready
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-027, t-028]
@@ -615,8 +641,17 @@ tasks:
 
       QoL pass from Silas's 2026-12-19 request merged on Holodeck main, all latest-head checks green: #199 (49d12a4) media-provision --folder/--private-folder custom folders listing every kind, kept on rerun, --clear-folders; Photos and Kind Robots art also list videos (they re-index once). #200 (da8ff83) styled media stations around the cinema screen from primitives, one per Nexus Port kit (Bio-Tech Nexus default, Storybook Cottage, Cyberpunk Operations) plus plain, at most 24 parts and 4 merged meshes each, toolkit and tablet Looks selection, browser smoke asserts switching. #201 (2fe2459) creator tablet Library tab browsing the Holodeck Media library in VR (libraries, folders, photos, films, tracks, 3D models, Up/Stop/paging) and left X play/pause, Y next on Quest 2/3 Touch controllers (also t-039 toolkit scope). Remaining for t-029: embedded MKV subtitles, HEIC photos, .gltf/.obj with separate companion files, live Ferngrotto run and physical Quest 2/3 checks. No deployment.
 
+      worker/holodeck-t029-media-transport-cace9f at bf6635813c3962b3ecf04839a2e3d0d6157dd32d adds private playback and scrubbing on the media wall, desktop and creator tablet and shuffle play using the existing authorized catalog. Unit suites, typecheck and build passed locally; browser CI pending. Return ready after merge for the remaining t-029 scope; no deployment or physical headset verification.
+
+      Holodeck #216 merged at 7dfc0c308ab30ec8da6464871760778db19875bf after bootstrap-tests, client-build (including browser smoke) and GitGuardian succeeded on bf6635813c3962b3ecf04839a2e3d0d6157dd32d. Private wall, tablet and desktop transport add play/pause, track/slide or time skips, a seek timeline and shuffle play; paused converted media no longer resumes on seek. No deployment or physical headset validation. Existing remaining t-029 formats, live-host and physical verification stay open.
+
+      Owner approved guest media discovery, Family/Admin playback, Silas-only private libraries and public hub without Tailscale. worker/holodeck-t029-public-access-a500c317 at 9e1ce5ff07cc7a7d6b12106804f614c1ca7149a0 adds opt-in guest discovery and client browse mode, preserves authenticated streams, synthetic catalog/HTTP denial tests 15/15 locally. Public network ingress and actual private owner ACLs remain unverified and unchanged; return ready after merge for live verification and remaining task scope.
+
       Owner-confirmed live evidence 2026-12-19 PT: some media has transferred and Holodeck can access files stored on Alexandria. Positive real-host access evidence; specific format, device, playback, permissions, synchronization and extent of library coverage were not specified. Verify remaining format-specific and headset behavior; do not claim full t-029 or t-031 acceptance from this report.
-    updated: '2026-12-19T04:15:00Z'
+    updated: '2026-12-19T23:10:04.723Z'
+    owner: worker
+    claimed_by: holodeck-t029-public-access-a500c317
+    claimed_at: '2026-12-19T23:05:22.693Z'
   - id: t-030
     milestone: m7
     title: "Implement immersive 180/360 and stereoscopic VR video playback"
@@ -750,7 +785,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: ready
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -792,7 +827,16 @@ tasks:
       Recovered original flat picker and extended same active task with private XR artwork collection browsing. Branch worker/holodeck-t039-flat-picker-98e74d2c at 92d8f2650af689660c18cd2d1f5b89fc546b1174, thirteen-file scoped diff inspected against main. Explicit refresh, browse, select and clear, revision-scoped cancellation and private metadata only; disjoint controller hit regions, stale response and lifecycle tests, flat browser smoke coverage. CI pending. No individual image bytes, asset placement, physical headset verification or deployment. Return ready after green merge.
 
       Holodeck #168 merged fa63799f5a25ab8f4983ece11e408532df06507f at 4d0e778d58db65c43cbe1ca551794a744a16b2ae after bootstrap-tests and client-build completed successfully in run 50265507934. Fixed Node 24 strip-only unsupported constructor syntax and preserved slideshow tablet pages during normal merge with main. Private flat/XR collection selection landed; individual image and mesh delivery and final toolkit acceptance remain. No physical headset testing or deployment.
-    updated: '2026-12-18T09:25:46.330Z'
+
+      Holodeck worker/holodeck-t039-xr-comfort-cace9f at 8e2c5ecdcf256067bb1ec79781ca05029283038e adds viewer-facing grip-bound tablet, near-field grip handoff and stow, original rounded controller glove geometry, and tablet-only microphone status without changing voice gating. Typecheck, build, unit suite and targeted Quest 2 emulator entry/tilt/near-far handoff/stow passed. No physical headset testing or deployment. Return ready after merge for remaining toolkit scope.
+
+      Holodeck #217 merged f558199b157b3b539c2eb74dec73941cdbf96d1f after exact 9cb914989ac8e13f46a8e48f644c675699475a44 passed bootstrap-tests, client-build and GitGuardian. Viewer-facing grip-bound tablet, near-field handoff and stow, rounded controller gloves, and tablet-only microphone state landed. Browser smoke verified the real routed Jukebox actions, synthetic voice gating and Quest 2/3 emulation. Remains ready for physical play, individual assets and remaining toolkit acceptance. No deployment or physical test.
+
+      Holodeck worker/holodeck-t039-hub-dressing-access-3c52756c at 27936832473fa8d4724be62f1989fb6159a71a53 restores companions relative to launch-hub spawn, adds visible private dressing mirror with flat/XR wardrobe activation, and show/hide flat tablet controls. Seven focused Node tests passed; browser smoke added, CI pending. Partial t-039; true 3D reflection and headset verification remain. No deployment.
+    updated: '2026-12-20T05:56:40.084Z'
+    owner: worker
+    claimed_by: 2026-12-20T0558Z-holodeck-t039-hub-access-3c52756c
+    claimed_at: '2026-12-20T05:53:56.839Z'
 
   - id: t-040
     milestone: m7
@@ -1242,7 +1286,11 @@ tasks:
       Holodeck worker/holodeck-t066-arrival-91cf3b8d at 43d62e841ef17029b90321707e62f2d6faa6bcc2 replaces approximate grid checks with actual preview swept-volume navigation acceptance across every station and fallback in all three hubs, bidirectional edges and restart connectivity, and floor/elevation/step rejection. Two-file scope checked; CI pending. Authored bounds only, not generated mesh collision or physical XR. Return ready after green merge. No deployment.
 
       Holodeck PR #133 merged 9b22bf8a9df91b02415565dfd98b364ce7a0df30 at exact head 43d62e841ef17029b90321707e62f2d6faa6bcc2 after all three checks passed. Actual private swept-volume navigation acceptance now covers all authored stations and fallback. Generated meshes, real collision, ambient audio and XR remain. No deployment.
-    updated: '2026-12-17T19:08:00Z'
+
+      Direct owner follow-up prioritizes the entry hub and media room(s) with curated free assets independent of Unreal imports. Holodeck worker/holodeck-t066-atrium-7b38 at 8284d2467c127bc5e6e970d82a6f462a04a30664 warms the live arrival hall and default cinema station with botanical geometry, warm materials and canopy while preserving portals and screen dimensions; adds bounded local Poly Haven CC0 intake to self-contained GLB candidates with source receipts. Ten targeted layout tests passed and fern GLB buffer/texture embedding independently verified. No binaries in Git, catalog admission, Ferngrotto delivery, actual rendered or headset verification, or deployment. Review scoped partial work; return ready after green merge for asset-backed placement and visual inspection.
+
+      Holodeck #218 merged 3ac7fb746dbf0b15be912cecc8f39f700e3aa2df at exact head 8284d2467c127bc5e6e970d82a6f462a04a30664 after GitGuardian Security Checks, bootstrap-tests and client-build (including browser fixture) completed successfully. Four private Poly Haven candidate GLBs downloaded and Blender-imported; potted plant optimized from 69,806 to 8,496 triangles and reimported with six packed textures. Private candidate checkpoint saved, no live placement, catalog approval, deployment or headset evidence. Return ready for real asset-backed placement.
+    updated: '2026-12-20T05:54:09Z'
 
   - id: t-067
     milestone: m5
@@ -1289,8 +1337,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: ready
-    updated: '2026-12-18T04:06:40Z'
+    status: review
+    updated: '2026-12-20T23:47:03.275Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1324,6 +1372,15 @@ tasks:
       Holodeck worker/holodeck-t069-body-preview-3bc81f72 at 1d51d0787a6e4523e4c1d4b36be374e92b154a89 adds low-complexity non-colliding remote torso from interpolated head pose, upright yaw with vertical-look guard, shared sanitized outfit color and teardown. Four-file scoped compare verified; three pure regression tests added, CI pending. Partial t-069: real approved wardrobe/body rigs, style preferences and editor presentation remain. No production mutation or deployment.
 
       Holodeck PR #158 merged 0991923cb5059aaef25e32122d4baaefe94ca201 after all three latest-head checks passed at 1d51d0787a6e4523e4c1d4b36be374e92b154a89. Procedural torso fallback landed. Partial t-069: approved rigs, wardrobe and style preferences remain. No deployment.
+
+      worker/holodeck-t069-wardrobe-320edf at e93d51ef0986a64f66d3b752dc8b517e5381e941 exposes private avatar preview, four palettes or custom colors, explicit account versus browser save and creator tablet Looks controls. The existing authenticated Kind Robots avatar endpoint still owns account revisions and room presence; no model import, data migration, production mutations or deployment. Unit tests, typecheck and build passed; browser checks pending. Return ready after merge for authorized model/rig wardrobe and physical playtest.
+
+      Holodeck #219 merged at 6f26814e0094de52900f3bf695b0eca0e5a76894 after bootstrap-tests, client-build including browser smoke, and GitGuardian passed at dd87007ab8a2a069dd97e8b963f8d0008fae4319. Clean merge-tree integration against #218. My avatar and the tablet wardrobe provide private preset and color edits, explicit browser saves for guests, separate authenticated account saves across browser profiles, and saved glove color in XR. Browser guest persistence, account save/reload and scope switching proved in Chromium against a disposable room service; no production writes or physical headset validation. Leave ready for authorized model/rig and wardrobe geometry work.
+
+      Partial wardrobe implementation: Kind Robots 949f2d14e290bcca196fbbcc676a5f8c26fb8ce9 adds an admin costume catalogue with digest-bound candidate marking and Eidoverse import-and-fit requests; Holodeck e9b44b5605aff49878e25f9a04ce6b2a2cff0c5a adds fitted original starter geometry in four independently saved slots. Three catalogue and ten wardrobe/geometry tests passed locally. Catalogued external wearables still need authorized import, fitting and activation; live VR acceptance remains. Paired PRs, merge Kind Robots before Holodeck; no deployment.
+    owner: worker
+    claimed_by: 20261220T233753446Z-holodeck-t069-costume-c9e2
+    claimed_at: '2026-12-20T23:37:53.446Z'
 
   - id: t-070
     milestone: m3
@@ -1479,8 +1536,8 @@ tasks:
   - id: t-081
     milestone: m3
     title: "Build independent flat procedural avatar editor and preview"
-    status: ready
-    updated: '2026-12-18T06:35:28Z'
+    status: claimed
+    updated: '2026-12-20T23:51:49.426Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1496,6 +1553,11 @@ tasks:
       real approved wardrobe and body assets and cross-style preferences;
       t-070 retains native immersive mirror, website parity, asset fit,
       cross-device live evidence and full original acceptance.
+
+      holodeck #230 (246f3fd) adds You / Serendipity / Sabrina tabs to the flat avatar maker and a Who button on the VR tablet; the owner dresses each sister from her own presets and the four colors, saved through kind_robots #7706. Unsaved previews never reach the room. Synthetic tests only; physical headset unverified.
+    owner: worker
+    claimed_by: 20261220T2347Z-holodeck-t081-fullbody-3c52756c
+    claimed_at: '2026-12-20T23:51:49.426Z'
 
   - id: t-082
     milestone: m4
@@ -1622,22 +1684,33 @@ tasks:
 
       Host evidence 2026-12-19 UTC, Ferngrotto, Holodeck main with #197: first vault pack delivered. "Abandoned Hospital" went done with 43 of 43 convertible static meshes delivered to the private Alexandria root (3 held on engine textures); the Unreal commandlet took 20m21s with 0 errors and 4 glTF warnings (Two Sided Foliage written as Default Lit; an index accessor warning on SM_Object_01). The scratch-budget failures were forgiven as designed. The run then stopped gpu-busy at 100 percent with 3 planned packs pending (Lighthouse 101, Magic FX 13 2, Village Pack 124). Counts: done 1, pending 163, held 93, blocked-dependencies 2, not-unreal 5. Models are private candidates only: no visual check, no catalog approval yet. Remaining: the rest of the vault, whether the GPU gate is reading the converter's own load, partial-item resume, CinemAI project mounts, the 24 packs without a single mount, and a decision on held engine textures.
 
+      Partial: existing vault scheduler now lists canonical pack IDs, durably queues individual requests, and runs queued-only with existing entitlement, GPU and resume gates. Six synthetic tests pass. Host bridge and actual runtime promotion remain.
+
+      Holodeck #241 merged 3699f5d8. Durable per-pack queue and queued-only runner merged; all three CI checks passed. Remaining background worker bridge, partial-item resume and CinemAI mounts.
+
+      Partial: watch mode continuously drains the existing selected queue under PM2, idles, recovers from GPU or private root unavailability, serializes manual and automatic converters and checkpoints completed windows before retry. Ten synthetic tests pass. Remaining private catalog registration, authenticated tablet bridge and live host run.
+
+      #242 all three checks green; squash commit 83894ea8 verified in main history and exact worker blob matches branch. PR metadata still reports open / merge in progress despite actual squash on main. Automatic watch worker and per-window checkpointing land; remaining host integration and per-item resume.
+
       Owner direction 2026-12-19 PT: private-first processing. Where local copying/conversion is permitted, process eligible private assets even when public rights remain unconfirmed; record confirm-or-replace-before-public and do not expose them publicly. Keep private-use/conversion and public distribution checks separate; hold incompatible and unresolved private permission cases rather than bypassing the ledger.
-    updated: '2026-12-19T06:07:41+00:00'
+    updated: '2026-12-20T23:52:16Z'
   - id: t-090
     milestone: m11
     title: "Material & Mesh Engineer: material baking and Quest optimization for imported assets"
     status: ready
-    owner: worker
     passes: 0
     stakes: reversible
     depends_on: []
     acceptance: >-
       Imported assets keep base colour, normal, roughness, metallic and emissive maps; compatible Unreal materials are baked; large modular GLBs (Medieval Walls, Underworld kit) split into individual pieces with snapping metadata; scale, orientation, origin and pivot normalized; collision mesh and thumbnail generated; side-by-side render check against the source. Reuse the t-015 inspect step, budget classes and decimation (Quest 2 is the floor) rather than a parallel optimizer; reuse shipped LODs when in budget. Evidence on real assets from Alchemist's House and one modular kit.
-    note: >-
+    note: |-
       Lane C (Material & Mesh Engineer), m11 step 4. Coordinate with t-015 (budget-at-request plan) and t-086 (texture path); AI-generated assets join the same optimization, validation and catalog steps.
-
       Shared step (2026-12-18 PT, ASSET-PIPELINE.md): mesh weld, budget-class decimation, tear guard, validation and review render are owned by t-015 in ops/home-server/relay_mesh_blender_probe.py. Call it; add only import-specific work here (material baking, reusing in-budget pack LODs). Budget classes: prop <=10k, hero <=30k triangles.
+
+      Partial: added bounded batch preparation of delivered Unreal static props through Conductor prepare_runtime_mesh.py; validates source, current entitlement, runtime budget and provenance; private immutable review receipts, reuse and held failures. Three synthetic delivery-to-preparation tests pass. Actual Blender/host proof, material visual check, preview, modular snapping, collision and automatic worker/catalog registration remain.
+
+      Holodeck #244 merged 9a07e283 after all three checks passed; runtime candidate validation and private immutable receipts now on main. Material visual comparison, live Blender evidence and automation remain.
+    updated: '2026-12-20T23:43:46Z'
   - id: t-091
     milestone: m11
     title: "Character & Environment Engineer: skeletal meshes and animation clips"
@@ -1703,3 +1776,118 @@ tasks:
       Owner direction 2026-12-19 PT after his headset test: a redone Kind Robots launch room instead of First Light, with a centre hub leading to all rooms.
 
       Full history: projects/holodeck/HISTORY.md#t-095
+
+  - id: t-105
+    milestone: m7
+    title: "Dynamic skies and music pulse effects timed to the room's music or sound"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Sky: the flat room background colour is replaced by a living sky dome drawn in one shader pass, with at least six presets that look and move differently, not recolours: calm ones (day with drifting clouds, sunset, starfield with moons, aurora) and psychedelic ones (kaleidoscope, liquid plasma, tunnel or fractal bloom). The sky drifts and evolves by itself with no music playing. Each room keeps its own sky in room state through a versioned, additive scene-protocol environment field with the existing background colour as fallback, so older rooms and clients still load. Where rooms are joined into one walk-through space, each room's sky applies inside that room and cross-fades at the doorway instead of popping; enclosed rooms show it through windows, skylights or an open ceiling as their layout allows. Music pulse: whatever is audibly playing in the room (music player, cinema or shared video sound, and ambience where present) is analysed on each client from the existing single media audio graph, with no second playback route, into level, bass/mid/treble bands and beat onsets with tempo, reusing the Beat Breaker analyser from t-037/t-075 where it fits rather than a second beat detector. That signal drives the sky (pattern, colour, speed and bloom change with the music, with larger pattern changes on section changes and drops) and pulse effects in the room (lights, glowing trim on the media station frames and at least one room-scale effect such as a floor ripple or particle burst). Pulses land on the beat: measured beat-to-visual offset under 50 ms on a physical Quest 2, with the same manual offset correction Beat Breaker uses. When the sound stops the sky eases back to its calm drift. For shared playback everyone in the room sees the same sky and pulses, derived on each client from the shared playback clock and a room seed; no audio or analysis data is sent to or kept on the server. Private playback reacts only for the person listening. Controls on the tablet and on desktop: reactive on/off, intensity, preset and which sounds it follows; the room owner sets the room default and each person can turn their own intensity down or off. Comfort and safety: a hard, tested limit of no more than three full-field flashes per second and a cap on brightness swing at every intensity; a reduced-effects mode that follows the existing reduced-motion setting; no camera shake, horizon tilt or whole-world motion (movement stays in the sky and the effects); a one-press off; a photosensitivity line on the in-VR help card. Performance: the 72 FPS floor on a physical Quest 2 with music playing and the heaviest preset at full intensity, no dropped-frame regression versus the same room with the flat background, plus Quest 3 and desktop; sky detail steps down automatically before frame rate does, and no full-screen post-processing pass on Quest. Synthetic original audio fixtures (click track, silence, sweep) test band and beat mapping, the flash limit, protocol fallback, two clients reaching the same sky state from the same clock and seed, and a graceful non-reactive sky when audio analysis is unavailable; emulator results are labelled as emulation.
+    note: |-
+      Owner direction 2026-12-19 PT: "we want dynamic skies and we want music pulse effects that are timed to the music or sound. So for example, trippy psychedelic beats, sky changes patterns, etc. this is a much desired upgrade". Roadmap entry only; no build started here. Release slot: Media lane, free to start now, landing in the Playtest 1 window beside t-096. Ready with no dependencies because everything it builds on is already merged (music player t-027, cinema and shared media from t-029, the room backdrop and the launch hub from Holodeck #207) and the owner called it a much desired upgrade. It does not block Playtest 0 and is not part of the t-083 slice, which takes no new features. It may land as two PRs, sky first and pulse second; return to ready between them.
+      Context, not decisions. Today the client draws a flat clear colour from the room's environment.background, and the music player is an HTML audio element whose single Web Audio graph lives in the client's spatial room audio module, so an analyser can tap that graph. The Director's sky palette commands (t-020) should drive this sky contract rather than add a second one. t-092 lists Procedural Sky and Psychedelic Subspace from the Unreal vault as evaluate-and-recreate candidates; this task is where a native recreation would land, as visual reference only, with no Unreal code or pack assets copied. The Looks colour grades (t-039) stay a separate personal filter. Room-joining work started the same day (hub, media and cube rooms as one walk-through space) touches the same room backdrop, so coordinate rather than collide. Open questions for Silas, none blocking: which presets come first, whether cinema sound should drive pulses by default or only when asked (a pulsing sky can distract from a film), and whether live voices should ever drive it (default no; nothing is recorded either way).
+
+      Part 1 (sky) on Holodeck branch worker/holodeck-t105-sky-c4e1, awaiting CI and merge: eight shader skies (day, sunset, starfield with moons, aurora, kaleidoscope, plasma, tunnel, fractal bloom) drawn into a stepped equirect texture on a camera-following dome with no post-process; optional versioned environment.sky with background fallback; owner-only room-service sky command; personal preset, reduced effects and one-press off on desktop and tablet; automatic detail steps. Verified here: npm test 431 pass incl. new sky tests, shader compiled and rendered in Mesa llvmpipe. Not verified here: room-service integration and browser smoke (CI), any physical headset. Part 2 (music pulse) follows; task returns to ready between them.
+
+      All software scope merged on Holodeck main: #227 (sky, merge 6c979ee) and #228 (music pulse, merge 8195828), every check green (unit, room-service, browser smoke with Quest emulator). Eight shader skies, optional versioned environment.sky with background fallback, owner-only room sky command, personal preset, reduced effects and one-press off, automatic detail steps; pulse from the music player or shared media via the existing spatial graph or a listen-only captureStream analyser, Beat Breaker's estimateTempo reused, 3-flashes-a-second guard, 20% brightness cap, ambient light, hub and station trim, floor ripples, tablet and desktop controls with beat offset. Only the physical measurements remain: 72 FPS on Quest 2 with music and the heaviest sky at full strength, Quest 3 and desktop, and beat-to-visual offset under 50 ms. Emulator results are emulation only.
+    updated: '2026-12-20T00:03:07Z'
+
+  - id: t-106
+    milestone: m10
+    title: "Join the launch hub, Media Room and Cube World into one walkable space"
+    status: done
+    updated: '2026-12-20T01:40:05Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-095]
+    note: >-
+      Owner direction 2026-12-19 PT: "the rooms that are available (media, hub, cube) should be connected.
+
+      Full history: projects/holodeck/HISTORY.md#t-106
+
+  - id: t-096
+    milestone: m7
+    title: "Virtual PC desktop: see and use Silas's PC desktop on a screen in the room"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      An admin-only Desktop station in the room shows a live, low-latency stream of one Ferngrotto PC desktop on a large in-room screen, reusing the merged media station frame and styles (Holodeck #200), the tablet Library/controls (#201) and the Kind Robots admin sign-in (#206), not a second screen or auth path. Silas can move and click the pointer with a Quest controller ray, scroll, drag, type through an in-world keyboard on the tablet or a paired Bluetooth keyboard, and switch monitors if there is more than one; desktop and flat browser clients get the same station. Private by default: only the signed-in admin sees and controls it; showing it to others in the room is an explicit per-session share that is view-only unless he grants control, and every grant ends on leave, disconnect, sign-out or a stop button on the tablet and the host. The host side runs only on the LAN/tailnet behind the existing Holodeck trust (no public port, no new account), starts and stops with one documented command, and never sends credentials through URLs, room state or logs. Measured on physical Quest 2 at the 72 FPS floor with the stream playing (no dropped-frame regression versus the same room without it), plus Quest 3 and desktop; record glass-to-glass input latency on the LAN and the encode load on the Ferngrotto GPU alongside ComfyUI, Ollama and Unreal jobs (reuse the existing nvidia-smi busy gate rather than a second scheduler). Synthetic tests for pointer mapping, focus, share/revoke and reconnect; emulator results are labelled as emulation.
+    note: |-
+      Owner direction 2026-12-19 PT: "Add play steam library and virtual pc desktop on roadmap." Roadmap entry only; no build started here. Release slot: Media lane, free to start now (owner direction 2026-12-19 PT: "Free to start now"; the earlier wait on the Playtest 0 handoff t-083 is removed). It does not block any playtest. Builds on merged Holodeck #199-#201 (media stations, tablet), #205 (hands, help card), #206 (KR sign-in) and #207 (launch hub, which can gain a Desktop door).
+      Context, not decisions. Capture/encode options on Ferngrotto: a small host agent using Windows Desktop Duplication or Windows.Graphics.Capture with NVENC into WebRTC (browser-native on Quest), an existing open-source WebRTC desktop streamer if one fits Windows, or Sunshine on the host with a browser-side client (Moonlight's protocol is not browser-native, so this needs a bridge). Input injection on the host via the standard Windows input API; virtual gamepad needs a driver such as ViGEmBus, which would be a host install for Silas to approve and run. Open questions: which machine is the desktop (Ferngrotto itself or another PC), target resolution and bitrate for Quest 2 video decode inside a Babylon video texture, whether the stream shares the GPU acceptably with generation jobs, and multi-monitor handling. Remote control of a real PC is the highest-trust surface in Holodeck: admin-only, LAN-only, revocable, no guest control by default.
+
+      Implementation on Holodeck branch worker/holodeck-t-096-desktop-7b3e, awaiting CI and merge. Desktop host inside the room service (FFmpeg capture, PowerShell SendInput helper, admin-only owner, explicit view-only share, optional guest control, endings), in-room picture on the cinema screen via WebCodecs, flat and controller pointing, tablet Desktop page and keyboard, holodeck-up --desktop on|off. Verified here: npm test 434 pass, room-service 22 pass, client typecheck and build, real FFmpeg stream proof. Not verified: anything on Windows, any physical headset, latency and GPU load. Desktop is refused through public names (tailnet origin only).
+
+      Software merged as silasfelinus/holodeck#224 (3ec23bf): admin-only desktop host in the room service, view-only explicit sharing, optional guest control, endings, WebCodecs picture on the cinema screen, flat and controller pointing, tablet page and keyboard, holodeck-up --desktop on|off, docs/virtual-desktop.md. Browser smoke covers a synthetic stream decoded in Chromium with input reaching a stand-in. Remaining for done: first run on Ferngrotto (FFmpeg capture path, PowerShell input helper, display scaling, monitors), Quest 2 at 72 FPS and Quest 3 with the stream, glass-to-glass latency, GPU encode load beside other jobs and a busy gate. Desktop is offered on the tailnet origin only; allowing the public name is an owner decision.
+    updated: '2026-12-19T23:45:22Z'
+  - id: t-097
+    milestone: m7
+    title: "Steam library: browse and play Silas's Steam games from inside Holodeck"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-096]
+    acceptance: >-
+      An admin-only Steam shelf on the tablet and in the room lists the games installed in Silas's Steam library on Ferngrotto (name, cover art, installed size, last played where available), searchable and sortable, reading local Steam library data on the host rather than requiring a login from Holodeck. Choosing a game launches it on the host through Steam's own launch path and plays it on an in-room screen through the t-096 desktop stream (or a game-window crop of it), with a Quest controller or a paired gamepad mapped to the game and a quit/return-to-library control on the tablet. One game at a time; launching is refused while a generation job holds the GPU unless Silas overrides, using the same busy gate as t-096. Spectators see it only through t-096's explicit share. Never reads, stores or types Steam credentials; Steam must already be signed in on the host by Silas. Measured on physical Quest 2 at the 72 FPS floor during play with recorded input latency on at least one controller-friendly game, plus Quest 3 and desktop; synthetic tests for library parsing, launch/quit, refusal paths and disconnect cleanup.
+    note: >-
+      Owner direction 2026-12-19 PT: "Add play steam library and virtual pc desktop on roadmap." Roadmap entry only. Release slot: Media lane, right after t-096 in the same Playtest 1 window; depends on t-096 because the simplest reliable path plays Steam games through the desktop stream.
+
+      Context, not decisions. Library data: Steam's local libraryfolders and app manifest files on the host need no key; the Steam Web API owned-games list would add uninstalled games but needs an API key, which belongs in the host .secrets and is Silas's to create. Launch via Steam's own launch URLs or Big Picture mode. Native PC VR (SteamVR) titles cannot run inside a WebXR page; at most Holodeck can hand off to Steam Link or Air Link outside the browser, which is an open question for Silas, not in scope by default. Games with kernel anti-cheat may refuse injected or virtual input. Licensing: personal play of his own library on his own hardware matches Steam's Remote Play use; sharing a stream with other players is view-only unless a game supports Remote Play Together, and no game files are copied or redistributed.
+  - id: t-107
+    milestone: m7
+    title: "YouTube: each player watches YouTube on their own account on the room's cinema screen, all controlled in VR"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-096]
+    acceptance: >-
+      Every YouTube interaction happens inside the VR space, never on the Ferngrotto desktop or a flat page: a YouTube page on the in-world tablet and controls on the cinema screen, drawn natively in the scene, let a signed-in player search, browse their own subscriptions, playlists, Watch Later and history, and play a video on the in-room screen with play/pause, seek, next, volume, captions and quality, plus the left-controller X/Y play/pause and next already used by the media stations (Holodeck #200, #201). YouTube is tied to each player's own account: a player links their own Google/YouTube account to their Holodeck (Kind Robots) sign-in once, and from then on sees their own lists, history and recommendations and gets Premium only if their own account has it; Silas's Premium account is used only while Silas is the one playing, never for anyone else. A player with no linked account can still search and watch public videos with YouTube's normal ads, and nobody is ever signed in as someone else. Playback always goes through YouTube's own player, so nothing is downloaded, recorded, cached or re-streamed from YouTube's servers and no ads are blocked. In the headset the picture reaches the room through the t-096 capture pipeline used only as a hidden pipe: the room service opens a host browser window (full-screen or TV layout) in a separate, isolated browser profile for that player's Kind Robots account, drives it from the tablet, crops it onto the cinema screen and closes it when they stop or leave, because a cross-origin YouTube player cannot be drawn into the WebXR scene directly. The pipe captures only that window, never the desktop, and shows no pointer or window chrome, so it is open to any signed-in player with media access rather than admin-only; one player's profile, cookies and tokens are never loaded for another, and profiles can be cleared per account. How many players can watch at once is limited by the Ferngrotto GPU busy gate from t-096, and the tablet says plainly when a slot is not free. Linking happens from the tablet with Google's sign-in for limited-input devices (a short code on the tablet, finished on the player's phone), so nobody leaves VR; the same one-time sign-in also signs that player's host profile in to YouTube. Tokens are kept per Kind Robots account on the host, never in URLs, room state, logs or the client, and Sign out or Unlink clears them. Showing a video to others in the room is an explicit view-only share by the player who started it; a "watch together" mode has every viewer's own account (or no account) play the video from YouTube, synced to the shared playback clock from t-028. Flat desktop and phone clients are a secondary path using YouTube's official embedded player at its required minimum size with nothing laid over it. Measured on physical Quest 2 at the 72 FPS floor with a video playing (no dropped-frame regression versus the same room without it), plus Quest 3 and desktop, with audio/video drift recorded. Synthetic tests for linking, per-account isolation (one player never sees another's lists or session), search and playlist mapping, token absence in client payloads, share/revoke, sync and the unlinked path, with YouTube's servers stubbed; emulator results are labelled as emulation.
+    note: >-
+      Owner direction 2026-12-19 PT: "Add roadmap support for YouTube premium and Spotify. Will add lidarr to unraid myself". Follow-ups the same evening: "The interaction portal must be inside the vr space, not on desktop. Assuming we can do it" and "It should be tied to the users accounts, not mine unless im playing". Roadmap entry only; no build started here. Release slot: Media lane, Playtest 1 window, after t-096 because the headset picture uses its capture pipeline. Builds on the merged cinema screen and shared media (t-028, t-029), media stations and tablet (Holodeck #199-#201), Kind Robots sign-in and the remembered sign-in (#206, #229), the launch hub (#207) and the desktop stream (#224).
+
+      Feasibility. In-VR control: yes, since search, lists and every playback command come from the Data API and the room service and are drawn natively on the tablet. Picture: still needs the hidden host-browser window, because WebXR cannot show a YouTube player any other way. Per-user accounts: yes, with one isolated host browser profile per Kind Robots account and per-account tokens; the cost is one browser window and encode per concurrent watcher on Ferngrotto, which the GPU busy gate limits.
+
+      Silas's steps, to approve later and never done for him: create a Google Cloud project, turn on the YouTube Data API v3 and register an OAuth client (one app for all players), including its consent screen. While that Google app is in testing mode only accounts he lists as test users can link, so adding family accounts is his step; opening it to anyone would need Google's app verification, which is his decision. Each player links and signs in with their own account themselves. Agents build against stubs until then and only check that the client id is present, never token values.
+
+      Context, not decisions. YouTube's terms allow its embedded player and API, and forbid downloading or pulling streams outside them (no yt-dlp or similar), hiding or covering the player, or blocking ads. Whether Premium's ad-free play applies in an embedded player when signed in is an open question to check. The YouTube app for Quest plays 180/360 and VR video natively; handing off to it is outside WebXR and out of scope by default. Data API calls use a daily quota per Google app that a household should not reach. The music pulse (t-105) can follow YouTube audio only if the capture pipeline carries sound into the room's audio graph, which is unknown; default off for YouTube.
+  - id: t-108
+    milestone: m7
+    title: "Spotify: each player plays their own Spotify in the room, all controlled in VR"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Every Spotify interaction happens inside the VR space, never on the Ferngrotto desktop or a flat page: a Spotify page on the in-world tablet and a now-playing card on the media station, drawn natively in the scene from the Spotify Web API, let a signed-in player link their account, browse their own playlists, liked songs, albums and recently played, search, queue, play/pause, skip, seek, shuffle, repeat and set volume, with the left-controller X/Y play/pause and next shared with the existing music player (t-027). Spotify is tied to each player's own account: a player links their own Spotify account to their Holodeck (Kind Robots) sign-in once, and only their own account is ever used for them; Silas's Spotify is used only while Silas is the one playing, and no one is signed in as someone else. Audio plays in the headset through Spotify's Web Playback SDK, which makes that player's headset a Spotify Connect device on their own account; a second mode controls playback on that player's own other Spotify devices through Spotify Connect. Linking never needs the desktop or leaving VR: the tablet shows a short code or QR code for a one-time link the player opens on their phone, Spotify's own authorization page completes there with PKCE, and the room service keeps the result for that Kind Robots account like the remembered Holodeck sign-in (Holodeck #229); tokens are kept per account on the host or device, never in URLs, room state or logs, and Sign out or Unlink clears them. Spotify is personal: nobody's stream is re-sent to anyone else, so people listening together each play from their own account; room-wide music for everyone stays with the existing music player and owned files. A player without Premium sees that in-headset playback needs Premium and can still use Connect control. When Spotify plays, that player's music player pauses and the two never play at once. If the SDK cannot play in the headset browser, the tablet says so and offers Connect control of that player's other Spotify device instead, still controlled only from inside VR, and never leaves VR. Measured on physical Quest 2 at the 72 FPS floor with Spotify playing, plus Quest 3 and desktop. Synthetic tests for linking, per-account isolation, token refresh and expiry, the Premium-required and SDK-unavailable paths, player switching and token absence in room state, with Spotify's servers stubbed; emulator results are labelled as emulation.
+    note: >-
+      Owner direction 2026-12-19 PT: "Add roadmap support for YouTube premium and Spotify. Will add lidarr to unraid myself". Follow-ups the same evening: "The interaction portal must be inside the vr space, not on desktop. Assuming we can do it" and "It should be tied to the users accounts, not mine unless im playing". Roadmap entry only; no build started here. Release slot: Media lane, Playtest 1 window, free to start now (owner direction 2026-12-20 PT: "Start it now"; the earlier wait on the Playtest 0 handoff t-083 is removed); it does not block any playtest and is not part of the t-083 slice. Agents can build and test against stubs before Silas's Spotify app exists; the first step is the Quest browser DRM check below. Builds on the music player (t-027), media stations and tablet (Holodeck #199-#201), the in-VR help card (#205) and the remembered sign-in (#229). Kind Radio's free Spotify embed station (kind-radio roadmap) is separate and stays as it is; its 2026-12-08 owner direction cancelled account sign-in there, which this new direction does not change for Kind Radio.
+
+      Feasibility. In-VR control: yes, since browsing, search, queue and playback all come from the Spotify Web API and are drawn natively on the tablet; Spotify has no sign-in for limited-input devices, so the one-time link is finished on the player's phone from a code on the tablet. Per-user accounts: yes, with per-account tokens and each headset playing as that player's own Connect device. In-headset sound depends on the Quest browser DRM question below; without it, Connect playback on the player's other device is the in-VR-controlled fallback.
+
+      Silas's steps, to approve later and never done for him: create an app in the Spotify developer dashboard under his own account, accept Spotify's developer terms there, and add Holodeck's redirect addresses. A Spotify app in development mode lets only a small number of accounts he lists use it, so adding each player's Spotify account is his step, and Spotify's wider access tiers may not be open to a personal project. Each player links with their own account themselves. Agents build against stubs until then and only check that the client id is present.
+
+      Lidarr: Silas will add Lidarr to Unraid himself; it is not a task here. Once it fills a music folder, that folder plugs into the existing media-provision --folder option (Holodeck #199) with no new build, and owned files are what the room-wide music player and the t-105 music pulse can use.
+
+      Context, not decisions. The Web Playback SDK needs Premium and browser DRM (EME/Widevine); whether the Quest browser supports it is the main open question, checked first. The SDK plays inside Spotify's own frame, so its audio cannot enter the room's audio graph, and Spotify's developer policy restricts syncing its recordings to visual media and no longer offers audio-analysis data to new apps; so the t-105 pulse does not react to Spotify by default (the sky keeps its calm drift), and any Spotify-driven effect waits on the current policy wording and Silas's choice. No downloading, caching or recording of Spotify audio.
+  - id: t-109
+    milestone: m7
+    title: "Fix media browser latency: indexed navigation and cached image previews"
+    status: review
+    owner: worker
+    claimed_by: holodeck-t109-20261220-2349-7af3
+    claimed_at: '2026-12-20T23:49:33.854Z'
+    updated: '2026-12-20T23:50:32.384Z'
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Instrument the actual folder-click-to-first-rows and photo-click-to-first-pixels path, separating authorization, index access, share IO, thumbnail queue, grant creation and image transfer; report cold/warm p50/p95 in milliseconds and bytes transferred, not just a spinner. On a provisioned library, target warm first page within 300 ms and cached screen preview within 500 ms on LAN (measure Ferngrotto/Alexandria and desktop/Quest; do not claim targets met from fixtures alone). Render the first folder and item pages concurrently and progressively, fetch subsequent pages on demand or in bounded background work, preserve ordering, correct slideshow navigation and revision consistency, cancel stale navigation, and reuse recent folder metadata in the current authorized session. Use the existing persistent signed index and folder-keyed lookup for warm browsing; no recursive filesystem traversal or whole-library filter per ordinary folder page. Crawl incrementally in bounded background work, preserve stale-while-refresh and prior good index, skip unchanged work where safe, and avoid probing irrelevant file types. Generate small server-side thumbnails and screen-sized previews with bounded concurrency, cache them on Ferngrotto outside library roots by stable source fingerprint and variant; do not pull full originals to make thumbnails in the headset. Prioritize clicked images over speculative previews, warm neighboring images only within a bounded budget, allow explicit original-resolution viewing, and invalidate on source change or authorization loss. Retain existing opaque IDs, containment, role and owner-only private root policy, guest browse but no playback, live authorization for byte delivery and revocation semantics; no new public exposure. Use synthetic slow-share and large-folder tests covering request counts, first-page behavior, cancellation, cache hits, invalidation and cross-user denial. No production deployment or configuration change without authorization.
+    note: |-
+      Owner reported 5–10 second folder opens and 20–30 second photo opens on 2026-12-20 PT. Source inspection verifies mediaBrowser.ts openFolder serially drains all folder pages then all item pages before render, often up to 600 entries or 4000 films; thumbnail downloads original file ranges and resizes in browser, and wall art requests can repeat. packages/media-catalog/index.ts scans the whole snapshot array for each folder page despite a persistent index, checks root paths per browse and calls identity twice per request; kr-adapter identifies via a remote /api/users/me call. These are plausible compounded delays; profile live transport to establish actual contributions. Keep this defect separate from existing t-029 public access PR #221, coordinate and rebase instead of weakening ACLs or duplicating media infrastructure. Targets are engineering proposals, not measurements.
+
+      Folder navigation slice: concurrent first pages, cancellable bounded background paging, revision checks, snapshot-local indexed folder lookups; 24 targeted catalog tests pass locally. Remaining image variants and live measurements. Implementation branch worker/holodeck-t109-folder-7af3.

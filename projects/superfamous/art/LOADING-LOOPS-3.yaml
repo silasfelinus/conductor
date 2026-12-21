@@ -4,7 +4,8 @@
 # 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
 # before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
 # a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
-# 2026-12-19 PT: Silas cut the plan to two loading animations per game. Kept scene: premiere-night. Other scenes' clips carry 'Dropped' notes.
+# 2026-12-19 PT: Silas cut the plan to two loading animations per game; 2026-12-20 PT the unstarted extra clips were
+# cancelled. 2026-12-20 PT he brought every scene back: the cancelled clips are re-queued at priority 1 (last).
 round: superfamous-loading-loops-3
 project_slug: superfamous
 designer: Superfamous loading loops
@@ -23,13 +24,16 @@ lanes:
     watermark, logo, blurry, known superhero costume, franchise emblem, celebrity likeness, photorealistic, gore
 subjects:
 - key: superfamous-loading-nobody-figurine-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84414.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: From nobody to superfamous'
   size: 640x640
   seed: 98371
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290494
   last_image_id: 290598
   duration: 2
@@ -37,19 +41,22 @@ subjects:
     and teal bodysuit, a violet half-cape flicks out behind him and he straightens from a slouch into a proud fists-on-hips
     stance as a golden spotlight blooms. The camera does not move. Dimensional painted animation.
   jobs:
-    wan-clips: 84414
+    wan-clips: 84582
   art:
     wan-clips:
       status: PENDING
       art_image_id: null
 - key: superfamous-loading-nobody-figurine-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84415.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: From nobody to superfamous'
   size: 640x640
   seed: 99371
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290598
   last_image_id: 290494
   duration: 2
@@ -57,7 +64,7 @@ subjects:
     away into a grey hoodie and the little figure slumps back into a shy slouch with his hands in his pockets. The
     camera does not move. Dimensional painted animation.
   jobs:
-    wan-clips: 84415
+    wan-clips: 84583
   art:
     wan-clips:
       status: PENDING
@@ -99,13 +106,16 @@ subjects:
       status: PENDING
       art_image_id: null
 - key: superfamous-loading-sealed-bid-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84418.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: The sealed bid'
   size: 640x640
   seed: 98373
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290496
   last_image_id: 290600
   duration: 2
@@ -113,19 +123,22 @@ subjects:
     out with a small golden shield token shooting up highest, glowing, as gold sparkles scatter across the felt.
     The camera does not move. Dimensional painted animation.
   jobs:
-    wan-clips: 84418
+    wan-clips: 84584
   art:
     wan-clips:
       status: PENDING
       art_image_id: null
 - key: superfamous-loading-sealed-bid-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84419.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: The sealed bid'
   size: 640x640
   seed: 99373
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290600
   last_image_id: 290496
   duration: 2
@@ -133,7 +146,7 @@ subjects:
     box, the sparkles fade and the stepped lid snaps shut, leaving the box sitting quietly on the felt. The camera
     does not move. Dimensional painted animation.
   jobs:
-    wan-clips: 84419
+    wan-clips: 84585
   art:
     wan-clips:
       status: PENDING

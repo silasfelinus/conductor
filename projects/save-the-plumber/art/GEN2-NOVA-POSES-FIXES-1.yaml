@@ -1,0 +1,189 @@
+# Save the Plumber, t-025 (2026-12-19 PT): give Nova her running blade by masked edit, not re-prompting.
+# GEN2-NOVA-POSES-1 kept 0 of 13 because Krea 2 drops the blade or puts blade parts on both legs. Kontext keeps a pose
+# and makes small local edits (GEN2-HEROINE-POSES-FIXES-6), so each cell masks only the lower legs of a clean two-boot
+# pose and swaps one lower leg for the blade: idle 290258 and the climb reaches 290268 and 290269. Two seeds each.
+# Public per Silas (2026-12-19). 6 cells. auto_submit: true. Review: exactly one blade and one boot, pose and scale kept.
+round: save-the-plumber-gen2-nova-poses-fixes-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext-nova
+  label: Flux Kontext dev, Nova running-blade lower-leg edits
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: gen2-nova-pose-idle-blade-edit-1
+  lane: kontext-nova
+  entity: heroine-pose
+  title: 'Nova key pose: idle with the running blade, seed 1'
+  size: 1024x1024
+  seed: 84680
+  source_image_id: 290258
+  source_margin: 0.04
+  mask_box: &id001
+  - 0.36
+  - 0.7
+  - 0.64
+  - 0.99
+  prompt_prose: 'Change only her lower legs. Replace her near lower leg below the knee with a black carbon-fibre
+    running blade prosthetic: a dark grey socket cup around the leg just below the knee, a short metal pylon and
+    a single flat J-shaped black blade curving forward to a rubber toe pad, with no boot, no foot and no second
+    blade. Keep her far leg and its single brown boot exactly as they are, standing behind the blade. Keep everything
+    else exactly the same: Nova, a lean, wiry Indigenous North American woman with copper-brown skin and two long
+    black braids standing relaxed in strict side profile facing right with one hand on her hip, the faded denim
+    jacket, green shirt, khaki trousers ending at the knee socket, red scarf, brass goggles, belt wrench, the same
+    scale, bold dark outline, cel shading and flat pure white background.'
+  review:
+    kontext-nova: REJECT (2026-12-20 PT Claude t-025 thread pose review of 290690). The near lower leg became a
+      tall black riding boot, not a running blade.
+  jobs:
+    kontext-nova: 84498
+  art:
+    kontext-nova:
+      status: DONE
+      art_image_id: 290690
+- key: gen2-nova-pose-idle-blade-edit-2
+  lane: kontext-nova
+  entity: heroine-pose
+  title: 'Nova key pose: idle with the running blade, seed 2'
+  size: 1024x1024
+  seed: 84681
+  source_image_id: 290258
+  source_margin: 0.04
+  mask_box: *id001
+  prompt_prose: 'Change only her lower legs. Replace her near lower leg below the knee with a black carbon-fibre
+    running blade prosthetic: a dark grey socket cup around the leg just below the knee, a short metal pylon and
+    a single flat J-shaped black blade curving forward to a rubber toe pad, with no boot, no foot and no second
+    blade. Keep her far leg and its single brown boot exactly as they are, standing behind the blade. Keep everything
+    else exactly the same: Nova, a lean, wiry Indigenous North American woman with copper-brown skin and two long
+    black braids standing relaxed in strict side profile facing right with one hand on her hip, the faded denim
+    jacket, green shirt, khaki trousers ending at the knee socket, red scarf, brass goggles, belt wrench, the same
+    scale, bold dark outline, cel shading and flat pure white background.'
+  review:
+    kontext-nova: REJECT (2026-12-20 PT Claude t-025 thread pose review of 290691). Both brown boots stay and only
+      a thin black sliver appears behind them.
+  jobs:
+    kontext-nova: 84499
+  art:
+    kontext-nova:
+      status: DONE
+      art_image_id: 290691
+- key: gen2-nova-pose-climb-a-blade-edit-1
+  lane: kontext-nova
+  entity: heroine-pose
+  title: 'Nova key pose: climb reach with the running blade (from 290268), seed 1'
+  size: 1024x1024
+  seed: 84682
+  source_image_id: 290268
+  source_margin: 0.04
+  mask_box: &id002
+  - 0.46
+  - 0.78
+  - 0.7
+  - 0.99
+  prompt_prose: 'Change only her hanging lower leg and its boot. Replace that hanging lower leg below the knee with
+    a black carbon-fibre running blade prosthetic: a dark grey socket cup around the leg just below the knee, a
+    short metal pylon and a single flat J-shaped black blade curving forward to a rubber toe pad, with no boot,
+    no foot and no second blade, pointing down. Keep her raised knee and its single brown boot exactly as they are.
+    Keep everything else exactly the same: Nova, a lean, wiry Indigenous North American woman with copper-brown
+    skin and two long black braids climbing in strict side profile facing right, one fist raised high and the other
+    at her chest, the denim jacket, green shirt, khaki trousers, red scarf, brass goggles, belt wrench, the same
+    scale, bold dark outline, cel shading and flat pure white background.'
+  review:
+    kontext-nova: REJECT (2026-12-20 PT Claude t-025 thread pose review of 290692). Unchanged, with two brown boots
+      and no blade.
+  jobs:
+    kontext-nova: 84500
+  art:
+    kontext-nova:
+      status: DONE
+      art_image_id: 290692
+- key: gen2-nova-pose-climb-a-blade-edit-2
+  lane: kontext-nova
+  entity: heroine-pose
+  title: 'Nova key pose: climb reach with the running blade (from 290268), seed 2'
+  size: 1024x1024
+  seed: 84683
+  source_image_id: 290268
+  source_margin: 0.04
+  mask_box: *id002
+  prompt_prose: 'Change only her hanging lower leg and its boot. Replace that hanging lower leg below the knee with
+    a black carbon-fibre running blade prosthetic: a dark grey socket cup around the leg just below the knee, a
+    short metal pylon and a single flat J-shaped black blade curving forward to a rubber toe pad, with no boot,
+    no foot and no second blade, pointing down. Keep her raised knee and its single brown boot exactly as they are.
+    Keep everything else exactly the same: Nova, a lean, wiry Indigenous North American woman with copper-brown
+    skin and two long black braids climbing in strict side profile facing right, one fist raised high and the other
+    at her chest, the denim jacket, green shirt, khaki trousers, red scarf, brass goggles, belt wrench, the same
+    scale, bold dark outline, cel shading and flat pure white background.'
+  review:
+    kontext-nova: REJECT (2026-12-20 PT Claude t-025 thread pose review of 290693). Unchanged, with two brown boots
+      and no blade.
+  jobs:
+    kontext-nova: 84501
+  art:
+    kontext-nova:
+      status: DONE
+      art_image_id: 290693
+- key: gen2-nova-pose-climb-b-blade-edit-1
+  lane: kontext-nova
+  entity: heroine-pose
+  title: 'Nova key pose: climb reach with the running blade (from 290269), seed 1'
+  size: 1024x1024
+  seed: 84684
+  source_image_id: 290269
+  source_margin: 0.04
+  mask_box: &id003
+  - 0.42
+  - 0.8
+  - 0.66
+  - 0.99
+  prompt_prose: 'Change only her hanging lower leg and its boot. Replace that hanging lower leg below the knee with
+    a black carbon-fibre running blade prosthetic: a dark grey socket cup around the leg just below the knee, a
+    short metal pylon and a single flat J-shaped black blade curving forward to a rubber toe pad, with no boot,
+    no foot and no second blade, pointing down. Keep her raised knee and its single brown boot exactly as they are.
+    Keep everything else exactly the same: Nova, a lean, wiry Indigenous North American woman with copper-brown
+    skin and two long black braids climbing in strict side profile facing right, one fist raised high and the other
+    at her chest, the denim jacket, green shirt, khaki trousers, red scarf, brass goggles, belt wrench, the same
+    scale, bold dark outline, cel shading and flat pure white background.'
+  review:
+    kontext-nova: REJECT (2026-12-20 PT Claude t-025 thread pose review of 290694). A loose blade fragment floats
+      beside the hanging boot, which stays.
+  jobs:
+    kontext-nova: 84502
+  art:
+    kontext-nova:
+      status: DONE
+      art_image_id: 290694
+- key: gen2-nova-pose-climb-b-blade-edit-2
+  lane: kontext-nova
+  entity: heroine-pose
+  title: 'Nova key pose: climb reach with the running blade (from 290269), seed 2'
+  size: 1024x1024
+  seed: 84685
+  source_image_id: 290269
+  source_margin: 0.04
+  mask_box: *id003
+  prompt_prose: 'Change only her hanging lower leg and its boot. Replace that hanging lower leg below the knee with
+    a black carbon-fibre running blade prosthetic: a dark grey socket cup around the leg just below the knee, a
+    short metal pylon and a single flat J-shaped black blade curving forward to a rubber toe pad, with no boot,
+    no foot and no second blade, pointing down. Keep her raised knee and its single brown boot exactly as they are.
+    Keep everything else exactly the same: Nova, a lean, wiry Indigenous North American woman with copper-brown
+    skin and two long black braids climbing in strict side profile facing right, one fist raised high and the other
+    at her chest, the denim jacket, green shirt, khaki trousers, red scarf, brass goggles, belt wrench, the same
+    scale, bold dark outline, cel shading and flat pure white background.'
+  review:
+    kontext-nova: REJECT (2026-12-20 PT Claude t-025 thread pose review of 290695). Unchanged, with two brown boots
+      and no blade. The masked lower-leg edit keeps 0 of 6, so Nova's next poses re-pose 290261 (correct blade)
+      instead.
+  jobs:
+    kontext-nova: 84503
+  art:
+    kontext-nova:
+      status: DONE
+      art_image_id: 290695

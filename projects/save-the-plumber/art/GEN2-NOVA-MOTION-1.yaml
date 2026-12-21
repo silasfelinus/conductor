@@ -1,0 +1,70 @@
+# Save the Plumber, t-025 (2026-12-19 PT): Nova's first motion clip, a whole-loop run.
+# The 2026-12-19 re-read of GEN2-NOVA-POSES-1 found run-passing-b 290261 is a clean run stride with exactly one blade
+# (forward) and one brown boot behind, on model; it was rejected only as a passing pose. A whole-loop run needs only a
+# contact stride, the method that held for Priya (290433), so this runs 290261 back to itself. Two seeds, public.
+round: save-the-plumber-gen2-nova-motion-1
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, turning toward the viewer, facing the camera,
+    front view, morphing, ghosting, double exposure, transparent body, faded limbs, motion blur, face drift, off-model
+    hair, outfit change, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo,
+    3d render, blur, background scenery, heavy shadow, cropping, walking, standing still, sliding feet
+subjects:
+- key: gen2-nova-motion-run-loop-a
+  entity: heroine-animation
+  title: Nova run cycle, whole loop from the blade-forward stride back to itself (seed a)
+  size: 640x640
+  seed: 84690
+  source_image_id: 290261
+  last_image_id: 290261
+  duration: 2
+  loop: true
+  prompt_prose: Nova, a lean, wiry Indigenous North American woman with copper-brown skin and two long black braids,
+    runs on the spot toward the right in exact side profile on a plain white background, like a treadmill run. She
+    takes exactly two full running strides at an even pace and ends on the same blade-forward stride she started
+    on. Her near leg is a black carbon-fibre running blade below the knee that flexes and springs each time it lands;
+    her other foot wears one brown boot. Arms pump in opposition close to her body, the torso leans slightly forward
+    and the red scarf and braids trail behind. Her body stays centred and the ground contact stays at one height.
+    Her brass goggles, faded denim jacket, green shirt, khaki trousers, red scarf, running blade, brown boot and
+    the small wrench on her belt stay exactly the same and fully opaque. Complete body stays visible, camera and
+    white background do not move.
+  jobs:
+    wan-clips: 84496
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null
+- key: gen2-nova-motion-run-loop-b
+  entity: heroine-animation
+  title: Nova run cycle, whole loop from the blade-forward stride back to itself (seed b)
+  size: 640x640
+  seed: 84691
+  source_image_id: 290261
+  last_image_id: 290261
+  duration: 2
+  loop: true
+  prompt_prose: Nova, a lean, wiry Indigenous North American woman with copper-brown skin and two long black braids,
+    runs on the spot toward the right in exact side profile on a plain white background, like a treadmill run. She
+    takes exactly two full running strides at an even pace and ends on the same blade-forward stride she started
+    on. Her near leg is a black carbon-fibre running blade below the knee that flexes and springs each time it lands;
+    her other foot wears one brown boot. Arms pump in opposition close to her body, the torso leans slightly forward
+    and the red scarf and braids trail behind. Her body stays centred and the ground contact stays at one height.
+    Her brass goggles, faded denim jacket, green shirt, khaki trousers, red scarf, running blade, brown boot and
+    the small wrench on her belt stay exactly the same and fully opaque. Complete body stays visible, camera and
+    white background do not move.
+  jobs:
+    wan-clips: 84497
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null

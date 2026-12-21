@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ops/home-server"))
-from relay_mesh_validation import BlenderMeshValidator, preflight_glb
+from relay_mesh_validation import BlenderMeshValidator, MeshRejected, preflight_glb
 from relay_subprocess import background_creation_flags
 
 JOB = {"id": 12, "attempts": 2, "engine": "COMFY", "status": "RUNNING",
@@ -182,3 +182,47 @@ def test_runtime_candidate_refuses_source_mismatch_and_oversize(tmp_path):
     with pytest.raises(ValueError, match="Invalid runtime candidate metrics"):
         prepare(source, sha(data), Path(sys.executable), output, run=run)
     assert not output.exists()
+
+
+def test_named_rejection_is_final_but_a_crash_is_not(staged, tmp_path):
+    folder, _ = staged
+
+    def reject(args, **_kwargs):
+        Path(args[-2]).write_text(json.dumps({"schemaVersion": 1, "rejected": "degenerate-triangle"}))
+        return SimpleNamespace(returncode=1)
+
+    with pytest.raises(MeshRejected, match="degenerate-triangle") as caught:
+        BlenderMeshValidator(sys.executable, run=reject).validate(JOB, staging_root=tmp_path)
+    assert caught.value.reason == "degenerate-triangle"
+    assert caught.value.detail is None
+
+    detail = {"stage": "source", "triangles": 2_345_678, "meshObjects": 1}
+
+    def too_big(args, **_kwargs):
+        Path(args[-2]).write_text(json.dumps({"schemaVersion": 1, "rejected": "over-budget",
+                                              "detail": detail}))
+        return SimpleNamespace(returncode=1)
+
+    with pytest.raises(MeshRejected, match="over-budget") as caught:
+        BlenderMeshValidator(sys.executable, run=too_big).validate(JOB, staging_root=tmp_path)
+    assert caught.value.detail == detail
+
+    def garbled(args, **_kwargs):
+        Path(args[-2]).write_text(json.dumps({"schemaVersion": 1, "rejected": "over-budget",
+                                              "detail": {"stage": "source", "triangles": "lots"}}))
+        return SimpleNamespace(returncode=1)
+
+    # Malformed counts are dropped; the verdict itself stays final.
+    with pytest.raises(MeshRejected, match="over-budget") as caught:
+        BlenderMeshValidator(sys.executable, run=garbled).validate(JOB, staging_root=tmp_path)
+    assert caught.value.detail is None
+
+    def unknown(args, **_kwargs):
+        Path(args[-2]).write_text(json.dumps({"schemaVersion": 1, "rejected": "made-up"}))
+        return SimpleNamespace(returncode=1)
+
+    for run in (unknown, lambda *a, **k: SimpleNamespace(returncode=-11)):
+        with pytest.raises(ValueError, match="exit=") as caught:
+            BlenderMeshValidator(sys.executable, run=run).validate(JOB, staging_root=tmp_path)
+        assert not isinstance(caught.value, MeshRejected)
+    assert not (folder / "validation.json").exists()

@@ -1,0 +1,72 @@
+# Save the Plumber, t-025 (2026-12-19 PT): tala motion clips still missing after the SKID-1 review: climb.
+# Climb: whole-loop clips from each KEEP near-arm reach back to itself, exactly two pulls, the method that held for
+# Priya's run (RUN-LOOP-1 290433); the half-pair climbs seamed badly for Hodan and Priya. Ji-woo 289988, Odette
+# 289999, Hodan 290237, Priya 290280, Tala 288460. Skid: Odette 289993->290427, Priya 290272->290424 and Hodan
+# 290230->290420 (no dust; 290434's streak shifted the figure), prompted to brake from frame 0 because SKID-1 ran on and
+# snapped. Odette landing 289996->289992 and Priya hurt 290271->290278 retries. Two seeds each; public per Silas
+# (2026-12-19). 20 cells. auto_submit: true. Nova needs key poses first and is not in this round.
+# This ledger: 2 cells for tala.
+round: save-the-plumber-gen2-tala-motion-3
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, turning toward the viewer, facing the camera,
+    front view, morphing, ghosting, double exposure, transparent body, faded limbs, motion blur, face drift, off-model
+    hair, outfit change, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo,
+    3d render, blur, background scenery, heavy shadow, cropping, cheering, arms overhead
+subjects:
+- key: gen2-tala-motion-climb-loop-r2-a
+  entity: heroine-animation
+  title: Tala climb cycle, whole loop from the near-arm reach back to itself (seed a)
+  size: 640x640
+  seed: 84648
+  source_image_id: 288460
+  last_image_id: 288460
+  duration: 2
+  loop: true
+  prompt_prose: 'Tala, a tall, big, round Samoan woman with warm tan-brown skin, climbs an invisible ladder in exact
+    right-facing side profile on a plain white background, holding nothing. She makes exactly two even pulls, hand
+    over hand: the high fist pulls down to her chest while the other fist reaches straight up, then they swap back,
+    and the raised knee drops while the other knee lifts, so she ends in the same pose she started in. Her body
+    stays centred at one height and never turns toward the viewer. Her long black braid with a red hibiscus clip,
+    brass goggles, sunflower yellow overalls over a white t-shirt, turquoise scarf, chunky brown work boots and
+    the small wrench on her belt stay exactly the same and fully opaque. Complete body stays visible, camera and
+    white background do not move.'
+  jobs:
+    wan-clips: 84516
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null
+- key: gen2-tala-motion-climb-loop-r2-b
+  entity: heroine-animation
+  title: Tala climb cycle, whole loop from the near-arm reach back to itself (seed b)
+  size: 640x640
+  seed: 84649
+  source_image_id: 288460
+  last_image_id: 288460
+  duration: 2
+  loop: true
+  prompt_prose: 'Tala, a tall, big, round Samoan woman with warm tan-brown skin, climbs an invisible ladder in exact
+    right-facing side profile on a plain white background, holding nothing. She makes exactly two even pulls, hand
+    over hand: the high fist pulls down to her chest while the other fist reaches straight up, then they swap back,
+    and the raised knee drops while the other knee lifts, so she ends in the same pose she started in. Her body
+    stays centred at one height and never turns toward the viewer. Her long black braid with a red hibiscus clip,
+    brass goggles, sunflower yellow overalls over a white t-shirt, turquoise scarf, chunky brown work boots and
+    the small wrench on her belt stay exactly the same and fully opaque. Complete body stays visible, camera and
+    white background do not move.'
+  jobs:
+    wan-clips: 84517
+  art:
+    wan-clips:
+      status: PENDING
+      art_image_id: null

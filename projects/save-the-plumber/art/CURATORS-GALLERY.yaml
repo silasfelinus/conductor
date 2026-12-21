@@ -1,0 +1,105 @@
+# t-084: The Curator's Gallery (8-h), a node-bound Hush House.
+# Door logic, the paintings' river direction, Paint Runs, ropes and all collision stay code-owned;
+# the door paintings themselves reuse the shipped world map plates.
+# Public game art per existing owner direction; use the established art pipeline.
+round: save-the-plumber-curators-gallery
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: curators-gallery-halls
+  lane: krea2
+  entity: location
+  title: Curator's Gallery halls
+  size: 1344x768
+  seed: 88401
+  negative: text, letters, numbers, signage, logo, watermark, interface, people, creatures, photorealism, fisheye,
+    perspective distortion, foreground platforms, readable paintings, letterbox bars
+  prompt_prose: Original painted storybook side-scrolling platformer background, the long interior of a quiet museum
+    gallery inside a moonlit brass and stone citadel. Deep plum damask walls with tall arched alcoves, empty gilt
+    picture rails, marble pilasters, soft brass lamps and a polished parquet floor along the bottom edge. Straight
+    side view, calm open middle band, muted plum and teal mid-tones with warm gold highlights, clean readable shapes,
+    no foreground objects.
+  jobs:
+    krea2: 84525
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 290666
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-20 of the original; arched plum damask gallery with gilded empty frames,
+      marble pilasters and wall sconces, no text. Its parquet floor sits low under the play floor, so it draws as
+      the gallery hall plane.'
+- key: curators-gallery-door-frame
+  lane: krea2
+  entity: prop
+  title: Gilt painting door frame
+  size: 768x768
+  seed: 88402
+  negative: text, letters, numbers, logo, watermark, interface, people, scenery inside the frame, painted canvas,
+    photorealism, cropped object, perspective, shadows on background
+  prompt_prose: Isolated original painted storybook platformer prop, one ornate rectangular gilt picture frame with
+    carved scroll corners and a small brass name plate left blank, its centre completely open and empty. Strict
+    front elevation. Flat vivid green chroma-key background visible through the open centre and around the whole
+    silhouette, generous margin. Warm gold leaf with dark navy outlines.
+  jobs:
+    krea2: 84526
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 290667
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-20 of the original; ornate gilded frame with a blank plaque, no text.
+      Painted on a green key (not magenta) with an enclosed opening, so it keys from the corners with a pocket fill
+      for the opening.'
+- key: curators-gallery-plinth
+  lane: krea2
+  entity: prop
+  title: Sculpture plinth with water-jug statue
+  size: 768x768
+  seed: 88403
+  negative: text, letters, numbers, logo, watermark, interface, people, scenery, cast shadow, gradient background,
+    photorealism, cropped object
+  prompt_prose: One squat marble museum plinth with a flat level top, carrying a small polished bronze statue of
+    a polite water jug bowing. Strict side elevation, isolated object on a flat vivid magenta chroma-key field with
+    generous margins, hand-painted storybook platformer sprite, cream marble, bronze and dark navy outlines.
+  jobs:
+    krea2: 84527
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 290668
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-20 of the original; veined marble plinth with a bronze jug statue on
+      a flat magenta key, clean edge, no text.'
+- key: curators-gallery-restoration-studio
+  lane: krea2
+  entity: location
+  title: Restoration studio
+  size: 1344x768
+  seed: 88404
+  negative: text, letters, numbers, signage, logo, watermark, interface, people, creatures, photorealism, fisheye,
+    perspective distortion, foreground platforms, readable paintings, letterbox bars
+  prompt_prose: Original painted storybook side-scrolling platformer background, a cosy restoration studio high
+    inside a museum, wooden easels holding canvases under drop cloths, jars of brushes, paint-spattered floorboards
+    low in the frame, a tall wooden ladder against a plaster wall and a round window of night sky. Straight side
+    view, calm open middle band, warm ochre and plum tones with teal accents, clean readable shapes.
+  jobs:
+    krea2: 84528
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 290669
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-20 of the original; restoration loft with sheeted easels, brush jars
+      and a round night window, no readable text. Has a painted ladder, so it draws faded so the ladder does not
+      read as climbable.'

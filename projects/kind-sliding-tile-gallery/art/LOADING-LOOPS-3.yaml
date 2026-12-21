@@ -4,7 +4,8 @@
 # 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
 # before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
 # a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
-# 2026-12-19 PT: Silas cut the plan to two loading animations per game. Kept scene: starlight-robot. Other scenes' clips carry 'Dropped' notes.
+# 2026-12-19 PT: Silas cut the plan to two loading animations per game; 2026-12-20 PT the unstarted extra clips were
+# cancelled. 2026-12-20 PT he brought every scene back: the cancelled clips are re-queued at priority 1 (last).
 round: kind-sliding-tile-gallery-loading-loops-3
 project_slug: kind-sliding-tile-gallery
 designer: Sliding Tile Gallery loading loops
@@ -59,13 +60,16 @@ subjects:
       status: PENDING
       art_image_id: null
 - key: kind-sliding-tile-gallery-loading-last-tile-rainbow-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84374.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: The last tile'
   size: 640x640
   seed: 98514
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290522
   last_image_id: 290578
   duration: 2
@@ -73,19 +77,22 @@ subjects:
     rainbow joins into one whole arc, and its colours glow and rise off the tiles as a soft rainbow of light with
     drifting sparkles. The camera does not move. Painted postcard animation.
   jobs:
-    wan-clips: 84374
+    wan-clips: 84554
   art:
     wan-clips:
       status: PENDING
       art_image_id: null
 - key: kind-sliding-tile-gallery-loading-last-tile-rainbow-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84375.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: The last tile'
   size: 640x640
   seed: 99514
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290578
   last_image_id: 290522
   duration: 2
@@ -93,19 +100,22 @@ subjects:
     space back to the left with a soft click, breaking the arc again. The camera does not move. Painted postcard
     animation.
   jobs:
-    wan-clips: 84375
+    wan-clips: 84555
   art:
     wan-clips:
       status: PENDING
       art_image_id: null
 - key: kind-sliding-tile-gallery-loading-tile-pop-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84376.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: Rainbow tile pop'
   size: 640x640
   seed: 98515
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290523
   last_image_id: 290579
   duration: 2
@@ -113,26 +123,29 @@ subjects:
     confetti and tiny hearts, and a little rainbow arcs up over the board from the empty gap. The camera does not
     move. Painted postcard animation.
   jobs:
-    wan-clips: 84376
+    wan-clips: 84556
   art:
     wan-clips:
       status: PENDING
       art_image_id: null
 - key: kind-sliding-tile-gallery-loading-tile-pop-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84377.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: Rainbow tile pop'
   size: 640x640
   seed: 99515
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290579
   last_image_id: 290523
   duration: 2
   prompt_prose: The rainbow, sparkles and confetti swirl back down into the gap and gather into three glossy rose
     tiles that settle side by side in the middle row again. The camera does not move. Painted postcard animation.
   jobs:
-    wan-clips: 84377
+    wan-clips: 84557
   art:
     wan-clips:
       status: PENDING
