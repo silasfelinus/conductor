@@ -1611,7 +1611,7 @@ tasks:
   - id: t-091
     milestone: m6
     title: "Gen-2 sky-3: Cloudwell"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020, t-058]
     owner: worker
     passes: 0
@@ -1621,9 +1621,16 @@ tasks:
       sky-3 Cloudwell (spout from 5-2). Glider endurance through 5-2's corridors turned vertical. Wildwater, "Well Fills": a well of cloud water to swim through. Test: one glide with three gauge refills.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
-    claimed_by: 20261221T2050Z-plumber-t091-cloudwell
-    claimed_at: '2026-12-21T20:38:22Z'
-    updated: '2026-12-21T20:38:22Z'
+
+      2026-12-21: course merged in kind_robots#7741. Real-input replays from the map node with
+      all eight heroines, 0 deaths: clear 114.5 s, Gear 117.2 s, Pearl 133.1 s (expert-route
+      floors, not a human first clear); sky-4 opens, respawn at the last flag works, the Test
+      fails without gauge refills. Art queued as ArtJobs 84711-84714 (CLOUDWELL.yaml).
+      Remaining: review the four renders, wire and install them, verify at three sizes on the
+      deployed build, then close. Needs Silas's manual KR deploy of sha-5098865 or newer.
+      Partial; stays ready.
+    updated: '2026-12-21T21:02:46Z'
+    implementation_pr: 'silasfelinus/kind_robots#7741'
   - id: t-092
     milestone: m6
     title: "Gen-2 sky-4: Prism Rain"
