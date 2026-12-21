@@ -82,6 +82,10 @@ milestones:
     title: "BAND TOUR — venues, performances and media integrations (future phase)"
     weight: 8
     status: not-started
+  - id: m14
+    title: "KIND BAND HEROES — single-player instrument hero games, flat on Play and in VR"
+    weight: 10
+    status: in-progress
 tasks:
   - id: t-001
     milestone: m1
@@ -2176,3 +2180,67 @@ tasks:
     depends_on: [t-107, t-114, t-115]
     acceptance: >-
       Reuse local MP3/authorized backing integration and existing t-107 YouTube and t-108 Spotify/player pathways; no duplicate account or media service. Provide a band-specific playlist and source adapter for authorized website links, with clear source/permissions, playable chart availability, synchronization/offset calibration, seeking and restart where permitted. Use official supported playback and APIs, respect individual account access, ads and embedding restrictions; do not rip, download, cache, extract or re-stream protected audio/video, share another member's account, circumvent access controls, or assume an external player provides reliable sample-clock sync. If the source cannot guarantee timing, offer reference listening or unranked practice with local authorized audio/arranged backing for scored performance. Validate source errors, privacy, drift, play/pause and mixed client behavior.
+  - id: t-125
+    milestone: m14
+    title: "Kind Band: shared hero core for scoring, instruments, charts, songs and sound"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    note: >-
+      Owner direction 2026-12-21 PT (Kind Band channel): "It Should also have a play front end where it can be experienced 2d via the play link. So strongly desire that we have visuals that rival your expected aaa console video game experience. Desired first playable slice for modes should include our demo: triangle hero, which allows the user to 2d or vr play a triangle or cowbell (really love this idea, so silly). Obviously need don't fear the reaper. Additions are Spoons Hero and Harmonica Hero. Focus on single player for now". Personal and family use for now. Brief: KIND-BAND.md. t-125 to t-128 are held by Silas's Claude session for that channel; other workers leave them alone.
+      Renderer-free packages/hero in holodeck, carried into kind_robots utils/kindBand/hero; the sax and accordion trainers score through it too. Extends t-111; no second beat, scoring or song engine.
+  - id: t-126
+    milestone: m14
+    title: "Kind Band: Triangle Hero on the Kind Robots Play section"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-125]
+    note: >-
+      kind_robots /play/kind-band, triangle and cowbell. Title, song choice, play, results, settings and timing calibration; keyboard, touch and gamepad. Staging, lighting, runway, hit effects, crowd and score feedback belong to this task, not a later pass. Phone and desktop.
+  - id: t-127
+    milestone: m14
+    title: "Kind Band: triangle and cowbell on the VR Band Stage"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-125]
+    note: >-
+      Strike with a controller while the runway comes toward the player. Quest 2 at 72 FPS stays the floor; emulator results are not headset evidence.
+  - id: t-128
+    milestone: m14
+    title: "Kind Band: play cowbell along to your own copy of a song"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-125]
+    note: >-
+      The route for "(Don't Fear) The Reaper", which is under copyright. The player opens their own file, the beat is found on their device and can be nudged, and the file is never uploaded, committed or hosted. No lyrics, transcription or soundalike. In VR, from the authorized Holodeck media library; t-114 and t-116 keep library matching and chart editing.
+  - id: t-129
+    milestone: m14
+    title: "Kind Band: Spoons Hero"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-126]
+    note: >-
+      Knee, palm and finger-rake lanes on the shared core, with its own songs and staging, flat and VR.
+  - id: t-130
+    milestone: m14
+    title: "Kind Band: Harmonica Hero"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-126]
+    note: >-
+      Pitched: hole lanes with blow and draw, held notes and bends on the shared core, flat and VR.
+  - id: t-131
+    milestone: m14
+    title: "Kind Band: game standard for the flat hero games"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-126]
+    note: >-
+      Account saves, achievements, scrapbook, quests and generated art through the shared services, per docs/agents/main-game-standard.md. Single player is the owner's stated scope.
