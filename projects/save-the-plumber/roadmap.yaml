@@ -1531,7 +1531,7 @@ tasks:
   - id: t-087
     milestone: m6
     title: "Gen-2 8-castle: Valveheart"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
@@ -1557,7 +1557,14 @@ tasks:
       (VALVEHEART.yaml). Remaining: review the six renders, wire and install them, verify at
       three sizes on the deployed build, then close. Needs Silas's manual KR deploy of
       sha-a657c3b or newer. Partial; stays ready.
-    updated: '2026-12-21T21:11:13Z'
+
+      2026-12-21 (close): six renders reviewed KEEP (VALVEHEART.yaml, conductor#9199), wired
+      in kind_robots#7746 and installed after Silas confirmed the deploy (cabinet run
+      50909079178: six sha256 receipts). Installed art drew and was viewed at 390x844,
+      768x1024 and 1440x900. Every authored beat, the back-gate entry, Gear, Pearl, respawns,
+      escape and reunion are covered by the replays above. Done; t-088 world acceptance no
+      longer waits on this course.
+    updated: '2026-12-21T22:01:07Z'
     implementation_pr: 'silasfelinus/kind_robots#7743'
   - id: t-088
     milestone: m6
