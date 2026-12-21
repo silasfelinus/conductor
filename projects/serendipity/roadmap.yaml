@@ -1318,7 +1318,7 @@ tasks:
 - id: t-060
   milestone: m17
   title: Give Serendipity inspectable account-and-persona-scoped work memory
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1330,11 +1330,13 @@ tasks:
     transcripts or credentials. Support inspecting, editing and forgetting what is recalled;
     distinguish memories from authored instructions and show the relevant source or receipt.
     Verify two accounts, two personas, opt-out, scope changes and prompt injection handling.
-  updated: '2026-12-21T22:29:18.063Z'
+  updated: '2026-12-21T22:35:54.371Z'
   note: |-
     Kind Robots worker/serendipity-t060-memory-recall-66ea at 46cd19c42e4df9a416d377c8f768ae901a924c35 hardens existing PartnerMemory recall for the signed-in account and exact partner/crossover, repeats scope on matched rows and active counters, and bounds/quotes remembered text as context, not authority. Three behavior tests, focused strict TypeScript, and actual recall service with fake Prisma (two accounts, two bots and crossover) passed. No new ingestion, memory store or tool access. Governed project context and opt-in integration remain; return ready after merged.
 
     Kind Robots #7751 merged c43f596d75c4976e96a93c00164b0b9fbd83323c on exact 46cd19c42e4df9a416d377c8f768ae901a924c35 after all CI passed. Existing reply/call/first-text memory recall now requires the matching account and exact bot, character or crossover, repeats active/persona scope on second-pass reads and usage updates, and quotes bounded memory as context only. Three behavior tests, focused strict TypeScript and actual recall service with fake Prisma passed. Return ready: private work-context selection, opt-in/forget verification across agent surfaces and live acceptance are still needed. No deployment, permission expansion or new ingestion.
+
+    Kind Robots worker/serendipity-t060-reviewed-work-memory-66ea at e3d4955c9d5e3dce19222cea15137157d941f69f adds opt-in reviewed PartnerMemory context to existing private AI work drafts, no new store or auto-ingestion. The exact account and persona are checked again before dispatch, edits and forgetting invalidate stale picks, existing edit and forget controls remain, and provenance and authorized-worker audience are explicit. Four exact unit tests, formatting, Vue compilation, and a 390px touch mock-transport walkthrough of the same state flow passed; no hosted write or production device test.
   owner: worker
   claimed_by: 2026-12-21T222950Z-serendipity-t060-work-memory-66ea
   claimed_at: '2026-12-21T22:29:18.063Z'
