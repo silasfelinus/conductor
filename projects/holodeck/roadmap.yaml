@@ -661,12 +661,12 @@ tasks:
   - id: t-030
     milestone: m7
     title: "Implement immersive 180/360 and stereoscopic VR video playback"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
-    depends_on: [t-028, t-029]
+    depends_on: [t-028]
     note: >-
-      Support explicit mono/stereo 180/360 projection and SBS/top-bottom layout selection, metadata detection with manual override, headset-local head tracking, correct per-eye projection and shared time state rather than shared gaze. Flat browser fallback with look-around; no automatic projection from filename alone. Test Quest 2-compatible codecs, resolution/frame budgets, comfort, controls and fallback; do not claim physical hardware validation from emulator results.
+      Owner direction 2026-12-21 PT: "The connections work, except for 3c, it just plays them as flat side by side video when we need actual 3D playback in a variety of formats." Free to start now: the wait on t-029 is removed because the cinema screen, media library and conversion fallback it needs are already merged (t-029 stays in review for its own leftovers). Start with 3D on the cinema screen, then 180/360. Support explicit mono/stereo 180/360 projection and SBS/top-bottom layout selection, metadata detection with manual override, headset-local head tracking, correct per-eye projection and shared time state rather than shared gaze. Flat browser fallback with look-around; no automatic projection from filename alone. Test Quest 2-compatible codecs, resolution/frame budgets, comfort, controls and fallback; do not claim physical hardware validation from emulator results.
   - id: t-031
     milestone: m7
     title: "Verify media privacy, synchronization and mixed workload readiness"
