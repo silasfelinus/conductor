@@ -515,11 +515,16 @@ def start_mesh_recovery(*, quiet=False):
         )
     except MeshSetupMissing as error:
         if not quiet:
-            log(f"mesh recovery unavailable ({error.setting} directory not found); "
+            log(f"mesh recovery unavailable ({error.detail}); "
                 f"retrying every {MESH_SETUP_RETRY_SECONDS}s")
         return None, True
     except Exception as error:  # noqa: BLE001 - ordinary art remains available
-        log(f"mesh recovery unavailable ({type(error).__name__})")
+        code = ""
+        if isinstance(error, OSError):
+            winerror = getattr(error, "winerror", None)
+            code = (f" WinError {winerror}" if isinstance(winerror, int)
+                    else f" errno {error.errno}" if isinstance(error.errno, int) else "")
+        log(f"mesh recovery unavailable ({type(error).__name__}{code})")
         return None, False
     log("mesh recovery enabled; fresh admission " +
         ("enabled" if getattr(recovery, "admission_enabled", False) else "disabled"))
