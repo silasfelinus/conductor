@@ -1,0 +1,7 @@
+version: 1
+project: holodeck
+task: t-089
+operation: ready
+updated: 2026-12-21T13:20:00+00:00
+note: >-
+  Converted packs browsable (owner request 2026-12-21: open converted vault packs in the 3D library, private and admin-only). Holodeck #274 merged 935bb159 after bootstrap-tests, client-build and GitGuardian passed: tools/unreal-library.mjs copies still-entitled delivered candidates (runtime-v1 preferred; originals over 32 MB or 250k triangles held for Quest 2) to <private>/unreal-library/<Pack>/<Asset>.glb and records the media library "3D assets · Unreal vault" with adminOnly (media catalog roots now support it; media-provision keeps it). The holodeck-import watcher refreshes it after each converted pack. "unimported" now prints scan totals and searches file names inside packs. Single-viewer playback only; room placement and catalog registration remain t-090/t-093. Not run on Ferngrotto or a headset yet.
