@@ -187,7 +187,17 @@ the scheduler admits the selected model under the existing OS GPU lease and
 keeps the batch open across empty claims while the request remains valid.
 The scheduler preloads the exact installed model under the lease immediately,
 before claiming the first TextJob. It reports warming and ready phases and
-logs preload, cold-load and actual first response-chunk timing (no text).
+logs preload and emits structured numeric TextJob timing receipts keyed by
+job ID and claim attempt (no prompts, generated content or lease tokens).
+Receipts distinguish confirmed claim, cold load, first nonempty streamed
+content, first content since executor entry, generation completion and
+confirmed durable terminal transition. First content is not necessarily the
+first token. On a private host log window, run
+`python ops/home-server/text_latency_report.py <log-path>` to produce
+aggregate cold/warm medians, p95 and sample counts. Failed attempts, missing
+terminal or first-content receipts and conflicting duplicates are counted
+separately, not mixed into successful latency samples. These instrumentation
+changes do not themselves constitute a Ferngrotto measurement.
 Each window is bounded by the existing batch job limit and configurable
 KR_TEXT_CONVERSATION_WARM_SECONDS (default 90, range 15–900 seconds; a
 running inference finishes normally); release verifies model unload and VRAM
