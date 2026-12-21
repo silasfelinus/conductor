@@ -544,7 +544,7 @@ tasks:
     milestone: m6
     title: "Gen-2 animation: pose-to-pose WAN sprite clips, atlases and animated cinematics"
     status: ready
-    updated: '2026-12-19T20:38:29Z'
+    updated: '2026-12-20T00:51:29Z'
     passes: 0
     stakes: reversible
     note: >-
@@ -593,6 +593,15 @@ tasks:
       Priya and Tala; skid for Odette, Priya and Hodan; Odette landing; Priya hurt; Nova by
       masked edit; enemy families (idle/move/telegraph/attack/hurt/defeat per GEN2-STANDARD
       5); device check after deploy. Partial t-025, stays ready.
+
+      2026-12-20 PT scope decision (Silas, in the t-025 task thread, 2026-12-19 16:50 PT):
+      "Keep painted enemies". The 14 enemy families keep their reviewed Gen-1 painted cycles
+      and attack sheets; no Gen-2 enemy clips or enemy atlas runtime are part of t-025.
+      Remaining t-025 scope is the heroines only: review RUN-LOOP-2, GEN2-JIWOO-MOTION-5,
+      GEN2-ODETTE-MOTION-4, GEN2-HODAN-MOTION-2, GEN2-PRIYA-MOTION-2, GEN2-TALA-MOTION-3,
+      GEN2-NOVA-POSES-FIXES-1 and GEN2-NOVA-MOTION-1 (38 cells, ArtJobs 84480-84517, all
+      submitted and pending), pin keepers, re-export and ship atlases (Nova gets her first),
+      and verify in play at three sizes. Partial t-025, stays ready.
     owner: null
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
@@ -1452,137 +1461,37 @@ tasks:
   - id: t-082
     milestone: m6
     title: "Gen-2 8-1: Reservoir Assault"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    note: |-
-      Canonical beat sheet: GEN2-WORLDS.md 8-1; extend Gen-1 spine 8-1 without confusing it with node ID 8-1. 8-1 Reservoir Assault (level, Gen-1 8-1, 5 min). Test currents: Gurgle, the Tidecoat and Cobalt dams, a W2 remix. Mid: the intake grille. Sub: a pump gallery. Secret: the Gear is in the current of a turbine intake. Wildwater, "Reservoir Empties": the basin drains, leaving a canyon of beached machinery. Test: a crossing of three currents. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 8-1; extend Gen-1 spine 8-1 without confusing it with node ID 8-1.
 
-      KR bfb80efe converts the existing 21-column pit beneath the stepping stones into an optional three-current Tidecoat route with a solid bed and suit pickup. Existing main-route stepping stones and Cobalt chapel block stay in place. Localized two-heroine regression covers current direction and input crossing. Connector-only; CI pending. Partial t-082; pump gallery, Gurgle, turbine Gear, Wildwater/Pearl, connected Test and pacing, art/device evidence remain.
-
-      KR #7562 merged e210ff1f6845c7372ce3e8cd1e17ec73b6b74b65 from exact head 7341d79408a88fb63070c662a48f5c6e9d58a62c. All 16 check runs completed success or skipped, including maker-contract, TypeScript and Chromium. Three-current swimming channel delivered; Cobalt dam contract preserved. Gurgle, gallery, turbine Gear, Wildwater, connected pacing and art/device acceptance remain. Partial; return ready.
-
-      KR 33b3bab2 reuses the existing Wildwater drain for Reservoir Empties: Tidecoat-gated tap, two dry ledges, Pearl on the basin bed, refill on Pearl or death. Localized controller-input activation and dry-bed walking witnesses for two heroines. CI pending; no local execution. Partial: Gurgle, pump gallery, turbine Gear, full connected Test/pacing and art/device evidence remain.
-
-      KR #7572 squash-merged as 56792de1829af3f53a4bd3a7ab95da24573f6681 from exact head 33b3bab25cb59d3b7e1cb53281e6305621b36173. All 15 check runs completed success or skipped including TypeScript, Maker and Chromium. Reservoir Empties delivered; individual Tidecoat test output not located in Maker log, so confirm dedicated test registration/execution. Gurgle, pump gallery, turbine Gear, connected pacing and art/device evidence remain. Partial; return ready.
-
-      KR 6245f943 registers the existing Tidecoat test in the Maker workflow paths and execution steps. Prior Maker green did not execute the dedicated Reservoir drain/current witness. Partial scope only: require actual CI result before claiming verification; pump gallery, Gurgle, turbine Gear, connected Test/pacing, art and devices remain.
-
-      KR #7585 merged 5d3ed0afe83a35db50abf669d1e8a0777b81ab58 from exact head 6245f9431f4d5d41fc8df2950c745ee12c0a42eb; all 14 latest-head check runs completed success or skipped. The maker-contract log now runs verifyCabinetSavePlumberTidecoat.test.ts and prints "Tidecoat: eight heroines and both pilots passed" and "Reservoir Empties: drain, Pearl and refill", so the dedicated Tidecoat witness is registered and executing. Partial: pump gallery, Gurgle, turbine Gear, connected Test/pacing, art and device evidence remain. Reconciled by scheduled reviewer session 20261217T2143Z-conductor-reviewer-6x25n4 (claim expired). Return ready.
-
-      2026-12-17 PT (scheduled Conductor agent session 20261218T0345Z-t082-turbine-m4pw4f):
-      kind_robots#7624 squash-merged as 2ea4a7cb from head 350b6ea6; every latest-head lean-
-      gate check passed (TypeScript, Contract verifiers, verify, Changed-file Prettier,
-      GitGuardian). The turbine intake secret is in: a 12-column tunnel off the basin floor
-      (cols 120-131, rows 20-22) is flooded and runs an eastward 2.2 current. The single
-      Golden Gear sits at (130,21); the old sky-room Gear spot is now a water heart. Local-
-      only checks, nothing committed per the KR lean-CI rules (#7614/#7616): the restored
-      Tidecoat/Reservoir Empties verifier passes, and a real-input witness ran for heroines
-      0/3/5 (Tidecoat, dive right+down, Gear in 1.22 s, current carries her east, swims back
-      out in 5.30 s, 0 deaths). The KR gameplay replay harness and Gears reachability test no
-      longer run in CI; device/playthrough QA is the human playtest per KR docs/ci-test-
-      lifecycle.md. Remaining: pump gallery, Gurgle, intake grille midpoint, connected
-      Test/pacing, art. Partial; back to ready.
-
-      2026-12-19 PT (thread session 20261219T192500Z-t082-reservoir-thread): kind_robots#7683
-      squash-merged as e4501694 from head 78dc66a2 (TypeScript, Contract verifiers, verify,
-      Changed-file Prettier, GitGuardian green). 8-1 now runs 1,607 columns past the unchanged
-      inherited spine (old goal removed): a seven-bay dam walk with a recovery flag, the Gurgle
-      locks (W2 Tideglass remix: rain barrel and flag, three lock pools behind tall weirs against
-      a westward current, launch plus spout hop each; pilot-only ledges for the attract and
-      clear-time pilot), the intake grille midpoint flag, the pump gallery Sub (pipe door into a
-      sealed gallery of five pumping plungers, tokens over each crest, water heart bracket, pipe
-      back out), a three-bay dam crest, and the Test: a west-bank flag and Tidecoat booth, then a
-      flooded channel running -1.6, +1.2 and -2.2 with two 4-c Cobalt rests in the last current.
-      Local real-input evidence (tsx, nothing committed per lean CI): clear-time pilot 160.4 s, 0
-      deaths; connected map-to-map replay with a Gurgle driver, all eight heroines, 165.42 s, 0
-      deaths, normal exit, 8-1 saved; lock flag 109.5 s, grille 119.3 s, Test 152.7-162.1 s.
-      Witnesses: no swimmer drowns in the first lock and restarts at the lock flag with Gurgle
-      parked, then clears; Tidecoat without Gurgle stalls at the first weir; pump gallery in, rides
-      the plungers, 12 tokens, heart bracket, back out, clear; Tidecoat-only crossing of all three
-      currents; resting swimmer carried back by the -2.2 current; no swimmer drowns in the
-      channel, respawns at the bank flag, takes the booth Tidecoat and crosses; Cobalt rests solid
-      on a 4-c file; turbine Gear in 2.07 s, connected clear with Gear 170.85 s, Gear saved;
-      pre-#7616 Tidecoat/Reservoir Empties verifier passes. Art requested in RESERVOIR-ASSAULT.yaml
-      (Conductor #9108: dam walk, intake grille, pump gallery, beached machinery). Remaining:
-      render review, runtime wiring, guarded install, device captures. Partial.
-    updated: '2026-12-19T20:43:26Z'
-    implementation_pr: 'silasfelinus/kind_robots#7624'
+      Full history: projects/save-the-plumber/HISTORY.md#t-082
+    updated: '2026-12-20T01:15:03Z'
+    implementation_pr: 'silasfelinus/kind_robots#7683'
   - id: t-083
     milestone: m6
     title: "Gen-2 8-2: The Pump Archives"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    note: |-
-      Canonical beat sheet: GEN2-WORLDS.md 8-2; extend Gen-1 spine 8-2 without confusing it with node ID 8-2. 8-2 The Pump Archives (level, Gen-1 8-2, 5.5 min). Every power: each section needs a different power, from power booths. Mid: the reading room. Sub: three framed exhibits she steps into, remixes of 1-1, 3-2 and 5-2. Secret: the Gear needs a Thermos swap mid-jump. Wildwater, "Archives Open": filing drawers slide out as staircases. Test: a six-booth section with one booth broken. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 8-2; extend Gen-1 spine 8-2 without confusing it with node ID 8-2.
 
-      KR 362b110f adds Archives Open at the existing 8-2 approach: four retractable drawer ledges and a high Pearl, high-contrast-compatible drawer rendering, and a localized real-input climb with Pearl, death cleanup and persistence witnesses. No local execution; CI required. Partial: power booths, reading room, three exhibits, Thermos Gear, broken booth Test, connected pacing and art/device evidence remain.
-
-      KR #7567 merged 1ab8f468a6a0e6a05521ceeb7a9b9cdf233f90cd from exact head 362b110fc3cde033d42adde51cc88b703f7b9a1f. All 17 check runs now completed success or skipped, including Maker drawer staircase, TypeScript and Chromium. Partial; remaining booths, exhibits, reading room, Thermos Gear, broken booth Test, connected pacing and art/device evidence. Return ready.
-
-      KR 71c17095 stocks seven on-route power stations across 8-2 with visible cabinet cues and actual walking pickup/reserve sequence coverage in existing Wildwater verifier. Partial: per-power obstacles, six-booth broken-station Test, exhibits, Thermos Gear, connected pacing and art/device evidence remain. Connector-only; CI pending.
-
-      Kind Robots #7575 squash-merged b2c1d8d4398b8ec119a14522eed07fdddc290aae from exact head 0707c517ead15560d3e8cdbb214b6466a47942ec after all 16 checks completed success or skipped. Maker job 154287876018 explicitly logged seven power booths OK. Partial: per-power obstacles, broken sixth booth, exhibits, reading room, Thermos Gear, connected pacing, original art and device acceptance remain.
-
-      KR 94cded4a adds a furnished procedural reading alcove and midpoint recovery flag at col 250, row 16 above the existing dry floor, before the exhibit entrance. Existing map geometry, powers and Wildwater unchanged. Real-input walk and death/recovery regression added to existing Archives verifier. Partial; CI pending, per-power obstacles, broken booth Test, exhibits, Thermos Gear, connected pacing and art/device acceptance remain.
-
-      2026-12-19 PT bookkeeping: KR #7608 (reading room + midpoint flag, five stocked final
-      booths and the broken sixth Bellows cabinet) merged 426ac834 on 2026-12-17 PT, so the
-      task leaves review. Partial; back to ready. Remaining: per-power obstacles, broken-booth
-      Test obstacle, three framed exhibits, Thermos Gear, connected pacing, art and device
-      evidence.
-
-      2026-12-19 PT (session 20261219T1930Z-plumber-t083-duet): kind_robots#7687 squash-merged
-      f17bf6bb from head b98f7967 after every latest-head check passed (TypeScript, Contract
-      verifiers, verify, Changed-file Prettier, GitGuardian). Every power: Springstep six-tile
-      stacks (76-81), Bottled Storm filing panel (stormPanel col 114), Pocket Lift crate step
-      to the six-tile shelf (176-180), Sailwing sixteen-tile gap (214-229), Ballast crystal
-      floor (290-297) into the vault tunnel, Tidecoat under the pool curtain (322-343),
-      Bellows across the 24-tile lightwell (385-408); new checkpoint at 362. Booths refill 60
-      ticks after use (restockingBooths) and never swap a power for itself. Sub: three framed
-      pipe-room exhibits off the gallery floor (doors 255/259/263): 1-1 Rainy Courtyard, 3-2
-      Rootcellar (dark, moss lantern, crumbling roots), 5-2 Windmill Platform (glider, updraft
-      shelf). Secret: Gear perch 99-102 row 9, reached only by a Springstep leap off the
-      stacks that catches the Sailwing hung at (87,3) mid-jump. Test: bay 6 broken, sign BAY 4
-      HAS BELLOWS, 19-tile final gap (463-481) only Bellows crosses; stage now 505 columns.
-      Local tsx replays with ordinary input, nothing committed per lean CI: normal clear 52.83
-      s, 0 deaths, same for all eight heroine seeds; full first visit with the Archives Open
-      Pearl, Thermos Gear and all three exhibits 88.95 s, 0 deaths; per-gate checks that only
-      the gate's own power passes; respawn at 362 with the booth stocked; clear-time pilot
-      52.6 s. Art requested in PUMP-ARCHIVES.yaml (conductor#9115): stacks backdrop, power
-      booth, exhibit frame, reading room. Remaining: render review, art wiring and install,
-      three-width cabinet captures.
-
-      2026-12-19 PT (session 20261219T1930Z-plumber-t083-duet): all four PUMP-ARCHIVES.yaml
-      renders finished: stacks 84459/290639 (1344x768), power booth 84460/290640 (768x768),
-      exhibit frame 84461/290641 (768x1024), reading room 84462/290642 (1344x768).
-      kind_robots#7689 squash-merged d732c35d after all latest-head checks passed:
-      PUMP_ARCHIVES_DELIVERY_CANDIDATES, pumpArchivesArt('8-2') wiring (stacks backdrop, booth
-      cabinets, exhibit-door frames, reading-room plate, each with the code-drawn fallback)
-      and a pump-archives batch in save-plumber-clock-spire-cabinet.yml and its scripts. Main
-      run 50534295854 read all four originals and drew them in the cabinet at 390x844,
-      768x1024 and 1440x900 with no page errors (artifact plumber-pump-archives-cabinet); its
-      keeper preflight failed as expected because production does not have #7689 yet. Not yet
-      done: a visual KEEP/REJECT review of the four originals (this session cannot reach
-      kindrobots.org or Actions artifact storage), the KR deploy of sha-d732c35 or newer, then
-      a workflow_dispatch of the cabinet workflow with batch pump-archives on main to install
-      and capture the installed art, then close. Partial; back to ready.
-    updated: '2026-12-19T20:25:25Z'
+      Full history: projects/save-the-plumber/HISTORY.md#t-083
+    updated: '2026-12-20T01:26:26Z'
     owner: worker
     claimed_by: null
     claimed_at: null
-    implementation_pr: 'silasfelinus/kind_robots#7689'
+    implementation_pr: 'silasfelinus/kind_robots#7707'
   - id: t-084
     milestone: m6
     title: "Gen-2 8-h: The Curator's Gallery"
     status: ready
     depends_on: [t-002, t-011, t-020]
-    owner: null
     passes: 0
     stakes: reversible
     note: >-
@@ -1596,13 +1505,16 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '''2026-12-11T12:30:00Z'''
+
+      2026-12-20 PT (thread session 20261220T1110Z-plumber-t084-gallery, Silas-directed World 8 finish; the 2026-12-11 hold no longer applies: t-025 is not in depends_on and the task was ready): kind_robots#7715 squash-merged ed1f004a after all latest-head checks succeeded (TypeScript, Contract verifiers, Changed-file Prettier, verify). New utils/arcade/games/savePlumberCuratorsGallery.ts, registered as the 8-h node course: twelve 224-column Hush House rooms (mazeRooms) plus a sealed restoration studio. Exit logic: new StageDef.galleryWorlds names the world painted over each room's two doors; the leading door is the painting whose river matches the save (downhill once that world's castle is cleared, uphill before), a wrong painting loops back a room; doors draw as gilt frames round that world's shipped map plate with the river streaming down or up. Wings for Worlds 1-7; Mid: the Sculpture Hall pennant (hangs World 8, uphill until Valveheart). Sub: the restoration studio by floor pipe from the Crystal Wing, with the Gear up a ladder. Secret: the service-lift painting on the studio's top ledge reports exit secret and opens the 8-h to 8-castle back gate (8-h added to SECRET_EXITS_READY). Wildwater "Paint Runs" (new WildwaterDef.paintRuns): the Orchard Wing tap floods the room with buoyant banded paint with a westward current; she floats up to the Pearl. Test: the Long Gallery, four rooms whose velvet ropes rehang the pair (flips). Local real-input scratch replays from a resumed World 8 map save (uncommitted, no new permanent test infrastructure): normal clear 160.82 s, 0 deaths, all 8 heroines, map return with 8-h done; Gear + Pearl clear 210.95 s all 8; secret exit for all 8 with 8-h to 8-castle open and 8-h to 8-f still shut; a downspout save (Worlds 6-7 not freed) flips the leading painting in four rooms, clears in 160.78 s, and its downhill World 6 painting loops back; pumpbug death past the pennant respawns at the Sculpture Hall pennant (col 1008) and clears. Art round: CURATORS-GALLERY.yaml (halls backdrop, painting-door frame, sculpture plinth, restoration studio). Partial: render review, keeper wiring, guarded install and three-width cabinet captures remain. Deploy image for the course: sha-ed1f004 or newer. Back to ready.
+    updated: '2026-12-20T11:35:00Z'
+    implementation_pr: 'silasfelinus/kind_robots#7715'
   - id: t-085
     milestone: m6
     title: "Gen-2 8-f: Spillway Bastion"
     status: ready
     depends_on: [t-002, t-011, t-020, t-036, t-044, t-053, t-061, t-070, t-078]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -1610,37 +1522,37 @@ tasks:
       8-f Spillway Bastion (fortress, new, 5.5 min). A reversing spillway. Mid: the gatehouse. Sub: the overflow tunnels. Secret: the Gear is behind the spillway curtain. Wildwater, "Backflow": the spillway runs uphill as a moving staircase. Mid-boss Undercurator Ewer: bows before each pour. In phase two Ewer does the seven earlier mid-bosses' tricks in miniature, in order. Test: the medley.
       Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
       Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+
+      2026-12-20 PT partial (session 20261220T1110Z-plumber-t085-bastion): kind_robots#7716
+      builds 8-f Spillway Bastion in new savePlumberSpillwayBastion.ts: reversing spillway
+      (StageDef.spillwayFlow: every belt span on the west climb and east descent turns round
+      every 300 ticks, 75-tick amber warning), gatehouse pennant (Mid) with two steam vents,
+      overflow tunnels pipe room (Sub: baffles, 9 tokens, heart), Gear on a ledge behind the
+      spillway curtain, Wildwater Backflow (WildwaterDef.backflow: eight water steps ride up
+      the east spillway to a spray-held crest Pearl above the gatehouse), Undercurator Ewer
+      (StageDef.ewer: bows before each pour; phase two plays Flange roller, Brine clacks,
+      Pulpjaw drips, Calliope notes, Weathercock gale, Echo Warden rings, Steepwell lunge in
+      order; dizzy bow takes the last stomp; the medley is the Test). Local real-input replays
+      from the World 8 map (not committed): normal clear 61.10 s, 0 deaths, heroines 0-7; full
+      visit with tunnels, curtain Gear and Backflow Pearl 97.90 s, 0 deaths; map return opens
+      8-3; pit death respawns at the gatehouse pennant; render smoke test clean. Art round
+      art/SPILLWAY-BASTION.yaml (interior, gatehouse, curtain, Ewer idle and bow) submitted in
+      the same PR. Remaining: review renders, wire delivery + cabinet batch, guarded install
+      after deploy, 390/768/1440 captures, close.
+    updated: '2026-12-20T11:33:32Z'
+    implementation_pr: 'silasfelinus/kind_robots#7716'
   - id: t-086
     milestone: m6
     title: "Gen-2 8-3: The Sky Siphon"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
-    note: |-
-      Canonical beat sheet: GEN2-WORLDS.md 8-3; extend Gen-1 spine 8-3 without confusing it with node ID 8-3. 8-3 The Sky Siphon (level, Gen-1 8-3, vertical gauntlet, 6 min). A climb up the inside of the siphon using updrafts, pistons, boots and Rose rails. Mid: the halfway valve. Sub: three side chambers. Secret: the Gear is outside the siphon on a window ledge. Wildwater, "Siphon Stalls": the water hangs in a column she swims up. Test: a full-stack climb with no power booths. Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the animation created."): status set to waiting and t-025 (Gen-2 animation) added to depends_on, so resolve_deps releases this task when t-025 is done. Work in place is preserved; resume from the latest paragraph above. If Silas lifts the hold sooner, remove t-025 from depends_on and set status ready.
+    note: >-
+      Canonical beat sheet: GEN2-WORLDS.md 8-3; extend Gen-1 spine 8-3 without confusing it with node ID 8-3.
 
-      KR 76395b80 adds a halfway recovery flag at the summit of the existing Sky Siphon tower, with a localized three-jump ordinary-input climb and checkpoint respawn witness in the Rose Chapel verifier. Existing rails, geometry, gear and stage routes preserved. Partial; CI pending, window Gear, side chambers, piston and updraft progression, Siphon Stalls, connected pacing, original art and devices remain.
-
-      KR #7587 squash merged 1d82e1ddd9a83b034068a1d0c037fd2c4b1d8d49 after all 15 exact-head checks completed successfully or skipped. Midpoint tower and ordinary input recovery witness landed. Partial: remaining Sky Siphon progression, art and devices.
-      2026-12-19 PT (thread session 20261219T1935Z-plumber-t086-siphon-c7a1, Silas-directed World 8 finish): kind_robots#7685 squash-merged 91e4590e after all latest-head checks succeeded (TypeScript, Contract verifiers, Changed-file Prettier, verify). New utils/arcade/games/savePlumberSkySiphon.ts: the Gen-1 spine is the approach and the siphon rises east of it as twelve stacked 48-column chambers, each 12 rows above the last (stage 162 rows; spine rows offset by SKY_SIPHON_LIFT 138, spine Rose rails moved with it). Chambers: pistons over steaming sumps, belt stairs with Ballast Boots, Sailwing updrafts, Rose-rail sumps (ledges or the sump without the chapel), the valve hall (Mid: halfway valve recovery flag at chamber 6 of 12), and the Test, a full-stack climb with no power booths. Sub: three pipe-room side chambers in chambers 2, 7 and 10. Secret: the only Gear sits outside the siphon on a window ledge above the upper updraft's ceiling window (inherited Gen-1 Gear removed). Wildwater "Siphon Stalls" (new WildwaterDef.siphonStalls): the valve-hall tap hangs a water column from the floor through a ceiling hatch; any heroine swims up it to a Wildwater-only perch outside with the Pearl. Local real-input scratch replays (uncommitted, no new permanent test infrastructure): connected clear from the map 142.7 s, zero deaths, identical for heroines 0-7 (spine 51.0 s); Rose rails lit 146.3 s on the rails, unlit via the sumps; map return with 8-3 saved and 8-castle and 8-s reachable; window Gear 3.57 s into the upper draft, clear 150.0 s; Pearl 3.58 s after the tap; all three side chambers in and out by pipe; a vent death past the valve respawns on the halfway valve and the climb clears. Conductor #9113 merged the SKY-SIPHON.yaml art ledger; ArtJobs 84455 (interior), 84456 (halfway valve), 84457 (piston head), 84458 (ceiling window) are submitted. Partial: frame review of those four renders, keeper wiring (savePlumberArtDelivery.ts and savePlumberArt.ts), the guarded install and three-width cabinet captures (add a siphon batch to save-plumber-clock-spire-cabinet.yml) remain. This session cannot view renders (artifact host blocked), so review needs a session that can. Back to ready.
-
-      2026-12-19 PT (thread session 20261219T2016Z-plumber-t086-art-4b2e): kind_robots#7691
-      squash-merged 1437e0c1 after all latest-head checks succeeded. It wires the four
-      reviewed renders (SKY_SIPHON_DELIVERY_CANDIDATES in savePlumberArtDelivery.ts; faded
-      interior plane, halfway valve wheel, piston heads and the window and Stalls porthole
-      rings in savePlumberArt.ts and savePlumberPreview.ts) and adds a siphon batch to save-
-      plumber-clock-spire-cabinet.yml. Review: all four KEEP (SKY-SIPHON.yaml). Local real-
-      input replay after wiring: connected clear 142.7 s, zero deaths. Cabinet run 50537110615
-      (batch siphon, main 1437e0c1) read the four originals and drew them in 8-3 at 390x844,
-      768x1024 and 1440x900 (passed); its preflight then failed because the deployed site does
-      not yet know the new keepers (receipt endpoint 400), so the guarded install was skipped.
-      Remaining single step: after kind_robots 1437e0c1 or newer is deployed, dispatch save-
-      plumber-clock-spire-cabinet.yml with batch=siphon on main; when install and installed
-      captures pass, update approvals/2026-12-19-sky-siphon-keepers.json and close t-086. Back
-      to ready.
-    updated: '2026-12-19T20:55:30Z'
+      Full history: projects/save-the-plumber/HISTORY.md#t-086
+    updated: '2026-12-20T01:06:17Z'
     implementation_pr: 'silasfelinus/kind_robots#7691'
     owner: worker
   - id: t-087
@@ -1712,7 +1624,7 @@ tasks:
     title: "Gen-2 sky-2: Orchard Updraft"
     status: ready
     depends_on: [t-002, t-011, t-020, t-043]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -1726,7 +1638,24 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '''2026-12-11T12:30:00Z'''
+
+      2026-12-20 PT partial delivery (session 20261220T1110Z-plumber-t090-orchard):
+      kind_robots#7717 merged 9e35266c builds sky-2 Orchard Updraft
+      (utils/arcade/games/savePlumberOrchardUpdraft.ts, 1100 cols, hostWorld 3): 3-1
+      springfruit-slope opening, cloud islands in gusting winds, secret Bypass Valve under the
+      lowest cloud (exit secret opens the sky-2 -> w6-start downspout), carried-fruit Gear
+      ledge in a steady crosswind, Wildwater Fruit Becomes Moons (new WildwaterDef.fruitMoons:
+      low gravity, three orbiting moons she bounces up to the Pearl on a hanging pillar), Test
+      springfruit chain over eight posts in alternating crosswinds, checkpoints
+      200/470/790/965. Real-input scratch replays (not committed): all 8 heroines clear in
+      109.0 s with 0 deaths; secret 8/8 with downspout open; Gear 8/8; Pearl 8/8; pillar
+      unreachable without moons (best row 11.9 vs 4); respawn at 470; map return opens sky-3.
+      Measured expert clear 109.0 s is under the 4-6 min beat-sheet length. Art round
+      conductor#9151 merged (art/ORCHARD-UPDRAFT.yaml, 4 krea2 cells). Remaining: review
+      renders, wire delivery + cabinet batch, guarded install after KR deploy of an image with
+      9e35266c, 390/768/1440 captures, close.
+    updated: '2026-12-20T12:00:36Z'
+    implementation_pr: 'silasfelinus/kind_robots#7717'
   - id: t-091
     milestone: m6
     title: "Gen-2 sky-3: Cloudwell"

@@ -558,3 +558,17 @@ Final readiness: all 26 finite tasks satisfied; KR #7144 merged 8dd20acdaed426ee
 Owner-directed final audit (Silas, 2026-12-11 PT: assess that planned tasks were actually met and fill gaps before closing). Re-checking every applicable main-game standard row against merged code found three unmet original requirements that t-022 had waived or missed. Row 4: all 12 achievements and every daily/weekly quest were collection-only, so CPU story, puzzle and solo-run play earned nothing. Row 2: settings lacked volume levels, text size and reset progress with confirmation. Row 11: one move click played for every event. These were original build requirements, not playtest iteration.
 KR #7151 merged a029a1ed273093c5705dc5e260277645426dd277. It adds server-verified solo play credit: the journal is replayed from its seed, every CPU reply must equal the deterministic CPU's choice, and forged replies are rejected. It adds nine gameplay awards (21 total) whose badges reuse existing commissioned plates by ArtImage ID, with no new renders, and eight puzzle/chapter/run play quests across all three tiers. It also adds music and effects volume, three text sizes, reset with confirmation that never touches the server-owned economy, and six distinct turn cues. Reduced motion and reading speed are not applicable (no animation or timed text). Row 7 (customizable characters) is recorded as optional owner feedback in PLAYTEST-HANDOFF-2026-12-11.md. Project remains playtest/normal; master issue #6555 stays flagged and closed. No deployment, publication or schema change.
 <!-- note:end t-027 -->
+
+## t-028 — Redesign the board and paint original piece sets for the three worlds
+
+<!-- note:begin t-028 -->
+Owner-directed (Silas, 2026-12-20 PT): "Much better style upgrades for the board and pieces. Ours currently look like glorified icons. Maybe they are. They need to be special". Playtest iteration; the project stays playtest/normal. Rule timing and stacking powers are separate later work and are not part of this task.
+
+Found: the default pieces were Unicode chess symbols, the optional painted atlas drew opaque grey cells stretched into each square, and five screens each carried their own copy of the board grid.
+
+Board: KR #7721 (draft at the time of writing) replaces the five grids with one shared board component: a framed board per world, rank and file labels in the rim, move dots, capture rings, a lifted selected piece and solid two-tone silhouettes as the fallback piece. No schema change. Not yet viewed in a browser.
+
+Pieces and surfaces: art/BOARD-PIECES-ROUND-1.yaml requests 36 single-piece sculptures (six shapes, two sides, three worlds) in a Z-Image and a Krea 2 lane, 72 cells, each alone on flat grey for cut-out. art/BOARD-SURFACES-ROUND-1.yaml requests nine flat materials (light square, dark square and surround per world). Queued is not rendered and rendered is not reviewed.
+
+Delivery contract for the follow-up: review each subject, record keep_lane, cut the kept piece out of its grey ground, trim to its alpha bounds, anchor it bottom-centre and commit it to kind_robots at public/checkmate-chaos/<asset>.webp (pieces/<world>/<side>-<piece>, boards/<world>/<light-tile|dark-tile|frame>). The board component then draws those sprites in place of the silhouettes. Close only after the installed art is seen at phone, tablet and desktop sizes.
+<!-- note:end t-028 -->

@@ -1,0 +1,105 @@
+# t-090: Orchard Updraft (sky-2). Springfruit, moons, wind, the Bypass Valve hit box and all collision stay code-owned.
+# The backdrop keeps its lower third empty sky so nothing painted reads as a walkable cloud at play height
+# (Lamplight's first river backdrop was rejected for painted bridges at play height).
+# Public game art per existing owner direction; use the established art pipeline.
+round: save-the-plumber-orchard-updraft
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: orchard-updraft-backdrop
+  lane: krea2
+  entity: location
+  title: Orchard Updraft sky orchard backdrop
+  size: 1344x768
+  seed: 90301
+  negative: text, letters, numbers, signage, logo, watermark, interface, people, creatures, photorealism, fisheye,
+    perspective distortion, foreground platforms, bridges, walkways, ledges, ground plane, letterbox bars
+  prompt_prose: Original painted storybook side-scrolling platformer background, far distant floating cloud orchards
+    high in a prismatic daytime sky, small apricot trees heavy with glowing orange fruit growing on puffy cloud
+    islands near the top and middle of the picture, faint ribbons of a river rising upward into the clouds, pale
+    stars still visible. The whole lower third of the picture is open, empty, soft pale sky fading to light haze.
+    Straight side view, gentle haze, muted sky blue, peach and lilac tones with warm gold highlights, clean readable
+    shapes, no foreground objects.
+  jobs:
+    krea2: 84534
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 290675
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-20 of the original; dusk sky orchard of distant fruit trees on cloud
+      islands with a rising stream, empty misty lower third, no text. Draws faded so the distant islands do not
+      read as platforms.'
+- key: orchard-updraft-springfruit
+  lane: krea2
+  entity: prop
+  title: Springfruit
+  size: 512x512
+  seed: 90302
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background, photorealism,
+    cropped object, face, eyes
+  prompt_prose: One round ripe apricot-like springfruit with a short curled stem and a single green leaf, glossy
+    orange skin with a rosy red blush and a soft highlight, slightly squashy bouncy look. Strict side view, isolated
+    object centered on a flat vivid magenta chroma-key field with generous margins, hand-painted storybook platformer
+    sprite, dark navy outline.
+  jobs:
+    krea2: 84535
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 290676
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-20 of the original; glossy apricot springfruit with leaf and stem,
+      navy outline on a flat magenta key, no text.'
+- key: orchard-updraft-cloud-island
+  lane: krea2
+  entity: prop
+  title: Orchard cloud island
+  size: 768x512
+  seed: 90303
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background, photorealism,
+    cropped object, perspective, trees, people
+  prompt_prose: One wide floating cloud island with a perfectly flat level grassy top edge and a soft billowing
+    cloud underside, a thin band of orchard soil and tiny fallen blossoms along the top. Strict side elevation,
+    isolated on a flat vivid magenta chroma-key field with generous margins, hand-painted storybook platformer sprite,
+    white and peach cloud tones, dark navy outlines.
+  jobs:
+    krea2: 84536
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 290677
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-20 of the original; flat grassy cloud island slab with a level top
+      on a flat magenta key, no text.'
+- key: orchard-updraft-bypass-valve
+  lane: krea2
+  entity: prop
+  title: Bypass Valve under the lowest cloud
+  size: 512x512
+  seed: 90304
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background, photorealism,
+    cropped object
+  prompt_prose: One small brass bypass valve with a bright red spoked handle on a short upright pipe stub with a
+    downward spout, a few water droplets falling from the spout. Strict side elevation, isolated object on a flat
+    vivid magenta chroma-key field with generous margins, hand-painted warm brass and red enamel, dark navy outlines,
+    storybook platformer sprite.
+  jobs:
+    krea2: 84537
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 290678
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-20 of the original; brass Bypass Valve faucet with a red wheel handle
+      on a flat magenta key, clean edge, no text.'

@@ -8,12 +8,13 @@ from relay_mesh_delivery import deliver_validated_mesh, read_staged_candidate, _
 from pathlib import Path
 from relay_mesh_executor import MeshExecutor, MeshNativeExit, MeshReconciliationRequired, mesh_payload
 from relay_mesh_transport import MeshTransport
-from relay_mesh_validation import BlenderMeshValidator
+from relay_mesh_validation import BlenderMeshValidator, MeshRejected
 
 
 class MeshRecovery:
     def __init__(self, executor, transport, staging_root, delivery_root=None, validator=None,
-                 complete_enabled=False, admission_enabled=False, clock=time.monotonic):
+                 complete_enabled=False, admission_enabled=False, clock=time.monotonic,
+                 log=None):
         self.executor = executor
         self.transport = transport
         self.staging_root = staging_root
@@ -34,6 +35,32 @@ class MeshRecovery:
         self._native_circuit_open = False
         self._retry_budget_exhausted = False
         self._progress_job = None
+        self._log = log if log is not None else (lambda _message: None)
+        self._release_check_at = 0.0
+
+    def _release_if_terminal(self, lease, attempt):
+        """Drop the reservation once the server holds a failure for this attempt.
+
+        Without this an attempt the server already ended keeps the GPU: the
+        job can no longer be loaded as RUNNING, so recovery fails forever.
+        """
+        released = getattr(self.transport, "released", None)
+        match = re.fullmatch(r"artjob-([1-9][0-9]*)-attempt-([1-9][0-9]*)", attempt or "")
+        if released is None or not match:
+            return False
+        with lease.hold("mesh recovery", mesh_recovery=attempt) as held:
+            if not held:
+                return False
+            try:
+                if released(*map(int, match.groups())) is not True:
+                    return False
+            except ValueError:
+                return False  # unreadable is unknown, never a release
+            lease.clear_mesh_reservation(attempt, reconciled=True)
+        self.staged = None
+        self.delivered = None
+        self._log(f"mesh {attempt}: server holds a terminal failure; GPU reservation released")
+        return True
 
     def _report(self, stage):
         job = self._progress_job
@@ -88,6 +115,11 @@ class MeshRecovery:
         if reservation and reservation["owner"] == lease.owner:
             if (self._native_circuit_open or self._retry_budget_exhausted
                     or self._clock() < self._retry_at):
+                # Still notice an admin release while the circuit is open.
+                if ((self._native_circuit_open or self._retry_budget_exhausted)
+                        and self._clock() >= self._release_check_at):
+                    self._release_check_at = self._clock() + 30
+                    self._release_if_terminal(lease, attempt)
                 return True  # reserved GPU remains unavailable to other work
         self._progress_job = None
         try:
@@ -130,6 +162,8 @@ class MeshRecovery:
         if not match:
             raise MeshReconciliationRequired("Invalid reserved mesh identity")
         job_id, number = map(int, match.groups())
+        if self._release_if_terminal(lease, attempt):
+            return True
         with lease.hold("mesh recovery", mesh_recovery=attempt) as held:
             if not held:
                 return True
@@ -172,7 +206,26 @@ class MeshRecovery:
                     raise MeshReconciliationRequired("Mesh lease lost before delivery")
                 if self.validator is not None:
                     self._report("validating")
-                    self.validator.validate(job, staging_root=self.staging_root)
+                    try:
+                        self.validator.validate(job, staging_root=self.staging_root)
+                    except MeshRejected as rejection:
+                        # The prompt has finished and the same bytes can never
+                        # pass, so this is a terminal outcome: record it on
+                        # the server, then give the GPU back to the queue.
+                        if self.transport.fail(job, rejection.reason,
+                                               detail=rejection.detail) is not True:
+                            raise MeshReconciliationRequired("Mesh failure not confirmed") from rejection
+                        lease.clear_mesh_reservation(attempt, reconciled=True)
+                        self.staged = None
+                        self.delivered = None
+                        measured = ""
+                        if rejection.detail is not None:
+                            measured = (f", {rejection.detail['stage']} "
+                                        f"{rejection.detail['triangles']} triangles in "
+                                        f"{rejection.detail['meshObjects']} objects")
+                        self._log(f"mesh job {job_id}: failed, Blender rejected the mesh "
+                                  f"({rejection.reason}{measured}); GPU reservation released")
+                        return True
                     if self.transport.renew(job) is not True:
                         raise MeshReconciliationRequired("Mesh lease lost after validation")
                 self._report("delivering")
@@ -200,7 +253,7 @@ class MeshRecovery:
         self.delivered = None
 
 
-def build_mesh_recovery(*, base_url, token, agent_id, comfy_url, env=None):
+def build_mesh_recovery(*, base_url, token, agent_id, comfy_url, env=None, log=None):
     """Opt-in recovery; fresh admission requires the complete configured path."""
     env = os.environ if env is None else env
     if env.get("KR_MESH_RECOVERY_ENABLED", "").strip() != "1":
@@ -238,4 +291,5 @@ def build_mesh_recovery(*, base_url, token, agent_id, comfy_url, env=None):
     complete = env.get("KR_MESH_COMPLETION_ENABLED", "").strip() == "1"
     admission = env.get("KR_MESH_ADMISSION_ENABLED", "").strip() == "1"
     return MeshRecovery(executor, MeshTransport(base_url, token, agent_id), staging,
-                        delivery, validator, complete_enabled=complete, admission_enabled=admission)
+                        delivery, validator, complete_enabled=complete, admission_enabled=admission,
+                        log=log)

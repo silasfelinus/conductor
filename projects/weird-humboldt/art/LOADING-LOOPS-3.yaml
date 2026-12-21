@@ -4,7 +4,8 @@
 # 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
 # before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
 # a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
-# 2026-12-19 PT: Silas cut the plan to two loading animations per game. Kept scene: moss-sleeper. Other scenes' clips carry 'Dropped' notes.
+# 2026-12-19 PT: Silas cut the plan to two loading animations per game; 2026-12-20 PT the unstarted extra clips were
+# cancelled. 2026-12-20 PT he brought every scene back: the cancelled clips are re-queued at priority 1 (last).
 round: weird-humboldt-loading-loops-3
 project_slug: weird-humboldt
 designer: Ecotone loading loops
@@ -23,13 +24,16 @@ lanes:
     watermark, logo, blurry, anthro, photorealistic, 3d render, gore
 subjects:
 - key: weird-humboldt-loading-marsh-futures-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84420.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: The marsh slips'
   size: 640x640
   seed: 98401
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290497
   last_image_id: 290601
   duration: 2
@@ -37,19 +41,22 @@ subjects:
     lights lift off the reed tips and drift over the water, and two pale moons fade into view in the fog while the
     heron stays perfectly still. The camera does not move. Painterly animation.
   jobs:
-    wan-clips: 84420
+    wan-clips: 84586
   art:
     wan-clips:
       status: PENDING
       art_image_id: null
 - key: weird-humboldt-loading-marsh-futures-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84421.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: The marsh slips'
   size: 640x640
   seed: 99401
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290601
   last_image_id: 290497
   duration: 2
@@ -57,7 +64,7 @@ subjects:
     ponds, the two moons fade away and the fog cools back to pearl grey while the heron stays perfectly still. The
     camera does not move. Painterly animation.
   jobs:
-    wan-clips: 84421
+    wan-clips: 84587
   art:
     wan-clips:
       status: PENDING
@@ -99,13 +106,16 @@ subjects:
       status: PENDING
       art_image_id: null
 - key: weird-humboldt-loading-fickle-hill-signal-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84424.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: Signal on Fickle Hill'
   size: 640x640
   seed: 98403
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290499
   last_image_id: 290603
   duration: 2
@@ -113,19 +123,22 @@ subjects:
     of green light unspools from it, curling down over the ridge and weaving through the redwood tops in the fog.
     The camera does not move. Painterly animation.
   jobs:
-    wan-clips: 84424
+    wan-clips: 84588
   art:
     wan-clips:
       status: PENDING
       art_image_id: null
 - key: weird-humboldt-loading-fickle-hill-signal-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84425.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: Signal on Fickle Hill'
   size: 640x640
   seed: 99403
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290603
   last_image_id: 290499
   duration: 2
@@ -133,7 +146,7 @@ subjects:
     glow drains down to its base, the dashboard light clicks off and the ridge goes dark and foggy again. The camera
     does not move. Painterly animation.
   jobs:
-    wan-clips: 84425
+    wan-clips: 84589
   art:
     wan-clips:
       status: PENDING

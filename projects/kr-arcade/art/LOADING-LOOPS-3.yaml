@@ -4,7 +4,8 @@
 # 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
 # before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
 # a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
-# 2026-12-19 PT: Silas cut the plan to two loading animations per game. Kept scene: shrine-bell. Other scenes' clips carry 'Dropped' notes.
+# 2026-12-19 PT: Silas cut the plan to two loading animations per game; 2026-12-20 PT the unstarted extra clips were
+# cancelled. 2026-12-20 PT he brought every scene back: the cancelled clips are re-queued at priority 1 (last).
 round: kr-arcade-loading-loops-3
 project_slug: kr-arcade
 designer: 'Zuzu: Ghost Trail loading loops'
@@ -60,13 +61,16 @@ subjects:
       status: PENDING
       art_image_id: null
 - key: kr-arcade-loading-poncho-crate-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84380.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: The poncho crate'
   size: 640x640
   seed: 98312
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290483
   last_image_id: 290581
   duration: 2
@@ -74,19 +78,22 @@ subjects:
     amber light, and a rust-brown poncho and a wide straw kasa float up out of it and hang glowing in the air. Dry
     leaves swirl around the crate. The camera does not move. Painterly haunted weird-west animation.
   jobs:
-    wan-clips: 84380
+    wan-clips: 84558
   art:
     wan-clips:
       status: PENDING
       art_image_id: null
 - key: kr-arcade-loading-poncho-crate-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84381.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: The poncho crate'
   size: 640x640
   seed: 99312
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290581
   last_image_id: 290483
   duration: 2
@@ -94,19 +101,22 @@ subjects:
     dims and the lid swings shut with a soft thump and a puff of dust. Dry leaves swirl around the crate. The camera
     does not move. Painterly haunted weird-west animation.
   jobs:
-    wan-clips: 84381
+    wan-clips: 84559
   art:
     wan-clips:
       status: PENDING
       art_image_id: null
 - key: kr-arcade-loading-ferryman-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84382.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: The Drowned Ferryman'
   size: 640x640
   seed: 98313
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290484
   last_image_id: 290582
   duration: 2
@@ -115,19 +125,22 @@ subjects:
     alight with pale green fire. Ripples spread across the water. The camera does not move. Painterly haunted weird-west
     animation.
   jobs:
-    wan-clips: 84382
+    wan-clips: 84560
   art:
     wan-clips:
       status: PENDING
       art_image_id: null
 - key: kr-arcade-loading-ferryman-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84383.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: The Drowned Ferryman'
   size: 640x640
   seed: 99313
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290582
   last_image_id: 290484
   duration: 2
@@ -135,7 +148,7 @@ subjects:
     the fog bank until it vanishes, and the pale green lantern on the mooring post dims and goes dark. Ripples spread
     across the water. The camera does not move. Painterly haunted weird-west animation.
   jobs:
-    wan-clips: 84383
+    wan-clips: 84561
   art:
     wan-clips:
       status: PENDING

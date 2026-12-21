@@ -126,3 +126,65 @@ def test_completion_exact_receipt_and_done_replay():
                                "application/json")
     with pytest.raises(ValueError, match="does not match"):
         transport.complete(JOB, digest)
+
+
+def test_failure_receipt_and_terminal_release_read():
+    data = {"jobId": 12, "attempt": 2, "status": "FAILED", "reason": "surface-torn"}
+    transport, opener = client(Response(json.dumps({"success": True, "data": data}).encode(),
+                                        "application/json"))
+    assert transport.fail(JOB, "surface-torn") is True
+    request, _ = opener.calls[-1]
+    assert request.full_url.endswith("/12/mesh-fail")
+    assert json.loads(request.data) == {"agentId": "relay-a", "attempt": 2, "reason": "surface-torn"}
+    with pytest.raises(ValueError, match="rejection reason"):
+        transport.fail(JOB, "anything else")
+    with pytest.raises(ValueError, match="does not match"):
+        transport.fail(JOB, "empty-mesh")
+
+    def read(**changes):
+        job = {**JOB, "status": "FAILED", "claimedBy": None, **changes}
+        opener.response = Response(json.dumps({"success": True, "data": {"job": job}}).encode(),
+                                   "application/json")
+        return transport.released(12, 2)
+
+    assert read() is True and read(status="CANCELLED", claimedBy="relay-a") is True
+    assert read(status="RUNNING", claimedBy="relay-a") is False
+    assert read(attempts=3) is False and read(claimedBy="relay-b") is False
+    opener.response = urllib.error.URLError("unreachable")
+    with pytest.raises(ValueError, match="read failed"):
+        transport.released(12, 2)
+
+
+DETAIL = {"stage": "simplified", "triangles": 140_000, "meshObjects": 1}
+
+
+def test_failure_carries_measured_counts_and_falls_back_for_an_older_server():
+    data = {"jobId": 12, "attempt": 2, "status": "FAILED", "reason": "over-budget"}
+    ok = Response(json.dumps({"success": True, "data": data}).encode(), "application/json")
+    transport, opener = client(ok)
+    assert transport.fail(JOB, "over-budget", DETAIL) is True
+    assert json.loads(opener.calls[-1][0].data) == {
+        "agentId": "relay-a", "attempt": 2, "reason": "over-budget", "detail": DETAIL}
+    for bad in ({**DETAIL, "stage": "other"}, {**DETAIL, "triangles": -1},
+                {**DETAIL, "extra": 1}, {"stage": "source"}):
+        with pytest.raises(ValueError, match="rejection detail"):
+            transport.fail(JOB, "over-budget", bad)
+
+    class OlderServer(Opener):
+        def open(self, request, timeout):
+            self.calls.append((request, timeout))
+            if "detail" in json.loads(request.data):
+                raise urllib.error.HTTPError(request.full_url, 400, "Bad Request", Message(), None)
+            return ok
+
+    older = OlderServer(None)
+    transport = MeshTransport("https://example.test", "fixture-only", "relay-a", opener=older)
+    assert transport.fail(JOB, "over-budget", DETAIL) is True
+    assert [json.loads(r.data).get("detail") for r, _ in older.calls] == [DETAIL, None]
+
+    # Any other failure is not retried without the counts.
+    transport, opener = client(urllib.error.HTTPError("https://example.test", 409, "Conflict",
+                                                      Message(), None))
+    with pytest.raises(ValueError, match="request failed"):
+        transport.fail(JOB, "over-budget", DETAIL)
+    assert len(opener.calls) == 1

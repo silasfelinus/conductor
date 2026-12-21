@@ -561,6 +561,7 @@ tasks:
   milestone: m10
   title: Close commissioning defects and verify physical voice pipeline
   status: waiting
+  updated: '2026-12-20T06:35:00Z'
   owner: worker
   passes: 0
   stakes: reversible
@@ -586,6 +587,22 @@ tasks:
     workload; publish p50/p95 time to first audible speech, errors, duplicate replies
     and GPU release. Under 3 seconds is a target, not grounds to fabricate a pass.
     Record host evidence or explicit unavailable capability.
+  note: >-
+    Silas 2026-12-19 PT asked for a step-by-step walkthrough inside the Holodeck
+    to test and confirm the Serendipity features, setting the stage as needed,
+    with answers recorded automatically. kind_robots #7712 merged ffec0f4
+    (additive migration 20261220040000_holodeck_walkthrough: append-only
+    HolodeckWalkthroughAnswer and one-row HolodeckWalkthroughStage; owner-only
+    routes under /api/holodeck/walkthrough; the Serendipity page follows the
+    current step, switching panel and companion, with a banner) and holodeck
+    #238 merged 832cbcf (25-step script, tablet page and flat panel, room-service
+    POST /account/walkthrough relay). Results reach agents two ways: GET
+    /api/holodeck/walkthrough/report for an admin credential, and an issue
+    labelled project:serendipity that the owner files from the Results page with
+    two presses. A Problem row there is a reported defect; a Works row confirms
+    that step only and is not the commissioning evidence this task requires
+    (latency distributions, reboot recovery, mixed workloads). Status unchanged.
+    Nothing was run on a headset, a live database or the real host.
 
 - id: t-031
   milestone: m10

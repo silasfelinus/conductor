@@ -1,4 +1,24 @@
 # art-queue-health.yaml -- written by scripts/art_queue_health.py record at the
 # end of every Auto Art Generate run. Do not hand-edit: fix the cause (see
 # docs/agents/roles/art-medic.md) and the next run drops the entry.
-failures: []
+failures:
+- source: kr-failed-jobs
+  target: ArtJob 84463
+  kind: kr-job-failed
+  detail: 'engine=COMFY; error=Mesh rejected by validation: over-budget'
+  first_seen: '2026-12-20'
+- source: kr-failed-jobs
+  target: ArtJob 84521
+  kind: kr-job-failed
+  detail: 'engine=COMFY; error=Mesh rejected by validation: over-budget'
+  first_seen: '2026-12-20'
+- source: kr-failed-jobs
+  target: ArtJob 84524
+  kind: kr-job-failed
+  detail: 'engine=COMFY; error=Mesh rejected by validation: over-budget'
+  first_seen: '2026-12-20'
+- source: kr-failed-jobs
+  target: ArtJob 84606
+  kind: kr-job-failed
+  detail: 'engine=COMFY; error=Mesh rejected by validation: over-budget'
+  first_seen: '2026-12-20'

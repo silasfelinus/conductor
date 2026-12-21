@@ -337,3 +337,101 @@ def test_pre_gate_recovery_does_not_generate_without_commit_marker(tmp_path, mon
                         lambda *_a, **_k: pytest.fail("pre-gate generation"))
     assert runner.recover(lease, staged_only=True) is False
     assert lease.mesh_reservation()["attemptId"] == ATTEMPT
+
+
+def _reserved(tmp_path):
+    lease = GpuLease("relay-a relay", tmp_path / "gpu.lease")
+    with lease.hold("art") as held:
+        assert held
+        lease.reserve_mesh(ATTEMPT)
+    return lease
+
+
+def test_validator_rejection_fails_the_job_and_frees_the_gpu(tmp_path, monkeypatch):
+    from relay_mesh_validation import MeshRejected
+    lease = _reserved(tmp_path)
+    failures, logged = [], []
+    confirmed = [False]
+
+    def fail(job, reason, detail=None):
+        failures.append((job["id"], reason, detail))
+        return confirmed[0]
+
+    def validate(job, **_kwargs):
+        raise MeshRejected("surface-torn")
+
+    transport = SimpleNamespace(agent_id="relay-a", load_job=lambda _: JOB, renew=lambda _: True,
+                                fetch_reference=lambda _: b"fixture", fail=fail,
+                                released=lambda *_: False)
+    monkeypatch.setattr(recovery, "run_mesh_candidate", lambda *_a, **_k: {"status": "staged-candidate"})
+    monkeypatch.setattr(recovery, "deliver_validated_mesh", lambda *_a, **_k: pytest.fail("delivered"))
+    runner = recovery.MeshRecovery(object(), transport, tmp_path, tmp_path / "private",
+                                   validator=SimpleNamespace(validate=validate), log=logged.append)
+    # An unconfirmed server record keeps the GPU reserved.
+    with pytest.raises(recovery.MeshReconciliationRequired, match="not confirmed"):
+        runner.recover(lease)
+    assert lease.mesh_reservation()["attemptId"] == ATTEMPT
+    confirmed[0] = True
+    runner._retry_at = 0.0
+    assert runner.recover(lease) is True
+    assert failures == [(12, "surface-torn", None)] * 2
+    assert lease.mesh_reservation() is None and "surface-torn" in logged[-1]
+    assert runner.recover(lease) is False
+    other = GpuLease("other", lease.path)
+    assert other.try_acquire("art")
+    other.release()
+
+
+def test_server_terminal_failure_releases_even_with_the_circuit_open(tmp_path, monkeypatch):
+    lease = _reserved(tmp_path)
+    now = [100.0]
+    state = {"released": False, "reads": 0}
+
+    def released(job_id, attempt):
+        assert (job_id, attempt) == (12, 2)
+        state["reads"] += 1
+        return state["released"]
+
+    def boom(*_a, **_k):
+        raise recovery.MeshNativeExit("native")
+
+    transport = SimpleNamespace(agent_id="relay-a", load_job=lambda _: JOB, renew=lambda _: True,
+                                fetch_reference=lambda _: b"fixture", released=released)
+    monkeypatch.setattr(recovery, "run_mesh_candidate", boom)
+    runner = recovery.MeshRecovery(object(), transport, tmp_path, clock=lambda: now[0])
+    with pytest.raises(recovery.MeshReconciliationRequired, match="circuit open"):
+        runner.recover(lease)
+    assert runner.recover(lease) is True and runner.recover(lease) is True
+    assert state["reads"] == 2  # one before the attempt, one throttled while blocked
+    assert lease.mesh_reservation()["attemptId"] == ATTEMPT
+    state["released"] = True
+    now[0] = 131
+    assert runner.recover(lease) is True
+    assert lease.mesh_reservation() is None
+    assert runner.recover(lease) is False
+
+
+def test_size_refusal_reports_and_logs_what_blender_measured(tmp_path, monkeypatch):
+    from relay_mesh_validation import MeshRejected
+    lease = _reserved(tmp_path)
+    failures, logged = [], []
+    detail = {"stage": "source", "triangles": 2_345_678, "meshObjects": 1}
+
+    def fail(job, reason, detail=None):
+        failures.append((reason, detail))
+        return True
+
+    def validate(job, **_kwargs):
+        raise MeshRejected("over-budget", detail)
+
+    transport = SimpleNamespace(agent_id="relay-a", load_job=lambda _: JOB, renew=lambda _: True,
+                                fetch_reference=lambda _: b"fixture", fail=fail,
+                                released=lambda *_: False)
+    monkeypatch.setattr(recovery, "run_mesh_candidate", lambda *_a, **_k: {"status": "staged-candidate"})
+    monkeypatch.setattr(recovery, "deliver_validated_mesh", lambda *_a, **_k: pytest.fail("delivered"))
+    runner = recovery.MeshRecovery(object(), transport, tmp_path, tmp_path / "private",
+                                   validator=SimpleNamespace(validate=validate), log=logged.append)
+    assert runner.recover(lease) is True
+    assert failures == [("over-budget", detail)]
+    assert lease.mesh_reservation() is None
+    assert "source 2345678 triangles in 1 objects" in logged[-1]

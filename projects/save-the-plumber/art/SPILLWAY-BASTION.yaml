@@ -1,0 +1,126 @@
+# t-085: Spillway Bastion (8-f) and its mid-boss Undercurator Ewer. The shared World 8 sky stays the far plane.
+# Belt flow, the reversal chevrons, Backflow's water steps, Ewer's hazards and all collision stay code-owned.
+# Public game art per existing owner direction; use the established art pipeline.
+round: save-the-plumber-spillway-bastion
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: spillway-bastion-interior
+  lane: krea2
+  entity: location
+  title: Spillway Bastion interior
+  size: 1344x768
+  seed: 85501
+  negative: text, letters, numbers, signage, logo, watermark, interface, people, creatures, photorealism, fisheye,
+    perspective distortion, foreground platforms, letterbox bars
+  prompt_prose: Original painted storybook side-scrolling platformer background, the inside of a great stone and
+    brass fortress built over a river spillway at night. Tall arched sluice windows showing deep blue stars, worn
+    teal enamel pipes and riveted floodgates along the back wall, thin sheets of water sliding down stepped stone
+    weirs in the far distance. Straight side view, calm open middle band, muted slate blue and plum mid-tones with
+    warm brass highlights, clean readable shapes, no foreground objects.
+  jobs:
+    krea2: 84529
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 290670
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-20 of the original; stone and brass sluice hall with barred star windows,
+      floodgates and stepped weirs, no text. A stone ledge and weir steps sit low in the plate, so it draws faded
+      so they do not read as platforms.'
+- key: spillway-bastion-gatehouse
+  lane: krea2
+  entity: prop
+  title: Gatehouse portcullis arch
+  size: 768x768
+  seed: 85502
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background, photorealism,
+    cropped object
+  prompt_prose: One stone gatehouse arch with a raised brass portcullis hanging in its top, a small round pressure
+    gauge set in the keystone and two short pipe gargoyles at its shoulders. Strict front elevation, isolated object
+    on a flat vivid magenta chroma-key field with generous margins, hand-painted slate stone, warm brass and teal
+    enamel, dark navy outlines, storybook platformer sprite.
+  jobs:
+    krea2: 84530
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 290671
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-20 of the original; slate gatehouse arch with raised brass portcullis,
+      keystone gauge and pipe gargoyles on a flat magenta key, no text.'
+- key: spillway-bastion-curtain
+  lane: krea2
+  entity: prop
+  title: Spillway curtain waterfall
+  size: 512x1024
+  seed: 85503
+  negative: text, letters, numbers, logo, watermark, interface, scenery, rocks, cast shadow, gradient background,
+    photorealism, cropped object
+  prompt_prose: One tall narrow sheet of falling water pouring straight down from a carved stone lip, glassy pale
+    blue with white foam streaks and a burst of white spray at its foot. Strict side elevation, isolated on a flat
+    vivid magenta chroma-key field with generous margins, hand-painted storybook platformer sprite, soft dark navy
+    edge lines.
+  jobs:
+    krea2: 84531
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 290672
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-20 of the original; tall pale blue water sheet from a carved stone
+      lip with foam at its foot on a flat magenta key, no text.'
+- key: spillway-bastion-ewer-idle
+  lane: krea2
+  entity: prop
+  title: Undercurator Ewer resting pose
+  size: 1024x1024
+  seed: 85504
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background, photorealism,
+    cropped object, human face
+  prompt_prose: An original polite anthropomorphic porcelain water jug butler, tall round glazed teal body with
+    a white rim, a curved pouring spout, a looped handle on its back, small round spectacles and a neat red bow
+    tie, short stubby legs and white gloved hands folded in front. Full-body side-facing right, standing upright,
+    warm teal glaze, cream highlights and deep navy outlines. Isolated on flat vivid magenta chroma-key field.
+  jobs:
+    krea2: 84532
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 290673
+  review:
+    krea2: 'REJECT: agent frame review 2026-12-20 of the original; reads as a photographed ceramic jug, not the
+      painted storybook style, and is off-model against the kept bow (no pouring spout, different neck). Redraw
+      queued in SPILLWAY-BASTION-FIXES-1.yaml.'
+- key: spillway-bastion-ewer-bow
+  lane: krea2
+  entity: prop
+  title: Undercurator Ewer bow tell
+  size: 1024x1024
+  seed: 85505
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background, photorealism,
+    cropped object, human face, spilled puddle
+  prompt_prose: The same original porcelain water jug butler, tall round glazed teal body with a white rim, curved
+    pouring spout, looped handle, small round spectacles and red bow tie, bowing deeply forward to the right so
+    a thin ribbon of water begins to pour from its spout, one white glove on its chest. Full-body side elevation,
+    isolated on flat vivid magenta chroma-key field, painted storybook style, deep navy outlines.
+  jobs:
+    krea2: 84533
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 290674
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-20 of the original; flat storybook teal jug butler with spout, round
+      glasses, red bow tie and white glove, bowing, navy outlines on a flat magenta key, no text. Drawn as the bow
+      tell before each pour; it installs together with the redrawn idle pose.'

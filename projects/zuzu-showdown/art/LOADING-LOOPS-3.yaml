@@ -4,7 +4,8 @@
 # 640x640, 16 fps, 2 s each. Same shape as the pilot's round 3 (slime-city). The A and B stills were not eyeballed
 # before this round (no kindrobots.org image access from the authoring session): review clips for on-model ends and
 # a clean seam before export. Silas asked for every Play game to get these, 2026-12-18 PT. auto_submit. Private.
-# 2026-12-19 PT: Silas cut the plan to two loading animations per game. Kept scene: canyon-lightning. Other scenes' clips carry 'Dropped' notes.
+# 2026-12-19 PT: Silas cut the plan to two loading animations per game; 2026-12-20 PT the unstarted extra clips were
+# cancelled. 2026-12-20 PT he brought every scene back: the cancelled clips are re-queued at priority 1 (last).
 round: zuzu-showdown-loading-loops-3
 project_slug: zuzu-showdown
 designer: Zuzu Showdown loading loops
@@ -24,13 +25,16 @@ lanes:
     gore
 subjects:
 - key: zuzu-showdown-loading-heat-shimmer-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84444.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: Out of the heat shimmer'
   size: 640x640
   seed: 98301
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290509
   last_image_id: 290613
   duration: 2
@@ -39,19 +43,22 @@ subjects:
     hilt over his right shoulder. The torn banner flutters and dust drifts across the street. The camera does not
     move. Pixel-art fighting-game animation.
   jobs:
-    wan-clips: 84444
+    wan-clips: 84602
   art:
     wan-clips:
       status: PENDING
       art_image_id: null
 - key: zuzu-showdown-loading-heat-shimmer-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84445.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: Out of the heat shimmer'
   size: 640x640
   seed: 99301
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290613
   last_image_id: 290509
   duration: 2
@@ -59,19 +66,22 @@ subjects:
     shimmer and dissolves into it, leaving the dusty street empty and wavering in the noon heat. The torn banner
     flutters and dust drifts across the street. The camera does not move. Pixel-art fighting-game animation.
   jobs:
-    wan-clips: 84445
+    wan-clips: 84603
   art:
     wan-clips:
       status: PENDING
       art_image_id: null
 - key: zuzu-showdown-loading-dune-slump-a-to-b
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84446.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip A to B: The dune wakes'
   size: 640x640
   seed: 98302
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290510
   last_image_id: 290614
   duration: 2
@@ -80,19 +90,22 @@ subjects:
     eyes and flicks his forked tongue. The sand plume blows in the wind. The camera does not move. Pixel-art fighting-game
     animation.
   jobs:
-    wan-clips: 84446
+    wan-clips: 84604
   art:
     wan-clips:
       status: PENDING
       art_image_id: null
 - key: zuzu-showdown-loading-dune-slump-b-to-a
-  notes: 'Dropped 2026-12-19 PT: Silas cut the plan to two loading animations per game; this scene is not one of
-    them. Do not use.'
+  notes: 'Re-queued 2026-12-20 PT at the lowest priority (1, behind the default 100): Silas brought back every loading
+    loop scene after the cancel ("bring back the canceled ones, I want to see them all done. but make the additional
+    ones last priority"). Cancelled job 84447.'
   lane: wan-clips
   entity: loading-loop
   title: 'Loading loop clip B to A: The dune wakes'
   size: 640x640
   seed: 99302
+  priority: 1
+  render_nonce: 2026-12-20-requeue
   source_image_id: 290614
   last_image_id: 290510
   duration: 2
@@ -100,7 +113,7 @@ subjects:
     flowing in over his head and shoulders until the crest is smooth and rippled again. The sand plume blows in
     the wind. The camera does not move. Pixel-art fighting-game animation.
   jobs:
-    wan-clips: 84447
+    wan-clips: 84605
   art:
     wan-clips:
       status: PENDING
