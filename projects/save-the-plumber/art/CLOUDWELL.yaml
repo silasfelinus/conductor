@@ -1,0 +1,68 @@
+# t-091: Cloudwell (sky-3). Updrafts, wind, the rising cloud water, the glider and all collision stay code-owned.
+# The backdrop keeps its lower third empty sky so nothing painted reads as a walkable cloud at play height.
+# Public game art per existing owner direction; use the established art pipeline.
+round: save-the-plumber-cloudwell
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: cloudwell-backdrop
+  lane: krea2
+  entity: location
+  title: Cloudwell sky backdrop
+  size: 1344x768
+  seed: 91301
+  negative: text, letters, numbers, signage, logo, watermark, interface, people, creatures, photorealism,
+    fisheye, perspective distortion, foreground platforms, bridges, walkways, ledges, ground plane, letterbox
+    bars
+  prompt_prose: Original painted storybook side-scrolling platformer background, a far distant ring of
+    towering cumulus columns standing like the walls of a giant well high in a prismatic daytime sky, a
+    slender ribbon of pale water rising upward between two distant cloud columns near the top of the picture,
+    faint stars still visible in the blue. The whole lower third of the picture is open, empty, soft pale sky
+    fading to light haze. Straight side view, gentle haze, muted sky blue, pearl white and soft apricot tones,
+    clean readable shapes, no foreground objects.
+- key: cloudwell-cloud-bank
+  lane: krea2
+  entity: prop
+  title: Cloudwell cloud bank
+  size: 768x512
+  seed: 91302
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background,
+    photorealism, cropped object, perspective, trees, people
+  prompt_prose: One wide floating cloud bank with a perfectly flat level top edge of packed white cloud and a
+    soft billowing underside, a thin line of small brass rivets and wooden mill planks set along the flat top.
+    Strict side elevation, isolated on a flat vivid magenta chroma-key field with generous margins,
+    hand-painted storybook platformer sprite, dark navy outlines. White, pearl and pale blue cloud tones.
+- key: cloudwell-draught-vent
+  lane: krea2
+  entity: prop
+  title: Updraught vent
+  size: 512x512
+  seed: 91303
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background,
+    photorealism, cropped object, face, eyes
+  prompt_prose: One squat round brass wind vent with a slatted wooden grille on top and three short curled
+    ribbons of pale air rising straight up out of it, a small canvas streamer tied to its rim blowing upward.
+    Strict side elevation, isolated on a flat vivid magenta chroma-key field with generous margins,
+    hand-painted storybook platformer sprite, dark navy outlines. Warm brass, honey wood and pale blue air.
+- key: cloudwell-well-rim
+  lane: krea2
+  entity: prop
+  title: Cloudwell stone rim
+  size: 768x512
+  seed: 91304
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background,
+    photorealism, cropped object, perspective, people
+  prompt_prose: One low wide round well rim built of rounded pale cloud-white stones with a copper band and a
+    small winged brass faucet mounted on its front, a little pearly water brimming level with the top. Strict
+    side elevation, isolated on a flat vivid magenta chroma-key field with generous margins, hand-painted
+    storybook platformer sprite, dark navy outlines. Pearl white stone, copper and soft aqua water.
