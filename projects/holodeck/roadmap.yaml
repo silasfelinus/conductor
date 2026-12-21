@@ -1893,8 +1893,8 @@ tasks:
   - id: t-109
     milestone: m7
     title: "Fix media browser latency: indexed navigation and cached image previews"
-    status: ready
-    updated: '2026-12-21T05:07:13.479Z'
+    status: claimed
+    updated: '2026-12-21T05:07:41.477Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1906,6 +1906,9 @@ tasks:
       Folder navigation slice: concurrent first pages, cancellable bounded background paging, revision checks, snapshot-local indexed folder lookups; 24 targeted catalog tests pass locally. Remaining image variants and live measurements. Implementation branch worker/holodeck-t109-folder-7af3.
 
       Holodeck #252 merged 57252f183eff66c808b6100077896a9397de4482 at head d23ee5681e33c62332f48cdac52a8c31685e08d4 after bootstrap-tests, client-build and GitGuardian completed green. Folder first-page rendering and indexed child lookups landed; persistent thumbnails, previews, prefetch and live measurements remain. No deployment claimed.
+    owner: worker
+    claimed_by: holodeck-t109-photo-20261221-0507-9d3c
+    claimed_at: '2026-12-21T05:07:41.477Z'
 
   - id: t-098
     milestone: m12
