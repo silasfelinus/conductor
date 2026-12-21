@@ -1,0 +1,120 @@
+# Save the Plumber, t-025 (2026-12-21 PT): Nova's idle, jump and hurt clips from her one kept standing pose.
+# GEN2-NOVA-POSES-FIXES-2 kept idle 290713 (upright, one rear running blade, one front boot, scale matches 290261).
+# Every jump, fall and climb re-pose lost the blade into her hand or swapped it for a second boot, and hurt 290803
+# carries a loose blade fragment, so no second pose is safe as a last frame. These clips start from 290713 alone:
+# an idle whole loop back to itself, and first-frame jump and hurt clips. Climb and landing fall back to her painted
+# art. Two seeds each, public per Silas (2026-12-19). 6 cells. auto_submit: true.
+round: save-the-plumber-gen2-nova-motion-2
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+auto_submit: true
+lanes:
+- key: wan-clips
+  label: WAN 2.2 first/last-image animation, A14B
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera pan, zoom, tilt, cut, view rotation, angle change, turning toward the viewer, facing the camera,
+    front view, morphing, ghosting, double exposure, transparent body, faded limbs, motion blur, face drift, off-model
+    hair, outfit change, missing limb, extra limb, extra fingers, duplicated body, text, letters, watermark, photo,
+    3d render, blur, background scenery, heavy shadow, cropping, second boot, two boots, holding the blade, blade in
+    hand, detached blade
+subjects:
+- key: gen2-nova-motion-idle-loop-a
+  entity: heroine-animation
+  title: Nova idle, whole loop from the standing pose back to itself (seed a)
+  size: 640x640
+  seed: 84720
+  source_image_id: 290713
+  last_image_id: 290713
+  duration: 2
+  loop: true
+  prompt_prose: Nova, a lean, wiry Indigenous North American woman with copper-brown skin and two long black braids,
+    stands at ease facing right in exact side profile on a plain white background. She breathes slowly, her shoulders
+    rise and settle, her braids and red scarf sway a little and she glances ahead with a ready grin, then settles
+    back into the same stance she started in. Her feet stay planted at one height and do not step. Her near leg is a
+    black J-shaped carbon-fibre running blade below the knee resting on the ground, and her other foot wears one brown
+    boot. Her brass goggles, faded denim jacket, green shirt, khaki trousers, red scarf, running blade, brown boot and
+    the small wrench on her belt stay exactly the same and fully opaque. Complete body stays visible, camera and
+    white background do not move.
+- key: gen2-nova-motion-idle-loop-b
+  entity: heroine-animation
+  title: Nova idle, whole loop from the standing pose back to itself (seed b)
+  size: 640x640
+  seed: 84721
+  source_image_id: 290713
+  last_image_id: 290713
+  duration: 2
+  loop: true
+  prompt_prose: A gentle standing loop for Nova, the wiry Indigenous North American woman with copper-brown skin and
+    two long black braids, seen in strict right-facing side profile against flat white. Her chest lifts with each slow
+    breath, the scarf and braids drift and her weight shifts a touch onto the boot and back, and the clip ends on
+    exactly the stance it opened with. Neither foot leaves the ground. Below her near knee is her black J-shaped
+    carbon-fibre running blade, curved foot on the floor; her far foot is in a single brown boot. Goggles, denim
+    jacket, green shirt, khaki trousers, red scarf, blade, boot and belt wrench never change and never fade. The
+    whole figure stays in frame and the camera holds still.
+- key: gen2-nova-motion-jump-a
+  entity: heroine-animation
+  title: Nova jump, crouch and spring straight up from the standing pose (seed a)
+  size: 640x640
+  seed: 84722
+  source_image_id: 290713
+  duration: 1
+  loop: false
+  prompt_prose: Nova, a lean, wiry Indigenous North American woman with copper-brown skin and two long black braids,
+    facing right in exact side profile on a plain white background, dips into a quick crouch and springs straight up
+    off both feet, one fist punching upward, her knees tucking under her as she rises and her braids and red scarf
+    trailing down. She stays in profile facing right and does not travel sideways. Her near leg stays a black J-shaped
+    carbon-fibre running blade below the knee, attached to her leg the whole time, and her other foot stays in one
+    brown boot. Her brass goggles, faded denim jacket, green shirt, khaki trousers, red scarf and the small wrench
+    on her belt stay exactly the same and fully opaque. Complete body stays visible, camera and white background do
+    not move.
+- key: gen2-nova-motion-jump-b
+  entity: heroine-animation
+  title: Nova jump, crouch and spring straight up from the standing pose (seed b)
+  size: 640x640
+  seed: 84723
+  source_image_id: 290713
+  duration: 1
+  loop: false
+  prompt_prose: In strict right-facing profile against flat white, Nova, the wiry copper-skinned Indigenous North
+    American woman with two long black braids, bends her knees and launches herself upward in one sharp hop, arm
+    thrown overhead, legs folding beneath her at the top while the scarf and braids stream below. She rises in place
+    without drifting left or right and never turns toward the viewer. The black J-shaped carbon-fibre running blade
+    stays fixed below her near knee throughout, and her far foot keeps its single brown boot. Goggles, denim jacket,
+    green shirt, khaki trousers, red scarf and belt wrench never change and never fade. The whole figure stays in
+    frame and the camera holds still.
+- key: gen2-nova-motion-hurt-a
+  entity: heroine-animation
+  title: Nova hurt, knocked back from the standing pose (seed a)
+  size: 640x640
+  seed: 84724
+  source_image_id: 290713
+  duration: 1
+  loop: false
+  prompt_prose: Nova, a lean, wiry Indigenous North American woman with copper-brown skin and two long black braids,
+    facing right in exact side profile on a plain white background, is knocked back by a hit from the front, and she
+    flinches, her arms fly out, she rocks backward onto her heels with an open-mouth yelp and a dazed squint. She
+    stays in profile facing right, never turns toward the viewer and never kicks or punches. Her near leg stays a
+    black J-shaped carbon-fibre running blade below the knee, attached the whole time, and her other foot stays in
+    one brown boot. Her brass goggles, faded denim jacket, green shirt, khaki trousers, red scarf and the small
+    wrench on her belt stay exactly the same and fully opaque. Complete body stays visible, camera and white
+    background do not move.
+- key: gen2-nova-motion-hurt-b
+  entity: heroine-animation
+  title: Nova hurt, knocked back from the standing pose (seed b)
+  size: 640x640
+  seed: 84725
+  source_image_id: 290713
+  duration: 1
+  loop: false
+  prompt_prose: Against flat white and in strict right-facing profile, Nova, the wiry copper-skinned Indigenous North
+    American woman with two long black braids, takes a blow to the chest and staggers backward, both arms jerking
+    out, shoulders hunched and mouth open in a startled cry, and her braids and scarf whip forward. She keeps facing
+    right and does not fall over or attack. The black J-shaped carbon-fibre running blade stays fixed below her near
+    knee throughout, and her far foot keeps its single brown boot. Goggles, denim jacket, green shirt, khaki trousers,
+    red scarf and belt wrench never change and never fade. The whole figure stays in frame and the camera holds
+    still.
