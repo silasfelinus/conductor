@@ -1820,11 +1820,9 @@ tasks:
     stakes: reversible
     depends_on: []
     note: >-
-      Owner direction 2026-12-20 PT, four notes after a headset session: "we need a mature toggle on the tablet that says whether we show mature items in directories when appropriate for role. I should be able to delete items from the recently played list. Should be able to move with thumb stick. We have teleport but no move. Should be able to change and have auto saved settings for hand and tablet rotations to fix mesh orientations. (Big desired fix)."
+      Owner direction 2026-12-20 PT, four notes after a headset session: "we need a mature toggle on the tablet that says whether we show mature items in directories when appropriate for role.
 
-      Merged on Holodeck main as #245 (merge 20ef3f0) and #248 (merge 96e5754), every check green on the merged heads (unit, room-service, client typecheck and build, browser smoke with the Quest emulators). #245: Tablet > Comfort > Fit and walking turns the hand gloves or the tablet in tilt, turn and twist presses of 5 or 15 degrees with a reset each, saved in the headset's browser on every press; the gloves' default turn lays them along a held controller by the WebXR grip-space convention (derived and unit tested, not measured); a chosen thumbstick (left by default; right or off) walks where the head faces at slow, normal or fast speed with wall and floor checks, and the other hand keeps teleport and snap turn. #248, reconciled before merge with the owner's default-off PIN switch from #253: the room service lists and serves a mature library (mature audio, personal folders, the adult film genres, any media-provision --mature-folder) only to an account on that library's list that Kind Robots itself shows mature content (its viewerShowsMature rule, read through the existing companion list; no answer means no; no Kind Robots change); the client keeps mature media off by default, with the switch and optional device PIN on Tablet > Library > Playback and in the media browser; one item can be taken off Recent from the browser tile or the tablet row. See holodeck docs/toolkit-comfort.md and docs/holodeck-media.md.
-
-      Not done, none of it blocking: no comfort vignette for walking; Recent cannot be pruned from the poster wall; items inside a general library are not rated individually, the switch works on whole libraries. Emulated Quest checks only; how the gloves and tablet sit on real Quest 2 and 3 controllers and walking comfort have no physical headset evidence.
+      Full history: projects/holodeck/HISTORY.md#t-110
 
   - id: t-096
     milestone: m7
@@ -1895,11 +1893,8 @@ tasks:
   - id: t-109
     milestone: m7
     title: "Fix media browser latency: indexed navigation and cached image previews"
-    status: review
-    owner: worker
-    claimed_by: holodeck-t109-20261220-2349-7af3
-    claimed_at: '2026-12-20T23:49:33.854Z'
-    updated: '2026-12-20T23:50:32.384Z'
+    status: ready
+    updated: '2026-12-21T05:07:13.479Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1909,6 +1904,8 @@ tasks:
       Owner reported 5–10 second folder opens and 20–30 second photo opens on 2026-12-20 PT. Source inspection verifies mediaBrowser.ts openFolder serially drains all folder pages then all item pages before render, often up to 600 entries or 4000 films; thumbnail downloads original file ranges and resizes in browser, and wall art requests can repeat. packages/media-catalog/index.ts scans the whole snapshot array for each folder page despite a persistent index, checks root paths per browse and calls identity twice per request; kr-adapter identifies via a remote /api/users/me call. These are plausible compounded delays; profile live transport to establish actual contributions. Keep this defect separate from existing t-029 public access PR #221, coordinate and rebase instead of weakening ACLs or duplicating media infrastructure. Targets are engineering proposals, not measurements.
 
       Folder navigation slice: concurrent first pages, cancellable bounded background paging, revision checks, snapshot-local indexed folder lookups; 24 targeted catalog tests pass locally. Remaining image variants and live measurements. Implementation branch worker/holodeck-t109-folder-7af3.
+
+      Holodeck #252 merged 57252f183eff66c808b6100077896a9397de4482 at head d23ee5681e33c62332f48cdac52a8c31685e08d4 after bootstrap-tests, client-build and GitGuardian completed green. Folder first-page rendering and indexed child lookups landed; persistent thumbnails, previews, prefetch and live measurements remain. No deployment claimed.
 
   - id: t-098
     milestone: m12
