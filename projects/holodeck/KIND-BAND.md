@@ -33,7 +33,8 @@ is one definition: lanes, strike sounds, controls and how charts map to it.
 ## Tone
 
 The joke is total sincerity. The triangle is treated as the greatest instrument ever made, by a
-house that sold out for it. Nobody winks. Cowbell gets the same reverence with more sweat.
+house that sold out for it. Nobody winks. Cowbell gets the same reverence with more sweat, and spoons
+are played by a chef who left the kitchen for this.
 
 ## Look
 
@@ -53,5 +54,6 @@ lower tier.
 
 ## Art to queue when he says so
 
-Painted opera-house backdrop, song cover art, instrument portraits, achievement badges. The slice
+Painted opera-house backdrop, song cover art, instrument portraits, achievement badges, and a new
+link preview and home picture that show the spoons beside the triangle. The slice
 runs without them.
