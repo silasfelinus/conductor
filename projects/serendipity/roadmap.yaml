@@ -300,8 +300,8 @@ tasks:
 - id: t-024
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
-  status: review
-  updated: '2026-12-21T20:48:22.951Z'
+  status: ready
+  updated: '2026-12-21T20:52:49.260Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -332,9 +332,8 @@ tasks:
     Kind Robots #7611 merged a249db125c54a1f0a38bf0b2f2dd0a73932db634 at head f9dc764b4187a40c66a03aaeb0bcf65ea86b9387; 13 latest-head checks passed, one skipped. Automatic speech timing and interrupted-turn traces on main. Physical audio, first-token, host error audit and cold/warm Ferngrotto measurements remain. Return ready.
 
     Structured durable TextJob attempt latency receipts and aggregate cold/warm report; 70 direct synthetic test functions and compile verification. Full CI and actual Ferngrotto host timing evidence remain outstanding; partial scope, return ready.
-  owner: worker
-  claimed_by: gpu-latency-20261221204352754-c18a
-  claimed_at: '2026-12-21T20:43:52.754Z'
+
+    Conductor #9189 merged 25153768304d468095e6b80b75f8bbda5e4fc969 at 462f7394ed021bd0958fb822e8377e10f3260213; all 18 latest-head checks passed including full pytest. Structured cold/warm durable text attempt telemetry and aggregate report on main. 80 direct synthetic cases also passed; actual host measurements, audio timing and live worker error commissioning remain. Return ready.
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
