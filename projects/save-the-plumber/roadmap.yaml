@@ -1531,7 +1531,7 @@ tasks:
   - id: t-087
     milestone: m6
     title: "Gen-2 8-castle: Valveheart"
-    status: claimed
+    status: ready
     depends_on: [t-002, t-011, t-020]
     owner: worker
     passes: 0
@@ -1547,9 +1547,18 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
-    updated: '2026-12-21T20:38:18Z'
-    claimed_by: 20261221T2045Z-plumber-t087-valveheart
-    claimed_at: '2026-12-21T20:38:18Z'
+
+      2026-12-21: course merged in kind_robots#7743: heart gate, approach with three arteries,
+      wheel, Lady Spigot's three-phase valve fight, Teo's cell, the escape and the outflow
+      reunion. Real-input replays from the map node with all eight heroines, 0 deaths: Pearl
+      clear 193.9 to 196.9 s, Gear and Pearl 221.4 to 224.4 s (expert-route floors, not a
+      human first clear); demo pilot 202.1 s. Back gate from 8-h, respawns, escape loss and
+      replay on a cleared file checked. Art round of six queued by conductor#9192
+      (VALVEHEART.yaml). Remaining: review the six renders, wire and install them, verify at
+      three sizes on the deployed build, then close. Needs Silas's manual KR deploy of
+      sha-a657c3b or newer. Partial; stays ready.
+    updated: '2026-12-21T21:11:13Z'
+    implementation_pr: 'silasfelinus/kind_robots#7743'
   - id: t-088
     milestone: m6
     title: "Gen-2 Stardrain Citadel: world integration and acceptance"
