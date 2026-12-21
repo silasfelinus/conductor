@@ -1296,7 +1296,7 @@ tasks:
 - id: t-059
   milestone: m17
   title: Review and submit Serendipity project and task proposals
-  status: ready
+  status: claimed
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1310,6 +1310,10 @@ tasks:
     writes. AI work orders keep the existing attributed AGENT Todo path. A pitch never
     implies that a project was created, a person assigned, or any message sent. Test
     invalid inputs, role loss, retries, and the Serendipity entry point.
+  owner: worker
+  claimed_by: 2026-12-21T220614Z-serendipity-t059-66ea
+  claimed_at: '2026-12-21T22:14:04.174Z'
+  updated: '2026-12-21T22:14:04.174Z'
 - id: t-060
   milestone: m17
   title: Give Serendipity inspectable account-and-persona-scoped work memory
@@ -1385,11 +1389,11 @@ tasks:
 - id: t-065
   milestone: m10
   title: Give Serendipity real texting receipts, streaming and a bounded partner picker
-  status: claimed
+  status: review
   owner: "2026-12-21T220615Z-serendipity-t065-texting-a63f"
   claimed_by: "2026-12-21T220615Z-serendipity-t065-texting-a63f"
   claimed_at: '2026-12-21T22:14:02Z'
-  updated: '2026-12-21T22:14:02Z'
+  updated: '2026-12-21T22:14:09Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1402,6 +1406,7 @@ tasks:
     the 1,200-plus partner catalog for characters, bots and narrators with search, scoped
     maturity filters, and stable mobile navigation. Verify indicators, stream reconciliation,
     account isolation, accessibility and real-phone input/audio independently of fixtures.
+  note: 'Kind Robots head 52f98afcf3092cc695f8dadb1432b6cdf513a57e and Conductor relay head c05f6719db1663dd57588afdab4d465cf918f82d on worker/serendipity-t065-texting-a63f. TextJob/security and Vue compile tests, 37 relay tests, Chromium component fixture at 390/768/1440 widths. Website and relay CI plus physical phone and live local worker validation remain; do not close this task as accepted yet.'
 - id: t-001
   title: "Serendipity Holodeck walkthrough results (2026-12-21)"
   status: ready

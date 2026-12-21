@@ -1538,38 +1538,14 @@ tasks:
     stakes: reversible
     note: >-
       Canonical beat sheet: GEN2-WORLDS.md 8-castle; extend Gen-1 spine 8-4 without confusing it with node ID 8-castle.
-      8-castle Valveheart (castle, Gen-1 8-4, 6 min plus the escape). Mid: the heart gate (a back-gate entry starts here). Secret: the Gear is in Teo's cell. Boss Lady Spigot: whichever valve hisses is the one she opens. Her three phases echo the worlds. In phase three Teo signals from inside and opens a valve on her cue. Wildwater, "Teo's Tap": Teo turns the Wild Tap from inside, and the citadel goes Downstream for the escape. The Pearl is waiting at the outflow. Test: the escape run, then the reunion.
-      Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required.
-      Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
 
-      HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
-      animation created."): status set to waiting and t-025 (Gen-2 animation) added to
-      depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
-      preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
-      remove t-025 from depends_on and set status ready.
-
-      2026-12-21: course merged in kind_robots#7743: heart gate, approach with three arteries,
-      wheel, Lady Spigot's three-phase valve fight, Teo's cell, the escape and the outflow
-      reunion. Real-input replays from the map node with all eight heroines, 0 deaths: Pearl
-      clear 193.9 to 196.9 s, Gear and Pearl 221.4 to 224.4 s (expert-route floors, not a
-      human first clear); demo pilot 202.1 s. Back gate from 8-h, respawns, escape loss and
-      replay on a cleared file checked. Art round of six queued by conductor#9192
-      (VALVEHEART.yaml). Remaining: review the six renders, wire and install them, verify at
-      three sizes on the deployed build, then close. Needs Silas's manual KR deploy of
-      sha-a657c3b or newer. Partial; stays ready.
-
-      2026-12-21 (close): six renders reviewed KEEP (VALVEHEART.yaml, conductor#9199), wired
-      in kind_robots#7746 and installed after Silas confirmed the deploy (cabinet run
-      50909079178: six sha256 receipts). Installed art drew and was viewed at 390x844,
-      768x1024 and 1440x900. Every authored beat, the back-gate entry, Gear, Pearl, respawns,
-      escape and reunion are covered by the replays above. Done; t-088 world acceptance no
-      longer waits on this course.
+      Full history: projects/save-the-plumber/HISTORY.md#t-087
     updated: '2026-12-21T22:01:07Z'
     implementation_pr: 'silasfelinus/kind_robots#7743'
   - id: t-088
     milestone: m6
     title: "Gen-2 Stardrain Citadel: world integration and acceptance"
-    status: waiting
+    status: ready
     depends_on: [t-082, t-083, t-084, t-085, t-086, t-087, t-021]
     owner: null
     passes: 0
