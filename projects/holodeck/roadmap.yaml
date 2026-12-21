@@ -661,7 +661,7 @@ tasks:
   - id: t-030
     milestone: m7
     title: "Implement immersive 180/360 and stereoscopic VR video playback"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-028]
@@ -669,7 +669,10 @@ tasks:
       Owner direction 2026-12-21 PT: "The connections work, except for 3c, it just plays them as flat side by side video when we need actual 3D playback in a variety of formats." Free to start now: the wait on t-029 is removed because the cinema screen, media library and conversion fallback it needs are already merged (t-029 stays in review for its own leftovers). Start with 3D on the cinema screen, then 180/360. Support explicit mono/stereo 180/360 projection and SBS/top-bottom layout selection, metadata detection with manual override, headset-local head tracking, correct per-eye projection and shared time state rather than shared gaze. Flat browser fallback with look-around; no automatic projection from filename alone. Test Quest 2-compatible codecs, resolution/frame budgets, comfort, controls and fallback; do not claim physical hardware validation from emulator results.
 
       Software merged as silasfelinus/holodeck#264 (2b779e9): 3D side by side and top-bottom (half/full, eye swap) on the cinema screen and 180/360 mono or stereo spheres, each eye drawing only its own half via per-camera layer bits; inside 180/360 the room is hidden and hands, tablet, help card and captions stay. Format from the viewer's saved pick per film, then the file's own tags (MP4 st3d/sv3d/equi, Google V1, Matroska StereoMode/Projection; converted films read from the original), then a flat-screen title hint (never 180/360 from a name). Tablet Media > Cinema > 3D video and Library player 3D; desktop menu with left-eye flat fallback and mouse look-around; shared sessions keep the shared clock, format per viewer. docs/stereo-video.md. Verified: npm test, new stereo-video tests, real ffmpeg MKV/WebM/MP4 tags, typecheck, build, CI browser smoke. Remaining for done: physical Quest 2 at 72 FPS with 4K 3D and 180/360 video, Quest 3, comfort and eye-order check on Silas's own films, Quest browser multiview behaviour; cube map, mesh, anaglyph and MV-HEVC remain unsupported.
-    updated: '2026-12-21T10:55:00Z'
+    updated: '2026-12-21T11:29:00Z'
+    owner: worker
+    claimed_by: 2026-12-21T112900Z-holodeck-t030-tablet-7ed9c
+    claimed_at: '2026-12-21T11:29:00Z'
   - id: t-031
     milestone: m7
     title: "Verify media privacy, synchronization and mixed workload readiness"
