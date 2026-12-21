@@ -1630,7 +1630,7 @@ tasks:
   - id: t-090
     milestone: m6
     title: "Gen-2 sky-2: Orchard Updraft"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020, t-043]
     owner: worker
     passes: 0
@@ -1662,7 +1662,14 @@ tasks:
       conductor#9151 merged (art/ORCHARD-UPDRAFT.yaml, 4 krea2 cells). Remaining: review
       renders, wire delivery + cabinet batch, guarded install after KR deploy of an image with
       9e35266c, 390/768/1440 captures, close.
-    updated: '2026-12-20T12:00:36Z'
+
+      2026-12-21 close (next-three-courses thread): art installed on live KR after Silas's
+      deploy of sha-d1c8794+. Cabinet run 50725268173 (batch orchard-updraft): 4 installed
+      sha256 receipts (84534-84537 / 290675-290678); installed art captured at 390x844,
+      768x1024 and 1440x900 and checked. Gameplay KR #7717, art wiring KR #7718/#7719, reviews
+      Conductor #9156. Evidence: real-input clear 109.0 s 0 deaths all 8 heroines; secret exit
+      opens sky-2 to w6-start downspout; Gear and Pearl 8/8; respawn at checkpoint.
+    updated: '2026-12-21T05:08:50Z'
     implementation_pr: 'silasfelinus/kind_robots#7717'
   - id: t-091
     milestone: m6
