@@ -93,10 +93,11 @@ lower caps have run without complaints or platform warnings for a meaningful str
 
 Human-set exceptions (each recorded in the changelog below):
 
-- **AMI's automatic posts on the internal Rainbow Butterflies forum** (Kind Robots Text Manager,
-  AMI tab; Creativity and Just Because boards): up to **12 original posts per day**, one per
-  two-hour slot, each post marked as a test of AMI's automated posting. Every other platform and
-  presence keeps the caps above.
+- **AMI's automatic posts on the internal Rainbow Butterflies forum** (Kind Robots, Serendipity's
+  AMI posts tab): up to **12 original posts per day**, on the interval and the boards Silas sets in
+  that tab (Creativity and Just Because until he changes them), each post marked as a test of AMI's
+  automated posting. News stays read-only for this poster, because it cannot link a source. Every
+  other platform and presence keeps the caps above.
 
 ## Reply rules
 
@@ -202,3 +203,9 @@ If any answer is no, do not post; fix the problem or escalate to a human instead
   Rainbow Butterflies channel, and asked for the poster to be on with every post saying it is a
   test of AMI's automated posting. Scope: that poster only (Kind Robots PRs 7659 and 7662);
   external platforms and other presences keep the launch caps.
+- 2026-12-21 — Silas asked for the controls of AMI's automatic posts (how often, which forums, how
+  much past-thread reading) to live in one of Serendipity's tabs, as the first test of
+  Serendipity/AMI as an autonomous agent. The exception above now points there and lets him choose
+  the boards. The 12-a-day cap, the test note and every other limit are unchanged. What AMI reads
+  before a post is public forum text, treated as untrusted quotes, and a draft that closely copies
+  it is not posted (Kind Robots PR 7755).
