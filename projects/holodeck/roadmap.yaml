@@ -1343,8 +1343,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: review
-    updated: '2026-12-20T23:47:03.275Z'
+    status: ready
+    updated: '2026-12-21T08:33:27.555Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1386,9 +1386,8 @@ tasks:
       Partial wardrobe implementation: Kind Robots 949f2d14e290bcca196fbbcc676a5f8c26fb8ce9 adds an admin costume catalogue with digest-bound candidate marking and Eidoverse import-and-fit requests; Holodeck e9b44b5605aff49878e25f9a04ce6b2a2cff0c5a adds fitted original starter geometry in four independently saved slots. Three catalogue and ten wardrobe/geometry tests passed locally. Catalogued external wearables still need authorized import, fitting and activation; live VR acceptance remains. Paired PRs, merge Kind Robots before Holodeck; no deployment.
 
       Holodeck PR #257 merged 6af538aecf99ade34b0338a0a200e1cc71e34861 at head db5ddf42e32e336ed9372c548734230a8a238f10 after all three checks passed (client-build on its one rerun; the first run failed in the voice chat step, as two other branches did the same night). Players now have a body on the sisters' 17-joint skinned costume rig (shared rigBody.ts, player silhouette), and You can pick the starter costume pieces, saved in the existing Kind Robots payload. Peers still see palette proxies because presence strips pieces; moving peers onto the rig remains. Synthetic tests only; headset unverified. No deployment.
-    owner: worker
-    claimed_by: 20261220T233753446Z-holodeck-t069-costume-c9e2
-    claimed_at: '2026-12-20T23:37:53.446Z'
+
+      Verified #257 merged and no open wardrobe PR; remaining multiplayer pieces and head customization are requested.
 
   - id: t-070
     milestone: m3
