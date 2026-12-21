@@ -200,3 +200,18 @@ def test_ollama_duration_excludes_cold_load():
                      reply({"done": True}), reply({"models": []})])
     result = OllamaExecutor(client)(JOB, lambda: None)
     assert result["durationMs"] == 1000
+
+def test_predictive_load_requires_batch_and_records_no_prompt():
+    client = Client([reply({"models": []}), reply({"done": True}),
+                     reply({"models": [{"name": "qwen:latest"}]}),
+                     stream(row("{}", True)), reply({}), reply({"models": []})])
+    logs = []
+    executor = OllamaExecutor(client, log=logs.append)
+    with pytest.raises(UnsafeEngineState):
+        executor.prewarm()
+    executor.begin_batch("qwen")
+    executor.prewarm()
+    assert executor(JOB, lambda: None)["text"] == "{}"
+    executor.end_batch()
+    assert len(logs) == 1 and "first_token_ms=" in logs[0]
+    assert "private" not in logs[0]

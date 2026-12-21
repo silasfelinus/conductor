@@ -195,6 +195,8 @@ module.exports = {
         // the owner sets KR_TEXT_JOBS_ENABLED=1; empty keeps the relay art-only.
         KR_TEXT_JOBS_ENABLED: process.env.KR_TEXT_JOBS_ENABLED || '',
         KR_TEXT_POLL_SECONDS: process.env.KR_TEXT_POLL_SECONDS || '1',
+        KR_TEXT_CONVERSATION_WARM_SECONDS: process.env.KR_TEXT_CONVERSATION_WARM_SECONDS || '90',
+        KR_TEXT_INTERACTIVE_PRIORITY: process.env.KR_TEXT_INTERACTIVE_PRIORITY || '80',
         KR_DREAM_LOCAL_PITCH_ENABLED: process.env.KR_DREAM_LOCAL_PITCH_ENABLED || '',
         // Reuse the running ComfyUI's input directory: no second worker,
         // API token, or daemon is required for VACE motion pilots.
