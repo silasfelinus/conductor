@@ -1490,7 +1490,7 @@ tasks:
   - id: t-084
     milestone: m6
     title: "Gen-2 8-h: The Curator's Gallery"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020]
     passes: 0
     stakes: reversible
@@ -1507,7 +1507,15 @@ tasks:
       remove t-025 from depends_on and set status ready.
 
       2026-12-20 PT (thread session 20261220T1110Z-plumber-t084-gallery, Silas-directed World 8 finish; the 2026-12-11 hold no longer applies: t-025 is not in depends_on and the task was ready): kind_robots#7715 squash-merged ed1f004a after all latest-head checks succeeded (TypeScript, Contract verifiers, Changed-file Prettier, verify). New utils/arcade/games/savePlumberCuratorsGallery.ts, registered as the 8-h node course: twelve 224-column Hush House rooms (mazeRooms) plus a sealed restoration studio. Exit logic: new StageDef.galleryWorlds names the world painted over each room's two doors; the leading door is the painting whose river matches the save (downhill once that world's castle is cleared, uphill before), a wrong painting loops back a room; doors draw as gilt frames round that world's shipped map plate with the river streaming down or up. Wings for Worlds 1-7; Mid: the Sculpture Hall pennant (hangs World 8, uphill until Valveheart). Sub: the restoration studio by floor pipe from the Crystal Wing, with the Gear up a ladder. Secret: the service-lift painting on the studio's top ledge reports exit secret and opens the 8-h to 8-castle back gate (8-h added to SECRET_EXITS_READY). Wildwater "Paint Runs" (new WildwaterDef.paintRuns): the Orchard Wing tap floods the room with buoyant banded paint with a westward current; she floats up to the Pearl. Test: the Long Gallery, four rooms whose velvet ropes rehang the pair (flips). Local real-input scratch replays from a resumed World 8 map save (uncommitted, no new permanent test infrastructure): normal clear 160.82 s, 0 deaths, all 8 heroines, map return with 8-h done; Gear + Pearl clear 210.95 s all 8; secret exit for all 8 with 8-h to 8-castle open and 8-h to 8-f still shut; a downspout save (Worlds 6-7 not freed) flips the leading painting in four rooms, clears in 160.78 s, and its downhill World 6 painting loops back; pumpbug death past the pennant respawns at the Sculpture Hall pennant (col 1008) and clears. Art round: CURATORS-GALLERY.yaml (halls backdrop, painting-door frame, sculpture plinth, restoration studio). Partial: render review, keeper wiring, guarded install and three-width cabinet captures remain. Deploy image for the course: sha-ed1f004 or newer. Back to ready.
-    updated: '2026-12-20T11:35:00Z'
+
+      2026-12-21 close (next-three-courses thread): art installed on live KR after Silas's
+      deploy of sha-d1c8794+. Cabinet run 50725265929 (batch curators-gallery): 4 installed
+      sha256 receipts (84525-84528 / 290666-290669); installed art captured at 390x844,
+      768x1024 and 1440x900 and checked. Gameplay KR #7715, art wiring KR #7718/#7719, reviews
+      Conductor #9156. Evidence: real-input clear 160.8 s 0 deaths all 8 heroines; Gear+Pearl
+      211 s; secret service-lift painting opens 8-castle; save-dependent paintings verified
+      for two saves; respawn at Sculpture Hall.
+    updated: '2026-12-21T05:08:47Z'
     implementation_pr: 'silasfelinus/kind_robots#7715'
   - id: t-085
     milestone: m6
