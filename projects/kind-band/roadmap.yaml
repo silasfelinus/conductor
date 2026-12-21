@@ -1,0 +1,236 @@
+# Owner-directed independent private music software project, 2026-12-21 PT. Master issue kind_robots#7738.
+project: kind-band
+kind: software
+goal: >-
+  Build a private music platform for Kind Universe: a Kind Robots Music Manager and shared song catalog,
+  local intelligent arrangements, expressive instruments, training, scoring and multiplayer performances
+  using Holodeck as the immersive and desktop interface. No new runtime or queue.
+notes_from_silas: >-
+  Owner requests independent Conductor project while Holodeck remains interface. Start with 200 title-only
+  songs across specialized instrument Hero collections and greatest hits, authorised source attachments,
+  original/public-domain exercises and sound presets, and existing Ollama TextJob processing. Prioritize
+  genuinely playable accordion and sax, then other instruments. This is a private noncommercial project;
+  titles are metadata, not rights to reproduce recordings, lyrics or charts. Preserve source provenance
+  and permissions before attaching or using protected assets. Holodeck t-111 and t-113–t-124 moved
+  from Conductor #9182 with original IDs, acceptance and evidence; old tasks are non-actionable redirects.
+  Keep Holodeck's runtime authority, Kind Robots' application/catalog/identity authority and Conductor's
+  coordination authority. Triangle Hero (triangle and cowbell) is the flagship launch, with art-led Kind Robots
+  navigation and front-end splashes. The protected Music Manager is linked from the Kind Band portal,
+  not global Admin. Holodeck m14 retains the active Hero implementation lane and its owners.
+  No new account, public deployment or commercial release authorized.
+milestones:
+  - id: m1
+    title: "MUSIC MANAGER — catalog, sources and processing"
+    weight: 18
+    status: not-started
+  - id: m2
+    title: "AUTHENTIC INSTRUMENTS — expressive live and auto play"
+    weight: 24
+    status: in-progress
+  - id: m3
+    title: "MUSIC LIBRARY — import, alignment and discovery"
+    weight: 12
+    status: not-started
+  - id: m4
+    title: "SMART ARRANGEMENTS — local analysis and Ollama"
+    weight: 12
+    status: not-started
+  - id: m5
+    title: "MASTERY — pitch, lessons and progression"
+    weight: 12
+    status: not-started
+  - id: m6
+    title: "MULTIPLAYER — family band performances"
+    weight: 10
+    status: not-started
+  - id: m7
+    title: "CONCERTS — venues and audiences (future phase)"
+    weight: 6
+    status: not-started
+  - id: m8
+    title: "TOUR — shared career and media integration (future phase)"
+    weight: 6
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Kind Robots music catalog schema, validated seed import and access"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Inspect existing resources, songs, audio/media and TextJob contracts before adding schema; reuse rather than duplicate. Implement a versioned catalog for composition/title, optional artist/composer, recording identity, genre, key/tempo/meter where verified, instrument collections, difficulty, source rights, immutable revisions, arrangement and part IDs. Seed at least 200 unique title-only entries with stable IDs, ten instrument Hero collections and Greatest Hits tags; seed file is metadata only and cannot imply playable or licensed status. Idempotent import; no destructive migration; admin-only mutating API and authenticated private listings for permitted users. Tests verify deduplication, input validation, status separation, account isolation and safe repeat import; no live DB mutation or deployment without approval.
+  - id: t-002
+    milestone: m1
+    title: "Admin Music Manager and Holodeck music catalog bridge"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Build a designed responsive admin-only Music Manager linked from the Kind Band Play portal (/play/kind-band), not the global Admin dashboard; searchable and filterable song catalog and collections, create/edit title metadata, inspect source/rights and arrangement availability, bulk selection, source upload/link, processing job progress, retry, editing, audition and launch in Holodeck. Incremental delivery allowed; unavailable actions must be labelled and disabled rather than fake success. Use existing auth, catalog, queue and media grants, no separate credentials. Expose a versioned authorized read adapter to Holodeck with only playable parts and permitted recordings. Verify CRUD, pagination, filters, state transitions, responsive and unauthorized requests.
+  - id: t-003
+    milestone: m1
+    title: "Authorized source attachments and provenance"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Attach user-supplied or rights-cleared lyrics, chord sheets, tablature, MIDI, MusicXML, MP3 and local media IDs through existing storage and permissions; maintain explicit separate composition, arrangement and recording rights status, source URL or local asset ID, attribution, uploader, revision/hash, permission scope, verification timestamp and public-release hold. Validate limits, MIME, file integrity, path containment, safe XML/archives, unauthorized reads and delete/revoke isolation. Unknown rights keep metadata discoverable to authorized admins without publishing or automatic downloading. Never populate modern lyrics or protected charts from unverified sources. Use signed or authorized streaming; no raw filesystem paths or private source data exposed.
+  - id: t-004
+    milestone: m1
+    title: "Original beginner exercises and instrument sound preset library"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Deliver actual original scales, rhythmic patterns, chord changes, intervals, articulation and ensemble exercises per instrument with validated note-event data, difficulty progression, loop points, tempo and part mapping; import verified public-domain editions with separate arrangement recording rights. Supply original Web Audio preset definitions for reeds, strings, drums, voice effects and amplifiers or freely licensed samples with provenance. Reuse Holodeck existing synthesizer, no generated audio committed. Test playback mapping, timing, range and profile versioning. No copyrighted song content in seeds.
+  - id: t-005
+    milestone: m4
+    title: "Music Manager TextJob integration and review workflow"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001, t-003]
+    acceptance: >-
+      Wire admin submission to existing authorized TextJob and Ferngrotto Ollama processing. Define versioned validated request/response for tab/chord/lyric structure, source IDs, instrument selections, task status, evidence and review; queue, progress, failure/retry, cancellation and result preview with explicit save. Keep source texts as untrusted content; validate model outputs before use, label imported/detected/inferred/generated notes and never invent official transcription. No duplicate worker, arbitrary URL download or automatic publication. Verify real local job receipt on permitted original input when available; distinguish integration tests from host evidence.
+  - id: t-006
+    milestone: m6
+    title: "Complete Kind Band shared game standards and private playtest QA"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-004, t-115]
+    acceptance: >-
+      Apply relevant default new main-game requirements to the full musical experience: original art-first launcher and visual skins, generated artwork and icons, Play navigation through Holodeck, persistent settings and account saves, accessible tutorials and free play, score validation, asynchronous challenge/invite/rematch with notifications and automatic parts, 12+ achievements, daily/weekly/evergreen quests, collectible performance scrapbook and unlocks. Reuse existing Kind Robots services, admin content review with comments/Todos, no duplicate runtime or project identity. Verify complete core modes with adversarial tests across desktop, tablet and XR, account isolation, privacy, audio/input calibration, and distinguish physical device evidence from simulation or unavailable observations. Future tour and venue milestones remain explicit expansion work, not blockers for original Holodeck Playtest 0.
+  - id: t-111
+    milestone: m2
+    title: "A playable band in the hub: instruments on one beat, auto play, a programming screen, and sax and accordion trainers"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      A band room joined to the launch hub as part of the one walkable space (t-106): walked into from a hub door with room rules applied on entry, no teleport, and no door that closes the app; it may add floor space. Working instruments, each playable live in VR with controllers or hands and each able to be set to auto: a drum kit with programmable kit sounds and patterns, a keyboard, a synthesizer with editable sound (oscillators, filter, envelope, presets), a microphone with voice effects (pitch, robot, echo and similar), a looping electronics kit that records and layers loops, a programmable ukulele set by key and preset chord progressions that strums them live or on auto, a saxophone, and an accordion that plays melody, bass and chord buttons live or on auto. Every instrument plays off one shared beat clock (tempo, time signature, swing, count-in) so auto parts, loops and live playing stay in time; the room's music pulse (t-105) can follow the band's beat. One in-VR programming screen handles every programmable part and shows the programming as it plays (drum grid, chord lane, synth and keyboard patterns, loop layers, mixer): add and remove instruments, set each to live or auto, mute, solo and volume, and save, load, rename and delete songs, kept per Kind Robots account. A sax-hero style training game for the saxophone and an accordion-hero training game for the accordion: notes come toward the player in time with a backing track from the band, with a fingering or button guide, easy-to-hard levels, scoring, slow-down and a practice loop; songs are original or public domain. All interaction happens in VR and is easy: big targets, grab or point, no desktop step. Sound is generated locally in the headset (Web Audio synthesis) or comes from freely licensed samples with recorded licences; no paid or account-bound sound source, and no generated audio assets committed. The microphone runs only in the headset browser after the browser's own permission prompt; nothing is recorded or sent to the server unless the player saves a loop to their own song, and live voice is never kept by default. Shared rooms: others in the room hear the band in time from a shared clock and the song state, not streamed audio. Comfort and performance: the 72 FPS floor on a physical Quest 2 with the full band on auto, plus Quest 3 and desktop; audio latency from a live hit to sound measured on Quest 2 and reported. Synthetic tests cover the beat clock and scheduling, pattern and progression generation, song save and load round trips, instrument add and remove, and the trainers' timing and scoring; emulator results are labelled as emulation.
+    note: |-
+      Owner direction 2026-12-21 PT: "New desired set of toys in the hub room: working musical instruments. I want a band setup. We might need more space. Drums. Keyboards. Microphone(voice modulator). Looping electronics kit. And programmable ukulele (as in, it can be set for key and preset progressions. Drum kit should equally have programmable kit sounds. Synthesizer as well of course. Also, would love a saxophone. I'm not good at sax, so I can also use a sax hero style training game. All instruments should be able to be set for auto and play off the same beat. All ui interactions over vr and easy. Add one interaction screen to handle the programmable bits, and show programming. Should have save load songs, add remove instrument, etc." Release slot: Media lane, free to start now, Playtest 1 window; it does not block Playtest 0 and is not part of the t-083 slice. Build is starting the same day on Holodeck main in slices: band room and shared beat clock; drums, keyboard, synth, mic and looper with auto play; ukulele; sax and accordion with their trainers; programming screen with save and load. Context, not decisions: builds on the hub and walkable space (t-095, t-106), the music pulse (t-105), the in-VR tablet and the remembered sign-in (Holodeck #229). Open questions for Silas, none blocking: whether songs should be shareable with other accounts, and whether other people's microphones in a shared room should be heard through the voice effects.
+
+      Software merged as silasfelinus/holodeck#266 (f57d20c) and #269 (aba7753). Band Stage: a 14 m by 11 m wing south of the launch hub behind the spawn, walked into through an open doorway as part of the one walkable space (t-106). Drums (8 pads, 5 synthesised kits, per-sound tune, length and level), keyboard (piano, electric, organ), synth (5 presets, editable wave, filter, envelope, width), ukulele (strum by swipe in the bar's chord for any key, chord hold panel), sax and accordion (picked up; right stick picks one of five pentatonic notes, trigger is breath or bellows), microphone with six voices (clean, robot, deep, chipmunk, tempo echo, radio; opens only after the browser prompt, never recorded or sent), and a four-layer looper that records live notes from the bar line, snapped to sixteenths. One sixteenth-note beat clock on the audio clock with swing, 4/4 or 3/4 and a click track; every instrument but the mic plays live or on auto from the song's key and nine progressions. One programming screen with Band, Save, Song and per-instrument tabs showing the drum grid, chord lane and piano rolls with a playhead. Sax hero and accordion hero: three levels, 50/75/100 percent speed, loop, count-in, five-lane highway with stick guide, Perfect 70 ms and Good 140 ms, combo multiplier, stars. Songs save, load and delete on the Kind Robots account (room service POST /band/songs, 24 per account, revisioned atomic files). The sky's music pulse follows the band. All sound is Web Audio synthesis in the headset; no sample files. docs/band-stage.md. Verified: npm test (608), room-service integration test for /band/songs, client typecheck, build, CI browser smoke incl. walking into the stage. Remaining for done: shared-room playback (others in the room hearing the band in time from a shared clock and song state), physical Quest 2 at 72 FPS with the full band on auto, Quest 3 and desktop, live-hit-to-sound latency on Quest 2, the Quest browser's microphone prompt inside VR.
+    updated: '2026-12-21T13:00:00Z'
+  - id: t-113
+    milestone: m3
+    title: "Band song library: authorized MIDI, MusicXML and rhythm-chart import"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Deliver a reusable versioned note-chart format for pitches, onsets, durations, tempo changes, meter, instrument parts, transposition and difficulty. Import bounded Standard MIDI Files and MusicXML with explicit part selection and validation; support compatible chart-only rhythm-game imports as mapped rhythm lanes, not invented sax pitches. Curate freely licensed or public-domain source adapters and a verified starter collection including Bach BWV 1013 alto sax arrangement from Mutopia. Record source URL, attribution, distinct composition/arrangement/recording permissions, chart version and import receipt; use licensed or original instrument profiles and existing asset storage. Reject unsafe archives, executable payloads, oversized/malformed inputs and unapproved remote origins. Seed playable original/public-domain exercises, verify note timing, transposition, tempo changes, bounds and round trips with deterministic tests. No generated audio committed or private media exposed.
+    note: >-
+      Owner direction 2026-12-21 PT: make the band and sax/accordion hero a flagship family experience; online song gallery and downloads, matching a recording from the existing MP3 collection, practice and playing as a band with friends. This is an independent import foundation alongside the active t-111 instrument and trainer implementation, not a second beat engine.
+  - id: t-114
+    milestone: m3
+    title: "In-world song gallery and recording alignment for the private music library"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-113]
+    acceptance: >-
+      Build an art-first song browser reachable from the shared band programming screen and tablet, on flat and XR clients. Search approved chart catalogs with provenance, import explicitly, show local matched/unmatched status and offer matching against indexed authorized Alexandria audio by artist/title/duration and optional local fingerprint; confirm ambiguous recordings and support offset, tempo/section alignment and manual correction. Play a verified aligned chart with its authorized local backing track or a synthesized backing from its own note data. Persist chart-to-recording links by opaque authorized media IDs and version, not raw paths, with revocation enforced at playback. Use existing music playback, permissions and job infrastructure; no automatic third-party audio downloads, new library exposure or public sharing. Verify match ambiguity, recordings with different intros/versions, offset correction, access denial and tablet/desktop controls.
+  - id: t-115
+    milestone: m6
+    title: "Family band performance and universal instrument mastery"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-111, t-114, t-117, t-118, t-119, t-120]
+    acceptance: >-
+      Reuse t-111's shared beat engine and instrument models: host a private session, assign distinct instrument or part slots to authorized friends/family, fill empty slots with auto-play, synchronize count-in and chart timeline across clients, handle late join/reconnect, drift and per-user calibration. Offer free jam, solo lessons, phrase loops, tempo slowdown, easy-to-authentic difficulty, interactive fingering/button maps, sustain, pitch and timing feedback, per-part scores and personal progression saved against Kind Robots identity. Every registered pitched, chordal, rhythmic or vocal instrument can select a compatible song part, transpose to its playable range, preview notation/tab or visual cue mapping and run solo, assisted auto-band or synchronous multiplayer score/training; never silently collapse complex parts into a five-lane game. Separate scoring by instrument, difficulty, physical/virtual input, assistance and chart version. Explain simplified controls versus authentic fingerings. For sax, retain the five-note beginner layout and implement a two-hand held instrument with calibrated grip anchors, lit low-poly movable key touches/virtual combinations, a chromatic fingering mode with octave controls and trigger pressure for expression; microphone breath is optional, off by default. Keep instrument geometry separate from interaction volumes and verify reach, hand occlusion, note changes during sustained breath, handedness and drop/teleport recovery. For accordion, test two-hand bellows travel, melody button layouts and bass/chord controls; keep controller shortcuts available. Include an original visually distinct performance and lesson UI with clear XR targets, readable desktop controls and individual volume/mute. Preserve per-user recording permissions and explicit sharing consent; do not broadcast private media or live recorded microphones. Verify deterministic scores and multiplayer synchronization, and collect measured Quest 2 latency/frame pacing and Quest 3/desktop mixed-session evidence before calling it ready.
+  - id: t-116
+    milestone: m4
+    title: "Local audio-to-chart creation and editing for authorized recordings"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-113]
+    acceptance: >-
+      Evaluate an offline Basic Pitch-style audio-to-MIDI transcription path on Ferngrotto through the existing authorized local job/lease infrastructure, prioritizing isolated instrument tracks or melodies. No external upload or new GPU service. Provide a tablet-accessible queued job with provenance, progress, preview, confidence limitations, editable notes/timing and explicit save as private chart; reuse t-113's chart format. Support selection of original stem or accessible backing where separation is available; do not claim reliable sax/accordion transcription from arbitrary full mixes. Demonstrate real synthetic/public-domain input and measured runtime; verify authorization, bounded resource use, correction and failure handling. No public export or redistribution by default.
+  - id: t-117
+    milestone: m2
+    title: "Authentic playable instrument foundation and showcase accordion and saxophone"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Build on the merged Band Stage (#266/#269) and coordinate with the remaining t-111 work; one instrument registry, transport, note events, mixer, save format and audio graph. Define extensible instrument profiles (range/transposition, tuning, note or chord mappings, articulation, grip anchors, control gestures, autoscheduler, compatible chart parts, samples or synthesis, accessible desktop fallback). Prioritize actually playable instruments over expanding the catalog. Deliver a recognizable articulated accordion with independently playable right-hand melody keys, left-hand bass/chord buttons and calibrated two-hand bellows travel controlling sound pressure in both directions, animated pleats, register presets including musette and beginner auto-bass. Deliver a curved sax with mouthpiece, bell, articulated key clusters, two-hand grips, thumbstick beginner mode, chromatic note/octave controls, expressive trigger breath and optional hand-tracked fingering after ergonomic testing. Animate individual keyboard/synth keys, drumstick hits and rebound, ukulele strings/fret positions; use original procedural geometry or rights-cleared existing assets and sound profiles. Separate geometry from interaction volumes; allow hands/controllers, seated reach, handedness, grip calibration, release recovery and live/auto play. Verify note transitions, chord voicing, sustained articulation, bellows direction and no stuck notes; measure physical Quest 2/3 interaction and latency, distinguish emulation.
+    note: >-
+      Owner 2026-12-21 PT explicitly prioritizes instruments that are really playable, especially a real accordion, before broader library features. Independent profile/geometry work may proceed from merged Band Stage rather than waiting for every t-111 acceptance item; avoid collisions with active t-111 slices.
+  - id: t-118
+    milestone: m2
+    title: "Electric guitar, electric bass and expanded fretted instrument performance"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-117]
+    acceptance: >-
+      Add original or cleared playable electric guitar and bass models to the same profile registry, with calibrated neck and body grips, responsive strings/fretboard, beginner chord/lane assist, intermediate fret and string selection, authentic optional fingering, strum or pick direction and velocity, chord voicings, bends/slides, palm muting and bass sustain. Support different tunings and transpose, amp presets (clean, overdrive, distortion), volume and effects via bounded browser audio graph. Reuse ukulele chord/tab model; provide auto-play, song part assignment, local free-play, tab/highway lessons and note/chord scoring. No replacement of the shared clock or copyrighted game assets. Test mappings, polyphony, latency, hand occlusion, note release and supported desktop and XR inputs.
+  - id: t-119
+    milestone: m2
+    title: "Playable violin and cello with expressive bowing"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-117]
+    acceptance: >-
+      Add recognizable violin and cello geometry with strings, fingerboard, separate bow and instrument positioning (violin shoulder/chin, cello seated endpin or standing accessibility variant). Controller or hand gestures choose string and pitch, bow contact and direction; bow speed/pressure control expression, with beginner pitch assist and advanced continuous intonation, sustain, vibrato and pizzicato. Use calibrated comfortable reach and desktop alternative. Include correct instrument ranges and transposition, freely licensed/original audio profiles, auto parts, guided intonation lessons and pitch/timing score inputs. Verify bow crossing, direction changes, release, polyphony where meaningful, pitch tolerance, safety and runtime performance.
+  - id: t-120
+    milestone: m5
+    title: "Real audio pitch detection, tuning and live instrument or vocal scoring"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Implement a local Web Audio pitch-analysis adapter for microphone or explicitly selected authorized audio input, with calibrated latency, tuner (note, cents, confidence), onset/rhythm and duration detection, silence/noise rejection and adjustable tolerance. Start with monophonic voice, sax, bowed strings and bass; evaluate polyphonic chord detection for guitar, uke, keyboard and accordion without claiming reliable recognition of every full mix. Allow physical instrument or singing practice and score only supported confident events; keep virtual controller notes as authoritative separately. Expose consent-driven input selection, level meter and optional monitoring off by default to avoid feedback; no raw microphone upload, persistence or external processing. Benchmark synthetic known frequencies, detuned notes, noise, attacks, octave errors, chord cases and latency on Quest/desktop. Reuse existing microphone permissions and clock; distinguish physical input from auto/assisted scores.
+  - id: t-121
+    milestone: m4
+    title: "Ollama-assisted song arranging and tab-to-band programming"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-113, t-116, t-117, t-003, t-005]
+    acceptance: >-
+      Reuse Ferngrotto Ollama through the existing authorized TextJob/parser path, not a second queue or autonomous URL agent. For a user-selected authorized local song, gather available title/artist, duration, detected beat/tempo map, transcribed melody/stems, authorized MIDI/MusicXML, and user-provided or license-cleared ukulele/guitar/bass tabs, chord sheets and lyrics metadata. Parse tab string/fret/tuning and chord names, capo, repeats, song sections and chord progression into a strict versioned schema. Keep deterministic musical timing and validation authoritative; use Ollama to reconcile structured evidence, suggest key/sections, select instrument-compatible voicings and creative accompaniment, and propose missing arrangement parts for drums, bass, guitar, keys/synth, uke, sax, accordion, violin, cello and vocals. Label exact imported notes, audio-detected notes, inferred chords and generated parts independently with confidence/provenance; never represent invented notes as official transcription. Show editable arrangement, per-part audition, transposition and difficulty preview, section alignment with local recording and explicit save; generate playable auto/accompaniment and lesson charts from the same part events. Treat source text as untrusted data; validate outputs, rights, pitch/range, timing, repeats, duration, chord fingering and resource bounds. No arbitrary-site scraping, DRM bypass, external audio upload or unapproved model download. Demonstrate an end-to-end original/public-domain song and supplied tab with measurable parser accuracy, repeatability, local job receipts and user correction.
+    note: >-
+      Owner specifically requests smart programming a song for the band using ukulele tabs and the existing Ollama parser. Tabs/chords are valuable harmonic evidence, not a guarantee of the original lead melody, bass or orchestration.
+  - id: t-122
+    milestone: m7
+    title: "Concert venues, reactive audiences and expressive performance effects"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-115]
+    acceptance: >-
+      Extend the Band Stage into multiple original authored venues (intimate jazz club, rock arena, festival or street stage), with reusable stage and sound systems, licensed or original low-cost audience assets, bounded animated audience groups reacting to timing, ensemble synchronization, combos and song sections. Add opt-in musical power-ups, stage lighting, camera/screen visuals and effects synchronized to the existing beat clock, including comfort/reduced-motion/flash limits, accessibility and separate assisted scores. Reuse the existing room manifestation and performance system; no mandatory locomotion, unbounded particles or new asset authority. Verify Quest 2 budget, Quest 3/desktop and mixed multiplayer.
+  - id: t-123
+    milestone: m8
+    title: "Band tour mode and shared career progression"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-115, t-122]
+    acceptance: >-
+      Deliver optional original tour progression with setlists, venue unlocks, band name and roles, solo or friend/family participation, adaptive difficulty, auto-filled missing parts, rehearsals and scored performances, audience feedback, achievements and per-account/band saves under existing Kind Robots identity. Make success measurable across parts and distinguish assistance, calibrations and chart versions; support reconnect and practice without penalties. Keep it private and noncommercial; no gambling or purchase requirements. Verify complete tour loop and progression on desktop and mixed headsets.
+  - id: t-124
+    milestone: m8
+    title: "Band playback and discovery integrations for MP3, YouTube and other authorized websites"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-114, t-115]
+    acceptance: >-
+      Before YouTube integration, verify Holodeck t-107 is available; its external dependency is not a local task ID. Reuse local MP3/authorized backing integration and existing t-107 YouTube and t-108 Spotify/player pathways; no duplicate account or media service. Provide a band-specific playlist and source adapter for authorized website links, with clear source/permissions, playable chart availability, synchronization/offset calibration, seeking and restart where permitted. Use official supported playback and APIs, respect individual account access, ads and embedding restrictions; do not rip, download, cache, extract or re-stream protected audio/video, share another member's account, circumvent access controls, or assume an external player provides reliable sample-clock sync. If the source cannot guarantee timing, offer reference listening or unranked practice with local authorized audio/arranged backing for scored performance. Validate source errors, privacy, drift, play/pause and mixed client behavior.
