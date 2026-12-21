@@ -1293,6 +1293,27 @@ tasks:
     Kind Robots #7734 merged 6bc96bc: Talk button on /serendipity when no relay answers, Whisper (Xenova/whisper-base.en, tiny.en on Quest) in a worker loaded from jsDelivr and Hugging Face like Kokoro, reply spoken with Kokoro in the saved voice; Chat Friend calls fall back to the s
 
     Full history: projects/serendipity/HISTORY.md#t-058
+- id: t-067
+  milestone: m17
+  title: "Authorize Serendipity folders and named repo work by account and host"
+  status: ready
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: [t-019]
+  acceptance: >-
+    Implement owner settings for opaque scopes registered by an enrolled host. Use one explicit
+    account baseline across companions and optional persona restrictions that can only narrow it.
+    Separate existing read-only media and asset catalog scopes, named repository review/write
+    scopes, and reviewed bounded local routines; an existing remote Conductor AGENT Todo is never
+    a local execution grant. Reuse verified host/media boundaries, GitHub repo allowlists and
+    PR/receipt contracts. Persist no effective permission by default; employ revisioned owner
+    edits and revalidate authority at dispatch and each sensitive host operation. Deny unknown,
+    stale, unpaired, revoked and out-of-root requests, no arbitrary shell, path discovery, private
+    credentials, host changes, or gate bypass. Test synthetic accounts, narrowing, host changes,
+    Windows link/reparse and path boundaries, revocation and typed script versus Todo routing.
+    See HOST-PERMISSIONS.md. The owner's examples are potential folders only, not actual grants;
+    do not inspect or change any of them until a specific narrow rollout is authorized.
 - id: t-059
   milestone: m17
   title: Review and submit Serendipity project and task proposals
