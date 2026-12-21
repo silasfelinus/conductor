@@ -316,3 +316,9 @@ Serendipity GitHub delegation round (t-039, t-040, t-041) built together in one 
 
 Kind Robots #7694 merged as b346d8ddff171044f11668cd6306634cb806d167 (head 9c7bb2ba02ca) with TypeScript, Contract verifiers, verify, Changed-file Prettier and GitGuardian green. No schema change, existing server GITHUB_TOKEN and SERENDIPITY_GITHUB_REPOSITORIES allowlist, no new secret. Issues view filters open issues by label and assignee, shows detail with labels, assignees, comments and Conductor task mentions. PATCH /api/serendipity/github/issue edits title/body/labels, closes as completed or not planned (confirmed) or reopens, refuses when updated_at moved (concurrent edit), never touches comments, returns GitHub's result. Master roadmap issues ([ROADMAP] title, roadmap or conductor:skip label) are read-only and those labels cannot be added; closing never marks a Conductor task complete.
 <!-- note:end t-041 -->
+
+## t-058 — Serendipity voice on tablets and the Quest browser, and a talk point inside Holodeck
+
+<!-- note:begin t-058 -->
+Kind Robots #7734 merged 6bc96bc: Talk button on /serendipity when no relay answers, Whisper (Xenova/whisper-base.en, tiny.en on Quest) in a worker loaded from jsDelivr and Hugging Face like Kokoro, reply spoken with Kokoro in the saved voice; Chat Friend calls fall back to the same recognizer; relay absence and wake word no longer shown as errors. Holodeck #263 merged 2e8b77f: talk card beside the sisters (Talk, Type, Quiet, sister tabs), /account/companion-chat room-service relay to Kind Robots /api/serendipity/chat, headset Whisper tiny.en in a worker, browser voice with captions fallback, sister nods while speaking. Untested on a real iPad or Quest: Whisper speed, first load, mic prompt, whether the Quest browser has a speech voice.
+<!-- note:end t-058 -->
