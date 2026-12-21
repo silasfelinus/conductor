@@ -712,7 +712,27 @@ tasks:
       worker/holodeck-t032-foldersets-1d9846c2 at 8b4d5999554a47065944387ba36579fb024f428b adds strict account-private named gallery folderset persistence and authenticated HTTPS GET/POST route, atomic revisioned storage, catalog authorization on load/save, hidden-set preservation and bounded folder/dwell settings. Four-file scope inspected; storage, stale write, revocation, isolation and symlink tests added. CI pending. Return ready after merge for folderset UI, authoritative room protocol, rolling wings and playback grants. No production or live media access.
 
       #154 merged d13e8ab7e0ad443b410b049c99eae9d59a764a47 from 8b4d5999554a47065944387ba36579fb024f428b after three checks passed. Account-private folderset persistence on main. Remaining UI, room protocol, rolling wings and grant lifecycle. No live media or deployment.
-    updated: '2026-12-21T13:15:09Z'
+
+      Owner roadmap Phase 1 (2026-12-21): holodeck#272 merged
+      2ddf966ee8f6bb7862516a56fdadbba067daa3d0 from 3ec58f36186cb39328f6271a7e9e40a0cdba861a
+      after bootstrap-tests, client-build and GitGuardian passed. Infinite Gallery is a
+      separate destination (far west floor; dock button, tablet Comfort row, in-gallery arch;
+      no hub doorway yet, all eight hall walls are taken). Screen engine: MAX_GALLERY_FRAMES
+      12 -> 256, four tiers (default 1/3/12/20 = 36, up to 200), per-tier/per-screen shapes
+      and overrides, groups by tier or screen, slideshow (3-600 s, independent or
+      synchronized), random video playlists (one decoder per synchronized group), fixed,
+      pattern, off, pause/next/reshuffle, muted-by-default audio with one-group focus, decoder
+      budget Quest 2 4 / desktop 6. Wall of Wonders: centred giant in a curved 16:9-cell
+      mosaic with rows, columns, cell, spacing, curvature, distance and elevation. Named saved
+      walls via account-private revisioned GET/POST /media/gallery-configs with catalog
+      recheck and hidden-wall preservation. Lectern board for the headset, desktop panel with
+      diagnostics. 17 unit tests; browser smoke covers entry, 36/100 screens and a board
+      click. Not yet: real-media playback in a browser, Quest emulator gallery pass, physical
+      Quest 2, measured limits. Remaining t-032 scope: Floating Dreamscape and Infinite Museum
+      layouts, environments, gallery tablet and point-at-screen controls, shared sessions,
+      stress tests and hub access.
+    updated: '2026-12-21T13:39:51Z'
+    implementation_pr: 'silasfelinus/holodeck#272'
 
   - id: t-033
     milestone: m7
