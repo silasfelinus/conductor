@@ -1,0 +1,93 @@
+# t-087: Valveheart (8-castle, stage code 8-4). The shared World 8 sky stays the plane behind the approach.
+# Audit 2026-12-21: Lady Spigot, Teo (caged and helping), the finale cutscenes, boss gate and shared props already
+# exist and are reused. Steam, water, hazards, bars, the flood and all collision stay code-owned.
+# Public game art per existing owner direction; use the established art pipeline.
+round: save-the-plumber-valveheart
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: valveheart-interior
+  lane: krea2
+  entity: location
+  title: Valveheart interior
+  size: 1344x768
+  seed: 87501
+  negative: text, letters, numbers, signage, logo, watermark, interface, people, creatures, photorealism, fisheye,
+    perspective distortion, foreground platforms, letterbox bars, gore, anatomical heart
+  prompt_prose: Original painted storybook side-scrolling platformer background, the inside of a colossal brass and
+    enamel pumping station shaped like a mechanical heart. Four huge rounded copper chambers joined by thick curving
+    pipes along the back wall, slow flywheels and riveted ribs between them, small round portholes glowing amber,
+    deep indigo shadows. Straight side view, calm open middle band, muted plum, slate blue and copper mid-tones,
+    clean readable shapes, no foreground objects.
+- key: valveheart-gate-frame
+  lane: krea2
+  entity: prop
+  title: Heart gate frame
+  size: 1024x1024
+  seed: 87502
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background, photorealism,
+    cropped object, closed door, people
+  prompt_prose: One square slate stone gateway with a large perfectly round open hole through its middle, the hole
+    ringed by a thick brass collar with heavy bolts, two small copper pipes running up its sides. The flat vivid
+    magenta background shows through the round hole. Strict front elevation, isolated object on a flat vivid magenta
+    chroma-key field with generous margins, hand-painted slate stone and warm brass, dark navy outlines, storybook
+    platformer sprite.
+- key: valveheart-gate-door
+  lane: krea2
+  entity: prop
+  title: Heart gate valve door
+  size: 1024x1024
+  seed: 87503
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background, photorealism,
+    cropped object, frame, wall, people
+  prompt_prose: One perfectly round vault door like a giant valve, deep red enamel face with a warm brass rim and a
+    big four-spoked brass handwheel in the centre. Strict front elevation, a single circular isolated object on a
+    flat vivid magenta chroma-key field with generous margins, hand-painted, dark navy outlines, storybook platformer
+    sprite.
+- key: valveheart-valve
+  lane: krea2
+  entity: prop
+  title: Valve hall standpipe
+  size: 768x1024
+  seed: 87504
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background, photorealism,
+    cropped object, steam, water, people
+  prompt_prose: One short upright slate blue enamel standpipe on a wide bolted iron foot, topped by a round brass
+    handwheel with six spokes facing the viewer. Strict front elevation, isolated object on a flat vivid magenta
+    chroma-key field with generous margins, hand-painted enamel and warm brass, dark navy outlines, storybook
+    platformer sprite.
+- key: valveheart-teo-cell
+  lane: krea2
+  entity: location
+  title: Teo's cell
+  size: 1344x768
+  seed: 87505
+  negative: text, letters, numbers, signage, logo, watermark, interface, people, creatures, photorealism, fisheye,
+    perspective distortion, foreground platforms, letterbox bars, bars, cage, skeleton
+  prompt_prose: Original painted storybook side-scrolling platformer background, a snug stone and brass basement
+    room that a tinkering plumber has made homely. Low pipes along the back wall, a hanging lantern, a hammock, a
+    shelf of hand-made clockwork toys, a wrench on a hook and little paper sketches of rivers with no writing.
+    Straight side view, calm open middle band, muted teal and umber mid-tones with warm lantern light, clean readable
+    shapes, no foreground objects.
+- key: valveheart-outflow
+  lane: krea2
+  entity: location
+  title: The outflow at dawn
+  size: 1344x768
+  seed: 87506
+  negative: text, letters, numbers, signage, logo, watermark, interface, people, creatures, photorealism, fisheye,
+    perspective distortion, foreground platforms, letterbox bars
+  prompt_prose: Original painted storybook side-scrolling platformer background, sunrise over a wide green valley
+    where many bright rivers run downhill away from a distant dark citadel of pipes, waterfalls pouring from its
+    walls back to the land, mist and tiny villages along the banks. Straight side view, calm open sky in the middle
+    band, soft peach, gold and fresh blue-green, clean readable shapes, no foreground objects.
