@@ -1343,8 +1343,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: claimed
-    updated: '2026-12-21T08:34:03.333Z'
+    status: review
+    updated: '2026-12-21T08:36:16.280Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1388,6 +1388,8 @@ tasks:
       Holodeck PR #257 merged 6af538aecf99ade34b0338a0a200e1cc71e34861 at head db5ddf42e32e336ed9372c548734230a8a238f10 after all three checks passed (client-build on its one rerun; the first run failed in the voice chat step, as two other branches did the same night). Players now have a body on the sisters' 17-joint skinned costume rig (shared rigBody.ts, player silhouette), and You can pick the starter costume pieces, saved in the existing Kind Robots payload. Peers still see palette proxies because presence strips pieces; moving peers onto the rig remains. Synthetic tests only; headset unverified. No deployment.
 
       Verified #257 merged and no open wardrobe PR; remaining multiplayer pieces and head customization are requested.
+
+      Holodeck worker/holodeck-t069-peer-wardrobe-91284a at 01582ed87236d783ee9e4524a7a0472f6965e532 projects the validated saved starter costume IDs to room peers and renders shared skinned player rigs with generic fallback, pose interpolation and teardown. Eleven targeted Node tests passed; room-service and browser live costume refresh checks added, full CI pending. Partial: hairstyle and face slots, approved external wearables and live headset validation remain. No deployment.
     owner: worker
     claimed_by: wardrobe-20261221083327555-91284a
     claimed_at: '2026-12-21T08:34:03.333Z'
