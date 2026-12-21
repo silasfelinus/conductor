@@ -293,3 +293,20 @@ QA must verify both formats in local and live sessions, state equality
 after each accepted turn, all privacy boundaries, shared-row replacement
 and no-refresh updates, reload/handoff and reconnect, legal deck ownership,
 pack odds, reward/sale deduplication and device layout before closure.
+
+## v3 owner addendum: the chaos clock (2026-12-21 PT)
+
+Constructed, Shared, draft and solo-run battles land a chaos rule after every
+third turn, counting both players: White first, then Black, alternating. Card
+slots and scenario rules above are unchanged.
+
+- A landed rule stays until that player's next one replaces it. It uses no
+  ongoing card slot, cannot be replaced by a card and never enters a discard
+  pile. A card that retires an opposing effect may retire it.
+- It lands after a complete legal turn, so it never changes which turns were
+  legal. It may give check to the player about to move, but never exposes the
+  player who just moved and never ends the game. If no rule fits, none lands.
+- When the next rule lands and for whom is public. Which rule it is stays
+  hidden, along with the seed.
+- Classic, Chess960, campaign chapters and puzzles have no clock. A match keeps
+  the schedule it was created with.
