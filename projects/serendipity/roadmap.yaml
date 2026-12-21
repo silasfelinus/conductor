@@ -333,8 +333,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: ready
-  updated: '2026-12-21T20:20:59.771Z'
+  status: claimed
+  updated: '2026-12-21T20:21:42.871Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -404,6 +404,9 @@ tasks:
     Scoped branch worker/serendipity-t025-gpu-residency-9f31 at 61ddac9cb152633fddde869d12d965371b522921 adds explicit predictive model warmup, bounded configurable conversation residency, boundary priority, sanitized timing and gated overlap benchmark. 52 direct unparameterized synthetic test functions passed; pytest not installed, full CI pending. Physical overlap and production CPU fallback remain unverified and disabled; return ready after merge.
 
     Conductor #9186 merged 46620fe63b5038c7595bd100fbe140937abc8cb5; all 18 latest-head checks succeeded, including full Python suite. Predictive warmup, priority and guarded benchmark are on main. Remaining: host overlap measurements, production CPU/concurrent admission, Chat Friend reservation integration and commissioning. No live deployment or host measurement claimed.
+  owner: worker
+  claimed_by: gpu-call-hint-20261221202142871-2c4a
+  claimed_at: '2026-12-21T20:21:42.871Z'
 
 - id: t-026
   milestone: m10
