@@ -483,6 +483,20 @@ def test_masked_request_carries_the_ledger_priority():
         enq.build_masked_request({"priority": 5000}, lane, subject, source, mask)
 
 
+def test_masked_request_carries_denoise():
+    pytest = __import__("pytest")
+    pytest.importorskip("PIL")
+    lane = {"key": "mouth", "engine": "kontext", "prompt": "prose", "denoise": 0.8}
+    subject = {"key": "mouth", "size": "40x20", "prompt_prose": "a mouth"}
+    source = _png("red", (40, 20))
+    mask = enq.make_mask(source, [0, 0, 0.5, 1])
+    assert enq.build_masked_request({}, lane, subject, source, mask)["denoise"] == 0.8
+    assert enq.build_masked_request({}, lane, {**subject, "denoise": 0.7}, source, mask)["denoise"] == 0.7
+    assert "denoise" not in enq.build_masked_request({}, {**lane, "denoise": None}, subject, source, mask)
+    with pytest.raises(ValueError):
+        enq.build_masked_request({}, lane, {**subject, "denoise": 0.1}, source, mask)
+
+
 def test_bad_mask_box_is_refused():
     pytest = __import__("pytest")
     pytest.importorskip("PIL")
