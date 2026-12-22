@@ -1704,10 +1704,13 @@ tasks:
   - id: t-108
     milestone: m6
     title: "Per-course unmodified best-time leaderboards and personal records"
-    status: ready
+    status: claimed
     depends_on: [t-107, t-011, t-020]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
       Silas, 2026-12-12 PT: best-time leaderboards for each level, excluding all mod use including cosmetic mods. Reuse the shared Arcade account/leaderboard infrastructure where suitable, but keep elapsed time ascending and separate from the existing high-score boards. Key by stable authored map node and ruleset/course revision, distinguish normal exits from shortcuts and cache variants, and cover every playable authored level including optional courses. Add personal bests and top times with map/course access and a restartable standardized fresh-start time-trial using the same base movement, fixed loadout/seed and normal in-course pickups; exclude Maker, demo, autopilot, endless, checkpoint resumes and any modifier-enabled attempt. Freeze eligibility for the entire attempt; turning mods off mid-run cannot restore it. Count active simulation time from start to valid finish (not menu/pause/loading), invalidate death/restart attempts, preserve unmodified personal records across save/cloud reload, and never synthesize old times from aggregate play time. Use authenticated server-side validation and bounded replay verification (or equivalent trusted simulation), rate limits, account-safe attribution and deterministic tie ordering; do not imply a client boolean is cheat-proof. No public exposure before game release approval. Verify ordinary clears, invalid/modified submissions, tampering, ordering, course identity, revision compatibility, persistence and responsive UI before handoff.
+    claimed_by: 20261222T2000Z-plumber-t108-best-times
+    claimed_at: '2026-12-22T19:58:40Z'
+    updated: '2026-12-22T19:58:40Z'
