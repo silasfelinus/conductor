@@ -72,14 +72,31 @@ function Update-Repo([string]$Path) {
     return 'pulled'
 }
 
-function Test-Pm2Access {
-    # PM2 answers on one Windows pipe, and that pipe keeps the rights of the
-    # logon that started the PM2 daemon. Started from an administrator window or
-    # an SSH session (Termius), it refuses an ordinary window with EPERM.
-    # Continue: Windows PowerShell 5.1 makes redirected native stderr fatal under Stop.
-    $ErrorActionPreference = 'Continue'
-    $text = & pm2 pid kr-relay 2>&1 | Out-String
-    return $text -notmatch 'EPERM'
+# PM2 started from an administrator window or SSH refuses a normal window with
+# EPERM. Goes through cmd so stderr cannot trip ErrorActionPreference on 5.1.
+function Test-Pm2Blocked {
+    $text = (& cmd.exe /d /c 'pm2 pid kr-relay 2>&1') | Out-String
+    return ($text -match 'EPERM')
+}
+
+# Save the app list and stop an administrator-owned PM2, after one Windows
+# permission prompt. Returns $true once it is stopped.
+function Stop-AdminPm2 {
+    Write-Host 'PM2 is running as administrator, so this window cannot control it.'
+    Write-Host 'Restarting it under your normal login. Click Yes when Windows asks.'
+    Write-Host 'This interrupts ComfyUI, relay, training and import work. Click No to leave it alone.'
+    try {
+        # Stops PM2 only if the app list was saved first.
+        $stop = Start-Process cmd.exe -Verb RunAs -Wait -PassThru -ArgumentList '/c pm2 save && pm2 kill'
+    } catch {
+        Write-Warning 'Permission was not given. PM2 was left running as it was.'
+        return $false
+    }
+    if ($stop.ExitCode -ne 0) {
+        Write-Warning "PM2 could not be saved and stopped (exit $($stop.ExitCode))."
+        return $false
+    }
+    return $true
 }
 
 foreach ($program in @('git', 'node', 'pm2')) {
@@ -118,88 +135,104 @@ foreach ($repo in $repos) {
     }
 }
 
-# Ask once, before the Holodeck build: without PM2 neither step below can finish.
-$pm2Access = $Preview -or (Test-Pm2Access)
-if (-not $pm2Access) {
-    Write-Step 'PM2 needs an administrator window'
-    Write-Warning 'PM2 was started from an administrator window or an SSH session, so Windows does not let this window control it.'
-    Write-Host 'Everything PM2 already runs is untouched, and nothing was rebuilt or restarted.'
-    Write-Host 'Open PowerShell with Run as administrator and run this script again.'
-    Write-Host 'Do not use pm2 kill: it stops ComfyUI, the relay and Holodeck together.'
-    $failed += @('Holodeck startup', 'Relay status')
+$pm2Blocked = $false
+$pm2Restarted = $false
+if (-not $Preview -and (Test-Pm2Blocked)) {
+    Write-Step 'PM2'
+    if (Stop-AdminPm2) {
+        # Not piped or captured: the PM2 daemon this starts could hold a pipe open.
+        & pm2.cmd resurrect
+        if ($LASTEXITCODE -ne 0) {
+            Write-Warning 'PM2 stopped, but its apps did not all start again. Run: pm2.cmd resurrect'
+        } elseif (Test-Pm2Blocked) {
+            Write-Warning 'Something started PM2 as administrator again first. Run this script again.'
+        } else {
+            $pm2Restarted = $true
+        }
+    }
+    $pm2Blocked = -not $pm2Restarted
+    if ($pm2Blocked) { $failed += 'PM2 access' }
 }
 
-if ($pm2Access) {
-    Write-Step 'Holodeck'
-    $holodeck = Join-Path $CodeRoot 'holodeck'
-    $launcher = Join-Path $holodeck 'tools\holodeck-up.mjs'
-    $config = Join-Path $MediaRoot 'holodeck-up.json'
-    if (-not $holodeckUpdated) {
-        Write-Warning 'Holodeck was not successfully updated; not restarting an uncertain checkout.'
-        $failed += 'Holodeck startup'
-    } elseif (-not (Test-Path -LiteralPath $launcher -PathType Leaf) -or
-              -not (Test-Path -LiteralPath $config -PathType Leaf)) {
-        Write-Warning "Launcher or prior startup configuration missing. Expected $launcher and $config."
-        $failed += 'Holodeck startup'
-    } elseif ($Preview) {
-        Write-Host "Would run node $launcher --media $MediaRoot"
-    } else {
-        # Existing launcher builds a fresh release, restarts only its PM2 services,
-        # verifies the served build, and restores remembered feature settings.
-        Push-Location -LiteralPath $holodeck
-        try {
-            & node $launcher --media $MediaRoot
-            if ($LASTEXITCODE -ne 0) {
-                Write-Warning "Holodeck launcher failed (exit $LASTEXITCODE). Check the privacy-safe startup code above; configuration was not reset."
-                $failed += 'Holodeck startup'
-            }
-        } finally {
-            Pop-Location
+Write-Step 'Holodeck'
+$holodeck = Join-Path $CodeRoot 'holodeck'
+$launcher = Join-Path $holodeck 'tools\holodeck-up.mjs'
+$config = Join-Path $MediaRoot 'holodeck-up.json'
+if (-not $holodeckUpdated) {
+    Write-Warning 'Holodeck was not successfully updated; not restarting an uncertain checkout.'
+    $failed += 'Holodeck startup'
+} elseif ($pm2Blocked) {
+    Write-Warning 'Not started: this window cannot control PM2 (see above).'
+    $failed += 'Holodeck startup'
+} elseif (-not (Test-Path -LiteralPath $launcher -PathType Leaf) -or
+          -not (Test-Path -LiteralPath $config -PathType Leaf)) {
+    Write-Warning "Launcher or prior startup configuration missing. Expected $launcher and $config."
+    $failed += 'Holodeck startup'
+} elseif ($Preview) {
+    Write-Host "Would run node $launcher --media $MediaRoot"
+} else {
+    # Existing launcher builds a fresh release, restarts only its PM2 services,
+    # verifies the served build, and restores remembered feature settings.
+    Push-Location -LiteralPath $holodeck
+    try {
+        & node $launcher --media $MediaRoot
+        if ($LASTEXITCODE -ne 0) {
+            Write-Warning "Holodeck launcher failed (exit $LASTEXITCODE). Check the privacy-safe startup code above; configuration was not reset."
+            $failed += 'Holodeck startup'
         }
+    } finally {
+        Pop-Location
     }
+}
 
-    Write-Step 'Relay'
-    if ($Preview) {
-        Write-Host 'Would inspect kr-relay PID; leave a running relay alone unless -RestartIdleRelay was supplied.'
-    } else {
-        # pm2 pid is used instead of jlist/env, so credentials are never printed.
-        $pidLines = @(& pm2 pid kr-relay)
-        $pidExit = $LASTEXITCODE
-        $numeric = @($pidLines | ForEach-Object { "$_".Trim() } | Where-Object { $_ -match '^\d+$' })
-        if ($pidExit -ne 0 -or $numeric.Count -ne 1) {
-            Write-Warning 'Could not establish relay process state. No restart attempted.'
-            $failed += 'Relay status'
-        } elseif ($numeric[0] -eq '0' -or $RestartIdleRelay) {
-            # Never pass --update-env: retain the registered PM2 environment.
-            & pm2 restart kr-relay
-            if ($LASTEXITCODE -ne 0) {
-                $failed += 'Relay restart'
-            } else {
-                Start-Sleep -Seconds 3
-                $newPid = @(& pm2 pid kr-relay | ForEach-Object { "$_".Trim() } | Where-Object { $_ -match '^[1-9]\d*$' })
-                if ($LASTEXITCODE -ne 0 -or $newPid.Count -ne 1) {
-                    Write-Warning 'Relay did not return a running PID.'
-                    $failed += 'Relay verification'
-                } else {
-                    Write-Host 'Relay is running (PM2 PID confirmed; job processing not independently verified).'
-                    & pm2 save
-                    if ($LASTEXITCODE -ne 0) { $failed += 'PM2 save' }
-                }
-            }
+Write-Step 'Relay'
+if ($Preview) {
+    Write-Host 'Would inspect kr-relay PID; leave a running relay alone unless -RestartIdleRelay was supplied.'
+} elseif ($pm2Blocked) {
+    Write-Warning 'Not checked: this window cannot control PM2 (see above).'
+    $failed += 'Relay status'
+} else {
+    # pm2 pid is used instead of jlist/env, so credentials are never printed.
+    $pidLines = @(& pm2 pid kr-relay)
+    $pidExit = $LASTEXITCODE
+    $numeric = @($pidLines | ForEach-Object { "$_".Trim() } | Where-Object { $_ -match '^\d+$' })
+    if ($pidExit -ne 0 -or $numeric.Count -ne 1) {
+        Write-Warning 'Could not establish relay process state. No restart attempted.'
+        $failed += 'Relay status'
+    } elseif ($numeric[0] -eq '0' -or $RestartIdleRelay) {
+        # Never pass --update-env: retain the registered PM2 environment.
+        & pm2 restart kr-relay
+        if ($LASTEXITCODE -ne 0) {
+            $failed += 'Relay restart'
         } else {
-            Write-Host 'Relay is running; left it alone to preserve active work.'
-            Write-Host 'Use -RestartIdleRelay only after checking that no generation or delivery work is active.'
+            Start-Sleep -Seconds 3
+            $newPid = @(& pm2 pid kr-relay | ForEach-Object { "$_".Trim() } | Where-Object { $_ -match '^[1-9]\d*$' })
+            if ($LASTEXITCODE -ne 0 -or $newPid.Count -ne 1) {
+                Write-Warning 'Relay did not return a running PID.'
+                $failed += 'Relay verification'
+            } else {
+                Write-Host 'Relay is running (PM2 PID confirmed; job processing not independently verified).'
+                & pm2 save
+                if ($LASTEXITCODE -ne 0) { $failed += 'PM2 save' }
+            }
         }
-        & pm2 status
-        if ($LASTEXITCODE -ne 0) { $failed += 'PM2 status' }
+    } else {
+        Write-Host 'Relay is running; left it alone to preserve active work.'
+        Write-Host 'Use -RestartIdleRelay only after checking that no generation or delivery work is active.'
     }
+    & pm2 status
+    if ($LASTEXITCODE -ne 0) { $failed += 'PM2 status' }
 }
 
 Write-Step 'Summary'
 if ($Preview) { Write-Host 'Preview only: no pulls, rebuilds or restarts performed.' }
 if ($pulled.Count) { Write-Host ('Updated: ' + ($pulled -join ', ')) }
 if ($skipped.Count) { Write-Host ('Optional checkout absent: ' + ($skipped -join ', ')) }
-Write-Host 'ComfyUI, Ollama, kr-download, and other PM2 services were not restarted.'
+if ($pm2Restarted) {
+    Write-Host 'PM2 and all its services were restarted under your normal login.'
+} elseif (-not $pm2Blocked) {
+    Write-Host 'ComfyUI, Ollama, kr-download, and other PM2 services were not restarted.'
+}
 if ($failed.Count) {
     Write-Warning ('Incomplete: ' + ($failed -join ', '))
     exit 1
