@@ -41,7 +41,7 @@ foreach ($name in $AllowUpgrade) { $extra += @('--allow-upgrade', $name) }
 $code = $LASTEXITCODE
 Log ''
 if ($code -eq 0) {
-  Log 'Compatible. Next: SpeechGen-2-Stage.ps1 -Resolution <the "resolution" name above>'
+  Log 'Compatible. Next: SpeechGen-2-Stage.ps1 (it picks this check up by itself)'
 } else {
   Log 'Not compatible as resolved; see "conflict" above. Nothing was changed.'
 }

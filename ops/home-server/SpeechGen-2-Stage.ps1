@@ -12,10 +12,12 @@ serendipity t-027 step 2: stage the isolated speech runtime (owner-authorized).
 Never changes the text venv, live ComfyUI (D:\comfy\comfy-fast), PM2 or the
 GPU, and launches no engine.
 
-  powershell -ExecutionPolicy Bypass -File D:\code\Conductor\ops\home-server\SpeechGen-2-Stage.ps1 -Resolution speech-resolution-xxxx
+  powershell -ExecutionPolicy Bypass -File D:\code\Conductor\ops\home-server\SpeechGen-2-Stage.ps1
+
+It uses the newest compatible check from step 1; -Resolution picks another.
 #>
 param(
-  [Parameter(Mandatory = $true)][string]$Resolution,
+  [string]$Resolution = 'latest',
   [string]$Conductor = 'D:\code\Conductor',
   [string]$Python = 'C:\Python312\python.exe',
   [string]$Authorization = '',
