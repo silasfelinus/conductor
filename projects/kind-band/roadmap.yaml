@@ -54,7 +54,7 @@ milestones:
   - id: m9
     title: "TRIANGLE HERO: NAM EDITION — cinematic concert production"
     weight: 20
-    status: not-started
+    status: in-progress
 tasks:
   - id: t-001
     milestone: m1
@@ -241,7 +241,7 @@ tasks:
   - id: t-007
     milestone: m9
     title: "Nam Edition: complete six-act production bible and cue sheets"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: []
@@ -250,51 +250,200 @@ tasks:
     owner: worker
     claimed_by: 2026-12-22T20:55:29Z-t007-nam-bible
     claimed_at: '2026-12-22T20:55:30Z'
-    updated: '2026-12-22T20:55:30Z'
+    updated: '2026-12-22T21:00:25Z'
   - id: t-008
     milestone: m9
     title: "Nam Edition: final orchestral soundtrack and synchronized rhythm charts"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
-    depends_on: [t-007, t-003]
+    depends_on: [t-007]
     acceptance: >-
-      Download verified rights-cleared orchestral recordings or render original/rights-safe arrangements into authorized local media storage for every act. Record separate composition, arrangement and recording permissions, source, attribution, revision, checksum, recording IDs and measured durations. Align three difficulty charts and all cue sheets against the exact chosen recordings; test tempo changes, offsets, calibration, seeking/restart, preload, seamless transitions, decoding, fallback and audio mixing. Deliver playable soundtrack/programme; synth remains fallback. No downloading protected sources, committing audio to Holodeck, external upload, new catalog or paid/public release.
+      Download verified rights-cleared orchestral recordings or render original/rights-safe arrangements into
+      authorized local media storage for every act, to the lengths and arrangement notes in
+      projects/kind-band/NAM-EDITION-BIBLE.md sections 4 and 6. Record separate composition, arrangement and
+      recording permissions, source, attribution, revision, checksum, recording IDs and measured durations.
+      Publish the time of every landmark in section 5 for each recording. Write three charts an act against
+      the exact chosen recordings (Act I stays at thirteen strikes on every level) and align all cue sheets;
+      test tempo changes, offsets, calibration, seeking/restart, preload, seamless transitions, decoding,
+      fallback and audio mixing with a separate dialogue level. Deliver the playable soundtrack and programme;
+      synth remains fallback. No downloading protected sources, committing audio to Holodeck, external upload,
+      new catalog or paid/public release.
     note: >-
-      Reuse shared catalog and source-attachment work t-003 and existing chart/media adapters; do not create a second music store. See kind_robots#7788.
+      Work began 2026-12-22 in the Nam Edition channel's soundtrack thread; look for its claim or open PR
+      before starting. The dependency on t-003 was removed: recordings carry their own provenance record now
+      and join the shared catalog when t-003 is ready. Do not create a second music store. See
+      kind_robots#7788. Files it owns while open: music.ts, sound.ts, synth.ts, stage-clock.ts in the shared
+      hero core.
   - id: t-009
     milestone: m9
     title: "Nam Edition: mastered acted voice pack and complete narrative"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-007]
     acceptance: >-
-      Deliver the complete acted Sully lines and reaction variants, concert announcer, appropriate internal monologue, scripted interludes and closing exchange as original prerecorded authorized local audio with stable cue IDs and delivery receipts; do not require fresh TTS during gameplay. Use existing local voice/asset pipeline and both Hero runtimes, retain device voice/caption fallback, verify clip timing, levels, audibility, no overlapping dialogue, preload and mute/dialogue volume. Treat Herman and his memories respectfully. See kind_robots#7788.
+      Deliver every line in projects/kind-band/NAM-EDITION-SCRIPT.md (Sully, Herman, the announcer) as
+      original prerecorded, mastered audio named by line ID, with two takes of each Act II line, a manifest
+      (ID, speaker, take, seconds, loudness, checksum, voice and model or performer, rights) and direction
+      from bible section 9. Render once with an existing local voice whose license allows it, reusing the
+      am_fenrir and whisper() treatment as the Sully reference; no paid service and no real person imitated.
+      Both runtimes preload the pack and play it in place of on-the-fly Kokoro and device speech, keeping
+      captions with speaker names, then device voice, as fallback. Lines already in the game ship first; new
+      lines are delivered now and heard once t-013 calls them. Verify a file for every ID, no clipping,
+      matched loudness, no overlap, and a mute and dialogue level that work.
+    note: >-
+      Holodeck commits no audio: it loads the pack from authorized storage by the same route t-008 uses.
+      Audible judgement of the acting is a playtest observation, not a gate. See kind_robots#7788.
   - id: t-010
     milestone: m9
-    title: "Nam Edition: five cinematic environments, original art and synchronized effects"
-    status: waiting
+    title: "Nam Edition: Carnegie Hall, from backstage to the bare bulb"
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-007]
     acceptance: >-
-      Deliver original generated/cleared optimized art and mesh assets for Carnegie Hall, jungle, marsh, deserted village and perimeter, triangle and instrument materials, title/act posters, illustrated programme and results. Integrate rain, water, reflections, atmospheric lighting, smoke/fire/embers, cinematic match cuts, synchronized environmental audio/effects, bounded particles, haptics and a triumphant return to the hall in both renderers. No human models in the memory environments, casualties or targets. Reuse existing ArtJob/asset storage, reference stable authorized assets, validate real decoded files and bindings; no SVG art or placeholder substitution. Preserve reduced-intensity, seated and performance modes. See kind_robots#7788.
+      First of the set tasks: it also settles how both runtimes load approved models and materials with the
+      present code-built set as fallback, for t-014 to t-017 to reuse. Deliver the hall- assets in
+      projects/kind-band/NAM-EDITION-BIBLE.md section 10 and dress the prelude, Acts I and VI, the bow and the
+      epilogue as sections 4 and 6 describe: gilt arch, velvet, tiers, ring chandeliers that dim by ring,
+      authentic instruments left on their chairs, and the hall rising through the village in the finale.
+      Browser and headset. The house stays dark and no person is shown. Keep section 7 budgets (60 fps mid
+      phone at medium, 72 fps Quest 2 target, about 150k triangles in view), Gentle, seated and low-picture
+      modes. Verify real decoded files and bindings for every hall- ID, the fallback with each file refused,
+      and before/after pictures in both runtimes.
+    note: >-
+      Narrowed 2026-12-22 from all five sets: the others are t-014, t-015 and t-016, effects t-017 and
+      pictures t-018. Meshes go through the ArtJob mesh lane (holodeck t-015 budgets), nothing generated is
+      committed to Holodeck, and pieces with no usable mesh yet may be better code-built geometry with real
+      materials. See kind_robots#7788.
   - id: t-011
     milestone: m9
     title: "Nam Edition: full concert progression, practice and replay"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-007, t-008]
+    depends_on: [t-008, t-013]
     acceptance: >-
-      Integrate Nam-specific full-show and act selection, three distinct charts, practice/tempo calibration, pause/retry/act checkpoints, accessible inputs, seated XR, persistent settings and separate music/dialogue/effects volume, reduced sensory intensity, account progress, achievements, scrapbook/programmes and newspaper reviews, unlockable triangles, encore and records. Coordinate with holodeck/t-131 and kind-band/t-006 shared service owners; do not duplicate their implementations or change active claims. If shared functionality is not yet available, integrate the existing compatible service when ready. Test cross-device restore, reload, account isolation and score/chart version separation. See kind_robots#7788.
+      Integrate what projects/kind-band/NAM-EDITION-BIBLE.md section 11 lists: act selection in the headset
+      (the browser has it), start of act and interlude checkpoints with "Go on from", practice from any
+      landmark at half, three-quarter or full speed with a loop, timing calibration reachable from a Nam
+      screen in both runtimes and obeyed by the headset night, volumes for music, triangle, voices and effects
+      inside the show, softened sudden sounds in Gentle, account progress, the fourteen achievements,
+      scrapbook pages (programme, posters, papers, epilogue), six triangle finishes, encore and per-act
+      records. Test cross-device restore, reload, account isolation and score/chart version separation.
+    note: >-
+      Saves, achievements, quests and scrapbook as shared services belong to holodeck/t-131 and
+      kind-band/t-006: register Nam Edition with them and build no second one. If t-131 has not landed, ship
+      the Nam-only parts first (act selection, checkpoints on the device, practice, calibration, volumes) and
+      return this to ready for the rest. Three distinct charts are t-008. See kind_robots#7788.
   - id: t-012
     milestone: m9
     title: "Nam Edition: complete production QA and private playtest handoff"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-008, t-009, t-010, t-011]
+    depends_on: [t-008, t-009, t-010, t-011, t-013, t-014, t-015, t-016, t-017, t-018]
     acceptance: >-
+      Run at least the seven checks in projects/kind-band/NAM-EDITION-BIBLE.md section 12.
       Verify every act and epilogue with final delivered recordings/voice/assets in flat and XR across difficulties, normal/quiet/missed/perfect runs, practice, reload/retry, latency calibration and interruption/fallback, authorized media access and account isolation, caption and audio mix, responsive touch/keyboard/gamepad, comfortable seated and reduced effects options, optimized asset decode and frame pacing. Record real playback/device evidence where available, clearly distinguish simulations and unavailable physical tests, fix all known material defects. All actual final tracks, voice, original art and runtime bindings must be delivered; prototype, queue receipts or green CI alone are insufficient. Update dedicated kind_robots#7788 checklist with verified evidence and close only on its scoped completion; parent Kind Band and Holodeck master issues remain open for their separate scope. No deployment or publication implied.
+  - id: t-013
+    milestone: m9
+    title: "Nam Edition: prelude, interludes, epilogue and one cue timeline in the shared core"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007]
+    acceptance: >-
+      In packages/hero/nam (holodeck, then the kind_robots copy) let the night run as the order in
+      projects/kind-band/NAM-EDITION-BIBLE.md section 4: prelude, six acts, five interludes, bow and epilogue,
+      with the current sets and synthesised sound. Hang places, glimpses, shells, body moves and every line of
+      NAM-EDITION-SCRIPT.md on the named landmarks of section 5, resolved from music.ts today and from a
+      recording's landmark times when t-008 supplies them. Add Sully's new replies (excellence, unwritten
+      strikes, second visit), Herman's and the announcer's captions with speaker names, the three epilogue
+      openings, the optional last ting, skipping rules, pause and restart inside every part, and the section 7
+      flash counter covering cuts, shells, flares and muzzle light in Full and Gentle. Both front ends draw
+      it. Unit tests: running order and total length, no line over another, silent, poor and perfect runs, the
+      landmark fallback, and never more than three flashes in any second.
+    note: >-
+      The foundation for t-009's new lines, t-011's checkpoints and t-017's cuts. Touches show.ts, friend.ts,
+      words.ts and night.ts; t-008 owns the sound and music files at the same time, so agree the landmark
+      table with it and keep out of those files. Line words live in the script; copy, do not rewrite.
+  - id: t-014
+    milestone: m9
+    title: "Nam Edition: the treeline and the perimeter"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010]
+    acceptance: >-
+      Deliver the jungle- and edge- assets in projects/kind-band/NAM-EDITION-BIBLE.md section 10 and dress Act
+      II, interlude 1, Act V and interludes 4 and 5: face down in wet leaves, the forest lit empty by one
+      flare, the run, then sandbags, wire and a radio, with pieces of the concert turning up in the dark, as
+      section 6 describes. Browser and headset, loaded the way t-010 settled, with the present set as
+      fallback. The two share plants, sky and flares, so they are one task. The forest and the dark stay
+      empty. Keep section 7 budgets, Gentle, seated and low-picture modes. Verify real decoded files and
+      bindings for every ID, each file refused in turn, and before/after pictures in both runtimes.
+  - id: t-015
+    milestone: m9
+    title: "Nam Edition: the marsh"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010]
+    acceptance: >-
+      Deliver the marsh- assets in projects/kind-band/NAM-EDITION-BIBLE.md section 10 and dress interlude 2,
+      Act III and interlude 3: still water that holds the trees, one ring from every strike, rain in time with
+      the harp, the light seen from underneath, the flooded stalls, and lilies opening at flood-1, as section
+      6 describes. Browser and headset, loaded the way t-010 settled, with the present set as fallback.
+      Reflections follow section 7: half-size planar in the browser, mirrored or baked in the headset, never a
+      live mirror there. The triangle never gets wet. Keep section 7 budgets, Gentle, seated and low-picture
+      modes. Verify real decoded files and bindings for every ID, each file refused in turn, and before/after
+      pictures in both runtimes.
+  - id: t-016
+    milestone: m9
+    title: "Nam Edition: the village"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010]
+    acceptance: >-
+      Deliver the village- assets in projects/kind-band/NAM-EDITION-BIBLE.md section 10 and dress interlude 3
+      and Act IV: homes that somebody lived in and everybody left in time, a roof that comes down away from
+      us, smoke that hides and shows, and the lines of roofs meeting the lines of seats, as section 6
+      describes. Browser and headset, loaded the way t-010 settled, with the present set as fallback.
+      Vietnamese village architecture and household things checked against real references and treated with
+      respect. No people, no animals, no toys, no shoes. Fire simulation from t-132 stays. Keep section 7
+      budgets, Gentle, seated and low-picture modes. Verify real decoded files and bindings for every ID, each
+      file refused in turn, and before/after pictures in both runtimes.
+  - id: t-017
+    milestone: m9
+    title: "Nam Edition: the triangle itself, matched cuts, weather and sound in the room"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010, t-013]
+    acceptance: >-
+      Deliver the tri- and fx- assets in projects/kind-band/NAM-EDITION-BIBLE.md section 10: a true bent-steel
+      triangle with honest reflections, a strike that rings visibly in each place, embers and rain that follow
+      the music, lit smoke, gold paper, and the matched cuts of section 6 hung on landmarks, all through the
+      t-013 flash counter. Add the new world sounds of section 8, place shells, voices and applause in the
+      room in the headset with Sully fixed at the left ear, and give each strike, shell and flinch its own
+      controller pulse. Fixed particle budgets, Gentle column of section 7 honoured line by line. Verify on
+      every act in both runtimes with frame times recorded; simulated headset figures are labelled as such.
+  - id: t-018
+    milestone: m9
+    title: "Nam Edition: title, posters, programme, newspapers and badges"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007]
+    acceptance: >-
+      One art ledger under projects/kind-band/art for the art- pictures in
+      projects/kind-band/NAM-EDITION-BIBLE.md section 10: title in both shapes, six act posters, programme,
+      six newspaper pages, soundtrack cover, fourteen badges, icons and link preview, rendered through
+      ArtJobs. No people, hands or silhouettes, no SVG, and the triangle described by its shape. Review every
+      render, record keep or reject, and deliver the kept files to kind_robots. Bind title, act posters,
+      programme and results in the browser version, and give the headset boards the same pictures from
+      authorized storage; words stay real text over the art. Verify each file decodes at phone, tablet and
+      desktop sizes. Badges and icons are delivered for t-011 to bind.

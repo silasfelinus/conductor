@@ -39,6 +39,8 @@ are played by a chef who left the kitchen for this.
 Nam Edition (2026-12-21) laughs with Herman, never at the war. Owner's rules: "no murder", "respectfully
 explore one persons journey", "Zero human models. Only village, foliage, etc.", and the obvious
 public-domain thunder. The comedy is a man who has to ting and a friend who needs him not to.
+Its full production plan is the [production bible](../kind-band/NAM-EDITION-BIBLE.md) and [script](../kind-band/NAM-EDITION-SCRIPT.md)
+(kind-band milestone m9).
 
 ## Look
 
