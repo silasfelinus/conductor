@@ -694,7 +694,7 @@ tasks:
   - id: t-032
     milestone: m7
     title: "Build Infinite Gallery programmable multimedia rooms and screen layouts"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-028, t-007]
@@ -791,11 +791,22 @@ tasks:
       Not yet: physical Quest 2, real media, measured frame rate. Remaining t-032 scope is unchanged:
       Infinite Museum, Psychedelia, Bioluminescence and The Void, asset kits, stress tests, shared
       sessions.
-    updated: '2026-12-22T05:00:44Z'
-    implementation_pr: 'silasfelinus/holodeck#290'
+
+      Owner direction 2026-12-21: 'All of our gallleries have floors. We should optionally
+      hide them, but at least the floating through space should have them off by default'.
+      holodeck#299 merged e3ff0af3e8dcbbb8a549d99eab04a46661cead87 from
+      97cca4e00206ac17efaae05dfcf85c15d41438f2 after bootstrap-tests, client-build and
+      GitGuardian passed. The floor seen in space was the Wall of Wonders' own, drawn in every
+      environment; the Floating Dreamscape already drew none. A Floor switch is on the gallery
+      tablet's Home page, the lectern and the desktop panel, kept per layout and saved with a
+      setup (configuration version 3; versions 1 and 2 upgraded on read). Off by default in
+      the Floating Dreamscape and in Cosmic Void behind either layout, on for the Wall
+      elsewhere. A hidden wall floor is still walked on (emulated Quest 3 smoke). Not yet:
+      physical Quest 2. Remaining t-032 scope is unchanged: Infinite Museum, Psychedelia,
+      Bioluminescence and The Void, asset kits, stress tests, shared sessions.
+    updated: '2026-12-22T05:19:19Z'
+    implementation_pr: 'silasfelinus/holodeck#299'
     owner: worker
-    claimed_by: 2026-12-22T05:10:00Z-t032-optional-floors
-    claimed_at: '2026-12-22T05:00:44Z'
 
   - id: t-033
     milestone: m7
