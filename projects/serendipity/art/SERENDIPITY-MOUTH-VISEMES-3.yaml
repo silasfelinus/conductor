@@ -1,0 +1,505 @@
+# Serendipity t-053 round 3 (2026-12-22 PT): redo of the Serendipity mouth shapes that failed or are likely to fail the agent review of
+# round 2 (closed, teeth, tongue, wide, open, round, narrow), three takes each. The review is recorded on the round-2 cells. Same box as round 2
+# ([0.395, 0.293, 0.595, 0.385], MOUTH_BOXES.serendipity in Kind Robots). Prompts now name her lip color, because round 2 drifted to pink or
+# near black, and ask for a smooth finish, because Kontext drew streaks on the lips. Private, no conversation text.
+round: serendipity-serendipity-mouth-visemes-3
+supersedes_round: serendipity-serendipity-mouth-visemes-2
+project_slug: serendipity
+task: t-053
+designer: Serendipity companion mouth shapes
+auto_submit: true
+priority: 5
+is_public: false
+is_mature: false
+cast_loras: false
+lanes:
+- key: kontext-mouth
+  label: Flux Kontext masked mouth edit of the Serendipity narrator portrait
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: serendipity-mouth-closed-3a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: closed (round 3, take a)'
+  asset: serendipity/narrators/serendipity-mouth-closed-3a
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813315
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Lips pressed firmly together and slightly flattened, as when humming the
+    sound m or starting the sound b, one straight seam between the lips. Her lips keep exactly the same dusky berry-rose
+    color as in the portrait, painted as clean flat color with one small soft highlight. Keep everything else exactly the
+    same: Serendipity, with warm olive skin and freckles across her nose, the same nose, chin line, cheeks and skin tone,
+    the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the closed viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-closed-3b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: closed (round 3, take b)'
+  asset: serendipity/narrators/serendipity-mouth-closed-3b
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813316
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Lips pressed firmly together and slightly flattened, as when humming the
+    sound m or starting the sound b, one straight seam between the lips. Her lips keep exactly the same dusky berry-rose
+    color as in the portrait, painted as clean flat color with one small soft highlight. Keep everything else exactly the
+    same: Serendipity, with warm olive skin and freckles across her nose, the same nose, chin line, cheeks and skin tone,
+    the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the closed viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-closed-3c
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: closed (round 3, take c)'
+  asset: serendipity/narrators/serendipity-mouth-closed-3c
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813317
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Lips pressed firmly together and slightly flattened, as when humming the
+    sound m or starting the sound b, one straight seam between the lips. Her lips keep exactly the same dusky berry-rose
+    color as in the portrait, painted as clean flat color with one small soft highlight. Keep everything else exactly the
+    same: Serendipity, with warm olive skin and freckles across her nose, the same nose, chin line, cheeks and skin tone,
+    the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the closed viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-teeth-3a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: teeth (round 3, take a)'
+  asset: serendipity/narrators/serendipity-mouth-teeth-3a
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813300
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. The upper front teeth clearly visible and resting on the inside edge of
+    the lower lip, which is drawn slightly inward and up, the upper lip lifted a little, the shape of saying f or v. Her
+    lips keep exactly the same dusky berry-rose color as in the portrait, painted as clean flat color with one small soft
+    highlight. Keep everything else exactly the same: Serendipity, with warm olive skin and freckles across her nose, the
+    same nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the teeth viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-teeth-3b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: teeth (round 3, take b)'
+  asset: serendipity/narrators/serendipity-mouth-teeth-3b
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813301
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. The upper front teeth clearly visible and resting on the inside edge of
+    the lower lip, which is drawn slightly inward and up, the upper lip lifted a little, the shape of saying f or v. Her
+    lips keep exactly the same dusky berry-rose color as in the portrait, painted as clean flat color with one small soft
+    highlight. Keep everything else exactly the same: Serendipity, with warm olive skin and freckles across her nose, the
+    same nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the teeth viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-teeth-3c
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: teeth (round 3, take c)'
+  asset: serendipity/narrators/serendipity-mouth-teeth-3c
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813302
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. The upper front teeth clearly visible and resting on the inside edge of
+    the lower lip, which is drawn slightly inward and up, the upper lip lifted a little, the shape of saying f or v. Her
+    lips keep exactly the same dusky berry-rose color as in the portrait, painted as clean flat color with one small soft
+    highlight. Keep everything else exactly the same: Serendipity, with warm olive skin and freckles across her nose, the
+    same nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the teeth viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-tongue-3a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: tongue (round 3, take a)'
+  asset: serendipity/narrators/serendipity-mouth-tongue-3a
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813303
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Lips parted in a small opening with the upper and lower teeth slightly
+    apart and the rounded tip of the tongue showing just behind the upper front teeth, the shape of saying t, d, n or l.
+    Her lips keep exactly the same dusky berry-rose color as in the portrait, painted as clean flat color with one small
+    soft highlight. Keep everything else exactly the same: Serendipity, with warm olive skin and freckles across her nose,
+    the same nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the tongue viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-tongue-3b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: tongue (round 3, take b)'
+  asset: serendipity/narrators/serendipity-mouth-tongue-3b
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813304
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Lips parted in a small opening with the upper and lower teeth slightly
+    apart and the rounded tip of the tongue showing just behind the upper front teeth, the shape of saying t, d, n or l.
+    Her lips keep exactly the same dusky berry-rose color as in the portrait, painted as clean flat color with one small
+    soft highlight. Keep everything else exactly the same: Serendipity, with warm olive skin and freckles across her nose,
+    the same nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the tongue viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-tongue-3c
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: tongue (round 3, take c)'
+  asset: serendipity/narrators/serendipity-mouth-tongue-3c
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813305
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Lips parted in a small opening with the upper and lower teeth slightly
+    apart and the rounded tip of the tongue showing just behind the upper front teeth, the shape of saying t, d, n or l.
+    Her lips keep exactly the same dusky berry-rose color as in the portrait, painted as clean flat color with one small
+    soft highlight. Keep everything else exactly the same: Serendipity, with warm olive skin and freckles across her nose,
+    the same nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the tongue viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-wide-3a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: wide (round 3, take a)'
+  asset: serendipity/narrators/serendipity-mouth-wide-3a
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813318
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Lips pulled sideways into a flat wide ee shape with the upper and lower
+    teeth close together and visible, corners stretched outward level with the lips, the shape of saying ee. Her lips keep
+    exactly the same dusky berry-rose color as in the portrait, painted as clean flat color with one small soft highlight.
+    Keep everything else exactly the same: Serendipity, with warm olive skin and freckles across her nose, the same nose,
+    chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the wide viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-wide-3b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: wide (round 3, take b)'
+  asset: serendipity/narrators/serendipity-mouth-wide-3b
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813319
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Lips pulled sideways into a flat wide ee shape with the upper and lower
+    teeth close together and visible, corners stretched outward level with the lips, the shape of saying ee. Her lips keep
+    exactly the same dusky berry-rose color as in the portrait, painted as clean flat color with one small soft highlight.
+    Keep everything else exactly the same: Serendipity, with warm olive skin and freckles across her nose, the same nose,
+    chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the wide viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-wide-3c
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: wide (round 3, take c)'
+  asset: serendipity/narrators/serendipity-mouth-wide-3c
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813320
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Lips pulled sideways into a flat wide ee shape with the upper and lower
+    teeth close together and visible, corners stretched outward level with the lips, the shape of saying ee. Her lips keep
+    exactly the same dusky berry-rose color as in the portrait, painted as clean flat color with one small soft highlight.
+    Keep everything else exactly the same: Serendipity, with warm olive skin and freckles across her nose, the same nose,
+    chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the wide viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-open-3a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: open (round 3, take a)'
+  asset: serendipity/narrators/serendipity-mouth-open-3a
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813306
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Jaw dropped and the mouth open in a tall relaxed oval, the upper teeth
+    showing at the top of a dark opening, the shape of saying ah. Her lips keep exactly the same dusky berry-rose color
+    as in the portrait, painted as clean flat color with one small soft highlight. Keep everything else exactly the same:
+    Serendipity, with warm olive skin and freckles across her nose, the same nose, chin line, cheeks and skin tone, the
+    same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the open viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-open-3b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: open (round 3, take b)'
+  asset: serendipity/narrators/serendipity-mouth-open-3b
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813307
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Jaw dropped and the mouth open in a tall relaxed oval, the upper teeth
+    showing at the top of a dark opening, the shape of saying ah. Her lips keep exactly the same dusky berry-rose color
+    as in the portrait, painted as clean flat color with one small soft highlight. Keep everything else exactly the same:
+    Serendipity, with warm olive skin and freckles across her nose, the same nose, chin line, cheeks and skin tone, the
+    same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the open viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-open-3c
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: open (round 3, take c)'
+  asset: serendipity/narrators/serendipity-mouth-open-3c
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813308
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Jaw dropped and the mouth open in a tall relaxed oval, the upper teeth
+    showing at the top of a dark opening, the shape of saying ah. Her lips keep exactly the same dusky berry-rose color
+    as in the portrait, painted as clean flat color with one small soft highlight. Keep everything else exactly the same:
+    Serendipity, with warm olive skin and freckles across her nose, the same nose, chin line, cheeks and skin tone, the
+    same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the open viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-round-3a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: round (round 3, take a)'
+  asset: serendipity/narrators/serendipity-mouth-round-3a
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813309
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Lips gathered into a round O ring pushed slightly forward, a round dark
+    opening in the center with the teeth hidden, the shape of saying oh. Her lips keep exactly the same dusky berry-rose
+    color as in the portrait, painted as clean flat color with one small soft highlight. Keep everything else exactly the
+    same: Serendipity, with warm olive skin and freckles across her nose, the same nose, chin line, cheeks and skin tone,
+    the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the round viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-round-3b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: round (round 3, take b)'
+  asset: serendipity/narrators/serendipity-mouth-round-3b
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813310
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Lips gathered into a round O ring pushed slightly forward, a round dark
+    opening in the center with the teeth hidden, the shape of saying oh. Her lips keep exactly the same dusky berry-rose
+    color as in the portrait, painted as clean flat color with one small soft highlight. Keep everything else exactly the
+    same: Serendipity, with warm olive skin and freckles across her nose, the same nose, chin line, cheeks and skin tone,
+    the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the round viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-round-3c
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: round (round 3, take c)'
+  asset: serendipity/narrators/serendipity-mouth-round-3c
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813311
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Lips gathered into a round O ring pushed slightly forward, a round dark
+    opening in the center with the teeth hidden, the shape of saying oh. Her lips keep exactly the same dusky berry-rose
+    color as in the portrait, painted as clean flat color with one small soft highlight. Keep everything else exactly the
+    same: Serendipity, with warm olive skin and freckles across her nose, the same nose, chin line, cheeks and skin tone,
+    the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the round viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-narrow-3a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: narrow (round 3, take a)'
+  asset: serendipity/narrators/serendipity-mouth-narrow-3a
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813312
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Lips puckered forward into a small tight round pucker with a tiny dark
+    opening at the center and the teeth hidden, as if about to whistle, the shape of saying oo. Her lips keep exactly the
+    same dusky berry-rose color as in the portrait, painted as clean flat color with one small soft highlight. Keep everything
+    else exactly the same: Serendipity, with warm olive skin and freckles across her nose, the same nose, chin line, cheeks
+    and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the narrow viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-narrow-3b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: narrow (round 3, take b)'
+  asset: serendipity/narrators/serendipity-mouth-narrow-3b
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813313
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Lips puckered forward into a small tight round pucker with a tiny dark
+    opening at the center and the teeth hidden, as if about to whistle, the shape of saying oo. Her lips keep exactly the
+    same dusky berry-rose color as in the portrait, painted as clean flat color with one small soft highlight. Keep everything
+    else exactly the same: Serendipity, with warm olive skin and freckles across her nose, the same nose, chin line, cheeks
+    and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the narrow viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: serendipity-mouth-narrow-3c
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Serendipity mouth shape: narrow (round 3, take c)'
+  asset: serendipity/narrators/serendipity-mouth-narrow-3c
+  source_image_id: 290048
+  source_art_job_id: 83775
+  size: 832x1248
+  seed: 813314
+  mask_box:
+  - 0.395
+  - 0.293
+  - 0.595
+  - 0.385
+  prompt_prose: 'Change only her lips and mouth. Lips puckered forward into a small tight round pucker with a tiny dark
+    opening at the center and the teeth hidden, as if about to whistle, the shape of saying oo. Her lips keep exactly the
+    same dusky berry-rose color as in the portrait, painted as clean flat color with one small soft highlight. Keep everything
+    else exactly the same: Serendipity, with warm olive skin and freckles across her nose, the same nose, chin line, cheeks
+    and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the narrow viseme, keeps her original dusky berry-rose lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
