@@ -306,7 +306,7 @@ tasks:
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
   status: ready
-  updated: '2026-12-21T20:52:49.260Z'
+  updated: '2026-12-22T03:50:31Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -339,11 +339,13 @@ tasks:
     Structured durable TextJob attempt latency receipts and aggregate cold/warm report; 70 direct synthetic test functions and compile verification. Full CI and actual Ferngrotto host timing evidence remain outstanding; partial scope, return ready.
 
     Conductor #9189 merged 25153768304d468095e6b80b75f8bbda5e4fc969 at 462f7394ed021bd0958fb822e8377e10f3260213; all 18 latest-head checks passed including full pytest. Structured cold/warm durable text attempt telemetry and aggregate report on main. 80 direct synthetic cases also passed; actual host measurements, audio timing and live worker error commissioning remain. Return ready.
+
+    Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): asking Serendipity got no answer, and the timing line read Resumed turn. Cause: the scheduler runs text only between pictures (median render 12m44s in the owner's screenshot) while a turn expired after 120 s, and the page's own pause button paused the art queue, which holds text too. kind_robots #7768 (1f1cb6c): turns last 45 minutes, the page follows them, says what they wait for, restores them after a reload and can cancel them; the button now holds new art without pausing the queue (QueueControl row 5, one hour at most, Protect art wins). Live latency is still unmeasured.
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
   status: ready
-  updated: '2026-12-21T20:49:41.756Z'
+  updated: '2026-12-22T03:50:31Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -421,6 +423,8 @@ tasks:
     Kind Robots branch worker/serendipity-t025-first-call-7ab2 at a16df6737d66692bd9d9c9536422930e2854e9ad replaces previous-job model hint with current verified model selection for the active call owner and owned matching thread, including ringing before the first turn. Reuses canonical maturity and full role checks, returns no hint for missing/inactive/revoked owner or model, and never creates a job. Nine injected behavior cases passed; full TypeScript CI pending. Partial, return ready after merge; Ferngrotto benchmark and production concurrent admission remain.
 
     Kind Robots #7740 merged 4d7766be11ce875506889061bcd996e962b02c71 at a16df6737d66692bd9d9c9536422930e2854e9ad; five successful checks, autofix skipped. Ringing call now provides first-call model choice to existing predictive warmup. Nine injected behavior cases passed. Actual Ferngrotto deployment, wake and overlap evidence remain outstanding; return ready.
+
+    Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): conversation mode was marked a problem with no reason given. That day the owner reported that the page said the voice connection was not working; kind_robots #7734 fixed that part. Demonstrated remaining defect: any reply, typed or spoken, still waits for the picture being drawn, often over ten minutes. Answering during a render (measured overlap or the CPU route in ops/home-server/text_overlap_benchmark.py) is what makes chat usable while art runs.
 
 - id: t-026
   milestone: m10
@@ -521,7 +525,7 @@ tasks:
   milestone: m10
   title: Shared character voice resources and optional audio LoRA
   status: ready
-  updated: '2026-12-19T20:55:00Z'
+  updated: '2026-12-22T03:50:31Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -559,6 +563,8 @@ tasks:
     Kind Robots #7588 merged 2f688a31023264a774ad23bf2d55bf2b992f6bfc at 5876cb8c3ff25f6e34af81938f226ad5378a1369; all 12 applicable checks passed. Saved standard assistant device voice playback on main. Sabrina identity, neural and cross-surface voice integration remain. Return ready.
 
     KR #7696 merged 04fc3aa7, no migration. Kokoro engine added to character voice profiles (ids from the Chat Friend voice list) with in-browser preview; a character's saved Kokoro voice is now the default for Chat Friend calls, a chat's own pick still overrides. Mature bots/characters can hold profiles only for mature-eligible viewers. Engine-agnostic, so a local ComfyUI speech engine can plug in as another engine kind after t-027 numbers. Not verified on a live install. Audio LoRA untouched: needs t-027 Ferngrotto measurements and a supported adapter first.
+
+    Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): both saved-voice steps were marked a problem with no reason given. Each needed a spoken reply, which could not arrive (t-024), and the PC desktop picture carries no sound into the headset (holodeck t-096). kind_robots #7768 (1f1cb6c) also reads typed questions' replies aloud on devices without the relay when automatic speech is on. Voice choice itself is not confirmed live.
 - id: t-029
   milestone: m10
   title: Reuse character voice profiles for Kind Radio podcasts and dialogue
@@ -748,8 +754,8 @@ tasks:
     format-specific fixture tests. Each supported type must pass play/open, pause/close,
     account-loss cancellation and denied access. Do not block core conversation
     commissioning on this optional stage.
-  updated: '2026-12-19T20:50:00Z'
-  note: 'PARTIAL. Holodeck #210 merged as 71eb8ab (bootstrap-tests, client-build green; local npm test 409 pass): verified PDF/EPUB/CBZ/CBR/TXT/MD are delivered through the bearer /content range read with byte-proven MIME; documents and models never get playback grants. Kind Robots #7698 merged as 61554cd (TypeScript, Contract verifiers, verify, Changed-file Prettier, GitGuardian green; local vue-tsc 0 errors, 1091 templates compile, verifySerendipityMediaReader.mjs passes). Collapsible private media stage on /serendipity, outside the panels: music/video via Holodeck playback grants (HEAD-probed cookie, 4-minute renew, revoke on close; bearer range-read local copy up to 96 MiB when the grant cookie is cross-site), optional compatible audio / converted MP4 on explicit request; images with slideshow; PDF in the browser viewer; CBZ page by page and EPUB chapter by chapter from range-read ZIP members, EPUB in a sandbox="" frame with default-src none; text/Markdown as text. Queue from results, next/previous, shuffle, mute, volume, ducking while companion speaks or mic hears speech; typed and wake-word commands (play music X, read comic X, show photos X, open movie X, pause, resume, next, previous, shuffle, mute, stop media), play only on exactly one match. Account/role/maturity change, page exit and renewal failure stop playback. No schema change. Remaining: browser/device fixture tests (phone/tablet/desktop) and access-revocation/account-change tests in a real browser, CBR (needs a RAR decoder), sharing (not built), live Ferngrotto TLS origin and Alexandria folders untested.'
+  updated: '2026-12-22T03:50:31Z'
+  note: 'PARTIAL. Holodeck #210 merged as 71eb8ab (bootstrap-tests, client-build green; local npm test 409 pass): verified PDF/EPUB/CBZ/CBR/TXT/MD are delivered through the bearer /content range read with byte-proven MIME; documents and models never get playback grants. Kind Robots #7698 merged as 61554cd (TypeScript, Contract verifiers, verify, Changed-file Prettier, GitGuardian green; local vue-tsc 0 errors, 1091 templates compile, verifySerendipityMediaReader.mjs passes). Collapsible private media stage on /serendipity, outside the panels: music/video via Holodeck playback grants (HEAD-probed cookie, 4-minute renew, revoke on close; bearer range-read local copy up to 96 MiB when the grant cookie is cross-site), optional compatible audio / converted MP4 on explicit request; images with slideshow; PDF in the browser viewer; CBZ page by page and EPUB chapter by chapter from range-read ZIP members, EPUB in a sandbox="" frame with default-src none; text/Markdown as text. Queue from results, next/previous, shuffle, mute, volume, ducking while companion speaks or mic hears speech; typed and wake-word commands (play music X, read comic X, show photos X, open movie X, pause, resume, next, previous, shuffle, mute, stop media), play only on exactly one match. Account/role/maturity change, page exit and renewal failure stop playback. No schema change. Remaining: browser/device fixture tests (phone/tablet/desktop) and access-revocation/account-change tests in a real browser, CBR (needs a RAR decoder), sharing (not built), live Ferngrotto TLS origin and Alexandria folders untested. Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): the Media panel said its service was not configured, so nothing could play. The origin was never set in production, and the Holodeck service did not trust the Kind Robots page. kind_robots #7768 (1f1cb6c) defaults it to holodeck.kindrobots.org and holodeck #293 (0f414ef) lets that page read the library, file and playback routes only. Proven end to end with a synthetic library through the real proxy; live libraries and devices remain.'
 - id: t-035
   milestone: m11
   title: "Integrate existing operational habitats into Serendipity"
@@ -828,12 +834,14 @@ tasks:
     Discover existing GitHub integration, use least-privilege server-held app/token and explicit repository allowlist configurable by owner; paginate PRs/issues, distinguish draft/conflict/pending/failed/ready/unknown with actual latest-head required checks, reviews and protections.
 
     Full history: projects/serendipity/HISTORY.md#t-038
+
+    Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): the GitHub tile was empty because SERENDIPITY_GITHUB_REPOSITORIES was never set. kind_robots #7768 (1f1cb6c) defaults it to the owner's kind_robots, conductor and holodeck repositories.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Start with a read-only adapter contract and
     fixture-backed current-head status mapping (pending, failed, success, conflict,
     unknown). Only enable real upstream calls for already-configured allowlisted
     credentials; do not block fixture work on live credentials.
-  updated: '2026-12-19 19:15:00+00:00'
+  updated: '2026-12-22T03:50:31Z'
   claimed_by: 2026-12-19T19:05:00Z-t038-protection
   claimed_at: '2026-12-19T19:00:20Z'
 - id: t-039
@@ -953,11 +961,13 @@ tasks:
     Kind Robots worker/serendipity-t045-inbox-37ab49 at 20157a93897484ca491509c5d0eb7f6aa852c92c adds admin-only owner-scoped recent ADMIN/SYSTEM notification inbox in Operations, read-only listing with no stale-notification deletion, existing individual mark-read endpoint, explicit read versus resolved distinction, account-scoped receipt checks and reset. Six-file diff inspected; source contract assertions added, CI pending. Actual resolution state, Conductor attention projection and durable agent delegation remain; return ready after merge.
 
     Kind Robots #7595 merged 6a00a20e186adbd3dc383afb8ae95b99801f9a3d at head fc134a261c552337a4fc6cc0e732f887c21b1119; 5 latest-head checks passed, one skipped. Private admin notification inbox with individual acknowledgement on main. Actual resolution state, Conductor attention projection, durable Todo delegation and the authorized/denied cross-account fixtures remain. Return ready.
+
+    Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): the Kind Robots inbox tile showed the owner's notices. Live confirmation of that tile only.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Use the existing notification model and durable Todo
     route. Demonstrate one authorized resolution/delegation fixture and one denied
     cross-account request before claiming code complete.
-  updated: '2026-12-19T06:30:00Z'
+  updated: '2026-12-22T03:50:31Z'
 
 - id: t-046
   milestone: m14
@@ -993,6 +1003,7 @@ tasks:
     Full history: projects/serendipity/HISTORY.md#t-047
 - id: t-048
   milestone: m15
+  updated: '2026-12-22T03:50:31Z'
   title: "Verify security, failure isolation and operational readiness"
   status: waiting
   passes: 0
@@ -1005,6 +1016,8 @@ tasks:
     credentials already configured. Keep unconfigured explicit; document genuine human
     credential/network gates separately; no real broadcast or production change without explicit
     approval. Deliver private handoff and reconcile master issue.
+
+    Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): the God Button preview was skipped, so its live check is still open here.
 - id: t-049
   milestone: m13
   title: "Integrate Alexandria host and container health"
@@ -1061,7 +1074,7 @@ tasks:
   milestone: m16
   title: Benchmark local real-time lip sync and avatar animation
   status: ready
-  updated: '2026-12-19T20:10:00Z'
+  updated: '2026-12-22T03:50:31Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1100,6 +1113,8 @@ tasks:
     silasfelinus/conductor #9022 merged 30fffa77e058d6723b5912c10a4523f767174b9f at 2e51d3095c9cc9bf687143df2d2109fc7c58ce4b; all applicable latest-head checks passed. Sustained frame timing safeguards on main; actual host measurements remain. Return ready.
 
     Kind Robots #7688 merged bca0758678864052da5899f24c927d901f033ae1 at head da8543f0d1c578c4320acccd7493f1476a5941a7 with all checks green (TypeScript, Contract verifiers, Changed-file Prettier). The Serendipity stage now derives deterministic visemes from the Kokoro samples the call actually plays and from device-voice word boundaries, follows them on the audio clock in serendipityMouthStore, returns to rest on stop or barge-in, moves the stage portrait and exposes data-viseme for t-053 mouth art. An admin panel copies analyzer-format receipts (Kokoro clock as host; device estimate as synthetic; peakVramMiB 0 and peakVramMeasured false). Conductor #9116 merged eee18c936ccd2493676fc3c9754ca5d81b5e5db5 at head 514011b6d280a9ddafd1f105f2acbc1938c761e3, all checks green: read-only ops/home-server/lipsync_engine_inventory.py plus receipt and inventory steps in AVATAR-TIMING-BENCHMARK.md. Behaviour assertions and a synthetic store harness passed the analyzer; that is not host evidence. Left for Silas on Ferngrotto: run the engine inventory, collect 5 cold and 20 warm Kokoro turns, read VRAM with nvidia-smi during the run, and judge quality. Installed engine comparison and reviewed mouth assets (t-053) remain. Partial scope; return ready.
+
+    Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): portrait movement was marked a problem with no reason given; it needs a spoken reply (t-024). Not confirmed live.
 - id: t-053
   milestone: m16
   title: Build reusable animated character motion and viseme packs
@@ -1119,7 +1134,7 @@ tasks:
     private conversation text into art prompts. No unreviewed identity drift.
 
     Holodeck consumer (owner-approved assessment 2026-12-18 PT): Holodeck t-082/t-016 reuse these packs for the in-world Serendipity and Sabrina rigs instead of authoring a second animation set; keep clips portable to a reusable humanoid base rig.
-  updated: '2026-12-19T21:10:00Z'
+  updated: '2026-12-22T03:50:31Z'
   note: |-
     Initial motion-source pilot on worker/serendipity-t053-motion-a18e at e7fe2689706b09015587262d2f8f80da69ced9f6. Four private WAN clips, two per sister (breathing/blink and listening nod), anchored to delivered original portraits ArtImages 290048 and 290047, 512x768, 16fps, two seconds, same first/last frame, priority 5. Separate mature ledger, no conversation text, neutral mouth for later live sync. Exact ArtJob receipts, frame/loop identity review, cache delivery, further motion/viseme packs and 3D rigs remain. Return to ready after green merge.
 
@@ -1138,6 +1153,8 @@ tasks:
     Conductor #9123 merged 924f21545ba136e286c17eaeb56979d74fc30c1d; all 14 checks green. Auto Art Generate run 50537187542 (dispatched after two runs stopped on a Kind Robots HTTP 502 in the Memory Dungeon reconcile step) submitted all 16 cells: Serendipity ArtJobs 84472-84479 and Sabrina 84464-84471 (rest, closed, teeth, tongue, wide, open, round, narrow). Not yet seen rendered or reviewed.
 
     Kind Robots #7702 merged 1286707e29662c6c88ddc07af5fbf838126ffa4b at head abb977ff942a7e1b998d48dac72467fe579b20de; all checks green (TypeScript, Contract verifiers, Changed-file Prettier). Adds GET /api/serendipity/mouth-art/[slot] (Family/Admin, mature gate, private images owned like portrait ArtJob 83775), serendipityMouthArtStore and a stage overlay that shows the current viseme's shape inside the feathered MOUTH_BOX over the original narrator portrait while speaking, only when all eight shapes load. Both sisters stay reviewed false, so only admins see them by ticking the preview box in the Lip-sync timing (admin) panel, which also outlines the box on a whole frame and crops each shape. vue-tsc and template compile passed locally; no browser or live request run. No migration. Left: delivered renders, Silas's placement and identity review, then reviewed true per sister; motion loops, rig assets and Holodeck reuse remain. Partial scope; return ready.
+
+    Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): the mouth-shape review was marked a problem with no reason given. Whether the 16 drawings (ArtJobs 84464-84479) have rendered is unknown from here; kind_robots #7768 (1f1cb6c) makes the review panel say how many are drawn, waiting or failed. Owner review of placement and likeness is still open, so both packs stay admin-only.
 - id: t-054
   milestone: m16
   title: Implement synchronized interactive avatar video chat
@@ -1271,7 +1288,9 @@ tasks:
     Kind Robots worker/serendipity-t057-retry-draft-62f1c8 at 9a5fd795d53ce4085dc1478b111033dc548ccb65 adds read-only recovery of failed/cancelled private WAN render drafts. Owner-scoped JWT route validates saved request identity, private visibility, maturity and matching supported preset; returns full prompt and reference-required flag, never stored source bytes or a new job. Explicit submit continues existing receipt protection. Six-file diff inspected; regression assertions added, CI pending. Exact source/seed replay, source provenance and running cancellation remain. Return ready after merge.
 
     Kind Robots #7607 merged dd4952c60d7f0884f6143377187a703579d9221a at head f4e42820b408b7f23392f4601bab4298dbfaec2c; 4 latest-head checks passed, one neutral, one skipped. Failed/cancelled private render retry drafts on main. Exact source/seed replay, server-side source provenance, running cancellation, native voice and a verified live local render with Holodeck delivery remain. Return ready.
-  updated: '2026-12-19T06:30:00Z'
+
+    Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): the short video step was skipped. No live render evidence yet.
+  updated: '2026-12-22T03:50:31Z'
 - id: t-058
   milestone: m10
   title: Serendipity voice on tablets and the Quest browser, and a talk point inside Holodeck
@@ -1486,12 +1505,12 @@ tasks:
     Kind Robots #7766 exact d67a37ae98b71f83a291256e87e2cd4005b3fbea merged 1b780ba21db4d794805dd28f27c3953ddb1b3147 after TypeScript, format, schema, contract and GitGuardian. Companion Conductor #9218 exact 759b635f50deab06c54d4368963a55e5c2444692 merged 7cbf4667942ea5db9692aa360ccef477f77d1f3e after all 18 CI checks, including Python and CodeQL. Private exact-order Worker reports distinguish queued, started, failed, stale without automatic rerun, Worker-finished and manual completion. Synthetic H3 locking/fencing fixtures and actual browser UI at 390/768/1440 passed. Earlier project-linked conversations and work-panel code are served by the live site, verified from the actual page bundle, but signed-in production data was not accessed. No production deployment, migration or opt-in was performed. Ready not done: deploy additive app release, update all participating Workers, drain legacy selections, explicitly enable optional tracking and verify one authorized real order. Local execution and human assignment remain outside this change.
 - id: t-001
   title: "Serendipity Holodeck walkthrough results (2026-12-21)"
-  status: claimed
+  status: done
   stakes: reversible
-  owner: worker
+  owner: null
   passes: 0
   source_issue: "silasfelinus/kind_robots#7733"
-  updated: '2026-12-22T03:33:12Z'
+  updated: '2026-12-22T03:50:31Z'
   note: |-
     FROM GITHUB ISSUE silasfelinus/kind_robots#7733 (https://github.com/silasfelinus/kind_robots/issues/7733), opened by @silasfelinus on 2026-12-21. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#7733`) so it closes on merge; the bridge closes it otherwise once this task is done.
 
@@ -1528,5 +1547,5 @@ tasks:
     | God Button: preview only (`god-bu
 
     [... truncated; read the full issue at https://github.com/silasfelinus/kind_robots/issues/7733]
-  claimed_by: 2026-12-22T052000Z-serendipity-t001-walkthrough-7733
-  claimed_at: '2026-12-22T03:33:12Z'
+
+    Processed. All 25 answers are recorded in PLAYTEST-CHECKLIST.md. Fixes: kind_robots #7768 (1f1cb6c) and holodeck #293 (0f414ef), both merged with every latest-head check green; no migration. Earlier merges that answer other rows: kind_robots #7734 and holodeck #263 (voice without the Windows relay, talk card in the hall), holodeck #246 (3D models), #252 and #256 (folder and photo speed). Seven rows gave only 'Something else' with no note; apart from media playback their cause is inferred from the owner's messages the same day. Remaining work sits on t-024, t-025, t-053, t-057 and holodeck t-096. Not verified on the live site or a headset.

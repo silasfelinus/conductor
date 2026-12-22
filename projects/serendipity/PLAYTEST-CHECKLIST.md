@@ -54,3 +54,27 @@ A Works row confirms that one step; it does not replace the physical checks
 above. Not in the walkthrough: the PowerShell speech benchmark, lip-sync timing
 receipts, the Windows microphone app and the dedicated-conversation handoff.
 Untested on a headset, a live database and the real host as of this note.
+
+### Owner's results, 2026-12-20 and 21 PT (kind_robots#7733)
+
+Quest headset, Holodeck builds fabe4dc and 63ad008. 11 worked, 12 had a
+problem, 2 skipped. A Works row confirms that step on that build only.
+
+- **Worked:** signed in and in the room; Serendipity and Sabrina in the hall;
+  dressing each; saved looks after a reload; Style opens Looks; music from the
+  Library; the PC screen; the page following the walkthrough; the inbox tile.
+- **Skipped:** queue a short video (t-057); God Button preview (t-048).
+
+| Problem step | Cause | Fix |
+| --- | --- | --- |
+| Library lists every library | Inferred: that hour the owner reported only two 3D models and none of Eidoverse's | holodeck #246, #252 |
+| Film and photo: photo did not show | Inferred: photos took 20-30 s to open, as the owner reported that day | holodeck #252, #256 |
+| Ask Serendipity: no answer | Turn expired after 2 minutes; the GPU answers between pictures, about 13 minutes each; pausing art also stopped chat | kind_robots #7768 (1f1cb6c), holodeck #293 (0f414ef) |
+| How fast: Resumed turn | Same | kind_robots #7768 (1f1cb6c) |
+| Conversation mode | Inferred: "voice relay offline" and no replies | kind_robots #7734, kind_robots #7768 (1f1cb6c) |
+| Serendipity's voice; Sabrina's voice; portrait moves | Inferred: no reply to hear, and no PC sound in the headset | kind_robots #7734, #7768; sound is holodeck t-096 |
+| Mouth shapes | Unknown; no reason given | Panel now says where each drawing is; t-053 |
+| Media panel: not configured; play and read | Address never set; Holodeck refused the page | kind_robots #7768 (1f1cb6c), holodeck #293 (0f414ef) |
+| GitHub tile empty | Repository list never set | kind_robots #7768 (1f1cb6c) |
+
+None of the fixes has been tried on the live site or a headset yet.

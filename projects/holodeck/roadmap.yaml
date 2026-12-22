@@ -272,7 +272,7 @@ tasks:
     milestone: m3
     title: "Build character-linked conversational avatars"
     status: ready
-    updated: '2026-12-20T23:31:31.966Z'
+    updated: '2026-12-22T03:50:31Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-001]
@@ -329,6 +329,8 @@ tasks:
       Holodeck worker/holodeck-t010-skinned-companions-a9c6 at 4785b4b178cff1a06085ba61821262fc882f8ced replaces capsule companion figures with distinct original stylized weighted humanoid previews sharing a 17-joint Babylon skeleton, idle pose, saved colors and unchanged roster access; pure geometry hierarchy and skin-weight test passed locally, all three committed blobs match, scoped compare verified. CI and rendered visual acceptance pending. Not t-082 approved catalog GLB, no motion/viseme pack, production deployment, or headset evidence. Partial t-010; return ready after green merge.
 
       Holodeck PR #243 merged 35857f9621ee54b860f3c69a8e6be1e583f315ba at head 59d31fd74c3304bd244f3c28a9a4ad9d832c2fbb. Workflow 50689205225 completed successfully, bootstrap-tests and client-build including browser smoke green. Shared skinned preview only; canonical rig, interchangeable garments, speech/viseme and physical headset verification remain. No deployment claimed.
+
+      Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): both sisters stood in the hall with name cards, both could be dressed, and saved looks survived a reload (build fabe4dc, before the rigged bodies of #243).
 
   - id: t-011
     milestone: m3
@@ -524,7 +526,7 @@ tasks:
     milestone: m6
     title: "Prepare private Holodeck playtest handoff"
     status: waiting
-    updated: '2026-12-20T06:35:00Z'
+    updated: '2026-12-22T03:50:31Z'
     passes: 0
     stakes: reversible
     depends_on: [t-022, t-023]
@@ -548,6 +550,8 @@ tasks:
       Media Room screen. Covered by unit, room-service and browser smoke checks;
       no physical headset evidence. Its answers can feed this handoff; status
       unchanged.
+
+      Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): run in full. 11 of 25 worked, 12 had a problem, 2 were skipped; results and fixes are in projects/serendipity/PLAYTEST-CHECKLIST.md. The walkthrough buttons were removed afterwards (holodeck #268).
 
   - id: t-025
     milestone: m1
@@ -1965,7 +1969,9 @@ tasks:
       Owner-requested small startup follow-up: npm run up invokes the existing launcher with the documented Ferngrotto media path, preserving saved desktop, Steam, vault and public-host settings. Verified npm argument forwarding with a stub; real Windows host and headset acceptance remain outstanding. Branch worker/holodeck-t-096-short-up-aea2f5, commit 00b1dbe31f8662e10b09accc06e81fc84e6efffb.
 
       Holodeck #291 and #292 and Conductor #9219 and #9222 merged. Holodeck #292 bootstrap tests and client build passed; merge c840e2f68c9da73e304f59c5ad538a54b25f6708. Silas confirmed fresh Kind Robots checkout staged with two local configuration files preserved; activation and live Holodeck media preflight still outstanding. No physical headset acceptance or full t-096 completion asserted.
-    updated: '2026-12-22T03:03:36.165Z'
+
+      Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): the PC screen showed and took clicks in the headset. Unmet need found: the picture carries no sound, so anything spoken or played on the PC, Serendipity's voice included, is silent in the headset. PC sound to the owner's headset is the next slice here.
+    updated: '2026-12-22T03:50:31Z'
   - id: t-097
     milestone: m7
     title: "Steam library: browse and play Silas's Steam games from inside Holodeck"
@@ -2023,7 +2029,7 @@ tasks:
     milestone: m7
     title: "Fix media browser latency: indexed navigation and cached image previews"
     status: review
-    updated: '2026-12-21T08:38:57.265Z'
+    updated: '2026-12-22T03:50:31Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -2039,6 +2045,8 @@ tasks:
       Persistent authorized thumbnail and screen-preview slice committed to worker/holodeck-t109-photo-9d3c (0b0ae867dd1c93d92d2c8a7935df4bcf33eee30f). Local synthetic FFmpeg tests passed 2/2, cold/warm cache 115/1 ms, source 231867 bytes, thumb 10328, preview 109032. Full CI pending; neighboring prefetch and live host benchmark remain.
 
       Holodeck #256 initial bootstrap passed but browser smoke hit microphone disconnect status, already fixed on main. Merged current main into the worker branch without dropping independent changes. Added bounded next-private-image prewarming, cancellation on click/leave, live authorization and skip known irrelevant-file stats. Latest head c661e53cbd160b046ef915bd21c29945365a1208; 15/15 targeted catalog and photo tests passed locally, real FFmpeg; latest full CI queued. No deployment; deeper incremental crawling and live host measurement remain.
+
+      Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): the photo did not show. Inferred cause: the 20-30 second photo opens the owner reported the same day; tested on fabe4dc, before #252 and #256. Needs one live photo after the next pull.
     owner: worker
     claimed_by: holodeck-t109-photo-20261221-0507-9d3c
     claimed_at: '2026-12-21T05:07:41.477Z'
