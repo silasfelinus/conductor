@@ -35,6 +35,25 @@ function Update-Repo([string]$Path) {
         Write-Warning "Skipped $Path (not on main)."
         return 'failed'
     }
+    if (-not $Preview) {
+        & git -C $Path fetch origin main | Out-Host
+        if ($LASTEXITCODE -ne 0) { Write-Warning "Fetch failed: $Path"; return 'failed' }
+    }
+    $counts = & git -C $Path rev-list --left-right --count HEAD...origin/main
+    if ($LASTEXITCODE -ne 0 -or ($counts -notmatch '^\s*(\d+)\s+(\d+)\s*$')) {
+        Write-Warning "Cannot establish origin/main divergence: $Path"
+        return 'failed'
+    }
+    $ahead = [long]$Matches[1]
+    $behind = [long]$Matches[2]
+    Write-Host "Local-only commits: $ahead; remote-only commits: $behind"
+    if ($ahead -gt 0) {
+        Write-Warning "Skipped $Path (local commits differ from authoritative main)."
+        if ((Split-Path -Leaf $Path) -eq 'kind_robots') {
+            Write-Host 'Stage a fresh checkout with scripts/recover-kind-robots.ps1; existing checkout is preserved.'
+        }
+        return 'failed'
+    }
     $changes = & git -C $Path status --porcelain --untracked-files=no
     if ($LASTEXITCODE -ne 0 -or $changes) {
         Write-Warning "Skipped $Path (tracked changes or status error)."
@@ -45,7 +64,7 @@ function Update-Repo([string]$Path) {
         return 'preview'
     }
     # Don't capture secrets or credentials. Git refuses non-fast-forward updates.
-    & git -C $Path pull --ff-only origin main | Out-Host
+    & git -C $Path merge --ff-only origin/main | Out-Host
     if ($LASTEXITCODE -ne 0) {
         Write-Warning "Pull failed: $Path"
         return 'failed'
@@ -108,7 +127,10 @@ if (-not $holodeckUpdated) {
     Push-Location -LiteralPath $holodeck
     try {
         & node $launcher --media $MediaRoot
-        if ($LASTEXITCODE -ne 0) { $failed += 'Holodeck startup' }
+        if ($LASTEXITCODE -ne 0) {
+            Write-Warning "Holodeck launcher failed (exit $LASTEXITCODE). Check the privacy-safe startup code above; configuration was not reset."
+            $failed += 'Holodeck startup'
+        }
     } finally {
         Pop-Location
     }
