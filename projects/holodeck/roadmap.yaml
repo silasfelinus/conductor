@@ -694,7 +694,7 @@ tasks:
   - id: t-032
     milestone: m7
     title: "Build Infinite Gallery programmable multimedia rooms and screen layouts"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-028, t-007]
@@ -814,11 +814,26 @@ tasks:
       Menu. 749 tests pass, 8 skipped; browser CI green including the simulated headset. Not
       tried on a physical Quest 2. Remaining t-032 scope: Infinite Museum, asset kits and
       polish, stress tests and measured limits, physical headset pass.
-    updated: '2026-12-22T19:57:07Z'
-    implementation_pr: 'silasfelinus/holodeck#302'
+
+      Owner go-ahead 2026-12-22: 'Start Infinite Museum'. holodeck#306 merged
+      f950c082c1d1f904420f8c93c2d764900e4a903c from db8a37a6df2d7ff4a3296ed1160da2a3dcf9130e
+      after bootstrap-tests, client-build and GitGuardian passed. Infinite Museum is the third
+      gallery layout: halls of two to four storeys (three to start) joined on every storey by
+      wings of rooms, all worked out from one plan number, with stairs, a spiral ramp,
+      balconies, bridges and teleport spots. Doors slide open as someone nears and hide what
+      is not built yet; the same screens are rehung ahead and never moved while in sight. It
+      opens from the hub gate and is chosen on the gallery tablet's Home page, the lectern or
+      the desktop panel; Next room and To floor N are on Home, with no new tablet page. Its
+      size and plan are saved with a setup (configuration version 4; versions 1 to 3 upgraded
+      on read). Floors are on by default; off turns them to clear glass that is still walked
+      on. Checked with unit tests, a WebKit walk through a wing and up and down the storeys,
+      and an emulated Quest 3 going up the ramp by stick; viewed at 36, 64 and 100 screens.
+      Not yet: physical Quest 2, measured frame rate, the owner's own media. Remaining t-032
+      scope: Psychedelia, Bioluminescence and The Void, asset kits and polish, stress tests
+      and measured limits, shared sessions, physical headset pass.
+    updated: '2026-12-22T20:43:50Z'
+    implementation_pr: 'silasfelinus/holodeck#306'
     owner: worker
-    claimed_by: 2026-12-22T20:00:00Z-t032-infinite-museum
-    claimed_at: '2026-12-22T19:57:07Z'
 
   - id: t-033
     milestone: m7
