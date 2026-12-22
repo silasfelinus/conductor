@@ -1,0 +1,53 @@
+name: Scratch Nam Edition art review (temporary, not for merge)
+
+# Lives only on its scratch branch. Silas approved an encrypted copy of these private renders on
+# 2026-12-22 PT (kind-band t-018). Only the encrypted package leaves the runner; Kind Robots is only read.
+on:
+  push:
+    branches: [scratch/kind-band-nam-art-review]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scratch-kind-band-nam-art-review
+  cancel-in-progress: true
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow>=10,<13' 'PyYAML>=6,<7'
+      - name: Fetch the finished originals to runner scratch (read only)
+        env:
+          KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+        run: |
+          git fetch -q --depth 1 origin main
+          for round in $(git ls-tree --name-only FETCH_HEAD projects/kind-band/art/ | grep NAM-ROUND); do
+            git show "FETCH_HEAD:$round" > "$RUNNER_TEMP/round.yaml"
+            python scratch-review/fetch.py "$RUNNER_TEMP/round.yaml" "$RUNNER_TEMP/review"
+          done
+      - name: Encrypt, then publish only the encrypted package
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd "$RUNNER_TEMP"
+          if ! ls review/*.webp >/dev/null 2>&1; then echo "Nothing finished yet."; exit 0; fi
+          (cd review && zip -qr ../review.zip .)
+          mkdir out
+          openssl cms -encrypt -binary -aes256 -in review.zip -out out/review.p7m -outform DER \
+            "$GITHUB_WORKSPACE/scratch-review/nam.cert.pem"
+          test -s out/review.p7m
+          cd out
+          git init -q -b art-review/kind-band-nam
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add review.p7m
+          git commit -qm "Encrypted Nam Edition review package from run ${{ github.run_id }}"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" \
+            art-review/kind-band-nam
